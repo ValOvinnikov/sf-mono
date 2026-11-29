@@ -59,9 +59,11 @@ export const env = createEnv({
       .string()
       .refine(isPersonalDataKey, PERSONAL_DATA_KEY_FORMAT)
       .optional(),
-    // Without it no confirmation email can be sent; changing it breaks every unsubscribe link already sent.
+    // Without it no confirmation email can be sent; changing it breaks every unsubscribe link already sent unless the old value moves to NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY.
     // @env-optional
     NEWSLETTER_UNSUBSCRIBE_KEY: z.string().min(1).optional(),
+    // @env-optional
+    NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY: z.string().min(1).optional(),
     // Absent, every preview link is ignored and the published page is served.
     // @env-optional
     PREVIEW_LINK_SECRET: z.string().min(32).optional(),
@@ -100,6 +102,8 @@ export const env = createEnv({
     PERSONAL_DATA_ENCRYPTION_KEY: process.env.PERSONAL_DATA_ENCRYPTION_KEY,
     PERSONAL_DATA_INDEX_KEY: process.env.PERSONAL_DATA_INDEX_KEY,
     NEWSLETTER_UNSUBSCRIBE_KEY: process.env.NEWSLETTER_UNSUBSCRIBE_KEY,
+    NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY:
+      process.env.NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY,
     PREVIEW_LINK_SECRET: process.env.PREVIEW_LINK_SECRET,
     MARKETING_SITE_URL: process.env.MARKETING_SITE_URL,
     WORKER_ENQUEUE_URL: process.env.WORKER_ENQUEUE_URL,
