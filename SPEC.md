@@ -2128,8 +2128,9 @@ sign in as `name@domain`. Both keys are backed up outside the database:
 losing the encryption key loses the data. Beside them,
 `NEWSLETTER_UNSUBSCRIBE_KEY` signs each subscriber's unsubscribe link
 (`<subscriberId>~<signature>`) through the same `keyedHmac`, so the link is
-verified rather than stored; changing it breaks every link already sent, and
-an unsubscribe request arriving while it is unset logs
+verified rather than stored; web also verifies against
+`NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY` while it is set, so the key rotates
+without breaking links already sent, and an unsubscribe request arriving while it is unset logs
 `newsletter.unsubscribe_key_missing` and shows the invalid-link page.
 No table stores a readable email address, name or lead message: the encrypted
 and index forms are the only copy, so every write and read of them throws
