@@ -578,7 +578,8 @@ exception: the deploy smoke jobs below run those.
 `deploy-development.yml`'s `Smoke staged apps` job checks what a run staged in
 a browser before anything is promoted, beside the worker canary. `promote`
 needs it, so a failed smoke promotes no app. It runs when the run staged web or
-platform:
+platform and no stage failed or was cancelled; a run with a failed stage is
+already refused by `promote`, so it skips the browser check:
 
 | Staged   | Check                                                                                        |
 | -------- | -------------------------------------------------------------------------------------------- |
