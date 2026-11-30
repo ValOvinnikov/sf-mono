@@ -1,0 +1,111 @@
+import { buildQaFixtureDocuments } from '@shinefold/config';
+import {
+  LOCALE_ISO_CODES,
+  QA_FIXTURE,
+  type TQaFixture,
+} from '@shinefold/config/constants';
+import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
+import { buildStudioConfig } from '@shinefold/studio/studio-config';
+import {
+  undeclaredArrayItems,
+  validateSeededDocument,
+} from '@shinefold/studio/testing/validate-seeded-document';
+import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
+import { prepareConfig, type Schema } from 'sanity';
+
+vi.mock('sanity/structure');
+vi.mock('sanity-plugin-media');
+vi.mock('@sanity/vision');
+
+const MOCK_PUBLISHED_AT = '2026-01-01T00:00:00Z';
+const MOCK_PROJECT_ID = 'qaproject';
+const MOCK_DATASET = 'development';
+const MOCK_TITLE = 'QA Studio';
+const MODULE_TYPE_PREFIX = 'module_';
+
+const buildFixture = (fixture: TQaFixture) =>
+  buildQaFixtureDocuments({
+    fixture,
+    publishedAt: MOCK_PUBLISHED_AT,
+    placeholderImages: MOCK_PLACEHOLDER_IMAGES,
+  });
+
+const buildSchema = (fixture: TQaFixture): Schema => {
+  const defaultLocale =
+    fixture === QA_FIXTURE.GROWTH_NL
+      ? LOCALE_ISO_CODES.NL
+      : LOCALE_ISO_CODES.EN;
+  const config = buildStudioConfig({
+    projectId: MOCK_PROJECT_ID,
+    dataset: MOCK_DATASET,
+    title: MOCK_TITLE,
+    defaultLocale,
+    liveLocales: [defaultLocale],
+  });
+
+  return prepareConfig(config).workspaces[0]!.schema;
+};
+
+describe(buildQaFixtureDocuments, () => {
+  describe.each(Object.values(QA_FIXTURE))('the %s fixture', (fixture) => {
+    const dataset = buildFixture(fixture);
+    const ids = dataset.map(({ _id }) => _id);
+    let schema: Schema;
+
+    beforeAll(() => {
+      schema = buildSchema(fixture);
+    });
+
+    it('gives every document its own id', () => {
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+
+    it('references only documents and images it seeds', () => {
+      const seeded = new Set([
+        ...ids,
+        ...Object.values(MOCK_PLACEHOLDER_IMAGES),
+      ]);
+      const missing = dataset.flatMap((document) =>
+        collectReferenceIds(document).filter((id) => !seeded.has(id)),
+      );
+
+      expect(missing).toEqual([]);
+    });
+
+    it.each(dataset.map((document) => ({ _id: document._id, document })))(
+      '$_id passes Studio validation',
+      async ({ document }) => {
+        expect(await validateSeededDocument(schema, document, dataset)).toEqual(
+          [],
+        );
+      },
+    );
+
+    it.each(dataset.map((document) => ({ _id: document._id, document })))(
+      '$_id seeds every array item as a member its field declares',
+      ({ document }) => {
+        expect(
+          undeclaredArrayItems(
+            schema.get(document._type)!,
+            document,
+            document._id,
+          ),
+        ).toEqual([]);
+      },
+    );
+  });
+
+  it.each([QA_FIXTURE.GROWTH_EN, QA_FIXTURE.GROWTH_NL])(
+    'seeds every module type in the %s fixture',
+    (fixture) => {
+      const moduleTypes = buildSchema(fixture)
+        .getTypeNames()
+        .filter((name) => name.startsWith(MODULE_TYPE_PREFIX));
+      const seededTypes = new Set<string>(
+        buildFixture(fixture).map(({ _type }) => _type),
+      );
+
+      expect(moduleTypes.filter((type) => !seededTypes.has(type))).toEqual([]);
+    },
+  );
+});

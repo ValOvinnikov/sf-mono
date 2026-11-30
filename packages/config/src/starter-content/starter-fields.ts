@@ -19,7 +19,7 @@ export function reference(id: string) {
   return { _type: 'reference', _ref: id } as const;
 }
 
-function keyedReference(id: string) {
+export function keyedReference(id: string) {
   return { _key: id, ...reference(id) };
 }
 
