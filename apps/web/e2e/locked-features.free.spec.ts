@@ -3,12 +3,18 @@ import { HTTP_STATUS } from '@shinefold/config/constants';
 import { routes } from '@shinefold/config/routes';
 import SITE_MESSAGES from '@shinefold/config/voice/site-messages.en.json' with { type: 'json' };
 import { SITE_FOOTER_TEST_ID } from '@web/constants/footer';
+import { SMOKE_ENV } from '@web/constants/smoke-env';
 
 import { QA_FIRST_POST_SLUG } from './helpers/qa-fixture';
+import { requireSmokeEnv } from './helpers/require-smoke-env';
 
 const { bookmarkButton, siteFooter } = SITE_MESSAGES;
 
 test.describe('Free plan', () => {
+  test.beforeAll(() => {
+    requireSmokeEnv(SMOKE_ENV.SMOKE_FREE_URL);
+  });
+
   test('carries the Powered by mark in the footer', async ({ page }) => {
     await page.goto(routes.home());
 

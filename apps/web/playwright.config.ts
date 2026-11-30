@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { SMOKE_ENV } from '@web/constants/smoke-env';
 
 const FREE_FIXTURE_SPECS = /\.free\.spec\.ts$/;
 
@@ -17,12 +18,12 @@ export default defineConfig({
     {
       name: 'growth-en',
       testIgnore: FREE_FIXTURE_SPECS,
-      use: { baseURL: process.env['SMOKE_URL'] },
+      use: { baseURL: process.env[SMOKE_ENV.SMOKE_URL] },
     },
     {
       name: 'free',
       testMatch: FREE_FIXTURE_SPECS,
-      use: { baseURL: process.env['SMOKE_FREE_URL'] },
+      use: { baseURL: process.env[SMOKE_ENV.SMOKE_FREE_URL] },
     },
   ],
 });

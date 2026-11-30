@@ -4,8 +4,7 @@ import SITE_MESSAGES from '@shinefold/config/voice/site-messages.en.json' with {
 
 import { QA_NEWSLETTER_PATH } from './helpers/qa-fixture';
 
-// Resend's test inbox accepts every send without delivering or bouncing.
-const QA_SUBSCRIBER_EMAIL = 'delivered@resend.dev';
+const RESEND_DELIVERED_TEST_ADDRESS = 'delivered@resend.dev';
 const INVALID_EMAIL = 'not-an-email';
 
 const { newsletterForm } = SITE_MESSAGES;
@@ -34,7 +33,7 @@ test.describe('newsletter sign-up', () => {
   });
 
   test('asks the reader to confirm from their inbox', async ({ page }) => {
-    const signup = await submitSignup(page, QA_SUBSCRIBER_EMAIL);
+    const signup = await submitSignup(page, RESEND_DELIVERED_TEST_ADDRESS);
 
     await expect(signup.getByText(newsletterForm.successMessage)).toBeVisible();
   });
