@@ -1,4 +1,5 @@
 import userEvent, { type UserEvent } from '@testing-library/user-event';
+import { SITE_FOOTER_TEST_ID } from '@web/constants/footer';
 import { fireEvent, renderElement, screen } from '@web/testing/custom-render';
 import {
   getFakeIntersectionObserver,
@@ -8,7 +9,6 @@ import {
 import { BackToTopButton } from './back-to-top-button';
 
 const BACK_TO_TOP_LABEL = 'Back to top';
-const SITE_FOOTER_TEST_ID = 'site-footer';
 
 const setup = (hasEarlierFooter = false) =>
   renderElement(

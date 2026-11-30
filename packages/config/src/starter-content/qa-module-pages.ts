@@ -15,7 +15,7 @@ import { pageFields, starterTemplate } from './starter-pages';
 import { buildSectionPages } from './starter-section-pages';
 
 const MODULES_SECTION_TITLE = 'Modules';
-const MODULES_SECTION_SLUG = 'modules';
+export const MODULES_SECTION_SLUG = 'modules';
 
 function buildModulePage(
   locale: TLocaleIsoCode,
