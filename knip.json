@@ -93,7 +93,8 @@
       "project": [
         "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,css}!",
         "!src/testing/**!",
-        "!src/vitest-setup.ts!"
+        "!src/vitest-setup.ts!",
+        "!e2e/**!"
       ]
     }
   }
