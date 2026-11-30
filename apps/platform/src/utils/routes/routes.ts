@@ -13,7 +13,7 @@ import {
   DEFAULT_TENANTS_SORT,
   type TTenantsListQuery,
 } from '@platform/utils/tenants-list-query/tenants-list-query';
-import { routes } from '@shinefold/config';
+import { routes } from '@shinefold/config/routes';
 
 /**
  * The final path segment both Studio routes share — also matched against

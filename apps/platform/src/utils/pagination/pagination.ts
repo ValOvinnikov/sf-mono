@@ -1,13 +1,4 @@
-import { redirect } from 'next/navigation';
-
 export type TPageHref = (page: number) => string;
-
-export type TResolveTotalPagesInput = {
-  page: number;
-  total: number;
-  pageSize: number;
-  pageHref: TPageHref;
-};
 
 export const parsePage = (raw: unknown): number => {
   const page = Number(raw);
@@ -38,15 +29,4 @@ export const toPageRange = ({
 }: TPageRangeInput): TPageRange => {
   const from = (page - 1) * pageSize + 1;
   return { from, to: from + rowCount - 1, count: total };
-};
-
-export const resolveTotalPages = ({
-  page,
-  total,
-  pageSize,
-  pageHref,
-}: TResolveTotalPagesInput): number => {
-  const totalPages = countPages(total, pageSize);
-  if (page > totalPages) redirect(pageHref(totalPages));
-  return totalPages;
 };

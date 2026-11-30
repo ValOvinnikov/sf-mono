@@ -1,5 +1,8 @@
 import { parsePage } from '@platform/utils/pagination/pagination';
-import { SORT_DIRECTION, TENANT_SORT_COLUMN } from '@shinefold/config';
+import {
+  SORT_DIRECTION,
+  TENANT_SORT_COLUMN,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
 import type { TTenantSort } from '@shinefold/db/queries/tenants/list-tenants';
 import { z } from 'zod';
