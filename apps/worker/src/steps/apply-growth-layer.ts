@@ -4,6 +4,7 @@ import {
   type Template_home,
   type TStarterDocumentUnion,
   type TStarterSiteType,
+  uploadStarterPlaceholderImages,
 } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeNull } from '@shinefold/config/types';
@@ -12,7 +13,6 @@ import {
   type THomeModuleSlot,
   withGrowthHomeSlots,
 } from '@worker/utils/growth-layer/growth-home-modules';
-import { uploadPlaceholderImages } from '@worker/utils/growth-layer/placeholder-images';
 import {
   buildLedgerEntry,
   GROWTH_LAYER_LEDGER_ENTRY_ID,
@@ -56,7 +56,7 @@ export function applyGrowthLayer({
     const layer = builder.usesPlaceholderImages
       ? builder.build({
           locale,
-          placeholderImages: await uploadPlaceholderImages(client),
+          placeholderImages: await uploadStarterPlaceholderImages(client),
         })
       : builder.build({ locale });
 

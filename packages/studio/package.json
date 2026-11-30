@@ -25,7 +25,8 @@
     "migrate:deploy": "node scripts/migrate.mjs deploy",
     "migrate:backfill": "node scripts/migrate.mjs deploy --backfill",
     "dataset:export": "node scripts/migrate.mjs export",
-    "dataset:refresh-dev": "node scripts/refresh-dev-dataset.mjs"
+    "dataset:refresh-dev": "node scripts/refresh-dev-dataset.mjs",
+    "qa:seed": "tsx scripts/seed-qa-tenant.ts"
   },
   "dependencies": {
     "@sanity/code-input": "^7.3.16",
@@ -61,6 +62,7 @@
     "groq-js": "^2.0.3",
     "jsdom": "^29.1.1",
     "prettier": "catalog:",
+    "tsx": "^4.23.15",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

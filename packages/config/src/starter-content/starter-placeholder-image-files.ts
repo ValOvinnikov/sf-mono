@@ -1,12 +1,12 @@
-import type { TStarterPlaceholderImageIds } from '@shinefold/config';
 import {
+  MEDIA_TYPE,
   STARTER_PLACEHOLDER_IMAGE,
   type TStarterPlaceholderImage,
 } from '@shinefold/config/constants';
-import { SVG_CONTENT_TYPE } from '@worker/constants/media-type';
-import type { TTenantSanityClient } from '@worker/utils/tenant-sanity-client/tenant-sanity-client';
 
-const PLACEHOLDER_IMAGES: Record<
+import type { TStarterPlaceholderImageIds } from './growth-layer-shape';
+
+const STARTER_PLACEHOLDER_IMAGE_FILES: Record<
   TStarterPlaceholderImage,
   { filename: string; svg: string }
 > = {
@@ -20,21 +20,31 @@ const PLACEHOLDER_IMAGES: Record<
   },
 };
 
+type TAssetUploadClient = {
+  assets: {
+    upload(
+      assetType: 'image',
+      body: Buffer,
+      options: { filename: string; contentType: string },
+    ): Promise<{ _id: string }>;
+  };
+};
+
 async function uploadPlaceholderImage(
-  client: TTenantSanityClient,
+  client: TAssetUploadClient,
   image: TStarterPlaceholderImage,
 ): Promise<string> {
-  const { filename, svg } = PLACEHOLDER_IMAGES[image];
+  const { filename, svg } = STARTER_PLACEHOLDER_IMAGE_FILES[image];
   const asset = await client.assets.upload('image', Buffer.from(svg), {
     filename,
-    contentType: SVG_CONTENT_TYPE,
+    contentType: MEDIA_TYPE.SVG,
   });
   return asset._id;
 }
 
 // Sanity keys an asset by its content hash, so a repeat upload returns the asset already in the dataset.
-export async function uploadPlaceholderImages(
-  client: TTenantSanityClient,
+export async function uploadStarterPlaceholderImages(
+  client: TAssetUploadClient,
 ): Promise<TStarterPlaceholderImageIds> {
   const [logo, illustration] = await Promise.all([
     uploadPlaceholderImage(client, STARTER_PLACEHOLDER_IMAGE.LOGO),

@@ -50,6 +50,54 @@ origins at [manage.sanity.io](https://manage.sanity.io).
 Scope to one workspace with `pnpm --filter <name>`, e.g.
 `pnpm --filter web dev` or `pnpm --filter @shinefold/ui test`.
 
+## QA fixture tenants
+
+Manual and Playwright tests run against five dev tenants whose content comes
+from one committed seed. The owner creates the tenants; the seed only fills
+their datasets.
+
+| Fixture     | Tenant                          | Content                                                        |
+| ----------- | ------------------------------- | -------------------------------------------------------------- |
+| `GROWTH_EN` | Growth, English default + Dutch | Blog starter, two posts, a page per module, navigation, footer |
+| `GROWTH_NL` | Growth, Dutch default + English | The same content, written for a Dutch default                  |
+| `FREE`      | Free                            | Blog starter and the two posts                                 |
+| `DOCS`      | Docs site                       | Docs starter with a second navigation level under one guide    |
+| `SCRATCH`   | Scratch, for destructive steps  | Blog starter and the two posts                                 |
+
+Seed one fixture into a tenant's dataset with a write token for that tenant's
+Sanity project:
+
+```bash
+SANITY_AUTH_TOKEN=<tenant write token> pnpm --filter @shinefold/studio qa:seed --fixture=GROWTH_EN --project-id=<tenant project id> --dataset=development
+```
+
+Every document has a fixed id, so a re-run replaces the fixture's documents,
+drops their unpublished drafts and restores them instead of adding copies. The script refuses any dataset but
+`development`, the name dev tenants' datasets carry. Fixture content uses the
+`starter.*`, `provisioning.*` and singleton ids provisioning seeds, plus its own
+`qa.*` ids; a test that needs more content adds it under `qa.<issue>.*` and
+removes it when the issue closes.
+
+Addresses on the default language:
+
+| Page                   | Address                                       |
+| ---------------------- | --------------------------------------------- |
+| Home                   | `/`                                           |
+| Blog index (Post List) | `/blog`                                       |
+| Posts                  | `/blog/qa-first-post`, `/blog/qa-second-post` |
+| Related Reading        | `/blog/qa-second-post`                        |
+| Module index           | `/modules`                                    |
+| Docs, second level     | `/guides/getting-started/qa-first-deep-guide` |
+
+Each other module has a page at `/modules/<page>`: `hero-blog`,
+`hero-statement`, `hero-profile`, `content`, `call-to-action`,
+`latest-posts`, `featured-posts`, `taxonomy-list`, `feature-list`,
+`feature-highlights`, `logo-wall`, `testimonial`, `team`, `stats`,
+`timeline`, `faq`, `embed`, `pricing`, `contact-form`, `cookie-settings` and
+`newsletter`. Section Pages is the list on `/modules` itself. The Statement Hero
+links to the Business Services page it comes with, at `/services` (`/diensten`
+in the Dutch-default fixture).
+
 ## Dev ports
 
 Each dev server binds an explicit, fixed port so `pnpm dev` can run every app

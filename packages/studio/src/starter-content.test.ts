@@ -1,5 +1,4 @@
 import { faker } from '@faker-js/faker';
-import { validateDocument, type ValidationClient } from '@sanity/validation';
 import { buildGrowthLayer, buildStarterDocuments } from '@shinefold/config';
 import {
   LOCALE_ISO_CODES,
@@ -8,16 +7,14 @@ import {
 } from '@shinefold/config/constants';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
 import { siteSettingsSchema } from '@shinefold/studio/schema-types/documents/settings/site-settings/site-settings';
-import { mockGroqFetch } from '@shinefold/studio/testing/mock-groq-fetch';
-import { isNull } from '@shinefold/utils/primitives';
 import {
-  prepareConfig,
-  type SanityDocument,
-  type Schema,
-  type SchemaType,
-} from 'sanity';
-
-import { buildStudioConfig } from './studio-config';
+  buildSeededSchema,
+  MOCK_SEEDED_AT,
+  undeclaredArrayItems,
+  validateSeededDocument,
+} from '@shinefold/studio/testing/validate-seeded-document';
+import { isNull } from '@shinefold/utils/primitives';
+import type { Schema } from 'sanity';
 
 vi.mock('sanity/structure');
 vi.mock('sanity-plugin-media');
@@ -26,11 +23,6 @@ vi.mock('@sanity/vision');
 faker.seed(6017);
 
 const MOCK_SITE_NAME = faker.company.name();
-const MOCK_PUBLISHED_AT = '2026-01-01T00:00:00Z';
-const MOCK_REVISION = faker.string.alphanumeric(12);
-const MOCK_PROJECT_ID = faker.string.alphanumeric(8);
-const MOCK_DATASET = faker.lorem.word();
-const MOCK_TITLE = faker.lorem.words(2);
 
 const FREE_LAYER = 'Free';
 const GROWTH_LAYER = 'Growth';
@@ -47,63 +39,6 @@ const STARTER_SITE_TYPES = [
 
 type TStarterDocument = ReturnType<typeof buildStarterDocuments>[number];
 
-const MOCK_PLACEHOLDER_ASSETS = Object.values(MOCK_PLACEHOLDER_IMAGES).map(
-  (_id) => ({ _id, _type: 'sanity.imageAsset' }),
-);
-
-const createDatasetClient = (
-  documents: (TStarterDocument | (typeof MOCK_PLACEHOLDER_ASSETS)[number])[],
-): ValidationClient => {
-  const client = {
-    fetch: mockGroqFetch(documents),
-    withConfig: () => client,
-  };
-
-  return client as unknown as ValidationClient;
-};
-
-const toSanityDocument = (document: TStarterDocument): SanityDocument => ({
-  ...document,
-  _createdAt: MOCK_PUBLISHED_AT,
-  _updatedAt: MOCK_PUBLISHED_AT,
-  _rev: MOCK_REVISION,
-});
-
-type TSeededValue = { _type?: string } & Record<string, unknown>;
-
-const isSeededObject = (value: unknown): value is TSeededValue =>
-  typeof value === 'object' && !isNull(value) && !Array.isArray(value);
-
-const undeclaredArrayItems = (
-  type: SchemaType,
-  value: unknown,
-  path: string,
-): string[] => {
-  if (type.jsonType === 'array' && Array.isArray(value)) {
-    return value.flatMap((item: unknown, index) => {
-      if (!isSeededObject(item)) return [];
-      const itemPath = `${path}[${index}]`;
-      const member = type.of.find(({ name }) => name === item._type);
-
-      return member
-        ? undeclaredArrayItems(member, item, itemPath)
-        : [`${itemPath} ${item._type}`];
-    });
-  }
-
-  if (type.jsonType === 'object' && isSeededObject(value)) {
-    return type.fields.flatMap((field) =>
-      undeclaredArrayItems(
-        field.type,
-        value[field.name],
-        `${path}.${field.name}`,
-      ),
-    );
-  }
-
-  return [];
-};
-
 const buildDocuments = (
   siteType: (typeof STARTER_SITE_TYPES)[number],
   locale: TLocaleIsoCode,
@@ -112,7 +47,7 @@ const buildDocuments = (
     siteType,
     siteName: MOCK_SITE_NAME,
     locale,
-    publishedAt: MOCK_PUBLISHED_AT,
+    publishedAt: MOCK_SEEDED_AT,
   });
 
 const withGrowthLayer = (
@@ -154,31 +89,13 @@ describe(buildStarterDocuments, () => {
       let schema: Schema;
 
       beforeAll(() => {
-        const config = buildStudioConfig({
-          projectId: MOCK_PROJECT_ID,
-          dataset: MOCK_DATASET,
-          title: MOCK_TITLE,
-          defaultLocale,
-          liveLocales: [defaultLocale],
-        });
-        schema = prepareConfig(config).workspaces[0]!.schema;
+        schema = buildSeededSchema(defaultLocale);
       });
 
-      const validateStarterDocument = async (
+      const validateStarterDocument = (
         document: TStarterDocument,
         dataset: TStarterDocument[],
-      ) => {
-        const datasetWithAssets = [...dataset, ...MOCK_PLACEHOLDER_ASSETS];
-        const { markers } = await validateDocument({
-          document: toSanityDocument(document),
-          schema,
-          client: createDatasetClient(datasetWithAssets),
-          getDocumentExists: async ({ id }) =>
-            datasetWithAssets.some(({ _id }) => _id === id),
-        });
-
-        return markers;
-      };
+      ) => validateSeededDocument(schema, document, dataset);
 
       const starterCases = STARTER_SITE_TYPES.flatMap((siteType) => {
         const dataset = buildDocuments(siteType, defaultLocale);
