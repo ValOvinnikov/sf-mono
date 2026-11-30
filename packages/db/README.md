@@ -39,7 +39,7 @@ out" contract, a different store, and the two never reference each other.
 - `src/utils/env/` — the validated `env` object (`t3-oss/env-core`) `getDb()`
   and the tenant scripts read instead of raw `process.env`.
 - `scripts/` — human- or CI-invoked entrypoints that call the query layer
-  directly (`seed-tenant.ts`, `seed-admin.ts`, `deprovision-tenant/`,
+  directly (`seed-tenant.ts`, `seed-admin.ts`, `seed-qa-users/`, `deprovision-tenant/`,
   `recheck-tenant-owners/`, …); never imported by any app.
 - `migrations/` — the generated, committed SQL migration history plus
   drizzle-kit's snapshot metadata (`migrations/meta/`). The history starts at
@@ -59,6 +59,7 @@ out" contract, a different store, and the two never reference each other.
 | `db:studio`                      | `pnpm --filter @shinefold/db db:studio`                                                 | `drizzle-kit studio` — local, read/write table browser against the same connection; inspection only.                                                                                                     |
 | `db:seed-tenant`                 | `pnpm --filter @shinefold/db db:seed-tenant -- --name=... ...`                          | Runs `scripts/seed-tenant.ts` — creates/reuses a `tenants` row (idempotency keyed on `--primary-domain`), its domain(s), and grants an existing user `OWNER` membership. Manual, human-run only.         |
 | `db:seed-admin`                  | `pnpm --filter @shinefold/db db:seed-admin -- --email=... --role=...`                   | Runs `scripts/seed-admin.ts` — grants an existing user a platform-admin `admins` row. Manual, human-run only.                                                                                            |
+| `db:seed-qa-users`               | `pnpm --filter @shinefold/db db:seed-qa-users -- --tenant=<domain> ...`                 | Runs `scripts/seed-qa-users/run.ts` — creates the QA users and one signed-in session each on the development database, and prints each session token once. Refuses any other database.                   |
 | `db:deprovision-tenant`          | `pnpm --filter @shinefold/db db:deprovision-tenant -- --tenant-id=... --confirm=<name>` | Runs `scripts/deprovision-tenant/run.ts` — reverses provisioning and archives the tenant row. Defaults to a dry run; invoked only by the `deprovision-tenant.yml` CI workflow.                           |
 | `db:recover-wedged-provisioning` | `pnpm --filter @shinefold/db db:recover-wedged-provisioning -- --dry-run=false`         | Runs `scripts/recover-wedged-provisioning.ts` — moves every tenant stuck at PROVISIONING with a FAILED step to FAILED. Defaults to a dry run that only lists them; manual, human-run only.               |
 
