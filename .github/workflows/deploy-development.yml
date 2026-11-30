@@ -562,6 +562,8 @@ jobs:
   # A browser check on what this run staged, before anything is promoted. The
   # gate tenant's host is pointed at the staged web deployment, since web finds
   # its tenant by host and a staged deployment's own URL names no tenant.
+  # Tracing stays off and no report is uploaded: a trace records the request
+  # carrying the protection-bypass secret.
   smoke:
     name: Smoke staged apps
     needs: [deploy-web, deploy-platform]
@@ -614,24 +616,14 @@ jobs:
         working-directory: apps/web
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET_WEB }}
-        run: SMOKE_SITE_URLS="https://${SMOKE_GATE_HOST}" pnpm exec playwright test --project smoke
+        run: SMOKE_SITE_URLS="https://${SMOKE_GATE_HOST}" pnpm exec playwright test --project smoke --trace off
 
       - name: Smoke the platform sign-in and sign-up pages
         if: ${{ !cancelled() && steps.browser.outcome == 'success' && env.PLATFORM_URL != '' }}
         working-directory: apps/platform
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET_PLATFORM }}
-        run: PLATFORM_E2E_URL="$PLATFORM_URL" pnpm exec playwright test smoke
-
-      - name: Upload Playwright reports
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: deploy-smoke-report
-          path: |
-            apps/web/test-results/
-            apps/platform/test-results/
-          retention-days: 7
+        run: PLATFORM_E2E_URL="$PLATFORM_URL" pnpm exec playwright test smoke --trace off
 
   # A deploy is all or nothing: no app is promoted until every app this run
   # stages has passed its check, so dev never serves a mix of new and old apps.

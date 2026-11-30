@@ -596,7 +596,8 @@ wildcard, so only this host follows the staged build.
 Each request first sends the project's `VERCEL_AUTOMATION_BYPASS_SECRET_<APP>`
 as `x-vercel-protection-bypass` with `x-vercel-set-bypass-cookie`, and the page
 then runs on the bypass cookie, so third-party requests never carry the
-secret.
+secret. Both smoke jobs run Playwright with `--trace off` and upload no
+report, because a trace records the request that carries the secret.
 
 ### The gate tenant
 

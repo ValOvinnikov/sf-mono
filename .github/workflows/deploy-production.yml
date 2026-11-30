@@ -251,9 +251,9 @@ jobs:
 
       - name: Smoke the marketing site and help centre
         working-directory: apps/web
-        run: SMOKE_SITE_URLS="${MARKETING_SITE_URL} ${HELP_CENTRE_URL}" pnpm exec playwright test --project smoke
+        run: SMOKE_SITE_URLS="${MARKETING_SITE_URL} ${HELP_CENTRE_URL}" pnpm exec playwright test --project smoke --trace off
 
       - name: Smoke the platform sign-in page
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         working-directory: apps/platform
-        run: PLATFORM_E2E_URL="$PLATFORM_APP_BASE_URL" pnpm exec playwright test sign-in.smoke
+        run: PLATFORM_E2E_URL="$PLATFORM_APP_BASE_URL" pnpm exec playwright test sign-in.smoke --trace off
