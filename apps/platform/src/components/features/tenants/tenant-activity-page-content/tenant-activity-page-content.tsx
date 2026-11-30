@@ -1,7 +1,7 @@
 import { TenantActivityView } from '@platform/components/features/tenants/tenant-activity-view';
 import { Pagination } from '@platform/components/shared/pagination';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
-import { resolveTotalPages } from '@platform/utils/pagination/pagination';
+import { resolveTotalPages } from '@platform/server/pagination/resolve-total-pages';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { AUDIT_TARGET_TYPE } from '@shinefold/config';
 import { queries } from '@shinefold/db';

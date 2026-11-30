@@ -6,14 +6,12 @@ import {
   type TSubscribersNotice,
 } from '@platform/constants/subscribers';
 import { readNewsletterStop } from '@platform/server/newsletter-pause/read-newsletter-stop';
+import { resolveTotalPages } from '@platform/server/pagination/resolve-total-pages';
 import {
   moveUpOfferFor,
   type TMoveUpOffer,
 } from '@platform/utils/move-up-offer/move-up-offer';
-import {
-  resolveTotalPages,
-  type TPageHref,
-} from '@platform/utils/pagination/pagination';
+import type { TPageHref } from '@platform/utils/pagination/pagination';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import {
   toSubscriberLimits,

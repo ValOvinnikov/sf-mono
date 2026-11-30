@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { TENANTS_PAGE_SIZE } from '@platform/constants/tenant';
-import { resolveTotalPages } from '@platform/utils/pagination/pagination';
+import { resolveTotalPages } from '@platform/server/pagination/resolve-total-pages';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { TTenantsListQuery } from '@platform/utils/tenants-list-query/tenants-list-query';
 import { queries } from '@shinefold/db';
