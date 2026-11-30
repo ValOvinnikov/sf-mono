@@ -98,6 +98,44 @@ Each other module has a page at `/modules/<page>`: `hero-blog`,
 links to the Business Services page it comes with, at `/services` (`/diensten`
 in the Dutch-default fixture).
 
+## Signing in as a QA user
+
+`db:seed-qa-users` gives tests a signed-in session per QA user on the
+development database, with no inbox. It creates (or reuses) these QA users,
+grants their roles, replaces each one's session, and prints every token once:
+
+- a super admin, an admin and a moderator;
+- a site reader for each `--tenant`, and an editor on the first one.
+
+Each `--tenant` keeps its one existing owner: the script adds one platform
+session per owner account, printed against every QA tenant it owns, and leaves
+the owner's other sessions alone. An owner's earlier seeded tokens stay valid
+until they expire after 30 days: they look the same as the owner's own
+sessions, so a re-run cannot revoke them.
+
+```bash
+set -a && source apps/web/.env.local && set +a
+```
+
+```bash
+DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-users -- --tenant=<qa domain> --tenant=<qa domain>
+```
+
+It exits before writing anything unless `DATABASE_URL`'s host is
+`DEVELOPMENT_DB_HOST`, or if a `--tenant` domain serves no tenant or names a
+tenant with no owner account yet. Set a printed token as that app's session
+cookie on its host:
+
+| App        | Cookie (deployed)                        | Cookie (`localhost`)            |
+| ---------- | ---------------------------------------- | ------------------------------- |
+| `PLATFORM` | `__Secure-authjs.platform.session-token` | `authjs.platform.session-token` |
+| `SITE`     | `__Secure-authjs.session-token`          | `authjs.session-token`          |
+
+A site token signs its reader in on that QA site only; the platform treats it
+as no session. Running the script again revokes the QA users' previous
+tokens. The magic-link, Google and GitHub sign-in flows themselves stay manual
+checks.
+
 ## Dev ports
 
 Each dev server binds an explicit, fixed port so `pnpm dev` can run every app
