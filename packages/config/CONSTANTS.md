@@ -177,8 +177,9 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-headers.ts`
 
-- **REQUEST_HEADER**: `ORIGIN`=`"origin"`, `SEC_FETCH_SITE`=`"sec-fetch-site"`, `CONTENT_TYPE`=`"content-type"`
+- **REQUEST_HEADER**: `ORIGIN`=`"origin"`, `SEC_FETCH_SITE`=`"sec-fetch-site"`, `CONTENT_TYPE`=`"content-type"`, `VERCEL_PROTECTION_BYPASS`=`"x-vercel-protection-bypass"`, `VERCEL_SET_BYPASS_COOKIE`=`"x-vercel-set-bypass-cookie"`
 - **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`, `SVG`=`"image/svg+xml"`
+- **VERCEL_BYPASS_COOKIE**: `SAME_SITE_LAX`=`"true"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-methods.ts`
 
@@ -618,6 +619,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **DRAFT_PREVIEW_REFUSAL**: `NOT_FOUND`, `LANGUAGE_OFF`, `SUSPENDED`, `ARCHIVED`, `UNAVAILABLE`
 - **DRAFT_PREVIEW_LOG**: `SECRET_MISSING`=`"draft_preview.secret_missing"`, `PATH_SKIPPED`=`"draft_preview.path_skipped"`, `PATH_FAILED`=`"draft_preview.path_failed"`, `PATH_ERROR`=`"draft_preview.path_error"`
+
+### `@platform/constants/e2e-env` — `apps/platform/src/constants/e2e-env.ts`
+
+- **E2E_ENV**: `VERCEL_AUTOMATION_BYPASS_SECRET`
 
 ### `@platform/constants/email-config` — `apps/platform/src/constants/email-config.ts`
 
@@ -1243,7 +1248,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/smoke-env` — `apps/web/src/constants/smoke-env.ts`
 
-- **SMOKE_ENV**: `SMOKE_URL`, `SMOKE_FREE_URL`, `SMOKE_READER_SESSION_TOKEN`
+- **SMOKE_ENV**: `SMOKE_URL`, `SMOKE_FREE_URL`, `SMOKE_READER_SESSION_TOKEN`, `SMOKE_SITE_URLS`, `VERCEL_AUTOMATION_BYPASS_SECRET`
 
 ### `@web/constants/stats` — `apps/web/src/constants/stats.ts`
 
