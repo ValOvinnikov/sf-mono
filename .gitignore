@@ -46,6 +46,10 @@ apps/web/test-results/
 apps/web/blob-report/
 apps/web/contrast/.baseline-parts/
 
+# Playwright (apps/platform)
+apps/platform/playwright-report/
+apps/platform/test-results/
+
 # Deployment
 .vercel/
 

@@ -136,6 +136,38 @@ as no session. Running the script again revokes the QA users' previous
 tokens. The magic-link, Google and GitHub sign-in flows themselves stay manual
 checks.
 
+## Platform flow specs
+
+`apps/platform/e2e` holds Playwright specs for platform flows, signed in with
+the sessions `db:seed-qa-users` prints. They run from a local session against
+dev; no CI job runs them.
+
+| Spec                          | Signed in as      | Checks                                        |
+| ----------------------------- | ----------------- | --------------------------------------------- |
+| `operator-tenants.spec.ts`    | the QA admin      | the Free QA tenant shows in the tenants list  |
+| `owner-dashboard.spec.ts`     | the Growth owner  | the owner's dashboard opens on their own site |
+| `look-save.spec.ts`           | the Scratch owner | a saved brand name reaches the site header    |
+| `free-locked-setting.spec.ts` | the Free owner    | the heading font is locked to Growth on Look  |
+
+`look-save.spec.ts` saves a brand name on the Scratch tenant and restores the
+previous one afterwards. Set each value from the seed's output, then run:
+
+```bash
+export PLATFORM_E2E_URL=<dev platform origin>
+export PLATFORM_E2E_OPERATOR_TOKEN=<PLATFORM token of qa.admin@shinefold.test>
+export PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain> PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its owner's token>
+export PLATFORM_E2E_FREE_DOMAIN=<FREE domain> PLATFORM_E2E_FREE_OWNER_TOKEN=<its owner's token>
+export PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain> PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its owner's token>
+```
+
+```bash
+pnpm --filter platform test:e2e
+```
+
+A spec whose variable is unset fails naming it. The session cookie is the
+`__Secure-` form when `PLATFORM_E2E_URL` is `https`, and the plain form
+otherwise.
+
 ## Dev ports
 
 Each dev server binds an explicit, fixed port so `pnpm dev` can run every app

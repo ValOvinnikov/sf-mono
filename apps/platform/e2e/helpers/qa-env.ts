@@ -1,0 +1,34 @@
+export type TQaOwner = {
+  domain: string;
+  sessionToken: string;
+};
+
+const readQaEnv = (name: string): string => {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `${name} is not set: see "Platform flow specs" in docs/context/getting-started.md.`,
+    );
+  }
+  return value;
+};
+
+export const qaOperatorSessionToken = () =>
+  readQaEnv('PLATFORM_E2E_OPERATOR_TOKEN');
+
+export const qaGrowthOwner = (): TQaOwner => ({
+  domain: readQaEnv('PLATFORM_E2E_GROWTH_DOMAIN'),
+  sessionToken: readQaEnv('PLATFORM_E2E_GROWTH_OWNER_TOKEN'),
+});
+
+export const qaFreeOwner = (): TQaOwner => ({
+  domain: readQaEnv('PLATFORM_E2E_FREE_DOMAIN'),
+  sessionToken: readQaEnv('PLATFORM_E2E_FREE_OWNER_TOKEN'),
+});
+
+export const qaScratchOwner = (): TQaOwner => ({
+  domain: readQaEnv('PLATFORM_E2E_SCRATCH_DOMAIN'),
+  sessionToken: readQaEnv('PLATFORM_E2E_SCRATCH_OWNER_TOKEN'),
+});
+
+export const qaSiteUrl = (domain: string) => `https://${domain}/`;

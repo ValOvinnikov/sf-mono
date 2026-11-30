@@ -198,6 +198,9 @@ importers:
       '@faker-js/faker':
         specifier: 'catalog:'
         version: 10.6.0
+      '@playwright/test':
+        specifier: ^1.65.1
+        version: 1.65.1
       '@shinefold/eslint-config':
         specifier: workspace:*
         version: link:../../configs/eslint
