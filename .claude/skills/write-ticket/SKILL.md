@@ -107,7 +107,7 @@ implementation (when it is filed, linked and closed: `develop-feature` §2):
 platform settings, capability toggles and plan — or the seed command>
 
 ## Steps
-1. <action> — expected: <one observable result>
+1. [code|agent|eye|human] <action> — expected: <one observable result>
 
 ## Matrix
 - Viewports 390, 820, 1280; light and dark
@@ -124,6 +124,20 @@ caching/revalidation; SEO>
 ## Accessibility
 <keyboard path, focus, accessible names, contrast>
 ```
+
+Every step carries exactly one executor tag, chosen when the issue is
+written. It says who runs the step in the sweep (`develop-feature` §
+Manual-test issue):
+
+| Tag       | Use it for                                                                                        | Run by                                         |
+| --------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `[code]`  | What types, unit tests or Sanity defaults already guarantee                                       | The session, closed with one line of evidence  |
+| `[agent]` | What a machine can observe: status codes, text, redirects, rows, logs, validation, keyboard paths | The session, with a screenshot or query result |
+| `[eye]`   | What needs judgement: layout, visual polish, motion                                               | The owner, from one screenshot page            |
+| `[human]` | What only the owner can do: real inboxes, OAuth consoles, DNS, Stripe checkout                    | The owner, from one batched list               |
+
+Tag a step by what it needs, not by who would find it easiest: a check a
+browser or a query can settle is `[agent]`, never `[eye]`.
 
 **Never put these in an issue body:**
 

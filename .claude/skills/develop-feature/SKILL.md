@@ -109,8 +109,28 @@ ships with a manual-test issue.
 - **The completing PR body links it without a closing keyword** (→
   `open-pull-request` "PR body template"). It closes only after the owner has
   run it.
-- **Walk the owner through it one step per message**, waiting for each
-  result before sending the next.
+- **Tag every step with its executor** (`[code]`, `[agent]`, `[eye]`,
+  `[human]` — meanings in the template). An untagged step is not ready to
+  file.
+
+**One sweep session runs every runnable manual-test issue after a dev
+deploy**, in a local session against dev:
+
+1. **`[code]` steps** close with one line of evidence — the test, type or
+   default that guarantees them, as a `file:line`.
+2. **`[agent]` steps** are run by the session in its browser pane, or by
+   query, and each pass is recorded with a screenshot or the query result.
+   **An `[agent]` pass is never recorded without evidence the owner can
+   open**; a step the session could not run stays open, not passed.
+3. **`[eye]` steps** are gathered onto one screenshot page per issue, which
+   the owner answers with failures only.
+4. **`[human]` steps** go into one list batched across every issue in the
+   sweep.
+
+**The owner is asked only for `[eye]` and `[human]` steps — one page per
+issue and one list — never one step per message.** A failure from any tag
+is filed as a finding; the owner closes the issue once every step has
+passed.
 
 ## 3. Implement — delegate each layer to its agent
 
