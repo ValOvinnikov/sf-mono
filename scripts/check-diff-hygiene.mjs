@@ -30,13 +30,14 @@ const LINTED_FILE = /\.tsx?$/;
 export const TEST_FILE = /\.test\.tsx?$/;
 export const GENERATED = /(^|\/)sanity\/generated\//;
 
-// Mirrors the no-console exemptions in configs/eslint (base, db, insight, web, platform).
+// Mirrors the no-console exemptions in configs/eslint (base, db, insight, studio, web, platform).
 const CONSOLE_EXEMPT = [
   /\.test\.tsx?$/,
   /^(apps|packages)\/[^/]+\/src\/testing\//,
   /^apps\/[^/]+\/src\/vitest-setup\.ts$/,
   /^apps\/web\/e2e\//,
   /^packages\/db\/scripts\//,
+  /^packages\/studio\/scripts\/.*\.ts$/,
   /^packages\/db\/drizzle\.config\.ts$/,
   /^packages\/insight\/src\//,
 ];

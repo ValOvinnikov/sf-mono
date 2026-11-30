@@ -5,10 +5,10 @@ import {
 } from '@shinefold/config';
 import {
   LOCALE_ISO_CODES,
+  MEDIA_TYPE,
   SITE_TYPE,
   STARTER_PLACEHOLDER_IMAGE,
 } from '@shinefold/config/constants';
-import { SVG_CONTENT_TYPE } from '@worker/constants/media-type';
 import { freezeClock, MOCK_NOW } from '@worker/testing/clock/frozen-clock';
 import { createMockFaker } from '@worker/testing/mock-faker';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
@@ -98,7 +98,7 @@ describe(applyGrowthLayer, () => {
       expect(upload).toHaveBeenCalledTimes(2);
       for (const [, body, options] of upload.mock.calls) {
         expect(body).toBeInstanceOf(Buffer);
-        expect(options).toMatchObject({ contentType: SVG_CONTENT_TYPE });
+        expect(options).toMatchObject({ contentType: MEDIA_TYPE.SVG });
       }
     });
 

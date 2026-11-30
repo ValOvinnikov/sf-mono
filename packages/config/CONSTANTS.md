@@ -178,7 +178,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-headers.ts`
 
 - **REQUEST_HEADER**: `ORIGIN`=`"origin"`, `SEC_FETCH_SITE`=`"sec-fetch-site"`, `CONTENT_TYPE`=`"content-type"`
-- **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`
+- **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`, `SVG`=`"image/svg+xml"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-methods.ts`
 
@@ -356,6 +356,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/starter-document.ts`
 
 - **STARTER_PLACEHOLDER_IMAGE**: `LOGO`, `ILLUSTRATION`
+- **QA_FIXTURE**: `GROWTH_EN`, `GROWTH_NL`, `FREE`, `DOCS`, `SCRATCH`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/studio-access.ts`
 

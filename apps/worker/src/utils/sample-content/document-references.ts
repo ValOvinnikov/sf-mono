@@ -1,5 +1,6 @@
 import type { SanityDocument } from '@sanity/client';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
+import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 
 type TArrayItem = { field: string; key: string; targetIds: string[] };
 
@@ -7,18 +8,6 @@ export type TDocumentReference = {
   targetId: string;
   arrayItem?: TArrayItem;
 };
-
-function collectReferenceIds(value: unknown): string[] {
-  if (Array.isArray(value)) return value.flatMap(collectReferenceIds);
-  if (!isPlainObject(value)) return [];
-
-  const { _ref, ...fields } = value;
-
-  return [
-    ...(isString(_ref) ? [_ref] : []),
-    ...Object.values(fields).flatMap(collectReferenceIds),
-  ];
-}
 
 function listArrayReferences(
   field: string,

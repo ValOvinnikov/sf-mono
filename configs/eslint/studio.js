@@ -13,4 +13,11 @@ export default [
       'func-style': ['error', 'expression', { allowArrowFunctions: true }],
     },
   },
+  {
+    // Studio's TypeScript CLI scripts are standalone tools: stdout is their interface.
+    files: ['scripts/**/*.ts'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
 ];
