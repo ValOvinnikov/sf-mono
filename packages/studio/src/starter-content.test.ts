@@ -8,13 +8,13 @@ import {
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
 import { siteSettingsSchema } from '@shinefold/studio/schema-types/documents/settings/site-settings/site-settings';
 import {
+  buildSeededSchema,
+  MOCK_SEEDED_AT,
   undeclaredArrayItems,
   validateSeededDocument,
 } from '@shinefold/studio/testing/validate-seeded-document';
 import { isNull } from '@shinefold/utils/primitives';
-import { prepareConfig, type Schema } from 'sanity';
-
-import { buildStudioConfig } from './studio-config';
+import type { Schema } from 'sanity';
 
 vi.mock('sanity/structure');
 vi.mock('sanity-plugin-media');
@@ -23,10 +23,6 @@ vi.mock('@sanity/vision');
 faker.seed(6017);
 
 const MOCK_SITE_NAME = faker.company.name();
-const MOCK_PUBLISHED_AT = '2026-01-01T00:00:00Z';
-const MOCK_PROJECT_ID = faker.string.alphanumeric(8);
-const MOCK_DATASET = faker.lorem.word();
-const MOCK_TITLE = faker.lorem.words(2);
 
 const FREE_LAYER = 'Free';
 const GROWTH_LAYER = 'Growth';
@@ -51,7 +47,7 @@ const buildDocuments = (
     siteType,
     siteName: MOCK_SITE_NAME,
     locale,
-    publishedAt: MOCK_PUBLISHED_AT,
+    publishedAt: MOCK_SEEDED_AT,
   });
 
 const withGrowthLayer = (
@@ -93,14 +89,7 @@ describe(buildStarterDocuments, () => {
       let schema: Schema;
 
       beforeAll(() => {
-        const config = buildStudioConfig({
-          projectId: MOCK_PROJECT_ID,
-          dataset: MOCK_DATASET,
-          title: MOCK_TITLE,
-          defaultLocale,
-          liveLocales: [defaultLocale],
-        });
-        schema = prepareConfig(config).workspaces[0]!.schema;
+        schema = buildSeededSchema(defaultLocale);
       });
 
       const validateStarterDocument = (

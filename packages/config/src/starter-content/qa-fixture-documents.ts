@@ -9,7 +9,7 @@ import {
 import type { TStarterPlaceholderImageIds } from './growth-layer-shape';
 import { buildQaAuthoredModules } from './qa-authored-modules';
 import { buildQaBorrowedModules } from './qa-borrowed-modules';
-import { buildQaDocsPages } from './qa-docs-pages';
+import { withQaDeepGuides } from './qa-docs-pages';
 import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
 import { buildQaModulePages } from './qa-module-pages';
@@ -109,7 +109,7 @@ export function buildQaFixtureDocuments({
   const starterDocuments = buildStarterDocuments({ ...starter, siteType });
 
   if (siteType === SITE_TYPE.DOCS) {
-    return [...starterDocuments, ...buildQaDocsPages(locale)];
+    return withQaDeepGuides(starterDocuments, locale);
   }
 
   const blogDocuments = [

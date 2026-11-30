@@ -1,13 +1,20 @@
+import { faker } from '@faker-js/faker';
 import { validateDocument, type ValidationClient } from '@sanity/validation';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
+import { buildStudioConfig } from '@shinefold/studio/studio-config';
 import { mockGroqFetch } from '@shinefold/studio/testing/mock-groq-fetch';
 import { isPlainObject } from '@shinefold/utils/primitives';
-import type { SanityDocument, Schema, SchemaType } from 'sanity';
+import {
+  prepareConfig,
+  type SanityDocument,
+  type Schema,
+  type SchemaType,
+} from 'sanity';
 
 type TSeededDocument = { _id: string; _type: string };
 
-const MOCK_SEEDED_AT = '2026-01-01T00:00:00Z';
-const MOCK_REVISION = 'seeded-revision';
+export const MOCK_SEEDED_AT = '2026-01-01T00:00:00Z';
 
 const MOCK_PLACEHOLDER_ASSETS = Object.values(MOCK_PLACEHOLDER_IMAGES).map(
   (_id) => ({ _id, _type: 'sanity.imageAsset' }),
@@ -22,6 +29,17 @@ const createDatasetClient = (documents: unknown[]): ValidationClient => {
   return client as unknown as ValidationClient;
 };
 
+export const buildSeededSchema = (defaultLocale: TLocaleIsoCode): Schema =>
+  prepareConfig(
+    buildStudioConfig({
+      projectId: faker.string.alphanumeric(8),
+      dataset: faker.lorem.word(),
+      title: faker.lorem.words(2),
+      defaultLocale,
+      liveLocales: [defaultLocale],
+    }),
+  ).workspaces[0]!.schema;
+
 export const validateSeededDocument = async (
   schema: Schema,
   document: TSeededDocument,
@@ -33,7 +51,7 @@ export const validateSeededDocument = async (
       ...document,
       _createdAt: MOCK_SEEDED_AT,
       _updatedAt: MOCK_SEEDED_AT,
-      _rev: MOCK_REVISION,
+      _rev: faker.string.alphanumeric(12),
     } as SanityDocument,
     schema,
     client: createDatasetClient(datasetWithAssets),

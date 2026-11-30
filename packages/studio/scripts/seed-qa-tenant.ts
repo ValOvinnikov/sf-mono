@@ -1,6 +1,5 @@
-// Seeds one QA fixture into a dev tenant's dataset; manual, human-run only. Usage: docs/context/getting-started.md.
+// Usage: docs/context/getting-started.md.
 import { createClient } from '@sanity/client';
-
 import { parseQaSeedArgs } from '@shinefold/studio/qa-seed/qa-seed-args';
 import {
   assertQaSeedDataset,

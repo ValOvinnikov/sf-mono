@@ -1,3 +1,5 @@
+import { isOneOf } from '@shinefold/utils/primitives';
+
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const STARTER_DOCUMENT_ID_PREFIX = 'starter.';
@@ -25,3 +27,6 @@ export const QA_FIXTURE = {
 } as const;
 
 export type TQaFixture = TValueOf<typeof QA_FIXTURE>;
+
+export const isQaFixture = (value: string): value is TQaFixture =>
+  isOneOf(Object.values(QA_FIXTURE), value);

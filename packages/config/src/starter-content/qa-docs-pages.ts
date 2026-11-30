@@ -12,7 +12,7 @@ const QA_DOCS_DEEP_PAGE_SLUGS = QA_DOCS_DEEP_PAGE_KEYS.map(
   (key) => `qa-${key}-deep-guide`,
 );
 
-export function buildQaDocsPages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
+function buildDeepGuides(locale: TLocaleIsoCode): TQaDocumentUnion[] {
   return QA_DOCS_DEEP_PAGE_KEYS.flatMap((key, index) => {
     const title = `The ${key} deep guide`;
 
@@ -30,4 +30,19 @@ export function buildQaDocsPages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
       },
     });
   });
+}
+
+export function withQaDeepGuides(
+  docsDocuments: readonly TQaDocumentUnion[],
+  locale: TLocaleIsoCode,
+): TQaDocumentUnion[] {
+  return [
+    ...docsDocuments.map((document) =>
+      document._id === STARTER_DOCUMENT_IDS.DOCS_GUIDES &&
+      document._type === 'page_landing'
+        ? { ...document, showSubPagesInNavigation: true }
+        : document,
+    ),
+    ...buildDeepGuides(locale),
+  ];
 }

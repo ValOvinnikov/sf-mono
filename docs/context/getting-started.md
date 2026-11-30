@@ -71,8 +71,8 @@ Sanity project:
 SANITY_AUTH_TOKEN=<tenant write token> pnpm --filter @shinefold/studio qa:seed --fixture=GROWTH_EN --project-id=<tenant project id> --dataset=development
 ```
 
-Every document has a fixed id, so a re-run replaces the fixture's documents
-and restores them instead of adding copies. The script refuses any dataset but
+Every document has a fixed id, so a re-run replaces the fixture's documents,
+drops their unpublished drafts and restores them instead of adding copies. The script refuses any dataset but
 `development`, the name dev tenants' datasets carry. Fixture content uses the
 `starter.*`, `provisioning.*` and singleton ids provisioning seeds, plus its own
 `qa.*` ids; a test that needs more content adds it under `qa.<issue>.*` and
@@ -94,7 +94,9 @@ Each other module has a page at `/modules/<page>`: `hero-blog`,
 `latest-posts`, `featured-posts`, `taxonomy-list`, `feature-list`,
 `feature-highlights`, `logo-wall`, `testimonial`, `team`, `stats`,
 `timeline`, `faq`, `embed`, `pricing`, `contact-form`, `cookie-settings` and
-`newsletter`. Section Pages is the list on `/modules` itself.
+`newsletter`. Section Pages is the list on `/modules` itself. The Statement Hero
+links to the Business Services page it comes with, at `/services` (`/diensten`
+in the Dutch-default fixture).
 
 ## Dev ports
 

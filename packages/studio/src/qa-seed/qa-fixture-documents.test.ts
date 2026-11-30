@@ -1,59 +1,54 @@
-import { buildQaFixtureDocuments } from '@shinefold/config';
+import { faker } from '@faker-js/faker';
+import {
+  buildQaFixtureDocuments,
+  STARTER_DOCUMENT_IDS,
+} from '@shinefold/config';
 import {
   LOCALE_ISO_CODES,
   QA_FIXTURE,
   type TQaFixture,
 } from '@shinefold/config/constants';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
-import { buildStudioConfig } from '@shinefold/studio/studio-config';
 import {
+  buildSeededSchema,
+  MOCK_SEEDED_AT,
   undeclaredArrayItems,
   validateSeededDocument,
 } from '@shinefold/studio/testing/validate-seeded-document';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
-import { prepareConfig, type Schema } from 'sanity';
+import type { Schema } from 'sanity';
 
 vi.mock('sanity/structure');
 vi.mock('sanity-plugin-media');
 vi.mock('@sanity/vision');
 
-const MOCK_PUBLISHED_AT = '2026-01-01T00:00:00Z';
-const MOCK_PROJECT_ID = 'qaproject';
-const MOCK_DATASET = 'development';
-const MOCK_TITLE = 'QA Studio';
+faker.seed(8292);
+
 const MODULE_TYPE_PREFIX = 'module_';
 
 const buildFixture = (fixture: TQaFixture) =>
   buildQaFixtureDocuments({
     fixture,
-    publishedAt: MOCK_PUBLISHED_AT,
+    publishedAt: MOCK_SEEDED_AT,
     placeholderImages: MOCK_PLACEHOLDER_IMAGES,
   });
 
-const buildSchema = (fixture: TQaFixture): Schema => {
-  const defaultLocale =
+const buildFixtureSchema = (fixture: TQaFixture) =>
+  buildSeededSchema(
     fixture === QA_FIXTURE.GROWTH_NL
       ? LOCALE_ISO_CODES.NL
-      : LOCALE_ISO_CODES.EN;
-  const config = buildStudioConfig({
-    projectId: MOCK_PROJECT_ID,
-    dataset: MOCK_DATASET,
-    title: MOCK_TITLE,
-    defaultLocale,
-    liveLocales: [defaultLocale],
-  });
-
-  return prepareConfig(config).workspaces[0]!.schema;
-};
+      : LOCALE_ISO_CODES.EN,
+  );
 
 describe(buildQaFixtureDocuments, () => {
   describe.each(Object.values(QA_FIXTURE))('the %s fixture', (fixture) => {
     const dataset = buildFixture(fixture);
     const ids = dataset.map(({ _id }) => _id);
+    const cases = dataset.map((document) => ({ _id: document._id, document }));
     let schema: Schema;
 
     beforeAll(() => {
-      schema = buildSchema(fixture);
+      schema = buildFixtureSchema(fixture);
     });
 
     it('gives every document its own id', () => {
@@ -72,16 +67,13 @@ describe(buildQaFixtureDocuments, () => {
       expect(missing).toEqual([]);
     });
 
-    it.each(dataset.map((document) => ({ _id: document._id, document })))(
-      '$_id passes Studio validation',
-      async ({ document }) => {
-        expect(await validateSeededDocument(schema, document, dataset)).toEqual(
-          [],
-        );
-      },
-    );
+    it.each(cases)('$_id passes Studio validation', async ({ document }) => {
+      expect(await validateSeededDocument(schema, document, dataset)).toEqual(
+        [],
+      );
+    });
 
-    it.each(dataset.map((document) => ({ _id: document._id, document })))(
+    it.each(cases)(
       '$_id seeds every array item as a member its field declares',
       ({ document }) => {
         expect(
@@ -98,7 +90,7 @@ describe(buildQaFixtureDocuments, () => {
   it.each([QA_FIXTURE.GROWTH_EN, QA_FIXTURE.GROWTH_NL])(
     'seeds every module type in the %s fixture',
     (fixture) => {
-      const moduleTypes = buildSchema(fixture)
+      const moduleTypes = buildFixtureSchema(fixture)
         .getTypeNames()
         .filter((name) => name.startsWith(MODULE_TYPE_PREFIX));
       const seededTypes = new Set<string>(
@@ -108,4 +100,15 @@ describe(buildQaFixtureDocuments, () => {
       expect(moduleTypes.filter((type) => !seededTypes.has(type))).toEqual([]);
     },
   );
+
+  it('lists the second-level guides in the Docs side navigation', () => {
+    const guidesRoot = buildFixture(QA_FIXTURE.DOCS).find(
+      ({ _id }) => _id === STARTER_DOCUMENT_IDS.DOCS_GUIDES,
+    );
+
+    expect(guidesRoot).toMatchObject({
+      sectionNavigation: true,
+      showSubPagesInNavigation: true,
+    });
+  });
 });

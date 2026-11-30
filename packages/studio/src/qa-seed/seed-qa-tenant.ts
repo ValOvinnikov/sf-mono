@@ -4,11 +4,8 @@ import {
   type TQaDocumentUnion,
   uploadStarterPlaceholderImages,
 } from '@shinefold/config';
-import {
-  MEDIA_TYPE,
-  QA_SEED_DATASET,
-  type TQaFixture,
-} from '@shinefold/config/constants';
+import { QA_SEED_DATASET, type TQaFixture } from '@shinefold/config/constants';
+import { toDraftId } from '@shinefold/utils/sanity-document-id';
 
 type TQaSeedClient = Pick<SanityClient, 'assets' | 'config' | 'transaction'>;
 
@@ -20,16 +17,7 @@ export const assertQaSeedDataset = (dataset: string): void => {
   }
 };
 
-const uploadPlaceholderImages = (client: TQaSeedClient) =>
-  uploadStarterPlaceholderImages(async ({ filename, svg }) => {
-    const asset = await client.assets.upload('image', Buffer.from(svg), {
-      filename,
-      contentType: MEDIA_TYPE.SVG,
-    });
-    return asset._id;
-  });
-
-// Replaces each fixture document by its fixed id, so a re-run restores the fixture instead of duplicating it.
+// Replaces each fixture document by its fixed id and drops its draft, so a re-run restores the fixture instead of duplicating it.
 export const seedQaTenant = async ({
   client,
   fixture,
@@ -45,11 +33,13 @@ export const seedQaTenant = async ({
   const documents = buildQaFixtureDocuments({
     fixture,
     publishedAt,
-    placeholderImages: await uploadPlaceholderImages(client),
+    placeholderImages: await uploadStarterPlaceholderImages(client),
   });
   const transaction = client.transaction();
   for (const document of documents) {
-    transaction.createOrReplace<TQaDocumentUnion>(document);
+    transaction
+      .createOrReplace<TQaDocumentUnion>(document)
+      .delete(toDraftId(document._id));
   }
   await transaction.commit();
 

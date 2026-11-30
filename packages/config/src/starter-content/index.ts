@@ -17,7 +17,4 @@ export type { TStarterDocumentUnion } from './starter-document';
 export type { TStarterDocument } from './starter-document-shape';
 export { buildQaFixtureDocuments } from './qa-fixture-documents';
 export type { TQaDocumentUnion } from './qa-document';
-export {
-  uploadStarterPlaceholderImages,
-  type TStarterPlaceholderImageFile,
-} from './starter-placeholder-image-files';
+export { uploadStarterPlaceholderImages } from './starter-placeholder-image-files';
