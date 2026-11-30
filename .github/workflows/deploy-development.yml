@@ -566,9 +566,11 @@ jobs:
   # carrying the protection-bypass secret.
   smoke:
     name: Smoke staged apps
-    needs: [deploy-web, deploy-platform]
+    needs: [deploy-web, deploy-platform, deploy-worker]
     if: >-
-      ${{ !cancelled() && (needs.deploy-web.outputs.url != '' ||
+      ${{ !cancelled() && !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      (needs.deploy-web.outputs.url != '' ||
       needs.deploy-platform.outputs.url != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
