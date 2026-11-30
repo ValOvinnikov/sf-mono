@@ -844,6 +844,17 @@ that the script sends as `x-vercel-protection-bypass` (`docs/DEPLOY.md`). The
 app's own redirect to its sign-in passes. The script's cases are pinned
 by `scripts/vercel-deploy-checked.test.sh`, run in Workflow security.
 
+`vercel deploy` can lose its connection to the Vercel API while it waits for
+the new deployment to become READY, and exit with `fetch failed` / `This
+operation was aborted` although Vercel finished the deployment. The CLI
+prints the deployment URL as soon as Vercel creates it, so when `vercel
+deploy` exits non-zero after printing one, the stage reads that deployment's
+`readyState` from the REST API (`/v13/deployments/<host>`, scoped by
+`VERCEL_ORG_ID`) and continues with a `<app> deploy lost its connection`
+warning only when it is `READY`. Any other state, an unreadable state, or a
+deploy that exits before Vercel created a deployment still fails the stage
+and blocks promotion.
+
 ## Required env vars
 
 Every env var in this repo's `env.ts` modules is either required in the zod

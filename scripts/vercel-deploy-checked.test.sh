@@ -7,6 +7,7 @@ set -u
 script="$(cd "$(dirname "$0")" && pwd)/vercel-deploy-checked.sh"
 deployment_url='https://web-abc123.vercel.app'
 fails=0
+export VERCEL_ORG_ID=team_1
 
 workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
@@ -17,13 +18,21 @@ cat >"$stubdir/npx" <<'STUB'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >>"$STUB_LOG"
 case " $* " in
-*" deploy "*) echo "Inspect: https://vercel.com/x/y" >&2; echo "$STUB_DEPLOY_URL" ;;
+*" deploy "*)
+	echo "Inspect: https://vercel.com/x/y" >&2
+	printf '%s' "$STUB_DEPLOY_URL"
+	[ "${STUB_DEPLOY_EXIT:-0}" -eq 0 ] || { echo "Error: fetch failed" >&2; exit "$STUB_DEPLOY_EXIT"; }
+	echo
+	;;
 esac
 STUB
 
 cat >"$stubdir/curl" <<'STUB'
 #!/usr/bin/env bash
 printf 'curl %s\n' "$*" >>"$STUB_LOG"
+case " $* " in
+*api.vercel.com*) printf '%s' "${STUB_API_BODY-}"; exit "${STUB_API_EXIT:-0}" ;;
+esac
 [ "$STUB_CURL_EXIT" -eq 0 ] || exit "$STUB_CURL_EXIT"
 case " $* " in
 *"Authorization: Bearer "*) printf "%s" "${STUB_CANARY_STATUS:-200}"; exit "${STUB_CANARY_EXIT:-0}" ;;
@@ -44,11 +53,13 @@ reset() {
 	: >"$GITHUB_OUTPUT"
 	: >"$GITHUB_STEP_SUMMARY"
 	export STUB_LOG GITHUB_OUTPUT GITHUB_STEP_SUMMARY
+	export STUB_DEPLOY_EXIT=0 STUB_API_BODY='' STUB_API_EXIT=0
 }
 
 run() {
 	reset
-	export STUB_DEPLOY_URL="${DEPLOY_URL-$deployment_url}"
+	export STUB_DEPLOY_URL="${DEPLOY_URL-$deployment_url}" STUB_DEPLOY_EXIT="${DEPLOY_EXIT:-0}"
+	export STUB_API_BODY="${API_BODY-}" STUB_API_EXIT="${API_EXIT:-0}"
 	export STUB_STATUS="$1" STUB_HEADERS="$2" STUB_CURL_EXIT="${CURL_EXIT:-0}"
 	out=$(PATH="$stubdir:$PATH" VERCEL_TOKEN=t VERCEL_CLI_VERSION=1.0.0 \
 		bash "$script" stage web /api/check 2>&1)
@@ -121,6 +132,27 @@ check 'a request that never answers fails without staging' '[ $code -ne 0 ] && n
 DEPLOY_URL='' run 200 'HTTP/2 200\r\n\r\n'
 check 'a deploy that prints no URL fails before any request' \
 	'[ $code -ne 0 ] && ! grep -q "^curl" "$STUB_LOG"'
+
+queried_api() { grep -q "^curl .*api.vercel.com/v13/deployments/web-abc123.vercel.app?teamId=team_1" "$STUB_LOG"; }
+
+run 200 'HTTP/2 200\r\n\r\n'
+check 'a deploy that exits cleanly does not ask Vercel for its state' '! queried_api'
+
+DEPLOY_EXIT=1 API_BODY='{"readyState":"READY"}' run 200 'HTTP/2 200\r\n\r\n'
+check 'a deploy that drops its connection after its deployment is READY is staged' '[ $code -eq 0 ] && staged && queried_api'
+check 'the dropped connection is reported as a warning naming the deployment' \
+	'[[ "$out" == *"::warning title=web deploy lost its connection::"*"$deployment_url READY"* ]]'
+
+DEPLOY_EXIT=1 API_BODY='{"readyState":"BUILDING"}' run 200 'HTTP/2 200\r\n\r\n'
+check 'a deploy that drops its connection before READY fails without staging' \
+	'[ $code -ne 0 ] && not_staged && [[ "$out" == *"is BUILDING, not READY"* ]] && [ "$(grep -c "^curl" "$STUB_LOG")" -eq 1 ]'
+
+DEPLOY_EXIT=1 API_EXIT=22 run 200 'HTTP/2 200\r\n\r\n'
+check "a deploy whose state Vercel cannot report fails without staging" '[ $code -ne 0 ] && not_staged'
+
+DEPLOY_EXIT=1 DEPLOY_URL='' run 200 'HTTP/2 200\r\n\r\n'
+check 'a deploy that fails before Vercel creates a deployment fails without any request' \
+	'[ $code -ne 0 ] && not_staged && ! grep -q "^curl" "$STUB_LOG"'
 
 reset
 out=$(PATH="$stubdir:$PATH" VERCEL_TOKEN=t VERCEL_CLI_VERSION=1.0.0 \
