@@ -5,7 +5,7 @@ import {
 
 import type { TStarterPlaceholderImageIds } from './growth-layer-shape';
 
-export const STARTER_PLACEHOLDER_IMAGE_FILES: Record<
+const STARTER_PLACEHOLDER_IMAGE_FILES: Record<
   TStarterPlaceholderImage,
   { filename: string; svg: string }
 > = {
