@@ -82,6 +82,42 @@ One Growth tenant also carries the test custom domain.
 - Playwright specs target the fixtures. The default dev site has no posts,
   which is why `post-detail.spec` skips there today.
 
+## Signing in for tests
+
+Platform pages and signed-in site pages need a session. Two ways, by stage:
+
+- **Until the fixtures exist:** the owner signs in once in the session's
+  browser pane and the session drives from there. One role, a live session
+  only, not usable in a Playwright run.
+- **With the fixtures:** a seeded session per QA user, with no inbox and no
+  change to the sign-in code.
+
+A seeded session works because `@shinefold/auth` uses the database session
+strategy: being signed in is a `sessions` row plus a matching cookie. The row
+is keyed by the SHA-256 of the token and stamped with the app that issued it.
+The seed script creates a random token, inserts its hash as a session for a
+QA user, and hands the raw token to the browser as that app's session cookie
+(`__Secure-authjs.platform.session-token` on the platform).
+
+One user and one session per role the tests need:
+
+| Side         | Users                                                            |
+| ------------ | ---------------------------------------------------------------- |
+| Operators    | Super admin, admin, moderator                                    |
+| Tenants      | The owner of each fixture, and an editor on one of them          |
+| Site readers | A reader per fixture, stamped for the site app, not the platform |
+
+- The script creates users through the real `@shinefold/db` query functions,
+  as `db:seed-admin` does, because user emails are stored encrypted.
+- It refuses to run unless it is pointed at the dev database. Production is a
+  separate Neon project.
+- A dev-only sign-in route or provider is rejected: it adds an auth path that
+  must never reach production.
+
+A seeded session skips the sign-in flow itself, so the magic-link email,
+Google and GitHub sign-in and invite emails each keep one real check per
+release, as `[human]` steps.
+
 ## Production releases
 
 The flow above is dev only. Production has no fixtures, no baseline on the
@@ -98,16 +134,13 @@ first release, and real data, so nothing seeded or destructive runs there.
 1. **Docs only:** executor tags in the manual-test template (`write-ticket`),
    the sweep and screenshot-page rules in `develop-feature`. Usable on the
    next issue; `## Seed` stays until the fixtures exist.
-2. **Fixtures:** the committed seed and the five tenants, at the #8276 dev
-   reset.
+2. **Fixtures:** the committed seed, the five tenants and the QA users with
+   their seeded sessions, at the #8276 dev reset.
 3. **Specs:** Playwright flow specs against the fixtures, the smoke gate in
    the dev deploy workflow, and the read-only production smoke.
 
 ## Open
 
-- **Test sign-in.** Signed-in flows stay `[human]` until tests can sign in to
-  a fixture's owner account without a real inbox: a dev-only sign-in path or
-  a fixed test mailbox.
 - **Cloud runs.** Which Vercel setting issues the bot challenge on web-dev is
   not identified, so the sanctioned way past it for automated traffic is
   unconfirmed.
