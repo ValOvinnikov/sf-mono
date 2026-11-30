@@ -2214,6 +2214,22 @@
         "file": "packages/config/src/constants/http-headers.ts"
       }
     ],
+    "x-vercel-protection-bypass": [
+      {
+        "ref": "REQUEST_HEADER.VERCEL_PROTECTION_BYPASS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
+    "x-vercel-set-bypass-cookie": [
+      {
+        "ref": "REQUEST_HEADER.VERCEL_SET_BYPASS_COOKIE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
     "application/json": [
       {
         "ref": "MEDIA_TYPE.JSON",
@@ -2233,6 +2249,14 @@
     "image/svg+xml": [
       {
         "ref": "MEDIA_TYPE.SVG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
+    "true": [
+      {
+        "ref": "VERCEL_BYPASS_COOKIE.SAME_SITE_LAX",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/http-headers.ts"
@@ -8246,6 +8270,20 @@
         "scope": "app:platform",
         "from": "@platform/constants/draft-preview",
         "file": "apps/platform/src/constants/draft-preview.ts"
+      }
+    ],
+    "VERCEL_AUTOMATION_BYPASS_SECRET": [
+      {
+        "ref": "E2E_ENV.VERCEL_AUTOMATION_BYPASS_SECRET",
+        "scope": "app:platform",
+        "from": "@platform/constants/e2e-env",
+        "file": "apps/platform/src/constants/e2e-env.ts"
+      },
+      {
+        "ref": "SMOKE_ENV.VERCEL_AUTOMATION_BYPASS_SECRET",
+        "scope": "app:web",
+        "from": "@web/constants/smoke-env",
+        "file": "apps/web/src/constants/smoke-env.ts"
       }
     ],
     "email_config.update_audit_failed": [
@@ -14265,6 +14303,14 @@
     "SMOKE_READER_SESSION_TOKEN": [
       {
         "ref": "SMOKE_ENV.SMOKE_READER_SESSION_TOKEN",
+        "scope": "app:web",
+        "from": "@web/constants/smoke-env",
+        "file": "apps/web/src/constants/smoke-env.ts"
+      }
+    ],
+    "SMOKE_SITE_URLS": [
+      {
+        "ref": "SMOKE_ENV.SMOKE_SITE_URLS",
         "scope": "app:web",
         "from": "@web/constants/smoke-env",
         "file": "apps/web/src/constants/smoke-env.ts"

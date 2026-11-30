@@ -7,13 +7,11 @@ import {
 } from '@shinefold/config/constants';
 
 import type { TStarterPlaceholderImageIds } from './growth-layer-shape';
-import { buildQaAuthoredModules } from './qa-authored-modules';
-import { buildQaBorrowedModules } from './qa-borrowed-modules';
 import { withQaDeepGuides } from './qa-docs-pages';
 import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
-import { buildQaModulePages } from './qa-module-pages';
-import { buildQaPosts, QA_POST_IDS } from './qa-posts';
+import { buildQaEveryModule, buildQaGrowthModulePage } from './qa-module-pages';
+import { buildQaPosts } from './qa-posts';
 import {
   buildStarterDocuments,
   type TStarterSiteType,
@@ -26,6 +24,7 @@ type TQaFixtureSettings = {
   locale: TLocaleIsoCode;
   siteType: TStarterSiteType;
   hasEveryModule: boolean;
+  hasGrowthModulePage: boolean;
 };
 
 const QA_FIXTURE_SETTINGS: Record<TQaFixture, TQaFixtureSettings> = {
@@ -33,26 +32,31 @@ const QA_FIXTURE_SETTINGS: Record<TQaFixture, TQaFixtureSettings> = {
     locale: LOCALE_ISO_CODES.EN,
     siteType: SITE_TYPE.BLOG,
     hasEveryModule: true,
+    hasGrowthModulePage: false,
   },
   [QA_FIXTURE.GROWTH_NL]: {
     locale: LOCALE_ISO_CODES.NL,
     siteType: SITE_TYPE.BLOG,
     hasEveryModule: true,
+    hasGrowthModulePage: false,
   },
   [QA_FIXTURE.FREE]: {
     locale: LOCALE_ISO_CODES.EN,
     siteType: SITE_TYPE.BLOG,
     hasEveryModule: false,
+    hasGrowthModulePage: true,
   },
   [QA_FIXTURE.DOCS]: {
     locale: LOCALE_ISO_CODES.EN,
     siteType: SITE_TYPE.DOCS,
     hasEveryModule: false,
+    hasGrowthModulePage: false,
   },
   [QA_FIXTURE.SCRATCH]: {
     locale: LOCALE_ISO_CODES.EN,
     siteType: SITE_TYPE.BLOG,
     hasEveryModule: false,
+    hasGrowthModulePage: false,
   },
 };
 
@@ -81,20 +85,6 @@ function withModulesNavigation(
   ];
 }
 
-function buildEveryModule({
-  starter,
-  placeholderImages,
-  existingIds,
-}: Parameters<typeof buildQaBorrowedModules>[0]): TQaDocumentUnion[] {
-  const { locale } = starter;
-
-  return [
-    ...buildQaBorrowedModules({ starter, placeholderImages, existingIds }),
-    ...buildQaAuthoredModules(locale, QA_POST_IDS),
-    ...buildQaModulePages(locale),
-  ];
-}
-
 export function buildQaFixtureDocuments({
   fixture,
   publishedAt,
@@ -104,7 +94,8 @@ export function buildQaFixtureDocuments({
   publishedAt: string;
   placeholderImages: TStarterPlaceholderImageIds;
 }): TQaDocumentUnion[] {
-  const { locale, siteType, hasEveryModule } = QA_FIXTURE_SETTINGS[fixture];
+  const { locale, siteType, hasEveryModule, hasGrowthModulePage } =
+    QA_FIXTURE_SETTINGS[fixture];
   const starter = { siteName: QA_SITE_NAME, locale, publishedAt };
   const starterDocuments = buildStarterDocuments({ ...starter, siteType });
 
@@ -116,14 +107,21 @@ export function buildQaFixtureDocuments({
     ...starterDocuments,
     ...buildQaPosts(locale, publishedAt),
   ];
-  if (!hasEveryModule) return blogDocuments;
+  const moduleInput = {
+    starter,
+    placeholderImages,
+    existingIds: new Set(blogDocuments.map(({ _id }) => _id)),
+  };
 
-  return [
-    ...withModulesNavigation(blogDocuments, locale),
-    ...buildEveryModule({
-      starter,
-      placeholderImages,
-      existingIds: new Set(blogDocuments.map(({ _id }) => _id)),
-    }),
-  ];
+  if (hasEveryModule) {
+    return [
+      ...withModulesNavigation(blogDocuments, locale),
+      ...buildQaEveryModule(moduleInput),
+    ];
+  }
+  if (hasGrowthModulePage) {
+    return [...blogDocuments, ...buildQaGrowthModulePage(moduleInput)];
+  }
+
+  return blogDocuments;
 }

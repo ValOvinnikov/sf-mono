@@ -60,7 +60,7 @@ their datasets.
 | ----------- | ------------------------------- | -------------------------------------------------------------- |
 | `GROWTH_EN` | Growth, English default + Dutch | Blog starter, two posts, a page per module, navigation, footer |
 | `GROWTH_NL` | Growth, Dutch default + English | The same content, written for a Dutch default                  |
-| `FREE`      | Free                            | Blog starter and the two posts                                 |
+| `FREE`      | Free                            | Blog starter, the two posts and a page with a Growth module    |
 | `DOCS`      | Docs site                       | Docs starter with a second navigation level under one guide    |
 | `SCRATCH`   | Scratch, for destructive steps  | Blog starter and the two posts                                 |
 
@@ -87,6 +87,7 @@ Addresses on the default language:
 | Posts                  | `/blog/qa-first-post`, `/blog/qa-second-post` |
 | Related Reading        | `/blog/qa-second-post`                        |
 | Module index           | `/modules`                                    |
+| Growth module on Free  | `/growth-stats` (Stats, `FREE` only)          |
 | Docs, second level     | `/guides/getting-started/qa-first-deep-guide` |
 
 Each other module has a page at `/modules/<page>`: `hero-blog`,

@@ -271,3 +271,47 @@ jobs:
           set -euo pipefail
           : "${VERCEL_PROJECT_ID:?empty — set the VERCEL_PROJECT_ID_WORKER Variable on the production environment}"
           bash scripts/vercel-deploy-checked.sh promote worker "$URL"
+
+  # Read-only: it signs in to nothing and writes nothing, and it runs after
+  # promotion, so a failure reports a live problem rather than blocking one.
+  smoke:
+    name: Smoke live sites
+    needs: promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      MARKETING_SITE_URL: ${{ vars.MARKETING_SITE_URL }}
+      HELP_CENTRE_URL: ${{ vars.HELP_CENTRE_URL }}
+      PLATFORM_APP_BASE_URL: ${{ vars.PLATFORM_APP_BASE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Every site is named
+        run: |
+          set -euo pipefail
+          : "${MARKETING_SITE_URL:?empty — set the MARKETING_SITE_URL Variable on the production environment}"
+          : "${HELP_CENTRE_URL:?empty — set the HELP_CENTRE_URL Variable on the production environment}"
+          : "${PLATFORM_APP_BASE_URL:?empty — set the PLATFORM_APP_BASE_URL Variable on the production environment}"
+
+      - uses: ./.github/actions/setup
+        with:
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Playwright browser (chromium)
+        id: browser
+        working-directory: apps/web
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Smoke the marketing site and help centre
+        working-directory: apps/web
+        run: SMOKE_SITE_URLS="${MARKETING_SITE_URL} ${HELP_CENTRE_URL}" pnpm exec playwright test --project smoke --trace off
+
+      - name: Smoke the platform sign-in page
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        working-directory: apps/platform
+        run: PLATFORM_E2E_URL="$PLATFORM_APP_BASE_URL" pnpm exec playwright test sign-in.smoke --trace off

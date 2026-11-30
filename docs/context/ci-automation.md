@@ -569,8 +569,68 @@ on `https`, `authjs.session-token` on `http://localhost`.
 list for an operator, the owner dashboard, a Look save reaching the site and a
 locked Growth setting on Free. They sign in with seeded QA sessions and run
 against dev from a local session. No workflow runs them and they are not a
-required check: Vercel's bot checkpoint on dev stops automated runs from CI.
-How to run them: `docs/context/getting-started.md` § "Platform flow specs".
+required check. How to run them: `docs/context/getting-started.md` §
+"Platform flow specs". The `*.smoke.spec.ts` files beside them are the
+exception: the deploy smoke jobs below run those.
+
+## The dev deploy smoke gate
+
+`deploy-development.yml`'s `Smoke staged apps` job checks what a run staged in
+a browser before anything is promoted, beside the worker canary. `promote`
+needs it, so a failed smoke promotes no app. It runs when the run staged web or
+platform:
+
+| Staged   | Check                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------- |
+| web      | The gate tenant's home page answers 200, renders and logs no console error                   |
+| platform | `/sign-in` and `/signup` answer 200, show their heading and log no console error, signed out |
+
+Web finds its tenant by host, and a staged deployment's own URL names no
+tenant. So the job first runs `vercel alias set <staged web URL>
+$SMOKE_GATE_HOST`, then smokes `https://$SMOKE_GATE_HOST` with
+`site-home.smoke.spec.ts` (web's `smoke` Playwright project). The host must be
+the gate tenant's **main** domain: an extra domain redirects to the main one,
+which still serves the promoted build. A specific alias beats the tenant
+wildcard, so only this host follows the staged build.
+
+Each request first sends the project's `VERCEL_AUTOMATION_BYPASS_SECRET_<APP>`
+as `x-vercel-protection-bypass` with `x-vercel-set-bypass-cookie`, and the page
+then runs on the bypass cookie, so third-party requests never carry the
+secret. Both smoke jobs run Playwright with `--trace off` and upload no
+report, because a trace records the request that carries the secret.
+
+### The gate tenant
+
+A sixth dev tenant, used only by this gate and never by a manual or flow test:
+its host serves the last staged web build, which may be one that failed. The
+five QA fixtures are never aliased. The owner sets it up at the dev reset:
+
+1. Create a Growth tenant whose main domain is a host under the dev tenant
+   wildcard (`docs/DEPLOY.md` § "Tenant subdomains").
+2. Seed it with the `GROWTH_EN` fixture (`docs/context/getting-started.md` §
+   "QA fixture tenants").
+3. Set the repo Variable `SMOKE_GATE_HOST` to that host, a bare hostname with
+   no scheme.
+
+Until `SMOKE_GATE_HOST` is set, the job skips the web check with a `Tenant
+home not checked` warning and promotes as before; the platform check still
+runs.
+
+## The production smoke
+
+`deploy-production.yml`'s `Smoke live sites` job runs after `promote`, so
+every release, a `release.yml` one included, gets one. It is read-only: it
+signs in to nothing and writes nothing, and a failure reports a live problem
+rather than undoing the release. Each site is its own Playwright test, so the
+log reports per site:
+
+| Site             | Production environment Variable | Check                                                       |
+| ---------------- | ------------------------------- | ----------------------------------------------------------- |
+| Marketing site   | `MARKETING_SITE_URL`            | Home answers 200, renders, no console error                 |
+| Help centre      | `HELP_CENTRE_URL`               | Home answers 200, renders, no console error                 |
+| Platform sign-in | `PLATFORM_APP_BASE_URL`         | `/sign-in` answers 200, shows its heading, no console error |
+
+A missing Variable fails the job, naming it.
 
 ## The rendered contrast job
 
