@@ -254,8 +254,9 @@ line from this checklist.
   sibling carrying the same block is no defence — it is the drift, and the
   diff deletes the sibling's copy where it touches that file.
 - **Manual-test issue (flagged, not blocking).** Flag a UI or behaviour diff
-  whose dispatch names no manual-test issue (→ `develop-feature`
-  § Manual-test issue).
+  whose dispatch names no manual-test issue, or whose manual-test issue has
+  a step without exactly one executor tag (`[code]`, `[agent]`, `[eye]`,
+  `[human]`; → `develop-feature` § Manual-test issue).
 - **Running cost (flagged, not blocking).** Flag a diff that adds a cron,
   Workflow run, paid API call (Resend, Anthropic/AI Gateway, Sanity
   Management), Blob/KV use or hot-path database query when neither its ticket
