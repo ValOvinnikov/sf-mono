@@ -4,7 +4,9 @@ import {
   STARTER_DOCUMENT_IDS,
 } from '@shinefold/config';
 import {
+  getModulePack,
   LOCALE_ISO_CODES,
+  MODULE_PACK,
   QA_FIXTURE,
   type TQaFixture,
 } from '@shinefold/config/constants';
@@ -100,6 +102,22 @@ describe(buildQaFixtureDocuments, () => {
       expect(moduleTypes.filter((type) => !seededTypes.has(type))).toEqual([]);
     },
   );
+
+  it('seeds a Growth-only module on a page of the Free fixture', () => {
+    const dataset = buildFixture(QA_FIXTURE.FREE);
+    const referencedIds = new Set(
+      dataset
+        .filter(({ _type }) => _type.startsWith('template_'))
+        .flatMap((template) => collectReferenceIds(template)),
+    );
+
+    expect(
+      dataset.filter(
+        ({ _id, _type }) =>
+          referencedIds.has(_id) && getModulePack(_type) === MODULE_PACK.GROWTH,
+      ),
+    ).not.toEqual([]);
+  });
 
   it('lists the second-level guides in the Docs side navigation', () => {
     const guidesRoot = buildFixture(QA_FIXTURE.DOCS).find(
