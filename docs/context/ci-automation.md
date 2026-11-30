@@ -516,6 +516,15 @@ of the listed paths moves.
 Everything outside a project's triggers skips, so an unrelated PR builds
 neither Storybook.
 
+## Platform flow specs run locally only
+
+`apps/platform/e2e` holds Playwright flow specs for the platform: the tenants
+list for an operator, the owner dashboard, a Look save reaching the site and a
+locked Growth setting on Free. They sign in with seeded QA sessions and run
+against dev from a local session. No workflow runs them and they are not a
+required check: Vercel's bot checkpoint on dev stops automated runs from CI.
+How to run them: `docs/context/getting-started.md` § "Platform flow specs".
+
 ## The rendered contrast job
 
 `CONTRAST_PAIRS` proves token pairs in isolation; the **Contrast** workflow

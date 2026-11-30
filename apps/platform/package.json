@@ -13,6 +13,7 @@
     "type-check": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test",
     "sync-stripe-catalogue": "tsx --conditions=react-server src/cli/sync-stripe-catalogue.ts"
   },
   "dependencies": {
@@ -52,6 +53,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "catalog:",
+    "@playwright/test": "catalog:",
     "@shinefold/eslint-config": "workspace:*",
     "@shinefold/next-config": "workspace:*",
     "@shinefold/prettier-config": "workspace:*",
