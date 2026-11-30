@@ -855,6 +855,12 @@ warning only when it is `READY`. Any other state, an unreadable state, or a
 deploy that exits before Vercel created a deployment still fails the stage
 and blocks promotion.
 
+The stage deploys with `--archive=tgz`, so the CLI uploads the prebuilt
+output as one archive and the create-deployment request no longer lists every
+file. Since 30 Nov 2026 that request, carrying the full file list, stalled for
+about five minutes on web-dev and platform-dev before the CLI's retry got
+through; Vercel suggested the archive upload as the way around it.
+
 ## Required env vars
 
 Every env var in this repo's `env.ts` modules is either required in the zod
