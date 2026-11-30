@@ -3,3 +3,5 @@ export const FOOTER_LOG = {
   SITE_CONFIG_FETCH_FAILED: 'footer.site_config_fetch_failed',
   POWERED_BY_UNCONFIGURED: 'footer.powered_by_unconfigured',
 } as const;
+
+export const SITE_FOOTER_TEST_ID = 'site-footer';

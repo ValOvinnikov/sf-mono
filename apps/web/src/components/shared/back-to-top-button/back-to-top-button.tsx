@@ -1,6 +1,7 @@
 'use client';
 
 import { BackToTop } from '@shinefold/ui/components/atoms/back-to-top';
+import { SITE_FOOTER_TEST_ID } from '@web/constants/footer';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
@@ -28,7 +29,9 @@ export const BackToTopButton = () => {
   }, []);
 
   useEffect(() => {
-    const footer = document.querySelector('footer[data-testid="site-footer"]');
+    const footer = document.querySelector(
+      `footer[data-testid="${SITE_FOOTER_TEST_ID}"]`,
+    );
     if (!footer) return;
 
     const observer = new IntersectionObserver(([entry]) => {

@@ -30,7 +30,7 @@ export const QA_POST_IDS = QA_POSTS.map(
   ({ key }) => `${QA_DOCUMENT_IDS.POST_PREFIX}${key}`,
 );
 
-const QA_POST_SLUGS = QA_POSTS.map(({ key }) => `qa-${key}-post`);
+export const QA_POST_SLUGS = QA_POSTS.map(({ key }) => `qa-${key}-post`);
 
 function buildPost(
   locale: TLocaleIsoCode,

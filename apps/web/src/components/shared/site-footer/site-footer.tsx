@@ -7,7 +7,7 @@ import { CookieSettingsButton } from '@web/components/shared/cookie-settings-but
 import { FloatingCookieSettingsButton } from '@web/components/shared/floating-cookie-settings-button';
 import { LanguageSwitcher } from '@web/components/shared/language-switcher';
 import { SocialLinks } from '@web/components/shared/social-links';
-import { FOOTER_LOG } from '@web/constants/footer';
+import { FOOTER_LOG, SITE_FOOTER_TEST_ID } from '@web/constants/footer';
 import { routing } from '@web/i18n/routing';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { isCapabilityEnabled } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
@@ -83,7 +83,7 @@ export const SiteFooter = async () => {
         layout={layout}
         tone={background}
         surface={surface}
-        dataTestId="site-footer"
+        dataTestId={SITE_FOOTER_TEST_ID}
       >
         <Footer.Logo>
           {logoUrl && (
