@@ -15,16 +15,23 @@ vi.mock('@web/utils/env/env');
 
 faker.seed(6010);
 
-const MOCK_KEY = Buffer.from(faker.string.alphanumeric(32)).toString(
-  KEY_ENCODING,
-);
+const mockKey = (): string =>
+  Buffer.from(faker.string.alphanumeric(32)).toString(KEY_ENCODING);
+
+const MOCK_KEY = mockKey();
+const MOCK_PREVIOUS_KEY = mockKey();
 
 const setKey = (key: TMaybeUndefined<string>): void => {
   Object.assign(env, { NEWSLETTER_UNSUBSCRIBE_KEY: key });
 };
 
+const setPreviousKey = (key: TMaybeUndefined<string>): void => {
+  Object.assign(env, { NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY: key });
+};
+
 beforeEach(() => {
   setKey(MOCK_KEY);
+  setPreviousKey(undefined);
 });
 
 describe(mintNewsletterUnsubscribeToken, () => {
@@ -32,6 +39,15 @@ describe(mintNewsletterUnsubscribeToken, () => {
     setKey(undefined);
 
     expect(() => mintNewsletterUnsubscribeToken(MOCK_SUBSCRIBER_ID)).toThrow();
+  });
+
+  it('signs with the current key only while a previous key is set', () => {
+    setPreviousKey(MOCK_PREVIOUS_KEY);
+    const token = mintNewsletterUnsubscribeToken(MOCK_SUBSCRIBER_ID);
+    setKey(MOCK_PREVIOUS_KEY);
+    setPreviousKey(mockKey());
+
+    expect(readNewsletterUnsubscribeSubscriberId(token)).toBeNull();
   });
 });
 
@@ -64,6 +80,35 @@ describe(readNewsletterUnsubscribeSubscriberId, () => {
         NEWSLETTER_LOG.UNSUBSCRIBE_KEY_MISSING,
       );
     });
+  });
+
+  describe('signed with the previous key', () => {
+    beforeEach(() => {
+      setKey(MOCK_PREVIOUS_KEY);
+      token = mintNewsletterUnsubscribeToken(MOCK_SUBSCRIBER_ID);
+      setKey(MOCK_KEY);
+    });
+
+    it('reads back the subscriber while the previous key is set', () => {
+      setPreviousKey(MOCK_PREVIOUS_KEY);
+
+      expect(readNewsletterUnsubscribeSubscriberId(token)).toBe(
+        MOCK_SUBSCRIBER_ID,
+      );
+    });
+
+    it('rejects the token once the previous key is unset', () => {
+      expect(readNewsletterUnsubscribeSubscriberId(token)).toBeNull();
+    });
+  });
+
+  it('rejects a token signed with neither key', () => {
+    setPreviousKey(MOCK_PREVIOUS_KEY);
+    setKey(mockKey());
+    const strangerToken = mintNewsletterUnsubscribeToken(MOCK_SUBSCRIBER_ID);
+    setKey(MOCK_KEY);
+
+    expect(readNewsletterUnsubscribeSubscriberId(strangerToken)).toBeNull();
   });
 
   it('logs nothing while the key is set', () => {

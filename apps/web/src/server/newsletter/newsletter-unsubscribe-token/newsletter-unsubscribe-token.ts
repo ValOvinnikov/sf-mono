@@ -19,11 +19,17 @@ export const mintNewsletterUnsubscribeToken = (
 export const readNewsletterUnsubscribeSubscriberId = (
   token: string,
 ): TMaybeNull<string> => {
-  const key = env.NEWSLETTER_UNSUBSCRIBE_KEY;
+  const {
+    NEWSLETTER_UNSUBSCRIBE_KEY: key,
+    NEWSLETTER_UNSUBSCRIBE_PREVIOUS_KEY: previousKey,
+  } = env;
   if (!key) {
     logger.error(NEWSLETTER_LOG.UNSUBSCRIBE_KEY_MISSING);
     return null;
   }
 
-  return verifyNewsletterUnsubscribeToken(token, key);
+  const subscriberId = verifyNewsletterUnsubscribeToken(token, key);
+  if (subscriberId || !previousKey) return subscriberId;
+
+  return verifyNewsletterUnsubscribeToken(token, previousKey);
 };
