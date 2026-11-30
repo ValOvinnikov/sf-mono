@@ -59,8 +59,11 @@ grants their roles, replaces each one's session, and prints every token once:
 - a super admin, an admin and a moderator;
 - a site reader for each `--tenant`, and an editor on the first one.
 
-Each `--tenant` keeps its one existing owner: the script adds a platform
-session for that owner's account and leaves the owner's other sessions alone.
+Each `--tenant` keeps its one existing owner: the script adds one platform
+session per owner account, printed against every QA tenant it owns, and leaves
+the owner's other sessions alone. An owner's earlier seeded tokens stay valid
+until they expire after 30 days: they look the same as the owner's own
+sessions, so a re-run cannot revoke them.
 
 ```bash
 set -a && source apps/web/.env.local && set +a
