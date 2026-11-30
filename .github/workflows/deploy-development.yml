@@ -559,6 +559,80 @@ jobs:
           SKIP_ENV_VALIDATION=true npx --yes "vercel@${VERCEL_CLI_VERSION}" build --prod --token="$VERCEL_TOKEN"
           bash scripts/vercel-deploy-checked.sh stage worker /api/inactivity-sweep
 
+  # A browser check on what this run staged, before anything is promoted. The
+  # gate tenant's host is pointed at the staged web deployment, since web finds
+  # its tenant by host and a staged deployment's own URL names no tenant.
+  smoke:
+    name: Smoke staged apps
+    needs: [deploy-web, deploy-platform]
+    if: >-
+      ${{ !cancelled() && (needs.deploy-web.outputs.url != '' ||
+      needs.deploy-platform.outputs.url != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: deploy-dev-smoke
+      cancel-in-progress: true
+    environment: development
+    env:
+      WEB_URL: ${{ needs.deploy-web.outputs.url }}
+      PLATFORM_URL: ${{ needs.deploy-platform.outputs.url }}
+      SMOKE_GATE_HOST: ${{ vars.SMOKE_GATE_HOST }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Playwright browser (chromium)
+        id: browser
+        working-directory: apps/web
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Point the gate host at the staged web deployment
+        if: env.WEB_URL != ''
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID_WEB }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SMOKE_GATE_HOST" ]; then
+            echo "::warning title=Tenant home not checked::SMOKE_GATE_HOST is unset, so web is promoted without a tenant home check. See docs/context/ci-automation.md § The dev deploy smoke gate."
+            echo "**Tenant home not checked:** \`SMOKE_GATE_HOST\` is unset." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          : "${VERCEL_TOKEN:?empty — set the VERCEL_TOKEN secret on the development environment}"
+          npx --yes "vercel@${VERCEL_CLI_VERSION}" alias set "$WEB_URL" "$SMOKE_GATE_HOST" --token="$VERCEL_TOKEN"
+
+      - name: Smoke the gate tenant home page
+        if: env.WEB_URL != '' && env.SMOKE_GATE_HOST != ''
+        working-directory: apps/web
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET_WEB }}
+        run: SMOKE_SITE_URLS="https://${SMOKE_GATE_HOST}" pnpm exec playwright test --project smoke
+
+      - name: Smoke the platform sign-in and sign-up pages
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' && env.PLATFORM_URL != '' }}
+        working-directory: apps/platform
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET_PLATFORM }}
+        run: PLATFORM_E2E_URL="$PLATFORM_URL" pnpm exec playwright test smoke
+
+      - name: Upload Playwright reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deploy-smoke-report
+          path: |
+            apps/web/test-results/
+            apps/platform/test-results/
+          retention-days: 7
+
   # A deploy is all or nothing: no app is promoted until every app this run
   # stages has passed its check, so dev never serves a mix of new and old apps.
   # Never cancelled mid-run, since a half-finished promote is that mix.
@@ -573,6 +647,7 @@ jobs:
         deploy-web,
         deploy-platform,
         deploy-worker,
+        smoke,
       ]
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' ||

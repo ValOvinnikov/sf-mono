@@ -1,6 +1,11 @@
+import { E2E_ENV } from '@platform/constants/e2e-env';
 import { test as base, expect, type Page } from '@playwright/test';
 import { buildAppCookies } from '@shinefold/auth/sessions/app-cookies';
-import { AUTH_APP } from '@shinefold/config/constants';
+import {
+  AUTH_APP,
+  REQUEST_HEADER,
+  VERCEL_BYPASS_COOKIE,
+} from '@shinefold/config/constants';
 
 import { messages } from './messages';
 import type { TQaOwner } from './qa-env';
@@ -11,6 +16,7 @@ export const HOME_PATH = '/';
 const { pageMetadata: PAGE_METADATA, ownerHomePage: OWNER_HOME } = messages;
 
 type TQaFixtures = {
+  passVercelProtection: void;
   signIn: (sessionToken: string) => Promise<void>;
   openOwnerDashboard: (owner: TQaOwner) => Promise<void>;
 };
@@ -25,6 +31,23 @@ const chooseTenant = async (page: Page, domain: string) => {
 };
 
 export const test = base.extend<TQaFixtures>({
+  // Vercel answers the header with a bypass cookie, so later requests need no header and third-party fetches never carry one.
+  passVercelProtection: [
+    async ({ context, baseURL }, provide) => {
+      const secret = process.env[E2E_ENV.VERCEL_AUTOMATION_BYPASS_SECRET];
+      if (secret && baseURL) {
+        await context.request.get(baseURL, {
+          headers: {
+            [REQUEST_HEADER.VERCEL_PROTECTION_BYPASS]: secret,
+            [REQUEST_HEADER.VERCEL_SET_BYPASS_COOKIE]:
+              VERCEL_BYPASS_COOKIE.SAME_SITE_LAX,
+          },
+        });
+      }
+      await provide();
+    },
+    { auto: true },
+  ],
   signIn: async ({ context, baseURL }, provide) => {
     if (!baseURL) {
       throw new Error('PLATFORM_E2E_URL is not set.');
