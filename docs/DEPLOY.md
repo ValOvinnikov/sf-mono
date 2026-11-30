@@ -7,10 +7,10 @@ How Shinefold deploys, and the one-time setup that makes the pipeline live.
 - **Push a `vX.Y.Z` git tag** → **production** environment (`production`
   dataset).
 
-On a `main` merge, the Next.js **web app** and the **platform** each deploy
-only when the merge touches their turbo graph (`turbo-ignore`; a manual
-`workflow_dispatch` run deploys both). A production tag has no such gate and
-always deploys both. The Studio is not a deploy target — it ships as the
+On a `main` merge, the Next.js **web app**, the **platform** and the
+**worker** each deploy only when the merge touches their turbo graph
+(`turbo-ignore`; a manual `workflow_dispatch` run deploys all three). A
+production tag has no such gate and always deploys all three. The Studio is not a deploy target — it ships as the
 `@shinefold/studio` package and is mounted by the platform; change detection
 still tracks it, but only to decide whether the Sanity content-migration job
 needs to run.
@@ -90,13 +90,13 @@ within this doc; the real values live in GitHub / Vercel / local `.env` and are
 | Revalidate secret (`openssl rand -hex 32`)             | `<DEV_REVALIDATE_SECRET>`  | `<PRD_REVALIDATE_SECRET>`  |
 | Site-config revalidate secret (`openssl rand -hex 32`) | `<DEV_SITE_CONFIG_SECRET>` | `<PRD_SITE_CONFIG_SECRET>` |
 
-Vercel (needed for **both** environments — the web app and the platform each
-deploy via the Vercel CLI in CI): `<VERCEL_TOKEN>` (account token) and
-`<VERCEL_ORG_ID>` are shared across all four projects; `<VERCEL_PROJECT_ID>` is
-**per project** (`web-dev` / `web-prod` and `platform-dev` / `platform-prod`, each
-read from `vercel link`) — the web and platform project ids are stored as two
-distinct GitHub Environment variables (`VERCEL_PROJECT_ID_WEB` /
-`VERCEL_PROJECT_ID_PLATFORM`).
+Vercel (needed for **both** environments — the web app, the platform and the
+worker each deploy via the Vercel CLI in CI): `<VERCEL_TOKEN>` (account token)
+and `<VERCEL_ORG_ID>` are shared across all six projects; `<VERCEL_PROJECT_ID>`
+is **per project** (`web-*`, `platform-*` and `worker-*`, each read from
+`vercel link`) — stored as three distinct GitHub Environment variables
+(`VERCEL_PROJECT_ID_WEB` / `VERCEL_PROJECT_ID_PLATFORM` /
+`VERCEL_PROJECT_ID_WORKER`).
 
 ---
 
@@ -245,8 +245,8 @@ requests for the max age, billed as ordinary usage.
         `VERCEL_PROJECT_ID` from `.vercel/project.json` → this is
         `VERCEL_PROJECT_ID_WORKER` for the `development` GitHub Environment.
         (Then delete the local `.vercel/` dir.)
-- [ ] **`worker-prod`** — same; no deploy job reads its id yet, since
-      `deploy-production.yml` deploys web and platform only.
+- [ ] **`worker-prod`** — same; its id is `VERCEL_PROJECT_ID_WORKER` for the
+      `production` GitHub Environment.
 
 #### Tenant subdomains — the wildcard and the domains that beat it
 
@@ -602,7 +602,7 @@ names, so their block below applies to **both** environments rather than only to
 - [ ] Variable `VERCEL_ORG_ID` = `<VERCEL_ORG_ID>`
 - [ ] Variable `VERCEL_PROJECT_ID_WEB` = `<VERCEL_PROJECT_ID>` (**web-dev**)
 - [ ] Variable `VERCEL_PROJECT_ID_PLATFORM` = `<VERCEL_PROJECT_ID>` (**platform-dev**)
-      — the `deploy-platform` job's target; until it's set that job no-ops green.
+      — the `deploy-platform` job's target; unset, that job fails naming it.
 - [ ] Variable `VERCEL_PROJECT_ID_WORKER` = `<VERCEL_PROJECT_ID>` (**worker-dev**)
       — the `deploy-worker` job's target; unset, that job fails naming it.
 - [ ] Secrets `VERCEL_AUTOMATION_BYPASS_SECRET_WEB`, `_PLATFORM` and `_WORKER`
@@ -627,9 +627,13 @@ names, so their block below applies to **both** environments rather than only to
 - [ ] Variable `VERCEL_ORG_ID` = `<VERCEL_ORG_ID>`
 - [ ] Variable `VERCEL_PROJECT_ID_WEB` = `<VERCEL_PROJECT_ID>` (**web-prod**)
 - [ ] Variable `VERCEL_PROJECT_ID_PLATFORM` = `<VERCEL_PROJECT_ID>` (**platform-prod**)
-      — the `deploy-platform` job's target; until it's set that job no-ops green.
-- [ ] Secrets `VERCEL_AUTOMATION_BYPASS_SECRET_WEB` and `_PLATFORM` = each prod
-      project's Protection Bypass for Automation secret.
+      — the `deploy-platform` job's target; unset, that job fails naming it.
+- [ ] Variable `VERCEL_PROJECT_ID_WORKER` = `<VERCEL_PROJECT_ID>` (**worker-prod**)
+      — the `deploy-worker` job's target; unset, that job fails naming it.
+- [ ] Secrets `VERCEL_AUTOMATION_BYPASS_SECRET_WEB`, `_PLATFORM` and `_WORKER`
+      = each prod project's Protection Bypass for Automation secret.
+- [ ] Secret `CANARY_SECRET` = the worker-prod project's own `CANARY_SECRET`
+      — the `deploy-worker` canary; unset, that job fails naming it.
 - [ ] Variable `BACKUP_R2_ENDPOINT` = `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`
       and Variable `BACKUP_R2_BUCKET` = the backup bucket's name; Secrets
       `BACKUP_R2_ACCESS_KEY_ID` and `BACKUP_R2_SECRET_ACCESS_KEY` = the
@@ -1032,9 +1036,8 @@ development error would page as a production one. `web-dev` and
 `platform-dev` get them only for the rehearsal in 8e, and at launch the vars
 come off `web-dev`, `platform-dev` and `worker-dev`, each redeployed.
 
-- [ ] **`worker-prod`** — once a deploy job ships it, set the three vars there,
-      Production target, and redeploy. Until then the worker sends nothing to
-      Loki.
+- [ ] **`worker-prod`** — set the three vars there too, Production target, and
+      redeploy.
 
 | Variable        | Value                            | Vercel type               |
 | --------------- | -------------------------------- | ------------------------- |
@@ -1252,16 +1255,15 @@ gate`, which fails with `No app was promoted`, naming every job that did
    each project's Deployment Protection settings and store each secret on the
    `development` and `production` GitHub Environments as
    `VERCEL_AUTOMATION_BYPASS_SECRET_WEB`, `VERCEL_AUTOMATION_BYPASS_SECRET_PLATFORM`
-   and `VERCEL_AUTOMATION_BYPASS_SECRET_WORKER` (development only — the worker
-   has no production deploy job). The script sends the app's own secret as
+   and `VERCEL_AUTOMATION_BYPASS_SECRET_WORKER`. The script sends the app's own secret as
    `x-vercel-protection-bypass`.
 
    **The worker must also run a workflow before it goes live.** With
    `CANARY_PATH` set, the worker stage job calls `/api/canary` on the staged
    deployment (bypass header plus `Authorization: Bearer $CANARY_SECRET`,
    90 s limit). Anything but 200 fails the job, so no app is promoted. Store
-   the worker-dev project's `CANARY_SECRET` on the `development` GitHub
-   Environment too; the job fails and names it when it is missing.
+   each worker project's `CANARY_SECRET` on its `development` or `production`
+   GitHub Environment too; the job fails and names it when it is missing.
 
 Concurrency is scoped **per job**, not workflow-wide. `changes` / `verify` /
 `deploy-*` each keep `cancel-in-progress: true`, so a newer merge still
@@ -1318,19 +1320,24 @@ There are **no PR preview deployments** — deploys happen only on merge to
    unset or malformed. A missing `DATABASE_URL_UNPOOLED` likewise **fails the
    job**, naming that secret, rather than skipping its steps (#2734) — same
    reasoning as `migrate` above, with the `pg_dump` backup skipped alongside
-   the migration. `deploy-web` and `deploy-platform` `need` it (the Studio never
+   the migration. `deploy-web`, `deploy-platform` and `deploy-worker` `need` it (the Studio never
    touches Postgres). See `.claude/agents/db.md`'s "Migrations" section.
 4. **`deploy-web`** (Stage prod web) → stages `web-prod` via the Vercel CLI,
    through the same start check as dev (`vercel pull → build --prod`, then
    `scripts/vercel-deploy-checked.sh stage`).
 5. **`deploy-platform`** (Stage prod platform) → stages `platform-prod`, same
-   mechanism. A tag is a deliberate full release, so both apps deploy — there
-   is no change detection on the production side.
-6. **`promote`** (Promote prod apps) → promotes both apps only when both
-   stage jobs passed; a failed or skipped stage job promotes neither.
+   mechanism. A tag is a deliberate full release, so all three apps deploy —
+   there is no change detection on the production side.
+6. **`deploy-worker`** (Stage prod worker) → stages `worker-prod`, same
+   mechanism, checked at `/api/inactivity-sweep` and then by the `/api/canary`
+   run described under dev. It fails naming `VERCEL_PROJECT_ID_WORKER`,
+   `VERCEL_AUTOMATION_BYPASS_SECRET_WORKER` or `CANARY_SECRET` when one is
+   empty.
+7. **`promote`** (Promote prod apps) → promotes the three apps only when every
+   stage job passed; a failed or skipped stage job promotes none.
 
 `deploy-web` `needs: [full-gate,
-migrate, migrate-db]`; `deploy-platform` `needs: [full-gate, migrate-db]` — so **new
+migrate, migrate-db]`; `deploy-platform` and `deploy-worker` both have `needs: [full-gate, migrate-db]` — so **new
 code is never served before pending migrations run**; a failed or
 reviewer-rejected `migrate`/`migrate-db` skips the deploy(s) that depend on
 it, leaving the old code serving the old (un-migrated) data.

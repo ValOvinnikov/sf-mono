@@ -14,8 +14,8 @@ name: Deploy Development
 # native Git integration is disabled for every deployed project declaratively via
 # each app's own vercel.json `git.deploymentEnabled: false` (#445) so nothing
 # deploys pre-merge or ungated — every dev deploy goes through this workflow.
-# deploy-production.yml deploys web and platform unconditionally (a tag is a
-# deliberate full release).
+# deploy-production.yml deploys web, platform and worker unconditionally (a tag
+# is a deliberate full release).
 #
 # TEMPORARY (2026-09-04): automatic deploy-on-merge is disabled to stay inside
 # the Vercel metered-usage allowance during a low-development stretch. Dev
