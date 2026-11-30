@@ -46,13 +46,12 @@ export function listQaUsers(tenants: TTenant[]): TQaUser[] {
     app: AUTH_APP.PLATFORM,
     grant: { adminRole },
   }));
-  const members = tenants.flatMap((tenant) => [
-    tenantMember(tenant, MEMBERSHIP_ROLE.OWNER),
+  const readers = tenants.map((tenant) =>
     tenantMember(tenant, MEMBERSHIP_ROLE.READER),
-  ]);
+  );
   const editor = editorTenant
     ? [tenantMember(editorTenant, MEMBERSHIP_ROLE.EDITOR)]
     : [];
 
-  return [...operators, ...members, ...editor];
+  return [...operators, ...readers, ...editor];
 }

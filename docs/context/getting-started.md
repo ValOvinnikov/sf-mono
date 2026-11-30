@@ -53,13 +53,14 @@ Scope to one workspace with `pnpm --filter <name>`, e.g.
 ## Signing in as a QA user
 
 `db:seed-qa-users` gives tests a signed-in session per QA user on the
-development database, with no inbox. It creates (or reuses) the users, grants
-their roles, replaces each user's session, and prints every session token
-once:
+development database, with no inbox. It creates (or reuses) these QA users,
+grants their roles, replaces each one's session, and prints every token once:
 
 - a super admin, an admin and a moderator;
-- for each `--tenant`: an owner and a site reader; the first one also gets an
-  editor.
+- a site reader for each `--tenant`, and an editor on the first one.
+
+Each `--tenant` keeps its one existing owner: the script adds a platform
+session for that owner's account and leaves the owner's other sessions alone.
 
 ```bash
 set -a && source apps/web/.env.local && set +a
@@ -70,8 +71,9 @@ DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-users
 ```
 
 It exits before writing anything unless `DATABASE_URL`'s host is
-`DEVELOPMENT_DB_HOST`, or if a `--tenant` domain serves no tenant. Set a
-printed token as that app's session cookie on its host:
+`DEVELOPMENT_DB_HOST`, or if a `--tenant` domain serves no tenant or names a
+tenant with no owner account yet. Set a printed token as that app's session
+cookie on its host:
 
 | App        | Cookie (deployed)                        | Cookie (`localhost`)            |
 | ---------- | ---------------------------------------- | ------------------------------- |
@@ -79,7 +81,7 @@ printed token as that app's session cookie on its host:
 | `SITE`     | `__Secure-authjs.session-token`          | `authjs.session-token`          |
 
 A site token signs its reader in on that QA site only; the platform treats it
-as no session. Running the script again revokes the previous tokens. The
+as no session. Running the script again revokes the QA users' previous tokens. The
 magic-link, Google and GitHub sign-in flows themselves stay manual checks.
 
 ## Dev ports

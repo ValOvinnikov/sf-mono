@@ -1,22 +1,37 @@
-import type { TTenant } from '@shinefold/db/schema/tenants';
+import { AUTH_APP, type TAuthApp } from '@shinefold/config/constants';
 
 import { grantQaUser } from './grant-qa-user';
-import { listQaUsers, type TQaUser } from './qa-users';
-import { replaceQaSession } from './replace-qa-session';
+import { createQaSession, replaceQaSession } from './qa-session';
+import { listQaUsers } from './qa-users';
+import type { TQaTenant } from './resolve-qa-tenant';
 import { upsertQaUser } from './upsert-qa-user';
 
-export type TSeededQaUser = TQaUser & { sessionToken: string };
+export type TSeededSession = {
+  email: string;
+  app: TAuthApp;
+  sessionToken: string;
+};
 
+// An owner is a real account, so its other sessions are kept rather than replaced.
 export async function seedQaUsers(
-  tenants: TTenant[],
-): Promise<TSeededQaUser[]> {
-  const seeded: TSeededQaUser[] = [];
+  qaTenants: TQaTenant[],
+): Promise<TSeededSession[]> {
+  const seeded: TSeededSession[] = [];
 
-  for (const qaUser of listQaUsers(tenants)) {
-    const { id } = await upsertQaUser(qaUser.email);
-    await grantQaUser(id, qaUser.grant);
-    const sessionToken = await replaceQaSession(id, qaUser.app);
-    seeded.push({ ...qaUser, sessionToken });
+  for (const { email, app, grant } of listQaUsers(
+    qaTenants.map(({ tenant }) => tenant),
+  )) {
+    const { id } = await upsertQaUser(email);
+    await grantQaUser(id, grant);
+    seeded.push({ email, app, sessionToken: await replaceQaSession(id, app) });
+  }
+
+  for (const { owner, ownerEmail } of qaTenants) {
+    seeded.push({
+      email: ownerEmail,
+      app: AUTH_APP.PLATFORM,
+      sessionToken: await createQaSession(owner.id, AUTH_APP.PLATFORM),
+    });
   }
 
   return seeded;

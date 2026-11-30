@@ -31,19 +31,15 @@ describe(listQaUsers, () => {
     );
   });
 
-  it('gives the first tenant an owner, an editor and a site reader', () => {
-    expect(grantsOf(MOCK_FIRST_TENANT.id)).toEqual(
-      expect.arrayContaining([
-        { role: MEMBERSHIP_ROLE.OWNER, app: AUTH_APP.PLATFORM },
-        { role: MEMBERSHIP_ROLE.EDITOR, app: AUTH_APP.PLATFORM },
-        { role: MEMBERSHIP_ROLE.READER, app: AUTH_APP.SITE },
-      ]),
-    );
+  it('gives the first tenant a site reader and an editor', () => {
+    expect(grantsOf(MOCK_FIRST_TENANT.id)).toEqual([
+      { role: MEMBERSHIP_ROLE.READER, app: AUTH_APP.SITE },
+      { role: MEMBERSHIP_ROLE.EDITOR, app: AUTH_APP.PLATFORM },
+    ]);
   });
 
-  it('gives every other tenant an owner and a site reader only', () => {
+  it('gives every other tenant a site reader only', () => {
     expect(grantsOf(MOCK_SECOND_TENANT.id)).toEqual([
-      { role: MEMBERSHIP_ROLE.OWNER, app: AUTH_APP.PLATFORM },
       { role: MEMBERSHIP_ROLE.READER, app: AUTH_APP.SITE },
     ]);
   });
