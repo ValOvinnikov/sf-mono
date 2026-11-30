@@ -1,13 +1,22 @@
+import { isDefined } from 'remeda';
+
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type {
   Page_landing,
   Template_landing,
 } from '@shinefold/config/sanity/generated/types';
 
+import { buildQaAuthoredModules } from './qa-authored-modules';
+import { buildQaBorrowedModules } from './qa-borrowed-modules';
 import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
 import { qaMetaTitle } from './qa-meta-title';
-import { QA_MODULE_PAGES, type TQaModulePage } from './qa-module-page-list';
+import {
+  QA_GROWTH_MODULE_PAGE,
+  QA_MODULE_PAGES,
+  type TQaModulePage,
+} from './qa-module-page-list';
+import { QA_POST_IDS } from './qa-posts';
 import type { TStarterPage } from './starter-document';
 import type { TStarterTemplate } from './starter-document-shape';
 import { moduleSlot, reference, slug } from './starter-fields';
@@ -17,9 +26,18 @@ import { buildSectionPages } from './starter-section-pages';
 const MODULES_SECTION_TITLE = 'Modules';
 export const MODULES_SECTION_SLUG = 'modules';
 
+type TQaModuleInput = Omit<
+  Parameters<typeof buildQaBorrowedModules>[0],
+  'rootIds'
+>;
+
+const rootIds = (pages: readonly TQaModulePage[]): string[] =>
+  pages.flatMap(({ hero, module }) => [hero, module?.id].filter(isDefined));
+
 function buildModulePage(
   locale: TLocaleIsoCode,
   { key, title, hero, module }: TQaModulePage,
+  parentId?: string,
 ): TQaDocumentUnion[] {
   const pageId = `${QA_DOCUMENT_IDS.MODULE_PAGE_PREFIX}${key}`;
   const templateId = `${QA_DOCUMENT_IDS.MODULE_TEMPLATE_PREFIX}${key}`;
@@ -44,13 +62,13 @@ function buildModulePage(
         metaTitle: qaMetaTitle(title),
         metaDescription: `QA fixture page for the ${title} module.`,
       }),
-      parent: reference(QA_DOCUMENT_IDS.MODULES_PAGE),
+      ...(parentId && { parent: reference(parentId) }),
       slug: slug(key),
     } satisfies TStarterPage<Page_landing>,
   ];
 }
 
-export function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
+function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
   return [
     ...buildSectionPages({
       locale,
@@ -73,6 +91,30 @@ export function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
       pages: [],
       hasSectionNavigation: true,
     }),
-    ...QA_MODULE_PAGES.flatMap((page) => buildModulePage(locale, page)),
+    ...QA_MODULE_PAGES.flatMap((page) =>
+      buildModulePage(locale, page, QA_DOCUMENT_IDS.MODULES_PAGE),
+    ),
+  ];
+}
+
+export function buildQaEveryModule(input: TQaModuleInput): TQaDocumentUnion[] {
+  const { locale } = input.starter;
+
+  return [
+    ...buildQaBorrowedModules({ ...input, rootIds: rootIds(QA_MODULE_PAGES) }),
+    ...buildQaAuthoredModules(locale, QA_POST_IDS),
+    ...buildQaModulePages(locale),
+  ];
+}
+
+export function buildQaGrowthModulePage(
+  input: TQaModuleInput,
+): TQaDocumentUnion[] {
+  return [
+    ...buildQaBorrowedModules({
+      ...input,
+      rootIds: rootIds([QA_GROWTH_MODULE_PAGE]),
+    }),
+    ...buildModulePage(input.starter.locale, QA_GROWTH_MODULE_PAGE),
   ];
 }

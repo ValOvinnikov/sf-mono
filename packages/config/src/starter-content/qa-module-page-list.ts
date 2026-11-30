@@ -14,6 +14,14 @@ export type TQaModulePage = {
 const ids = STARTER_DOCUMENT_IDS;
 const qaIds = QA_DOCUMENT_IDS;
 
+const STATS_MODULE = { id: ids.BUSINESS_STATS, type: 'module_stats' } as const;
+
+export const QA_GROWTH_MODULE_PAGE: TQaModulePage = {
+  key: 'growth-stats',
+  title: 'Stats',
+  module: STATS_MODULE,
+};
+
 export const QA_MODULE_PAGES: readonly TQaModulePage[] = [
   { key: 'hero-blog', title: 'Blog Hero', hero: ids.BLOG_HERO },
   { key: 'hero-statement', title: 'Statement Hero', hero: ids.BUSINESS_HERO },
@@ -68,11 +76,7 @@ export const QA_MODULE_PAGES: readonly TQaModulePage[] = [
     title: 'Team',
     module: { id: ids.BUSINESS_TEAM, type: 'module_team' },
   },
-  {
-    key: 'stats',
-    title: 'Stats',
-    module: { id: ids.BUSINESS_STATS, type: 'module_stats' },
-  },
+  { key: 'stats', title: 'Stats', module: STATS_MODULE },
   {
     key: 'timeline',
     title: 'Timeline',
