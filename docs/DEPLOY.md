@@ -17,34 +17,41 @@ needs to run.
 Architecture rationale lives in `SPEC.md` §13 and
 `docs/archive/superpowers/specs/2026-07-13-multi-env-release-pipeline-design.md`.
 
-> **Each environment is a separate Sanity project** (one per environment) — not
-> one project with two datasets. Project ids stay **env-driven and are never
-> committed** (this repo hardcodes no Sanity ids — see `<DEV_PROJECT_ID>` /
-> `<PRD_PROJECT_ID>` below). Because Sanity **tokens are project-scoped**, dev and
-> prod each need their own read + deploy tokens, wired as **environment-scoped**
-> GitHub secrets/variables (the `development` / `production` GitHub Environments),
-> not repo-level. `web-dev` and `web-prod` likewise point
-> `NEXT_PUBLIC_SANITY_PROJECT_ID` at different project ids.
+> **Each environment has its own console Sanity project** — not one project with
+> two datasets — and production's sits in its own Sanity organisation, so the
+> dev org's management token cannot reach production's tenant projects. Project
+> ids stay **env-driven and are never committed** (this repo hardcodes no Sanity
+> ids — see `<DEV_PROJECT_ID>` / `<PRD_PROJECT_ID>` below), and tokens are
+> project-scoped, wired as **environment-scoped** GitHub secrets/variables (the
+> `development` / `production` GitHub Environments).
+>
+> **Production's console project is an empty placeholder.** In production web
+> serves tenant hosts only (`isPlatformFallbackHost` is false), so nothing reads
+> its content. `web-prod` still needs its id and the dataset `production` —
+> that dataset name is what switches web into production mode — and every
+> release's content-migration job backs it up and migrates it with
+> `<PRD_MIGRATE_TOKEN>`. It has no read token and no webhook: the worker creates
+> each tenant's own project, tokens and revalidation webhook.
 
 ---
 
 ## Environment matrix
 
-| Concern                   | Development                       | Production                         |
-| ------------------------- | --------------------------------- | ---------------------------------- |
-| Sanity project            | separate dev project (id via env) | separate prod project (id via env) |
-| Sanity dataset            | `development`                     | `production`                       |
-| Vercel project (web)      | `web-dev`                         | `web-prod`                         |
-| Vercel project (platform) | `platform-dev`                    | `platform-prod`                    |
-| Vercel project (worker)   | `worker-dev`                      | `worker-prod`                      |
-| Web URL (initial)         | `<DEV_WEB_URL>`                   | `<PRD_WEB_URL>`                    |
-| Platform URL (initial)    | `<DEV_PLATFORM_URL>`              | `<PRD_PLATFORM_URL>`               |
-| Deploy trigger            | push/merge to `main`              | push git tag `v*`                  |
-| Web deploy                | Vercel CLI (GitHub Actions)       | Vercel CLI (GitHub Actions)        |
-| Platform deploy           | Vercel CLI (GitHub Actions)       | Vercel CLI (GitHub Actions)        |
-| CI gate before deploy     | `verify` job on `main`            | Full gate on the `v*` tag          |
-| Revalidation webhook      | dev → dev site                    | prod → prod site                   |
-| Function region           | `lhr1` (London)                   | `lhr1` (London)                    |
+| Concern                   | Development                       | Production                        |
+| ------------------------- | --------------------------------- | --------------------------------- |
+| Sanity project            | separate dev project (id via env) | empty placeholder in the prod org |
+| Sanity dataset            | `development`                     | `production`                      |
+| Vercel project (web)      | `web-dev`                         | `web-prod`                        |
+| Vercel project (platform) | `platform-dev`                    | `platform-prod`                   |
+| Vercel project (worker)   | `worker-dev`                      | `worker-prod`                     |
+| Web URL (initial)         | `<DEV_WEB_URL>`                   | `<PRD_WEB_URL>`                   |
+| Platform URL (initial)    | `<DEV_PLATFORM_URL>`              | `<PRD_PLATFORM_URL>`              |
+| Deploy trigger            | push/merge to `main`              | push git tag `v*`                 |
+| Web deploy                | Vercel CLI (GitHub Actions)       | Vercel CLI (GitHub Actions)       |
+| Platform deploy           | Vercel CLI (GitHub Actions)       | Vercel CLI (GitHub Actions)       |
+| CI gate before deploy     | `verify` job on `main`            | Full gate on the `v*` tag         |
+| Revalidation webhook      | dev → dev site                    | per tenant, created by the worker |
+| Function region           | `lhr1` (London)                   | `lhr1` (London)                   |
 
 > **Function region.** Every app's `vercel.json` pins its functions to
 > `lhr1`, next to Neon (`eu-west-2`). A function in another region pays a
@@ -78,7 +85,7 @@ within this doc; the real values live in GitHub / Vercel / local `.env` and are
 | ------------------------------------------------------ | -------------------------- | -------------------------- |
 | Sanity project id (public)                             | `<DEV_PROJECT_ID>`         | `<PRD_PROJECT_ID>`         |
 | Sanity dataset                                         | `development`              | `production`               |
-| Sanity **Viewer** token                                | `<DEV_READ_TOKEN>`         | `<PRD_READ_TOKEN>`         |
+| Sanity **Viewer** token                                | `<DEV_READ_TOKEN>`         | none                       |
 | Sanity **Migrate** token (Editor)                      | `<DEV_MIGRATE_TOKEN>`      | `<PRD_MIGRATE_TOKEN>`      |
 | Revalidate secret (`openssl rand -hex 32`)             | `<DEV_REVALIDATE_SECRET>`  | `<PRD_REVALIDATE_SECRET>`  |
 | Site-config revalidate secret (`openssl rand -hex 32`) | `<DEV_SITE_CONFIG_SECRET>` | `<PRD_SITE_CONFIG_SECRET>` |
@@ -111,7 +118,8 @@ project-scoped, so mint them **inside** the matching project):
       (visibility public is fine).
 - [ ] **API → Project ID:** copy → `<DEV_PROJECT_ID>` / `<PRD_PROJECT_ID>`.
 - [ ] **API → Tokens → Add API token** (per project):
-  - [ ] `web-read` — permission **Viewer** → `<DEV_READ_TOKEN>` / `<PRD_READ_TOKEN>`.
+  - [ ] `web-read` (dev project only) — permission **Viewer** →
+        `<DEV_READ_TOKEN>`.
   - [ ] `ci-migrate` — permission **Editor** → `<DEV_MIGRATE_TOKEN>` / `<PRD_MIGRATE_TOKEN>`.
         (Content migrations mutate documents; a read-only token can't. Least
         privilege, scoped to migrations only.)
@@ -270,21 +278,22 @@ and `deploy-production.yml` both run `vercel pull --environment=production`
 before `vercel build`, so a var scoped only to Preview/Development is never
 pulled, and — for a required key like `DATABASE_URL` — the app fails at its
 eager `@shinefold/db` validation rather than silently degrading; same reasoning as
-the Preview-scope note below) — same six keys per project; each project
-points at its **own** Sanity project, so the id / dataset / URL / tokens all
-differ:
+the Preview-scope note below) — each project points at its **own** console
+Sanity project, so the id / dataset / URL / secrets all differ:
 
 | Key                             | `web-dev` value            | `web-prod` value           |
 | ------------------------------- | -------------------------- | -------------------------- |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | `<DEV_PROJECT_ID>`         | `<PRD_PROJECT_ID>`         |
 | `NEXT_PUBLIC_SANITY_DATASET`    | `development`              | `production`               |
 | `NEXT_PUBLIC_SITE_URL`          | `https://<DEV_WEB_URL>`    | `https://<PRD_WEB_URL>`    |
-| `SANITY_API_READ_TOKEN`         | `<DEV_READ_TOKEN>`         | `<PRD_READ_TOKEN>`         |
+| `SANITY_API_READ_TOKEN`         | `<DEV_READ_TOKEN>`         | unset                      |
 | `SANITY_REVALIDATE_SECRET`      | `<DEV_REVALIDATE_SECRET>`  | `<PRD_REVALIDATE_SECRET>`  |
 | `SITE_CONFIG_REVALIDATE_SECRET` | `<DEV_SITE_CONFIG_SECRET>` | `<PRD_SITE_CONFIG_SECRET>` |
 
-> `SANITY_API_READ_TOKEN` is server-only (never exposed to the browser). Each
-> project uses the Viewer token minted in its own Sanity project.
+> `SANITY_API_READ_TOKEN` is server-only (never exposed to the browser) and is
+> the dev console project's Viewer token. `web-prod` leaves it unset: it never
+> reads its placeholder console project, and tenant reads use each tenant's own
+> token.
 
 > **Nothing here belongs in the Preview scope.** All four pipeline projects
 > disable Git auto-deploy, so none of them ever produces a preview
@@ -878,18 +887,21 @@ key can read a backup, so it never goes in a Secret, a Variable or the repo.
 
 ### 5. Sanity — revalidation webhooks · API → Webhooks → Create webhook
 
-Create **two** (the route `/api/revalidate` already exists):
+Create **one**, on the dev console project (the route `/api/revalidate`
+already exists). Production's placeholder console project gets none: nothing
+renders its content, and the worker creates each tenant's webhook with its
+own secret.
 
-| Field       | dev webhook                            | prod webhook                           |
-| ----------- | -------------------------------------- | -------------------------------------- |
-| Name        | `revalidate dev`                       | `revalidate prod`                      |
-| URL         | `https://<DEV_WEB_URL>/api/revalidate` | `https://<PRD_WEB_URL>/api/revalidate` |
-| Dataset     | `development`                          | `production`                           |
-| Trigger     | Create · Update · Delete               | Create · Update · Delete               |
-| HTTP method | `POST`                                 | `POST`                                 |
-| API version | `v2021-03-25` (or later)               | `v2021-03-25` (or later)               |
-| Projection  | `{_type, _id, "slug": slug.current}`   | `{_type, _id, "slug": slug.current}`   |
-| Secret      | `<DEV_REVALIDATE_SECRET>`              | `<PRD_REVALIDATE_SECRET>`              |
+| Field       | dev webhook                            |
+| ----------- | -------------------------------------- |
+| Name        | `revalidate dev`                       |
+| URL         | `https://<DEV_WEB_URL>/api/revalidate` |
+| Dataset     | `development`                          |
+| Trigger     | Create · Update · Delete               |
+| HTTP method | `POST`                                 |
+| API version | `v2021-03-25` (or later)               |
+| Projection  | `{_type, _id, "slug": slug.current}`   |
+| Secret      | `<DEV_REVALIDATE_SECRET>`              |
 
 ### 5a. Resend — delivery-event webhook · Resend → Webhooks → Add webhook
 
