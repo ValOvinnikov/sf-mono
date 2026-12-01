@@ -1,23 +1,13 @@
 import { getDb } from '@shinefold/db/client';
-import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
+import { type TContentCopy } from '@shinefold/db/constants';
 import { liveDocumentsWithCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  referencesReadFromCopy,
+  referringDocumentJoin,
+} from '@shinefold/db/queries/content-documents/content-document-referrers';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
-import { and, asc, eq, isNull, or } from 'drizzle-orm';
-
-function referencesReadFromCopy(copy: TContentCopy) {
-  const publishedReferences = eq(
-    contentReferences.copy,
-    CONTENT_COPY.PUBLISHED,
-  );
-
-  return copy === CONTENT_COPY.PUBLISHED
-    ? publishedReferences
-    : or(
-        eq(contentReferences.copy, CONTENT_COPY.DRAFT),
-        and(publishedReferences, isNull(contentDocuments.draft)),
-      );
-}
+import { and, asc, eq } from 'drizzle-orm';
 
 export async function listContentDocumentReferrers(
   tenantId: string,
@@ -28,13 +18,7 @@ export async function listContentDocumentReferrers(
   const rows = await getDb()
     .selectDistinct({ id: contentReferences.fromId })
     .from(contentReferences)
-    .innerJoin(
-      contentDocuments,
-      and(
-        eq(contentDocuments.tenantId, contentReferences.tenantId),
-        eq(contentDocuments.id, contentReferences.fromId),
-      ),
-    )
+    .innerJoin(contentDocuments, referringDocumentJoin)
     .where(
       and(
         liveDocumentsWithCopy(tenantId, copy),

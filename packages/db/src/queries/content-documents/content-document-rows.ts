@@ -23,7 +23,7 @@ type TNullableRowFields = {
   translationGroupId: TMaybeNull<string>;
 };
 
-const TRANSLATION_METADATA_TYPE = 'translation.metadata';
+export const TRANSLATION_METADATA_TYPE = 'translation.metadata';
 const PATH_SEPARATOR = '.';
 
 const translationGroups = alias(contentDocuments, 'translation_groups');
