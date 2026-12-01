@@ -1,4 +1,4 @@
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
@@ -58,10 +58,12 @@ describe(listPageRows, () => {
         orderRank: MOCK_ORDER_RANK,
         modules: [{ _key: MOCK_ORDER_RANK, _ref: MOCK_TEMPLATE_ID }],
         seo: { title: MOCK_DRAFT_TITLE },
+        sectionNavigation: true,
       }),
       published: buildLandingPage(
         MOCK_PUBLISHED_SLUG,
         MOCK_PUBLISHED_PARENT_ID,
+        { sectionNavigation: false },
       ),
     });
 
@@ -83,6 +85,7 @@ describe(listPageRows, () => {
         orderRank: MOCK_ORDER_RANK,
         templateId: MOCK_TEMPLATE_ID,
         taxonomyId: undefined,
+        hasSectionNavigation: true,
       },
     ]);
   });
@@ -105,6 +108,23 @@ describe(listPageRows, () => {
     });
   });
 
+  it('follows the draft when it turns Section navigation off', async () => {
+    await insertTestContentDocument(db(), tenant().id, {
+      draft: buildLandingPage(MOCK_DRAFT_SLUG, MOCK_DRAFT_PARENT_ID, {
+        sectionNavigation: false,
+      }),
+      published: buildLandingPage(
+        MOCK_PUBLISHED_SLUG,
+        MOCK_PUBLISHED_PARENT_ID,
+        { sectionNavigation: true },
+      ),
+    });
+
+    const [row] = await listPageRows(tenant().id);
+
+    expect(row?.hasSectionNavigation).toBe(false);
+  });
+
   it.each([
     ['page_topic', { topic: { _ref: MOCK_TOPIC_ID } }, MOCK_TOPIC_ID],
     ['page_tag', { tag: { _ref: MOCK_TAG_ID } }, MOCK_TAG_ID],
@@ -123,7 +143,7 @@ describe(listPageRows, () => {
 
   it('leaves out posts and documents that are not pages', async () => {
     await insertTestContentDocument(db(), tenant().id, {
-      published: buildTestContentDocument({ _type: 'page_post' }),
+      published: buildTestContentDocument({ _type: POST_PAGE_TYPE }),
     });
     await insertTestContentDocument(db(), tenant().id, {
       published: buildTestContentDocument({

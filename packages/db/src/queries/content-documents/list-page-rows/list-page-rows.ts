@@ -1,3 +1,4 @@
+import { POST_PAGE_TYPE, TRANSLATED_PAGES } from '@shinefold/config/constants';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -19,22 +20,12 @@ export type TPageListRow = TContentDocumentListRow & {
   orderRank: TMaybeUndefined<string>;
   templateId: TMaybeUndefined<string>;
   taxonomyId: TMaybeUndefined<string>;
+  hasSectionNavigation: boolean;
 };
 
-const LISTED_PAGE_TYPES = [
-  'page_home',
-  'page_landing',
-  'page_postIndex',
-  'page_topic',
-  'page_topicIndex',
-  'page_tag',
-  'page_tagIndex',
-  'page_privacyIndex',
-  'page_privacyDocument',
-  'page_legalIndex',
-  'page_legalDocument',
-  'page_cookieStatement',
-];
+const LISTED_PAGE_TYPES = TRANSLATED_PAGES.filter(
+  ({ type }) => type !== POST_PAGE_TYPE,
+).map(({ type }) => type);
 
 const PAGE_TITLE_PATH = 'title';
 
@@ -53,6 +44,10 @@ export async function listPageRows(tenantId: string): Promise<TPageListRow[]> {
       taxonomyId: sql<
         TMaybeNull<string>
       >`coalesce(${currentCopyTextAt('topic._ref')}, ${currentCopyTextAt('tag._ref')})`,
+      hasSectionNavigation:
+        sql`coalesce((${currentCopyTextAt('sectionNavigation')})::boolean, false)`.mapWith(
+          Boolean,
+        ),
     })
     .from(contentDocuments)
     .where(
