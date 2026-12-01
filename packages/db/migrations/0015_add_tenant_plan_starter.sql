@@ -1,1 +1,0 @@
-ALTER TYPE "public"."tenant_plan" ADD VALUE 'STARTER' BEFORE 'GROWTH';
