@@ -1,5 +1,5 @@
 const MOCK_INTERVAL_HOURS = '6';
-const MOCK_INVALID_INTERVAL_HOURS = ['0', '25', '6.5', 'six'];
+const MOCK_INVALID_INTERVAL_HOURS = ['0', '5', '25', '6.5', 'six'];
 
 async function loadEnv() {
   vi.resetModules();
