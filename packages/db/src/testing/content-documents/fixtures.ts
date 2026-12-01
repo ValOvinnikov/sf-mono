@@ -7,7 +7,7 @@ import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 const contentFaker = createMockFaker(83441);
 
 export const MOCK_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
-const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+export const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();

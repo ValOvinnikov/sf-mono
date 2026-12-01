@@ -1,10 +1,10 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isNull as isNullValue } from '@shinefold/utils/primitives';
 import {
   and,
-  type AnyColumn,
   asc,
   eq,
   inArray,
@@ -32,16 +32,6 @@ const PATH_SEPARATOR = '.';
 
 const translationGroups = alias(contentDocuments, 'translation_groups');
 
-function currentCopy({
-  draft,
-  published,
-}: {
-  draft: AnyColumn;
-  published: AnyColumn;
-}): SQL {
-  return sql`coalesce(${draft}, ${published})`;
-}
-
 function parseJsonText(value: TMaybeNull<string>): unknown {
   return isNullValue(value) ? undefined : JSON.parse(value);
 }
@@ -52,7 +42,7 @@ function titleByType(titlePathByType: Record<string, string>): SQL {
       .split(PATH_SEPARATOR)
       .map((segment) => sql`${segment}`);
 
-    return sql`when ${type} then jsonb_extract_path(${currentCopy(contentDocuments)}, ${sql.join(pathSegments, sql`, `)})::text`;
+    return sql`when ${type} then jsonb_extract_path(${currentCopy()}, ${sql.join(pathSegments, sql`, `)})::text`;
   });
 
   return sql`case ${contentDocuments.type} ${sql.join(titleCases, sql` `)} end`;
