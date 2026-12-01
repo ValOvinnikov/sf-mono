@@ -14,7 +14,6 @@ export * from './heading-block-fields';
 export * from './hero-fields';
 export * from './hero-fieldsets';
 export * from './image-fields';
-export * from './index';
 export * from './language-fields';
 export * from './layout-fields';
 export * from './legal-page-kind-field';

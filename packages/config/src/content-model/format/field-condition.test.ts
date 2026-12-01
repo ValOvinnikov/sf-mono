@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { ANSWERS_CASE_TITLE } from '@shinefold/config/testing/content-model/case-title';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
 
@@ -11,7 +12,6 @@ faker.seed(8366);
 
 const MOCK_VARIANT = faker.lorem.word();
 const MOCK_VALUE = faker.lorem.word();
-const CONDITION_CASE_TITLE = 'answers $case';
 
 const conditionCases: {
   case: string;
@@ -71,7 +71,7 @@ const conditionCases: {
 
 describe(isFieldHidden, () => {
   it.each(conditionCases)(
-    CONDITION_CASE_TITLE,
+    ANSWERS_CASE_TITLE,
     ({ condition, scope, expected }) => {
       expect(isFieldHidden({ isHidden: condition }, scope)).toBe(expected);
     },
@@ -80,7 +80,7 @@ describe(isFieldHidden, () => {
 
 describe(isFieldReadOnly, () => {
   it.each(conditionCases)(
-    CONDITION_CASE_TITLE,
+    ANSWERS_CASE_TITLE,
     ({ condition, scope, expected }) => {
       expect(isFieldReadOnly({ isReadOnly: condition }, scope)).toBe(expected);
     },

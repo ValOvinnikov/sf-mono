@@ -68,7 +68,7 @@ export const cardModuleAppearance = ({
   displayMode = false,
   headingAlignment,
   afterHeadingAlignment = [],
-  layout = wideLayoutField,
+  layout = wideLayoutField(),
   hasColumns = true,
 }: TCardModuleAppearanceOptions) =>
   moduleAppearance({

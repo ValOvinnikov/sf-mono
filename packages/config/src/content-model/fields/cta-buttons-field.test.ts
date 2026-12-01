@@ -1,6 +1,8 @@
+import { ANSWERS_CASE_TITLE } from '@shinefold/config/testing/content-model/case-title';
 import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
 
 import { CTA_ACTION_VARIANT } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import {
   isEachActionVariantUnique,
@@ -9,9 +11,7 @@ import {
 
 const { PRIMARY, SECONDARY } = CTA_ACTION_VARIANT;
 
-const CASE_TITLE = 'answers $case';
-
-const toActions = (...variants: (string | undefined)[]) =>
+const toActions = (...variants: TMaybeUndefined<string>[]) =>
   variants.map((variant) => ({ variant }));
 
 const cases: {
@@ -51,6 +51,12 @@ const cases: {
     isPrimaryFirst: true,
   },
   {
+    case: 'a list holding items that are not actions',
+    value: [null, PRIMARY, ...toActions(PRIMARY)],
+    isUnique: true,
+    isPrimaryFirst: false,
+  },
+  {
     case: 'actions without a variant',
     value: toActions(undefined, undefined, PRIMARY),
     isUnique: true,
@@ -59,13 +65,13 @@ const cases: {
 ];
 
 describe(isEachActionVariantUnique, () => {
-  it.each(cases)(CASE_TITLE, ({ value, isUnique }) => {
+  it.each(cases)(ANSWERS_CASE_TITLE, ({ value, isUnique }) => {
     expect(isEachActionVariantUnique(mockFieldScope({ value }))).toBe(isUnique);
   });
 });
 
 describe(isPrimaryActionFirst, () => {
-  it.each(cases)(CASE_TITLE, ({ value, isPrimaryFirst }) => {
+  it.each(cases)(ANSWERS_CASE_TITLE, ({ value, isPrimaryFirst }) => {
     expect(isPrimaryActionFirst(mockFieldScope({ value }))).toBe(
       isPrimaryFirst,
     );

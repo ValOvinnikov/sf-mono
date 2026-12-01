@@ -7,7 +7,7 @@ import {
 import { FIELD_DISPLAY } from '@shinefold/config/constants';
 import type { TValueOf } from '@shinefold/config/utils';
 
-export type TChoiceFieldOptions<TOptions extends TOptionConst> = TFieldBase<
+type TChoiceFieldOptions<TOptions extends TOptionConst> = TFieldBase<
   TValueOf<TOptions>
 >;
 

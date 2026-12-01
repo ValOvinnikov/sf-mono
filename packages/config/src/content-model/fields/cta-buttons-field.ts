@@ -3,18 +3,21 @@ import {
   rule,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
+import { isPlainObject } from '@shinefold/utils/primitives';
 
 import { CONTENT_RULE, CTA_ACTION_VARIANT } from '@shinefold/config/constants';
 
 const toVariants = (value: unknown): readonly unknown[] =>
   Array.isArray(value)
-    ? value.map((member: { variant?: unknown }) => member.variant)
+    ? value.map((member: unknown) =>
+        isPlainObject(member) ? member['variant'] : undefined,
+      )
     : [];
 
 const hasRepeatedVariant = (variants: readonly unknown[]): boolean => {
-  const set = variants.filter(Boolean);
+  const setVariants = variants.filter(Boolean);
 
-  return new Set(set).size !== set.length;
+  return new Set(setVariants).size !== setVariants.length;
 };
 
 export const isEachActionVariantUnique = ({ value }: TFieldScope): boolean =>

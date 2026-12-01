@@ -1,5 +1,6 @@
 import {
   rule,
+  type TContentRuleDescription,
   type TFieldCondition,
 } from '@shinefold/config/content-model/format';
 
@@ -11,15 +12,17 @@ type TBrandVariantFieldOptions = {
   name?: string;
   default?: TBrandVariant;
   isHidden?: TFieldCondition;
+  rules?: readonly TContentRuleDescription[];
 };
 
 export const brandVariantField = ({
   name = 'brandVariant',
   default: defaultValue = BRAND_VARIANT.PRIMARY,
   isHidden,
+  rules = [rule.required()],
 }: TBrandVariantFieldOptions = {}) =>
   dropdownField(name, BRAND_VARIANT, {
     default: defaultValue,
     isHidden,
-    rules: [rule.required()],
+    rules,
   });
