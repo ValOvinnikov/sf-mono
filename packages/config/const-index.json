@@ -5672,6 +5672,22 @@
         "file": "packages/db/src/constants/blocked-signup-identity.ts"
       }
     ],
+    "DRAFT": [
+      {
+        "ref": "CONTENT_COPY.DRAFT",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "PUBLISHED": [
+      {
+        "ref": "CONTENT_COPY.PUBLISHED",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
     "STARTED": [
       {
         "ref": "GRACE_EMAIL.STARTED",

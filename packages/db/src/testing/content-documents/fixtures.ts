@@ -1,0 +1,73 @@
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import * as schema from '@shinefold/db/schema';
+import type { TContentDocument } from '@shinefold/db/schema/content-documents';
+import type { TTestDb } from '@shinefold/db/testing/fixtures';
+import { createMockFaker } from '@shinefold/db/testing/mock-faker';
+
+const contentFaker = createMockFaker(83441);
+
+export const MOCK_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
+export const MOCK_DELETED_AT = contentFaker.date.past();
+
+export function buildTestContentDocument(
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument {
+  return {
+    _id: MOCK_CONTENT_DOCUMENT_ID,
+    _type: MOCK_CONTENT_DOCUMENT_TYPE,
+    language: LOCALE_ISO_CODES.EN,
+    title: contentFaker.lorem.sentence(),
+    ...overrides,
+  };
+}
+
+export async function insertTestContentDocument(
+  db: TTestDb,
+  tenantId: string,
+  copies: Pick<
+    typeof schema.contentDocuments.$inferInsert,
+    'draft' | 'published' | 'deletedAt'
+  >,
+): Promise<void> {
+  const document = copies.draft ?? copies.published;
+
+  await db.insert(schema.contentDocuments).values({
+    tenantId,
+    id: document?._id ?? MOCK_CONTENT_DOCUMENT_ID,
+    type: document?._type ?? MOCK_CONTENT_DOCUMENT_TYPE,
+    ...copies,
+  });
+}
+
+export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
+  const library = {
+    edited: {
+      draft: buildTestContentDocument(),
+      published: buildTestContentDocument(),
+    },
+    published: buildTestContentDocument({
+      _id: MOCK_OTHER_CONTENT_DOCUMENT_ID,
+    }),
+    draftOnly: buildTestContentDocument({
+      _id: MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID,
+    }),
+  };
+
+  await insertTestContentDocument(db, tenantId, library.edited);
+  await insertTestContentDocument(db, tenantId, {
+    published: library.published,
+  });
+  await insertTestContentDocument(db, tenantId, { draft: library.draftOnly });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({
+      _id: MOCK_TRASHED_CONTENT_DOCUMENT_ID,
+    }),
+    deletedAt: MOCK_DELETED_AT,
+  });
+
+  return library;
+}
