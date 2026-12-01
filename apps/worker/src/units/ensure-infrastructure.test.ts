@@ -1,8 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { ERROR_CODE } from '@shinefold/config/constants';
+import { ERROR_CODE, HTTP_STATUS } from '@shinefold/config/constants';
 import {
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
+  type TTenantProvisioningStepStatus,
 } from '@shinefold/db/constants';
 import {
   getTenantById,
@@ -18,6 +19,7 @@ import { mapTenantDomain } from '@worker/steps/map-domain';
 import { persistTenantSanityToken } from '@worker/steps/persist-sanity-token';
 import { MOCK_PROVISION_ENV } from '@worker/testing/provision-env/fake-provision-env';
 import { MOCK_RUN_CONTEXT } from '@worker/testing/run/fixtures';
+import { mockSanityApiError } from '@worker/testing/sanity-api-error/fixtures';
 import {
   MOCK_SANITY_DATASET,
   MOCK_SANITY_PROJECT_ID,
@@ -27,7 +29,7 @@ import {
   mockTenant,
 } from '@worker/testing/tenant/fixtures';
 import { atStepAttempt } from '@worker/testing/workflow/step-attempt';
-import { FatalError } from 'workflow';
+import { FatalError, RetryableError } from 'workflow';
 
 import { ensureInfrastructure } from './ensure-infrastructure';
 
@@ -47,13 +49,19 @@ vi.mock('@worker/steps/map-domain');
 vi.mock('@worker/steps/persist-sanity-token');
 vi.mock('workflow');
 
-function runningSteps(): string[] {
+function stepsWithStatus(status: TTenantProvisioningStepStatus): string[] {
   return vi
     .mocked(updateProvisioningStep)
-    .mock.calls.filter(
-      ([input]) => input.status === TENANT_PROVISIONING_STEP_STATUS.RUNNING,
-    )
+    .mock.calls.filter(([input]) => input.status === status)
     .map(([input]) => input.step);
+}
+
+function failedSteps(): string[] {
+  return stepsWithStatus(TENANT_PROVISIONING_STEP_STATUS.FAILED);
+}
+
+function runningSteps(): string[] {
+  return stepsWithStatus(TENANT_PROVISIONING_STEP_STATUS.RUNNING);
 }
 
 describe(ensureInfrastructure, () => {
@@ -82,23 +90,25 @@ describe(ensureInfrastructure, () => {
     ]);
   });
 
-  it('hands the project created for the tenant to the later steps', async () => {
-    await ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+  describe('after a run against a new tenant', () => {
+    beforeEach(async () => {
+      await ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+    });
 
-    const [persistedTenant] =
-      vi.mocked(persistTenantSanityToken).mock.lastCall ?? [];
-    const [mappedDomain, mapEnv] =
-      vi.mocked(mapTenantDomain).mock.lastCall ?? [];
-    expect(persistedTenant?.sanityProjectId).toBe(MOCK_SANITY_PROJECT_ID);
-    expect(persistedTenant?.sanityDataset).toBe(MOCK_SANITY_DATASET);
-    expect(mappedDomain).toBe(MOCK_TENANT_DOMAIN);
-    expect(mapEnv).toBe(MOCK_PROVISION_ENV);
-  });
+    it('hands the project created for the tenant to the later steps', () => {
+      const [persistedTenant] =
+        vi.mocked(persistTenantSanityToken).mock.lastCall ?? [];
+      const [mappedDomain, mapEnv] =
+        vi.mocked(mapTenantDomain).mock.lastCall ?? [];
+      expect(persistedTenant?.sanityProjectId).toBe(MOCK_SANITY_PROJECT_ID);
+      expect(persistedTenant?.sanityDataset).toBe(MOCK_SANITY_DATASET);
+      expect(mappedDomain).toBe(MOCK_TENANT_DOMAIN);
+      expect(mapEnv).toBe(MOCK_PROVISION_ENV);
+    });
 
-  it('does not unarchive when the tenant has no Sanity project yet', async () => {
-    await ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
-
-    expect(unarchiveSanityProject).not.toHaveBeenCalled();
+    it('does not unarchive when the tenant has no Sanity project yet', () => {
+      expect(unarchiveSanityProject).not.toHaveBeenCalled();
+    });
   });
 
   it('unarchives the existing Sanity project of a reactivated tenant', async () => {
@@ -157,10 +167,19 @@ describe(ensureInfrastructure, () => {
       ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT),
     ).rejects.toBe(failure);
 
-    const statuses = vi
-      .mocked(updateProvisioningStep)
-      .mock.calls.map(([input]) => input.status);
-    expect(statuses).not.toContain(TENANT_PROVISIONING_STEP_STATUS.FAILED);
+    expect(failedSteps()).toEqual([]);
+  });
+
+  it('waits out a rate-limited project creation without failing the step', async () => {
+    vi.mocked(createTenantSanityProject).mockRejectedValue(
+      mockSanityApiError(HTTP_STATUS.TOO_MANY_REQUESTS),
+    );
+
+    await expect(
+      ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT),
+    ).rejects.toThrow(RetryableError);
+
+    expect(failedSteps()).toEqual([]);
   });
 
   it('fails the project step when the tenant cannot be reactivated', async () => {

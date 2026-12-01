@@ -1377,6 +1377,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@worker/constants/provisioning` — `apps/worker/src/constants/provisioning.ts`
 
 - **PROVISION_CLI_RESULT**: `SUCCEEDED`, `FAILED`, `ALREADY_IN_PROGRESS`, `NOT_FOUND`
+- **PROVISIONING_LOG**: `BEGIN_FAILED`=`"provisioning.begin_failed"`
 
 ### `@worker/constants/retention` — `apps/worker/src/constants/retention.ts`
 

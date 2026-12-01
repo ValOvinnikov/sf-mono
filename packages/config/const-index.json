@@ -15276,6 +15276,14 @@
         "file": "apps/worker/src/constants/owner-email.ts"
       }
     ],
+    "provisioning.begin_failed": [
+      {
+        "ref": "PROVISIONING_LOG.BEGIN_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
     "PENDING_SUBSCRIBERS": [
       {
         "ref": "RETENTION_KIND.PENDING_SUBSCRIBERS",

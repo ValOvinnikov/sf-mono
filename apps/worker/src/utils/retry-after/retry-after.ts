@@ -4,8 +4,10 @@ import {
   RETRY_AFTER_SECOND_MS,
 } from '@worker/constants/retry-after';
 
-export function readRetryAfter(response: Response): TMaybeUndefined<Date> {
-  const value = response.headers.get(RETRY_AFTER_HEADER)?.trim();
+export function readRetryAfter({
+  headers,
+}: Pick<Response, 'headers'>): TMaybeUndefined<Date> {
+  const value = headers.get(RETRY_AFTER_HEADER)?.trim();
   if (!value) return undefined;
 
   const date = /^\d+$/.test(value)

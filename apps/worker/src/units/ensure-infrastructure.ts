@@ -14,6 +14,7 @@ import {
   type TUnitContext,
   type TUnitResult,
 } from './run-reported-step';
+import { waitOutSanityRateLimit } from './wait-out-sanity-rate-limit';
 
 export async function ensureInfrastructure(
   tenantId: string,
@@ -48,7 +49,12 @@ export async function ensureInfrastructure(
   ];
 
   for (const { step, run } of phases) {
-    const result = await runReportedStep({ tenantId, ctx, step, run });
+    const result = await runReportedStep({
+      tenantId,
+      ctx,
+      step,
+      run: () => waitOutSanityRateLimit(run, ctx),
+    });
     if (!result.ok) return result;
   }
   return okResult();
