@@ -1786,6 +1786,14 @@
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
+    "HEADING_BLOCK_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.HEADING_BLOCK_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
     "SLUG_UNIQUE_IN_LANGUAGE": [
       {
         "ref": "CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE",
