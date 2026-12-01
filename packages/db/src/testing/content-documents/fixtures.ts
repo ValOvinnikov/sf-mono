@@ -43,25 +43,25 @@ export async function insertTestContentDocument(
   });
 }
 
-export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
-  const library = {
-    edited: {
-      draft: buildTestContentDocument(),
-      published: buildTestContentDocument(),
-    },
-    published: buildTestContentDocument({
-      _id: MOCK_OTHER_CONTENT_DOCUMENT_ID,
-    }),
-    draftOnly: buildTestContentDocument({
-      _id: MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID,
-    }),
-  };
+function sortById(documents: TContentDocument[]): TContentDocument[] {
+  return [...documents].sort((a, b) => (a._id < b._id ? -1 : 1));
+}
 
-  await insertTestContentDocument(db, tenantId, library.edited);
-  await insertTestContentDocument(db, tenantId, {
-    published: library.published,
+export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
+  const edited = {
+    draft: buildTestContentDocument(),
+    published: buildTestContentDocument(),
+  };
+  const published = buildTestContentDocument({
+    _id: MOCK_OTHER_CONTENT_DOCUMENT_ID,
   });
-  await insertTestContentDocument(db, tenantId, { draft: library.draftOnly });
+  const draftOnly = buildTestContentDocument({
+    _id: MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID,
+  });
+
+  await insertTestContentDocument(db, tenantId, edited);
+  await insertTestContentDocument(db, tenantId, { published });
+  await insertTestContentDocument(db, tenantId, { draft: draftOnly });
   await insertTestContentDocument(db, tenantId, {
     published: buildTestContentDocument({
       _id: MOCK_TRASHED_CONTENT_DOCUMENT_ID,
@@ -69,5 +69,8 @@ export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
     deletedAt: MOCK_DELETED_AT,
   });
 
-  return library;
+  return {
+    draftCopy: sortById([edited.draft, published, draftOnly]),
+    publishedCopy: sortById([edited.published, published]),
+  };
 }

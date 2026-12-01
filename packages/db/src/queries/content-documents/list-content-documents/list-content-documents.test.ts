@@ -24,37 +24,27 @@ async function listDocuments(tenantId: string, copy: TContentCopy) {
 
 describe(listContentDocuments, () => {
   it('returns each draft, else the published copy, from the drafts copy', async () => {
-    const { edited, published, draftOnly } = await insertTestContentLibrary(
-      db(),
-      tenant().id,
-    );
+    const { draftCopy } = await insertTestContentLibrary(db(), tenant().id);
 
     const documents = await listDocuments(tenant().id, CONTENT_COPY.DRAFT);
 
-    expect(documents).toHaveLength(3);
-    expect(documents).toEqual(
-      expect.arrayContaining([edited.draft, published, draftOnly]),
-    );
+    expect(documents).toEqual(draftCopy);
   });
 
   it('returns only published copies from the published copy', async () => {
-    const { edited, published } = await insertTestContentLibrary(
-      db(),
-      tenant().id,
-    );
+    const { publishedCopy } = await insertTestContentLibrary(db(), tenant().id);
 
     const documents = await listDocuments(tenant().id, CONTENT_COPY.PUBLISHED);
 
-    expect(documents).toHaveLength(2);
-    expect(documents).toEqual(
-      expect.arrayContaining([edited.published, published]),
-    );
+    expect(documents).toEqual(publishedCopy);
   });
 
   it('returns none of another tenant’s documents', async () => {
     await insertTestContentLibrary(db(), tenant().id);
     const { id: otherTenantId } = await insertTestTenant(db());
 
-    expect(await listDocuments(otherTenantId, CONTENT_COPY.DRAFT)).toEqual([]);
+    const documents = await listDocuments(otherTenantId, CONTENT_COPY.DRAFT);
+
+    expect(documents).toEqual([]);
   });
 });

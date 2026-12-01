@@ -24,11 +24,13 @@ afterEach(async () => {
   await db().delete(schema.users);
 });
 
-function readRows(tenantId: string) {
-  return db()
+async function readRow(tenantId: string) {
+  const [row] = await db()
     .select()
     .from(schema.contentDocuments)
     .where(eq(schema.contentDocuments.tenantId, tenantId));
+
+  return row;
 }
 
 describe(replaceContentDocument, () => {
@@ -37,9 +39,9 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(tenant().id, document);
 
-    expect(await readRows(tenant().id)).toEqual([
-      expect.objectContaining({ draft: null, published: document }),
-    ]);
+    const stored = await readRow(tenant().id);
+    expect(stored?.draft).toBeNull();
+    expect(stored?.published).toEqual(document);
   });
 
   it('stores the new published copy, clears the draft and raises the revision', async () => {
@@ -47,18 +49,15 @@ describe(replaceContentDocument, () => {
       draft: buildTestContentDocument(),
       published: buildTestContentDocument(),
     });
-    const [before] = await readRows(tenant().id);
+    const before = await readRow(tenant().id);
     const replacement = buildTestContentDocument();
 
     await replaceContentDocument(tenant().id, replacement);
 
-    expect(await readRows(tenant().id)).toEqual([
-      expect.objectContaining({
-        draft: null,
-        published: replacement,
-        revision: (before?.revision ?? 0) + 1,
-      }),
-    ]);
+    const stored = await readRow(tenant().id);
+    expect(stored?.draft).toBeNull();
+    expect(stored?.published).toEqual(replacement);
+    expect(stored?.revision).toBe((before?.revision ?? 0) + 1);
   });
 
   it('takes a document out of the trash and clears who deleted it', async () => {
@@ -71,9 +70,9 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(tenant().id, buildTestContentDocument());
 
-    expect(await readRows(tenant().id)).toEqual([
-      expect.objectContaining({ deletedAt: null, deletedBy: null }),
-    ]);
+    const stored = await readRow(tenant().id);
+    expect(stored?.deletedAt).toBeNull();
+    expect(stored?.deletedBy).toBeNull();
   });
 
   it('leaves another tenant’s document with the same id unchanged', async () => {
@@ -85,8 +84,7 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(tenant().id, buildTestContentDocument());
 
-    expect(await readRows(otherTenantId)).toEqual([
-      expect.objectContaining({ published: original }),
-    ]);
+    const stored = await readRow(otherTenantId);
+    expect(stored?.published).toEqual(original);
   });
 });

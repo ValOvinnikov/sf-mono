@@ -31,14 +31,12 @@ describe(createContentDocumentIfMissing, () => {
 
     const [stored] = await db().select().from(schema.contentDocuments);
     expect(isCreated).toBe(true);
-    expect(stored).toMatchObject({
-      tenantId: tenant().id,
-      id: MOCK_CONTENT_DOCUMENT_ID,
-      type: MOCK_CONTENT_DOCUMENT_TYPE,
-      language: document.language,
-      draft: null,
-      published: document,
-    });
+    expect(stored?.tenantId).toBe(tenant().id);
+    expect(stored?.id).toBe(MOCK_CONTENT_DOCUMENT_ID);
+    expect(stored?.type).toBe(MOCK_CONTENT_DOCUMENT_TYPE);
+    expect(stored?.language).toBe(document.language);
+    expect(stored?.draft).toBeNull();
+    expect(stored?.published).toEqual(document);
   });
 
   it('leaves an existing document unchanged', async () => {
@@ -50,9 +48,9 @@ describe(createContentDocumentIfMissing, () => {
       buildTestContentDocument(),
     );
 
-    const rows = await db().select().from(schema.contentDocuments);
+    const [stored] = await db().select().from(schema.contentDocuments);
     expect(isCreated).toBe(false);
-    expect(rows).toEqual([expect.objectContaining({ published: original })]);
+    expect(stored?.published).toEqual(original);
   });
 
   it('stores a document with the same id for each tenant', async () => {

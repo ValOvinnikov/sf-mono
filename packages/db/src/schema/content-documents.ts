@@ -1,4 +1,4 @@
-import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { sql } from 'drizzle-orm';
 import {
   check,
@@ -32,8 +32,10 @@ export const contentDocuments = pgTable(
     id: text('id').notNull(),
     type: text('type').notNull(),
     language: text('language'),
-    draft: jsonb('draft').$type<TContentDocument>(),
-    published: jsonb(SANITY_PERSPECTIVE.PUBLISHED).$type<TContentDocument>(),
+    draft: jsonb(CONTENT_COPY.DRAFT.toLowerCase()).$type<TContentDocument>(),
+    published: jsonb(
+      CONTENT_COPY.PUBLISHED.toLowerCase(),
+    ).$type<TContentDocument>(),
     revision: integer('revision').notNull().default(1),
     ...timestampColumns,
     publishedAt: timestamp('published_at', { mode: 'date' }),
