@@ -756,6 +756,9 @@ importers:
       drizzle-orm:
         specifier: ^0.45.4
         version: 0.45.4(@electric-sql/pglite@0.5.17)(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.9.1)(@upstash/redis@1.41.0)
+      remeda:
+        specifier: 'catalog:'
+        version: 2.62.4
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
