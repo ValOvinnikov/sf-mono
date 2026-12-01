@@ -5,6 +5,7 @@ import {
   TENANT_PLAN,
 } from '@shinefold/config/constants';
 import {
+  CONTENT_SOURCE,
   MEMBERSHIP_ROLE,
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
@@ -84,6 +85,7 @@ describe(createTenantDraft, () => {
         sanityProjectId,
         sanityDataset,
         createdFromPlatform,
+        contentSource,
       } = row ?? {};
       expect(result).toEqual({ ok: true, data: row });
       expect({
@@ -97,6 +99,7 @@ describe(createTenantDraft, () => {
         sanityProjectId,
         sanityDataset,
         createdFromPlatform,
+        contentSource,
       }).toEqual({
         name: MOCK_TENANT_VALUES.name,
         primaryDomain: MOCK_TENANT_DOMAIN,
@@ -108,7 +111,19 @@ describe(createTenantDraft, () => {
         sanityProjectId: null,
         sanityDataset: null,
         createdFromPlatform: true,
+        contentSource: CONTENT_SOURCE.SANITY,
       });
+    });
+
+    it('creates the tenant on the content source it is given', async () => {
+      const { contentSource } = unwrapOk(
+        await createTenantDraft({
+          ...MOCK_DRAFT_INPUT,
+          contentSource: CONTENT_SOURCE.POSTGRES,
+        }),
+      );
+
+      expect(contentSource).toBe(CONTENT_SOURCE.POSTGRES);
     });
 
     it('starts the tenant active as of its creation, with no inactivity stamps', async () => {

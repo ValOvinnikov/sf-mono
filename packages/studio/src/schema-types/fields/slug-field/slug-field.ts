@@ -1,3 +1,4 @@
+import { SLUG_MAX_LENGTH } from '@shinefold/utils/slug';
 import type { ComponentType } from 'react';
 import {
   defineField,
@@ -28,7 +29,7 @@ export const slugField = ({
     description,
     options: {
       source: 'title',
-      maxLength: 96,
+      maxLength: SLUG_MAX_LENGTH,
       ...(isUnique ? { isUnique } : {}),
     },
     ...(previewInput ? { components: { input: previewInput } } : {}),

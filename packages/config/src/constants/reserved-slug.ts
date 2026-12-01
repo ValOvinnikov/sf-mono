@@ -16,3 +16,8 @@ export const RESERVED_SLUGS = [
 ] as const;
 
 export type TReservedSlug = (typeof RESERVED_SLUGS)[number];
+
+export const LANDING_SLUG_PROBLEM = {
+  SLASH: 'SLASH',
+  RESERVED: 'RESERVED',
+} as const;

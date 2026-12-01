@@ -1,8 +1,11 @@
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  writeContentDocumentWithReferences,
+  writtenDocumentColumns,
+} from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
 export async function replaceContentDocumentAtRevision(
@@ -12,22 +15,24 @@ export async function replaceContentDocumentAtRevision(
 ): Promise<boolean> {
   const published = publishedCopyColumns(document);
 
-  const replaced = await getDb()
-    .update(contentDocuments)
-    .set({
-      ...published,
-      revision: sql`${contentDocuments.revision} + 1`,
-      updatedAt: published.publishedAt,
-    })
-    .where(
-      and(
-        eq(contentDocuments.tenantId, tenantId),
-        eq(contentDocuments.id, published.id),
-        eq(contentDocuments.revision, revision),
-        isNull(contentDocuments.deletedAt),
-      ),
-    )
-    .returning({ id: contentDocuments.id });
-
-  return hasArrayGotItems(replaced);
+  return writeContentDocumentWithReferences(
+    getDb()
+      .update(contentDocuments)
+      .set({
+        ...published,
+        revision: sql`${contentDocuments.revision} + 1`,
+        updatedAt: published.publishedAt,
+      })
+      .where(
+        and(
+          eq(contentDocuments.tenantId, tenantId),
+          eq(contentDocuments.id, published.id),
+          eq(contentDocuments.revision, revision),
+          isNull(contentDocuments.deletedAt),
+        ),
+      )
+      .returning(writtenDocumentColumns),
+    document,
+    { isDraftCleared: false },
+  );
 }

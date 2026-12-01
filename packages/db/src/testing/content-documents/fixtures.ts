@@ -76,3 +76,29 @@ export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
     publishedCopy: sortById([edited.published, published]),
   };
 }
+
+export async function insertTestPagesAndPosts(db: TTestDb, tenantId: string) {
+  const trashedPageId = crypto.randomUUID();
+
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({ _id: crypto.randomUUID() }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    draft: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      language: LOCALE_ISO_CODES.NL,
+    }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      language: undefined,
+    }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({ _id: trashedPageId }),
+    deletedAt: MOCK_DELETED_AT,
+  });
+
+  return { livePageAndPostCount: 2, trashedPageId };
+}

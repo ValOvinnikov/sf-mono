@@ -19,6 +19,7 @@
     "db:recover-wedged-provisioning": "tsx --conditions=react-server scripts/recover-wedged-provisioning.ts",
     "db:validate-tenant-documents": "tsx --conditions=react-server scripts/validate-tenant-documents/run.ts",
     "db:migrate-tenant-content": "tsx --conditions=react-server scripts/migrate-tenant-content/run.ts",
+    "db:set-content-source": "tsx --conditions=react-server scripts/set-content-source/run.ts",
     "lint": "eslint .",
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
