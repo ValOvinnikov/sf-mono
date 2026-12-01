@@ -10,19 +10,13 @@ import {
   MOCK_FAILED_STEP,
   MOCK_POSTGRES_STEPS_DONE,
   MOCK_RUNNING_STEP,
+  MOCK_SANITY_STEPS_DONE,
   provisioningStepsWith,
 } from '@shinefold/db/testing/tenants/step-states';
 
 import { deriveProvisioningState } from './derive-provisioning-state';
 
 const { SANITY, POSTGRES } = CONTENT_SOURCE;
-
-const MOCK_SANITY_STEPS_DONE = {
-  ...MOCK_POSTGRES_STEPS_DONE,
-  [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_DONE_STEP,
-  [TENANT_PROVISIONING_STEP.PERSIST_TOKEN]: MOCK_DONE_STEP,
-  [TENANT_PROVISIONING_STEP.CREATE_WEBHOOK]: MOCK_DONE_STEP,
-};
 
 describe(deriveProvisioningState, () => {
   it.each([
