@@ -20,7 +20,7 @@ The Sanity schema is frozen while this epic runs and keeps driving the Studio un
 
 - `packages/config/src/content-model/` holds the format, the shared fields, every description, the validator and the generated types.
 - It is exported through its own subpath, `@shinefold/config/content-model`, not the root barrel, so the public site never loads the descriptions. The generated types are re-exported from the root barrel, as the Sanity ones are today.
-- The vocabulary of the format is key/value consts in `packages/config/src/constants/content-model.ts`: content type kinds, field kinds, document kinds, groups, displays, rule levels, module kinds, reference filters, `CONTENT_RULE` for the rules that need no lookup and `CONTENT_LOOKUP_RULE` for the 17 that do.
+- The vocabulary of the format is key/value consts in `packages/config/src/constants/content-model.ts` (content type kinds, field kinds, document kinds, groups, displays, rule levels, module kinds, reference filters) and `packages/config/src/constants/content-rule.ts` (`CONTENT_RULE` for the rules that need no lookup and `CONTENT_LOOKUP_RULE` for the 17 that do).
 - Descriptions are plain data built by pure functions. They import no React, no Sanity and no database. `@shinefold/config` still imports only `@shinefold/utils`.
 
 Each family of descriptions has its own folder and its own registry file, all listed once in `content-model/registry.ts`, so describing one family never edits another family's files.
@@ -48,6 +48,7 @@ A content type has:
 - For a document, `documentKind`: `SINGLETON` (the three settings), `ONE_PER_LANGUAGE` (home, the five indexes and the cookie statement), `MANY_PER_LANGUAGE` (landing, post, topic, tag, privacy and legal documents) or `SHARED` (everything else). The first three are the language-per-document shape: the document carries a `language` field and its translations are linked by a `translation.metadata` document.
 - For a module, `moduleKind`: `HEROES`, `EXPLAINERS`, `PROOF`, `CONVERSION` or `POSTS`, which orders the module picker and the Modules list.
 - `fields`, in order; optional `groups` and `fieldsets`.
+- For a document, optional `rules`: the lookups that check the whole document rather than one field (a topic or tag has a page; one page per language), whose problems sit at the document's root path.
 - `preview` — the field paths a list shows as title and picture. How a subtitle is composed is the editor's.
 
 A field is built only through the `field.*` constructors, so a field written as a raw object fails type-check. A field has:

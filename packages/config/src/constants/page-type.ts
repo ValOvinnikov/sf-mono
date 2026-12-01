@@ -26,3 +26,7 @@ export const TRANSLATED_PAGES: readonly TTranslatedPage[] = [
   { type: 'page_legalDocument', kind: DOCUMENT_KIND.MANY_PER_LANGUAGE },
   { type: 'page_cookieStatement', kind: DOCUMENT_KIND.ONE_PER_LANGUAGE },
 ];
+
+export const TRANSLATED_PAGE_TYPES: readonly TPageType[] = TRANSLATED_PAGES.map(
+  ({ type }) => type,
+);

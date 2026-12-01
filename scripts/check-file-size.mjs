@@ -35,6 +35,7 @@ const KIND = { COMPONENT: 'component', HOOK: 'hook', MODULE: 'module' };
 const REGISTRIES = new Set([
   'icon-registry.ts',
   'look-option-glyph-registry.ts',
+  'currency.ts',
 ]);
 
 const EXEMPT_PATTERNS = [
