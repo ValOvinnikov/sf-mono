@@ -1,6 +1,9 @@
 import type { TMaybeNull } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { previewTitleColumn } from '@shinefold/db/queries/content-documents/content-document-title';
+import {
+  parseJsonText,
+  titleByType,
+} from '@shinefold/db/queries/content-documents/content-document-rows';
 import { trashedDocuments } from '@shinefold/db/queries/content-documents/content-document-trash';
 import { users } from '@shinefold/db/schema/auth';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
@@ -23,7 +26,7 @@ export async function listTrashedContentDocuments(
     .select({
       id: contentDocuments.id,
       type: contentDocuments.type,
-      title: previewTitleColumn(titlePathByType),
+      title: titleByType(titlePathByType).mapWith(parseJsonText),
       deletedAt: sql<Date>`${contentDocuments.deletedAt}`.mapWith(
         contentDocuments.deletedAt,
       ),

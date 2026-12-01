@@ -1,5 +1,9 @@
 import * as schema from '@shinefold/db/schema';
-import { insertTestPagesAndPosts } from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  buildTestContentDocument,
+  insertTestContentDocument,
+  insertTestPagesAndPosts,
+} from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
@@ -38,6 +42,14 @@ describe(countPagesAndPosts, () => {
     expect(await countPagesAndPosts(tenant().id)).toBe(
       livePageAndPostCount + 1,
     );
+  });
+
+  it('does not count a tenant’s redirects', async () => {
+    await insertTestContentDocument(db(), tenant().id, {
+      published: buildTestContentDocument({ _type: 'redirect' }),
+    });
+
+    expect(await countPagesAndPosts(tenant().id)).toBe(0);
   });
 
   it('counts none of another tenant’s pages and posts', async () => {

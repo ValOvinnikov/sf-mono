@@ -1,4 +1,5 @@
 export type { TContentDocumentEntry } from './content-document-copy';
+export type { TContentDocumentListRow } from './content-document-rows';
 export type { TContentDocumentPublishedCopy } from './content-document-trash';
 export * from './count-content-documents';
 export * from './count-pages-and-posts';
@@ -11,6 +12,7 @@ export * from './get-content-document';
 export * from './list-content-document-referrers';
 export * from './list-content-document-rows';
 export * from './list-content-documents';
+export * from './list-page-rows';
 export * from './list-trashed-content-documents';
 export * from './move-content-document-to-trash';
 export * from './reorder-section-pages';
