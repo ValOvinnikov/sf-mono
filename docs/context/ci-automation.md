@@ -523,15 +523,15 @@ local session against the QA fixture tenants on dev
 (`docs/context/getting-started.md` § "QA fixture tenants"). No per-PR job runs
 them.
 
-| Spec                           | Fixture     | Covers                                                            |
-| ------------------------------ | ----------- | ----------------------------------------------------------------- |
-| `home.spec.ts`                 | `GROWTH_EN` | Home renders 200 with no console errors                           |
-| `blog-index.spec.ts`           | `GROWTH_EN` | `/blog` lists both QA posts and opens one                         |
-| `post-detail.spec.ts`          | `GROWTH_EN` | A post's article and heading; Related Reading on the second one   |
-| `language-switch.spec.ts`      | `GROWTH_EN` | The switcher moves to `/nl` and back                              |
-| `newsletter.spec.ts`           | `GROWTH_EN` | An invalid address is refused; a valid one asks to confirm        |
-| `bookmark.spec.ts`             | `GROWTH_EN` | A seeded reader saves a post, sees it on `/bookmarks`, removes it |
-| `locked-features.free.spec.ts` | `FREE`      | The Powered by mark, no bookmark button, `/bookmarks` 404s        |
+| Spec                           | Fixture     | Covers                                                                                                            |
+| ------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `home.spec.ts`                 | `GROWTH_EN` | Home renders 200 with no console errors                                                                           |
+| `blog-index.spec.ts`           | `GROWTH_EN` | `/blog` lists both QA posts and opens one                                                                         |
+| `post-detail.spec.ts`          | `GROWTH_EN` | A post's article and heading; Related Reading on the second one                                                   |
+| `language-switch.spec.ts`      | `GROWTH_EN` | The switcher moves to `/nl` and back                                                                              |
+| `newsletter.spec.ts`           | `GROWTH_EN` | An invalid address is refused; a valid one asks to confirm                                                        |
+| `bookmark.spec.ts`             | `GROWTH_EN` | A seeded reader saves a post, sees it on `/bookmarks`, removes it                                                 |
+| `locked-features.free.spec.ts` | `FREE`      | The Powered by mark, no bookmark button, `/bookmarks` 404s, and `/growth-stats` renders without its Growth module |
 
 The `growth-en` project runs every spec but `*.free.spec.ts`, which the `free`
 project runs against its own host. Each reads its host and token from the
