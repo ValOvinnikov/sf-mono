@@ -3,6 +3,7 @@ import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
+  LANDING_PAGE_TYPE,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
   MOCK_OTHER_CONTENT_DOCUMENT_ID,
@@ -18,7 +19,6 @@ vi.mock('@shinefold/db/client');
 
 const pagesFaker = createMockFaker(84671);
 
-const LANDING_PAGE_TYPE = 'page_landing';
 const MOCK_DRAFT_TITLE = pagesFaker.lorem.sentence();
 const MOCK_DRAFT_SLUG = pagesFaker.lorem.slug();
 const MOCK_PUBLISHED_SLUG = pagesFaker.lorem.slug();
