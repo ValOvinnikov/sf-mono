@@ -18,6 +18,8 @@ export const MOCK_CONTENT_DOCUMENT_TITLE_PATH = 'title';
 export const MOCK_TITLE_PATH_BY_TYPE = {
   [MOCK_CONTENT_DOCUMENT_TYPE]: MOCK_CONTENT_DOCUMENT_TITLE_PATH,
 };
+export const MOCK_OTHER_TYPE_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+export const MOCK_OTHER_CONTENT_DOCUMENT_TYPE = `${MOCK_CONTENT_DOCUMENT_TYPE}_${contentFaker.word.noun()}`;
 
 export function buildTestContentDocument(
   overrides: Partial<TContentDocument> = {},
