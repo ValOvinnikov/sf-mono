@@ -1,0 +1,35 @@
+import { getDb } from '@shinefold/db/client';
+import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  contentDocuments,
+  type TContentDocument,
+} from '@shinefold/db/schema/content-documents';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
+import { and, eq, isNull, sql } from 'drizzle-orm';
+
+export async function replaceContentDocumentAtRevision(
+  tenantId: string,
+  document: TContentDocument,
+  revision: number,
+): Promise<boolean> {
+  const published = publishedCopyColumns(document);
+
+  const replaced = await getDb()
+    .update(contentDocuments)
+    .set({
+      ...published,
+      revision: sql`${contentDocuments.revision} + 1`,
+      updatedAt: published.publishedAt,
+    })
+    .where(
+      and(
+        eq(contentDocuments.tenantId, tenantId),
+        eq(contentDocuments.id, published.id),
+        eq(contentDocuments.revision, revision),
+        isNull(contentDocuments.deletedAt),
+      ),
+    )
+    .returning({ id: contentDocuments.id });
+
+  return hasArrayGotItems(replaced);
+}
