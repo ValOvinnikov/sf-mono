@@ -1,13 +1,21 @@
 import type { TMaybeNull } from '@shinefold/config';
 import type { TDb } from '@shinefold/db/client';
+import { draftOrPublishedCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { and, eq, isNull, type SQL, sql } from 'drizzle-orm';
+import type { PgColumn } from 'drizzle-orm/pg-core';
 
 import { sectionPageOrderRank } from './section-page-order-rank';
 
 const SECTION_PAGE_TYPE = 'page_landing';
 
-const currentCopy = sql`coalesce(${contentDocuments.draft}, ${contentDocuments.published})`;
+export function isInSection(
+  copy: PgColumn | SQL,
+  parentId: TMaybeNull<string>,
+  language: string,
+): SQL {
+  return sql`(${copy}->>'language' = ${language} and ${copy}->'parent'->>'_ref' is not distinct from ${parentId}::text)`;
+}
 
 export function wantedOrderCte(db: TDb, pageIds: string[]) {
   const orderedRows = sql.join(
@@ -46,8 +54,7 @@ export function sectionPageSiblingsCte(
           eq(contentDocuments.tenantId, tenantId),
           eq(contentDocuments.type, SECTION_PAGE_TYPE),
           isNull(contentDocuments.deletedAt),
-          sql`${currentCopy}->>'language' = ${language}`,
-          sql`${currentCopy}->'parent'->>'_ref' is not distinct from ${parentId}::text`,
+          isInSection(draftOrPublishedCopy, parentId, language),
         ),
       ),
   );

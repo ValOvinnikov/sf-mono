@@ -2,12 +2,12 @@ import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
+  readTestContentDocuments,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
-import { eq } from 'drizzle-orm';
 
 import { replaceContentDocumentAtRevision } from './replace-content-document-at-revision';
 
@@ -20,21 +20,12 @@ afterEach(async () => {
   await db().delete(schema.contentDocuments);
 });
 
-async function readRow(tenantId: string) {
-  const [row] = await db()
-    .select()
-    .from(schema.contentDocuments)
-    .where(eq(schema.contentDocuments.tenantId, tenantId));
-
-  return row;
-}
-
 async function insertAndReadRevision(
   tenantId: string,
   copies: Parameters<typeof insertTestContentDocument>[2],
 ): Promise<number> {
   await insertTestContentDocument(db(), tenantId, copies);
-  const row = await readRow(tenantId);
+  const [row] = await readTestContentDocuments(db(), tenantId);
 
   return row?.revision ?? 0;
 }
@@ -54,7 +45,7 @@ describe(replaceContentDocumentAtRevision, () => {
       revision,
     );
 
-    const stored = await readRow(tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     expect(isReplaced).toBe(true);
     expect(stored?.published).toEqual(replacement);
     expect(stored?.revision).toBe(revision + 1);
@@ -71,7 +62,7 @@ describe(replaceContentDocumentAtRevision, () => {
       revision - 1,
     );
 
-    const stored = await readRow(tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     expect(isReplaced).toBe(false);
     expect(stored?.published).toEqual(original);
     expect(stored?.revision).toBe(revision);
@@ -90,7 +81,7 @@ describe(replaceContentDocumentAtRevision, () => {
       revision,
     );
 
-    const stored = await readRow(tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     expect(stored?.draft).toEqual(draft);
   });
 
@@ -106,7 +97,7 @@ describe(replaceContentDocumentAtRevision, () => {
       revision,
     );
 
-    const stored = await readRow(otherTenantId);
+    const [stored] = await readTestContentDocuments(db(), otherTenantId);
     expect(isReplaced).toBe(false);
     expect(stored?.published).toEqual(original);
   });
@@ -123,7 +114,7 @@ describe(replaceContentDocumentAtRevision, () => {
       revision,
     );
 
-    const stored = await readRow(tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     expect(isReplaced).toBe(false);
     expect(stored?.published).toEqual(original);
     expect(stored?.deletedAt).toEqual(MOCK_DELETED_AT);

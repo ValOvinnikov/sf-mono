@@ -3,6 +3,7 @@ import type { TContentDocument } from '@shinefold/config/types';
 import * as schema from '@shinefold/db/schema';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
+import { eq } from 'drizzle-orm';
 
 const contentFaker = createMockFaker(83441);
 
@@ -41,6 +42,13 @@ export async function insertTestContentDocument(
     type: document?._type ?? MOCK_CONTENT_DOCUMENT_TYPE,
     ...copies,
   });
+}
+
+export async function readTestContentDocuments(db: TTestDb, tenantId: string) {
+  return db
+    .select()
+    .from(schema.contentDocuments)
+    .where(eq(schema.contentDocuments.tenantId, tenantId));
 }
 
 function sortById(documents: TContentDocument[]): TContentDocument[] {

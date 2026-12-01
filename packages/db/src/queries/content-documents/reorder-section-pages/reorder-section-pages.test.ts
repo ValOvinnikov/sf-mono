@@ -6,10 +6,14 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_DELETED_AT,
+  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { useTestTenant } from '@shinefold/db/testing/test-tenant';
+import {
+  readTestTenant,
+  useTestTenant,
+} from '@shinefold/db/testing/test-tenant';
 import { eq } from 'drizzle-orm';
 
 import { reorderSectionPages } from './reorder-section-pages';
@@ -22,6 +26,7 @@ const tenant = useTestTenant(db);
 
 const faker = createMockFaker(84701);
 const MOCK_PARENT_ID = faker.string.uuid();
+const MOCK_OTHER_PARENT_ID = faker.string.uuid();
 const MOCK_PAGE_IDS = Array.from({ length: 4 }, () => faker.string.uuid());
 const [FIRST_ID, SECOND_ID, THIRD_ID, FOURTH_ID] = MOCK_PAGE_IDS as [
   string,
@@ -65,20 +70,14 @@ async function insertRankedSiblings(
   return pages;
 }
 
-async function readRows() {
-  return db()
-    .select()
-    .from(schema.contentDocuments)
-    .where(eq(schema.contentDocuments.tenantId, tenant().id));
+function readRows() {
+  return readTestContentDocuments(db(), tenant().id);
 }
 
 async function readContentVersion(): Promise<number> {
-  const [row] = await db()
-    .select({ contentVersion: schema.tenants.contentVersion })
-    .from(schema.tenants)
-    .where(eq(schema.tenants.id, tenant().id));
+  const { contentVersion } = await readTestTenant(db(), tenant().id);
 
-  return row?.contentVersion ?? -1;
+  return contentVersion;
 }
 
 function idsByRank(copies: TMaybeNull<TContentDocument>[]): string[] {
@@ -199,6 +198,42 @@ describe(reorderSectionPages, () => {
     expect(idsByRank(rows.map(({ draft }) => draft))).toEqual(MOVED_TO_TOP);
   });
 
+  describe('with four ranked draft-only siblings', () => {
+    beforeEach(async () => {
+      await insertRankedSiblings((page) => ({ draft: page }));
+    });
+
+    it('ranks a draft moved in from another parent, not its published copy', async () => {
+      const publishedElsewhere = buildSectionPage(MOCK_STRAY_ID, {
+        parent: { _type: 'reference', _ref: MOCK_OTHER_PARENT_ID },
+      });
+      await insertTestContentDocument(db(), tenant().id, {
+        draft: buildSectionPage(MOCK_STRAY_ID),
+        published: publishedElsewhere,
+      });
+      const version = await readContentVersion();
+      const order = [MOCK_STRAY_ID, ...MOCK_PAGE_IDS];
+
+      const moved = await reorder(order);
+
+      const rows = await readRows();
+      const stray = rows.find(({ id }) => id === MOCK_STRAY_ID);
+      expect(idsByRank(rows.map(({ draft }) => draft))).toEqual(order);
+      expect(stray?.published).toEqual(publishedElsewhere);
+      expect(moved).toEqual([]);
+      expect(await readContentVersion()).toBe(version);
+    });
+
+    it('leaves the content version when only drafts moved', async () => {
+      const version = await readContentVersion();
+
+      const moved = await reorder(MOVED_TO_TOP);
+
+      expect(await readContentVersion()).toBe(version);
+      expect(moved).toEqual([]);
+    });
+  });
+
   it('ranks pages that had no rank in the order given', async () => {
     for (const id of MOCK_PAGE_IDS) {
       await insertTestContentDocument(db(), tenant().id, {
@@ -212,16 +247,6 @@ describe(reorderSectionPages, () => {
     expect(idsByRank(rows.map(({ published }) => published))).toEqual(
       MOVED_TO_TOP,
     );
-  });
-
-  it('leaves the content version when only drafts moved', async () => {
-    await insertRankedSiblings((page) => ({ draft: page }));
-    const version = await readContentVersion();
-
-    const moved = await reorder(MOVED_TO_TOP);
-
-    expect(await readContentVersion()).toBe(version);
-    expect(moved).toEqual([]);
   });
 
   it('reorders top-level pages, leaving pages of another language alone', async () => {

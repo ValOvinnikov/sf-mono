@@ -10,10 +10,12 @@ export type TContentDocumentEntry = {
   updatedAt: Date;
 };
 
+export const draftOrPublishedCopy = sql`coalesce(${contentDocuments.draft}, ${contentDocuments.published})`;
+
 export function contentDocumentEntryColumns(copy: TContentCopy) {
   const document =
     copy === CONTENT_COPY.DRAFT
-      ? sql`coalesce(${contentDocuments.draft}, ${contentDocuments.published})`
+      ? draftOrPublishedCopy
       : sql`${contentDocuments.published}`;
 
   return {

@@ -7,7 +7,11 @@ import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 
 import { orderRankDiffers, withOrderRank } from './order-rank-copy';
-import { sectionPageSiblingsCte, wantedOrderCte } from './section-page-ctes';
+import {
+  isInSection,
+  sectionPageSiblingsCte,
+  wantedOrderCte,
+} from './section-page-ctes';
 
 export type TReorderSectionPagesInput = {
   tenantId: string;
@@ -46,12 +50,26 @@ export async function reorderSectionPages({
       .from(wanted),
   );
 
+  const draftRankDiffers = orderRankDiffers(
+    contentDocuments.draft,
+    wanted.orderRank,
+  );
+  const publishedRankDiffers = sql`(${orderRankDiffers(contentDocuments.published, wanted.orderRank)} and ${isInSection(contentDocuments.published, parentId, language)})`;
+
   const updated = db.$with('updated').as(
     db
       .update(contentDocuments)
       .set({
-        draft: withOrderRank(contentDocuments.draft, wanted.orderRank),
-        published: withOrderRank(contentDocuments.published, wanted.orderRank),
+        draft: withOrderRank(
+          contentDocuments.draft,
+          wanted.orderRank,
+          draftRankDiffers,
+        ),
+        published: withOrderRank(
+          contentDocuments.published,
+          wanted.orderRank,
+          publishedRankDiffers,
+        ),
         revision: sql`${contentDocuments.revision} + 1`,
         updatedAt: sql`now()`,
       })
@@ -62,10 +80,7 @@ export async function reorderSectionPages({
           eq(contentDocuments.id, wanted.pageId),
           isNull(contentDocuments.deletedAt),
           sql`(select ${verdict.isExact} from ${verdict})`,
-          or(
-            orderRankDiffers(contentDocuments.draft, wanted.orderRank),
-            orderRankDiffers(contentDocuments.published, wanted.orderRank),
-          ),
+          or(draftRankDiffers, publishedRankDiffers),
         ),
       )
       .returning({
