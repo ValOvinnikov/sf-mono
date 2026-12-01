@@ -2,22 +2,22 @@ import { getPublishedPostBody } from '@shinefold/service/features/editorial/skim
 import { hasPostTakeaways } from '@shinefold/service/features/editorial/skim/adaptor/has-post-takeaways/loader';
 import { saveSkimDraft } from '@shinefold/service/features/editorial/skim/adaptor/save-skim-draft/loader';
 import type { TSaveSkimDraftInput } from '@shinefold/service/features/editorial/skim/adaptor/save-skim-draft/types';
-import type { TTenantSanityContext } from '@shinefold/service/sanity/query/query';
+import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
 import { safeAsync } from '@shinefold/utils';
 
 export function createSkimService() {
   return {
     v1: {
       getPublishedPostBody: safeAsync(
-        (postId: string, tenant: TTenantSanityContext) =>
+        (postId: string, tenant: TTenantContentContext) =>
           getPublishedPostBody(postId, tenant),
       ),
       hasPostTakeaways: safeAsync(
-        (postId: string, tenant: TTenantSanityContext) =>
+        (postId: string, tenant: TTenantContentContext) =>
           hasPostTakeaways(postId, tenant),
       ),
       saveSkimDraft: safeAsync(
-        (input: TSaveSkimDraftInput, tenant: TTenantSanityContext) =>
+        (input: TSaveSkimDraftInput, tenant: TTenantContentContext) =>
           saveSkimDraft(input, tenant),
       ),
     },

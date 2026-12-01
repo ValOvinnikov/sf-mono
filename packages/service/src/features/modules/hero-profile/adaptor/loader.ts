@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 
@@ -11,7 +11,7 @@ import type { THeroProfileModule } from './types';
 
 export async function getHeroProfile(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<THeroProfileModule> {
   const raw = await runQuery(heroProfileModuleQuery, {
     parameters: { id },
@@ -23,7 +23,7 @@ export async function getHeroProfile(
         'author',
         ...LINK_TARGET_CACHE_TAGS,
       ],
-      tenant.projectId,
+      tenant,
     ),
   });
 

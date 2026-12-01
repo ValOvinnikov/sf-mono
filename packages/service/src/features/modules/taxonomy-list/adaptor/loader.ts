@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { taxonomyListModuleQuery } from './query';
@@ -10,14 +10,14 @@ import type { TTaxonomyListModule } from './types';
 
 export async function getTaxonomyList(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TTaxonomyListModule> {
   const raw = await runQuery(taxonomyListModuleQuery, {
     parameters: { id },
     tenant,
     ...isr(
       ['modules:taxonomyList', `module:${id}`, 'topics', 'tags', 'posts'],
-      tenant.projectId,
+      tenant,
     ),
   });
 

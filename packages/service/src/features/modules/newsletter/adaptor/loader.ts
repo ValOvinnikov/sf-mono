@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { newsletterModuleQuery } from './query';
@@ -10,12 +10,12 @@ import type { TNewsletterModule } from './types';
 
 export async function getNewsletter(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TNewsletterModule> {
   const raw = await runQuery(newsletterModuleQuery, {
     parameters: { id },
     tenant,
-    ...isr(['modules:newsletter', `module:${id}`], tenant.projectId),
+    ...isr(['modules:newsletter', `module:${id}`], tenant),
   });
 
   return toNewsletterModule(raw);

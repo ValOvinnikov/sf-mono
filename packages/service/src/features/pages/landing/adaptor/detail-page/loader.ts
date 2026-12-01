@@ -2,7 +2,7 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { landingPageQuery } from './query';
@@ -11,7 +11,7 @@ import type { TLandingPageDocument } from './types';
 
 export async function getPageDocument(
   segments: string[],
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<TLandingPageDocument>> {
   const slug = segments.at(-1);
   if (!slug) return undefined;
@@ -19,7 +19,7 @@ export async function getPageDocument(
   const raw = await runQuery(landingPageQuery, {
     parameters: { slug, path: segments.join('/') },
     tenant,
-    ...isr(['page_landing', 'template_landing'], tenant.projectId),
+    ...isr(['page_landing', 'template_landing'], tenant),
   });
   if (!raw) return undefined;
 

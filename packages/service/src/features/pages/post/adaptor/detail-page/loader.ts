@@ -3,7 +3,7 @@ import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 
@@ -13,7 +13,7 @@ import type { TPostDetail } from './types';
 
 export async function getPost(
   slug: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<TPostDetail>> {
   const raw = await runQuery(postPageQuery, {
     parameters: {
@@ -23,7 +23,7 @@ export async function getPost(
     tenant,
     ...isr(
       ['page_post', 'author', 'topic', 'tag', ...LINK_TARGET_CACHE_TAGS],
-      tenant.projectId,
+      tenant,
     ),
   });
   if (!raw) return undefined;

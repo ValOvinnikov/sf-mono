@@ -1,6 +1,6 @@
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import {
@@ -13,7 +13,7 @@ const UNCACHED = { next: { revalidate: 0 } } as const;
 
 export async function getReferencingModuleIds(
   documentId: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<string[]> {
   const linkIds = await runQuery(linkIdsReferencingDocumentQuery, {
     parameters: { documentId },

@@ -2,7 +2,7 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { toPublishedId } from '@shinefold/utils/sanity-document-id';
 
@@ -12,7 +12,7 @@ import type { TDraftPagePath } from './types';
 
 export async function getDraftPagePath(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<TDraftPagePath>> {
   const raw = await runQuery(draftPagePathQuery, {
     tenant: { ...tenant, perspective: SANITY_PERSPECTIVE.DRAFTS },

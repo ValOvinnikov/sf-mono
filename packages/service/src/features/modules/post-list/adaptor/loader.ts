@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 import { toTotalPages } from '@shinefold/utils';
@@ -17,13 +17,13 @@ import type { TPostListModule } from './types';
 export async function getPostList(
   id: string,
   page = 1,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
   scope?: TPostListScope,
 ): Promise<TPostListModule> {
   const raw = await runQuery(postListModuleQuery, {
     parameters: { id },
     tenant,
-    ...isr(['modules:postList', `module:${id}`], tenant.projectId),
+    ...isr(['modules:postList', `module:${id}`], tenant),
   });
 
   const rawPosts = await runQuery(
@@ -33,7 +33,7 @@ export async function getPostList(
       tenant,
       ...isr(
         ['posts', 'author', 'topic', 'tag', ...LINK_TARGET_CACHE_TAGS],
-        tenant.projectId,
+        tenant,
       ),
     },
   );

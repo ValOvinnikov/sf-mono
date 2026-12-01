@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { tagsQuery } from './query';
@@ -10,11 +10,11 @@ import type { TTagsList } from './types';
 
 /** Every tag with its title/slug and published-post count, alphabetical by title. */
 export async function getTags(
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TTagsList> {
   const raw = await runQuery(tagsQuery, {
     tenant,
-    ...isr(['tags', 'posts'], tenant.projectId),
+    ...isr(['tags', 'posts'], tenant),
   });
   return toTags(raw);
 }

@@ -2,14 +2,14 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { pageTitleQuery } from './query';
 
 export async function getPageTitle(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<string>> {
   const raw = await runQuery(pageTitleQuery, {
     tenant,
@@ -24,7 +24,7 @@ export async function getPageTitle(
         'page_legalDocument',
         'page_cookieStatement',
       ],
-      tenant.projectId,
+      tenant,
     ),
   });
   if (!raw) return undefined;

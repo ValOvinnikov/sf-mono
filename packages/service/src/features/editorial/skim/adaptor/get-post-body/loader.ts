@@ -1,6 +1,6 @@
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { publishedPostBodyQuery } from './query';
@@ -11,7 +11,7 @@ import type { TPostBody } from './types';
 // never serve a stale cached response.
 export async function getPublishedPostBody(
   postId: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TPostBody> {
   const raw = await runQuery(publishedPostBodyQuery, {
     parameters: { id: postId },

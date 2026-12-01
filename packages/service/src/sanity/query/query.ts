@@ -15,6 +15,8 @@ import { createGroqBuilder, type IGroqBuilder, type QueryConfig } from 'groqd';
 
 export type { TTenantSanityContext };
 
+export type TTenantContentContext = TTenantSanityContext;
+
 export type TSchemaConfig = {
   schemaTypes: AllSanitySchemaTypes;
   referenceSymbol: typeof internalGroqTypeReferenceTo;
@@ -32,7 +34,7 @@ type TFetchCacheOptions = {
 };
 
 type TNextFetchOptions = TFetchCacheOptions & {
-  tenant: TTenantSanityContext;
+  tenant: TTenantContentContext;
 };
 
 type TCallerParameters<TParameters> = Omit<

@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { buildLocaleQueryParams } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
 
@@ -10,7 +10,7 @@ import { toTranslationMap } from './transformer';
 import type { TTranslationMap } from './types';
 
 export async function getTranslationMap(
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TTranslationMap> {
   const raw = await runQuery(translationMapQuery, {
     tenant,
@@ -31,7 +31,7 @@ export async function getTranslationMap(
         'page_legalDocument',
         'page_cookieStatement',
       ],
-      tenant.projectId,
+      tenant,
     ),
   });
   return toTranslationMap(raw, buildLocaleQueryParams(tenant).defaultLocale);

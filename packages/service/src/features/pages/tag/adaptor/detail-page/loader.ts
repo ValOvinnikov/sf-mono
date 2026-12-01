@@ -2,7 +2,7 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { tagPageQuery } from './query';
@@ -11,12 +11,12 @@ import type { TTagDetailPageDocument } from './types';
 
 export async function getTagPageDocument(
   slug: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<TTagDetailPageDocument>> {
   const rawPage = await runQuery(tagPageQuery, {
     parameters: { slug },
     tenant,
-    ...isr(['page_tag', 'template_tag', 'tag'], tenant.projectId),
+    ...isr(['page_tag', 'template_tag', 'tag'], tenant),
   });
   if (!rawPage) return undefined;
 

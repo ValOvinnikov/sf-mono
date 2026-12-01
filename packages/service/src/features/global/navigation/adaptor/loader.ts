@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 
@@ -10,11 +10,11 @@ import { toNavigation } from './transformer';
 import type { TNavigation } from './types';
 
 export async function getNavigation(
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TNavigation> {
   const raw = await runQuery(navigationQuery, {
     tenant,
-    ...isr(['navigation', ...LINK_TARGET_CACHE_TAGS], tenant.projectId),
+    ...isr(['navigation', ...LINK_TARGET_CACHE_TAGS], tenant),
   });
   return toNavigation(raw);
 }
