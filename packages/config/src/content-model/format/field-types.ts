@@ -11,6 +11,7 @@ import type {
   TFieldCondition,
   TFieldDefault,
 } from './content-model-context';
+import type { TFieldBrand } from './field-brand';
 import type { TContentRuleDescription } from './rule';
 
 export type TOptionConst = Readonly<Record<string, string>>;
@@ -73,7 +74,8 @@ export type TFieldOptionsByKind = {
 export type TFieldOf<TKind extends keyof TFieldOptionsByKind> = {
   kind: TKind;
   name?: string;
-} & TFieldOptionsByKind[TKind];
+} & TFieldOptionsByKind[TKind] &
+  TFieldBrand;
 
 export type TField = {
   [TKind in keyof TFieldOptionsByKind]: TFieldOf<TKind>;

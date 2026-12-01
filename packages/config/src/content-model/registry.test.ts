@@ -11,6 +11,8 @@ const { MOCK_OBJECT_TYPE } = await vi.hoisted(async () => {
     await import('@shinefold/config/constants/content-model');
   const { faker } = await import('@faker-js/faker');
 
+  faker.seed(8366);
+
   return {
     MOCK_OBJECT_TYPE: {
       name: faker.lorem.word(),

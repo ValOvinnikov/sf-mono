@@ -1,41 +1,79 @@
 import { isDefined, isEmpty, isFunction, mapToObj, pickBy } from 'remeda';
 
-import { FIELD_KIND } from '@shinefold/config/constants';
+import { CONTENT_TYPE_KIND, FIELD_KIND } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import type {
   TContentModelContext,
   TContentValue,
 } from './content-model-context';
-import type { TDocumentType, TObjectType } from './content-type';
+import type { TContentType, TDocumentType, TObjectType } from './content-type';
 import type { TNamedField } from './field-types';
 
-const getFieldDefault = (
-  field: TNamedField,
-  context: TContentModelContext,
-): unknown => {
-  if (isDefined(field.default)) {
-    return isFunction(field.default) ? field.default(context) : field.default;
-  }
+export type TFindContentType = (name: string) => TMaybeUndefined<TContentType>;
 
-  if (field.kind !== FIELD_KIND.OBJECT) {
-    return undefined;
-  }
+type TDefaultsScope = {
+  context: TContentModelContext;
+  findType: TFindContentType;
+};
 
-  const nested = getDefaultValues(field.fields, context);
+const getNestedDefaults = (
+  fields: readonly TNamedField[],
+  scope: TDefaultsScope,
+): TMaybeUndefined<TContentValue> => {
+  const nested = getDefaultValues(fields, scope);
 
   return isEmpty(nested) ? undefined : nested;
 };
 
-export const getDefaultValues = (
+const getNamedDefaults = (
+  type: string,
+  scope: TDefaultsScope,
+): TMaybeUndefined<TContentValue> => {
+  const named = scope.findType(type);
+
+  if (!isDefined(named) || named.kind === CONTENT_TYPE_KIND.RICH_TEXT) {
+    return undefined;
+  }
+
+  const nested = getNestedDefaults(named.fields, scope);
+
+  return nested && { _type: type, ...nested };
+};
+
+const getFieldDefault = (
+  field: TNamedField,
+  scope: TDefaultsScope,
+): unknown => {
+  if (isDefined(field.default)) {
+    return isFunction(field.default)
+      ? field.default(scope.context)
+      : field.default;
+  }
+
+  if (field.kind === FIELD_KIND.OBJECT) {
+    return getNestedDefaults(field.fields, scope);
+  }
+
+  return field.kind === FIELD_KIND.NAMED
+    ? getNamedDefaults(field.type, scope)
+    : undefined;
+};
+
+const getDefaultValues = (
   fields: readonly TNamedField[],
-  context: TContentModelContext,
+  scope: TDefaultsScope,
 ): TContentValue =>
   pickBy(
-    mapToObj(fields, (field) => [field.name, getFieldDefault(field, context)]),
+    mapToObj(fields, (field) => [field.name, getFieldDefault(field, scope)]),
     isDefined,
   );
 
 export const buildNewDocument = (
   { name, fields }: TDocumentType | TObjectType,
   context: TContentModelContext,
-): TContentValue => ({ _type: name, ...getDefaultValues(fields, context) });
+  findType: TFindContentType,
+): TContentValue => ({
+  _type: name,
+  ...getDefaultValues(fields, { context, findType }),
+});

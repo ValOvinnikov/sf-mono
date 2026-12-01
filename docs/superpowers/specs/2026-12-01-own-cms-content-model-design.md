@@ -50,13 +50,13 @@ A content type has:
 - `fields`, in order; optional `groups` and `fieldsets`.
 - `preview` — the field paths a list shows as title and picture. How a subtitle is composed is the editor's.
 
-A field has:
+A field is built only through the `field.*` constructors, so a field written as a raw object fails type-check. A field has:
 
 - `name` and `kind` (below).
 - `group` — `CONTENT` or `APPEARANCE`, where the type uses groups.
 - `fieldset` — the name of one of the type's fieldsets. A fieldset has a name, whether it starts collapsed, and an optional visibility condition.
 - `isHidden` and `isReadOnly` — `true`, or a pure predicate over the scope `{ document, parent, value, context }`. A predicate covers every condition the schema has today: a sibling's value, the document's variant, the field's own value, and one setting of the tenant (whether pricing tiers may link to platform plans).
-- `default` — a literal, or a pure function of the context for the one default that depends on the tenant (a redirect's language).
+- `default` — a literal, or a pure function of the context for the one default that depends on the tenant (a redirect's language). A new document carries the defaults of its inline objects and of the named types its fields use, resolved through a type lookup passed in.
 - `options` — the const whose values the field accepts (`BRAND_VARIANT`, `CURRENCY`), never a retyped list, and `display`: `DROPDOWN`, `RADIO`, `SEGMENTED` or `TILES`. The Studio builds the currency list from `Intl.supportedValuesOf('currency')` at run time; the model holds it as a `CURRENCY` const with the codes today's generated union lists, since a generated type cannot depend on the runtime.
 - `rules` — each with a level, `ERROR` or `WARNING`.
 - For a reference: `to` (type names), `filter` (a `REFERENCE_FILTER` code), `canCreate` and `isWeak`.
@@ -70,7 +70,7 @@ A field has:
 | ----------- | ------------------------------------------------ | -------------------------------------------------- |
 | `STRING`    | string                                           | one line; with `options`, a choice                 |
 | `TEXT`      | string                                           | several lines, `rows`                              |
-| `NUMBER`    | number                                           | `isInteger`, `precision`                           |
+| `NUMBER`    | number                                           | the `integer` and `precision` rules                |
 | `BOOLEAN`   | boolean                                          | displayed as a switch                              |
 | `SLUG`      | `{ _type: 'slug', current }`                     |                                                    |
 | `URL`       | string                                           | allowed schemes                                    |

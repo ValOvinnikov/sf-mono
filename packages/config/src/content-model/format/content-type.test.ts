@@ -6,6 +6,7 @@ import {
   CONTENT_TYPE_KIND,
   DOCUMENT_KIND,
   FIELD_DISPLAY,
+  FIELD_KIND,
   HERO_VARIANT,
   MODULE_KIND,
   REFERENCE_FILTER,
@@ -74,6 +75,20 @@ describe(contentType, () => {
         kind: CONTENT_TYPE_KIND.OBJECT,
         // @ts-expect-error -- not a FIELD_KIND
         fields: [{ kind: MOCK_UNDEFINED_VALUE, name: MOCK_FIELD_NAME }],
+      }),
+      contentType({
+        name: MOCK_TYPE_NAME,
+        kind: CONTENT_TYPE_KIND.OBJECT,
+        fields: [
+          // @ts-expect-error -- only the field constructors build a field
+          {
+            kind: FIELD_KIND.STRING,
+            name: MOCK_FIELD_NAME,
+            options: HERO_VARIANT,
+            display: FIELD_DISPLAY.DROPDOWN,
+            default: MOCK_UNDEFINED_VALUE,
+          },
+        ],
       }),
       field.string(MOCK_FIELD_NAME, {
         options: HERO_VARIANT,

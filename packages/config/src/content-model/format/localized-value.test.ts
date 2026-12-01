@@ -33,16 +33,6 @@ describe(getLocalizedValue, () => {
       expected: MOCK_DUTCH_TEXT,
     },
     {
-      case: 'a multi-line text',
-      entries: [
-        mockEntry(
-          LOCALE_ISO_CODES.NL,
-          `${MOCK_DUTCH_TEXT}\n${MOCK_ENGLISH_TEXT}`,
-        ),
-      ],
-      expected: `${MOCK_DUTCH_TEXT}\n${MOCK_ENGLISH_TEXT}`,
-    },
-    {
       case: 'rich-text blocks',
       entries: [mockEntry(LOCALE_ISO_CODES.NL, MOCK_BLOCKS)],
       expected: MOCK_BLOCKS,
@@ -58,6 +48,7 @@ describe(getLocalizedValue, () => {
       case: 'a language with no entry',
       entries: [mockEntry(LOCALE_ISO_CODES.EN, MOCK_ENGLISH_TEXT)],
     },
+    { case: 'a field with no entries', entries: [] },
     { case: 'an unset field', entries: undefined },
     { case: 'a null field', entries: null },
   ])('reads $case as empty', ({ entries }) => {

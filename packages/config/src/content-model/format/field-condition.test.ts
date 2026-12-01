@@ -37,6 +37,12 @@ const conditionCases: {
   {
     case: 'a predicate reading the parent',
     condition: ({ parent }) => parent['variant'] === MOCK_VARIANT,
+    scope: mockScope({ parent: { variant: MOCK_VARIANT } }),
+    expected: true,
+  },
+  {
+    case: 'a predicate reading a parent that does not match',
+    condition: ({ parent }) => parent['variant'] === MOCK_VARIANT,
     scope: mockScope({ parent: { variant: faker.lorem.slug() } }),
     expected: false,
   },

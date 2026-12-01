@@ -2,6 +2,7 @@ import { isString } from '@shinefold/utils/primitives';
 
 import { FIELD_KIND } from '@shinefold/config/constants';
 
+import { FIELD_BRAND_MARK } from './field-brand';
 import type {
   TFieldOf,
   TFieldOptionsByKind,
@@ -36,7 +37,7 @@ function withOptionalOptions<TKind extends TOptionalKind>(kind: TKind) {
     name?: string,
     options?: TFieldOptionsByKind[TKind],
   ): TFieldOf<TKind> {
-    return Object.assign({ kind, name }, options);
+    return Object.assign({ kind, name, ...FIELD_BRAND_MARK }, options);
   }
 
   return create;
@@ -53,8 +54,11 @@ function withRequiredOptions<TKind extends TRequiredKind>(kind: TKind) {
     options?: TFieldOptionsByKind[TKind],
   ): TFieldOf<TKind> {
     return isString(nameOrOptions)
-      ? Object.assign({ kind, name: nameOrOptions }, options)
-      : Object.assign({ kind }, nameOrOptions);
+      ? Object.assign(
+          { kind, name: nameOrOptions, ...FIELD_BRAND_MARK },
+          options,
+        )
+      : Object.assign({ kind, ...FIELD_BRAND_MARK }, nameOrOptions);
   }
 
   return create;
@@ -69,7 +73,7 @@ function string(
   name?: string,
   options?: TStringOptions<TOptionConst>,
 ): TFieldOf<typeof FIELD_KIND.STRING> {
-  return { kind: FIELD_KIND.STRING, name, ...options };
+  return { kind: FIELD_KIND.STRING, name, ...FIELD_BRAND_MARK, ...options };
 }
 
 export const field = {
@@ -91,10 +95,22 @@ export const field = {
     options?: Omit<TFieldOptionsByKind[typeof FIELD_KIND.NAMED], 'type'> & {
       name?: string;
     },
-  ): TNamedField => ({ kind: FIELD_KIND.NAMED, name: type, type, ...options }),
+  ): TNamedField => ({
+    kind: FIELD_KIND.NAMED,
+    name: type,
+    type,
+    ...FIELD_BRAND_MARK,
+    ...options,
+  }),
   localized: (
     name: string,
     of: TLocalizableField,
     options?: Omit<TFieldOptionsByKind[typeof FIELD_KIND.LOCALIZED], 'of'>,
-  ): TNamedField => ({ kind: FIELD_KIND.LOCALIZED, name, of, ...options }),
+  ): TNamedField => ({
+    kind: FIELD_KIND.LOCALIZED,
+    name,
+    of,
+    ...FIELD_BRAND_MARK,
+    ...options,
+  }),
 };
