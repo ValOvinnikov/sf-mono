@@ -15,6 +15,9 @@ export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
 export const LANDING_PAGE_TYPE = 'page_landing';
 export const MOCK_DELETED_AT = contentFaker.date.past();
 export const MOCK_CONTENT_DOCUMENT_TITLE_PATH = 'title';
+export const MOCK_TITLE_PATH_BY_TYPE = {
+  [MOCK_CONTENT_DOCUMENT_TYPE]: MOCK_CONTENT_DOCUMENT_TITLE_PATH,
+};
 export const MOCK_OTHER_TYPE_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 export const MOCK_OTHER_CONTENT_DOCUMENT_TYPE = `${MOCK_CONTENT_DOCUMENT_TYPE}_${contentFaker.word.noun()}`;
 

@@ -6,11 +6,12 @@ import {
   liveDocumentsWithCopy,
 } from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
+  caseByType,
   contentDocumentRowColumns,
-  currentCopyJsonAt,
   jsonAt,
   parseJsonText,
   type TContentDocumentListRow,
+  titleByType,
   toContentDocumentListRow,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
@@ -28,19 +29,6 @@ export type TContentListRowWithValues = TContentDocumentListRow & {
 };
 
 type TValuesByType = Record<string, Record<string, TContentListValue>>;
-
-function caseByType(whens: SQL[]): SQL {
-  return sql`case ${contentDocuments.type} ${sql.join(whens, sql` `)} end`;
-}
-
-function titleByType(titlePathByType: Record<string, string>): SQL {
-  return caseByType(
-    entries(titlePathByType).map(
-      ([type, titlePath]) =>
-        sql`when ${type} then ${currentCopyJsonAt(titlePath)}`,
-    ),
-  );
-}
 
 function valuesObject(values: Record<string, TContentListValue>): SQL {
   const pairs = entries(values).map(
