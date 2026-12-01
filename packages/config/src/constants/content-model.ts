@@ -88,6 +88,7 @@ export const CONTENT_RULE = {
   INTEGER: 'INTEGER',
   PRECISION: 'PRECISION',
   URI: 'URI',
+  MEMBER_TYPE_DECLARED: 'MEMBER_TYPE_DECLARED',
   ARRAY_TYPE_AT_MOST_ONCE: 'ARRAY_TYPE_AT_MOST_ONCE',
   DEFAULT_LANGUAGE_FILLED: 'DEFAULT_LANGUAGE_FILLED',
   EMBED_URL: 'EMBED_URL',
@@ -107,6 +108,16 @@ export const CONTENT_RULE = {
 } as const;
 
 export type TContentRule = TValueOf<typeof CONTENT_RULE>;
+
+export const LANDING_SLUG_PROBLEM = {
+  SLASH: 'SLASH',
+  RESERVED: 'RESERVED',
+} as const;
+
+export const URI_SCHEME = {
+  HTTP: 'http',
+  HTTPS: 'https',
+} as const;
 
 export const CONTENT_LOOKUP_RULE = {
   ONE_PER_LANGUAGE: 'ONE_PER_LANGUAGE',

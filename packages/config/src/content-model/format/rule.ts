@@ -19,11 +19,16 @@ export const BUILT_IN_CONTENT_RULES = [
   CONTENT_RULE.URI,
 ] as const satisfies readonly TContentRule[];
 
-type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
+export type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
 
-type TNamedContentRule = Exclude<TContentRule, TBuiltInContentRule>;
+export type TNamedContentRule = Exclude<
+  TContentRule,
+  TBuiltInContentRule | typeof CONTENT_RULE.MEMBER_TYPE_DECLARED
+>;
 
-type TRuleParam = string | number | boolean | readonly string[];
+type TContentRuleParam = string | number | boolean | readonly string[];
+
+export type TContentRuleParams = Readonly<Record<string, TContentRuleParam>>;
 
 type TRuleOptions = { level?: TRuleLevel };
 
@@ -50,7 +55,7 @@ export type TBuiltInRule = TLeveled &
 
 export type TNamedRule = TLeveled & {
   code: TNamedContentRule;
-  params?: Readonly<Record<string, TRuleParam>>;
+  params?: TContentRuleParams;
 };
 
 export type TLocalRule = TLeveled & {

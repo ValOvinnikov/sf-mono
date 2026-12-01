@@ -1,4 +1,5 @@
 export * from './content-model-context';
+export * from './content-problem';
 export * from './content-type';
 export * from './field';
 export * from './field-condition';

@@ -1,0 +1,314 @@
+import { faker } from '@faker-js/faker';
+import {
+  contentType,
+  field,
+  rule,
+  type TContentType,
+} from '@shinefold/config/content-model/format';
+import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
+import {
+  mockContentKey,
+  mockLocalizedEntry,
+  mockTextBlock,
+} from '@shinefold/config/testing/content-model/content-value';
+
+import {
+  CONTENT_LOOKUP_RULE,
+  CONTENT_RULE,
+  CONTENT_TYPE_KIND,
+  DOCUMENT_KIND,
+  LOCALE_ISO_CODES,
+  MODULE_PACK,
+  RULE_LEVEL,
+} from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+
+import {
+  validateContentDocument,
+  validateContentValue,
+} from './validate-content-document';
+
+faker.seed(8368);
+
+const { EN, NL } = LOCALE_ISO_CODES;
+const { ERROR, WARNING } = RULE_LEVEL;
+
+const MOCK_DOCUMENT_TYPE_NAME = faker.lorem.word();
+const MOCK_ITEM_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Item`;
+const MOCK_EMBED_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Embed`;
+const MOCK_TEXT_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Text`;
+const MOCK_UNDECLARED_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Undeclared`;
+const MOCK_TITLE_LIMIT = faker.number.int({ min: 4, max: 9 });
+const MOCK_TITLE = faker.string.alpha(MOCK_TITLE_LIMIT);
+const MOCK_ITEM_KEY = mockContentKey();
+const MOCK_ENTRY_KEY = mockContentKey();
+const MOCK_BLOCK_KEY = mockContentKey();
+const MOCK_ASSET = { _ref: faker.string.alphanumeric(20) };
+const MOCK_HOTSPOT = { x: faker.number.float(), y: faker.number.float() };
+const NO_PARAMS = {};
+const MOCK_MODULE_TYPE_NAME = 'module_pricing';
+
+const MOCK_ITEM_TYPE = contentType({
+  name: MOCK_ITEM_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.OBJECT,
+  fields: [field.string('label', { rules: [rule.required()] })],
+});
+
+const MOCK_EMBED_TYPE = contentType({
+  name: MOCK_EMBED_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.OBJECT,
+  fields: [field.url('href', { rules: [rule.required()] })],
+});
+
+const MOCK_TEXT_TYPE = contentType({
+  name: MOCK_TEXT_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.RICH_TEXT,
+  styles: [],
+  lists: [],
+  decorators: [],
+  annotations: [],
+  embeds: [MOCK_EMBED_TYPE_NAME],
+});
+
+const MOCK_DOCUMENT_TYPE = contentType({
+  name: MOCK_DOCUMENT_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.DOCUMENT,
+  documentKind: DOCUMENT_KIND.SHARED,
+  fields: [
+    field.localized('title', field.string(), {
+      rules: [
+        rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED),
+        rule.maxLength(MOCK_TITLE_LIMIT, { level: WARNING }),
+        rule.lookup(CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE),
+      ],
+    }),
+    field.string('internalNote', { isHidden: true, rules: [rule.required()] }),
+    field.image('picture', {
+      rules: [rule.required()],
+      fields: [
+        field.localized('alt', field.string(), {
+          rules: [rule.named(CONTENT_RULE.IMAGE_ALT_FILLED)],
+        }),
+      ],
+    }),
+    field.array('items', { of: [field.named(MOCK_ITEM_TYPE_NAME)] }),
+    field.array('modules', {
+      of: [field.named(MOCK_MODULE_TYPE_NAME)],
+      rules: [
+        rule.named(CONTENT_RULE.MODULES_ENTITLED, {}, { level: WARNING }),
+      ],
+    }),
+    field.named(MOCK_ITEM_TYPE_NAME, { name: 'featured' }),
+    field.richText('body', { type: MOCK_TEXT_TYPE_NAME }),
+    field.number('rank', {
+      rules: [rule.local(CONTENT_RULE.MAX_WORDS, ({ value }) => value !== 0)],
+    }),
+  ],
+});
+
+const MOCK_TYPES: readonly TContentType[] = [
+  MOCK_ITEM_TYPE,
+  MOCK_EMBED_TYPE,
+  MOCK_TEXT_TYPE,
+  MOCK_DOCUMENT_TYPE,
+];
+
+const findMockType = (name: string): TMaybeUndefined<TContentType> =>
+  MOCK_TYPES.find((type) => type.name === name);
+
+const mockValidDocument = () => ({
+  _type: MOCK_DOCUMENT_TYPE_NAME,
+  title: [mockLocalizedEntry(EN, MOCK_TITLE)],
+  internalNote: MOCK_TITLE,
+  picture: { asset: MOCK_ASSET, alt: [mockLocalizedEntry(EN, MOCK_TITLE)] },
+});
+
+const validate = (
+  document: Record<string, unknown>,
+  context = mockContentModelContext(),
+) =>
+  validateContentDocument(
+    { ...mockValidDocument(), ...document },
+    context,
+    findMockType,
+  );
+
+describe(validateContentDocument, () => {
+  it('finds nothing wrong with a document that meets its rules', () => {
+    expect(validate({})).toEqual([]);
+  });
+
+  it('reports an empty required field, hidden or not, as an error at its path', () => {
+    expect(validate({ internalNote: '' })).toEqual([
+      {
+        path: ['internalNote'],
+        level: ERROR,
+        code: CONTENT_RULE.REQUIRED,
+        params: NO_PARAMS,
+      },
+    ]);
+  });
+
+  it('reports a required image with alt text and a focal point but no asset', () => {
+    expect(
+      validate({
+        picture: {
+          hotspot: MOCK_HOTSPOT,
+          alt: [mockLocalizedEntry(EN, MOCK_TITLE)],
+        },
+      }),
+    ).toEqual([
+      {
+        path: ['picture'],
+        level: ERROR,
+        code: CONTENT_RULE.REQUIRED,
+        params: NO_PARAMS,
+      },
+    ]);
+  });
+
+  it('reports a localized value too long in one language as a warning only', () => {
+    const problems = validate({
+      title: [
+        mockLocalizedEntry(EN, MOCK_TITLE),
+        mockLocalizedEntry(NL, `${MOCK_TITLE}${MOCK_TITLE}`),
+      ],
+    });
+
+    expect(problems).toEqual([
+      {
+        path: ['title'],
+        level: WARNING,
+        code: CONTENT_RULE.MAX_LENGTH,
+        params: { limit: MOCK_TITLE_LIMIT },
+      },
+    ]);
+    expect(problems.filter(({ level }) => level === ERROR)).toEqual([]);
+  });
+
+  it('reports a nested problem at its full path', () => {
+    expect(
+      validate({
+        items: [{ _type: MOCK_ITEM_TYPE_NAME, _key: MOCK_ITEM_KEY }],
+        featured: { _type: MOCK_ITEM_TYPE_NAME },
+        body: [
+          mockTextBlock(MOCK_TITLE),
+          { _type: MOCK_EMBED_TYPE_NAME, _key: MOCK_BLOCK_KEY },
+        ],
+        picture: {
+          asset: MOCK_ASSET,
+          alt: [{ ...mockLocalizedEntry(EN, ''), _key: MOCK_ENTRY_KEY }],
+        },
+      }).map(({ path }) => path),
+    ).toEqual([
+      ['picture', 'alt'],
+      ['items', { _key: MOCK_ITEM_KEY }, 'label'],
+      ['featured', 'label'],
+      ['body', { _key: MOCK_BLOCK_KEY }, 'href'],
+    ]);
+  });
+
+  it.each([
+    {
+      case: 'an array member',
+      document: {
+        items: [{ _type: MOCK_UNDECLARED_TYPE_NAME, _key: MOCK_ITEM_KEY }],
+      },
+      path: ['items', { _key: MOCK_ITEM_KEY }],
+    },
+    {
+      case: 'a rich-text block',
+      document: { body: [{ _type: MOCK_UNDECLARED_TYPE_NAME }] },
+      path: ['body', 0],
+    },
+  ])(
+    'reports $case of a type its field does not declare',
+    ({ document, path }) => {
+      expect(validate(document)).toEqual([
+        {
+          path,
+          level: ERROR,
+          code: CONTENT_RULE.MEMBER_TYPE_DECLARED,
+          params: { type: MOCK_UNDECLARED_TYPE_NAME },
+        },
+      ]);
+    },
+  );
+
+  it('reports a local rule under its own code', () => {
+    expect(validate({ rank: 0 })).toEqual([
+      {
+        path: ['rank'],
+        level: ERROR,
+        code: CONTENT_RULE.MAX_WORDS,
+        params: NO_PARAMS,
+      },
+    ]);
+  });
+
+  it('answers tenant rules from the context it is given, in the same process', () => {
+    const document = {
+      title: [mockLocalizedEntry(NL, MOCK_TITLE)],
+      modules: [{ _type: MOCK_MODULE_TYPE_NAME, _key: MOCK_ITEM_KEY }],
+      picture: {
+        asset: MOCK_ASSET,
+        alt: [
+          mockLocalizedEntry(EN, MOCK_TITLE),
+          mockLocalizedEntry(NL, MOCK_TITLE),
+        ],
+      },
+    };
+
+    expect([
+      validate(document).map(({ code }) => code),
+      validate(
+        document,
+        mockContentModelContext({
+          defaultLanguage: NL,
+          entitledModulePacks: [MODULE_PACK.CORE, MODULE_PACK.GROWTH],
+        }),
+      ).map(({ code }) => code),
+    ]).toEqual([
+      [CONTENT_RULE.DEFAULT_LANGUAGE_FILLED, CONTENT_RULE.MODULES_ENTITLED],
+      [],
+    ]);
+  });
+
+  it('refuses a document no content type describes', () => {
+    expect(() =>
+      validateContentDocument(
+        { _type: MOCK_UNDECLARED_TYPE_NAME },
+        mockContentModelContext(),
+        findMockType,
+      ),
+    ).toThrow(MOCK_UNDECLARED_TYPE_NAME);
+  });
+});
+
+describe(validateContentValue, () => {
+  it.each([
+    {
+      case: 'a named object',
+      typeName: MOCK_ITEM_TYPE_NAME,
+      value: {},
+      path: ['label'],
+    },
+    {
+      case: 'rich text',
+      typeName: MOCK_TEXT_TYPE_NAME,
+      value: [{ _type: MOCK_EMBED_TYPE_NAME, _key: MOCK_BLOCK_KEY }],
+      path: [{ _key: MOCK_BLOCK_KEY }, 'href'],
+    },
+  ])('checks a single value of $case', ({ typeName, value, path }) => {
+    expect(
+      validateContentValue(
+        typeName,
+        value,
+        mockContentModelContext(),
+        findMockType,
+      ),
+    ).toEqual([
+      { path, level: ERROR, code: CONTENT_RULE.REQUIRED, params: NO_PARAMS },
+    ]);
+  });
+});
