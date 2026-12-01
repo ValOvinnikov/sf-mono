@@ -1,4 +1,7 @@
-import { titleField } from '@shinefold/config/content-model/fields';
+import {
+  titleField,
+  translatedPageReferenceField,
+} from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
@@ -13,7 +16,6 @@ import {
   FIELD_DISPLAY,
   LINK_TYPE,
   REFERENCE_FILTER,
-  TRANSLATED_PAGE_TYPES,
 } from '@shinefold/config/constants';
 
 import {
@@ -52,8 +54,7 @@ export const linkType = contentType({
       default: LINK_TYPE.INTERNAL,
       rules: [rule.required()],
     }),
-    field.reference('internalReference', {
-      to: TRANSLATED_PAGE_TYPES,
+    translatedPageReferenceField('internalReference', {
       filter: REFERENCE_FILTER.ONE_PAGE_PER_TRANSLATION_GROUP,
       isHidden: isNotInternal,
       rules: [

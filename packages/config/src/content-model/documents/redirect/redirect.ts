@@ -44,6 +44,7 @@ export const redirectType = contentType({
   fields: [
     dropdownField(LANGUAGE_FIELD, LOCALE_ISO_CODES, {
       default: ({ defaultLanguage }) => defaultLanguage,
+      isReadOnly: isAutomaticRedirect,
       rules: [rule.required()],
     }),
     field.string(REDIRECT_SOURCE_FIELD, {

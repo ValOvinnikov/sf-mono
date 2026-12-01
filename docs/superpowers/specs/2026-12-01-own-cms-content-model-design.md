@@ -143,7 +143,7 @@ export const statsModule = contentType({
 | `enabled-state-boolean-input`                                                                                                   | `BOOLEAN`, which is always a switch                                        |
 | `landing-section-navigation-field`                                                                                              | a `BOOLEAN` whose siblings' `isHidden` reads it                            |
 | `slug-url-preview`, `landing-slug-url-preview`                                                                                  | `SLUG` with `urlPreview`                                                   |
-| `automatic-redirect-notice-input`                                                                                               | `isReadOnly` on an automatic redirect's fields                             |
+| `automatic-redirect-notice-input`                                                                                               | `isReadOnly` on an automatic redirect's language, source and destination   |
 | `requirement-warning-input`, `entitlement-gates`                                                                                | gating read from `MODULE_PACK_BY_TYPE` and `CAPABILITY_BY_MODULE_TYPE`     |
 | `translation-link-input`, `localization-notice-input`, `single-language-input`, `language-switcher-field`                       | editor behaviour from `documentKind` and `LOCALIZED`; nothing in the model |
 | `send-to-subscribers-field`                                                                                                     | a plain `BOOLEAN`; the send action is the post editor's                    |
