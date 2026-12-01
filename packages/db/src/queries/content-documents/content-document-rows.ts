@@ -34,8 +34,12 @@ function pathSegments(path: string): SQL {
   );
 }
 
+export function jsonAt(document: SQL, path: string): SQL {
+  return sql`jsonb_extract_path(${document}, ${pathSegments(path)})`;
+}
+
 export function currentCopyJsonAt(path: string): SQL {
-  return sql`jsonb_extract_path(${currentCopy()}, ${pathSegments(path)})::text`;
+  return sql`${jsonAt(currentCopy(), path)}::text`;
 }
 
 export function currentCopyTextAt(path: string): SQL<TMaybeNull<string>> {
@@ -44,7 +48,7 @@ export function currentCopyTextAt(path: string): SQL<TMaybeNull<string>> {
   >`jsonb_extract_path_text(${currentCopy()}, ${pathSegments(path)})`;
 }
 
-function parseJsonText(value: TMaybeNull<string>): unknown {
+export function parseJsonText(value: TMaybeNull<string>): unknown {
   return isNullValue(value) ? undefined : JSON.parse(value);
 }
 
