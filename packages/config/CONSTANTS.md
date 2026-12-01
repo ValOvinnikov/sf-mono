@@ -316,6 +316,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **DENSITY**: `DEFAULT`, `COMPACT`
 - **LANGUAGE_SWITCHER_STYLE**: `MENU_CODE`, `MENU_GLOBE`, `CODES`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/preview-frame.ts`
+
+- **PREVIEW_FRAME_MESSAGE_TYPE**: `REFRESH`, `FOCUS`, `COLOR_MODE`, `LOADED`
+- **PREVIEW_FRAME_FOCUS_MODE**: `OUTLINE`, `DIM_REST`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/price-period.ts`
 
 - **PRICE_PERIOD**: `ONE_TIME`, `HOUR`, `SESSION`, `MONTH`, `YEAR`
