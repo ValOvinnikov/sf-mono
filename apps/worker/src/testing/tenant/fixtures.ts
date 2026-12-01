@@ -3,6 +3,7 @@ import { TENANT_STATUS } from '@shinefold/db/constants';
 import type { TTenantSanityCredentials } from '@shinefold/db/queries/tenants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { MOCK_NO_BILLING } from '@shinefold/db/testing/tenants/billing';
+import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { MOCK_NO_HOLD } from '@shinefold/db/testing/tenants/inactivity';
 import { MOCK_NO_OWNER_ACCESS } from '@shinefold/db/testing/tenants/owner-access';
 import { createMockFaker } from '@worker/testing/mock-faker';
@@ -60,6 +61,7 @@ export function mockTenant(overrides: Partial<TTenant> = {}): TTenant {
     lastActivityAt: new Date(0),
     ...MOCK_NO_HOLD,
     ...MOCK_NO_BILLING,
+    ...MOCK_SANITY_CONTENT_STORE,
     contentMigrationFailedAt: null,
     firstPostPublishedAt: null,
     createdAt: new Date(0),

@@ -12,7 +12,7 @@ import {
 } from '@shinefold/db/constants';
 import type { TFindingSummary } from '@shinefold/db/schema/findings';
 import type { TTenant } from '@shinefold/db/schema/tenants';
-import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import type { TSanityInvite } from '@shinefold/db/utils/sanity-management-client/sanity-project-access';
 import type { TSanityUser } from '@shinefold/db/utils/sanity-management-client/sanity-project-users';
 import { SANITY_PENDING_INVITE_STATUS } from '@worker/constants/owner-access';

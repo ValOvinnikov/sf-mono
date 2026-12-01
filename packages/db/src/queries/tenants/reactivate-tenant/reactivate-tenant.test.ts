@@ -14,9 +14,9 @@ import { testPersonalEmailIndex } from '@shinefold/db/testing/personal-data';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
   MOCK_DEPROVISIONED_AT,
-  MOCK_IDLE_DEPROVISIONING_STEPS,
   MOCK_MISSING_TENANT_ID,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_DEPROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import {
   daysAfterLastActivity,
   MOCK_LAST_ACTIVITY_AT,

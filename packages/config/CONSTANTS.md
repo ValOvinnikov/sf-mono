@@ -439,6 +439,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/db/constants` — `packages/db/src/constants/content.ts`
 
 - **CONTENT_COPY**: `DRAFT`, `PUBLISHED`
+- **CONTENT_SOURCE**: `SANITY`, `POSTGRES`
 
 ### `@shinefold/db/constants` — `packages/db/src/constants/downgrade-grace.ts`
 
