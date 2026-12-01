@@ -14,6 +14,9 @@ const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
 export const MOCK_DELETED_AT = contentFaker.date.past();
 export const MOCK_CONTENT_DOCUMENT_TITLE_PATH = 'title';
+export const MOCK_TITLE_PATH_BY_TYPE = {
+  [MOCK_CONTENT_DOCUMENT_TYPE]: MOCK_CONTENT_DOCUMENT_TITLE_PATH,
+};
 
 export function buildTestContentDocument(
   overrides: Partial<TContentDocument> = {},
