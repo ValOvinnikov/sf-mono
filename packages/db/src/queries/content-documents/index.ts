@@ -21,3 +21,4 @@ export * from './reorder-section-pages';
 export * from './replace-content-document';
 export * from './replace-content-document-at-revision';
 export * from './restore-content-document';
+export * from './save-content-document-draft';
