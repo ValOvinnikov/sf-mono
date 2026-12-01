@@ -12,3 +12,4 @@ export * from './list-page-rows';
 export * from './reorder-section-pages';
 export * from './replace-content-document';
 export * from './replace-content-document-at-revision';
+export * from './save-content-document-draft';

@@ -1,5 +1,6 @@
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
   writeContentDocumentWithReferences,
@@ -31,6 +32,6 @@ export async function replaceContentDocument(
       })
       .returning(writtenDocumentColumns),
     document,
-    { isDraftCleared: true },
+    { copy: CONTENT_COPY.PUBLISHED, isDraftCleared: true },
   );
 }
