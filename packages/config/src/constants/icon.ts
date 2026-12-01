@@ -90,6 +90,9 @@ export const ICONS = {
   EYE: 'EYE',
   EYE_OFF: 'EYE_OFF',
   PIN: 'PIN',
+  GRIP: 'GRIP',
+  ARROW_DOWN: 'ARROW_DOWN',
+  MORE: 'MORE',
 } as const;
 
 export type TIconName = TValueOf<typeof ICONS>;
