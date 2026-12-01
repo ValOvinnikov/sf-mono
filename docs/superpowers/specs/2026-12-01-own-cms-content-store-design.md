@@ -99,8 +99,9 @@ since the database persists them and only the apps on top of it read them.
 - **Functions arrive with their first caller.** This epic adds what the seeds
   and the read path need: create-if-missing, replace, get, list and count.
   Saving a draft, publishing and the trash are added by the editor epics that
-  call them. The columns they need are in the table from the start, so no
-  later epic changes it.
+  call them. The columns they need are in the table from the start, with one
+  addition: the editor foundation adds a nullable `updated_by`, so "changed
+  elsewhere" can name who saved last.
 - **Isolation is by query.** Every function takes a `tenantId`, as the rest of
   the package does.
 

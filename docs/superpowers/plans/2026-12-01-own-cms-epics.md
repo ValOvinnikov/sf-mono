@@ -145,7 +145,7 @@ model, as it does against the Studio schema today.
 
 Design: `docs/superpowers/specs/2026-12-01-own-cms-content-model-design.md`.
 
-### 4. Editor foundation (16)
+### 4. Editor foundation (22)
 
 **epic: an owner edits a document in the platform**
 
@@ -163,8 +163,11 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-content-model-design.md`.
 - `test(platform-app)`: flow spec — create, edit, publish and delete a simple
   document.
 
-Done: Topics, Tags, People, Reusable blocks, Links and Site details are fully
-editable, since they need nothing beyond the engine.
+Done: Topics, Tags, Links and Site details are fully editable. People and
+Reusable blocks are editable except their image and rich-text fields, which
+show locked until the media and rich text epics land.
+
+Design: `docs/superpowers/specs/2026-12-01-own-cms-editor-foundation-design.md`.
 
 ### 5. Rich text (9)
 
@@ -281,7 +284,7 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 - `chore(deploy)`: Sanity secrets, CSP entries and CI workflows removed.
 - `docs`: `SPEC.md`, `CLAUDE.md`, the agent guides and the feature pages.
 
-Total: about 124 PRs.
+Total: about 130 PRs.
 
 ## Existing issues this changes
 

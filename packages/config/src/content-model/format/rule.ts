@@ -1,0 +1,108 @@
+import {
+  CONTENT_RULE,
+  RULE_LEVEL,
+  type TContentLookupRule,
+  type TContentRule,
+  type TRuleLevel,
+} from '@shinefold/config/constants';
+
+import type { TFieldScope } from './content-model-context';
+
+export const BUILT_IN_CONTENT_RULES = [
+  CONTENT_RULE.REQUIRED,
+  CONTENT_RULE.MIN,
+  CONTENT_RULE.MAX,
+  CONTENT_RULE.MAX_LENGTH,
+  CONTENT_RULE.UNIQUE,
+  CONTENT_RULE.INTEGER,
+  CONTENT_RULE.PRECISION,
+  CONTENT_RULE.URI,
+] as const satisfies readonly TContentRule[];
+
+type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
+
+type TNamedContentRule = Exclude<TContentRule, TBuiltInContentRule>;
+
+type TRuleParam = string | number | boolean | readonly string[];
+
+type TRuleOptions = { level?: TRuleLevel };
+
+type TLeveled = { level: TRuleLevel };
+
+export type TBuiltInRule = TLeveled &
+  (
+    | {
+        code:
+          | typeof CONTENT_RULE.REQUIRED
+          | typeof CONTENT_RULE.UNIQUE
+          | typeof CONTENT_RULE.INTEGER
+          | typeof CONTENT_RULE.URI;
+      }
+    | {
+        code:
+          | typeof CONTENT_RULE.MIN
+          | typeof CONTENT_RULE.MAX
+          | typeof CONTENT_RULE.MAX_LENGTH
+          | typeof CONTENT_RULE.PRECISION;
+        limit: number;
+      }
+  );
+
+export type TNamedRule = TLeveled & {
+  code: TNamedContentRule;
+  params?: Readonly<Record<string, TRuleParam>>;
+};
+
+export type TLocalRule = TLeveled & {
+  code: TNamedContentRule;
+  isValid: (scope: TFieldScope) => boolean;
+};
+
+export type TLookupRule = TLeveled & { lookup: TContentLookupRule };
+
+export type TContentRuleDescription =
+  TBuiltInRule | TNamedRule | TLocalRule | TLookupRule;
+
+const toLevel = (options?: TRuleOptions): TLeveled => ({
+  level: options?.level ?? RULE_LEVEL.ERROR,
+});
+
+const flagged =
+  (
+    code: Exclude<TBuiltInRule, { limit: number }>['code'],
+  ): ((options?: TRuleOptions) => TBuiltInRule) =>
+  (options) => ({ code, ...toLevel(options) });
+
+const limited =
+  (
+    code: Extract<TBuiltInRule, { limit: number }>['code'],
+  ): ((limit: number, options?: TRuleOptions) => TBuiltInRule) =>
+  (limit, options) => ({ code, limit, ...toLevel(options) });
+
+export const rule = {
+  required: flagged(CONTENT_RULE.REQUIRED),
+  unique: flagged(CONTENT_RULE.UNIQUE),
+  integer: flagged(CONTENT_RULE.INTEGER),
+  uri: flagged(CONTENT_RULE.URI),
+  min: limited(CONTENT_RULE.MIN),
+  max: limited(CONTENT_RULE.MAX),
+  maxLength: limited(CONTENT_RULE.MAX_LENGTH),
+  precision: limited(CONTENT_RULE.PRECISION),
+  named: (
+    code: TNamedContentRule,
+    params?: TNamedRule['params'],
+    options?: TRuleOptions,
+  ): TNamedRule => ({ code, params, ...toLevel(options) }),
+  local: (
+    code: TNamedContentRule,
+    isValid: TLocalRule['isValid'],
+    options?: TRuleOptions,
+  ): TLocalRule => ({ code, isValid, ...toLevel(options) }),
+  lookup: (
+    lookup: TContentLookupRule,
+    options?: TRuleOptions,
+  ): TLookupRule => ({
+    lookup,
+    ...toLevel(options),
+  }),
+};
