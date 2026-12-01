@@ -1,8 +1,6 @@
+import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
-import {
-  contentDocuments,
-  type TContentDocument,
-} from '@shinefold/db/schema/content-documents';
+import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 
 export type TContentDocumentEntry = {

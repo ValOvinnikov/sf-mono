@@ -54,7 +54,8 @@ one slice (`./query`, `./types`).
   `@shinefold/insight` dependency. Failures propagate as a `TResult` via
   `safeAsync`; the app layer logs them once, with the request context that
   this layer lacks.
-- Depend only on `@shinefold/config`, `@shinefold/utils` and the Sanity SDKs. Content
+- Depend only on `@shinefold/config`, `@shinefold/utils`, the Sanity SDKs and
+  `groq-js`. Content
   shapes come from `@shinefold/config`'s generated types — never redeclare them.
   Never import `@shinefold/config/react` (that subpath exists to keep React out of
   this package). The graph stays `service → config, utils`.
@@ -66,8 +67,10 @@ one slice (`./query`, `./types`).
   `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` and
   `SANITY_API_READ_TOKEN`. `sanity/write-client/` — `getWriteClient(tenant)`.
 - `sanity/query/query.ts` — the groqd builder `q` and `runQuery`, which
-  injects the tenant's locale parameters. A loader fetches with
-  `runQuery(query, { parameters, tenant, ...isr(tags, tenant.projectId) })`.
+  injects the tenant's locale parameters and sends the query to Sanity, or,
+  for a store context (`store/context/`), evaluates it with `groq-js` over the
+  documents its source loads. A loader fetches with
+  `runQuery(query, { parameters, tenant, ...isr(tags, tenant) })`.
 - `sanity/query/isr.ts` — `isr()`, whose doc comment is the tag-scope
   contract: tags cover every `_type` the query reads, dereferenced included.
 - `sanity/image/image.ts` — `urlForImage` on `@sanity/image-url`.

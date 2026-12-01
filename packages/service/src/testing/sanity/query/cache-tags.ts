@@ -2,8 +2,8 @@ import { MOCK_TENANT_PROJECT_ID } from '@shinefold/service/testing/tenant';
 
 const TENANT_TAG_PREFIX = `t:${MOCK_TENANT_PROJECT_ID}:`;
 
-export function mockCacheTag(tag: string) {
-  return `${TENANT_TAG_PREFIX}${tag}`;
+export function mockCacheTag(tag: string, scope = MOCK_TENANT_PROJECT_ID) {
+  return `t:${scope}:${tag}`;
 }
 
 export const MOCK_AUTHOR_CACHE_TAG = `${TENANT_TAG_PREFIX}author`;
