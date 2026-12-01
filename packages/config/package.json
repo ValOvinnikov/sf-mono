@@ -8,6 +8,7 @@
     "./react": "./src/react/index.ts",
     "./constants": "./src/constants/index.ts",
     "./constants/*": "./src/constants/*.ts",
+    "./content-model": "./src/content-model/index.ts",
     "./client/objects": "./src/client/objects.ts",
     "./sanity/generated/types": "./src/sanity/generated/types.ts",
     "./testing/button-colors": "./src/testing/button-colors.ts",

@@ -234,6 +234,12 @@
         "file": "packages/config/src/constants/aside.ts"
       },
       {
+        "ref": "RULE_LEVEL.WARNING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
         "ref": "FINDING_SEVERITY.WARNING",
         "scope": "config",
         "from": "@shinefold/config/constants",
@@ -258,6 +264,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/alert.ts"
+      },
+      {
+        "ref": "RULE_LEVEL.ERROR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
       },
       {
         "ref": "FORM_STATUS.ERROR",
@@ -1198,7 +1210,57 @@
         "file": "packages/config/src/constants/consent-category.ts"
       }
     ],
+    "DOCUMENT": [
+      {
+        "ref": "CONTENT_TYPE_KIND.DOCUMENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "OBJECT": [
+      {
+        "ref": "CONTENT_TYPE_KIND.OBJECT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "FIELD_KIND.OBJECT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "RICH_TEXT": [
+      {
+        "ref": "CONTENT_TYPE_KIND.RICH_TEXT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "FIELD_KIND.RICH_TEXT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "STRING": [
+      {
+        "ref": "FIELD_KIND.STRING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
     "TEXT": [
+      {
+        "ref": "FIELD_KIND.TEXT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
       {
         "ref": "CONTRAST_ROLE.TEXT",
         "scope": "config",
@@ -1210,6 +1272,614 @@
         "scope": "app:platform",
         "from": "@platform/constants/spinner",
         "file": "apps/platform/src/constants/spinner.ts"
+      }
+    ],
+    "NUMBER": [
+      {
+        "ref": "FIELD_KIND.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "SUMMARY_BLOCK_STYLE.NUMBER",
+        "scope": "app:web",
+        "from": "@web/constants/generate-skim",
+        "file": "apps/web/src/constants/generate-skim.ts"
+      }
+    ],
+    "BOOLEAN": [
+      {
+        "ref": "FIELD_KIND.BOOLEAN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "SLUG": [
+      {
+        "ref": "FIELD_KIND.SLUG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "URL": [
+      {
+        "ref": "FIELD_KIND.URL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "DATETIME": [
+      {
+        "ref": "FIELD_KIND.DATETIME",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "REFERENCE": [
+      {
+        "ref": "FIELD_KIND.REFERENCE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "ARRAY": [
+      {
+        "ref": "FIELD_KIND.ARRAY",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "NAMED": [
+      {
+        "ref": "FIELD_KIND.NAMED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "IMAGE": [
+      {
+        "ref": "FIELD_KIND.IMAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "CODE": [
+      {
+        "ref": "FIELD_KIND.CODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "ICONS.CODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "LOCALIZED": [
+      {
+        "ref": "FIELD_KIND.LOCALIZED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "SINGLETON": [
+      {
+        "ref": "DOCUMENT_KIND.SINGLETON",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "ONE_PER_LANGUAGE": [
+      {
+        "ref": "DOCUMENT_KIND.ONE_PER_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MANY_PER_LANGUAGE": [
+      {
+        "ref": "DOCUMENT_KIND.MANY_PER_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "SHARED": [
+      {
+        "ref": "DOCUMENT_KIND.SHARED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "CONTENT": [
+      {
+        "ref": "FIELD_GROUP.CONTENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "APPEARANCE": [
+      {
+        "ref": "FIELD_GROUP.APPEARANCE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "DROPDOWN": [
+      {
+        "ref": "FIELD_DISPLAY.DROPDOWN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "HEADER_SUBMENU_STYLE.DROPDOWN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/header-layout.ts"
+      }
+    ],
+    "RADIO": [
+      {
+        "ref": "FIELD_DISPLAY.RADIO",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "SEGMENTED": [
+      {
+        "ref": "FIELD_DISPLAY.SEGMENTED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "VIEW_TABS_VARIANT.SEGMENTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
+      }
+    ],
+    "TILES": [
+      {
+        "ref": "FIELD_DISPLAY.TILES",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "SEGMENTED_RADIO_LAYOUT.TILES",
+        "scope": "app:platform",
+        "from": "@platform/constants/segmented-control",
+        "file": "apps/platform/src/constants/segmented-control.ts"
+      }
+    ],
+    "HEROES": [
+      {
+        "ref": "MODULE_KIND.HEROES",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "EXPLAINERS": [
+      {
+        "ref": "MODULE_KIND.EXPLAINERS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PROOF": [
+      {
+        "ref": "MODULE_KIND.PROOF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "CONVERSION": [
+      {
+        "ref": "MODULE_KIND.CONVERSION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "POSTS": [
+      {
+        "ref": "MODULE_KIND.POSTS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PUBLISHED_POST": [
+      {
+        "ref": "REFERENCE_FILTER.PUBLISHED_POST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "ENTITLED_MODULE": [
+      {
+        "ref": "REFERENCE_FILTER.ENTITLED_MODULE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "ONE_PAGE_PER_TRANSLATION_GROUP": [
+      {
+        "ref": "REFERENCE_FILTER.ONE_PAGE_PER_TRANSLATION_GROUP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "OTHER_PAGE_IN_SAME_LANGUAGE": [
+      {
+        "ref": "REFERENCE_FILTER.OTHER_PAGE_IN_SAME_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "SIGN_IN_APP_FIELD_ERROR.REQUIRED",
+        "scope": "app:platform",
+        "from": "@platform/constants/sign-in-apps",
+        "file": "apps/platform/src/constants/sign-in-apps.ts"
+      },
+      {
+        "ref": "SUPPORT_FIELD_ERROR.REQUIRED",
+        "scope": "app:platform",
+        "from": "@platform/constants/support",
+        "file": "apps/platform/src/constants/support.ts"
+      }
+    ],
+    "MIN": [
+      {
+        "ref": "CONTENT_RULE.MIN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MAX": [
+      {
+        "ref": "CONTENT_RULE.MAX",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MAX_LENGTH": [
+      {
+        "ref": "CONTENT_RULE.MAX_LENGTH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "UNIQUE": [
+      {
+        "ref": "CONTENT_RULE.UNIQUE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "INTEGER": [
+      {
+        "ref": "CONTENT_RULE.INTEGER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PRECISION": [
+      {
+        "ref": "CONTENT_RULE.PRECISION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "URI": [
+      {
+        "ref": "CONTENT_RULE.URI",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "ARRAY_TYPE_AT_MOST_ONCE": [
+      {
+        "ref": "CONTENT_RULE.ARRAY_TYPE_AT_MOST_ONCE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "DEFAULT_LANGUAGE_FILLED": [
+      {
+        "ref": "CONTENT_RULE.DEFAULT_LANGUAGE_FILLED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "EMBED_URL": [
+      {
+        "ref": "CONTENT_RULE.EMBED_URL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "IMAGE_ALT_FILLED": [
+      {
+        "ref": "CONTENT_RULE.IMAGE_ALT_FILLED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "LANDING_SLUG": [
+      {
+        "ref": "CONTENT_RULE.LANDING_SLUG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "LEGAL_DOCUMENT_SLUG": [
+      {
+        "ref": "CONTENT_RULE.LEGAL_DOCUMENT_SLUG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MAX_WORDS": [
+      {
+        "ref": "CONTENT_RULE.MAX_WORDS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MODULES_ENTITLED": [
+      {
+        "ref": "CONTENT_RULE.MODULES_ENTITLED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PRICING_COMPARE_AT_ABOVE_AMOUNT": [
+      {
+        "ref": "CONTENT_RULE.PRICING_COMPARE_AT_ABOVE_AMOUNT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PRICING_PRICE_PERIODS_UNIQUE": [
+      {
+        "ref": "CONTENT_RULE.PRICING_PRICE_PERIODS_UNIQUE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PRICING_SINGLE_HIGHLIGHTED_TIER": [
+      {
+        "ref": "CONTENT_RULE.PRICING_SINGLE_HIGHLIGHTED_TIER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PRICING_TIER_PLAN_INTERVAL_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.PRICING_TIER_PLAN_INTERVAL_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PRICING_TIER_PRICE_LABEL_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.PRICING_TIER_PRICE_LABEL_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "TABLE_COLUMN_COUNT": [
+      {
+        "ref": "CONTENT_RULE.TABLE_COLUMN_COUNT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "TIMELINE_HORIZONTAL_ITEM_CAP": [
+      {
+        "ref": "CONTENT_RULE.TIMELINE_HORIZONTAL_ITEM_CAP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "TIMELINE_MARKER_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.TIMELINE_MARKER_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "SLUG_UNIQUE_IN_LANGUAGE": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.LANDING_SLUG_UNIQUE_AMONG_SIBLINGS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "LANDING_PARENT": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.LANDING_PARENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "SETTING_MATCHES_DEFAULT_LANGUAGE": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.SETTING_MATCHES_DEFAULT_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "UNIQUE_LEGAL_PAGE_KIND": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.UNIQUE_LEGAL_PAGE_KIND",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "UNIQUE_TAXONOMY_REFERENCE": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "TERM_HAS_PAGE": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.TERM_HAS_PAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "REDIRECT_SOURCE_NOT_CHAINED": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_CHAINED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "REDIRECT_DESTINATION_NOT_CHAINED": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_NOT_CHAINED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "REDIRECT_DESTINATION_PUBLISHED": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_PUBLISHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "REDIRECT_SOURCE_NOT_SHADOWED": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_SHADOWED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "AUTOMATIC_REDIRECT_UNCHANGED": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.AUTOMATIC_REDIRECT_UNCHANGED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "NEWEST_FEATURED_HAS_CANDIDATE": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "PINNED_POST_TRANSLATED": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "TAXONOMY_LIST_MATCHES_KIND": [
+      {
+        "ref": "CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
       }
     ],
     "LARGE_TEXT": [
@@ -2118,14 +2788,6 @@
         "file": "packages/config/src/constants/header-layout.ts"
       }
     ],
-    "DROPDOWN": [
-      {
-        "ref": "HEADER_SUBMENU_STYLE.DROPDOWN",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/header-layout.ts"
-      }
-    ],
     "WIDE_PANEL": [
       {
         "ref": "HEADER_SUBMENU_STYLE.WIDE_PANEL",
@@ -2723,14 +3385,6 @@
     "USERS": [
       {
         "ref": "ICONS.USERS",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/icon.ts"
-      }
-    ],
-    "CODE": [
-      {
-        "ref": "ICONS.CODE",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
@@ -10236,14 +10890,6 @@
         "file": "apps/platform/src/constants/segmented-control.ts"
       }
     ],
-    "TILES": [
-      {
-        "ref": "SEGMENTED_RADIO_LAYOUT.TILES",
-        "scope": "app:platform",
-        "from": "@platform/constants/segmented-control",
-        "file": "apps/platform/src/constants/segmented-control.ts"
-      }
-    ],
     "tenantId": [
       {
         "ref": "SELECT_TENANT_SEARCH_PARAM.TENANT_ID",
@@ -10322,20 +10968,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/settings",
         "file": "apps/platform/src/constants/settings.ts"
-      }
-    ],
-    "REQUIRED": [
-      {
-        "ref": "SIGN_IN_APP_FIELD_ERROR.REQUIRED",
-        "scope": "app:platform",
-        "from": "@platform/constants/sign-in-apps",
-        "file": "apps/platform/src/constants/sign-in-apps.ts"
-      },
-      {
-        "ref": "SUPPORT_FIELD_ERROR.REQUIRED",
-        "scope": "app:platform",
-        "from": "@platform/constants/support",
-        "file": "apps/platform/src/constants/support.ts"
       }
     ],
     "NO_SAVED_APP": [
@@ -12010,14 +12642,6 @@
         "file": "apps/platform/src/constants/usage.ts"
       }
     ],
-    "SEGMENTED": [
-      {
-        "ref": "VIEW_TABS_VARIANT.SEGMENTED",
-        "scope": "app:platform",
-        "from": "@platform/constants/view-tabs",
-        "file": "apps/platform/src/constants/view-tabs.ts"
-      }
-    ],
     "ERROR_PAGES": [
       {
         "ref": "VOICE_SECTION.ERROR_PAGES",
@@ -13013,14 +13637,6 @@
     "PARAGRAPH": [
       {
         "ref": "SUMMARY_BLOCK_STYLE.PARAGRAPH",
-        "scope": "app:web",
-        "from": "@web/constants/generate-skim",
-        "file": "apps/web/src/constants/generate-skim.ts"
-      }
-    ],
-    "NUMBER": [
-      {
-        "ref": "SUMMARY_BLOCK_STYLE.NUMBER",
         "scope": "app:web",
         "from": "@web/constants/generate-skim",
         "file": "apps/web/src/constants/generate-skim.ts"

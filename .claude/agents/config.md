@@ -75,13 +75,20 @@ new upstream here means auditing every consumer's `paths` and vitest alias.
   `@shinefold/config/react` subpath (`react/index.ts`) so the barrel stays
   React-free for `@shinefold/service`. A new React-coupled helper goes in `src/react/`, with its
   own `exports` subpath when it is a distinct concern.
+- `content-model/` — the content model: `format/` (the description types,
+  their constructors and the pure scope helpers), `built-in/`, and one
+  `registry.ts` per family folder, all listed in `content-model/registry.ts`.
+  Plain data and pure functions — no React, Sanity or database import — and
+  reached only through the `@shinefold/config/content-model` subpath, never
+  the root barrel.
 - `sanity/generated/` — the `studio` agent's typegen output
   (`pnpm --filter @shinefold/studio typegen`): confirm a regeneration landed, never
   edit it, by tool or shell (`studio-schema-practices` → "Typegen" → "Never hand-edit the generated
   types"). A wrong generated type is a `studio` schema fix.
 
-`package.json` `exports` declares four subpaths: `.` (the `src/index.ts`
-barrel), `./react`, `./constants` and `./utils`. Consumers' `paths` and
+`package.json` `exports` declares the `.` barrel (`src/index.ts`) and one
+subpath per distinct concern (`./react`, `./constants`, `./content-model`,
+`./utils`, …). Consumers' `paths` and
 vitest aliases also map `@shinefold/config/*` to `src/*`, which is how a file
 deep-imports one module (`@shinefold/config/constants/link`). Check the map before
 adding a subpath or a barrel export.
