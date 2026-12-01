@@ -24,6 +24,7 @@
     "./result": "./src/result/index.ts",
     "./sanity-document-id": "./src/sanity-document-id/index.ts",
     "./shinefold-logo": "./src/shinefold-logo/index.ts",
+    "./slug": "./src/slug/index.ts",
     "./to-outcome": "./src/to-outcome/index.ts",
     "./version": "./src/version/index.ts"
   },
@@ -41,12 +42,14 @@
     "@shinefold/tsconfig": "workspace:*",
     "@types/culori": "^4.0.1",
     "@types/node": "^26",
+    "@types/speakingurl": "^13.0.6",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
   "dependencies": {
-    "culori": "^4.0.2"
+    "culori": "^4.0.2",
+    "speakingurl": "14.0.1"
   }
 }
