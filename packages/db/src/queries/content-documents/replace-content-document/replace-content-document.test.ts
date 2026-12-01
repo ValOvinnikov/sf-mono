@@ -4,7 +4,10 @@ import {
   insertTestContentDocument,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
-import { insertTestTenant } from '@shinefold/db/testing/fixtures';
+import {
+  insertTestTenant,
+  insertTestUser,
+} from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 import { eq } from 'drizzle-orm';
@@ -18,6 +21,7 @@ const tenant = useTestTenant(db);
 
 afterEach(async () => {
   await db().delete(schema.contentDocuments);
+  await db().delete(schema.users);
 });
 
 function readRows(tenantId: string) {
@@ -57,16 +61,18 @@ describe(replaceContentDocument, () => {
     ]);
   });
 
-  it('takes a document out of the trash', async () => {
+  it('takes a document out of the trash and clears who deleted it', async () => {
+    const { id: deletedBy } = await insertTestUser(db());
     await insertTestContentDocument(db(), tenant().id, {
       published: buildTestContentDocument(),
       deletedAt: MOCK_DELETED_AT,
+      deletedBy,
     });
 
     await replaceContentDocument(tenant().id, buildTestContentDocument());
 
     expect(await readRows(tenant().id)).toEqual([
-      expect.objectContaining({ deletedAt: null }),
+      expect.objectContaining({ deletedAt: null, deletedBy: null }),
     ]);
   });
 

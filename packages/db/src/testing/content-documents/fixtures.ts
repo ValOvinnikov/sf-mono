@@ -30,7 +30,7 @@ export async function insertTestContentDocument(
   tenantId: string,
   copies: Pick<
     typeof schema.contentDocuments.$inferInsert,
-    'draft' | 'published' | 'deletedAt'
+    'draft' | 'published' | 'deletedAt' | 'deletedBy'
   >,
 ): Promise<void> {
   const document = copies.draft ?? copies.published;
