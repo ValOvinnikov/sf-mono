@@ -9,13 +9,13 @@ import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  MOCK_IDLE_DEPROVISIONING_STEPS,
   MOCK_MISSING_TENANT_ID,
   MOCK_RERUN_AT,
   MOCK_RUN_AT,
   MOCK_WORKFLOW_RUN_URL,
   unwrapOk,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_DEPROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 
 import { startDeprovisioningRun } from './start-deprovisioning-run';
 

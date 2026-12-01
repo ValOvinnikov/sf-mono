@@ -90,3 +90,6 @@ export const savedLookValues = (overrides: Partial<TLookFormValues> = {}) => {
     ...overrides,
   };
 };
+
+export const presetValueButtonName = (field: string) =>
+  tLookForm('usePresetValueAriaLabel', { field });

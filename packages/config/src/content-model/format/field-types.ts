@@ -22,7 +22,7 @@ export type TFieldset = {
   isHidden?: TFieldCondition;
 };
 
-type TFieldBase<TValue> = {
+export type TFieldBase<TValue> = {
   group?: TFieldGroup;
   fieldset?: string;
   isHidden?: TFieldCondition;
@@ -63,6 +63,7 @@ export type TFieldOptionsByKind = {
   [FIELD_KIND.OBJECT]: TFieldBase<TContentValue> & {
     fields: readonly TNamedField[];
     fieldsets?: readonly TFieldset[];
+    isCollapsed?: boolean;
   };
   [FIELD_KIND.NAMED]: TFieldBase<TContentValue> & { type: string };
   [FIELD_KIND.IMAGE]: TFieldBase<never> & { fields?: readonly TNamedField[] };

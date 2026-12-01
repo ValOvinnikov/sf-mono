@@ -21,9 +21,21 @@ export const BUILT_IN_CONTENT_RULES = [
 
 export type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
 
-export type TNamedContentRule = Exclude<
+type TLocalOnlyContentRule =
+  | typeof CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE
+  | typeof CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST
+  | typeof CONTENT_RULE.HERO_IMAGE_REQUIRED
+  | typeof CONTENT_RULE.MODULE_ONCE_PER_PAGE
+  | typeof CONTENT_RULE.HEADING_BLOCK_REQUIRED;
+
+type TCustomContentRule = Exclude<
   TContentRule,
   TBuiltInContentRule | typeof CONTENT_RULE.MEMBER_TYPE_DECLARED
+>;
+
+export type TNamedContentRule = Exclude<
+  TCustomContentRule,
+  TLocalOnlyContentRule
 >;
 
 type TContentRuleParam = string | number | boolean | readonly string[];
@@ -59,7 +71,7 @@ export type TNamedRule = TLeveled & {
 };
 
 export type TLocalRule = TLeveled & {
-  code: TNamedContentRule;
+  code: TCustomContentRule;
   isValid: (scope: TFieldScope) => boolean;
 };
 
@@ -99,7 +111,7 @@ export const rule = {
     options?: TRuleOptions,
   ): TNamedRule => ({ code, params, ...toLevel(options) }),
   local: (
-    code: TNamedContentRule,
+    code: TCustomContentRule,
     isValid: TLocalRule['isValid'],
     options?: TRuleOptions,
   ): TLocalRule => ({ code, isValid, ...toLevel(options) }),

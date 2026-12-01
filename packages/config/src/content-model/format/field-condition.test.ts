@@ -1,5 +1,7 @@
 import { faker } from '@faker-js/faker';
+import { ANSWERS_CASE_TITLE } from '@shinefold/config/testing/content-model/case-title';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
+import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
 
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 
@@ -10,15 +12,6 @@ faker.seed(8366);
 
 const MOCK_VARIANT = faker.lorem.word();
 const MOCK_VALUE = faker.lorem.word();
-const CONDITION_CASE_TITLE = 'answers $case';
-
-const mockScope = (overrides: Partial<TFieldScope> = {}): TFieldScope => ({
-  document: {},
-  parent: {},
-  value: undefined,
-  context: mockContentModelContext(),
-  ...overrides,
-});
 
 const conditionCases: {
   case: string;
@@ -26,43 +19,48 @@ const conditionCases: {
   scope: TFieldScope;
   expected: boolean;
 }[] = [
-  { case: 'no condition', scope: mockScope(), expected: false },
-  { case: 'a fixed true', condition: true, scope: mockScope(), expected: true },
+  { case: 'no condition', scope: mockFieldScope(), expected: false },
+  {
+    case: 'a fixed true',
+    condition: true,
+    scope: mockFieldScope(),
+    expected: true,
+  },
   {
     case: 'a predicate reading the document',
     condition: ({ document }) => document['variant'] === MOCK_VARIANT,
-    scope: mockScope({ document: { variant: MOCK_VARIANT } }),
+    scope: mockFieldScope({ document: { variant: MOCK_VARIANT } }),
     expected: true,
   },
   {
     case: 'a predicate reading the parent',
     condition: ({ parent }) => parent['variant'] === MOCK_VARIANT,
-    scope: mockScope({ parent: { variant: MOCK_VARIANT } }),
+    scope: mockFieldScope({ parent: { variant: MOCK_VARIANT } }),
     expected: true,
   },
   {
     case: 'a predicate reading a parent that does not match',
     condition: ({ parent }) => parent['variant'] === MOCK_VARIANT,
-    scope: mockScope({ parent: { variant: faker.lorem.slug() } }),
+    scope: mockFieldScope({ parent: { variant: faker.lorem.slug() } }),
     expected: false,
   },
   {
     case: 'a predicate reading the value',
     condition: ({ value }) => value === MOCK_VALUE,
-    scope: mockScope({ value: MOCK_VALUE }),
+    scope: mockFieldScope({ value: MOCK_VALUE }),
     expected: true,
   },
   {
     case: 'a predicate reading the context',
     condition: ({ context }) => context.canLinkPlatformPlans,
-    scope: mockScope(),
+    scope: mockFieldScope(),
     expected: false,
   },
   {
     case: 'a predicate reading a live language from the context',
     condition: ({ context }) =>
       context.liveLanguages.includes(LOCALE_ISO_CODES.NL),
-    scope: mockScope({
+    scope: mockFieldScope({
       context: mockContentModelContext({
         liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
       }),
@@ -73,7 +71,7 @@ const conditionCases: {
 
 describe(isFieldHidden, () => {
   it.each(conditionCases)(
-    CONDITION_CASE_TITLE,
+    ANSWERS_CASE_TITLE,
     ({ condition, scope, expected }) => {
       expect(isFieldHidden({ isHidden: condition }, scope)).toBe(expected);
     },
@@ -82,7 +80,7 @@ describe(isFieldHidden, () => {
 
 describe(isFieldReadOnly, () => {
   it.each(conditionCases)(
-    CONDITION_CASE_TITLE,
+    ANSWERS_CASE_TITLE,
     ({ condition, scope, expected }) => {
       expect(isFieldReadOnly({ isReadOnly: condition }, scope)).toBe(expected);
     },

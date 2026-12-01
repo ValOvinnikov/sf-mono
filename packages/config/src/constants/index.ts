@@ -79,6 +79,7 @@ export * from './price-period';
 export * from './redirect';
 export * from './release';
 export * from './reserved-slug';
+export * from './uri-scheme';
 export * from './reserved-subdomain';
 export * from './sanity-document-action';
 export * from './sanity-perspective';

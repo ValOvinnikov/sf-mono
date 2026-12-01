@@ -6,3 +6,10 @@ export const CONTENT_COPY = {
 } as const;
 
 export type TContentCopy = TValueOf<typeof CONTENT_COPY>;
+
+export const CONTENT_SOURCE = {
+  SANITY: 'SANITY',
+  POSTGRES: 'POSTGRES',
+} as const;
+
+export type TContentSource = TValueOf<typeof CONTENT_SOURCE>;

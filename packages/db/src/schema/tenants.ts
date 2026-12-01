@@ -18,10 +18,12 @@ import {
 
 import { timestampColumns } from './columns';
 import { tenantBillingColumns } from './tenant-billing-columns';
+import { tenantContentColumns } from './tenant-content-columns';
 import { localeCodeEnum, siteTypeEnum } from './tenant-enums';
 import { tenantInactivityColumns } from './tenant-inactivity-columns';
 import { tenantOwnerAccessColumns } from './tenant-owner-access-columns';
 import { tenantPlanColumns } from './tenant-plan-columns';
+import { tenantSanityColumns } from './tenant-sanity-columns';
 import { selfServeOwnerSlotIndex } from './tenant-self-serve-owner-index';
 import { tenantStatusColumns } from './tenant-status-columns';
 
@@ -73,15 +75,7 @@ export const tenants = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     name: text('name').notNull(),
     primaryDomain: text('primary_domain').notNull(),
-    sanityProjectId: text('sanity_project_id').unique(),
-    sanityDataset: text('sanity_dataset'),
-    sanityReadTokenEncrypted: text('sanity_read_token_encrypted'),
-    sanityWriteTokenEncrypted: text('sanity_write_token_encrypted'),
-    sanityManagementTokenEncrypted: text('sanity_management_token_encrypted'),
-    sanityManagementRobotId: text('sanity_management_robot_id'),
-    revalidateWebhookSecretEncrypted: text(
-      'revalidate_webhook_secret_encrypted',
-    ),
+    ...tenantSanityColumns,
     locale: localeCodeEnum('locale').notNull(),
     additionalLocales: localeCodeEnum('additional_locales')
       .array()
@@ -115,6 +109,7 @@ export const tenants = pgTable(
     ),
     ...tenantInactivityColumns,
     ...tenantBillingColumns,
+    ...tenantContentColumns,
     contentMigrationFailedAt: timestamp('content_migration_failed_at', {
       mode: 'date',
     }),

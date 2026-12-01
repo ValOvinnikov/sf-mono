@@ -18,6 +18,7 @@
     "@shinefold/config": "workspace:*",
     "@shinefold/utils": "workspace:*",
     "@t3-oss/env-core": "^0.13.11",
+    "groq-js": "^2.0.3",
     "groqd": "^1.7.1",
     "next-sanity": "^13.5.1",
     "server-only": "^0.0.1",
@@ -31,7 +32,6 @@
     "@shinefold/vitest-config": "workspace:*",
     "@types/node": "^26",
     "eslint": "catalog:",
-    "groq-js": "^2.0.3",
     "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

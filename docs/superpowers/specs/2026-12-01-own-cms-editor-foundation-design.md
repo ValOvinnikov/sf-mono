@@ -116,10 +116,10 @@ The boards set layout, elements and states. Their sizes, radii and colours are d
 | Draft     | A draft copy and no published copy           | `neutral`          | This epic |
 | Published | A published copy and no draft copy           | `ok`               | This epic |
 | Changed   | Both copies                                  | `warn`             | This epic |
-| Scheduled | A published post whose publish date is ahead | `neutral`          | #8394     |
-| Sample    | Starter content not yet edited               | `brand`            | #8396     |
+| Scheduled | A published post whose publish date is ahead | `scheduled` (new)  | #8394     |
+| Sample    | Starter content, by its id prefix            | `brand`            | #8394     |
 
-The board's Scheduled pill uses `surface-head` and `brand-strong`, which no `StatusBadge` tone has; `neutral` serves until the posts epic decides whether it needs its own tone.
+The board's Scheduled pill uses `surface-head` and `brand-strong`, which no `StatusBadge` tone has, so the posts epic adds a `scheduled` tone.
 
 ## The list table
 

@@ -4,6 +4,7 @@ import type {
 } from '@shinefold/config/constants';
 
 export * from './action-result';
+export * from './content-document';
 export * from './contrast-result';
 export * from './embed';
 export * from './email-send-count-failure';

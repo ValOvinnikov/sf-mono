@@ -1,6 +1,6 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import type { TContentDocument } from '@shinefold/config/types';
 import * as schema from '@shinefold/db/schema';
-import type { TContentDocument } from '@shinefold/db/schema/content-documents';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 

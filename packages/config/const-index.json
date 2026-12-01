@@ -837,7 +837,7 @@
         "ref": "LANDING_SLUG_PROBLEM.SLASH",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/reserved-slug.ts"
       }
     ],
     "LABEL": [
@@ -1768,25 +1768,41 @@
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
-    "RESERVED": [
+    "CTA_ACTION_VARIANT_UNIQUE": [
       {
-        "ref": "LANDING_SLUG_PROBLEM.RESERVED",
+        "ref": "CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
-    "http": [
+    "CTA_PRIMARY_ACTION_FIRST": [
       {
-        "ref": "URI_SCHEME.HTTP",
+        "ref": "CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
-    "https": [
+    "HERO_IMAGE_REQUIRED": [
       {
-        "ref": "URI_SCHEME.HTTPS",
+        "ref": "CONTENT_RULE.HERO_IMAGE_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MODULE_ONCE_PER_PAGE": [
+      {
+        "ref": "CONTENT_RULE.MODULE_ONCE_PER_PAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "HEADING_BLOCK_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.HEADING_BLOCK_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
@@ -5018,6 +5034,14 @@
         "file": "packages/config/src/constants/release.ts"
       }
     ],
+    "RESERVED": [
+      {
+        "ref": "LANDING_SLUG_PROBLEM.RESERVED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/reserved-slug.ts"
+      }
+    ],
     "publish": [
       {
         "ref": "SANITY_DOCUMENT_ACTION.PUBLISH",
@@ -5246,6 +5270,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/sanity-project.ts"
+      },
+      {
+        "ref": "CONTENT_SOURCE.SANITY",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
       }
     ],
     "developer": [
@@ -6054,6 +6084,22 @@
         "file": "packages/config/src/constants/unlink-provider-outcome.ts"
       }
     ],
+    "http": [
+      {
+        "ref": "URI_SCHEME.HTTP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/uri-scheme.ts"
+      }
+    ],
+    "https": [
+      {
+        "ref": "URI_SCHEME.HTTPS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/uri-scheme.ts"
+      }
+    ],
     "SUPERADMIN": [
       {
         "ref": "ADMIN_ROLE.SUPERADMIN",
@@ -6375,6 +6421,14 @@
     "PUBLISHED": [
       {
         "ref": "CONTENT_COPY.PUBLISHED",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "POSTGRES": [
+      {
+        "ref": "CONTENT_SOURCE.POSTGRES",
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"

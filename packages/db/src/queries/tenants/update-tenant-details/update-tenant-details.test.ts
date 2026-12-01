@@ -47,10 +47,10 @@ import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { MOCK_SANITY_PROJECT_ID } from '@shinefold/db/testing/sanity-management-client/fixtures';
 import { insertTestTenantDomain } from '@shinefold/db/testing/tenant-domains/fixtures';
 import {
-  MOCK_IDLE_PROVISIONING_STEPS,
   MOCK_MISSING_TENANT_ID,
   MOCK_TENANT_DOMAIN,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import {
   MOCK_SELF_SERVE_DOMAIN,
   MOCK_SELF_SERVE_OWNER_EMAIL_INDEX,

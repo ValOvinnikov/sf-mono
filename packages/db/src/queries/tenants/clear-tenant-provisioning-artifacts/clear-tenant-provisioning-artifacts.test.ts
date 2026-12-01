@@ -8,10 +8,8 @@ import * as schema from '@shinefold/db/schema';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { MOCK_NOW, useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import {
-  MOCK_IDLE_PROVISIONING_STEPS,
-  MOCK_SEEDED_AT,
-} from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_SEEDED_AT } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import { clearTenantProvisioningArtifacts } from './clear-tenant-provisioning-artifacts';
