@@ -1,5 +1,9 @@
+import { routes } from '@shinefold/config/routes';
 import { QA_DOCUMENT_IDS } from '@shinefold/config/starter-content/qa-document-ids';
-import { QA_MODULE_PAGES } from '@shinefold/config/starter-content/qa-module-page-list';
+import {
+  QA_GROWTH_MODULE_PAGE,
+  QA_MODULE_PAGES,
+} from '@shinefold/config/starter-content/qa-module-page-list';
 import { MODULES_SECTION_SLUG } from '@shinefold/config/starter-content/qa-module-pages';
 import { QA_POST_SLUGS } from '@shinefold/config/starter-content/qa-posts';
 
@@ -27,3 +31,18 @@ const qaModulePagePath = (moduleId: string): string => {
 };
 
 export const QA_NEWSLETTER_PATH = qaModulePagePath(QA_DOCUMENT_IDS.NEWSLETTER);
+
+const qaGrowthModuleId = (): string => {
+  const { key, module } = QA_GROWTH_MODULE_PAGE;
+
+  if (!module) {
+    throw new Error(`The QA Growth module page ${key} holds no module.`);
+  }
+
+  return module.id;
+};
+
+export const QA_GROWTH_MODULE_ID = qaGrowthModuleId();
+export const QA_GROWTH_MODULE_PATH = routes.landingPage(
+  QA_GROWTH_MODULE_PAGE.key,
+);

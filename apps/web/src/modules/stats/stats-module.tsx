@@ -1,5 +1,5 @@
 import { service } from '@shinefold/service';
-import { STATS_LOG } from '@web/constants/stats';
+import { STATS_LOG, STATS_MODULE_TEST_ID_PREFIX } from '@web/constants/stats';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { logger } from '@web/utils/logger/logger';
 
@@ -24,7 +24,7 @@ export const StatsModule = async ({ id }: IStatsModuleProps) => {
     <StatsModuleView
       module={result.data}
       titleId={`stats-${id}`}
-      dataTestId={`stats-module-${id}`}
+      dataTestId={`${STATS_MODULE_TEST_ID_PREFIX}${id}`}
     />
   );
 };
