@@ -17,6 +17,7 @@ import {
   MOCK_SANITY_TOKEN,
   mockSanityProjectInput,
 } from '@shinefold/db/testing/sanity-management-client/fixtures';
+import { SanityApiError } from '@shinefold/db/utils/sanity-management-client/sanity-api-error';
 
 import {
   addSanityCorsOrigin,
@@ -46,6 +47,24 @@ describe(createSanityProject, () => {
     await expect(
       createSanityProject(MOCK_CREATE_PROJECT_INPUT),
     ).rejects.toThrow(new RegExp(`${HTTP_STATUS.PAYMENT_REQUIRED}`));
+  });
+
+  it('throws a SanityApiError carrying the rate-limited response status and headers', async () => {
+    const response = textResponse(
+      MOCK_SANITY_ERROR_BODY,
+      HTTP_STATUS.TOO_MANY_REQUESTS,
+    );
+    fetchMock.mockResolvedValue(response);
+
+    const error: unknown = await createSanityProject(
+      MOCK_CREATE_PROJECT_INPUT,
+    ).catch((thrown: unknown) => thrown);
+
+    expect(error).toBeInstanceOf(SanityApiError);
+    expect(error).toMatchObject({
+      status: HTTP_STATUS.TOO_MANY_REQUESTS,
+      headers: response.headers,
+    });
   });
 
   describe('when Sanity creates the project', () => {

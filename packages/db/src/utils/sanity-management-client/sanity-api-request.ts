@@ -2,7 +2,9 @@ import {
   SANITY_API_SURFACE,
   type TSanityApiSurface,
   HTTP_METHOD,
+  MEDIA_TYPE,
 } from '@shinefold/config';
+import { sanityApiError } from '@shinefold/db/utils/sanity-management-client/sanity-api-error';
 
 const SANITY_MANAGEMENT_API_BASE = 'https://api.sanity.io/v2021-06-07';
 
@@ -19,24 +21,6 @@ const API_BASE: Record<TSanityApiSurface, string> = {
   [SANITY_API_SURFACE.WEBHOOKS]: SANITY_WEBHOOKS_API_BASE,
 };
 
-const API_SURFACE_LABEL: Record<TSanityApiSurface, string> = {
-  [SANITY_API_SURFACE.MANAGEMENT]: 'Management',
-  [SANITY_API_SURFACE.ACCESS]: 'Access',
-  [SANITY_API_SURFACE.WEBHOOKS]: 'Webhooks',
-};
-
-export function sanityApiError(
-  surface: TSanityApiSurface,
-  method: string,
-  path: string,
-  response: Response,
-  body: string,
-): Error {
-  return new Error(
-    `Sanity ${API_SURFACE_LABEL[surface]} API ${method} ${path} failed: ${response.status} ${body}`,
-  );
-}
-
 async function sanityApiResponse(
   surface: TSanityApiSurface,
   path: string,
@@ -49,7 +33,7 @@ async function sanityApiResponse(
     signal: AbortSignal.timeout(SANITY_API_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
+      'Content-Type': MEDIA_TYPE.JSON,
       ...init.headers,
     },
   });

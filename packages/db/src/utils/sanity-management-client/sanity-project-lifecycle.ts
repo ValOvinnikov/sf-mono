@@ -12,9 +12,9 @@ import {
   HTTP_METHOD,
   HTTP_STATUS,
 } from '@shinefold/config';
+import { sanityApiError } from '@shinefold/db/utils/sanity-management-client/sanity-api-error';
 import { SANITY_API_PATH } from '@shinefold/db/utils/sanity-management-client/sanity-api-paths';
 import {
-  sanityApiError,
   sanityManagementRequest,
   sanityManagementResponse,
 } from '@shinefold/db/utils/sanity-management-client/sanity-api-request';

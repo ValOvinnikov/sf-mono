@@ -3,11 +3,9 @@ import {
   HTTP_STATUS,
   SANITY_API_SURFACE,
 } from '@shinefold/config';
+import { sanityApiError } from '@shinefold/db/utils/sanity-management-client/sanity-api-error';
 import { SANITY_API_PATH } from '@shinefold/db/utils/sanity-management-client/sanity-api-paths';
-import {
-  sanityAccessResponse,
-  sanityApiError,
-} from '@shinefold/db/utils/sanity-management-client/sanity-api-request';
+import { sanityAccessResponse } from '@shinefold/db/utils/sanity-management-client/sanity-api-request';
 import {
   deleteSanityRobotToken,
   type TSanityRobotTokenSummary,
