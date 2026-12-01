@@ -4,7 +4,7 @@ import {
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
-  readTestContentDocument,
+  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestContentReference,
@@ -39,9 +39,9 @@ describe(deleteContentDocumentForever, () => {
     );
 
     expect(isDeleted).toBe(true);
-    await expect(
-      readTestContentDocument(db(), tenant().id),
-    ).resolves.toBeUndefined();
+    await expect(readTestContentDocuments(db(), tenant().id)).resolves.toEqual(
+      [],
+    );
     await expect(selectTestContentReferences(db())).resolves.toEqual([]);
   });
 
@@ -55,7 +55,7 @@ describe(deleteContentDocumentForever, () => {
 
     expect(isDeleted).toBe(false);
     await expect(
-      readTestContentDocument(db(), tenant().id),
-    ).resolves.toBeDefined();
+      readTestContentDocuments(db(), tenant().id),
+    ).resolves.toHaveLength(1);
   });
 });

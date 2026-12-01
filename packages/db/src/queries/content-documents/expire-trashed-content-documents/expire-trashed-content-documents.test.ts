@@ -2,7 +2,7 @@ import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
-  readTestContentDocument,
+  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -45,8 +45,8 @@ describe(expireTrashedContentDocuments, () => {
 
     expect(expiredCount).toBe(2);
     await expect(
-      readTestContentDocument(db(), otherTenantId),
-    ).resolves.toBeUndefined();
+      readTestContentDocuments(db(), otherTenantId),
+    ).resolves.toEqual([]);
   });
 
   it('keeps documents trashed after the cutoff and live ones', async () => {

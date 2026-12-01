@@ -3,7 +3,7 @@ import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
-  readTestContentDocument,
+  readTestContentDocuments,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
@@ -38,7 +38,7 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(tenant().id, document);
 
-    const stored = await readTestContentDocument(db(), tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     expect(stored?.draft).toBeNull();
     expect(stored?.published).toEqual(document);
   });
@@ -52,12 +52,12 @@ describe(replaceContentDocument, () => {
     });
 
     it('stores the new published copy, clears the draft and raises the revision', async () => {
-      const before = await readTestContentDocument(db(), tenant().id);
+      const [before] = await readTestContentDocuments(db(), tenant().id);
       const replacement = buildTestContentDocument();
 
       await replaceContentDocument(tenant().id, replacement);
 
-      const stored = await readTestContentDocument(db(), tenant().id);
+      const [stored] = await readTestContentDocuments(db(), tenant().id);
       expect(stored?.draft).toBeNull();
       expect(stored?.published).toEqual(replacement);
       expect(stored?.revision).toBe((before?.revision ?? 0) + 1);
@@ -81,7 +81,7 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(tenant().id, buildTestContentDocument());
 
-    const stored = await readTestContentDocument(db(), tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     expect(stored?.deletedAt).toBeNull();
     expect(stored?.deletedBy).toBeNull();
   });
@@ -95,7 +95,7 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(tenant().id, buildTestContentDocument());
 
-    const stored = await readTestContentDocument(db(), otherTenantId);
+    const [stored] = await readTestContentDocuments(db(), otherTenantId);
     expect(stored?.published).toEqual(original);
   });
 

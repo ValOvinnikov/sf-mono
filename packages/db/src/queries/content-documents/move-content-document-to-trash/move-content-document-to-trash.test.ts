@@ -7,7 +7,7 @@ import {
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
-  readTestContentDocument,
+  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestTenant,
@@ -48,7 +48,7 @@ describe(moveContentDocumentToTrash, () => {
       userId,
     );
 
-    const stored = await readTestContentDocument(db(), tenant().id);
+    const [stored] = await readTestContentDocuments(db(), tenant().id);
     const { contentVersion } = await readTestTenant(db(), tenant().id);
     expect(result).toEqual(okResult({ published }));
     expect(stored?.deletedBy).toBe(userId);
@@ -101,7 +101,7 @@ describe(moveContentDocumentToTrash, () => {
       userId,
     );
 
-    const stored = await readTestContentDocument(db(), otherTenantId);
+    const [stored] = await readTestContentDocuments(db(), otherTenantId);
     const own = await readTestTenant(db(), tenant().id);
     const other = await readTestTenant(db(), otherTenantId);
     expect(result).toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));

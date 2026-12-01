@@ -49,13 +49,11 @@ export async function insertTestContentDocument(
   });
 }
 
-export async function readTestContentDocument(db: TTestDb, tenantId: string) {
-  const [row] = await db
+export async function readTestContentDocuments(db: TTestDb, tenantId: string) {
+  return db
     .select()
     .from(schema.contentDocuments)
     .where(eq(schema.contentDocuments.tenantId, tenantId));
-
-  return row;
 }
 
 function sortById(documents: TContentDocument[]): TContentDocument[] {

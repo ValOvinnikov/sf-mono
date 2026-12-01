@@ -13,6 +13,7 @@ export * from './list-content-document-rows';
 export * from './list-content-documents';
 export * from './list-trashed-content-documents';
 export * from './move-content-document-to-trash';
+export * from './reorder-section-pages';
 export * from './replace-content-document';
 export * from './replace-content-document-at-revision';
 export * from './restore-content-document';
