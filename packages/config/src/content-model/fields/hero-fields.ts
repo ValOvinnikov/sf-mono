@@ -1,6 +1,7 @@
 import {
   field,
   rule,
+  type TFieldCondition,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
 import { isPlainObject } from '@shinefold/utils/primitives';
@@ -34,6 +35,11 @@ export const isHeroImageSetForVariant = ({
 }: TFieldScope): boolean =>
   (isPlainObject(value) && Boolean(value['asset'])) ||
   !VARIANTS_NEEDING_IMAGE.includes(parent[VARIANT_FIELD]);
+
+export const heroEyebrowField = ({
+  isHidden,
+}: { isHidden?: TFieldCondition } = {}) =>
+  field.localized('eyebrow', field.string(), { isHidden });
 
 export const heroImageField = () =>
   field.named('localizedImageWithAlt', {
