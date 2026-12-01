@@ -45,10 +45,12 @@ export function currentCopyTextAt(path: string): SQL<TMaybeNull<string>> {
   >`jsonb_extract_path_text(${currentCopy()}, ${pathSegments(path)})`;
 }
 
+export function parseJsonText(value: TMaybeNull<string>): unknown {
+  return isNullValue(value) ? undefined : JSON.parse(value);
+}
+
 export function titleByType(titlePathByType: Record<string, string>): SQL {
-  if (isEmpty(titlePathByType)) {
-    return sql`null`;
-  }
+  if (isEmpty(titlePathByType)) return sql`null`;
 
   const titleCases = entries(titlePathByType).map(
     ([type, titlePath]) =>
@@ -56,10 +58,6 @@ export function titleByType(titlePathByType: Record<string, string>): SQL {
   );
 
   return sql`case ${contentDocuments.type} ${sql.join(titleCases, sql` `)} end`;
-}
-
-function parseJsonText(value: TMaybeNull<string>): unknown {
-  return isNullValue(value) ? undefined : JSON.parse(value);
 }
 
 function translationGroupOf(tenantId: string): SQL<TMaybeNull<string>> {
