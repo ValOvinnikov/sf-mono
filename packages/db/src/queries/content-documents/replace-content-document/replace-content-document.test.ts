@@ -1,10 +1,9 @@
-import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   buildTestReferringContentDocument,
   insertTestContentDocument,
-  insertTestContentReference,
+  insertTestEditedContentDocumentWithDraftReference,
   MOCK_DELETED_AT,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
@@ -51,11 +50,10 @@ describe(replaceContentDocument, () => {
 
   describe('for a document with a draft', () => {
     beforeEach(async () => {
-      await insertTestContentDocument(db(), tenant().id, {
-        draft: buildTestContentDocument(),
-        published: buildTestContentDocument(),
-      });
-      await insertTestContentReference(db(), tenant().id, CONTENT_COPY.DRAFT);
+      await insertTestEditedContentDocumentWithDraftReference(
+        db(),
+        tenant().id,
+      );
     });
 
     it('stores the new published copy, clears the draft and raises the revision', async () => {

@@ -3,6 +3,7 @@ import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
+  insertTestEditedContentDocumentWithDraftReference,
   insertTestContentReference,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
@@ -26,11 +27,10 @@ afterEach(async () => {
 describe(listContentDocumentReferrers, () => {
   describe('for a document whose draft and published copies refer differently', () => {
     beforeEach(async () => {
-      await insertTestContentDocument(db(), tenant().id, {
-        draft: buildTestContentDocument(),
-        published: buildTestContentDocument(),
-      });
-      await insertTestContentReference(db(), tenant().id, CONTENT_COPY.DRAFT);
+      await insertTestEditedContentDocumentWithDraftReference(
+        db(),
+        tenant().id,
+      );
     });
 
     it('lists it as a referrer of the drafts copy', async () => {

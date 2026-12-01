@@ -71,6 +71,17 @@ export async function insertTestContentDocument(
   });
 }
 
+export async function insertTestEditedContentDocumentWithDraftReference(
+  db: TTestDb,
+  tenantId: string,
+): Promise<void> {
+  await insertTestContentDocument(db, tenantId, {
+    draft: buildTestContentDocument(),
+    published: buildTestContentDocument(),
+  });
+  await insertTestContentReference(db, tenantId, CONTENT_COPY.DRAFT);
+}
+
 function sortById(documents: TContentDocument[]): TContentDocument[] {
   return [...documents].sort((a, b) => (a._id < b._id ? -1 : 1));
 }
