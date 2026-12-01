@@ -28,14 +28,15 @@ export function currentCopy({
   return sql`coalesce(${draft}, ${published})`;
 }
 
-export function contentDocumentEntryColumns(copy: TContentCopy) {
-  const document =
-    copy === CONTENT_COPY.DRAFT
-      ? currentCopy()
-      : sql`${contentDocuments.published}`;
+export function copyOf(copy: TContentCopy): SQL {
+  return copy === CONTENT_COPY.DRAFT
+    ? currentCopy()
+    : sql`${contentDocuments.published}`;
+}
 
+export function contentDocumentEntryColumns(copy: TContentCopy) {
   return {
-    document: document.mapWith(contentDocuments.published),
+    document: copyOf(copy).mapWith(contentDocuments.published),
     revision: contentDocuments.revision,
     createdAt: contentDocuments.createdAt,
     updatedAt: contentDocuments.updatedAt,
