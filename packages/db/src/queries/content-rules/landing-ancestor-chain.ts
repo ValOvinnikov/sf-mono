@@ -1,4 +1,5 @@
 import { LANDING_PAGE_MAX_DEPTH } from '@shinefold/config/constants';
+import { LANDING_PARENT_FIELD } from '@shinefold/config/content-model/fields';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -20,7 +21,7 @@ function collectAncestors(
         landing,
         ...collectAncestors(
           landingsById,
-          readReferenceId(landing['parent']),
+          readReferenceId(landing[LANDING_PARENT_FIELD]),
           levelsLeft - 1,
         ),
       ]

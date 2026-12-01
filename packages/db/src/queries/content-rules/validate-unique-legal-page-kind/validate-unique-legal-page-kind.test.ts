@@ -2,34 +2,27 @@ import {
   CONTENT_LOOKUP_RULE,
   LEGAL_PAGE_KIND,
 } from '@shinefold/config/constants';
-import type { TContentDocument } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import { insertTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import {
-  buildTestRuleDocument,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
+  mockPage,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 
 import { validateUniqueLegalPageKind } from './validate-unique-legal-page-kind';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant } = useContentRuleTestDb();
+const { db, tenant } = useContentDocumentTestDb();
 
 const PAGE_TYPE = 'page_legalDocument';
 
-function buildLegalPage(fields: Partial<TContentDocument>) {
-  return buildTestRuleDocument(PAGE_TYPE, {
-    language: MOCK_DEFAULT_LANGUAGE,
-    kind: LEGAL_PAGE_KIND.TERMS,
-    ...fields,
-  });
-}
+const LEGAL_PAGE_FIELDS = { kind: LEGAL_PAGE_KIND.TERMS };
 
 describe(validateUniqueLegalPageKind, () => {
-  function check(document = buildLegalPage({})) {
+  function check(document = mockPage(PAGE_TYPE, { ...LEGAL_PAGE_FIELDS })) {
     return validateUniqueLegalPageKind(
       tenant().id,
       document,
@@ -43,7 +36,7 @@ describe(validateUniqueLegalPageKind, () => {
   };
 
   it('reports a published page of the same kind in the same language', async () => {
-    const other = buildLegalPage({});
+    const other = mockPage(PAGE_TYPE, { ...LEGAL_PAGE_FIELDS });
     await insertTestContentDocument(db(), tenant().id, {
       published: other,
       draft: { ...other, language: MOCK_OTHER_LANGUAGE },
@@ -54,7 +47,7 @@ describe(validateUniqueLegalPageKind, () => {
 
   it('counts a page with no language as the default language', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildLegalPage({ language: undefined }),
+      mockPage(PAGE_TYPE, { ...LEGAL_PAGE_FIELDS, language: undefined }),
     ]);
 
     expect(await check()).toEqual([kindProblem]);
@@ -62,7 +55,7 @@ describe(validateUniqueLegalPageKind, () => {
 
   it('passes beside an unpublished page of the same kind', async () => {
     await insertTestContentDocument(db(), tenant().id, {
-      draft: buildLegalPage({}),
+      draft: mockPage(PAGE_TYPE, { ...LEGAL_PAGE_FIELDS }),
     });
 
     expect(await check()).toEqual([]);
@@ -70,18 +63,29 @@ describe(validateUniqueLegalPageKind, () => {
 
   it('passes beside a published page of the same kind in another language', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildLegalPage({ language: MOCK_OTHER_LANGUAGE }),
+      mockPage(PAGE_TYPE, {
+        ...LEGAL_PAGE_FIELDS,
+        language: MOCK_OTHER_LANGUAGE,
+      }),
     ]);
 
     expect(await check()).toEqual([]);
   });
 
   it('lets pages of the Other kind share it', async () => {
-    const other = buildLegalPage({ kind: LEGAL_PAGE_KIND.OTHER });
+    const other = mockPage(PAGE_TYPE, {
+      ...LEGAL_PAGE_FIELDS,
+      kind: LEGAL_PAGE_KIND.OTHER,
+    });
     await insertTestPublishedDocuments(tenant().id, [other]);
 
     expect(
-      await check(buildLegalPage({ kind: LEGAL_PAGE_KIND.OTHER })),
+      await check(
+        mockPage(PAGE_TYPE, {
+          ...LEGAL_PAGE_FIELDS,
+          kind: LEGAL_PAGE_KIND.OTHER,
+        }),
+      ),
     ).toEqual([]);
   });
 });

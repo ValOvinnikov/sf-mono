@@ -1,38 +1,34 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
-import type { TContentDocument } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
-  buildTestRuleDocument,
+  mockRuleDocument,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
   MOCK_OTHER_TERM_ID,
   MOCK_TERM_ID,
-  toTestReference,
+  mockReference,
+  mockPage,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 
 import { validateUniqueTaxonomyReference } from './validate-unique-taxonomy-reference';
 
 vi.mock('@shinefold/db/client');
 
-const { tenant } = useContentRuleTestDb();
+const { tenant } = useContentDocumentTestDb();
 
-function buildTagPage(fields: Partial<TContentDocument>) {
-  return buildTestRuleDocument('page_tag', {
-    language: MOCK_DEFAULT_LANGUAGE,
-    tag: toTestReference(MOCK_TERM_ID),
-    ...fields,
-  });
-}
+const TAG_PAGE_FIELDS = { tag: mockReference(MOCK_TERM_ID) };
 
 describe(validateUniqueTaxonomyReference, () => {
-  function check(document = buildTagPage({})) {
+  function check(document = mockPage('page_tag', { ...TAG_PAGE_FIELDS })) {
     return validateUniqueTaxonomyReference(tenant().id, document);
   }
 
   describe('beside another page for the same term in the same language', () => {
     beforeEach(async () => {
-      await insertTestPublishedDocuments(tenant().id, [buildTagPage({})]);
+      await insertTestPublishedDocuments(tenant().id, [
+        mockPage('page_tag', { ...TAG_PAGE_FIELDS }),
+      ]);
     });
 
     it('reports the term', async () => {
@@ -48,8 +44,8 @@ describe(validateUniqueTaxonomyReference, () => {
     it('passes a document that is not a taxonomy page', async () => {
       expect(
         await check(
-          buildTestRuleDocument('page_post', {
-            tag: toTestReference(MOCK_TERM_ID),
+          mockRuleDocument('page_post', {
+            tag: mockReference(MOCK_TERM_ID),
           }),
         ),
       ).toEqual([]);
@@ -59,9 +55,18 @@ describe(validateUniqueTaxonomyReference, () => {
   it.each([
     [
       'another term',
-      buildTagPage({ tag: toTestReference(MOCK_OTHER_TERM_ID) }),
+      mockPage('page_tag', {
+        ...TAG_PAGE_FIELDS,
+        tag: mockReference(MOCK_OTHER_TERM_ID),
+      }),
     ],
-    ['another language', buildTagPage({ language: MOCK_OTHER_LANGUAGE })],
+    [
+      'another language',
+      mockPage('page_tag', {
+        ...TAG_PAGE_FIELDS,
+        language: MOCK_OTHER_LANGUAGE,
+      }),
+    ],
   ])('passes beside a page for %s', async (_case, other) => {
     await insertTestPublishedDocuments(tenant().id, [other]);
 

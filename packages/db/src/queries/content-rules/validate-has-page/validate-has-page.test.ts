@@ -1,23 +1,23 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
 import { CONTENT_COPY } from '@shinefold/db/constants';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import { insertTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestContentReference } from '@shinefold/db/testing/content-documents/reference-fixtures';
 import {
-  buildTestRuleDocument,
+  mockRuleDocument,
   insertTestPublishedDocuments,
   MOCK_OTHER_TERM_ID,
-  toTestReference,
+  mockReference,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 import { toDraftId } from '@shinefold/utils/sanity-document-id';
 
 import { validateHasPage } from './validate-has-page';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant } = useContentRuleTestDb();
+const { db, tenant } = useContentDocumentTestDb();
 
-const topic = buildTestRuleDocument('blog_topic');
+const topic = mockRuleDocument('blog_topic');
 const missingPageProblem = {
   path: [],
   code: CONTENT_LOOKUP_RULE.TERM_HAS_PAGE,
@@ -31,8 +31,8 @@ describe(validateHasPage, () => {
 
   it('reports a term with no page that shows it', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildTestRuleDocument('page_topic', {
-        topic: toTestReference(MOCK_OTHER_TERM_ID),
+      mockRuleDocument('page_topic', {
+        topic: mockReference(MOCK_OTHER_TERM_ID),
       }),
     ]);
 
@@ -41,8 +41,8 @@ describe(validateHasPage, () => {
 
   it('passes a term with a page that shows it', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildTestRuleDocument('page_topic', {
-        topic: toTestReference(topic._id),
+      mockRuleDocument('page_topic', {
+        topic: mockReference(topic._id),
       }),
     ]);
 
@@ -50,10 +50,10 @@ describe(validateHasPage, () => {
   });
 
   it('counts a page whose draft shows the term', async () => {
-    const page = buildTestRuleDocument('page_topic');
+    const page = mockRuleDocument('page_topic');
     await insertTestContentDocument(db(), tenant().id, {
       published: page,
-      draft: { ...page, topic: toTestReference(topic._id) },
+      draft: { ...page, topic: mockReference(topic._id) },
     });
     await insertTestContentReference(db(), tenant().id, CONTENT_COPY.DRAFT, {
       fromId: page._id,
@@ -64,6 +64,6 @@ describe(validateHasPage, () => {
   });
 
   it('passes a document that is not a taxonomy term', async () => {
-    expect(await check(buildTestRuleDocument('page_post'))).toEqual([]);
+    expect(await check(mockRuleDocument('page_post'))).toEqual([]);
   });
 });

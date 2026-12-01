@@ -4,6 +4,7 @@ import {
   LANDING_PARENT_CASE,
   type TLandingParentCase,
 } from '@shinefold/config/constants';
+import { LANDING_PARENT_FIELD } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentRuleProblem } from '@shinefold/db/queries/content-rules/content-rule-check';
 import { listDocumentsOfType } from '@shinefold/db/queries/content-rules/current-documents';
@@ -20,7 +21,7 @@ function toProblems(
 ): TContentRuleProblem[] {
   return [
     {
-      path: ['parent'],
+      path: [LANDING_PARENT_FIELD],
       code: CONTENT_LOOKUP_RULE.LANDING_PARENT,
       params: { case: landingParentCase },
     },
@@ -33,7 +34,7 @@ function subtreeHeight(
   levelsLeft: number,
 ): number {
   const children = landings.filter(
-    (landing) => readReferenceId(landing['parent']) === id,
+    (landing) => readReferenceId(landing[LANDING_PARENT_FIELD]) === id,
   );
 
   return levelsLeft > 0 && hasLength(children)
@@ -50,7 +51,7 @@ export async function validateLandingParent(
   tenantId: string,
   document: TContentDocument,
 ): Promise<TContentRuleProblem[]> {
-  const parentId = readReferenceId(document['parent']);
+  const parentId = readReferenceId(document[LANDING_PARENT_FIELD]);
 
   if (!parentId) return [];
 

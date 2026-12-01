@@ -4,32 +4,24 @@ import {
   type TLandingParentCase,
 } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
-  buildTestRuleDocument,
   insertTestPublishedDocuments,
-  MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
   MOCK_PARENT_ID,
-  toTestReference,
+  mockReference,
+  mockLandingPage,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 import { toDraftId } from '@shinefold/utils/sanity-document-id';
 
 import { validateLandingParent } from './validate-landing-parent';
 
 vi.mock('@shinefold/db/client');
 
-const { tenant } = useContentRuleTestDb();
-
-function buildLanding(fields: Partial<TContentDocument> = {}) {
-  return buildTestRuleDocument('page_landing', {
-    language: MOCK_DEFAULT_LANGUAGE,
-    ...fields,
-  });
-}
+const { tenant } = useContentDocumentTestDb();
 
 function beneath(parent: TContentDocument) {
-  return buildLanding({ parent: toTestReference(parent._id) });
+  return mockLandingPage({ parent: mockReference(parent._id) });
 }
 
 function toProblem(landingParentCase: TLandingParentCase) {
@@ -40,12 +32,12 @@ function toProblem(landingParentCase: TLandingParentCase) {
   };
 }
 
-const root = buildLanding();
+const root = mockLandingPage({});
 const middle = beneath(root);
 const leaf = beneath(middle);
-const page = buildLanding();
+const page = mockLandingPage({});
 const subPage = beneath(page);
-const otherLanguagePage = buildLanding({ language: MOCK_OTHER_LANGUAGE });
+const otherLanguagePage = mockLandingPage({ language: MOCK_OTHER_LANGUAGE });
 
 describe(validateLandingParent, () => {
   function check(document: TContentDocument) {
@@ -67,9 +59,9 @@ describe(validateLandingParent, () => {
     ['itself', toDraftId(page._id)],
     ['one of its sub-pages', subPage._id],
   ])('reports a page placed beneath %s', async (_case, parentId) => {
-    expect(await check({ ...page, parent: toTestReference(parentId) })).toEqual(
-      [toProblem(LANDING_PARENT_CASE.CYCLE)],
-    );
+    expect(await check({ ...page, parent: mockReference(parentId) })).toEqual([
+      toProblem(LANDING_PARENT_CASE.CYCLE),
+    ]);
   });
 
   it('reports a parent in another language', async () => {
@@ -85,17 +77,17 @@ describe(validateLandingParent, () => {
   });
 
   it('counts the sub-pages that move with the page towards the limit', async () => {
-    expect(
-      await check({ ...page, parent: toTestReference(middle._id) }),
-    ).toEqual([toProblem(LANDING_PARENT_CASE.DEPTH)]);
+    expect(await check({ ...page, parent: mockReference(middle._id) })).toEqual(
+      [toProblem(LANDING_PARENT_CASE.DEPTH)],
+    );
   });
 
   it.each([
     ['at the deepest level the limit allows', beneath(middle)],
-    ['with no parent', buildLanding()],
+    ['with no parent', mockLandingPage({})],
     [
       'beneath a page that does not exist',
-      buildLanding({ parent: toTestReference(MOCK_PARENT_ID) }),
+      mockLandingPage({ parent: mockReference(MOCK_PARENT_ID) }),
     ],
   ])('passes a page %s', async (_case, document) => {
     expect(await check(document)).toEqual([]);

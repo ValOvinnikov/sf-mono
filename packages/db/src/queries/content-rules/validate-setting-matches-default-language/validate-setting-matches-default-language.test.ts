@@ -1,24 +1,20 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import { insertTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import {
-  buildTestRuleDocument,
-  buildTestTranslationGroup,
+  mockTranslationGroup,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
+  mockLandingPage,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 
 import { validateSettingMatchesDefaultLanguage } from './validate-setting-matches-default-language';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant } = useContentRuleTestDb();
-
-function buildLanding(fields: Partial<TContentDocument>) {
-  return buildTestRuleDocument('page_landing', fields);
-}
+const { db, tenant } = useContentDocumentTestDb();
 
 async function insertTranslatedPair(
   defaultPage: TContentDocument,
@@ -26,7 +22,7 @@ async function insertTranslatedPair(
 ) {
   await insertTestPublishedDocuments(tenant().id, [
     defaultPage,
-    buildTestTranslationGroup([defaultPage, translation]),
+    mockTranslationGroup([defaultPage, translation]),
   ]);
 }
 
@@ -40,12 +36,12 @@ describe(validateSettingMatchesDefaultLanguage, () => {
   }
 
   it('reports each setting that differs from the default-language page', async () => {
-    const defaultPage = buildLanding({
+    const defaultPage = mockLandingPage({
       language: MOCK_DEFAULT_LANGUAGE,
       sectionNavigation: true,
       showPreviousNextLinks: false,
     });
-    const translation = buildLanding({
+    const translation = mockLandingPage({
       language: MOCK_OTHER_LANGUAGE,
       sectionNavigation: false,
       showPreviousNextLinks: false,
@@ -62,8 +58,8 @@ describe(validateSettingMatchesDefaultLanguage, () => {
   });
 
   it('treats an unset setting as its initial value on either page', async () => {
-    const defaultPage = buildLanding({ language: MOCK_DEFAULT_LANGUAGE });
-    const translation = buildLanding({
+    const defaultPage = mockLandingPage({ language: MOCK_DEFAULT_LANGUAGE });
+    const translation = mockLandingPage({
       language: MOCK_OTHER_LANGUAGE,
       sectionNavigation: false,
       showPreviousNextLinks: true,
@@ -74,17 +70,17 @@ describe(validateSettingMatchesDefaultLanguage, () => {
   });
 
   it('compares against the default-language page’s draft where one exists', async () => {
-    const defaultPage = buildLanding({
+    const defaultPage = mockLandingPage({
       language: MOCK_DEFAULT_LANGUAGE,
       sectionNavigation: true,
     });
-    const translation = buildLanding({ language: MOCK_OTHER_LANGUAGE });
+    const translation = mockLandingPage({ language: MOCK_OTHER_LANGUAGE });
     await insertTestContentDocument(db(), tenant().id, {
       published: defaultPage,
       draft: { ...defaultPage, sectionNavigation: false },
     });
     await insertTestPublishedDocuments(tenant().id, [
-      buildTestTranslationGroup([defaultPage, translation]),
+      mockTranslationGroup([defaultPage, translation]),
     ]);
 
     expect(await check(translation)).toEqual([]);
@@ -93,14 +89,17 @@ describe(validateSettingMatchesDefaultLanguage, () => {
   it.each([
     [
       'is in the default language',
-      buildLanding({
+      mockLandingPage({
         language: MOCK_DEFAULT_LANGUAGE,
         sectionNavigation: true,
       }),
     ],
     [
       'has no default-language page',
-      buildLanding({ language: MOCK_OTHER_LANGUAGE, sectionNavigation: true }),
+      mockLandingPage({
+        language: MOCK_OTHER_LANGUAGE,
+        sectionNavigation: true,
+      }),
     ],
   ])('passes a page that %s', async (_case, document) => {
     expect(await check(document)).toEqual([]);

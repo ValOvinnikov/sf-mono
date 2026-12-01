@@ -1,44 +1,37 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
-  buildTestRuleDocument,
-  buildTestTranslationGroup,
+  mockTranslationGroup,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
   MOCK_OTHER_TEMPLATE_ID,
   MOCK_TEMPLATE_ID,
-  toTestReference,
+  mockReference,
+  mockPage,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 
 import { validateTemplateMatchesDefaultLanguage } from './validate-template-matches-default-language';
 
 vi.mock('@shinefold/db/client');
 
-const { tenant } = useContentRuleTestDb();
+const { tenant } = useContentDocumentTestDb();
 
-function buildTopicPage(fields: Partial<TContentDocument>) {
-  return buildTestRuleDocument('page_topic', fields);
-}
-
-const defaultPage = buildTopicPage({
+const defaultPage = mockPage('page_topic', {
   language: MOCK_DEFAULT_LANGUAGE,
-  template: toTestReference(MOCK_TEMPLATE_ID),
+  template: mockReference(MOCK_TEMPLATE_ID),
 });
 
 describe(validateTemplateMatchesDefaultLanguage, () => {
   async function check(templateId: TMaybeUndefined<string>) {
-    const translation = buildTopicPage({
+    const translation = mockPage('page_topic', {
       language: MOCK_OTHER_LANGUAGE,
-      template: templateId ? toTestReference(templateId) : undefined,
+      template: templateId ? mockReference(templateId) : undefined,
     });
     await insertTestPublishedDocuments(tenant().id, [
       defaultPage,
-      buildTestTranslationGroup([defaultPage, translation]),
+      mockTranslationGroup([defaultPage, translation]),
     ]);
 
     return validateTemplateMatchesDefaultLanguage(

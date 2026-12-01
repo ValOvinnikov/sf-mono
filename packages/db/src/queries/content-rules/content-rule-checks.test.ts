@@ -8,27 +8,27 @@ import {
   SITE_TYPE,
 } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import { insertTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import {
-  buildTestRuleDocument,
-  failNextDatabaseCall,
+  mockRuleDocument,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
   MOCK_SLUG,
   MOCK_TEMPLATE_ID,
   MOCK_TERM_ID,
-  toTestReference,
-  toTestSlug,
+  mockReference,
+  mockSlug,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
+import { failNextDatabaseCall } from '@shinefold/db/testing/query-test-db';
 
 import { contentRuleCheckByCode } from './content-rule-checks';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant } = useContentRuleTestDb();
+const { db, tenant } = useContentDocumentTestDb();
 
 type TCheckedCode = keyof typeof contentRuleCheckByCode;
 
@@ -42,11 +42,11 @@ function runCheck(code: TCheckedCode, document: TContentDocument) {
 
 function buildClashPair(type: string, fields: Partial<TContentDocument>) {
   return {
-    document: buildTestRuleDocument(type, {
+    document: mockRuleDocument(type, {
       language: MOCK_DEFAULT_LANGUAGE,
       ...fields,
     }),
-    clash: buildTestRuleDocument(type, {
+    clash: mockRuleDocument(type, {
       language: MOCK_DEFAULT_LANGUAGE,
       ...fields,
     }),
@@ -57,15 +57,15 @@ const DRAFT_CLASH_CASES = [
   [CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE, buildClashPair('page_home', {})],
   [
     CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE,
-    buildClashPair('page_post', { slug: toTestSlug(MOCK_SLUG) }),
+    buildClashPair('page_post', { slug: mockSlug(MOCK_SLUG) }),
   ],
   [
     CONTENT_LOOKUP_RULE.LANDING_SLUG_UNIQUE_AMONG_SIBLINGS,
-    buildClashPair('page_landing', { slug: toTestSlug(MOCK_SLUG) }),
+    buildClashPair('page_landing', { slug: mockSlug(MOCK_SLUG) }),
   ],
   [
     CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE,
-    buildClashPair('page_topic', { topic: toTestReference(MOCK_TERM_ID) }),
+    buildClashPair('page_topic', { topic: mockReference(MOCK_TERM_ID) }),
   ],
 ] as const;
 
@@ -85,22 +85,22 @@ const FAILURE_CASES: readonly [TCheckedCode, TContentDocument][] = [
   ),
   [
     CONTENT_LOOKUP_RULE.LANDING_PARENT,
-    buildTestRuleDocument('page_landing', {
-      parent: toTestReference(MOCK_TERM_ID),
+    mockRuleDocument('page_landing', {
+      parent: mockReference(MOCK_TERM_ID),
     }),
   ],
   [
     CONTENT_LOOKUP_RULE.SETTING_MATCHES_DEFAULT_LANGUAGE,
-    buildTestRuleDocument('page_landing', { language: MOCK_OTHER_LANGUAGE }),
+    mockRuleDocument('page_landing', { language: MOCK_OTHER_LANGUAGE }),
   ],
   [
     CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE,
-    buildTestRuleDocument('page_landing', {
+    mockRuleDocument('page_landing', {
       language: MOCK_OTHER_LANGUAGE,
-      template: toTestReference(MOCK_TEMPLATE_ID),
+      template: mockReference(MOCK_TEMPLATE_ID),
     }),
   ],
-  [CONTENT_LOOKUP_RULE.TERM_HAS_PAGE, buildTestRuleDocument('blog_topic')],
+  [CONTENT_LOOKUP_RULE.TERM_HAS_PAGE, mockRuleDocument('blog_topic')],
 ];
 
 const STARTER_TYPES_BY_CODE: Readonly<Record<TCheckedCode, readonly string[]>> =

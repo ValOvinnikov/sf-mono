@@ -1,10 +1,12 @@
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import * as schema from '@shinefold/db/schema';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
+  MOCK_OTHER_CONTENT_DOCUMENT_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestEditedContentDocumentWithDraftReference,
@@ -12,19 +14,12 @@ import {
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
 } from '@shinefold/db/testing/content-documents/reference-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import { listContentDocumentReferrers } from './list-content-document-referrers';
 
 vi.mock('@shinefold/db/client');
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
-
-afterEach(async () => {
-  await db().delete(schema.contentDocuments);
-});
+const { db, tenant } = useContentDocumentTestDb();
 
 describe(listContentDocumentReferrers, () => {
   describe('for a document whose draft and published copies refer differently', () => {
@@ -43,6 +38,20 @@ describe(listContentDocumentReferrers, () => {
           CONTENT_COPY.DRAFT,
         ),
       ).toEqual([MOCK_CONTENT_DOCUMENT_ID]);
+    });
+
+    it.each([
+      [MOCK_CONTENT_DOCUMENT_TYPE, [MOCK_CONTENT_DOCUMENT_ID]],
+      [MOCK_OTHER_CONTENT_DOCUMENT_TYPE, []],
+    ])('lists it among referrers of type %s as %j', async (type, expected) => {
+      expect(
+        await listContentDocumentReferrers(
+          tenant().id,
+          MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+          CONTENT_COPY.DRAFT,
+          type,
+        ),
+      ).toEqual(expected);
     });
 
     it('leaves it out of the published copy’s referrers', async () => {

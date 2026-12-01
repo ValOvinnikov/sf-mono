@@ -1,20 +1,16 @@
 import {
-  type TLocaleIsoCode,
   CONTENT_LOOKUP_RULE,
+  type TLocaleIsoCode,
 } from '@shinefold/config/constants';
+import { LANDING_SECTION_SETTINGS } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentRuleProblem } from '@shinefold/db/queries/content-rules/content-rule-check';
 import { getDefaultLanguagePage } from '@shinefold/db/queries/content-rules/default-language-page';
 
-type TSetting = { field: string; initialValue: boolean };
-
-const SETTINGS_BY_TYPE: Readonly<Record<string, readonly TSetting[]>> = {
-  page_landing: [
-    { field: 'sectionNavigation', initialValue: false },
-    { field: 'showPreviousNextLinks', initialValue: true },
-    { field: 'showSubPagesInNavigation', initialValue: false },
-    { field: 'showSectionNavigation', initialValue: true },
-  ],
+const SETTINGS_BY_TYPE: Readonly<
+  Record<string, typeof LANDING_SECTION_SETTINGS>
+> = {
+  page_landing: LANDING_SECTION_SETTINGS,
 };
 
 export async function validateSettingMatchesDefaultLanguage(

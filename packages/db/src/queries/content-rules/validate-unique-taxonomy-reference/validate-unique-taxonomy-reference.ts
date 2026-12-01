@@ -1,18 +1,23 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
+import { TAXONOMY_PAGES } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
-import type { TContentRuleProblem } from '@shinefold/db/queries/content-rules/content-rule-check';
+import {
+  reportWhen,
+  type TContentRuleProblem,
+} from '@shinefold/db/queries/content-rules/content-rule-check';
 import { listOtherDocumentsOfType } from '@shinefold/db/queries/content-rules/current-documents';
 import {
   languageOrNone,
   readReferenceId,
 } from '@shinefold/db/queries/content-rules/document-fields';
-import { findTaxonomyPageByPageType } from '@shinefold/db/queries/content-rules/taxonomy-pages';
 
 export async function validateUniqueTaxonomyReference(
   tenantId: string,
   document: TContentDocument,
 ): Promise<TContentRuleProblem[]> {
-  const taxonomyPage = findTaxonomyPageByPageType(document._type);
+  const taxonomyPage = TAXONOMY_PAGES.find(
+    ({ pageType }) => pageType === document._type,
+  );
   const termId =
     taxonomyPage && readReferenceId(document[taxonomyPage.termField]);
 
@@ -21,19 +26,17 @@ export async function validateUniqueTaxonomyReference(
   const { termField } = taxonomyPage;
   const language = languageOrNone(document);
   const others = await listOtherDocumentsOfType(tenantId, document);
-  const hasClash = others.some(
-    (other) =>
-      readReferenceId(other[termField]) === termId &&
-      languageOrNone(other) === language,
-  );
 
-  return hasClash
-    ? [
-        {
-          path: [termField],
-          code: CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE,
-          params: { language },
-        },
-      ]
-    : [];
+  return reportWhen(
+    others.some(
+      (other) =>
+        readReferenceId(other[termField]) === termId &&
+        languageOrNone(other) === language,
+    ),
+    {
+      path: [termField],
+      code: CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE,
+      params: { language },
+    },
+  );
 }

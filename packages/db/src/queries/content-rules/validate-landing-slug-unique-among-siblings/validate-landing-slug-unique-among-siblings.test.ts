@@ -1,38 +1,30 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
-import type { TContentDocument } from '@shinefold/config/types';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
-  buildTestRuleDocument,
   insertTestPublishedDocuments,
-  MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
   MOCK_OTHER_SLUG,
   MOCK_SLUG,
   MOCK_PARENT_ID,
-  toTestReference,
-  toTestSlug,
+  mockReference,
+  mockSlug,
+  mockLandingPage,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 import { toDraftId } from '@shinefold/utils/sanity-document-id';
 
 import { validateLandingSlugUniqueAmongSiblings } from './validate-landing-slug-unique-among-siblings';
 
 vi.mock('@shinefold/db/client');
 
-const { tenant } = useContentRuleTestDb();
+const { tenant } = useContentDocumentTestDb();
 
-const PAGE_TYPE = 'page_landing';
-
-function buildLanding(fields: Partial<TContentDocument>) {
-  return buildTestRuleDocument(PAGE_TYPE, {
-    language: MOCK_DEFAULT_LANGUAGE,
-    slug: toTestSlug(MOCK_SLUG),
-    parent: toTestReference(MOCK_PARENT_ID),
-    ...fields,
-  });
-}
+const SIBLING_FIELDS = {
+  slug: mockSlug(MOCK_SLUG),
+  parent: mockReference(MOCK_PARENT_ID),
+};
 
 describe(validateLandingSlugUniqueAmongSiblings, () => {
-  function check(document = buildLanding({})) {
+  function check(document = mockLandingPage({ ...SIBLING_FIELDS })) {
     return validateLandingSlugUniqueAmongSiblings(tenant().id, document);
   }
   const siblingProblem = {
@@ -42,15 +34,20 @@ describe(validateLandingSlugUniqueAmongSiblings, () => {
   };
 
   it.each([
-    ['', buildLanding({})],
+    ['', mockLandingPage({ ...SIBLING_FIELDS })],
     [
       ', reading a draft parent reference as its published page',
-      buildLanding({ parent: toTestReference(toDraftId(MOCK_PARENT_ID)) }),
+      mockLandingPage({
+        ...SIBLING_FIELDS,
+        parent: mockReference(toDraftId(MOCK_PARENT_ID)),
+      }),
     ],
   ])(
     'reports a sibling with the same slug in the same language%s',
     async (_case, document) => {
-      await insertTestPublishedDocuments(tenant().id, [buildLanding({})]);
+      await insertTestPublishedDocuments(tenant().id, [
+        mockLandingPage({ ...SIBLING_FIELDS }),
+      ]);
 
       expect(await check(document)).toEqual([siblingProblem]);
     },
@@ -58,18 +55,27 @@ describe(validateLandingSlugUniqueAmongSiblings, () => {
 
   it('reports two top-level pages with the same slug', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildLanding({ parent: undefined }),
+      mockLandingPage({ ...SIBLING_FIELDS, parent: undefined }),
     ]);
 
-    expect(await check(buildLanding({ parent: undefined }))).toEqual([
-      siblingProblem,
-    ]);
+    expect(
+      await check(mockLandingPage({ ...SIBLING_FIELDS, parent: undefined })),
+    ).toEqual([siblingProblem]);
   });
 
   it.each([
-    ['another parent', buildLanding({ parent: undefined })],
-    ['another slug', buildLanding({ slug: toTestSlug(MOCK_OTHER_SLUG) })],
-    ['another language', buildLanding({ language: MOCK_OTHER_LANGUAGE })],
+    [
+      'another parent',
+      mockLandingPage({ ...SIBLING_FIELDS, parent: undefined }),
+    ],
+    [
+      'another slug',
+      mockLandingPage({ ...SIBLING_FIELDS, slug: mockSlug(MOCK_OTHER_SLUG) }),
+    ],
+    [
+      'another language',
+      mockLandingPage({ ...SIBLING_FIELDS, language: MOCK_OTHER_LANGUAGE }),
+    ],
   ])('passes beside a page with %s', async (_case, other) => {
     await insertTestPublishedDocuments(tenant().id, [other]);
 

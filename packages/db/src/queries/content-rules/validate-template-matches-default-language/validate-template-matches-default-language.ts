@@ -1,13 +1,15 @@
 import {
-  type TLocaleIsoCode,
   CONTENT_LOOKUP_RULE,
+  type TLocaleIsoCode,
 } from '@shinefold/config/constants';
+import { TEMPLATE_FIELD } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
-import type { TContentRuleProblem } from '@shinefold/db/queries/content-rules/content-rule-check';
+import {
+  reportWhen,
+  type TContentRuleProblem,
+} from '@shinefold/db/queries/content-rules/content-rule-check';
 import { getDefaultLanguagePage } from '@shinefold/db/queries/content-rules/default-language-page';
 import { readReferenceId } from '@shinefold/db/queries/content-rules/document-fields';
-
-const TEMPLATE_FIELD = 'template';
 
 export async function validateTemplateMatchesDefaultLanguage(
   tenantId: string,
@@ -25,13 +27,12 @@ export async function validateTemplateMatchesDefaultLanguage(
   );
   const defaultTemplateId = readReferenceId(defaultPage?.[TEMPLATE_FIELD]);
 
-  return !defaultTemplateId || defaultTemplateId === templateId
-    ? []
-    : [
-        {
-          path: [TEMPLATE_FIELD],
-          code: CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE,
-          params: { language: defaultLanguage },
-        },
-      ];
+  return reportWhen(
+    Boolean(defaultTemplateId) && defaultTemplateId !== templateId,
+    {
+      path: [TEMPLATE_FIELD],
+      code: CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE,
+      params: { language: defaultLanguage },
+    },
+  );
 }

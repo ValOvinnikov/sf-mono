@@ -1,6 +1,5 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
-import { getDb } from '@shinefold/db/client';
 import { createContentDocumentIfMissing } from '@shinefold/db/queries/content-documents/create-content-document-if-missing';
 import { buildTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -16,9 +15,8 @@ export const MOCK_OTHER_TERM_ID = rulesFaker.string.uuid();
 export const MOCK_TEMPLATE_ID = rulesFaker.string.uuid();
 export const MOCK_OTHER_TEMPLATE_ID = rulesFaker.string.uuid();
 export const MOCK_PARENT_ID = rulesFaker.string.uuid();
-const MOCK_DATABASE_ERROR = new Error(rulesFaker.lorem.sentence());
 
-export function buildTestRuleDocument(
+export function mockRuleDocument(
   type: string,
   overrides: Partial<TContentDocument> = {},
 ): TContentDocument {
@@ -29,15 +27,31 @@ export function buildTestRuleDocument(
   });
 }
 
-export function toTestReference(id: string) {
+export function mockPage(
+  type: string,
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument {
+  return mockRuleDocument(type, {
+    language: MOCK_DEFAULT_LANGUAGE,
+    ...overrides,
+  });
+}
+
+export function mockLandingPage(
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument {
+  return mockPage('page_landing', overrides);
+}
+
+export function mockReference(id: string) {
   return { _type: 'reference', _ref: id };
 }
 
-export function toTestSlug(current: string) {
+export function mockSlug(current: string) {
   return { _type: 'slug', current };
 }
 
-export function buildTestTranslationGroup(
+export function mockTranslationGroup(
   pages: readonly TContentDocument[],
 ): TContentDocument {
   return {
@@ -46,7 +60,7 @@ export function buildTestTranslationGroup(
     translations: pages.map(({ _id, language }) => ({
       _key: language,
       language,
-      value: toTestReference(_id),
+      value: mockReference(_id),
     })),
   };
 }
@@ -60,12 +74,4 @@ export async function insertTestPublishedDocuments(
       createContentDocumentIfMissing(tenantId, document),
     ),
   );
-}
-
-export function failNextDatabaseCall(): Error {
-  vi.mocked(getDb).mockImplementationOnce(() => {
-    throw MOCK_DATABASE_ERROR;
-  });
-
-  return MOCK_DATABASE_ERROR;
 }

@@ -1,22 +1,22 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
-  buildTestRuleDocument,
+  mockRuleDocument,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
 } from '@shinefold/db/testing/content-rules/fixtures';
-import { useContentRuleTestDb } from '@shinefold/db/testing/content-rules/rule-test-setup';
 
 import { validateOnePerLanguage } from './validate-one-per-language';
 
 vi.mock('@shinefold/db/client');
 
-const { tenant } = useContentRuleTestDb();
+const { tenant } = useContentDocumentTestDb();
 
 const PAGE_TYPE = 'page_home';
 
 describe(validateOnePerLanguage, () => {
-  const document = buildTestRuleDocument(PAGE_TYPE, {
+  const document = mockRuleDocument(PAGE_TYPE, {
     language: MOCK_DEFAULT_LANGUAGE,
   });
   const clashProblem = {
@@ -31,7 +31,7 @@ describe(validateOnePerLanguage, () => {
 
   it('reports another document of the type in the same language', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildTestRuleDocument(PAGE_TYPE, { language: MOCK_DEFAULT_LANGUAGE }),
+      mockRuleDocument(PAGE_TYPE, { language: MOCK_DEFAULT_LANGUAGE }),
     ]);
 
     expect(await check()).toEqual([clashProblem]);
@@ -39,7 +39,7 @@ describe(validateOnePerLanguage, () => {
 
   it('counts a document with no language as the default language', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      buildTestRuleDocument(PAGE_TYPE, { language: undefined }),
+      mockRuleDocument(PAGE_TYPE, { language: undefined }),
     ]);
 
     expect(await check()).toEqual([clashProblem]);
@@ -48,11 +48,11 @@ describe(validateOnePerLanguage, () => {
   it.each([
     [
       'in another language',
-      buildTestRuleDocument(PAGE_TYPE, { language: MOCK_OTHER_LANGUAGE }),
+      mockRuleDocument(PAGE_TYPE, { language: MOCK_OTHER_LANGUAGE }),
     ],
     [
       'of another type',
-      buildTestRuleDocument('page_cookieStatement', {
+      mockRuleDocument('page_cookieStatement', {
         language: MOCK_DEFAULT_LANGUAGE,
       }),
     ],
