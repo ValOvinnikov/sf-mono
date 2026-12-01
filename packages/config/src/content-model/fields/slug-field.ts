@@ -11,8 +11,10 @@ type TSlugFieldOptions = {
   rules?: readonly TContentRuleDescription[];
 };
 
+export const SLUG_FIELD = 'slug';
+
 export const slugField = ({ urlPreview, rules = [] }: TSlugFieldOptions = {}) =>
-  field.slug('slug', {
+  field.slug(SLUG_FIELD, {
     source: TITLE_FIELD,
     urlPreview,
     rules: [rule.required(), ...rules],

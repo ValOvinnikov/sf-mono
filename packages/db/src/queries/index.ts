@@ -5,6 +5,7 @@ export * as auditEvents from './audit-events';
 export * as blockedSignupIdentities from './blocked-signup-identities';
 export * as bookmarks from './bookmarks';
 export * as contentDocuments from './content-documents';
+export * as contentRules from './content-rules';
 export * as customDomainClaims from './custom-domain-claims';
 export * as emailConfig from './email-config';
 export * as emailTemplates from './email-templates';

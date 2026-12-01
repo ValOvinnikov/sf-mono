@@ -23,6 +23,7 @@ export async function listContentDocumentReferrers(
   tenantId: string,
   id: string,
   copy: TContentCopy,
+  type?: string,
 ): Promise<string[]> {
   const rows = await getDb()
     .selectDistinct({ id: contentReferences.fromId })
@@ -39,6 +40,7 @@ export async function listContentDocumentReferrers(
         liveDocumentsWithCopy(tenantId, copy),
         eq(contentReferences.toId, id),
         referencesReadFromCopy(copy),
+        type ? eq(contentDocuments.type, type) : undefined,
       ),
     )
     .orderBy(asc(contentReferences.fromId));

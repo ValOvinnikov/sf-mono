@@ -29,11 +29,15 @@ export async function insertTestContentReference(
   db: TTestDb,
   tenantId: string,
   copy: TContentCopy = CONTENT_COPY.PUBLISHED,
+  {
+    fromId = MOCK_CONTENT_DOCUMENT_ID,
+    toId = MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+  }: { fromId?: string; toId?: string } = {},
 ): Promise<void> {
   await db.insert(schema.contentReferences).values({
     tenantId,
-    fromId: MOCK_CONTENT_DOCUMENT_ID,
-    toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+    fromId,
+    toId,
     copy,
   });
 }

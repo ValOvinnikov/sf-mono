@@ -13,8 +13,10 @@ export const linkReferenceField = ({
     rules: isRequired ? [rule.required()] : [],
   });
 
+export const TEMPLATE_FIELD = 'template';
+
 export const templateField = ({ type }: { type: string }) =>
-  field.reference('template', {
+  field.reference(TEMPLATE_FIELD, {
     to: [type],
     isCopiedToTranslation: false,
     rules: [
