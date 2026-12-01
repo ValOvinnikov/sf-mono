@@ -1,12 +1,14 @@
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
-  buildTestReferringContentDocument,
+  mockReferringContentDocument,
   insertTestContentDocument,
   insertTestEditedContentDocumentWithDraftReference,
   MOCK_DELETED_AT,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+  selectTestContentReferences,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestTenant,
@@ -71,7 +73,7 @@ describe(replaceContentDocument, () => {
     it('removes the draft copy’s references with the draft', async () => {
       await replaceContentDocument(tenant().id, buildTestContentDocument());
 
-      const references = await db().select().from(schema.contentReferences);
+      const references = await selectTestContentReferences(db());
       expect(references).toEqual([]);
     });
   });
@@ -107,7 +109,7 @@ describe(replaceContentDocument, () => {
   it('keeps only the references the new published copy holds', async () => {
     await replaceContentDocument(
       tenant().id,
-      buildTestReferringContentDocument([
+      mockReferringContentDocument([
         MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
         MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
       ]),
@@ -115,16 +117,14 @@ describe(replaceContentDocument, () => {
 
     await replaceContentDocument(
       tenant().id,
-      buildTestReferringContentDocument([
-        MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
-      ]),
+      mockReferringContentDocument([MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID]),
     );
 
-    const references = await db()
-      .select({ toId: schema.contentReferences.toId })
-      .from(schema.contentReferences);
-    expect(references).toEqual([
-      { toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID },
+    expect(await selectTestContentReferences(db())).toEqual([
+      {
+        toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+        copy: CONTENT_COPY.PUBLISHED,
+      },
     ]);
   });
 });

@@ -29,7 +29,7 @@ export function buildTestContentDocument(
   };
 }
 
-export function buildTestReferringContentDocument(
+export function mockReferringContentDocument(
   toIds: string[],
   overrides: Partial<TContentDocument> = {},
 ): TContentDocument {
@@ -43,14 +43,22 @@ export async function insertTestContentReference(
   db: TTestDb,
   tenantId: string,
   copy: TContentCopy = CONTENT_COPY.PUBLISHED,
-  fromId = MOCK_CONTENT_DOCUMENT_ID,
 ): Promise<void> {
   await db.insert(schema.contentReferences).values({
     tenantId,
-    fromId,
+    fromId: MOCK_CONTENT_DOCUMENT_ID,
     toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
     copy,
   });
+}
+
+export async function selectTestContentReferences(db: TTestDb) {
+  const { toId, copy } = schema.contentReferences;
+
+  return db
+    .select({ toId, copy })
+    .from(schema.contentReferences)
+    .orderBy(copy, toId);
 }
 
 export async function insertTestContentDocument(

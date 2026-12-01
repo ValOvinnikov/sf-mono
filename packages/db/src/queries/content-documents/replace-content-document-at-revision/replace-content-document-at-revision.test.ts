@@ -2,12 +2,13 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
-  buildTestReferringContentDocument,
+  mockReferringContentDocument,
   insertTestContentDocument,
   insertTestContentReference,
   MOCK_DELETED_AT,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+  selectTestContentReferences,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
@@ -149,19 +150,13 @@ describe(replaceContentDocumentAtRevision, () => {
     it('replaces the published copy’s references and keeps the draft copy’s', async () => {
       await replaceContentDocumentAtRevision(
         tenant().id,
-        buildTestReferringContentDocument([
+        mockReferringContentDocument([
           MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
         ]),
         revision,
       );
 
-      const references = await db()
-        .select({
-          toId: schema.contentReferences.toId,
-          copy: schema.contentReferences.copy,
-        })
-        .from(schema.contentReferences)
-        .orderBy(schema.contentReferences.copy);
+      const references = await selectTestContentReferences(db());
       expect(references).toEqual([
         {
           toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
@@ -177,13 +172,13 @@ describe(replaceContentDocumentAtRevision, () => {
     it('leaves the references unchanged when the revision has moved on', async () => {
       await replaceContentDocumentAtRevision(
         tenant().id,
-        buildTestReferringContentDocument([
+        mockReferringContentDocument([
           MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
         ]),
         revision - 1,
       );
 
-      const references = await db().select().from(schema.contentReferences);
+      const references = await selectTestContentReferences(db());
       expect(references).toHaveLength(2);
       expect(references.map(({ toId }) => toId)).not.toContain(
         MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,

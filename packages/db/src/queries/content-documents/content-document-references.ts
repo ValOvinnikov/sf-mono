@@ -1,28 +1,32 @@
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
-import type { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { CONTENT_COPY } from '@shinefold/db/constants';
+import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 import { and, eq, exists, notInArray, or, sql } from 'drizzle-orm';
 import type { WithSubqueryWithSelection } from 'drizzle-orm/pg-core';
+import type { TypedQueryBuilder } from 'drizzle-orm/query-builders/query-builder';
 
-export type TWrittenContentDocument = WithSubqueryWithSelection<
-  {
-    tenantId: typeof contentDocuments.tenantId;
-    id: typeof contentDocuments.id;
-  },
+export const writtenDocumentColumns = {
+  tenantId: contentDocuments.tenantId,
+  id: contentDocuments.id,
+};
+
+type TWrittenDocumentColumns = typeof writtenDocumentColumns;
+type TWrittenDocument = WithSubqueryWithSelection<
+  TWrittenDocumentColumns,
   string
 >;
 
-export function insertWrittenReferences(
-  written: TWrittenContentDocument,
+function insertPublishedReferences(
+  written: TWrittenDocument,
   document: TContentDocument,
-  copy: TContentCopy,
 ) {
   const db = getDb();
-  const toIdArray = sql`array[${sql.join(
+  const toIds = sql`array[${sql.join(
     collectReferenceIds(document).map((toId) => sql`${toId}`),
     sql`, `,
   )}]::text[]`;
@@ -34,10 +38,8 @@ export function insertWrittenReferences(
         .select({
           tenantId: written.tenantId,
           fromId: written.id,
-          toId: sql<string>`unnest(${toIdArray})`.as(
-            contentReferences.toId.name,
-          ),
-          copy: castTo(contentReferences.copy, sql`${copy}`),
+          toId: sql<string>`unnest(${toIds})`.as(contentReferences.toId.name),
+          copy: castTo(contentReferences.copy, sql`${CONTENT_COPY.PUBLISHED}`),
         })
         .from(written),
     )
@@ -45,11 +47,10 @@ export function insertWrittenReferences(
     .returning({ toId: contentReferences.toId });
 }
 
-export function deleteStaleWrittenReferences(
-  written: TWrittenContentDocument,
-  tenantId: string,
+function deleteStaleReferences(
+  written: TWrittenDocument,
   document: TContentDocument,
-  { isDraftCleared }: { isDraftCleared: boolean },
+  isDraftCleared: boolean,
 ) {
   const db = getDb();
   const stalePublished = and(
@@ -61,13 +62,44 @@ export function deleteStaleWrittenReferences(
     .delete(contentReferences)
     .where(
       and(
-        eq(contentReferences.tenantId, tenantId),
-        eq(contentReferences.fromId, document._id),
+        exists(
+          db
+            .select({ id: written.id })
+            .from(written)
+            .where(
+              and(
+                eq(written.tenantId, contentReferences.tenantId),
+                eq(written.id, contentReferences.fromId),
+              ),
+            ),
+        ),
         isDraftCleared
           ? or(eq(contentReferences.copy, CONTENT_COPY.DRAFT), stalePublished)
           : stalePublished,
-        exists(db.select({ id: written.id }).from(written)),
       ),
     )
     .returning({ toId: contentReferences.toId });
+}
+
+// One statement, because `neon-http` has no transactions: a document and its reference rows are written together or not at all.
+export async function writeContentDocumentWithReferences(
+  write: TypedQueryBuilder<TWrittenDocumentColumns>,
+  document: TContentDocument,
+  { isDraftCleared }: { isDraftCleared: boolean },
+): Promise<boolean> {
+  const db = getDb();
+  const written = db.$with('written').as(write);
+  const staleReferences = db
+    .$with('stale_references')
+    .as(deleteStaleReferences(written, document, isDraftCleared));
+  const references = db
+    .$with('references')
+    .as(insertPublishedReferences(written, document));
+
+  const rows = await db
+    .with(written, staleReferences, references)
+    .select({ id: written.id })
+    .from(written);
+
+  return hasArrayGotItems(rows);
 }

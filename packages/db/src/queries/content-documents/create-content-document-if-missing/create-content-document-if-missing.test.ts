@@ -3,11 +3,12 @@ import { listContentDocumentReferrers } from '@shinefold/db/queries/content-docu
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
-  buildTestReferringContentDocument,
+  mockReferringContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+  selectTestContentReferences,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
@@ -65,12 +66,10 @@ describe(createContentDocumentIfMissing, () => {
     it('adds none of the new copy’s references', async () => {
       await createContentDocumentIfMissing(
         tenant().id,
-        buildTestReferringContentDocument([
-          MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
-        ]),
+        mockReferringContentDocument([MOCK_REFERENCED_CONTENT_DOCUMENT_ID]),
       );
 
-      const references = await db().select().from(schema.contentReferences);
+      const references = await selectTestContentReferences(db());
       expect(references).toEqual([]);
     });
 
@@ -99,7 +98,7 @@ describe(createContentDocumentIfMissing, () => {
     beforeEach(async () => {
       await createContentDocumentIfMissing(
         tenant().id,
-        buildTestReferringContentDocument([
+        mockReferringContentDocument([
           MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
           MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
         ]),
@@ -120,23 +119,16 @@ describe(createContentDocumentIfMissing, () => {
     });
 
     it('stores the reference although the document referred to does not exist', async () => {
-      const references = await db()
-        .select({ toId: schema.contentReferences.toId })
-        .from(schema.contentReferences)
-        .where(
-          eq(
-            schema.contentReferences.toId,
-            MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
-          ),
-        );
-
-      expect(references).toHaveLength(1);
+      expect(await selectTestContentReferences(db())).toContainEqual({
+        toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+        copy: CONTENT_COPY.PUBLISHED,
+      });
     });
 
     it('removes the references it held when it is deleted', async () => {
       await db().delete(schema.contentDocuments);
 
-      const references = await db().select().from(schema.contentReferences);
+      const references = await selectTestContentReferences(db());
       expect(references).toEqual([]);
     });
   });
@@ -150,12 +142,10 @@ describe(createContentDocumentIfMissing, () => {
     await expect(
       createContentDocumentIfMissing(
         missingTenantId,
-        buildTestReferringContentDocument([
-          MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
-        ]),
+        mockReferringContentDocument([MOCK_REFERENCED_CONTENT_DOCUMENT_ID]),
       ),
     ).rejects.toThrow();
-    const references = await db().select().from(schema.contentReferences);
+    const references = await selectTestContentReferences(db());
     expect(references).toEqual([]);
   });
 
