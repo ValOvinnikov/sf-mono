@@ -3764,6 +3764,30 @@
         "file": "packages/config/src/constants/icon.ts"
       }
     ],
+    "GRIP": [
+      {
+        "ref": "ICONS.GRIP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "ARROW_DOWN": [
+      {
+        "ref": "ICONS.ARROW_DOWN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "MORE": [
+      {
+        "ref": "ICONS.MORE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",
