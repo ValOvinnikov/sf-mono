@@ -57,9 +57,6 @@ export const featureListModule = contentType({
       }),
     ],
     displayMode: true,
-    headingAlignment: {
-      allow: [CONTENT_ALIGNMENT.LEFT, CONTENT_ALIGNMENT.CENTER],
-    },
     afterHeadingAlignment: [
       cardAlignmentField({ default: CONTENT_ALIGNMENT.LEFT }),
     ],

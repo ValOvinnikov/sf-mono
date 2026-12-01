@@ -1,12 +1,15 @@
 import {
   dropdownField,
+  eyebrowField,
   heroBackgroundAndShapeFields,
   heroContentPositionFields,
-  heroEyebrowField,
   heroFieldsets,
   heroLayoutField,
   heroMediaOrderSplitField,
   heroMediaOrderStackedField,
+  isPostSource,
+  localizedImageField,
+  postSourceField,
   TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
@@ -29,15 +32,13 @@ import {
   RULE_LEVEL,
 } from '@shinefold/config/constants';
 
-const POST_SOURCE_FIELD = 'postSource';
 const POST_FIELDSET = 'post';
 const PRIMARY_ACTION_FIELDSET = 'primaryAction';
 const PRIMARY_ACTION_LABEL_MAX_LENGTH = 40;
 
-const isPinned = ({ parent }: TFieldScope): boolean =>
-  parent[POST_SOURCE_FIELD] === POST_SOURCE.PINNED;
+const isPinned = isPostSource(POST_SOURCE.PINNED);
 
-export const isPinnedPostChosen = (scope: TFieldScope): boolean =>
+const isPinnedPostChosen = (scope: TFieldScope): boolean =>
   !isPinned(scope) || Boolean(scope.value);
 
 export const heroBlogModule = contentType({
@@ -54,13 +55,9 @@ export const heroBlogModule = contentType({
   fields: [
     titleField(),
     ...heroBackgroundAndShapeFields(),
-    dropdownField(POST_SOURCE_FIELD, POST_SOURCE, {
+    postSourceField({
       default: POST_SOURCE.NEWEST_FEATURED,
       fieldset: POST_FIELDSET,
-      rules: [
-        rule.required(),
-        rule.lookup(CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE),
-      ],
     }),
     field.reference('post', {
       to: ['page_post'],
@@ -68,14 +65,14 @@ export const heroBlogModule = contentType({
       fieldset: POST_FIELDSET,
       isHidden: (scope) => !isPinned(scope),
       rules: [
-        rule.local(CONTENT_RULE.PINNED_POST_REQUIRED, isPinnedPostChosen),
+        rule.local(CONTENT_RULE.HERO_PINNED_POST_REQUIRED, isPinnedPostChosen),
         rule.lookup(CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED, {
           level: RULE_LEVEL.WARNING,
         }),
       ],
     }),
-    field.named('localizedImageWithAlt', { name: 'image' }),
-    heroEyebrowField(),
+    localizedImageField(),
+    eyebrowField(),
     field.localized('primaryActionLabel', field.string(), {
       fieldset: PRIMARY_ACTION_FIELDSET,
       rules: [

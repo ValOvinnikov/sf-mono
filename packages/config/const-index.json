@@ -1792,9 +1792,9 @@
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
-    "PINNED_POST_REQUIRED": [
+    "HERO_PINNED_POST_REQUIRED": [
       {
-        "ref": "CONTENT_RULE.PINNED_POST_REQUIRED",
+        "ref": "CONTENT_RULE.HERO_PINNED_POST_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"

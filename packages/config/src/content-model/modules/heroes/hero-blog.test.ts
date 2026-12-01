@@ -1,33 +1,43 @@
+import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import { mockReference } from '@shinefold/config/testing/content-model/content-value';
-import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
 
-import { POST_SOURCE } from '@shinefold/config/constants';
+import { CONTENT_RULE, POST_SOURCE } from '@shinefold/config/constants';
+import { validateContentDocument } from '@shinefold/config/content-model';
 
-import { isPinnedPostChosen } from './hero-blog';
+import { heroBlogModule } from './hero-blog';
 
-describe(isPinnedPostChosen, () => {
+const MOCK_TITLE = 'Hero';
+
+const validateHero = (postSource: string, post?: object) =>
+  validateContentDocument(
+    {
+      _type: heroBlogModule.name,
+      title: MOCK_TITLE,
+      postSource,
+      post,
+    },
+    mockContentModelContext(),
+  ).filter(({ code }) => code === CONTENT_RULE.HERO_PINNED_POST_REQUIRED);
+
+describe(heroBlogModule.name, () => {
+  it('reports a pinned source with no post on the post field', () => {
+    expect(validateHero(POST_SOURCE.PINNED)).toEqual([
+      expect.objectContaining({ path: ['post'] }),
+    ]);
+  });
+
   it.each([
     {
       case: 'a pinned source with a post',
       postSource: POST_SOURCE.PINNED,
-      value: mockReference(),
-      expected: true,
-    },
-    {
-      case: 'a pinned source with no post',
-      postSource: POST_SOURCE.PINNED,
-      value: undefined,
-      expected: false,
+      post: { _type: 'reference', ...mockReference() },
     },
     {
       case: 'the newest featured source with no post',
       postSource: POST_SOURCE.NEWEST_FEATURED,
-      value: undefined,
-      expected: true,
+      post: undefined,
     },
-  ])('answers $case', ({ postSource, value, expected }) => {
-    expect(
-      isPinnedPostChosen(mockFieldScope({ parent: { postSource }, value })),
-    ).toBe(expected);
+  ])('passes $case', ({ postSource, post }) => {
+    expect(validateHero(postSource, post)).toEqual([]);
   });
 });

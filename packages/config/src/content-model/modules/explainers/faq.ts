@@ -13,7 +13,6 @@ import {
 } from '@shinefold/config/content-model/format';
 
 import {
-  CONTENT_ALIGNMENT,
   CONTENT_TYPE_KIND,
   DOCUMENT_KIND,
   MODULE_KIND,
@@ -43,9 +42,6 @@ export const faqModule = contentType({
       }),
       ctaButtonsField(),
     ],
-    headingAlignment: {
-      allow: [CONTENT_ALIGNMENT.LEFT, CONTENT_ALIGNMENT.CENTER],
-    },
     layout: layoutField(),
     hasColumns: false,
   }),

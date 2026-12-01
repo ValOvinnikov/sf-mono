@@ -4,6 +4,7 @@ import {
   ctaButtonsField,
   dropdownField,
   layoutField,
+  LEFT_OR_CENTER_ALIGNMENTS,
   moduleHeadingBlockField,
   TITLE_FIELD,
   titleField,
@@ -26,7 +27,6 @@ import {
 
 const ITEMS_MIN = 2;
 const ITEMS_MAX = 8;
-const LEFT_OR_CENTER = [CONTENT_ALIGNMENT.LEFT, CONTENT_ALIGNMENT.CENTER];
 
 export const timelineModule = contentType({
   name: 'module_timeline',
@@ -56,10 +56,10 @@ export const timelineModule = contentType({
       rules: [rule.required()],
     }),
     ctaButtonsField(),
-    ...alignmentFields({ allow: LEFT_OR_CENTER }, [
+    ...alignmentFields({}, [
       {
         name: 'itemAlignment',
-        allow: LEFT_OR_CENTER,
+        allow: LEFT_OR_CENTER_ALIGNMENTS,
         default: CONTENT_ALIGNMENT.LEFT,
         rules: [rule.required()],
       },

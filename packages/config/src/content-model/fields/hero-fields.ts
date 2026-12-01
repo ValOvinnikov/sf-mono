@@ -1,7 +1,6 @@
 import {
   field,
   rule,
-  type TFieldCondition,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
 import { isPlainObject } from '@shinefold/utils/primitives';
@@ -18,6 +17,7 @@ import { alignmentFields } from './alignment-fields';
 import { brandVariantField } from './brand-variant-field';
 import { contentPositionFields } from './content-position-fields';
 import { HERO_FIELDSET_CONTENT_POSITION } from './hero-fieldsets';
+import { localizedImageField } from './image-fields';
 import { mediaOrderField } from './media-order-field';
 import { isNotVariant, VARIANT_FIELD, variantField } from './variant-field';
 
@@ -36,14 +36,8 @@ export const isHeroImageSetForVariant = ({
   (isPlainObject(value) && Boolean(value['asset'])) ||
   !VARIANTS_NEEDING_IMAGE.includes(parent[VARIANT_FIELD]);
 
-export const heroEyebrowField = ({
-  isHidden,
-}: { isHidden?: TFieldCondition } = {}) =>
-  field.localized('eyebrow', field.string(), { isHidden });
-
 export const heroImageField = () =>
-  field.named('localizedImageWithAlt', {
-    name: 'image',
+  localizedImageField({
     rules: [
       rule.local(CONTENT_RULE.HERO_IMAGE_REQUIRED, isHeroImageSetForVariant),
     ],
