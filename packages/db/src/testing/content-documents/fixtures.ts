@@ -1,4 +1,4 @@
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
 import * as schema from '@shinefold/db/schema';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
@@ -12,6 +12,7 @@ export const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
+export const LANDING_PAGE_TYPE = 'page_landing';
 export const MOCK_DELETED_AT = contentFaker.date.past();
 export const MOCK_CONTENT_DOCUMENT_TITLE_PATH = 'title';
 
@@ -89,11 +90,15 @@ export async function insertTestPagesAndPosts(db: TTestDb, tenantId: string) {
   const trashedPageId = crypto.randomUUID();
 
   await insertTestContentDocument(db, tenantId, {
-    published: buildTestContentDocument({ _id: crypto.randomUUID() }),
+    published: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      _type: LANDING_PAGE_TYPE,
+    }),
   });
   await insertTestContentDocument(db, tenantId, {
     draft: buildTestContentDocument({
       _id: crypto.randomUUID(),
+      _type: POST_PAGE_TYPE,
       language: LOCALE_ISO_CODES.NL,
     }),
   });
@@ -104,7 +109,10 @@ export async function insertTestPagesAndPosts(db: TTestDb, tenantId: string) {
     }),
   });
   await insertTestContentDocument(db, tenantId, {
-    published: buildTestContentDocument({ _id: trashedPageId }),
+    published: buildTestContentDocument({
+      _id: trashedPageId,
+      _type: LANDING_PAGE_TYPE,
+    }),
     deletedAt: MOCK_DELETED_AT,
   });
 

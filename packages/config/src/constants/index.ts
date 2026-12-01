@@ -67,6 +67,7 @@ export * from './newsletter-result';
 export * from './newsletter-skip-reason';
 export * from './oauth-provider';
 export * from './operator-alert';
+export * from './page-type';
 export * from './pagination-ellipsis';
 export * from './path';
 export * from './plan-comparison';
