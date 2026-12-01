@@ -81,6 +81,10 @@ No route of its own. The seeded documents are what the public site renders and w
 - **Cost** — one fetch per Growth provisioning of a type with a layer, plus one transaction when the layer is applied and two asset uploads when that layer uses placeholder images.
 - **Known edges** — a pending draft of `template_home` is not patched, so publishing it drops the new slots.
 
+### Serving the placeholder images
+
+The site serves the same two SVGs at fixed paths, from `STARTER_PLACEHOLDER_IMAGE_FILES` in `@shinefold/config` — the map the worker uploads from, so the served bytes match the uploaded ones. `GET /starter-images/placeholder-logo.svg` and `/starter-images/placeholder-illustration.svg` answer `image/svg+xml` with `public, max-age=31536000, immutable`; any other name under `/starter-images/` is a 404. The paths carry no tenant, and an `.svg` path skips the proxy, so they resolve on every tenant's host and the platform fallback host alike — starter content on a Postgres tenant points its asset rows' `url` at them.
+
 ## Removing samples
 
 The worker's `removeSampleContent(tenantId)` unit clears the samples in one Sanity transaction and returns what it removed, what it kept as **edited** and what it kept as **referenced**. The platform triggers it with a signed `POST /api/sample-content/remove` (`{ tenantId }`, under `WORKER_ENQUEUE_SECRET`), which runs the removal in the request — not as a Workflow run — and answers `200` with `{ removed, keptEdited, keptReferenced }`: `removed` lists document ids, and each kept item is `{ id, type, title }` — its `_type`, and its `title` in the tenant's default locale — an author's `name`, which it has in place of a title — omitted when the document has neither (the platform then labels it by type alone). An unknown tenant gets `404 NOT_FOUND`, one without a Sanity project or write token `409 NOT_PROVISIONED`, one whose status is outside `WRITABLE_TENANT_STATUSES` (suspended or archived) `409 NOT_WRITABLE` — the worker is the backstop behind the platform's own status check, and the platform shows that refusal as the suspended-or-archived message — and a failed removal is logged once (`sample_content.removal_failed`) and answered `500 SERVER_ERROR`, which the platform shows as retryable.
@@ -107,6 +111,7 @@ The owner's overview (`/dashboard`) shows a **Sample content** card to the site'
 - `apps/platform/src/server/sample-content/remove-sample-content-action.test.ts`, `sample-content-for.test.ts` and the `sample-content-card` test — who is offered removal, the status refusal, the result by kind, and the failures.
 - `apps/worker/src/steps/apply-growth-layer.test.ts`, `apps/worker/src/utils/growth-layer/growth-home-modules.test.ts` — the placeholder upload only for a layer that uses it, the created documents and where each slot lands.
 - `apps/worker/src/units/ensure-growth-layer-applied.test.ts`, `apps/worker/src/app/api/growth-layer/apply/route.test.ts` — the upgrade run applies the layer only while entitled, and the route's signature and refusals.
+- `apps/web/src/app/starter-images/[file]/route.test.ts` — each placeholder is served byte-for-byte with its type and cache lifetime; any other name is a 404.
 - `apps/worker/src/units/apply-site-template.test.ts`, `apps/worker/src/steps/seed-content.test.ts`, `apps/worker/src/utils/migration-ledger/migration-ledger.test.ts`.
 
 ## Related epics

@@ -1110,7 +1110,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/http` — `apps/web/src/constants/http.ts`
 
-- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`
+- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`
 - **ROBOTS_DIRECTIVE**: `NOINDEX`=`"noindex"`
 
 ### `@web/constants/icon` — `apps/web/src/constants/icon.ts`
