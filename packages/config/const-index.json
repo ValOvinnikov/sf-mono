@@ -3820,6 +3820,36 @@
         "file": "packages/config/src/constants/image-proportion.ts"
       }
     ],
+    "CYCLE": [
+      {
+        "ref": "LANDING_PARENT_CASE.CYCLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/landing-page.ts"
+      }
+    ],
+    "LANGUAGE": [
+      {
+        "ref": "LANDING_PARENT_CASE.LANGUAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/landing-page.ts"
+      },
+      {
+        "ref": "COOKIE_ID.LANGUAGE",
+        "scope": "app:web",
+        "from": "@web/constants/cookie-list",
+        "file": "apps/web/src/constants/cookie-list.ts"
+      }
+    ],
+    "DEPTH": [
+      {
+        "ref": "LANDING_PARENT_CASE.DEPTH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/landing-page.ts"
+      }
+    ],
     "EN": [
       {
         "ref": "LOCALE_ISO_CODES.EN",
@@ -13011,14 +13041,6 @@
     "CONSENT": [
       {
         "ref": "COOKIE_ID.CONSENT",
-        "scope": "app:web",
-        "from": "@web/constants/cookie-list",
-        "file": "apps/web/src/constants/cookie-list.ts"
-      }
-    ],
-    "LANGUAGE": [
-      {
-        "ref": "COOKIE_ID.LANGUAGE",
         "scope": "app:web",
         "from": "@web/constants/cookie-list",
         "file": "apps/web/src/constants/cookie-list.ts"

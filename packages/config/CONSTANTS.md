@@ -214,6 +214,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **IMAGE_PROPORTION**: `AS_DESIGNED`, `WIDE`, `CLASSIC`, `SQUARE`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/landing-page.ts`
+
+- **LANDING_PARENT_CASE**: `CYCLE`, `LANGUAGE`, `DEPTH`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/language.ts`
 
 - **LOCALE_ISO_CODES**: `EN`, `NL`, `FR`, `DE`, `ES`
