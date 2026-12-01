@@ -39,6 +39,7 @@ export async function insertTestContentDocument(
     tenantId,
     id: document?._id ?? MOCK_CONTENT_DOCUMENT_ID,
     type: document?._type ?? MOCK_CONTENT_DOCUMENT_TYPE,
+    language: document?.language ?? null,
     ...copies,
   });
 }
@@ -73,4 +74,30 @@ export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
     draftCopy: sortById([edited.draft, published, draftOnly]),
     publishedCopy: sortById([edited.published, published]),
   };
+}
+
+export async function insertTestPagesAndPosts(db: TTestDb, tenantId: string) {
+  const trashedPageId = crypto.randomUUID();
+
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({ _id: crypto.randomUUID() }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    draft: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      language: LOCALE_ISO_CODES.NL,
+    }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      language: undefined,
+    }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({ _id: trashedPageId }),
+    deletedAt: MOCK_DELETED_AT,
+  });
+
+  return { livePageAndPostCount: 2, trashedPageId };
 }
