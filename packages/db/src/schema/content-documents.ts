@@ -32,6 +32,9 @@ export const contentDocuments = pgTable(
     ).$type<TContentDocument>(),
     revision: integer('revision').notNull().default(1),
     ...timestampColumns,
+    updatedBy: text('updated_by').references(() => users.id, {
+      onDelete: 'set null',
+    }),
     publishedAt: timestamp('published_at', { mode: 'date' }),
     deletedAt: timestamp('deleted_at', { mode: 'date' }),
     deletedBy: text('deleted_by').references(() => users.id, {

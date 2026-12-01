@@ -1,4 +1,5 @@
 import {
+  findMemberField,
   readObject,
   type TContentModelContext,
   type TContentPath,
@@ -13,7 +14,7 @@ import { isPlainObject } from '@shinefold/utils/primitives';
 import { CONTENT_TYPE_KIND, FIELD_KIND } from '@shinefold/config/constants';
 
 import { checkRules, checkTypeRules } from './check-rules';
-import { findMemberField, toUndeclaredMemberProblem } from './member-field';
+import { toUndeclaredMemberProblem } from './member-field';
 import { checkMembers, checkRichText } from './rich-text';
 import { toRuleField } from './rule-field';
 
@@ -56,20 +57,18 @@ export const checkNamedValue = (
     return [];
   }
 
-  if (type.kind === CONTENT_TYPE_KIND.RICH_TEXT) {
-    return checkRichText(type, value, path, (name, member, memberPath) =>
-      checkNamedValue(name, member, memberPath, parent, scope),
-    );
-  }
-
-  return [
-    ...checkTypeRules(
-      type.rules ?? [],
-      { document: scope.document, parent, value, context: scope.context },
-      path,
-    ),
-    ...checkFields(type.fields, value, path, scope),
-  ];
+  return type.kind === CONTENT_TYPE_KIND.RICH_TEXT
+    ? checkRichText(type, value, path, (name, member, memberPath) =>
+        checkNamedValue(name, member, memberPath, parent, scope),
+      )
+    : [
+        ...checkTypeRules(
+          type.rules ?? [],
+          { document: scope.document, parent, value, context: scope.context },
+          path,
+        ),
+        ...checkFields(type.fields, value, path, scope),
+      ];
 };
 
 const checkChildren = (

@@ -1,7 +1,9 @@
+import type { TMaybeNull, TNullable } from '@shinefold/config/types';
+
 export type TExistingRedirect = {
   _id: string;
-  source?: string | null;
-  destination?: string | null;
+  source?: TNullable<string>;
+  destination?: TNullable<string>;
 };
 
 export type TLandingMove = {
@@ -12,7 +14,11 @@ export type TLandingMove = {
 };
 
 export type TRedirectPlan = {
-  create: { source: string; destination: string; isPrefix: boolean } | null;
+  create: TMaybeNull<{
+    source: string;
+    destination: string;
+    isPrefix: boolean;
+  }>;
   update: { _id: string; destination: string }[];
   remove: string[];
 };

@@ -2,6 +2,7 @@ import {
   SAMPLE_KIND,
   type TSampleKind,
 } from '@platform/constants/sample-content';
+import { TEMPLATE_TYPE_PREFIX } from '@shinefold/config/constants';
 import { z } from 'zod';
 
 type TKeptSample = { id: string; kind: TSampleKind; title?: string };
@@ -26,7 +27,7 @@ export const sampleRemovalResponseSchema = z.object({
 const KIND_BY_TYPE_PREFIX = [
   ['module_', SAMPLE_KIND.SECTION],
   ['page_', SAMPLE_KIND.PAGE],
-  ['template_', SAMPLE_KIND.TEMPLATE],
+  [TEMPLATE_TYPE_PREFIX, SAMPLE_KIND.TEMPLATE],
 ] as const;
 
 const KIND_BY_TYPE: Record<string, TSampleKind> = {
