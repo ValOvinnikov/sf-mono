@@ -40,23 +40,22 @@ vi.mock('@shinefold/service/sanity/client/client', () => ({
   getClient: getClientMock,
 }));
 
-const { NL, DE } = LOCALE_ISO_CODES;
+const { NL, DE, EN } = LOCALE_ISO_CODES;
 
 describe(runQuery, () => {
   const query = q.star.filterByType('page_post').slice(0);
+  const slugQuery = q
+    .parameters<TSlugQueryParams>()
+    .star.filterByType('page_post')
+    .filterBy(SLUG_FILTER)
+    .slice(0)
+    .project((sub) => ({ title: sub.field('title').notNull() }));
 
   beforeEach(() => {
     mockFetch.mockResolvedValue(null);
   });
 
   it('rejects when a non-null single-document query resolves null', async () => {
-    const slugQuery = q
-      .parameters<TSlugQueryParams>()
-      .star.filterByType('page_post')
-      .filterBy(SLUG_FILTER)
-      .slice(0)
-      .project((sub) => ({ title: sub.field('title').notNull() }));
-
     await expect(
       runQuery(slugQuery, {
         parameters: { slug: MOCK_MISSING_SLUG },
@@ -174,13 +173,6 @@ describe(runQuery, () => {
   });
 
   describe('with a store tenant', () => {
-    const titleBySlugQuery = q
-      .parameters<TSlugQueryParams>()
-      .star.filterByType('page_post')
-      .filterBy(SLUG_FILTER)
-      .slice(0)
-      .project((sub) => ({ title: sub.field('title').notNull() }));
-
     function mockPostTenant(rows: Parameters<typeof mockStoreTenant>[0] = {}) {
       return mockStoreTenant({
         documents: [
@@ -196,7 +188,7 @@ describe(runQuery, () => {
     }
 
     it('returns the parsed result of the query over its documents', async () => {
-      const result = await runQuery(titleBySlugQuery, {
+      const result = await runQuery(slugQuery, {
         parameters: { slug: MOCK_SLUG },
         tenant: mockPostTenant(),
       });
@@ -257,17 +249,21 @@ describe(runQuery, () => {
       });
 
       it('caches the result under the loader tags and period, keyed by tenant id', async () => {
-        await runQuery(titleBySlugQuery, {
+        await runQuery(slugQuery, {
           parameters: { slug: MOCK_SLUG },
           next: MOCK_NEXT,
           tenant,
         });
 
-        expect(tenant.documentSource.cacheQuery).toHaveBeenCalledWith(
-          expect.any(Function),
-          [MOCK_STORE_TENANT_ID, titleBySlugQuery.query, expect.any(String)],
-          MOCK_NEXT,
-        );
+        const [, key, options] =
+          vi.mocked(tenant.documentSource.cacheQuery).mock.lastCall ?? [];
+
+        expect(key).toEqual([
+          MOCK_STORE_TENANT_ID,
+          slugQuery.query,
+          JSON.stringify({ locale: EN, defaultLocale: EN, slug: MOCK_SLUG }),
+        ]);
+        expect(options).toEqual(MOCK_NEXT);
       });
 
       it('does not load the documents on a Data Cache hit', async () => {
@@ -275,7 +271,7 @@ describe(runQuery, () => {
           Promise.resolve({ title: MOCK_CACHED_TITLE }),
         );
 
-        const result = await runQuery(titleBySlugQuery, {
+        const result = await runQuery(slugQuery, {
           parameters: { slug: MOCK_SLUG },
           next: MOCK_NEXT,
           tenant,
@@ -285,16 +281,25 @@ describe(runQuery, () => {
         expect(tenant.documentSource.load).not.toHaveBeenCalled();
       });
 
-      it('evaluates outside the Data Cache when the caller asks for no-store', async () => {
-        await runQuery(titleBySlugQuery, {
-          parameters: { slug: MOCK_SLUG },
-          cache: NO_STORE,
-          tenant,
-        });
+      it.each([
+        { case: 'asks for no-store', cacheOptions: { cache: NO_STORE } },
+        {
+          case: 'revalidates on every read',
+          cacheOptions: { next: { revalidate: 0 } },
+        },
+      ] as const)(
+        'evaluates outside the Data Cache when the caller $case',
+        async ({ cacheOptions }) => {
+          await runQuery(slugQuery, {
+            parameters: { slug: MOCK_SLUG },
+            ...cacheOptions,
+            tenant,
+          });
 
-        expect(tenant.documentSource.cacheQuery).not.toHaveBeenCalled();
-        expect(tenant.documentSource.load).toHaveBeenCalled();
-      });
+          expect(tenant.documentSource.cacheQuery).not.toHaveBeenCalled();
+          expect(tenant.documentSource.load).toHaveBeenCalled();
+        },
+      );
     });
   });
 });

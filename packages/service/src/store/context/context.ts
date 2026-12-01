@@ -1,15 +1,10 @@
-import type { TMaybeNull } from '@shinefold/config';
+import type { TContentDocument, TMaybeNull } from '@shinefold/config';
 import type { TTenantSanityContext } from '@shinefold/service/sanity/client/client';
+import type { TDataCacheOptions } from '@shinefold/service/shared/types/cache/data-cache-options';
 import type { TTenantReadOptions } from '@shinefold/service/shared/types/tenant/tenant-read-options';
 
-export type TStoreDocument = {
-  _id: string;
-  _type: string;
-  [field: string]: unknown;
-};
-
 export type TStoreDocumentRow = {
-  published: TMaybeNull<TStoreDocument>;
+  published: TMaybeNull<TContentDocument>;
   revision: number;
   createdAt: Date;
   updatedAt: Date;
@@ -33,15 +28,10 @@ export type TStoreRows = {
   assets: TStoreAssetRow[];
 };
 
-export type TStoreCacheOptions = {
-  tags?: string[];
-  revalidate?: number | false;
-};
-
 export type TStoreCacheQuery = (
   run: () => Promise<unknown>,
   key: string[],
-  options: TStoreCacheOptions,
+  options: TDataCacheOptions,
 ) => Promise<unknown>;
 
 export type TStoreDocumentSource = {

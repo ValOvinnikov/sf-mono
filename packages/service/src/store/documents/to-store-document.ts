@@ -1,7 +1,5 @@
-import type {
-  TStoreDocument,
-  TStoreDocumentRow,
-} from '@shinefold/service/store/context/context';
+import type { TContentDocument, TMaybeUndefined } from '@shinefold/config';
+import type { TStoreDocumentRow } from '@shinefold/service/store/context/context';
 import { isNull } from '@shinefold/utils/primitives';
 
 export function toStoreDocument({
@@ -10,7 +8,7 @@ export function toStoreDocument({
   createdAt,
   updatedAt,
   deletedAt,
-}: TStoreDocumentRow): TStoreDocument | undefined {
+}: TStoreDocumentRow): TMaybeUndefined<TContentDocument> {
   if (isNull(published) || !isNull(deletedAt)) return undefined;
 
   return {

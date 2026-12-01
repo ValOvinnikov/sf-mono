@@ -1,6 +1,9 @@
+import { faker } from '@faker-js/faker';
 import { mockStoreAssetRow } from '@shinefold/service/testing/store/fixtures';
 
 import { toStoreImageAsset } from './to-store-image-asset';
+
+faker.seed(8354);
 
 const MOCK_CREATED_AT_ISO = '2026-03-04T05:06:07.000Z';
 const MOCK_WIDTH = 1200;

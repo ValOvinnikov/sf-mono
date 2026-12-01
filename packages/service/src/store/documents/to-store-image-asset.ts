@@ -1,7 +1,5 @@
-import type {
-  TStoreAssetRow,
-  TStoreDocument,
-} from '@shinefold/service/store/context/context';
+import type { TContentDocument } from '@shinefold/config';
+import type { TStoreAssetRow } from '@shinefold/service/store/context/context';
 
 export function toStoreImageAsset({
   id,
@@ -13,7 +11,7 @@ export function toStoreImageAsset({
   width,
   height,
   createdAt,
-}: TStoreAssetRow): TStoreDocument {
+}: TStoreAssetRow): TContentDocument {
   return {
     _id: id,
     _type: 'sanity.imageAsset',

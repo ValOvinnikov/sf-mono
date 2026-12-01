@@ -1,14 +1,17 @@
 import { faker } from '@faker-js/faker';
+import type { TContentDocument } from '@shinefold/config';
 import type {
   TStoreAssetRow,
   TStoreCacheQuery,
-  TStoreDocument,
   TStoreDocumentRow,
   TStoreRows,
   TTenantStoreContext,
 } from '@shinefold/service/store/context/context';
+import { createMockFaker } from '@shinefold/service/testing/mock-faker';
 
-export const MOCK_STORE_TENANT_ID = faker.string.uuid();
+const mockFaker = createMockFaker(8353);
+
+export const MOCK_STORE_TENANT_ID = mockFaker.string.uuid();
 
 function runUncached(
   ...[run]: Parameters<TStoreCacheQuery>
@@ -17,8 +20,8 @@ function runUncached(
 }
 
 export function mockStoreDocument(
-  overrides: Partial<TStoreDocument> = {},
-): TStoreDocument {
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument {
   return {
     _id: faker.string.uuid(),
     _type: 'page_post',

@@ -11,6 +11,7 @@ import {
   buildLocaleQueryParams,
   type TLocaleQueryParams,
 } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
+import type { TDataCacheOptions } from '@shinefold/service/shared/types/cache/data-cache-options';
 import {
   isTenantStoreContext,
   type TTenantStoreContext,
@@ -34,7 +35,7 @@ export type TSlugQueryParams = { slug: string };
 export type TModuleQueryParams = { id: string } & TLocaleQueryParams;
 
 type TFetchCacheOptions = {
-  next?: { revalidate?: number | false; tags?: string[] };
+  next?: TDataCacheOptions;
   cache?: 'no-store';
 };
 
