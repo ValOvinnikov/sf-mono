@@ -89,8 +89,8 @@ not_staged() { [ ! -s "$GITHUB_OUTPUT" ] && ! grep -q " promote " "$STUB_LOG"; }
 
 run 200 'HTTP/2 200\r\ncontent-type: text/html\r\n\r\n'
 check 'a deployment that answers 200 is staged, not promoted' '[ $code -eq 0 ] && staged'
-check 'the deployment is staged without its domains' \
-	'grep -q -- "deploy --prebuilt --prod --skip-domain" "$STUB_LOG"'
+check 'the deployment is staged as one archive without its domains' \
+	'grep -q -- "deploy --prebuilt --prod --skip-domain --archive=tgz" "$STUB_LOG"'
 check 'the check requests the given path on the new deployment' \
 	'grep -q "$deployment_url/api/check" "$STUB_LOG"'
 

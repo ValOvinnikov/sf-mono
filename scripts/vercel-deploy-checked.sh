@@ -83,7 +83,7 @@ ready_state() {
 # The CLI prints the URL once Vercel creates the deployment, so a dropped wait for READY still names it.
 deploy() {
 	local code=0 state
-	url=$(vercel deploy --prebuilt --prod --skip-domain | tail -n 1) || code=$?
+	url=$(vercel deploy --prebuilt --prod --skip-domain --archive=tgz | tail -n 1) || code=$?
 	[ "$code" -eq 0 ] && return
 	require_url "$url" "vercel deploy exited ${code} before Vercel created a ${app} deployment"
 	state=$(ready_state "$url") || state=''
