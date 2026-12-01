@@ -1,6 +1,6 @@
 import type { TMaybeNull } from '@shinefold/config';
 import type { TDb } from '@shinefold/db/client';
-import { draftOrPublishedCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
+import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { and, eq, isNull, type SQL, sql } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
@@ -54,7 +54,7 @@ export function sectionPageSiblingsCte(
           eq(contentDocuments.tenantId, tenantId),
           eq(contentDocuments.type, SECTION_PAGE_TYPE),
           isNull(contentDocuments.deletedAt),
-          isInSection(draftOrPublishedCopy, parentId, language),
+          isInSection(currentCopy(), parentId, language),
         ),
       ),
   );

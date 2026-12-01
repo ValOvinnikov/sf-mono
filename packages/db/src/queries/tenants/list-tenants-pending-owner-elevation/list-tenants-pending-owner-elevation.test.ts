@@ -1,4 +1,5 @@
 import {
+  CONTENT_SOURCE,
   WRITABLE_TENANT_STATUSES,
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
@@ -47,6 +48,10 @@ describe(listTenantsPendingOwnerElevation, () => {
       { provisioningStatus: TENANT_PROVISIONING_STATUS.FAILED },
     ],
     ['a SUSPENDED tenant', { status: TENANT_STATUS.SUSPENDED }],
+    [
+      'a tenant whose content is in Postgres',
+      { contentSource: CONTENT_SOURCE.POSTGRES },
+    ],
     [
       'a deprovisioned, ARCHIVED tenant',
       {
