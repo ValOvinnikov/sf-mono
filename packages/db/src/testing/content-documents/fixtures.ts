@@ -7,11 +7,12 @@ import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 const contentFaker = createMockFaker(83441);
 
 export const MOCK_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
-const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+export const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
 export const MOCK_DELETED_AT = contentFaker.date.past();
+export const MOCK_CONTENT_DOCUMENT_TITLE_PATH = 'title';
 
 export function buildTestContentDocument(
   overrides: Partial<TContentDocument> = {},
@@ -20,7 +21,7 @@ export function buildTestContentDocument(
     _id: MOCK_CONTENT_DOCUMENT_ID,
     _type: MOCK_CONTENT_DOCUMENT_TYPE,
     language: LOCALE_ISO_CODES.EN,
-    title: contentFaker.lorem.sentence(),
+    [MOCK_CONTENT_DOCUMENT_TITLE_PATH]: contentFaker.lorem.sentence(),
     ...overrides,
   };
 }

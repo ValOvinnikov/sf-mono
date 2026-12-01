@@ -33,6 +33,7 @@
     "@shinefold/utils": "workspace:*",
     "@t3-oss/env-core": "^0.13.11",
     "drizzle-orm": "^0.45.4",
+    "remeda": "catalog:",
     "server-only": "^0.0.1",
     "zod": "catalog:"
   },
