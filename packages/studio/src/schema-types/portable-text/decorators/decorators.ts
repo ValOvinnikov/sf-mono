@@ -1,4 +1,5 @@
 import { HEADING_TEXT_MARK } from '@shinefold/config/constants';
+import { HighlightedText } from '@shinefold/studio/schema-types/portable-text/decorators/highlighted-text';
 import { toToolbarIcon } from '@shinefold/studio/schema-types/portable-text/toolbar-icon/toolbar-icon';
 import {
   Bold,
@@ -58,4 +59,5 @@ export const highlightDecorator: BlockDecoratorDefinition = {
   title: 'Highlight',
   value: HEADING_TEXT_MARK.HIGHLIGHT,
   icon: toToolbarIcon(Highlighter),
+  component: HighlightedText,
 };
