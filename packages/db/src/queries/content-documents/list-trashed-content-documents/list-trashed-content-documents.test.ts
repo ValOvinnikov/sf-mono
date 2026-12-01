@@ -4,6 +4,7 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_DOCUMENT_TITLE_PATH,
   MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
@@ -23,8 +24,9 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
-const TITLE_FIELD = 'title';
-const PREVIEW_TITLE_PATHS = { [MOCK_CONTENT_DOCUMENT_TYPE]: TITLE_FIELD };
+const TITLE_PATH_BY_TYPE = {
+  [MOCK_CONTENT_DOCUMENT_TYPE]: MOCK_CONTENT_DOCUMENT_TITLE_PATH,
+};
 const draft = buildTestContentDocument();
 const published = buildTestContentDocument();
 
@@ -52,14 +54,14 @@ describe(listTrashedContentDocuments, () => {
 
     const trashed = await listTrashedContentDocuments(
       tenant().id,
-      PREVIEW_TITLE_PATHS,
+      TITLE_PATH_BY_TYPE,
     );
 
     expect(trashed).toEqual([
       {
         id: MOCK_CONTENT_DOCUMENT_ID,
         type: MOCK_CONTENT_DOCUMENT_TYPE,
-        title: draft[TITLE_FIELD],
+        title: draft[MOCK_CONTENT_DOCUMENT_TITLE_PATH],
         deletedAt: MOCK_DELETED_AT,
         deletedByName: MOCK_USER_NAME,
       },
@@ -73,7 +75,7 @@ describe(listTrashedContentDocuments, () => {
     await db().delete(schema.users).where(eq(schema.users.id, userId));
     const [trashed] = await listTrashedContentDocuments(
       tenant().id,
-      PREVIEW_TITLE_PATHS,
+      TITLE_PATH_BY_TYPE,
     );
 
     expect(trashed?.id).toBe(MOCK_CONTENT_DOCUMENT_ID);
@@ -90,7 +92,7 @@ describe(listTrashedContentDocuments, () => {
 
     const trashed = await listTrashedContentDocuments(
       tenant().id,
-      PREVIEW_TITLE_PATHS,
+      TITLE_PATH_BY_TYPE,
     );
 
     expect(trashed).toEqual([]);
