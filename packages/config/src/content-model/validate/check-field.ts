@@ -1,4 +1,5 @@
 import {
+  findMemberField,
   readObject,
   type TContentModelContext,
   type TContentPath,
@@ -13,7 +14,7 @@ import { isPlainObject } from '@shinefold/utils/primitives';
 import { CONTENT_TYPE_KIND, FIELD_KIND } from '@shinefold/config/constants';
 
 import { checkRules } from './check-rules';
-import { findMemberField, toUndeclaredMemberProblem } from './member-field';
+import { toUndeclaredMemberProblem } from './member-field';
 import { checkMembers, checkRichText } from './rich-text';
 
 export type TWalkScope = {
