@@ -10,6 +10,7 @@ import {
 } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import {
+  CONTENT_SOURCE,
   DAY_MS,
   MEMBERSHIP_ROLE,
   TENANT_PROVISIONING_STATUS,
@@ -209,6 +210,7 @@ describe(createSelfServeTenant, () => {
         siteTemplateVersion,
         sanityProjectId,
         createdFromPlatform,
+        contentSource,
       } = row ?? {};
 
       expect({
@@ -222,6 +224,7 @@ describe(createSelfServeTenant, () => {
         siteTemplateVersion,
         sanityProjectId,
         createdFromPlatform,
+        contentSource,
       }).toEqual({
         name: MOCK_SELF_SERVE_NAME,
         primaryDomain: MOCK_SELF_SERVE_DOMAIN,
@@ -233,6 +236,7 @@ describe(createSelfServeTenant, () => {
         siteTemplateVersion: null,
         sanityProjectId: null,
         createdFromPlatform: false,
+        contentSource: CONTENT_SOURCE.SANITY,
       });
     });
 
@@ -309,6 +313,17 @@ describe(createSelfServeTenant, () => {
         },
       ]);
     });
+  });
+
+  it('creates the tenant on the content source it is given', async () => {
+    const { contentSource } = unwrapOk(
+      await createSelfServeTenant({
+        ...MOCK_INPUT,
+        contentSource: CONTENT_SOURCE.POSTGRES,
+      }),
+    );
+
+    expect(contentSource).toBe(CONTENT_SOURCE.POSTGRES);
   });
 
   describe('the owner and the one Free-or-trial site guard', () => {

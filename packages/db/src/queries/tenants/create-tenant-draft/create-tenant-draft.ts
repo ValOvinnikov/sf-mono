@@ -4,7 +4,11 @@ import {
   type TTenantPlan,
 } from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
-import { MEMBERSHIP_ROLE, TENANT_STATUS } from '@shinefold/db/constants';
+import {
+  MEMBERSHIP_ROLE,
+  type TContentSource,
+  TENANT_STATUS,
+} from '@shinefold/db/constants';
 import { inviteEmailColumns } from '@shinefold/db/queries/membership-invites/invite-email-columns';
 import { insertTenantWithDependents } from '@shinefold/db/queries/tenants/insert-tenant-with-dependents';
 import { membershipInvites } from '@shinefold/db/schema/membership-invites';
@@ -24,6 +28,7 @@ export type TCreateTenantDraftInput = {
   locale: string;
   plan: TTenantPlan;
   owner: TDraftOwner;
+  contentSource?: TContentSource;
 };
 
 export async function createTenantDraft(
@@ -43,6 +48,7 @@ export async function createTenantDraft(
       plan: input.plan,
       status: TENANT_STATUS.ACTIVE,
       createdFromPlatform: true,
+      contentSource: input.contentSource,
     },
     async ({ id: tenantId }) => {
       const ownerInsert =
