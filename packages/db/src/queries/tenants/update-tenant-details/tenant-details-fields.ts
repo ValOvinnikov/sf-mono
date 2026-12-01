@@ -13,7 +13,7 @@ import { tenantStatusEnum } from '@shinefold/db/schema/tenant-enums';
 import { tenants, type TTenant } from '@shinefold/db/schema/tenants';
 import { type SQL, sql } from 'drizzle-orm';
 
-type TTenantDetailsFields = {
+export type TTenantDetailsFields = {
   name: string;
   primaryDomain: string;
   plan: TTenantPlan;

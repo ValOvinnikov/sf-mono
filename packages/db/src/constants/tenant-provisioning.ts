@@ -1,5 +1,7 @@
 import type { TValueOf } from '@shinefold/config/utils';
 
+import { CONTENT_SOURCE, type TContentSource } from './content';
+
 export const TENANT_PROVISIONING_STATUS = {
   PENDING: 'PENDING',
   PROVISIONING: 'PROVISIONING',
@@ -18,23 +20,11 @@ export const TENANT_PROVISIONING_STEP = {
   MAP_DOMAIN: 'MAP_DOMAIN',
   CREATE_WEBHOOK: 'CREATE_WEBHOOK',
   VERIFY_CONTENT: 'VERIFY_CONTENT',
-  // Not one of the six core provisioning steps `overallStatusFor` and the
-  // operator UI's step sequencing reason about — a recurring
-  // post-provisioning check (`elevateTenantOwner`) that never touches the
-  // tenant's overall `provisioningStatus`. See `TElevateTenantOwnerOutcome`
-  // for its own outcome vocabulary, carried in this step's `detail`.
   OWNER_ELEVATION: 'OWNER_ELEVATION',
 } as const;
 
 export type TTenantProvisioningStep = TValueOf<typeof TENANT_PROVISIONING_STEP>;
 
-// The core provisioning steps `run.ts`'s workflow actually sequences, in
-// order — excludes `OWNER_ELEVATION`, a recurring post-provisioning check
-// with no bearing on the sequenced-provisioning state machine, so a fold
-// over this list can't silently pick up a future unrelated step key.
-// `VERIFY_CONTENT` runs last: it asserts the dataset actually holds the
-// starter singletons the render path depends on, so `overallStatusFor`
-// only settles the tenant to READY once that assertion has passed.
 export const CORE_PROVISIONING_STEPS = [
   TENANT_PROVISIONING_STEP.SANITY_PROJECT,
   TENANT_PROVISIONING_STEP.SEED_CONTENT,
@@ -45,6 +35,15 @@ export const CORE_PROVISIONING_STEPS = [
 ] as const satisfies readonly TTenantProvisioningStep[];
 
 export type TCoreProvisioningStep = (typeof CORE_PROVISIONING_STEPS)[number];
+
+export const PROVISIONING_STEPS_BY_CONTENT_SOURCE = {
+  [CONTENT_SOURCE.SANITY]: CORE_PROVISIONING_STEPS,
+  [CONTENT_SOURCE.POSTGRES]: [
+    TENANT_PROVISIONING_STEP.MAP_DOMAIN,
+    TENANT_PROVISIONING_STEP.SEED_CONTENT,
+    TENANT_PROVISIONING_STEP.VERIFY_CONTENT,
+  ],
+} as const satisfies Record<TContentSource, readonly TCoreProvisioningStep[]>;
 
 export const WORKER_PROVISIONING_STEP = {
   ENSURE_INFRASTRUCTURE: 'ENSURE_INFRASTRUCTURE',
@@ -77,23 +76,13 @@ export const PROVISIONING_STATE = {
 
 export type TProvisioningState = TValueOf<typeof PROVISIONING_STATE>;
 
-// Comfortably longer than `.github/workflows/provision-tenant.yml`'s
-// `timeout-minutes: 20` — a run whose `startedAt` predates this window is
-// treated as dead even if it never reported a FAILED step or a finish.
+// A run started longer ago than this is treated as dead even with no FAILED step or finish.
 export const TENANT_PROVISIONING_RUN_STALE_AFTER_MINUTES = 30;
 
-// Long enough to cover a Retry's own dispatch round-trip (including one
-// that fails outright) before a FAILED step or a recorded finish is trusted
-// as evidence of a dead run again — short relative to
-// `TENANT_PROVISIONING_RUN_STALE_AFTER_MINUTES`, which instead catches a
-// runner that reported nothing at all.
+// Covers a Retry's own dispatch round-trip before a FAILED step is trusted as a dead run again.
 export const TENANT_PROVISIONING_RETRY_DEBOUNCE_MINUTES = 2;
 
-// Outcome of one `elevateTenantOwner` check, reported as the
-// `OWNER_ELEVATION` step's `detail` (always alongside status DONE — a
-// stall or an ambiguous membership is a completed check, not a failed
-// step). Read by both `scripts/provision-tenant` and
-// `scripts/recheck-tenant-owners`, and (via the tenant row) `apps/platform`.
+// Carried in the `OWNER_ELEVATION` step's `detail`, always with status DONE.
 export const ELEVATE_TENANT_OWNER_OUTCOME = {
   ELEVATED: 'ELEVATED',
   ALREADY_ADMINISTRATOR: 'ALREADY_ADMINISTRATOR',

@@ -1,12 +1,13 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES, TENANT_PLAN } from '@shinefold/config/constants';
 import {
+  CONTENT_SOURCE,
   MEMBERSHIP_ROLE,
   TENANT_DETAILS_UPDATE_OUTCOME,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
-  TENANT_PROVISIONING_STEP_STATUS,
   TENANT_STATUS,
+  type TContentSource,
   type TTenantProvisioningStatus,
 } from '@shinefold/db/constants';
 import { lockMembershipsOverSeats } from '@shinefold/db/queries/memberships/lock-memberships-over-seats';
@@ -57,6 +58,13 @@ import {
   MOCK_SELF_SERVE_PADDED_DOMAIN,
   MOCK_SELF_SERVE_SCHEME_DOMAIN,
 } from '@shinefold/db/testing/tenants/self-serve-fixtures';
+import {
+  MOCK_DONE_STEP,
+  MOCK_FAILED_STEP,
+  MOCK_POSTGRES_STEPS_DONE,
+  MOCK_RUNNING_STEP,
+  provisioningStepsWith,
+} from '@shinefold/db/testing/tenants/step-states';
 import { patchTestTenant } from '@shinefold/db/testing/test-tenant';
 import { and, eq } from 'drizzle-orm';
 
@@ -96,11 +104,6 @@ const {
   OWNER_EMAIL_TAKEN,
 } = TENANT_DETAILS_UPDATE_OUTCOME;
 
-const { RUNNING, DONE, FAILED } = TENANT_PROVISIONING_STEP_STATUS;
-const MOCK_RUNNING_STEP = { status: RUNNING };
-const MOCK_DONE_STEP = { status: DONE };
-const MOCK_FAILED_STEP = { status: FAILED };
-
 const MOCK_EARLY_STEPS_DONE = {
   [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_DONE_STEP,
   [TENANT_PROVISIONING_STEP.SEED_CONTENT]: MOCK_DONE_STEP,
@@ -128,14 +131,9 @@ const MOCK_VALID_INPUT: TUpdateTenantDetailsInput = {
   locale: LOCALE_ISO_CODES.EN,
 };
 
-function stepsWith(
-  overrides: Partial<TTenantProvisioningState>,
-): TTenantProvisioningState {
-  return { ...MOCK_IDLE_PROVISIONING_STEPS, ...overrides };
-}
-
 async function insertTenantWithDomain(overrides?: {
   domain?: string;
+  contentSource?: TContentSource;
   sanityProjectId?: string;
   provisioningStatus?: TTenantProvisioningStatus;
   provisioningSteps?: TTenantProvisioningState;
@@ -146,6 +144,7 @@ async function insertTenantWithDomain(overrides?: {
     name: MOCK_TENANT_NAME,
     primaryDomain: domain,
     sanityProjectId: overrides?.sanityProjectId,
+    contentSource: overrides?.contentSource,
     provisioningStatus: overrides?.provisioningStatus,
     provisioningSteps: overrides?.provisioningSteps,
   });
@@ -551,7 +550,7 @@ describe(updateTenantDetails, () => {
 
     beforeEach(async () => {
       tenantId = await insertTenantWithDomain({
-        provisioningSteps: stepsWith({
+        provisioningSteps: provisioningStepsWith({
           [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_RUNNING_STEP,
         }),
       });
@@ -600,7 +599,7 @@ describe(updateTenantDetails, () => {
 
     beforeEach(async () => {
       tenantId = await insertTenantWithDomain({
-        provisioningSteps: stepsWith(MOCK_CORE_STEPS_DONE),
+        provisioningSteps: provisioningStepsWith(MOCK_CORE_STEPS_DONE),
       });
       await insertOwnerInvite(tenantId, MOCK_OWNER_EMAIL);
     });
@@ -789,7 +788,7 @@ describe(updateTenantDetails, () => {
     it('returns provisioning-started over domain-taken when both apply', async () => {
       const secondTenantId = await insertTenantWithDomain({
         domain: MOCK_OTHER_TENANT_DOMAIN,
-        provisioningSteps: stepsWith({
+        provisioningSteps: provisioningStepsWith({
           [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_RUNNING_STEP,
         }),
       });
@@ -809,7 +808,7 @@ describe(updateTenantDetails, () => {
     beforeEach(async () => {
       tenantId = await insertTenantWithDomain({
         domain: MOCK_TENANT_DOMAIN,
-        provisioningSteps: stepsWith({
+        provisioningSteps: provisioningStepsWith({
           ...MOCK_EARLY_STEPS_DONE,
           [TENANT_PROVISIONING_STEP.MAP_DOMAIN]: MOCK_DONE_STEP,
           [TENANT_PROVISIONING_STEP.CREATE_WEBHOOK]: MOCK_FAILED_STEP,
@@ -871,7 +870,7 @@ describe(updateTenantDetails, () => {
     [
       'a step is DONE',
       {
-        provisioningSteps: stepsWith({
+        provisioningSteps: provisioningStepsWith({
           [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_DONE_STEP,
         }),
       },
@@ -886,13 +885,13 @@ describe(updateTenantDetails, () => {
     [
       'every core step has succeeded',
       {
-        provisioningSteps: stepsWith(MOCK_CORE_STEPS_DONE),
+        provisioningSteps: provisioningStepsWith(MOCK_CORE_STEPS_DONE),
       },
     ],
     [
       'every core step has succeeded and OWNER_ELEVATION is FAILED',
       {
-        provisioningSteps: stepsWith({
+        provisioningSteps: provisioningStepsWith({
           ...MOCK_CORE_STEPS_DONE,
           [TENANT_PROVISIONING_STEP.OWNER_ELEVATION]: MOCK_FAILED_STEP,
         }),
@@ -1014,7 +1013,7 @@ describe(updateTenantDetails, () => {
     async (_description, laterSteps) => {
       const tenantId = await insertTenantWithDomain({
         domain: MOCK_TENANT_DOMAIN,
-        provisioningSteps: stepsWith({
+        provisioningSteps: provisioningStepsWith({
           ...MOCK_EARLY_STEPS_DONE,
           [TENANT_PROVISIONING_STEP.MAP_DOMAIN]: MOCK_FAILED_STEP,
           ...laterSteps,
@@ -1035,7 +1034,7 @@ describe(updateTenantDetails, () => {
   it('still locks primaryDomain via a stale-DONE MAP_DOMAIN after an earlier failure', async () => {
     const tenantId = await insertTenantWithDomain({
       domain: MOCK_TENANT_DOMAIN,
-      provisioningSteps: stepsWith({
+      provisioningSteps: provisioningStepsWith({
         [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_DONE_STEP,
         [TENANT_PROVISIONING_STEP.SEED_CONTENT]: MOCK_DONE_STEP,
         [TENANT_PROVISIONING_STEP.PERSIST_TOKEN]: MOCK_FAILED_STEP,
@@ -1053,6 +1052,71 @@ describe(updateTenantDetails, () => {
       outcome: DOMAIN_LOCKED,
       blockingStep: TENANT_PROVISIONING_STEP.MAP_DOMAIN,
     });
+  });
+
+  describe('a Postgres tenant', () => {
+    it('refuses a change once its domain, content and verify steps are done', async () => {
+      const tenantId = await insertTenantWithDomain({
+        contentSource: CONTENT_SOURCE.POSTGRES,
+        provisioningSteps: provisioningStepsWith(MOCK_POSTGRES_STEPS_DONE),
+      });
+
+      const result = await updateTenantDetails(tenantId, {
+        ...MOCK_VALID_INPUT,
+        name: MOCK_NEW_NAME,
+      });
+
+      expect(result).toEqual({ outcome: PROVISIONING_STARTED });
+    });
+
+    it('still updates when none of its steps has started', async () => {
+      const tenantId = await insertTenantWithDomain({
+        contentSource: CONTENT_SOURCE.POSTGRES,
+        provisioningSteps: MOCK_IDLE_PROVISIONING_STEPS,
+      });
+
+      const { name } = unwrapUpdated(
+        await updateTenantDetails(tenantId, {
+          ...MOCK_VALID_INPUT,
+          name: MOCK_NEW_NAME,
+        }),
+      );
+
+      expect(name).toBe(MOCK_NEW_NAME);
+    });
+
+    it('locks primaryDomain once MAP_DOMAIN is done and a later step failed', async () => {
+      const tenantId = await insertTenantWithDomain({
+        contentSource: CONTENT_SOURCE.POSTGRES,
+        provisioningSteps: provisioningStepsWith({
+          [TENANT_PROVISIONING_STEP.MAP_DOMAIN]: MOCK_DONE_STEP,
+          [TENANT_PROVISIONING_STEP.SEED_CONTENT]: MOCK_FAILED_STEP,
+        }),
+      });
+
+      const result = await updateTenantDetails(tenantId, {
+        ...MOCK_VALID_INPUT,
+        primaryDomain: MOCK_NEW_DOMAIN,
+      });
+
+      expect(result).toEqual({
+        outcome: DOMAIN_LOCKED,
+        blockingStep: TENANT_PROVISIONING_STEP.MAP_DOMAIN,
+      });
+    });
+  });
+
+  it('refuses a Sanity tenant change with only the Postgres steps done', async () => {
+    const tenantId = await insertTenantWithDomain({
+      provisioningSteps: provisioningStepsWith(MOCK_POSTGRES_STEPS_DONE),
+    });
+
+    const result = await updateTenantDetails(tenantId, {
+      ...MOCK_VALID_INPUT,
+      name: MOCK_NEW_NAME,
+    });
+
+    expect(result).toEqual({ outcome: PROVISIONING_STARTED });
   });
 
   it('throws for a tenant id that does not exist', async () => {
