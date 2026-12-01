@@ -9,9 +9,9 @@ import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
   MOCK_DEPROVISIONED_AT,
-  MOCK_IDLE_DEPROVISIONING_STEPS,
   MOCK_MISSING_TENANT_ID,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_DEPROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 
 import { getTenantDeprovisioningStatus } from './get-tenant-deprovisioning-status';
 

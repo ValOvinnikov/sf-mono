@@ -4554,6 +4554,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/sanity-project.ts"
+      },
+      {
+        "ref": "CONTENT_SOURCE.SANITY",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
       }
     ],
     "developer": [
@@ -5683,6 +5689,14 @@
     "PUBLISHED": [
       {
         "ref": "CONTENT_COPY.PUBLISHED",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "POSTGRES": [
+      {
+        "ref": "CONTENT_SOURCE.POSTGRES",
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"

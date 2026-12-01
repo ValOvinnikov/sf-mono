@@ -20,11 +20,11 @@ import {
 } from '@shinefold/db/testing/personal-data';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  MOCK_IDLE_PROVISIONING_STEPS,
   MOCK_TENANT_DOMAIN,
   MOCK_TENANT_VALUES,
   unwrapOk,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import {
   MOCK_SELF_SERVE_DOMAIN,
   MOCK_SELF_SERVE_PADDED_DOMAIN,

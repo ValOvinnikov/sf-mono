@@ -10,7 +10,6 @@ import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  MOCK_IDLE_PROVISIONING_STEPS,
   MOCK_MISSING_TENANT_ID,
   MOCK_PROVISIONING_REGISTRY,
   MOCK_RUN_AT,
@@ -19,6 +18,7 @@ import {
   MOCK_WORKFLOW_RUN_URL,
   unwrapOk,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 
 import { finishProvisioningRun } from './finish-provisioning-run';
 
