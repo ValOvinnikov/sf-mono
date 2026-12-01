@@ -1754,6 +1754,46 @@
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
+    "CTA_ACTION_VARIANT_UNIQUE": [
+      {
+        "ref": "CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "CTA_PRIMARY_ACTION_FIRST": [
+      {
+        "ref": "CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "HERO_IMAGE_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.HERO_IMAGE_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "MODULE_ONCE_PER_PAGE": [
+      {
+        "ref": "CONTENT_RULE.MODULE_ONCE_PER_PAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
+    "HEADING_BLOCK_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.HEADING_BLOCK_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
     "SLUG_UNIQUE_IN_LANGUAGE": [
       {
         "ref": "CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE",
