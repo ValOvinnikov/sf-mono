@@ -16,7 +16,7 @@ import { toPricingPanels } from './to-pricing-panels';
 
 faker.seed(6012);
 
-const { free, from, compareAtLabel, periods } = MOCK_PRICING_LABELS;
+const { from, compareAtLabel, periods } = MOCK_PRICING_LABELS;
 
 const MOCK_MONTHLY_AMOUNT = faker.number.int({ min: 10, max: 99 });
 const MOCK_YEARLY_AMOUNT = faker.number.int({ min: 100, max: 299 });
@@ -138,7 +138,7 @@ describe(toPricingPanels, () => {
     expect(yearly?.cards[1]?.label).toBe(MOCK_PRICE_LABEL);
   });
 
-  it('prefixes a starting-at price and omits the period of a free price', () => {
+  it('prefixes a starting-at price and drops the period of a zero price', () => {
     const panel = firstPanelFor([
       mockPricingPrice({ amount: MOCK_MONTHLY_AMOUNT, isStartingAt: true }),
       mockPricingPrice({ period: PRICE_PERIOD.ONE_TIME, amount: 0 }),
@@ -148,7 +148,7 @@ describe(toPricingPanels, () => {
     expect(panel?.cards[0]?.headline?.amount).toBe(
       formatPounds(MOCK_MONTHLY_AMOUNT),
     );
-    expect(panel?.cards[0]?.extras).toEqual([free]);
+    expect(panel?.cards[0]?.extras).toEqual([formatPounds(0)]);
   });
 
   it('pairs the compare-at amount with its translated label', () => {

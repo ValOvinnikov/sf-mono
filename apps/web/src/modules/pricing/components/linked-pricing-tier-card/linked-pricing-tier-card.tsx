@@ -49,7 +49,6 @@ export const LinkedPricingTierCard = ({
         discount,
         locale,
         labels: {
-          free: t('free'),
           compareAtLabel: t('compareAtLabel'),
           once: t('promo.once'),
           repeating: (months) => t('promo.repeating', { months }),

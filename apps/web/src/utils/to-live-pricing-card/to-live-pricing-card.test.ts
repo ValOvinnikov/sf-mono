@@ -34,7 +34,7 @@ const MOCK_REPEATING_LABEL = faker.lorem.words(2);
 const MOCK_AMOUNT_OFF = faker.number.int({ min: 100, max: 400 });
 const MOCK_OTHER_PRODUCT_ID = `prod_${faker.string.alphanumeric(14)}`;
 
-const { free, compareAtLabel } = MOCK_PRICING_LABELS;
+const { compareAtLabel } = MOCK_PRICING_LABELS;
 const repeatingLabel = (months: number) => `${MOCK_REPEATING_LABEL} ${months}`;
 
 const format = (unitAmount: number, currency: string) =>
@@ -50,7 +50,6 @@ const setup = (
     discount: undefined,
     locale: MOCK_LOCALE,
     labels: {
-      free,
       compareAtLabel,
       once: MOCK_ONCE_LABEL,
       repeating: repeatingLabel,
@@ -112,7 +111,7 @@ describe(toLivePricingCard, () => {
     );
   });
 
-  it('shows Free when an amount-off code covers the whole price', () => {
+  it('shows a zero amount when an amount-off code covers the whole price', () => {
     const { headline } = setup({
       discount: mockPromotionDiscount({
         amountOffByCurrency: {
@@ -121,7 +120,7 @@ describe(toLivePricingCard, () => {
       }),
     });
 
-    expect(headline?.amount).toBe(free);
+    expect(headline?.amount).toBe(format(0, BILLING_CURRENCY.USD));
   });
 
   it.each([

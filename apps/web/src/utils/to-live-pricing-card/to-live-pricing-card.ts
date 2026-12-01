@@ -15,7 +15,6 @@ import type { IPricingCardData } from '@web/utils/to-pricing-panels';
 import { withSearchParam } from '@web/utils/with-search-param';
 
 interface ILivePricingLabels {
-  free: string;
   compareAtLabel: string;
   once: string;
   repeating: (months: number) => string;
@@ -60,7 +59,6 @@ export const toLivePricingCard = ({
       amount: unitAmount / MINOR_UNITS_PER_MAJOR,
       locale,
       currency: shownCurrency,
-      freeLabel: labels.free,
     });
   const discounted =
     discount &&

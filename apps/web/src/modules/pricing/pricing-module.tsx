@@ -66,7 +66,6 @@ export const PricingModule = async ({ id }: IPricingModuleProps) => {
     locale,
     currency,
     labels: {
-      free: t('free'),
       compareAtLabel: t('compareAtLabel'),
       from: t('from'),
       periods: {

@@ -34,7 +34,7 @@ export const toPricingPanels = ({
   labels,
 }: IToPricingPanelsArgs): IPricingPanel[] => {
   const formatAmount = (amount: number) =>
-    formatPriceAmount({ amount, locale, currency, freeLabel: labels.free });
+    formatPriceAmount({ amount, locale, currency });
 
   const toHeadline = (price: TPricingPrice): IPricingHeadline => ({
     amount: formatAmount(price.amount),
