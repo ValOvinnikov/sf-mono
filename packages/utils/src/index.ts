@@ -14,5 +14,6 @@ export * from './primitives';
 export * from './reading-time';
 export * from './result';
 export * from './sanitize-href';
+export * from './slug';
 export * from './to-outcome';
 export * from './version';

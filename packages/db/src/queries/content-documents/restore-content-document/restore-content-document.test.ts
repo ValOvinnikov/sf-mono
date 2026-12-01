@@ -9,7 +9,10 @@ import {
   MOCK_DELETED_AT,
   readTestContentDocument,
 } from '@shinefold/db/testing/content-documents/fixtures';
-import { insertTestUser } from '@shinefold/db/testing/fixtures';
+import {
+  insertTestTenant,
+  insertTestUser,
+} from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
   readTestTenant,
@@ -95,5 +98,24 @@ describe(restoreContentDocument, () => {
     const stored = await readTestContentDocument(db(), tenant().id);
     expect(result).toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
     expect(stored?.revision).toBe(1);
+  });
+
+  it('refuses another tenant’s document in the trash', async () => {
+    const { id: otherTenantId } = await insertTestTenant(db());
+    await insertTestContentDocument(db(), otherTenantId, {
+      published,
+      deletedAt: MOCK_DELETED_AT,
+    });
+
+    const result = await restoreContentDocument(
+      tenant().id,
+      MOCK_CONTENT_DOCUMENT_ID,
+    );
+
+    const stored = await readTestContentDocument(db(), otherTenantId);
+    const other = await readTestTenant(db(), otherTenantId);
+    expect(result).toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
+    expect(stored?.deletedAt).toEqual(MOCK_DELETED_AT);
+    expect(other.contentVersion).toBe(tenant().contentVersion);
   });
 });

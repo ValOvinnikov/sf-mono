@@ -102,7 +102,11 @@ describe(moveContentDocumentToTrash, () => {
     );
 
     const stored = await readTestContentDocument(db(), otherTenantId);
+    const own = await readTestTenant(db(), tenant().id);
+    const other = await readTestTenant(db(), otherTenantId);
     expect(result).toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
     expect(stored?.deletedAt).toBeNull();
+    expect(own.contentVersion).toBe(tenant().contentVersion);
+    expect(other.contentVersion).toBe(tenant().contentVersion);
   });
 });

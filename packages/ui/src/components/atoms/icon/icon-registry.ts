@@ -1,6 +1,8 @@
 import { ICONS, type TIconName } from '@shinefold/config';
 import { type FC, type SVGProps } from 'react';
 
+import ArrowDownComponent from '@shinefold/ui/assets/icons/arrow-down.svg';
+import ArrowDownUrl from '@shinefold/ui/assets/icons/arrow-down.svg?url';
 import ArrowUpComponent from '@shinefold/ui/assets/icons/arrow-up.svg';
 import ArrowUpUrl from '@shinefold/ui/assets/icons/arrow-up.svg?url';
 import ArrowComponent from '@shinefold/ui/assets/icons/arrow.svg';
@@ -65,6 +67,8 @@ import GoogleComponent from '@shinefold/ui/assets/icons/google.svg';
 import GoogleUrl from '@shinefold/ui/assets/icons/google.svg?url';
 import GridComponent from '@shinefold/ui/assets/icons/grid.svg';
 import GridUrl from '@shinefold/ui/assets/icons/grid.svg?url';
+import GripComponent from '@shinefold/ui/assets/icons/grip.svg';
+import GripUrl from '@shinefold/ui/assets/icons/grip.svg?url';
 import HeartComponent from '@shinefold/ui/assets/icons/heart.svg';
 import HeartUrl from '@shinefold/ui/assets/icons/heart.svg?url';
 import HouseComponent from '@shinefold/ui/assets/icons/house.svg';
@@ -101,6 +105,8 @@ import MonitorComponent from '@shinefold/ui/assets/icons/monitor.svg';
 import MonitorUrl from '@shinefold/ui/assets/icons/monitor.svg?url';
 import MoonComponent from '@shinefold/ui/assets/icons/moon.svg';
 import MoonUrl from '@shinefold/ui/assets/icons/moon.svg?url';
+import MoreComponent from '@shinefold/ui/assets/icons/more.svg';
+import MoreUrl from '@shinefold/ui/assets/icons/more.svg?url';
 import PaletteComponent from '@shinefold/ui/assets/icons/palette.svg';
 import PaletteUrl from '@shinefold/ui/assets/icons/palette.svg?url';
 import PauseComponent from '@shinefold/ui/assets/icons/pause.svg';
@@ -225,6 +231,7 @@ export const ICON_REGISTRY: Record<TIconName, TIconRegistryEntry> = {
   [ICONS.THREADS]: { component: ThreadsComponent, url: ThreadsUrl },
   [ICONS.RSS]: { component: RssComponent, url: RssUrl },
   [ICONS.ARROW_UP]: { component: ArrowUpComponent, url: ArrowUpUrl },
+  [ICONS.ARROW_DOWN]: { component: ArrowDownComponent, url: ArrowDownUrl },
   [ICONS.ARROW]: { component: ArrowComponent, url: ArrowUrl },
   [ICONS.GOOGLE]: { component: GoogleComponent, url: GoogleUrl },
   [ICONS.BOOKMARK]: { component: BookmarkComponent, url: BookmarkUrl },
@@ -288,4 +295,6 @@ export const ICON_REGISTRY: Record<TIconName, TIconRegistryEntry> = {
   [ICONS.UPLOAD]: { component: UploadComponent, url: UploadUrl },
   [ICONS.EYE]: { component: EyeComponent, url: EyeUrl },
   [ICONS.EYE_OFF]: { component: EyeOffComponent, url: EyeOffUrl },
+  [ICONS.GRIP]: { component: GripComponent, url: GripUrl },
+  [ICONS.MORE]: { component: MoreComponent, url: MoreUrl },
 };

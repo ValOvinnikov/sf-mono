@@ -19,11 +19,28 @@ export const BUILT_IN_CONTENT_RULES = [
   CONTENT_RULE.URI,
 ] as const satisfies readonly TContentRule[];
 
-type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
+export type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
 
-type TNamedContentRule = Exclude<TContentRule, TBuiltInContentRule>;
+type TLocalOnlyContentRule =
+  | typeof CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE
+  | typeof CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST
+  | typeof CONTENT_RULE.HERO_IMAGE_REQUIRED
+  | typeof CONTENT_RULE.MODULE_ONCE_PER_PAGE
+  | typeof CONTENT_RULE.HEADING_BLOCK_REQUIRED;
 
-type TRuleParam = string | number | boolean | readonly string[];
+type TCustomContentRule = Exclude<
+  TContentRule,
+  TBuiltInContentRule | typeof CONTENT_RULE.MEMBER_TYPE_DECLARED
+>;
+
+export type TNamedContentRule = Exclude<
+  TCustomContentRule,
+  TLocalOnlyContentRule
+>;
+
+type TContentRuleParam = string | number | boolean | readonly string[];
+
+export type TContentRuleParams = Readonly<Record<string, TContentRuleParam>>;
 
 type TRuleOptions = { level?: TRuleLevel };
 
@@ -50,11 +67,11 @@ export type TBuiltInRule = TLeveled &
 
 export type TNamedRule = TLeveled & {
   code: TNamedContentRule;
-  params?: Readonly<Record<string, TRuleParam>>;
+  params?: TContentRuleParams;
 };
 
 export type TLocalRule = TLeveled & {
-  code: TNamedContentRule;
+  code: TCustomContentRule;
   isValid: (scope: TFieldScope) => boolean;
 };
 
@@ -94,7 +111,7 @@ export const rule = {
     options?: TRuleOptions,
   ): TNamedRule => ({ code, params, ...toLevel(options) }),
   local: (
-    code: TNamedContentRule,
+    code: TCustomContentRule,
     isValid: TLocalRule['isValid'],
     options?: TRuleOptions,
   ): TLocalRule => ({ code, isValid, ...toLevel(options) }),

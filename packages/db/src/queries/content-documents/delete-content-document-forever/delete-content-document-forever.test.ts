@@ -6,6 +6,10 @@ import {
   MOCK_DELETED_AT,
   readTestContentDocument,
 } from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  insertTestContentReference,
+  selectTestContentReferences,
+} from '@shinefold/db/testing/content-documents/reference-fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
@@ -22,11 +26,12 @@ afterEach(async () => {
 });
 
 describe(deleteContentDocumentForever, () => {
-  it('deletes a document in the trash', async () => {
+  it('deletes a document in the trash with its reference rows', async () => {
     await insertTestContentDocument(db(), tenant().id, {
       published,
       deletedAt: MOCK_DELETED_AT,
     });
+    await insertTestContentReference(db(), tenant().id);
 
     const isDeleted = await deleteContentDocumentForever(
       tenant().id,
@@ -37,6 +42,7 @@ describe(deleteContentDocumentForever, () => {
     await expect(
       readTestContentDocument(db(), tenant().id),
     ).resolves.toBeUndefined();
+    await expect(selectTestContentReferences(db())).resolves.toEqual([]);
   });
 
   it('leaves a document outside the trash in place', async () => {

@@ -37,7 +37,7 @@ graph is acyclic
   invites, admins and their pinned tenants, site config, feature toggles, owner analytics ids, email
   config and templates, subscribers, bookmarks, contact-form leads, magic-link send counters, AI takeaway generation counts, email
   send and delivery-outcome counts, newsletter post-send claims, Stripe
-  billing state, handled Stripe webhook event ids and the Stripe price and promotion-code catalogue, tenant content documents, audit events and findings (comments are planned; no table exists yet). It never imports React or `@shinefold/service`
+  billing state, handled Stripe webhook event ids and the Stripe price and promotion-code catalogue, tenant content documents and the references between them, audit events and findings (comments are planned; no table exists yet). It never imports React or `@shinefold/service`
   (siblings, not dependents — `.claude/agents/db.md`), and is **imported only
   by the three apps (`web`, `platform`, `worker`) and `@shinefold/auth`**, which
   binds the Auth.js adapter to its tables. It imports no Sanity SDK, and its `src/` never imports
