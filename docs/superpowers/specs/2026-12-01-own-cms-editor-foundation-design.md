@@ -339,5 +339,18 @@ Board: `#artboard-SiteParts`.
 - The page tree, page editor, module picker, preview frame, templates, Navigation, Footer and Redirects (#8393).
 - The post editor, publish date and Scheduled, summaries and sending (#8394).
 - Lookup rules at publish, delete refused while in use, the Editor role's limits, audit events, sample content and the content ceiling (#8396).
-- Unpublishing and discarding a draft: no epic in the plan owns them yet.
 - Version history, simultaneous editing and presence, search across all content (not in the first release).
+
+## Unpublish and discard changes
+
+Both live in the editor's More actions menu and are confirmed first.
+
+| Action          | Offered when                      | What it does                                                                                                    | Site told        |
+| --------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Unpublish       | The document has a published copy | Removes the published copy. The draft is kept where one exists; otherwise what was published becomes the draft. | Yes, as a delete |
+| Discard changes | The document is Changed           | Removes the draft, leaving what readers see                                                                     | No               |
+
+- Both run at the revision the editor read, so a document someone else saved first opens "changed elsewhere" instead.
+- Neither is offered for a document type the content model marks as locked, such as the cookie statement.
+- A Draft document offers neither: there is nothing published to remove or return to, and Delete covers it.
+- Who may unpublish a page is epic #8396's; until it lands an Editor may.
