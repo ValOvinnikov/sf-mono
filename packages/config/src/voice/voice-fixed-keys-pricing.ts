@@ -1,5 +1,4 @@
 export const PRICING_VOICE_FIXED_KEYS = [
-  'pricingModule.free',
   'pricingModule.from',
   'pricingModule.compareAtLabel',
   'pricingModule.period.ONE_TIME',
