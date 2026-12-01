@@ -1,0 +1,29 @@
+import { getDb } from '@shinefold/db/client';
+import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  contentDocuments,
+  type TContentDocument,
+} from '@shinefold/db/schema/content-documents';
+import { sql } from 'drizzle-orm';
+
+export async function replaceContentDocument(
+  tenantId: string,
+  document: TContentDocument,
+): Promise<void> {
+  const published = publishedCopyColumns(document);
+
+  await getDb()
+    .insert(contentDocuments)
+    .values({ tenantId, ...published })
+    .onConflictDoUpdate({
+      target: [contentDocuments.tenantId, contentDocuments.id],
+      set: {
+        ...published,
+        draft: null,
+        revision: sql`${contentDocuments.revision} + 1`,
+        updatedAt: published.publishedAt,
+        deletedAt: null,
+        deletedBy: null,
+      },
+    });
+}

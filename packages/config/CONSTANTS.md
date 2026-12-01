@@ -423,6 +423,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **BLOCKED_IDENTITY_KIND**: `ADDRESS`, `DOMAIN`
 
+### `@shinefold/db/constants` — `packages/db/src/constants/content.ts`
+
+- **CONTENT_COPY**: `DRAFT`, `PUBLISHED`
+
 ### `@shinefold/db/constants` — `packages/db/src/constants/downgrade-grace.ts`
 
 - **GRACE_EMAIL**: `STARTED`, `HALFWAY`, `ENDING`
