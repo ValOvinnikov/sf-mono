@@ -5,6 +5,7 @@ export * from './auth';
 export * from './blocked-signup-identities';
 export * from './bookmarks';
 export * from './content-documents';
+export * from './content-references';
 export * from './custom-domain-claims';
 export * from './email-config';
 export * from './email-templates';
