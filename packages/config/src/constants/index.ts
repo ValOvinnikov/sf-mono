@@ -16,6 +16,7 @@ export * from './card-style';
 export * from './color-mode';
 export * from './consent-category';
 export * from './content-model';
+export * from './content-rule';
 export * from './contrast';
 export * from './cta';
 export * from './depth';

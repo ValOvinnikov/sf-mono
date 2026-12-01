@@ -32,3 +32,4 @@ export * from './taxonomy-fields';
 export * from './tile-field';
 export * from './title-field';
 export * from './variant-field';
+export * from './variant-image-field';

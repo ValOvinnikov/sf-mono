@@ -1399,7 +1399,7 @@
         "ref": "CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MANY_PER_LANGUAGE": [
@@ -1561,7 +1561,7 @@
         "ref": "CONTENT_RULE.REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       },
       {
         "ref": "SIGN_IN_APP_FIELD_ERROR.REQUIRED",
@@ -1581,7 +1581,7 @@
         "ref": "CONTENT_RULE.MIN",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MAX": [
@@ -1589,7 +1589,7 @@
         "ref": "CONTENT_RULE.MAX",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MAX_LENGTH": [
@@ -1597,7 +1597,7 @@
         "ref": "CONTENT_RULE.MAX_LENGTH",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "UNIQUE": [
@@ -1605,7 +1605,7 @@
         "ref": "CONTENT_RULE.UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "INTEGER": [
@@ -1613,7 +1613,7 @@
         "ref": "CONTENT_RULE.INTEGER",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRECISION": [
@@ -1621,7 +1621,7 @@
         "ref": "CONTENT_RULE.PRECISION",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "URI": [
@@ -1629,7 +1629,7 @@
         "ref": "CONTENT_RULE.URI",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MEMBER_TYPE_DECLARED": [
@@ -1637,7 +1637,7 @@
         "ref": "CONTENT_RULE.MEMBER_TYPE_DECLARED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "ARRAY_TYPE_AT_MOST_ONCE": [
@@ -1645,7 +1645,7 @@
         "ref": "CONTENT_RULE.ARRAY_TYPE_AT_MOST_ONCE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "DEFAULT_LANGUAGE_FILLED": [
@@ -1653,7 +1653,7 @@
         "ref": "CONTENT_RULE.DEFAULT_LANGUAGE_FILLED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "EMBED_URL": [
@@ -1661,7 +1661,7 @@
         "ref": "CONTENT_RULE.EMBED_URL",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "IMAGE_ALT_FILLED": [
@@ -1669,7 +1669,7 @@
         "ref": "CONTENT_RULE.IMAGE_ALT_FILLED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LANDING_SLUG": [
@@ -1677,7 +1677,7 @@
         "ref": "CONTENT_RULE.LANDING_SLUG",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LEGAL_DOCUMENT_SLUG": [
@@ -1685,7 +1685,7 @@
         "ref": "CONTENT_RULE.LEGAL_DOCUMENT_SLUG",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MAX_WORDS": [
@@ -1693,7 +1693,7 @@
         "ref": "CONTENT_RULE.MAX_WORDS",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MODULES_ENTITLED": [
@@ -1701,7 +1701,7 @@
         "ref": "CONTENT_RULE.MODULES_ENTITLED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_COMPARE_AT_ABOVE_AMOUNT": [
@@ -1709,7 +1709,7 @@
         "ref": "CONTENT_RULE.PRICING_COMPARE_AT_ABOVE_AMOUNT",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_PRICE_PERIODS_UNIQUE": [
@@ -1717,7 +1717,7 @@
         "ref": "CONTENT_RULE.PRICING_PRICE_PERIODS_UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_SINGLE_HIGHLIGHTED_TIER": [
@@ -1725,7 +1725,7 @@
         "ref": "CONTENT_RULE.PRICING_SINGLE_HIGHLIGHTED_TIER",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_TIER_PLAN_INTERVAL_REQUIRED": [
@@ -1733,7 +1733,7 @@
         "ref": "CONTENT_RULE.PRICING_TIER_PLAN_INTERVAL_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_TIER_PRICE_LABEL_REQUIRED": [
@@ -1741,7 +1741,7 @@
         "ref": "CONTENT_RULE.PRICING_TIER_PRICE_LABEL_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TABLE_COLUMN_COUNT": [
@@ -1749,7 +1749,7 @@
         "ref": "CONTENT_RULE.TABLE_COLUMN_COUNT",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TIMELINE_HORIZONTAL_ITEM_CAP": [
@@ -1757,7 +1757,7 @@
         "ref": "CONTENT_RULE.TIMELINE_HORIZONTAL_ITEM_CAP",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TIMELINE_MARKER_REQUIRED": [
@@ -1765,7 +1765,7 @@
         "ref": "CONTENT_RULE.TIMELINE_MARKER_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "CTA_ACTION_VARIANT_UNIQUE": [
@@ -1773,7 +1773,7 @@
         "ref": "CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "CTA_PRIMARY_ACTION_FIRST": [
@@ -1781,7 +1781,7 @@
         "ref": "CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "HERO_IMAGE_REQUIRED": [
@@ -1789,7 +1789,7 @@
         "ref": "CONTENT_RULE.HERO_IMAGE_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MODULE_ONCE_PER_PAGE": [
@@ -1797,7 +1797,7 @@
         "ref": "CONTENT_RULE.MODULE_ONCE_PER_PAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "HEADING_BLOCK_REQUIRED": [
@@ -1805,7 +1805,47 @@
         "ref": "CONTENT_RULE.HEADING_BLOCK_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "CTA_IMAGE_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.CTA_IMAGE_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "CTA_BAND_TONE_CONTRASTS": [
+      {
+        "ref": "CONTENT_RULE.CTA_BAND_TONE_CONTRASTS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "POST_CAROUSEL_FILLS_ROW": [
+      {
+        "ref": "CONTENT_RULE.POST_CAROUSEL_FILLS_ROW",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "PINNED_POSTS_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.PINNED_POSTS_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "FEATURED_POST_LIMIT_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.FEATURED_POST_LIMIT_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "SLUG_UNIQUE_IN_LANGUAGE": [
@@ -1813,7 +1853,7 @@
         "ref": "CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": [
@@ -1821,7 +1861,7 @@
         "ref": "CONTENT_LOOKUP_RULE.LANDING_SLUG_UNIQUE_AMONG_SIBLINGS",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LANDING_PARENT": [
@@ -1829,7 +1869,7 @@
         "ref": "CONTENT_LOOKUP_RULE.LANDING_PARENT",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "SETTING_MATCHES_DEFAULT_LANGUAGE": [
@@ -1837,7 +1877,7 @@
         "ref": "CONTENT_LOOKUP_RULE.SETTING_MATCHES_DEFAULT_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": [
@@ -1845,7 +1885,7 @@
         "ref": "CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "UNIQUE_LEGAL_PAGE_KIND": [
@@ -1853,7 +1893,7 @@
         "ref": "CONTENT_LOOKUP_RULE.UNIQUE_LEGAL_PAGE_KIND",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "UNIQUE_TAXONOMY_REFERENCE": [
@@ -1861,7 +1901,7 @@
         "ref": "CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TERM_HAS_PAGE": [
@@ -1869,7 +1909,7 @@
         "ref": "CONTENT_LOOKUP_RULE.TERM_HAS_PAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_SOURCE_NOT_CHAINED": [
@@ -1877,7 +1917,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_CHAINED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_DESTINATION_NOT_CHAINED": [
@@ -1885,7 +1925,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_NOT_CHAINED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_DESTINATION_PUBLISHED": [
@@ -1893,7 +1933,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_PUBLISHED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_SOURCE_NOT_SHADOWED": [
@@ -1901,7 +1941,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_SHADOWED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "AUTOMATIC_REDIRECT_UNCHANGED": [
@@ -1909,7 +1949,7 @@
         "ref": "CONTENT_LOOKUP_RULE.AUTOMATIC_REDIRECT_UNCHANGED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "NEWEST_FEATURED_HAS_CANDIDATE": [
@@ -1917,7 +1957,7 @@
         "ref": "CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PINNED_POST_TRANSLATED": [
@@ -1925,7 +1965,7 @@
         "ref": "CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TAXONOMY_LIST_MATCHES_KIND": [
@@ -1933,7 +1973,7 @@
         "ref": "CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LARGE_TEXT": [

@@ -1,9 +1,4 @@
-import {
-  field,
-  rule,
-  type TFieldScope,
-} from '@shinefold/config/content-model/format';
-import { isPlainObject } from '@shinefold/utils/primitives';
+import { field } from '@shinefold/config/content-model/format';
 
 import {
   BRAND_VARIANT,
@@ -18,29 +13,18 @@ import { brandVariantField } from './brand-variant-field';
 import { contentPositionFields } from './content-position-fields';
 import { HERO_FIELDSET_CONTENT_POSITION } from './hero-fieldsets';
 import { mediaOrderField } from './media-order-field';
-import { isNotVariant, VARIANT_FIELD, variantField } from './variant-field';
+import { isNotVariant, variantField } from './variant-field';
+import { variantImageField } from './variant-image-field';
 
-const VARIANTS_NEEDING_IMAGE: readonly unknown[] = [
-  HERO_VARIANT.SPLIT,
-  HERO_VARIANT.BANNER,
-];
+const VARIANTS_NEEDING_IMAGE = [HERO_VARIANT.SPLIT, HERO_VARIANT.BANNER];
 
 export const heroField = ({ allow }: { allow: readonly string[] }) =>
   field.reference('hero', { to: allow });
 
-export const isHeroImageSetForVariant = ({
-  parent,
-  value,
-}: TFieldScope): boolean =>
-  (isPlainObject(value) && Boolean(value['asset'])) ||
-  !VARIANTS_NEEDING_IMAGE.includes(parent[VARIANT_FIELD]);
-
 export const heroImageField = () =>
-  field.named('localizedImageWithAlt', {
-    name: 'image',
-    rules: [
-      rule.local(CONTENT_RULE.HERO_IMAGE_REQUIRED, isHeroImageSetForVariant),
-    ],
+  variantImageField({
+    code: CONTENT_RULE.HERO_IMAGE_REQUIRED,
+    variantsNeedingImage: VARIANTS_NEEDING_IMAGE,
   });
 
 export const heroBackgroundAndShapeFields = () => [
