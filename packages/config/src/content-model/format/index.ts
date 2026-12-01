@@ -5,6 +5,8 @@ export * from './field';
 export * from './field-condition';
 export * from './field-types';
 export * from './localized-value';
+export * from './member-field';
+export * from './missing-localized-paths';
 export * from './new-document';
 export * from './rule';
 export * from './text-blocks';

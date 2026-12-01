@@ -9,6 +9,7 @@ import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined, TNullable } from '@shinefold/config/types';
 
 import type { TContentValue } from './content-model-context';
+import { readObject } from './content-problem';
 import { readTextBlocks } from './text-blocks';
 
 type TLocalizedEntry<TValue> = { language?: string; value?: TValue };
@@ -31,6 +32,19 @@ export const readLocalizedValue = (
 ): unknown =>
   readLocalizedEntries(value).find((entry) => entry.language === language)
     ?.value;
+
+const isSetReference = (value: unknown): boolean =>
+  isFilledString(readObject(value)._ref);
+
+const isPresent = (value: unknown): boolean =>
+  Array.isArray(value)
+    ? hasLength(value)
+    : isFilledString(value) || isSetReference(value);
+
+export const hasLocalizedValue = (
+  value: unknown,
+  language: TLocaleIsoCode,
+): boolean => isPresent(readLocalizedValue(value, language));
 
 export const readLocalizedStrings = (value: unknown): readonly string[] =>
   readLocalizedEntries(value)
