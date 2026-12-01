@@ -76,8 +76,11 @@ new upstream here means auditing every consumer's `paths` and vitest alias.
   React-free for `@shinefold/service`. A new React-coupled helper goes in `src/react/`, with its
   own `exports` subpath when it is a distinct concern.
 - `content-model/` — the content model: `format/` (the description types,
-  their constructors and the pure scope helpers), `built-in/`, and one
-  `registry.ts` per family folder, all listed in `content-model/registry.ts`.
+  their constructors and the pure scope helpers), `built-in/`, one
+  `registry.ts` per family folder, all listed in `content-model/registry.ts`,
+  `validate/` (`validateContentDocument`, which walks a document against its
+  description and returns `{ path, level, code, params }` problems) and
+  `rules/<rule>/`, one folder per named `CONTENT_RULE` the validator runs.
   Plain data and pure functions — no React, Sanity or database import — and
   reached only through the `@shinefold/config/content-model` subpath, never
   the root barrel.

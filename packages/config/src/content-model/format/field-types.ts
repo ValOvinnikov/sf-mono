@@ -84,9 +84,13 @@ export type TField = {
 
 export type TNamedField = TField & { name: string };
 
-export type TLocalizableField = TFieldOf<
-  | typeof FIELD_KIND.STRING
-  | typeof FIELD_KIND.TEXT
-  | typeof FIELD_KIND.RICH_TEXT
-  | typeof FIELD_KIND.REFERENCE
+export type TLocalizableField = Extract<
+  TField,
+  {
+    kind:
+      | typeof FIELD_KIND.STRING
+      | typeof FIELD_KIND.TEXT
+      | typeof FIELD_KIND.RICH_TEXT
+      | typeof FIELD_KIND.REFERENCE;
+  }
 >;
