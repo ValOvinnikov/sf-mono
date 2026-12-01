@@ -1,1 +1,0 @@
-ALTER TABLE "tenants" ADD COLUMN "subscriber_band_ceiling" integer;
