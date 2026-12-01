@@ -18,8 +18,13 @@ export const imageCropType = contentType({
   fields: ['top', 'bottom', 'left', 'right'].map((name) => field.number(name)),
 });
 
-export const imageValueFields: readonly TNamedField[] = [
+type TUnknownValueEntry = { name: string; isUnknown: true };
+
+export type TImageValueEntry = TNamedField | TUnknownValueEntry;
+
+export const imageValueFields: readonly TImageValueEntry[] = [
   field.reference('asset', { to: ['sanity.imageAsset'] }),
+  { name: 'media', isUnknown: true },
   field.named(imageHotspotType.name, { name: 'hotspot' }),
   field.named(imageCropType.name, { name: 'crop' }),
 ];
