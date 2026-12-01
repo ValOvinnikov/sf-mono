@@ -1,5 +1,5 @@
 import type { PostTakeaways } from '@shinefold/config';
-import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
+import type { TTenantSanityContext } from '@shinefold/service/sanity/client/client';
 import { getWriteClient } from '@shinefold/service/sanity/write-client/write-client';
 import { toDraftId, toPublishedId } from '@shinefold/utils/sanity-document-id';
 
@@ -8,7 +8,7 @@ import type { TSaveSkimDraftInput } from './types';
 /** Writes only to the draft, so a generated summary needs a Studio publish before readers see it. */
 export async function saveSkimDraft(
   { postId, summary, model }: TSaveSkimDraftInput,
-  tenant: TTenantContentContext,
+  tenant: TTenantSanityContext,
 ): Promise<void> {
   const client = getWriteClient(tenant);
   const draftId = toDraftId(postId);

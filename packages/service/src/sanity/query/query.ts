@@ -11,11 +11,17 @@ import {
   buildLocaleQueryParams,
   type TLocaleQueryParams,
 } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
+import type { TDataCacheOptions } from '@shinefold/service/shared/types/cache/data-cache-options';
+import {
+  isTenantStoreContext,
+  type TTenantStoreContext,
+} from '@shinefold/service/store/context/context';
+import { runStoreQuery } from '@shinefold/service/store/query/run-store-query';
 import { createGroqBuilder, type IGroqBuilder, type QueryConfig } from 'groqd';
 
 export type { TTenantSanityContext };
 
-export type TTenantContentContext = TTenantSanityContext;
+export type TTenantContentContext = TTenantSanityContext | TTenantStoreContext;
 
 export type TSchemaConfig = {
   schemaTypes: AllSanitySchemaTypes;
@@ -29,7 +35,7 @@ export type TSlugQueryParams = { slug: string };
 export type TModuleQueryParams = { id: string } & TLocaleQueryParams;
 
 type TFetchCacheOptions = {
-  next?: { revalidate?: number | false; tags?: string[] };
+  next?: TDataCacheOptions;
   cache?: 'no-store';
 };
 
@@ -64,10 +70,18 @@ export async function runQuery<TResult, TQueryConfig extends QueryConfig>(
   options: TNextFetchOptions & TParametersOption<TQueryConfig['parameters']>,
 ): Promise<TResult> {
   const { parameters, next, cache, tenant } = options;
-  const raw: unknown = await getClient(tenant).fetch(
-    builder.query,
-    { ...buildLocaleQueryParams(tenant), ...parameters },
-    toFetchOptions(tenant, { next, cache }),
-  );
+  const params = { ...buildLocaleQueryParams(tenant), ...parameters };
+  const raw: unknown = isTenantStoreContext(tenant)
+    ? await runStoreQuery(
+        builder.query,
+        params,
+        tenant,
+        cache ? undefined : next,
+      )
+    : await getClient(tenant).fetch(
+        builder.query,
+        params,
+        toFetchOptions(tenant, { next, cache }),
+      );
   return builder.parse(raw);
 }

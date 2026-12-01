@@ -4,7 +4,15 @@ import {
   SANITY_PERSPECTIVE,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
+import { sanityImageAssetFragment } from '@shinefold/service/shared/fragments/image/image';
 import { MOCK_ABOUT_SLUG } from '@shinefold/service/testing/shared/translated-pages-dataset';
+import {
+  MOCK_STORE_TENANT_ID,
+  mockStoreAssetRow,
+  mockStoreDocument,
+  mockStoreDocumentRow,
+  mockStoreTenant,
+} from '@shinefold/service/testing/store/fixtures';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 import type { IGroqBuilder } from 'groqd';
 
@@ -18,6 +26,9 @@ const NO_STORE = 'no-store';
 const MOCK_TAG = faker.lorem.word();
 const MOCK_REVALIDATE_SECONDS = faker.number.int({ min: 60, max: 3600 });
 const MOCK_NEXT = { revalidate: MOCK_REVALIDATE_SECONDS, tags: [MOCK_TAG] };
+const MOCK_SLUG = faker.lorem.slug();
+const MOCK_TITLE = faker.lorem.sentence();
+const MOCK_CACHED_TITLE = faker.lorem.sentence();
 
 const { mockFetch, getClientMock } = vi.hoisted(() => {
   const mockFetch = vi.fn();
@@ -29,23 +40,22 @@ vi.mock('@shinefold/service/sanity/client/client', () => ({
   getClient: getClientMock,
 }));
 
-const { NL, DE } = LOCALE_ISO_CODES;
+const { NL, DE, EN } = LOCALE_ISO_CODES;
 
 describe(runQuery, () => {
   const query = q.star.filterByType('page_post').slice(0);
+  const slugQuery = q
+    .parameters<TSlugQueryParams>()
+    .star.filterByType('page_post')
+    .filterBy(SLUG_FILTER)
+    .slice(0)
+    .project((sub) => ({ title: sub.field('title').notNull() }));
 
   beforeEach(() => {
     mockFetch.mockResolvedValue(null);
   });
 
   it('rejects when a non-null single-document query resolves null', async () => {
-    const slugQuery = q
-      .parameters<TSlugQueryParams>()
-      .star.filterByType('page_post')
-      .filterBy(SLUG_FILTER)
-      .slice(0)
-      .project((sub) => ({ title: sub.field('title').notNull() }));
-
     await expect(
       runQuery(slugQuery, {
         parameters: { slug: MOCK_MISSING_SLUG },
@@ -159,6 +169,137 @@ describe(runQuery, () => {
       expectTypeOf<TOptions['parameters']>().toEqualTypeOf<{
         slug: string;
       }>();
+    });
+  });
+
+  describe('with a store tenant', () => {
+    function mockPostTenant(rows: Parameters<typeof mockStoreTenant>[0] = {}) {
+      return mockStoreTenant({
+        documents: [
+          mockStoreDocumentRow({
+            published: mockStoreDocument({
+              title: MOCK_TITLE,
+              slug: { current: MOCK_SLUG },
+            }),
+          }),
+        ],
+        ...rows,
+      });
+    }
+
+    it('returns the parsed result of the query over its documents', async () => {
+      const result = await runQuery(slugQuery, {
+        parameters: { slug: MOCK_SLUG },
+        tenant: mockPostTenant(),
+      });
+
+      expect(result).toEqual({ title: MOCK_TITLE });
+      expect(getClientMock).not.toHaveBeenCalled();
+    });
+
+    it("resolves a dereferenced image asset from the tenant's asset rows", async () => {
+      const asset = mockStoreAssetRow();
+      const heroAssetQuery = q.star
+        .filterByType('page_post')
+        .slice(0)
+        .project((sub) => ({
+          asset: sub
+            .field('heroImage.asset')
+            .deref()
+            .project((assetSub) => ({
+              ...sanityImageAssetFragment,
+              url: assetSub.field('url').notNull(),
+            }))
+            .notNull(),
+        }));
+      const tenant = mockStoreTenant({
+        documents: [
+          mockStoreDocumentRow({
+            published: mockStoreDocument({
+              heroImage: { asset: { _ref: asset.id } },
+            }),
+          }),
+        ],
+        assets: [asset],
+      });
+
+      const result = await runQuery(heroAssetQuery, { tenant });
+
+      expect(result).toEqual({
+        asset: {
+          _id: asset.id,
+          url: asset.url,
+          metadata: {
+            lqip: asset.blurPlaceholder,
+            dimensions: {
+              width: asset.width,
+              height: asset.height,
+              aspectRatio: asset.width / asset.height,
+            },
+          },
+        },
+      });
+    });
+
+    describe('with a post among its documents', () => {
+      let tenant: ReturnType<typeof mockStoreTenant>;
+
+      beforeEach(() => {
+        tenant = mockPostTenant();
+      });
+
+      it('caches the result under the loader tags and period, keyed by tenant id', async () => {
+        await runQuery(slugQuery, {
+          parameters: { slug: MOCK_SLUG },
+          next: MOCK_NEXT,
+          tenant,
+        });
+
+        const [, key, options] =
+          vi.mocked(tenant.documentSource.cacheQuery).mock.lastCall ?? [];
+
+        expect(key).toEqual([
+          MOCK_STORE_TENANT_ID,
+          slugQuery.query,
+          JSON.stringify({ locale: EN, defaultLocale: EN, slug: MOCK_SLUG }),
+        ]);
+        expect(options).toEqual(MOCK_NEXT);
+      });
+
+      it('does not load the documents on a Data Cache hit', async () => {
+        vi.mocked(tenant.documentSource.cacheQuery).mockImplementation(() =>
+          Promise.resolve({ title: MOCK_CACHED_TITLE }),
+        );
+
+        const result = await runQuery(slugQuery, {
+          parameters: { slug: MOCK_SLUG },
+          next: MOCK_NEXT,
+          tenant,
+        });
+
+        expect(result).toEqual({ title: MOCK_CACHED_TITLE });
+        expect(tenant.documentSource.load).not.toHaveBeenCalled();
+      });
+
+      it.each([
+        { case: 'asks for no-store', cacheOptions: { cache: NO_STORE } },
+        {
+          case: 'revalidates on every read',
+          cacheOptions: { next: { revalidate: 0 } },
+        },
+      ] as const)(
+        'evaluates outside the Data Cache when the caller $case',
+        async ({ cacheOptions }) => {
+          await runQuery(slugQuery, {
+            parameters: { slug: MOCK_SLUG },
+            ...cacheOptions,
+            tenant,
+          });
+
+          expect(tenant.documentSource.cacheQuery).not.toHaveBeenCalled();
+          expect(tenant.documentSource.load).toHaveBeenCalled();
+        },
+      );
     });
   });
 });

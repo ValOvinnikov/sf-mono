@@ -1,0 +1,38 @@
+import { faker } from '@faker-js/faker';
+import { mockStoreAssetRow } from '@shinefold/service/testing/store/fixtures';
+
+import { toStoreImageAsset } from './to-store-image-asset';
+
+faker.seed(8354);
+
+const MOCK_CREATED_AT_ISO = '2026-03-04T05:06:07.000Z';
+const MOCK_WIDTH = 1200;
+const MOCK_HEIGHT = 800;
+
+describe(toStoreImageAsset, () => {
+  it('presents an asset row as a Sanity image asset document', () => {
+    const row = mockStoreAssetRow({
+      width: MOCK_WIDTH,
+      height: MOCK_HEIGHT,
+      createdAt: new Date(MOCK_CREATED_AT_ISO),
+    });
+
+    expect(toStoreImageAsset(row)).toEqual({
+      _id: row.id,
+      _type: 'sanity.imageAsset',
+      _createdAt: MOCK_CREATED_AT_ISO,
+      url: row.url,
+      mimeType: row.mediaType,
+      size: row.sizeBytes,
+      originalFilename: row.originalFilename,
+      metadata: {
+        lqip: row.blurPlaceholder,
+        dimensions: {
+          width: MOCK_WIDTH,
+          height: MOCK_HEIGHT,
+          aspectRatio: 1.5,
+        },
+      },
+    });
+  });
+});

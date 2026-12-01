@@ -2,7 +2,12 @@ import { SANITY_CONTENT_REVALIDATE_SECONDS } from '@shinefold/config';
 import {
   MOCK_AUTHOR_CACHE_TAG,
   MOCK_POSTS_CACHE_TAG,
+  mockCacheTag,
 } from '@shinefold/service/testing/sanity/query/cache-tags';
+import {
+  MOCK_STORE_TENANT_ID,
+  mockStoreTenant,
+} from '@shinefold/service/testing/store/fixtures';
 import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { isr } from './isr';
@@ -32,6 +37,14 @@ describe(isr, () => {
 
     expect(options).toEqual(
       taggedCache([MOCK_POSTS_CACHE_TAG, MOCK_AUTHOR_CACHE_TAG]),
+    );
+  });
+
+  it("scopes a store tenant's tags to its tenant id", () => {
+    const options = isr(POSTS_TAG, mockStoreTenant());
+
+    expect(options).toEqual(
+      taggedCache([mockCacheTag(POSTS_TAG, MOCK_STORE_TENANT_ID)]),
     );
   });
 

@@ -1,3 +1,4 @@
+import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { sql } from 'drizzle-orm';
 import {
@@ -15,13 +16,6 @@ import {
 import { users } from './auth';
 import { timestampColumns } from './columns';
 import { tenants } from './tenants';
-
-export type TContentDocument = {
-  _id: string;
-  _type: string;
-  language?: string;
-  [field: string]: unknown;
-};
 
 export const contentDocuments = pgTable(
   'content_documents',

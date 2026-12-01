@@ -84,7 +84,7 @@ Titles are the proposed issue titles. Counts are PRs.
   soft delete, scoped by tenant.
 - `feat(db)`: references table kept in step on every write, answering "what
   uses this document".
-- `feat(db)`: asset records (dimensions, blur placeholder, size, alt text).
+- `feat(db)`: asset records (dimensions, blur placeholder, size, the image's own alt text and focal point, and the trash).
 - `feat(db)`: a tenant records its content source (the dev-only switch) and a
   content version that changes on every publish.
 - `feat(worker)`: the starter content is written to Postgres for a tenant on
@@ -145,7 +145,7 @@ model, as it does against the Studio schema today.
 
 Design: `docs/superpowers/specs/2026-12-01-own-cms-content-model-design.md`.
 
-### 4. Editor foundation (22)
+### 4. Editor foundation (24)
 
 **epic: an owner edits a document in the platform**
 
@@ -169,7 +169,7 @@ show locked until the media and rich text epics land.
 
 Design: `docs/superpowers/specs/2026-12-01-own-cms-editor-foundation-design.md`.
 
-### 5. Rich text (9)
+### 5. Rich text (11)
 
 **epic: an editor writes an article in the platform**
 
@@ -178,9 +178,9 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-editor-foundation-design.md`.
 - `feat(platform-app)`: the link dialog and the cookie-settings link.
 - `feat(platform-app)`: one PR per insert — image, code block, aside,
   expandable section, table, cookie list.
-- `feat(platform-app)`: the three lighter variants.
+- `feat(platform-app)`: the lighter variants first (bio, FAQ answer, testimonial, feature heading, post summary), on the existing editor; then the article.
 
-### 6. Media (7)
+### 6. Media (18)
 
 **epic: an editor uploads and reuses images**
 
@@ -191,12 +191,15 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-editor-foundation-design.md`.
 - `feat(platform-app)`, `feat(db)`: storage used against the plan's allowance.
 
 Cost: storage and image delivery move from Sanity's CDN to ours; the per-plan
-allowance is set in this epic.
+allowance is set in this epic (working values Free 500 MB, Starter 5 GB,
+Growth 20 GB, 10 MB per upload; the owner confirms them before the pricing
+page shows them).
 
-### 7. Pages, modules and templates (12)
+### 7. Pages, modules and templates (27)
 
 **epic: an owner builds a page from modules**
 
+- `feat(config)`: every kind of page has a template, blog posts included, and a page holds its own sections after its template's.
 - `feat(platform-app)`: the page tree with reorderable section pages.
 - `feat(platform-app)`: the page editor with its sortable sections.
 - `feat(platform-app)`: the module picker, with plan and feature locks.
@@ -212,27 +215,28 @@ allowance is set in this epic.
 - `test(platform-app)`: flow spec — add a module to a page, publish, see it
   on the site.
 
-### 8. Posts (8)
+### 8. Posts (14)
 
 **epic: an editor writes, schedules and sends a post**
 
-- `feat(platform-app)`: the post editor and its side panel.
+- `feat(platform-app)`: the post editor and its side panel, with the post template's sections and the post's own after the body.
+- `feat(platform-app)`: the Sample badge on starter content.
 - `feat(platform-app)`: publish date and the Scheduled status.
 - `feat(platform-app)`: the summary with its review state and allowance.
 - `feat(platform-app)`: send to subscribers and send a test.
 - `test(platform-app)`: flow spec — write a post, publish, see it on the blog
   index.
 
-### 9. Languages (6)
+### 9. Languages (9)
 
 **epic: one language switcher for all content**
 
 - `feat(platform-app)`: the switcher, and creating a page's translation.
 - `feat(platform-app)`: per-language fields with "not translated yet".
-- `feat(platform-app)`: a one-language site shows no language controls.
+- A one-language site shows no language controls: each ticket hides its own.
 - `test(platform-app)`: flow spec — translate a page and a module.
 
-### 10. Rules, roles and limits (10)
+### 10. Rules, roles and limits (17)
 
 **epic: the editor enforces what the Studio enforced**
 
@@ -245,7 +249,7 @@ allowance is set in this epic.
   restore.
 - `feat(worker)`: the content ceiling warning replaces the Sanity document
   count.
-- `feat(platform-app)`: sample content and its removal.
+- `feat(worker)`, `feat(platform-app)`: sample content's removal on a Postgres site (the Sample badge is epic 8's).
 
 ### 11. Provisioning without Sanity (12)
 
@@ -269,7 +273,7 @@ work and leaves a Sanity site as it is. It removes nothing.
 
 Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 
-### 12. Cutover and removal (12)
+### 12. Cutover and removal (32)
 
 **epic: Sanity is removed**
 
@@ -284,7 +288,7 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 - `chore(deploy)`: Sanity secrets, CSP entries and CI workflows removed.
 - `docs`: `SPEC.md`, `CLAUDE.md`, the agent guides and the feature pages.
 
-Total: about 130 PRs.
+Total: about 196 PRs.
 
 ## Existing issues this changes
 
