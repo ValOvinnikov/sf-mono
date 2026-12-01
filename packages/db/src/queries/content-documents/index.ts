@@ -1,7 +1,14 @@
 export type { TContentDocumentEntry } from './content-document-copy';
+export type { TContentDocumentPublishedCopy } from './content-document-trash';
 export * from './count-content-documents';
 export * from './create-content-document-if-missing';
+export * from './delete-content-document-forever';
+export * from './empty-content-trash';
+export * from './expire-trashed-content-documents';
 export * from './get-content-document';
 export * from './list-content-documents';
+export * from './list-trashed-content-documents';
+export * from './move-content-document-to-trash';
 export * from './replace-content-document';
 export * from './replace-content-document-at-revision';
+export * from './restore-content-document';
