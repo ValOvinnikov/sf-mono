@@ -2,14 +2,16 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
-  mockReferringContentDocument,
   insertTestContentDocument,
-  insertTestContentReference,
   MOCK_DELETED_AT,
+} from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  mockReferringContentDocument,
+  insertTestContentReference,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
   selectTestContentReferences,
-} from '@shinefold/db/testing/content-documents/fixtures';
+} from '@shinefold/db/testing/content-documents/reference-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';

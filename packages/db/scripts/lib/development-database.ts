@@ -6,6 +6,7 @@ function endpointHost(host: string): string {
 
 // Neon's pooled and direct hosts differ only by `-pooler`, so either form of DEVELOPMENT_DB_HOST matches.
 export function assertDevelopmentDatabase(
+  tool: string,
   databaseUrl: string,
   developmentHost: string,
 ): void {
@@ -13,7 +14,7 @@ export function assertDevelopmentDatabase(
 
   if (endpointHost(hostname) !== endpointHost(developmentHost)) {
     throw new Error(
-      `seed-qa-users: DATABASE_URL points at "${hostname}", not the development database "${developmentHost}"; nothing was written.`,
+      `${tool}: DATABASE_URL points at "${hostname}", not the development database "${developmentHost}"; nothing was written.`,
     );
   }
 }

@@ -3,12 +3,14 @@ import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
-  insertTestEditedContentDocumentWithDraftReference,
-  insertTestContentReference,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
-  MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
 } from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  insertTestEditedContentDocumentWithDraftReference,
+  insertTestContentReference,
+  MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+} from '@shinefold/db/testing/content-documents/reference-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';

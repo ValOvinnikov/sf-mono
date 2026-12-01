@@ -1,6 +1,5 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
-import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -11,9 +10,6 @@ export const MOCK_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
-export const MOCK_REFERENCED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
-export const MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID =
-  contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
 export const MOCK_DELETED_AT = contentFaker.date.past();
 
@@ -27,38 +23,6 @@ export function buildTestContentDocument(
     title: contentFaker.lorem.sentence(),
     ...overrides,
   };
-}
-
-export function mockReferringContentDocument(
-  toIds: string[],
-  overrides: Partial<TContentDocument> = {},
-): TContentDocument {
-  return buildTestContentDocument({
-    related: toIds.map((toId) => ({ _key: toId, _ref: toId })),
-    ...overrides,
-  });
-}
-
-export async function insertTestContentReference(
-  db: TTestDb,
-  tenantId: string,
-  copy: TContentCopy = CONTENT_COPY.PUBLISHED,
-): Promise<void> {
-  await db.insert(schema.contentReferences).values({
-    tenantId,
-    fromId: MOCK_CONTENT_DOCUMENT_ID,
-    toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
-    copy,
-  });
-}
-
-export async function selectTestContentReferences(db: TTestDb) {
-  const { toId, copy } = schema.contentReferences;
-
-  return db
-    .select({ toId, copy })
-    .from(schema.contentReferences)
-    .orderBy(copy, toId);
 }
 
 export async function insertTestContentDocument(
@@ -75,19 +39,9 @@ export async function insertTestContentDocument(
     tenantId,
     id: document?._id ?? MOCK_CONTENT_DOCUMENT_ID,
     type: document?._type ?? MOCK_CONTENT_DOCUMENT_TYPE,
+    language: document?.language ?? null,
     ...copies,
   });
-}
-
-export async function insertTestEditedContentDocumentWithDraftReference(
-  db: TTestDb,
-  tenantId: string,
-): Promise<void> {
-  await insertTestContentDocument(db, tenantId, {
-    draft: buildTestContentDocument(),
-    published: buildTestContentDocument(),
-  });
-  await insertTestContentReference(db, tenantId, CONTENT_COPY.DRAFT);
 }
 
 function sortById(documents: TContentDocument[]): TContentDocument[] {
@@ -120,4 +74,30 @@ export async function insertTestContentLibrary(db: TTestDb, tenantId: string) {
     draftCopy: sortById([edited.draft, published, draftOnly]),
     publishedCopy: sortById([edited.published, published]),
   };
+}
+
+export async function insertTestPagesAndPosts(db: TTestDb, tenantId: string) {
+  const trashedPageId = crypto.randomUUID();
+
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({ _id: crypto.randomUUID() }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    draft: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      language: LOCALE_ISO_CODES.NL,
+    }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({
+      _id: crypto.randomUUID(),
+      language: undefined,
+    }),
+  });
+  await insertTestContentDocument(db, tenantId, {
+    published: buildTestContentDocument({ _id: trashedPageId }),
+    deletedAt: MOCK_DELETED_AT,
+  });
+
+  return { livePageAndPostCount: 2, trashedPageId };
 }

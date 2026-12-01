@@ -3,13 +3,15 @@ import { listContentDocumentReferrers } from '@shinefold/db/queries/content-docu
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
-  mockReferringContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_DOCUMENT_TYPE,
+} from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  mockReferringContentDocument,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
   selectTestContentReferences,
-} from '@shinefold/db/testing/content-documents/fixtures';
+} from '@shinefold/db/testing/content-documents/reference-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
