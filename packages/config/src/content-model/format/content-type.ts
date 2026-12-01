@@ -6,6 +6,7 @@ import type {
 } from '@shinefold/config/constants';
 
 import type { TFieldset, TNamedField } from './field-types';
+import type { TLookupRule } from './rule';
 
 type TPreview = { title?: string; media?: string };
 
@@ -21,6 +22,7 @@ export type TDocumentType = TTypeWithFields & {
   kind: typeof CONTENT_TYPE_KIND.DOCUMENT;
   documentKind: TDocumentKind;
   moduleKind?: TContentModuleKind;
+  rules?: readonly TLookupRule[];
 };
 
 export type TObjectType = TTypeWithFields & {

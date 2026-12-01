@@ -1,0 +1,58 @@
+import {
+  languageField,
+  pageHeadingBlockField,
+  seoField,
+  slugField,
+  templateField,
+  TITLE_FIELD,
+  titleField,
+} from '@shinefold/config/content-model/fields';
+import {
+  contentType,
+  field,
+  rule,
+} from '@shinefold/config/content-model/format';
+
+import {
+  CONTENT_LOOKUP_RULE,
+  CONTENT_TYPE_KIND,
+  DOCUMENT_KIND,
+} from '@shinefold/config/constants';
+
+type TTaxonomyPageOptions = {
+  name: string;
+  termField: string;
+  termType: string;
+  templateType: string;
+};
+
+export const taxonomyPage = ({
+  name,
+  termField,
+  termType,
+  templateType,
+}: TTaxonomyPageOptions) =>
+  contentType({
+    name,
+    kind: CONTENT_TYPE_KIND.DOCUMENT,
+    documentKind: DOCUMENT_KIND.MANY_PER_LANGUAGE,
+    preview: { title: TITLE_FIELD },
+    fields: [
+      languageField(),
+      titleField(),
+      slugField({
+        urlPreview: name,
+        rules: [rule.lookup(CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE)],
+      }),
+      field.reference(termField, {
+        to: [termType],
+        rules: [
+          rule.required(),
+          rule.lookup(CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE),
+        ],
+      }),
+      ...pageHeadingBlockField(),
+      templateField({ type: templateType }),
+      seoField(),
+    ],
+  });
