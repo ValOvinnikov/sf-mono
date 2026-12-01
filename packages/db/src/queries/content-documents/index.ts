@@ -9,5 +9,6 @@ export * from './list-content-document-referrers';
 export * from './list-content-document-rows';
 export * from './list-content-documents';
 export * from './list-page-rows';
+export * from './reorder-section-pages';
 export * from './replace-content-document';
 export * from './replace-content-document-at-revision';
