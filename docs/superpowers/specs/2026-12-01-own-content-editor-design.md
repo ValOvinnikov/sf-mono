@@ -276,10 +276,27 @@ Sortable lists offer "Move up" and "Move down" as well as drag.
 - Edge trimming of images.
 - Search across all content.
 
-## Open for the canvas to settle
+## The canvas
 
-- Where the language switcher sits: the page header, or the top bar.
-- Whether an expanded section on a page pushes the others down or opens a
-  side panel.
-- How a template's fixed modules are told apart from the page's own.
-- The picture used for each of the twenty-four module tiles.
+https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM, accepted by the owner on
+2026-12-01. It is the reference for every editor ticket.
+
+Settled on it:
+
+- The language switcher sits in the page header, beside Publish.
+- An opened section expands in place and pushes the others down.
+- A template's modules sit in their own card above the page's sections,
+  marked Fixed, with a link to the template.
+- Each module type has a glyph, drawn in the colours the Look page's glyphs
+  use, in the module picker.
+- The content model holds no copy: labels, help text, option names and rule
+  messages live in the platform's five language catalogues.
+
+Eleven boards: the posts list, the Modules library, Media, the page editor,
+the post editor, the module picker with its dialogs, the page editor on a
+phone, the page tree, the template editor, Navigation with Redirects and
+Trash, and the article editor's link, insert and table tools.
+
+Not drawn yet: the Footer, the lists under More (Topics, Tags, People,
+Reusable blocks, Links, Site details), and phone layouts beyond the page
+editor.
