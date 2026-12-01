@@ -4,10 +4,10 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_DOCUMENT_TITLE_PATH,
   MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
   MOCK_OTHER_CONTENT_DOCUMENT_ID,
+  MOCK_TITLE_PATH_BY_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -26,9 +26,6 @@ const MOCK_DRAFT_TITLE = rowsFaker.lorem.sentence();
 const MOCK_PUBLISHED_TITLE = rowsFaker.lorem.sentence();
 const MOCK_NESTED_TITLE_PATH = 'seo.heading';
 const TRANSLATION_METADATA_TYPE = 'translation.metadata';
-const MOCK_TITLE_PATH_BY_TYPE = {
-  [MOCK_CONTENT_DOCUMENT_TYPE]: MOCK_CONTENT_DOCUMENT_TITLE_PATH,
-};
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);

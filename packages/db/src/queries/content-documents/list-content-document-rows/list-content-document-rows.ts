@@ -3,22 +3,13 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { liveDocumentsWithCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
   contentDocumentRowColumns,
-  currentCopyJsonAt,
   type TContentDocumentListRow,
+  titleByType,
   toContentDocumentListRow,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { and, asc, inArray, type SQL, sql } from 'drizzle-orm';
-import { entries, isEmpty, keys } from 'remeda';
-
-function titleByType(titlePathByType: Record<string, string>): SQL {
-  const titleCases = entries(titlePathByType).map(
-    ([type, titlePath]) =>
-      sql`when ${type} then ${currentCopyJsonAt(titlePath)}`,
-  );
-
-  return sql`case ${contentDocuments.type} ${sql.join(titleCases, sql` `)} end`;
-}
+import { and, asc, inArray } from 'drizzle-orm';
+import { isEmpty, keys } from 'remeda';
 
 export async function listContentDocumentRows(
   tenantId: string,

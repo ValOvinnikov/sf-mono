@@ -5,6 +5,7 @@ import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isNull as isNullValue } from '@shinefold/utils/primitives';
 import { and, eq, isNotNull, isNull, type SQL, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
+import { entries, isEmpty } from 'remeda';
 
 export type TContentDocumentListRow = {
   id: string;
@@ -44,8 +45,19 @@ export function currentCopyTextAt(path: string): SQL<TMaybeNull<string>> {
   >`jsonb_extract_path_text(${currentCopy()}, ${pathSegments(path)})`;
 }
 
-function parseJsonText(value: TMaybeNull<string>): unknown {
+export function parseJsonText(value: TMaybeNull<string>): unknown {
   return isNullValue(value) ? undefined : JSON.parse(value);
+}
+
+export function titleByType(titlePathByType: Record<string, string>): SQL {
+  if (isEmpty(titlePathByType)) return sql`null`;
+
+  const titleCases = entries(titlePathByType).map(
+    ([type, titlePath]) =>
+      sql`when ${type} then ${currentCopyJsonAt(titlePath)}`,
+  );
+
+  return sql`case ${contentDocuments.type} ${sql.join(titleCases, sql` `)} end`;
 }
 
 function translationGroupOf(tenantId: string): SQL<TMaybeNull<string>> {
