@@ -2,11 +2,13 @@ import {
   BUILT_IN_CONTENT_RULES,
   type TContentPath,
   type TContentProblem,
+  type TBuiltInRule,
   type TContentRuleDescription,
   type TField,
   type TFieldScope,
   type TLookupRule,
   type TRuleFinding,
+  type TTypeRule,
 } from '@shinefold/config/content-model/format';
 import { namedRuleChecks } from '@shinefold/config/content-model/rules';
 import { isOneOf } from '@shinefold/utils/primitives';
@@ -15,28 +17,52 @@ import { builtInRuleChecks } from './built-in-rules';
 
 type TLocalContentRule = Exclude<TContentRuleDescription, TLookupRule>;
 
-const findRuleProblems = (
-  rule: TLocalContentRule,
-  field: TField,
+type TLocalTypeRule = Exclude<TTypeRule, TLookupRule>;
+
+const findCustomProblems = (
+  rule: TLocalTypeRule,
   scope: TFieldScope,
 ): readonly TRuleFinding[] => {
   if ('isValid' in rule) {
     return rule.isValid(scope) ? [] : [{}];
   }
 
-  if (isOneOf(BUILT_IN_CONTENT_RULES, rule.code)) {
-    const limit = 'limit' in rule ? rule.limit : 0;
-
-    return builtInRuleChecks[rule.code](field, scope.value, limit);
-  }
-
-  const params = 'params' in rule ? (rule.params ?? {}) : {};
+  const params = rule.params ?? {};
 
   return namedRuleChecks[rule.code]({ ...scope, params }).map((finding) => ({
     ...finding,
     params: { ...params, ...finding.params },
   }));
 };
+
+const isBuiltInRule = (rule: TLocalContentRule): rule is TBuiltInRule =>
+  !('isValid' in rule) && isOneOf(BUILT_IN_CONTENT_RULES, rule.code);
+
+const findRuleProblems = (
+  rule: TLocalContentRule,
+  field: TField,
+  scope: TFieldScope,
+): readonly TRuleFinding[] => {
+  if (!isBuiltInRule(rule)) {
+    return findCustomProblems(rule, scope);
+  }
+
+  const limit = 'limit' in rule ? rule.limit : 0;
+
+  return builtInRuleChecks[rule.code](field, scope.value, limit);
+};
+
+const toProblems = (
+  { level, code }: TLocalContentRule,
+  findings: readonly TRuleFinding[],
+  path: TContentPath,
+): TContentProblem[] =>
+  findings.map((finding) => ({
+    path: [...path, ...(finding.path ?? [])],
+    level,
+    code,
+    params: finding.params ?? {},
+  }));
 
 export const checkRules = (
   field: TField,
@@ -46,10 +72,16 @@ export const checkRules = (
   (field.rules ?? []).flatMap((rule) =>
     'lookup' in rule
       ? []
-      : findRuleProblems(rule, field, scope).map((finding) => ({
-          path: [...path, ...(finding.path ?? [])],
-          level: rule.level,
-          code: rule.code,
-          params: finding.params ?? {},
-        })),
+      : toProblems(rule, findRuleProblems(rule, field, scope), path),
+  );
+
+export const checkTypeRules = (
+  rules: readonly TTypeRule[],
+  scope: TFieldScope,
+  path: TContentPath,
+): TContentProblem[] =>
+  rules.flatMap((rule) =>
+    'lookup' in rule
+      ? []
+      : toProblems(rule, findCustomProblems(rule, scope), path),
   );

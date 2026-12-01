@@ -12,9 +12,10 @@ import { isPlainObject } from '@shinefold/utils/primitives';
 
 import { CONTENT_TYPE_KIND, FIELD_KIND } from '@shinefold/config/constants';
 
-import { checkRules } from './check-rules';
+import { checkRules, checkTypeRules } from './check-rules';
 import { findMemberField, toUndeclaredMemberProblem } from './member-field';
 import { checkMembers, checkRichText } from './rich-text';
+import { toRuleField } from './rule-field';
 
 export type TWalkScope = {
   document: TContentValue;
@@ -46,6 +47,7 @@ export const checkNamedValue = (
   typeName: string,
   value: unknown,
   path: TContentPath,
+  parent: TContentValue,
   scope: TWalkScope,
 ): TContentProblem[] => {
   const type = scope.findType(typeName);
@@ -54,11 +56,20 @@ export const checkNamedValue = (
     return [];
   }
 
-  return type.kind === CONTENT_TYPE_KIND.RICH_TEXT
-    ? checkRichText(type, value, path, (name, member, memberPath) =>
-        checkNamedValue(name, member, memberPath, scope),
-      )
-    : checkFields(type.fields, value, path, scope);
+  if (type.kind === CONTENT_TYPE_KIND.RICH_TEXT) {
+    return checkRichText(type, value, path, (name, member, memberPath) =>
+      checkNamedValue(name, member, memberPath, parent, scope),
+    );
+  }
+
+  return [
+    ...checkTypeRules(
+      type.rules ?? [],
+      { document: scope.document, parent, value, context: scope.context },
+      path,
+    ),
+    ...checkFields(type.fields, value, path, scope),
+  ];
 };
 
 const checkChildren = (
@@ -74,7 +85,12 @@ const checkChildren = (
         checkFields(field.fields ?? [], value, path, scope);
     case FIELD_KIND.NAMED:
     case FIELD_KIND.RICH_TEXT:
-      return (value, path) => checkNamedValue(field.type, value, path, scope);
+      return (value, path) =>
+        'of' in field
+          ? checkRichText(field.of, value, path, (name, member, memberPath) =>
+              checkNamedValue(name, member, memberPath, parent, scope),
+            )
+          : checkNamedValue(field.type, value, path, parent, scope);
     case FIELD_KIND.ARRAY:
       return (value, path) =>
         checkMembers(value, path, (member, memberPath) => {
@@ -108,7 +124,7 @@ const checkField = (
   scope: TWalkScope,
 ): TContentProblem[] => [
   ...checkRules(
-    field,
+    toRuleField(field, scope.findType),
     { document: scope.document, parent, value, context: scope.context },
     path,
   ),

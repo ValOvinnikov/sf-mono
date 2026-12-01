@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 import {
   contentType,
   field,
+  readObject,
   rule,
   type TContentType,
 } from '@shinefold/config/content-model/format';
@@ -39,6 +40,9 @@ const MOCK_ITEM_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Item`;
 const MOCK_EMBED_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Embed`;
 const MOCK_TEXT_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Text`;
 const MOCK_UNDECLARED_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Undeclared`;
+const MOCK_PHOTO_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Photo`;
+const MOCK_TALLY_TYPE_NAME = `${MOCK_DOCUMENT_TYPE_NAME}Tally`;
+const MOCK_BLOCK_LIMIT = 2;
 const MOCK_TITLE_LIMIT = faker.number.int({ min: 4, max: 9 });
 const MOCK_TITLE = faker.string.alpha(MOCK_TITLE_LIMIT);
 const MOCK_ITEM_KEY = mockContentKey();
@@ -61,14 +65,38 @@ const MOCK_EMBED_TYPE = contentType({
   fields: [field.url('href', { rules: [rule.required()] })],
 });
 
-const MOCK_TEXT_TYPE = contentType({
-  name: MOCK_TEXT_TYPE_NAME,
-  kind: CONTENT_TYPE_KIND.RICH_TEXT,
+const MOCK_TEXT_SHAPE = {
   styles: [],
   lists: [],
   decorators: [],
   annotations: [],
   embeds: [MOCK_EMBED_TYPE_NAME],
+};
+
+const MOCK_TEXT_TYPE = contentType({
+  name: MOCK_TEXT_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.RICH_TEXT,
+  ...MOCK_TEXT_SHAPE,
+  maxBlocks: MOCK_BLOCK_LIMIT,
+});
+
+const MOCK_PHOTO_TYPE = contentType({
+  name: MOCK_PHOTO_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.OBJECT,
+  isImage: true,
+  fields: [field.string('alt')],
+});
+
+const MOCK_TALLY_TYPE = contentType({
+  name: MOCK_TALLY_TYPE_NAME,
+  kind: CONTENT_TYPE_KIND.OBJECT,
+  rules: [
+    rule.local(
+      CONTENT_RULE.MAX_WORDS,
+      ({ value }) => readObject(value).count !== 0,
+    ),
+  ],
+  fields: [field.number('count')],
 });
 
 const MOCK_DOCUMENT_TYPE = contentType({
@@ -101,6 +129,12 @@ const MOCK_DOCUMENT_TYPE = contentType({
     }),
     field.named(MOCK_ITEM_TYPE_NAME, { name: 'featured' }),
     field.richText('body', { type: MOCK_TEXT_TYPE_NAME }),
+    field.richText('note', { of: MOCK_TEXT_SHAPE }),
+    field.named(MOCK_PHOTO_TYPE_NAME, {
+      name: 'photo',
+      rules: [rule.required()],
+    }),
+    field.named(MOCK_TALLY_TYPE_NAME, { name: 'tally' }),
     field.number('rank', {
       rules: [rule.local(CONTENT_RULE.MAX_WORDS, ({ value }) => value !== 0)],
     }),
@@ -108,6 +142,8 @@ const MOCK_DOCUMENT_TYPE = contentType({
 });
 
 const MOCK_TYPES: readonly TContentType[] = [
+  MOCK_PHOTO_TYPE,
+  MOCK_TALLY_TYPE,
   MOCK_ITEM_TYPE,
   MOCK_EMBED_TYPE,
   MOCK_TEXT_TYPE,
@@ -122,6 +158,7 @@ const mockValidDocument = () => ({
   title: [mockLocalizedEntry(EN, MOCK_TITLE)],
   internalNote: MOCK_TITLE,
   picture: { asset: MOCK_ASSET, alt: [mockLocalizedEntry(EN, MOCK_TITLE)] },
+  photo: { _type: MOCK_PHOTO_TYPE_NAME, asset: MOCK_ASSET },
 });
 
 const validate = (
@@ -154,6 +191,11 @@ describe(validateContentDocument, () => {
         },
       },
       path: ['picture'],
+    },
+    {
+      case: 'a named image type with alt text but no asset',
+      document: { photo: { _type: MOCK_PHOTO_TYPE_NAME, alt: MOCK_TITLE } },
+      path: ['photo'],
     },
   ])('reports $case as a required error at its path', ({ document, path }) => {
     expect(validate(document)).toEqual([
@@ -220,6 +262,11 @@ describe(validateContentDocument, () => {
       document: { body: [{ _type: MOCK_UNDECLARED_TYPE_NAME }] },
       path: ['body', 0],
     },
+    {
+      case: 'a block of rich text described on its field',
+      document: { note: [{ _type: MOCK_UNDECLARED_TYPE_NAME }] },
+      path: ['note', 0],
+    },
   ])(
     'reports $case of a type its field does not declare',
     ({ document, path }) => {
@@ -233,6 +280,36 @@ describe(validateContentDocument, () => {
       ]);
     },
   );
+
+  it('reports rich text with more blocks than its type allows', () => {
+    expect(
+      validate({
+        body: Array.from({ length: MOCK_BLOCK_LIMIT + 1 }, () =>
+          mockTextBlock(MOCK_TITLE),
+        ),
+      }),
+    ).toEqual([
+      {
+        path: ['body'],
+        level: ERROR,
+        code: CONTENT_RULE.MAX,
+        params: { limit: MOCK_BLOCK_LIMIT },
+      },
+    ]);
+  });
+
+  it('runs the rules of a named type on its value', () => {
+    expect(
+      validate({ tally: { _type: MOCK_TALLY_TYPE_NAME, count: 0 } }),
+    ).toEqual([
+      {
+        path: ['tally'],
+        level: ERROR,
+        code: CONTENT_RULE.MAX_WORDS,
+        params: MOCK_NO_PARAMS,
+      },
+    ]);
+  });
 
   it('reports a local rule under its own code', () => {
     expect(validate({ rank: 0 })).toEqual([

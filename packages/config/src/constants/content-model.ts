@@ -110,6 +110,8 @@ export const CONTENT_RULE = {
   HERO_IMAGE_REQUIRED: 'HERO_IMAGE_REQUIRED',
   MODULE_ONCE_PER_PAGE: 'MODULE_ONCE_PER_PAGE',
   HEADING_BLOCK_REQUIRED: 'HEADING_BLOCK_REQUIRED',
+  LINK_ADDRESS: 'LINK_ADDRESS',
+  TIMELINE_ITEM_BODY_LENGTH: 'TIMELINE_ITEM_BODY_LENGTH',
 } as const;
 
 export type TContentRule = TValueOf<typeof CONTENT_RULE>;
@@ -135,3 +137,5 @@ export const CONTENT_LOOKUP_RULE = {
 } as const;
 
 export type TContentLookupRule = TValueOf<typeof CONTENT_LOOKUP_RULE>;
+
+export const SHORT_TEXT_ROWS = 3;
