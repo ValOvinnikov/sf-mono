@@ -58,7 +58,7 @@ and site templates describe the product without Sanity.
 
 ## Decisions this write-up adds
 
-Three points were not discussed and need a yes.
+Accepted by the owner on 2026-12-01.
 
 1. **The preview is the real site in a frame**, reading the draft through the
    existing draft-preview route. `apps/platform` may not import the read
