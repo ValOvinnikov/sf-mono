@@ -235,8 +235,9 @@ language has no value and the default language does.
 - Status: Draft, Published, Changed (published with unpublished edits),
   Scheduled, and Sample for starter content.
 - Save status: saving, draft saved, could not save with retry.
-- Publish: enabled, disabled with the list of problems to fix (each links to
-  its field), publishing, published.
+- Publish: pressing it with problems opens the list of what to fix, each
+  linking to its field; with none it publishes. It is disabled only when
+  there is nothing to publish.
 - Publish that touches other pages: the list of affected pages, with "Publish
   everywhere" and "Make a copy for this page".
 - Changed elsewhere: another person saved this document since it was opened;
