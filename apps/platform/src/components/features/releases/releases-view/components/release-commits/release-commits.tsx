@@ -1,6 +1,6 @@
 import { Alert } from '@platform/components/shared/alert';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
-import type { TComparedCommit } from '@platform/server/github/compare-commits';
+import type { TComparedCommit } from '@platform/server/github/github-commit';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { shortSha } from '@platform/utils/short-sha/short-sha';
 import { tv } from '@platform/utils/tv/tv';

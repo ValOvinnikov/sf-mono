@@ -239,13 +239,16 @@ values are stored as plain `text`, so none of them needs a db migration:
   `notConfigured` (token or repo missing), `noReleaseTag`, `rateLimited`
   (logged at warn), `githubError`, `tagListIncomplete` and `dbError`. A repository with no tag yet
   is not logged.
-- The reader pages GitHub's lists 100 at a time: the pages holding a
-  comparison's newest commits, and every `v*` tag ref up to 10 pages (1000
-  tags). A comparison's changed files come from its first page only, where
-  GitHub returns the whole list up to its 300-file limit, so one comparison
-  makes at most three requests: page 1 and the last two commit pages. The
-  total and the last commit page come from `ahead_by`, the exact count, never
-  `total_commits`, which GitHub stops at 10,000. Every
+- The reader pages GitHub's lists 100 at a time and reads every `v*` tag ref up
+  to 10 pages (1000 tags). A comparison's changed files come from its first
+  page only, where GitHub returns the whole list up to its 300-file limit.
+  GitHub's compare endpoint lists at most 250 commits, the oldest, so up to
+  250 the newest come from the last two compare pages (at most three
+  requests), and past 250 from one page of `main`'s history from the head,
+  stopping at the comparison's merge base (two requests). The total and the
+  last compare page come from `ahead_by`, the exact count, never
+  `total_commits`, which GitHub stops at 10,000; the empty state shows only
+  when `ahead_by` is 0. Every
   request keeps its timeout, and a failed page fails the read with a reason
   code. A tag list still full at the page cap is reported as
   `tagListIncomplete`, never as a different latest tag.

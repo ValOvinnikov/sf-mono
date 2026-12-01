@@ -2,7 +2,7 @@ import {
   CONTRAST_STATUS,
   RELEASE_RUN_STATUS,
 } from '@platform/constants/release';
-import type { TComparedCommit } from '@platform/server/github/compare-commits';
+import type { TComparedCommit } from '@platform/server/github/github-commit';
 import type { TReleaseCandidate } from '@platform/server/releases/get-release-candidate';
 import type { TReleaseRun } from '@platform/server/releases/get-release-run';
 import type { TFailedMigrationTenant } from '@platform/server/releases/list-failed-migration-tenants';

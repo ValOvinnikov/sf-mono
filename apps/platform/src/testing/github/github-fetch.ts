@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import {
+  GITHUB_COMPARE_COMMIT_LIMIT,
   GITHUB_COMPARE_FILE_LIMIT,
   GITHUB_COMPARE_TOTAL_COMMITS_LIMIT,
 } from '@platform/constants/release';
@@ -33,11 +34,16 @@ export const mockGitHubCompareResponse = (
   path: string,
   commits: unknown[],
   files: unknown[],
+  mergeBaseSha: string = faker.git.commitSha(),
 ): Response =>
   mockGitHubResponse({
     total_commits: Math.min(commits.length, GITHUB_COMPARE_TOTAL_COMMITS_LIMIT),
     ahead_by: commits.length,
-    commits: mockGitHubPage(commits, path),
+    merge_base_commit: { sha: mergeBaseSha },
+    commits: mockGitHubPage(
+      commits.slice(0, GITHUB_COMPARE_COMMIT_LIMIT),
+      path,
+    ),
     files: isFirstPage(path) ? files.slice(0, GITHUB_COMPARE_FILE_LIMIT) : [],
   });
 
