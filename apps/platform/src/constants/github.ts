@@ -20,6 +20,8 @@ export const GITHUB_RATE_LIMIT_EXHAUSTED = String(0);
 
 export const GITHUB_PINNED_READ_REVALIDATE = false;
 
+export const GITHUB_MAX_PER_PAGE = 100;
+
 export const GITHUB_CACHE_KEY = {
   COMPARISON: 'COMPARISON',
 } as const;

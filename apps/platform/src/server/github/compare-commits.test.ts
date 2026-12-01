@@ -1,6 +1,12 @@
 import { faker } from '@faker-js/faker';
-import { GITHUB_FAILURE } from '@platform/constants/github';
-import { GITHUB_COMPARE_FILE_LIMIT } from '@platform/constants/release';
+import {
+  GITHUB_FAILURE,
+  GITHUB_MAX_PER_PAGE,
+} from '@platform/constants/github';
+import {
+  GITHUB_COMPARE_COMMIT_LIMIT,
+  GITHUB_COMPARE_FILE_LIMIT,
+} from '@platform/constants/release';
 import {
   mockChangedFile,
   mockChangedFiles,
@@ -8,6 +14,7 @@ import {
 } from '@platform/testing/github/fixtures';
 import {
   mockGitHubCompareResponse,
+  mockGitHubPage,
   mockGitHubResponse,
   useGitHubFetch,
 } from '@platform/testing/github/github-fetch';
@@ -21,11 +28,14 @@ vi.mock('@platform/utils/env/env');
 
 const MOCK_BASE = faker.system.semver();
 const MOCK_HEAD = faker.git.commitSha();
-const COMMITS_PER_PAGE = 100;
-const MANY_COMMITS = 250;
+const MOCK_MERGE_BASE = faker.git.commitSha();
 const TWO_PAGES_OF_COMMITS = 150;
 const MOCK_THOUSANDS_OF_COMMITS = 5000;
 const MOCK_PAST_TOTAL_LIMIT_COMMITS = 10_656;
+const HISTORY_PATH = `/commits?sha=${MOCK_HEAD}`;
+
+const mockCommits = (count: number) =>
+  Array.from({ length: count }, mockGitHubCommit);
 
 describe(compareCommits, () => {
   const github = useGitHubFetch();
@@ -35,9 +45,18 @@ describe(compareCommits, () => {
     files: ReturnType<typeof mockChangedFiles>,
   ) => {
     github.respond(`/compare/${MOCK_BASE}...${MOCK_HEAD}`, (path) =>
-      mockGitHubCompareResponse(path, commits, files),
+      mockGitHubCompareResponse(path, commits, files, MOCK_MERGE_BASE),
     );
   };
+
+  const respondHistory = (commits: ReturnType<typeof mockGitHubCommit>[]) => {
+    github.respond(HISTORY_PATH, (path) =>
+      mockGitHubResponse(mockGitHubPage(commits, path)),
+    );
+  };
+
+  const requestedPaths = () =>
+    github.fetchMock.mock.calls.map(([url]) => new URL(String(url)));
 
   it('lists the commits newest first with the changed files', async () => {
     const commits = [mockGitHubCommit(), mockGitHubCommit()];
@@ -77,38 +96,61 @@ describe(compareCommits, () => {
     expect(result.ok && result.data.isFileListTruncated).toBe(true);
   });
 
-  it('lists the newest commits first across more than one page', async () => {
-    const commits = Array.from({ length: MANY_COMMITS }, mockGitHubCommit);
-    respondCompare(commits, []);
-
-    const result = await compareCommits(MOCK_BASE, MOCK_HEAD);
-
-    expect(result.ok && result.data.totalCommits).toBe(MANY_COMMITS);
-    expect(result.ok && result.data.commits.map(({ sha }) => sha)).toEqual(
-      commits
-        .slice(MANY_COMMITS - COMMITS_PER_PAGE)
-        .reverse()
-        .map(({ sha }) => sha),
-    );
-  });
-
-  it('counts and lists the newest commits past GitHub total_commits limit', async () => {
-    const commits = Array.from(
-      { length: MOCK_PAST_TOTAL_LIMIT_COMMITS },
-      mockGitHubCommit,
-    );
+  it('lists every commit newest first at GitHub compare cap', async () => {
+    const commits = mockCommits(GITHUB_COMPARE_COMMIT_LIMIT);
     respondCompare(commits, []);
 
     const result = await compareCommits(MOCK_BASE, MOCK_HEAD);
 
     expect(result.ok && result.data.totalCommits).toBe(
-      MOCK_PAST_TOTAL_LIMIT_COMMITS,
+      GITHUB_COMPARE_COMMIT_LIMIT,
     );
     expect(result.ok && result.data.commits.map(({ sha }) => sha)).toEqual(
       commits
-        .slice(-COMMITS_PER_PAGE)
+        .slice(-GITHUB_MAX_PER_PAGE)
         .reverse()
         .map(({ sha }) => sha),
+    );
+  });
+
+  it('returns no commits and a zero total when head is the base', async () => {
+    respondCompare([], []);
+
+    const result = await compareCommits(MOCK_BASE, MOCK_HEAD);
+
+    expect(result.ok && result.data.totalCommits).toBe(0);
+    expect(result.ok && result.data.commits).toEqual([]);
+  });
+
+  it.each([MOCK_THOUSANDS_OF_COMMITS, MOCK_PAST_TOTAL_LIMIT_COMMITS])(
+    'lists the newest commits from main history for %i commits past GitHub compare cap',
+    async (total) => {
+      const commits = mockCommits(total);
+      respondCompare(commits, []);
+      respondHistory([...commits].reverse());
+
+      const result = await compareCommits(MOCK_BASE, MOCK_HEAD);
+
+      expect(result.ok && result.data.totalCommits).toBe(total);
+      expect(result.ok && result.data.commits.map(({ sha }) => sha)).toEqual(
+        commits
+          .slice(-GITHUB_MAX_PER_PAGE)
+          .reverse()
+          .map(({ sha }) => sha),
+      );
+    },
+  );
+
+  it('stops the history at the merge base', async () => {
+    const newer = mockCommits(TWO_PAGES_OF_COMMITS - GITHUB_MAX_PER_PAGE);
+    const mergeBase = { ...mockGitHubCommit(), sha: MOCK_MERGE_BASE };
+    respondCompare(mockCommits(MOCK_THOUSANDS_OF_COMMITS), []);
+    respondHistory([...newer, mergeBase, ...mockCommits(GITHUB_MAX_PER_PAGE)]);
+
+    const result = await compareCommits(MOCK_BASE, MOCK_HEAD);
+
+    expect(result.ok && result.data.commits.map(({ sha }) => sha)).toEqual(
+      newer.map(({ sha }) => sha),
     );
   });
 
@@ -118,40 +160,56 @@ describe(compareCommits, () => {
 
     await compareCommits(MOCK_BASE, MOCK_HEAD, baseId);
 
-    const requestedUrls = github.fetchMock.mock.calls.map(([url]) =>
-      String(url),
-    );
-    expect(requestedUrls).not.toHaveLength(0);
-    expect(requestedUrls.some((url) => url.includes(baseId))).toBe(false);
+    const urls = requestedPaths().map(String);
+    expect(urls).not.toHaveLength(0);
+    expect(urls.some((url) => url.includes(baseId))).toBe(false);
   });
 
   it.each([
     { total: 10, pages: [1] },
     { total: TWO_PAGES_OF_COMMITS, pages: [1, 2] },
-    { total: MOCK_THOUSANDS_OF_COMMITS, pages: [1, 49, 50] },
-    { total: MOCK_PAST_TOTAL_LIMIT_COMMITS, pages: [1, 106, 107] },
+    { total: GITHUB_COMPARE_COMMIT_LIMIT, pages: [1, 2, 3] },
   ])(
-    'requests commit pages $pages for $total commits and no file pages',
+    'requests compare pages $pages for $total commits and no history',
     async ({ total, pages }) => {
-      const commits = Array.from({ length: total }, mockGitHubCommit);
-      respondCompare(commits, mockChangedFiles(GITHUB_COMPARE_FILE_LIMIT));
+      respondCompare(
+        mockCommits(total),
+        mockChangedFiles(GITHUB_COMPARE_FILE_LIMIT),
+      );
 
       await compareCommits(MOCK_BASE, MOCK_HEAD);
 
-      const requestedPages = github.fetchMock.mock.calls.map(([url]) =>
-        Number(new URL(String(url)).searchParams.get('page')),
-      );
-      expect(requestedPages).toEqual(pages);
+      expect(
+        requestedPaths().map(({ searchParams }) =>
+          Number(searchParams.get('page')),
+        ),
+      ).toEqual(pages);
     },
   );
 
+  it('requests compare page 1 and one history page past GitHub compare cap', async () => {
+    const commits = mockCommits(MOCK_PAST_TOTAL_LIMIT_COMMITS);
+    respondCompare(commits, []);
+    respondHistory([...commits].reverse());
+
+    await compareCommits(MOCK_BASE, MOCK_HEAD);
+
+    expect(
+      requestedPaths().map(({ pathname, searchParams }) => [
+        pathname.endsWith('/commits'),
+        searchParams.get('page'),
+      ]),
+    ).toEqual([
+      [false, String(1)],
+      [true, null],
+    ]);
+  });
+
   it('flags a thousands-commit comparison at the file limit as truncated', async () => {
-    const commits = Array.from(
-      { length: MOCK_THOUSANDS_OF_COMMITS },
-      mockGitHubCommit,
-    );
+    const commits = mockCommits(MOCK_THOUSANDS_OF_COMMITS);
     const files = mockChangedFiles(GITHUB_COMPARE_FILE_LIMIT);
     respondCompare(commits, files);
+    respondHistory([...commits].reverse());
 
     const result = await compareCommits(MOCK_BASE, MOCK_HEAD);
 
@@ -163,14 +221,22 @@ describe(compareCommits, () => {
   });
 
   it('fails with GITHUB_ERROR when a later page errors', async () => {
-    const commits = Array.from(
-      { length: TWO_PAGES_OF_COMMITS },
-      mockGitHubCommit,
-    );
-    respondCompare(commits, []);
+    respondCompare(mockCommits(TWO_PAGES_OF_COMMITS), []);
     github.respond(
-      `/compare/${MOCK_BASE}...${MOCK_HEAD}?per_page=${COMMITS_PER_PAGE}&page=2`,
+      `/compare/${MOCK_BASE}...${MOCK_HEAD}?per_page=${GITHUB_MAX_PER_PAGE}&page=2`,
       () => mockGitHubResponse({}, HTTP_STATUS.INTERNAL_SERVER_ERROR),
+    );
+
+    expect(await compareCommits(MOCK_BASE, MOCK_HEAD)).toEqual({
+      ok: false,
+      error: GITHUB_FAILURE.GITHUB_ERROR,
+    });
+  });
+
+  it('fails with GITHUB_ERROR when the history read errors', async () => {
+    respondCompare(mockCommits(MOCK_THOUSANDS_OF_COMMITS), []);
+    github.respond(HISTORY_PATH, () =>
+      mockGitHubResponse({}, HTTP_STATUS.INTERNAL_SERVER_ERROR),
     );
 
     expect(await compareCommits(MOCK_BASE, MOCK_HEAD)).toEqual({

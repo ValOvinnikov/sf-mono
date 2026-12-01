@@ -1,35 +1,32 @@
-import { GITHUB_CACHE_KEY } from '@platform/constants/github';
-import { GITHUB_COMPARE_FILE_LIMIT } from '@platform/constants/release';
+import {
+  GITHUB_CACHE_KEY,
+  GITHUB_MAX_PER_PAGE,
+} from '@platform/constants/github';
+import {
+  GITHUB_COMPARE_COMMIT_LIMIT,
+  GITHUB_COMPARE_FILE_LIMIT,
+} from '@platform/constants/release';
 import { okResult } from '@shinefold/utils';
 import { z } from 'zod';
 
 import { cacheGitHubResult } from './cache-github-result';
 import { fetchGitHubJson, type TGitHubResult } from './fetch-github';
-
-const PER_PAGE = 100;
+import {
+  githubCommitSchema,
+  type TComparedCommit,
+  type TGitHubCommit,
+  toComparedCommit,
+} from './github-commit';
+import { listNewestCommitsSince } from './list-newest-commits-since';
 
 const compareSchema = z.object({
   ahead_by: z.number(),
-  commits: z.array(
-    z.object({
-      sha: z.string(),
-      commit: z.object({
-        message: z.string(),
-        author: z.object({ name: z.string(), date: z.string() }).nullable(),
-      }),
-    }),
-  ),
+  merge_base_commit: z.object({ sha: z.string() }),
+  commits: z.array(githubCommitSchema),
   files: z
     .array(z.object({ filename: z.string(), status: z.string() }))
     .default([]),
 });
-
-export type TComparedCommit = {
-  sha: string;
-  message: string;
-  authorName?: string;
-  authoredAt?: string;
-};
 
 export type TChangedFile = {
   filename: string;
@@ -51,30 +48,19 @@ const fetchComparePage = (
   page: number,
 ): Promise<TGitHubResult<TComparePage>> =>
   fetchGitHubJson(
-    `/compare/${encodeURIComponent(base)}...${encodeURIComponent(head)}?per_page=${PER_PAGE}&page=${page}`,
+    `/compare/${encodeURIComponent(base)}...${encodeURIComponent(head)}?per_page=${GITHUB_MAX_PER_PAGE}&page=${page}`,
     (body) => compareSchema.parse(body),
   );
 
-const toComparedCommit = ({
-  sha,
-  commit: { message, author },
-}: TComparePage['commits'][number]): TComparedCommit => ({
-  sha,
-  message,
-  authorName: author?.name,
-  authoredAt: author?.date,
-});
-
-type TComparisonArgs = [base: string, head: string, baseId: string];
-
-const readComparison = async (
-  ...[base, head]: TComparisonArgs
-): Promise<TGitHubResult<TCommitComparison>> => {
-  const first = await fetchComparePage(base, head, 1);
-  if (!first.ok) return first;
-
-  const { ahead_by, files } = first.data;
-  const lastCommitPage = Math.max(1, Math.ceil(ahead_by / PER_PAGE));
+const listNewestComparedCommits = async (
+  base: string,
+  head: string,
+  first: TComparePage,
+): Promise<TGitHubResult<TGitHubCommit[]>> => {
+  const lastCommitPage = Math.max(
+    1,
+    Math.ceil(first.ahead_by / GITHUB_MAX_PER_PAGE),
+  );
   const newestPages = [lastCommitPage - 1, lastCommitPage];
 
   const fetched = await Promise.all(
@@ -85,19 +71,37 @@ const readComparison = async (
         result: await fetchComparePage(base, head, page),
       })),
   );
-  const pages = new Map([[1, first.data]]);
+  const pages = new Map([[1, first]]);
   for (const { page, result } of fetched) {
     if (!result.ok) return result;
     pages.set(page, result.data);
   }
 
-  const newestCommits = newestPages
-    .flatMap((page) => pages.get(page)?.commits ?? [])
-    .slice(-PER_PAGE)
-    .reverse();
+  return okResult(
+    newestPages
+      .flatMap((page) => pages.get(page)?.commits ?? [])
+      .slice(-GITHUB_MAX_PER_PAGE)
+      .reverse(),
+  );
+};
+
+type TComparisonArgs = [base: string, head: string, baseId: string];
+
+const readComparison = async (
+  ...[base, head]: TComparisonArgs
+): Promise<TGitHubResult<TCommitComparison>> => {
+  const first = await fetchComparePage(base, head, 1);
+  if (!first.ok) return first;
+
+  const { ahead_by, merge_base_commit, files } = first.data;
+  const newestCommits =
+    ahead_by > GITHUB_COMPARE_COMMIT_LIMIT
+      ? await listNewestCommitsSince(merge_base_commit.sha, head)
+      : await listNewestComparedCommits(base, head, first.data);
+  if (!newestCommits.ok) return newestCommits;
 
   return okResult({
-    commits: newestCommits.map(toComparedCommit),
+    commits: newestCommits.data.map(toComparedCommit),
     totalCommits: ahead_by,
     files,
     isFileListTruncated: files.length >= GITHUB_COMPARE_FILE_LIMIT,
@@ -105,7 +109,7 @@ const readComparison = async (
 };
 
 // Bump when TCommitComparison or the page maths changes: stored entries outlive deployments.
-const COMPARISON_CACHE_VERSION = 2;
+const COMPARISON_CACHE_VERSION = 3;
 
 const compareCommitsCached = cacheGitHubResult(readComparison, {
   key: GITHUB_CACHE_KEY.COMPARISON,

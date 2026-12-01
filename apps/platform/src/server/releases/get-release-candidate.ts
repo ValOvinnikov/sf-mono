@@ -1,5 +1,5 @@
 import type { TContrastStatus } from '@platform/constants/release';
-import type { TComparedCommit } from '@platform/server/github/compare-commits';
+import type { TComparedCommit } from '@platform/server/github/github-commit';
 import { RELEASE_CHANGE } from '@shinefold/config';
 import { okResult } from '@shinefold/utils';
 
@@ -23,7 +23,7 @@ export type TReleaseCandidate = {
   contrastStatus: TContrastStatus;
 };
 
-/** `main`'s HEAD measured against the latest `vX.Y.Z` tag. Never throws. */
+/** `main`'s HEAD measured against the latest `vX.Y.Z` tag, without throwing. */
 export const getReleaseCandidate = async (): Promise<
   TReleaseResult<TReleaseCandidate>
 > => {
