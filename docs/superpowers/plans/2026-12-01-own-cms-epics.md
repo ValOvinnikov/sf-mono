@@ -96,7 +96,7 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-content-store-design.md`.
 Done: a QA tenant on the new source holds the same documents as its Sanity
 twin. Not `cloud-ok`: each table needs a generated migration.
 
-### 2. Read path (12)
+### 2. Read path (14)
 
 **epic: the public site reads content from Postgres**
 
@@ -108,10 +108,12 @@ twin. Not `cloud-ok`: each table needs a generated migration.
 - `feat(web)`: publish notifies the site, which invalidates by the existing
   tag map.
 - `feat(web)`: what the Sanity webhook triggered runs from publish: bookmark
-  clean-up, first-post stamp, newsletter send, scheduled-post purge, summary
-  generation, activity stamp.
-- `feat(web)`, `feat(ui)`: images render from our storage with the focal
-  point; the Sanity image component and URL builder are replaced.
+  clean-up, first-post stamp, newsletter send, scheduled-post purge, activity
+  stamp. Summary generation writes a draft, so the posts epic wires it.
+- `feat(worker)`: newsletter sends and scheduled-post runs read the post from
+  the store.
+- `feat(web)`: images render from our storage with the focal point. The
+  design system never touches a Sanity image, so it has no ticket.
 - `feat(web)`: sharing images are cut around the focal point.
 - `test(web)`: the public-site flow specs pass against a tenant on the new
   source.
@@ -119,7 +121,9 @@ twin. Not `cloud-ok`: each table needs a generated migration.
 Done: every existing public flow spec passes unchanged on a Postgres tenant,
 and a publish updates the page on the next request.
 
-### 3. Content model (8)
+Design: `docs/superpowers/specs/2026-12-01-own-cms-read-path-design.md`.
+
+### 3. Content model (12)
 
 **epic: the content model is ours**
 
@@ -127,13 +131,19 @@ and a publish updates the page on the next request.
   kinds, groups, visibility conditions and defaults.
 - `feat(config)`: the 58 document types and 35 object types described in it,
   one PR per family (pages, modules, settings and the rest).
-- `feat(config)`: content types generated from the descriptions.
-- `feat(config)`: the 29 validation rules that need no lookup, as plain
-  functions.
+- `feat(config)`: content types generated from the descriptions, matching
+  today's generated types exactly.
+- `feat(config)`: the rules that need no lookup, as plain functions: 20 from
+  the validator folders and about 40 written inline in schema files.
 - `feat(db)`: the 17 rules that look at other documents, as queries.
+
+The model holds no copy. Labels, help text, option names and rule messages go
+in the platform's five catalogues; a rule returns a code and its values.
 
 Done: the starter content of every site type validates against the new
 model, as it does against the Studio schema today.
+
+Design: `docs/superpowers/specs/2026-12-01-own-cms-content-model-design.md`.
 
 ### 4. Editor foundation (16)
 
@@ -234,24 +244,36 @@ allowance is set in this epic.
   count.
 - `feat(platform-app)`: sample content and its removal.
 
-### 11. Provisioning without Sanity (10)
+### 11. Provisioning without Sanity (12)
 
 **epic: a new site is ready the moment sign-up finishes**
 
-- `feat(worker)`: provisioning is domain, starter content, verify.
-- `refactor(worker)`: remove project creation, tokens, the webhook, owner and
-  member access runs and their sweeps.
-- `refactor(db)`: remove the Sanity management client and two CLI tools.
-- `feat(platform-app)`: onboarding and the dashboard drop the invite step
-  and its copy in five languages.
-- `feat(platform-app)`: Team no longer waits on Studio access.
+Both sources stay live until the cutover, so this epic makes a Postgres site
+work and leaves a Sanity site as it is. It removes nothing.
+
+- `feat(db)`: a site's provisioning steps and Studio access checks follow its
+  content source.
+- `feat(db)`, `feat(platform-app)`: a site can start on Postgres, on an
+  environment set to do so or by hand on the development database.
+- `feat(worker)`: a Postgres site is provisioned as domain, starter content,
+  verify, with no Sanity project, token, webhook or invite.
+- `feat(worker)`: the growth layer and cookie statements are written to a
+  Postgres site.
+- `feat(platform-app)`: setup progress, the dashboard and Team show a
+  Postgres site no Studio and no invite.
 - `test(platform-app)`: flow spec — sign up and edit the home page with one
-  sign-in.
+  sign-in. Waits for the editor foundation.
+
+Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 
 ### 12. Cutover and removal (12)
 
 **epic: Sanity is removed**
 
+- `refactor(worker)`: project creation, tokens, the webhook, and the owner
+  and member access runs with their sweeps are removed.
+- `refactor(db)`: the Sanity management client and the three Sanity-only CLI
+  tools are removed.
 - `chore(config)`: every tenant is on the new source; the switch is deleted.
 - `refactor(service)`, `refactor(web)`, `refactor(worker)`: Sanity SDKs out.
 - `chore`: `packages/studio` deleted.
@@ -259,7 +281,7 @@ allowance is set in this epic.
 - `chore(deploy)`: Sanity secrets, CSP entries and CI workflows removed.
 - `docs`: `SPEC.md`, `CLAUDE.md`, the agent guides and the feature pages.
 
-Total: about 116 PRs.
+Total: about 124 PRs.
 
 ## Existing issues this changes
 

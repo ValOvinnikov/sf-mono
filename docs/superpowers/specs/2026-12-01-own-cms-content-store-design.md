@@ -117,7 +117,14 @@ since the database persists them and only the apps on top of it read them.
   document by its fixed id and clears its draft, as it does today.
 - **Placeholder images.** The two starter placeholder images are written as
   asset rows that point at static files the site serves, not uploaded per
-  tenant. The files themselves are added by epic #8340.
+  tenant. Their `url` is `/starter-images/placeholder-logo.svg` and
+  `/starter-images/placeholder-illustration.svg`; the route that serves them
+  is added by epic #8340.
+- **The growth layer is not part of seeding a Postgres tenant.** Today
+  seeding hands it a Sanity client; for a Postgres tenant it is written by
+  epic #8342.
+- **A focal point is stored with `width: 1` and `height: 1`** beside `x` and
+  `y`, because the read layer drops one without them.
 
 ## Not in this epic
 
