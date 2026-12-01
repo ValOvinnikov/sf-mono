@@ -1,25 +1,20 @@
 import 'server-only';
 
-import {
-  SANITY_PERSPECTIVE,
-  type TLocaleIsoCode,
-  type TSanityPerspective,
-} from '@shinefold/config/constants';
+import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
 import {
   createProjectCache,
   type TSanityProjectRef,
 } from '@shinefold/service/sanity/project-cache/project-cache';
+import type { TTenantReadOptions } from '@shinefold/service/shared/types/tenant/tenant-read-options';
 import { env } from '@shinefold/service/utils/env/env';
 import { createClient } from 'next-sanity';
 
 type TSanityClient = ReturnType<typeof createClient>;
 
-export type TTenantSanityContext = TSanityProjectRef & {
-  token: string;
-  locale?: TLocaleIsoCode;
-  defaultLocale?: TLocaleIsoCode;
-  perspective?: TSanityPerspective;
-};
+export type TTenantSanityContext = TSanityProjectRef &
+  TTenantReadOptions & {
+    token: string;
+  };
 
 export type TTokenScopedClient = {
   client: TSanityClient;
