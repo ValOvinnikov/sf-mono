@@ -11,6 +11,7 @@ import {
   mockPage,
   mockReference,
   mockRuleDocument,
+  mockTaxonomyList,
 } from '@shinefold/db/testing/content-rules/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 
@@ -20,14 +21,11 @@ vi.mock('@shinefold/db/client');
 
 const { db, tenant } = useContentDocumentTestDb();
 
-const MODULE_KEY = 'taxonomy-list';
+const MOCK_LIST_KEY = 'taxonomy-list';
+const MOCK_OTHER_KEY = 'call-to-action';
 
-const topicList = mockRuleDocument('module_taxonomyList', {
-  taxonomy: TAXONOMY_KIND.TOPICS,
-});
-const tagList = mockRuleDocument('module_taxonomyList', {
-  taxonomy: TAXONOMY_KIND.TAGS,
-});
+const topicList = mockTaxonomyList(TAXONOMY_KIND.TOPICS);
+const tagList = mockTaxonomyList(TAXONOMY_KIND.TAGS);
 
 function listedOn(type: string, listId: string): TContentDocument {
   return mockPage(type, { taxonomyList: mockReference(listId) });
@@ -36,7 +34,7 @@ function listedOn(type: string, listId: string): TContentDocument {
 function templateWith(listId: string, key?: string): TContentDocument {
   return mockRuleDocument('template_topicIndex', {
     modules: [
-      { _type: 'module_cta', _ref: tagList._id, _key: MODULE_KEY },
+      { _type: 'module_cta', _ref: tagList._id, _key: MOCK_OTHER_KEY },
       { _type: 'module_taxonomyList', _ref: listId, _key: key },
     ],
   });
@@ -66,7 +64,7 @@ describe(validateTaxonomyListMatchesKind, () => {
   });
 
   it.each([
-    ['its key', MODULE_KEY, { _key: MODULE_KEY }],
+    ['its key', MOCK_LIST_KEY, { _key: MOCK_LIST_KEY }],
     ['its index without a key', undefined, 1],
   ])(
     'reports a template module of the other kind by %s',
@@ -87,9 +85,7 @@ describe(validateTaxonomyListMatchesKind, () => {
   });
 
   it('reads the draft of a list where one exists', async () => {
-    const list = mockRuleDocument('module_taxonomyList', {
-      taxonomy: TAXONOMY_KIND.TOPICS,
-    });
+    const list = mockTaxonomyList(TAXONOMY_KIND.TOPICS);
     await insertTestContentDocument(db(), tenant().id, {
       published: list,
       draft: { ...list, taxonomy: TAXONOMY_KIND.TAGS },
@@ -102,9 +98,7 @@ describe(validateTaxonomyListMatchesKind, () => {
 
   it("ignores another tenant's list", async () => {
     const { id: otherTenantId } = await insertTestTenant(db());
-    const list = mockRuleDocument('module_taxonomyList', {
-      taxonomy: TAXONOMY_KIND.TAGS,
-    });
+    const list = mockTaxonomyList(TAXONOMY_KIND.TAGS);
     await insertTestPublishedDocuments(otherTenantId, [list]);
 
     expect(await check(listedOn('page_topicIndex', list._id))).toEqual([]);

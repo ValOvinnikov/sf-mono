@@ -5,7 +5,7 @@ import {
   insertTestPublishedDocuments,
   MOCK_FUTURE_DATE,
   mockPost,
-  mockRuleDocument,
+  mockPostSourceModule,
 } from '@shinefold/db/testing/content-rules/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 
@@ -15,9 +15,10 @@ vi.mock('@shinefold/db/client');
 
 const { db, tenant } = useContentDocumentTestDb();
 
-const hero = mockRuleDocument('module_heroBlog', {
-  postSource: POST_SOURCE.NEWEST_FEATURED,
-});
+const hero = mockPostSourceModule(
+  'module_heroBlog',
+  POST_SOURCE.NEWEST_FEATURED,
+);
 
 const noCandidateProblem = {
   path: ['postSource'],
@@ -77,9 +78,7 @@ describe(validateNewestFeaturedHasCandidate, () => {
   it('passes a module showing pinned posts', async () => {
     expect(
       await check(
-        mockRuleDocument('module_postFeatured', {
-          postSource: POST_SOURCE.PINNED,
-        }),
+        mockPostSourceModule('module_postFeatured', POST_SOURCE.PINNED),
       ),
     ).toEqual([]);
   });

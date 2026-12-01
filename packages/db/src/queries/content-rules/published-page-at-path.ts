@@ -1,35 +1,23 @@
-import { POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { LANDING_PARENT_FIELD } from '@shinefold/config/content-model/fields';
+import {
+  FIXED_PAGE_PATHS,
+  LANDING_PARENT_FIELD,
+  PAGINATED_INDEX_ROUTES,
+  SLUG_PAGE_ROUTES,
+} from '@shinefold/config/content-model/fields';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { hasLength } from '@shinefold/utils/primitives';
+import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 
 import { listDocumentsOfType } from './current-documents';
 import { languageOrNone, readReferenceId, readSlug } from './document-fields';
 import { toLandingAncestorChain } from './landing-ancestor-chain';
+import { isAtOrBeneathPath } from './site-path';
 
-const FIXED_ROUTE =
-  /^\/(?:blog(?:\/page\/\d+)?|topics|tags|account|bookmarks)?$/;
-
-const PAGINATION_SEGMENT = 'page';
-const PAGE_NUMBER = /^\d+$/;
 const LANDING_TYPE = 'page_landing';
+const PAGE_NUMBER = /^\d+$/;
 
-const SLUG_ROUTE: Readonly<Record<string, string>> = {
-  blog: POST_PAGE_TYPE,
-  topics: 'page_topic',
-  tags: 'page_tag',
-};
-
-const PAGINATED_SLUG_ROUTES = new Set(['page_topic', 'page_tag']);
-
-function isPagination(segments: readonly string[]): boolean {
-  const [segment, pageNumber, ...rest] = segments;
-
-  return (
-    segment === PAGINATION_SEGMENT &&
-    PAGE_NUMBER.test(pageNumber ?? '') &&
-    !hasLength(rest)
-  );
+function readPageNumber(segment: TMaybeUndefined<string>) {
+  return segment && PAGE_NUMBER.test(segment) ? Number(segment) : undefined;
 }
 
 async function listPublishedPages(
@@ -82,20 +70,41 @@ export async function hasPublishedPageAtPath(
   path: string,
   language: string,
 ): Promise<boolean> {
-  if (FIXED_ROUTE.test(path)) return true;
-
   const segments = path.split('/').filter(Boolean);
-  const [base, slug, ...rest] = segments;
-  const type = base ? SLUG_ROUTE[base] : undefined;
+  const pageNumber = readPageNumber(segments.at(-1));
 
-  if (!type || !slug) return hasLandingPage(tenantId, segments, language);
+  if (
+    FIXED_PAGE_PATHS.includes(path) ||
+    (!isUndefined(pageNumber) &&
+      PAGINATED_INDEX_ROUTES.some((toPath) => toPath(pageNumber) === path))
+  ) {
+    return true;
+  }
 
+  const [, slug] = segments;
+  const route = slug
+    ? SLUG_PAGE_ROUTES.find(({ toPath }) =>
+        isAtOrBeneathPath(path, toPath(slug)),
+      )
+    : undefined;
+
+  if (!route || !slug) return hasLandingPage(tenantId, segments, language);
+
+  const { pageType, toPath, isPaginated } = route;
   const isRoutable =
-    !hasLength(rest) || (PAGINATED_SLUG_ROUTES.has(type) && isPagination(rest));
+    path === toPath(slug) ||
+    (isPaginated &&
+      !isUndefined(pageNumber) &&
+      path === toPath(slug, pageNumber));
 
   if (!isRoutable) return false;
 
-  const { matches } = await listPublishedPages(tenantId, type, language, slug);
+  const { matches } = await listPublishedPages(
+    tenantId,
+    pageType,
+    language,
+    slug,
+  );
 
   return hasLength(matches);
 }

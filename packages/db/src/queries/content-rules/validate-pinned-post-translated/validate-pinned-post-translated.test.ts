@@ -12,8 +12,8 @@ import {
   MOCK_DEFAULT_LANGUAGE,
   MOCK_OTHER_LANGUAGE,
   mockPost,
+  mockPostSourceModule,
   mockReference,
-  mockRuleDocument,
   mockTranslationGroup,
 } from '@shinefold/db/testing/content-rules/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
@@ -25,15 +25,14 @@ vi.mock('@shinefold/db/client');
 
 const { db, tenant } = useContentDocumentTestDb();
 
-const THIRD_LANGUAGE = LOCALE_ISO_CODES.FR;
-const LIVE_LANGUAGES = [MOCK_DEFAULT_LANGUAGE, MOCK_OTHER_LANGUAGE];
+const MOCK_THIRD_LANGUAGE = LOCALE_ISO_CODES.FR;
+const MOCK_LIVE_LANGUAGES = [MOCK_DEFAULT_LANGUAGE, MOCK_OTHER_LANGUAGE];
 
 const post = mockPost();
 const translation = mockPost({ language: MOCK_OTHER_LANGUAGE });
 
 function pinning(postId: string): TContentDocument {
-  return mockRuleDocument('module_heroBlog', {
-    postSource: POST_SOURCE.PINNED,
+  return mockPostSourceModule('module_heroBlog', POST_SOURCE.PINNED, {
     post: mockReference(postId),
   });
 }
@@ -49,7 +48,7 @@ function missingProblem(languages: readonly TLocaleIsoCode[]) {
 describe(validatePinnedPostTranslated, () => {
   function check(
     document = pinning(post._id),
-    liveLanguages: readonly TLocaleIsoCode[] = LIVE_LANGUAGES,
+    liveLanguages: readonly TLocaleIsoCode[] = MOCK_LIVE_LANGUAGES,
   ) {
     return validatePinnedPostTranslated(
       tenant().id,
@@ -81,8 +80,11 @@ describe(validatePinnedPostTranslated, () => {
     await insertTestPublishedDocuments(tenant().id, [post]);
 
     expect(
-      await check(pinning(post._id), [...LIVE_LANGUAGES, THIRD_LANGUAGE]),
-    ).toEqual([missingProblem([MOCK_OTHER_LANGUAGE, THIRD_LANGUAGE])]);
+      await check(pinning(post._id), [
+        ...MOCK_LIVE_LANGUAGES,
+        MOCK_THIRD_LANGUAGE,
+      ]),
+    ).toEqual([missingProblem([MOCK_OTHER_LANGUAGE, MOCK_THIRD_LANGUAGE])]);
   });
 
   it('does not count a version published in the future', async () => {
@@ -114,16 +116,15 @@ describe(validatePinnedPostTranslated, () => {
   it.each([
     [
       'shows the newest featured post',
-      mockRuleDocument('module_heroBlog', {
-        postSource: POST_SOURCE.NEWEST_FEATURED,
+      mockPostSourceModule('module_heroBlog', POST_SOURCE.NEWEST_FEATURED, {
         post: mockReference(post._id),
       }),
-      LIVE_LANGUAGES,
+      MOCK_LIVE_LANGUAGES,
     ],
     [
       'pins no post',
-      mockRuleDocument('module_heroBlog', { postSource: POST_SOURCE.PINNED }),
-      LIVE_LANGUAGES,
+      mockPostSourceModule('module_heroBlog', POST_SOURCE.PINNED),
+      MOCK_LIVE_LANGUAGES,
     ],
     ['runs on a site with no live languages', pinning(post._id), []],
   ])('passes a hero that %s', async (_case, document, liveLanguages) => {

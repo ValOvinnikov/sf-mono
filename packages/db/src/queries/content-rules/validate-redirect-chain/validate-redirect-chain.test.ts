@@ -148,7 +148,7 @@ describe(validateRedirectDestinationNotChained, () => {
     ).toEqual([destinationProblem]);
   });
 
-  it('leaves a loop to the source', async () => {
+  it('reports a destination inside a loop', async () => {
     await insertTestPublishedDocuments(tenant().id, [
       mockRedirect({
         source: MOCK_DESTINATION_PATH,
@@ -156,7 +156,7 @@ describe(validateRedirectDestinationNotChained, () => {
       }),
     ]);
 
-    expect(await check()).toEqual([]);
+    expect(await check()).toEqual([destinationProblem]);
   });
 
   it('passes beside a redirect in another language', async () => {

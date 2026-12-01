@@ -11,6 +11,7 @@ import { isString } from '@shinefold/utils/primitives';
 
 import { listOtherDocumentsOfType } from './current-documents';
 import { languageOrNone } from './document-fields';
+import { isAtOrBeneathPath } from './site-path';
 
 export type TRedirect = {
   source: TMaybeUndefined<string>;
@@ -35,10 +36,6 @@ export function toRedirect(document: TContentDocument): TRedirect {
   };
 }
 
-function isAtOrBeneath(path: string, base: string): boolean {
-  return path === base || path.startsWith(`${base}/`);
-}
-
 export function isSentTo(
   { destination }: TRedirect,
   address: string,
@@ -47,7 +44,7 @@ export function isSentTo(
   if (!destination) return false;
 
   return isPrefix
-    ? isAtOrBeneath(destination, address)
+    ? isAtOrBeneathPath(destination, address)
     : destination === address;
 }
 
@@ -57,7 +54,7 @@ export function isRedirectedBy(
 ): boolean {
   if (!source) return false;
 
-  return isPrefix ? isAtOrBeneath(address, source) : address === source;
+  return isPrefix ? isAtOrBeneathPath(address, source) : address === source;
 }
 
 export async function listOtherRedirectsInLanguage(

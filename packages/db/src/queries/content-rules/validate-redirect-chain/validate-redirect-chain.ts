@@ -86,16 +86,14 @@ export async function validateRedirectDestinationNotChained(
   tenantId: string,
   document: TContentDocument,
 ): Promise<TContentRuleProblem[]> {
-  const redirect = toRedirect(document);
-  const { destination } = redirect;
+  const { destination } = toRedirect(document);
 
   if (!destination) return [];
 
   const others = await listOtherRedirectsInLanguage(tenantId, document);
 
   return reportWhen(
-    others.some((other) => isRedirectedBy(destination, other)) &&
-      !others.some((other) => isLoop(redirect, other)),
+    others.some((other) => isRedirectedBy(destination, other)),
     {
       path: [REDIRECT_DESTINATION_FIELD],
       code: CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_NOT_CHAINED,

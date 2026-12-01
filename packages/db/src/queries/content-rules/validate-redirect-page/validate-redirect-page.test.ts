@@ -24,16 +24,16 @@ vi.mock('@shinefold/db/client');
 const { db, tenant } = useContentDocumentTestDb();
 
 const NO_LANGUAGE = 'no language';
-const PAGE_PATH = `/${MOCK_SLUG}`;
-const MISSING_PATH = `/${MOCK_OTHER_SLUG}`;
+const MOCK_PAGE_PATH = `/${MOCK_SLUG}`;
+const MOCK_MISSING_PATH = `/${MOCK_OTHER_SLUG}`;
 
 const pageRedirect = mockRedirect({
-  source: PAGE_PATH,
-  destination: PAGE_PATH,
+  source: MOCK_PAGE_PATH,
+  destination: MOCK_PAGE_PATH,
 });
 const missingRedirect = mockRedirect({
-  source: MISSING_PATH,
-  destination: MISSING_PATH,
+  source: MOCK_MISSING_PATH,
+  destination: MOCK_MISSING_PATH,
 });
 
 const destinationProblem = {

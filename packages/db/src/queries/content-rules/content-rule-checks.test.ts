@@ -18,10 +18,12 @@ import {
   MOCK_DEFAULT_LANGUAGE,
   MOCK_DESTINATION_PATH,
   MOCK_OTHER_LANGUAGE,
+  MOCK_PAST_DATE,
   MOCK_SLUG,
   MOCK_SOURCE_PATH,
   MOCK_TEMPLATE_ID,
   MOCK_TERM_ID,
+  mockPostSourceModule,
   mockRedirect,
   mockReference,
   mockSlug,
@@ -123,14 +125,11 @@ const FAILURE_CASES: readonly [TCheckedCode, TContentDocument][] = [
   ],
   [
     CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE,
-    mockRuleDocument('module_heroBlog', {
-      postSource: POST_SOURCE.NEWEST_FEATURED,
-    }),
+    mockPostSourceModule('module_heroBlog', POST_SOURCE.NEWEST_FEATURED),
   ],
   [
     CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED,
-    mockRuleDocument('module_heroBlog', {
-      postSource: POST_SOURCE.PINNED,
+    mockPostSourceModule('module_heroBlog', POST_SOURCE.PINNED, {
       post: mockReference(MOCK_TERM_ID),
     }),
   ],
@@ -263,7 +262,7 @@ describe('contentRuleCheckByCode', () => {
         siteType,
         siteName: siteType,
         locale: MOCK_DEFAULT_LANGUAGE,
-        publishedAt: new Date(0).toISOString(),
+        publishedAt: MOCK_PAST_DATE,
       });
       await insertTestPublishedDocuments(tenant().id, documents);
 
