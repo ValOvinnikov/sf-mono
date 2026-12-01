@@ -1,5 +1,6 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
+import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -10,6 +11,9 @@ export const MOCK_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_OTHER_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+export const MOCK_REFERENCED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
+export const MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID =
+  contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
 export const MOCK_DELETED_AT = contentFaker.date.past();
 
@@ -23,6 +27,30 @@ export function buildTestContentDocument(
     title: contentFaker.lorem.sentence(),
     ...overrides,
   };
+}
+
+export function buildTestReferringContentDocument(
+  toIds: string[],
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument {
+  return buildTestContentDocument({
+    related: toIds.map((toId) => ({ _key: toId, _ref: toId })),
+    ...overrides,
+  });
+}
+
+export async function insertTestContentReference(
+  db: TTestDb,
+  tenantId: string,
+  copy: TContentCopy = CONTENT_COPY.PUBLISHED,
+  fromId = MOCK_CONTENT_DOCUMENT_ID,
+): Promise<void> {
+  await db.insert(schema.contentReferences).values({
+    tenantId,
+    fromId,
+    toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+    copy,
+  });
 }
 
 export async function insertTestContentDocument(

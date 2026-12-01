@@ -1,8 +1,13 @@
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
+  buildTestReferringContentDocument,
   insertTestContentDocument,
+  insertTestContentReference,
   MOCK_DELETED_AT,
+  MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+  MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
@@ -127,5 +132,62 @@ describe(replaceContentDocumentAtRevision, () => {
     expect(isReplaced).toBe(false);
     expect(stored?.published).toEqual(original);
     expect(stored?.deletedAt).toEqual(MOCK_DELETED_AT);
+  });
+
+  describe('for a document whose draft and published copies hold references', () => {
+    let revision: number;
+
+    beforeEach(async () => {
+      revision = await insertAndReadRevision(tenant().id, {
+        draft: buildTestContentDocument(),
+        published: buildTestContentDocument(),
+      });
+      await insertTestContentReference(db(), tenant().id, CONTENT_COPY.DRAFT);
+      await insertTestContentReference(db(), tenant().id);
+    });
+
+    it('replaces the published copy’s references and keeps the draft copy’s', async () => {
+      await replaceContentDocumentAtRevision(
+        tenant().id,
+        buildTestReferringContentDocument([
+          MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+        ]),
+        revision,
+      );
+
+      const references = await db()
+        .select({
+          toId: schema.contentReferences.toId,
+          copy: schema.contentReferences.copy,
+        })
+        .from(schema.contentReferences)
+        .orderBy(schema.contentReferences.copy);
+      expect(references).toEqual([
+        {
+          toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+          copy: CONTENT_COPY.DRAFT,
+        },
+        {
+          toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+          copy: CONTENT_COPY.PUBLISHED,
+        },
+      ]);
+    });
+
+    it('leaves the references unchanged when the revision has moved on', async () => {
+      await replaceContentDocumentAtRevision(
+        tenant().id,
+        buildTestReferringContentDocument([
+          MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+        ]),
+        revision - 1,
+      );
+
+      const references = await db().select().from(schema.contentReferences);
+      expect(references).toHaveLength(2);
+      expect(references.map(({ toId }) => toId)).not.toContain(
+        MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+      );
+    });
   });
 });

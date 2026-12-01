@@ -1,8 +1,13 @@
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
+  buildTestReferringContentDocument,
   insertTestContentDocument,
+  insertTestContentReference,
   MOCK_DELETED_AT,
+  MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+  MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestTenant,
@@ -44,20 +49,33 @@ describe(replaceContentDocument, () => {
     expect(stored?.published).toEqual(document);
   });
 
-  it('stores the new published copy, clears the draft and raises the revision', async () => {
-    await insertTestContentDocument(db(), tenant().id, {
-      draft: buildTestContentDocument(),
-      published: buildTestContentDocument(),
+  describe('for a document with a draft', () => {
+    beforeEach(async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        draft: buildTestContentDocument(),
+        published: buildTestContentDocument(),
+      });
+      await insertTestContentReference(db(), tenant().id, CONTENT_COPY.DRAFT);
     });
-    const before = await readRow(tenant().id);
-    const replacement = buildTestContentDocument();
 
-    await replaceContentDocument(tenant().id, replacement);
+    it('stores the new published copy, clears the draft and raises the revision', async () => {
+      const before = await readRow(tenant().id);
+      const replacement = buildTestContentDocument();
 
-    const stored = await readRow(tenant().id);
-    expect(stored?.draft).toBeNull();
-    expect(stored?.published).toEqual(replacement);
-    expect(stored?.revision).toBe((before?.revision ?? 0) + 1);
+      await replaceContentDocument(tenant().id, replacement);
+
+      const stored = await readRow(tenant().id);
+      expect(stored?.draft).toBeNull();
+      expect(stored?.published).toEqual(replacement);
+      expect(stored?.revision).toBe((before?.revision ?? 0) + 1);
+    });
+
+    it('removes the draft copy’s references with the draft', async () => {
+      await replaceContentDocument(tenant().id, buildTestContentDocument());
+
+      const references = await db().select().from(schema.contentReferences);
+      expect(references).toEqual([]);
+    });
   });
 
   it('takes a document out of the trash and clears who deleted it', async () => {
@@ -86,5 +104,29 @@ describe(replaceContentDocument, () => {
 
     const stored = await readRow(otherTenantId);
     expect(stored?.published).toEqual(original);
+  });
+
+  it('keeps only the references the new published copy holds', async () => {
+    await replaceContentDocument(
+      tenant().id,
+      buildTestReferringContentDocument([
+        MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+        MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+      ]),
+    );
+
+    await replaceContentDocument(
+      tenant().id,
+      buildTestReferringContentDocument([
+        MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+      ]),
+    );
+
+    const references = await db()
+      .select({ toId: schema.contentReferences.toId })
+      .from(schema.contentReferences);
+    expect(references).toEqual([
+      { toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID },
+    ]);
   });
 });

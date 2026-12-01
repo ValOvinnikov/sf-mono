@@ -1,8 +1,13 @@
+import { CONTENT_COPY } from '@shinefold/db/constants';
+import { listContentDocumentReferrers } from '@shinefold/db/queries/content-documents/list-content-document-referrers';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
+  buildTestReferringContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_DOCUMENT_TYPE,
+  MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+  MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
@@ -39,45 +44,119 @@ describe(createContentDocumentIfMissing, () => {
     expect(stored?.published).toEqual(document);
   });
 
-  it('leaves an existing document unchanged', async () => {
+  describe('for a document already stored', () => {
     const original = buildTestContentDocument();
-    await createContentDocumentIfMissing(tenant().id, original);
 
-    const isCreated = await createContentDocumentIfMissing(
-      tenant().id,
-      buildTestContentDocument(),
-    );
+    beforeEach(async () => {
+      await createContentDocumentIfMissing(tenant().id, original);
+    });
 
-    const [stored] = await db().select().from(schema.contentDocuments);
-    expect(isCreated).toBe(false);
-    expect(stored?.published).toEqual(original);
+    it('leaves it unchanged', async () => {
+      const isCreated = await createContentDocumentIfMissing(
+        tenant().id,
+        buildTestContentDocument(),
+      );
+
+      const [stored] = await db().select().from(schema.contentDocuments);
+      expect(isCreated).toBe(false);
+      expect(stored?.published).toEqual(original);
+    });
+
+    it('adds none of the new copy’s references', async () => {
+      await createContentDocumentIfMissing(
+        tenant().id,
+        buildTestReferringContentDocument([
+          MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+        ]),
+      );
+
+      const references = await db().select().from(schema.contentReferences);
+      expect(references).toEqual([]);
+    });
+
+    it('stores a document with the same id for another tenant', async () => {
+      const { id: otherTenantId } = await insertTestTenant(db());
+
+      const isCreated = await createContentDocumentIfMissing(
+        otherTenantId,
+        buildTestContentDocument(),
+      );
+
+      expect(isCreated).toBe(true);
+    });
+
+    it('removes the tenant’s documents when the tenant is deleted', async () => {
+      await db()
+        .delete(schema.tenants)
+        .where(eq(schema.tenants.id, tenant().id));
+
+      const rows = await db().select().from(schema.contentDocuments);
+      expect(rows).toHaveLength(0);
+    });
   });
 
-  it('stores a document with the same id for each tenant', async () => {
-    const { id: otherTenantId } = await insertTestTenant(db());
+  describe('for a document that refers to another', () => {
+    beforeEach(async () => {
+      await createContentDocumentIfMissing(
+        tenant().id,
+        buildTestReferringContentDocument([
+          MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+          MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+        ]),
+      );
+    });
 
-    await createContentDocumentIfMissing(
-      tenant().id,
-      buildTestContentDocument(),
-    );
-    const isCreated = await createContentDocumentIfMissing(
-      otherTenantId,
-      buildTestContentDocument(),
-    );
+    it.each([
+      MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+      MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+    ])('lists it as a referrer of %s', async (toId) => {
+      expect(
+        await listContentDocumentReferrers(
+          tenant().id,
+          toId,
+          CONTENT_COPY.PUBLISHED,
+        ),
+      ).toEqual([MOCK_CONTENT_DOCUMENT_ID]);
+    });
 
-    expect(isCreated).toBe(true);
+    it('stores the reference although the document referred to does not exist', async () => {
+      const references = await db()
+        .select({ toId: schema.contentReferences.toId })
+        .from(schema.contentReferences)
+        .where(
+          eq(
+            schema.contentReferences.toId,
+            MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+          ),
+        );
+
+      expect(references).toHaveLength(1);
+    });
+
+    it('removes the references it held when it is deleted', async () => {
+      await db().delete(schema.contentDocuments);
+
+      const references = await db().select().from(schema.contentReferences);
+      expect(references).toEqual([]);
+    });
   });
 
-  it('removes a tenant’s documents when the tenant is deleted', async () => {
-    await createContentDocumentIfMissing(
-      tenant().id,
-      buildTestContentDocument(),
-    );
+  it('leaves no references behind when the document write fails', async () => {
+    const { id: missingTenantId } = await insertTestTenant(db());
+    await db()
+      .delete(schema.tenants)
+      .where(eq(schema.tenants.id, missingTenantId));
 
-    await db().delete(schema.tenants).where(eq(schema.tenants.id, tenant().id));
-
-    const rows = await db().select().from(schema.contentDocuments);
-    expect(rows).toHaveLength(0);
+    await expect(
+      createContentDocumentIfMissing(
+        missingTenantId,
+        buildTestReferringContentDocument([
+          MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+        ]),
+      ),
+    ).rejects.toThrow();
+    const references = await db().select().from(schema.contentReferences);
+    expect(references).toEqual([]);
   });
 
   it('refuses a row with neither a draft nor a published copy', async () => {
