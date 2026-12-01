@@ -41,7 +41,6 @@ export const formatMockUnitAmount = (
     amount: unitAmount / MINOR_UNITS_PER_MAJOR,
     locale,
     currency,
-    freeLabel: MOCK_PRICING_LABELS.free,
   });
 
 export const percentOffUnitAmount = (

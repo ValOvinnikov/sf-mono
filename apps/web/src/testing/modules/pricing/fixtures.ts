@@ -51,7 +51,6 @@ export const mockPricingModule = (
 });
 
 export const MOCK_PRICING_LABELS: IPricingLabels = {
-  free: 'Free',
   compareAtLabel: 'Regular price',
   from: 'From',
   periods: {

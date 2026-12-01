@@ -31,7 +31,6 @@ export interface IPricingPanel {
 }
 
 export interface IPricingLabels {
-  free: string;
   compareAtLabel: string;
   from: string;
   periods: Record<TPricePeriod, string>;
