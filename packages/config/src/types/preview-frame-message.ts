@@ -13,6 +13,7 @@ export type TPreviewFrameFocusMessage = {
   type: typeof PREVIEW_FRAME_MESSAGE_TYPE.FOCUS;
   moduleIds: readonly string[];
   mode: TPreviewFrameFocusMode;
+  outlineColor: string;
 };
 
 export type TPreviewFrameColorModeMessage = {
