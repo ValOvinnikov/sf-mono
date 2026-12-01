@@ -6,7 +6,7 @@ import {
 
 import type { TContentRule, TRuleLevel } from '@shinefold/config/constants';
 
-import type { TFieldScope } from './content-model-context';
+import type { TContentValue, TFieldScope } from './content-model-context';
 import type { TContentRuleParams } from './rule';
 
 type TContentPathSegment = string | number | { _key: string };
@@ -34,9 +34,8 @@ export const reportWhen = (
 export const readMembers = (value: unknown): readonly unknown[] =>
   Array.isArray(value) ? value : [];
 
-export const readObject = (
-  value: unknown,
-): Readonly<Record<string, unknown>> => (isPlainObject(value) ? value : {});
+export const readObject = (value: unknown): TContentValue =>
+  isPlainObject(value) ? value : {};
 
 export const getMemberSegment = (
   member: unknown,

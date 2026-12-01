@@ -9,6 +9,7 @@ import { mockContentModelContext } from '@shinefold/config/testing/content-model
 import {
   mockContentKey,
   mockLocalizedEntry,
+  mockReference,
   mockTextBlock,
 } from '@shinefold/config/testing/content-model/content-value';
 
@@ -43,9 +44,9 @@ const MOCK_TITLE = faker.string.alpha(MOCK_TITLE_LIMIT);
 const MOCK_ITEM_KEY = mockContentKey();
 const MOCK_ENTRY_KEY = mockContentKey();
 const MOCK_BLOCK_KEY = mockContentKey();
-const MOCK_ASSET = { _ref: faker.string.alphanumeric(20) };
+const MOCK_ASSET = mockReference();
 const MOCK_HOTSPOT = { x: faker.number.float(), y: faker.number.float() };
-const NO_PARAMS = {};
+const MOCK_NO_PARAMS = {};
 const MOCK_MODULE_TYPE_NAME = 'module_pricing';
 
 const MOCK_ITEM_TYPE = contentType({
@@ -138,31 +139,29 @@ describe(validateContentDocument, () => {
     expect(validate({})).toEqual([]);
   });
 
-  it('reports an empty required field, hidden or not, as an error at its path', () => {
-    expect(validate({ internalNote: '' })).toEqual([
-      {
-        path: ['internalNote'],
-        level: ERROR,
-        code: CONTENT_RULE.REQUIRED,
-        params: NO_PARAMS,
-      },
-    ]);
-  });
-
-  it('reports a required image with alt text and a focal point but no asset', () => {
-    expect(
-      validate({
+  it.each([
+    {
+      case: 'an empty hidden field',
+      document: { internalNote: '' },
+      path: ['internalNote'],
+    },
+    {
+      case: 'an image with alt text and a focal point but no asset',
+      document: {
         picture: {
           hotspot: MOCK_HOTSPOT,
           alt: [mockLocalizedEntry(EN, MOCK_TITLE)],
         },
-      }),
-    ).toEqual([
+      },
+      path: ['picture'],
+    },
+  ])('reports $case as a required error at its path', ({ document, path }) => {
+    expect(validate(document)).toEqual([
       {
-        path: ['picture'],
+        path,
         level: ERROR,
         code: CONTENT_RULE.REQUIRED,
-        params: NO_PARAMS,
+        params: MOCK_NO_PARAMS,
       },
     ]);
   });
@@ -241,7 +240,7 @@ describe(validateContentDocument, () => {
         path: ['rank'],
         level: ERROR,
         code: CONTENT_RULE.MAX_WORDS,
-        params: NO_PARAMS,
+        params: MOCK_NO_PARAMS,
       },
     ]);
   });
@@ -308,7 +307,12 @@ describe(validateContentValue, () => {
         findMockType,
       ),
     ).toEqual([
-      { path, level: ERROR, code: CONTENT_RULE.REQUIRED, params: NO_PARAMS },
+      {
+        path,
+        level: ERROR,
+        code: CONTENT_RULE.REQUIRED,
+        params: MOCK_NO_PARAMS,
+      },
     ]);
   });
 });

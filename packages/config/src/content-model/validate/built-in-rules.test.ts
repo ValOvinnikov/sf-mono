@@ -3,6 +3,7 @@ import { field } from '@shinefold/config/content-model/format';
 import {
   mockContentKey,
   mockLocalizedEntry,
+  mockReference,
 } from '@shinefold/config/testing/content-model/content-value';
 
 import {
@@ -17,19 +18,19 @@ faker.seed(8368);
 
 const MOCK_LIMIT = faker.number.int({ min: 3, max: 9 });
 const MOCK_TEXT = faker.lorem.word();
-const MOCK_REF = faker.string.alphanumeric(20);
+const MOCK_REFERENCE = mockReference();
 const MOCK_HOST = faker.internet.domainName();
 const MOCK_HTTPS_URL = `${URI_SCHEME.HTTPS}://${MOCK_HOST}/`;
-const LIMIT_PARAMS = { params: { limit: MOCK_LIMIT } };
+const MOCK_LIMIT_PARAMS = { params: { limit: MOCK_LIMIT } };
 const REPORTED = [{}];
 const PASSED: never[] = [];
 const REPORTS_CASE = 'reports $case';
 const UNSET_CASE = 'an unset value';
 
-const STRING_FIELD = field.string();
-const NUMBER_FIELD = field.number();
-const ARRAY_FIELD = field.array({ of: [field.string()] });
-const IMAGE_FIELD = field.image();
+const MOCK_STRING_FIELD = field.string();
+const MOCK_NUMBER_FIELD = field.number();
+const MOCK_ARRAY_FIELD = field.array({ of: [field.string()] });
+const MOCK_IMAGE_FIELD = field.image();
 const toText = (length: number) => faker.string.alpha(length);
 
 describe(CONTENT_RULE.REQUIRED, () => {
@@ -38,19 +39,19 @@ describe(CONTENT_RULE.REQUIRED, () => {
   it.each([
     {
       case: UNSET_CASE,
-      target: STRING_FIELD,
+      target: MOCK_STRING_FIELD,
       value: undefined,
       expected: REPORTED,
     },
     {
       case: 'an empty string',
-      target: STRING_FIELD,
+      target: MOCK_STRING_FIELD,
       value: '',
       expected: REPORTED,
     },
     {
       case: 'an empty list',
-      target: ARRAY_FIELD,
+      target: MOCK_ARRAY_FIELD,
       value: [],
       expected: REPORTED,
     },
@@ -62,7 +63,7 @@ describe(CONTENT_RULE.REQUIRED, () => {
     },
     {
       case: 'an image with alt text and a focal point but no asset',
-      target: IMAGE_FIELD,
+      target: MOCK_IMAGE_FIELD,
       value: { alt: MOCK_TEXT, hotspot: { x: 0 } },
       expected: REPORTED,
     },
@@ -80,11 +81,11 @@ describe(CONTENT_RULE.REQUIRED, () => {
     },
     {
       case: 'an image with an asset',
-      target: IMAGE_FIELD,
-      value: { asset: { _ref: MOCK_REF } },
+      target: MOCK_IMAGE_FIELD,
+      value: { asset: MOCK_REFERENCE },
       expected: PASSED,
     },
-    { case: 'a zero', target: NUMBER_FIELD, value: 0, expected: PASSED },
+    { case: 'a zero', target: MOCK_NUMBER_FIELD, value: 0, expected: PASSED },
     {
       case: 'a false switch',
       target: field.boolean(),
@@ -110,7 +111,9 @@ describe.each([
       value: Array.from({ length: under }, () => MOCK_TEXT),
     },
   ])('reports $case beyond the limit', ({ value }) => {
-    expect(check(STRING_FIELD, value, MOCK_LIMIT)).toEqual([LIMIT_PARAMS]);
+    expect(check(MOCK_STRING_FIELD, value, MOCK_LIMIT)).toEqual([
+      MOCK_LIMIT_PARAMS,
+    ]);
   });
 
   it.each([
@@ -118,7 +121,7 @@ describe.each([
     { case: 'a value at the limit', value: MOCK_LIMIT },
     { case: UNSET_CASE, value: undefined },
   ])('passes $case', ({ value }) => {
-    expect(check(NUMBER_FIELD, value, MOCK_LIMIT)).toEqual(PASSED);
+    expect(check(MOCK_NUMBER_FIELD, value, MOCK_LIMIT)).toEqual(PASSED);
   });
 });
 
@@ -130,9 +133,9 @@ describe(CONTENT_RULE.MAX_LENGTH, () => {
   it.each([
     {
       case: 'a string over the limit',
-      target: STRING_FIELD,
+      target: MOCK_STRING_FIELD,
       value: toText(MOCK_LIMIT + 1),
-      expected: [LIMIT_PARAMS],
+      expected: [MOCK_LIMIT_PARAMS],
     },
     {
       case: 'one language over the limit',
@@ -141,7 +144,7 @@ describe(CONTENT_RULE.MAX_LENGTH, () => {
         mockLocalizedEntry(EN, toText(MOCK_LIMIT)),
         mockLocalizedEntry(NL, toText(MOCK_LIMIT + 1)),
       ],
-      expected: [LIMIT_PARAMS],
+      expected: [MOCK_LIMIT_PARAMS],
     },
     {
       case: 'every language within the limit',
@@ -162,11 +165,11 @@ describe(CONTENT_RULE.UNIQUE, () => {
 
     expect(
       check(
-        ARRAY_FIELD,
+        MOCK_ARRAY_FIELD,
         [
-          { _key: first, _ref: MOCK_REF },
-          { _key: mockContentKey(), _ref: MOCK_TEXT },
-          { _key: second, _ref: MOCK_REF },
+          { _key: first, ...MOCK_REFERENCE },
+          { _key: mockContentKey(), ...mockReference() },
+          { _key: second, ...MOCK_REFERENCE },
         ],
         0,
       ),
@@ -174,7 +177,7 @@ describe(CONTENT_RULE.UNIQUE, () => {
   });
 
   it('passes distinct members', () => {
-    expect(check(ARRAY_FIELD, [MOCK_TEXT, MOCK_REF], 0)).toEqual(PASSED);
+    expect(check(MOCK_ARRAY_FIELD, [MOCK_TEXT, MOCK_HOST], 0)).toEqual(PASSED);
   });
 });
 
@@ -184,7 +187,7 @@ describe(CONTENT_RULE.INTEGER, () => {
     { case: 'a whole number', value: MOCK_LIMIT, expected: PASSED },
   ])(REPORTS_CASE, ({ value, expected }) => {
     expect(
-      builtInRuleChecks[CONTENT_RULE.INTEGER](NUMBER_FIELD, value, 0),
+      builtInRuleChecks[CONTENT_RULE.INTEGER](MOCK_NUMBER_FIELD, value, 0),
     ).toEqual(expected);
   });
 });
@@ -199,7 +202,7 @@ describe(CONTENT_RULE.PRECISION, () => {
     { case: 'decimals within the limit', value: 1.23, expected: PASSED },
   ])(REPORTS_CASE, ({ value, expected }) => {
     expect(
-      builtInRuleChecks[CONTENT_RULE.PRECISION](NUMBER_FIELD, value, 2),
+      builtInRuleChecks[CONTENT_RULE.PRECISION](MOCK_NUMBER_FIELD, value, 2),
     ).toEqual(expected);
   });
 });
@@ -211,7 +214,7 @@ describe(CONTENT_RULE.URI, () => {
   it.each([
     {
       case: 'text that is not a link',
-      target: STRING_FIELD,
+      target: MOCK_STRING_FIELD,
       value: MOCK_HOST,
       expected: REPORTED,
     },
@@ -223,7 +226,7 @@ describe(CONTENT_RULE.URI, () => {
     },
     {
       case: 'a web link by default',
-      target: STRING_FIELD,
+      target: MOCK_STRING_FIELD,
       value: MOCK_HTTPS_URL,
       expected: PASSED,
     },
@@ -235,7 +238,7 @@ describe(CONTENT_RULE.URI, () => {
     },
     {
       case: UNSET_CASE,
-      target: STRING_FIELD,
+      target: MOCK_STRING_FIELD,
       value: undefined,
       expected: PASSED,
     },

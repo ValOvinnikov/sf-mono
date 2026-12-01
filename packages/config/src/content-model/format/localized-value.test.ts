@@ -21,7 +21,6 @@ const MOCK_ENGLISH_TEXT = faker.lorem.sentence();
 const MOCK_DUTCH_TEXT = faker.lorem.paragraph();
 const MOCK_BLOCK_TEXT = faker.lorem.words();
 const MOCK_BLOCKS = [mockTextBlock(MOCK_BLOCK_TEXT)];
-const MOCK_BLANK = ' ';
 const READS_AS_EMPTY = 'reads $case as empty';
 const NO_ENTRY_CASE = 'a language with no entry';
 
@@ -71,7 +70,7 @@ describe(readLocalizedString, () => {
   });
 
   it.each([
-    { case: 'a blank value', value: [mockLocalizedEntry(NL, MOCK_BLANK)] },
+    { case: 'a blank value', value: [mockLocalizedEntry(NL, ' ')] },
     { case: 'a value that is not text', value: [mockLocalizedEntry(NL, 1)] },
     { case: 'a null entry', value: [null] },
     { case: 'a value that is not a list', value: MOCK_DUTCH_TEXT },
@@ -85,7 +84,7 @@ describe(readLocalizedStrings, () => {
     expect(
       readLocalizedStrings([
         mockLocalizedEntry(EN, MOCK_ENGLISH_TEXT),
-        mockLocalizedEntry(NL, MOCK_BLANK),
+        mockLocalizedEntry(NL, ' '),
       ]),
     ).toEqual([MOCK_ENGLISH_TEXT]);
   });
@@ -101,7 +100,7 @@ describe(readLocalizedBlockText, () => {
   it.each([
     {
       case: 'blocks with no words',
-      value: [mockLocalizedEntry(NL, [mockTextBlock(MOCK_BLANK)])],
+      value: [mockLocalizedEntry(NL, [mockTextBlock(' ')])],
     },
     { case: NO_ENTRY_CASE, value: [] },
   ])(READS_AS_EMPTY, ({ value }) => {

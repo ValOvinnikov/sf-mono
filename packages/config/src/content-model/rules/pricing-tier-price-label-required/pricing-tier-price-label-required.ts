@@ -4,7 +4,7 @@ import {
   reportWhen,
   type TRuleCheck,
 } from '@shinefold/config/content-model/format';
-import { isPricingTierLinked } from '@shinefold/config/content-model/rules/is-pricing-tier-linked/is-pricing-tier-linked';
+import { isPricingTierLinked } from '@shinefold/config/content-model/rules/is-pricing-tier-linked';
 import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 
 export const checkPricingTierPriceLabelRequired: TRuleCheck = ({

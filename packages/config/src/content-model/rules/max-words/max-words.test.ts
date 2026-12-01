@@ -32,6 +32,12 @@ describe(checkMaxWords, () => {
       value: [mockTextBlock(toWords(MOCK_LIMIT))],
     },
     { case: 'unset blocks', value: undefined },
+    { case: 'a null block', value: [null] },
+    {
+      case: 'a block whose children are not a list',
+      value: [{ _type: 'block', children: {} }],
+    },
+    { case: 'a null span', value: [{ _type: 'block', children: [null] }] },
   ])('passes $case', ({ value }) => {
     expect(
       checkMaxWords(mockRuleScope({ value, params: { limit: MOCK_LIMIT } })),

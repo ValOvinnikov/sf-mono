@@ -7,8 +7,9 @@ import { hasLength, isString } from '@shinefold/utils/primitives';
 
 const toHostParams = (value: string): TContentRuleParams => {
   const trimmed = value.trim();
+  const host = URL.canParse(trimmed) ? new URL(trimmed).hostname : '';
 
-  return URL.canParse(trimmed) ? { host: new URL(trimmed).hostname } : {};
+  return hasLength(host) ? { host } : {};
 };
 
 export const checkEmbedUrl: TRuleCheck = ({ value }) =>

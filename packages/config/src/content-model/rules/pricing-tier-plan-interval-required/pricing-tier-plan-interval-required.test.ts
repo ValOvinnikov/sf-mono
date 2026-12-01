@@ -7,19 +7,19 @@ import {
 
 import { checkPricingTierPlanIntervalRequired } from './pricing-tier-plan-interval-required';
 
-const LINKED_TIER = { platformPlan: TENANT_PLAN.GROWTH };
+const MOCK_LINKED_TIER = { platformPlan: TENANT_PLAN.GROWTH };
 
 describe(checkPricingTierPlanIntervalRequired, () => {
   it.each([
     {
       case: 'a linked tier with no interval',
-      parent: LINKED_TIER,
+      parent: MOCK_LINKED_TIER,
       value: undefined,
       expected: [{}],
     },
     {
       case: 'a linked tier with an interval',
-      parent: LINKED_TIER,
+      parent: MOCK_LINKED_TIER,
       value: PLATFORM_PLAN_INTERVAL.MONTH,
       expected: [],
     },

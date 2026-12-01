@@ -7,3 +7,4 @@ export * from './field-types';
 export * from './localized-value';
 export * from './new-document';
 export * from './rule';
+export * from './text-blocks';

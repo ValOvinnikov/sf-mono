@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import {
   mockLocalizedEntry,
+  mockReference,
   mockRuleScope,
 } from '@shinefold/config/testing/content-model/content-value';
 
@@ -10,7 +11,7 @@ import { checkImageAltFilled } from './image-alt-filled';
 
 faker.seed(8368);
 
-const MOCK_ASSET = { _ref: faker.string.alphanumeric(20) };
+const MOCK_ASSET = mockReference();
 const MOCK_ALT = [mockLocalizedEntry(LOCALE_ISO_CODES.EN, faker.lorem.words())];
 
 describe(checkImageAltFilled, () => {

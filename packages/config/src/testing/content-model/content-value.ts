@@ -7,6 +7,8 @@ import { mockContentModelContext } from './content-model-context';
 
 export const mockContentKey = (): string => faker.string.alphanumeric(12);
 
+export const mockReference = () => ({ _ref: faker.string.alphanumeric(20) });
+
 export const mockLocalizedEntry = <TValue>(
   language: TLocaleIsoCode,
   value: TValue,

@@ -8,6 +8,9 @@ import {
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined, TNullable } from '@shinefold/config/types';
 
+import type { TContentValue } from './content-model-context';
+import { readTextBlocks } from './text-blocks';
+
 type TLocalizedEntry<TValue> = { language?: string; value?: TValue };
 
 export const getLocalizedValue = <TValue>(
@@ -16,9 +19,7 @@ export const getLocalizedValue = <TValue>(
 ): TMaybeUndefined<TValue> =>
   entries?.find((entry) => entry.language === language)?.value;
 
-const readLocalizedEntries = (
-  value: unknown,
-): readonly Readonly<Record<string, unknown>>[] =>
+const readLocalizedEntries = (value: unknown): readonly TContentValue[] =>
   Array.isArray(value) ? value.filter(isPlainObject) : [];
 
 const isFilledString = (value: unknown): value is string =>
@@ -50,7 +51,7 @@ export const readLocalizedBlockText = (
   language: TLocaleIsoCode,
 ): TMaybeUndefined<string> => {
   const blocks = readLocalizedValue(value, language);
-  const text = Array.isArray(blocks) ? portableTextToPlainText(blocks) : '';
+  const text = portableTextToPlainText(readTextBlocks(blocks));
 
   return hasLength(text) ? text : undefined;
 };

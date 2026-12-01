@@ -15,8 +15,7 @@ faker.seed(8368);
 const { EN, NL } = LOCALE_ISO_CODES;
 
 const MOCK_TEXT = faker.lorem.words();
-const MOCK_BLANK = ' ';
-const REQUIRES_TEXT = { isTextRequired: true };
+const MOCK_REQUIRES_TEXT = { isTextRequired: true };
 
 describe(checkDefaultLanguageFilled, () => {
   it.each([
@@ -28,7 +27,7 @@ describe(checkDefaultLanguageFilled, () => {
     },
     {
       case: 'blank text',
-      value: [mockLocalizedEntry(EN, MOCK_BLANK)],
+      value: [mockLocalizedEntry(EN, ' ')],
       params: {},
       expected: [{}],
     },
@@ -54,19 +53,34 @@ describe(checkDefaultLanguageFilled, () => {
     {
       case: 'blocks with words when words are required',
       value: [mockLocalizedEntry(EN, [mockTextBlock(MOCK_TEXT)])],
-      params: REQUIRES_TEXT,
+      params: MOCK_REQUIRES_TEXT,
       expected: [],
     },
     {
       case: 'blank blocks when words are required',
       value: [mockLocalizedEntry(EN, [mockTextBlock('')])],
-      params: REQUIRES_TEXT,
+      params: MOCK_REQUIRES_TEXT,
       expected: [{}],
     },
   ])('reads $case', ({ value, params, expected }) => {
     expect(
       checkDefaultLanguageFilled(mockRuleScope({ value, params })),
     ).toEqual(expected);
+  });
+
+  it.each([
+    { case: 'a null block', blocks: [null] },
+    { case: 'children that are not a list', blocks: [{ children: 'x' }] },
+    { case: 'a null span', blocks: [{ children: [null] }] },
+  ])('reports malformed blocks holding $case as unfilled', ({ blocks }) => {
+    expect(
+      checkDefaultLanguageFilled(
+        mockRuleScope({
+          value: [mockLocalizedEntry(EN, blocks)],
+          params: MOCK_REQUIRES_TEXT,
+        }),
+      ),
+    ).toEqual([{}]);
   });
 
   it('answers from the default language the context gives', () => {
