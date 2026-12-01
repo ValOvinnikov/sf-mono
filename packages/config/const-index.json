@@ -15212,6 +15212,14 @@
         "file": "apps/worker/src/constants/owner-access.ts"
       }
     ],
+    "owner_access.sweep_skipped": [
+      {
+        "ref": "OWNER_ACCESS_LOG.SWEEP_SKIPPED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
     "LIST_TENANTS": [
       {
         "ref": "OWNER_ACCESS_SWEEP_STEP.LIST_TENANTS",

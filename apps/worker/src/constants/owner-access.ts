@@ -1,5 +1,7 @@
 export const OWNER_ACCESS_RUN_CHECKS = 30;
 export const OWNER_ACCESS_SWEEP_CHECKS = 1;
+export const OWNER_ACCESS_SWEEP_DEFAULT_INTERVAL_HOURS = 1;
+export const OWNER_ACCESS_SWEEP_MAX_INTERVAL_HOURS = 24;
 export const OWNER_ACCESS_POLL_INTERVAL_MS = 60_000;
 export const OWNER_ACCESS_STALE_RUN_AFTER_MS =
   1.5 * OWNER_ACCESS_RUN_CHECKS * OWNER_ACCESS_POLL_INTERVAL_MS;
@@ -24,6 +26,7 @@ export const OWNER_ACCESS_LOG = {
   SWEEP_STEP_STARTED: 'owner_access.sweep_step_started',
   SWEEP_STEP_DONE: 'owner_access.sweep_step_done',
   SWEEP_FINISHED: 'owner_access.sweep_finished',
+  SWEEP_SKIPPED: 'owner_access.sweep_skipped',
 } as const;
 export const OWNER_ACCESS_SWEEP_STEP = {
   LIST_TENANTS: 'LIST_TENANTS',
