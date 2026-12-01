@@ -1,6 +1,6 @@
 import { getPageSlugs } from '@shinefold/service/features/pages/landing/adaptor/detail-page-params/loader';
 import { getRedirect } from '@shinefold/service/features/pages/landing/adaptor/redirect/loader';
-import type { TTenantSanityContext } from '@shinefold/service/sanity/query/query';
+import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
 import type { TPageQueryPageParams } from '@shinefold/service/shared/types/page/page-query-page-params';
 import { safeAsync } from '@shinefold/utils';
 
@@ -12,12 +12,12 @@ export function createLandingPageService() {
       getPage: safeAsync(getPage),
       getPageSlugs: safeAsync(
         (
-          tenant: TTenantSanityContext,
+          tenant: TTenantContentContext,
           locales: TPageQueryPageParams['locales'],
         ) => getPageSlugs(tenant, locales),
       ),
       getRedirect: safeAsync(
-        (segments: string[], tenant: TTenantSanityContext) =>
+        (segments: string[], tenant: TTenantContentContext) =>
           getRedirect(segments, tenant),
       ),
     },

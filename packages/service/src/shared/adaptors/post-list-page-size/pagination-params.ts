@@ -1,5 +1,5 @@
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type { TTenantSanityContext } from '@shinefold/service/sanity/query/query';
+import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
 import {
   toPaginationParams,
   type TPaginationParam,
@@ -16,7 +16,7 @@ type TPaginatedPage = {
 
 export async function getPaginationParamsWithPageSizes(
   pages: TPaginatedPage[],
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TPaginationParam[]> {
   const pageSizes = await getFirstPostListPageSizes(
     pages.map(({ moduleRefs }) => moduleRefs),

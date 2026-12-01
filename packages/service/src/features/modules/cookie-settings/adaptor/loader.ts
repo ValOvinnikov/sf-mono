@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { cookieSettingsModuleQuery } from './query';
@@ -10,12 +10,12 @@ import type { TCookieSettingsModule } from './types';
 
 export async function getCookieSettings(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TCookieSettingsModule> {
   const raw = await runQuery(cookieSettingsModuleQuery, {
     parameters: { id },
     tenant,
-    ...isr(['modules:cookieSettings', `module:${id}`], tenant.projectId),
+    ...isr(['modules:cookieSettings', `module:${id}`], tenant),
   });
 
   return toCookieSettingsModule(raw);

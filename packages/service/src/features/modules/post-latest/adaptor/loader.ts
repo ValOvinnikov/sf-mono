@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 
@@ -12,20 +12,17 @@ import type { TPostLatestModule } from './types';
 
 export async function getPostLatest(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TPostLatestModule> {
   const raw = await runQuery(postLatestModuleQuery, {
     parameters: { id },
     tenant,
-    ...isr(['modules:postLatest', `module:${id}`], tenant.projectId),
+    ...isr(['modules:postLatest', `module:${id}`], tenant),
   });
 
   const rawPosts = await runQuery(postLatestModulePostsQuery(raw.limit), {
     tenant,
-    ...isr(
-      ['posts', 'author', 'topic', ...LINK_TARGET_CACHE_TAGS],
-      tenant.projectId,
-    ),
+    ...isr(['posts', 'author', 'topic', ...LINK_TARGET_CACHE_TAGS], tenant),
   });
 
   return toPostLatestModule(raw, rawPosts);

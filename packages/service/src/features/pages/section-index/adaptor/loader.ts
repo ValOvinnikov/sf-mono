@@ -2,7 +2,7 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { buildLocaleQueryParams } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
 
@@ -12,21 +12,21 @@ import type { TSectionIndexPageDocument, TSectionIndexType } from './types';
 
 const SECTION_INDEX_CACHE: Record<
   TSectionIndexType,
-  (projectId: string) => ReturnType<typeof isr>
+  (tenant: TTenantContentContext) => ReturnType<typeof isr>
 > = {
-  page_privacyIndex: (projectId) =>
-    isr(['page_privacyIndex', 'template_privacyIndex'], projectId),
-  page_legalIndex: (projectId) =>
-    isr(['page_legalIndex', 'template_legalIndex'], projectId),
+  page_privacyIndex: (tenant) =>
+    isr(['page_privacyIndex', 'template_privacyIndex'], tenant),
+  page_legalIndex: (tenant) =>
+    isr(['page_legalIndex', 'template_legalIndex'], tenant),
 };
 
 export async function getSectionIndexPageDocument(
   type: TSectionIndexType,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<TSectionIndexPageDocument>> {
   const raw = await runQuery(sectionIndexPageQuery(type), {
     tenant,
-    ...SECTION_INDEX_CACHE[type](tenant.projectId),
+    ...SECTION_INDEX_CACHE[type](tenant),
   });
   if (!raw) return undefined;
 

@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 import type { TPostCard } from '@shinefold/service/shared/transformers/post/to-post-card';
@@ -16,12 +16,12 @@ import { toRelatedPosts } from './transformer';
 export async function getRelatedPosts(
   postId: string,
   limit: number,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TPostCard[]> {
   const anchor = await runQuery(relatedPostAnchorQuery, {
     parameters: { postId },
     tenant,
-    ...isr(['posts', 'topic', 'tag'], tenant.projectId),
+    ...isr(['posts', 'topic', 'tag'], tenant),
   });
 
   const tagIds = (anchor?.tagIds ?? []).map((tag) => tag._id);
@@ -34,7 +34,7 @@ export async function getRelatedPosts(
           tenant,
           ...isr(
             ['posts', 'author', 'topic', 'tag', ...LINK_TARGET_CACHE_TAGS],
-            tenant.projectId,
+            tenant,
           ),
         })
       : Promise.resolve([]),
@@ -46,7 +46,7 @@ export async function getRelatedPosts(
             tenant,
             ...isr(
               ['posts', 'author', 'topic', ...LINK_TARGET_CACHE_TAGS],
-              tenant.projectId,
+              tenant,
             ),
           },
         )

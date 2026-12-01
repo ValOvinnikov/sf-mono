@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 
 import { sectionPagesModuleQuery } from './query';
@@ -10,12 +10,12 @@ import type { TSectionPagesModuleDocument } from './types';
 
 export async function getSectionPagesModuleDocument(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TSectionPagesModuleDocument> {
   const raw = await runQuery(sectionPagesModuleQuery, {
     parameters: { id },
     tenant,
-    ...isr(['modules:sectionPages', `module:${id}`], tenant.projectId),
+    ...isr(['modules:sectionPages', `module:${id}`], tenant),
   });
 
   return toSectionPagesModuleDocument(raw);

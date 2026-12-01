@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 
@@ -11,14 +11,14 @@ import type { TFaqModule } from './types';
 
 export async function getFaqModule(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TFaqModule> {
   const raw = await runQuery(faqModuleQuery, {
     parameters: { id },
     tenant,
     ...isr(
       ['modules:faq', `module:${id}`, 'block_faq', ...LINK_TARGET_CACHE_TAGS],
-      tenant.projectId,
+      tenant,
     ),
   });
 

@@ -1,7 +1,7 @@
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
 
@@ -11,7 +11,7 @@ import type { TPostFeaturedModule } from './types';
 
 export async function getPostFeatured(
   id: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TPostFeaturedModule> {
   const raw = await runQuery(postFeaturedModuleQuery, {
     parameters: { id },
@@ -25,7 +25,7 @@ export async function getPostFeatured(
         'topic',
         ...LINK_TARGET_CACHE_TAGS,
       ],
-      tenant.projectId,
+      tenant,
     ),
   });
 
