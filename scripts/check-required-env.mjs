@@ -77,6 +77,7 @@ export const ENV_FILES = [
   'apps/platform/src/utils/worker-secrets-env/worker-secrets-env.ts',
   'apps/platform/src/utils/support-env/support-env.ts',
   'apps/worker/src/utils/env/env.ts',
+  'apps/worker/src/utils/owner-access-sweep-env/owner-access-sweep-env.ts',
   'packages/service/src/utils/env/env.ts',
   'packages/db/src/utils/env/env.ts',
   'packages/auth/src/utils/env/env.ts',

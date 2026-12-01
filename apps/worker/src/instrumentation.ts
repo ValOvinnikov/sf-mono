@@ -3,5 +3,6 @@ export async function register(): Promise<void> {
     const { registerLokiSink } =
       await import('@worker/utils/register-loki-sink/register-loki-sink');
     registerLokiSink();
+    await import('@worker/utils/owner-access-sweep-env/owner-access-sweep-env');
   }
 }

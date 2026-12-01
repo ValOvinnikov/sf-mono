@@ -38,6 +38,10 @@ const PLATFORM_SUPPORT_ENV_FILE = join(
   'apps/platform/src/utils/support-env/support-env.ts',
 );
 const WORKER_ENV_FILE = join(repoRoot, 'apps/worker/src/utils/env/env.ts');
+const WORKER_OWNER_ACCESS_SWEEP_ENV_FILE = join(
+  repoRoot,
+  'apps/worker/src/utils/owner-access-sweep-env/owner-access-sweep-env.ts',
+);
 const SERVICE_ENV_FILE = join(
   repoRoot,
   'packages/service/src/utils/env/env.ts',
@@ -137,7 +141,10 @@ export const APPS = [
       AUTH_ENV_FILE,
     ],
   },
-  { label: 'worker', files: [WORKER_ENV_FILE, DB_ENV_FILE] },
+  {
+    label: 'worker',
+    files: [WORKER_ENV_FILE, WORKER_OWNER_ACCESS_SWEEP_ENV_FILE, DB_ENV_FILE],
+  },
 ];
 
 export const collectDeclaredVars = (files, parseFn = (f) => parse(f)) => {

@@ -2,7 +2,7 @@ import { OWNER_ACCESS_LOG } from '@worker/constants/owner-access';
 import { cronRequest } from '@worker/testing/cron/fixtures';
 import { MOCK_WORKER_ORIGIN } from '@worker/testing/enqueue/fixtures';
 import { runCronSweep } from '@worker/utils/cron-request/cron-request';
-import { runOwnerAccessSweep } from '@worker/utils/owner-access-sweep/run-owner-access-sweep';
+import { runDueOwnerAccessSweep } from '@worker/utils/owner-access-sweep/run-due-owner-access-sweep';
 
 import { GET } from './route';
 
@@ -20,7 +20,7 @@ describe('GET /api/owner-access-sweep', () => {
         notConfigured: OWNER_ACCESS_LOG.SWEEP_NOT_CONFIGURED,
         failed: OWNER_ACCESS_LOG.SWEEP_FAILED,
       },
-      runOwnerAccessSweep,
+      runDueOwnerAccessSweep,
     );
   });
 });

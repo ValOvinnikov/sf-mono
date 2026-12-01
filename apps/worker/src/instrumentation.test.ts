@@ -11,6 +11,8 @@ vi.mock('@shinefold/insight', () => ({
 }));
 vi.mock('@worker/utils/env/env');
 
+const MOCK_INVALID_INTERVAL_HOURS = '5';
+
 describe(register, () => {
   beforeEach(() => {
     Object.assign(env, MOCK_LOKI_ENV);
@@ -30,5 +32,17 @@ describe(register, () => {
     await register();
 
     expect(registerLogSink).not.toHaveBeenCalled();
+  });
+
+  it('fails in the Node.js runtime on an invalid owner-access sweep interval', async () => {
+    vi.resetModules();
+    vi.stubEnv('NEXT_RUNTIME', 'nodejs');
+    vi.stubEnv('SKIP_ENV_VALIDATION', '');
+    vi.stubEnv(
+      'OWNER_ACCESS_SWEEP_INTERVAL_HOURS',
+      MOCK_INVALID_INTERVAL_HOURS,
+    );
+
+    await expect(register()).rejects.toThrow();
   });
 });
