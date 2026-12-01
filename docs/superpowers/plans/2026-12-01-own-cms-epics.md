@@ -85,10 +85,13 @@ Titles are the proposed issue titles. Counts are PRs.
 - `feat(db)`: references table kept in step on every write, answering "what
   uses this document".
 - `feat(db)`: asset records (dimensions, blur placeholder, size, alt text).
-- `feat(db)`: a content version per tenant that changes on every publish.
-- `feat(config)`: the per-tenant content-source switch.
-- `feat(worker)`: the QA fixture seed and the starter content write to
-  Postgres for a tenant on the new source.
+- `feat(db)`: a tenant records its content source (the dev-only switch) and a
+  content version that changes on every publish.
+- `feat(worker)`: the starter content is written to Postgres for a tenant on
+  the new source.
+- `feat(db)`: the QA fixture seed fills a Postgres tenant.
+
+Design: `docs/superpowers/specs/2026-12-01-own-cms-content-store-design.md`.
 
 Done: a QA tenant on the new source holds the same documents as its Sanity
 twin. Not `cloud-ok`: each table needs a generated migration.
