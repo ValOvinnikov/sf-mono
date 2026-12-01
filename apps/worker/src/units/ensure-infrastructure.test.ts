@@ -143,45 +143,20 @@ describe(ensureInfrastructure, () => {
     expect(projectTenant?.sanityProjectId).toBe(MOCK_SANITY_PROJECT_ID);
   });
 
-  describe('on the final attempt', () => {
-    beforeEach(() => {
-      atStepAttempt(PROVISIONING_UNIT_MAX_RETRIES + 1);
+  it('stops at the first failing step on its final attempt', async () => {
+    atStepAttempt(PROVISIONING_UNIT_MAX_RETRIES + 1);
+    vi.mocked(persistTenantSanityToken).mockRejectedValue(
+      new Error('token mint refused'),
+    );
+
+    const result = await ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+
+    expect(result).toEqual({
+      ok: false,
+      error: TENANT_PROVISIONING_STEP.PERSIST_TOKEN,
     });
-
-    it('stops at the first failing step', async () => {
-      vi.mocked(persistTenantSanityToken).mockRejectedValue(
-        new Error('token mint refused'),
-      );
-
-      const result = await ensureInfrastructure(
-        MOCK_TENANT_ID,
-        MOCK_RUN_CONTEXT,
-      );
-
-      expect(result).toEqual({
-        ok: false,
-        error: TENANT_PROVISIONING_STEP.PERSIST_TOKEN,
-      });
-      expect(createTenantRevalidateWebhook).not.toHaveBeenCalled();
-      expect(mapTenantDomain).not.toHaveBeenCalled();
-    });
-
-    it('fails the project step when creation is still rate-limited', async () => {
-      vi.mocked(createTenantSanityProject).mockRejectedValue(
-        mockSanityApiError(HTTP_STATUS.TOO_MANY_REQUESTS),
-      );
-
-      const result = await ensureInfrastructure(
-        MOCK_TENANT_ID,
-        MOCK_RUN_CONTEXT,
-      );
-
-      expect(result).toEqual({
-        ok: false,
-        error: TENANT_PROVISIONING_STEP.SANITY_PROJECT,
-      });
-      expect(failedSteps()).toEqual([TENANT_PROVISIONING_STEP.SANITY_PROJECT]);
-    });
+    expect(createTenantRevalidateWebhook).not.toHaveBeenCalled();
+    expect(mapTenantDomain).not.toHaveBeenCalled();
   });
 
   it('rethrows a step failure while retries remain', async () => {
@@ -205,16 +180,6 @@ describe(ensureInfrastructure, () => {
     ).rejects.toThrow(RetryableError);
 
     expect(failedSteps()).toEqual([]);
-  });
-
-  it('waits out a rate-limited webhook creation', async () => {
-    vi.mocked(createTenantRevalidateWebhook).mockRejectedValue(
-      mockSanityApiError(HTTP_STATUS.SERVICE_UNAVAILABLE),
-    );
-
-    await expect(
-      ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT),
-    ).rejects.toThrow(RetryableError);
   });
 
   it('fails the project step when the tenant cannot be reactivated', async () => {

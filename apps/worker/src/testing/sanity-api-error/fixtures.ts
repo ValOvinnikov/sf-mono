@@ -1,4 +1,4 @@
-import type { THttpStatus } from '@shinefold/config';
+import type { THttpStatus } from '@shinefold/config/constants';
 import { SanityApiError } from '@shinefold/db/utils/sanity-management-client/sanity-api-error';
 import { RETRY_AFTER_HEADER } from '@worker/constants/retry-after';
 

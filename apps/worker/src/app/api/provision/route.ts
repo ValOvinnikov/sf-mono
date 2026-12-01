@@ -2,7 +2,7 @@ import { ERROR_CODE, HTTP_STATUS } from '@shinefold/config/constants';
 import { beginTenantProvisioning } from '@shinefold/db/queries/tenants';
 import { sanitizeLogMessage } from '@shinefold/insight';
 import { ENQUEUE_ERROR } from '@worker/constants/enqueue-error';
-import { PROVISIONING_BEGIN_FAILED_EVENT } from '@worker/constants/provisioning';
+import { PROVISIONING_LOG } from '@worker/constants/provisioning';
 import { logger } from '@worker/utils/logger/logger';
 import { markRunNotStarted } from '@worker/utils/provisioning-report/provisioning-report';
 import {
@@ -22,7 +22,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     began = await beginTenantProvisioning(tenantId);
   } catch (error) {
-    logger.error(PROVISIONING_BEGIN_FAILED_EVENT, {
+    logger.error(PROVISIONING_LOG.BEGIN_FAILED, {
       tenantId,
       error: sanitizeLogMessage(error),
     });
@@ -41,7 +41,7 @@ export async function POST(request: Request): Promise<Response> {
     if (began.error === ERROR_CODE.DB_NOT_FOUND) {
       return respondError(HTTP_STATUS.NOT_FOUND, ENQUEUE_ERROR.NOT_FOUND);
     }
-    logger.error(PROVISIONING_BEGIN_FAILED_EVENT, {
+    logger.error(PROVISIONING_LOG.BEGIN_FAILED, {
       tenantId,
       error: began.error,
     });

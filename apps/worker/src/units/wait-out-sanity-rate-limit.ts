@@ -26,8 +26,10 @@ function delayedRetry(error: unknown, ctx: TUnitContext): unknown {
     SANITY_RATE_LIMIT_BASE_DELAY_MS * 2 ** (attempt - 1),
     SANITY_RATE_LIMIT_MAX_DELAY_MS,
   );
+  const retryAt = readRetryAfter(error);
+  const waitMs = retryAt ? retryAt.getTime() - Date.now() : backoffMs;
   return new RetryableError(error.message, {
-    retryAfter: readRetryAfter(error) ?? backoffMs,
+    retryAfter: Math.min(waitMs, SANITY_RATE_LIMIT_MAX_DELAY_MS),
   });
 }
 
