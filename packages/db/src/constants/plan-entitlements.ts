@@ -1,4 +1,6 @@
 import {
+  BYTES_PER_GB,
+  BYTES_PER_MB,
   MODULE_PACK,
   TENANT_PLAN,
   type TGrantablePresetId,
@@ -22,9 +24,7 @@ export type TPlanEntitlements = {
   mediaUploadBytes: number;
 };
 
-const MB = 1024 * 1024;
-const GB = 1024 * MB;
-const MEDIA_UPLOAD_BYTES = 10 * MB;
+const MEDIA_UPLOAD_BYTES = 10 * BYTES_PER_MB;
 
 const BASE_LOOK_FIELDS: readonly TLookField[] = [
   LOOK_FIELD.PRESET,
@@ -47,7 +47,7 @@ export const PLAN_ENTITLEMENTS: Record<TTenantPlan, TPlanEntitlements> = {
     hasOwnAnalytics: false,
     seats: 1,
     takeawaysPerMonth: 5,
-    mediaStorageBytes: 500 * MB,
+    mediaStorageBytes: 500 * BYTES_PER_MB,
     mediaUploadBytes: MEDIA_UPLOAD_BYTES,
   },
   [TENANT_PLAN.STARTER]: {
@@ -60,7 +60,7 @@ export const PLAN_ENTITLEMENTS: Record<TTenantPlan, TPlanEntitlements> = {
     hasOwnAnalytics: true,
     seats: 1,
     takeawaysPerMonth: 20,
-    mediaStorageBytes: 5 * GB,
+    mediaStorageBytes: 5 * BYTES_PER_GB,
     mediaUploadBytes: MEDIA_UPLOAD_BYTES,
   },
   [TENANT_PLAN.GROWTH]: {
@@ -73,7 +73,7 @@ export const PLAN_ENTITLEMENTS: Record<TTenantPlan, TPlanEntitlements> = {
     hasOwnAnalytics: true,
     seats: 3,
     takeawaysPerMonth: 100,
-    mediaStorageBytes: 20 * GB,
+    mediaStorageBytes: 20 * BYTES_PER_GB,
     mediaUploadBytes: MEDIA_UPLOAD_BYTES,
   },
 };

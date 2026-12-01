@@ -9,6 +9,7 @@ export * from './billing-interval';
 export * from './brand-tagline';
 export * from './busy-button';
 export * from './button-shape';
+export * from './byte-size';
 export * from './cache';
 export * from './capability';
 export * from './card-image-shape';
