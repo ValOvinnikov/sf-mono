@@ -237,7 +237,10 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   Leads page's title lookup shares) for the draft's public path. Every page
   type has one; a one-per-language page with no language takes the site's
   default language, and a non-page document or a page with no slug yet has
-  none. It then signs
+  none. `apps/web` has a draft render for every page type at that path
+  (home, landing page, post, the blog, topics, tags, privacy and legal
+  indexes, a topic, a tag, a privacy or legal document, the cookie
+  statement); a paginated index or archive previews its first page. It then signs
   `{ tenantId, path, expiresAt }` with `@shinefold/utils/preview-token` under
   `PREVIEW_LINK_SECRET`, valid for five minutes. The frame's address is the
   tenant's main address (`siteUrl`, a custom domain when that is the primary
