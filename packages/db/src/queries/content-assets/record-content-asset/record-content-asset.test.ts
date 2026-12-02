@@ -1,3 +1,4 @@
+import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import { listContentAssetsByIds } from '@shinefold/db/queries/content-assets/list-content-assets-by-ids';
 import { listContentAssetsPage } from '@shinefold/db/queries/content-assets/list-content-assets-page';
 import * as schema from '@shinefold/db/schema';
@@ -13,10 +14,7 @@ import {
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
-import {
-  CONTENT_ASSET_ID_PREFIX,
-  recordContentAsset,
-} from './record-content-asset';
+import { recordContentAsset } from './record-content-asset';
 
 vi.mock('@shinefold/db/client');
 

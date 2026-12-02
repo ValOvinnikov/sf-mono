@@ -1,11 +1,10 @@
 import { getDb } from '@shinefold/db/client';
+import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import {
   contentAssets,
   type TContentAssetRow,
   type TNewContentAsset,
 } from '@shinefold/db/schema/content-assets';
-
-export const CONTENT_ASSET_ID_PREFIX = 'image-';
 
 export type TContentAssetUpload = Pick<
   TNewContentAsset,
