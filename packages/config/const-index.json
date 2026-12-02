@@ -1356,6 +1356,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "ICONS.IMAGE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
       }
     ],
     "CODE": [
@@ -2910,6 +2916,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/heading-text.ts"
+      },
+      {
+        "ref": "ICONS.HIGHLIGHT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
       }
     ],
     "origin": [
@@ -3794,6 +3806,64 @@
         "file": "packages/config/src/constants/icon.ts"
       }
     ],
+    "UNDERLINE": [
+      {
+        "ref": "ICONS.UNDERLINE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "NAV_LINK_STYLE.UNDERLINE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/nav-link-style.ts"
+      },
+      {
+        "ref": "VIEW_TABS_VARIANT.UNDERLINE",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
+      }
+    ],
+    "STRIKE_THROUGH": [
+      {
+        "ref": "ICONS.STRIKE_THROUGH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "SUBSCRIPT": [
+      {
+        "ref": "ICONS.SUBSCRIPT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "SUPERSCRIPT": [
+      {
+        "ref": "ICONS.SUPERSCRIPT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "TABLE": [
+      {
+        "ref": "ICONS.TABLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "AVATAR_VARIANT.TABLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/avatar",
+        "file": "apps/platform/src/constants/avatar.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",
@@ -4336,20 +4406,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/module.ts"
-      }
-    ],
-    "UNDERLINE": [
-      {
-        "ref": "NAV_LINK_STYLE.UNDERLINE",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/nav-link-style.ts"
-      },
-      {
-        "ref": "VIEW_TABS_VARIANT.UNDERLINE",
-        "scope": "app:platform",
-        "from": "@platform/constants/view-tabs",
-        "file": "apps/platform/src/constants/view-tabs.ts"
       }
     ],
     "SCHEDULED": [
@@ -7730,14 +7786,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/asset-upload",
         "file": "apps/platform/src/constants/asset-upload.ts"
-      }
-    ],
-    "TABLE": [
-      {
-        "ref": "AVATAR_VARIANT.TABLE",
-        "scope": "app:platform",
-        "from": "@platform/constants/avatar",
-        "file": "apps/platform/src/constants/avatar.ts"
       }
     ],
     "ACCOUNT": [
