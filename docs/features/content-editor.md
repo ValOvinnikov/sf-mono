@@ -9,6 +9,9 @@ code:
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
   - apps/platform/src/utils/content-section-copy/**
+  - apps/platform/src/utils/content-*/**
+  - apps/platform/src/utils/localized-field-value/**
+  - apps/platform/src/server/content-editor/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**
 epics: [8390]
@@ -20,8 +23,9 @@ epics: [8390]
 
 A site on the Postgres content source has no Studio. Its content is edited in
 the platform itself, under a Content section of the sidebar. This page covers
-the section, its routes and who may open them; the list table, the form engine
-and saving arrive with the rest of epic #8390.
+the section, its routes, who may open them and the form a document opens in;
+the list table, the remaining field components and saving arrive with the rest
+of epic #8390.
 
 ## Surfaces and routes
 
@@ -29,7 +33,8 @@ and saving arrive with the rest of epic #8390.
 | ------------------------------------------- | ------------------------------------------------------- |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
 | `/dashboard/content/<section>`              | That section's list (not built yet)                     |
-| `/dashboard/content/<section>/<documentId>` | The document's editor (not built yet)                   |
+| `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
+| `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds More, in the
@@ -41,6 +46,67 @@ and saving arrive with the rest of epic #8390.
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   and Dashboard / More / Topics on a section, with More linked. The operator
   breadcrumb ends the same way after the tenant's name.
+
+## The editor
+
+- A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
+  (`apps/platform/src/constants/content-editor.ts`), which also lists each
+  section's document types. Every section so far opens the standard view,
+  `ContentEditorView`; a later section adds its own view by naming it there.
+- The page loads the draft copy where there is one, else the published one. A
+  document of another tenant, another section or in the trash is a 404, and so
+  is a document path under Site details or Trash.
+- The header shows the document's preview title ("Untitled {type}" when it has
+  none) and its status: Draft (only a draft copy), Published (only a published
+  copy) or Changed (both). Its actions row holds three slots that render
+  nothing yet: the save status, More actions and Publish. Below `md` the
+  Publish slot moves into a sticky bar at the foot of the screen.
+- An archived site shows `ArchivedTenantNotice` and every field read-only.
+
+### The form engine
+
+- `ContentDocumentForm` renders a document from its content-model description
+  (`@shinefold/config/content-model`): one card titled by the type for the
+  fields with no fieldset, then a card per fieldset in the order their fields
+  appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
+  with groups shows a Content/Appearance switch above the cards. A nested
+  object is a group of fields under an `h3`.
+- `ContentDocumentFormProvider` holds the document, its problems and the change
+  handler; `useContentDocumentForm` reads them. `ContentField` renders one
+  field by its path, with its label, help, problem, hidden, read-only and lock
+  rules, and the form renders every field through it, so a view that places
+  fields itself behaves the same.
+- `isHidden` and `isReadOnly` are evaluated on every change; a hidden field
+  keeps its value. A field whose named type is a module the plan leaves out,
+  or whose feature is off, is locked with that reason.
+- A `LOCALIZED` field reads and writes the default language's value, through
+  `useContentField`, which takes the language from the provider.
+- `validateContentDocument` runs on every change. A field's problem shows under
+  it once the field has been left; a warning shows in `platform-warn`.
+- Each field kind maps to one component in
+  `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
+  number, URL, switch, dropdown, radio and segmented choices. Slug, date,
+  reference, both kinds of list, option tiles, image, rich text and code show
+  locked with "You can edit this here soon." until their own tickets.
+- The validation context comes from the tenant on the server
+  (`server/content-editor/build-content-model-context.ts`).
+
+### Copy
+
+Every label, help line, option name and problem message comes from the
+`contentModel` namespace of the platform catalogues:
+
+- `contentModel.<type>.title`, `contentModel.<type>.fieldsets.<name>`;
+- `contentModel.<owner>.fields.<name>.label` and `.help`, where `<owner>` is the
+  type, or the enclosing field's key for an inline object
+  (`settings_site.fields.pricePeriodSuffix.fields.MONTH`); a named object type
+  is keyed by its own name wherever it is used;
+- `….options.<VALUE>` for a choice, except currencies, which take the
+  browser's currency names;
+- `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
+
+A test walks every type reachable from `CONTENT_SECTION_EDITORS` and fails when
+one of its keys is missing from any catalogue.
 
 ## Data
 
@@ -68,11 +134,14 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 
 - `apps/platform/src/server/auth/require-content-editor.ts`
 - `apps/platform/src/components/features/content-editor/content-more-view/`
+- `apps/platform/src/components/features/content-editor/content-editor-page/`
+- `apps/platform/src/components/features/content-editor/content-document-form/`
 
 ## Tests and stories
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
-view, and both content layouts and More pages.
+view, both content layouts and More pages, the editor routes and view, the form
+engine's behaviour and the catalogue's completeness.
 
 ## Related
 

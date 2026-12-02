@@ -7,6 +7,7 @@ import {
   REVALIDATE_LOG,
   TENANT_UNRESOLVED_REASON,
 } from '@web/constants/revalidate';
+import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { deriveTenantSitePaths } from '@web/server/revalidate/derive-tenant-site-paths/derive-tenant-site-paths';
 import { logger } from '@web/utils/logger/logger';
 
@@ -44,13 +45,12 @@ export const resolveTenantSitePaths = async (
   if (tenant && isTenantArchived(tenant)) {
     return okResult([]);
   }
-  const credentials =
-    tenant && queries.tenants.toTenantSanityCredentials(tenant);
-  if (!credentials) {
+  const context = tenant && toTenantContentContext(tenant, false);
+  if (!context) {
     logger.error(REVALIDATE_LOG.TENANT_SANITY_CREDENTIALS_MISSING, {
       tenantId,
     });
     return errorResult(FETCH_FAILED_REASON);
   }
-  return deriveTenantSitePaths({ tenantId, tenant: credentials });
+  return deriveTenantSitePaths({ tenantId, tenant: context });
 };

@@ -3,12 +3,10 @@ import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
-import { getEnabledCapabilities } from '@platform/server/settings-features/get-enabled-capabilities';
-import { resolveIsPlatformTenant } from '@platform/server/tenants/resolve-is-platform-tenant';
+import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { contentColumnClasses } from '@platform/utils/content-column-classes/content-column-classes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ALERT_TYPE, type TSanityLoginProvider } from '@shinefold/config';
-import { queries } from '@shinefold/db';
 import { getTranslations } from 'next-intl/server';
 
 export type TStudioMountViewProps = {
@@ -52,15 +50,13 @@ export const StudioMountView = async ({
     );
   }
 
-  const [enabledCapabilities, canLinkPlatformPlans] = await Promise.all([
-    getEnabledCapabilities(tenant),
-    resolveIsPlatformTenant(tenant),
-  ]);
-  const liveLocales = queries.tenants.selectLiveLocalesWithin(
-    tenant,
-    tenant.entitlements,
-  );
-  const { modulePacks } = tenant.entitlements;
+  const {
+    enabledCapabilities,
+    canLinkPlatformPlans,
+    defaultLanguage,
+    liveLanguages,
+    entitledModulePacks,
+  } = await buildContentModelContext(tenant);
 
   return (
     <PlatformStudioMount
@@ -70,10 +66,10 @@ export const StudioMountView = async ({
       previewBasePath={previewBasePath}
       title={tenant.name}
       enabledCapabilities={enabledCapabilities}
-      entitlements={{ modulePacks }}
+      entitlements={{ modulePacks: entitledModulePacks }}
       canLinkPlatformPlans={canLinkPlatformPlans}
-      defaultLocale={tenant.locale}
-      liveLocales={liveLocales}
+      defaultLocale={defaultLanguage}
+      liveLocales={liveLanguages}
       loginProvider={loginProvider}
       firstEntryTenantId={shouldRecordFirstEntry ? tenant.id : undefined}
     />

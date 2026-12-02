@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { queries, TENANT_STATUS } from '@shinefold/db';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { errorResult, okResult } from '@shinefold/utils';
 import {
   FETCH_FAILED_REASON,
@@ -60,6 +61,21 @@ describe(resolveTenantSitePaths, () => {
     expect(deriveTenantSitePaths).toHaveBeenCalledWith({
       tenantId: MOCK_TENANT_ID,
       tenant: MOCK_CREDENTIALS,
+    });
+  });
+
+  it("derives a Postgres tenant's pages from its own documents", async () => {
+    vi.mocked(queries.tenants.getTenantById).mockResolvedValue(
+      mockTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+
+    expect(await resolveTenantSitePaths(MOCK_TENANT_ID)).toEqual(
+      okResult(MOCK_PATHS),
+    );
+    expect(queries.tenants.toTenantSanityCredentials).not.toHaveBeenCalled();
+    expect(deriveTenantSitePaths).toHaveBeenCalledWith({
+      tenantId: MOCK_TENANT_ID,
+      tenant: expect.objectContaining({ tenantId: MOCK_TENANT_ID }),
     });
   });
 

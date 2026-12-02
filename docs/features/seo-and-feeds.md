@@ -65,7 +65,8 @@ Every public page emits the title, description, canonical, Open Graph and Twitte
 - JSON-LD is serialised through `JsonLd`, which escapes `&`, `<` and `>` so string content cannot close the script element.
 - Feeds list only published posts in the requested language, and the sitemap lists published posts in every live language; a scheduled post is absent from both.
 - The site feed's channel title is the brand name (`getBrandName`, ./look.md), the tenant name when Look's read fails, and the catalogue title only with no tenant; a failed index-page fetch falls back as below. Its channel description is the blog index's `metaDescription`, then the header tagline (`settings_navigation`, read through `getNavigation`; a failed read is logged and skipped), then the catalogue fallback. The tag feed 404s on any failed tag or post fetch.
-- The sitemap returns empty when the tenant has no base URL or no resolvable Sanity context, and drops any section whose fetch failed (each logged).
+- The sitemap returns empty when the tenant has no base URL or no resolvable content context, and drops any section whose fetch failed (each logged).
+- The sitemap, both feeds and the legal-page API read a tenant on either content source: a Sanity tenant from its project, a Postgres tenant from its own documents (`toHostTenantContentContext`). They resolve the tenant through the host cache, so a Postgres tenant's content version is read fresh on every render miss; a publish shows on the next miss although the host lookup is still cached.
 
 ## Dependencies
 
@@ -79,13 +80,14 @@ Every public page emits the title, description, canonical, Open Graph and Twitte
 - `apps/web/src/app/[tenant]/[locale]/layout.tsx` (`generateMetadata`, robots gate)
 - `apps/web/src/app/sitemap.ts`, `apps/web/src/app/robots.ts`, `apps/web/src/app/icon.tsx`
 - `apps/web/src/app/[tenant]/[locale]/rss.xml/route.ts`, `apps/web/src/app/[tenant]/[locale]/tags/[slug]/rss.xml/route.ts`, `apps/web/src/server/feed/get-feed-context/get-feed-context.ts`
+- `apps/web/src/server/tenant/tenant-sanity-context/tenant-sanity-context.ts`, `apps/web/src/server/content-store/to-host-tenant-content-context/to-host-tenant-content-context.ts` (the host-resolved content context)
 - `apps/web/src/components/shared/json-ld/json-ld.tsx`
 - `packages/service/src/shared/transformers/seo/resolve-seo.ts`
 - `packages/studio/src/schema-types/objects/seo/seo.ts`, `seo-field.ts`
 
 ## Tests and stories
 
-- Web: `sitemap.test.ts`, `robots.test.ts`, `icon.test.tsx`, both `rss.xml/route.test.ts`, `build-rss-feed.test.ts`, `to-metadata.test.ts`, `to-localized-page-metadata.test.ts`, every `build-*-metadata.test.ts`, `json-ld.test.tsx`, `faq-page-schema.test.tsx`, `blog-posting-schema.test.tsx`, `build-*-schema.test.ts`, `is-production-environment.test.ts`, `layout.test.tsx`.
+- Web: `sitemap.test.ts`, `robots.test.ts`, `icon.test.tsx`, both `rss.xml/route.test.ts`, `build-rss-feed.test.ts`, `to-metadata.test.ts`, `to-localized-page-metadata.test.ts`, every `build-*-metadata.test.ts`, `json-ld.test.tsx`, `faq-page-schema.test.tsx`, `blog-posting-schema.test.tsx`, `build-*-schema.test.ts`, `is-production-environment.test.ts`, `layout.test.tsx`, `tenant-sanity-context.test.ts`, `to-host-tenant-content-context.test.ts`.
 - Service: `resolve-seo.test.ts`.
 - No stories.
 

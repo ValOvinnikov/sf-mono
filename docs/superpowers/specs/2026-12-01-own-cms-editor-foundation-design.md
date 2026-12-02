@@ -181,9 +181,9 @@ Each field kind maps to one component through a registry, one file per kind in `
 
 The model holds no copy. Every label, help line, option name and problem message comes from `apps/platform/src/i18n/messages/<locale>.json` under `contentModel`:
 
-- `contentModel.<type>.title`, `contentModel.<type>.<fieldPath>.label`, `.help`;
-- `contentModel.options.<CONST>.<VALUE>`;
-- `contentModel.<type>.<fieldPath>.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
+- `contentModel.<type>.title`, `contentModel.<type>.fields.<name>.label`, `.help` (fields sit under `fields` because a field may be named `title`; an inline object's fields nest as `….fields.<name>.fields.<name>`, and a named object type is keyed by its own name);
+- `….fields.<name>.options.<VALUE>`, keyed by field because a description carries an option list, not the name of its const; currencies take the browser's names;
+- `….fields.<name>.problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
 
 The English comes from today's titles, descriptions and messages in `packages/studio`. This epic adds the entries for the types it makes editable and the objects they use, and `contentModel.rules.*` for every `CONTENT_RULE` code, in all five catalogues. Each later epic adds its own types' entries. A test walks every type reachable from an editable section and fails when one of its keys is missing in any catalogue.
 

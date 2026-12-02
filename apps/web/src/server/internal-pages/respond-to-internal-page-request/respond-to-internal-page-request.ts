@@ -1,4 +1,4 @@
-import type { TTenantSanityCredentials } from '@shinefold/db/queries/tenants/get-tenant-sanity-credentials/get-tenant-sanity-credentials';
+import type { TTenantRowContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { readInternalPageRequest } from '@web/server/internal-pages/read-internal-page-request/read-internal-page-request';
 import type { NextResponse } from 'next/server';
 import type { z } from 'zod';
@@ -8,7 +8,7 @@ export type TInternalPageRouteContext = { params: Promise<{ id: string }> };
 type TInternalPage<TBody> = {
   id: string;
   body: TBody;
-  tenant: TTenantSanityCredentials;
+  tenant: TTenantRowContentContext;
 };
 
 export const respondToInternalPageRequest = async <

@@ -4,6 +4,7 @@ import { queries } from '@shinefold/db';
 import { TENANT_STATUS } from '@shinefold/db/constants';
 import type { TTenantSanityWriteCredentials } from '@shinefold/db/queries/tenants/get-tenant-sanity-write-credentials/get-tenant-sanity-write-credentials';
 import type { TTenant } from '@shinefold/db/schema/tenants';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { getPlatformSanityContext } from '@shinefold/service';
 import {
   isRequestHostPlatformFallback,
@@ -25,15 +26,10 @@ import {
 faker.seed(9154);
 
 vi.mock('@web/server/tenant/request-tenant/request-tenant');
-vi.mock('@shinefold/db', async () => ({
-  ...(await import('@shinefold/db/constants')),
-  queries: {
-    tenants: {
-      toTenantSanityCredentials: vi.fn(),
-      toTenantSanityWriteCredentials: vi.fn(),
-    },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 vi.mock('@shinefold/service', () => ({ getPlatformSanityContext: vi.fn() }));
 
 const MOCK_PLATFORM_SANITY_CONTEXT = {
@@ -71,6 +67,21 @@ describe(getHostTenantSanityContext, () => {
     expect(queries.tenants.toTenantSanityCredentials).toHaveBeenCalledWith(
       MOCK_TENANT,
     );
+  });
+
+  it("resolves a Postgres tenant's own documents, never the platform's project", async () => {
+    vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
+      mockServableTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+    vi.mocked(queries.tenants.getTenantContentStore).mockResolvedValue(
+      MOCK_POSTGRES_CONTENT_STORE,
+    );
+
+    await expect(getHostTenantSanityContext()).resolves.toMatchObject({
+      isResolvable: true,
+      tenant: { tenantId: MOCK_TENANT_ID },
+    });
+    expect(getPlatformSanityContext).not.toHaveBeenCalled();
   });
 
   it.each(UNCREDENTIALED_TENANT_CASES)(

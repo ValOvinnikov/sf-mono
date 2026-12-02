@@ -1,0 +1,149 @@
+import messages from '@platform/i18n/messages/en.json';
+import {
+  MOCK_ARCHIVED_NOTICE_ID,
+  MOCK_LINK_LABEL,
+  MOCK_LINK_TITLE,
+  MOCK_LINK_URL,
+  mockFeatureDocument,
+  mockLinkDocument,
+  mockLocalizedString,
+  mockPersonDocument,
+} from '@platform/testing/content-editor/fixtures';
+import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { screen } from '@platform/testing/custom-render';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
+
+import { ContentDocumentForm } from './content-document-form';
+import { ContentField } from './content-field/content-field';
+
+const { link: linkCopy } = messages.contentModel;
+const { REQUIRED: REQUIRED_MESSAGE } = messages.contentModel.rules;
+const MOCK_TITLE_PATH = ['title'];
+const TITLE_NAME = { name: linkCopy.fields.title.label };
+const URL_NAME = { name: linkCopy.fields.url.label };
+
+let user: UserEvent;
+
+const clearTitleAndLeave = async () => {
+  const titleInput = screen.getByRole('textbox', TITLE_NAME);
+
+  await user.clear(titleInput);
+  await user.tab();
+};
+
+beforeEach(() => {
+  user = userEvent.setup();
+});
+
+describe(`<${ContentDocumentForm.name}/>`, () => {
+  describe('with a link', () => {
+    beforeEach(() => {
+      renderInContentDocumentForm(<ContentDocumentForm />, {
+        document: mockLinkDocument({ url: mockLocalizedString(MOCK_LINK_URL) }),
+      });
+    });
+
+    it('titles the card with the type and lists its fields in order', () => {
+      const cardTitle = screen.getByRole('heading', {
+        level: 2,
+        name: linkCopy.title,
+      });
+      const values = screen
+        .getAllByRole('textbox')
+        .map((input) => input.getAttribute('value'));
+
+      expect(cardTitle).toBeInTheDocument();
+      expect(values).toEqual([MOCK_LINK_TITLE, MOCK_LINK_LABEL]);
+    });
+
+    it('names each choice from the catalogue', () => {
+      const internalChoice = screen.getByRole('radio', {
+        name: linkCopy.fields.linkType.options.INTERNAL,
+      });
+
+      expect(internalChoice).toBeChecked();
+    });
+
+    it('brings a hidden field back with its value', async () => {
+      const hiddenUrlInput = screen.queryByRole('textbox', URL_NAME);
+      const externalChoice = screen.getByRole('radio', {
+        name: linkCopy.fields.linkType.options.EXTERNAL,
+      });
+
+      expect(hiddenUrlInput).not.toBeInTheDocument();
+
+      await user.click(externalChoice);
+      const urlInput = screen.getByRole('textbox', URL_NAME);
+
+      expect(urlInput).toHaveValue(MOCK_LINK_URL);
+    });
+
+    it('shows a field’s problem only once the field has been left', async () => {
+      const earlyProblem = screen.queryByText(REQUIRED_MESSAGE);
+
+      expect(earlyProblem).not.toBeInTheDocument();
+
+      await clearTitleAndLeave();
+      const problem = screen.getByText(REQUIRED_MESSAGE);
+
+      expect(problem).toBeInTheDocument();
+    });
+  });
+
+  it('locks the fields it cannot edit yet', () => {
+    renderInContentDocumentForm(<ContentDocumentForm />, {
+      document: mockPersonDocument(),
+    });
+    const lockedNotes = screen.getAllByText(
+      messages.contentDocumentForm.comingSoon,
+    );
+
+    expect(lockedNotes).toHaveLength(4);
+  });
+
+  it('shows a nested object’s own problem once one of its fields is left', async () => {
+    const { headingBlock } = messages.contentModel.block_feature.fields;
+    renderInContentDocumentForm(<ContentDocumentForm />, {
+      document: mockFeatureDocument(),
+    });
+    const supportingText = screen.getByRole('textbox', {
+      name: messages.contentModel.moduleHeadingBlock.fields.supportingText
+        .label,
+    });
+
+    await user.click(supportingText);
+    await user.tab();
+    const problem = screen.getByText(
+      headingBlock.problems.HEADING_BLOCK_REQUIRED,
+    );
+
+    expect(problem).toBeInTheDocument();
+  });
+
+  it('makes every field read-only on an archived site', () => {
+    renderInContentDocumentForm(<ContentDocumentForm />, {
+      archivedNoticeId: MOCK_ARCHIVED_NOTICE_ID,
+    });
+    const inputs = screen.getAllByRole('textbox');
+
+    for (const input of inputs) {
+      expect(input).toHaveAttribute('readonly');
+    }
+  });
+});
+
+describe(`<${ContentField.name}/>`, () => {
+  it.each([
+    { placement: 'in the form', ui: <ContentDocumentForm /> },
+    { placement: 'on its own', ui: <ContentField path={MOCK_TITLE_PATH} /> },
+  ])('labels, describes and checks a field $placement', async ({ ui }) => {
+    renderInContentDocumentForm(ui);
+
+    await clearTitleAndLeave();
+    const titleInput = screen.getByRole('textbox', TITLE_NAME);
+
+    expect(titleInput).toHaveAccessibleDescription(
+      `${linkCopy.fields.title.help} ${REQUIRED_MESSAGE}`,
+    );
+  });
+});
