@@ -21,6 +21,7 @@ export default async function TenantDetailLayout({ children, params }: TProps) {
   const { tenantId } = await params;
   // Deduped against the ancestor layout's gate by `requireTenantById`'s own `cache()`.
   const { tenant, admin, viewer } = await requireTenantById(tenantId);
+  const hasPostgresContent = isPostgresContentSource(tenant.contentSource);
   const [
     { isSidebarInitiallyCollapsed, tNavSections, userName, userEmail },
     t,
@@ -37,7 +38,8 @@ export default async function TenantDetailLayout({ children, params }: TProps) {
         ...tenantNavSections(tNavSections, tenant.id, tenant.name, {
           subscribers: canOperatorOpenSubscribers(tenant, viewer),
           billing: viewer.isSuperAdmin,
-          hasStudio: !isPostgresContentSource(tenant.contentSource),
+          hasStudio: !hasPostgresContent,
+          canEditContent: hasPostgresContent,
         }),
         helpNavSection(tNavSections, adminRoutes.tenantHelp(tenant.id)),
       ]}

@@ -3,6 +3,7 @@ import type {
   TSidebarNavSection,
 } from '@platform/components/features/layout/sidebar';
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
+import type { TTenantNavHrefs } from '@platform/utils/configuration-nav-items/configuration-nav-items';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { isPendingStudioAccess } from '@platform/utils/pending-studio-access/pending-studio-access';
 import { ownerStudioAccessTone } from '@platform/utils/status-tone/status-tone';
@@ -12,9 +13,11 @@ import {
   type TStudioAccess,
   type TPendingStudioAccess,
 } from '@shinefold/config/constants';
+import { hasLength } from '@shinefold/utils/primitives';
 
 export type TStudioNav = {
   hasStudio: boolean;
+  canEditContent?: boolean;
   studioAccess?: TStudioAccess;
 };
 
@@ -44,16 +47,26 @@ export const studioNavItem = (
   }),
 });
 
+const contentNavItems = (
+  t: TLooseTranslator,
+  hrefs: Pick<TTenantNavHrefs, 'studio' | 'contentMore'>,
+  { hasStudio, canEditContent = false, studioAccess }: TStudioNav,
+): TSidebarNavItem[] => {
+  if (hasStudio) {
+    return [studioNavItem(t, hrefs.studio, studioAccess)];
+  }
+
+  return canEditContent
+    ? [{ label: t('contentMore'), icon: ICONS.LAYERS, href: hrefs.contentMore }]
+    : [];
+};
+
 export const contentNavSections = (
   t: TLooseTranslator,
-  href: string,
-  { hasStudio, studioAccess }: TStudioNav,
-): TSidebarNavSection[] =>
-  hasStudio
-    ? [
-        {
-          label: t('contentSectionLabel'),
-          items: [studioNavItem(t, href, studioAccess)],
-        },
-      ]
-    : [];
+  hrefs: Pick<TTenantNavHrefs, 'studio' | 'contentMore'>,
+  nav: TStudioNav,
+): TSidebarNavSection[] => {
+  const items = contentNavItems(t, hrefs, nav);
+
+  return hasLength(items) ? [{ label: t('contentSectionLabel'), items }] : [];
+};

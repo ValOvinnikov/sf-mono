@@ -9,6 +9,7 @@ import { resolveDashboardTenant } from '@platform/server/auth/resolve-dashboard-
 import { resolveTenantPageAccess } from '@platform/server/auth/resolve-tenant-page-access';
 import { canOfferUpgrade } from '@platform/server/billing/can-offer-upgrade';
 import { loadPlatformShellChrome } from '@platform/server/layout/load-platform-shell-chrome';
+import { canEditContent } from '@platform/utils/can-edit-content/can-edit-content';
 import { dashboardNavSections } from '@platform/utils/dashboard-nav-sections/dashboard-nav-sections';
 import { helpNavSection } from '@platform/utils/help-nav-section/help-nav-section';
 import { ownerStudioAccessFor } from '@platform/utils/owner-studio-access/owner-studio-access';
@@ -42,6 +43,7 @@ export default async function DashboardTenantLayout({ children }: TProps) {
       sections={[
         ...dashboardNavSections(tNavSections, access, {
           hasStudio: !isPostgresContentSource(tenant.contentSource),
+          canEditContent: canEditContent(tenant.contentSource, membership.role),
           studioAccess,
         }),
         helpNavSection(tNavSections, adminRoutes.dashboardHelp()),

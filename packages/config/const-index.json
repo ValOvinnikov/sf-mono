@@ -9990,6 +9990,70 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       }
     ],
+    "more": [
+      {
+        "ref": "CONTENT_SECTION.MORE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "topics": [
+      {
+        "ref": "CONTENT_SECTION.TOPICS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "tags": [
+      {
+        "ref": "CONTENT_SECTION.TAGS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "people": [
+      {
+        "ref": "CONTENT_SECTION.PEOPLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "reusable-blocks": [
+      {
+        "ref": "CONTENT_SECTION.REUSABLE_BLOCKS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "links": [
+      {
+        "ref": "CONTENT_SECTION.LINKS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "site-details": [
+      {
+        "ref": "CONTENT_SECTION.SITE_DETAILS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "trash": [
+      {
+        "ref": "CONTENT_SECTION.TRASH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "contrast_result.record_failed": [
       {
         "ref": "CONTRAST_RESULT_LOG.RECORD_FAILED",

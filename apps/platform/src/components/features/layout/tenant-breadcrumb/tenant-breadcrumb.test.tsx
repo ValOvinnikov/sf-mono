@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import { customRender, screen } from '@platform/testing/custom-render';
@@ -30,6 +31,7 @@ const {
   studio,
   provisioning,
   dangerZone,
+  contentMore: more,
 } = messages.navSections;
 
 const setup = customRender(TenantBreadcrumb, {
@@ -137,4 +139,22 @@ describe(`<${TenantBreadcrumb.name}/>`, () => {
       expect(studioItem).not.toBeInTheDocument();
     },
   );
+
+  it('names a content section under a linked More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.TRASH),
+    );
+    setup();
+
+    const moreLink = screen.getByRole('link', { name: more });
+    const trashItem = screen.getByText(
+      messages.contentEditor.sections.trash.name,
+    );
+
+    expect(moreLink).toHaveAttribute(
+      'href',
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
+    );
+    expect(trashItem).toBeVisible();
+  });
 });

@@ -4,7 +4,9 @@ import {
   Breadcrumbs,
   type TBreadcrumbItem,
 } from '@platform/components/shared/breadcrumbs';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { usePathname } from '@platform/i18n/navigation';
+import { contentCrumbs } from '@platform/utils/content-crumbs/content-crumbs';
 import {
   navLabelForPathname,
   tenantNavSections,
@@ -25,8 +27,15 @@ export const TenantBreadcrumb = ({
   const pathname = usePathname();
   const t = useTranslations('navSections');
   const tTopbar = useTranslations('topbar');
+  const tContent = useTranslations('contentEditor');
 
   const isOverview = pathname === adminRoutes.tenantOverview(tenantId);
+  const trail = contentCrumbs({
+    pathname,
+    moreHref: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
+    tNavSections: t,
+    tContentEditor: tContent,
+  });
   const leafLabel = isOverview
     ? undefined
     : navLabelForPathname(
@@ -45,7 +54,7 @@ export const TenantBreadcrumb = ({
       href: adminRoutes.tenantOverview(tenantId),
       isShrinkable: true,
     },
-    ...(leafLabel ? [{ label: leafLabel }] : []),
+    ...(trail ?? (leafLabel ? [{ label: leafLabel }] : [])),
   ];
 
   return (
