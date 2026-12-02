@@ -37,6 +37,14 @@ describe(toStoreImageAsset, () => {
     });
   });
 
+  it('leaves out the dimensions of an asset stored without them', () => {
+    const row = mockStoreAssetRow({ width: null, height: null });
+
+    const { metadata } = toStoreImageAsset(row);
+
+    expect(metadata).toEqual({ lqip: row.blurPlaceholder });
+  });
+
   it("carries the row's focal point in the asset's metadata", () => {
     const row = mockStoreAssetRow({ focalPoint: MOCK_IMAGE_FOCAL_POINT });
 

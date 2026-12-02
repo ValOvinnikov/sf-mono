@@ -20,8 +20,8 @@ export type TStoreAssetRow = {
   sizeBytes: number;
   originalFilename: TMaybeNull<string>;
   blurPlaceholder: TMaybeNull<string>;
-  width: number;
-  height: number;
+  width: TMaybeNull<number>;
+  height: TMaybeNull<number>;
   focalPoint?: TImageFocalPoint;
   createdAt: Date;
 };
