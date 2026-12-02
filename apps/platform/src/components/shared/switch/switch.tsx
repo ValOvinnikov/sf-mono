@@ -5,13 +5,15 @@ import type { TNamedControlAria } from '@shinefold/config';
 
 import { switchVariants } from './switch-variants';
 
+type TSwitchAria = TNamedControlAria & { controls?: string };
+
 type TSwitchLabels =
   { on: string; off: string } | { caption: string; captionId?: string };
 
 export type TSwitchProps = {
   isChecked: boolean;
   onCheckedChange: (checked: boolean) => void;
-  aria: TNamedControlAria;
+  aria: TSwitchAria;
   labels: TSwitchLabels;
   isDisabled?: boolean;
   isLocked?: boolean;
@@ -27,7 +29,7 @@ export const Switch = ({
   isLocked = false,
   id,
 }: TSwitchProps) => {
-  const { label, labelledBy, describedBy } = aria;
+  const { label, labelledBy, describedBy, controls } = aria;
   const { root, track, thumb, stateText, stateOption } = switchVariants({
     isLocked,
   });
@@ -45,6 +47,8 @@ export const Switch = ({
         aria-label={label}
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
+        aria-controls={controls}
+        aria-expanded={controls ? isChecked : undefined}
         aria-disabled={isLocked || undefined}
         nativeButton={true}
         render={<button type="button" />}
