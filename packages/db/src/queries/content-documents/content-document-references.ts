@@ -1,10 +1,12 @@
-import type { TContentDocument } from '@shinefold/config/types';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { CONTENT_COPY } from '@shinefold/db/constants';
+import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 import { and, eq, exists, notInArray, or, sql } from 'drizzle-orm';
 import type { WithSubqueryWithSelection } from 'drizzle-orm/pg-core';
@@ -13,6 +15,7 @@ import type { TypedQueryBuilder } from 'drizzle-orm/query-builders/query-builder
 export const writtenDocumentColumns = {
   tenantId: contentDocuments.tenantId,
   id: contentDocuments.id,
+  revision: contentDocuments.revision,
 };
 
 type TWrittenDocumentColumns = typeof writtenDocumentColumns;
@@ -21,9 +24,12 @@ type TWrittenDocument = WithSubqueryWithSelection<
   string
 >;
 
-function insertPublishedReferences(
+type TReferenceWrite = { copy: TContentCopy; isDraftCleared: boolean };
+
+function insertReferences(
   written: TWrittenDocument,
   document: TContentDocument,
+  copy: TContentCopy,
 ) {
   const db = getDb();
   const toIds = sql`array[${sql.join(
@@ -39,7 +45,7 @@ function insertPublishedReferences(
           tenantId: written.tenantId,
           fromId: written.id,
           toId: sql<string>`unnest(${toIds})`.as(contentReferences.toId.name),
-          copy: castTo(contentReferences.copy, sql`${CONTENT_COPY.PUBLISHED}`),
+          copy: castTo(contentReferences.copy, sql`${copy}`),
         })
         .from(written),
     )
@@ -50,11 +56,11 @@ function insertPublishedReferences(
 function deleteStaleReferences(
   written: TWrittenDocument,
   document: TContentDocument,
-  isDraftCleared: boolean,
+  { copy, isDraftCleared }: TReferenceWrite,
 ) {
   const db = getDb();
-  const stalePublished = and(
-    eq(contentReferences.copy, CONTENT_COPY.PUBLISHED),
+  const staleOfCopy = and(
+    eq(contentReferences.copy, copy),
     notInArray(contentReferences.toId, collectReferenceIds(document)),
   );
 
@@ -74,8 +80,8 @@ function deleteStaleReferences(
             ),
         ),
         isDraftCleared
-          ? or(eq(contentReferences.copy, CONTENT_COPY.DRAFT), stalePublished)
-          : stalePublished,
+          ? or(eq(contentReferences.copy, CONTENT_COPY.DRAFT), staleOfCopy)
+          : staleOfCopy,
       ),
     )
     .returning({ toId: contentReferences.toId });
@@ -85,21 +91,21 @@ function deleteStaleReferences(
 export async function writeContentDocumentWithReferences(
   write: TypedQueryBuilder<TWrittenDocumentColumns>,
   document: TContentDocument,
-  { isDraftCleared }: { isDraftCleared: boolean },
-): Promise<boolean> {
+  referenceWrite: TReferenceWrite,
+): Promise<TMaybeUndefined<{ revision: number }>> {
   const db = getDb();
   const written = db.$with('written').as(write);
   const staleReferences = db
     .$with('stale_references')
-    .as(deleteStaleReferences(written, document, isDraftCleared));
+    .as(deleteStaleReferences(written, document, referenceWrite));
   const references = db
     .$with('references')
-    .as(insertPublishedReferences(written, document));
+    .as(insertReferences(written, document, referenceWrite.copy));
 
-  const rows = await db
+  const [row] = await db
     .with(written, staleReferences, references)
-    .select({ id: written.id })
+    .select({ revision: written.revision })
     .from(written);
 
-  return hasArrayGotItems(rows);
+  return row;
 }

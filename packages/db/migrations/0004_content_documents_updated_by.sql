@@ -1,0 +1,2 @@
+ALTER TABLE "content_documents" ADD COLUMN "updated_by" text;--> statement-breakpoint
+ALTER TABLE "content_documents" ADD CONSTRAINT "content_documents_updated_by_users_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."users"("id") ON DELETE set null ON UPDATE no action;

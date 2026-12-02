@@ -11,6 +11,8 @@ type TTranslatedPage = { type: TPageType; kind: TDocumentKind };
 
 export const POST_PAGE_TYPE = 'page_post' satisfies TPageType;
 
+export const TEMPLATE_TYPE_PREFIX = 'template_';
+
 export const TRANSLATED_PAGES: readonly TTranslatedPage[] = [
   { type: 'page_home', kind: DOCUMENT_KIND.ONE_PER_LANGUAGE },
   { type: 'page_landing', kind: DOCUMENT_KIND.MANY_PER_LANGUAGE },

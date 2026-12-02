@@ -3,7 +3,6 @@ import {
   contentType,
   field,
   rule,
-  type TContentType,
 } from '@shinefold/config/content-model/format';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import {
@@ -12,6 +11,7 @@ import {
   mockReference,
   mockTextBlock,
 } from '@shinefold/config/testing/content-model/content-value';
+import { mockFindContentType } from '@shinefold/config/testing/content-model/find-content-type';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -22,7 +22,6 @@ import {
   MODULE_PACK,
   RULE_LEVEL,
 } from '@shinefold/config/constants';
-import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import {
   validateContentDocument,
@@ -107,15 +106,12 @@ const MOCK_DOCUMENT_TYPE = contentType({
   ],
 });
 
-const MOCK_TYPES: readonly TContentType[] = [
+const findMockType = mockFindContentType([
   MOCK_ITEM_TYPE,
   MOCK_EMBED_TYPE,
   MOCK_TEXT_TYPE,
   MOCK_DOCUMENT_TYPE,
-];
-
-const findMockType = (name: string): TMaybeUndefined<TContentType> =>
-  MOCK_TYPES.find((type) => type.name === name);
+]);
 
 const mockValidDocument = () => ({
   _type: MOCK_DOCUMENT_TYPE_NAME,

@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES, REDIRECT_STATUS } from '@shinefold/config/constants';
+import { mockUniqueSlugs } from '@shinefold/config/testing/unique-slugs';
 import { applyLandingRedirects } from '@shinefold/studio/document-actions/apply-landing-redirects/apply-landing-redirects';
 import { REDIRECT_TYPE } from '@shinefold/studio/schema-types/documents/redirect/redirect-type';
 import {
@@ -7,7 +8,6 @@ import {
   mockRedirect,
 } from '@shinefold/studio/testing/mock-documents';
 import { mockGroqFetch } from '@shinefold/studio/testing/mock-groq-fetch';
-import { mockUniqueSlugs } from '@shinefold/studio/testing/mock-unique-slugs';
 import { getDraftId, type SanityClient, type SanityDocument } from 'sanity';
 
 const { EN, NL } = LOCALE_ISO_CODES;
