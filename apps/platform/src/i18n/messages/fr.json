@@ -35,7 +35,8 @@
     "help": "Aide",
     "draftPreview": "Aperçu du brouillon",
     "team": "Équipe",
-    "subscribers": "Abonnés"
+    "subscribers": "Abonnés",
+    "contentMore": "Plus de contenu"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -271,7 +272,8 @@
     "dataRequests": "Demandes de données",
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Assistance",
-    "help": "Aide"
+    "help": "Aide",
+    "contentMore": "Plus"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3093,5 +3095,38 @@
     "gone": "Cette invitation n’est plus en attente.",
     "alreadyAdmin": "{email} est déjà administrateur.",
     "failed": "Impossible d’envoyer l’invitation à {email} — réessayez."
+  },
+  "contentEditor": {
+    "moreTitle": "Plus de contenu",
+    "sections": {
+      "topics": {
+        "name": "Thèmes",
+        "description": "Regroupez les articles par thème."
+      },
+      "tags": {
+        "name": "Étiquettes",
+        "description": "Étiquetez les articles avec des mots-clés."
+      },
+      "people": {
+        "name": "Personnes",
+        "description": "Auteurs et membres de l’équipe."
+      },
+      "reusable-blocks": {
+        "name": "Blocs réutilisables",
+        "description": "Questions fréquentes, témoignages et fonctionnalités utilisés par les modules."
+      },
+      "links": {
+        "name": "Liens",
+        "description": "Liens enregistrés utilisés dans les menus et les boutons."
+      },
+      "site-details": {
+        "name": "Détails du site",
+        "description": "Le nom, la devise et la formulation des prix de votre site."
+      },
+      "trash": {
+        "name": "Corbeille",
+        "description": "Éléments supprimés, conservés 30 jours."
+      }
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   ALWAYS_AVAILABLE_KEYS,
   CONFIGURATION_KEYS,
@@ -6,6 +7,7 @@ import {
   NO_PLAN_PAGE,
   tNavSections as t,
   translated,
+  WITH_CONTENT_EDITOR,
   WITH_STUDIO,
   WITHOUT_STUDIO,
 } from '@platform/testing/layout/nav-sections';
@@ -59,6 +61,29 @@ describe(dashboardNavSections, () => {
 
     expect(labels).not.toContain(t('contentSectionLabel'));
     expect(labels).toContain(t('configurationSectionLabel'));
+  });
+
+  it('links More in the Content section of a Postgres site the viewer may edit', () => {
+    const [, content] = dashboardNavSections(
+      t,
+      EVERY_PLAN_PAGE,
+      WITH_CONTENT_EDITOR,
+    );
+    const [more, ...rest] = content!.items;
+
+    expect(content!.label).toBe(t('contentSectionLabel'));
+    expect(more?.label).toBe(t('contentMore'));
+    expect(more?.href).toBe(adminRoutes.dashboardContent(CONTENT_SECTION.MORE));
+    expect(rest).toEqual([]);
+  });
+
+  it('keeps the Studio and no More for a Sanity site, whatever the role', () => {
+    const [, content] = dashboardNavSections(t, EVERY_PLAN_PAGE, {
+      hasStudio: true,
+      canEditContent: true,
+    });
+
+    expect(labelsOf(content!)).toEqual([t('studio')]);
   });
 
   it('lists every Configuration page when the plan can use them all', () => {

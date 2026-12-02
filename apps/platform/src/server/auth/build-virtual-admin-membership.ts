@@ -21,6 +21,7 @@ export const buildVirtualAdminMembership = (
   sanityInviteAcceptedAt: null,
   sanityUserId: null,
   sanityLoginProvider: null,
+  authorPersonId: null,
 });
 
 /** Check before displaying `membership.role`: a virtual membership would show a SUPERADMIN as the tenant's OWNER. */

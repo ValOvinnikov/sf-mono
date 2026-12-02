@@ -113,6 +113,9 @@ URLs carry no locale prefix (next-intl `localePrefix: 'never'`).
   Help pages.
   The sidebar shows the Platform section plus the tenant's own sections, ending
   with Support.
+- In both tenant trees the Content section holds Studio on a Sanity site and
+  More on a Postgres site, for a viewer who may edit its content (see
+  [content editor](./content-editor.md)).
 - **Owner dashboard**: `/dashboard` and its Look, Voice, Features,
   Languages, Domain, Email, Studio and Help pages. The sidebar ends with a
   Support section holding Help on every plan (see [support](./support.md)). `/dashboard/select-tenant` is a

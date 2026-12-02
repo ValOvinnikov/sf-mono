@@ -4,20 +4,12 @@ import type { TPostTakeaways } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
+import { liveDocumentOfType } from '@shinefold/db/queries/content-documents/live-document';
 import { copyPublishedReferencesToDraft } from '@shinefold/db/queries/content-documents/published-references-to-draft';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { sqlTextArray } from '@shinefold/db/utils/sql-text-array/sql-text-array';
 import { and, eq, isNotNull, isNull, type SQL, sql } from 'drizzle-orm';
 import { isEmpty } from 'remeda';
-
-function livePost(tenantId: string, postId: string) {
-  return and(
-    eq(contentDocuments.tenantId, tenantId),
-    eq(contentDocuments.id, postId),
-    eq(contentDocuments.type, POST_PAGE_TYPE),
-    isNull(contentDocuments.deletedAt),
-  );
-}
 
 function setSummary(
   tenantId: string,
@@ -31,7 +23,9 @@ function setSummary(
       draft: sql`jsonb_set(${currentCopy()}, ${sqlTextArray([POST_TAKEAWAYS_FIELD])}, ${sql.param(takeaways, contentDocuments.draft)}::jsonb)`,
       updatedAt: new Date(),
     })
-    .where(and(livePost(tenantId, postId), draftCondition))
+    .where(
+      and(liveDocumentOfType(tenantId, postId, POST_PAGE_TYPE), draftCondition),
+    )
     .returning(writtenDocumentColumns);
 }
 

@@ -8,6 +8,7 @@ import type {
   TSidebarNavItem,
   TSidebarNavSection,
 } from '@platform/components/features/layout/sidebar';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { TTenantSwitcherItem } from '@platform/utils/tenant-switcher-items/tenant-switcher-items';
 import { ICONS } from '@shinefold/config';
@@ -19,7 +20,7 @@ export const mockNavBadge = (
   overrides: Partial<TNavItemBadge> = {},
 ): TNavItemBadge => ({
   label: faker.lorem.words(2),
-  tone: 'neutral',
+  tone: BADGE_TONE.NEUTRAL,
   ...overrides,
 });
 
@@ -28,7 +29,7 @@ export const mockNavStatus = (
 ): TNavItemStatus => ({
   text: faker.lorem.words(3),
   icon: ICONS.MAIL,
-  tone: 'warn',
+  tone: BADGE_TONE.WARN,
   ...overrides,
 });
 
@@ -73,6 +74,8 @@ export const mockTenantSwitcherItem = (
   isArchived: false,
   ...overrides,
 });
+
+export const MOCK_LAYOUT_CHILD = 'layout-child';
 
 export const mockDashboardStudioInnerPath = () =>
   `${adminRoutes.dashboardStudio()}/${faker.lorem.slug()}`;

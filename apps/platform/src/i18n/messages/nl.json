@@ -35,7 +35,8 @@
     "help": "Help",
     "draftPreview": "Conceptvoorbeeld",
     "team": "Team",
-    "subscribers": "Abonnees"
+    "subscribers": "Abonnees",
+    "contentMore": "Meer content"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -271,7 +272,8 @@
     "dataRequests": "Gegevensverzoeken",
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Ondersteuning",
-    "help": "Help"
+    "help": "Help",
+    "contentMore": "Meer"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3093,5 +3095,38 @@
     "gone": "Die uitnodiging staat niet meer open.",
     "alreadyAdmin": "{email} is al beheerder.",
     "failed": "De uitnodiging aan {email} kon niet worden verstuurd — probeer het opnieuw."
+  },
+  "contentEditor": {
+    "moreTitle": "Meer content",
+    "sections": {
+      "topics": {
+        "name": "Onderwerpen",
+        "description": "Groepeer berichten op onderwerp."
+      },
+      "tags": {
+        "name": "Tags",
+        "description": "Geef berichten trefwoorden."
+      },
+      "people": {
+        "name": "Personen",
+        "description": "Auteurs en teamleden."
+      },
+      "reusable-blocks": {
+        "name": "Herbruikbare blokken",
+        "description": "Veelgestelde vragen, getuigenissen en functies die modules gebruiken."
+      },
+      "links": {
+        "name": "Links",
+        "description": "Opgeslagen links voor menu’s en knoppen."
+      },
+      "site-details": {
+        "name": "Websitegegevens",
+        "description": "De naam, valuta en prijsformulering van je site."
+      },
+      "trash": {
+        "name": "Prullenbak",
+        "description": "Verwijderde items, 30 dagen bewaard."
+      }
+    }
   }
 }

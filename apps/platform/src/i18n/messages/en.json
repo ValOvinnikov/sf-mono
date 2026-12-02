@@ -35,7 +35,8 @@
     "help": "Help",
     "draftPreview": "Draft preview",
     "team": "Team",
-    "subscribers": "Subscribers"
+    "subscribers": "Subscribers",
+    "contentMore": "More content"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -271,7 +272,8 @@
     "dataRequests": "Data requests",
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
-    "help": "Help"
+    "help": "Help",
+    "contentMore": "More"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3093,5 +3095,38 @@
     "gone": "That invite is no longer pending.",
     "alreadyAdmin": "{email} is already an admin.",
     "failed": "Couldn't send the invite to {email} — try again."
+  },
+  "contentEditor": {
+    "moreTitle": "More content",
+    "sections": {
+      "topics": {
+        "name": "Topics",
+        "description": "Group posts by subject."
+      },
+      "tags": {
+        "name": "Tags",
+        "description": "Label posts with keywords."
+      },
+      "people": {
+        "name": "People",
+        "description": "Authors and team members."
+      },
+      "reusable-blocks": {
+        "name": "Reusable blocks",
+        "description": "FAQ entries, testimonials and features used by modules."
+      },
+      "links": {
+        "name": "Links",
+        "description": "Saved links used in menus and buttons."
+      },
+      "site-details": {
+        "name": "Site details",
+        "description": "Your site’s name, currency and price wording."
+      },
+      "trash": {
+        "name": "Trash",
+        "description": "Deleted items, kept for 30 days."
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
@@ -65,6 +66,33 @@ describe(isCurrentNavHref, () => {
       isCurrentNavHref(
         adminRoutes.dashboardLook(),
         `${adminRoutes.dashboardLook()}${MOCK_STUDIO_TOOL_PATH}`,
+      ),
+    ).toBe(false);
+  });
+
+  it.each([
+    [
+      'owner',
+      adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+      adminRoutes.dashboardContent(CONTENT_SECTION.TOPICS),
+    ],
+    [
+      'operator',
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.TRASH),
+    ],
+  ])(
+    'matches the %s More row on another content page',
+    (_, moreHref, pathname) => {
+      expect(isCurrentNavHref(moreHref, pathname)).toBe(true);
+    },
+  );
+
+  it('does not match More outside the content pages', () => {
+    expect(
+      isCurrentNavHref(
+        adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+        adminRoutes.dashboardLook(),
       ),
     ).toBe(false);
   });

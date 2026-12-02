@@ -1,3 +1,4 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { routing } from '@platform/i18n/routing';
 import {
   MOCK_TENANT_ID,
@@ -30,6 +31,22 @@ describe('adminRoutes', () => {
     expect(adminRoutes.tenantDraftPreview(MOCK_TENANT_ID, draftId)).toBe(
       `/tenants/${MOCK_TENANT_ID}/preview/${encodedId}`,
     );
+  });
+
+  it('puts a document id in the content editor routes as one path segment', () => {
+    const documentId = `drafts.${MOCK_TENANT_SLUG}/x`;
+    const encodedId = encodeURIComponent(documentId);
+
+    expect(
+      adminRoutes.dashboardContentDocument(CONTENT_SECTION.TOPICS, documentId),
+    ).toBe(`/dashboard/content/topics/${encodedId}`);
+    expect(
+      adminRoutes.tenantContentDocument(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.TOPICS,
+        documentId,
+      ),
+    ).toBe(`/tenants/${MOCK_TENANT_ID}/content/topics/${encodedId}`);
   });
 
   describe('tenants', () => {

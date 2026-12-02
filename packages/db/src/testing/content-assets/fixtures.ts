@@ -7,7 +7,10 @@ import {
 import type { TContentAssetFile } from '@shinefold/db/queries/content-assets/replace-content-asset-file';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets/update-content-asset-focal-point';
 import * as schema from '@shinefold/db/schema';
-import type { TNewContentAsset } from '@shinefold/db/schema/content-assets';
+import type {
+  TContentAssetRow,
+  TNewContentAsset,
+} from '@shinefold/db/schema/content-assets';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -82,6 +85,30 @@ export async function insertTestContentAsset(
     .values({ ...asset, tenantId, createdAt });
 
   return asset;
+}
+
+export function mockContentAssetRow(
+  tenantId: string,
+  overrides: Partial<TContentAssetRow> = {},
+): TContentAssetRow {
+  const { width, height, blurPlaceholder, ...asset } = buildTestContentAsset();
+
+  return {
+    ...asset,
+    tenantId,
+    width: width ?? null,
+    height: height ?? null,
+    blurPlaceholder: blurPlaceholder ?? null,
+    altText: null,
+    focalX: null,
+    focalY: null,
+    createdAt: MOCK_NOW,
+    updatedAt: MOCK_NOW,
+    createdBy: null,
+    deletedAt: null,
+    deletedBy: null,
+    ...overrides,
+  };
 }
 
 export async function readTestContentAssets(db: TTestDb, tenantId: string) {
