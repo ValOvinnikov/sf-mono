@@ -1,4 +1,8 @@
+import type { TContentReferences } from '@platform/components/features/content-editor/content-document-form';
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { createMockFaker } from '@platform/testing/mock-faker';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
@@ -25,6 +29,10 @@ export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   enabledCapabilities: [],
   canLinkPlatformPlans: false,
 };
+
+export const mockContentReferences = (
+  documents: TContentReferences['documents'] = {},
+): TContentReferences => ({ tenantId: MOCK_TENANT_ID, documents });
 
 export const mockLocalizedString = (value: string) => [
   {
@@ -71,5 +79,15 @@ export const mockContentListRow = (
   translationGroupId: undefined,
   values: undefined,
   missingLanguages: undefined,
+  ...overrides,
+});
+
+export const mockReferenceCandidate = (
+  overrides: Partial<TReferenceCandidate> = {},
+): TReferenceCandidate => ({
+  id: contentEditorFaker.string.uuid(),
+  type: 'page_landing',
+  title: contentEditorFaker.lorem.words(2),
+  status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   ...overrides,
 });

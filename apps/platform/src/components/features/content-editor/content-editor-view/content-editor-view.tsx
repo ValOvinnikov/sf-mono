@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
+  type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
@@ -27,6 +28,7 @@ export type TContentEditorViewProps = {
   document: TContentDocument;
   status: TContentDocumentStatus;
   context: TContentModelContext;
+  references: TContentReferences;
   archivedAt: TMaybeUndefined<Date>;
 };
 
@@ -34,6 +36,7 @@ export const ContentEditorView = ({
   document,
   status,
   context,
+  references,
   archivedAt,
 }: TContentEditorViewProps) => {
   const archivedNoticeId = useId();
@@ -43,6 +46,7 @@ export const ContentEditorView = ({
     <ContentDocumentFormProvider
       initialDocument={document}
       context={context}
+      references={references}
       archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
     >
       <PageStack className={root()}>

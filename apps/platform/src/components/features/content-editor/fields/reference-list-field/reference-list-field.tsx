@@ -1,0 +1,78 @@
+'use client';
+
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
+import { toFormFieldProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
+import { ReferenceCombobox } from '@platform/components/features/content-editor/fields/reference-combobox';
+import { FormField } from '@platform/components/shared/form-field';
+import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
+import type { TReferenceSource } from '@platform/utils/use-reference-candidates/use-reference-candidates';
+import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
+import { hasLength } from '@shinefold/utils/primitives';
+import { useTranslations } from 'next-intl';
+
+import { ReferenceChip } from './components/reference-chip/reference-chip';
+import { referenceListFieldVariants } from './reference-list-field-variants';
+
+export type TChosenReference = {
+  key: string;
+  id: string;
+};
+
+export type TReferenceListFieldProps = Pick<
+  TFieldKindProps,
+  'copy' | 'access'
+> & {
+  source: TReferenceSource;
+  chosen: readonly TChosenReference[];
+  onAdd: (candidate: TReferenceCandidate) => void;
+  onRemove: (key: string) => void;
+};
+
+export const ReferenceListField = ({
+  source,
+  chosen,
+  onAdd,
+  onRemove,
+  copy,
+  access,
+}: TReferenceListFieldProps) => {
+  const t = useTranslations('contentDocumentForm.reference');
+  const { references } = useContentDocumentForm();
+  const { targetName, titleOf } = useReferenceCopy();
+  const name = targetName(source.types, copy.label);
+  const isRemovable = !access.isReadOnly && !access.lockReason;
+  const { chips } = referenceListFieldVariants();
+
+  return (
+    <FormField {...toFormFieldProps(copy, access)}>
+      {hasLength(chosen) && (
+        <ul className={chips()}>
+          {chosen.map(({ key, id }) => {
+            const document = references.documents[id];
+
+            return (
+              <ReferenceChip
+                key={key}
+                title={
+                  document ? titleOf(document) : t('deleted', { type: name })
+                }
+                isDeleted={!document}
+                isRemovable={isRemovable}
+                onRemove={() => onRemove(key)}
+              />
+            );
+          })}
+        </ul>
+      )}
+      <ReferenceCombobox
+        source={source}
+        chosen={null}
+        hiddenIds={new Set(chosen.map(({ id }) => id))}
+        onChoose={(candidate) => candidate && onAdd(candidate)}
+        copy={{ placeholder: t('add', { type: name }), targetName: name }}
+        access={access}
+      />
+    </FormField>
+  );
+};

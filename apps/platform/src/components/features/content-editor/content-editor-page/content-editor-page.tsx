@@ -6,6 +6,7 @@ import {
 } from '@platform/constants/content-editor';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
+import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 
 const EDITOR_VIEWS = {
@@ -23,10 +24,19 @@ export const ContentEditorPage = async ({
   section,
   documentId,
 }: TContentEditorPageProps) => {
-  const [{ document, status }, context] = await Promise.all([
-    loadContentEditorDocument(tenant.id, section, documentId),
-    buildContentModelContext(tenant),
-  ]);
+  const [{ document, status, referencedDocuments }, context] =
+    await Promise.all([
+      loadContentEditorDocument(tenant.id, section, documentId).then(
+        async (entry) => ({
+          ...entry,
+          referencedDocuments: await loadReferencedDocuments(
+            tenant,
+            entry.document,
+          ),
+        }),
+      ),
+      buildContentModelContext(tenant),
+    ]);
   const EditorView = EDITOR_VIEWS[CONTENT_SECTION_EDITORS[section].view];
 
   return (
@@ -34,6 +44,7 @@ export const ContentEditorPage = async ({
       document={document}
       status={status}
       context={context}
+      references={{ tenantId: tenant.id, documents: referencedDocuments }}
       archivedAt={tenant.archivedAt}
     />
   );

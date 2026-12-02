@@ -2,6 +2,10 @@
 
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
+import type {
+  TReferenceCandidate,
+  TReferencedDocuments,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   type TContentModelContext,
@@ -14,9 +18,17 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { createContext, useContext, useMemo, useState } from 'react';
+import { indexBy } from 'remeda';
+
+export type TContentReferences = {
+  tenantId: string;
+  documents: TReferencedDocuments;
+};
 
 type TContentDocumentFormContext = {
   document: TContentDocument;
+  references: TContentReferences;
+  rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
   problems: readonly TContentProblem[];
@@ -32,6 +44,7 @@ const ContentDocumentFormContext =
 type TContentDocumentFormProviderProps = IWithChildren & {
   initialDocument: TContentDocument;
   context: TContentModelContext;
+  references: TContentReferences;
   archivedNoticeId?: string;
 };
 
@@ -40,10 +53,13 @@ const toPathKey = (path: readonly string[]) => path.join('.');
 export const ContentDocumentFormProvider = ({
   initialDocument,
   context,
+  references: { tenantId, documents: initialReferences },
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
+  const [referencedDocuments, setReferencedDocuments] =
+    useState(initialReferences);
   const [leftPaths, setLeftPaths] = useState<ReadonlySet<string>>(new Set());
   const problems = useMemo(
     () => validateContentDocument(document, context),
@@ -52,6 +68,12 @@ export const ContentDocumentFormProvider = ({
 
   const value: TContentDocumentFormContext = {
     document,
+    references: { tenantId, documents: referencedDocuments },
+    rememberReferences: (candidates) =>
+      setReferencedDocuments((current) => ({
+        ...current,
+        ...indexBy(candidates, ({ id }) => id),
+      })),
     context,
     language: context.defaultLanguage,
     problems,

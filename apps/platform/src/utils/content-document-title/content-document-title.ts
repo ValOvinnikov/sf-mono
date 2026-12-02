@@ -14,12 +14,17 @@ export const contentPreviewTitlePath = (typeName: string): string => {
   return (type && 'preview' in type && type.preview?.title) || TITLE_FIELD;
 };
 
-export const contentDocumentTitle = (
-  document: TContentValue & { _type: string },
+export const contentTitleText = (
+  value: unknown,
   language: TLocaleIsoCode,
 ): TMaybeUndefined<string> => {
-  const value = document[contentPreviewTitlePath(document._type)];
   const title = isString(value) ? value : readLocalizedString(value, language);
 
   return title && hasLength(title.trim()) ? title : undefined;
 };
+
+export const contentDocumentTitle = (
+  document: TContentValue & { _type: string },
+  language: TLocaleIsoCode,
+): TMaybeUndefined<string> =>
+  contentTitleText(document[contentPreviewTitlePath(document._type)], language);

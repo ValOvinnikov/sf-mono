@@ -1,3 +1,4 @@
+import { ArrayOfReferencesKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/array-of-references-kind/array-of-references-kind';
 import { BooleanField } from '@platform/components/features/content-editor/content-document-form/field-kinds/boolean-field/boolean-field';
 import { ChoiceDropdownField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-dropdown-field/choice-dropdown-field';
 import { ChoiceRadioField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-radio-field/choice-radio-field';
@@ -5,6 +6,7 @@ import { ChoiceSegmentedField } from '@platform/components/features/content-edit
 import { ComingSoonField } from '@platform/components/features/content-editor/content-document-form/field-kinds/coming-soon-field/coming-soon-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
+import { ReferenceKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-kind/reference-kind';
 import { StringField } from '@platform/components/features/content-editor/content-document-form/field-kinds/string-field/string-field';
 import { TextField } from '@platform/components/features/content-editor/content-document-form/field-kinds/text-field/text-field';
 import { UrlField } from '@platform/components/features/content-editor/content-document-form/field-kinds/url-field/url-field';
@@ -26,8 +28,8 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.CHOICE_TILES]: ComingSoonField,
   [CONTENT_FIELD_KIND.SLUG]: ComingSoonField,
   [CONTENT_FIELD_KIND.DATETIME]: ComingSoonField,
-  [CONTENT_FIELD_KIND.REFERENCE]: ComingSoonField,
-  [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ComingSoonField,
+  [CONTENT_FIELD_KIND.REFERENCE]: ReferenceKind,
+  [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ArrayOfReferencesKind,
   [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ComingSoonField,
   [CONTENT_FIELD_KIND.IMAGE]: ComingSoonField,
   [CONTENT_FIELD_KIND.RICH_TEXT]: ComingSoonField,
