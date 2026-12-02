@@ -3,6 +3,7 @@ import {
   pageHeadingBlockField,
   seoField,
   slugField,
+  TAXONOMY_PAGES,
   templateField,
   TITLE_FIELD,
   titleField,
@@ -21,20 +22,22 @@ import {
 
 import { getTranslatedPageKind } from './translated-page-kind';
 
-type TTaxonomyPageOptions = {
-  name: TPageType;
-  termField: string;
-  termType: string;
-  templateType: string;
+type TTaxonomyPageOptions = { name: TPageType; templateType: string };
+
+const findTaxonomyPage = (name: TPageType) => {
+  const page = TAXONOMY_PAGES.find(({ pageType }) => pageType === name);
+
+  if (!page) {
+    throw new Error(`"${name}" is not a taxonomy page type.`);
+  }
+
+  return page;
 };
 
-export const taxonomyPage = ({
-  name,
-  termField,
-  termType,
-  templateType,
-}: TTaxonomyPageOptions) =>
-  contentType({
+export const taxonomyPage = ({ name, templateType }: TTaxonomyPageOptions) => {
+  const { termField, termType } = findTaxonomyPage(name);
+
+  return contentType({
     name,
     kind: CONTENT_TYPE_KIND.DOCUMENT,
     documentKind: getTranslatedPageKind(name),
@@ -58,3 +61,4 @@ export const taxonomyPage = ({
       seoField(),
     ],
   });
+};

@@ -1,4 +1,3 @@
-import { TAG_FIELD, TOPIC_FIELD } from '@shinefold/config/content-model/fields';
 import {
   type TContentType,
   rule,
@@ -23,22 +22,12 @@ export const pageContentTypes: readonly TContentType[] = [
   landingPage,
   postPage,
   indexPage({ name: 'page_postIndex', templateType: 'template_postIndex' }),
-  taxonomyPage({
-    name: 'page_topic',
-    termField: TOPIC_FIELD,
-    termType: 'blog_topic',
-    templateType: 'template_topic',
-  }),
+  taxonomyPage({ name: 'page_topic', templateType: 'template_topic' }),
   taxonomyIndexPage({
     name: 'page_topicIndex',
     templateType: 'template_topicIndex',
   }),
-  taxonomyPage({
-    name: 'page_tag',
-    termField: TAG_FIELD,
-    termType: 'blog_tag',
-    templateType: 'template_tag',
-  }),
+  taxonomyPage({ name: 'page_tag', templateType: 'template_tag' }),
   taxonomyIndexPage({
     name: 'page_tagIndex',
     templateType: 'template_tagIndex',

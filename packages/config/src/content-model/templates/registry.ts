@@ -1,3 +1,4 @@
+import { TAXONOMY_LIST_MODULE_TYPE } from '@shinefold/config/content-model/fields';
 import {
   rule,
   type TContentType,
@@ -11,7 +12,6 @@ const HERO_BLOG = 'module_heroBlog';
 const POST_LIST = 'module_postList';
 const POST_LATEST = 'module_postLatest';
 const POST_FEATURED = 'module_postFeatured';
-const TAXONOMY_LIST = 'module_taxonomyList';
 const CONTENT = 'module_content';
 const FAQ = 'module_faq';
 
@@ -35,7 +35,7 @@ const SHOWCASE_MODULES = [
 const HOME_MODULES = [
   CONTENT,
   POST_LATEST,
-  TAXONOMY_LIST,
+  TAXONOMY_LIST_MODULE_TYPE,
   POST_FEATURED,
   ...SHOWCASE_MODULES,
 ];
@@ -44,12 +44,18 @@ const LANDING_MODULES = [
   CONTENT,
   POST_LATEST,
   POST_FEATURED,
-  TAXONOMY_LIST,
+  TAXONOMY_LIST_MODULE_TYPE,
   ...SHOWCASE_MODULES,
   'module_sectionPages',
 ];
 
-const TERM_MODULES = [POST_LIST, POST_LATEST, TAXONOMY_LIST, CONTENT, FAQ];
+const TERM_MODULES = [
+  POST_LIST,
+  POST_LATEST,
+  TAXONOMY_LIST_MODULE_TYPE,
+  CONTENT,
+  FAQ,
+];
 
 const landingLayoutTemplate = (name: string) =>
   templateType({ name, heroes: EVERY_HERO, modules: LANDING_MODULES });
@@ -66,8 +72,8 @@ const taxonomyIndexTemplate = (name: string) =>
   templateType({
     name,
     heroes: [HERO_BLOG],
-    modules: [TAXONOMY_LIST, POST_LATEST, CONTENT],
-    once: [TAXONOMY_LIST],
+    modules: [TAXONOMY_LIST_MODULE_TYPE, POST_LATEST, CONTENT],
+    once: [TAXONOMY_LIST_MODULE_TYPE],
     rules: [rule.lookup(CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND)],
   });
 
@@ -81,7 +87,13 @@ export const templateContentTypes: readonly TContentType[] = [
   templateType({
     name: 'template_postIndex',
     heroes: [HERO_BLOG],
-    modules: [POST_LIST, POST_FEATURED, TAXONOMY_LIST, CONTENT, POST_LATEST],
+    modules: [
+      POST_LIST,
+      POST_FEATURED,
+      TAXONOMY_LIST_MODULE_TYPE,
+      CONTENT,
+      POST_LATEST,
+    ],
     once: [POST_LIST],
   }),
   taxonomyIndexTemplate('template_topicIndex'),

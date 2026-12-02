@@ -1,4 +1,3 @@
-import { faker } from '@faker-js/faker';
 import {
   pageHeadingBlock,
   reference,
@@ -6,12 +5,15 @@ import {
   slug,
 } from '@shinefold/config/starter-content/starter-fields';
 import { paragraphs } from '@shinefold/config/starter-content/starter-portable-text';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import {
   LEGAL_PAGE_KIND,
   LOCALE_ISO_CODES,
   type TLegalPageKind,
 } from '@shinefold/config/constants';
+
+const faker = createMockFaker(8371);
 
 const TAG_TEMPLATE_ID = 'template-tag';
 

@@ -5,6 +5,7 @@ import {
   pageHeadingBlockField,
   seoField,
   slugField,
+  TAXONOMY_LIST_MODULE_TYPE,
   TITLE_FIELD,
   TOPIC_FIELD,
   titleField,
@@ -55,7 +56,11 @@ export const postPage = contentType({
       rules: [rule.max(POST_TAGS_MAX), rule.unique()],
     }),
     modulesField({
-      extend: [POST_RELATED_TYPE, 'module_postLatest', 'module_taxonomyList'],
+      extend: [
+        POST_RELATED_TYPE,
+        'module_postLatest',
+        TAXONOMY_LIST_MODULE_TYPE,
+      ],
       once: [POST_RELATED_TYPE],
     }),
     field.datetime('publishedAt', { rules: [rule.required()] }),
