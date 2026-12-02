@@ -17260,6 +17260,14 @@
         "file": "apps/worker/src/constants/enqueue-error.ts"
       }
     ],
+    "CONTENT_CHANGED": [
+      {
+        "ref": "ENQUEUE_ERROR.CONTENT_CHANGED",
+        "scope": "app:worker",
+        "from": "@worker/constants/enqueue-error",
+        "file": "apps/worker/src/constants/enqueue-error.ts"
+      }
+    ],
     "DOMAIN_NOT_ASSIGNED": [
       {
         "ref": "ENQUEUE_ERROR.DOMAIN_NOT_ASSIGNED",

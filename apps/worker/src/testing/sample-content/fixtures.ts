@@ -1,5 +1,10 @@
 import type { SanityDocument } from '@sanity/client';
+import type { TContentDocumentCopies } from '@shinefold/db/queries/content-documents';
 import { createMockFaker } from '@worker/testing/mock-faker';
+import {
+  fromSanityDocument,
+  type TSampleDocument,
+} from '@worker/utils/sample-content/sample-document';
 
 const mockFaker = createMockFaker(4971);
 
@@ -32,5 +37,31 @@ export function mockSanityDocument(
     _createdAt: MOCK_SEEDED_AT,
     _updatedAt: isEdited ? MOCK_EDITED_AT : MOCK_SEEDED_AT,
     ...fields,
+  };
+}
+
+export const MOCK_SAMPLE_TYPE = mockFaker.lorem.word();
+
+export function mockSampleDocument(
+  id: string,
+  fields: Record<string, unknown> = {},
+): TSampleDocument<string> {
+  return fromSanityDocument(
+    mockSanityDocument(id, { _type: MOCK_SAMPLE_TYPE, ...fields }),
+  );
+}
+
+export const MOCK_CONTENT_REVISION = mockFaker.number.int({ min: 2, max: 99 });
+
+export function mockContentDocumentCopies(
+  id: string,
+  fields: Record<string, unknown> = {},
+  { draft }: { draft?: Record<string, unknown> } = {},
+): TContentDocumentCopies {
+  return {
+    id,
+    revision: MOCK_CONTENT_REVISION,
+    published: { _id: id, _type: MOCK_SAMPLE_TYPE, ...fields },
+    draft: draft && { _id: id, _type: MOCK_SAMPLE_TYPE, ...draft },
   };
 }

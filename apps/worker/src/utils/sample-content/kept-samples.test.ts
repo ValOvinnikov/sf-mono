@@ -1,6 +1,9 @@
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
-import { mockSanityDocument } from '@worker/testing/sample-content/fixtures';
+import {
+  MOCK_SAMPLE_TYPE,
+  mockSampleDocument,
+} from '@worker/testing/sample-content/fixtures';
 
 import { listKeptSamples } from './kept-samples';
 
@@ -20,11 +23,11 @@ function localizedTitle(entries: Partial<Record<string, string>>) {
 
 describe(listKeptSamples, () => {
   it('names each kept sample by id, type and title, in id order', () => {
-    const post = mockSanityDocument(ids.BLOG_WELCOME_POST, {
+    const post = mockSampleDocument(ids.BLOG_WELCOME_POST, {
       title: MOCK_TITLE,
     });
-    const cta = mockSanityDocument(ids.BLOG_CTA, { title: MOCK_TITLE });
-    const removed = mockSanityDocument(ids.BLOG_HERO);
+    const cta = mockSampleDocument(ids.BLOG_CTA, { title: MOCK_TITLE });
+    const removed = mockSampleDocument(ids.BLOG_HERO);
 
     expect(
       listKeptSamples(
@@ -33,13 +36,13 @@ describe(listKeptSamples, () => {
         locale,
       ),
     ).toEqual([
-      { id: ids.BLOG_CTA, type: cta._type, title: MOCK_TITLE },
-      { id: ids.BLOG_WELCOME_POST, type: post._type, title: MOCK_TITLE },
+      { id: ids.BLOG_CTA, type: MOCK_SAMPLE_TYPE, title: MOCK_TITLE },
+      { id: ids.BLOG_WELCOME_POST, type: MOCK_SAMPLE_TYPE, title: MOCK_TITLE },
     ]);
   });
 
   it("takes a localised title in the site's default language", () => {
-    const topic = mockSanityDocument(ids.BLOG_TOPIC, {
+    const topic = mockSampleDocument(ids.BLOG_TOPIC, {
       title: localizedTitle({
         [LOCALE_ISO_CODES.EN]: MOCK_OTHER_LOCALE_TITLE,
         [locale]: MOCK_TITLE,
@@ -47,16 +50,18 @@ describe(listKeptSamples, () => {
     });
 
     expect(listKeptSamples([topic], new Set([ids.BLOG_TOPIC]), locale)).toEqual(
-      [{ id: ids.BLOG_TOPIC, type: topic._type, title: MOCK_TITLE }],
+      [{ id: ids.BLOG_TOPIC, type: MOCK_SAMPLE_TYPE, title: MOCK_TITLE }],
     );
   });
 
   it('names an author by its name', () => {
-    const author = mockSanityDocument(ids.BLOG_AUTHOR, { name: MOCK_TITLE });
+    const author = mockSampleDocument(ids.BLOG_AUTHOR, { name: MOCK_TITLE });
 
     expect(
       listKeptSamples([author], new Set([ids.BLOG_AUTHOR]), locale),
-    ).toEqual([{ id: ids.BLOG_AUTHOR, type: author._type, title: MOCK_TITLE }]);
+    ).toEqual([
+      { id: ids.BLOG_AUTHOR, type: MOCK_SAMPLE_TYPE, title: MOCK_TITLE },
+    ]);
   });
 
   it.each([
@@ -71,10 +76,10 @@ describe(listKeptSamples, () => {
       },
     ],
   ])('names a sample with %s by id and type alone', (_label, fields) => {
-    const author = mockSanityDocument(ids.BLOG_AUTHOR, fields);
+    const author = mockSampleDocument(ids.BLOG_AUTHOR, fields);
 
     expect(
       listKeptSamples([author], new Set([ids.BLOG_AUTHOR]), locale),
-    ).toEqual([{ id: ids.BLOG_AUTHOR, type: author._type }]);
+    ).toEqual([{ id: ids.BLOG_AUTHOR, type: MOCK_SAMPLE_TYPE }]);
   });
 });

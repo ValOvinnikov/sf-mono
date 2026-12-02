@@ -1,6 +1,7 @@
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config';
 import { HTTP_STATUS } from '@shinefold/config/constants';
 import { getTenantById } from '@shinefold/db/queries/tenants';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { ENQUEUE_ERROR } from '@worker/constants/enqueue-error';
 import { SAMPLE_CONTENT_LOG } from '@worker/constants/sample-content';
 import {
@@ -13,7 +14,10 @@ import {
   arrangeSignedWritableTenant,
   MOCK_SUSPENDED_WRITABLE_TENANT,
 } from '@worker/testing/signed-tenant-request/fixtures';
-import { MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  MOCK_TENANT_ID,
+  mockPostgresTenant,
+} from '@worker/testing/tenant/fixtures';
 import { removeSampleContent } from '@worker/units/remove-sample-content';
 import { logger } from '@worker/utils/logger/logger';
 
@@ -48,7 +52,9 @@ function removeRequest(): Request {
 describe('POST /api/sample-content/remove', () => {
   beforeEach(() => {
     arrangeSignedWritableTenant();
-    vi.mocked(removeSampleContent).mockResolvedValue(MOCK_REMOVAL_RESULT);
+    vi.mocked(removeSampleContent).mockResolvedValue(
+      okResult(MOCK_REMOVAL_RESULT),
+    );
   });
 
   it('removes the samples and answers with what was removed and kept', async () => {
@@ -57,6 +63,26 @@ describe('POST /api/sample-content/remove', () => {
     expect(response.status).toBe(HTTP_STATUS.OK);
     await expect(response.json()).resolves.toEqual(MOCK_REMOVAL_RESULT);
     expect(removeSampleContent).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID);
+  });
+
+  it('removes the samples of a writable Postgres tenant', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+    const response = await POST(removeRequest());
+
+    expect(response.status).toBe(HTTP_STATUS.OK);
+    expect(removeSampleContent).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID);
+  });
+
+  it('answers a retryable conflict when a document changed during removal', async () => {
+    vi.mocked(removeSampleContent).mockResolvedValue(errorResult());
+
+    const response = await POST(removeRequest());
+
+    expect(response.status).toBe(HTTP_STATUS.CONFLICT);
+    await expect(response.json()).resolves.toEqual({
+      error: ENQUEUE_ERROR.CONTENT_CHANGED,
+    });
   });
 
   it('answers a conflict and removes nothing for a suspended tenant', async () => {

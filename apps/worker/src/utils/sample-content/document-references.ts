@@ -1,4 +1,4 @@
-import type { SanityDocument } from '@sanity/client';
+import type { TContentDocument } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 
@@ -26,7 +26,7 @@ function listArrayReferences(
 }
 
 export function listDocumentReferences(
-  document: SanityDocument,
+  document: TContentDocument,
 ): TDocumentReference[] {
   return Object.entries(document).flatMap(([field, value]) =>
     Array.isArray(value)
