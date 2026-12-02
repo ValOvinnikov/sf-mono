@@ -8,7 +8,7 @@ import {
 } from '@platform/constants/upload';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import type { TBrandAssetKind } from '@platform/utils/brand-asset-limits/brand-asset-limits';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { isOutcomeRefused, type TReasonValues } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 export type TUploadErrorState = {
@@ -31,6 +31,9 @@ const REFUSAL_MESSAGE_KEY = {
   [UPLOAD_REFUSAL.EMAIL_LOGO_SVG]: 'emailLogoSvg',
   [UPLOAD_REFUSAL.EMAIL_LOGO_WEBP]: 'emailLogoWebp',
   [UPLOAD_REFUSAL.EMAIL_LOGO_TYPE_UNSUPPORTED]: 'emailLogoTypeUnsupported',
+  [UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED]: 'mediaTypeUnsupported',
+  [UPLOAD_REFUSAL.STORAGE_FULL]: 'storageFull',
+  [UPLOAD_REFUSAL.UPLOAD_NOT_OURS]: 'uploadNotOurs',
 } satisfies Record<TUploadRefusal, string>;
 
 const SERVER_ERROR_MESSAGE_KEY = {
@@ -38,11 +41,24 @@ const SERVER_ERROR_MESSAGE_KEY = {
   [UPLOAD_OPERATION.CLEAR]: 'removeFailed',
 } satisfies Record<TUploadOperation, string>;
 
-export const useUploadErrorText = () => {
+export type TUploadRefusalState = {
+  reason: TUploadRefusal;
+  values?: TReasonValues;
+};
+
+export const useUploadRefusalText = () => {
   const t = useTranslations('uploadErrors');
 
+  return ({ reason, values }: TUploadRefusalState): string =>
+    t(REFUSAL_MESSAGE_KEY[reason], values);
+};
+
+export const useUploadErrorText = () => {
+  const t = useTranslations('uploadErrors');
+  const refusalText = useUploadRefusalText();
+
   return ({ failure, operation, kind }: TUploadErrorState): string =>
-    failure.outcome === ACTION_OUTCOME.REFUSED
-      ? t(REFUSAL_MESSAGE_KEY[failure.reason], failure.values)
+    isOutcomeRefused(failure)
+      ? refusalText(failure)
       : t(SERVER_ERROR_MESSAGE_KEY[operation], { kind });
 };

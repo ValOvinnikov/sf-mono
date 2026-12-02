@@ -27,6 +27,7 @@ export type TContentEditorViewProps = {
   document: TContentDocument;
   status: TContentDocumentStatus;
   context: TContentModelContext;
+  siteAddress: string;
   archivedAt: TMaybeUndefined<Date>;
 };
 
@@ -34,6 +35,7 @@ export const ContentEditorView = ({
   document,
   status,
   context,
+  siteAddress,
   archivedAt,
 }: TContentEditorViewProps) => {
   const archivedNoticeId = useId();
@@ -43,6 +45,7 @@ export const ContentEditorView = ({
     <ContentDocumentFormProvider
       initialDocument={document}
       context={context}
+      siteAddress={siteAddress}
       archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
     >
       <PageStack className={root()}>

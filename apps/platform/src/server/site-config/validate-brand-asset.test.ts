@@ -1,11 +1,13 @@
 import { faker } from '@faker-js/faker';
 import { SITE_CONFIG_LOG } from '@platform/constants/site-config';
-import { UPLOAD_REFUSAL } from '@platform/constants/upload';
-import { MOCK_SVG_CIRCLE } from '@platform/testing/site-config/fixtures';
 import {
-  buildPngBuffer,
-  MOCK_MIME_TYPE,
-} from '@platform/testing/upload/fixtures';
+  UPLOAD_REFUSAL,
+  IMAGE_CONTENT_TYPE,
+  DETECTED_IMAGE_TYPE,
+} from '@platform/constants/upload';
+import { sanitizeSvgMarkup } from '@platform/server/uploads/sanitize-svg-markup';
+import { MOCK_SVG_CIRCLE } from '@platform/testing/site-config/fixtures';
+import { buildPngBuffer } from '@platform/testing/upload/fixtures';
 import {
   brandAssetKindSchema,
   DIMENSION_BOUNDS_PX,
@@ -14,16 +16,15 @@ import {
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 
-import { sanitizeSvgMarkup } from './sanitize-svg-markup';
 import { validateBrandAssetUpload } from './validate-brand-asset';
 
 faker.seed(5998);
 
-vi.mock('./sanitize-svg-markup', { spy: true });
+vi.mock('@platform/server/uploads/sanitize-svg-markup', { spy: true });
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-const MOCK_PNG_FILENAME = faker.system.commonFileName('png');
-const MOCK_SVG_FILENAME = faker.system.commonFileName('svg');
+const MOCK_PNG_FILENAME = faker.system.commonFileName(DETECTED_IMAGE_TYPE.PNG);
+const MOCK_SVG_FILENAME = faker.system.commonFileName(DETECTED_IMAGE_TYPE.SVG);
 const MOCK_SCRIPT_PAYLOAD = `alert(${faker.lorem.word()})`;
 const MOCK_ATTACKER_HOST = faker.internet.domainName();
 const MOCK_SANITISER_ERROR_MESSAGE = faker.lorem.words(3);
@@ -39,7 +40,7 @@ const mockPngFile = (width: number, height: number, paddingBytes = 0) => {
     Buffer.alloc(paddingBytes),
   ]);
   return new File([new Uint8Array(bytes)], MOCK_PNG_FILENAME, {
-    type: MOCK_MIME_TYPE.PNG,
+    type: IMAGE_CONTENT_TYPE.PNG,
   });
 };
 
@@ -50,15 +51,15 @@ const mockGifFile = () => {
   gifBuffer.writeUInt16LE(MOCK_SQUARE_SIZE, 8);
   return new File(
     [new Uint8Array(gifBuffer)],
-    faker.system.commonFileName('gif'),
+    faker.system.commonFileName(DETECTED_IMAGE_TYPE.GIF),
     {
-      type: MOCK_MIME_TYPE.GIF,
+      type: IMAGE_CONTENT_TYPE.GIF,
     },
   );
 };
 
 const mockSvgFile = (markup: string) =>
-  new File([markup], MOCK_SVG_FILENAME, { type: MOCK_MIME_TYPE.SVG });
+  new File([markup], MOCK_SVG_FILENAME, { type: IMAGE_CONTENT_TYPE.SVG });
 
 const svg = (attributes: string, inner = '') =>
   `<svg xmlns="${SVG_NAMESPACE}"${attributes}>${inner}</svg>`;
@@ -77,29 +78,29 @@ describe(validateBrandAssetUpload, () => {
       scenario: 'a square PNG favicon',
       file: mockPngFile(MOCK_SQUARE_SIZE, MOCK_SQUARE_SIZE),
       kind: brandAssetKindSchema.enum.favicon,
-      contentType: MOCK_MIME_TYPE.PNG,
-      extension: 'png',
+      contentType: IMAGE_CONTENT_TYPE.PNG,
+      extension: DETECTED_IMAGE_TYPE.PNG,
     },
     {
       scenario: 'a non-square PNG logo',
       file: mockPngFile(MOCK_WIDE_WIDTH, MOCK_WIDE_HEIGHT),
       kind: brandAssetKindSchema.enum.logo,
-      contentType: MOCK_MIME_TYPE.PNG,
-      extension: 'png',
+      contentType: IMAGE_CONTENT_TYPE.PNG,
+      extension: DETECTED_IMAGE_TYPE.PNG,
     },
     {
       scenario: 'a clean square SVG favicon',
       file: mockSvgFile(svg(viewBox(24, 24), MOCK_SVG_CIRCLE)),
       kind: brandAssetKindSchema.enum.favicon,
-      contentType: MOCK_MIME_TYPE.SVG,
-      extension: 'svg',
+      contentType: IMAGE_CONTENT_TYPE.SVG,
+      extension: DETECTED_IMAGE_TYPE.SVG,
     },
     {
       scenario: 'a non-square SVG logo',
       file: mockSvgFile(svg(viewBox(MOCK_WIDE_WIDTH, MOCK_WIDE_HEIGHT))),
       kind: brandAssetKindSchema.enum.logo,
-      contentType: MOCK_MIME_TYPE.SVG,
-      extension: 'svg',
+      contentType: IMAGE_CONTENT_TYPE.SVG,
+      extension: DETECTED_IMAGE_TYPE.SVG,
     },
   ])('accepts $scenario', async ({ file, kind, contentType, extension }) => {
     const result = await validateBrandAssetUpload(file, kind);
@@ -123,7 +124,7 @@ describe(validateBrandAssetUpload, () => {
     },
     {
       scenario: 'an empty file',
-      file: new File([], MOCK_PNG_FILENAME, { type: MOCK_MIME_TYPE.PNG }),
+      file: new File([], MOCK_PNG_FILENAME, { type: IMAGE_CONTENT_TYPE.PNG }),
       kind: brandAssetKindSchema.enum.logo,
       expected: refused(UPLOAD_REFUSAL.FILE_MISSING),
     },
@@ -161,7 +162,7 @@ describe(validateBrandAssetUpload, () => {
     {
       scenario: 'unreadable bytes behind an image MIME type',
       file: new File([faker.lorem.words(3)], MOCK_PNG_FILENAME, {
-        type: MOCK_MIME_TYPE.PNG,
+        type: IMAGE_CONTENT_TYPE.PNG,
       }),
       kind: brandAssetKindSchema.enum.logo,
       expected: refused(UPLOAD_REFUSAL.UNREADABLE_IMAGE),

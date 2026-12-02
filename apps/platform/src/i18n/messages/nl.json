@@ -1301,6 +1301,9 @@
     "emailLogoSvg": "SVG-logo's worden niet ondersteund — Gmail, Outlook en Yahoo tonen geen SVG in e-mail, dus het logo zou als ontbrekende afbeelding aankomen.",
     "emailLogoWebp": "WebP-logo's worden niet ondersteund — te veel e-mailprogramma's tonen WebP niet betrouwbaar.",
     "emailLogoTypeUnsupported": "Kies een PNG-, JPEG- of GIF-afbeelding.",
+    "mediaTypeUnsupported": "Kies een JPEG-, PNG-, WebP-, AVIF-, GIF- of SVG-afbeelding.",
+    "storageFull": "Je opslag is vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
+    "uploadNotOurs": "Die upload is niet gevonden. Probeer het opnieuw.",
     "uploadFailed": "{kind, select, favicon {Het favicon} logoDark {Het logo voor donkere modus} other {Het logo}} kon niet worden geüpload — probeer het opnieuw.",
     "removeFailed": "{kind, select, favicon {Het favicon} logoDark {Het logo voor donkere modus} other {Het logo}} kon niet worden verwijderd — probeer het opnieuw."
   },
@@ -3143,6 +3146,7 @@
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
+    "generateFrom": "Genereren uit {source}",
     "dateLabel": "Datum",
     "timeLabel": "Tijd",
     "clear": "Wissen",
