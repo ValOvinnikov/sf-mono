@@ -20,6 +20,7 @@ export function POST(request: Request): Promise<Response> {
   return handleSignedTenantRequest(request, {
     schema: cookieStatementSeedBodySchema,
     failureEvent: COOKIE_STATEMENT_LOG.SEED_START_FAILED,
+    refusal: { acceptsPostgres: true },
     run: async ({ tenantId, locales }) => {
       const { runId } = await start(seedCookieStatements, [tenantId, locales]);
       return respond(HTTP_STATUS.ACCEPTED, { runId });

@@ -8,6 +8,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { hasLength } from '@shinefold/utils/primitives';
 import type { TSeedPostgresContentDeps } from '@worker/utils/step-deps/step-deps';
+import { createStoreDocumentsIfMissing } from '@worker/utils/tenant-content/create-store-documents-if-missing';
 
 function isSiteSettings({ _id }: TContentDocument): boolean {
   return _id === STARTER_DOCUMENT_IDS.SITE;
@@ -35,13 +36,13 @@ export async function seedPostgresTenantContent(
     publishedAt: new Date().toISOString(),
   });
 
-  const created: boolean[] = [];
-  for (const document of [
-    ...documents.filter((document) => !isSiteSettings(document)),
-    ...documents.filter(isSiteSettings),
-  ]) {
-    created.push(await deps.createDocumentIfMissing(tenantId, document));
-  }
-
-  if (created.some(Boolean)) await deps.raiseContentVersion(tenantId);
+  const isAnyCreated = await createStoreDocumentsIfMissing(
+    tenantId,
+    [
+      ...documents.filter((document) => !isSiteSettings(document)),
+      ...documents.filter(isSiteSettings),
+    ],
+    deps.createDocumentIfMissing,
+  );
+  if (isAnyCreated) await deps.raiseContentVersion(tenantId);
 }

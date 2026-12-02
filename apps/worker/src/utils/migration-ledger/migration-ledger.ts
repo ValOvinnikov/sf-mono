@@ -3,6 +3,7 @@ import {
   type MigrationState,
   type TStarterDocument,
 } from '@shinefold/config';
+import type { TContentDocument } from '@shinefold/config/types';
 
 export type TMigrationLedger = TStarterDocument<MigrationState, 'applied'>;
 
@@ -17,11 +18,21 @@ export function buildLedgerEntry(id: string, runAt: string): TLedgerEntry {
   return { _key: id, _type: 'appliedMigration', id, runAt };
 }
 
+export function buildMigrationLedger(
+  applied: TLedgerEntry[],
+): TMigrationLedger {
+  return { _id: MIGRATION_LEDGER_ID, _type: 'migrationState', applied };
+}
+
 // Seeded content is already at the current schema, so every migration is recorded as applied rather than left for a later run to replay.
 export function buildAppliedMigrationLedger(runAt: string): TMigrationLedger {
-  return {
-    _id: MIGRATION_LEDGER_ID,
-    _type: 'migrationState',
-    applied: STUDIO_MIGRATION_IDS.map((id) => buildLedgerEntry(id, runAt)),
-  };
+  return buildMigrationLedger(
+    STUDIO_MIGRATION_IDS.map((id) => buildLedgerEntry(id, runAt)),
+  );
+}
+
+export function isMigrationLedger(
+  document: TContentDocument,
+): document is TContentDocument & TMigrationLedger {
+  return document._type === 'migrationState';
 }

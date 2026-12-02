@@ -1,9 +1,16 @@
 import { getTenantById } from '@shinefold/db/queries/tenants';
 import { GROWTH_LAYER_LOG } from '@worker/constants/growth-layer';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
-import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
+import {
+  applyEntitledPostgresGrowthLayer,
+  getEntitledGrowthLayer,
+} from '@worker/steps/entitled-growth-layer';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
-import { MOCK_TENANT_ID, mockTenant } from '@worker/testing/tenant/fixtures';
+import {
+  mockPostgresTenant,
+  MOCK_TENANT_ID,
+  mockTenant,
+} from '@worker/testing/tenant/fixtures';
 import { atStepAttempt } from '@worker/testing/workflow/step-attempt';
 import { logger } from '@worker/utils/logger/logger';
 import { createTenantWriteClient } from '@worker/utils/tenant-content/tenant-write-client';
@@ -36,6 +43,19 @@ describe(ensureGrowthLayerApplied, () => {
     expect(getEntitledGrowthLayer).toHaveBeenCalledWith(MOCK_TENANT);
     expect(createTenantWriteClient).toHaveBeenCalledWith(MOCK_TENANT_ID);
     expect(applyLayer).toHaveBeenCalledWith(MOCK_CLIENT);
+  });
+
+  it("applies the layer to a Postgres tenant's content without a Sanity client", async () => {
+    const tenant = mockPostgresTenant();
+    vi.mocked(getTenantById).mockResolvedValue(tenant);
+
+    await ensureGrowthLayerApplied(MOCK_TENANT_ID);
+
+    expect(applyEntitledPostgresGrowthLayer).toHaveBeenCalledExactlyOnceWith(
+      tenant,
+    );
+    expect(getEntitledGrowthLayer).not.toHaveBeenCalled();
+    expect(createTenantWriteClient).not.toHaveBeenCalled();
   });
 
   it('writes nothing when the tenant is no longer entitled to the layer', async () => {
