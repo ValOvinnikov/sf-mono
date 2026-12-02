@@ -13,10 +13,10 @@ import { toTenantContentContext } from './to-tenant-content-context';
 
 faker.seed(8359);
 
-vi.mock('@shinefold/db', async () => ({
-  ...(await vi.importActual('@shinefold/db/constants')),
-  queries: { tenants: { toTenantSanityCredentials: vi.fn() } },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 
 const MOCK_CONTENT_VERSION = faker.number.int({ min: 1, max: 100 });
 const MOCK_CREDENTIALS = mockTenantSanityCredentials();

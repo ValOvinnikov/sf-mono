@@ -51,16 +51,13 @@ describe(buildBlogPostingSchema, () => {
     });
   });
 
-  it('omits image when the post has no hero image', () => {
-    const schema = buildInDefaultLanguage({ heroImage: undefined });
+  it.each([
+    { field: 'image', overrides: { heroImage: undefined } },
+    { field: 'description', overrides: { excerpt: undefined } },
+  ] as const)('omits $field when the post has none', ({ field, overrides }) => {
+    const schema = buildInDefaultLanguage(overrides);
 
-    expect(schema?.image).toBeUndefined();
-  });
-
-  it('omits description when the post has no excerpt', () => {
-    const schema = buildInDefaultLanguage({ excerpt: undefined });
-
-    expect(schema?.description).toBeUndefined();
+    expect(schema?.[field]).toBeUndefined();
   });
 
   it('builds comma-separated keywords from the post tags', () => {

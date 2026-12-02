@@ -38,8 +38,13 @@ export const createDocumentSetCache = (maxBytes: number) => {
     set.rows.then(
       (rows) => {
         if (sets.get(tenantId) !== set) return;
-        set.bytes = measureBytes(rows);
-        totalBytes += set.bytes;
+        const bytes = measureBytes(rows);
+        if (bytes > maxBytes) {
+          sets.delete(tenantId);
+          return;
+        }
+        set.bytes = bytes;
+        totalBytes += bytes;
         trim();
       },
       () => {

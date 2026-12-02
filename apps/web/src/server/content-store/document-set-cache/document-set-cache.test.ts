@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import type { TStoreRows } from '@shinefold/service';
+import { mockStoreDocumentRow } from '@shinefold/service/testing/store/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 
 import { createDocumentSetCache } from './document-set-cache';
@@ -96,6 +97,22 @@ describe(createDocumentSetCache, () => {
     await readUnderBound(MOCK_TENANT_ID, MOCK_CONTENT_VERSION, loadRows);
 
     expect(loadRows).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps other tenants' sets when one set exceeds the bound", async () => {
+    const oversizedRows = vi.fn(() =>
+      Promise.resolve({ ...mockRows(), documents: [mockStoreDocumentRow()] }),
+    );
+
+    await readDocumentSet(MOCK_TENANT_ID, MOCK_CONTENT_VERSION, loadRows);
+    await readDocumentSet(
+      MOCK_OTHER_TENANT_ID,
+      MOCK_CONTENT_VERSION,
+      oversizedRows,
+    );
+    await readDocumentSet(MOCK_TENANT_ID, MOCK_CONTENT_VERSION, loadRows);
+
+    expect(loadRows).toHaveBeenCalledOnce();
   });
 
   it('loads again after a failed load', async () => {

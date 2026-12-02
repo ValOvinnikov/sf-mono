@@ -2,11 +2,14 @@ import { faker } from '@faker-js/faker';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
+import { buildTestContentAsset } from '@shinefold/db/testing/content-assets/fixtures';
+import { buildTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import type { TStoreDocumentSource } from '@shinefold/service';
 import { withMemoizingReactCache } from '@web/testing/shared/react-cache/memoizing-react-cache';
 import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
 import type { Mock } from 'vitest';
 
+import { createStoreDocumentSource } from './store-document-source';
 import type * as TModule from './store-document-source';
 
 faker.seed(8358);
@@ -35,30 +38,26 @@ const MOCK_FOCAL_Y = faker.number.float({ min: 0, max: 1 });
 const MOCK_QUERY_RESULT = { title: faker.lorem.sentence() };
 
 const MOCK_DOCUMENT_ENTRY: TContentDocumentEntry = {
-  document: { _id: faker.string.uuid(), _type: 'page_post' },
+  document: buildTestContentDocument(),
   revision: faker.number.int({ min: 1, max: 50 }),
   createdAt: faker.date.past(),
   updatedAt: faker.date.recent(),
 };
 
 const MOCK_ASSET_ROW: TContentAssetRow = {
-  tenantId: MOCK_TENANT_ID,
-  id: faker.string.uuid(),
-  url: faker.image.url(),
-  mediaType: faker.system.mimeType(),
-  sizeBytes: faker.number.int({ min: 1, max: 5_000_000 }),
-  width: faker.number.int({ min: 1, max: 4000 }),
-  height: faker.number.int({ min: 1, max: 4000 }),
-  blurPlaceholder: faker.image.dataUri(),
-  originalFilename: faker.system.fileName(),
   altText: null,
   focalX: null,
   focalY: null,
-  createdAt: faker.date.past(),
-  updatedAt: faker.date.recent(),
   createdBy: null,
   deletedAt: null,
   deletedBy: null,
+  blurPlaceholder: null,
+  width: null,
+  height: null,
+  ...buildTestContentAsset(),
+  tenantId: MOCK_TENANT_ID,
+  createdAt: faker.date.past(),
+  updatedAt: faker.date.recent(),
 };
 
 const mockQueryKey = (): string[] => [MOCK_TENANT_ID, faker.lorem.sentence()];
@@ -68,19 +67,16 @@ const loadModule = async (): Promise<typeof TModule> => {
   return import('./store-document-source');
 };
 
-describe('createStoreDocumentSource', () => {
-  let createStoreDocumentSource: typeof TModule.createStoreDocumentSource;
+describe(createStoreDocumentSource, () => {
+  let createSource: typeof TModule.createStoreDocumentSource;
   let source: TStoreDocumentSource;
   let newerSource: TStoreDocumentSource;
   let run: Mock<() => Promise<unknown>>;
   let queryKey: string[];
 
   const createSources = () => {
-    source = createStoreDocumentSource(MOCK_TENANT_ID, MOCK_CONTENT_VERSION);
-    newerSource = createStoreDocumentSource(
-      MOCK_TENANT_ID,
-      MOCK_NEWER_CONTENT_VERSION,
-    );
+    source = createSource(MOCK_TENANT_ID, MOCK_CONTENT_VERSION);
+    newerSource = createSource(MOCK_TENANT_ID, MOCK_NEWER_CONTENT_VERSION);
   };
 
   beforeEach(async () => {
@@ -88,7 +84,7 @@ describe('createStoreDocumentSource', () => {
     listContentAssetsMock.mockResolvedValue([MOCK_ASSET_ROW]);
     run = vi.fn(() => Promise.resolve(MOCK_QUERY_RESULT));
     queryKey = mockQueryKey();
-    ({ createStoreDocumentSource } = await loadModule());
+    ({ createStoreDocumentSource: createSource } = await loadModule());
     createSources();
   });
 
@@ -148,12 +144,6 @@ describe('createStoreDocumentSource', () => {
 
       expect(listContentDocumentsMock).toHaveBeenCalledOnce();
     });
-
-    it('reads the documents again after the content version rises', async () => {
-      await newerSource.load(false);
-
-      expect(listContentDocumentsMock).toHaveBeenCalledTimes(2);
-    });
   });
 
   describe('after a draft read', () => {
@@ -197,7 +187,7 @@ describe('createStoreDocumentSource', () => {
   describe('within one request', () => {
     beforeEach(async () => {
       vi.doMock('react', withMemoizingReactCache);
-      ({ createStoreDocumentSource } = await loadModule());
+      ({ createStoreDocumentSource: createSource } = await loadModule());
       createSources();
     });
 

@@ -31,6 +31,7 @@ import {
   UNRESOLVED_TENANT_PLACEHOLDER,
 } from '@web/server/tenant/constants/constants';
 import type { TTenantRouting } from '@web/server/tenant/proxy-tenant-routing/proxy-tenant-routing';
+import { MOCK_DEVELOPMENT_DATASET } from '@web/testing/server/infra/datasets';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { MOCK_TAG_SLUG } from '@web/testing/shared/tag/fixtures';
 import {
@@ -118,7 +119,6 @@ const DUTCH_ABOUT_PATH = '/nl/over-ons';
 const REWRITE_HEADER = 'x-middleware-rewrite';
 const FORWARDED_TENANT_HEADER = `x-middleware-request-${TENANT_ID_HEADER}`;
 const ACCEPT_DUTCH = 'nl-NL,nl;q=0.9,en;q=0.8';
-const DEVELOPMENT_DATASET = 'development';
 const NEXT_HEADER = 'x-middleware-next';
 const NEWSLETTER_CONFIRM_PATH = '/api/newsletter/confirm';
 const NEWSLETTER_UNSUBSCRIBE_API_PATH = routes.newsletterUnsubscribeSubmit();
@@ -234,7 +234,7 @@ const redirectPath = (response: NextResponse) => {
 const useProductionDataset = (isProduction: boolean) => {
   env.NEXT_PUBLIC_SANITY_DATASET = isProduction
     ? PRODUCTION_DATASET
-    : DEVELOPMENT_DATASET;
+    : MOCK_DEVELOPMENT_DATASET;
 };
 
 describe('proxy matcher', () => {
