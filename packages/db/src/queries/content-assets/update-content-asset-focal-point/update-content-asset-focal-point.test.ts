@@ -2,14 +2,15 @@ import * as schema from '@shinefold/db/schema';
 import {
   insertTestContentAsset,
   MOCK_EARLIER_CREATED_AT,
+  MOCK_FOCAL_POINT,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  readTestTenant,
   useTestTenant,
+  readTestContentVersion,
 } from '@shinefold/db/testing/test-tenant';
 
 import { updateContentAssetFocalPoint } from './update-content-asset-focal-point';
@@ -18,17 +19,10 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
-const FOCAL_POINT = { x: 0.25, y: 0.75 };
 
 afterEach(async () => {
   await db().delete(schema.contentAssets);
 });
-
-async function readContentVersion(tenantId: string) {
-  const { contentVersion } = await readTestTenant(db(), tenantId);
-
-  return contentVersion;
-}
 
 describe(updateContentAssetFocalPoint, () => {
   it('moves the focal point and raises the content version', async () => {
@@ -39,25 +33,25 @@ describe(updateContentAssetFocalPoint, () => {
     const isUpdated = await updateContentAssetFocalPoint(
       tenant().id,
       id,
-      FOCAL_POINT,
+      MOCK_FOCAL_POINT,
     );
 
     const [stored] = await readTestContentAssets(db(), tenant().id);
     expect(isUpdated).toBe(true);
     expect(stored).toMatchObject({
-      focalX: FOCAL_POINT.x,
-      focalY: FOCAL_POINT.y,
+      focalX: MOCK_FOCAL_POINT.x,
+      focalY: MOCK_FOCAL_POINT.y,
       updatedAt: MOCK_EARLIER_CREATED_AT,
     });
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion + 1,
     );
   });
 
   it('clears the focal point and raises the content version', async () => {
     const { id } = await insertTestContentAsset(db(), tenant().id, {
-      focalX: FOCAL_POINT.x,
-      focalY: FOCAL_POINT.y,
+      focalX: MOCK_FOCAL_POINT.x,
+      focalY: MOCK_FOCAL_POINT.y,
     });
 
     await updateContentAssetFocalPoint(tenant().id, id, undefined);
@@ -65,7 +59,7 @@ describe(updateContentAssetFocalPoint, () => {
     const [stored] = await readTestContentAssets(db(), tenant().id);
     expect(stored?.focalX).toBeNull();
     expect(stored?.focalY).toBeNull();
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion + 1,
     );
   });
@@ -83,12 +77,12 @@ describe(updateContentAssetFocalPoint, () => {
     const { id } = await insertTestContentAsset(db(), otherTenant.id);
 
     await expect(
-      updateContentAssetFocalPoint(tenant().id, id, FOCAL_POINT),
+      updateContentAssetFocalPoint(tenant().id, id, MOCK_FOCAL_POINT),
     ).resolves.toBe(false);
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion,
     );
-    await expect(readContentVersion(otherTenant.id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), otherTenant.id)).resolves.toBe(
       otherTenant.contentVersion,
     );
   });
@@ -99,9 +93,9 @@ describe(updateContentAssetFocalPoint, () => {
     });
 
     await expect(
-      updateContentAssetFocalPoint(tenant().id, id, FOCAL_POINT),
+      updateContentAssetFocalPoint(tenant().id, id, MOCK_FOCAL_POINT),
     ).resolves.toBe(false);
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion,
     );
   });

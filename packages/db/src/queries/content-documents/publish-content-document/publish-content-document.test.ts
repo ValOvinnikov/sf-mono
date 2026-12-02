@@ -16,7 +16,7 @@ import {
   insertTestTenant,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
-import { readTestTenant } from '@shinefold/db/testing/test-tenant';
+import { readTestContentVersion } from '@shinefold/db/testing/test-tenant';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishContentDocument } from './publish-content-document';
@@ -25,12 +25,6 @@ vi.mock('@shinefold/db/client');
 
 const { db, tenant, editor, readStored, storeAtRevision } =
   useContentEditorTestDb();
-
-async function readContentVersion(tenantId: string = tenant().id) {
-  const { contentVersion } = await readTestTenant(db(), tenantId);
-
-  return contentVersion;
-}
 
 function publish(revision: number) {
   return publishContentDocument(
@@ -59,7 +53,9 @@ describe(publishContentDocument, () => {
       updatedBy: editor().id,
       publishedAt: expect.any(Date),
     });
-    expect(await readContentVersion()).toBe(tenant().contentVersion + 1);
+    expect(await readTestContentVersion(db(), tenant().id)).toBe(
+      tenant().contentVersion + 1,
+    );
   });
 
   it('returns the old and the new published copy of a changed document', async () => {
@@ -87,7 +83,9 @@ describe(publishContentDocument, () => {
       }),
     );
     expect(await readStored()).toEqual(before);
-    expect(await readContentVersion()).toBe(tenant().contentVersion);
+    expect(await readTestContentVersion(db(), tenant().id)).toBe(
+      tenant().contentVersion,
+    );
   });
 
   it.each<[string, Parameters<typeof insertTestContentDocument>[2]]>([
@@ -104,7 +102,9 @@ describe(publishContentDocument, () => {
 
     expect(result).toEqual(errorResult(undefined));
     expect(await readStored()).toEqual(before);
-    expect(await readContentVersion()).toBe(tenant().contentVersion);
+    expect(await readTestContentVersion(db(), tenant().id)).toBe(
+      tenant().contentVersion,
+    );
   });
 
   it('lists the document’s references as published and none as draft', async () => {
@@ -138,6 +138,8 @@ describe(publishContentDocument, () => {
 
     expect(result).toEqual(errorResult(undefined));
     expect(await readStored(otherTenantId)).toEqual(before);
-    expect(await readContentVersion(otherTenantId)).toBe(contentVersion);
+    expect(await readTestContentVersion(db(), otherTenantId)).toBe(
+      contentVersion,
+    );
   });
 });

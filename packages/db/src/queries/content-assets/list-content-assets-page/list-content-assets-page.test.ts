@@ -2,14 +2,18 @@ import { LOCALE_ISO_CODES, MEDIA_SORT } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   insertTestContentAsset,
+  MOCK_ALT_TEXT,
   MOCK_ALT_TEXT_SEARCH,
   MOCK_EARLIER_CREATED_AT,
+  MOCK_FOCAL_POINT,
+  MOCK_MEDIA_FIRST_PAGE,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
+import { sql } from 'drizzle-orm';
 
 import {
   listContentAssetsPage,
@@ -20,12 +24,6 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
-const FIRST_PAGE: TContentAssetsPageRequest = {
-  search: '',
-  sort: MEDIA_SORT.NEWEST,
-  page: 1,
-  pageSize: 10,
-};
 
 afterEach(async () => {
   await db().delete(schema.contentAssets);
@@ -33,7 +31,7 @@ afterEach(async () => {
 
 async function listIds(request: Partial<TContentAssetsPageRequest> = {}) {
   const { rows } = await listContentAssetsPage(tenant().id, {
-    ...FIRST_PAGE,
+    ...MOCK_MEDIA_FIRST_PAGE,
     ...request,
   });
 
@@ -43,12 +41,15 @@ async function listIds(request: Partial<TContentAssetsPageRequest> = {}) {
 describe(listContentAssetsPage, () => {
   it('returns each image’s Media details and nothing else', async () => {
     const asset = await insertTestContentAsset(db(), tenant().id, {
-      altText: { [LOCALE_ISO_CODES.EN]: MOCK_ALT_TEXT_SEARCH },
-      focalX: 0.25,
-      focalY: 0.75,
+      altText: MOCK_ALT_TEXT,
+      focalX: MOCK_FOCAL_POINT.x,
+      focalY: MOCK_FOCAL_POINT.y,
     });
 
-    const page = await listContentAssetsPage(tenant().id, FIRST_PAGE);
+    const page = await listContentAssetsPage(
+      tenant().id,
+      MOCK_MEDIA_FIRST_PAGE,
+    );
 
     expect(page).toEqual({
       rows: [
@@ -78,7 +79,7 @@ describe(listContentAssetsPage, () => {
     });
 
     await expect(
-      listContentAssetsPage(tenant().id, FIRST_PAGE),
+      listContentAssetsPage(tenant().id, MOCK_MEDIA_FIRST_PAGE),
     ).resolves.toEqual({ rows: [], total: 0 });
   });
 
@@ -110,12 +111,25 @@ describe(listContentAssetsPage, () => {
       ]);
     });
 
+    it('still searches when an image’s alt text is not a language map', async () => {
+      const { id } = await insertTestContentAsset(db(), tenant().id, {
+        originalFilename: `${MOCK_ALT_TEXT_SEARCH}.jpg`,
+      });
+      await db()
+        .update(schema.contentAssets)
+        .set({ altText: sql`'"${sql.raw(MOCK_ALT_TEXT_SEARCH)}"'::jsonb` });
+
+      await expect(listIds({ search: MOCK_ALT_TEXT_SEARCH })).resolves.toEqual([
+        id,
+      ]);
+    });
+
     it('counts only the images the search finds', async () => {
       await insertTestContentAsset(db(), tenant().id);
 
       await expect(
         listContentAssetsPage(tenant().id, {
-          ...FIRST_PAGE,
+          ...MOCK_MEDIA_FIRST_PAGE,
           search: MOCK_ALT_TEXT_SEARCH,
         }),
       ).resolves.toEqual({ rows: [], total: 0 });
@@ -185,7 +199,7 @@ describe(listContentAssetsPage, () => {
 
     it('returns the requested page with the total of every page', async () => {
       const page = await listContentAssetsPage(tenant().id, {
-        ...FIRST_PAGE,
+        ...MOCK_MEDIA_FIRST_PAGE,
         sort: MEDIA_SORT.OLDEST,
         page: 2,
         pageSize: 2,

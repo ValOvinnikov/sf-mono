@@ -1,9 +1,11 @@
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
+import type { TNewContentAsset } from '@shinefold/db/schema/content-assets';
 import {
-  buildTestContentAssetUpload,
+  buildTestContentAssetFile,
   insertTestContentAsset,
+  MOCK_ALT_TEXT,
   MOCK_EARLIER_CREATED_AT,
+  MOCK_FOCAL_POINT,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
@@ -11,10 +13,9 @@ import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW, useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  readTestTenant,
   useTestTenant,
+  readTestContentVersion,
 } from '@shinefold/db/testing/test-tenant';
-import { omit } from 'remeda';
 
 import { replaceContentAssetFile } from './replace-content-asset-file';
 
@@ -22,7 +23,7 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
-const newFile = omit(buildTestContentAssetUpload(), ['createdBy']);
+const newFile = buildTestContentAssetFile();
 
 useFrozenClock();
 
@@ -30,18 +31,12 @@ afterEach(async () => {
   await db().delete(schema.contentAssets);
 });
 
-async function readContentVersion(tenantId: string) {
-  const { contentVersion } = await readTestTenant(db(), tenantId);
-
-  return contentVersion;
-}
-
 describe(replaceContentAssetFile, () => {
   it('swaps the file under the same image and returns the previous URL', async () => {
     const original = await insertTestContentAsset(db(), tenant().id, {
-      altText: { [LOCALE_ISO_CODES.EN]: 'A lighthouse' },
-      focalX: 0.25,
-      focalY: 0.75,
+      altText: MOCK_ALT_TEXT,
+      focalX: MOCK_FOCAL_POINT.x,
+      focalY: MOCK_FOCAL_POINT.y,
       updatedAt: MOCK_EARLIER_CREATED_AT,
     });
 
@@ -65,12 +60,40 @@ describe(replaceContentAssetFile, () => {
     ]);
   });
 
+  describe('replaced twice', () => {
+    const firstFile = buildTestContentAssetFile();
+    let original: TNewContentAsset;
+
+    beforeEach(async () => {
+      original = await insertTestContentAsset(db(), tenant().id);
+    });
+
+    it('returns to each replace in a row the URL it overwrote', async () => {
+      const previousUrls = [
+        await replaceContentAssetFile(tenant().id, original.id, firstFile),
+        await replaceContentAssetFile(tenant().id, original.id, newFile),
+      ];
+
+      expect(previousUrls).toEqual([original.url, firstFile.url]);
+    });
+
+    it('returns a different URL to each of two overlapping replaces', async () => {
+      const previousUrls = await Promise.all([
+        replaceContentAssetFile(tenant().id, original.id, firstFile),
+        replaceContentAssetFile(tenant().id, original.id, newFile),
+      ]);
+
+      expect(new Set(previousUrls).size).toBe(previousUrls.length);
+      expect(previousUrls).toContain(original.url);
+    });
+  });
+
   it('raises the content version', async () => {
     const { id } = await insertTestContentAsset(db(), tenant().id);
 
     await replaceContentAssetFile(tenant().id, id, newFile);
 
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion + 1,
     );
   });
@@ -85,7 +108,7 @@ describe(replaceContentAssetFile, () => {
     await expect(readTestContentAssets(db(), otherTenant.id)).resolves.toEqual([
       expect.objectContaining({ url: original.url }),
     ]);
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion,
     );
   });
@@ -98,7 +121,7 @@ describe(replaceContentAssetFile, () => {
     await expect(
       replaceContentAssetFile(tenant().id, id, newFile),
     ).resolves.toBeUndefined();
-    await expect(readContentVersion(tenant().id)).resolves.toBe(
+    await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion,
     );
   });

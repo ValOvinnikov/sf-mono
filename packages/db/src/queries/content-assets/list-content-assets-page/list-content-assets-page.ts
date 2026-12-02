@@ -51,7 +51,7 @@ function matchesSearch(search: string) {
 
   return or(
     ilike(contentAssets.originalFilename, pattern),
-    sql`exists (select from jsonb_each_text(${contentAssets.altText}) as alt(locale, text) where alt.text ilike ${pattern})`,
+    sql`jsonb_typeof(${contentAssets.altText}) = 'object' and exists (select from jsonb_each_text(${contentAssets.altText}) as alt(locale, text) where alt.text ilike ${pattern})`,
   );
 }
 

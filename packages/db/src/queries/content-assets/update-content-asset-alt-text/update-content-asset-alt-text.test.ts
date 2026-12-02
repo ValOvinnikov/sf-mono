@@ -1,8 +1,9 @@
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   insertTestContentAsset,
+  MOCK_ALT_TEXT,
   MOCK_EARLIER_CREATED_AT,
+  MOCK_TRANSLATED_ALT_TEXT,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
@@ -19,7 +20,6 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
-const ALT_TEXT = { [LOCALE_ISO_CODES.NL]: 'Een vuurtoren' };
 
 afterEach(async () => {
   await db().delete(schema.contentAssets);
@@ -28,18 +28,18 @@ afterEach(async () => {
 describe(updateContentAssetAltText, () => {
   it('replaces the image’s alt text in every language', async () => {
     const { id } = await insertTestContentAsset(db(), tenant().id, {
-      altText: { [LOCALE_ISO_CODES.EN]: 'A lighthouse' },
+      altText: MOCK_ALT_TEXT,
     });
 
     const isUpdated = await updateContentAssetAltText(
       tenant().id,
       id,
-      ALT_TEXT,
+      MOCK_TRANSLATED_ALT_TEXT,
     );
 
     const [stored] = await readTestContentAssets(db(), tenant().id);
     expect(isUpdated).toBe(true);
-    expect(stored?.altText).toEqual(ALT_TEXT);
+    expect(stored?.altText).toEqual(MOCK_TRANSLATED_ALT_TEXT);
   });
 
   it('changes neither the content version nor the file’s change time', async () => {
@@ -47,7 +47,7 @@ describe(updateContentAssetAltText, () => {
       updatedAt: MOCK_EARLIER_CREATED_AT,
     });
 
-    await updateContentAssetAltText(tenant().id, id, ALT_TEXT);
+    await updateContentAssetAltText(tenant().id, id, MOCK_TRANSLATED_ALT_TEXT);
 
     const [stored] = await readTestContentAssets(db(), tenant().id);
     const { contentVersion } = await readTestTenant(db(), tenant().id);
@@ -57,7 +57,7 @@ describe(updateContentAssetAltText, () => {
 
   it('clears the alt text', async () => {
     const { id } = await insertTestContentAsset(db(), tenant().id, {
-      altText: ALT_TEXT,
+      altText: MOCK_TRANSLATED_ALT_TEXT,
     });
 
     await updateContentAssetAltText(tenant().id, id, null);
@@ -71,7 +71,7 @@ describe(updateContentAssetAltText, () => {
     const { id } = await insertTestContentAsset(db(), otherTenantId);
 
     await expect(
-      updateContentAssetAltText(tenant().id, id, ALT_TEXT),
+      updateContentAssetAltText(tenant().id, id, MOCK_TRANSLATED_ALT_TEXT),
     ).resolves.toBe(false);
     const [stored] = await readTestContentAssets(db(), otherTenantId);
     expect(stored?.altText).toBeNull();
@@ -83,7 +83,7 @@ describe(updateContentAssetAltText, () => {
     });
 
     await expect(
-      updateContentAssetAltText(tenant().id, id, ALT_TEXT),
+      updateContentAssetAltText(tenant().id, id, MOCK_TRANSLATED_ALT_TEXT),
     ).resolves.toBe(false);
   });
 });

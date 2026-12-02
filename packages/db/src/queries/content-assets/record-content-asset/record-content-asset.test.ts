@@ -1,8 +1,8 @@
-import { MEDIA_SORT } from '@shinefold/config/constants';
 import { listContentAssetsPage } from '@shinefold/db/queries/content-assets/list-content-assets-page';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentAssetUpload,
+  MOCK_MEDIA_FIRST_PAGE,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import {
@@ -21,12 +21,6 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
-const firstPage = {
-  search: '',
-  sort: MEDIA_SORT.NEWEST,
-  page: 1,
-  pageSize: 10,
-};
 
 afterEach(async () => {
   await db().delete(schema.contentAssets);
@@ -68,8 +62,14 @@ describe(recordContentAsset, () => {
       buildTestContentAssetUpload(),
     );
 
-    const ownPage = await listContentAssetsPage(tenant().id, firstPage);
-    const otherPage = await listContentAssetsPage(otherTenantId, firstPage);
+    const ownPage = await listContentAssetsPage(
+      tenant().id,
+      MOCK_MEDIA_FIRST_PAGE,
+    );
+    const otherPage = await listContentAssetsPage(
+      otherTenantId,
+      MOCK_MEDIA_FIRST_PAGE,
+    );
     expect(ownPage.rows.map((row) => row.id)).toEqual([id]);
     expect(otherPage).toEqual({ rows: [], total: 0 });
   });
