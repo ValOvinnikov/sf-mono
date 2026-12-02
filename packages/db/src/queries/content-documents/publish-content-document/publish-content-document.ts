@@ -9,10 +9,8 @@ import {
   findContentDocumentLastSave,
   type TContentDocumentLastSave,
 } from '@shinefold/db/queries/content-documents/content-document-last-save';
-import {
-  writeContentDocumentWithReferences,
-  writtenDocumentColumns,
-} from '@shinefold/db/queries/content-documents/content-document-references';
+import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
+import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';

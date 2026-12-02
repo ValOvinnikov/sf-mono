@@ -1,0 +1,103 @@
+import type { TContentDocument } from '@shinefold/config/types';
+import { getDb } from '@shinefold/db/client';
+import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
+import { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { contentReferences } from '@shinefold/db/schema/content-references';
+import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
+import { sqlTextArray } from '@shinefold/db/utils/sql-text-array/sql-text-array';
+import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
+import { and, eq, exists, notInArray, or, sql } from 'drizzle-orm';
+import type { WithSubqueryWithSelection } from 'drizzle-orm/pg-core';
+
+export const writtenDocumentColumns = {
+  tenantId: contentDocuments.tenantId,
+  id: contentDocuments.id,
+  revision: contentDocuments.revision,
+};
+
+export type TWrittenDocumentColumns = typeof writtenDocumentColumns;
+export type TWrittenDocument = WithSubqueryWithSelection<
+  TWrittenDocumentColumns,
+  string
+>;
+
+export type TReferenceWrite = {
+  copy: TContentCopy;
+  isDraftCleared: boolean;
+  isContentVersionRaised?: boolean;
+};
+
+function insertReferences(
+  written: TWrittenDocument,
+  document: TContentDocument,
+  copy: TContentCopy,
+) {
+  const db = getDb();
+  const toIds = sqlTextArray(collectReferenceIds(document));
+
+  return db
+    .insert(contentReferences)
+    .select(
+      db
+        .select({
+          tenantId: written.tenantId,
+          fromId: written.id,
+          toId: sql<string>`unnest(${toIds})`.as(contentReferences.toId.name),
+          copy: castTo(contentReferences.copy, sql`${copy}`),
+        })
+        .from(written),
+    )
+    .onConflictDoNothing()
+    .returning({ toId: contentReferences.toId });
+}
+
+function deleteStaleReferences(
+  written: TWrittenDocument,
+  document: TContentDocument,
+  { copy, isDraftCleared }: TReferenceWrite,
+) {
+  const db = getDb();
+  const staleOfCopy = and(
+    eq(contentReferences.copy, copy),
+    notInArray(contentReferences.toId, collectReferenceIds(document)),
+  );
+
+  return db
+    .delete(contentReferences)
+    .where(
+      and(
+        exists(
+          db
+            .select({ id: written.id })
+            .from(written)
+            .where(
+              and(
+                eq(written.tenantId, contentReferences.tenantId),
+                eq(written.id, contentReferences.fromId),
+              ),
+            ),
+        ),
+        isDraftCleared
+          ? or(eq(contentReferences.copy, CONTENT_COPY.DRAFT), staleOfCopy)
+          : staleOfCopy,
+      ),
+    )
+    .returning({ toId: contentReferences.toId });
+}
+
+export function contentDocumentReferenceCtes(
+  written: TWrittenDocument,
+  document: TContentDocument,
+  referenceWrite: TReferenceWrite,
+) {
+  const db = getDb();
+
+  return [
+    db
+      .$with('stale_references')
+      .as(deleteStaleReferences(written, document, referenceWrite)),
+    db
+      .$with('references')
+      .as(insertReferences(written, document, referenceWrite.copy)),
+  ] as const;
+}

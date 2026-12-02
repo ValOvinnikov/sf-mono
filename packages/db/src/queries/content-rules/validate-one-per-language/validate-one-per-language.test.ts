@@ -1,5 +1,6 @@
 import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
 import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
+import { HOME_PAGE_TYPE } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   mockRuleDocument,
   insertTestPublishedDocuments,
@@ -13,10 +14,8 @@ vi.mock('@shinefold/db/client');
 
 const { tenant } = useContentDocumentTestDb();
 
-const PAGE_TYPE = 'page_home';
-
 describe(validateOnePerLanguage, () => {
-  const document = mockRuleDocument(PAGE_TYPE, {
+  const document = mockRuleDocument(HOME_PAGE_TYPE, {
     language: MOCK_DEFAULT_LANGUAGE,
   });
   const clashProblem = {
@@ -31,7 +30,7 @@ describe(validateOnePerLanguage, () => {
 
   it('reports another document of the type in the same language', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      mockRuleDocument(PAGE_TYPE, { language: MOCK_DEFAULT_LANGUAGE }),
+      mockRuleDocument(HOME_PAGE_TYPE, { language: MOCK_DEFAULT_LANGUAGE }),
     ]);
 
     expect(await check()).toEqual([clashProblem]);
@@ -39,7 +38,7 @@ describe(validateOnePerLanguage, () => {
 
   it('counts a document with no language as the default language', async () => {
     await insertTestPublishedDocuments(tenant().id, [
-      mockRuleDocument(PAGE_TYPE, { language: undefined }),
+      mockRuleDocument(HOME_PAGE_TYPE, { language: undefined }),
     ]);
 
     expect(await check()).toEqual([clashProblem]);
@@ -48,7 +47,7 @@ describe(validateOnePerLanguage, () => {
   it.each([
     [
       'in another language',
-      mockRuleDocument(PAGE_TYPE, { language: MOCK_OTHER_LANGUAGE }),
+      mockRuleDocument(HOME_PAGE_TYPE, { language: MOCK_OTHER_LANGUAGE }),
     ],
     [
       'of another type',
