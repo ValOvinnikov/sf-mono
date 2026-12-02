@@ -18,8 +18,6 @@ export const TRANSLATION_METADATA_TYPE = 'translation.metadata';
 
 export const translationGroups = alias(contentDocuments, 'translation_groups');
 
-export type TTranslationEntry = ReturnType<typeof buildTranslationEntry>;
-
 export function buildTranslationEntry(
   language: string,
   documentId: string,

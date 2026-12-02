@@ -3,11 +3,11 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { raisedContentVersionCte } from '@shinefold/db/queries/content-documents/raised-content-version';
 import {
   contentDocuments,
   type TContentDocumentRow,
 } from '@shinefold/db/schema/content-documents';
-import { tenants } from '@shinefold/db/schema/tenants';
 import { isNull } from '@shinefold/utils/primitives';
 import {
   and,
@@ -54,22 +54,14 @@ export async function changeContentDocumentTrashState(
       )
       .returning({ published: contentDocuments.published }),
   );
-  const raisedVersion = db.$with('raised_content_version').as(
-    db
-      .update(tenants)
-      .set({ contentVersion: sql`${tenants.contentVersion} + 1` })
-      .where(
-        and(
-          eq(tenants.id, tenantId),
-          exists(
-            db
-              .select({ published: changed.published })
-              .from(changed)
-              .where(isNotNull(changed.published)),
-          ),
-        ),
-      )
-      .returning({ id: tenants.id }),
+  const raisedVersion = raisedContentVersionCte(
+    tenantId,
+    exists(
+      db
+        .select({ published: changed.published })
+        .from(changed)
+        .where(isNotNull(changed.published)),
+    ),
   );
 
   const [row] = await db

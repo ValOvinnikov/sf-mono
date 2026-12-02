@@ -1,12 +1,12 @@
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
+import { raisedContentVersionCte } from '@shinefold/db/queries/content-documents/raised-content-version';
 import {
   hasTranslation,
   translationsOf,
 } from '@shinefold/db/queries/content-documents/translation-group';
 import type { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
-import { tenants } from '@shinefold/db/schema/tenants';
 import { insertSelectRow } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
 import { and, eq, exists, not, sql } from 'drizzle-orm';
 import type { WithSubqueryWithSelection } from 'drizzle-orm/pg-core';
@@ -67,17 +67,9 @@ export function translationGroupReferenceCtes(
       .onConflictDoNothing()
       .returning({ toId: contentReferences.toId }),
   );
-  const raisedVersion = db.$with('raised_content_version').as(
-    db
-      .update(tenants)
-      .set({ contentVersion: sql`${tenants.contentVersion} + 1` })
-      .where(
-        and(
-          eq(tenants.id, tenantId),
-          exists(db.select({ id: writtenGroup.id }).from(writtenGroup)),
-        ),
-      )
-      .returning({ id: tenants.id }),
+  const raisedVersion = raisedContentVersionCte(
+    tenantId,
+    exists(db.select({ id: writtenGroup.id }).from(writtenGroup)),
   );
 
   return [staleGroupReferences, groupReferences, raisedVersion] as const;
