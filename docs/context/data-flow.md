@@ -101,7 +101,7 @@ apps/web
   authenticates with `SANITY_API_WRITE_TOKEN`. `apps/web`'s
   `POST /api/generate-skim` route, the only caller, resolves this tenant
   context straight from the request's `Host` header via
-  `getHostTenantSanityWriteContext()`
+  `getHostTenantWriteContext()`
   (`apps/web/src/server/tenant/tenant-sanity-context/tenant-sanity-context.ts`, the
   write-side counterpart to `getHostTenantSanityContext()` above, not to the
   request context — `/api/*` is one of the routes `proxy.ts`'s matcher
