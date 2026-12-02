@@ -8,6 +8,7 @@ import {
   MOCK_POST_ID,
   MOCK_POST_SLUG,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 
 import { getDraftPagePath } from './loader';
@@ -35,14 +36,20 @@ describe(getDraftPagePath, () => {
     });
   });
 
-  it('reads the id through the drafts perspective, uncached', async () => {
-    await getDraftPagePath(MOCK_POST_ID, tenant);
+  it.each([
+    { case: 'a Sanity tenant', context: tenant },
+    { case: 'a store tenant', context: mockStoreTenant() },
+  ])(
+    'reads the id through the drafts perspective for $case',
+    async ({ context }) => {
+      await getDraftPagePath(MOCK_POST_ID, context);
 
-    expect(mockRun).toHaveBeenCalledExactlyOnceWith(draftPagePathQuery, {
-      tenant: { ...tenant, perspective: SANITY_PERSPECTIVE.DRAFTS },
-      parameters: { id: MOCK_POST_ID },
-    });
-  });
+      expect(mockRun).toHaveBeenCalledExactlyOnceWith(draftPagePathQuery, {
+        tenant: { ...context, perspective: SANITY_PERSPECTIVE.DRAFTS },
+        parameters: { id: MOCK_POST_ID },
+      });
+    },
+  );
 
   it('reads a draft id as the published id the drafts perspective returns', async () => {
     await getDraftPagePath(`drafts.${MOCK_POST_ID}`, tenant);

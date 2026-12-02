@@ -1,11 +1,11 @@
 import type { TMaybeUndefined } from '@shinefold/config';
-import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
 import { isr } from '@shinefold/service/sanity/query/isr';
 import {
   runQuery,
   type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
+import { isDraftRead } from '@shinefold/service/shared/perspective/is-draft-read/is-draft-read';
 
 import { postPageQuery } from './query';
 import { toPostDetail } from './transformer';
@@ -18,7 +18,7 @@ export async function getPost(
   const raw = await runQuery(postPageQuery, {
     parameters: {
       slug,
-      isDraftPreview: tenant.perspective === SANITY_PERSPECTIVE.DRAFTS,
+      isDraftPreview: isDraftRead(tenant),
     },
     tenant,
     ...isr(
