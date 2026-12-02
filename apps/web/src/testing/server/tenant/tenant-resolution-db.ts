@@ -4,6 +4,7 @@ export const queries = {
   tenantDomains: { getTenantByDomain: vi.fn() },
   tenants: {
     getTenantById: vi.fn(),
+    getTenantContentStore: vi.fn(),
     listTenants: vi.fn(),
     toTenantSanityCredentials: vi.fn(),
     toTenantSanityWriteCredentials: vi.fn(),

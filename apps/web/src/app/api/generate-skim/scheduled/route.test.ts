@@ -1,5 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { HTTP_STATUS } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
+import type * as ServiceModule from '@shinefold/service';
 import { errorResult, okResult } from '@shinefold/utils';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { RETRY_AFTER_HEADER } from '@web/constants/http';
@@ -19,28 +22,25 @@ import { logger } from '@web/utils/logger/logger';
 
 import { POST } from './route';
 
-const {
-  getTenantSanityCredentialsMock,
-  getPostPublishedAtMock,
-  hasPostTakeawaysMock,
-  envMock,
-} = vi.hoisted(() => ({
-  getTenantSanityCredentialsMock: vi.fn(),
-  getPostPublishedAtMock: vi.fn(),
-  hasPostTakeawaysMock: vi.fn(),
-  envMock: {} as {
-    SANITY_REVALIDATE_SECRET?: string;
-    ANTHROPIC_API_KEY?: string;
-  },
-}));
+const { getPostPublishedAtMock, hasPostTakeawaysMock, envMock } = vi.hoisted(
+  () => ({
+    getPostPublishedAtMock: vi.fn(),
+    hasPostTakeawaysMock: vi.fn(),
+    envMock: {} as {
+      SANITY_REVALIDATE_SECRET?: string;
+      ANTHROPIC_API_KEY?: string;
+    },
+  }),
+);
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    tenants: { getTenantSanityCredentials: getTenantSanityCredentialsMock },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 
-vi.mock('@shinefold/service', () => ({
+vi.mock('@shinefold/service', async (importActual) => ({
+  isTenantStoreContext: (await importActual<typeof ServiceModule>())
+    .isTenantStoreContext,
   service: {
     entities: { posts: { v1: { getPostPublishedAt: getPostPublishedAtMock } } },
     editorial: { skim: { v1: { hasPostTakeaways: hasPostTakeawaysMock } } },
@@ -92,7 +92,10 @@ describe(POST, () => {
     vi.setSystemTime(MOCK_NOW);
     envMock.SANITY_REVALIDATE_SECRET = MOCK_SECRET;
     envMock.ANTHROPIC_API_KEY = MOCK_API_KEY;
-    getTenantSanityCredentialsMock.mockResolvedValue(MOCK_CREDENTIALS);
+    vi.mocked(queries.tenants.getTenantById).mockResolvedValue(MOCK_TENANT);
+    vi.mocked(queries.tenants.toTenantSanityCredentials).mockReturnValue(
+      MOCK_CREDENTIALS,
+    );
     getPostPublishedAtMock.mockResolvedValue(okResult(MOCK_GO_LIVE_AT));
     hasPostTakeawaysMock.mockResolvedValue(okResult(false));
     vi.mocked(resolveTenantById).mockResolvedValue(MOCK_TENANT);
@@ -145,6 +148,19 @@ describe(POST, () => {
 
     expect(response.status).toBe(HTTP_STATUS.NO_CONTENT);
     expect(generatePostSkim).not.toHaveBeenCalled();
+  });
+
+  it('settles a Postgres tenant without generating, so the worker never retries', async () => {
+    vi.mocked(queries.tenants.getTenantById).mockResolvedValue(
+      mockTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+
+    const response = await goLive();
+
+    expect(response.status).toBe(HTTP_STATUS.NO_CONTENT);
+    expect(getPostPublishedAtMock).not.toHaveBeenCalled();
+    expect(generatePostSkim).not.toHaveBeenCalled();
+    expect(logger.error).not.toHaveBeenCalled();
   });
 
   it('refuses an unsigned call before reading anything', async () => {

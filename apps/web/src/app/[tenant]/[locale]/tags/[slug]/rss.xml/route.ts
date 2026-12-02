@@ -3,7 +3,7 @@ import { HTTP_STATUS } from '@shinefold/config/constants';
 import {
   service,
   type TFeedPost,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service';
 import { RSS_LOG } from '@web/constants/rss';
 import { getFeedContext } from '@web/server/feed/get-feed-context/get-feed-context';
@@ -26,7 +26,7 @@ type TTagFeed = {
 
 const getAllTagPosts = async (
   slug: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TTagFeed | null> => {
   const tagResult = await service.pages.tag.v1.getTagPage(slug, tenant);
   if (!tagResult.ok) {
