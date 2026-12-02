@@ -27,7 +27,7 @@ export type TAddressFieldProps = {
   formField: Omit<TFormFieldProps, 'children' | 'actions'>;
   slug: string;
   onChange: (slug: string) => void;
-  toFullAddress: (slug: string) => string;
+  toFullAddress: (slug: string) => TMaybeUndefined<string>;
   source?: TAddressSource;
   isReadOnly: boolean;
 };
@@ -43,6 +43,7 @@ export const AddressField = ({
   const t = useTranslations('contentDocumentForm');
   const [typed, setTyped] = useState<TMaybeUndefined<string>>(undefined);
   const { fullAddress } = addressFieldVariants();
+  const fullAddressText = toFullAddress(slug);
   const isInert = isReadOnly || Boolean(formField.control?.isLocked);
 
   const changeAddress = (text: string) => {
@@ -72,11 +73,13 @@ export const AddressField = ({
           isReadOnly={isReadOnly}
         />
       </div>
-      <Field.Description
-        className={textVariants({ variant: 'meta', class: fullAddress() })}
-      >
-        {toFullAddress(slug)}
-      </Field.Description>
+      {fullAddressText && (
+        <Field.Description
+          className={textVariants({ variant: 'meta', class: fullAddress() })}
+        >
+          {fullAddressText}
+        </Field.Description>
+      )}
     </FormField>
   );
 };

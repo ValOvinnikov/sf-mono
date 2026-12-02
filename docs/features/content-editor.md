@@ -94,9 +94,10 @@ of epic #8390.
   when the slug names a `source` (the source field's default-language value),
   and describes the input with the full web address: the tenant's primary
   domain, the path prefix for the slug's `urlPreview` page kind
-  (`utils/page-address`, from the shared `routes`), and the slug. An empty
-  address shows the prefix alone. A nested landing page's ancestors are not
-  part of the prefix yet.
+  (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`), and the slug. An empty
+  address shows the prefix alone. Not in the prefix yet: a nested landing
+  page's ancestors, and the `/<lang>/` segment of a page in a non-default
+  language. No editable section has a slug field yet.
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`).
 

@@ -6,10 +6,10 @@ import messages from '@platform/i18n/messages/en.json';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_LINK_TITLE,
-  MOCK_SITE_ADDRESS,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 
 import { ContentEditorView } from './content-editor-view';
 
@@ -22,7 +22,7 @@ const setup = customRender(ContentEditorView, {
   document: mockLinkDocument(),
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   context: MOCK_CONTENT_MODEL_CONTEXT,
-  siteAddress: MOCK_SITE_ADDRESS,
+  siteAddress: MOCK_TENANT_DOMAIN,
   archivedAt: undefined,
 });
 

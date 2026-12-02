@@ -1,26 +1,23 @@
-import { MOCK_SITE_ADDRESS } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_POST_PREFIX,
+  MOCK_POST_SLUG,
+} from '@platform/testing/content-editor/fixtures';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 
 import { pageAddress } from './page-address';
 
-const MOCK_SLUG = 'pricing-explained';
-
 describe(pageAddress, () => {
-  it('joins the site address, the page kind’s path and the slug', () => {
-    expect(pageAddress(MOCK_SITE_ADDRESS, POST_PAGE_TYPE, MOCK_SLUG)).toBe(
-      `${MOCK_SITE_ADDRESS}/blog/${MOCK_SLUG}`,
-    );
-  });
-
-  it('gives the prefix alone for an empty slug', () => {
-    expect(pageAddress(MOCK_SITE_ADDRESS, 'page_topic', '')).toBe(
-      `${MOCK_SITE_ADDRESS}/topics/`,
-    );
-  });
-
-  it('puts a page kind without its own prefix at the site’s root', () => {
-    expect(pageAddress(MOCK_SITE_ADDRESS, undefined, MOCK_SLUG)).toBe(
-      `${MOCK_SITE_ADDRESS}/${MOCK_SLUG}`,
-    );
+  it.each([
+    [
+      'a slug',
+      POST_PAGE_TYPE,
+      MOCK_POST_SLUG,
+      `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
+    ],
+    ['an empty slug', POST_PAGE_TYPE, '', MOCK_POST_PREFIX],
+    ['a page kind without a slug', undefined, MOCK_POST_SLUG, undefined],
+  ])('gives the full address for %s', (_label, pageType, slug, expected) => {
+    expect(pageAddress(MOCK_TENANT_DOMAIN, pageType, slug)).toBe(expected);
   });
 });

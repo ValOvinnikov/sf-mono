@@ -1,5 +1,9 @@
 import messages from '@platform/i18n/messages/en.json';
-import { MOCK_SITE_ADDRESS } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_POST_PREFIX,
+  MOCK_POST_SLUG,
+  MOCK_POST_TITLE,
+} from '@platform/testing/content-editor/fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { useState } from 'react';
@@ -8,10 +12,7 @@ import { AddressField, type TAddressFieldProps } from './address-field';
 
 const MOCK_LABEL = 'Address';
 const MOCK_SOURCE_NAME = 'Title';
-const MOCK_SOURCE_TEXT = 'Pricing, Explained!';
-const MOCK_SLUG = 'pricing-explained';
 const MOCK_ERROR = 'Enter an address.';
-const MOCK_PREFIX = `${MOCK_SITE_ADDRESS}/blog/`;
 const GENERATE_NAME = {
   name: messages.contentDocumentForm.generateFrom.replace(
     '{source}',
@@ -32,8 +33,8 @@ const AddressFieldHarness = ({ initialSlug, ...props }: THarnessProps) => {
 const setup = customRender(AddressFieldHarness, {
   initialSlug: '',
   formField: { label: MOCK_LABEL },
-  toFullAddress: (slug: string) => `${MOCK_PREFIX}${slug}`,
-  source: { name: MOCK_SOURCE_NAME, text: MOCK_SOURCE_TEXT },
+  toFullAddress: (slug: string) => `${MOCK_POST_PREFIX}${slug}`,
+  source: { name: MOCK_SOURCE_NAME, text: MOCK_POST_TITLE },
   isReadOnly: false,
 });
 
@@ -54,22 +55,24 @@ describe(`<${AddressField.name}/>`, () => {
 
     describe('once an address is typed', () => {
       beforeEach(async () => {
-        await user.type(input, MOCK_SOURCE_TEXT);
+        await user.type(input, MOCK_POST_TITLE);
       });
 
       it('describes the field with the full address as it is typed', () => {
-        expect(input).toHaveAccessibleDescription(`${MOCK_PREFIX}${MOCK_SLUG}`);
+        expect(input).toHaveAccessibleDescription(
+          `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
+        );
       });
 
       it('tidies it into a slug once the field is left', async () => {
         await user.tab();
 
-        expect(input).toHaveValue(MOCK_SLUG);
+        expect(input).toHaveValue(MOCK_POST_SLUG);
       });
     });
 
     it('shows the prefix alone for an empty address', () => {
-      expect(input).toHaveAccessibleDescription(MOCK_PREFIX);
+      expect(input).toHaveAccessibleDescription(MOCK_POST_PREFIX);
     });
 
     it('fills the address from its source', async () => {
@@ -77,7 +80,7 @@ describe(`<${AddressField.name}/>`, () => {
 
       await user.click(generateButton);
 
-      expect(input).toHaveValue(MOCK_SLUG);
+      expect(input).toHaveValue(MOCK_POST_SLUG);
     });
   });
 
@@ -95,7 +98,9 @@ describe(`<${AddressField.name}/>`, () => {
     const input = screen.getByRole('textbox', { name: MOCK_LABEL });
 
     expect(input).toBeInvalid();
-    expect(input).toHaveAccessibleDescription(`${MOCK_PREFIX} ${MOCK_ERROR}`);
+    expect(input).toHaveAccessibleDescription(
+      `${MOCK_POST_PREFIX} ${MOCK_ERROR}`,
+    );
   });
 
   describe.each([
@@ -106,14 +111,16 @@ describe(`<${AddressField.name}/>`, () => {
     ],
   ])('when %s', (_label, props) => {
     beforeEach(() => {
-      setup({ ...props, initialSlug: MOCK_SLUG });
+      setup({ ...props, initialSlug: MOCK_POST_SLUG });
     });
 
     it('shows its address and the full address', () => {
       const input = screen.getByRole('textbox', { name: MOCK_LABEL });
 
-      expect(input).toHaveValue(MOCK_SLUG);
-      expect(input).toHaveAccessibleDescription(`${MOCK_PREFIX}${MOCK_SLUG}`);
+      expect(input).toHaveValue(MOCK_POST_SLUG);
+      expect(input).toHaveAccessibleDescription(
+        `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
+      );
     });
 
     it('offers no generate action', () => {
