@@ -39,3 +39,4 @@ export * from './tile-field';
 export * from './title-field';
 export * from './translation-reference';
 export * from './variant-field';
+export * from './variant-image-field';
