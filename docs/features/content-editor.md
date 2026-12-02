@@ -67,6 +67,9 @@ rest of epic #8390.
   count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
   counts follow the search; the filter then narrows the rows.
+- An empty section says "No {type} yet."; a search with no match names the
+  search text, and a status filter with no match says "No {type} match this
+  filter." Search also matches an untitled row's "Untitled {type}" wording.
 - Languages are names in the locale's list format: for a shared document the
   site's live languages its translatable fields are not missing (the
   `missingLanguages` of `listContentDocumentRows`); for a per-language document
