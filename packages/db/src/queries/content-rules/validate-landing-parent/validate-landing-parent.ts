@@ -62,10 +62,7 @@ export async function validateLandingParent(
   }
 
   const landings = await listDocumentsOfType(tenantId, document._type);
-  const ancestors = toLandingAncestorChain(
-    new Map(landings.map((landing) => [landing._id, landing])),
-    parentId,
-  );
+  const ancestors = toLandingAncestorChain(landings, parentId);
   const [parent] = ancestors;
 
   if (!parent) return [];
