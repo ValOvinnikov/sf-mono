@@ -9,17 +9,30 @@ import { customRender, screen, within } from '@web/testing/custom-render';
 
 import { PlanComparisonTable } from './plan-comparison-table';
 
-const { MOCK_GROWTH_LANGUAGES } = await vi.hoisted(async () => {
-  const { faker } = await import('@faker-js/faker');
-  faker.seed(31);
-  return { MOCK_GROWTH_LANGUAGES: faker.number.int({ min: 4, max: 9 }) };
-});
+const { MOCK_GROWTH_LANGUAGES, MOCK_GROWTH_STORAGE_GB } = await vi.hoisted(
+  async () => {
+    const { faker } = await import('@faker-js/faker');
+    faker.seed(31);
+    return {
+      MOCK_GROWTH_LANGUAGES: faker.number.int({ min: 4, max: 9 }),
+      MOCK_GROWTH_STORAGE_GB: faker.number.int({ min: 21, max: 100 }),
+    };
+  },
+);
 
 vi.mock('@shinefold/db/constants', async (importOriginal) => {
   const actual = await importOriginal<typeof TDbConstants>();
-  const { TENANT_PLAN } = await import('@shinefold/config/constants');
+  const { BYTES_PER_GB, TENANT_PLAN } =
+    await import('@shinefold/config/constants');
   return {
     ...actual,
+    PLAN_ENTITLEMENTS: {
+      ...actual.PLAN_ENTITLEMENTS,
+      [TENANT_PLAN.GROWTH]: {
+        ...actual.PLAN_ENTITLEMENTS[TENANT_PLAN.GROWTH],
+        mediaStorageBytes: MOCK_GROWTH_STORAGE_GB * BYTES_PER_GB,
+      },
+    },
     PLAN_LOCALE_LIMIT: {
       ...actual.PLAN_LOCALE_LIMIT,
       [TENANT_PLAN.GROWTH]: MOCK_GROWTH_LANGUAGES,
@@ -68,6 +81,13 @@ describe(`<${PlanComparisonTable.name}/>`, () => {
     const limit = within(row).getByText(String(MOCK_GROWTH_LANGUAGES));
 
     expect(limit).toBeInTheDocument();
+  });
+
+  it("shows a plan's image storage with its unit", () => {
+    const row = rowFor(PLAN_COMPARISON_ROW.IMAGE_STORAGE);
+    const storage = within(row).getByText(`${MOCK_GROWTH_STORAGE_GB} GB`);
+
+    expect(storage).toBeInTheDocument();
   });
 
   it('announces whether a plan includes a feature', () => {

@@ -1,4 +1,6 @@
 import {
+  BYTES_PER_GB,
+  BYTES_PER_MB,
   CAPABILITY,
   getModuleCapability,
   isModuleTypeEntitled,
@@ -15,7 +17,7 @@ import {
   PLAN_REGISTRY,
   SUBSCRIBER_BAND_CEILINGS,
 } from '@shinefold/db/constants';
-import { PLAN_COMPARISON_ROW } from '@web/constants/pricing';
+import { PLAN_COMPARISON_ROW, STORAGE_UNIT } from '@web/constants/pricing';
 import { mapValues } from 'remeda';
 
 type TPlanComparisonRow = TValueOf<typeof PLAN_COMPARISON_ROW>;
@@ -25,7 +27,13 @@ interface IPlanComparisonShare {
   total: number;
 }
 
-export type TPlanComparisonValue = boolean | number | IPlanComparisonShare;
+interface IPlanComparisonStorage {
+  amount: number;
+  unit: TValueOf<typeof STORAGE_UNIT>;
+}
+
+export type TPlanComparisonValue =
+  boolean | number | IPlanComparisonShare | IPlanComparisonStorage;
 
 export interface IPlanComparisonRow {
   row: TPlanComparisonRow;
@@ -49,6 +57,11 @@ const isModuleTypeOnPlan = (type: string, plan: TTenantPlan): boolean => {
     (!capability || hasCapabilities(plan, capability))
   );
 };
+
+const toStorageAmount = (bytes: number): IPlanComparisonStorage =>
+  bytes >= BYTES_PER_GB
+    ? { amount: bytes / BYTES_PER_GB, unit: STORAGE_UNIT.GIGABYTE }
+    : { amount: bytes / BYTES_PER_MB, unit: STORAGE_UNIT.MEGABYTE };
 
 const PLAN_COMPARISON_READERS: Record<
   TPlanComparisonRow,
@@ -80,6 +93,8 @@ const PLAN_COMPARISON_READERS: Record<
       : false,
   [PLAN_COMPARISON_ROW.TAKEAWAYS_PER_MONTH]: (plan) =>
     PLAN_ENTITLEMENTS[plan].takeawaysPerMonth,
+  [PLAN_COMPARISON_ROW.IMAGE_STORAGE]: (plan) =>
+    toStorageAmount(PLAN_ENTITLEMENTS[plan].mediaStorageBytes),
 };
 
 export const toPlanComparisonRows = (): IPlanComparisonRow[] =>

@@ -16234,6 +16234,30 @@
         "file": "apps/web/src/constants/pricing.ts"
       }
     ],
+    "IMAGE_STORAGE": [
+      {
+        "ref": "PLAN_COMPARISON_ROW.IMAGE_STORAGE",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "megabyte": [
+      {
+        "ref": "STORAGE_UNIT.MEGABYTE",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "gigabyte": [
+      {
+        "ref": "STORAGE_UNIT.GIGABYTE",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
     "UNLINK": [
       {
         "ref": "PROVIDER_LINK_ACTION.UNLINK",
