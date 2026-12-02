@@ -20,6 +20,8 @@ export const PROVISION_CLI_RESULT = {
 
 export type TProvisionCliResult = TValueOf<typeof PROVISION_CLI_RESULT>;
 export const UNKNOWN_RUN_ERROR = 'unknown error';
+export const POSTGRES_SEEDING_UNAVAILABLE_ERROR =
+  'Postgres seeding is not available yet.';
 export const PROVISIONING_LOG = {
   BEGIN_FAILED: 'provisioning.begin_failed',
   START_FAILED: 'provisioning.start_failed',
