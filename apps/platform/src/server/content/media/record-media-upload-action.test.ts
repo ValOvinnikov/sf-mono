@@ -5,6 +5,7 @@ import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
 import {
   buildJpegBuffer,
+  DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_HEIGHT,
   MOCK_MEDIA_WIDTH,
   MOCK_MEDIA_FILENAME,
@@ -16,20 +17,12 @@ import {
   mockContentEditorContext,
   mockMediaHeadResult,
 } from '@platform/testing/media/fixtures';
-import {
-  mockMembership,
-  mockMembershipContext,
-} from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_ARCHIVED_AT,
-  MOCK_TENANT_ID,
-} from '@platform/testing/tenants/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { buildPngBuffer } from '@platform/testing/upload/fixtures';
 import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
 import { logger } from '@platform/utils/logger/logger';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import { CONTENT_SOURCE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
 import { BlobNotFoundError, del, head, put } from '@vercel/blob';
 
@@ -292,33 +285,18 @@ describe(recordMediaUploadAction, () => {
     });
   });
 
-  it.each([
-    {
-      scenario: 'a reader',
-      context: mockMembershipContext(
-        editorContext.tenant,
-        mockMembership({ role: MEMBERSHIP_ROLE.READER }),
-      ),
-    },
-    {
-      scenario: 'a Sanity site',
-      context: mockContentEditorContext({
-        contentSource: CONTENT_SOURCE.SANITY,
-      }),
-    },
-    {
-      scenario: 'an archived site',
-      context: mockContentEditorContext({ deprovisionedAt: MOCK_ARCHIVED_AT }),
-    },
-  ])('404s for $scenario and records nothing', async ({ context }) => {
-    vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);
+  it.each(DENIED_MEDIA_UPLOADER_CASES)(
+    '404s for $scenario and records nothing',
+    async ({ context }) => {
+      vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);
 
-    await expect(recordUpload(mockMediaHeadResult().url)).rejects.toThrow(
-      NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
-    );
-    expect(head).not.toHaveBeenCalled();
-    expect(recordContentAssetMock).not.toHaveBeenCalled();
-  });
+      await expect(recordUpload(mockMediaHeadResult().url)).rejects.toThrow(
+        NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+      );
+      expect(head).not.toHaveBeenCalled();
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+    },
+  );
 
   it('passes on the failure of the sign-in gate', async () => {
     vi.mocked(requireTenantMembership).mockRejectedValueOnce(

@@ -1,12 +1,17 @@
 import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
-import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import {
+  mockMembership,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
+  MOCK_ARCHIVED_AT,
   MOCK_POSTGRES_CONTENT_SOURCE,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
+import { CONTENT_SOURCE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import type { HeadBlobResult } from '@vercel/blob';
 import sharp from 'sharp';
@@ -67,3 +72,21 @@ export const buildJpegBuffer = (
   sharp({ create: { width, height, channels: 3, background: '#336699' } })
     .jpeg()
     .toBuffer();
+
+export const DENIED_MEDIA_UPLOADER_CASES = [
+  {
+    scenario: 'a reader',
+    context: mockMembershipContext(
+      mockContentEditorContext().tenant,
+      mockMembership({ role: MEMBERSHIP_ROLE.READER }),
+    ),
+  },
+  {
+    scenario: 'a Sanity site',
+    context: mockContentEditorContext({ contentSource: CONTENT_SOURCE.SANITY }),
+  },
+  {
+    scenario: 'an archived site',
+    context: mockContentEditorContext({ deprovisionedAt: MOCK_ARCHIVED_AT }),
+  },
+];

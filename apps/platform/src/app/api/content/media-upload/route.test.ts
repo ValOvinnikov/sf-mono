@@ -8,17 +8,11 @@ import { MOCK_PLATFORM_ORIGIN } from '@platform/testing/auth/fixtures';
 import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
 import {
+  DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_FILENAME,
   mockContentEditorContext,
 } from '@platform/testing/media/fixtures';
-import {
-  mockMembership,
-  mockMembershipContext,
-} from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_ARCHIVED_AT,
-  MOCK_TENANT_ID,
-} from '@platform/testing/tenants/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { serializeMediaUploadPayload } from '@platform/utils/media-upload-payload/media-upload-payload';
@@ -29,7 +23,6 @@ import {
   NEXT_NAVIGATION_ERROR,
 } from '@shinefold/config';
 import { HTTP_METHOD } from '@shinefold/config/constants';
-import { CONTENT_SOURCE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { handleUpload } from '@vercel/blob/client';
 
 import { POST } from './route';
@@ -157,32 +150,17 @@ describe('media upload route', () => {
     expect(handleUpload).not.toHaveBeenCalled();
   });
 
-  it.each([
-    {
-      scenario: 'a reader',
-      context: mockMembershipContext(
-        editorContext.tenant,
-        mockMembership({ role: MEMBERSHIP_ROLE.READER }),
-      ),
-    },
-    {
-      scenario: 'a Sanity site',
-      context: mockContentEditorContext({
-        contentSource: CONTENT_SOURCE.SANITY,
-      }),
-    },
-    {
-      scenario: 'an archived site',
-      context: mockContentEditorContext({ deprovisionedAt: MOCK_ARCHIVED_AT }),
-    },
-  ])('404s for $scenario', async ({ context }) => {
-    vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);
+  it.each(DENIED_MEDIA_UPLOADER_CASES)(
+    '404s for $scenario',
+    async ({ context }) => {
+      vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);
 
-    await expect(requestToken()).rejects.toThrow(
-      NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
-    );
-    expect(handleUpload).not.toHaveBeenCalled();
-  });
+      await expect(requestToken()).rejects.toThrow(
+        NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+      );
+      expect(handleUpload).not.toHaveBeenCalled();
+    },
+  );
 
   it('refuses when uploads are not configured', async () => {
     Object.assign(mockedEnv, { BLOB_READ_WRITE_TOKEN: undefined });
