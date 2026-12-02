@@ -11,7 +11,7 @@ import { chunk, range } from 'remeda';
 
 import type { TQaTenant } from './resolve-qa-tenant';
 
-export const CONTENT_CEILING_FILL_ID_PREFIX = 'qa-ceiling-fill-';
+const CONTENT_CEILING_FILL_ID_PREFIX = 'qa-ceiling-fill-';
 const FILL_PAGE_TYPE = 'page_landing';
 // Keeps each insert well under Postgres's 65,535 bind parameters.
 const FILL_BATCH_SIZE = 500;
