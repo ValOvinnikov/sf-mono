@@ -1,5 +1,6 @@
 import {
   rule,
+  type TFieldCondition,
   type TFieldScope,
   type TOptionConst,
 } from '@shinefold/config/content-model/format';
@@ -14,15 +15,18 @@ type TVariantFieldOptions<TOptions extends TOptionConst> = {
   values: TOptions;
   default: TValueOf<TOptions>;
   isRequired?: boolean;
+  isHidden?: TFieldCondition;
 };
 
 export const variantField = <const TOptions extends TOptionConst>({
   values,
   default: defaultValue,
   isRequired = true,
+  isHidden,
 }: TVariantFieldOptions<TOptions>) =>
   dropdownField(VARIANT_FIELD, values, {
     default: defaultValue,
+    isHidden,
     rules: isRequired ? [rule.required()] : [],
   });
 
