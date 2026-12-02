@@ -1,4 +1,3 @@
-import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY, CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
@@ -6,7 +5,6 @@ import {
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
-  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestContentReference,
@@ -19,61 +17,50 @@ import {
   insertTestTenant,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
-import { readTestTenant } from '@shinefold/db/testing/test-tenant';
+import { readTestContentVersion } from '@shinefold/db/testing/test-tenant';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishContentDocuments } from './publish-content-documents';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant, editor } = useContentEditorTestDb();
+const { db, tenant, editor, readAllStored, expectNothingWritten } =
+  useContentEditorTestDb();
 
-const MODULE_IDS = [
+const MOCK_MODULE_IDS = [
   MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
   MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
 ];
-const [CHANGED_MODULE_ID = MOCK_REFERENCED_CONTENT_DOCUMENT_ID] = MODULE_IDS;
-const pageDraft = mockReferringContentDocument(MODULE_IDS);
-const moduleDrafts = MODULE_IDS.map((id) =>
+const pageDraft = mockReferringContentDocument(MOCK_MODULE_IDS);
+const moduleDrafts = MOCK_MODULE_IDS.map((id) =>
   buildTestContentDocument({ _id: id }),
 );
-const modulesPublished = MODULE_IDS.map((id) =>
+const modulesPublished = MOCK_MODULE_IDS.map((id) =>
   buildTestContentDocument({ _id: id }),
 );
-
-async function readStoredDocuments(tenantId: string = tenant().id) {
-  return readTestContentDocuments(db(), tenantId);
-}
 
 async function readListed(tenantId: string = tenant().id) {
-  const stored = await readStoredDocuments(tenantId);
+  const stored = await readAllStored(tenantId);
 
   return stored.map(({ id, revision }) => ({ id, revision }));
 }
 
-async function readContentVersion(tenantId: string = tenant().id) {
-  const { contentVersion } = await readTestTenant(db(), tenantId);
-
-  return contentVersion;
+function readContentVersion(tenantId: string = tenant().id) {
+  return readTestContentVersion(db(), tenantId);
 }
 
-async function storeModule(
-  draft: TContentDocument,
-  published: TContentDocument,
-  copies: Parameters<typeof insertTestContentDocument>[2] = {},
-) {
-  await insertTestContentDocument(db(), tenant().id, {
-    draft,
-    published,
-    ...copies,
-  });
+async function storePage(tenantId: string = tenant().id) {
+  await insertTestContentDocument(db(), tenantId, { draft: pageDraft });
 }
 
 async function storePageWithChangedModules() {
-  await insertTestContentDocument(db(), tenant().id, { draft: pageDraft });
+  await storePage();
   await Promise.all(
     moduleDrafts.map((draft, index) =>
-      storeModule(draft, modulesPublished[index] ?? draft),
+      insertTestContentDocument(db(), tenant().id, {
+        draft,
+        published: modulesPublished[index],
+      }),
     ),
   );
 }
@@ -93,7 +80,7 @@ describe(publishContentDocuments, () => {
 
     it('puts all three live and raises the content version once', async () => {
       expect(result.ok).toBe(true);
-      expect(await readStoredDocuments()).toEqual(
+      expect(await readAllStored()).toEqual(
         expect.arrayContaining(
           [pageDraft, ...moduleDrafts].map((draft) =>
             expect.objectContaining({
@@ -146,7 +133,7 @@ describe(publishContentDocuments, () => {
     await publish(await readListed());
 
     expect(await selectTestContentReferences(db())).toEqual(
-      [...MODULE_IDS].sort().map((toId) => ({
+      [...MOCK_MODULE_IDS].sort().map((toId) => ({
         toId,
         copy: CONTENT_COPY.PUBLISHED,
       })),
@@ -154,28 +141,32 @@ describe(publishContentDocuments, () => {
   });
 
   it('publishes nothing when a module’s revision has moved and names who saved it', async () => {
-    await insertTestContentDocument(db(), tenant().id, { draft: pageDraft });
-    await storeModule(
-      buildTestContentDocument({ _id: CHANGED_MODULE_ID }),
-      buildTestContentDocument({ _id: CHANGED_MODULE_ID }),
-      { updatedBy: editor().id },
-    );
+    await storePage();
+    await insertTestContentDocument(db(), tenant().id, {
+      draft: buildTestContentDocument({
+        _id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+      }),
+      updatedBy: editor().id,
+    });
     const listed = await readListed();
-    const before = await readStoredDocuments();
-    const moved = before.find(({ id }) => id === CHANGED_MODULE_ID);
+    const moved = (await readAllStored()).find(
+      ({ id }) => id === MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+    );
 
-    const result = await publish(
-      listed.map((entry) =>
-        entry.id === CHANGED_MODULE_ID
-          ? { ...entry, revision: entry.revision - 1 }
-          : entry,
+    const result = await expectNothingWritten(() =>
+      publish(
+        listed.map((entry) =>
+          entry.id === MOCK_REFERENCED_CONTENT_DOCUMENT_ID
+            ? { ...entry, revision: entry.revision - 1 }
+            : entry,
+        ),
       ),
     );
 
     expect(result).toEqual(
       errorResult([
         {
-          id: CHANGED_MODULE_ID,
+          id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
           reason: CONTENT_WRITE_REFUSAL.REVISION_MOVED,
           lastSave: {
             revision: moved?.revision,
@@ -185,20 +176,25 @@ describe(publishContentDocuments, () => {
         },
       ]),
     );
-    expect(await readStoredDocuments()).toEqual(before);
     expect(await readContentVersion()).toBe(tenant().contentVersion);
   });
 
   it.each([
     [
       'with no draft',
-      { published: buildTestContentDocument({ _id: CHANGED_MODULE_ID }) },
+      {
+        published: buildTestContentDocument({
+          _id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+        }),
+      },
       CONTENT_WRITE_REFUSAL.NO_DRAFT,
     ],
     [
       'in the trash',
       {
-        draft: buildTestContentDocument({ _id: CHANGED_MODULE_ID }),
+        draft: buildTestContentDocument({
+          _id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+        }),
         deletedAt: MOCK_DELETED_AT,
       },
       CONTENT_WRITE_REFUSAL.IN_TRASH,
@@ -206,25 +202,28 @@ describe(publishContentDocuments, () => {
   ])(
     'publishes nothing when a listed document is %s and names it',
     async (_case, copies, reason) => {
-      await insertTestContentDocument(db(), tenant().id, { draft: pageDraft });
+      await storePage();
       await insertTestContentDocument(db(), tenant().id, copies);
-      const before = await readStoredDocuments();
+      const listed = await readListed();
 
-      const result = await publish(await readListed());
+      const result = await expectNothingWritten(() => publish(listed));
 
-      expect(result).toEqual(errorResult([{ id: CHANGED_MODULE_ID, reason }]));
-      expect(await readStoredDocuments()).toEqual(before);
+      expect(result).toEqual(
+        errorResult([{ id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID, reason }]),
+      );
       expect(await readContentVersion()).toBe(tenant().contentVersion);
     },
   );
 
   it('never writes another tenant’s documents', async () => {
     const { id: otherTenantId, contentVersion } = await insertTestTenant(db());
-    await insertTestContentDocument(db(), otherTenantId, { draft: pageDraft });
+    await storePage(otherTenantId);
     const listed = await readListed(otherTenantId);
-    const before = await readStoredDocuments(otherTenantId);
 
-    const result = await publish(listed);
+    const result = await expectNothingWritten(
+      () => publish(listed),
+      otherTenantId,
+    );
 
     expect(result).toEqual(
       errorResult([
@@ -234,7 +233,6 @@ describe(publishContentDocuments, () => {
         },
       ]),
     );
-    expect(await readStoredDocuments(otherTenantId)).toEqual(before);
     expect(await readContentVersion(otherTenantId)).toBe(contentVersion);
   });
 });

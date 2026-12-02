@@ -1,6 +1,10 @@
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import {
+  hasDraftCopy,
+  hasPublishedCopy,
+} from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
   isOnePerLanguageType,
   isTranslationGroupMember,
 } from '@shinefold/db/queries/content-documents/translation-group';
@@ -49,8 +53,8 @@ export async function listContentDocumentTranslations(
     .select({
       id: contentDocuments.id,
       language: contentDocuments.language,
-      hasDraft: isNotNull(contentDocuments.draft).mapWith(Boolean),
-      hasPublished: isNotNull(contentDocuments.published).mapWith(Boolean),
+      hasDraft: hasDraftCopy,
+      hasPublished: hasPublishedCopy,
       isInTrash: isNotNull(contentDocuments.deletedAt).mapWith(Boolean),
     })
     .from(contentDocuments)

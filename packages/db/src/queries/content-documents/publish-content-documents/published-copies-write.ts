@@ -7,7 +7,7 @@ import {
 } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import type { TContentDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-write-refusal';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
+import { raisedContentVersionCte } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import {
   and,
   eq,
@@ -77,16 +77,15 @@ export async function writePublishedCopies(
           sql`(select count(*) from ${lockedDrafts}) = ${listed.length}`,
         ),
       )
-      .returning(writtenDocumentColumns),
+      .returning({
+        ...writtenDocumentColumns,
+        published: contentDocuments.published,
+      }),
   );
-  const raisedVersion = db
-    .$with('raised_content_version')
-    .as(
-      raiseContentVersionWhere(
-        tenantId,
-        exists(db.select({ id: written.id }).from(written)),
-      ),
-    );
+  const raisedVersion = raisedContentVersionCte(
+    tenantId,
+    exists(db.select({ id: written.id }).from(written)),
+  );
 
   return db
     .with(
@@ -98,6 +97,10 @@ export async function writePublishedCopies(
       }),
       raisedVersion,
     )
-    .select({ id: written.id, revision: written.revision })
+    .select({
+      id: written.id,
+      revision: written.revision,
+      published: written.published,
+    })
     .from(written);
 }

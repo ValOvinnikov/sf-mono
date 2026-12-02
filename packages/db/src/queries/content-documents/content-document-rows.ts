@@ -1,13 +1,17 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  currentCopy,
+  hasDraftCopy,
+  hasPublishedCopy,
+} from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
   liveTranslationGroupOf,
   translationGroups,
 } from '@shinefold/db/queries/content-documents/translation-group';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isNull as isNullValue } from '@shinefold/utils/primitives';
-import { isNotNull, type SQL, sql } from 'drizzle-orm';
+import { type SQL, sql } from 'drizzle-orm';
 import { entries, isEmpty } from 'remeda';
 
 export type TContentDocumentListRow = {
@@ -82,8 +86,8 @@ export function contentDocumentRowColumns(tenantId: string, titleJson: SQL) {
     type: contentDocuments.type,
     language: contentDocuments.language,
     title: titleJson.mapWith(parseJsonText),
-    hasDraft: isNotNull(contentDocuments.draft).mapWith(Boolean),
-    hasPublished: isNotNull(contentDocuments.published).mapWith(Boolean),
+    hasDraft: hasDraftCopy,
+    hasPublished: hasPublishedCopy,
     updatedAt: contentDocuments.updatedAt,
     translationGroupId: translationGroupOf(tenantId),
   };

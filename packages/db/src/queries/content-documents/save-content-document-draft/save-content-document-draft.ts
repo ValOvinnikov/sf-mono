@@ -11,12 +11,14 @@ import {
 } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
+import { withoutFields } from '@shinefold/db/queries/content-documents/kept-stored-fields';
+import {
+  draftDocumentColumns,
+  savedDraftColumns,
+} from '@shinefold/db/queries/content-documents/saved-draft-columns';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
-
-import { withoutFields } from './kept-stored-fields';
-import { draftDocumentColumns, savedDraftColumns } from './saved-draft-columns';
 
 export type TSaveContentDocumentDraftResult = TResult<
   { revision: number },

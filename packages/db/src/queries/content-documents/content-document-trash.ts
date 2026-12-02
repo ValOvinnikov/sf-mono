@@ -7,7 +7,7 @@ import {
   contentDocuments,
   type TContentDocumentRow,
 } from '@shinefold/db/schema/content-documents';
-import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
+import { raisedContentVersionCte } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { isNull } from '@shinefold/utils/primitives';
 import {
   and,
@@ -54,19 +54,15 @@ export async function changeContentDocumentTrashState(
       )
       .returning({ published: contentDocuments.published }),
   );
-  const raisedVersion = db
-    .$with('raised_content_version')
-    .as(
-      raiseContentVersionWhere(
-        tenantId,
-        exists(
-          db
-            .select({ published: changed.published })
-            .from(changed)
-            .where(isNotNull(changed.published)),
-        ),
-      ),
-    );
+  const raisedVersion = raisedContentVersionCte(
+    tenantId,
+    exists(
+      db
+        .select({ published: changed.published })
+        .from(changed)
+        .where(isNotNull(changed.published)),
+    ),
+  );
 
   const [row] = await db
     .with(changed, raisedVersion)

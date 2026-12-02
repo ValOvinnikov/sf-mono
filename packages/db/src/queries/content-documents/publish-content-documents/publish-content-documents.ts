@@ -65,6 +65,8 @@ export async function publishContentDocuments(
   userId: string,
 ): Promise<TPublishContentDocumentsResult> {
   const listed = uniqueBy(documents, ({ id }) => id);
+  if (!hasArrayGotItems(listed)) return okResult([]);
+
   const read = await readListedDocuments(tenantId, listed);
   const refusals = await findContentWriteRefusals(tenantId, listed, read, true);
   if (hasArrayGotItems(refusals)) return errorResult(refusals);
@@ -73,15 +75,20 @@ export async function publishContentDocuments(
   const written = await writePublishedCopies(tenantId, listed, drafts, userId);
   if (written.length !== listed.length) return refusePublish(tenantId, listed);
 
-  const readById = indexBy(read, ({ id }) => id);
+  const beforeById = indexBy(read, ({ id }) => id);
 
   return okResult(
-    written.flatMap(({ id, revision }) => {
-      const { draft, published } = readById[id] ?? {};
-
-      return draft
-        ? [{ id, revision, before: published ?? undefined, after: draft }]
-        : [];
-    }),
+    written.flatMap(({ id, revision, published }) =>
+      published
+        ? [
+            {
+              id,
+              revision,
+              before: beforeById[id]?.published ?? undefined,
+              after: published,
+            },
+          ]
+        : [],
+    ),
   );
 }

@@ -4,13 +4,14 @@ import {
   CONTENT_WRITE_REFUSAL,
   type TContentWriteRefusalReason,
 } from '@shinefold/db/constants';
+import { hasDraftCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
   findContentDocumentLastSave,
   type TContentDocumentLastSave,
 } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isNull, isUndefined } from '@shinefold/utils/primitives';
-import { and, eq, inArray, isNotNull } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { indexBy } from 'remeda';
 
 export type TContentDocumentAtRevision = { id: string; revision: number };
@@ -38,7 +39,7 @@ export const contentWriteStateColumns = {
   id: contentDocuments.id,
   revision: contentDocuments.revision,
   deletedAt: contentDocuments.deletedAt,
-  hasDraft: isNotNull(contentDocuments.draft).mapWith(Boolean),
+  hasDraft: hasDraftCopy,
 };
 
 export function tenantDocumentsWithIds(

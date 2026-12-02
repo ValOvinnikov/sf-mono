@@ -6,7 +6,6 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
   MOCK_OTHER_CONTENT_DOCUMENT_ID,
-  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestContentReference,
@@ -24,20 +23,21 @@ import { copyModulesForPage } from './copy-modules-for-page';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant, editor } = useContentEditorTestDb();
+const { db, tenant, editor, readAllStored, expectNothingWritten } =
+  useContentEditorTestDb();
 
-const SHARED_MODULE_ID = MOCK_REFERENCED_CONTENT_DOCUMENT_ID;
-const COPIED_MODULE_ID = MOCK_OTHER_CONTENT_DOCUMENT_ID;
-const sharedModule = buildTestContentDocument({ _id: SHARED_MODULE_ID });
-const copiedModule = buildTestContentDocument({ _id: COPIED_MODULE_ID });
-const pageDraft = mockReferringContentDocument([COPIED_MODULE_ID]);
-
-async function readStoredDocuments(tenantId: string = tenant().id) {
-  return readTestContentDocuments(db(), tenantId);
-}
+const sharedModule = buildTestContentDocument({
+  _id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+});
+const copiedModule = buildTestContentDocument({
+  _id: MOCK_OTHER_CONTENT_DOCUMENT_ID,
+});
+const pageDraft = mockReferringContentDocument([
+  MOCK_OTHER_CONTENT_DOCUMENT_ID,
+]);
 
 async function readStoredDocument(id: string) {
-  const stored = await readStoredDocuments();
+  const stored = await readAllStored();
 
   return stored.find((document) => document.id === id);
 }
@@ -47,11 +47,11 @@ async function storePage(
   tenantId: string = tenant().id,
 ) {
   await insertTestContentDocument(db(), tenantId, {
-    draft: mockReferringContentDocument([SHARED_MODULE_ID]),
+    draft: mockReferringContentDocument([MOCK_REFERENCED_CONTENT_DOCUMENT_ID]),
     updatedBy: editor().id,
     ...copies,
   });
-  const [stored] = await readStoredDocuments(tenantId);
+  const [stored] = await readAllStored(tenantId);
 
   return stored?.revision ?? 0;
 }
@@ -70,7 +70,9 @@ describe(copyModulesForPage, () => {
   beforeEach(async () => {
     await insertTestContentDocument(db(), tenant().id, {
       draft: sharedModule,
-      published: buildTestContentDocument({ _id: SHARED_MODULE_ID }),
+      published: buildTestContentDocument({
+        _id: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+      }),
     });
   });
 
@@ -82,7 +84,9 @@ describe(copyModulesForPage, () => {
     });
 
     it('points the page at a new draft module and keeps the shared one', async () => {
-      const sharedBefore = await readStoredDocument(SHARED_MODULE_ID);
+      const sharedBefore = await readStoredDocument(
+        MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+      );
 
       const result = await copy(revision);
 
@@ -92,12 +96,16 @@ describe(copyModulesForPage, () => {
         revision: revision + 1,
         updatedBy: editor().id,
       });
-      expect(await readStoredDocument(COPIED_MODULE_ID)).toMatchObject({
+      expect(
+        await readStoredDocument(MOCK_OTHER_CONTENT_DOCUMENT_ID),
+      ).toMatchObject({
         draft: copiedModule,
         published: null,
         updatedBy: editor().id,
       });
-      expect(await readStoredDocument(SHARED_MODULE_ID)).toEqual(sharedBefore);
+      expect(
+        await readStoredDocument(MOCK_REFERENCED_CONTENT_DOCUMENT_ID),
+      ).toEqual(sharedBefore);
     });
 
     it('lists the page’s draft references at the new module', async () => {
@@ -106,15 +114,14 @@ describe(copyModulesForPage, () => {
       await copy(revision);
 
       expect(await selectTestContentReferences(db())).toEqual([
-        { toId: COPIED_MODULE_ID, copy: CONTENT_COPY.DRAFT },
+        { toId: MOCK_OTHER_CONTENT_DOCUMENT_ID, copy: CONTENT_COPY.DRAFT },
       ]);
     });
 
     it('creates no module and leaves the page unchanged when its revision has moved', async () => {
-      const before = await readStoredDocuments();
-      const page = before.find(({ id }) => id === MOCK_CONTENT_DOCUMENT_ID);
+      const page = await readStoredDocument(MOCK_CONTENT_DOCUMENT_ID);
 
-      const result = await copy(revision - 1);
+      const result = await expectNothingWritten(() => copy(revision - 1));
 
       expect(result).toEqual(
         errorResult([
@@ -129,31 +136,30 @@ describe(copyModulesForPage, () => {
           },
         ]),
       );
-      expect(await readStoredDocuments()).toEqual(before);
     });
 
     it('creates no module and leaves the page unchanged when a new id already exists', async () => {
       await insertTestContentDocument(db(), tenant().id, {
         published: copiedModule,
       });
-      const before = await readStoredDocuments();
 
-      const result = await copy(revision);
+      const result = await expectNothingWritten(() => copy(revision));
 
       expect(result).toEqual(
         errorResult([
-          { id: COPIED_MODULE_ID, reason: CONTENT_WRITE_REFUSAL.ID_TAKEN },
+          {
+            id: MOCK_OTHER_CONTENT_DOCUMENT_ID,
+            reason: CONTENT_WRITE_REFUSAL.ID_TAKEN,
+          },
         ]),
       );
-      expect(await readStoredDocuments()).toEqual(before);
     });
   });
 
   it('creates no module for a page in the trash', async () => {
     const revision = await storePage({ deletedAt: MOCK_DELETED_AT });
-    const before = await readStoredDocuments();
 
-    const result = await copy(revision);
+    const result = await expectNothingWritten(() => copy(revision));
 
     expect(result).toEqual(
       errorResult([
@@ -163,15 +169,16 @@ describe(copyModulesForPage, () => {
         },
       ]),
     );
-    expect(await readStoredDocuments()).toEqual(before);
   });
 
   it('never writes another tenant’s page', async () => {
     const { id: otherTenantId } = await insertTestTenant(db());
     const revision = await storePage({}, otherTenantId);
-    const before = await readStoredDocuments(otherTenantId);
 
-    const result = await copy(revision);
+    const result = await expectNothingWritten(
+      () => copy(revision),
+      otherTenantId,
+    );
 
     expect(result).toEqual(
       errorResult([
@@ -181,7 +188,8 @@ describe(copyModulesForPage, () => {
         },
       ]),
     );
-    expect(await readStoredDocuments(otherTenantId)).toEqual(before);
-    expect(await readStoredDocument(COPIED_MODULE_ID)).toBeUndefined();
+    expect(
+      await readStoredDocument(MOCK_OTHER_CONTENT_DOCUMENT_ID),
+    ).toBeUndefined();
   });
 });

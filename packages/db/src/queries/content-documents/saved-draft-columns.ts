@@ -1,8 +1,7 @@
 import type { TContentDocument } from '@shinefold/config/types';
+import { withStoredFields } from '@shinefold/db/queries/content-documents/kept-stored-fields';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { sql } from 'drizzle-orm';
-
-import { withStoredFields } from './kept-stored-fields';
 
 export function draftDocumentColumns(
   document: TContentDocument,

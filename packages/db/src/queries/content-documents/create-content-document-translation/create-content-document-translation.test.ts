@@ -24,7 +24,7 @@ import {
   insertTestUser,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
-import { eq } from 'drizzle-orm';
+import { readTestContentVersion } from '@shinefold/db/testing/test-tenant';
 
 import { createContentDocumentTranslation } from './create-content-document-translation';
 
@@ -70,15 +70,6 @@ function createTranslation(
   );
 }
 
-async function readContentVersion(tenantId: string = tenant().id) {
-  const [row] = await db()
-    .select({ contentVersion: schema.tenants.contentVersion })
-    .from(schema.tenants)
-    .where(eq(schema.tenants.id, tenantId));
-
-  return row?.contentVersion;
-}
-
 async function readStored(id: string) {
   const documents = await readTestContentDocuments(db(), tenant().id);
 
@@ -121,7 +112,7 @@ describe(createContentDocumentTranslation, () => {
     });
 
     it('creates the new version as a draft and a group linking both pages', async () => {
-      const versionBefore = await readContentVersion();
+      const versionBefore = await readTestContentVersion(db(), tenant().id);
       const translation = mockNewTranslation(MOCK_NL);
 
       const result = await createTranslation(MOCK_NL, {
@@ -148,7 +139,9 @@ describe(createContentDocumentTranslation, () => {
       expect(
         group && (await readTestGroupReferenceIds(db(), tenant().id, group.id)),
       ).toEqual([MOCK_EN.id, MOCK_NL.id].sort());
-      expect(await readContentVersion()).toBe((versionBefore ?? 0) + 1);
+      expect(await readTestContentVersion(db(), tenant().id)).toBe(
+        versionBefore + 1,
+      );
     });
 
     describe('when another tenant has the same page in a group', () => {
@@ -269,7 +262,7 @@ describe(createContentDocumentTranslation, () => {
         });
 
         it('writes nothing and returns the Dutch version', async () => {
-          const versionBefore = await readContentVersion();
+          const versionBefore = await readTestContentVersion(db(), tenant().id);
 
           const result = await createTranslation(
             mockTranslation(LOCALE_ISO_CODES.NL),
@@ -287,7 +280,9 @@ describe(createContentDocumentTranslation, () => {
           expect(
             await readTestContentDocuments(db(), tenant().id),
           ).toHaveLength(3);
-          expect(await readContentVersion()).toBe(versionBefore);
+          expect(await readTestContentVersion(db(), tenant().id)).toBe(
+            versionBefore,
+          );
         });
       });
     });

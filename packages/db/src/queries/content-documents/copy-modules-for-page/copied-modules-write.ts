@@ -8,7 +8,7 @@ import {
   writtenDocumentColumns,
 } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import { tenantDocumentsWithIds } from '@shinefold/db/queries/content-documents/content-document-write-refusal';
-import { savedDraftColumns } from '@shinefold/db/queries/content-documents/save-content-document-draft/saved-draft-columns';
+import { savedDraftColumns } from '@shinefold/db/queries/content-documents/saved-draft-columns';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { insertSelectRow } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
 import { sqlJsonb } from '@shinefold/db/utils/sql-jsonb/sql-jsonb';

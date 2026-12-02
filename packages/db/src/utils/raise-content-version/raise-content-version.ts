@@ -12,3 +12,12 @@ export function raiseContentVersionWhere(
     .where(and(eq(tenants.id, tenantId), condition))
     .returning({ contentVersion: tenants.contentVersion });
 }
+
+export function raisedContentVersionCte(
+  tenantId: string | SQL,
+  condition?: SQL,
+) {
+  return getDb()
+    .$with('raised_content_version')
+    .as(raiseContentVersionWhere(tenantId, condition));
+}

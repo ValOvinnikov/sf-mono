@@ -18,6 +18,12 @@ export type TContentDocumentEntry = {
   updatedAt: Date;
 };
 
+export const hasDraftCopy = isNotNull(contentDocuments.draft).mapWith(Boolean);
+
+export const hasPublishedCopy = isNotNull(contentDocuments.published).mapWith(
+  Boolean,
+);
+
 export function currentCopy({
   draft,
   published,
