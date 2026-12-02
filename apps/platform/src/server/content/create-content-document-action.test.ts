@@ -8,6 +8,10 @@ import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_NOT_FOUND_RESULT,
+  MOCK_NEW_DOCUMENT_ID,
+} from '@platform/testing/content-editor/list-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
@@ -22,9 +26,7 @@ import { errorResult, okResult } from '@shinefold/utils';
 
 import { createContentDocumentAction } from './create-content-document-action';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
   buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
 }));
@@ -34,7 +36,6 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const TOPIC_TYPE_NAME = 'blog_topic';
-const MOCK_NEW_ID = 'new-document-id';
 const CONTEXT = mockEditorMembershipContext(mockReadyTenant());
 const saveDraft = vi.mocked(queries.contentDocuments.saveContentDocumentDraft);
 
@@ -43,15 +44,10 @@ const create = (
   type = MOCK_LINK_TYPE_NAME,
 ) => createContentDocumentAction(MOCK_TENANT_ID, section, type);
 
-const notFound = {
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason: CONTENT_DOCUMENT_REFUSAL.NOT_FOUND,
-};
-
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
     vi.spyOn(crypto, 'randomUUID').mockReturnValue(
-      MOCK_NEW_ID as ReturnType<typeof crypto.randomUUID>,
+      MOCK_NEW_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
     );
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
     saveDraft.mockResolvedValue(okResult({ revision: 1 }));
@@ -63,7 +59,7 @@ describe(createContentDocumentAction, () => {
     expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
       expect.objectContaining({
-        _id: MOCK_NEW_ID,
+        _id: MOCK_NEW_DOCUMENT_ID,
         _type: MOCK_LINK_TYPE_NAME,
         linkType: LINK_TYPE.INTERNAL,
       }),
@@ -72,7 +68,7 @@ describe(createContentDocumentAction, () => {
     );
     expect(result).toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
-      id: MOCK_NEW_ID,
+      id: MOCK_NEW_DOCUMENT_ID,
     });
   });
 
@@ -104,7 +100,9 @@ describe(createContentDocumentAction, () => {
       type: MOCK_LINK_TYPE_NAME,
     },
   ])('refuses $case', async ({ section, type }) => {
-    await expect(create(section, type)).resolves.toEqual(notFound);
+    await expect(create(section, type)).resolves.toEqual(
+      MOCK_CONTENT_NOT_FOUND_RESULT,
+    );
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
@@ -130,7 +128,7 @@ describe(createContentDocumentAction, () => {
     });
     expect(logger.error).toHaveBeenCalledExactlyOnceWith(
       CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-      { tenantId: CONTEXT.tenant.id, documentId: MOCK_NEW_ID },
+      { tenantId: CONTEXT.tenant.id, documentId: MOCK_NEW_DOCUMENT_ID },
     );
   });
 });

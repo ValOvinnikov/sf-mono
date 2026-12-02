@@ -6,31 +6,28 @@ import { Button } from '@platform/components/shared/button';
 import { Icon } from '@platform/components/shared/icon';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { BUTTON_VARIANT } from '@platform/constants/button';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-editor';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { ICONS } from '@shinefold/config';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 export type TNewContentActionProps = {
-  tenantId: string;
-  section: string;
-  types: readonly string[];
-  listPath: string;
+  target: TContentListTarget;
 };
 
-export const NewContentAction = ({
-  tenantId,
-  section,
-  types,
-  listPath,
-}: TNewContentActionProps) => {
+export const NewContentAction = ({ target }: TNewContentActionProps) => {
+  const { tenantId, section, listPath } = target;
   const t = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
   const { isPending, open } = useNewContentDocument(listPath);
-  const newTypes = types.filter((type) => !isPermanentContentType(type));
+  const newTypes = CONTENT_SECTION_EDITORS[section].types.filter(
+    (type) => !isPermanentContentType(type),
+  );
   const [firstType] = newTypes;
   const { positioner, popup, item } = menuSurfaceVariants();
   const label = tEditor(`sections.${section}.newAction`);

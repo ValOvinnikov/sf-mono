@@ -7,17 +7,11 @@ import {
 } from '@platform/testing/content-editor/content-list-page-cases';
 import { customRenderAsync } from '@platform/testing/custom-render';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 
 import TenantContentListPage from './page';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-list');
-vi.mock('next-intl/server', () => ({
-  getLocale: vi.fn(async () => LOCALE_ISO_CODES.EN),
-}));
 
 describe(`<${TenantContentListPage.name}/>`, () => {
   contentListPageCases({

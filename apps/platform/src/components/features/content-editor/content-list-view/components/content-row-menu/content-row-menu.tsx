@@ -6,26 +6,24 @@ import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { Spinner } from '@platform/components/shared/spinner';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
+import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { ICONS, SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 import { contentRowMenuVariants } from './content-row-menu-variants';
 
 export type TContentRowMenuProps = {
-  tenantId: string;
-  section: string;
+  target: TContentListTarget;
   documentId: string;
   title: string;
-  listPath: string;
 };
 
 export const ContentRowMenu = ({
-  tenantId,
-  section,
+  target,
   documentId,
   title,
-  listPath,
 }: TContentRowMenuProps) => {
+  const { tenantId, section, listPath } = target;
   const t = useTranslations('contentList');
   const { isPending, open } = useNewContentDocument(listPath);
   const { positioner, popup, item } = menuSurfaceVariants();

@@ -3109,35 +3109,40 @@
         "description": "Regroupez les articles par thème.",
         "newAction": "Nouveau sujet",
         "empty": "Aucun sujet pour l’instant.",
-        "noMatches": "Aucun sujet ne correspond à « {search} »."
+        "noMatches": "Aucun sujet ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun sujet ne correspond à ce filtre."
       },
       "tags": {
         "name": "Étiquettes",
         "description": "Étiquetez les articles avec des mots-clés.",
         "newAction": "Nouveau mot-clé",
         "empty": "Aucun mot-clé pour l’instant.",
-        "noMatches": "Aucun mot-clé ne correspond à « {search} »."
+        "noMatches": "Aucun mot-clé ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun mot-clé ne correspond à ce filtre."
       },
       "people": {
         "name": "Personnes",
         "description": "Auteurs et membres de l’équipe.",
         "newAction": "Nouvelle personne",
         "empty": "Aucune personne pour l’instant.",
-        "noMatches": "Aucune personne ne correspond à « {search} »."
+        "noMatches": "Aucune personne ne correspond à « {search} ».",
+        "noFilterMatches": "Aucune personne ne correspond à ce filtre."
       },
       "reusable-blocks": {
         "name": "Blocs réutilisables",
         "description": "Questions fréquentes, témoignages et fonctionnalités utilisés par les modules.",
         "newAction": "Nouveau bloc",
         "empty": "Aucun bloc réutilisable pour l’instant.",
-        "noMatches": "Aucun bloc ne correspond à « {search} »."
+        "noMatches": "Aucun bloc ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun bloc ne correspond à ce filtre."
       },
       "links": {
         "name": "Liens",
         "description": "Liens enregistrés utilisés dans les menus et les boutons.",
         "newAction": "Nouveau lien",
         "empty": "Aucun lien pour l’instant.",
-        "noMatches": "Aucun lien ne correspond à « {search} »."
+        "noMatches": "Aucun lien ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun lien ne correspond à ce filtre."
       },
       "site-details": {
         "name": "Détails du site",

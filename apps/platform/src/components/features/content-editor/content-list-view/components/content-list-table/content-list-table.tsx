@@ -2,42 +2,38 @@ import { ContentListRow } from '@platform/components/features/content-editor/con
 import { ContentListToolbar } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
-import {
-  CONTENT_SECTION,
-  type TEditableContentSection,
-} from '@platform/constants/content-editor';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_COLUMN,
   CONTENT_LIST_PAGE_SIZE,
 } from '@platform/constants/content-list';
+import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import {
   contentListHref,
   type TContentListQuery,
+  type TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { toPageRange } from '@platform/utils/pagination/pagination';
 import { useTranslations } from 'next-intl';
 
 export type TContentListTableProps = {
-  tenantId: string;
-  section: TEditableContentSection;
-  listPath: string;
+  target: TContentListTarget;
   query: TContentListQuery;
   list: TContentListPage;
 };
 
 export const ContentListTable = ({
-  tenantId,
-  section,
-  listPath,
+  target,
   query,
   list,
 }: TContentListTableProps) => {
   const t = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
-  const { rows, counts, total, page, totalPages } = list;
+  const { rows, counts, total, sectionTotal, page, totalPages } = list;
   const { search } = query;
+  const { section, listPath } = target;
   const hasKind = section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const range = toPageRange({
     page,
@@ -50,11 +46,11 @@ export const ContentListTable = ({
     <DataTableShell
       items={rows}
       ariaLabel={contentSectionName(tEditor, section)}
-      emptyMessage={
-        search
-          ? tEditor(`sections.${section}.noMatches`, { search })
-          : tEditor(`sections.${section}.empty`)
-      }
+      emptyMessage={contentListEmptyMessage(tEditor, {
+        section,
+        search,
+        sectionTotal,
+      })}
       isStacked={true}
       columns={[
         { key: CONTENT_LIST_COLUMN.TITLE, label: t('columnTitle') },
@@ -71,14 +67,7 @@ export const ContentListTable = ({
         },
       ]}
       renderRow={(row) => (
-        <ContentListRow
-          key={row.id}
-          row={row}
-          tenantId={tenantId}
-          section={section}
-          listPath={listPath}
-          hasKind={hasKind}
-        />
+        <ContentListRow key={row.id} row={row} target={target} />
       )}
     >
       <DataTableShell.Toolbar>

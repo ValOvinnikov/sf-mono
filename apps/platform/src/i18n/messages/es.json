@@ -3109,35 +3109,40 @@
         "description": "Agrupa las entradas por tema.",
         "newAction": "Nuevo tema",
         "empty": "Aún no hay temas.",
-        "noMatches": "Ningún tema coincide con «{search}»."
+        "noMatches": "Ningún tema coincide con «{search}».",
+        "noFilterMatches": "Ningún tema coincide con este filtro."
       },
       "tags": {
         "name": "Etiquetas",
         "description": "Etiqueta las entradas con palabras clave.",
         "newAction": "Nueva etiqueta",
         "empty": "Aún no hay etiquetas.",
-        "noMatches": "Ninguna etiqueta coincide con «{search}»."
+        "noMatches": "Ninguna etiqueta coincide con «{search}».",
+        "noFilterMatches": "Ninguna etiqueta coincide con este filtro."
       },
       "people": {
         "name": "Personas",
         "description": "Autores y miembros del equipo.",
         "newAction": "Nueva persona",
         "empty": "Aún no hay personas.",
-        "noMatches": "Ninguna persona coincide con «{search}»."
+        "noMatches": "Ninguna persona coincide con «{search}».",
+        "noFilterMatches": "Ninguna persona coincide con este filtro."
       },
       "reusable-blocks": {
         "name": "Bloques reutilizables",
         "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos.",
         "newAction": "Nuevo bloque",
         "empty": "Aún no hay bloques reutilizables.",
-        "noMatches": "Ningún bloque coincide con «{search}»."
+        "noMatches": "Ningún bloque coincide con «{search}».",
+        "noFilterMatches": "Ningún bloque coincide con este filtro."
       },
       "links": {
         "name": "Enlaces",
         "description": "Enlaces guardados que se usan en menús y botones.",
         "newAction": "Nuevo enlace",
         "empty": "Aún no hay enlaces.",
-        "noMatches": "Ningún enlace coincide con «{search}»."
+        "noMatches": "Ningún enlace coincide con «{search}».",
+        "noFilterMatches": "Ningún enlace coincide con este filtro."
       },
       "site-details": {
         "name": "Detalles del sitio",

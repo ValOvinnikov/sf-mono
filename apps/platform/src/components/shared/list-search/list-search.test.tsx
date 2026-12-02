@@ -1,16 +1,17 @@
-import { LIST_SEARCH_DEBOUNCE_MS } from '@platform/constants/list-search';
 import {
-  act,
   customRender,
   screen,
   type RenderResult,
 } from '@platform/testing/custom-render';
+import {
+  CLEAR_SEARCH_LABEL,
+  waitOutSearchDebounce,
+} from '@platform/testing/list-search/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ListSearch, type TListSearchProps } from './list-search';
 
-const SEARCH_LABEL = 'Search';
-const CLEAR_LABEL = 'Clear search';
+const MOCK_SEARCH_LABEL = 'Search';
 const MOCK_INPUT_ID = 'mock-search';
 const MOCK_SEARCH = 'acme';
 const FIRST_LETTER = MOCK_SEARCH.slice(0, 1);
@@ -20,20 +21,15 @@ const onSearch = vi.fn();
 
 const baseProps: TListSearchProps = {
   inputId: MOCK_INPUT_ID,
-  label: SEARCH_LABEL,
+  label: MOCK_SEARCH_LABEL,
   search: '',
   onSearch,
 };
 
 const setup = customRender(ListSearch, baseProps);
 
-const getSearch = () => screen.getByRole('searchbox', { name: SEARCH_LABEL });
-
-const waitOutDebounce = async () => {
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(LIST_SEARCH_DEBOUNCE_MS);
-  });
-};
+const getSearch = () =>
+  screen.getByRole('searchbox', { name: MOCK_SEARCH_LABEL });
 
 describe(`<${ListSearch.name}/>`, () => {
   let user: UserEvent;
@@ -63,20 +59,20 @@ describe(`<${ListSearch.name}/>`, () => {
       await user.type(search, MOCK_SEARCH);
       expect(onSearch).not.toHaveBeenCalled();
 
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
 
       expect(onSearch).toHaveBeenCalledExactlyOnceWith(MOCK_SEARCH);
     });
 
     it('searches at once when Enter is pressed, ignoring surrounding spaces', async () => {
       await user.type(search, `  ${MOCK_SEARCH} {Enter}`);
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
 
       expect(onSearch).toHaveBeenCalledExactlyOnceWith(MOCK_SEARCH);
     });
 
     it('offers no clear button while the field is empty', () => {
-      const clear = screen.queryByRole('button', { name: CLEAR_LABEL });
+      const clear = screen.queryByRole('button', { name: CLEAR_SEARCH_LABEL });
 
       expect(clear).not.toBeInTheDocument();
     });
@@ -91,9 +87,9 @@ describe(`<${ListSearch.name}/>`, () => {
 
     it('keeps newer typing when an older search lands late', async () => {
       await user.type(search, FIRST_LETTER);
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
       await user.type(search, REST_OF_SEARCH);
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
 
       showAppliedSearch(FIRST_LETTER);
       expect(search).toHaveValue(MOCK_SEARCH);
@@ -117,7 +113,7 @@ describe(`<${ListSearch.name}/>`, () => {
 
     it('sends no search when only surrounding spaces change', async () => {
       await user.type(search, ' ');
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
 
       expect(onSearch).not.toHaveBeenCalled();
     });
@@ -129,7 +125,7 @@ describe(`<${ListSearch.name}/>`, () => {
     });
 
     it('clears the search and keeps focus in the field', async () => {
-      const clear = screen.getByRole('button', { name: CLEAR_LABEL });
+      const clear = screen.getByRole('button', { name: CLEAR_SEARCH_LABEL });
       await user.click(clear);
 
       expect(search).toHaveValue('');

@@ -7,13 +7,18 @@ import { createContentDocumentAction } from '@platform/server/content/create-con
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_LIST_PATH,
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
+} from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_LIST_PATH,
+  MOCK_NEW_DOCUMENT_ID,
+  mockContentDocumentHref,
+  mockContentListTarget,
   mockContentListEntry,
   mockContentListPage,
   mockContentListQuery,
-} from '@platform/testing/content-editor/fixtures';
+} from '@platform/testing/content-editor/list-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
@@ -36,17 +41,14 @@ vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
 const t = makeEnTranslator('contentList');
 const tEditor = makeEnTranslator('contentEditor');
 const tLanguage = makeEnTranslator('languageNames');
-const MOCK_NEW_ID = 'new-document-id';
 const MOCK_SEARCH = 'menu';
-const TESTIMONIAL_TYPE = 'block_testimonial';
-const LINKS_NAME = tEditor('sections.links.name');
-const NEW_LINK = tEditor('sections.links.newAction');
-const NEW_HREF = `${MOCK_CONTENT_LIST_PATH}/${MOCK_NEW_ID}`;
+const MOCK_TESTIMONIAL_TYPE = 'block_testimonial';
+const MOCK_LINKS_NAME = tEditor('sections.links.name');
+const MOCK_NEW_LINK = tEditor('sections.links.newAction');
+const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
 
 const setup = customRender(ContentListView, {
-  tenantId: MOCK_TENANT_ID,
-  section: CONTENT_SECTION.LINKS,
-  listPath: MOCK_CONTENT_LIST_PATH,
+  target: mockContentListTarget(),
   query: mockContentListQuery(),
   list: mockContentListPage(),
 });
@@ -60,11 +62,11 @@ describe(`<${ContentListView.name}/>`, () => {
     push = mockLocaleRouter().push;
     vi.mocked(createContentDocumentAction).mockResolvedValue({
       outcome: ACTION_OUTCOME.SUCCESS,
-      id: MOCK_NEW_ID,
+      id: MOCK_NEW_DOCUMENT_ID,
     });
     vi.mocked(duplicateContentDocumentAction).mockResolvedValue({
       outcome: ACTION_OUTCOME.SUCCESS,
-      id: MOCK_NEW_ID,
+      id: MOCK_NEW_DOCUMENT_ID,
     });
   });
 
@@ -76,21 +78,18 @@ describe(`<${ContentListView.name}/>`, () => {
     it('heads the page with the section and lists each document with its editor link', () => {
       const heading = screen.getByRole('heading', {
         level: 1,
-        name: LINKS_NAME,
+        name: MOCK_LINKS_NAME,
       });
       const title = screen.getByRole('link', { name: MOCK_LINK_TITLE });
       const languages = screen.getByText(tLanguage(LOCALE_ISO_CODES.EN));
 
       expect(heading).toBeInTheDocument();
-      expect(title).toHaveAttribute(
-        'href',
-        `${MOCK_CONTENT_LIST_PATH}/${MOCK_CONTENT_DOCUMENT_ID}`,
-      );
+      expect(title).toHaveAttribute('href', mockContentDocumentHref());
       expect(languages).toBeInTheDocument();
     });
 
     it('opens the editor of the new draft', async () => {
-      const newLink = screen.getByRole('button', { name: NEW_LINK });
+      const newLink = screen.getByRole('button', { name: MOCK_NEW_LINK });
 
       await user.click(newLink);
 
@@ -99,14 +98,14 @@ describe(`<${ContentListView.name}/>`, () => {
         CONTENT_SECTION.LINKS,
         MOCK_LINK_TYPE_NAME,
       );
-      expect(push).toHaveBeenCalledExactlyOnceWith(NEW_HREF);
+      expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
     });
 
     it('tells the person when the draft cannot be created', async () => {
       vi.mocked(createContentDocumentAction).mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.SERVER_ERROR,
       });
-      const newLink = screen.getByRole('button', { name: NEW_LINK });
+      const newLink = screen.getByRole('button', { name: MOCK_NEW_LINK });
 
       await user.click(newLink);
       const toast = await screen.findByText(t('createFailed'));
@@ -131,7 +130,7 @@ describe(`<${ContentListView.name}/>`, () => {
         CONTENT_SECTION.LINKS,
         MOCK_CONTENT_DOCUMENT_ID,
       );
-      expect(push).toHaveBeenCalledExactlyOnceWith(NEW_HREF);
+      expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
     });
 
     it('filters by status through the address', async () => {
@@ -163,12 +162,24 @@ describe(`<${ContentListView.name}/>`, () => {
   });
 
   it('says the section is empty and still offers New', () => {
-    setup({ list: mockContentListPage({ rows: [], total: 0 }) });
+    setup({
+      list: mockContentListPage({ rows: [], total: 0, sectionTotal: 0 }),
+    });
     const empty = screen.getByText(tEditor('sections.links.empty'));
-    const newLink = screen.getByRole('button', { name: NEW_LINK });
+    const newLink = screen.getByRole('button', { name: MOCK_NEW_LINK });
 
     expect(empty).toBeInTheDocument();
     expect(newLink).toBeInTheDocument();
+  });
+
+  it('says no document matches the status filter', () => {
+    setup({
+      query: mockContentListQuery({ status: CONTENT_LIST_STATUS.PUBLISHED }),
+      list: mockContentListPage({ rows: [], total: 0 }),
+    });
+    const empty = screen.getByText(tEditor('sections.links.noFilterMatches'));
+
+    expect(empty).toBeInTheDocument();
   });
 
   it('says no document matches the search', () => {
@@ -208,15 +219,17 @@ describe(`<${ContentListView.name}/>`, () => {
   describe('for reusable blocks', () => {
     beforeEach(() => {
       setup({
-        section: CONTENT_SECTION.REUSABLE_BLOCKS,
+        target: mockContentListTarget({
+          section: CONTENT_SECTION.REUSABLE_BLOCKS,
+        }),
         list: mockContentListPage({
-          rows: [mockContentListEntry({ type: TESTIMONIAL_TYPE })],
+          rows: [mockContentListEntry({ type: MOCK_TESTIMONIAL_TYPE })],
         }),
       });
     });
 
     it('shows each row’s kind', () => {
-      const kind = screen.getByText(t(`kinds.${TESTIMONIAL_TYPE}`));
+      const kind = screen.getByText(t(`kinds.${MOCK_TESTIMONIAL_TYPE}`));
 
       expect(kind).toBeInTheDocument();
     });
@@ -228,14 +241,14 @@ describe(`<${ContentListView.name}/>`, () => {
 
       await user.click(newBlock);
       const testimonial = await screen.findByRole('menuitem', {
-        name: t(`kinds.${TESTIMONIAL_TYPE}`),
+        name: t(`kinds.${MOCK_TESTIMONIAL_TYPE}`),
       });
       await user.click(testimonial);
 
       expect(createContentDocumentAction).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT_ID,
         CONTENT_SECTION.REUSABLE_BLOCKS,
-        TESTIMONIAL_TYPE,
+        MOCK_TESTIMONIAL_TYPE,
       );
     });
   });

@@ -3109,35 +3109,40 @@
         "description": "Beiträge nach Thema gruppieren.",
         "newAction": "Neues Thema",
         "empty": "Noch keine Themen.",
-        "noMatches": "Keine Themen passen zu „{search}“."
+        "noMatches": "Keine Themen passen zu „{search}“.",
+        "noFilterMatches": "Keine Themen passen zu diesem Filter."
       },
       "tags": {
         "name": "Schlagwörter",
         "description": "Beiträge mit Schlagwörtern versehen.",
         "newAction": "Neues Schlagwort",
         "empty": "Noch keine Schlagwörter.",
-        "noMatches": "Keine Schlagwörter passen zu „{search}“."
+        "noMatches": "Keine Schlagwörter passen zu „{search}“.",
+        "noFilterMatches": "Keine Schlagwörter passen zu diesem Filter."
       },
       "people": {
         "name": "Personen",
         "description": "Autorinnen, Autoren und Teammitglieder.",
         "newAction": "Neue Person",
         "empty": "Noch keine Personen.",
-        "noMatches": "Keine Personen passen zu „{search}“."
+        "noMatches": "Keine Personen passen zu „{search}“.",
+        "noFilterMatches": "Keine Personen passen zu diesem Filter."
       },
       "reusable-blocks": {
         "name": "Wiederverwendbare Blöcke",
         "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden.",
         "newAction": "Neuer Baustein",
         "empty": "Noch keine wiederverwendbaren Bausteine.",
-        "noMatches": "Keine Bausteine passen zu „{search}“."
+        "noMatches": "Keine Bausteine passen zu „{search}“.",
+        "noFilterMatches": "Keine Bausteine passen zu diesem Filter."
       },
       "links": {
         "name": "Links",
         "description": "Gespeicherte Links für Menüs und Schaltflächen.",
         "newAction": "Neuer Link",
         "empty": "Noch keine Links.",
-        "noMatches": "Keine Links passen zu „{search}“."
+        "noMatches": "Keine Links passen zu „{search}“.",
+        "noFilterMatches": "Keine Links passen zu diesem Filter."
       },
       "site-details": {
         "name": "Website-Details",

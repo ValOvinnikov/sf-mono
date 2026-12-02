@@ -1,9 +1,4 @@
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { createMockFaker } from '@platform/testing/mock-faker';
-import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
-import type { TContentListQuery } from '@platform/utils/content-list-query/content-list-query';
-import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
@@ -76,40 +71,5 @@ export const mockContentListRow = (
   translationGroupId: undefined,
   values: undefined,
   missingLanguages: undefined,
-  ...overrides,
-});
-
-export const MOCK_CONTENT_LIST_PATH = '/dashboard/content/links';
-
-export const mockContentListQuery = (
-  overrides: Partial<TContentListQuery> = {},
-): TContentListQuery => ({
-  status: CONTENT_LIST_STATUS.ALL,
-  search: '',
-  page: 1,
-  ...overrides,
-});
-
-export const mockContentListEntry = (
-  overrides: Partial<TContentListRow> = {},
-): TContentListRow => ({
-  id: MOCK_CONTENT_DOCUMENT_ID,
-  type: MOCK_LINK_TYPE_NAME,
-  title: MOCK_LINK_TITLE,
-  status: CONTENT_DOCUMENT_STATUS.DRAFT,
-  languages: [LOCALE_ISO_CODES.EN],
-  updatedAt: contentEditorFaker.date.past(),
-  href: `${MOCK_CONTENT_LIST_PATH}/${MOCK_CONTENT_DOCUMENT_ID}`,
-  ...overrides,
-});
-
-export const mockContentListPage = (
-  overrides: Partial<TContentListPage> = {},
-): TContentListPage => ({
-  rows: [mockContentListEntry()],
-  counts: { ALL: 1, PUBLISHED: 0, DRAFT: 1, CHANGED: 0 },
-  total: 1,
-  page: 1,
-  totalPages: 1,
   ...overrides,
 });

@@ -3109,35 +3109,40 @@
         "description": "Group posts by subject.",
         "newAction": "New topic",
         "empty": "No topics yet.",
-        "noMatches": "No topics match “{search}”."
+        "noMatches": "No topics match “{search}”.",
+        "noFilterMatches": "No topics match this filter."
       },
       "tags": {
         "name": "Tags",
         "description": "Label posts with keywords.",
         "newAction": "New tag",
         "empty": "No tags yet.",
-        "noMatches": "No tags match “{search}”."
+        "noMatches": "No tags match “{search}”.",
+        "noFilterMatches": "No tags match this filter."
       },
       "people": {
         "name": "People",
         "description": "Authors and team members.",
         "newAction": "New person",
         "empty": "No people yet.",
-        "noMatches": "No people match “{search}”."
+        "noMatches": "No people match “{search}”.",
+        "noFilterMatches": "No people match this filter."
       },
       "reusable-blocks": {
         "name": "Reusable blocks",
         "description": "FAQ entries, testimonials and features used by modules.",
         "newAction": "New block",
         "empty": "No reusable blocks yet.",
-        "noMatches": "No reusable blocks match “{search}”."
+        "noMatches": "No reusable blocks match “{search}”.",
+        "noFilterMatches": "No reusable blocks match this filter."
       },
       "links": {
         "name": "Links",
         "description": "Saved links used in menus and buttons.",
         "newAction": "New link",
         "empty": "No links yet.",
-        "noMatches": "No links match “{search}”."
+        "noMatches": "No links match “{search}”.",
+        "noFilterMatches": "No links match this filter."
       },
       "site-details": {
         "name": "Site details",

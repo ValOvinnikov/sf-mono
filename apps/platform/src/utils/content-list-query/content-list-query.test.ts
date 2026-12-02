@@ -2,11 +2,11 @@ import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_LIST_PATH,
-  MOCK_LINK_TITLE,
   mockContentListQuery,
-} from '@platform/testing/content-editor/fixtures';
+} from '@platform/testing/content-editor/list-fixtures';
 
 import { contentListHref, parseContentListQuery } from './content-list-query';
 

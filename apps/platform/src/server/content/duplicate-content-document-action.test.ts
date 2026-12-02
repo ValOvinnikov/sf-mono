@@ -1,14 +1,15 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import {
-  CONTENT_DOCUMENT_LOG,
-  CONTENT_DOCUMENT_REFUSAL,
-} from '@platform/constants/content-list';
+import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
   mockPersonDocument,
 } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_NOT_FOUND_RESULT,
+  MOCK_COPY_DOCUMENT_ID,
+} from '@platform/testing/content-editor/list-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
@@ -23,9 +24,7 @@ import { okResult } from '@shinefold/utils';
 
 import { duplicateContentDocumentAction } from './duplicate-content-document-action';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -36,7 +35,6 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const MOCK_COPY_ID = 'copy-id';
 const CONTEXT = mockEditorMembershipContext(mockReadyTenant());
 const { getContentDocument, saveContentDocumentDraft: saveDraft } = vi.mocked(
   queries.contentDocuments,
@@ -58,15 +56,10 @@ const duplicate = () =>
     MOCK_CONTENT_DOCUMENT_ID,
   );
 
-const notFound = {
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason: CONTENT_DOCUMENT_REFUSAL.NOT_FOUND,
-};
-
 describe(duplicateContentDocumentAction, () => {
   beforeEach(() => {
     vi.spyOn(crypto, 'randomUUID').mockReturnValue(
-      MOCK_COPY_ID as ReturnType<typeof crypto.randomUUID>,
+      MOCK_COPY_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
     );
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
     saveDraft.mockResolvedValue(okResult({ revision: 1 }));
@@ -85,13 +78,13 @@ describe(duplicateContentDocumentAction, () => {
     );
     expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
-      { ...source, _id: MOCK_COPY_ID },
+      { ...source, _id: MOCK_COPY_DOCUMENT_ID },
       undefined,
       CONTEXT.membership.userId,
     );
     expect(result).toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
-      id: MOCK_COPY_ID,
+      id: MOCK_COPY_DOCUMENT_ID,
     });
   });
 
@@ -109,14 +102,14 @@ describe(duplicateContentDocumentAction, () => {
   it('refuses a document that is gone', async () => {
     getContentDocument.mockResolvedValueOnce(undefined);
 
-    await expect(duplicate()).resolves.toEqual(notFound);
+    await expect(duplicate()).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
   it('refuses a document of another section', async () => {
     arrangeSource(mockPersonDocument());
 
-    await expect(duplicate()).resolves.toEqual(notFound);
+    await expect(duplicate()).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
@@ -129,7 +122,7 @@ describe(duplicateContentDocumentAction, () => {
     });
     expect(logger.error).toHaveBeenCalledWith(
       CONTENT_DOCUMENT_LOG.DUPLICATE_FAILED,
-      expect.objectContaining({ documentId: MOCK_COPY_ID }),
+      expect.objectContaining({ documentId: MOCK_COPY_DOCUMENT_ID }),
     );
   });
 });

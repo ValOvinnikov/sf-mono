@@ -1,10 +1,12 @@
-import { LIST_SEARCH_DEBOUNCE_MS } from '@platform/constants/list-search';
 import {
-  act,
   customRender,
   screen,
   type RenderResult,
 } from '@platform/testing/custom-render';
+import {
+  CLEAR_SEARCH_LABEL,
+  waitOutSearchDebounce,
+} from '@platform/testing/list-search/fixtures';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import {
   mockTenantsListQuery,
@@ -18,18 +20,11 @@ import { TenantsSearch } from './tenants-search';
 
 vi.mock('@platform/i18n/navigation');
 
-const SEARCH_LABEL = 'Search tenants';
-const CLEAR_LABEL = 'Clear search';
+const MOCK_SEARCH_LABEL = 'Search tenants';
 
 const setup = customRender(TenantsSearch, {
   listQuery: mockTenantsListQuery(),
 });
-
-const waitOutDebounce = async () => {
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(LIST_SEARCH_DEBOUNCE_MS);
-  });
-};
 
 describe(`<${TenantsSearch.name}/>`, () => {
   let user: UserEvent;
@@ -50,12 +45,12 @@ describe(`<${TenantsSearch.name}/>`, () => {
   describe('with no search applied', () => {
     beforeEach(async () => {
       view = setup();
-      search = screen.getByRole('searchbox', { name: SEARCH_LABEL });
+      search = screen.getByRole('searchbox', { name: MOCK_SEARCH_LABEL });
       await user.type(search, MOCK_TENANT_SLUG);
     });
 
     it('puts the typed search in the tenants URL once typing pauses', async () => {
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
 
       expect(replace).toHaveBeenCalledExactlyOnceWith(
         `/tenants?q=${MOCK_TENANT_SLUG}`,
@@ -73,7 +68,7 @@ describe(`<${TenantsSearch.name}/>`, () => {
           })}
         />,
       );
-      await waitOutDebounce();
+      await waitOutSearchDebounce();
 
       expect(replace).toHaveBeenCalledWith(
         `/tenants?sort=NAME&direction=ascending&q=${MOCK_TENANT_SLUG}`,
@@ -83,7 +78,7 @@ describe(`<${TenantsSearch.name}/>`, () => {
 
   it('keeps the archived filter when searching', async () => {
     setup({ listQuery: mockTenantsListQuery({ shouldShowArchived: true }) });
-    search = screen.getByRole('searchbox', { name: SEARCH_LABEL });
+    search = screen.getByRole('searchbox', { name: MOCK_SEARCH_LABEL });
 
     await user.type(search, `${MOCK_TENANT_SLUG}{Enter}`);
 
@@ -94,7 +89,7 @@ describe(`<${TenantsSearch.name}/>`, () => {
 
   it('returns to the unsearched tenants list when cleared', async () => {
     setup({ listQuery: mockTenantsListQuery({ search: MOCK_TENANT_SLUG }) });
-    const clear = screen.getByRole('button', { name: CLEAR_LABEL });
+    const clear = screen.getByRole('button', { name: CLEAR_SEARCH_LABEL });
 
     await user.click(clear);
 

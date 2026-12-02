@@ -35,8 +35,11 @@ export default async function DashboardContentListPage({
 
   return ContentListPage({
     tenant,
-    section,
+    target: {
+      tenantId: tenant.id,
+      section,
+      listPath: adminRoutes.dashboardContent(section),
+    },
     query: parseContentListQuery(search),
-    listPath: adminRoutes.dashboardContent(section),
   });
 }

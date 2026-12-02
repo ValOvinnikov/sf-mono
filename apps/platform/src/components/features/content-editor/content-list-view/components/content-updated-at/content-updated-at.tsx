@@ -3,9 +3,8 @@
 import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { formatLocalMoment } from '@platform/utils/format-local-moment/format-local-moment';
+import { useIsHydrated } from '@platform/utils/use-is-hydrated/use-is-hydrated';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-
-import { useIsHydrated } from './use-is-hydrated';
 
 export type TContentUpdatedAtProps = {
   updatedAt: Date;

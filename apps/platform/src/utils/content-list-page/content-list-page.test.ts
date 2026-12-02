@@ -3,11 +3,11 @@ import {
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
-  MOCK_LINK_TITLE,
   mockContentListEntry,
   mockContentListQuery,
-} from '@platform/testing/content-editor/fixtures';
+} from '@platform/testing/content-editor/list-fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { range } from 'remeda';
 
@@ -22,10 +22,15 @@ const DRAFT_ROW = mockContentListEntry({
   status: CONTENT_DOCUMENT_STATUS.DRAFT,
 });
 const UNTITLED_ROW = mockContentListEntry({ title: undefined });
-const ROWS = [PUBLISHED_ROW, DRAFT_ROW, UNTITLED_ROW];
+const MOCK_ROWS = [PUBLISHED_ROW, DRAFT_ROW, UNTITLED_ROW];
 
-const toPage = (query = mockContentListQuery(), rows = ROWS) =>
-  toContentListPage(rows, query, LOCALE_ISO_CODES.EN);
+const MOCK_UNTITLED = 'Untitled entry';
+
+const toPage = (query = mockContentListQuery(), rows = MOCK_ROWS) =>
+  toContentListPage(rows, query, {
+    locale: LOCALE_ISO_CODES.EN,
+    untitledTitle: () => MOCK_UNTITLED,
+  });
 
 describe(toContentListPage, () => {
   it('counts each status over the whole list', () => {
@@ -54,6 +59,18 @@ describe(toContentListPage, () => {
     expect(page.counts[CONTENT_LIST_STATUS.ALL]).toBe(1);
   });
 
+  it('finds an untitled document by its untitled wording', () => {
+    const page = toPage(mockContentListQuery({ search: MOCK_UNTITLED }));
+
+    expect(page.rows).toEqual([UNTITLED_ROW]);
+  });
+
+  it('keeps the section’s size when the search narrows the rows', () => {
+    const page = toPage(mockContentListQuery({ search: MOCK_OTHER_TITLE }));
+
+    expect(page.sectionTotal).toBe(MOCK_ROWS.length);
+  });
+
   it('shows the requested page of a long list', () => {
     const rows = range(0, CONTENT_LIST_PAGE_SIZE + 1).map((index) =>
       mockContentListEntry({ id: String(index), title: MOCK_LINK_TITLE }),
@@ -69,6 +86,6 @@ describe(toContentListPage, () => {
     const page = toPage(mockContentListQuery({ page: 9 }));
 
     expect(page.page).toBe(1);
-    expect(page.rows).toEqual(ROWS);
+    expect(page.rows).toEqual(MOCK_ROWS);
   });
 });

@@ -1,3 +1,4 @@
+import type { TEditableContentSection } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
@@ -16,6 +17,12 @@ export type TContentListQuery = {
   status: TContentListStatus;
   search: string;
   page: number;
+};
+
+export type TContentListTarget = {
+  tenantId: string;
+  section: TEditableContentSection;
+  listPath: string;
 };
 
 export type TContentListSearchParams = Partial<

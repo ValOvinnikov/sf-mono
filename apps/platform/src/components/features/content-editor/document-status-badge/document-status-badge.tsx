@@ -16,11 +16,11 @@ const STATUS_TONE = {
   TStatusBadgeVariants['tone']
 >;
 
-export const DocumentStatusBadge = ({
-  status,
-}: {
+export type TDocumentStatusBadgeProps = {
   status: TContentDocumentStatus;
-}) => {
+};
+
+export const DocumentStatusBadge = ({ status }: TDocumentStatusBadgeProps) => {
   const t = useTranslations('contentEditor');
 
   return (

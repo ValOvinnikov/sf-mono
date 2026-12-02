@@ -4,7 +4,9 @@ import { ContentUpdatedAt } from '@platform/components/features/content-editor/c
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { TextLink } from '@platform/components/shared/text-link';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
+import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -12,23 +14,15 @@ import { useTranslations } from 'next-intl';
 
 export type TContentListRowProps = {
   row: TContentListRow;
-  tenantId: string;
-  section: string;
-  listPath: string;
-  hasKind: boolean;
+  target: TContentListTarget;
 };
 
-export const ContentListRow = ({
-  row,
-  tenantId,
-  section,
-  listPath,
-  hasKind,
-}: TContentListRowProps) => {
+export const ContentListRow = ({ row, target }: TContentListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
   const { id, type, title, status, languages, updatedAt, href } = row;
   const shownTitle = title ?? untitled(type);
+  const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
 
   return (
     <DataTableShell.Row>
@@ -50,13 +44,7 @@ export const ContentListRow = ({
         <ContentUpdatedAt updatedAt={updatedAt} />
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
-        <ContentRowMenu
-          tenantId={tenantId}
-          section={section}
-          documentId={id}
-          title={shownTitle}
-          listPath={listPath}
-        />
+        <ContentRowMenu target={target} documentId={id} title={shownTitle} />
       </DataTableShell.Cell>
     </DataTableShell.Row>
   );

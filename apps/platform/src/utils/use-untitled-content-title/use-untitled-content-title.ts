@@ -1,10 +1,9 @@
-import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { useTranslations } from 'next-intl';
 
 export const useUntitledContentTitle = () => {
-  const t = useTranslations('contentEditor');
+  const tEditor = useTranslations('contentEditor');
   const tModel = useTranslations('contentModel');
 
-  return (typeName: string) =>
-    t('untitled', { type: tModel(contentModelCopy.typeTitle(typeName)) });
+  return (typeName: string) => untitledContentTitle(tEditor, tModel, typeName);
 };

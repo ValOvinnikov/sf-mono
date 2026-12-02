@@ -11,12 +11,9 @@ import {
   writeSettingsDraft,
   type TSettingsDraftKey,
 } from '@platform/utils/settings-draft-storage/settings-draft-storage';
-import {
-  useEffect,
-  useEffectEvent,
-  useState,
-  useSyncExternalStore,
-} from 'react';
+import { useIsHydrated } from '@platform/utils/use-is-hydrated/use-is-hydrated';
+import { isNull } from '@shinefold/utils/primitives';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 export type TSettingsFormDraft<TValues> = TSettingsDraftKey & {
   values: TValues;
@@ -26,19 +23,13 @@ export type TSettingsFormDraft<TValues> = TSettingsDraftKey & {
   onRestore: (values: TValues) => void;
 };
 
-const subscribeToNothing = () => () => {};
-
 export const useSettingsDraft = <TValues>(
   draft: TSettingsFormDraft<TValues>,
   isDirty: boolean,
 ) => {
   const { values, savedValues, fields, onRestore } = draft;
   const storageKey = settingsDraftStorageKey(draft);
-  const isHydrated = useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
+  const isHydrated = useIsHydrated();
   const [storedOnArrival] = useState(() =>
     typeof window === 'undefined' ? null : readSettingsDraft(storageKey),
   );
@@ -47,7 +38,7 @@ export const useSettingsDraft = <TValues>(
     isHydrated && !isOfferSettled && storedOnArrival
       ? toDraftOffer(storedOnArrival, savedValues, fields)
       : null;
-  const isOfferPending = offer !== null;
+  const isOfferPending = !isNull(offer);
   const valuesSnapshot = JSON.stringify(values);
   const savedSnapshot = JSON.stringify(savedValues);
 
