@@ -1,5 +1,9 @@
 import { DOCUMENT_KIND, TRANSLATED_PAGES } from '@shinefold/config/constants';
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
@@ -14,27 +18,7 @@ import {
 } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
-export const TRANSLATION_METADATA_TYPE = 'translation.metadata';
-
 export const translationGroups = alias(contentDocuments, 'translation_groups');
-
-export function buildTranslationEntry(
-  language: string,
-  documentId: string,
-  type: string,
-) {
-  return {
-    _key: crypto.randomUUID(),
-    _type: 'internationalizedArrayReferenceValue',
-    language,
-    value: {
-      _type: 'reference',
-      _ref: documentId,
-      _weak: true,
-      _strengthenOnPublish: { type },
-    },
-  };
-}
 
 export function isOnePerLanguageType(type: string): boolean {
   return TRANSLATED_PAGES.some(
@@ -84,4 +68,21 @@ export function isTranslationGroupMember(
         ),
       ),
   );
+}
+
+export async function findTranslationGroup(
+  tenantId: string,
+  documentId: string,
+): Promise<TMaybeUndefined<TContentDocument>> {
+  const [group] = await getDb()
+    .select({
+      document: currentCopy(translationGroups).mapWith(
+        translationGroups.published,
+      ),
+    })
+    .from(translationGroups)
+    .where(liveTranslationGroupOf(tenantId, documentId))
+    .limit(1);
+
+  return group?.document;
 }

@@ -137,6 +137,45 @@ describe(createContentDocumentTranslation, () => {
       expect(await readContentVersion()).toBe((versionBefore ?? 0) + 1);
     });
 
+    describe('when another tenant has the same page in a group', () => {
+      let otherTenantId: string;
+
+      beforeEach(async () => {
+        ({ id: otherTenantId } = await insertTestTenant(db()));
+        await insertTestTranslatedPage(
+          db(),
+          otherTenantId,
+          MOCK_EN,
+          LANDING_PAGE_TYPE,
+        );
+        await insertTestTranslationGroup(
+          db(),
+          otherTenantId,
+          [MOCK_EN, MOCK_NL],
+          LANDING_PAGE_TYPE,
+        );
+      });
+
+      it("creates a group here and leaves the other tenant's group unchanged", async () => {
+        const otherGroups = await readTestTranslationGroups(
+          db(),
+          otherTenantId,
+        );
+
+        const result = await createTranslation(MOCK_FR);
+
+        expect(result).toEqual({ ok: true, data: { revision: 1 } });
+        const [group] = await readTestTranslationGroups(db(), tenant().id);
+        expect(group && groupLanguages(group)).toEqual([
+          [MOCK_EN.language, MOCK_EN.id],
+          [MOCK_FR.language, MOCK_FR.id],
+        ]);
+        expect(await readTestTranslationGroups(db(), otherTenantId)).toEqual(
+          otherGroups,
+        );
+      });
+    });
+
     describe('in a group with Dutch', () => {
       let group: TContentDocument;
 
@@ -162,6 +201,25 @@ describe(createContentDocumentTranslation, () => {
         expect(
           await readTestGroupReferenceIds(db(), tenant().id, group._id),
         ).toEqual([MOCK_EN.id, recreated.id].sort());
+      });
+
+      it('replaces the Dutch entry when only another tenant has a page with its id', async () => {
+        const otherTenant = await insertTestTenant(db());
+        await insertTestTranslatedPage(
+          db(),
+          otherTenant.id,
+          MOCK_NL,
+          LANDING_PAGE_TYPE,
+        );
+        const recreated = mockTranslation(LOCALE_ISO_CODES.NL);
+
+        await createTranslation(recreated);
+
+        const [stored] = await readTestTranslationGroups(db(), tenant().id);
+        expect(stored && groupLanguages(stored)).toEqual([
+          [MOCK_EN.language, MOCK_EN.id],
+          [recreated.language, recreated.id],
+        ]);
       });
 
       it('writes nothing and says so when the Dutch version is in the trash', async () => {
@@ -247,30 +305,5 @@ describe(createContentDocumentTranslation, () => {
 
     expect(result).toMatchObject({ ok: false, error: { id: MOCK_NL.id } });
     expect(await readTestTranslationGroups(db(), tenant().id)).toEqual([]);
-  });
-
-  it("never reads or changes another tenant's documents and groups", async () => {
-    const otherTenant = await insertTestTenant(db());
-    await insertTestTranslatedPage(
-      db(),
-      otherTenant.id,
-      MOCK_EN,
-      LANDING_PAGE_TYPE,
-    );
-    await insertTestTranslationGroup(
-      db(),
-      otherTenant.id,
-      [MOCK_EN, MOCK_NL],
-      LANDING_PAGE_TYPE,
-    );
-    const otherGroups = await readTestTranslationGroups(db(), otherTenant.id);
-
-    const result = await createTranslation(MOCK_FR);
-
-    expect(result).toEqual({ ok: false, error: undefined });
-    expect(await readTestContentDocuments(db(), tenant().id)).toEqual([]);
-    expect(await readTestTranslationGroups(db(), otherTenant.id)).toEqual(
-      otherGroups,
-    );
   });
 });

@@ -1,6 +1,6 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { TRANSLATION_METADATA_TYPE } from '@shinefold/db/queries/content-documents/translation-group';
 import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import {

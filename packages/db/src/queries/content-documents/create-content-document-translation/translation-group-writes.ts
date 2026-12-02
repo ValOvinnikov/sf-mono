@@ -1,9 +1,11 @@
+import {
+  buildTranslationReference,
+  TRANSLATION_METADATA_TYPE,
+} from '@shinefold/config/content-model';
 import { getDb } from '@shinefold/db/client';
 import type { TWrittenDocument } from '@shinefold/db/queries/content-documents/content-document-references';
 import {
-  buildTranslationEntry,
   liveTranslationGroupOf,
-  TRANSLATION_METADATA_TYPE,
   translationGroups,
 } from '@shinefold/db/queries/content-documents/translation-group';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
@@ -31,7 +33,7 @@ export function translationGroupWriteCtes(
   { tenantId, sourceId, language, documentId, type }: TTranslationGroupWrite,
 ) {
   const db = getDb();
-  const newEntry = buildTranslationEntry(language, documentId, type);
+  const newEntry = buildTranslationReference(language, documentId, type);
   const wasWritten = exists(db.select({ id: written.id }).from(written));
 
   const group = db
@@ -80,7 +82,7 @@ export function translationGroupWriteCtes(
                 _type: TRANSLATION_METADATA_TYPE,
                 schemaTypes: [type],
                 translations: [
-                  buildTranslationEntry(language, sourceId, type),
+                  buildTranslationReference(language, sourceId, type),
                   newEntry,
                 ],
               })}, '{translations,0,language}', coalesce(to_jsonb(${source.language}), 'null'::jsonb))`,

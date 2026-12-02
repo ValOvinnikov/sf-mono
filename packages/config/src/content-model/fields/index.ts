@@ -35,4 +35,5 @@ export * from './spacing-and-divider-fields';
 export * from './taxonomy-fields';
 export * from './tile-field';
 export * from './title-field';
+export * from './translation-reference';
 export * from './variant-field';

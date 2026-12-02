@@ -94,6 +94,29 @@ describe(listContentDocumentTranslations, () => {
 
       expect(translations.map(({ id }) => id)).toEqual([MOCK_EN.id]);
     });
+
+    it("never reads another tenant's group", async () => {
+      const otherTenant = await insertTestTenant(db());
+      await insertTestTranslatedPage(
+        db(),
+        tenant().id,
+        MOCK_NL,
+        LANDING_PAGE_TYPE,
+      );
+      await insertTestTranslationGroup(
+        db(),
+        otherTenant.id,
+        [MOCK_EN, MOCK_NL],
+        LANDING_PAGE_TYPE,
+      );
+
+      const translations = await listContentDocumentTranslations(
+        tenant().id,
+        MOCK_EN.id,
+      );
+
+      expect(translations.map(({ id }) => id)).toEqual([MOCK_EN.id]);
+    });
   });
 
   describe('given an English Home page', () => {
