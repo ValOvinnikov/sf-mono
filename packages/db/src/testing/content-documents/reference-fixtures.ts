@@ -16,12 +16,14 @@ export const MOCK_REFERENCED_CONTENT_DOCUMENT_ID = referenceFaker.string.uuid();
 export const MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID =
   referenceFaker.string.uuid();
 
+export const MOCK_REFERENCES_FIELD = 'related';
+
 export function mockReferringContentDocument(
   toIds: string[],
   overrides: Partial<TContentDocument> = {},
 ): TContentDocument {
   return buildTestContentDocument({
-    related: toIds.map((toId) => ({ _key: toId, _ref: toId })),
+    [MOCK_REFERENCES_FIELD]: toIds.map((toId) => ({ _key: toId, _ref: toId })),
     ...overrides,
   });
 }
