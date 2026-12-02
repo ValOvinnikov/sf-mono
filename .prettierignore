@@ -1,6 +1,7 @@
 node_modules
 pnpm-lock.yaml
 **/sanity/generated/types.ts
+**/content-model/generated/*.ts
 apps/cms/schema.json
 apps/cms/dist
 apps/cms/.sanity

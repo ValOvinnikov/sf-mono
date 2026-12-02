@@ -1,3 +1,6 @@
+import type { SANITY_SYSTEM_FIELD } from '@shinefold/config/constants';
+import type { TValueOf } from '@shinefold/config/utils';
+
 export type TContentDocument = {
   _id: string;
   _type: string;
@@ -5,7 +8,7 @@ export type TContentDocument = {
   [field: string]: unknown;
 };
 
-type TSanitySystemField = '_createdAt' | '_updatedAt' | '_rev';
+type TSanitySystemField = TValueOf<typeof SANITY_SYSTEM_FIELD>;
 
 export type TWithoutSanitySystemFields<TDocument> = Omit<
   TDocument,
