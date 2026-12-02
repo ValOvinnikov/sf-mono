@@ -10,7 +10,6 @@ export const MEDIA_TYPE = {
   JSON: 'application/json',
   TEXT: 'text/plain',
   SVG: 'image/svg+xml',
-  JPEG: 'image/jpeg',
 } as const;
 
 export const VERCEL_BYPASS_COOKIE = {

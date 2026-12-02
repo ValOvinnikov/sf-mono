@@ -1,8 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { HTTP_STATUS, MEDIA_TYPE, REQUEST_HEADER } from '@shinefold/config';
+import { HTTP_STATUS, REQUEST_HEADER } from '@shinefold/config';
 import { mockStoreAssetRow } from '@shinefold/service/testing/store/fixtures';
 import { CACHE_CONTROL, CACHE_CONTROL_HEADER } from '@web/constants/http';
 import {
+  SHARE_IMAGE_MEDIA_TYPE,
   SHARE_IMAGE_PATH,
   SHARE_IMAGE_SEARCH_PARAM,
   SHARE_IMAGE_SIZE,
@@ -67,7 +68,7 @@ describe('GET /api/share-image/[assetId]', () => {
 
     expect(response.status).toBe(HTTP_STATUS.OK);
     expect(response.headers.get(REQUEST_HEADER.CONTENT_TYPE)).toBe(
-      MEDIA_TYPE.JPEG,
+      SHARE_IMAGE_MEDIA_TYPE,
     );
     expect(response.headers.get(CACHE_CONTROL_HEADER)).toBe(
       CACHE_CONTROL.PUBLIC_IMMUTABLE_CDN,

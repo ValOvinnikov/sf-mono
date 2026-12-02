@@ -4506,14 +4506,6 @@
         "file": "packages/config/src/constants/http-headers.ts"
       }
     ],
-    "image/jpeg": [
-      {
-        "ref": "MEDIA_TYPE.JPEG",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/http-headers.ts"
-      }
-    ],
     "true": [
       {
         "ref": "VERCEL_BYPASS_COOKIE.SAME_SITE_LAX",

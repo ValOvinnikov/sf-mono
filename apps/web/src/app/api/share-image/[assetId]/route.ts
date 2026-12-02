@@ -1,6 +1,5 @@
 import {
   HTTP_STATUS,
-  MEDIA_TYPE,
   REQUEST_HEADER,
   type TImageFocalPoint,
   type TMaybeNull,
@@ -8,7 +7,10 @@ import {
 } from '@shinefold/config';
 import { isNull, isUndefined } from '@shinefold/utils/primitives';
 import { CACHE_CONTROL, CACHE_CONTROL_HEADER } from '@web/constants/http';
-import { SHARE_IMAGE_SEARCH_PARAM } from '@web/constants/share-image';
+import {
+  SHARE_IMAGE_MEDIA_TYPE,
+  SHARE_IMAGE_SEARCH_PARAM,
+} from '@web/constants/share-image';
 import { cutShareImage } from '@web/server/share-image/cut-share-image/cut-share-image';
 import { findHostStoreAsset } from '@web/server/share-image/find-host-store-asset/find-host-store-asset';
 import { toShareImageCoordinate } from '@web/utils/to-share-image-coordinate';
@@ -59,7 +61,7 @@ export async function GET(
   const image = await cutShareImage(await file.arrayBuffer(), focalPoint);
   return new NextResponse(new Uint8Array(image), {
     headers: {
-      [REQUEST_HEADER.CONTENT_TYPE]: MEDIA_TYPE.JPEG,
+      [REQUEST_HEADER.CONTENT_TYPE]: SHARE_IMAGE_MEDIA_TYPE,
       [CACHE_CONTROL_HEADER]: CACHE_CONTROL.PUBLIC_IMMUTABLE_CDN,
     },
   });

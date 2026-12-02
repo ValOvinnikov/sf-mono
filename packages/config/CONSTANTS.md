@@ -198,7 +198,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-headers.ts`
 
 - **REQUEST_HEADER**: `ORIGIN`=`"origin"`, `SEC_FETCH_SITE`=`"sec-fetch-site"`, `CONTENT_TYPE`=`"content-type"`, `VERCEL_PROTECTION_BYPASS`=`"x-vercel-protection-bypass"`, `VERCEL_SET_BYPASS_COOKIE`=`"x-vercel-set-bypass-cookie"`
-- **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`, `SVG`=`"image/svg+xml"`, `JPEG`=`"image/jpeg"`
+- **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`, `SVG`=`"image/svg+xml"`
 - **VERCEL_BYPASS_COOKIE**: `SAME_SITE_LAX`=`"true"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-methods.ts`
