@@ -1,3 +1,4 @@
+import { MEDIA_TYPE } from '@shinefold/config/constants';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const UPLOAD_REFUSAL = {
@@ -14,6 +15,9 @@ export const UPLOAD_REFUSAL = {
   EMAIL_LOGO_SVG: 'EMAIL_LOGO_SVG',
   EMAIL_LOGO_WEBP: 'EMAIL_LOGO_WEBP',
   EMAIL_LOGO_TYPE_UNSUPPORTED: 'EMAIL_LOGO_TYPE_UNSUPPORTED',
+  MEDIA_TYPE_UNSUPPORTED: 'MEDIA_TYPE_UNSUPPORTED',
+  STORAGE_FULL: 'STORAGE_FULL',
+  UPLOAD_NOT_OURS: 'UPLOAD_NOT_OURS',
 } as const;
 
 export type TUploadRefusal = TValueOf<typeof UPLOAD_REFUSAL>;
@@ -24,3 +28,25 @@ export const UPLOAD_OPERATION = {
 } as const;
 
 export type TUploadOperation = TValueOf<typeof UPLOAD_OPERATION>;
+
+export const IMAGE_CONTENT_TYPE = {
+  PNG: 'image/png',
+  JPEG: 'image/jpeg',
+  WEBP: 'image/webp',
+  AVIF: 'image/avif',
+  GIF: 'image/gif',
+  SVG: MEDIA_TYPE.SVG,
+} as const;
+
+export type TImageContentType = TValueOf<typeof IMAGE_CONTENT_TYPE>;
+
+export const DETECTED_IMAGE_TYPE = {
+  PNG: 'png',
+  JPG: 'jpg',
+  WEBP: 'webp',
+  AVIF: 'avif',
+  GIF: 'gif',
+  SVG: 'svg',
+} as const;
+
+export type TDetectedImageType = TValueOf<typeof DETECTED_IMAGE_TYPE>;

@@ -17,6 +17,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { act, customRender, screen } from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -49,6 +50,7 @@ const setup = customRender(ContentEditorView, {
   saveDraft: mockSaveContentDraft(),
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   context: MOCK_CONTENT_MODEL_CONTEXT,
+  siteAddress: MOCK_TENANT_DOMAIN,
   archivedAt: undefined,
 });
 

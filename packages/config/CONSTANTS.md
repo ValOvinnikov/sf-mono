@@ -609,6 +609,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **UPGRADE_SEARCH_PARAM**: `PROMO`=`"promo"`, `SESSION_ID`=`"session_id"`
 - **UPGRADE_POLL**: `INTERVAL_MS`=`2000`, `MAX_TICKS`=`30`
 
+### `@platform/constants/blob` — `apps/platform/src/constants/blob.ts`
+
+- **BLOB_ACCESS**: `PUBLIC`=`"public"`
+- **BLOB_UPLOAD_EVENT**: `GENERATE_CLIENT_TOKEN`=`"blob.generate-client-token"`
+
 ### `@platform/constants/button` — `apps/platform/src/constants/button.ts`
 
 - **BUTTON_VARIANT**: `PRIMARY`, `SECONDARY`, `GHOST`, `DANGER`, `UNSTYLED`, `LINK`
@@ -810,6 +815,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/media-query` — `apps/platform/src/constants/media-query.ts`
 
 - **MEDIA_QUERY**: `LG_UP`=`"(width >= 64rem)"`, `PREFERS_DARK`=`"(prefers-color-scheme: dark)"`, `COARSE_POINTER`=`"(pointer: coarse)"`, `REDUCED_MOTION`=`"(prefers-reduced-motion: reduce)"`
+
+### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
+
+- **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
@@ -1050,8 +1060,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/upload` — `apps/platform/src/constants/upload.ts`
 
-- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`
+- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`, `MEDIA_TYPE_UNSUPPORTED`, `STORAGE_FULL`, `UPLOAD_NOT_OURS`
 - **UPLOAD_OPERATION**: `UPLOAD`, `CLEAR`
+- **IMAGE_CONTENT_TYPE**: `PNG`=`"image/png"`, `JPEG`=`"image/jpeg"`, `WEBP`=`"image/webp"`, `AVIF`=`"image/avif"`, `GIF`=`"image/gif"`
+- **DETECTED_IMAGE_TYPE**: `PNG`=`"png"`, `JPG`=`"jpg"`, `WEBP`=`"webp"`, `AVIF`=`"avif"`, `GIF`=`"gif"`, `SVG`=`"svg"`
 
 ### `@platform/constants/usage` — `apps/platform/src/constants/usage.ts`
 

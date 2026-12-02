@@ -6,14 +6,10 @@ import {
 import { resolveDashboardTenant } from '@platform/server/auth/resolve-dashboard-tenant';
 import { mockAdmin } from '@platform/testing/admins/fixtures';
 import {
-  mockMembership,
+  mockContentEditorContext,
   mockMembershipContext,
 } from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_POSTGRES_CONTENT_SOURCE,
-  MOCK_TENANT_ID,
-  mockReadyTenant,
-} from '@platform/testing/tenants/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import {
   CONTENT_SOURCE,
@@ -28,24 +24,12 @@ import {
 } from './require-content-editor';
 
 vi.mock('@platform/server/auth/require-tenant-membership');
-vi.mock('@platform/server/auth/resolve-dashboard-tenant', () => ({
-  resolveDashboardTenant: vi.fn(),
-}));
-
-const postgresTenant = mockReadyTenant({
-  id: MOCK_TENANT_ID,
-  ...MOCK_POSTGRES_CONTENT_SOURCE,
-});
+vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 
 const withMembershipRole = (role: TMembershipRole) =>
   vi
     .mocked(requireTenantMembership)
-    .mockResolvedValueOnce(
-      mockMembershipContext(
-        postgresTenant,
-        mockMembership({ tenantId: MOCK_TENANT_ID, role }),
-      ),
-    );
+    .mockResolvedValueOnce(mockContentEditorContext(role));
 
 describe(requireContentEditor, () => {
   it('passes on the failure of the membership gate', async () => {
@@ -68,12 +52,9 @@ describe(requireContentEditor, () => {
 
   it('404s for the owner of a Sanity site', async () => {
     vi.mocked(requireTenantMembership).mockResolvedValueOnce(
-      mockMembershipContext(
-        mockReadyTenant({
-          id: MOCK_TENANT_ID,
-          contentSource: CONTENT_SOURCE.SANITY,
-        }),
-      ),
+      mockContentEditorContext(MEMBERSHIP_ROLE.OWNER, {
+        contentSource: CONTENT_SOURCE.SANITY,
+      }),
     );
 
     await expect(requireContentEditor(MOCK_TENANT_ID)).rejects.toThrow(
@@ -95,7 +76,7 @@ describe(requireContentEditor, () => {
   it('admits an operator on a Postgres site through a virtual membership', async () => {
     vi.mocked(requireTenantMembership).mockResolvedValueOnce(
       mockMembershipContext(
-        postgresTenant,
+        mockContentEditorContext().tenant,
         buildVirtualAdminMembership(mockAdmin().userId, MOCK_TENANT_ID),
       ),
     );
@@ -120,10 +101,7 @@ describe(findContentEditor, () => {
     'finds the %s of a Postgres site an editor: %s',
     async (role, isEditor) => {
       vi.mocked(findTenantMembership).mockResolvedValueOnce(
-        mockMembershipContext(
-          postgresTenant,
-          mockMembership({ tenantId: MOCK_TENANT_ID, role }),
-        ),
+        mockContentEditorContext(role),
       );
 
       const editor = await findContentEditor(MOCK_TENANT_ID);
@@ -134,10 +112,7 @@ describe(findContentEditor, () => {
 });
 
 const dashboardContext = (role: TMembershipRole) => ({
-  ...mockMembershipContext(
-    postgresTenant,
-    mockMembership({ tenantId: MOCK_TENANT_ID, role }),
-  ),
+  ...mockContentEditorContext(role),
   tenants: [],
 });
 

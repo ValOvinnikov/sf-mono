@@ -4,6 +4,7 @@ import { EMAIL_LOGO_LOG } from '@platform/constants/email-logo';
 import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireTenantManager } from '@platform/server/auth/require-tenant-manager';
 import { deleteBlobBestEffort } from '@platform/server/blob/delete-blob-best-effort';
+import { putPublicBlob } from '@platform/server/blob/put-public-blob';
 import { readUploadedFile } from '@platform/server/blob/read-uploaded-file';
 import { UNRECOGNIZED_UPLOAD_TARGET_RESULT } from '@platform/server/blob/unrecognized-upload-target';
 import {
@@ -25,7 +26,6 @@ import {
   AUDIT_TARGET_TYPE,
 } from '@shinefold/config';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { put } from '@vercel/blob';
 
 export const uploadEmailLogoAction = async (
   tenantId: string,
@@ -53,12 +53,7 @@ export const uploadEmailLogoAction = async (
   try {
     const previousUrl = await getEmailLogoUrl(tenant.id, logoTarget);
 
-    const blob = await put(pathname, buffer, {
-      access: 'public',
-      addRandomSuffix: true,
-      contentType,
-      token,
-    });
+    const blob = await putPublicBlob(pathname, buffer, { contentType, token });
 
     await setEmailLogoUrl(tenant.id, logoTarget, blob.url);
 

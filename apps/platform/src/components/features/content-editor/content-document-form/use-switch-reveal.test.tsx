@@ -6,6 +6,7 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { AppProviders, renderHook } from '@platform/testing/custom-render';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import {
   SECTION_NAVIGATION_FIELD,
   SECTION_NAVIGATION_TITLE_FIELD,
@@ -24,6 +25,7 @@ const LandingPageForm = ({ children }: IWithChildren) => (
       revision={MOCK_CONTENT_REVISION}
       saveDraft={mockSaveContentDraft()}
       context={MOCK_CONTENT_MODEL_CONTEXT}
+      siteAddress={MOCK_TENANT_DOMAIN}
     >
       {children}
     </ContentDocumentFormProvider>

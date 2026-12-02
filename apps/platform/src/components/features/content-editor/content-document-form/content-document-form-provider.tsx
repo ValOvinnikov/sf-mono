@@ -24,6 +24,7 @@ type TContentDocumentFormContext = {
   document: TContentDocument;
   context: TContentModelContext;
   language: TLocaleIsoCode;
+  siteAddress: string;
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
@@ -40,6 +41,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   revision: number;
   saveDraft: TSaveContentDraft;
   context: TContentModelContext;
+  siteAddress: string;
   archivedNoticeId?: string;
 };
 
@@ -50,6 +52,7 @@ export const ContentDocumentFormProvider = ({
   revision,
   saveDraft,
   context,
+  siteAddress,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
@@ -76,6 +79,7 @@ export const ContentDocumentFormProvider = ({
     document,
     context,
     language,
+    siteAddress,
     problems,
     archivedNoticeId,
     setFieldValue: (steps, fieldValue) => {

@@ -7,6 +7,7 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { renderWithIntl } from '@platform/testing/custom-render';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
@@ -28,6 +29,7 @@ export const renderInContentDocumentForm = (
       revision={MOCK_CONTENT_REVISION}
       saveDraft={saveDraft}
       context={MOCK_CONTENT_MODEL_CONTEXT}
+      siteAddress={MOCK_TENANT_DOMAIN}
       archivedNoticeId={archivedNoticeId}
     >
       {ui}

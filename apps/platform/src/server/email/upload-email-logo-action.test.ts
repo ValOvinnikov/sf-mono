@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import { BLOB_ACCESS } from '@platform/constants/blob';
+import { UPLOAD_REFUSAL, IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
 import {
   MOCK_OPERATOR_ID,
@@ -18,10 +19,7 @@ import {
   MOCK_TEMPLATE_LOGO_TARGET,
 } from '@platform/testing/email/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import {
-  buildPngBuffer,
-  MOCK_MIME_TYPE,
-} from '@platform/testing/upload/fixtures';
+import { buildPngBuffer } from '@platform/testing/upload/fixtures';
 import { env } from '@platform/utils/env/env';
 import {
   ACTION_OUTCOME,
@@ -61,12 +59,12 @@ const MOCK_LOGO_FILE_NAME = 'logo.png';
 const MOCK_LOGO_FILE = new File(
   [new Uint8Array(MOCK_LOGO_BYTES)],
   MOCK_LOGO_FILE_NAME,
-  { type: MOCK_MIME_TYPE.PNG },
+  { type: IMAGE_CONTENT_TYPE.PNG },
 );
 const MOCK_UNREADABLE_FILE = new File(
   [faker.lorem.word()],
   MOCK_LOGO_FILE_NAME,
-  { type: MOCK_MIME_TYPE.PNG },
+  { type: IMAGE_CONTENT_TYPE.PNG },
 );
 
 const { getEmailConfig, upsertEmailConfig } = queries.emailConfig;
@@ -110,9 +108,9 @@ describe(uploadEmailLogoAction, () => {
       `tenants/${MOCK_TENANT_ID}/email-logo.png`,
       MOCK_LOGO_BYTES,
       {
-        access: 'public',
+        access: BLOB_ACCESS.PUBLIC,
         addRandomSuffix: true,
-        contentType: MOCK_MIME_TYPE.PNG,
+        contentType: IMAGE_CONTENT_TYPE.PNG,
         token: MOCK_BLOB_TOKEN,
       },
     );
@@ -140,9 +138,9 @@ describe(uploadEmailLogoAction, () => {
       `tenants/${MOCK_TENANT_ID}/email-logo-magic_link.png`,
       MOCK_LOGO_BYTES,
       {
-        access: 'public',
+        access: BLOB_ACCESS.PUBLIC,
         addRandomSuffix: true,
-        contentType: MOCK_MIME_TYPE.PNG,
+        contentType: IMAGE_CONTENT_TYPE.PNG,
         token: MOCK_BLOB_TOKEN,
       },
     );

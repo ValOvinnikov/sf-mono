@@ -16,9 +16,7 @@ import { ADMIN_ROLE } from '@shinefold/db/constants';
 
 import DashboardSubscribersPage from './page';
 
-vi.mock('@platform/server/auth/resolve-dashboard-tenant', () => ({
-  resolveDashboardTenant: vi.fn(),
-}));
+vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 vi.mock('@platform/server/subscribers/load-subscribers-page', () => ({
   loadSubscribersPage: vi.fn(),
 }));
