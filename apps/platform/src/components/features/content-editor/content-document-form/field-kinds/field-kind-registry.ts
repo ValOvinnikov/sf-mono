@@ -2,6 +2,7 @@ import { BooleanField } from '@platform/components/features/content-editor/conte
 import { ChoiceDropdownField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-dropdown-field/choice-dropdown-field';
 import { ChoiceRadioField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-radio-field/choice-radio-field';
 import { ChoiceSegmentedField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-segmented-field/choice-segmented-field';
+import { ChoiceTilesField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-tiles-field/choice-tiles-field';
 import { ComingSoonField } from '@platform/components/features/content-editor/content-document-form/field-kinds/coming-soon-field/coming-soon-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
@@ -23,7 +24,7 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.CHOICE_DROPDOWN]: ChoiceDropdownField,
   [CONTENT_FIELD_KIND.CHOICE_RADIO]: ChoiceRadioField,
   [CONTENT_FIELD_KIND.CHOICE_SEGMENTED]: ChoiceSegmentedField,
-  [CONTENT_FIELD_KIND.CHOICE_TILES]: ComingSoonField,
+  [CONTENT_FIELD_KIND.CHOICE_TILES]: ChoiceTilesField,
   [CONTENT_FIELD_KIND.SLUG]: ComingSoonField,
   [CONTENT_FIELD_KIND.DATETIME]: ComingSoonField,
   [CONTENT_FIELD_KIND.REFERENCE]: ComingSoonField,
