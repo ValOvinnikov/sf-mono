@@ -24,7 +24,7 @@ export const MOCK_MEDIA_HEIGHT = 32;
 export const MOCK_SVG_VIEWBOX_WIDTH = 120;
 export const MOCK_SVG_VIEWBOX_HEIGHT = 80;
 export const MOCK_MEDIA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MOCK_SVG_VIEWBOX_WIDTH} ${MOCK_SVG_VIEWBOX_HEIGHT}"><script>alert(1)</script><circle cx="10" cy="10" r="5"/></svg>`;
-export const MOCK_BLOB_STORE_HOST = `${mediaFaker.string.alphanumeric(16).toLowerCase()}.public.blob.vercel-storage.com`;
+const MOCK_BLOB_STORE_HOST = `${mediaFaker.string.alphanumeric(16).toLowerCase()}.public.blob.vercel-storage.com`;
 
 export const mockContentEditorContext = (overrides: Partial<TTenant> = {}) =>
   mockMembershipContext(

@@ -6,7 +6,7 @@ const PATH_SEPARATOR = /[/\\]/;
 export const toMediaFilename = (name: string): string =>
   (name.split(PATH_SEPARATOR).at(-1) ?? '').slice(0, MEDIA_FILENAME_MAX_LENGTH);
 
-export const mediaBlobPrefix = (tenantId: string): string =>
+const mediaBlobPrefix = (tenantId: string): string =>
   `tenants/${tenantId}/media/`;
 
 export const mediaBlobPathname = (tenantId: string, name: string): string =>
