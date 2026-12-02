@@ -609,6 +609,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **UPGRADE_SEARCH_PARAM**: `PROMO`=`"promo"`, `SESSION_ID`=`"session_id"`
 - **UPGRADE_POLL**: `INTERVAL_MS`=`2000`, `MAX_TICKS`=`30`
 
+### `@platform/constants/blob` — `apps/platform/src/constants/blob.ts`
+
+- **BLOB_ACCESS**: `PUBLIC`=`"public"`
+- **BLOB_UPLOAD_EVENT**: `GENERATE_CLIENT_TOKEN`=`"blob.generate-client-token"`
+
 ### `@platform/constants/button` — `apps/platform/src/constants/button.ts`
 
 - **BUTTON_VARIANT**: `PRIMARY`, `SECONDARY`, `GHOST`, `DANGER`, `UNSTYLED`, `LINK`
@@ -756,6 +761,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **GROWTH_LAYER_PATH**: `APPLY`=`"/api/growth-layer/apply"`
 - **GROWTH_LAYER_LOG**: `APPLY_ENQUEUE_REJECTED`=`"growth_layer.apply_enqueue_rejected"`
 
+### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
+
+- **HTML_TAG**: `BUTTON`=`"button"`
+
 ### `@platform/constants/icon` — `apps/platform/src/constants/icon.ts`
 
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
@@ -802,6 +811,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_QUERY**: `LG_UP`=`"(width >= 64rem)"`, `PREFERS_DARK`=`"(prefers-color-scheme: dark)"`, `COARSE_POINTER`=`"(pointer: coarse)"`, `REDUCED_MOTION`=`"(prefers-reduced-motion: reduce)"`
 
+### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
+
+- **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
+
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
 - **MENU_RADIO_GROUP_SIZE**: `DESKTOP`, `TOUCH`
@@ -809,6 +823,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/meter` — `apps/platform/src/constants/meter.ts`
 
 - **METER_TONE**: `BRAND`, `WARN`, `BAD`
+
+### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
+
+- **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
 
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 
@@ -1025,7 +1043,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/text-input` — `apps/platform/src/constants/text-input.ts`
 
-- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`
+- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`, `DATE`=`"date"`, `TIME`=`"time"`
 
 ### `@platform/constants/theme` — `apps/platform/src/constants/theme.ts`
 
@@ -1037,8 +1055,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/upload` — `apps/platform/src/constants/upload.ts`
 
-- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`
+- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`, `MEDIA_TYPE_UNSUPPORTED`, `STORAGE_FULL`, `UPLOAD_NOT_OURS`
 - **UPLOAD_OPERATION**: `UPLOAD`, `CLEAR`
+- **IMAGE_CONTENT_TYPE**: `PNG`=`"image/png"`, `JPEG`=`"image/jpeg"`, `WEBP`=`"image/webp"`, `AVIF`=`"image/avif"`, `GIF`=`"image/gif"`
+- **DETECTED_IMAGE_TYPE**: `PNG`=`"png"`, `JPG`=`"jpg"`, `WEBP`=`"webp"`, `AVIF`=`"avif"`, `GIF`=`"gif"`, `SVG`=`"svg"`
 
 ### `@platform/constants/usage` — `apps/platform/src/constants/usage.ts`
 
@@ -1404,7 +1424,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@worker/constants/content-trash` — `apps/worker/src/constants/content-trash.ts`
 
-- **CONTENT_TRASH_LOG**: `SWEEP_NOT_CONFIGURED`=`"content_trash.sweep_not_configured"`, `SWEEP_FAILED`=`"content_trash.sweep_failed"`, `SWEPT`=`"content_trash.swept"`
+- **CONTENT_TRASH_LOG**: `SWEEP_NOT_CONFIGURED`=`"content_trash.sweep_not_configured"`, `SWEEP_FAILED`=`"content_trash.sweep_failed"`, `SWEPT`=`"content_trash.swept"`, `IMAGES_EXPIRED`=`"content_trash.images_expired"`, `UNRECORDED_FILES_DELETED`=`"content_trash.unrecorded_files_deleted"`, `FILE_DELETE_FAILED`=`"content_trash.file_delete_failed"`, `BLOB_NOT_CONFIGURED`=`"content_trash.blob_not_configured"`
 
 ### `@worker/constants/cookie-statement` — `apps/worker/src/constants/cookie-statement.ts`
 

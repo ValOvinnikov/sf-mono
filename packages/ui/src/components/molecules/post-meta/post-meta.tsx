@@ -2,6 +2,7 @@ import {
   type IWithClassName,
   type IWithDataTestId,
   SIZE,
+  type TImageFocalPoint,
 } from '@shinefold/config';
 import type { TAnchorElementType } from '@shinefold/config/react';
 import { Avatar } from '@shinefold/ui/components/atoms/avatar';
@@ -16,6 +17,7 @@ export type TPostMetaProps = IWithClassName &
     author: {
       name: string;
       imageUrl?: string;
+      imageFocalPoint?: TImageFocalPoint;
       href?: string;
     };
     publishedAt: string;
@@ -40,7 +42,13 @@ export const PostMeta = ({
 }: TPostMetaProps) => (
   <div className={s.root({ class: className })} data-testid={dataTestId}>
     <span className={s.author()}>
-      <Avatar name={author.name} alt="" src={author.imageUrl} size={SIZE.SM} />
+      <Avatar
+        name={author.name}
+        alt=""
+        src={author.imageUrl}
+        focalPoint={author.imageFocalPoint}
+        size={SIZE.SM}
+      />
       <TextLink
         href={author.href}
         as={linkAs}

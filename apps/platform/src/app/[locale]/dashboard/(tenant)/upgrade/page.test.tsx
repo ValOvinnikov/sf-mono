@@ -15,9 +15,7 @@ import { SIGNUP_PROMO_COOKIE } from '@platform/utils/signup-promo-cookie/signup-
 
 import DashboardUpgradePage from './page';
 
-vi.mock('@platform/server/auth/resolve-dashboard-tenant', () => ({
-  resolveDashboardTenant: vi.fn(),
-}));
+vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 
 vi.mock('next/headers', () => ({ cookies: vi.fn() }));
 

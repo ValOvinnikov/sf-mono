@@ -14,7 +14,15 @@ code:
   - apps/platform/src/server/content-editor/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**
-epics: [8390]
+  - apps/platform/src/app/api/content/media-upload/**
+  - apps/platform/src/server/content/media/**
+  - apps/platform/src/server/uploads/**
+  - apps/platform/src/constants/media.ts
+  - apps/platform/src/constants/blob.ts
+  - apps/platform/src/server/blob/put-public-blob.ts
+  - apps/platform/src/utils/refused-outcome/**
+  - apps/platform/src/utils/media-*/**
+epics: [8390, 8392]
 ---
 
 # Content editor
@@ -77,7 +85,15 @@ of epic #8390.
   rules, and the form renders every field through it, so a view that places
   fields itself behaves the same.
 - `isHidden` and `isReadOnly` are evaluated on every change; a hidden field
-  keeps its value. A field whose named type is a module the plan leaves out,
+  keeps its value.
+- A switch reveals the fields that depend on it: a sibling in the same card
+  that is hidden while the switch is off and shown while it is on renders
+  indented under the switch (`fields/revealing-switch-field/`), not in its own
+  place. The dependents are found by evaluating each sibling's `isHidden`
+  with the switch off and on (`utils/switch-dependents/`). The switch carries
+  `aria-expanded` and `aria-controls` naming the group; turning it off keeps
+  the fields' values, and a locked or read-only switch leaves them as they
+  are. A field whose named type is a module the plan leaves out,
   or whose feature is off, is locked with that reason.
 - A `LOCALIZED` field reads and writes the default language's value, through
   `useContentField`, which takes the language from the provider.
@@ -85,9 +101,24 @@ of epic #8390.
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
-  number, URL, switch, dropdown, radio and segmented choices. Slug, date,
-  reference, both kinds of list, option tiles, image, rich text and code show
-  locked with "You can edit this here soon." until their own tickets.
+  number, URL, switch, dropdown, radio and segmented choices, date, and the
+  address field for a slug. Reference, both kinds of list, option tiles,
+  image, rich text and code show locked with "You can edit this here soon."
+  until their own tickets.
+- A date field is a group named by its label, holding the browser's own date
+  and time controls (side by side from `md`, stacked below it). It stores the
+  ISO string of the chosen local moment; a day chosen without a time is kept at
+  00:00. The hint names the editor's time zone ("Times are in {zone}."), read
+  from `Intl` on the client, and an optional filled field offers "Clear".
+- The address field (`content-editor/fields/address-field/`) tidies what is
+  typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
+  when the slug names a `source` (the source field's default-language value),
+  and describes the input with the full web address: the tenant's primary
+  domain, the path prefix for the slug's `urlPreview` page kind
+  (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`), and the slug. An empty
+  address shows the prefix alone. Not in the prefix yet: a nested landing
+  page's ancestors, and the `/<lang>/` segment of a page in a non-default
+  language. No editable section has a slug field yet.
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`).
 
@@ -107,6 +138,43 @@ Every label, help line, option name and problem message comes from the
 
 A test walks every type reachable from `CONTENT_SECTION_EDITORS` and fails when
 one of its keys is missing from any catalogue.
+
+### Media upload
+
+An image goes from the browser straight to the Blob store, because a function
+request carries at most 4.5 MB. `useMediaUpload` (`content-editor/media/`)
+checks each file's reported type and size, takes up to
+`MEDIA_UPLOAD_BATCH_FILES` per drop and uploads `MEDIA_UPLOADS_IN_FLIGHT` at a
+time with `upload()`, then calls `recordMediaUploadAction`. Each file moves
+through `MEDIA_UPLOAD_PHASE`: uploading (with progress), processing, then done,
+refused (with its catalogue line) or failed.
+
+- **Token** — `POST /api/content/media-upload` issues a client token only to a
+  content editor of a live Postgres site, for a path under
+  `tenants/<tenantId>/media/` and a declared size within the plan's
+  `mediaUploadBytes` and what is left of `mediaStorageBytes`. The token allows
+  the six `ACCEPTED_MEDIA_TYPES` up to the smaller of the two. No
+  upload-completed webhook is used.
+- **Record** — the action re-runs the gate, confirms with `head` that the URL
+  is in our store under this tenant's media folder (else `UPLOAD_NOT_OURS`,
+  and the file is left alone), downloads it and decides from its bytes: the
+  type, the size against the per-upload limit and the storage left, each side
+  at most `MEDIA_MAX_DIMENSION_PX`. Only the folder and a single segment are
+  checked, since Blob adds a random suffix to the name. An SVG is always
+  written again sanitised, and a raster file whose served type is wrong is
+  written again; the original is then deleted. A JPEG's EXIF orientation 5–8
+  swaps its recorded width and height. A raster image gets a 16 px WebP blur
+  placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
+  decompression bomb. `recordContentAsset` writes the row and takes it back
+  when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
+  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
+  after the ownership check deletes every copy written; a file left unrecorded
+  is removed by the daily sweep.
+- **Shared with the brand uploads** — `readImageUpload`, the detected-type map
+  in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
+  `refusedOutcome` and `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
+  stay brand-only.
 
 ## Data
 
@@ -129,6 +197,15 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   role.
 - An archived tenant fails `requireTenantMembership`, so its operator content
   routes answer 404, and the operator sidebar offers no More there.
+- The worker's daily trash sweep (`GET /api/content-trash-sweep`) deletes
+  documents and images trashed more than 30 days ago; an image goes row first,
+  then its Blob file, and a failed file delete is logged
+  (`content_trash.file_delete_failed`) without stopping the rest. The same
+  sweep deletes files under `tenants/<tenantId>/media/` uploaded more than a
+  day ago that no asset row holds, paging through the Blob listing; brand and
+  email logos under `tenants/` are left alone. Without `BLOB_READ_WRITE_TOKEN`
+  it still expires documents and logs `content_trash.blob_not_configured`
+  instead of the image steps.
 
 ## Entry points
 
@@ -136,12 +213,16 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-more-view/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/app/api/content/media-upload/route.ts`
+- `apps/platform/src/server/content/media/record-media-upload-action.ts`
+- `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 
 ## Tests and stories
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the editor routes and view, the form
-engine's behaviour and the catalogue's completeness.
+engine's behaviour and the catalogue's completeness, and the media upload's
+token route, record action and client hook.
 
 ## Related
 

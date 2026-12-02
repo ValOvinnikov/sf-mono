@@ -19,6 +19,7 @@ type TContentDocumentFormContext = {
   document: TContentDocument;
   context: TContentModelContext;
   language: TLocaleIsoCode;
+  siteAddress: string;
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
@@ -32,6 +33,7 @@ const ContentDocumentFormContext =
 type TContentDocumentFormProviderProps = IWithChildren & {
   initialDocument: TContentDocument;
   context: TContentModelContext;
+  siteAddress: string;
   archivedNoticeId?: string;
 };
 
@@ -40,6 +42,7 @@ const toPathKey = (path: readonly string[]) => path.join('.');
 export const ContentDocumentFormProvider = ({
   initialDocument,
   context,
+  siteAddress,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
@@ -54,6 +57,7 @@ export const ContentDocumentFormProvider = ({
     document,
     context,
     language: context.defaultLanguage,
+    siteAddress,
     problems,
     archivedNoticeId,
     setFieldValue: (steps, fieldValue) =>
