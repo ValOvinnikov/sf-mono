@@ -13,10 +13,13 @@ describe(toStoreDataset, () => {
     const live = mockStoreDocumentRow();
     const asset = mockStoreAssetRow();
 
-    const dataset = toStoreDataset({
-      documents: [live, mockStoreDocumentRow({ published: null })],
-      assets: [asset],
-    });
+    const dataset = toStoreDataset(
+      {
+        documents: [live, mockStoreDocumentRow({ published: null })],
+        assets: [asset],
+      },
+      false,
+    );
 
     expect(dataset.map(({ _id }) => _id)).toEqual([
       live.published?._id,

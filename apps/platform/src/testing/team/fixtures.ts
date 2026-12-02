@@ -1,6 +1,9 @@
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
 import { createMockFaker } from '@platform/testing/mock-faker';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_TENANT_ID,
+  mockReadyTenant,
+} from '@platform/testing/tenants/fixtures';
 import {
   MEMBERSHIP_INVITE_OUTCOME,
   MEMBERSHIP_REMOVAL_OUTCOME,
@@ -24,6 +27,9 @@ export const MOCK_JOINED_AT = new Date('2026-10-02T09:00:00.000Z');
 export const mockTeamDb = async () => ({
   ...(await mockDbConstants()),
   queries: {
+    tenants: {
+      getTenantById: vi.fn(async () => mockReadyTenant()),
+    },
     memberships: {
       listTenantMembers: vi.fn(async () => [mockTenantMember()]),
       getMemberStudioIdentity: vi.fn(async () => ({

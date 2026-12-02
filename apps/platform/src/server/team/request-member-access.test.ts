@@ -5,10 +5,13 @@ import {
   MOCK_MEMBER_ID,
   mockMemberStudioAccessTarget,
 } from '@platform/testing/team/fixtures';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_TENANT_ID,
+  mockReadyTenant,
+} from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { queries } from '@shinefold/db';
-import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import { CONTENT_SOURCE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 
 import { checkMemberAccessAction } from './check-member-access-action';
 import { resendMemberInviteAction } from './resend-member-invite-action';
@@ -25,6 +28,7 @@ vi.mock('@shinefold/db', async () =>
 
 const getAccess = vi.mocked(queries.memberships.getMemberStudioAccess);
 const enqueue = vi.mocked(enqueueOwnerAccessRequest);
+const getTenant = vi.mocked(queries.tenants.getTenantById);
 
 const ACTIONS = [
   [
@@ -72,6 +76,17 @@ describe.each(ACTIONS)('%s', (_name, action, path) => {
     ['a locked or missing member', undefined],
   ])('refuses %s', async (_case, target) => {
     getAccess.mockResolvedValue(target);
+
+    await expect(action(MOCK_TENANT_ID, MOCK_MEMBER_ID)).rejects.toThrow(
+      NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+    );
+    expect(enqueue).not.toHaveBeenCalled();
+  });
+
+  it('refuses a member of a Postgres site without asking the worker', async () => {
+    getTenant.mockResolvedValue(
+      mockReadyTenant({ contentSource: CONTENT_SOURCE.POSTGRES }),
+    );
 
     await expect(action(MOCK_TENANT_ID, MOCK_MEMBER_ID)).rejects.toThrow(
       NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,

@@ -4,6 +4,7 @@ import type { TPlatformViewer } from '@platform/server/auth/platform-viewer';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { SITE_TYPE, type TMaybeUndefined } from '@shinefold/config';
 import { TENANT_PROVISIONING_STATUS } from '@shinefold/db/constants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { isTenantWritable } from '@shinefold/db/utils/is-tenant-writable/is-tenant-writable';
 
 export type TSampleContent = {
@@ -16,10 +17,11 @@ export const sampleContentFor = (
   tenant: TPlatformTenant,
   { canManage }: TPlatformViewer,
 ): TMaybeUndefined<TSampleContent> => {
-  const { id, siteType, provisioningStatus } = tenant;
+  const { id, siteType, provisioningStatus, contentSource } = tenant;
 
   if (
     !canManage ||
+    isPostgresContentSource(contentSource) ||
     provisioningStatus !== TENANT_PROVISIONING_STATUS.READY ||
     !siteType ||
     siteType === SITE_TYPE.BLANK

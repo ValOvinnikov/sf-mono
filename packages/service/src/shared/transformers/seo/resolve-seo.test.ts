@@ -1,9 +1,9 @@
 import { faker } from '@faker-js/faker';
+import { mockRawSeo } from '@shinefold/service/testing/shared/fixtures';
 import {
   mockRawSanityImage,
-  mockRawSeo,
   mockSanityImageView,
-} from '@shinefold/service/testing/shared/fixtures';
+} from '@shinefold/service/testing/shared/image';
 
 import { resolveSeo, type TRawSeo } from './resolve-seo';
 

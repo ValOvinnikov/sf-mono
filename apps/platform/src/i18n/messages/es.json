@@ -392,7 +392,8 @@
     "REVALIDATION_FAILED": "Revalidación fallida",
     "CONTRAST_REGRESSION": "Regresión de contraste",
     "OWNER_ACCESS_CHECK_FAILED": "La comprobación del acceso del propietario falla",
-    "DOCUMENT_CAP_APPROACHING": "Cerca del límite de documentos"
+    "DOCUMENT_CAP_APPROACHING": "Cerca del límite de documentos",
+    "CONTENT_CEILING_APPROACHING": "Cerca del límite de contenido"
   },
   "ownerHomePage": {
     "description": "Su sitio de un vistazo. Todo lo que aparece aquí está en vivo.",
@@ -580,7 +581,13 @@
       "ADMIN_INVITE_CANCELLED": "Invitación de administrador de la plataforma cancelada",
       "ADMIN_REMOVED": "Administrador de la plataforma eliminado",
       "ENTITLEMENT_GRANTED": "Función concedida",
-      "ENTITLEMENT_REVOKED": "Concesión de función revocada"
+      "ENTITLEMENT_REVOKED": "Concesión de función revocada",
+      "CONTENT_PUBLISHED": "Contenido publicado",
+      "CONTENT_UNPUBLISHED": "Contenido despublicado",
+      "CONTENT_TRASHED": "Contenido movido a la papelera",
+      "CONTENT_RESTORED": "Contenido restaurado",
+      "CONTENT_DELETED_FOREVER": "Contenido eliminado definitivamente",
+      "CONTENT_TRASH_EMPTIED": "Papelera vaciada"
     },
     "detail": {
       "field": {

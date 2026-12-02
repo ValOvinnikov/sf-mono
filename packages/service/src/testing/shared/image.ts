@@ -1,0 +1,44 @@
+import type { ISanityImage } from '@shinefold/config';
+import type { TRawSanityImage } from '@shinefold/service/shared/transformers/image/to-sanity-image';
+
+export const MOCK_IMAGE_ALT = 'Alt text';
+export const MOCK_IMAGE_ASSET_ID = 'image-abc123-800x600-jpg';
+export const MOCK_IMAGE_URL =
+  'https://cdn.sanity.io/images/test-project/test-dataset/abc123-800x600.jpg';
+export const MOCK_IMAGE_ASSET_DOCUMENT_ID = 'image-1';
+export const MOCK_IMAGE_ASSET_DOCUMENT = {
+  _id: MOCK_IMAGE_ASSET_DOCUMENT_ID,
+  _type: 'sanity.imageAsset',
+  url: MOCK_IMAGE_URL,
+};
+
+const IMAGE_LQIP = 'data:image/png;base64,abc123';
+
+function mockImageDimensions() {
+  return { width: 800, height: 600, aspectRatio: 1.333 };
+}
+
+export function mockRawSanityImage(alt = MOCK_IMAGE_ALT): TRawSanityImage {
+  return {
+    alt,
+    hotspot: null,
+    crop: null,
+    asset: {
+      _id: MOCK_IMAGE_ASSET_ID,
+      url: MOCK_IMAGE_URL,
+      metadata: { lqip: IMAGE_LQIP, dimensions: mockImageDimensions() },
+    },
+  };
+}
+
+export function mockSanityImageView(alt = MOCK_IMAGE_ALT): ISanityImage {
+  return {
+    assetId: MOCK_IMAGE_ASSET_ID,
+    url: MOCK_IMAGE_URL,
+    alt,
+    hotspot: undefined,
+    crop: undefined,
+    lqip: IMAGE_LQIP,
+    dimensions: mockImageDimensions(),
+  };
+}

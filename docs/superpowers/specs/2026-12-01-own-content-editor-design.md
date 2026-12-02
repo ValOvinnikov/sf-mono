@@ -293,10 +293,11 @@ Settled on it:
 - The content model holds no copy: labels, help text, option names and rule
   messages live in the platform's five language catalogues.
 
-Twelve boards: the posts list, the Modules library, Media, More, the page editor,
+Fourteen boards: the posts list, the Modules library, Media, More, the page editor,
 the post editor, the module picker with its dialogs, the page editor on a
 phone, the page tree, the template editor, Navigation with Redirects and
-Trash, and the article editor's link, insert and table tools.
+Trash, the article editor's link, insert and table tools, the Guide builder,
+and a guide in "New page", in Pages and in the page editor.
 
 Not drawn yet: the Footer, the lists under More (Topics, Tags, People,
 Reusable blocks, Links, Site details), and phone layouts beyond the page

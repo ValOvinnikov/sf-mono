@@ -1,10 +1,8 @@
 import { BRAND_VARIANT } from '@shinefold/config';
 import type { TRawSectionPagesModule } from '@shinefold/service/features/modules/section-pages/adaptor/module/transformer';
 import type { TRawSectionPages } from '@shinefold/service/features/modules/section-pages/adaptor/pages/transformer';
-import {
-  mockRawHeadingBlock,
-  mockRawSanityImage,
-} from '@shinefold/service/testing/shared/fixtures';
+import { mockRawHeadingBlock } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import { mockRawModuleHeadingBlock } from '@shinefold/service/testing/shared/localized';
 import { mockRawModuleAppearance } from '@shinefold/service/testing/shared/module-appearance';
 

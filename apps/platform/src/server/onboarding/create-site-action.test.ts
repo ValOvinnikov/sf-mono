@@ -43,6 +43,7 @@ import {
   SITE_TYPE,
   TERMS_VERSION,
 } from '@shinefold/config';
+import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 import { redirect } from 'next/navigation';
 import type { Session } from 'next-auth';
@@ -127,7 +128,10 @@ const expectRedirectToDashboard = async (input = MOCK_INPUT) => {
 describe(createSiteAction, () => {
   beforeEach(() => {
     vi.mocked(isAccentHueAccessible).mockReturnValue(true);
-    Object.assign(env, { TENANT_ROOT_DOMAIN: MOCK_TENANT_ROOT_DOMAIN });
+    Object.assign(env, {
+      TENANT_ROOT_DOMAIN: MOCK_TENANT_ROOT_DOMAIN,
+      NEW_TENANT_CONTENT_SOURCE: CONTENT_SOURCE.SANITY,
+    });
     authMock.mockResolvedValue({
       user: { id: MOCK_SIGN_IN_USER_ID, email: MOCK_SIGN_IN_EMAIL },
     });
@@ -154,12 +158,23 @@ describe(createSiteAction, () => {
       preset: PRESET_ID.EDITORIAL,
       accentHue: MOCK_ACCENT_HUE,
       owner: { userId: MOCK_SIGN_IN_USER_ID, email: MOCK_SIGN_IN_EMAIL },
+      contentSource: CONTENT_SOURCE.SANITY,
     });
     expect(recordTermsAcceptanceMock).toHaveBeenCalledWith(
       MOCK_SIGN_IN_USER_ID,
       TERMS_VERSION,
     );
     expect(startProvisioningMock).toHaveBeenCalledWith(MOCK_TENANT_ID);
+  });
+
+  it('creates the site on the content source new tenants start on', async () => {
+    Object.assign(env, { NEW_TENANT_CONTENT_SOURCE: CONTENT_SOURCE.POSTGRES });
+
+    await expectRedirectToDashboard();
+
+    expect(createSelfServeTenantMock).toHaveBeenCalledWith(
+      expect.objectContaining({ contentSource: CONTENT_SOURCE.POSTGRES }),
+    );
   });
 
   it('still opens the dashboard when the provisioning run could not be started', async () => {

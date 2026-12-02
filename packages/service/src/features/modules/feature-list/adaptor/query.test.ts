@@ -9,8 +9,8 @@ import { toModuleHeadingBlock } from '@shinefold/service/shared/transformers/hea
 import { MOCK_FEATURE_LIST_MODULE_ID } from '@shinefold/service/testing/modules/feature-list/fixtures';
 import { mockReference } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateModuleQuery } from '@shinefold/service/testing/shared/groq';
+import { MOCK_IMAGE_ASSET_DOCUMENT } from '@shinefold/service/testing/shared/image';
 import {
-  MOCK_IMAGE_ASSET_DOCUMENT,
   mockLocalizedHeadingBlock,
   mockLocalizedImage,
   mockParagraphBlocks,

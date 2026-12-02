@@ -10,6 +10,7 @@ code:
   - packages/config/src/constants/audit.ts
   - packages/db/src/constants/audit-event.ts
   - packages/config/src/constants/finding.ts
+  - packages/config/src/constants/content-ceiling.ts
   - packages/db/scripts/validate-tenant-documents/**
   - apps/worker/src/utils/provisioning-report/**
   - apps/worker/src/utils/document-cap-sweep/**
@@ -73,7 +74,7 @@ platform-wide Findings page. Tenant owners see neither.
   field list.
 - `/tenants/{id}/danger`: reads the latest `DEPROVISION_REQUESTED` time to
   decide whether a deprovisioning run is current or a retry.
-- No page lists `SITE_CONFIG` or `SETTINGS_FEATURES` events, and no UI
+- No page lists `SITE_CONFIG`, `SETTINGS_FEATURES` or `CONTENT` events, and no UI
   resolves a finding by hand.
 
 ## Data
@@ -89,6 +90,13 @@ platform-wide Findings page. Tenant owners see neither.
 - Vocabularies in `@shinefold/config`: `AUDIT_ACTION`, `AUDIT_TARGET_TYPE`,
   `FINDING_SOURCE`, `FINDING_KIND`, `FINDING_SEVERITY`, `FINDING_STATUS`. All
   are stored as plain `text`, so adding a value needs no migration.
+- Named but not yet written: target `CONTENT` (`targetId` the tenant id, the
+  document id in `details`) with the actions `CONTENT_PUBLISHED`,
+  `CONTENT_UNPUBLISHED`, `CONTENT_TRASHED`, `CONTENT_RESTORED`,
+  `CONTENT_DELETED_FOREVER` and `CONTENT_TRASH_EMPTIED`, labelled and given an
+  icon in the activity list; and the finding kind
+  `CONTENT_CEILING_APPROACHING`, for a Postgres site's pages and posts nearing
+  `CONTENT_CEILING` (2,000) at `CONTENT_CEILING_WARNING_RATIO` (80%).
 - Writers today:
   - Platform Server Actions (actor = the session user): `CREATED`,
     `DEPROVISION_REQUESTED`, `REACTIVATED`, `SUSPENSION_APPLIED`,

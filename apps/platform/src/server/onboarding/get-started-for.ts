@@ -11,13 +11,14 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { STUDIO_ACCESS, type TStudioAccess } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { TENANT_PROVISIONING_STATUS } from '@shinefold/db/constants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { isUndefined } from '@shinefold/utils/primitives';
 
 export type TGetStarted = {
   tenantId: string;
   siteAddress: string;
   siteUrl: string;
-  doneSteps: Record<TGetStartedStep, boolean>;
+  doneSteps: Partial<Record<TGetStartedStep, boolean>>;
   studioAccess: TStudioAccess;
 };
 
@@ -43,9 +44,11 @@ export const getStartedFor = async (
   const doneSteps = {
     [GET_STARTED_STEP.LOOK]: !!siteConfig?.lookSavedAt,
     [GET_STARTED_STEP.VOICE]: !!siteConfig?.voiceSavedAt,
-    [GET_STARTED_STEP.EDITOR_INVITE]:
-      isEditorUninvited || !!tenant.ownerInviteAcceptedAt,
-    [GET_STARTED_STEP.FIRST_POST]: !!tenant.firstPostPublishedAt,
+    ...(!isPostgresContentSource(tenant.contentSource) && {
+      [GET_STARTED_STEP.EDITOR_INVITE]:
+        isEditorUninvited || !!tenant.ownerInviteAcceptedAt,
+      [GET_STARTED_STEP.FIRST_POST]: !!tenant.firstPostPublishedAt,
+    }),
   };
 
   if (Object.values(doneSteps).every(Boolean)) {

@@ -18,16 +18,18 @@ import { pendingInvitesTableVariants } from './pending-invites-table-variants';
 export type TPendingInvitesTableProps = {
   tenantId: string;
   invites: TTeamInviteRow[];
+  hasStudioAccess: boolean;
 };
 
 export const PendingInvitesTable = ({
   tenantId,
   invites,
+  hasStudioAccess,
 }: TPendingInvitesTableProps) => {
   const t = useTranslations('teamPage.invites');
   const tRole = useTranslations('roleLabel');
   const locale = useLocale();
-  const columns = useTeamTableColumns();
+  const columns = useTeamTableColumns(hasStudioAccess);
   const { accessNote } = pendingInvitesTableVariants();
   const returnFocusId = hasArrayGotMultipleItems(invites)
     ? TEAM_INVITES_HEADING_ID
@@ -68,9 +70,11 @@ export const PendingInvitesTable = ({
             >
               {tRole(role)}
             </DataTableShell.Cell>
-            <DataTableShell.Cell column={TEAM_COLUMN.ACCESS}>
-              <span className={accessNote()}>{t('studioAccess')}</span>
-            </DataTableShell.Cell>
+            {hasStudioAccess && (
+              <DataTableShell.Cell column={TEAM_COLUMN.ACCESS}>
+                <span className={accessNote()}>{t('studioAccess')}</span>
+              </DataTableShell.Cell>
+            )}
             <DataTableShell.Cell column={TEAM_COLUMN.ACTIONS}>
               <CancelInviteControl
                 tenantId={tenantId}

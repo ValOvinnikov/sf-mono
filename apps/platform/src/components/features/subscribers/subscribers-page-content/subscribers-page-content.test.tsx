@@ -20,6 +20,7 @@ import {
   MOCK_BAND_OVER_COUNT,
 } from '@platform/testing/subscribers/fixtures';
 import {
+  MOCK_POSTGRES_CONTENT_SOURCE,
   mockReadyTenant,
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
@@ -92,6 +93,7 @@ const loadWith = (...args: Parameters<typeof mockSubscribersPageData>) => {
   return data;
 };
 
+const EMPTY_ACTION_LINK = { name: t('empty.action') };
 const BAND_NEAR_NOTE = t('notices.bandNear.note');
 const BAND_METER = { name: t('band.meter') };
 const EMAILS_METER = { name: t('emails.meter') };
@@ -263,6 +265,21 @@ describe(`<${SubscribersPageContent.name}/>`, () => {
     expect(lead).toBeVisible();
   });
 
+  it('gives a Postgres site with no subscribers no link into the Studio', async () => {
+    loadWith({ list: { rows: [], total: 0 } }, { activeCount: 0 });
+    await setup({
+      tenant: mockReadyTenant({
+        id: MOCK_TENANT_ID,
+        plan: TENANT_PLAN.GROWTH,
+        ...MOCK_POSTGRES_CONTENT_SOURCE,
+      }),
+    });
+
+    const link = screen.queryByRole('link', EMPTY_ACTION_LINK);
+
+    expect(link).not.toBeInTheDocument();
+  });
+
   describe('with no subscribers', () => {
     beforeEach(async () => {
       loadWith({ list: { rows: [], total: 0 } }, { activeCount: 0 });
@@ -278,7 +295,7 @@ describe(`<${SubscribersPageContent.name}/>`, () => {
     });
 
     it('points to the Studio page list and shows no list or setting', () => {
-      const link = screen.getByRole('link', { name: t('empty.action') });
+      const link = screen.getByRole('link', EMPTY_ACTION_LINK);
       const setting = screen.queryByRole('switch');
 
       expect(link).toHaveAttribute('href', adminRoutes.dashboardStudioPages());

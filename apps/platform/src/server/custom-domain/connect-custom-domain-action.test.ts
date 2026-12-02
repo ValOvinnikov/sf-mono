@@ -13,6 +13,7 @@ import {
 } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_CUSTOM_DOMAIN,
+  MOCK_POSTGRES_CONTENT_SOURCE,
   MOCK_TENANT_ID,
   MOCK_TENANT_ROOT_DOMAIN,
   mockReadyTenant,
@@ -25,7 +26,10 @@ import {
 } from '@shinefold/config';
 import { TENANT_PLAN } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
-import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import {
+  MEMBERSHIP_ROLE,
+  TENANT_PROVISIONING_STATUS,
+} from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { errorResult, okResult } from '@shinefold/utils';
 import { notFound } from 'next/navigation';
@@ -261,6 +265,15 @@ describe(connectCustomDomainAction, () => {
       { sanityProjectId: null },
       CUSTOM_DOMAIN_REFUSAL.NOT_PROVISIONED,
     ],
+    [
+      'a Postgres tenant still provisioning',
+      {
+        ...MOCK_POSTGRES_CONTENT_SOURCE,
+        sanityProjectId: null,
+        provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
+      },
+      CUSTOM_DOMAIN_REFUSAL.NOT_PROVISIONED,
+    ],
   ])('refuses %s', async (_name, overrides, reason) => {
     asTenant(overrides);
 
@@ -268,6 +281,18 @@ describe(connectCustomDomainAction, () => {
 
     expect(result).toEqual({ outcome: ACTION_OUTCOME.REFUSED, reason });
     expect(customDomainClaims.createCustomDomainClaim).not.toHaveBeenCalled();
+  });
+
+  it('records a claim for a ready Postgres tenant, which has no Sanity project', async () => {
+    asTenant({ ...MOCK_POSTGRES_CONTENT_SOURCE, sanityProjectId: null });
+
+    const result = await connect();
+
+    expect(result).toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
+    expect(customDomainClaims.createCustomDomainClaim).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      MOCK_CUSTOM_DOMAIN,
+    );
   });
 
   it('refuses a tenant that already has a custom domain', async () => {

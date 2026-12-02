@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { MOCK_PUBLISHED_AT } from '@shinefold/config/testing/starter-published-at';
 import { toPublishedId } from '@shinefold/utils/sanity-document-id';
 
 import {
@@ -30,7 +31,6 @@ faker.seed(6028);
 
 const MOCK_SITE_NAME = faker.company.name();
 const MOCK_OTHER_SITE_NAME = faker.company.name();
-const MOCK_PUBLISHED_AT = '2026-10-21T09:00:00.000Z';
 const STARTER_SITE_TYPES = [
   SITE_TYPE.BLOG,
   SITE_TYPE.PORTFOLIO,

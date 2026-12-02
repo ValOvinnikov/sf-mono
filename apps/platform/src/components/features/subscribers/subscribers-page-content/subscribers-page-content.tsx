@@ -12,6 +12,7 @@ import {
 } from '@platform/server/subscribers/load-subscribers-page';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { stripeEnv } from '@platform/utils/stripe-env/stripe-env';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { getTranslations } from 'next-intl/server';
 
 import { subscribersPageContentVariants } from './subscribers-page-content-variants';
@@ -60,7 +61,13 @@ export const SubscribersPageContent = async ({
       />
       <SubscriberLimitCards data={data} isEmpty={isEmpty} />
       {isEmpty ? (
-        <SubscribersEmptyCard studioPagesHref={studioPagesHref} />
+        <SubscribersEmptyCard
+          studioPagesHref={
+            isPostgresContentSource(tenant.contentSource)
+              ? undefined
+              : studioPagesHref
+          }
+        />
       ) : (
         <>
           <SendingSettingCard

@@ -4,6 +4,7 @@ import {
   mockMembership,
 } from '@platform/testing/memberships/fixtures';
 import {
+  MOCK_POSTGRES_CONTENT_SOURCE,
   MOCK_TENANT_ID,
   mockReadyTenant,
   mockTenant,
@@ -61,6 +62,14 @@ describe(sampleContentFor, () => {
     {
       case: 'a site still being set up',
       tenant: mockTenant({ siteType: SITE_TYPE.BLOG }),
+      viewer: ownerViewer,
+    },
+    {
+      case: 'a site whose content is in Postgres',
+      tenant: mockReadyTenant({
+        siteType: SITE_TYPE.BLOG,
+        ...MOCK_POSTGRES_CONTENT_SOURCE,
+      }),
       viewer: ownerViewer,
     },
     {

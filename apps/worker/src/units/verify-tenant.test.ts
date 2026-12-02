@@ -1,5 +1,6 @@
 import { ERROR_CODE } from '@shinefold/config/constants';
 import {
+  CONTENT_SOURCE,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
 } from '@shinefold/db/constants';
@@ -9,6 +10,7 @@ import {
 } from '@shinefold/db/queries/tenants';
 import { errorResult } from '@shinefold/utils/result';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
+import { verifyPostgresSeededContent } from '@worker/steps/verify-postgres-seeded-content';
 import { verifyTenantSeededContent } from '@worker/steps/verify-seeded-content';
 import { MOCK_RUN_CONTEXT } from '@worker/testing/run/fixtures';
 import { mockTenant, MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
@@ -19,6 +21,7 @@ import { verifyTenant } from './verify-tenant';
 vi.mock('@shinefold/db/queries/tenants');
 vi.mock('@worker/utils/provision-env/provision-env');
 vi.mock('@worker/steps/verify-seeded-content');
+vi.mock('@worker/steps/verify-postgres-seeded-content');
 vi.mock('workflow');
 
 describe(verifyTenant, () => {
@@ -30,12 +33,28 @@ describe(verifyTenant, () => {
     );
   });
 
-  it('verifies the seeded content and reports VERIFY_CONTENT done', async () => {
+  it('verifies a Sanity tenant from its dataset and reports VERIFY_CONTENT done', async () => {
     const result = await verifyTenant(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
 
     const [report] = vi.mocked(updateProvisioningStep).mock.lastCall ?? [];
     expect(result).toEqual({ ok: true, data: undefined });
     expect(verifyTenantSeededContent).toHaveBeenCalledOnce();
+    expect(verifyPostgresSeededContent).not.toHaveBeenCalled();
+    expect(report?.step).toBe(TENANT_PROVISIONING_STEP.VERIFY_CONTENT);
+    expect(report?.status).toBe(TENANT_PROVISIONING_STEP_STATUS.DONE);
+  });
+
+  it('verifies a Postgres tenant from Postgres and never from Sanity', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(
+      mockTenant({ contentSource: CONTENT_SOURCE.POSTGRES }),
+    );
+
+    const result = await verifyTenant(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+
+    const [report] = vi.mocked(updateProvisioningStep).mock.lastCall ?? [];
+    expect(result).toEqual({ ok: true, data: undefined });
+    expect(verifyPostgresSeededContent).toHaveBeenCalledOnce();
+    expect(verifyTenantSeededContent).not.toHaveBeenCalled();
     expect(report?.step).toBe(TENANT_PROVISIONING_STEP.VERIFY_CONTENT);
     expect(report?.status).toBe(TENANT_PROVISIONING_STEP_STATUS.DONE);
   });

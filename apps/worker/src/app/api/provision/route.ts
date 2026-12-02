@@ -55,11 +55,11 @@ export async function POST(request: Request): Promise<Response> {
     const run = await start(provisionTenant, [tenantId]);
     return respond(HTTP_STATUS.ACCEPTED, { runId: run.runId });
   } catch (error) {
-    logger.error('provisioning.start_failed', {
+    logger.error(PROVISIONING_LOG.START_FAILED, {
       tenantId,
       error: sanitizeLogMessage(error),
     });
-    await markRunNotStarted(tenantId);
+    await markRunNotStarted(began.data.tenant);
     return respondError(
       HTTP_STATUS.INTERNAL_SERVER_ERROR,
       ENQUEUE_ERROR.SERVER_ERROR,

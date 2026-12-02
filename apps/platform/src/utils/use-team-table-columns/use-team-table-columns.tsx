@@ -6,24 +6,29 @@ import { teamTableColumnsVariants } from './use-team-table-columns-variants';
 const PERSON_SHARE = 1.5;
 const ACCESS_SHARE = 1.7;
 
-const shareOfRest = (share: number) =>
-  `${(share / (PERSON_SHARE + ACCESS_SHARE)) * 100}%` as const;
+const shareOfRest = (share: number, total: number) =>
+  `${(share / total) * 100}%` as const;
 
-export const useTeamTableColumns = () => {
+export const useTeamTableColumns = (hasStudioAccess: boolean) => {
   const t = useTranslations('teamPage');
+  const sharedWidth = PERSON_SHARE + (hasStudioAccess ? ACCESS_SHARE : 0);
 
   return [
     {
       key: TEAM_COLUMN.PERSON,
       label: t('columnPerson'),
-      width: shareOfRest(PERSON_SHARE),
+      width: shareOfRest(PERSON_SHARE, sharedWidth),
     },
     { key: TEAM_COLUMN.ROLE, label: t('columnRole'), width: '96px' as const },
-    {
-      key: TEAM_COLUMN.ACCESS,
-      label: t('columnStudioAccess'),
-      width: shareOfRest(ACCESS_SHARE),
-    },
+    ...(hasStudioAccess
+      ? [
+          {
+            key: TEAM_COLUMN.ACCESS,
+            label: t('columnStudioAccess'),
+            width: shareOfRest(ACCESS_SHARE, sharedWidth),
+          },
+        ]
+      : []),
     {
       key: TEAM_COLUMN.ACTIONS,
       label: (
