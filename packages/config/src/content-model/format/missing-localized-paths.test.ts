@@ -62,6 +62,11 @@ describe(findMissingLocalizedPaths, () => {
       expected: [[MOCK_LOCALIZED_HEADING]],
     },
     {
+      case: 'a value of only non-breaking spaces',
+      document: documents.nonBreakingSpacesOnly,
+      expected: [[MOCK_LOCALIZED_HEADING]],
+    },
+    {
       case: 'an empty block list',
       document: documents.emptyBlocks,
       expected: [['body']],

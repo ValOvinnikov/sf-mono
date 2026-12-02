@@ -1,4 +1,3 @@
-import { faker } from '@faker-js/faker';
 import {
   LOCALE_ISO_CODES,
   type TLocaleIsoCode,
@@ -10,14 +9,13 @@ import {
   MOCK_LOCALIZED_DOCUMENT_TYPE,
   mockLocalizedDocuments,
 } from '@shinefold/config/testing/content-model/localized-document';
-import * as schema from '@shinefold/db/schema';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_TITLE_PATH_BY_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { useTestTenant } from '@shinefold/db/testing/test-tenant';
+import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 import { hasLength } from '@shinefold/utils/primitives';
 import { omit } from 'remeda';
 
@@ -25,7 +23,7 @@ import { listContentDocumentRows } from './list-content-document-rows';
 
 vi.mock('@shinefold/db/client');
 
-faker.seed(8510);
+const languagesFaker = createMockFaker(8510);
 
 const { EN, NL, FR } = LOCALE_ISO_CODES;
 const OFFERED_LANGUAGES: TLocaleIsoCode[] = [NL, FR];
@@ -35,12 +33,7 @@ const sharedDocumentCases = Object.entries(omit(documents, ['itemKey'])).map(
   ([name, document]) => ({ name, document }),
 );
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
-
-afterEach(async () => {
-  await db().delete(schema.contentDocuments);
-});
+const { db, tenant } = useContentDocumentTestDb();
 
 function buildSharedDocument(fields: Record<string, unknown>) {
   return buildTestContentDocument({ ...fields, language: undefined });
@@ -84,7 +77,7 @@ describe(listContentDocumentRows, () => {
     });
 
     it('reports a language missing from a nested per-language value', async () => {
-      const ctaLabel = [mockLocalizedEntry(EN, faker.lorem.words())];
+      const ctaLabel = [mockLocalizedEntry(EN, languagesFaker.lorem.words())];
       await insertShared({ cta: { label: ctaLabel } });
 
       expect(await listMissingLanguages()).toEqual(OFFERED_LANGUAGES);

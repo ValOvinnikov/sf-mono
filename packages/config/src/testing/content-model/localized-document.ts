@@ -73,6 +73,10 @@ export const mockLocalizedDocuments = () => {
       mockLocalizedEntry(EN, englishText),
       mockLocalizedEntry(NL, ' '),
     ),
+    nonBreakingSpacesOnly: mockHeading(
+      mockLocalizedEntry(EN, englishText),
+      mockLocalizedEntry(NL, '\u00a0\ufeff'),
+    ),
     emptyBlocks: {
       body: [
         mockLocalizedEntry(EN, [mockTextBlock(englishText)]),

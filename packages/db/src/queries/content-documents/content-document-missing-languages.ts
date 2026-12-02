@@ -14,11 +14,15 @@ function localizedValueIn(node: SQL, language: SQL): SQL {
   return sql`(select entry -> 'value' from jsonb_array_elements(${node}) with ordinality as entries(entry, position) where entry ->> 'language' = ${language} order by position limit 1)`;
 }
 
+// The characters JavaScript's trim() removes, so presence agrees with the content model.
+const NON_SPACE_PATTERN =
+  '[^[:space:]\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]';
+
 function hasPresentValue(value: SQL): SQL {
   return sql`(case jsonb_typeof(${value})
-    when 'string' then ${value} #>> '{}' ~ '\\S'
+    when 'string' then ${value} #>> '{}' ~ ${NON_SPACE_PATTERN}
     when 'array' then jsonb_array_length(${value}) > 0
-    when 'object' then jsonb_typeof(${value} -> '_ref') = 'string' and ${value} ->> '_ref' ~ '\\S'
+    when 'object' then jsonb_typeof(${value} -> '_ref') = 'string' and ${value} ->> '_ref' ~ ${NON_SPACE_PATTERN}
     else false end)`;
 }
 
