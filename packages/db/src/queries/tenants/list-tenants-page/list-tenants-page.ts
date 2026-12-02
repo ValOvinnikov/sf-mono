@@ -9,6 +9,7 @@ import {
   type TTenantsPageRow,
 } from '@shinefold/db/queries/tenants/tenants-page-row';
 import { tenants } from '@shinefold/db/schema/tenants';
+import { toPageOffset } from '@shinefold/utils/pagination';
 import { count, sql } from 'drizzle-orm';
 
 export type TTenantsPageRequest = TTenantListFilters & {
@@ -39,7 +40,7 @@ export async function listTenantsPage({
 }: TTenantsPageRequest): Promise<TTenantsPage> {
   const db = getDb();
   const { where, orderBy, matchedDomain } = buildTenantListCriteria(filters);
-  const offset = Math.max(page - 1, 0) * pageSize;
+  const offset = toPageOffset(page, pageSize);
 
   const pageRows = await db
     .select({

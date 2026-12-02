@@ -256,6 +256,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_RATIO**: `VIDEO`=`"video"`, `VERTICAL`=`"vertical"`, `CLASSIC`=`"classic"`, `PORTRAIT`=`"portrait"`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/media-sort.ts`
+
+- **MEDIA_SORT**: `NEWEST`, `OLDEST`, `NAME`, `LARGEST`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/module-pack.ts`
 
 - **MODULE_PACK**: `CORE`, `STARTER`, `GROWTH`
