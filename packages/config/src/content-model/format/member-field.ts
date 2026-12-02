@@ -1,7 +1,11 @@
 import { isString } from '@shinefold/utils/primitives';
 import { isBoolean, isNumber } from 'remeda';
 
-import { FIELD_KIND, type TFieldKind } from '@shinefold/config/constants';
+import {
+  FIELD_KIND,
+  PORTABLE_TEXT_BLOCK_TYPE,
+  type TFieldKind,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { readObject } from './content-problem';
@@ -11,7 +15,7 @@ const MEMBER_TYPE_BY_KIND: Partial<Record<TFieldKind, string>> = {
   [FIELD_KIND.REFERENCE]: 'reference',
   [FIELD_KIND.IMAGE]: 'image',
   [FIELD_KIND.SLUG]: 'slug',
-  [FIELD_KIND.CODE]: 'code',
+  [FIELD_KIND.CODE]: PORTABLE_TEXT_BLOCK_TYPE.CODE,
   [FIELD_KIND.OBJECT]: 'object',
 };
 

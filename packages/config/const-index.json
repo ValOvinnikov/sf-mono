@@ -138,6 +138,12 @@
         "file": "packages/config/src/constants/action-outcome.ts"
       },
       {
+        "ref": "LINK_ADDRESS_PROBLEM.INVALID",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/link.ts"
+      },
+      {
         "ref": "FIELD_ERROR.INVALID",
         "scope": "app:web",
         "from": "@web/constants/field-error",
@@ -1811,6 +1817,22 @@
     "HEADING_BLOCK_REQUIRED": [
       {
         "ref": "CONTENT_RULE.HEADING_BLOCK_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "LINK_ADDRESS": [
+      {
+        "ref": "CONTENT_RULE.LINK_ADDRESS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "TIMELINE_ITEM_BODY_LENGTH": [
+      {
+        "ref": "CONTENT_RULE.TIMELINE_ITEM_BODY_LENGTH",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-rule.ts"
@@ -4262,6 +4284,14 @@
         "file": "packages/config/src/constants/link.ts"
       }
     ],
+    "MISSING": [
+      {
+        "ref": "LINK_ADDRESS_PROBLEM.MISSING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/link.ts"
+      }
+    ],
     "NETWORK_LIMIT": [
       {
         "ref": "MAGIC_LINK_REFUSAL.NETWORK_LIMIT",
@@ -4930,6 +4960,20 @@
         "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
+    "code": [
+      {
+        "ref": "PORTABLE_TEXT_BLOCK_TYPE.CODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/portable-text-block-type.ts"
+      },
+      {
+        "ref": "RICH_TEXT_DECORATOR.CODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
     "CONSOLE": [
       {
         "ref": "PRESET_ID.CONSOLE",
@@ -5140,6 +5184,30 @@
         "file": "packages/config/src/constants/redirect.ts"
       }
     ],
+    "DUPLICATE": [
+      {
+        "ref": "REDIRECT_CHAIN_CASE.DUPLICATE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/redirect.ts"
+      }
+    ],
+    "SENT_HERE": [
+      {
+        "ref": "REDIRECT_CHAIN_CASE.SENT_HERE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/redirect.ts"
+      }
+    ],
+    "LOOP": [
+      {
+        "ref": "REDIRECT_CHAIN_CASE.LOOP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/redirect.ts"
+      }
+    ],
     "RENDERING": [
       {
         "ref": "RELEASE_CHANGE.RENDERING",
@@ -5194,6 +5262,78 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/reserved-slug.ts"
+      }
+    ],
+    "normal": [
+      {
+        "ref": "RICH_TEXT_STYLE.NORMAL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "bullet": [
+      {
+        "ref": "RICH_TEXT_LIST.BULLET",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "number": [
+      {
+        "ref": "RICH_TEXT_LIST.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "strong": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.STRONG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "em": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.EM",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "underline": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.UNDERLINE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "strike-through": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.STRIKE_THROUGH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "sub": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.SUB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "sup": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.SUP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
       }
     ],
     "publish": [

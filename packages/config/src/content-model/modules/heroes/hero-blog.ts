@@ -9,6 +9,7 @@ import {
   heroMediaOrderStackedField,
   isPostSource,
   localizedImageField,
+  PINNED_POST_FIELD,
   postSourceField,
   TITLE_FIELD,
   titleField,
@@ -59,7 +60,7 @@ export const heroBlogModule = contentType({
       default: POST_SOURCE.NEWEST_FEATURED,
       fieldset: POST_FIELDSET,
     }),
-    field.reference('post', {
+    field.reference(PINNED_POST_FIELD, {
       to: ['page_post'],
       filter: REFERENCE_FILTER.PUBLISHED_POST,
       fieldset: POST_FIELDSET,

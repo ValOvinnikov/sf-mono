@@ -88,7 +88,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/content-rule.ts`
 
-- **CONTENT_RULE**: `REQUIRED`, `MIN`, `MAX`, `MAX_LENGTH`, `UNIQUE`, `INTEGER`, `PRECISION`, `URI`, `MEMBER_TYPE_DECLARED`, `ARRAY_TYPE_AT_MOST_ONCE`, `DEFAULT_LANGUAGE_FILLED`, `EMBED_URL`, `IMAGE_ALT_FILLED`, `LANDING_SLUG`, `LEGAL_DOCUMENT_SLUG`, `MAX_WORDS`, `MODULES_ENTITLED`, `PRICING_COMPARE_AT_ABOVE_AMOUNT`, `PRICING_PRICE_PERIODS_UNIQUE`, `PRICING_SINGLE_HIGHLIGHTED_TIER`, `PRICING_TIER_PLAN_INTERVAL_REQUIRED`, `PRICING_TIER_PRICE_LABEL_REQUIRED`, `TABLE_COLUMN_COUNT`, `TIMELINE_HORIZONTAL_ITEM_CAP`, `TIMELINE_MARKER_REQUIRED`, `CTA_ACTION_VARIANT_UNIQUE`, `CTA_PRIMARY_ACTION_FIRST`, `HERO_IMAGE_REQUIRED`, `HERO_PINNED_POST_REQUIRED`, `MODULE_ONCE_PER_PAGE`, `HEADING_BLOCK_REQUIRED`, `CTA_IMAGE_REQUIRED`, `CTA_BAND_TONE_CONTRASTS`, `POST_CAROUSEL_FILLS_ROW`, `PINNED_POSTS_REQUIRED`, `FEATURED_POST_LIMIT_REQUIRED`
+- **CONTENT_RULE**: `REQUIRED`, `MIN`, `MAX`, `MAX_LENGTH`, `UNIQUE`, `INTEGER`, `PRECISION`, `URI`, `MEMBER_TYPE_DECLARED`, `ARRAY_TYPE_AT_MOST_ONCE`, `DEFAULT_LANGUAGE_FILLED`, `EMBED_URL`, `IMAGE_ALT_FILLED`, `LANDING_SLUG`, `LEGAL_DOCUMENT_SLUG`, `MAX_WORDS`, `MODULES_ENTITLED`, `PRICING_COMPARE_AT_ABOVE_AMOUNT`, `PRICING_PRICE_PERIODS_UNIQUE`, `PRICING_SINGLE_HIGHLIGHTED_TIER`, `PRICING_TIER_PLAN_INTERVAL_REQUIRED`, `PRICING_TIER_PRICE_LABEL_REQUIRED`, `TABLE_COLUMN_COUNT`, `TIMELINE_HORIZONTAL_ITEM_CAP`, `TIMELINE_MARKER_REQUIRED`, `CTA_ACTION_VARIANT_UNIQUE`, `CTA_PRIMARY_ACTION_FIRST`, `HERO_IMAGE_REQUIRED`, `HERO_PINNED_POST_REQUIRED`, `MODULE_ONCE_PER_PAGE`, `HEADING_BLOCK_REQUIRED`, `LINK_ADDRESS`, `TIMELINE_ITEM_BODY_LENGTH`, `CTA_IMAGE_REQUIRED`, `CTA_BAND_TONE_CONTRASTS`, `POST_CAROUSEL_FILLS_ROW`, `PINNED_POSTS_REQUIRED`, `FEATURED_POST_LIMIT_REQUIRED`
 - **CONTENT_LOOKUP_RULE**: `ONE_PER_LANGUAGE`, `SLUG_UNIQUE_IN_LANGUAGE`, `LANDING_SLUG_UNIQUE_AMONG_SIBLINGS`, `LANDING_PARENT`, `SETTING_MATCHES_DEFAULT_LANGUAGE`, `TEMPLATE_MATCHES_DEFAULT_LANGUAGE`, `UNIQUE_LEGAL_PAGE_KIND`, `UNIQUE_TAXONOMY_REFERENCE`, `TERM_HAS_PAGE`, `REDIRECT_SOURCE_NOT_CHAINED`, `REDIRECT_DESTINATION_NOT_CHAINED`, `REDIRECT_DESTINATION_PUBLISHED`, `REDIRECT_SOURCE_NOT_SHADOWED`, `AUTOMATIC_REDIRECT_UNCHANGED`, `NEWEST_FEATURED_HAS_CANDIDATE`, `PINNED_POST_TRANSLATED`, `TAXONOMY_LIST_MATCHES_KIND`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/contrast.ts`
@@ -240,6 +240,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/link.ts`
 
 - **LINK_TYPE**: `INTERNAL`, `EXTERNAL`
+- **LINK_ADDRESS_PROBLEM**: `MISSING`, `INVALID`
 - **SOCIAL_PLATFORMS**: `X`, `GITHUB`, `LINKEDIN`, `YOUTUBE`, `INSTAGRAM`, `MASTODON`, `BLUESKY`, `FACEBOOK`, `THREADS`, `RSS`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/magic-link-refusal.ts`
@@ -309,7 +310,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/portable-text-block-type.ts`
 
-- **PORTABLE_TEXT_BLOCK_TYPE**: `BODY_IMAGE`=`"bodyImage"`, `ASIDE`=`"aside"`, `LINK_REF`=`"linkRef"`, `COOKIE_PREFERENCES_LINK`=`"cookiePreferencesLink"`, `COOKIE_LIST`=`"cookieList"`, `EXPANDABLE_SECTION`=`"expandableSection"`, `TABLE`=`"table"`
+- **PORTABLE_TEXT_BLOCK_TYPE**: `BODY_IMAGE`=`"bodyImage"`, `ASIDE`=`"aside"`, `LINK_REF`=`"linkRef"`, `COOKIE_PREFERENCES_LINK`=`"cookiePreferencesLink"`, `COOKIE_LIST`=`"cookieList"`, `EXPANDABLE_SECTION`=`"expandableSection"`, `TABLE`=`"table"`, `CODE`=`"code"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/preset.ts`
 
@@ -331,6 +332,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/redirect.ts`
 
 - **REDIRECT_STATUS**: `PERMANENT`, `TEMPORARY`
+- **REDIRECT_CHAIN_CASE**: `DUPLICATE`, `SENT_HERE`, `LOOP`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/release.ts`
 
@@ -340,6 +342,12 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/reserved-slug.ts`
 
 - **LANDING_SLUG_PROBLEM**: `SLASH`, `RESERVED`
+
+### `@shinefold/config/constants` — `packages/config/src/constants/rich-text.ts`
+
+- **RICH_TEXT_STYLE**: `NORMAL`=`"normal"`
+- **RICH_TEXT_LIST**: `BULLET`=`"bullet"`, `NUMBER`=`"number"`
+- **RICH_TEXT_DECORATOR**: `STRONG`=`"strong"`, `EM`=`"em"`, `CODE`=`"code"`, `UNDERLINE`=`"underline"`, `STRIKE_THROUGH`=`"strike-through"`, `SUB`=`"sub"`, `SUP`=`"sup"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/sanity-document-action.ts`
 
