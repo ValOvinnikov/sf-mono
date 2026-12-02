@@ -1416,7 +1416,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@worker/constants/owner-access` — `apps/worker/src/constants/owner-access.ts`
 
-- **OWNER_ACCESS_LOG**: `CHECK_FAILED`=`"owner_access.check_failed"`, `CHECK_NOW_FAILED`=`"owner_access.check_now_failed"`, `RESEND_FAILED`=`"owner_access.resend_failed"`, `REPORT_FAILED`=`"owner_access.report_failed"`, `ACTIVITY_TOUCH_FAILED`=`"owner_access.activity_touch_failed"`, `INVITE_DELETE_FAILED`=`"owner_access.invite_delete_failed"`, `FINDING_OPEN_FAILED`=`"owner_access.finding_open_failed"`, `SWEEP_NOT_CONFIGURED`=`"owner_access.sweep_not_configured"`, `SWEEP_FAILED`=`"owner_access.sweep_failed"`, `SWEEP_TENANT_FAILED`=`"owner_access.sweep_tenant_failed"`, `SWEEP_STARTED`=`"owner_access.sweep_started"`, `SWEEP_STEP_STARTED`=`"owner_access.sweep_step_started"`, `SWEEP_STEP_DONE`=`"owner_access.sweep_step_done"`, `SWEEP_FINISHED`=`"owner_access.sweep_finished"`, `SWEEP_SKIPPED`=`"owner_access.sweep_skipped"`
+- **OWNER_ACCESS_LOG**: `INVITE_FAILED`=`"owner_access.invite_failed"`, `START_FAILED`=`"owner_access.start_failed"`, `CHECK_FAILED`=`"owner_access.check_failed"`, `CHECK_NOW_FAILED`=`"owner_access.check_now_failed"`, `RESEND_FAILED`=`"owner_access.resend_failed"`, `REPORT_FAILED`=`"owner_access.report_failed"`, `ACTIVITY_TOUCH_FAILED`=`"owner_access.activity_touch_failed"`, `INVITE_DELETE_FAILED`=`"owner_access.invite_delete_failed"`, `FINDING_OPEN_FAILED`=`"owner_access.finding_open_failed"`, `SWEEP_NOT_CONFIGURED`=`"owner_access.sweep_not_configured"`, `SWEEP_FAILED`=`"owner_access.sweep_failed"`, `SWEEP_TENANT_FAILED`=`"owner_access.sweep_tenant_failed"`, `SWEEP_STARTED`=`"owner_access.sweep_started"`, `SWEEP_STEP_STARTED`=`"owner_access.sweep_step_started"`, `SWEEP_STEP_DONE`=`"owner_access.sweep_step_done"`, `SWEEP_FINISHED`=`"owner_access.sweep_finished"`, `SWEEP_SKIPPED`=`"owner_access.sweep_skipped"`
 - **OWNER_ACCESS_SWEEP_STEP**: `LIST_TENANTS`, `WAKE_OWNER`, `LIST_MEMBERS`, `WAKE_MEMBER`, `REVOKE_LOCKED_MEMBERS`
 
 ### `@worker/constants/owner-email` — `apps/worker/src/constants/owner-email.ts`
@@ -1427,7 +1427,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@worker/constants/provisioning` — `apps/worker/src/constants/provisioning.ts`
 
 - **PROVISION_CLI_RESULT**: `SUCCEEDED`, `FAILED`, `ALREADY_IN_PROGRESS`, `NOT_FOUND`
-- **PROVISIONING_LOG**: `BEGIN_FAILED`=`"provisioning.begin_failed"`
+- **PROVISIONING_LOG**: `BEGIN_FAILED`=`"provisioning.begin_failed"`, `START_FAILED`=`"provisioning.start_failed"`, `REPORT_STEP_FAILED`=`"provisioning.report_step_failed"`, `REPORT_RUN_START_FAILED`=`"provisioning.report_run_start_failed"`, `REPORT_RUN_FINISH_FAILED`=`"provisioning.report_run_finish_failed"`, `AUDIT_EVENT_FAILED`=`"provisioning.audit_event_failed"`, `CLI_MISSING_TENANT_ID`=`"provisioning.cli_missing_tenant_id"`, `CLI_FINISHED`=`"provisioning.cli_finished"`, `CLI_OWNER_ACCESS_NOT_STARTED`=`"provisioning.cli_owner_access_not_started"`, `CLI_FAILED`=`"provisioning.cli_failed"`
 
 ### `@worker/constants/retention` — `apps/worker/src/constants/retention.ts`
 

@@ -8,24 +8,37 @@ import {
   beginTenantProvisioning,
   setTenantProvisioningStatus,
 } from '@shinefold/db/queries/tenants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { sanitizeLogMessage } from '@shinefold/insight';
 import {
   PROVISION_CLI_RESULT,
+  PROVISIONING_LOG,
   type TProvisionCliResult,
 } from '@worker/constants/provisioning';
 import { logger } from '@worker/utils/logger/logger';
 import { runProvisioningSequence } from '@worker/workflows/provisioning-sequence';
 
+type TProvisionCliOutcome = {
+  result: TProvisionCliResult;
+  needsOwnerAccess: boolean;
+};
+
 export async function provisionTenantOnce(
   tenantId: string,
-): Promise<TProvisionCliResult> {
+): Promise<TProvisionCliOutcome> {
   const began = await beginTenantProvisioning(tenantId);
   if (!began.ok) {
     if (began.error === ERROR_CODE.DB_ALREADY_PROVISIONING) {
-      return PROVISION_CLI_RESULT.ALREADY_IN_PROGRESS;
+      return {
+        result: PROVISION_CLI_RESULT.ALREADY_IN_PROGRESS,
+        needsOwnerAccess: false,
+      };
     }
     if (began.error === ERROR_CODE.DB_NOT_FOUND) {
-      return PROVISION_CLI_RESULT.NOT_FOUND;
+      return {
+        result: PROVISION_CLI_RESULT.NOT_FOUND,
+        needsOwnerAccess: false,
+      };
     }
     throw new Error(`beginTenantProvisioning failed: ${began.error}`);
   }
@@ -33,9 +46,15 @@ export async function provisionTenantOnce(
   const ctx = { runId: `cli-${randomUUID()}`, isOneShot: true };
   try {
     const outcome = await runProvisioningSequence(tenantId, ctx);
-    return outcome.ok
-      ? PROVISION_CLI_RESULT.SUCCEEDED
-      : PROVISION_CLI_RESULT.FAILED;
+    if (!outcome.ok) {
+      return { result: PROVISION_CLI_RESULT.FAILED, needsOwnerAccess: false };
+    }
+    return {
+      result: PROVISION_CLI_RESULT.SUCCEEDED,
+      needsOwnerAccess: !isPostgresContentSource(
+        began.data.tenant.contentSource,
+      ),
+    };
   } catch (error) {
     await setTenantProvisioningStatus(
       tenantId,
@@ -51,21 +70,21 @@ async function main(): Promise<void> {
   });
   const tenantId = values['tenant-id'];
   if (!tenantId) {
-    logger.error('provisioning.cli_missing_tenant_id', {});
+    logger.error(PROVISIONING_LOG.CLI_MISSING_TENANT_ID, {});
     process.exitCode = 1;
     return;
   }
 
   try {
-    const result = await provisionTenantOnce(tenantId);
-    logger.info('provisioning.cli_finished', { tenantId, result });
-    if (result === PROVISION_CLI_RESULT.SUCCEEDED) {
-      logger.warn('provisioning.cli_owner_access_not_started', { tenantId });
-    } else {
+    const { result, needsOwnerAccess } = await provisionTenantOnce(tenantId);
+    logger.info(PROVISIONING_LOG.CLI_FINISHED, { tenantId, result });
+    if (result !== PROVISION_CLI_RESULT.SUCCEEDED) {
       process.exitCode = 1;
+    } else if (needsOwnerAccess) {
+      logger.warn(PROVISIONING_LOG.CLI_OWNER_ACCESS_NOT_STARTED, { tenantId });
     }
   } catch (error) {
-    logger.error('provisioning.cli_failed', {
+    logger.error(PROVISIONING_LOG.CLI_FAILED, {
       tenantId,
       error: sanitizeLogMessage(error),
     });

@@ -1,5 +1,6 @@
 import type { TMaybeUndefined } from '@shinefold/config';
 import { HTTP_STATUS } from '@shinefold/config/constants';
+import { TENANT_PROVISIONING_STATUS } from '@shinefold/db/constants';
 import { getTenantByDomain } from '@shinefold/db/queries/tenant-domains/get-tenant-by-domain';
 import { getTenantById } from '@shinefold/db/queries/tenants';
 import { CUSTOM_DOMAIN_LOG } from '@worker/constants/custom-domain';
@@ -15,6 +16,7 @@ import { MOCK_RUN_ID } from '@worker/testing/run/fixtures';
 import {
   MOCK_CUSTOM_DOMAIN,
   MOCK_TENANT_ID,
+  mockPostgresTenant,
   mockProvisionedTenant,
   mockTenant,
 } from '@worker/testing/tenant/fixtures';
@@ -107,6 +109,43 @@ describe('POST /api/custom-domain/connect', () => {
       error: ENQUEUE_ERROR.NOT_PROVISIONED,
     });
   });
+
+  it('starts the connect run for a READY Postgres tenant', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(
+      mockPostgresTenant({
+        provisioningStatus: TENANT_PROVISIONING_STATUS.READY,
+      }),
+    );
+
+    const response = await POST(connectRequest());
+
+    expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
+    expect(start).toHaveBeenCalledWith(connectCustomDomain, [
+      MOCK_TENANT_ID,
+      MOCK_CUSTOM_DOMAIN,
+    ]);
+  });
+
+  it.each([
+    null,
+    TENANT_PROVISIONING_STATUS.PROVISIONING,
+    TENANT_PROVISIONING_STATUS.FAILED,
+  ])(
+    'answers a conflict for a Postgres tenant whose provisioning is %s',
+    async (provisioningStatus) => {
+      vi.mocked(getTenantById).mockResolvedValue(
+        mockPostgresTenant({ provisioningStatus }),
+      );
+
+      const response = await POST(connectRequest());
+
+      expect(response.status).toBe(HTTP_STATUS.CONFLICT);
+      await expect(response.json()).resolves.toEqual({
+        error: ENQUEUE_ERROR.NOT_PROVISIONED,
+      });
+      expect(start).not.toHaveBeenCalled();
+    },
+  );
 
   it.each([undefined, mockProvisionedTenant({ id: MOCK_OTHER_TENANT_ID })])(
     'answers a conflict when the domain does not resolve to this tenant',
