@@ -93,6 +93,20 @@ function groupLanguages(group: { published: unknown }) {
   return translations.map(({ language, value }) => [language, value._ref]);
 }
 
+async function recreateDutchVersion() {
+  const recreated = mockTranslation(LOCALE_ISO_CODES.NL);
+
+  await createTranslation(recreated);
+
+  const [stored] = await readTestTranslationGroups(db(), tenant().id);
+  expect(stored && groupLanguages(stored)).toEqual([
+    [MOCK_EN.language, MOCK_EN.id],
+    [recreated.language, recreated.id],
+  ]);
+
+  return recreated;
+}
+
 describe(createContentDocumentTranslation, () => {
   describe('given an English landing page', () => {
     let source: TContentDocument;
@@ -189,15 +203,8 @@ describe(createContentDocumentTranslation, () => {
       });
 
       it('replaces the entry of a version deleted for good, keeping one entry per language', async () => {
-        const recreated = mockTranslation(LOCALE_ISO_CODES.NL);
+        const recreated = await recreateDutchVersion();
 
-        await createTranslation(recreated);
-
-        const [stored] = await readTestTranslationGroups(db(), tenant().id);
-        expect(stored && groupLanguages(stored)).toEqual([
-          [MOCK_EN.language, MOCK_EN.id],
-          [recreated.language, recreated.id],
-        ]);
         expect(
           await readTestGroupReferenceIds(db(), tenant().id, group._id),
         ).toEqual([MOCK_EN.id, recreated.id].sort());
@@ -211,15 +218,7 @@ describe(createContentDocumentTranslation, () => {
           MOCK_NL,
           LANDING_PAGE_TYPE,
         );
-        const recreated = mockTranslation(LOCALE_ISO_CODES.NL);
-
-        await createTranslation(recreated);
-
-        const [stored] = await readTestTranslationGroups(db(), tenant().id);
-        expect(stored && groupLanguages(stored)).toEqual([
-          [MOCK_EN.language, MOCK_EN.id],
-          [recreated.language, recreated.id],
-        ]);
+        await recreateDutchVersion();
       });
 
       it('writes nothing and says so when the Dutch version is in the trash', async () => {
