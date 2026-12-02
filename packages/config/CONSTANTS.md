@@ -485,6 +485,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_COPY**: `DRAFT`, `PUBLISHED`
 - **CONTENT_SOURCE**: `SANITY`, `POSTGRES`
 - **CONTENT_WRITE_REFUSAL**: `REVISION_MOVED`, `NO_DRAFT`, `IN_TRASH`, `ID_TAKEN`, `NOT_FOUND`
+- **CONTENT_ASSET_TRASH_REFUSAL**: `IN_USE`, `NOT_FOUND`
 
 ### `@shinefold/db/constants` — `packages/db/src/constants/downgrade-grace.ts`
 
@@ -623,6 +624,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
+- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
@@ -891,7 +893,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/sample-content` — `apps/platform/src/constants/sample-content.ts`
 
 - **SAMPLE_CONTENT_PATH**: `REMOVE`=`"/api/sample-content/remove"`
-- **SAMPLE_CONTENT_LOG**: `REMOVAL_FAILED`=`"sample_content.removal_failed"`, `REMOVAL_RESPONSE_INVALID`=`"sample_content.removal_response_invalid"`
+- **SAMPLE_CONTENT_LOG**: `CHANGED_COPIES_INVALID`=`"sample_content.changed_copies_invalid"`, `REMOVAL_FAILED`=`"sample_content.removal_failed"`, `REMOVAL_RESPONSE_INVALID`=`"sample_content.removal_response_invalid"`
 - **SAMPLE_CONTENT_REFUSAL**: `NOT_WRITABLE`
 - **SAMPLE_KIND**: `SECTION`, `PAGE`, `POST`, `TEMPLATE`, `LINK`, `AUTHOR`, `TOPIC`, `OTHER`
 

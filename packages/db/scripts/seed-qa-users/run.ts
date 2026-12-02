@@ -1,11 +1,14 @@
 import { hasLength } from '@shinefold/utils/primitives';
 
+import { loadDeprovisionEnv } from '../deprovision-tenant/lib/env';
 import { assertDevelopmentDatabase } from '../lib/development-database';
 import { requireEnv } from '../lib/require-env';
 import { runIfEntrypoint } from '../lib/run-if-entrypoint';
 
+import { removeQaSite } from './remove-qa-site';
 import { resolveQaTenant } from './resolve-qa-tenant';
 import { seedQaUsers } from './seed-qa-users';
+import { seedSitelessQaUser } from './seed-siteless-qa-user';
 
 const TOOL = 'seed-qa-users';
 const TENANT_FLAG = '--tenant=';
@@ -31,7 +34,11 @@ async function main(): Promise<void> {
     readTenantDomains(process.argv.slice(2)).map(resolveQaTenant),
   );
 
-  console.table(await seedQaUsers(qaTenants));
+  const siteless = await seedSitelessQaUser((tenant) =>
+    removeQaSite(tenant, loadDeprovisionEnv(false)),
+  );
+
+  console.table([...(await seedQaUsers(qaTenants)), siteless]);
 }
 
 runIfEntrypoint(import.meta.url, main, TOOL);

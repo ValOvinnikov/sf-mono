@@ -12,6 +12,7 @@ export function POST(request: Request): Promise<Response> {
   return handleSignedTenantRequest(request, {
     schema: tenantRequestBodySchema,
     failureEvent: GROWTH_LAYER_LOG.APPLY_START_FAILED,
+    refusal: { acceptsPostgres: true },
     run: async ({ tenantId }) => {
       const { runId } = await start(applyGrowthLayerOnUpgrade, [tenantId]);
       return respond(HTTP_STATUS.ACCEPTED, { runId });

@@ -22,8 +22,9 @@ import {
   type TKeptSamples,
   toKeptSample,
 } from './kept-sample';
+import { purgeChangedCopies } from './purge-changed-copies';
 
-// The worker removes every sample in one Sanity transaction before it answers.
+// The worker removes every sample in one transaction or statement before it answers.
 const SAMPLE_REMOVAL_TIMEOUT_MS = 60_000;
 
 const workerRefusalSchema = z.object({
@@ -86,7 +87,10 @@ export const removeSampleContentAction = async (
     return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
   }
 
-  const { removed, keptEdited, keptReferenced } = parsed.data;
+  const { removed, keptEdited, keptReferenced, changedPublishedCopies } =
+    parsed.data;
+  await purgeChangedCopies(tenantId, changedPublishedCopies);
+
   return {
     outcome: ACTION_OUTCOME.SUCCESS,
     removedCount: removed.length,

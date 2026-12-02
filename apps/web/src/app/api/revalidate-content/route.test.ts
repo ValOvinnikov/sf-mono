@@ -37,6 +37,7 @@ const {
   resolveReferencingModuleTagsMock,
   recordTenantActivityMock,
   toTenantContentContextMock,
+  runPostSideEffectsMock,
   envMock,
 } = vi.hoisted(() => ({
   getTenantByIdMock: vi.fn(),
@@ -44,6 +45,7 @@ const {
   resolveReferencingModuleTagsMock: vi.fn(),
   recordTenantActivityMock: vi.fn(),
   toTenantContentContextMock: vi.fn(),
+  runPostSideEffectsMock: vi.fn(),
   envMock: {} as { SITE_CONFIG_REVALIDATE_SECRET?: string },
 }));
 
@@ -84,6 +86,11 @@ vi.mock(
   () => ({ recordTenantActivity: recordTenantActivityMock }),
 );
 
+vi.mock(
+  '@web/server/revalidate/run-post-side-effects/run-post-side-effects',
+  () => ({ runPostSideEffects: runPostSideEffectsMock }),
+);
+
 const REDIRECT_DOCUMENT_TYPE = 'redirect';
 
 const MOCK_SECRET = faker.string.alphanumeric(32);
@@ -98,6 +105,7 @@ const [MOCK_SLUG, MOCK_PREVIOUS_SLUG] = faker.helpers.uniqueArray(
 const MOCK_POST_PATH = `/${MOCK_TENANT_ID}/${MOCK_SLUG}`;
 const MOCK_MODULE_TAG = `module:${faker.string.uuid()}`;
 const MOCK_REDIRECT_SOURCE = `/${faker.lorem.slug()}`;
+const MOCK_BOOKMARKS_REMOVED = faker.number.int({ min: 2, max: 9 });
 
 const MOCK_STORE_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
 
@@ -145,6 +153,7 @@ describe(POST, () => {
     toTenantContentContextMock.mockReturnValue(MOCK_STORE_CONTEXT);
     deriveRevalidatePathsMock.mockResolvedValue(okResult([MOCK_POST_PATH]));
     resolveReferencingModuleTagsMock.mockResolvedValue([MOCK_MODULE_TAG]);
+    runPostSideEffectsMock.mockResolvedValue(MOCK_BOOKMARKS_REMOVED);
   });
 
   afterEach(() => {
@@ -165,6 +174,7 @@ describe(POST, () => {
         pathPurged: true,
         type: POST_TYPE,
         id: MOCK_POST_ID,
+        bookmarksRemoved: MOCK_BOOKMARKS_REMOVED,
       });
       expect(revalidateTagMock.mock.calls).toEqual(
         withScopedTags(POST_TAGS, MOCK_TENANT_ID).map((tag) => [
@@ -195,6 +205,16 @@ describe(POST, () => {
         tenant: MOCK_STORE_CONTEXT,
       });
       expect(revalidatePathMock).toHaveBeenCalledWith(MOCK_POST_PATH);
+    });
+
+    it("runs the post publish side effects with the tenant's store context", () => {
+      expect(runPostSideEffectsMock).toHaveBeenCalledWith({
+        operation: SANITY_WEBHOOK_OPERATION.UPDATE,
+        type: POST_TYPE,
+        id: MOCK_POST_ID,
+        tenantId: MOCK_TENANT_ID,
+        tenant: MOCK_STORE_CONTEXT,
+      });
     });
 
     it("records the tenant's activity", () => {
@@ -283,6 +303,7 @@ describe(POST, () => {
     const response = await POST(makeRequest(MOCK_REPUBLISH_BODY));
 
     expect(response.status).toBe(HTTP_STATUS.CONFLICT);
+    expect(runPostSideEffectsMock).not.toHaveBeenCalled();
     expect(logger.warn).toHaveBeenCalledWith(
       REVALIDATE_LOG.CONTENT_SANITY_TENANT_REFUSED,
       { tenantId: MOCK_TENANT_ID },

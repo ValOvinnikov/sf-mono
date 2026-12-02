@@ -1,23 +1,31 @@
 import { buildStarterCookieStatement } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { TENANT_STATUS } from '@shinefold/db/constants';
-import { getTenantSanityWriteCredentials } from '@shinefold/db/queries/tenants';
+import {
+  getTenantById,
+  getTenantSanityWriteCredentials,
+} from '@shinefold/db/queries/tenants';
 import { COOKIE_STATEMENT_LOG } from '@worker/constants/cookie-statement';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
+import { seedPostgresCookieStatements } from '@worker/steps/seed-postgres-cookie-statements';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
 import { mockSanityClient } from '@worker/testing/sanity-client/mock-sanity-client';
 import {
   MOCK_SANITY_DATASET,
   MOCK_SANITY_PROJECT_ID,
+  mockPostgresTenant,
   MOCK_TENANT_ID,
+  mockTenant,
 } from '@worker/testing/tenant/fixtures';
 import { atStepAttempt } from '@worker/testing/workflow/step-attempt';
 import { logger } from '@worker/utils/logger/logger';
+import { seedPostgresContentDeps } from '@worker/utils/step-deps/step-deps';
 import { createTenantSanityClient } from '@worker/utils/tenant-sanity-client/tenant-sanity-client';
 
 import { ensureCookieStatementsSeeded } from './ensure-cookie-statements-seeded';
 
 vi.mock('@shinefold/db/queries/tenants');
+vi.mock('@worker/steps/seed-postgres-cookie-statements');
 vi.mock('@worker/utils/tenant-sanity-client/tenant-sanity-client');
 vi.mock('workflow');
 
@@ -29,6 +37,7 @@ const { client, createIfNotExists, commit } = mockSanityClient();
 describe(ensureCookieStatementsSeeded, () => {
   beforeEach(() => {
     atStepAttempt(1);
+    vi.mocked(getTenantById).mockResolvedValue(mockTenant());
     vi.mocked(getTenantSanityWriteCredentials).mockResolvedValue({
       projectId: MOCK_SANITY_PROJECT_ID,
       dataset: MOCK_SANITY_DATASET,
@@ -55,6 +64,19 @@ describe(ensureCookieStatementsSeeded, () => {
       MOCK_LOCALES.map((locale) => [buildStarterCookieStatement(locale)]),
     );
     expect(commit).toHaveBeenCalledOnce();
+  });
+
+  it("creates a Postgres tenant's missing statements, never in Sanity", async () => {
+    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+    await ensureCookieStatementsSeeded(MOCK_TENANT_ID, MOCK_LOCALES);
+
+    expect(seedPostgresCookieStatements).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      MOCK_LOCALES,
+      seedPostgresContentDeps,
+    );
+    expect(createTenantSanityClient).not.toHaveBeenCalled();
   });
 
   it('fails for good without writing when the tenant has no write credentials', async () => {

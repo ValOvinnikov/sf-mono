@@ -3,6 +3,7 @@ import type {
   ISanityImageHotspot,
   TMaybeUndefined,
 } from '@shinefold/config';
+import { toObjectPosition } from '@shinefold/utils/object-position';
 import type {
   TImageLoading,
   TImageMode,
@@ -25,14 +26,12 @@ export interface IStoreImageProps {
   alt: string;
 }
 
-const toPercent = (fraction: number): string => `${fraction * 100}%`;
-
 const toObjectFit = (
   mode: IStoreImageProps['mode'],
-  { x, y }: ISanityImageHotspot,
+  focalPoint: ISanityImageHotspot,
 ): CSSProperties =>
   mode === 'cover'
-    ? { objectFit: mode, objectPosition: `${toPercent(x)} ${toPercent(y)}` }
+    ? { objectFit: mode, objectPosition: toObjectPosition(focalPoint) }
     : { objectFit: mode };
 
 export const StoreImage = ({

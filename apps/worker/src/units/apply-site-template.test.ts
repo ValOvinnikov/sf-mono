@@ -11,7 +11,10 @@ import {
   updateProvisioningStep,
 } from '@shinefold/db/queries/tenants';
 import { errorResult } from '@shinefold/utils/result';
-import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
+import {
+  applyEntitledPostgresGrowthLayer,
+  getEntitledGrowthLayer,
+} from '@worker/steps/entitled-growth-layer';
 import { seedTenantContent } from '@worker/steps/seed-content';
 import { seedPostgresTenantContent } from '@worker/steps/seed-postgres-content';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
@@ -90,7 +93,10 @@ describe(applySiteTemplate, () => {
       ]);
     });
 
-    it('touches neither Sanity nor the Growth layer', () => {
+    it('applies the Growth layer the tenant is entitled to in Postgres, never Sanity', () => {
+      expect(applyEntitledPostgresGrowthLayer).toHaveBeenCalledExactlyOnceWith(
+        tenant,
+      );
       expect(seedTenantContent).not.toHaveBeenCalled();
       expect(getEntitledGrowthLayer).not.toHaveBeenCalled();
     });

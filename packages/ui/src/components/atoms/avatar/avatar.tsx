@@ -1,4 +1,5 @@
-import type { IWithDataTestId } from '@shinefold/config';
+import type { IWithDataTestId, TImageFocalPoint } from '@shinefold/config';
+import { toObjectPosition } from '@shinefold/utils/object-position';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 
 import {
@@ -11,6 +12,7 @@ import {
 export type TAvatarProps = {
   src?: string;
   alt: string;
+  focalPoint?: TImageFocalPoint;
   name: string;
   size?: TAvatarVariants['size'];
   shape?: TAvatarVariants['shape'];
@@ -42,6 +44,7 @@ const getInitials = (name: string): string => {
 export const Avatar = ({
   src,
   alt,
+  focalPoint,
   name,
   size,
   shape,
@@ -61,11 +64,16 @@ export const Avatar = ({
           src={src}
           alt={alt}
           className={avatarImageVariants()}
+          style={
+            focalPoint
+              ? { objectPosition: toObjectPosition(focalPoint) }
+              : undefined
+          }
           onError={onImageError}
         />
       ) : (
         <>
-          <span aria-hidden="true">{initials}</span>
+          <span aria-hidden={true}>{initials}</span>
           {alt && <span className={avatarNameVariants()}>{alt}</span>}
         </>
       )}

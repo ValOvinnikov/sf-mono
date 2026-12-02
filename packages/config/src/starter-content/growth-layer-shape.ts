@@ -1,5 +1,5 @@
 import type { TStarterPlaceholderImage } from '@shinefold/config/constants';
-import type { Template_home } from '@shinefold/config/sanity/generated/types';
+import type { Template_home } from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterDocumentUnion } from './starter-document';
 import type { TStarterModuleSlot } from './starter-document-shape';

@@ -1,5 +1,5 @@
 import { BRAND_VARIANT, HERO_VARIANT } from '@shinefold/config/constants';
-import type { Module_heroStatement } from '@shinefold/config/sanity/generated/types';
+import type { Module_heroStatement } from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterModule } from './starter-document';
 import { localizedString, moduleHeadingBlock } from './starter-fields';

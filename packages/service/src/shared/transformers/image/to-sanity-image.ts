@@ -88,10 +88,11 @@ export function toSanityImage(
   raw: TRawSanityImageInput | null | undefined,
 ): TMaybeUndefined<ISanityImage> {
   if (!raw?.asset) return undefined;
-  const { _id, url, metadata } = raw.asset;
+  const { _id, _updatedAt, url, metadata } = raw.asset;
 
   return {
     assetId: _id,
+    assetUpdatedAt: _updatedAt,
     url,
     alt: raw.alt ?? '',
     hotspot: toHotspot(raw.hotspot) ?? toFocalPointHotspot(metadata),

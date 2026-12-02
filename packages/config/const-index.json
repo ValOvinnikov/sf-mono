@@ -7244,6 +7244,12 @@
         "file": "packages/db/src/constants/content.ts"
       },
       {
+        "ref": "CONTENT_ASSET_TRASH_REFUSAL.NOT_FOUND",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      },
+      {
         "ref": "MEMBERSHIP_REMOVAL_OUTCOME.NOT_FOUND",
         "scope": "db",
         "from": "@shinefold/db/constants",
@@ -8372,6 +8378,20 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "IN_USE": [
+      {
+        "ref": "CONTENT_ASSET_TRASH_REFUSAL.IN_USE",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      },
+      {
+        "ref": "DOMAIN_AVAILABILITY.IN_USE",
+        "scope": "app:platform",
+        "from": "@platform/constants/domain",
+        "file": "apps/platform/src/constants/domain.ts"
       }
     ],
     "STARTED": [
@@ -10368,6 +10388,30 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.revalidate_error": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.REVALIDATE_ERROR",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.revalidate_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.REVALIDATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.revalidate_skipped": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.REVALIDATE_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "status": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.STATUS",
@@ -11081,14 +11125,6 @@
     "VERIFIED": [
       {
         "ref": "DOMAIN_VERIFICATION_STATUS.VERIFIED",
-        "scope": "app:platform",
-        "from": "@platform/constants/domain",
-        "file": "apps/platform/src/constants/domain.ts"
-      }
-    ],
-    "IN_USE": [
-      {
-        "ref": "DOMAIN_AVAILABILITY.IN_USE",
         "scope": "app:platform",
         "from": "@platform/constants/domain",
         "file": "apps/platform/src/constants/domain.ts"
@@ -12951,6 +12987,14 @@
     "/api/sample-content/remove": [
       {
         "ref": "SAMPLE_CONTENT_PATH.REMOVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "sample_content.changed_copies_invalid": [
+      {
+        "ref": "SAMPLE_CONTENT_LOG.CHANGED_COPIES_INVALID",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"

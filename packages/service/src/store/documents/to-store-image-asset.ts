@@ -21,11 +21,13 @@ export function toStoreImageAsset({
   height,
   focalPoint,
   createdAt,
+  updatedAt,
 }: TStoreAssetRow): TContentDocument {
   return {
     _id: id,
     _type: 'sanity.imageAsset',
     _createdAt: createdAt.toISOString(),
+    _updatedAt: updatedAt.toISOString(),
     url,
     mimeType: mediaType,
     size: sizeBytes,

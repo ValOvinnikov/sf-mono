@@ -7,6 +7,7 @@ import type { TContentAssetFile } from '@shinefold/db/queries/content-assets/rep
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets/update-content-asset-focal-point';
 import * as schema from '@shinefold/db/schema';
 import type { TNewContentAsset } from '@shinefold/db/schema/content-assets';
+import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -28,6 +29,7 @@ export const MOCK_ALT_TEXT = {
 export const MOCK_TRANSLATED_ALT_TEXT = {
   [LOCALE_ISO_CODES.NL]: 'Een vuurtoren',
 };
+export const MOCK_TRASHED_ASSET_STATE = { deletedAt: MOCK_DELETED_AT };
 export const MOCK_FOCAL_POINT: TFocalPoint = { x: 0.25, y: 0.75 };
 export const MOCK_MEDIA_FIRST_PAGE: TContentAssetsPageRequest = {
   search: '',

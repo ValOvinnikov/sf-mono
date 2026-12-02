@@ -1,11 +1,15 @@
-import type { PORTABLE_TEXT_BLOCK_TYPE, TMaybeNull } from '@shinefold/config';
+import type {
+  PORTABLE_TEXT_BLOCK_TYPE,
+  TImageFocalPoint,
+  TMaybeNull,
+} from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
-import type { TImageFocalPoint } from '@shinefold/service/shared/types/image/image-focal-point';
 
 export const sanityImageAssetFragment = q
   .fragmentForType<'sanity.imageAsset'>()
   .project((sub) => ({
     _id: true,
+    _updatedAt: true,
     url: sub.field('url').notNull(),
     metadata: sub
       .field('metadata')

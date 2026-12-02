@@ -2,7 +2,7 @@ import {
   BRAND_VARIANT,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
-import type { Module_postRelated } from '@shinefold/config/sanity/generated/types';
+import type { Module_postRelated } from '@shinefold/config/content-model/generated/content-types';
 
 import type { TQaDocumentUnion, TQaPost } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';

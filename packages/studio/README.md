@@ -18,9 +18,9 @@ Studio from one deployment.
 
 - **Depends on:** `@shinefold/config`, `@shinefold/utils`
 - **Consumed by:** `apps/platform` (via the exported `StudioMount`
-  component); every other layer only ever consumes the generated types this
-  package produces in `packages/config/src/sanity/generated/`, not the
-  package itself
+  component); no other layer reads this package or its typegen output in
+  `packages/config/src/sanity/generated/`, the baseline read only by the
+  coverage check until cutover
 - **Never imports:** `@shinefold/service`, `@shinefold/ui`, `@shinefold/db`, `@shinefold/auth`,
   or any app
 - **The one package permitted a `'use client'` directive.** Every other rule
@@ -126,10 +126,12 @@ package's checks alongside every other workspace's, via Turborepo.
 
 `pnpm --filter @shinefold/studio typegen` extracts the schema and regenerates
 `packages/config/src/sanity/generated/schema.json` and `types.ts`. Those
-generated files are committed and are the single source of truth for content
-shapes everywhere downstream — never hand-edit them and never hand-redeclare
-a content shape elsewhere. If a generated type looks wrong, the schema here
-is wrong; fix it in `src/schema-types/` and re-run typegen.
+generated files are committed and are the baseline read only by the coverage
+check until cutover; every layer reads content shapes from
+`packages/config/src/content-model/generated/content-types.ts`, generated
+from the content model. Never hand-edit either, and never hand-redeclare a
+content shape elsewhere. If a baseline type looks wrong, the schema here is
+wrong; fix it in `src/schema-types/` and re-run typegen.
 
 ## Human-gated operations
 

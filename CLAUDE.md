@@ -108,9 +108,10 @@ graph is acyclic
   usable from an Auth.js callback with no request context. Operator-alert copy
   stays hardcoded and must never become tenant-editable. See
   `.claude/agents/email.md`.
-- Content shapes come from the generated Sanity types in `@shinefold/config`
-  (`packages/config/src/sanity/generated/types.ts`, produced by typegen) —
-  never hand-redeclared.
+- Content shapes come from the content types `@shinefold/config` generates
+  from the content model
+  (`packages/config/src/content-model/generated/content-types.ts`, produced by
+  typegen) — never hand-redeclared.
 
 ## Start here for any non-trivial task
 

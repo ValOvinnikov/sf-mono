@@ -5,6 +5,7 @@ export const SAMPLE_CONTENT_PATH = {
 } as const;
 
 export const SAMPLE_CONTENT_LOG = {
+  CHANGED_COPIES_INVALID: 'sample_content.changed_copies_invalid',
   REMOVAL_FAILED: 'sample_content.removal_failed',
   REMOVAL_RESPONSE_INVALID: 'sample_content.removal_response_invalid',
 } as const;

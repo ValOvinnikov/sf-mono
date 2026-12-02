@@ -117,6 +117,7 @@ describe(createStoreDocumentSource, () => {
           width: MOCK_ASSET_ROW.width,
           height: MOCK_ASSET_ROW.height,
           createdAt: MOCK_ASSET_ROW.createdAt,
+          updatedAt: MOCK_ASSET_ROW.updatedAt,
         },
       ],
     });

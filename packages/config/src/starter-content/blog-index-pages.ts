@@ -10,7 +10,7 @@ import type {
   Page_topicIndex,
   Template_tagIndex,
   Template_topicIndex,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterCopy } from './copy/starter-copy';
 import type {

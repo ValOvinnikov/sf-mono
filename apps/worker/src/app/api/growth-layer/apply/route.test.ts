@@ -1,4 +1,5 @@
 import { HTTP_STATUS } from '@shinefold/config/constants';
+import { getTenantById } from '@shinefold/db/queries/tenants';
 import { GROWTH_LAYER_LOG } from '@worker/constants/growth-layer';
 import {
   MOCK_ENQUEUE_SECRET,
@@ -8,7 +9,10 @@ import { mockSignedRequest } from '@worker/testing/enqueue/sign-enqueue-request'
 import { MOCK_QUEUE_DOWN } from '@worker/testing/outage/fixtures';
 import { MOCK_RUN_ID } from '@worker/testing/run/fixtures';
 import { arrangeSignedWritableTenant } from '@worker/testing/signed-tenant-request/fixtures';
-import { MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  mockPostgresTenant,
+  MOCK_TENANT_ID,
+} from '@worker/testing/tenant/fixtures';
 import { logger } from '@worker/utils/logger/logger';
 import { applyGrowthLayerOnUpgrade } from '@worker/workflows/apply-growth-layer-on-upgrade';
 import { start } from 'workflow/api';
@@ -31,15 +35,25 @@ function applyRequest(): Request {
 describe('POST /api/growth-layer/apply', () => {
   beforeEach(() => {
     arrangeSignedWritableTenant();
+    vi.mocked(start).mockResolvedValue({ runId: MOCK_RUN_ID } as never);
   });
 
   it('starts the Growth layer run for the tenant and answers with its id', async () => {
-    vi.mocked(start).mockResolvedValue({ runId: MOCK_RUN_ID } as never);
-
     const response = await POST(applyRequest());
 
     expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
     await expect(response.json()).resolves.toEqual({ runId: MOCK_RUN_ID });
+    expect(start).toHaveBeenCalledWith(applyGrowthLayerOnUpgrade, [
+      MOCK_TENANT_ID,
+    ]);
+  });
+
+  it('starts the Growth layer run for a Postgres tenant', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+    const response = await POST(applyRequest());
+
+    expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
     expect(start).toHaveBeenCalledWith(applyGrowthLayerOnUpgrade, [
       MOCK_TENANT_ID,
     ]);
