@@ -10,10 +10,6 @@ import {
   type TNamedField,
 } from '@shinefold/config/content-model/format';
 import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
-import {
-  listStarterAndQaFixtureSets,
-  findFixtureProblems,
-} from '@shinefold/config/testing/content-model/starter-fixture-documents';
 
 import {
   CONTENT_TYPE_KIND,
@@ -89,11 +85,4 @@ describe('pageContentTypes', () => {
       ),
     ).toBe(false);
   });
-
-  it.each(listStarterAndQaFixtureSets())(
-    'accepts every page of the $name fixture in $locale',
-    (set) => {
-      expect(findFixtureProblems(set, PAGE_TYPE_NAMES)).toStrictEqual([]);
-    },
-  );
 });

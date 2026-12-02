@@ -1,4 +1,8 @@
+import { pageContentTypes } from '@shinefold/config/content-model/pages/registry';
+import { templateContentTypes } from '@shinefold/config/content-model/templates/registry';
+import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import { mockFixtureDocumentCases } from '@shinefold/config/testing/content-model/fixture-documents';
+import { mockUnseededPageDocuments } from '@shinefold/config/testing/content-model/unseeded-page-documents';
 
 import {
   type TContentType,
@@ -8,17 +12,26 @@ import {
 import { explainerModuleContentTypes } from './explainers/registry';
 import { heroModuleContentTypes } from './heroes/registry';
 
-const FIXTURE_CASES = mockFixtureDocumentCases();
+const FIXTURE_CASES = [
+  ...mockFixtureDocumentCases(),
+  {
+    case: 'the pages no starter content seeds',
+    documents: mockUnseededPageDocuments(),
+    context: mockContentModelContext(),
+  },
+];
 
-const MODULE_FAMILIES = [
-  { family: 'hero', types: heroModuleContentTypes },
-  { family: 'explainer', types: explainerModuleContentTypes },
+const CONTENT_FAMILIES = [
+  { family: 'hero modules', types: heroModuleContentTypes },
+  { family: 'explainer modules', types: explainerModuleContentTypes },
+  { family: 'pages', types: pageContentTypes },
+  { family: 'templates', types: templateContentTypes },
 ];
 
 const toNames = (types: readonly TContentType[]) =>
   new Set(types.map(({ name }) => name));
 
-describe.each(MODULE_FAMILIES)('the $family modules', ({ types }) => {
+describe.each(CONTENT_FAMILIES)('the $family', ({ types }) => {
   const names = toNames(types);
 
   it.each(FIXTURE_CASES)(

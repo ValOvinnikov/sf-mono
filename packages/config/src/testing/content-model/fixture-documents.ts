@@ -15,10 +15,13 @@ import {
   QA_FIXTURE,
   SITE_TYPE,
   type TLocaleIsoCode,
+  type TSiteType,
 } from '@shinefold/config/constants';
-import type {
-  TContentModelContext,
-  TContentValue,
+import {
+  MODULES_FIELD,
+  readMembers,
+  type TContentModelContext,
+  type TContentValue,
 } from '@shinefold/config/content-model';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
 
@@ -33,6 +36,8 @@ type TFixtureDocumentCase = {
 };
 
 const MOCK_SITE_NAME = 'Fixture Site';
+
+const HOME_TEMPLATE_TYPE = 'template_home';
 
 const toEntitledContext = (defaultLanguage: TLocaleIsoCode) =>
   mockContentModelContext({
@@ -49,23 +54,48 @@ const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
 const toDocumentLanguage = (documents: readonly TFixtureDocument[]) =>
   documents.map(({ language }) => language).find(isLocaleValue);
 
+const withHomeSlots = (
+  documents: readonly TFixtureDocument[],
+  slots: readonly unknown[],
+): TFixtureDocument[] =>
+  documents.map((document) =>
+    document._type === HOME_TEMPLATE_TYPE
+      ? {
+          ...document,
+          [MODULES_FIELD]: [...readMembers(document[MODULES_FIELD]), ...slots],
+        }
+      : document,
+  );
+
+const toStarterDocuments = (siteType: TSiteType, locale: TLocaleIsoCode) => {
+  const starter = buildStarterDocuments({
+    siteType,
+    locale,
+    siteName: MOCK_SITE_NAME,
+    publishedAt: MOCK_PUBLISHED_AT,
+  });
+  const layer = buildGrowthLayer({
+    siteType,
+    locale,
+    placeholderImages: MOCK_PLACEHOLDER_IMAGES,
+  });
+
+  return layer
+    ? [
+        ...withHomeSlots(
+          starter,
+          layer.homeSlots.map(({ slot }) => slot),
+        ),
+        ...layer.documents,
+      ]
+    : starter;
+};
+
 const starterCases = (): TFixtureDocumentCase[] =>
   values(SITE_TYPE).flatMap((siteType) =>
     values(LOCALE_ISO_CODES).map((locale) => ({
       case: `${siteType} in ${locale}`,
-      documents: [
-        ...buildStarterDocuments({
-          siteType,
-          locale,
-          siteName: MOCK_SITE_NAME,
-          publishedAt: MOCK_PUBLISHED_AT,
-        }),
-        ...(buildGrowthLayer({
-          siteType,
-          locale,
-          placeholderImages: MOCK_PLACEHOLDER_IMAGES,
-        })?.documents ?? []),
-      ],
+      documents: toStarterDocuments(siteType, locale),
       context: toEntitledContext(locale),
     })),
   );
