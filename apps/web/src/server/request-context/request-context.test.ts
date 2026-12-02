@@ -8,6 +8,7 @@ import { TENANT_PROVISIONING_STATUS } from '@shinefold/db';
 import { SUSPENSION_REASON, TENANT_STATUS } from '@shinefold/db/constants';
 import { REQUEST_CONTEXT_LOG } from '@web/constants/request-context';
 import { DRAFT_PREVIEW_MARKER } from '@web/server/draft-preview/constants/constants';
+import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
 import { UNRESOLVED_TENANT_PLACEHOLDER } from '@web/server/tenant/constants/constants';
 import { setMockEnv } from '@web/testing/server/infra/set-mock-env';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
@@ -21,11 +22,7 @@ import {
 import { PRODUCTION_DATASET } from '@web/utils/is-production-environment';
 import { setRequestLocale } from 'next-intl/server';
 
-import {
-  getNotFoundContext,
-  peekVoiceTenant,
-  type TRequestContext,
-} from './request-context';
+import { getNotFoundContext, peekVoiceTenant } from './request-context';
 import type * as TModule from './request-context';
 
 faker.seed(6010);

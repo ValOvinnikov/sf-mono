@@ -1,4 +1,4 @@
-import type { TRequestContext } from '@web/server/request-context/request-context';
+import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
 import type { TNotFoundContext } from '@web/server/request-context/to-not-found-context/to-not-found-context';
 import {
   MOCK_NOT_FOUND_CONTEXT,

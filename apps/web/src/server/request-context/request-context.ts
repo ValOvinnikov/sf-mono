@@ -1,38 +1,23 @@
 import type { TLocaleIsoCode, TMaybeUndefined } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TTenant } from '@shinefold/db/schema/tenants';
-import type { TTenantSanityContext } from '@shinefold/service';
 import { REQUEST_CONTEXT_LOG } from '@web/constants/request-context';
 import { routing } from '@web/i18n/routing';
-import { hasDraftPreviewToken } from '@web/server/draft-preview/has-draft-preview-token/has-draft-preview-token';
 import { parseTenantSegment } from '@web/server/draft-preview/parse-tenant-segment/parse-tenant-segment';
+import {
+  buildRequestContext,
+  type TRequestContext,
+} from '@web/server/request-context/build-request-context/build-request-context';
 import {
   type TNotFoundContext,
   toNotFoundContext,
 } from '@web/server/request-context/to-not-found-context/to-not-found-context';
-import { toSanityContext } from '@web/server/request-context/to-sanity-context/to-sanity-context';
-import { isOperatorSuspended } from '@web/server/tenant/operator-suspension/operator-suspension';
-import { isTenantServable } from '@web/server/tenant/resolve-tenant/resolve-tenant';
-import { toTenantBaseUrl } from '@web/server/tenant/tenant-base-url/tenant-base-url';
-import { selectTenantLiveLocales } from '@web/server/tenant/tenant-live-locales/tenant-live-locales';
 import { isValidTenantId } from '@web/utils/is-tenant-shaped-path-segment';
 import { logger } from '@web/utils/logger/logger';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { cache } from 'react';
-
-export type TRequestContext = {
-  tenantId: TMaybeUndefined<string>;
-  tenantName: TMaybeUndefined<string>;
-  locale: TLocaleIsoCode;
-  sanityContext: TTenantSanityContext;
-  metadataBase: TMaybeUndefined<URL>;
-  defaultLocale: TMaybeUndefined<TLocaleIsoCode>;
-  liveLocales: TMaybeUndefined<TLocaleIsoCode[]>;
-  isOperatorSuspended: boolean;
-  isDraftPreview: boolean;
-};
 
 type TRouteParams = { tenant: string; locale: string };
 
@@ -69,42 +54,6 @@ const loadTenantRowOnce = (
 ): Promise<TMaybeUndefined<TTenant>> =>
   (store.tenantRow ??= loadTenantRow(tenantId));
 
-const toMetadataBase = (
-  row: TMaybeUndefined<TTenant>,
-): TMaybeUndefined<URL> => {
-  const isServable = row && !row.deprovisionedAt && isTenantServable(row);
-  const baseUrl = toTenantBaseUrl(isServable ? row : undefined);
-
-  return baseUrl ? new URL(baseUrl) : undefined;
-};
-
-const buildRequestContext = async (
-  store: TRequestContextStore,
-  tenantId: TMaybeUndefined<string>,
-  locale: TLocaleIsoCode,
-  isDraftPreview: boolean,
-): Promise<TRequestContext> => {
-  if (isDraftPreview && !(tenantId && (await hasDraftPreviewToken(tenantId)))) {
-    notFound();
-  }
-  const row = await loadTenantRowOnce(store, tenantId);
-
-  return {
-    tenantId,
-    tenantName: row?.name,
-    locale,
-    sanityContext: {
-      ...toSanityContext(tenantId, row, isDraftPreview),
-      locale,
-    },
-    metadataBase: toMetadataBase(row),
-    defaultLocale: row?.locale,
-    liveLocales: row && (await selectTenantLiveLocales(row)),
-    isOperatorSuspended: Boolean(row && isOperatorSuspended(row)),
-    isDraftPreview,
-  };
-};
-
 /** Must run first in every `[tenant]/[locale]` layout, page and `generateMetadata`; only the shared layout and the draft routes accept a draft preview segment. */
 export const enterRequestContext = async (
   params: Promise<TRouteParams>,
@@ -131,7 +80,7 @@ export const enterRequestContext = async (
   } else {
     store.entry = { tenantId, locale };
     store.context = buildRequestContext(
-      store,
+      () => loadTenantRowOnce(store, tenantId),
       tenantId,
       locale,
       isDraftPreview,

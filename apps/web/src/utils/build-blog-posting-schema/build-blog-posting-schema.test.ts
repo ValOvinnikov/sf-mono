@@ -1,11 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_BCP47_TAGS, LOCALE_ISO_CODES, routes } from '@shinefold/config';
-import {
-  type TPostDetail,
-  type TSanityProjectRef,
-  urlForSanityImage,
-} from '@shinefold/service';
+import { type TPostDetail, urlForSanityImage } from '@shinefold/service';
 import { MOCK_POST_DETAIL } from '@web/testing/pages/blog-post-page/fixtures';
+import { MOCK_TENANT_SANITY_CONTEXT } from '@web/testing/shared/tenant/fixtures';
 
 import { buildBlogPostingSchema } from './build-blog-posting-schema';
 
@@ -19,11 +16,6 @@ const [MOCK_FIRST_TAG_TITLE, MOCK_SECOND_TAG_TITLE] = faker.helpers.uniqueArray(
   2,
 );
 
-const MOCK_PROJECT: TSanityProjectRef = {
-  projectId: faker.string.alphanumeric(8),
-  dataset: faker.lorem.word(),
-};
-
 const { EN, NL } = LOCALE_ISO_CODES;
 const DEFAULT_LANGUAGE = { locale: EN, defaultLocale: EN };
 
@@ -33,7 +25,7 @@ const buildInDefaultLanguage = (overrides: Partial<TPostDetail> = {}) =>
   buildBlogPostingSchema(
     { ...MOCK_POST_DETAIL, ...overrides },
     new URL(MOCK_BASE_URL),
-    MOCK_PROJECT,
+    MOCK_TENANT_SANITY_CONTEXT,
     DEFAULT_LANGUAGE,
   );
 
@@ -46,7 +38,10 @@ describe(buildBlogPostingSchema, () => {
       '@type': 'BlogPosting',
       headline: title,
       description: excerpt,
-      image: urlForSanityImage(MOCK_POST_DETAIL.heroImage!, MOCK_PROJECT),
+      image: urlForSanityImage(
+        MOCK_POST_DETAIL.heroImage!,
+        MOCK_TENANT_SANITY_CONTEXT,
+      ),
       datePublished: publishedAt,
       dateModified: publishedAt,
       author: { '@type': 'Person', name: author.name },
@@ -93,7 +88,7 @@ describe(buildBlogPostingSchema, () => {
     const schema = buildBlogPostingSchema(
       MOCK_POST_DETAIL,
       undefined,
-      MOCK_PROJECT,
+      MOCK_TENANT_SANITY_CONTEXT,
       DEFAULT_LANGUAGE,
     );
 
@@ -107,7 +102,7 @@ describe(buildBlogPostingSchema, () => {
       schema = buildBlogPostingSchema(
         { ...MOCK_POST_DETAIL, slug: MOCK_NL_POST_SLUG },
         new URL(MOCK_CUSTOM_DOMAIN_URL),
-        MOCK_PROJECT,
+        MOCK_TENANT_SANITY_CONTEXT,
         { locale: NL, defaultLocale: EN },
       );
     });

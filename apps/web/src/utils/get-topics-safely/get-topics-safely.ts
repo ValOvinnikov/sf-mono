@@ -1,6 +1,6 @@
 import {
   service,
-  type TTenantSanityContext,
+  type TTenantContentContext,
   type TTopicsList,
 } from '@shinefold/service';
 import { TOPIC_LOG } from '@web/constants/topic';
@@ -8,7 +8,7 @@ import { logger } from '@web/utils/logger/logger';
 
 /** Decorative navigation: a failure must never 404 the page. */
 export const getTopicsSafely = async (
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TTopicsList> => {
   const result = await service.entities.topics.v1.getTopics(tenant);
 
