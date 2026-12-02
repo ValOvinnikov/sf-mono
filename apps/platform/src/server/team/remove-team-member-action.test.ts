@@ -25,6 +25,7 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import {
+  CONTENT_SOURCE,
   MEMBERSHIP_REMOVAL_OUTCOME,
   MEMBERSHIP_ROLE,
   type TMembershipRole,
@@ -90,6 +91,20 @@ describe(removeTeamMemberAction, () => {
       expect(revokeMemberStudioAccess).not.toHaveBeenCalled();
     },
   );
+
+  it('removes an editor on a Postgres site with no revoke and no log', async () => {
+    vi.mocked(requireTenantMembership).mockResolvedValue(
+      mockMembershipContext(
+        mockReadyTenant({ contentSource: CONTENT_SOURCE.POSTGRES }),
+      ),
+    );
+
+    expect(await remove()).toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
+    expect(removeMembership).toHaveBeenCalledOnce();
+    expect(revokeMemberStudioAccess).not.toHaveBeenCalled();
+    expect(logger.warn).not.toHaveBeenCalled();
+    expect(logger.error).not.toHaveBeenCalled();
+  });
 
   it('logs, without a revoke, an editor whose address cannot be read', async () => {
     vi.mocked(memberships.getMemberStudioIdentity).mockResolvedValue({

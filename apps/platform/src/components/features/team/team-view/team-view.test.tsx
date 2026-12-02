@@ -47,6 +47,7 @@ const MOCK_READER_EMAIL = 'reader@example.com';
 const MOCK_PENDING_EMAIL = 'pending@example.com';
 const MOCK_LOCKED_EMAIL = 'locked@example.com';
 const UPGRADE = 'Upgrade';
+const STUDIO_ACCESS_COLUMN = 'Studio access';
 
 const setup = customRender(TeamView, {
   tenantId: MOCK_TENANT_ID,
@@ -96,7 +97,7 @@ describe(`<${TeamView.name}/>`, () => {
     const invite = screen.getByRole('button', { name: INVITE_EDITOR });
 
     expect(notice).toBeVisible();
-    expect(invite).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+    expect(invite).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
     expect(invite).toHaveAttribute(
       ARIA_ATTRIBUTE.DESCRIBEDBY,
       TEAM_SEAT_NOTICE_ID,
@@ -381,6 +382,47 @@ describe(`<${TeamView.name}/>`, () => {
       MOCK_MEMBER_ID,
     );
     expect(toast).toBeVisible();
+  });
+
+  describe('on a site with no Studio', () => {
+    beforeEach(() => {
+      setup({
+        team: mockTeamViewModel({
+          hasStudioAccess: false,
+          hasEditor: true,
+          members: [mockTeamOwnerRow(), mockTeamMemberRow()],
+          invites: [mockTeamInviteRow()],
+        }),
+      });
+    });
+
+    it('lists people with their role but no Studio access column or state', () => {
+      const member = screen.getByText(MOCK_MEMBER_EMAIL);
+      const accessHeaders = screen.queryAllByRole('columnheader', {
+        name: STUDIO_ACCESS_COLUMN,
+      });
+      const badges = screen.queryAllByText(/Ready|Starts once they join/);
+
+      expect(member).toBeVisible();
+      expect(accessHeaders).toEqual([]);
+      expect(badges).toEqual([]);
+    });
+
+    it('offers Remove and Cancel invite but no Check now or Resend invite', () => {
+      const remove = screen.getByRole('button', {
+        name: `Remove ${MOCK_MEMBER_EMAIL}`,
+      });
+      const cancel = screen.getByRole('button', {
+        name: `Cancel invite to ${MOCK_INVITEE_EMAIL}`,
+      });
+      const checkNow = screen.queryByRole('button', { name: /^Check now/ });
+      const resend = screen.queryByRole('button', { name: /^Resend invite/ });
+
+      expect(remove).toBeVisible();
+      expect(cancel).toBeVisible();
+      expect(checkNow).not.toBeInTheDocument();
+      expect(resend).not.toBeInTheDocument();
+    });
   });
 
   it('lists a pending invite with its Cancel invite', () => {
