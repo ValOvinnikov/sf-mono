@@ -1711,10 +1711,14 @@ the tenant's `defaultLocale` and `liveLocales` — which callers destructure;
 it holds stored values only, never flags derived from them, and throws an
 error naming `enterRequestContext()` when read before entry. The row
 read includes archived rows (the base URL applies `isTenantServable` and a
-`deprovisionedAt` check itself), and the credentials come from `@shinefold/db`'s
-`toTenantSanityCredentials(row)`, which `getTenantSanityCredentials` also
-uses. Resolution: no tenant serves the platform project; a tenant without credentials 404s in production and falls
-back to the platform project elsewhere.
+`deprovisionedAt` check itself), and `toTenantContentContext(row)` turns it into
+the content context for the tenant's `contentSource`: Sanity credentials from
+`@shinefold/db`'s `toTenantSanityCredentials(row)` (which
+`getTenantSanityCredentials` also uses) for `SANITY`, a store context over the
+tenant's own documents for `POSTGRES`. Resolution: no tenant serves the
+platform project; a `POSTGRES` tenant never falls back; a `SANITY` tenant
+without credentials 404s in production and falls back to the platform project
+elsewhere.
 
 `app/global-not-found.tsx` (formerly the root `app/not-found.tsx`) serves
 URLs that match no route. It has no `[tenant]` route param to thread even

@@ -7,7 +7,7 @@ import {
 } from '@shinefold/config';
 import {
   type TPostDetail,
-  type TSanityProjectRef,
+  type TTenantContentContext,
   urlForSanityImage,
 } from '@shinefold/service';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -35,7 +35,7 @@ type TBlogPostingLanguage = {
 export const buildBlogPostingSchema = (
   post: TPostDetail,
   base: TMaybeUndefined<URL>,
-  project: TSanityProjectRef,
+  context: TTenantContentContext,
   { locale, defaultLocale }: TBlogPostingLanguage,
 ): TMaybeUndefined<TBlogPostingSchema> => {
   if (!base) return undefined;
@@ -46,7 +46,7 @@ export const buildBlogPostingSchema = (
     headline: post.title,
     description: post.excerpt,
     image: post.heroImage
-      ? urlForSanityImage(post.heroImage, project)
+      ? urlForSanityImage(post.heroImage, context)
       : undefined,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,

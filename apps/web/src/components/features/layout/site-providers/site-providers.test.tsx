@@ -39,7 +39,8 @@ vi.mock('@web/server/site-config/get-site-config/get-site-config', () => ({
   getSiteConfig: vi.fn(),
 }));
 
-vi.mock('@shinefold/service', () => ({
+vi.mock('@shinefold/service', async () => ({
+  ...(await vi.importActual('@shinefold/service/store/context/context')),
   getSanityImageBaseUrl: () => 'https://cdn.sanity.io/images/p/d/',
 }));
 

@@ -6,9 +6,12 @@ import {
 } from '@shinefold/config/constants';
 import { TENANT_PROVISIONING_STATUS } from '@shinefold/db';
 import { SUSPENSION_REASON, TENANT_STATUS } from '@shinefold/db/constants';
+import { mockTenantSanityCredentials } from '@shinefold/db/testing/tenant-sanity-credentials/fixtures';
 import { REQUEST_CONTEXT_LOG } from '@web/constants/request-context';
 import { DRAFT_PREVIEW_MARKER } from '@web/server/draft-preview/constants/constants';
+import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
 import { UNRESOLVED_TENANT_PLACEHOLDER } from '@web/server/tenant/constants/constants';
+import { MOCK_DEVELOPMENT_DATASET } from '@web/testing/server/infra/datasets';
 import { setMockEnv } from '@web/testing/server/infra/set-mock-env';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { withMemoizingReactCache } from '@web/testing/shared/react-cache/memoizing-react-cache';
@@ -21,11 +24,7 @@ import {
 import { PRODUCTION_DATASET } from '@web/utils/is-production-environment';
 import { setRequestLocale } from 'next-intl/server';
 
-import {
-  getNotFoundContext,
-  peekVoiceTenant,
-  type TRequestContext,
-} from './request-context';
+import { getNotFoundContext, peekVoiceTenant } from './request-context';
 import type * as TModule from './request-context';
 
 faker.seed(6010);
@@ -65,7 +64,6 @@ vi.mock(
   () => ({ hasDraftPreviewToken: hasDraftPreviewTokenMock }),
 );
 
-const DEVELOPMENT_DATASET = 'development';
 const NO_TENANT_ENTERED = 'with no tenant entered';
 
 const MOCK_UNSERVED_LOCALE = faker.string.alpha(8);
@@ -78,12 +76,7 @@ const MOCK_PLATFORM_CONTEXT = {
   token: faker.string.alphanumeric(24),
 };
 
-const MOCK_TENANT_CREDENTIALS = {
-  projectId: faker.string.alphanumeric(8),
-  dataset: faker.lorem.word(),
-  token: faker.string.alphanumeric(24),
-  defaultLocale: LOCALE_ISO_CODES.EN,
-};
+const MOCK_TENANT_CREDENTIALS = mockTenantSanityCredentials();
 
 const MOCK_SERVABLE_TENANT = mockTenant({
   sanityReadTokenEncrypted: faker.string.alphanumeric(32),
@@ -284,7 +277,7 @@ describe('request-context', () => {
 
     it('falls back to the platform project outside production', async () => {
       toTenantSanityCredentialsMock.mockReturnValue(undefined);
-      setMockEnv({ NEXT_PUBLIC_SANITY_DATASET: DEVELOPMENT_DATASET });
+      setMockEnv({ NEXT_PUBLIC_SANITY_DATASET: MOCK_DEVELOPMENT_DATASET });
 
       const { sanityContext } = await enterAndRead(
         MOCK_TENANT_ID,
@@ -346,7 +339,7 @@ describe('request-context', () => {
 
     it('throws a 404 outside production for a tenant without credentials', async () => {
       toTenantSanityCredentialsMock.mockReturnValue(undefined);
-      setMockEnv({ NEXT_PUBLIC_SANITY_DATASET: DEVELOPMENT_DATASET });
+      setMockEnv({ NEXT_PUBLIC_SANITY_DATASET: MOCK_DEVELOPMENT_DATASET });
 
       await expect(
         enterAndRead(MOCK_DRAFT_TENANT_SEGMENT, LOCALE_ISO_CODES.EN, true),
@@ -355,7 +348,7 @@ describe('request-context', () => {
   });
 
   it('never queries a tenant id that is not UUID-shaped', async () => {
-    setMockEnv({ NEXT_PUBLIC_SANITY_DATASET: DEVELOPMENT_DATASET });
+    setMockEnv({ NEXT_PUBLIC_SANITY_DATASET: MOCK_DEVELOPMENT_DATASET });
 
     await enterAndRead(MOCK_NON_UUID_TENANT, LOCALE_ISO_CODES.EN);
 

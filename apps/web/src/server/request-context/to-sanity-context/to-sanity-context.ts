@@ -1,28 +1,23 @@
 import type { TMaybeUndefined } from '@shinefold/config';
-import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
-import { queries } from '@shinefold/db';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import {
   getPlatformSanityContext,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service';
+import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { isProductionEnvironment } from '@web/utils/is-production-environment';
 import { notFound } from 'next/navigation';
 
-/** A draft preview reads only the tenant's own project, never the platform fallback. */
+/** A draft preview reads only the tenant's own content, never the platform fallback. */
 export const toSanityContext = (
   tenantId: TMaybeUndefined<string>,
   row: TMaybeUndefined<TTenant>,
   isDraftPreview: boolean,
-): TTenantSanityContext => {
+): TTenantContentContext => {
   if (!tenantId) return getPlatformSanityContext();
 
-  const credentials = row && queries.tenants.toTenantSanityCredentials(row);
-  if (credentials) {
-    return isDraftPreview
-      ? { ...credentials, perspective: SANITY_PERSPECTIVE.DRAFTS }
-      : credentials;
-  }
+  const context = row && toTenantContentContext(row, isDraftPreview);
+  if (context) return context;
 
   if (isDraftPreview || isProductionEnvironment()) {
     notFound();
