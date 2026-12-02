@@ -6,7 +6,10 @@ import {
   CONFIGURATION_KEYS,
   NO_PLAN_PAGE,
   tNavSections as t,
+  EVERY_TENANT_NAV,
   translated,
+  WITH_STUDIO,
+  WITHOUT_STUDIO,
 } from '@platform/testing/layout/nav-sections';
 import {
   MOCK_TENANT_ID,
@@ -89,7 +92,7 @@ describe(tenantNavSections, () => {
       t,
       MOCK_TENANT_ID,
       MOCK_TENANT_NAME,
-      EVERY_PLAN_PAGE,
+      EVERY_TENANT_NAV,
     );
     tenant = sections[0]!;
     content = sections[1]!;
@@ -129,6 +132,16 @@ describe(tenantNavSections, () => {
     expect(rest).toEqual([]);
   });
 
+  it('has no Content section for a site without the Studio', () => {
+    const labels = tenantNavSections(t, MOCK_TENANT_ID, MOCK_TENANT_NAME, {
+      ...EVERY_PLAN_PAGE,
+      ...WITHOUT_STUDIO,
+    }).map((section) => section.label);
+
+    expect(labels).not.toContain(t('contentSectionLabel'));
+    expect(labels).toContain(t('configurationSectionLabel'));
+  });
+
   it('lists every Configuration destination, Look through Subscribers', () => {
     expect(labelsOf(configuration)).toEqual(translated(CONFIGURATION_KEYS));
   });
@@ -138,7 +151,7 @@ describe(tenantNavSections, () => {
       t,
       MOCK_TENANT_ID,
       MOCK_TENANT_NAME,
-      NO_PLAN_PAGE,
+      { ...NO_PLAN_PAGE, ...WITH_STUDIO },
     );
 
     expect(labelsOf(closed!)).toEqual(
@@ -184,7 +197,7 @@ describe(tenantNavSections, () => {
       t,
       MOCK_TENANT_ID,
       MOCK_TENANT_NAME,
-      { ...EVERY_PLAN_PAGE, billing: false },
+      { ...EVERY_TENANT_NAV, billing: false },
     );
 
     expect(labelsOf(withoutBilling!)).toEqual([t('team')]);
@@ -207,7 +220,7 @@ describe(navLabelForPathname, () => {
   let sections: TSidebarNavSection[];
 
   beforeEach(() => {
-    sections = dashboardNavSections(t, EVERY_PLAN_PAGE);
+    sections = dashboardNavSections(t, EVERY_PLAN_PAGE, WITH_STUDIO);
   });
 
   it('finds the item whose href is the pathname', () => {
@@ -240,9 +253,9 @@ describe('nav section icons', () => {
         t,
         MOCK_TENANT_ID,
         MOCK_TENANT_NAME,
-        EVERY_PLAN_PAGE,
+        EVERY_TENANT_NAV,
       ),
-      ...dashboardNavSections(t, EVERY_PLAN_PAGE),
+      ...dashboardNavSections(t, EVERY_PLAN_PAGE, WITH_STUDIO),
     ].flatMap((section) => section.items);
 
     const missing = items

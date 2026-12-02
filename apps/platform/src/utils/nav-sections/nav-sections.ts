@@ -11,7 +11,10 @@ import {
   type TPlanPageAccess,
 } from '@platform/utils/plan-page-access/plan-page-access';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { studioNavItem } from '@platform/utils/studio-nav-item/studio-nav-item';
+import {
+  contentNavSections,
+  type TStudioNav,
+} from '@platform/utils/studio-nav-item/studio-nav-item';
 import { superAdminNavItems } from '@platform/utils/super-admin-nav-items/super-admin-nav-items';
 import { teamNavItem } from '@platform/utils/team-nav-item/team-nav-item';
 import { tenantPlatformNavItems } from '@platform/utils/tenant-platform-nav-items/tenant-platform-nav-items';
@@ -47,7 +50,12 @@ export const tenantNavSections = (
   t: TLooseTranslator,
   tenantId: string,
   tenantName: string,
-  { subscribers, billing }: Pick<TPlanPageAccess, 'subscribers' | 'billing'>,
+  {
+    subscribers,
+    billing,
+    hasStudio,
+  }: Pick<TPlanPageAccess, 'subscribers' | 'billing'> &
+    Pick<TStudioNav, 'hasStudio'>,
 ): TSidebarNavSection[] => {
   const hrefs: TTenantNavHrefs = {
     look: adminRoutes.look(tenantId),
@@ -73,10 +81,7 @@ export const tenantNavSections = (
         },
       ],
     },
-    {
-      label: t('contentSectionLabel'),
-      items: [studioNavItem(t, hrefs.studio)],
-    },
+    ...contentNavSections(t, hrefs.studio, { hasStudio }),
     {
       label: t('configurationSectionLabel'),
       items: configurationNavItems(t, hrefs, {

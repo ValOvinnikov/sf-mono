@@ -27,7 +27,7 @@ export const DashboardBreadcrumb = () => {
   }
 
   const leafLabel = navLabelForPathname(
-    dashboardNavSections(t, EVERY_PLAN_PAGE),
+    dashboardNavSections(t, EVERY_PLAN_PAGE, { hasStudio: true }),
     pathname,
   );
 

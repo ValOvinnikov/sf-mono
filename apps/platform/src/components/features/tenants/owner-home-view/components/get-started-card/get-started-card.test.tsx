@@ -42,6 +42,7 @@ const setup = (overrides: Partial<TGetStarted> = {}) =>
   renderCard({ getStarted: { ...MOCK_GET_STARTED, ...overrides } });
 
 const OPEN_STUDIO = { name: 'Open Studio' };
+const VOICE_NOT_DONE = 'Set your voice: not done';
 const CHECK_NOW = { name: 'Check now' };
 
 describe(`<${GetStartedCard.name}/>`, () => {
@@ -71,7 +72,7 @@ describe(`<${GetStartedCard.name}/>`, () => {
 
       expect(items.map((item) => item.textContent)).toEqual([
         expect.stringContaining('Pick a look: not done'),
-        expect.stringContaining('Set your voice: not done'),
+        expect.stringContaining(VOICE_NOT_DONE),
         expect.stringContaining('Accept your editor invite: not done'),
         expect.stringContaining('Write your first post: not done'),
       ]);
@@ -98,6 +99,24 @@ describe(`<${GetStartedCard.name}/>`, () => {
       expect(openStudio).not.toBeInTheDocument();
       expect(locked).toBeVisible();
     });
+  });
+
+  it('lists only the steps it is given and counts out of them', () => {
+    setup({
+      doneSteps: {
+        [GET_STARTED_STEP.LOOK]: true,
+        [GET_STARTED_STEP.VOICE]: false,
+      },
+    });
+
+    const items = within(screen.getByRole('list')).getAllByRole('listitem');
+    const count = screen.getByText('1 of 2 done');
+
+    expect(items.map((item) => item.textContent)).toEqual([
+      expect.stringContaining('Pick a look'),
+      expect.stringContaining(VOICE_NOT_DONE),
+    ]);
+    expect(count).toBeVisible();
   });
 
   it.each([
