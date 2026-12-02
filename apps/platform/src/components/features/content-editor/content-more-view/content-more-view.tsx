@@ -26,7 +26,7 @@ export const ContentMoreView = ({ sectionHref }: TContentMoreViewProps) => {
     <PageStack>
       <PageHeader title={t('moreTitle')} />
       <Card>
-        <ul className={list()}>
+        <ul role="list" className={list()}>
           {MORE_CONTENT_SECTIONS.map((section) => (
             <li key={section} className={item()}>
               <ContentSectionLink

@@ -5,7 +5,7 @@ import { tv } from '@platform/utils/tv/tv';
 export const contentSectionLinkVariants = tv({
   slots: {
     row: [
-      'group flex min-h-[52px] items-center gap-3 rounded-platform-control px-3.5 py-2.5 no-underline',
+      'group flex items-center gap-3 rounded-platform-control px-3.5 py-2.5 no-underline',
       'transition-colors duration-base ease-smooth hover:bg-platform-surface-2',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],

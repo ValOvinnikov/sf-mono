@@ -10,22 +10,23 @@ import {
 } from './require-tenant-membership';
 import { resolveDashboardTenant } from './resolve-dashboard-tenant';
 
+const admitContentEditor = <T extends TTenantMembershipContext>(
+  context: T,
+): T => {
+  const { tenant, membership } = context;
+
+  if (!canEditContent(tenant.contentSource, membership.role)) {
+    notFound();
+  }
+
+  return context;
+};
+
 export const requireContentEditor = cache(
-  async (tenantId: string): Promise<TTenantMembershipContext> => {
-    const context = await requireTenantMembership(tenantId);
-    const { tenant, membership } = context;
-
-    if (!canEditContent(tenant.contentSource, membership.role)) {
-      notFound();
-    }
-
-    return context;
-  },
+  async (tenantId: string): Promise<TTenantMembershipContext> =>
+    admitContentEditor(await requireTenantMembership(tenantId)),
 );
 
 export const requireDashboardContentEditor =
-  async (): Promise<TTenantMembershipContext> => {
-    const { tenant } = await resolveDashboardTenant();
-
-    return requireContentEditor(tenant.id);
-  };
+  async (): Promise<TTenantMembershipContext> =>
+    admitContentEditor(await resolveDashboardTenant());

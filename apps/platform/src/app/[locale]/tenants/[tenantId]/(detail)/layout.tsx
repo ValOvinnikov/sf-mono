@@ -39,7 +39,7 @@ export default async function TenantDetailLayout({ children, params }: TProps) {
           subscribers: canOperatorOpenSubscribers(tenant, viewer),
           billing: viewer.isSuperAdmin,
           hasStudio: !hasPostgresContent,
-          canEditContent: hasPostgresContent,
+          canEditContent: hasPostgresContent && !tenant.isArchived,
         }),
         helpNavSection(tNavSections, adminRoutes.tenantHelp(tenant.id)),
       ]}

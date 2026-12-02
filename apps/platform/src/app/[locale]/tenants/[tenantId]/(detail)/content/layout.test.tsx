@@ -1,4 +1,5 @@
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { MOCK_LAYOUT_CHILD } from '@platform/testing/layout/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_OTHER_TENANT_ID,
@@ -12,7 +13,6 @@ vi.mock('@platform/server/auth/require-content-editor', () => ({
   requireContentEditor: vi.fn(),
 }));
 
-const CHILD = 'content-child';
 const params = Promise.resolve({ tenantId: MOCK_OTHER_TENANT_ID });
 
 describe(TenantContentLayout, () => {
@@ -22,7 +22,7 @@ describe(TenantContentLayout, () => {
     );
 
     await expect(
-      TenantContentLayout({ children: CHILD, params }),
+      TenantContentLayout({ children: MOCK_LAYOUT_CHILD, params }),
     ).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
   });
 
@@ -32,8 +32,8 @@ describe(TenantContentLayout, () => {
     );
 
     await expect(
-      TenantContentLayout({ children: CHILD, params }),
-    ).resolves.toBe(CHILD);
+      TenantContentLayout({ children: MOCK_LAYOUT_CHILD, params }),
+    ).resolves.toBe(MOCK_LAYOUT_CHILD);
     expect(requireContentEditor).toHaveBeenCalledWith(MOCK_OTHER_TENANT_ID);
   });
 });

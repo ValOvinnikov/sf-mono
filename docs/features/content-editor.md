@@ -53,14 +53,16 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `requireContentEditor(tenantId)` wraps `requireTenantMembership` and admits
   an OWNER or EDITOR membership, or an operator's virtual membership, on a
   Postgres tenant. Anything else — a reader, any viewer of a Sanity site — is
-  `notFound()`. `requireDashboardContentEditor()` applies it to the
-  dashboard's active tenant.
+  `notFound()`.
 - Both content layouts call the guard, and so does every content page, since
   client-side navigation keeps a layout without re-running it.
 - The sidebar shows More only to a viewer the guard admits
   (`canEditContent`), so a reader never sees a link that 404s.
-- An archived tenant fails `requireTenantMembership`, so its content routes
-  answer 404 for now, though an operator's sidebar still offers More.
+- `requireDashboardContentEditor()` checks the dashboard's already resolved
+  tenant and membership, so the dashboard sidebar and its gate read the same
+  role.
+- An archived tenant fails `requireTenantMembership`, so its operator content
+  routes answer 404, and the operator sidebar offers no More there.
 
 ## Entry points
 
