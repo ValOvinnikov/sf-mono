@@ -8,8 +8,8 @@ import {
   MOCK_BODY_IMAGE_KEY,
   mockRawBodyImageBlock,
   mockRawWideLayout,
-  mockSanityImageView,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
 
 import { toContentModule } from './transformer';
 

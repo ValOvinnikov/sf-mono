@@ -49,6 +49,10 @@ Seeded starter content is badged: `SampleBadge` (`packages/studio/src/document-b
   Studio is not mounted — the owner's access is pending, or the tenant is
   archived or not provisioned — the page's title and notice keep the padding
   of every other dashboard page.
+- A site whose content is in Postgres (`isPostgresContentSource`) has no
+  Studio: both trees show no Content section, and both routes answer 404
+  (`resolveStudioTenant`), as a page closed by plan does. Its Overview shows
+  no sample-content card and its empty Subscribers page no Studio link.
 - The sidebar shows a Studio item under "Content" in both trees. Under
   `/dashboard`, while the owner's access is not READY, the item carries one
   muted line under its label, inside the link: a 12px icon and text —

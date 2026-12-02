@@ -1,3 +1,4 @@
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
@@ -5,6 +6,11 @@ import {
   copyOf,
   liveDocumentsWithCopy,
 } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  missingLanguagesColumn,
+  type TContentLanguages,
+  toMissingLanguages,
+} from '@shinefold/db/queries/content-documents/content-document-missing-languages';
 import {
   caseByType,
   contentDocumentRowColumns,
@@ -26,6 +32,7 @@ export type TContentListValue = {
 
 export type TContentListRowWithValues = TContentDocumentListRow & {
   values: TMaybeUndefined<Record<string, unknown>>;
+  missingLanguages: TMaybeUndefined<TLocaleIsoCode[]>;
 };
 
 type TValuesByType = Record<string, Record<string, TContentListValue>>;
@@ -63,6 +70,7 @@ export async function listContentDocumentRows(
   tenantId: string,
   titlePathByType: Record<string, string>,
   valuesByType: TValuesByType = {},
+  contentLanguages?: TContentLanguages,
 ): Promise<TContentListRowWithValues[]> {
   if (isEmpty(titlePathByType)) {
     return [];
@@ -72,6 +80,7 @@ export async function listContentDocumentRows(
     .select({
       ...contentDocumentRowColumns(tenantId, titleByType(titlePathByType)),
       valuesJson: valuesByTypeColumn(valuesByType),
+      missingLanguagesJson: missingLanguagesColumn(contentLanguages),
     })
     .from(contentDocuments)
     .where(
@@ -82,8 +91,12 @@ export async function listContentDocumentRows(
     )
     .orderBy(asc(contentDocuments.id));
 
-  return rows.map(({ valuesJson: rowValuesJson, ...row }) => ({
+  return rows.map(({ valuesJson, missingLanguagesJson, ...row }) => ({
     ...toContentDocumentListRow(row),
-    values: toValues(rowValuesJson),
+    values: toValues(valuesJson),
+    missingLanguages: toMissingLanguages(
+      missingLanguagesJson,
+      contentLanguages,
+    ),
   }));
 }

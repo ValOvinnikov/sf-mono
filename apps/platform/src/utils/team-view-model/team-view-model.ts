@@ -15,6 +15,7 @@ import { STUDIO_ACCESS, type TStudioAccess } from '@shinefold/config/constants';
 import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 import type { TPendingMembershipInvite } from '@shinefold/db/queries/membership-invites';
 import type { TTenantMember } from '@shinefold/db/queries/memberships';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { isSameLocalDay } from '@shinefold/utils/date';
 
 export type TTeamMemberRow = {
@@ -38,6 +39,7 @@ export type TTeamInviteRow = {
 };
 
 export type TTeamViewModel = TTeamSeats & {
+  hasStudioAccess: boolean;
   hasEditor: boolean;
   members: TTeamMemberRow[];
   invites: TTeamInviteRow[];
@@ -70,10 +72,13 @@ export const teamViewModel = (
   ).length;
   const ownerAccess =
     tenantOwnerStudioAccess(tenant, now) ?? STUDIO_ACCESS.READY;
-  const mayRequestAccess = viewer.isOwner || viewer.isSuperAdmin;
+  const hasStudioAccess = !isPostgresContentSource(tenant.contentSource);
+  const mayRequestAccess =
+    hasStudioAccess && (viewer.isOwner || viewer.isSuperAdmin);
 
   return {
     ...teamSeats({ tenant, members, invites }),
+    hasStudioAccess,
     hasEditor: members.some(({ role }) => role === MEMBERSHIP_ROLE.EDITOR),
     members: members.map((member) => {
       const { membershipId, email, role, joinedAt, userId } = member;

@@ -1,6 +1,15 @@
-import { field, rule } from '@shinefold/config/content-model/format';
+import {
+  field,
+  rule,
+  type TFieldOptionsByKind,
+} from '@shinefold/config/content-model/format';
 
-import { CONTENT_LOOKUP_RULE, RULE_LEVEL } from '@shinefold/config/constants';
+import {
+  CONTENT_LOOKUP_RULE,
+  type FIELD_KIND,
+  RULE_LEVEL,
+  TRANSLATED_PAGES,
+} from '@shinefold/config/constants';
 
 type TLinkReferenceFieldOptions = { name?: string; isRequired?: boolean };
 
@@ -26,3 +35,18 @@ export const templateField = ({ type }: { type: string }) =>
       }),
     ],
   });
+
+type TPageReferenceOptions = Omit<
+  TFieldOptionsByKind[typeof FIELD_KIND.REFERENCE],
+  'to'
+>;
+
+const TRANSLATED_PAGE_TYPES = TRANSLATED_PAGES.map(({ type }) => type);
+
+export const translatedPageReference = () =>
+  field.reference({ to: TRANSLATED_PAGE_TYPES });
+
+export const translatedPageReferenceField = (
+  name: string,
+  options: TPageReferenceOptions = {},
+) => field.reference(name, { to: TRANSLATED_PAGE_TYPES, ...options });

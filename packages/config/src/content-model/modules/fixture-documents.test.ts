@@ -1,9 +1,13 @@
 import { faker } from '@faker-js/faker';
+import { documentContentTypes } from '@shinefold/config/content-model/documents/registry';
 import { pageContentTypes } from '@shinefold/config/content-model/pages/registry';
 import { templateContentTypes } from '@shinefold/config/content-model/templates/registry';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import { mockFixtureDocumentCases } from '@shinefold/config/testing/content-model/fixture-documents';
-import { mockUnseededPageDocuments } from '@shinefold/config/testing/content-model/unseeded-page-documents';
+import {
+  mockUnseededLibraryDocuments,
+  mockUnseededPageDocuments,
+} from '@shinefold/config/testing/content-model/unseeded-documents';
 
 import {
   type TContentType,
@@ -13,10 +17,15 @@ import {
 import { explainerModuleContentTypes } from './explainers/registry';
 import { heroModuleContentTypes } from './heroes/registry';
 
-faker.seed(8371);
+faker.seed(8374);
 
 const FIXTURE_CASES = [
   ...mockFixtureDocumentCases(),
+  {
+    case: 'the library documents no starter content seeds',
+    documents: mockUnseededLibraryDocuments(),
+    context: mockContentModelContext(),
+  },
   {
     case: 'the pages no starter content seeds',
     documents: mockUnseededPageDocuments(),
@@ -29,6 +38,7 @@ const CONTENT_FAMILIES = [
   { family: 'explainer modules', types: explainerModuleContentTypes },
   { family: 'pages', types: pageContentTypes },
   { family: 'templates', types: templateContentTypes },
+  { family: 'settings and library documents', types: documentContentTypes },
 ];
 
 const toNames = (types: readonly TContentType[]) =>

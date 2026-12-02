@@ -6,7 +6,7 @@ import {
 } from '@shinefold/config/content-model/fields';
 import {
   contentType,
-  type TLookupRule,
+  type TTypeRule,
 } from '@shinefold/config/content-model/format';
 
 import { CONTENT_TYPE_KIND, DOCUMENT_KIND } from '@shinefold/config/constants';
@@ -16,7 +16,7 @@ type TTemplateTypeOptions = {
   heroes: readonly string[];
   modules: readonly string[];
   once?: readonly string[];
-  rules?: readonly TLookupRule[];
+  rules?: readonly TTypeRule[];
 };
 
 export const templateType = ({

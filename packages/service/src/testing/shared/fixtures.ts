@@ -7,11 +7,9 @@ import {
   SOCIAL_PLATFORMS,
   SPACING_SCALE,
   type ILink,
-  type ISanityImage,
 } from '@shinefold/config';
 import type { postLinkFragment } from '@shinefold/service/shared/fragments/post/post-link';
 import type { TRawHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
-import type { TRawSanityImage } from '@shinefold/service/shared/transformers/image/to-sanity-image';
 import type {
   TRawHeroLayout,
   TRawWideLayout,
@@ -22,6 +20,7 @@ import type { TRawPortableTextBody } from '@shinefold/service/shared/transformer
 import type { TRawPortableTextMarkDef } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-mark-def';
 import type { TRawSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
 import type { TRawSocialProfile } from '@shinefold/service/shared/transformers/social-profile/to-social-profile';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import type { InferFragmentType } from 'groqd';
 
 type TRawPostLink = InferFragmentType<typeof postLinkFragment>;
@@ -43,19 +42,11 @@ export const MOCK_POST_EXCERPT = 'A sufficiently long excerpt for the card.';
 export const MOCK_POST_PUBLISHED_AT = '2026-01-15T00:00:00Z';
 export const MOCK_LINK_LABEL = 'Learn more';
 export const MOCK_EXTERNAL_URL = 'https://example.com';
-export const MOCK_IMAGE_ALT = 'Alt text';
-export const MOCK_IMAGE_ASSET_ID = 'image-abc123-800x600-jpg';
 export const MOCK_BIO_BLOCK_KEY = 'bio-block-1';
 export const MOCK_BODY_IMAGE_KEY = 'body-image-1';
 
-const IMAGE_LQIP = 'data:image/png;base64,abc123';
-
 export function mockSlug() {
   return faker.string.alpha({ length: 8, casing: 'lower' });
-}
-
-function mockImageDimensions() {
-  return { width: 800, height: 600, aspectRatio: 1.333 };
 }
 
 export function mockReference(id: string, fields: { _key?: string } = {}) {
@@ -170,29 +161,6 @@ export function mockLinkView(overrides: Partial<ILink> = {}): ILink {
     target: undefined,
     platform: undefined,
     ...overrides,
-  };
-}
-
-export function mockRawSanityImage(alt = MOCK_IMAGE_ALT): TRawSanityImage {
-  return {
-    alt,
-    hotspot: null,
-    crop: null,
-    asset: {
-      _id: MOCK_IMAGE_ASSET_ID,
-      metadata: { lqip: IMAGE_LQIP, dimensions: mockImageDimensions() },
-    },
-  };
-}
-
-export function mockSanityImageView(alt = MOCK_IMAGE_ALT): ISanityImage {
-  return {
-    assetId: MOCK_IMAGE_ASSET_ID,
-    alt,
-    hotspot: undefined,
-    crop: undefined,
-    lqip: IMAGE_LQIP,
-    dimensions: mockImageDimensions(),
   };
 }
 

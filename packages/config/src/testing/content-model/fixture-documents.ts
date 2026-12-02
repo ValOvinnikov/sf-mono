@@ -17,11 +17,9 @@ import {
   type TLocaleIsoCode,
   type TSiteType,
 } from '@shinefold/config/constants';
-import {
-  MODULES_FIELD,
-  readMembers,
-  type TContentModelContext,
-  type TContentValue,
+import type {
+  TContentModelContext,
+  TContentValue,
 } from '@shinefold/config/content-model';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
 
@@ -29,14 +27,13 @@ import { mockContentModelContext } from './content-model-context';
 
 type TFixtureDocument = TContentValue & { _type: string };
 
-type TFixtureDocumentCase = {
+export type TFixtureDocumentCase = {
   case: string;
   documents: readonly TFixtureDocument[];
   context: TContentModelContext;
 };
 
 const MOCK_SITE_NAME = 'Fixture Site';
-
 const HOME_TEMPLATE_TYPE = 'template_home';
 
 const toEntitledContext = (defaultLanguage: TLocaleIsoCode) =>
@@ -54,50 +51,39 @@ const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
 const toDocumentLanguage = (documents: readonly TFixtureDocument[]) =>
   documents.map(({ language }) => language).find(isLocaleValue);
 
-const withHomeSlots = (
-  documents: readonly TFixtureDocument[],
-  slots: readonly unknown[],
-): TFixtureDocument[] =>
-  documents.map((document) =>
-    document._type === HOME_TEMPLATE_TYPE
-      ? {
-          ...document,
-          [MODULES_FIELD]: [...readMembers(document[MODULES_FIELD]), ...slots],
-        }
-      : document,
-  );
-
-const toStarterDocuments = (siteType: TSiteType, locale: TLocaleIsoCode) => {
-  const starter = buildStarterDocuments({
-    siteType,
-    locale,
-    siteName: MOCK_SITE_NAME,
-    publishedAt: MOCK_PUBLISHED_AT,
-  });
-  const layer = buildGrowthLayer({
+const buildStarterCase = (
+  siteType: TSiteType,
+  locale: TLocaleIsoCode,
+): TFixtureDocumentCase => {
+  const growth = buildGrowthLayer({
     siteType,
     locale,
     placeholderImages: MOCK_PLACEHOLDER_IMAGES,
   });
+  const growthSlots = growth?.homeSlots.map(({ slot }) => slot) ?? [];
+  const starterDocuments = buildStarterDocuments({
+    siteType,
+    locale,
+    siteName: MOCK_SITE_NAME,
+    publishedAt: MOCK_PUBLISHED_AT,
+  }).map((document) =>
+    document._type === HOME_TEMPLATE_TYPE
+      ? { ...document, modules: [...(document.modules ?? []), ...growthSlots] }
+      : document,
+  );
 
-  return layer
-    ? [
-        ...withHomeSlots(
-          starter,
-          layer.homeSlots.map(({ slot }) => slot),
-        ),
-        ...layer.documents,
-      ]
-    : starter;
+  return {
+    case: `${siteType} in ${locale}`,
+    documents: [...starterDocuments, ...(growth?.documents ?? [])],
+    context: toEntitledContext(locale),
+  };
 };
 
 const starterCases = (): TFixtureDocumentCase[] =>
   values(SITE_TYPE).flatMap((siteType) =>
-    values(LOCALE_ISO_CODES).map((locale) => ({
-      case: `${siteType} in ${locale}`,
-      documents: toStarterDocuments(siteType, locale),
-      context: toEntitledContext(locale),
-    })),
+    values(LOCALE_ISO_CODES).map((locale) =>
+      buildStarterCase(siteType, locale),
+    ),
   );
 
 const qaCases = (): TFixtureDocumentCase[] =>

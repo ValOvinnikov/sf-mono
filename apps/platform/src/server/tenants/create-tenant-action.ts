@@ -22,8 +22,8 @@ import {
 } from '@platform/server/tenants/owner-invite-token';
 import { sendOwnerInviteEmail } from '@platform/server/tenants/send-owner-invite-email';
 import type { TTenantDetailsFieldError } from '@platform/server/tenants/tenant-field-error';
+import { writeTenantDraft } from '@platform/server/tenants/write-tenant-draft';
 import { env } from '@platform/utils/env/env';
-import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import {
@@ -100,34 +100,17 @@ export const createTenantAction = async (
     };
   }
 
-  let tenantId: string;
-  try {
-    const result = await queries.tenants.createTenantDraft({
-      name,
-      domain,
-      locale,
-      plan,
-      owner: owner
-        ? { type: 'user', userId: owner.id }
-        : { type: 'invite', email: ownerEmail },
-    });
-
-    if (!result.ok) {
-      logger.error(TENANT_LOG.CREATE_DRAFT_FAILED, {
-        domain,
-        error: result.error,
-      });
-      return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
-    }
-
-    tenantId = result.data.id;
-  } catch (error) {
-    logger.error(TENANT_LOG.CREATE_DRAFT_FAILED, {
-      domain,
-      ...toLoggableError(error),
-    });
-    return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
-  }
+  const tenantId = await writeTenantDraft({
+    name,
+    domain,
+    locale,
+    plan,
+    owner: owner
+      ? { type: 'user', userId: owner.id }
+      : { type: 'invite', email: ownerEmail },
+    contentSource: env.NEW_TENANT_CONTENT_SOURCE,
+  });
+  if (!tenantId) return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
 
   await recordAuditEvent({
     logEvent: TENANT_LOG.CREATE_AUDIT_FAILED,

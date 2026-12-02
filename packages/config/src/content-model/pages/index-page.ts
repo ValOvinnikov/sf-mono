@@ -9,7 +9,7 @@ import {
 import {
   contentType,
   rule,
-  type TLookupRule,
+  type TTypeRule,
   type TNamedField,
 } from '@shinefold/config/content-model/format';
 
@@ -24,7 +24,7 @@ import { getTranslatedPageKind } from './translated-page-kind';
 type TIndexPageOptions = {
   name: TPageType;
   templateType: string;
-  rules?: readonly TLookupRule[];
+  rules?: readonly TTypeRule[];
   fields?: readonly TNamedField[];
 };
 

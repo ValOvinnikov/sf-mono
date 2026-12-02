@@ -1,9 +1,9 @@
 import { faker } from '@faker-js/faker';
+import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import {
   MOCK_AUTHOR_ID,
   MOCK_AUTHOR_NAME,
 } from '@shinefold/service/testing/entities/fixtures';
-import { mockRawAuthor } from '@shinefold/service/testing/pages/fixtures';
 import {
   mockLinkView,
   mockRawPersonBioBlock,

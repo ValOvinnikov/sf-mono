@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl';
 import { subscribersEmptyCardVariants } from './subscribers-empty-card-variants';
 
 export type TSubscribersEmptyCardProps = {
-  studioPagesHref: string;
+  studioPagesHref?: string;
 };
 
 export const SubscribersEmptyCard = ({
@@ -29,11 +29,13 @@ export const SubscribersEmptyCard = ({
           {t('title')}
         </Heading>
         <p className={description()}>{t('description')}</p>
-        <span className={action()}>
-          <LinkButton href={studioPagesHref} variant={BUTTON_VARIANT.PRIMARY}>
-            {t('action')}
-          </LinkButton>
-        </span>
+        {studioPagesHref && (
+          <span className={action()}>
+            <LinkButton href={studioPagesHref} variant={BUTTON_VARIANT.PRIMARY}>
+              {t('action')}
+            </LinkButton>
+          </span>
+        )}
       </Card.Body>
     </Card>
   );

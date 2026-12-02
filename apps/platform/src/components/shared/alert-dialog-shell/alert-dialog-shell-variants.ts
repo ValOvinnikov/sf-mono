@@ -11,9 +11,18 @@ export const alertDialogShellVariants = tv({
       'transition-opacity duration-base ease-smooth',
     ],
     description: ['text-platform-13 text-platform-muted'],
+    body: ['contents'],
     actions: [
       'flex flex-col-reverse gap-2 *:w-full',
       'md:flex-row md:flex-wrap md:justify-end md:*:w-auto',
     ],
+  },
+  variants: {
+    isWide: {
+      true: {
+        popup: ['top-4 overflow-y-hidden', 'md:max-h-[80dvh] md:max-w-3xl'],
+        body: ['block min-h-0 flex-1 overflow-y-auto'],
+      },
+    },
   },
 });

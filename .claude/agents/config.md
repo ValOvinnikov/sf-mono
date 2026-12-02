@@ -81,6 +81,11 @@ new upstream here means auditing every consumer's `paths` and vitest alias.
   `validate/` (`validateContentDocument`, which walks a document against its
   description and returns `{ path, level, code, params }` problems) and
   `rules/<rule>/`, one folder per named `CONTENT_RULE` the validator runs.
+  A rule the Studio sets on a whole type (the table's column warning) sits in
+  the type's own `rules`; a named image type (`imageWithAlt`) is an `OBJECT`
+  with `isImage`, so `required` on it means an asset is set; rich text written
+  inline on one field (a table cell, the post summary) is a `RICH_TEXT` field
+  with `of`, in the same shape as a named rich-text type.
   Plain data and pure functions — no React, Sanity or database import — and
   reached only through the `@shinefold/config/content-model` subpath, never
   the root barrel.

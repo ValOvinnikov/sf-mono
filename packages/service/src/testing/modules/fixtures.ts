@@ -3,7 +3,6 @@ import {
   CONTENT_ALIGNMENT,
   CTA_ACTION_APPEARANCE,
   CTA_ACTION_VARIANT,
-  DISPLAY_MODE,
   HERO_VARIANT,
   LINK_TYPE,
   LOCALE_ISO_CODES,
@@ -21,7 +20,6 @@ import type { TRawCtaModule } from '@shinefold/service/features/modules/cta/adap
 import type { TRawFaqModule } from '@shinefold/service/features/modules/faq/adaptor/transformer';
 import type { TRawFeatureHighlightsModule } from '@shinefold/service/features/modules/feature-highlights/adaptor/transformer';
 import type { TRawHeroBlogModule } from '@shinefold/service/features/modules/hero-blog/adaptor/transformer';
-import type { TRawLogoWallModule } from '@shinefold/service/features/modules/logo-wall/adaptor/transformer';
 import type { TRawNewsletterModule } from '@shinefold/service/features/modules/newsletter/adaptor/transformer';
 import type { TRawStatsModule } from '@shinefold/service/features/modules/stats/adaptor/transformer';
 import type { TRawTaxonomyListModule } from '@shinefold/service/features/modules/taxonomy-list/adaptor/transformer';
@@ -42,8 +40,8 @@ import {
   mockLinkView,
   mockRawParagraphTextBlock,
   mockRawPortableTextMarkDef,
-  mockRawSanityImage,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import {
   mockRawModuleHeadingBlock,
   mockLocalizedHeadingBlock,
@@ -96,7 +94,6 @@ type TRawCtaContentMarkDef = NonNullable<
   TRawCtaContentBlock['markDefs']
 >[number];
 type TRawTaxonomyEntry = NonNullable<TRawTaxonomyListModule['entries']>[number];
-type TRawLogoItem = NonNullable<TRawLogoWallModule['logos']>[number];
 type TRawFeatureHighlightItem = NonNullable<
   TRawFeatureHighlightsModule['highlights']
 >[number];
@@ -252,44 +249,6 @@ export function mockRawCookieSettingsModule(
   return {
     brandVariant: BRAND_VARIANT.PRIMARY,
     headingBlock: mockRawModuleHeadingBlock(MOCK_COOKIE_SETTINGS_HEADING),
-    layout: null,
-    ...overrides,
-  };
-}
-
-export function mockRawLogoImage(): TRawLogoItem['image'] {
-  const { asset, hotspot, crop } = mockRawSanityImage();
-
-  return { asset, hotspot, crop };
-}
-
-export function mockRawLogoItem(
-  overrides: Partial<TRawLogoItem> = {},
-): TRawLogoItem {
-  return {
-    _key: 'block-logo-1',
-    name: 'Acme Corp',
-    image: mockRawLogoImage(),
-    imageDark: null,
-    link: null,
-    ...overrides,
-  };
-}
-
-export function mockRawLogoWallModule(
-  overrides: Partial<TRawLogoWallModule> = {},
-): TRawLogoWallModule {
-  return {
-    brandVariant: BRAND_VARIANT.PRIMARY,
-    headingBlock: mockRawModuleHeadingBlock('Trusted by'),
-    logos: [
-      mockRawLogoItem(),
-      mockRawLogoItem({ _key: 'block-logo-2' }),
-      mockRawLogoItem({ _key: 'block-logo-3' }),
-    ],
-    ctaButtons: null,
-    displayMode: DISPLAY_MODE.GRID,
-    contentAlignment: null,
     layout: null,
     ...overrides,
   };

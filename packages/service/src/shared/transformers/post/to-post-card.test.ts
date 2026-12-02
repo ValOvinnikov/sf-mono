@@ -17,8 +17,8 @@ import {
   MOCK_POST_TITLE,
   mockRawHeadingBlock,
   mockRawInternalLinkDocument,
-  mockSanityImageView,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
 
 import { toPostCard } from './to-post-card';
 
