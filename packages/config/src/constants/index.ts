@@ -20,6 +20,7 @@ export * from './content-model';
 export * from './content-rule';
 export * from './contrast';
 export * from './cta';
+export * from './currency';
 export * from './depth';
 export * from './divider-width';
 export * from './display-mode';

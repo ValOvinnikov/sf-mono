@@ -26,6 +26,7 @@ export * from './modules-field';
 export * from './option-subset';
 export * from './page-routes';
 export * from './post-source-field';
+export * from './post-takeaways-field';
 export * from './price-period-wording-field';
 export * from './redirect-fields';
 export * from './reference-fields';

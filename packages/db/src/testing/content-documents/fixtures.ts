@@ -59,6 +59,12 @@ export async function readTestContentDocuments(db: TTestDb, tenantId: string) {
     .where(eq(schema.contentDocuments.tenantId, tenantId));
 }
 
+export async function readTestContentDocument(db: TTestDb, tenantId: string) {
+  const [stored] = await readTestContentDocuments(db, tenantId);
+
+  return stored;
+}
+
 function sortById(documents: TContentDocument[]): TContentDocument[] {
   return [...documents].sort((a, b) => (a._id < b._id ? -1 : 1));
 }
