@@ -1,0 +1,49 @@
+import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
+import { field, rule } from '@shinefold/config/content-model';
+
+import {
+  buildListMember,
+  listMemberTypes,
+  readMaxMembers,
+} from './list-members';
+
+const MOCK_MAX = 3;
+const MOCK_MEMBER_TYPE = 'socialProfile';
+const MOCK_LIST = field.array('socialLinks', {
+  of: [field.named(MOCK_MEMBER_TYPE)],
+  rules: [rule.max(MOCK_MAX)],
+});
+
+describe(listMemberTypes, () => {
+  it('lists the object types a list holds', () => {
+    expect(listMemberTypes(MOCK_LIST)?.map(({ type }) => type)).toEqual([
+      MOCK_MEMBER_TYPE,
+    ]);
+  });
+
+  it('gives nothing for a list with a member it cannot open', () => {
+    const images = field.array('images', { of: [field.image()] });
+
+    expect(listMemberTypes(images)).toBeUndefined();
+  });
+});
+
+describe(buildListMember, () => {
+  it('builds a new member of the type with its own key', () => {
+    const [memberType] = listMemberTypes(MOCK_LIST) ?? [];
+    const member = buildListMember(memberType!, MOCK_CONTENT_MODEL_CONTEXT);
+
+    expect(member).toEqual(
+      expect.objectContaining({
+        _type: MOCK_MEMBER_TYPE,
+        _key: expect.any(String),
+      }),
+    );
+  });
+});
+
+describe(readMaxMembers, () => {
+  it('reads the maximum from the list’s rules', () => {
+    expect(readMaxMembers(MOCK_LIST)).toBe(MOCK_MAX);
+  });
+});

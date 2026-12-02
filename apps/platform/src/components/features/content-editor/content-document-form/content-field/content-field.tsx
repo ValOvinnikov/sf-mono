@@ -7,10 +7,11 @@ import { useContentField } from '@platform/components/features/content-editor/co
 import { useContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import type { TContentPath } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 
 export type TContentFieldProps = {
-  path: readonly string[];
+  path: TContentPath;
 };
 
 export const ContentField = ({ path }: TContentFieldProps) => {
@@ -42,6 +43,7 @@ export const ContentField = ({ path }: TContentFieldProps) => {
   return (
     <div onBlur={leave}>
       <KindComponent
+        path={path}
         field={valueField}
         value={value}
         onChange={setValue}

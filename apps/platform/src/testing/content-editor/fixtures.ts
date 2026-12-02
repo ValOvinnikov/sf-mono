@@ -3,8 +3,12 @@ import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
   PERSON_TYPE,
+  SOCIAL_PLATFORMS,
 } from '@shinefold/config/constants';
-import type { TContentModelContext } from '@shinefold/config/content-model';
+import type {
+  TContentModelContext,
+  TContentValue,
+} from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';
 
@@ -52,10 +56,23 @@ export const mockFeatureDocument = (): TContentDocument => ({
   title: MOCK_LINK_TITLE,
 });
 
-export const mockPersonDocument = (): TContentDocument => ({
+export const mockPersonDocument = (
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: PERSON_TYPE,
   name: MOCK_PERSON_NAME,
+  ...overrides,
+});
+
+export const mockSocialProfile = (
+  overrides: Partial<TContentValue> = {},
+): TContentValue => ({
+  _key: contentEditorFaker.string.alphanumeric(12),
+  _type: 'socialProfile',
+  link: { _type: 'reference', _ref: contentEditorFaker.string.uuid() },
+  platform: SOCIAL_PLATFORMS.GITHUB,
+  ...overrides,
 });
 
 export const mockContentListRow = (

@@ -1,10 +1,16 @@
 'use client';
 
+import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
+import {
+  startsWithContentPath,
+  toContentPathKey,
+} from '@platform/utils/content-path/content-path';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   type TContentModelContext,
+  type TContentPath,
   type TContentProblem,
   validateContentDocument,
 } from '@shinefold/config/content-model';
@@ -22,8 +28,9 @@ type TContentDocumentFormContext = {
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
-  isFieldLeft: (path: readonly string[]) => boolean;
-  markFieldLeft: (path: readonly string[]) => void;
+  isFieldLeft: (path: TContentPath) => boolean;
+  markFieldLeft: (path: TContentPath) => void;
+  revealProblemsUnder: (path: TContentPath) => void;
 };
 
 const ContentDocumentFormContext =
@@ -35,8 +42,6 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   archivedNoticeId?: string;
 };
 
-const toPathKey = (path: readonly string[]) => path.join('.');
-
 export const ContentDocumentFormProvider = ({
   initialDocument,
   context,
@@ -45,6 +50,9 @@ export const ContentDocumentFormProvider = ({
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
   const [leftPaths, setLeftPaths] = useState<ReadonlySet<string>>(new Set());
+  const [revealedPaths, setRevealedPaths] = useState<readonly TContentPath[]>(
+    [],
+  );
   const problems = useMemo(
     () => validateContentDocument(document, context),
     [document, context],
@@ -65,14 +73,18 @@ export const ContentDocumentFormProvider = ({
             _type: current._type,
           }) satisfies TContentDocument,
       ),
-    isFieldLeft: (path) => leftPaths.has(toPathKey(path)),
+    isFieldLeft: (path) =>
+      leftPaths.has(toContentPathKey(path)) ||
+      revealedPaths.some((prefix) => startsWithContentPath(path, prefix)),
     markFieldLeft: (path) =>
-      setLeftPaths((current) => new Set(current).add(toPathKey(path))),
+      setLeftPaths((current) => new Set(current).add(toContentPathKey(path))),
+    revealProblemsUnder: (path) =>
+      setRevealedPaths((current) => [...current, path]),
   };
 
   return (
     <ContentDocumentFormContext value={value}>
-      {children}
+      <LiveRegionProvider>{children}</LiveRegionProvider>
     </ContentDocumentFormContext>
   );
 };

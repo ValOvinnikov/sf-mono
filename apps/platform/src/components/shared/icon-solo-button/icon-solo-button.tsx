@@ -11,17 +11,19 @@ export type TIconSoloButtonProps = IWithClassName & {
   tooltip: string;
   icon: TRegisteredIconName;
   onClick: () => void;
+  isDisabled?: boolean;
   isTooltipEndAligned?: boolean;
   ref?: Ref<HTMLButtonElement>;
 };
 
 export const IconSoloButton = ({
   onClick,
+  isDisabled,
   ref,
   ...control
 }: TIconSoloButtonProps) => (
   <IconSoloControl
     {...control}
-    control={<Button ref={ref} onClick={onClick} />}
+    control={<Button ref={ref} onClick={onClick} disabled={isDisabled} />}
   />
 );

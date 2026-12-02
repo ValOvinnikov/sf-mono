@@ -85,9 +85,41 @@ of epic #8390.
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
-  number, URL, switch, dropdown, radio and segmented choices. Slug, date,
-  reference, both kinds of list, option tiles, image, rich text and code show
-  locked with "You can edit this here soon." until their own tickets.
+  number, URL, switch, dropdown, radio and segmented choices, and the sortable
+  list for an array of objects. Slug, date, reference, a list of references,
+  option tiles, image, rich text and code show locked with "You can edit this
+  here soon." until their own tickets.
+- A field path may step into an array member by its `_key`
+  (`['socialLinks', { _key }, 'platform']`), so a member's fields render
+  through `ContentField` like any other.
+
+### The sortable list
+
+`fields/sortable-list-field/`, rendered by `field-kinds/array-of-objects-field/`
+for an array whose every member type is an object.
+
+- Each member is a row in a `ul`: a grip "Reorder {title}", its title (the
+  type's preview field, else its first text field, else the type's title), its
+  kind or problem on the right, and an `XS` Edit. Edit opens the member's form
+  in place, labelled by the row title, and reads Close; one row is open at a
+  time. Remove sits in the open form's foot and asks nothing.
+- "Add {item}" is a dashed row at the end that appends a member with a new
+  `_key` and opens it; a list with several member types offers them in a menu.
+  At the list's `max` rule Add is locked with "You can add up to {max}.";
+  below its `min` the list shows its problem.
+- A closed member with an error is marked in `platform-bad` and its Edit reads
+  Fix, which opens it with every problem inside shown at once.
+- A list inside a member is indented under a rule, with "Add an item under
+  {title}" as a link; a list nested deeper shows locked.
+- Reordering: drag the grip (a placeholder holds the drop position); or press
+  Space or Enter on the grip to pick the row up, Up and Down to move it, Space
+  or Enter to drop and Escape to put it back. Below `md` there is no grip and
+  each row has Move up and Move down, disabled at the ends; an open row closes
+  with ×.
+- Every reorder step is announced through the editor's one polite live region
+  (`shared/live-region/`, mounted by `ContentDocumentFormProvider`).
+  `shared/sortable-rows/` holds the drag and keyboard reordering apart from
+  any form, for a page tree to reuse.
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`).
 

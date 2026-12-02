@@ -4,6 +4,7 @@ import type { TContentProblem } from '@shinefold/config/content-model';
 import { findContentFieldProblem } from './content-field-problem';
 
 const MOCK_GROUP_PATH = ['headingBlock'];
+const MOCK_LIST_PATH = ['socialLinks'];
 const MOCK_NESTED_PATH = [...MOCK_GROUP_PATH, 'supportingText'];
 
 const mockProblem = (
@@ -32,5 +33,14 @@ describe(findContentFieldProblem, () => {
     expect(
       findContentFieldProblem([nested], MOCK_GROUP_PATH, true),
     ).toBeUndefined();
+  });
+
+  it('gives a list its own problems but not its members’ ones', () => {
+    const own = mockProblem(MOCK_LIST_PATH);
+    const member = mockProblem([...MOCK_LIST_PATH, { _key: 'a1' }, 'title']);
+
+    expect(findContentFieldProblem([member, own], MOCK_LIST_PATH, true)).toBe(
+      own,
+    );
   });
 });
