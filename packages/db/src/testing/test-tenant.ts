@@ -54,3 +54,12 @@ export async function readTestTenant(
     `readTestTenant("${tenantId}")`,
   );
 }
+
+export async function readTestContentVersion(
+  db: TTestDb,
+  tenantId: string,
+): Promise<number> {
+  const { contentVersion } = await readTestTenant(db, tenantId);
+
+  return contentVersion;
+}

@@ -1,48 +1,16 @@
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
-import { getDb } from '@shinefold/db/client';
-import { CONTENT_COPY } from '@shinefold/db/constants';
-import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
+import type { TContentDocumentLastSave } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import {
-  findMovedContentDocumentLastSave,
-  liveDocumentAtRevision,
-  type TContentDocumentLastSave,
-} from '@shinefold/db/queries/content-documents/content-document-last-save';
-import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
-import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
-import { contentDocuments } from '@shinefold/db/schema/content-documents';
+  publishContentDocuments,
+  type TPublishedContentDocument,
+} from '@shinefold/db/queries/content-documents/publish-content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
-import { and, isNotNull, sql } from 'drizzle-orm';
-
-export type TPublishedContentDocument = {
-  revision: number;
-  before: TMaybeUndefined<TContentDocument>;
-  after: TContentDocument;
-};
 
 export type TPublishContentDocumentResult = TResult<
   TPublishedContentDocument,
   TMaybeUndefined<TContentDocumentLastSave>
 >;
-
-function draftAtRevision(tenantId: string, id: string, revision: number) {
-  return and(
-    liveDocumentAtRevision(tenantId, id, revision),
-    isNotNull(contentDocuments.draft),
-  );
-}
-
-async function refusePublish(
-  tenantId: string,
-  id: string,
-  revision: number,
-): Promise<TPublishContentDocumentResult> {
-  return errorResult(
-    await findMovedContentDocumentLastSave(tenantId, id, revision),
-  );
-}
 
 export async function publishContentDocument(
   tenantId: string,
@@ -50,42 +18,22 @@ export async function publishContentDocument(
   revision: number,
   userId: string,
 ): Promise<TPublishContentDocumentResult> {
-  const [read] = await getDb()
-    .select({
-      draft: contentDocuments.draft,
-      published: contentDocuments.published,
-    })
-    .from(contentDocuments)
-    .where(draftAtRevision(tenantId, id, revision));
-  if (!read?.draft) return refusePublish(tenantId, id, revision);
-
-  const { draft, published } = read;
-  const publishedCopy = publishedCopyColumns(draft);
-
-  const written = await writeContentDocumentWithReferences(
-    getDb()
-      .update(contentDocuments)
-      .set({
-        ...publishedCopy,
-        draft: null,
-        revision: sql`${contentDocuments.revision} + 1`,
-        updatedAt: publishedCopy.publishedAt,
-        updatedBy: userId,
-      })
-      .where(draftAtRevision(tenantId, id, revision))
-      .returning(writtenDocumentColumns),
-    draft,
-    {
-      copy: CONTENT_COPY.PUBLISHED,
-      isDraftCleared: true,
-      isContentVersionRaised: true,
-    },
+  const result = await publishContentDocuments(
+    tenantId,
+    [{ id, revision }],
+    userId,
   );
-  if (!written) return refusePublish(tenantId, id, revision);
+  if (result.ok) {
+    const [published] = result.data;
 
-  return okResult({
-    revision: written.revision,
-    before: published ?? undefined,
-    after: draft,
-  });
+    return published ? okResult(published) : errorResult(undefined);
+  }
+
+  const [refusal] = result.error;
+
+  return errorResult(
+    refusal?.reason === CONTENT_WRITE_REFUSAL.REVISION_MOVED
+      ? refusal.lastSave
+      : undefined,
+  );
 }

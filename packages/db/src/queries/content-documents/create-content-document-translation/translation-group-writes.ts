@@ -10,12 +10,10 @@ import {
 } from '@shinefold/db/queries/content-documents/translation-group';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { insertSelectRow } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
+import { sqlJsonb } from '@shinefold/db/utils/sql-jsonb/sql-jsonb';
 import { and, eq, exists, notExists, sql } from 'drizzle-orm';
 
-import {
-  asJsonb,
-  translationsKeepingLiveEntries,
-} from './translation-group-entries';
+import { translationsKeepingLiveEntries } from './translation-group-entries';
 import { translationGroupReferenceCtes } from './translation-group-references';
 import type { TTranslationSource } from './translation-source';
 
@@ -49,7 +47,7 @@ export function translationGroupWriteCtes(
     db
       .update(contentDocuments)
       .set({
-        published: sql`jsonb_set(${contentDocuments.published}, '{translations}', ${translationsKeepingLiveEntries(tenantId, language)} || jsonb_build_array(${asJsonb(newEntry)}))`,
+        published: sql`jsonb_set(${contentDocuments.published}, '{translations}', ${translationsKeepingLiveEntries(tenantId, language)} || jsonb_build_array(${sqlJsonb(newEntry)}))`,
         revision: sql`${contentDocuments.revision} + 1`,
         publishedAt: sql`now()`,
       })
@@ -77,7 +75,7 @@ export function translationGroupWriteCtes(
               id: groupId,
               type: TRANSLATION_METADATA_TYPE,
               language: null,
-              published: sql`jsonb_set(${asJsonb({
+              published: sql`jsonb_set(${sqlJsonb({
                 _id: groupId,
                 _type: TRANSLATION_METADATA_TYPE,
                 schemaTypes: [type],

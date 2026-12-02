@@ -68,7 +68,7 @@ async function writeTranslation(
       source,
       existing,
       written,
-      ...contentDocumentReferenceCtes(written, document, {
+      ...contentDocumentReferenceCtes(written, [document], {
         copy: CONTENT_COPY.DRAFT,
         isDraftCleared: false,
       }),

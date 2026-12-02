@@ -21,7 +21,7 @@ import {
   MOCK_STARTER_REFERRER_ID,
 } from '@shinefold/db/testing/content-documents/starter-content-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
-import { readTestTenant } from '@shinefold/db/testing/test-tenant';
+import { readTestContentVersion } from '@shinefold/db/testing/test-tenant';
 
 import { removeStarterContent } from './remove-starter-content';
 
@@ -75,12 +75,6 @@ async function readRevisions(tenantId: string) {
   };
 }
 
-async function readContentVersion(tenantId: string): Promise<number> {
-  const { contentVersion } = await readTestTenant(db(), tenantId);
-
-  return contentVersion;
-}
-
 function remove(
   tenantId: string,
   revisions: Awaited<ReturnType<typeof readRevisions>>,
@@ -111,7 +105,7 @@ describe(removeStarterContent, () => {
       await insertSamples(tenant().id, CONTENT_COPY.PUBLISHED);
       await db().update(schema.contentDocuments).set({ draft: referrer });
       revisions = await readRevisions(tenant().id);
-      versionBefore = await readContentVersion(tenant().id);
+      versionBefore = await readTestContentVersion(db(), tenant().id);
       rowsBefore = await readTestContentDocuments(db(), tenant().id);
     });
 
@@ -148,7 +142,9 @@ describe(removeStarterContent, () => {
       });
 
       it('raises the content version once', async () => {
-        expect(await readContentVersion(tenant().id)).toBe(versionBefore + 1);
+        expect(await readTestContentVersion(db(), tenant().id)).toBe(
+          versionBefore + 1,
+        );
       });
     });
 
@@ -165,7 +161,9 @@ describe(removeStarterContent, () => {
       expect(await selectTestContentReferences(db())).toHaveLength(
         MEMBER_IDS.length,
       );
-      expect(await readContentVersion(tenant().id)).toBe(versionBefore);
+      expect(await readTestContentVersion(db(), tenant().id)).toBe(
+        versionBefore,
+      );
     });
 
     it('leaves another tenant’s documents with the same ids unchanged', async () => {
@@ -281,7 +279,7 @@ describe(removeStarterContent, () => {
   describe('with a draft-only sample and referrer', () => {
     it('removes them without raising the content version', async () => {
       await insertSamples(tenant().id, CONTENT_COPY.DRAFT);
-      const versionBefore = await readContentVersion(tenant().id);
+      const versionBefore = await readTestContentVersion(db(), tenant().id);
 
       const changed = await remove(
         tenant().id,
@@ -291,7 +289,9 @@ describe(removeStarterContent, () => {
 
       expect(changed).toEqual([]);
       expect(rows.map(({ draft }) => draft)).toEqual([unlinkedReferrer]);
-      expect(await readContentVersion(tenant().id)).toBe(versionBefore);
+      expect(await readTestContentVersion(db(), tenant().id)).toBe(
+        versionBefore,
+      );
     });
   });
 });

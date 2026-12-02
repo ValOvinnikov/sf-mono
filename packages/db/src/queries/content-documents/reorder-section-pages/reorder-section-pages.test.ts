@@ -11,7 +11,7 @@ import {
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  readTestTenant,
+  readTestContentVersion,
   useTestTenant,
 } from '@shinefold/db/testing/test-tenant';
 import { eq } from 'drizzle-orm';
@@ -74,12 +74,6 @@ function readRows() {
   return readTestContentDocuments(db(), tenant().id);
 }
 
-async function readContentVersion(): Promise<number> {
-  const { contentVersion } = await readTestTenant(db(), tenant().id);
-
-  return contentVersion;
-}
-
 function idsByRank(copies: TMaybeNull<TContentDocument>[]): string[] {
   return copies
     .flatMap((copy) => (copy ? [copy] : []))
@@ -108,7 +102,7 @@ describe(reorderSectionPages, () => {
     beforeEach(async () => {
       pages = await insertRankedSiblings();
       rowsBefore = await readRows();
-      versionBefore = await readContentVersion();
+      versionBefore = await readTestContentVersion(db(), tenant().id);
     });
 
     describe('when the third page moves to the top', () => {
@@ -150,7 +144,9 @@ describe(reorderSectionPages, () => {
       });
 
       it('raises the content version once', async () => {
-        expect(await readContentVersion()).toBe(versionBefore + 1);
+        expect(await readTestContentVersion(db(), tenant().id)).toBe(
+          versionBefore + 1,
+        );
       });
     });
 
@@ -159,7 +155,9 @@ describe(reorderSectionPages, () => {
 
       expect(moved).toBeUndefined();
       expect(await readRows()).toEqual(rowsBefore);
-      expect(await readContentVersion()).toBe(versionBefore);
+      expect(await readTestContentVersion(db(), tenant().id)).toBe(
+        versionBefore,
+      );
     });
 
     it('refuses and changes nothing when the list names a page that is not a sibling', async () => {
@@ -211,7 +209,7 @@ describe(reorderSectionPages, () => {
         draft: buildSectionPage(MOCK_STRAY_ID),
         published: publishedElsewhere,
       });
-      const version = await readContentVersion();
+      const version = await readTestContentVersion(db(), tenant().id);
       const order = [MOCK_STRAY_ID, ...MOCK_PAGE_IDS];
 
       const moved = await reorder(order);
@@ -221,15 +219,15 @@ describe(reorderSectionPages, () => {
       expect(idsByRank(rows.map(({ draft }) => draft))).toEqual(order);
       expect(stray?.published).toEqual(publishedElsewhere);
       expect(moved).toEqual([]);
-      expect(await readContentVersion()).toBe(version);
+      expect(await readTestContentVersion(db(), tenant().id)).toBe(version);
     });
 
     it('leaves the content version when only drafts moved', async () => {
-      const version = await readContentVersion();
+      const version = await readTestContentVersion(db(), tenant().id);
 
       const moved = await reorder(MOVED_TO_TOP);
 
-      expect(await readContentVersion()).toBe(version);
+      expect(await readTestContentVersion(db(), tenant().id)).toBe(version);
       expect(moved).toEqual([]);
     });
   });

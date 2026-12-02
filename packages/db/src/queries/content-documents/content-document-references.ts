@@ -3,7 +3,7 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
+import { raisedContentVersionCte } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { sql } from 'drizzle-orm';
 import type { TypedQueryBuilder } from 'drizzle-orm/query-builders/query-builder';
 
@@ -23,20 +23,16 @@ export async function writeContentDocumentWithReferences(
   const written = db.$with('written').as(write);
   const raisedVersions = referenceWrite.isContentVersionRaised
     ? [
-        db
-          .$with('raised_content_version')
-          .as(
-            raiseContentVersionWhere(
-              sql`(${db.select({ tenantId: written.tenantId }).from(written)})`,
-            ),
-          ),
+        raisedContentVersionCte(
+          sql`(${db.select({ tenantId: written.tenantId }).from(written)})`,
+        ),
       ]
     : [];
 
   const [row] = await db
     .with(
       written,
-      ...contentDocumentReferenceCtes(written, document, referenceWrite),
+      ...contentDocumentReferenceCtes(written, [document], referenceWrite),
       ...raisedVersions,
     )
     .select({ revision: written.revision })
