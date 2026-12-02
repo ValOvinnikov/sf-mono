@@ -3,10 +3,10 @@ import { BRAND_VARIANT, CTA_VARIANT } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { mockRawCtaModule } from '@shinefold/service/testing/modules/cta/fixtures';
 import { evaluateModuleQuery } from '@shinefold/service/testing/shared/groq';
+import { MOCK_IMAGE_ASSET_DOCUMENT } from '@shinefold/service/testing/shared/image';
 import {
   MOCK_DUTCH_TEXT,
   MOCK_ENGLISH_TEXT,
-  MOCK_IMAGE_ASSET_DOCUMENT,
   mockLocalizedHeadingBlock,
   mockLocalizedImage,
   mockLocalizedListedText,

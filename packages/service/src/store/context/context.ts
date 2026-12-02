@@ -1,5 +1,5 @@
 import type { TContentDocument, TMaybeNull } from '@shinefold/config';
-import type { TTenantSanityContext } from '@shinefold/service/sanity/client/client';
+import type { TSanityProjectRef } from '@shinefold/service/sanity/project-cache/project-cache';
 import type { TDataCacheOptions } from '@shinefold/service/shared/types/cache/data-cache-options';
 import type { TTenantReadOptions } from '@shinefold/service/shared/types/tenant/tenant-read-options';
 
@@ -45,7 +45,7 @@ export type TTenantStoreContext = TTenantReadOptions & {
 };
 
 export function isTenantStoreContext(
-  context: TTenantSanityContext | TTenantStoreContext,
+  context: TSanityProjectRef | TTenantStoreContext,
 ): context is TTenantStoreContext {
   return 'documentSource' in context;
 }
