@@ -1,8 +1,9 @@
-import type { SanityDocument } from '@sanity/client';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { z } from 'zod';
+
+import type { TSampleDocument } from './sample-document';
 
 export type TKeptSample = { id: string; type: string; title?: string };
 
@@ -24,21 +25,21 @@ function readTitle(
     : data.find(({ language }) => language === locale)?.value;
 }
 
-export function listKeptSamples(
-  starterDocuments: SanityDocument[],
+export function listKeptSamples<TRevision>(
+  starterDocuments: TSampleDocument<TRevision>[],
   keptIds: Set<string>,
   locale: TLocaleIsoCode,
 ): TKeptSample[] {
   return starterDocuments
-    .filter(({ _id }) => keptIds.has(_id))
-    .sort((a, b) => a._id.localeCompare(b._id))
-    .map(({ _id, _type, title, name }) => {
+    .filter(({ id }) => keptIds.has(id))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .flatMap(({ id, copies: [copy] }) => {
+      if (!copy) return [];
+      const { _type, title, name } = copy;
       const resolvedTitle = readTitle(title ?? name, locale);
 
-      return {
-        id: _id,
-        type: _type,
-        ...(resolvedTitle && { title: resolvedTitle }),
-      };
+      return [
+        { id, type: _type, ...(resolvedTitle && { title: resolvedTitle }) },
+      ];
     });
 }
