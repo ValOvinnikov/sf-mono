@@ -1,17 +1,8 @@
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
-  readLocalizedValue,
+  readLocalizedEntries,
   type TContentValue,
 } from '@shinefold/config/content-model';
-import { isPlainObject } from '@shinefold/utils/primitives';
-
-const toEntries = (value: unknown): readonly TContentValue[] =>
-  Array.isArray(value) ? value.filter(isPlainObject) : [];
-
-export const readLocalizedFieldValue = (
-  value: unknown,
-  language: TLocaleIsoCode,
-): unknown => readLocalizedValue(value, language);
 
 export const writeLocalizedFieldValue = (
   value: unknown,
@@ -19,7 +10,7 @@ export const writeLocalizedFieldValue = (
   entryType: string,
   entryValue: unknown,
 ): readonly TContentValue[] => {
-  const entries = toEntries(value);
+  const entries = readLocalizedEntries(value);
   const isPresent = entries.some((entry) => entry.language === language);
 
   return isPresent
