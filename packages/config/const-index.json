@@ -9186,6 +9186,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/accordion",
         "file": "apps/platform/src/constants/accordion.ts"
+      },
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "FOOT": [
@@ -11684,6 +11690,20 @@
         "file": "apps/platform/src/constants/growth-layer.ts"
       }
     ],
+    "button": [
+      {
+        "ref": "HTML_TAG.BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/html-tag",
+        "file": "apps/platform/src/constants/html-tag.ts"
+      },
+      {
+        "ref": "SAMPLE_PART.BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-part",
+        "file": "apps/platform/src/constants/sample-part.ts"
+      }
+    ],
     "XXXS": [
       {
         "ref": "ICON_SIZE.XXXS",
@@ -12066,6 +12086,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/meter",
         "file": "apps/platform/src/constants/meter.ts"
+      }
+    ],
+    "TILE": [
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "NOT_PAUSED": [
@@ -13019,14 +13047,6 @@
     "cta-box": [
       {
         "ref": "SAMPLE_PART.CTA_BOX",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-part",
-        "file": "apps/platform/src/constants/sample-part.ts"
-      }
-    ],
-    "button": [
-      {
-        "ref": "SAMPLE_PART.BUTTON",
         "scope": "app:platform",
         "from": "@platform/constants/sample-part",
         "file": "apps/platform/src/constants/sample-part.ts"
@@ -14649,6 +14669,22 @@
     "url": [
       {
         "ref": "TEXT_INPUT_TYPE.URL",
+        "scope": "app:platform",
+        "from": "@platform/constants/text-input",
+        "file": "apps/platform/src/constants/text-input.ts"
+      }
+    ],
+    "date": [
+      {
+        "ref": "TEXT_INPUT_TYPE.DATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/text-input",
+        "file": "apps/platform/src/constants/text-input.ts"
+      }
+    ],
+    "time": [
+      {
+        "ref": "TEXT_INPUT_TYPE.TIME",
         "scope": "app:platform",
         "from": "@platform/constants/text-input",
         "file": "apps/platform/src/constants/text-input.ts"
@@ -17507,6 +17543,38 @@
     "content_trash.swept": [
       {
         "ref": "CONTENT_TRASH_LOG.SWEPT",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.images_expired": [
+      {
+        "ref": "CONTENT_TRASH_LOG.IMAGES_EXPIRED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.unrecorded_files_deleted": [
+      {
+        "ref": "CONTENT_TRASH_LOG.UNRECORDED_FILES_DELETED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.file_delete_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.blob_not_configured": [
+      {
+        "ref": "CONTENT_TRASH_LOG.BLOB_NOT_CONFIGURED",
         "scope": "app:worker",
         "from": "@worker/constants/content-trash",
         "file": "apps/worker/src/constants/content-trash.ts"

@@ -272,7 +272,7 @@ owning agent, then re-dispatch. Never proceed on red.
 ## 6. Review (blocking — Gate 2 is not offered until this passes)
 
 **Run `git fetch origin` before dispatching any reviewer** (`reviewer`,
-`correctness-reviewer`, `a11y-reviewer`, `seo-auditor`) — a worktree session's local `main` goes
+`correctness-reviewer`, `a11y-reviewer`, `seo-auditor`, `migration-reviewer`) — a worktree session's local `main` goes
 stale, and the read-only guard denies them `git fetch`.
 
 **Every reviewer prompt carries:**
@@ -314,6 +314,11 @@ SHA differs from your own `HEAD`**, or that names none, and re-dispatch.
   `robots.ts`, an `rss.xml/route.ts`, or any new or changed route under
   `apps/web/src/app`. One diff can need both; neither substitutes for
   `reviewer` or for the other.
+- **`migration-reviewer`** as well when the diff touches
+  `packages/db/src/schema/**`, `packages/db/migrations/**`, or a const a
+  `pgEnum` is built from: it checks the schema change has its generated
+  migration, a new `NOT NULL` column on an existing table has a default, no
+  enum value was reordered or removed, and no applied migration was edited.
 - **Fix every blocking finding** through the owning agent, re-run step 5, and
   re-dispatch every reviewer this diff was given — the fix is code none of
   them has seen, and it voids an earlier `APPROVE` — until each one passes
@@ -613,7 +618,7 @@ reason:
 
 Every other dispatch — layer agents, `verify-runner` (including right before
 `reviewer`), `reviewer`, `correctness-reviewer`, `a11y-reviewer`,
-`seo-auditor`, `ci-watcher`, … —
+`seo-auditor`, `migration-reviewer`, `ci-watcher`, … —
 runs in the background.
 
 **Known failure mode — `run_in_background: false` on anything else.** The

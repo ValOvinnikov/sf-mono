@@ -9,13 +9,16 @@ faker.seed(8292);
 
 const MOCK_FIRST_TENANT = mockTenant();
 const MOCK_SECOND_TENANT = mockTenant();
+const MOCK_POSTGRES_TENANT = mockTenant();
 
 function grantsOf(tenantId: string) {
-  return listQaUsers([MOCK_FIRST_TENANT, MOCK_SECOND_TENANT]).flatMap(
-    ({ grant, app }) =>
-      'tenantId' in grant && grant.tenantId === tenantId
-        ? [{ role: grant.membershipRole, app }]
-        : [],
+  return listQaUsers(
+    [MOCK_FIRST_TENANT, MOCK_SECOND_TENANT],
+    MOCK_POSTGRES_TENANT,
+  ).flatMap(({ grant, app }) =>
+    'tenantId' in grant && grant.tenantId === tenantId
+      ? [{ role: grant.membershipRole, app }]
+      : [],
   );
 }
 
@@ -44,10 +47,17 @@ describe(listQaUsers, () => {
     ]);
   });
 
+  it('gives the Postgres tenant an editor and no reader', () => {
+    expect(grantsOf(MOCK_POSTGRES_TENANT.id)).toEqual([
+      { role: MEMBERSHIP_ROLE.EDITOR, app: AUTH_APP.PLATFORM },
+    ]);
+  });
+
   it('gives every user its own email', () => {
-    const emails = listQaUsers([MOCK_FIRST_TENANT, MOCK_SECOND_TENANT]).map(
-      ({ email }) => email,
-    );
+    const emails = listQaUsers(
+      [MOCK_FIRST_TENANT, MOCK_SECOND_TENANT],
+      MOCK_POSTGRES_TENANT,
+    ).map(({ email }) => email);
 
     expect(new Set(emails).size).toBe(emails.length);
   });

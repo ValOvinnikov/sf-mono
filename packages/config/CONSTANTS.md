@@ -756,6 +756,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **GROWTH_LAYER_PATH**: `APPLY`=`"/api/growth-layer/apply"`
 - **GROWTH_LAYER_LOG**: `APPLY_ENQUEUE_REJECTED`=`"growth_layer.apply_enqueue_rejected"`
 
+### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
+
+- **HTML_TAG**: `BUTTON`=`"button"`
+
 ### `@platform/constants/icon` — `apps/platform/src/constants/icon.ts`
 
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
@@ -809,6 +813,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/meter` — `apps/platform/src/constants/meter.ts`
 
 - **METER_TONE**: `BRAND`, `WARN`, `BAD`
+
+### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
+
+- **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
 
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 
@@ -1025,7 +1033,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/text-input` — `apps/platform/src/constants/text-input.ts`
 
-- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`
+- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`, `DATE`=`"date"`, `TIME`=`"time"`
 
 ### `@platform/constants/theme` — `apps/platform/src/constants/theme.ts`
 
@@ -1404,7 +1412,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@worker/constants/content-trash` — `apps/worker/src/constants/content-trash.ts`
 
-- **CONTENT_TRASH_LOG**: `SWEEP_NOT_CONFIGURED`=`"content_trash.sweep_not_configured"`, `SWEEP_FAILED`=`"content_trash.sweep_failed"`, `SWEPT`=`"content_trash.swept"`
+- **CONTENT_TRASH_LOG**: `SWEEP_NOT_CONFIGURED`=`"content_trash.sweep_not_configured"`, `SWEEP_FAILED`=`"content_trash.sweep_failed"`, `SWEPT`=`"content_trash.swept"`, `IMAGES_EXPIRED`=`"content_trash.images_expired"`, `UNRECORDED_FILES_DELETED`=`"content_trash.unrecorded_files_deleted"`, `FILE_DELETE_FAILED`=`"content_trash.file_delete_failed"`, `BLOB_NOT_CONFIGURED`=`"content_trash.blob_not_configured"`
 
 ### `@worker/constants/cookie-statement` — `apps/worker/src/constants/cookie-statement.ts`
 

@@ -41,8 +41,11 @@
       "Bash(npm view*)",
       "Bash(pnpm knip*)",
       "Bash(pnpm dlx jscpd@4:*)",
-      "Bash(pnpm check:diff-hygiene)",
-      "Bash(pnpm check:clones)",
+      "Bash(pnpm verify)",
+      "Bash(pnpm check:*)",
+      "Bash(pnpm gen:*)",
+      "Bash(pnpm -s branch:name:*)",
+      "Bash(pnpm branch:name:*)",
       "mcp__plugin_context7_context7__query-docs",
       "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__plugin_vercel_vercel__list_deployments",
@@ -134,8 +137,8 @@
     "code-simplifier@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
-    "code-review@claude-plugins-official": true,
-    "feature-dev@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
+    "feature-dev@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
     "claude-code-setup@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
@@ -210,7 +213,18 @@
           {
             "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-edit.sh",
-            "timeout": 120
+            "timeout": 240
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-diff-hygiene.sh",
+            "timeout": 60
           }
         ]
       }

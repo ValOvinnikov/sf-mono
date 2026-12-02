@@ -119,6 +119,8 @@ grants their roles, replaces each one's session, and prints every token once:
 
 - a super admin, an admin and a moderator;
 - a site reader for each `--tenant`, and an editor on the first one;
+- with `--postgres-tenant=<domain>`, an editor on the Postgres QA site, which
+  gets no reader;
 - `qa.siteless@shinefold.test`, a platform user with no role and no site, who
   lands on onboarding.
 
@@ -145,7 +147,25 @@ DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-users
 
 It exits before writing anything unless `DATABASE_URL`'s host is
 `DEVELOPMENT_DB_HOST`, or if a `--tenant` domain serves no tenant or names a
-tenant with no owner account yet. Set a printed token as that app's session
+tenant with no owner account yet.
+
+The Postgres QA site is the `GROWTH_EN` fixture on a Growth tenant, with
+English its default language and Dutch live: move it with
+`db:set-content-source`, fill it with `db:seed-qa-tenant`, then pass it as
+`--postgres-tenant`. Its owner gets a platform session the way each
+`--tenant`'s owner does. The run refuses a site that is on Sanity, is not on
+Growth, or does not have English default and Dutch live.
+
+To check the content ceiling, fill a Postgres QA site with draft pages and
+posts up to it, and remove them again afterwards. Either run does only that,
+so the QA users' tokens stay valid:
+
+```bash
+DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-users -- --fill-ceiling=<qa domain>
+DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-users -- --remove-ceiling-fill=<qa domain>
+```
+
+The remove run deletes only the drafts a fill run added. Set a printed token as that app's session
 cookie on its host:
 
 | App        | Cookie (deployed)                        | Cookie (`localhost`)            |
@@ -184,6 +204,8 @@ export PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain> PLATFORM_E2E_GROWTH_OWNER_T
 export PLATFORM_E2E_FREE_DOMAIN=<FREE domain> PLATFORM_E2E_FREE_OWNER_TOKEN=<its owner's token>
 export PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain> PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its owner's token>
 export PLATFORM_E2E_SITELESS_TOKEN=<PLATFORM token of qa.siteless@shinefold.test>
+export PLATFORM_E2E_POSTGRES_DOMAIN=<Postgres QA domain>
+export PLATFORM_E2E_POSTGRES_OWNER_TOKEN=<its owner's token> PLATFORM_E2E_POSTGRES_EDITOR_TOKEN=<its editor's token>
 ```
 
 ```bash

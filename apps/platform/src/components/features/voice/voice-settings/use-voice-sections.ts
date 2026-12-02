@@ -1,10 +1,12 @@
 'use client';
 
+import { HTML_TAG } from '@platform/constants/html-tag';
 import {
   VOICE_CARD_ID,
   VOICE_SECTION_ID,
   type TVoiceSection,
 } from '@platform/constants/voice';
+import { subscribeToNothing } from '@platform/utils/subscribe-to-nothing/subscribe-to-nothing';
 import { useMotionScrollBehavior } from '@platform/utils/use-motion-scroll-behavior/use-motion-scroll-behavior';
 import { VOICE_SECTIONS_IN_PAGE_ORDER } from '@platform/utils/voice-draft/voice-draft';
 import {
@@ -16,8 +18,6 @@ import {
 import type { TMaybeUndefined, TVoiceSurface } from '@shinefold/config';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
-
-const subscribeToNothing = () => () => {};
 
 export const useVoiceSections = () => {
   const firstLoadHashRef = useRef<TMaybeUndefined<string>>(undefined);
@@ -48,7 +48,7 @@ export const useVoiceSections = () => {
     flushSync(() => setSectionOpen(section, true));
     document
       .getElementById(heading)
-      ?.querySelector('button')
+      ?.querySelector(HTML_TAG.BUTTON)
       ?.focus({ preventScroll: true });
     document
       .getElementById(sectionId)
