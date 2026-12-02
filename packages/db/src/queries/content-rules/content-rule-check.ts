@@ -18,6 +18,7 @@ export type TContentRuleCheck = (
   tenantId: string,
   document: TContentDocument,
   defaultLanguage: TLocaleIsoCode,
+  liveLanguages: readonly TLocaleIsoCode[],
 ) => Promise<TContentRuleProblem[]>;
 
 export function reportWhen(

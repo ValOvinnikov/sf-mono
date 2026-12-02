@@ -5,8 +5,10 @@ import {
 import {
   CONTENT_LOOKUP_RULE,
   LEGAL_PAGE_KIND,
+  POST_SOURCE,
   SITE_TYPE,
 } from '@shinefold/config/constants';
+import { TAXONOMY_INDEXES } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import { insertTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
@@ -14,10 +16,15 @@ import {
   mockRuleDocument,
   insertTestPublishedDocuments,
   MOCK_DEFAULT_LANGUAGE,
+  MOCK_DESTINATION_PATH,
   MOCK_OTHER_LANGUAGE,
+  MOCK_PAST_DATE,
   MOCK_SLUG,
+  MOCK_SOURCE_PATH,
   MOCK_TEMPLATE_ID,
   MOCK_TERM_ID,
+  mockPostSourceModule,
+  mockRedirect,
   mockReference,
   mockSlug,
 } from '@shinefold/db/testing/content-rules/fixtures';
@@ -37,6 +44,7 @@ function runCheck(code: TCheckedCode, document: TContentDocument) {
     tenant().id,
     document,
     MOCK_DEFAULT_LANGUAGE,
+    [MOCK_DEFAULT_LANGUAGE],
   );
 }
 
@@ -66,6 +74,13 @@ const DRAFT_CLASH_CASES = [
   [
     CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE,
     buildClashPair('page_topic', { topic: mockReference(MOCK_TERM_ID) }),
+  ],
+  [
+    CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_CHAINED,
+    buildClashPair('redirect', {
+      source: MOCK_SOURCE_PATH,
+      destination: MOCK_DESTINATION_PATH,
+    }),
   ],
 ] as const;
 
@@ -101,7 +116,33 @@ const FAILURE_CASES: readonly [TCheckedCode, TContentDocument][] = [
     }),
   ],
   [CONTENT_LOOKUP_RULE.TERM_HAS_PAGE, mockRuleDocument('blog_topic')],
+  [CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_NOT_CHAINED, mockRedirect()],
+  [CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_PUBLISHED, mockRedirect()],
+  [CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_SHADOWED, mockRedirect()],
+  [
+    CONTENT_LOOKUP_RULE.AUTOMATIC_REDIRECT_UNCHANGED,
+    mockRedirect({ isAutomatic: true }),
+  ],
+  [
+    CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE,
+    mockPostSourceModule('module_heroBlog', POST_SOURCE.NEWEST_FEATURED),
+  ],
+  [
+    CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED,
+    mockPostSourceModule('module_heroBlog', POST_SOURCE.PINNED, {
+      post: mockReference(MOCK_TERM_ID),
+    }),
+  ],
+  [
+    CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND,
+    mockRuleDocument('page_topicIndex', {
+      taxonomyList: mockReference(MOCK_TERM_ID),
+    }),
+  ],
 ];
+
+const REDIRECT_TYPES = ['redirect'];
+const POST_SOURCE_MODULE_TYPES = ['module_heroBlog', 'module_postFeatured'];
 
 const STARTER_TYPES_BY_CODE: Readonly<Record<TCheckedCode, readonly string[]>> =
   {
@@ -141,6 +182,17 @@ const STARTER_TYPES_BY_CODE: Readonly<Record<TCheckedCode, readonly string[]>> =
     ],
     [CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE]: ['page_topic', 'page_tag'],
     [CONTENT_LOOKUP_RULE.TERM_HAS_PAGE]: ['blog_topic', 'blog_tag'],
+    [CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_CHAINED]: REDIRECT_TYPES,
+    [CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_NOT_CHAINED]: REDIRECT_TYPES,
+    [CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_PUBLISHED]: REDIRECT_TYPES,
+    [CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_SHADOWED]: REDIRECT_TYPES,
+    [CONTENT_LOOKUP_RULE.AUTOMATIC_REDIRECT_UNCHANGED]: REDIRECT_TYPES,
+    [CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE]:
+      POST_SOURCE_MODULE_TYPES,
+    [CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED]: ['module_heroBlog'],
+    [CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND]: TAXONOMY_INDEXES.map(
+      ({ type }) => type,
+    ),
   };
 
 const STARTER_SITE_TYPES: readonly TStarterSiteType[] =
@@ -210,20 +262,16 @@ describe('contentRuleCheckByCode', () => {
         siteType,
         siteName: siteType,
         locale: MOCK_DEFAULT_LANGUAGE,
-        publishedAt: new Date(0).toISOString(),
+        publishedAt: MOCK_PAST_DATE,
       });
       await insertTestPublishedDocuments(tenant().id, documents);
 
       const problems = await Promise.all(
-        Object.values(CONTENT_LOOKUP_RULE)
-          .filter((code): code is TCheckedCode => code in STARTER_TYPES_BY_CODE)
-          .flatMap((code) =>
-            documents
-              .filter(({ _type }) =>
-                STARTER_TYPES_BY_CODE[code].includes(_type),
-              )
-              .map((document) => runCheck(code, document)),
-          ),
+        Object.values(CONTENT_LOOKUP_RULE).flatMap((code) =>
+          documents
+            .filter(({ _type }) => STARTER_TYPES_BY_CODE[code].includes(_type))
+            .map((document) => runCheck(code, document)),
+        ),
       );
 
       expect(problems.flat()).toEqual([]);
