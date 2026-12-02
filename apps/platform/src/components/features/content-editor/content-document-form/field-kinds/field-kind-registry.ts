@@ -4,6 +4,7 @@ import { ChoiceRadioField } from '@platform/components/features/content-editor/c
 import { ChoiceSegmentedField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-segmented-field/choice-segmented-field';
 import { ChoiceTilesField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-tiles-field/choice-tiles-field';
 import { ComingSoonField } from '@platform/components/features/content-editor/content-document-form/field-kinds/coming-soon-field/coming-soon-field';
+import { DateTimeField } from '@platform/components/features/content-editor/content-document-form/field-kinds/date-time-field/date-time-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
 import { StringField } from '@platform/components/features/content-editor/content-document-form/field-kinds/string-field/string-field';
@@ -26,7 +27,7 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.CHOICE_SEGMENTED]: ChoiceSegmentedField,
   [CONTENT_FIELD_KIND.CHOICE_TILES]: ChoiceTilesField,
   [CONTENT_FIELD_KIND.SLUG]: ComingSoonField,
-  [CONTENT_FIELD_KIND.DATETIME]: ComingSoonField,
+  [CONTENT_FIELD_KIND.DATETIME]: DateTimeField,
   [CONTENT_FIELD_KIND.REFERENCE]: ComingSoonField,
   [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ComingSoonField,
   [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ComingSoonField,

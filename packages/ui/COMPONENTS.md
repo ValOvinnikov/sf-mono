@@ -277,7 +277,7 @@ Slots:
 ### PostMeta — `components/molecules/post-meta/post-meta.tsx`
 
 The byline under a post title.
-Props: author: { name: string; imageUrl?: string; href?: string; } · publishedAt: string · formattedDate: string · readingTime?: string · linkAs?: TAnchorElementType · actions?: ReactNode _(extends IWithClassName, IWithDataTestId)_
+Props: author: { name: string; imageUrl?: string; imageFocalPoint?: TImageFoca… · publishedAt: string · formattedDate: string · readingTime?: string · linkAs?: TAnchorElementType · actions?: ReactNode _(extends IWithClassName, IWithDataTestId)_
 
 ### PricingCard — `components/molecules/pricing-card/pricing-card.tsx`
 

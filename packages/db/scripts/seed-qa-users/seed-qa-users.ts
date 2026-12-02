@@ -1,5 +1,6 @@
 import { AUTH_APP, type TAuthApp } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isDefined } from 'remeda';
 
 import { grantQaUser } from './grant-qa-user';
 import { createQaSession, replaceQaSession } from './qa-session';
@@ -17,14 +18,17 @@ export type TSeededSession = {
 // An owner is a real account, so its other sessions are kept and it gets one new session however many tenants it owns.
 export async function seedQaUsers(
   qaTenants: TQaTenant[],
+  postgresQaTenant?: TQaTenant,
 ): Promise<TSeededSession[]> {
+  const everyQaTenant = [...qaTenants, postgresQaTenant].filter(isDefined);
   const domainById = new Map(
-    qaTenants.map(({ tenant }) => [tenant.id, tenant.primaryDomain]),
+    everyQaTenant.map(({ tenant }) => [tenant.id, tenant.primaryDomain]),
   );
   const seeded: TSeededSession[] = [];
 
   for (const { email, app, grant } of listQaUsers(
     qaTenants.map(({ tenant }) => tenant),
+    postgresQaTenant?.tenant,
   )) {
     const { id } = await upsertQaUser(email);
     await grantQaUser(id, grant);
@@ -37,7 +41,7 @@ export async function seedQaUsers(
   }
 
   const ownerTokens = new Map<string, string>();
-  for (const { tenant, owner, ownerEmail } of qaTenants) {
+  for (const { tenant, owner, ownerEmail } of everyQaTenant) {
     const sessionToken =
       ownerTokens.get(owner.id) ??
       (await createQaSession(owner.id, AUTH_APP.PLATFORM));
