@@ -9,8 +9,8 @@ import {
   type TContentDocumentLastSave,
 } from '@shinefold/db/queries/content-documents/content-document-revision';
 import { raiseContentVersionWhen } from '@shinefold/db/queries/content-documents/content-version';
+import { copyPublishedReferencesToDraft } from '@shinefold/db/queries/content-documents/published-references-to-draft';
 import { contentReferences } from '@shinefold/db/schema/content-references';
-import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { and, eq, exists, sql } from 'drizzle-orm';
 
@@ -39,24 +39,14 @@ export async function unpublishContentDocument(
     eq(contentReferences.fromId, unpublished.id),
     eq(contentReferences.copy, CONTENT_COPY.PUBLISHED),
   );
-  const draftReferences = db.$with('draft_references').as(
-    db
-      .insert(contentReferences)
-      .select(
-        db
-          .select({
-            tenantId: contentReferences.tenantId,
-            fromId: contentReferences.fromId,
-            toId: contentReferences.toId,
-            copy: castTo(contentReferences.copy, sql`${CONTENT_COPY.DRAFT}`),
-          })
-          .from(contentReferences)
-          .innerJoin(unpublished, ofUnpublished)
-          .where(sql`${unpublished.hadNoDraft}`),
-      )
-      .onConflictDoNothing()
-      .returning({ toId: contentReferences.toId }),
-  );
+  const draftReferences = db
+    .$with('draft_references')
+    .as(
+      copyPublishedReferencesToDraft(
+        unpublished,
+        sql`${unpublished.hadNoDraft}`,
+      ),
+    );
   const publishedReferences = db.$with('published_references').as(
     db
       .delete(contentReferences)

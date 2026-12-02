@@ -20,7 +20,7 @@ export const writtenDocumentColumns = {
 };
 
 type TWrittenDocumentColumns = typeof writtenDocumentColumns;
-type TWrittenDocument = WithSubqueryWithSelection<
+export type TWrittenDocument = WithSubqueryWithSelection<
   TWrittenDocumentColumns,
   string
 >;
