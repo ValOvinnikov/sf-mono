@@ -1,13 +1,10 @@
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { userPersonalColumns } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
-import * as schema from '@shinefold/db/schema';
-import type { TUser } from '@shinefold/db/schema';
+import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
-  readTestContentDocument,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestContentReference,
@@ -17,39 +14,16 @@ import {
 } from '@shinefold/db/testing/content-documents/reference-fixtures';
 import {
   insertTestTenant,
-  insertTestUser,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import {
-  readTestTenant,
-  useTestTenant,
-} from '@shinefold/db/testing/test-tenant';
+import { readTestTenant } from '@shinefold/db/testing/test-tenant';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishContentDocument } from './publish-content-document';
 
 vi.mock('@shinefold/db/client');
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
-let publisher: TUser;
-
-beforeEach(async () => {
-  publisher = await insertTestUser(
-    db(),
-    userPersonalColumns({ name: MOCK_USER_NAME }),
-  );
-});
-
-afterEach(async () => {
-  await db().delete(schema.contentDocuments);
-  await db().delete(schema.users);
-});
-
-function readStored(tenantId: string = tenant().id) {
-  return readTestContentDocument(db(), tenantId);
-}
+const { db, tenant, editor, readStored } = useContentEditorTestDb();
 
 async function readContentVersion(tenantId: string = tenant().id) {
   const { contentVersion } = await readTestTenant(db(), tenantId);
@@ -71,7 +45,7 @@ function publish(revision: number) {
     tenant().id,
     MOCK_CONTENT_DOCUMENT_ID,
     revision,
-    publisher.id,
+    editor().id,
   );
 }
 
@@ -90,7 +64,7 @@ describe(publishContentDocument, () => {
       draft: null,
       published: draft,
       revision: revision + 1,
-      updatedBy: publisher.id,
+      updatedBy: editor().id,
       publishedAt: expect.any(Date),
     });
     expect(await readContentVersion()).toBe(tenant().contentVersion + 1);
@@ -108,7 +82,7 @@ describe(publishContentDocument, () => {
   });
 
   it('changes nothing at an older revision and returns the last save', async () => {
-    const revision = await insertStored({ draft, updatedBy: publisher.id });
+    const revision = await insertStored({ draft, updatedBy: editor().id });
     const before = await readStored();
 
     const result = await publish(revision - 1);
