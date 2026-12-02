@@ -18,6 +18,8 @@ import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { sql } from 'drizzle-orm';
 
+import { withoutFields, withStoredFields } from './kept-stored-fields';
+
 export type TSaveContentDocumentDraftResult = TResult<
   { revision: number },
   TMaybeUndefined<TContentDocumentLastSave>
@@ -28,19 +30,24 @@ function writeDraft(
   document: TContentDocument,
   revision: TMaybeUndefined<number>,
   userId: string,
+  keptFields: readonly string[],
 ) {
   const db = getDb();
   const draft = {
     type: document._type,
     language: document.language ?? null,
-    draft: document,
     updatedBy: userId,
   };
 
   if (isUndefined(revision)) {
     return db
       .insert(contentDocuments)
-      .values({ tenantId, id: document._id, ...draft })
+      .values({
+        tenantId,
+        id: document._id,
+        ...draft,
+        draft: withoutFields(document, keptFields),
+      })
       .onConflictDoNothing()
       .returning(writtenDocumentColumns);
   }
@@ -49,6 +56,7 @@ function writeDraft(
     .update(contentDocuments)
     .set({
       ...draft,
+      draft: withStoredFields(document, keptFields),
       revision: sql`${contentDocuments.revision} + 1`,
       updatedAt: new Date(),
     })
@@ -61,9 +69,10 @@ export async function saveContentDocumentDraft(
   document: TContentDocument,
   revision: TMaybeUndefined<number>,
   userId: string,
+  keptFields: readonly string[] = [],
 ): Promise<TSaveContentDocumentDraftResult> {
   const written = await writeContentDocumentWithReferences(
-    writeDraft(tenantId, document, revision, userId),
+    writeDraft(tenantId, document, revision, userId, keptFields),
     document,
     { copy: CONTENT_COPY.DRAFT, isDraftCleared: false },
   );

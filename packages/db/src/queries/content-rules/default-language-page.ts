@@ -6,33 +6,20 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
-import { isPlainObject, isString } from '@shinefold/utils/primitives';
-import {
-  collectReferenceIds,
-  toPublishedId,
-} from '@shinefold/utils/sanity-document-id';
+import { isString } from '@shinefold/utils/primitives';
+import { toPublishedId } from '@shinefold/utils/sanity-document-id';
 
-import { getCurrentDocument, listDocumentsOfType } from './current-documents';
-import { readReferenceId } from './document-fields';
+import { getCurrentDocument } from './current-documents';
+import { listTranslations } from './translation-group';
 
 async function findDefaultLanguagePageId(
   tenantId: string,
   pageId: string,
   defaultLanguage: TLocaleIsoCode,
 ): Promise<TMaybeUndefined<string>> {
-  const groups = await listDocumentsOfType(tenantId, 'translation.metadata');
-  const group = groups.find((candidate) =>
-    collectReferenceIds(candidate).includes(pageId),
-  );
-  const translations = Array.isArray(group?.translations)
-    ? group.translations
-    : [];
-  const entry = translations.find(
-    (translation) =>
-      isPlainObject(translation) && translation['language'] === defaultLanguage,
-  );
+  const translations = await listTranslations(tenantId, pageId);
 
-  return isPlainObject(entry) ? readReferenceId(entry['value']) : undefined;
+  return translations.find(({ language }) => language === defaultLanguage)?.id;
 }
 
 export async function getDefaultLanguagePage(

@@ -24,4 +24,5 @@ export * from './replace-content-document';
 export * from './replace-content-document-at-revision';
 export * from './restore-content-document';
 export * from './save-content-document-draft';
+export * from './set-post-summary-draft';
 export * from './unpublish-content-document';

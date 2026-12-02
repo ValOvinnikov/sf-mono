@@ -3,7 +3,7 @@ import * as schema from '@shinefold/db/schema';
 import type { TUser } from '@shinefold/db/schema';
 import {
   insertTestContentDocument,
-  readTestContentDocuments,
+  readTestContentDocument,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestUser,
@@ -33,12 +33,6 @@ function useTestContentEditor(db: () => TTestDb): () => TUser {
   return () => editor;
 }
 
-async function readTestStoredContentDocument(db: TTestDb, tenantId: string) {
-  const [stored] = await readTestContentDocuments(db, tenantId);
-
-  return stored;
-}
-
 export async function insertTestContentDocumentAtRevision(
   db: TTestDb,
   tenantId: string,
@@ -46,7 +40,7 @@ export async function insertTestContentDocumentAtRevision(
 ): Promise<number> {
   await insertTestContentDocument(db, tenantId, copies);
 
-  return (await readTestStoredContentDocument(db, tenantId))?.revision ?? 0;
+  return (await readTestContentDocument(db, tenantId))?.revision ?? 0;
 }
 
 export function useContentEditorTestDb() {
@@ -59,7 +53,7 @@ export function useContentEditorTestDb() {
     tenant,
     editor,
     readStored: (tenantId: string = tenant().id) =>
-      readTestStoredContentDocument(db(), tenantId),
+      readTestContentDocument(db(), tenantId),
     storeAtRevision: (
       copies: TTestContentCopies,
       tenantId: string = tenant().id,

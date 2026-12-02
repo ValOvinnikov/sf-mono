@@ -1,3 +1,5 @@
+import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-editor';
@@ -6,6 +8,10 @@ import {
   insertTestContentDocument,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  buildTestPost,
+  buildTestPostTakeaways,
+} from '@shinefold/db/testing/content-documents/post-fixtures';
 import {
   insertTestContentReference,
   mockReferringContentDocument,
@@ -24,6 +30,7 @@ import { saveContentDocumentDraft } from './save-content-document-draft';
 vi.mock('@shinefold/db/client');
 
 const { db, tenant, editor: saver, readStored } = useContentEditorTestDb();
+const KEPT_FIELDS = [POST_TAKEAWAYS_FIELD];
 
 describe(saveContentDocumentDraft, () => {
   describe('given no revision', () => {
@@ -153,6 +160,57 @@ describe(saveContentDocumentDraft, () => {
           copy: CONTENT_COPY.PUBLISHED,
         },
       ]);
+    });
+  });
+
+  describe('with kept fields', () => {
+    const storedTakeaways = buildTestPostTakeaways();
+    const withoutSummary = buildTestPost();
+    const sent = { ...withoutSummary, postTakeaways: buildTestPostTakeaways() };
+
+    async function saveKept(revision: TMaybeUndefined<number>) {
+      return saveContentDocumentDraft(
+        tenant().id,
+        sent,
+        revision,
+        saver().id,
+        KEPT_FIELDS,
+      );
+    }
+
+    it.each([
+      ['draft', { draft: buildTestPost({ postTakeaways: storedTakeaways }) }],
+      [
+        'published copy when there is no draft',
+        { published: buildTestPost({ postTakeaways: storedTakeaways }) },
+      ],
+    ])('keeps the stored summary from the %s', async (_, copies) => {
+      await insertTestContentDocument(db(), tenant().id, copies);
+
+      const result = await saveKept((await readStored())?.revision);
+
+      expect(result.ok).toBe(true);
+      expect((await readStored())?.draft).toEqual({
+        ...sent,
+        postTakeaways: storedTakeaways,
+      });
+    });
+
+    it('leaves a field absent from the draft absent, whatever the published copy holds', async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        draft: buildTestPost(),
+        published: buildTestPost({ postTakeaways: storedTakeaways }),
+      });
+
+      await saveKept((await readStored())?.revision);
+
+      expect((await readStored())?.draft).toEqual(withoutSummary);
+    });
+
+    it('leaves the field absent from a new document', async () => {
+      await saveKept(undefined);
+
+      expect((await readStored())?.draft).toEqual(withoutSummary);
     });
   });
 
