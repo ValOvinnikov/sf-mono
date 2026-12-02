@@ -1,4 +1,5 @@
 import { HTTP_METHOD, HTTP_STATUS } from '@shinefold/config/constants';
+import { TENANT_STATUS } from '@shinefold/db/constants';
 import { getTenantById } from '@shinefold/db/queries/tenants';
 import { ENQUEUE_ERROR } from '@worker/constants/enqueue-error';
 import {
@@ -14,6 +15,7 @@ import {
 } from '@worker/testing/signed-tenant-request/fixtures';
 import {
   MOCK_TENANT_ID,
+  mockPostgresTenant,
   mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
 import { logger } from '@worker/utils/logger/logger';
@@ -35,14 +37,16 @@ function handle({
     secret: MOCK_ENQUEUE_SECRET,
   }),
   requiresWritableStatus = false,
+  acceptsPostgres = false,
 }: {
   request?: Request;
   requiresWritableStatus?: boolean;
+  acceptsPostgres?: boolean;
 } = {}): Promise<Response> {
   return handleSignedTenantRequest(request, {
     schema: tenantRequestBodySchema,
     failureEvent: MOCK_FAILURE_EVENT,
-    refusal: { requiresWritableStatus },
+    refusal: { requiresWritableStatus, acceptsPostgres },
     run,
   });
 }
@@ -130,6 +134,36 @@ describe(handleSignedTenantRequest, () => {
       expect(response.status).toBe(status);
     },
   );
+
+  it.each([
+    { acceptsPostgres: false, status: HTTP_STATUS.CONFLICT },
+    { acceptsPostgres: true, status: HTTP_STATUS.ACCEPTED },
+  ])(
+    'answers $status for a Postgres tenant when accepting Postgres: $acceptsPostgres',
+    async ({ acceptsPostgres, status }) => {
+      vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+      const response = await handle({ acceptsPostgres });
+
+      expect(response.status).toBe(status);
+    },
+  );
+
+  it('refuses a suspended Postgres tenant when requiring writable', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(
+      mockPostgresTenant({ status: TENANT_STATUS.SUSPENDED }),
+    );
+
+    const response = await handle({
+      acceptsPostgres: true,
+      requiresWritableStatus: true,
+    });
+
+    expect(response.status).toBe(HTTP_STATUS.CONFLICT);
+    await expect(response.json()).resolves.toEqual({
+      error: ENQUEUE_ERROR.NOT_WRITABLE,
+    });
+  });
 
   it('logs the body and answers a server error when the work throws', async () => {
     run.mockRejectedValue(new Error(MOCK_QUEUE_DOWN));

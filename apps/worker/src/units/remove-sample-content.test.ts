@@ -1,6 +1,6 @@
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config';
-import { LOCALE_ISO_CODES, TENANT_PLAN } from '@shinefold/config/constants';
-import { getTenantLocales } from '@shinefold/db/queries/tenants';
+import { getTenantById } from '@shinefold/db/queries/tenants';
+import { okResult } from '@shinefold/utils/result';
 import { REVISION_LOCK_PSEUDO_FIELD } from '@worker/constants/sample-content';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
 import {
@@ -11,12 +11,18 @@ import {
   mockSanityDocument,
 } from '@worker/testing/sample-content/fixtures';
 import { mockSanityClient } from '@worker/testing/sanity-client/mock-sanity-client';
-import { MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  MOCK_TENANT_ID,
+  mockPostgresTenant,
+  mockProvisionedTenant,
+} from '@worker/testing/tenant/fixtures';
+import { removePostgresSampleContent } from '@worker/utils/sample-content/remove-postgres-sample-content';
 import { createTenantWriteClient } from '@worker/utils/tenant-content/tenant-write-client';
 
 import { removeSampleContent } from './remove-sample-content';
 
 vi.mock('@worker/utils/tenant-content/tenant-write-client');
+vi.mock('@worker/utils/sample-content/remove-postgres-sample-content');
 vi.mock('@shinefold/db/queries/tenants');
 
 const ids = STARTER_DOCUMENT_IDS;
@@ -64,20 +70,18 @@ describe(removeSampleContent, () => {
   beforeEach(() => {
     mockDataset();
     commit.mockResolvedValue({});
-    vi.mocked(getTenantLocales).mockResolvedValue({
-      defaultLocale: LOCALE_ISO_CODES.EN,
-      additionalLocales: [],
-      plan: TENANT_PLAN.FREE,
-    });
+    vi.mocked(getTenantById).mockResolvedValue(mockProvisionedTenant());
     vi.mocked(createTenantWriteClient).mockResolvedValue(client);
   });
 
   it('unlinks and deletes unedited samples in one transaction, listing the kept', async () => {
-    await expect(removeSampleContent(MOCK_TENANT_ID)).resolves.toEqual({
-      removed: [ids.BLOG_CTA],
-      keptEdited: [MOCK_KEPT_ABOUT],
-      keptReferenced: [{ id: ids.BLOG_HERO, type: MOCK_HERO._type }],
-    });
+    await expect(removeSampleContent(MOCK_TENANT_ID)).resolves.toEqual(
+      okResult({
+        removed: [ids.BLOG_CTA],
+        keptEdited: [MOCK_KEPT_ABOUT],
+        keptReferenced: [{ id: ids.BLOG_HERO, type: MOCK_HERO._type }],
+      }),
+    );
 
     expect(createTenantWriteClient).toHaveBeenCalledWith(MOCK_TENANT_ID);
     expect(fetch).toHaveBeenLastCalledWith(expect.any(String), {
@@ -110,22 +114,44 @@ describe(removeSampleContent, () => {
     fetch.mockReset();
     mockDataset([MOCK_EDITED_ABOUT], []);
 
-    await expect(removeSampleContent(MOCK_TENANT_ID)).resolves.toEqual({
-      removed: [],
-      keptEdited: [MOCK_KEPT_ABOUT],
-      keptReferenced: [],
-    });
+    await expect(removeSampleContent(MOCK_TENANT_ID)).resolves.toEqual(
+      okResult({
+        removed: [],
+        keptEdited: [MOCK_KEPT_ABOUT],
+        keptReferenced: [],
+      }),
+    );
 
     expect(transaction).not.toHaveBeenCalled();
   });
 
-  it('writes nothing when the tenant has no locale', async () => {
-    vi.mocked(getTenantLocales).mockResolvedValue(undefined);
+  it('writes nothing when the tenant does not exist', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(undefined);
 
     await expect(removeSampleContent(MOCK_TENANT_ID)).rejects.toThrow(
       MOCK_TENANT_ID,
     );
     expect(transaction).not.toHaveBeenCalled();
+  });
+
+  it("removes a Postgres site's samples from its own store, without a Sanity client", async () => {
+    const tenant = mockPostgresTenant();
+    vi.mocked(getTenantById).mockResolvedValue(tenant);
+    const removal = okResult({
+      removed: [ids.BLOG_CTA],
+      keptEdited: [],
+      keptReferenced: [],
+      changedPublishedCopies: [],
+    });
+    vi.mocked(removePostgresSampleContent).mockResolvedValue(removal);
+
+    await expect(removeSampleContent(MOCK_TENANT_ID)).resolves.toEqual(removal);
+
+    expect(removePostgresSampleContent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      tenant.locale,
+    );
+    expect(createTenantWriteClient).not.toHaveBeenCalled();
   });
 
   it('rethrows a failed commit', async () => {

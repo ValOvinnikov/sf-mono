@@ -9,15 +9,13 @@ import {
   MOCK_REVISION,
   mockKeyedReference,
   mockReference,
-  mockSanityDocument,
+  mockSampleDocument,
 } from '@worker/testing/sample-content/fixtures';
 
 import { planSampleContentRemoval } from './plan-sample-content-removal';
 
 const ids = STARTER_DOCUMENT_IDS;
 const locale = LOCALE_ISO_CODES.EN;
-
-const MOCK_RELEASE_ID = 'spring';
 
 function mockNavigationItem(linkId: string, fields = {}) {
   return {
@@ -36,28 +34,24 @@ function kept(id: string) {
   return expect.objectContaining({ id });
 }
 
-function unedited(id: string, fields = {}) {
-  return mockSanityDocument(id, fields);
-}
-
 describe(planSampleContentRemoval, () => {
   it('removes unedited samples and unlinks them from the seeded arrays by key', () => {
     const plan = planSampleContentRemoval({
       locale,
       starterDocuments: [
-        unedited(ids.BLOG_CTA),
-        unedited(ids.BLOG_POST_LIST),
-        unedited(ids.BLOG_ABOUT_LINK),
+        mockSampleDocument(ids.BLOG_CTA),
+        mockSampleDocument(ids.BLOG_POST_LIST),
+        mockSampleDocument(ids.BLOG_ABOUT_LINK),
       ],
-      pendingIds: [],
+      editedIds: new Set(),
       referrers: [
-        unedited(ids.HOME_TEMPLATE, {
+        mockSampleDocument(ids.HOME_TEMPLATE, {
           modules: [mockKeyedReference(ids.BLOG_CTA)],
         }),
-        unedited(ids.POST_INDEX_TEMPLATE, {
+        mockSampleDocument(ids.POST_INDEX_TEMPLATE, {
           modules: [mockKeyedReference(ids.BLOG_POST_LIST)],
         }),
-        unedited(ids.NAVIGATION, {
+        mockSampleDocument(ids.NAVIGATION, {
           items: [mockNavigationItem(ids.BLOG_ABOUT_LINK)],
         }),
       ],
@@ -92,19 +86,11 @@ describe(planSampleContentRemoval, () => {
     });
   });
 
-  it.each([
-    ['changed since seeding', [], { isEdited: true }],
-    ['with a pending draft', [toDraftId(ids.BLOG_CTA)], {}],
-    [
-      'with a pending release version',
-      [`versions.${MOCK_RELEASE_ID}.${ids.BLOG_CTA}`],
-      {},
-    ],
-  ])('keeps a sample %s as edited', (_label, pendingIds, options) => {
+  it('keeps a sample listed as edited', () => {
     const plan = planSampleContentRemoval({
       locale,
-      starterDocuments: [mockSanityDocument(ids.BLOG_CTA, {}, options)],
-      pendingIds,
+      starterDocuments: [mockSampleDocument(ids.BLOG_CTA)],
+      editedIds: new Set([ids.BLOG_CTA]),
       referrers: [],
     });
 
@@ -120,15 +106,19 @@ describe(planSampleContentRemoval, () => {
     const plan = planSampleContentRemoval({
       locale,
       starterDocuments: [
-        unedited(ids.BLOG_HERO, { post: mockReference(ids.BLOG_WELCOME_POST) }),
-        unedited(ids.BLOG_WELCOME_POST, {
+        mockSampleDocument(ids.BLOG_HERO, {
+          post: mockReference(ids.BLOG_WELCOME_POST),
+        }),
+        mockSampleDocument(ids.BLOG_WELCOME_POST, {
           author: mockReference(ids.BLOG_AUTHOR),
         }),
-        unedited(ids.BLOG_AUTHOR),
+        mockSampleDocument(ids.BLOG_AUTHOR),
       ],
-      pendingIds: [],
+      editedIds: new Set(),
       referrers: [
-        unedited(ids.HOME_TEMPLATE, { hero: mockReference(ids.BLOG_HERO) }),
+        mockSampleDocument(ids.HOME_TEMPLATE, {
+          hero: mockReference(ids.BLOG_HERO),
+        }),
       ],
     });
 
@@ -147,29 +137,27 @@ describe(planSampleContentRemoval, () => {
   it.each([
     [
       "the owner's own document",
-      unedited(MOCK_OWNER_DOCUMENT_ID, {
+      mockSampleDocument(MOCK_OWNER_DOCUMENT_ID, {
         topics: [mockKeyedReference(ids.BLOG_TOPIC)],
       }),
     ],
     [
       'a pending draft of a seeded document',
-      unedited(toDraftId(ids.HOME_TEMPLATE), {
+      mockSampleDocument(toDraftId(ids.HOME_TEMPLATE), {
         modules: [mockKeyedReference(ids.BLOG_TOPIC)],
       }),
     ],
     [
       'an edited sample',
-      mockSanityDocument(
-        ids.BLOG_WELCOME_POST,
-        { topics: [mockKeyedReference(ids.BLOG_TOPIC)] },
-        { isEdited: true },
-      ),
+      mockSampleDocument(ids.BLOG_WELCOME_POST, {
+        topics: [mockKeyedReference(ids.BLOG_TOPIC)],
+      }),
     ],
   ])('keeps a sample %s references', (_label, referrer) => {
     const plan = planSampleContentRemoval({
       locale,
-      starterDocuments: [unedited(ids.BLOG_TOPIC)],
-      pendingIds: [],
+      starterDocuments: [mockSampleDocument(ids.BLOG_TOPIC)],
+      editedIds: new Set(),
       referrers: [referrer],
     });
 
@@ -180,10 +168,10 @@ describe(planSampleContentRemoval, () => {
   it('keeps a navigation link whose item also holds links the owner added', () => {
     const plan = planSampleContentRemoval({
       locale,
-      starterDocuments: [unedited(ids.BLOG_ABOUT_LINK)],
-      pendingIds: [],
+      starterDocuments: [mockSampleDocument(ids.BLOG_ABOUT_LINK)],
+      editedIds: new Set(),
       referrers: [
-        unedited(ids.NAVIGATION, {
+        mockSampleDocument(ids.NAVIGATION, {
           items: [
             mockNavigationItem(ids.BLOG_ABOUT_LINK, {
               subItems: [mockNavigationItem(MOCK_OWNER_DOCUMENT_ID)],
@@ -205,12 +193,12 @@ describe(planSampleContentRemoval, () => {
     const plan = planSampleContentRemoval({
       locale,
       starterDocuments: [
-        unedited(ids.BLOG_ABOUT, {
+        mockSampleDocument(ids.BLOG_ABOUT, {
           template: mockReference(ids.BLOG_ABOUT_TEMPLATE),
         }),
-        unedited(ids.BLOG_ABOUT_TEMPLATE),
+        mockSampleDocument(ids.BLOG_ABOUT_TEMPLATE),
       ],
-      pendingIds: [],
+      editedIds: new Set(),
       referrers: [],
     });
 
