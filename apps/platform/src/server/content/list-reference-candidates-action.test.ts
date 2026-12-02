@@ -3,7 +3,7 @@ import {
   CONTENT_EDITOR_LOG,
 } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { listReferenceRows } from '@platform/server/content-editor/list-reference-rows';
+import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
@@ -21,8 +21,8 @@ import { listReferenceCandidatesAction } from './list-reference-candidates-actio
 vi.mock('@platform/server/auth/require-content-editor', () => ({
   requireContentEditor: vi.fn(),
 }));
-vi.mock('@platform/server/content-editor/list-reference-rows', () => ({
-  listReferenceRows: vi.fn(),
+vi.mock('@platform/server/content-editor/list-content-rows', () => ({
+  listContentRows: vi.fn(),
 }));
 vi.mock('@platform/utils/logger/logger');
 
@@ -31,7 +31,7 @@ const candidatesFaker = createMockFaker(8422);
 const MOCK_POST_ID = candidatesFaker.string.uuid();
 const MOCK_DRAFT_POST_ID = candidatesFaker.string.uuid();
 const MOCK_ERROR = new Error(candidatesFaker.lorem.sentence());
-const INPUT = {
+const MOCK_INPUT = {
   tenantId: MOCK_TENANT_ID,
   documentId: MOCK_CONTENT_DOCUMENT_ID,
   types: [POST_PAGE_TYPE],
@@ -46,7 +46,7 @@ beforeEach(() => {
 
 describe(listReferenceCandidatesAction, () => {
   it('offers the tenant’s matching documents with their title and status', async () => {
-    vi.mocked(listReferenceRows).mockResolvedValueOnce([
+    vi.mocked(listContentRows).mockResolvedValueOnce([
       mockContentListRow({
         id: MOCK_POST_ID,
         type: POST_PAGE_TYPE,
@@ -55,9 +55,9 @@ describe(listReferenceCandidatesAction, () => {
       mockContentListRow({ id: MOCK_DRAFT_POST_ID, type: POST_PAGE_TYPE }),
     ]);
 
-    const result = await listReferenceCandidatesAction(INPUT);
+    const result = await listReferenceCandidatesAction(MOCK_INPUT);
 
-    expect(listReferenceRows).toHaveBeenCalledWith(MOCK_TENANT_ID, [
+    expect(listContentRows).toHaveBeenCalledWith(MOCK_TENANT_ID, [
       POST_PAGE_TYPE,
     ]);
     expect(result).toEqual({
@@ -74,16 +74,19 @@ describe(listReferenceCandidatesAction, () => {
   });
 
   it('reads nothing for malformed input', async () => {
-    const result = await listReferenceCandidatesAction({ ...INPUT, types: [] });
+    const result = await listReferenceCandidatesAction({
+      ...MOCK_INPUT,
+      types: [],
+    });
 
     expect(result).toEqual({ isLoaded: false });
     expect(requireContentEditor).not.toHaveBeenCalled();
   });
 
   it('logs a failed read and reports nothing loaded', async () => {
-    vi.mocked(listReferenceRows).mockRejectedValueOnce(MOCK_ERROR);
+    vi.mocked(listContentRows).mockRejectedValueOnce(MOCK_ERROR);
 
-    const result = await listReferenceCandidatesAction(INPUT);
+    const result = await listReferenceCandidatesAction(MOCK_INPUT);
     const events = vi.mocked(logger.error).mock.calls.map(([event]) => event);
 
     expect(result).toEqual({ isLoaded: false });

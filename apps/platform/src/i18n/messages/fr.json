@@ -3152,10 +3152,12 @@
       "choose": "Choisir : {type}",
       "add": "Ajouter : {type}",
       "remove": "Retirer {title}",
+      "removeDeleted": "Retirer l’élément supprimé",
       "clear": "Effacer",
       "noMatch": "Aucun résultat ({type}) pour « {search} ».",
       "noCandidates": "Rien à choisir pour l’instant ({type}).",
       "loading": "Chargement…",
+      "loadFailed": "Impossible de charger la liste. Fermez-la et réessayez.",
       "deleted": "L’élément lié ({type}) a été supprimé",
       "kindAndStatus": "{kind} · {status}"
     }

@@ -9,7 +9,7 @@ import { mapToObj } from 'remeda';
 const isDocumentType = (typeName: string) =>
   findContentType(typeName)?.kind === CONTENT_TYPE_KIND.DOCUMENT;
 
-export const listReferenceRows = (tenantId: string, types: readonly string[]) =>
+export const listContentRows = (tenantId: string, types: readonly string[]) =>
   queries.contentDocuments.listContentDocumentRows(
     tenantId,
     mapToObj(types.filter(isDocumentType), (type) => [

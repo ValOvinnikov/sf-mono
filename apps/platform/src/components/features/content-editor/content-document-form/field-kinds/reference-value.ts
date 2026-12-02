@@ -1,5 +1,5 @@
 import type { TChosenReference } from '@platform/components/features/content-editor/fields/reference-list-field';
-import type { TReferenceSource } from '@platform/utils/use-reference-candidates/use-reference-candidates';
+import type { TReferenceSource } from '@platform/utils/reference-candidate/reference-candidate';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
   readObject,

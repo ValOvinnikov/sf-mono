@@ -4,20 +4,20 @@ import { Combobox } from '@base-ui/react/combobox';
 import { ReferenceCandidateOption } from '@platform/components/features/content-editor/fields/reference-candidate-option';
 import { Spinner } from '@platform/components/shared/spinner';
 import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
+import { useTranslations } from 'next-intl';
 
 import { referenceCandidatePopupVariants } from './reference-candidate-popup-variants';
 
 export type TReferenceCandidatePopupProps = {
   isLoading: boolean;
-  loadingLabel: string;
   emptyMessage: string;
 };
 
 export const ReferenceCandidatePopup = ({
   isLoading,
-  loadingLabel,
   emptyMessage,
 }: TReferenceCandidatePopupProps) => {
+  const t = useTranslations('contentDocumentForm.reference');
   const { positioner, popup, status, empty, item } =
     referenceCandidatePopupVariants();
 
@@ -27,7 +27,7 @@ export const ReferenceCandidatePopup = ({
         <Combobox.Popup className={popup()}>
           {isLoading ? (
             <Spinner
-              label={loadingLabel}
+              label={t('loading')}
               hasLabel={true}
               className={status()}
             />

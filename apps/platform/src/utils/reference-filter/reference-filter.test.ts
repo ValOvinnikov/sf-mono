@@ -17,7 +17,7 @@ const { EN, NL } = LOCALE_ISO_CODES;
 const MOCK_GROUP_ID = referenceFaker.string.uuid();
 const MOCK_OTHER_ID = referenceFaker.string.uuid();
 const MOCK_THIRD_ID = referenceFaker.string.uuid();
-const SCOPE = {
+const MOCK_SCOPE = {
   documentId: MOCK_CONTENT_DOCUMENT_ID,
   defaultLanguage: EN,
   entitledModulePacks: [MODULE_PACK.CORE],
@@ -33,7 +33,7 @@ describe(filterReferenceRows, () => {
       mockContentListRow({ id: MOCK_OTHER_ID }),
     ];
 
-    expect(offeredIds(rows, undefined, SCOPE)).toEqual([MOCK_OTHER_ID]);
+    expect(offeredIds(rows, undefined, MOCK_SCOPE)).toEqual([MOCK_OTHER_ID]);
   });
 
   it('offers only posts that have been published', () => {
@@ -42,9 +42,9 @@ describe(filterReferenceRows, () => {
       mockContentListRow({ id: MOCK_THIRD_ID, hasPublished: false }),
     ];
 
-    expect(offeredIds(rows, REFERENCE_FILTER.PUBLISHED_POST, SCOPE)).toEqual([
-      MOCK_OTHER_ID,
-    ]);
+    expect(
+      offeredIds(rows, REFERENCE_FILTER.PUBLISHED_POST, MOCK_SCOPE),
+    ).toEqual([MOCK_OTHER_ID]);
   });
 
   it('offers only modules the plan allows', () => {
@@ -53,58 +53,57 @@ describe(filterReferenceRows, () => {
       mockContentListRow({ id: MOCK_THIRD_ID, type: 'module_pricing' }),
     ];
 
-    expect(offeredIds(rows, REFERENCE_FILTER.ENTITLED_MODULE, SCOPE)).toEqual([
-      MOCK_OTHER_ID,
-    ]);
-  });
-
-  it('offers a translated page once, as its default-language document', () => {
-    const rows = [
-      mockContentListRow({
-        id: MOCK_OTHER_ID,
-        language: NL,
-        translationGroupId: MOCK_GROUP_ID,
-      }),
-      mockContentListRow({
-        id: MOCK_THIRD_ID,
-        language: EN,
-        translationGroupId: MOCK_GROUP_ID,
-      }),
-    ];
-
     expect(
-      offeredIds(rows, REFERENCE_FILTER.ONE_PAGE_PER_TRANSLATION_GROUP, SCOPE),
-    ).toEqual([MOCK_THIRD_ID]);
-  });
-
-  it('offers a translated page with no default-language document once', () => {
-    const rows = [
-      mockContentListRow({
-        id: MOCK_OTHER_ID,
-        language: NL,
-        translationGroupId: MOCK_GROUP_ID,
-      }),
-      mockContentListRow({
-        id: MOCK_THIRD_ID,
-        language: NL,
-        translationGroupId: MOCK_GROUP_ID,
-      }),
-    ];
-
-    expect(
-      offeredIds(rows, REFERENCE_FILTER.ONE_PAGE_PER_TRANSLATION_GROUP, SCOPE),
+      offeredIds(rows, REFERENCE_FILTER.ENTITLED_MODULE, MOCK_SCOPE),
     ).toEqual([MOCK_OTHER_ID]);
   });
 
-  it('offers other pages in the edited page’s language only', () => {
-    const rows = [
-      mockContentListRow({ language: NL }),
-      mockContentListRow({ id: MOCK_OTHER_ID, language: NL }),
-      mockContentListRow({ id: MOCK_THIRD_ID, language: EN }),
-    ];
-
-    expect(
-      offeredIds(rows, REFERENCE_FILTER.OTHER_PAGE_IN_SAME_LANGUAGE, SCOPE),
-    ).toEqual([MOCK_OTHER_ID]);
+  it.each([
+    {
+      rule: 'offers a translated page once, as its default-language document',
+      filter: REFERENCE_FILTER.ONE_PAGE_PER_TRANSLATION_GROUP,
+      rows: [
+        mockContentListRow({
+          id: MOCK_OTHER_ID,
+          language: NL,
+          translationGroupId: MOCK_GROUP_ID,
+        }),
+        mockContentListRow({
+          id: MOCK_THIRD_ID,
+          language: EN,
+          translationGroupId: MOCK_GROUP_ID,
+        }),
+      ],
+      offered: [MOCK_THIRD_ID],
+    },
+    {
+      rule: 'offers a translated page with no default-language document once',
+      filter: REFERENCE_FILTER.ONE_PAGE_PER_TRANSLATION_GROUP,
+      rows: [
+        mockContentListRow({
+          id: MOCK_OTHER_ID,
+          language: NL,
+          translationGroupId: MOCK_GROUP_ID,
+        }),
+        mockContentListRow({
+          id: MOCK_THIRD_ID,
+          language: NL,
+          translationGroupId: MOCK_GROUP_ID,
+        }),
+      ],
+      offered: [MOCK_OTHER_ID],
+    },
+    {
+      rule: 'offers other pages in the edited page’s language only',
+      filter: REFERENCE_FILTER.OTHER_PAGE_IN_SAME_LANGUAGE,
+      rows: [
+        mockContentListRow({ language: NL }),
+        mockContentListRow({ id: MOCK_OTHER_ID, language: NL }),
+        mockContentListRow({ id: MOCK_THIRD_ID, language: EN }),
+      ],
+      offered: [MOCK_OTHER_ID],
+    },
+  ])('$rule', ({ filter, rows, offered }) => {
+    expect(offeredIds(rows, filter, MOCK_SCOPE)).toEqual(offered);
   });
 });

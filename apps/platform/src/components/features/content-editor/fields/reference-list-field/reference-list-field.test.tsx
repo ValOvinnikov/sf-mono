@@ -6,6 +6,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -15,7 +16,6 @@ vi.mock('@platform/server/content/list-reference-candidates-action');
 
 const listFaker = createMockFaker(8423);
 
-const { reference: copy } = messages.contentDocumentForm;
 const MOCK_LABEL = listFaker.lorem.word();
 const MOCK_CHOSEN = mockReferenceCandidate({ type: 'blog_tag' });
 const MOCK_OTHER = mockReferenceCandidate({ type: 'blog_tag' });
@@ -23,9 +23,10 @@ const MOCK_CHOSEN_KEY = listFaker.string.alphanumeric(12);
 const MOCK_DELETED_ID = listFaker.string.uuid();
 const MOCK_DELETED_KEY = listFaker.string.alphanumeric(12);
 const TAG_TITLE = messages.contentModel.blog_tag.title;
-const ADD_PLACEHOLDER = copy.add.replace('{type}', TAG_TITLE);
+const referenceCopy = makeEnTranslator('contentDocumentForm.reference');
+const ADD_PLACEHOLDER = referenceCopy('add', { type: TAG_TITLE });
 const removeName = (title: string) => ({
-  name: copy.remove.replace('{title}', title),
+  name: referenceCopy('remove', { title }),
 });
 
 const onAdd = vi.fn();
@@ -72,7 +73,7 @@ describe(`<${ReferenceListField.name}/>`, () => {
 
     expect(chips).toEqual([
       MOCK_CHOSEN.title,
-      copy.deleted.replace('{type}', TAG_TITLE),
+      referenceCopy('deleted', { type: TAG_TITLE }),
     ]);
   });
 
@@ -82,6 +83,16 @@ describe(`<${ReferenceListField.name}/>`, () => {
     await user.click(remove);
 
     expect(onRemove).toHaveBeenCalledWith(MOCK_CHOSEN_KEY);
+  });
+
+  it('names a deleted document’s remove button without its note', async () => {
+    const remove = screen.getByRole('button', {
+      name: referenceCopy('removeDeleted'),
+    });
+
+    await user.click(remove);
+
+    expect(onRemove).toHaveBeenCalledWith(MOCK_DELETED_KEY);
   });
 
   it('adds a document without offering one already chosen', async () => {

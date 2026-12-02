@@ -2,19 +2,17 @@
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
-import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
-import type { TReferenceFilter } from '@shinefold/config/constants';
+import type {
+  TReferenceCandidate,
+  TReferenceSource,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useState, useTransition } from 'react';
-
-export type TReferenceSource = {
-  types: readonly string[];
-  filter: TMaybeUndefined<TReferenceFilter>;
-};
 
 type TReferenceCandidates = {
   candidates: TMaybeUndefined<readonly TReferenceCandidate[]>;
   isLoading: boolean;
+  isFailed: boolean;
   load: () => void;
 };
 
@@ -26,6 +24,7 @@ export const useReferenceCandidates = ({
   const [candidates, setCandidates] =
     useState<TMaybeUndefined<readonly TReferenceCandidate[]>>();
   const [isLoading, startLoading] = useTransition();
+  const [isFailed, setIsFailed] = useState(false);
 
   const load = () => {
     if (candidates || isLoading) return;
@@ -38,6 +37,7 @@ export const useReferenceCandidates = ({
         filter,
       });
 
+      setIsFailed(!result.isLoaded);
       if (result.isLoaded) {
         setCandidates(result.candidates);
         rememberReferences(result.candidates);
@@ -45,5 +45,5 @@ export const useReferenceCandidates = ({
     });
   };
 
-  return { candidates, isLoading, load };
+  return { candidates, isLoading, isFailed, load };
 };

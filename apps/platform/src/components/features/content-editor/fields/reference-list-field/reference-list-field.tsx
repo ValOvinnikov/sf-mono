@@ -5,8 +5,10 @@ import type { TFieldKindProps } from '@platform/components/features/content-edit
 import { toFormFieldProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
 import { ReferenceCombobox } from '@platform/components/features/content-editor/fields/reference-combobox';
 import { FormField } from '@platform/components/shared/form-field';
-import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
-import type { TReferenceSource } from '@platform/utils/use-reference-candidates/use-reference-candidates';
+import {
+  type TReferenceCandidate,
+  type TReferenceSource,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';

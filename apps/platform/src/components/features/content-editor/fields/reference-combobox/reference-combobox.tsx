@@ -4,11 +4,10 @@ import { Combobox } from '@base-ui/react/combobox';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { useFormFieldControl } from '@platform/components/shared/form-field';
 import { Icon } from '@platform/components/shared/icon';
-import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
-import {
-  type TReferenceSource,
-  useReferenceCandidates,
-} from '@platform/utils/use-reference-candidates/use-reference-candidates';
+import type {
+  TReferenceCandidate,
+  TReferenceSource,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import { ICONS } from '@shinefold/config';
 import type { TMaybeNull } from '@shinefold/config/types';
@@ -18,6 +17,7 @@ import { useState } from 'react';
 
 import { ReferenceCandidatePopup } from './components/reference-candidate-popup/reference-candidate-popup';
 import { referenceComboboxVariants } from './reference-combobox-variants';
+import { useReferenceCandidates } from './use-reference-candidates';
 
 type TReferenceComboboxCopy = {
   placeholder: string;
@@ -44,7 +44,8 @@ export const ReferenceCombobox = ({
   const t = useTranslations('contentDocumentForm.reference');
   const { describedBy } = useFormFieldControl();
   const { kindOf, titleOf } = useReferenceCopy();
-  const { candidates, isLoading, load } = useReferenceCandidates(source);
+  const { candidates, isLoading, isFailed, load } =
+    useReferenceCandidates(source);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const isLocked = Boolean(lockReason);
@@ -52,9 +53,17 @@ export const ReferenceCombobox = ({
   const items = (candidates ?? (chosen ? [chosen] : [])).filter(
     ({ id }) => !hiddenIds?.has(id),
   );
-  const { group, input, adornments, kind, trigger } = referenceComboboxVariants(
-    { isInert },
-  );
+  const { group, input, kind, trigger } = referenceComboboxVariants({
+    isInert,
+  });
+
+  const emptyMessage = () => {
+    if (isFailed) return t('loadFailed');
+
+    return hasLength(query)
+      ? t('noMatch', { type: targetName, search: query })
+      : t('noCandidates', { type: targetName });
+  };
 
   return (
     <Combobox.Root<TReferenceCandidate>
@@ -84,25 +93,18 @@ export const ReferenceCombobox = ({
           aria-disabled={isLocked || undefined}
           className={input()}
         />
-        <span className={adornments()}>
-          {chosen && !isOpen && (
-            <span className={kind()} aria-hidden={true}>
-              {kindOf(chosen.type)}
-            </span>
-          )}
-          <Combobox.Trigger aria-label={placeholder} className={trigger()}>
-            <Icon name={ICONS.CHEVRON_DOWN} />
-          </Combobox.Trigger>
-        </span>
+        {chosen && !isOpen && (
+          <span className={kind()} aria-hidden={true}>
+            {kindOf(chosen.type)}
+          </span>
+        )}
+        <Combobox.Trigger aria-label={placeholder} className={trigger()}>
+          <Icon name={ICONS.CHEVRON_DOWN} />
+        </Combobox.Trigger>
       </Combobox.InputGroup>
       <ReferenceCandidatePopup
         isLoading={isLoading}
-        loadingLabel={t('loading')}
-        emptyMessage={
-          hasLength(query)
-            ? t('noMatch', { type: targetName, search: query })
-            : t('noCandidates', { type: targetName })
-        }
+        emptyMessage={emptyMessage()}
       />
     </Combobox.Root>
   );

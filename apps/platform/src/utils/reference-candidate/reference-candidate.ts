@@ -1,7 +1,10 @@
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type {
+  TLocaleIsoCode,
+  TReferenceFilter,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TContentDocumentListRow } from '@shinefold/db/queries/content-documents';
 
@@ -10,6 +13,11 @@ export type TReferenceCandidate = {
   type: string;
   title: TMaybeUndefined<string>;
   status: TContentDocumentStatus;
+};
+
+export type TReferenceSource = {
+  types: readonly string[];
+  filter: TMaybeUndefined<TReferenceFilter>;
 };
 
 export const toReferenceCandidate = (

@@ -21,7 +21,7 @@ export const ReferenceChip = ({
 }: TReferenceChipProps) => {
   const t = useTranslations('contentDocumentForm.reference');
   const { root, label } = referenceChipVariants({ isDeleted });
-  const removeLabel = t('remove', { title });
+  const removeLabel = isDeleted ? t('removeDeleted') : t('remove', { title });
 
   return (
     <li className={root()}>

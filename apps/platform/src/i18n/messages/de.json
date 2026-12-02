@@ -3152,10 +3152,12 @@
       "choose": "{type} wählen",
       "add": "{type} hinzufügen",
       "remove": "{title} entfernen",
+      "removeDeleted": "Gelöschtes Element entfernen",
       "clear": "Leeren",
       "noMatch": "Kein Treffer für „{search}“ ({type}).",
       "noCandidates": "Noch nichts zur Auswahl ({type}).",
       "loading": "Wird geladen…",
+      "loadFailed": "Die Liste konnte nicht geladen werden. Schließen und erneut versuchen.",
       "deleted": "Das verknüpfte Element ({type}) wurde gelöscht",
       "kindAndStatus": "{kind} · {status}"
     }

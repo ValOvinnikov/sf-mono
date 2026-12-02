@@ -19,7 +19,7 @@ export const MOCK_LINK_TITLE = contentEditorFaker.lorem.words(2);
 export const MOCK_LINK_LABEL = contentEditorFaker.lorem.words(3);
 export const MOCK_LINK_URL = contentEditorFaker.internet.url();
 const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
-const LINK_TYPE_NAME = 'link';
+export const LINK_TYPE_NAME = 'link';
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
 
 export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {

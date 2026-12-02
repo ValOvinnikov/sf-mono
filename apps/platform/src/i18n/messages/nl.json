@@ -3152,10 +3152,12 @@
       "choose": "{type} kiezen",
       "add": "{type} toevoegen",
       "remove": "{title} verwijderen",
+      "removeDeleted": "Verwijderd item weghalen",
       "clear": "Wissen",
       "noMatch": "Geen {type} gevonden voor ‘{search}’.",
       "noCandidates": "Nog niets om te kiezen ({type}).",
       "loading": "Laden…",
+      "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",
       "deleted": "Het gekoppelde item ({type}) is verwijderd",
       "kindAndStatus": "{kind} · {status}"
     }

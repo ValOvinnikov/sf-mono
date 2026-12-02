@@ -7,8 +7,10 @@ import { ReferenceCombobox } from '@platform/components/features/content-editor/
 import { Button } from '@platform/components/shared/button';
 import { FormField } from '@platform/components/shared/form-field';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
-import type { TReferenceSource } from '@platform/utils/use-reference-candidates/use-reference-candidates';
+import {
+  type TReferenceCandidate,
+  type TReferenceSource,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import { SIZE } from '@shinefold/config';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';

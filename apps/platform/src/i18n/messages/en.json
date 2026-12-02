@@ -3149,13 +3149,15 @@
       "FEATURE_OFF": "Turn this on in Features to use it."
     },
     "reference": {
-      "choose": "Choose a {type}",
-      "add": "Add a {type}",
+      "choose": "Choose {type}",
+      "add": "Add {type}",
       "remove": "Remove {title}",
+      "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
       "noMatch": "No {type} matches “{search}”.",
       "noCandidates": "There’s no {type} to choose yet.",
       "loading": "Loading…",
+      "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",
       "kindAndStatus": "{kind} · {status}"
     }

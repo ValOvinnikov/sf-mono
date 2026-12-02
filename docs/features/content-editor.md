@@ -98,7 +98,8 @@ of epic #8390.
   face shows the chosen document's title, with its kind on the right; an
   optional filled field has Clear. An array of references
   (`fields/reference-list-field/`) shows the chosen documents as chips, each
-  with a "Remove {title}" button, above an "Add a {type}" combobox that never
+  with a "Remove {title}" button (a deleted one's reads "Remove the deleted
+  item"), above an "Add {type}" combobox that never
   offers a document already chosen. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
   status.
@@ -109,7 +110,8 @@ of epic #8390.
   the field's `REFERENCE_FILTER` (`utils/reference-filter/`): a published
   post; a module the plan allows; one page per translation group, its
   default-language document where there is one; another page in the edited
-  page's language.
+  page's language. A failed load says so in the list, and the next open
+  tries again.
 - The documents the edited document already points to are resolved on the
   server when the page loads (`load-referenced-documents.ts`), so a closed
   field and its chips show titles before any list opens. A reference whose

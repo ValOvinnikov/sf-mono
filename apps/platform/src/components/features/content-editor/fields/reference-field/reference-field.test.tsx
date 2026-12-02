@@ -8,6 +8,8 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, waitFor } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ReferenceField } from './reference-field';
@@ -22,8 +24,9 @@ const FIELD_NAME = { name: FIELD_LABEL };
 const MOCK_CHOSEN = mockReferenceCandidate();
 const MOCK_OTHER = mockReferenceCandidate();
 const OTHER_OPTION_NAME = { name: new RegExp(MOCK_OTHER.title!) };
-const NO_MATCH_SEARCH = 'zzzz';
-const OPEN_KEY = '{ArrowDown}';
+const MOCK_NO_MATCH_SEARCH = 'zzzz';
+const { ARROW_DOWN, ENTER, ESCAPE } = USER_EVENT_KEY;
+const referenceCopy = makeEnTranslator('contentDocumentForm.reference');
 
 let user: UserEvent;
 
@@ -92,12 +95,13 @@ describe(`<${ReferenceField.name}/>`, () => {
     });
 
     it('says so when a search matches nothing', async () => {
-      const message = copy.noMatch
-        .replace('{type}', FIELD_LABEL)
-        .replace('{search}', NO_MATCH_SEARCH);
+      const message = referenceCopy('noMatch', {
+        type: FIELD_LABEL,
+        search: MOCK_NO_MATCH_SEARCH,
+      });
 
       await openList();
-      await user.keyboard(NO_MATCH_SEARCH);
+      await user.keyboard(MOCK_NO_MATCH_SEARCH);
       const notice = await screen.findByText(message);
       const option = screen.queryByRole('option');
 
@@ -107,16 +111,16 @@ describe(`<${ReferenceField.name}/>`, () => {
 
     it('chooses and closes by keyboard alone', async () => {
       await user.tab();
-      await user.keyboard(OPEN_KEY);
+      await user.keyboard(ARROW_DOWN);
       await screen.findByRole('option', OTHER_OPTION_NAME);
-      await user.keyboard(`${MOCK_OTHER.title}${OPEN_KEY}{Enter}`);
+      await user.keyboard(`${MOCK_OTHER.title}${ARROW_DOWN}${ENTER}`);
       const combobox = screen.getByRole('combobox', FIELD_NAME);
 
       expect(combobox).toHaveValue(MOCK_OTHER.title);
 
-      await user.keyboard(OPEN_KEY);
+      await user.keyboard(ARROW_DOWN);
       await screen.findByRole('listbox');
-      await user.keyboard('{Escape}');
+      await user.keyboard(ESCAPE);
 
       await waitFor(() => {
         const listbox = screen.queryByRole('listbox');
@@ -144,9 +148,22 @@ describe(`<${ReferenceField.name}/>`, () => {
     });
   });
 
+  it('says when the options could not be loaded', async () => {
+    vi.mocked(listReferenceCandidatesAction).mockResolvedValueOnce({
+      isLoaded: false,
+    });
+    renderPageField();
+    const combobox = screen.getByRole('combobox', FIELD_NAME);
+
+    await user.click(combobox);
+    const notice = await screen.findByText(copy.loadFailed);
+
+    expect(notice).toBeInTheDocument();
+  });
+
   it('says when the chosen document was deleted', () => {
     renderPageField(MOCK_OTHER.id);
-    const message = copy.deleted.replace('{type}', FIELD_LABEL);
+    const message = referenceCopy('deleted', { type: FIELD_LABEL });
     const note = screen.getByText(message);
 
     expect(note).toBeInTheDocument();

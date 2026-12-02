@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { listReferenceRows } from '@platform/server/content-editor/list-reference-rows';
+import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import {
   type TReferencedDocuments,
@@ -23,7 +23,7 @@ export const loadReferencedDocuments = async (
     return {};
   }
 
-  const rows = await listReferenceRows(
+  const rows = await listContentRows(
     tenantId,
     referenceTargetTypes(document._type),
   );

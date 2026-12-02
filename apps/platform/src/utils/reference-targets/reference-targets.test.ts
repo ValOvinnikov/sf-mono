@@ -1,3 +1,4 @@
+import { LINK_TYPE_NAME } from '@platform/testing/content-editor/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { PERSON_TYPE, TRANSLATED_PAGES } from '@shinefold/config/constants';
 
@@ -10,13 +11,13 @@ const MOCK_TAG_ID = targetsFaker.string.uuid();
 
 describe(referenceTargetTypes, () => {
   it('lists the types a link’s page field can point to', () => {
-    expect(referenceTargetTypes('link')).toEqual(
+    expect(referenceTargetTypes(LINK_TYPE_NAME)).toEqual(
       TRANSLATED_PAGES.map(({ type }) => type),
     );
   });
 
   it('follows a type’s own fields to the documents they point to', () => {
-    expect(referenceTargetTypes(PERSON_TYPE)).toEqual(['link']);
+    expect(referenceTargetTypes(PERSON_TYPE)).toEqual([LINK_TYPE_NAME]);
   });
 });
 

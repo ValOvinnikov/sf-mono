@@ -2,7 +2,7 @@
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { listReferenceRows } from '@platform/server/content-editor/list-reference-rows';
+import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import {
@@ -37,7 +37,7 @@ export const listReferenceCandidatesAction = async (
   const { tenant } = await requireContentEditor(parsed.data.tenantId);
 
   try {
-    const rows = await listReferenceRows(tenant.id, types);
+    const rows = await listContentRows(tenant.id, types);
     const offered = filterReferenceRows(rows, filter, {
       documentId,
       defaultLanguage: tenant.locale,
