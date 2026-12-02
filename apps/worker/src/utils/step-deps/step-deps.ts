@@ -1,10 +1,14 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import {
+  createContentDocumentIfMissing,
   getContentDocument,
   listContentDocuments,
 } from '@shinefold/db/queries/content-documents';
-import { getTenantSanityCredentials } from '@shinefold/db/queries/tenants';
+import {
+  getTenantSanityCredentials,
+  raiseTenantContentVersion,
+} from '@shinefold/db/queries/tenants';
 import {
   createSanityRobotToken,
   deleteSanityRobotToken,
@@ -20,6 +24,12 @@ type TStepSanityDeps = {
 };
 
 export type TSeedContentDeps = TTemporaryWriteTokenDeps & TStepSanityDeps;
+
+export type TSeedPostgresContentDeps = {
+  listDocuments: typeof listContentDocuments;
+  createDocumentIfMissing: typeof createContentDocumentIfMissing;
+  raiseContentVersion: typeof raiseTenantContentVersion;
+};
 
 export type TVerifyTenantSeededContentDeps = TStepSanityDeps & {
   getCredentials: typeof getTenantSanityCredentials;
@@ -38,6 +48,12 @@ export const seedContentDeps: TSeedContentDeps = {
   mintWriteToken: createSanityRobotToken,
   revokeWriteToken: deleteSanityRobotToken,
   sleep,
+};
+
+export const seedPostgresContentDeps: TSeedPostgresContentDeps = {
+  listDocuments: listContentDocuments,
+  createDocumentIfMissing: createContentDocumentIfMissing,
+  raiseContentVersion: raiseTenantContentVersion,
 };
 
 export const verifyContentDeps: TVerifyTenantSeededContentDeps = {
