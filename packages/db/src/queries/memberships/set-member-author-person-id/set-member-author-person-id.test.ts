@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { ERROR_CODE } from '@shinefold/config/constants';
+import { moveContentDocumentToTrash } from '@shinefold/db/queries/content-documents/move-content-document-to-trash';
 import { getMemberAuthorPersonId } from '@shinefold/db/queries/memberships/get-member-author-person-id';
 import * as schema from '@shinefold/db/schema';
 import type { TMembership } from '@shinefold/db/schema/memberships';
@@ -7,7 +8,6 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import {
@@ -78,6 +78,17 @@ describe(setMemberAuthorPersonId, () => {
         await insertTestPerson(db(), id, MOCK_CONTENT_DOCUMENT_ID);
       },
     },
+    {
+      document: 'a person in the trash',
+      insert: async () => {
+        await insertTestPerson(db(), tenant().id, MOCK_CONTENT_DOCUMENT_ID);
+        await moveContentDocumentToTrash(
+          tenant().id,
+          MOCK_CONTENT_DOCUMENT_ID,
+          member.userId,
+        );
+      },
+    },
   ])('refuses $document and keeps the stored link', async ({ insert }) => {
     await insert();
 
@@ -91,16 +102,6 @@ describe(setMemberAuthorPersonId, () => {
     await expect(
       getMemberAuthorPersonId(tenant().id, member.userId),
     ).resolves.toBe(MOCK_OTHER_PERSON_ID);
-  });
-
-  it('refuses a person in the trash', async () => {
-    await db()
-      .update(schema.contentDocuments)
-      .set({ deletedAt: MOCK_DELETED_AT });
-
-    await expect(
-      setMemberAuthorPersonId(tenant().id, member.userId, MOCK_PERSON_ID),
-    ).resolves.toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
   });
 
   it('refuses a user who is not a member of the site', async () => {

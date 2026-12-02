@@ -1,7 +1,11 @@
-import { ERROR_CODE, type TErrorCode } from '@shinefold/config/constants';
+import {
+  ERROR_CODE,
+  PERSON_TYPE,
+  type TErrorCode,
+} from '@shinefold/config/constants';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { isLivePersonOfTenant } from '@shinefold/db/queries/memberships/member-author-person';
+import { liveDocumentOfType } from '@shinefold/db/queries/content-documents/live-document';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { memberships } from '@shinefold/db/schema/memberships';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
@@ -28,7 +32,7 @@ export async function setMemberAuthorPersonId(
               db
                 .select({ id: contentDocuments.id })
                 .from(contentDocuments)
-                .where(isLivePersonOfTenant(tenantId, personId)),
+                .where(liveDocumentOfType(tenantId, personId, PERSON_TYPE)),
             ),
       ),
     )

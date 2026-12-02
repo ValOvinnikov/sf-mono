@@ -1,23 +1,16 @@
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { liveDocument } from '@shinefold/db/queries/content-documents/live-document';
 import { users } from '@shinefold/db/schema/auth';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { decryptOptionalPersonalValue } from '@shinefold/db/utils/personal-data/personal-data';
-import { and, eq, isNull, type SQL } from 'drizzle-orm';
+import { and, eq, type SQL } from 'drizzle-orm';
 
 export type TContentDocumentLastSave = {
   revision: number;
   updatedAt: Date;
   updatedByName: TMaybeUndefined<string>;
 };
-
-function liveDocument(tenantId: string, id: string) {
-  return and(
-    eq(contentDocuments.tenantId, tenantId),
-    eq(contentDocuments.id, id),
-    isNull(contentDocuments.deletedAt),
-  );
-}
 
 export function liveDocumentAtRevision(
   tenantId: string,

@@ -1,4 +1,4 @@
-import { PERSON_TYPE } from '@shinefold/db/queries/memberships/member-author-person';
+import { PERSON_TYPE } from '@shinefold/config/constants';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
