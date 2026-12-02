@@ -2,6 +2,7 @@ import type { TContentType } from '@shinefold/config/content-model/format';
 
 import {
   CONTENT_TYPE_KIND,
+  SANITY_SYSTEM_FIELD,
   TYPESCRIPT_TYPE,
 } from '@shinefold/config/constants';
 
@@ -27,11 +28,9 @@ export const ALL_CONTENT_TYPES_NAME = 'AllSanitySchemaTypes';
 
 export type TGeneratedType = { name: string; source: string };
 
-const SYSTEM_DOCUMENT_PROPERTIES: readonly TPropertySource[] = [
-  '_createdAt',
-  '_updatedAt',
-  '_rev',
-].map((name) => ({ name, type: TYPESCRIPT_TYPE.STRING, isOptional: false }));
+const SYSTEM_DOCUMENT_PROPERTIES: readonly TPropertySource[] = Object.values(
+  SANITY_SYSTEM_FIELD,
+).map((name) => ({ name, type: TYPESCRIPT_TYPE.STRING, isOptional: false }));
 
 const renderContentType = (
   type: TContentType,

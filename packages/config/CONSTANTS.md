@@ -375,6 +375,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **TENANT_DELETE_SANITY_PROJECT_OUTCOME**: `DELETED`, `ALREADY_GONE`, `LEFT_ARCHIVED`, `NO_PROJECT`, `SKIPPED_NO_TOKEN`
 - **TENANT_DELETE_OUTCOME**: `DELETED`, `NOT_ARCHIVED`, `NOT_FOUND`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/sanity-system-field.ts`
+
+- **SANITY_SYSTEM_FIELD**: `CREATED_AT`=`"_createdAt"`, `UPDATED_AT`=`"_updatedAt"`, `REV`=`"_rev"`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/sanity-webhook-operation.ts`
 
 - **SANITY_WEBHOOK_OPERATION**: `CREATE`=`"create"`, `UPDATE`=`"update"`, `DELETE`=`"delete"`

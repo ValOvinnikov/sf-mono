@@ -7236,6 +7236,30 @@
         "file": "apps/worker/src/constants/provisioning.ts"
       }
     ],
+    "_createdAt": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.CREATED_AT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
+    "_updatedAt": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.UPDATED_AT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
+    "_rev": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.REV",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
     "create": [
       {
         "ref": "SANITY_WEBHOOK_OPERATION.CREATE",

@@ -1,4 +1,7 @@
+import { isUndefined } from '@shinefold/utils/primitives';
+
 import { TYPESCRIPT_TYPE } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 
 export type TGeneratedTypes = {
   references: Set<string>;
@@ -37,3 +40,11 @@ export const objectSource = (properties: readonly TPropertySource[]): string =>
         `${name}${isOptional ? '?' : ''}: ${type};`,
     )
     .join(' ')} }`;
+
+export const requireMemberName = (name: TMaybeUndefined<string>): string => {
+  if (isUndefined(name)) {
+    throw new Error('An inline object in an array needs a name');
+  }
+
+  return name;
+};

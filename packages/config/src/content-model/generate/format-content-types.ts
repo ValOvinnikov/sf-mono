@@ -12,6 +12,12 @@ const BASELINE_MODULE = '@shinefold/config/sanity/generated/types';
 
 const EXPORT_TYPE_PATTERN = /^export type (\w+)/gm;
 
+const MEDIA_PLUGIN_TYPE_NAMES = [
+  'MediaFolder',
+  'MediaFolderReference',
+  'MediaTag',
+];
+
 export const CONTENT_TYPES_REPO_PATH =
   'packages/config/src/content-model/generated/content-types.ts';
 
@@ -48,6 +54,16 @@ export const formatContentTypesCheck = (
   const baselineOnly = baselineNames.filter(
     (name) => !generatedNames.has(name),
   );
+  const undescribed = baselineOnly.filter(
+    (name) => !MEDIA_PLUGIN_TYPE_NAMES.includes(name),
+  );
+
+  if (hasLength(undescribed)) {
+    throw new Error(
+      `Baseline types with no description: ${undescribed.join(', ')}`,
+    );
+  }
+
   const shared = types.filter(({ name }) => baselineNames.includes(name));
 
   return [

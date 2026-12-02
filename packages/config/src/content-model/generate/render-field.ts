@@ -14,6 +14,7 @@ import {
   keyed,
   objectSource,
   quote,
+  requireMemberName,
   typeProperty,
   union,
   type TGeneratedTypes,
@@ -68,7 +69,7 @@ const renderMembers = (field: TField, types: TGeneratedTypes): string[] => {
       return [
         objectSource([
           ...renderProperties(field.fields, types),
-          typeProperty(field.name ?? ''),
+          typeProperty(requireMemberName(field.name)),
           KEY_PROPERTY,
         ]),
       ];
@@ -120,7 +121,9 @@ const renderFieldType = (field: TField, types: TGeneratedTypes): string => {
       return renderLocalized(field.of, types, (of) =>
         renderFieldType(of, types),
       );
-    default:
+    case FIELD_KIND.TEXT:
+    case FIELD_KIND.URL:
+    case FIELD_KIND.DATETIME:
       return TYPESCRIPT_TYPE.STRING;
   }
 };
