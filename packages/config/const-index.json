@@ -7232,6 +7232,12 @@
         "file": "packages/db/src/constants/content.ts"
       },
       {
+        "ref": "CONTENT_ASSET_TRASH_REFUSAL.NOT_FOUND",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      },
+      {
         "ref": "MEMBERSHIP_REMOVAL_OUTCOME.NOT_FOUND",
         "scope": "db",
         "from": "@shinefold/db/constants",
@@ -8342,6 +8348,20 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "IN_USE": [
+      {
+        "ref": "CONTENT_ASSET_TRASH_REFUSAL.IN_USE",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      },
+      {
+        "ref": "DOMAIN_AVAILABILITY.IN_USE",
+        "scope": "app:platform",
+        "from": "@platform/constants/domain",
+        "file": "apps/platform/src/constants/domain.ts"
       }
     ],
     "STARTED": [
@@ -10901,14 +10921,6 @@
     "VERIFIED": [
       {
         "ref": "DOMAIN_VERIFICATION_STATUS.VERIFIED",
-        "scope": "app:platform",
-        "from": "@platform/constants/domain",
-        "file": "apps/platform/src/constants/domain.ts"
-      }
-    ],
-    "IN_USE": [
-      {
-        "ref": "DOMAIN_AVAILABILITY.IN_USE",
         "scope": "app:platform",
         "from": "@platform/constants/domain",
         "file": "apps/platform/src/constants/domain.ts"

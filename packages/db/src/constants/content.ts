@@ -23,3 +23,12 @@ export const CONTENT_WRITE_REFUSAL = {
 } as const;
 
 export type TContentWriteRefusalReason = TValueOf<typeof CONTENT_WRITE_REFUSAL>;
+
+export const CONTENT_ASSET_TRASH_REFUSAL = {
+  IN_USE: 'IN_USE',
+  NOT_FOUND: 'NOT_FOUND',
+} as const;
+
+export type TContentAssetTrashRefusalReason = TValueOf<
+  typeof CONTENT_ASSET_TRASH_REFUSAL
+>;
