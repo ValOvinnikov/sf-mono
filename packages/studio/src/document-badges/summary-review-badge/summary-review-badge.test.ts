@@ -1,9 +1,7 @@
 import { faker } from '@faker-js/faker';
+import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import {
-  PAGE_POST_TYPE,
-  POST_TAKEAWAYS_FIELD,
-} from '@shinefold/studio/schema-types/documents/pages/post/post-type';
+import { PAGE_POST_TYPE } from '@shinefold/studio/schema-types/documents/pages/post/post-type';
 import { mockDocument } from '@shinefold/studio/testing/mock-documents';
 import type { DocumentBadgeProps } from 'sanity';
 
