@@ -38,6 +38,7 @@
     "subscribers": "Suscriptores",
     "contentMore": "Más contenido",
     "contentEditor": "Editar contenido",
+    "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio"
   },
   "signInPage": {
@@ -334,7 +335,9 @@
   },
   "tenantsSearch": {
     "label": "Buscar clientes",
-    "hint": "Nombre o dominio.",
+    "hint": "Nombre o dominio."
+  },
+  "listSearch": {
     "clearLabel": "Borrar búsqueda"
   },
   "findingsView": {
@@ -3103,23 +3106,38 @@
     "sections": {
       "topics": {
         "name": "Temas",
-        "description": "Agrupa las entradas por tema."
+        "description": "Agrupa las entradas por tema.",
+        "newAction": "Nuevo tema",
+        "empty": "Aún no hay temas.",
+        "noMatches": "Ningún tema coincide con «{search}»."
       },
       "tags": {
         "name": "Etiquetas",
-        "description": "Etiqueta las entradas con palabras clave."
+        "description": "Etiqueta las entradas con palabras clave.",
+        "newAction": "Nueva etiqueta",
+        "empty": "Aún no hay etiquetas.",
+        "noMatches": "Ninguna etiqueta coincide con «{search}»."
       },
       "people": {
         "name": "Personas",
-        "description": "Autores y miembros del equipo."
+        "description": "Autores y miembros del equipo.",
+        "newAction": "Nueva persona",
+        "empty": "Aún no hay personas.",
+        "noMatches": "Ninguna persona coincide con «{search}»."
       },
       "reusable-blocks": {
         "name": "Bloques reutilizables",
-        "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos."
+        "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos.",
+        "newAction": "Nuevo bloque",
+        "empty": "Aún no hay bloques reutilizables.",
+        "noMatches": "Ningún bloque coincide con «{search}»."
       },
       "links": {
         "name": "Enlaces",
-        "description": "Enlaces guardados que se usan en menús y botones."
+        "description": "Enlaces guardados que se usan en menús y botones.",
+        "newAction": "Nuevo enlace",
+        "empty": "Aún no hay enlaces.",
+        "noMatches": "Ningún enlace coincide con «{search}»."
       },
       "site-details": {
         "name": "Detalles del sitio",
@@ -3135,6 +3153,40 @@
       "DRAFT": "Borrador",
       "PUBLISHED": "Publicado",
       "CHANGED": "Modificado"
+    }
+  },
+  "contentList": {
+    "searchLabel": "Buscar",
+    "status": {
+      "ALL": "Todos {count}",
+      "PUBLISHED": "Publicados {count}",
+      "DRAFT": "Borradores {count}",
+      "CHANGED": "Modificados {count}"
+    },
+    "columnTitle": "Título",
+    "columnStatus": "Estado",
+    "columnKind": "Tipo",
+    "columnLanguages": "Idiomas",
+    "columnUpdated": "Actualizado",
+    "columnActions": "Acciones",
+    "updatedToday": "Hoy, {time}",
+    "duplicateAction": "Duplicar",
+    "rowActionsLabel": "Acciones de {title}",
+    "showing": "Mostrando {from, number}–{to, number} de {count, number}",
+    "loading": "Actualizando la lista",
+    "creating": "Creando",
+    "duplicating": "Duplicando",
+    "newKindLabel": "Elige qué crear",
+    "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
+    "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "refusal": {
+      "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
+      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada."
+    },
+    "kinds": {
+      "block_faq": "Pregunta frecuente",
+      "block_testimonial": "Testimonio",
+      "block_feature": "Característica"
     }
   },
   "contentDocumentForm": {

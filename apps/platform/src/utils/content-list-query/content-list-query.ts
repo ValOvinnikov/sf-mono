@@ -1,0 +1,50 @@
+import {
+  CONTENT_LIST_SEARCH_PARAM,
+  CONTENT_LIST_STATUS,
+  type TContentListStatus,
+} from '@platform/constants/content-list';
+import {
+  firstSearchParam,
+  parseListSearch,
+} from '@platform/utils/list-search-param/list-search-param';
+import { parsePage } from '@platform/utils/pagination/pagination';
+import type { TSearchParam } from '@shinefold/config/types';
+import type { TValueOf } from '@shinefold/config/utils';
+import { z } from 'zod';
+
+export type TContentListQuery = {
+  status: TContentListStatus;
+  search: string;
+  page: number;
+};
+
+export type TContentListSearchParams = Partial<
+  Record<TValueOf<typeof CONTENT_LIST_SEARCH_PARAM>, TSearchParam>
+>;
+
+const statusSchema = z.enum(CONTENT_LIST_STATUS).catch(CONTENT_LIST_STATUS.ALL);
+
+export const parseContentListQuery = ({
+  status,
+  search,
+  page,
+}: TContentListSearchParams): TContentListQuery => ({
+  status: statusSchema.parse(firstSearchParam(status)),
+  search: parseListSearch(search),
+  page: parsePage(firstSearchParam(page)),
+});
+
+export const contentListHref = (
+  listPath: string,
+  { status, search, page }: TContentListQuery,
+): string => {
+  const params = new URLSearchParams();
+  if (status !== CONTENT_LIST_STATUS.ALL) {
+    params.set(CONTENT_LIST_SEARCH_PARAM.STATUS, status);
+  }
+  if (search) params.set(CONTENT_LIST_SEARCH_PARAM.SEARCH, search);
+  if (page > 1) params.set(CONTENT_LIST_SEARCH_PARAM.PAGE, String(page));
+  const query = params.toString();
+
+  return query ? `${listPath}?${query}` : listPath;
+};

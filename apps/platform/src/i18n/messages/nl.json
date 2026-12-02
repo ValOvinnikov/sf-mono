@@ -38,6 +38,7 @@
     "subscribers": "Abonnees",
     "contentMore": "Meer content",
     "contentEditor": "Inhoud bewerken",
+    "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens"
   },
   "signInPage": {
@@ -334,7 +335,9 @@
   },
   "tenantsSearch": {
     "label": "Tenants zoeken",
-    "hint": "Naam of domein.",
+    "hint": "Naam of domein."
+  },
+  "listSearch": {
     "clearLabel": "Zoekopdracht wissen"
   },
   "findingsView": {
@@ -3103,23 +3106,38 @@
     "sections": {
       "topics": {
         "name": "Onderwerpen",
-        "description": "Groepeer berichten op onderwerp."
+        "description": "Groepeer berichten op onderwerp.",
+        "newAction": "Nieuw onderwerp",
+        "empty": "Nog geen onderwerpen.",
+        "noMatches": "Geen onderwerpen komen overeen met ‘{search}’."
       },
       "tags": {
         "name": "Tags",
-        "description": "Geef berichten trefwoorden."
+        "description": "Geef berichten trefwoorden.",
+        "newAction": "Nieuwe tag",
+        "empty": "Nog geen tags.",
+        "noMatches": "Geen tags komen overeen met ‘{search}’."
       },
       "people": {
         "name": "Personen",
-        "description": "Auteurs en teamleden."
+        "description": "Auteurs en teamleden.",
+        "newAction": "Nieuwe persoon",
+        "empty": "Nog geen personen.",
+        "noMatches": "Geen personen komen overeen met ‘{search}’."
       },
       "reusable-blocks": {
         "name": "Herbruikbare blokken",
-        "description": "Veelgestelde vragen, getuigenissen en functies die modules gebruiken."
+        "description": "Veelgestelde vragen, getuigenissen en functies die modules gebruiken.",
+        "newAction": "Nieuw blok",
+        "empty": "Nog geen herbruikbare blokken.",
+        "noMatches": "Geen blokken komen overeen met ‘{search}’."
       },
       "links": {
         "name": "Links",
-        "description": "Opgeslagen links voor menu’s en knoppen."
+        "description": "Opgeslagen links voor menu’s en knoppen.",
+        "newAction": "Nieuwe link",
+        "empty": "Nog geen links.",
+        "noMatches": "Geen links komen overeen met ‘{search}’."
       },
       "site-details": {
         "name": "Websitegegevens",
@@ -3135,6 +3153,40 @@
       "DRAFT": "Concept",
       "PUBLISHED": "Gepubliceerd",
       "CHANGED": "Gewijzigd"
+    }
+  },
+  "contentList": {
+    "searchLabel": "Zoeken",
+    "status": {
+      "ALL": "Alle {count}",
+      "PUBLISHED": "Gepubliceerd {count}",
+      "DRAFT": "Concepten {count}",
+      "CHANGED": "Gewijzigd {count}"
+    },
+    "columnTitle": "Titel",
+    "columnStatus": "Status",
+    "columnKind": "Soort",
+    "columnLanguages": "Talen",
+    "columnUpdated": "Bijgewerkt",
+    "columnActions": "Acties",
+    "updatedToday": "Vandaag, {time}",
+    "duplicateAction": "Dupliceren",
+    "rowActionsLabel": "Acties voor {title}",
+    "showing": "{from, number}–{to, number} van {count, number}",
+    "loading": "Lijst wordt bijgewerkt",
+    "creating": "Wordt gemaakt",
+    "duplicating": "Wordt gedupliceerd",
+    "newKindLabel": "Kies wat je wilt maken",
+    "createFailed": "Dit kon niet worden gemaakt. Probeer het opnieuw.",
+    "duplicateFailed": "Dit kon niet worden gedupliceerd. Probeer het opnieuw.",
+    "refusal": {
+      "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
+      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd."
+    },
+    "kinds": {
+      "block_faq": "Veelgestelde vraag",
+      "block_testimonial": "Getuigenis",
+      "block_feature": "Functie"
     }
   },
   "contentDocumentForm": {

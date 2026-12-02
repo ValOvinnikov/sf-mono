@@ -32,6 +32,7 @@ import MenuRows from '@platform/assets/icons/menu-rows.svg';
 import Menu from '@platform/assets/icons/menu.svg';
 import Monitor from '@platform/assets/icons/monitor.svg';
 import Moon from '@platform/assets/icons/moon.svg';
+import More from '@platform/assets/icons/more.svg';
 import Palette from '@platform/assets/icons/palette.svg';
 import Pause from '@platform/assets/icons/pause.svg';
 import Phone from '@platform/assets/icons/phone.svg';
@@ -99,6 +100,7 @@ export const ICON_REGISTRY = {
   [ICONS.MENU_ROWS]: MenuRows,
   [ICONS.MONITOR]: Monitor,
   [ICONS.MOON]: Moon,
+  [ICONS.MORE]: More,
   [ICONS.PALETTE]: Palette,
   [ICONS.PAUSE]: Pause,
   [ICONS.PHONE]: Phone,

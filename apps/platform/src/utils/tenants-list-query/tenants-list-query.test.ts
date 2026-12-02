@@ -1,10 +1,10 @@
 import { MOCK_TENANT_SLUG } from '@platform/testing/tenants/fixtures';
+import { MAX_LIST_SEARCH_LENGTH } from '@platform/utils/list-search-param/list-search-param';
 import { SORT_DIRECTION, TENANT_SORT_COLUMN } from '@shinefold/config';
 
 import {
   ARCHIVED_PARAM_ON,
   DEFAULT_TENANTS_SORT,
-  MAX_TENANT_SEARCH_LENGTH,
   parseTenantsListQuery,
 } from './tenants-list-query';
 
@@ -90,9 +90,9 @@ describe(parseTenantsListQuery, () => {
 
   it('caps an over-long search', () => {
     const query = parseTenantsListQuery({
-      q: MOCK_TENANT_SLUG.repeat(MAX_TENANT_SEARCH_LENGTH),
+      q: MOCK_TENANT_SLUG.repeat(MAX_LIST_SEARCH_LENGTH),
     });
 
-    expect(query.search).toHaveLength(MAX_TENANT_SEARCH_LENGTH);
+    expect(query.search).toHaveLength(MAX_LIST_SEARCH_LENGTH);
   });
 });

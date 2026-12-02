@@ -1,0 +1,77 @@
+import type { TContentDocumentStatus } from '@platform/constants/content-editor';
+import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
+import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
+import {
+  isLocaleIsoCode,
+  LOCALE_ISO_CODES,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows';
+import { groupByProp, isDefined, sortBy } from 'remeda';
+
+export type TContentListRow = {
+  id: string;
+  type: string;
+  title: TMaybeUndefined<string>;
+  status: TContentDocumentStatus;
+  languages: TLocaleIsoCode[];
+  updatedAt: Date;
+  href: string;
+};
+
+export type TContentListLanguages = {
+  defaultLanguage: TLocaleIsoCode;
+  languages: readonly TLocaleIsoCode[];
+};
+
+const rowLanguages = (
+  row: TContentListRowWithValues,
+  groupRows: readonly TContentListRowWithValues[],
+  { languages }: TContentListLanguages,
+): TLocaleIsoCode[] => {
+  if (!row.language) {
+    const missing = row.missingLanguages ?? [];
+    return languages.filter((language) => !missing.includes(language));
+  }
+
+  const translated = groupRows.map(({ language }) => language);
+  return Object.values(LOCALE_ISO_CODES).filter(
+    (language) => language === row.language || translated.includes(language),
+  );
+};
+
+export const toContentListRows = (
+  rows: readonly TContentListRowWithValues[],
+  contentLanguages: TContentListLanguages,
+  documentHref: (id: string) => string,
+): TContentListRow[] => {
+  const rowsByGroup = groupByProp(
+    rows.filter(({ translationGroupId }) => isDefined(translationGroupId)),
+    'translationGroupId',
+  );
+
+  return sortBy(
+    rows.map((row) => ({
+      id: row.id,
+      type: row.type,
+      title: contentTitleText(
+        row.title,
+        row.language && isLocaleIsoCode(row.language)
+          ? row.language
+          : contentLanguages.defaultLanguage,
+      ),
+      status: contentDocumentStatus(row),
+      languages: rowLanguages(
+        row,
+        row.translationGroupId
+          ? (rowsByGroup[row.translationGroupId] ?? [])
+          : [],
+        contentLanguages,
+      ),
+      updatedAt: row.updatedAt,
+      href: documentHref(row.id),
+    })),
+    [({ updatedAt }) => updatedAt.getTime(), 'desc'],
+  );
+};

@@ -1,23 +1,23 @@
-import { TENANTS_SEARCH_DEBOUNCE_MS } from '@platform/constants/tenant';
-import type { TTenantsListQuery } from '@platform/utils/tenants-list-query/tenants-list-query';
-import { useTenantsListNavigation } from '@platform/utils/use-tenants-list-navigation/use-tenants-list-navigation';
+import { LIST_SEARCH_DEBOUNCE_MS } from '@platform/constants/list-search';
 import { useState } from 'react';
 
 import { useDebouncedCallback } from './use-debounced-callback';
 
-export const useTenantsSearch = (listQuery: TTenantsListQuery) => {
-  const { navigateInPlace } = useTenantsListNavigation(listQuery);
-  const [value, setValue] = useState(listQuery.search);
-  const [shownSearch, setShownSearch] = useState(listQuery.search);
+export const useListSearch = (
+  appliedSearch: string,
+  onSearch: (search: string) => void,
+) => {
+  const [value, setValue] = useState(appliedSearch);
+  const [shownSearch, setShownSearch] = useState(appliedSearch);
   const [requestedSearches, setRequestedSearches] = useState<string[]>([]);
-  const latestSearch = requestedSearches.at(-1) ?? listQuery.search;
+  const latestSearch = requestedSearches.at(-1) ?? appliedSearch;
 
-  if (listQuery.search !== shownSearch) {
-    setShownSearch(listQuery.search);
-    const ownIndex = requestedSearches.lastIndexOf(listQuery.search);
+  if (appliedSearch !== shownSearch) {
+    setShownSearch(appliedSearch);
+    const ownIndex = requestedSearches.lastIndexOf(appliedSearch);
     if (ownIndex === -1) {
       setRequestedSearches([]);
-      setValue(listQuery.search);
+      setValue(appliedSearch);
     } else {
       setRequestedSearches(requestedSearches.slice(ownIndex + 1));
     }
@@ -28,12 +28,12 @@ export const useTenantsSearch = (listQuery: TTenantsListQuery) => {
     if (search !== latestSearch) {
       setRequestedSearches([...requestedSearches, search]);
     }
-    navigateInPlace({ search });
+    onSearch(search);
   };
 
   const debounced = useDebouncedCallback((nextValue: string) => {
     if (nextValue.trim() !== latestSearch) request(nextValue);
-  }, TENANTS_SEARCH_DEBOUNCE_MS);
+  }, LIST_SEARCH_DEBOUNCE_MS);
 
   const change = (nextValue: string) => {
     setValue(nextValue);

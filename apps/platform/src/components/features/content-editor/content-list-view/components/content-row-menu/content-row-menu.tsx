@@ -1,0 +1,72 @@
+'use client';
+
+import { Menu } from '@base-ui/react/menu';
+import { useNewContentDocument } from '@platform/components/features/content-editor/content-list-view/use-new-content-document';
+import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
+import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
+import { Spinner } from '@platform/components/shared/spinner';
+import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
+import { ICONS, SIZE } from '@shinefold/config';
+import { useTranslations } from 'next-intl';
+
+import { contentRowMenuVariants } from './content-row-menu-variants';
+
+export type TContentRowMenuProps = {
+  tenantId: string;
+  section: string;
+  documentId: string;
+  title: string;
+  listPath: string;
+};
+
+export const ContentRowMenu = ({
+  tenantId,
+  section,
+  documentId,
+  title,
+  listPath,
+}: TContentRowMenuProps) => {
+  const t = useTranslations('contentList');
+  const { isPending, open } = useNewContentDocument(listPath);
+  const { positioner, popup, item } = menuSurfaceVariants();
+  const { root } = contentRowMenuVariants();
+  const label = t('rowActionsLabel', { title });
+
+  return (
+    <div className={root()}>
+      {isPending && <Spinner label={t('duplicating')} size={SIZE.SM} />}
+      <Menu.Root>
+        <IconSoloControl
+          ariaLabel={label}
+          tooltip={label}
+          icon={ICONS.MORE}
+          isTooltipEndAligned={true}
+          control={<Menu.Trigger />}
+        />
+        <Menu.Portal>
+          <Menu.Positioner align="end" sideOffset={6} className={positioner()}>
+            <Menu.Popup aria-label={label} className={popup()}>
+              <Menu.Item
+                className={item()}
+                disabled={isPending}
+                onClick={() =>
+                  open(
+                    () =>
+                      duplicateContentDocumentAction(
+                        tenantId,
+                        section,
+                        documentId,
+                      ),
+                    'duplicateFailed',
+                  )
+                }
+              >
+                {t('duplicateAction')}
+              </Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    </div>
+  );
+};
