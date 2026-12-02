@@ -1,5 +1,6 @@
 import { OnboardingView } from '@platform/components/features/onboarding/onboarding-view';
 import { PoweredByMarkProvider } from '@platform/context/powered-by-mark-provider';
+import { SanityInviteProvider } from '@platform/context/sanity-invite-provider';
 import { getSessionEmail } from '@platform/server/auth/get-session-email';
 import { resolveLegalPageUrls } from '@platform/server/legal-pages/resolve-legal-page-urls';
 import { requireOnboardingUser } from '@platform/server/onboarding/require-onboarding-user';
@@ -9,6 +10,7 @@ import { toLegalPageUrls } from '@platform/utils/legal-page-urls/legal-page-urls
 import { isLocaleIsoCode, LOCALE_ISO_CODES } from '@shinefold/config';
 import { TENANT_PLAN } from '@shinefold/config/constants';
 import { PLAN_ENTITLEMENTS } from '@shinefold/db/constants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 
@@ -33,12 +35,18 @@ export default async function OnboardingPage() {
     <PoweredByMarkProvider
       hasPoweredByMark={PLAN_ENTITLEMENTS[TENANT_PLAN.GROWTH].hasPoweredByMark}
     >
-      <OnboardingView
-        rootDomain={env.TENANT_ROOT_DOMAIN}
-        legalPageUrls={legalPageUrls}
-        initialLocale={isLocaleIsoCode(locale) ? locale : LOCALE_ISO_CODES.EN}
-        accountEmail={accountEmail}
-      />
+      <SanityInviteProvider
+        hasSanityInvite={
+          !isPostgresContentSource(env.NEW_TENANT_CONTENT_SOURCE)
+        }
+      >
+        <OnboardingView
+          rootDomain={env.TENANT_ROOT_DOMAIN}
+          legalPageUrls={legalPageUrls}
+          initialLocale={isLocaleIsoCode(locale) ? locale : LOCALE_ISO_CODES.EN}
+          accountEmail={accountEmail}
+        />
+      </SanityInviteProvider>
     </PoweredByMarkProvider>
   );
 }

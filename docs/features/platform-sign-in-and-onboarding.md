@@ -232,7 +232,10 @@ site as a 14-day Growth trial, with no card.
      navigating. Below the rows, the terms acceptance again in the 18px
      checkbox (`SIZE.LG`) (a magic link opened in another browser carries no
      `/signup` cookie), then one sentence saying an email will come from
-     Sanity, the editor, to accept with the account used to sign up.
+     Sanity, the editor, to accept with the account used to sign up. The
+     sentence is left out while `NEW_TENANT_CONTENT_SOURCE` is `POSTGRES`,
+     whose sites send no Sanity invite (`SanityInviteProvider`, set by the
+     page).
 
   Continue checks only the current step: the name must not be blank, and the
   address must be filled in and not known to be taken, reserved or invalid.
@@ -410,6 +413,10 @@ site as a 14-day Growth trial, with no card.
   `/onboarding`. `/dashboard` with no membership redirects to `/onboarding`.
 - The Sanity project is created by the provisioning run Create site starts,
   never at signup.
+- Create site and the operator's Add tenant (`createTenantAction`) create
+  the tenant on `NEW_TENANT_CONTENT_SOURCE`, `SANITY` when unset; an unknown
+  value fails the platform's env check at start-up. A tenant keeps the
+  source it was created with when the variable changes.
 - The platform builds Auth.js with `AUTH_APP.PLATFORM`: its cookies carry
   their own names, each session it creates is stamped `PLATFORM` in
   `sessions.app`, and a session stamped otherwise reads as signed out. Invite

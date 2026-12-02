@@ -8,6 +8,8 @@ import {
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
+import { contentSourceSchema } from './content-source-schema';
+
 export const env = createEnv({
   server: {
     // Optional so a missing Blob store surfaces as an upload error, not an import-time crash.
@@ -39,6 +41,7 @@ export const env = createEnv({
       .optional(),
     // @env-optional
     MARKETING_SITE_URL: z.string().url().optional(),
+    NEW_TENANT_CONTENT_SOURCE: contentSourceSchema,
     // @env-optional
     VERCEL_API_TOKEN: z.string().min(1).optional(),
     // The one shared `apps/web` project every tenant's custom domain is added to.
@@ -94,6 +97,7 @@ export const env = createEnv({
     WORKER_ENQUEUE_URL: process.env.WORKER_ENQUEUE_URL,
     TENANT_ROOT_DOMAIN: process.env.TENANT_ROOT_DOMAIN,
     MARKETING_SITE_URL: process.env.MARKETING_SITE_URL,
+    NEW_TENANT_CONTENT_SOURCE: process.env.NEW_TENANT_CONTENT_SOURCE,
     VERCEL_API_TOKEN: process.env.VERCEL_API_TOKEN,
     VERCEL_PROJECT_ID_WEB: process.env.VERCEL_PROJECT_ID_WEB,
     VERCEL_TEAM_ID: process.env.VERCEL_TEAM_ID,
