@@ -13,11 +13,11 @@ vi.mock('@web/server/draft-preview/enter-draft-preview/enter-draft-preview');
 vi.mock('@web/utils/env/env');
 
 const params = mockRouteParams();
-const CHILD_TEST_ID = 'draft-page';
+const MOCK_CHILD_TEST_ID = 'draft-page';
 
 const setup = customRenderAsync(DraftPreviewLayout, {
   params,
-  children: <div data-testid={CHILD_TEST_ID} />,
+  children: <div data-testid={MOCK_CHILD_TEST_ID} />,
 });
 
 describe(`<${DraftPreviewLayout.name}/>`, () => {
@@ -33,7 +33,7 @@ describe(`<${DraftPreviewLayout.name}/>`, () => {
 
     it('frames the draft page so the platform can steer it', () => {
       const frame = screen.getByTestId(DRAFT_PREVIEW_FRAME_TEST_ID);
-      const page = screen.getByTestId(CHILD_TEST_ID);
+      const page = screen.getByTestId(MOCK_CHILD_TEST_ID);
 
       expect(frame).toContainElement(page);
     });
@@ -44,7 +44,7 @@ describe(`<${DraftPreviewLayout.name}/>`, () => {
 
     await setup();
 
-    const page = screen.getByTestId(CHILD_TEST_ID);
+    const page = screen.getByTestId(MOCK_CHILD_TEST_ID);
     const frame = screen.queryByTestId(DRAFT_PREVIEW_FRAME_TEST_ID);
 
     expect(page).toBeVisible();

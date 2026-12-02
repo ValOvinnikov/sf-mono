@@ -13,11 +13,11 @@ faker.seed(8479);
 
 const MOCK_FOCUSED_ID = faker.string.uuid();
 const MOCK_OTHER_ID = faker.string.uuid();
-const MOCK_OUTLINE_COLOR = 'rgb(12, 34, 56)';
-const ROOT_TEST_ID = 'root';
-const FOCUSED_TEST_ID = 'focused-module';
-const OTHER_TEST_ID = 'other-module';
-const PAGE_CONTENT_TEST_ID = 'page-content';
+const MOCK_OUTLINE_COLOR = faker.color.rgb({ format: 'css' });
+const MOCK_ROOT_TEST_ID = 'root';
+const MOCK_FOCUSED_TEST_ID = 'focused-module';
+const MOCK_OTHER_TEST_ID = 'other-module';
+const MOCK_PAGE_CONTENT_TEST_ID = 'page-content';
 const UNSTYLED = '';
 
 const moduleFrame = (id: string) => ({ [PREVIEW_MODULE_ID_ATTRIBUTE]: id });
@@ -25,7 +25,7 @@ const moduleFrame = (id: string) => ({ [PREVIEW_MODULE_ID_ATTRIBUTE]: id });
 const focus = (
   overrides: Partial<TPreviewFrameFocusMessage> = {},
 ): (() => void) =>
-  applyPreviewFrameFocus(screen.getByTestId(ROOT_TEST_ID), {
+  applyPreviewFrameFocus(screen.getByTestId(MOCK_ROOT_TEST_ID), {
     type: PREVIEW_FRAME_MESSAGE_TYPE.FOCUS,
     moduleIds: [MOCK_FOCUSED_ID],
     mode: PREVIEW_FRAME_FOCUS_MODE.OUTLINE,
@@ -46,14 +46,14 @@ describe(applyPreviewFrameFocus, () => {
   beforeEach(() => {
     Element.prototype.scrollIntoView = vi.fn();
     render(
-      <div data-testid={ROOT_TEST_ID}>
+      <div data-testid={MOCK_ROOT_TEST_ID}>
         <div {...moduleFrame(MOCK_FOCUSED_ID)}>
-          <section data-testid={FOCUSED_TEST_ID} />
+          <section data-testid={MOCK_FOCUSED_TEST_ID} />
         </div>
         <main>
-          <article data-testid={PAGE_CONTENT_TEST_ID} />
+          <article data-testid={MOCK_PAGE_CONTENT_TEST_ID} />
           <div {...moduleFrame(MOCK_OTHER_ID)}>
-            <section data-testid={OTHER_TEST_ID} />
+            <section data-testid={MOCK_OTHER_TEST_ID} />
           </div>
         </main>
       </div>,
@@ -63,37 +63,33 @@ describe(applyPreviewFrameFocus, () => {
   it('outlines the named module in the given colour, and nothing else', () => {
     focus();
 
-    const focused = screen.getByTestId(FOCUSED_TEST_ID);
-    const other = screen.getByTestId(OTHER_TEST_ID);
+    const focused = screen.getByTestId(MOCK_FOCUSED_TEST_ID);
+    const other = screen.getByTestId(MOCK_OTHER_TEST_ID);
 
     expect(focused.style.outlineColor).toBe(MOCK_OUTLINE_COLOR);
     expect(other.style.outlineColor).toBe(UNSTYLED);
   });
 
-  it('scrolls the outlined module into view when it is off screen', () => {
-    stubTop(window.innerHeight + 1);
+  it.each([
+    { position: 'off screen', y: window.innerHeight + 1, scrollCount: 1 },
+    { position: 'on screen', y: 0, scrollCount: 0 },
+  ])(
+    'scrolls the outlined module $scrollCount time(s) when it is $position',
+    ({ y, scrollCount }) => {
+      stubTop(y);
 
-    focus();
+      focus();
 
-    const focused = screen.getByTestId(FOCUSED_TEST_ID);
+      const focused = screen.getByTestId(MOCK_FOCUSED_TEST_ID);
 
-    expect(focused.scrollIntoView).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps the scroll position when the outlined module is on screen', () => {
-    stubTop(0);
-
-    focus();
-
-    const focused = screen.getByTestId(FOCUSED_TEST_ID);
-
-    expect(focused.scrollIntoView).not.toHaveBeenCalled();
-  });
+      expect(focused.scrollIntoView).toHaveBeenCalledTimes(scrollCount);
+    },
+  );
 
   it('removes the outline when cleared', () => {
     focus()();
 
-    const focused = screen.getByTestId(FOCUSED_TEST_ID);
+    const focused = screen.getByTestId(MOCK_FOCUSED_TEST_ID);
 
     expect(focused.style.outlineColor).toBe(UNSTYLED);
   });
@@ -101,7 +97,7 @@ describe(applyPreviewFrameFocus, () => {
   it('dims everything but the named module', () => {
     dimRest();
 
-    const focused = screen.getByTestId(FOCUSED_TEST_ID);
+    const focused = screen.getByTestId(MOCK_FOCUSED_TEST_ID);
     const main = screen.getByRole('main');
 
     expect(focused.style.opacity).toBe(UNSTYLED);
@@ -112,9 +108,9 @@ describe(applyPreviewFrameFocus, () => {
     dimRest([MOCK_OTHER_ID]);
 
     const main = screen.getByRole('main');
-    const other = screen.getByTestId(OTHER_TEST_ID);
-    const focused = screen.getByTestId(FOCUSED_TEST_ID);
-    const pageContent = screen.getByTestId(PAGE_CONTENT_TEST_ID);
+    const other = screen.getByTestId(MOCK_OTHER_TEST_ID);
+    const focused = screen.getByTestId(MOCK_FOCUSED_TEST_ID);
+    const pageContent = screen.getByTestId(MOCK_PAGE_CONTENT_TEST_ID);
 
     expect(main.style.opacity).toBe(UNSTYLED);
     expect(other.style.opacity).toBe(UNSTYLED);

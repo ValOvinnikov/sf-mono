@@ -22,6 +22,8 @@ code:
   - apps/platform/src/server/draft-preview/**
   - apps/web/src/app/[tenant]/[locale]/~preview/layout.tsx
   - apps/web/src/components/features/draft-preview/**
+  - apps/web/src/server/draft-preview/get-platform-origin/**
+  - apps/web/src/utils/set-document-color-scheme/**
   - apps/web/src/modules/components/preview-module-frame/**
   - apps/web/src/utils/apply-preview-frame-focus/**
   - apps/web/src/utils/apply-preview-color-mode/**

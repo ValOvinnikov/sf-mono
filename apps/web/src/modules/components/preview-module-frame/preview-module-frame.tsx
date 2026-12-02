@@ -1,5 +1,8 @@
 import type { IWithChildren } from '@shinefold/config/react';
-import { PREVIEW_MODULE_FRAME_TEST_ID } from '@web/constants/draft-preview';
+import {
+  PREVIEW_MODULE_FRAME_TEST_ID,
+  PREVIEW_MODULE_ID_ATTRIBUTE,
+} from '@web/constants/draft-preview';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import type { ReactNode } from 'react';
 
@@ -19,7 +22,7 @@ export const PreviewModuleFrame = async ({
 
   return (
     <div
-      data-preview-module-id={moduleId}
+      {...{ [PREVIEW_MODULE_ID_ATTRIBUTE]: moduleId }}
       data-testid={PREVIEW_MODULE_FRAME_TEST_ID}
       className={previewModuleFrameVariants()}
     >

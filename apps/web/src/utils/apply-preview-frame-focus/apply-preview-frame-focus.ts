@@ -26,7 +26,9 @@ const findModuleFrames = (
 ): HTMLElement[] =>
   [
     ...root.querySelectorAll<HTMLElement>(`[${PREVIEW_MODULE_ID_ATTRIBUTE}]`),
-  ].filter(({ dataset }) => moduleIds.includes(dataset.previewModuleId ?? ''));
+  ].filter((frame) =>
+    moduleIds.includes(frame.getAttribute(PREVIEW_MODULE_ID_ATTRIBUTE) ?? ''),
+  );
 
 const toBoxes = (frames: readonly Element[]): HTMLElement[] =>
   frames.flatMap((frame) => [...frame.children]).filter(isHtmlElement);
