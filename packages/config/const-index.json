@@ -6630,6 +6630,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/redirect.ts"
+      },
+      {
+        "ref": "PROVISIONING_ERROR_KIND.DUPLICATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/provisioning",
+        "file": "apps/platform/src/constants/provisioning.ts"
       }
     ],
     "SENT_HERE": [
@@ -12097,14 +12103,6 @@
     "PERMISSION": [
       {
         "ref": "PROVISIONING_ERROR_KIND.PERMISSION",
-        "scope": "app:platform",
-        "from": "@platform/constants/provisioning",
-        "file": "apps/platform/src/constants/provisioning.ts"
-      }
-    ],
-    "DUPLICATE": [
-      {
-        "ref": "PROVISIONING_ERROR_KIND.DUPLICATE",
         "scope": "app:platform",
         "from": "@platform/constants/provisioning",
         "file": "apps/platform/src/constants/provisioning.ts"
