@@ -1,7 +1,11 @@
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { sanitizeLogMessage } from '@shinefold/insight';
 import { GROWTH_LAYER_LOG } from '@worker/constants/growth-layer';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
-import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
+import {
+  applyEntitledPostgresGrowthLayer,
+  getEntitledGrowthLayer,
+} from '@worker/steps/entitled-growth-layer';
 import { logger } from '@worker/utils/logger/logger';
 import { createTenantWriteClient } from '@worker/utils/tenant-content/tenant-write-client';
 
@@ -14,6 +18,11 @@ export async function ensureGrowthLayerApplied(
 
   try {
     const tenant = await loadTenant(tenantId);
+    if (isPostgresContentSource(tenant.contentSource)) {
+      await applyEntitledPostgresGrowthLayer(tenant);
+      return;
+    }
+
     const growthLayer = await getEntitledGrowthLayer(tenant);
     if (!growthLayer) return;
 

@@ -10,7 +10,10 @@ import { setTenantSiteTemplateVersion } from '@shinefold/db/queries/tenants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
-import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
+import {
+  applyEntitledPostgresGrowthLayer,
+  getEntitledGrowthLayer,
+} from '@worker/steps/entitled-growth-layer';
 import { seedTenantContent } from '@worker/steps/seed-content';
 import { seedPostgresTenantContent } from '@worker/steps/seed-postgres-content';
 import { getProvisionEnv } from '@worker/utils/provision-env/provision-env';
@@ -25,6 +28,14 @@ import {
   type TUnitContext,
   type TUnitResult,
 } from './run-reported-step';
+
+async function seedPostgresContent(
+  tenant: TTenant,
+  siteType: TStarterSiteType,
+): Promise<void> {
+  await seedPostgresTenantContent(tenant, siteType, seedPostgresContentDeps);
+  await applyEntitledPostgresGrowthLayer(tenant);
+}
 
 async function seedSanityTenantContent(
   tenant: TTenant,
@@ -56,7 +67,7 @@ export async function applySiteTemplate(
     step: TENANT_PROVISIONING_STEP.SEED_CONTENT,
     run: async () => {
       await (isPostgresContentSource(tenant.contentSource)
-        ? seedPostgresTenantContent(tenant, siteType, seedPostgresContentDeps)
+        ? seedPostgresContent(tenant, siteType)
         : seedSanityTenantContent(tenant, siteType));
       await insertSiteConfigIfMissing(
         tenantId,
