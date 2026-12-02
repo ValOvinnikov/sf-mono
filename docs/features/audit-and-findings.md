@@ -94,9 +94,7 @@ platform-wide Findings page. Tenant owners see neither.
   document id in `details`) with the actions `CONTENT_PUBLISHED`,
   `CONTENT_UNPUBLISHED`, `CONTENT_TRASHED`, `CONTENT_RESTORED`,
   `CONTENT_DELETED_FOREVER` and `CONTENT_TRASH_EMPTIED`, labelled and given an
-  icon in the activity list; and the finding kind
-  `CONTENT_CEILING_APPROACHING`, for a Postgres site's pages and posts nearing
-  `CONTENT_CEILING` (2,000) at `CONTENT_CEILING_WARNING_RATIO` (80%).
+  icon in the activity list.
 - Writers today:
   - Platform Server Actions (actor = the session user): `CREATED`,
     `DEPROVISION_REQUESTED`, `REACTIVATED`, `SUSPENSION_APPLIED`,
@@ -125,7 +123,15 @@ platform-wide Findings page. Tenant owners see neither.
     (drafts and versions included; assets, `sanity.tree`/`directory`/`symlink`, `sanity.assist.task.status` and `system.*` documents left out, as Sanity's quota does) reach 80%
     of the 10,000 cap, with `documentCount` and `documentCap` as `details`,
     and resolves it once the count drops back under 80% or the tenant leaves
-    the FREE plan.
+    the FREE plan. That covers a Sanity site only: for a Postgres site the
+    same sweep reads every site's live pages and posts in one grouped count
+    and, on every plan, writes one `DOCUMENT_COUNT_CHECK` /
+    `CONTENT_CEILING_APPROACHING` WARNING once the count reaches
+    `CONTENT_CEILING_WARNING_RATIO` (80%) of `CONTENT_CEILING` (2,000), with
+    `documentCount` and `contentCeiling` as `details`, and resolves it once
+    the count drops back under 80%. Postgres sites count towards the sweep's
+    `checked` and `nearing` totals, and one site's failure is logged without
+    stopping the rest.
     The other declared sources and kinds have no writer yet.
   - The release actions (`RELEASE_STARTED`, `RELEASE_OVERRIDE`,
     `CONTRAST_CHECK_STARTED`, `TENANT_MIGRATIONS_STARTED`) and the `RELEASE`

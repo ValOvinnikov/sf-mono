@@ -7,6 +7,7 @@ export const DOCUMENT_CAP_WARNING_RATIO = 0.8;
 export const DOCUMENT_COUNT_TIMEOUT_MS = 10_000;
 export const DOCUMENT_COUNT_MAX_RETRIES = 1;
 export const DOCUMENT_CAP_FINDING_IDENTIFIER = 'document-cap';
+export const CONTENT_CEILING_FINDING_IDENTIFIER = 'content-ceiling';
 export const DOCUMENT_CAP_UNCOUNTED_TYPES = [
   'sanity.imageAsset',
   'sanity.fileAsset',
