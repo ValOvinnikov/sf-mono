@@ -63,10 +63,23 @@ describe(setMemberAuthorPersonId, () => {
     ).resolves.toBeUndefined();
   });
 
-  it('refuses a document that is not a person and keeps the stored link', async () => {
-    await insertTestContentDocument(db(), tenant().id, {
-      published: buildTestContentDocument(),
-    });
+  it.each([
+    {
+      document: 'a document that is not a person',
+      insert: () =>
+        insertTestContentDocument(db(), tenant().id, {
+          published: buildTestContentDocument(),
+        }),
+    },
+    {
+      document: 'a person of another site',
+      insert: async () => {
+        const { id } = await insertTestTenant(db());
+        await insertTestPerson(db(), id, MOCK_CONTENT_DOCUMENT_ID);
+      },
+    },
+  ])('refuses $document and keeps the stored link', async ({ insert }) => {
+    await insert();
 
     await expect(
       setMemberAuthorPersonId(
@@ -90,32 +103,11 @@ describe(setMemberAuthorPersonId, () => {
     ).resolves.toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
   });
 
-  describe('with another site', () => {
-    let otherTenantId: string;
+  it('refuses a user who is not a member of the site', async () => {
+    const { id: otherTenantId } = await insertTestTenant(db());
 
-    beforeEach(async () => {
-      ({ id: otherTenantId } = await insertTestTenant(db()));
-    });
-
-    it('refuses a person of that site and keeps the stored link', async () => {
-      await insertTestPerson(db(), otherTenantId, MOCK_CONTENT_DOCUMENT_ID);
-
-      await expect(
-        setMemberAuthorPersonId(
-          tenant().id,
-          member.userId,
-          MOCK_CONTENT_DOCUMENT_ID,
-        ),
-      ).resolves.toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
-      await expect(
-        getMemberAuthorPersonId(tenant().id, member.userId),
-      ).resolves.toBe(MOCK_OTHER_PERSON_ID);
-    });
-
-    it('refuses a user who is not a member of that site', async () => {
-      await expect(
-        setMemberAuthorPersonId(otherTenantId, member.userId, null),
-      ).resolves.toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
-    });
+    await expect(
+      setMemberAuthorPersonId(otherTenantId, member.userId, null),
+    ).resolves.toEqual(errorResult(ERROR_CODE.DB_NOT_FOUND));
   });
 });
