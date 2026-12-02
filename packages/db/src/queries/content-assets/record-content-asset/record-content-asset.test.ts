@@ -1,3 +1,4 @@
+import { listContentAssetsByIds } from '@shinefold/db/queries/content-assets/list-content-assets-by-ids';
 import { listContentAssetsPage } from '@shinefold/db/queries/content-assets/list-content-assets-page';
 import * as schema from '@shinefold/db/schema';
 import {
@@ -54,23 +55,43 @@ describe(recordContentAsset, () => {
     expect(second.id).not.toBe(first.id);
   });
 
-  it('lists the upload in Media for its tenant and never for another', async () => {
-    const { id: otherTenantId } = await insertTestTenant(db());
+  describe('beside another tenant', () => {
+    let otherTenantId: string;
 
-    const { id } = await recordContentAsset(
-      tenant().id,
-      buildTestContentAssetUpload(),
-    );
+    beforeEach(async () => {
+      ({ id: otherTenantId } = await insertTestTenant(db()));
+    });
 
-    const ownPage = await listContentAssetsPage(
-      tenant().id,
-      MOCK_MEDIA_FIRST_PAGE,
-    );
-    const otherPage = await listContentAssetsPage(
-      otherTenantId,
-      MOCK_MEDIA_FIRST_PAGE,
-    );
-    expect(ownPage.rows.map((row) => row.id)).toEqual([id]);
-    expect(otherPage).toEqual({ rows: [], total: 0 });
+    it('lists the upload in Media for its tenant and never for another', async () => {
+      const { id } = await recordContentAsset(
+        tenant().id,
+        buildTestContentAssetUpload(),
+      );
+
+      const ownPage = await listContentAssetsPage(
+        tenant().id,
+        MOCK_MEDIA_FIRST_PAGE,
+      );
+      const otherPage = await listContentAssetsPage(
+        otherTenantId,
+        MOCK_MEDIA_FIRST_PAGE,
+      );
+      expect(ownPage.rows.map((row) => row.id)).toEqual([id]);
+      expect(otherPage).toEqual({ rows: [], total: 0 });
+    });
+
+    it('is fetched by its id for its tenant and never for another', async () => {
+      const recorded = await recordContentAsset(
+        tenant().id,
+        buildTestContentAssetUpload(),
+      );
+
+      await expect(
+        listContentAssetsByIds(tenant().id, [recorded.id]),
+      ).resolves.toEqual([recorded]);
+      await expect(
+        listContentAssetsByIds(otherTenantId, [recorded.id]),
+      ).resolves.toEqual([]);
+    });
   });
 });
