@@ -4,7 +4,7 @@ import {
   WORKER_AUDIT_ACTOR_ID,
 } from '@shinefold/config/constants';
 import {
-  TENANT_PROVISIONING_STEP,
+  PROVISIONING_STEPS_BY_CONTENT_SOURCE,
   TENANT_PROVISIONING_STEP_STATUS,
   type TTenantProvisioningStep,
   type TTenantProvisioningStepStatus,
@@ -15,8 +15,13 @@ import {
   startProvisioningRun,
   updateProvisioningStep,
 } from '@shinefold/db/queries/tenants';
+import type { TTenant } from '@shinefold/db/schema/tenants';
 import { sanitizeLogMessage } from '@shinefold/insight';
-import { PROVISIONING_AUDIT_VIA } from '@worker/constants/provisioning';
+import { isUndefined } from '@shinefold/utils/primitives';
+import {
+  PROVISIONING_AUDIT_VIA,
+  PROVISIONING_LOG,
+} from '@worker/constants/provisioning';
 import { logger } from '@worker/utils/logger/logger';
 import { overallStatusFor } from '@worker/utils/overall-provisioning-status/overall-provisioning-status';
 
@@ -33,12 +38,12 @@ export async function reportStep(input: {
     tenantId,
     step,
     status,
-    ...(error === undefined ? {} : { error }),
-    ...(provisioningStatus === undefined ? {} : { provisioningStatus }),
+    ...(isUndefined(error) ? {} : { error }),
+    ...(isUndefined(provisioningStatus) ? {} : { provisioningStatus }),
   });
 
   if (!result.ok) {
-    logger.error('provisioning.report_step_failed', {
+    logger.error(PROVISIONING_LOG.REPORT_STEP_FAILED, {
       tenantId,
       step,
       status,
@@ -50,7 +55,7 @@ export async function reportStep(input: {
 export async function reportRunStart(tenantId: string): Promise<void> {
   const result = await startProvisioningRun({ tenantId });
   if (!result.ok) {
-    logger.error('provisioning.report_run_start_failed', {
+    logger.error(PROVISIONING_LOG.REPORT_RUN_START_FAILED, {
       tenantId,
       error: result.error,
     });
@@ -60,7 +65,7 @@ export async function reportRunStart(tenantId: string): Promise<void> {
 export async function reportRunFinish(tenantId: string): Promise<void> {
   const result = await finishProvisioningRun({ tenantId });
   if (!result.ok) {
-    logger.error('provisioning.report_run_finish_failed', {
+    logger.error(PROVISIONING_LOG.REPORT_RUN_FINISH_FAILED, {
       tenantId,
       error: result.error,
     });
@@ -82,7 +87,7 @@ export async function insertWorkerAuditEvent(input: {
       details,
     });
   } catch (error) {
-    logger.error('provisioning.audit_event_failed', {
+    logger.error(PROVISIONING_LOG.AUDIT_EVENT_FAILED, {
       tenantId,
       action,
       error: sanitizeLogMessage(error),
@@ -103,15 +108,19 @@ export async function recordProvisioningAuditEvent(input: {
     details: {
       via: PROVISIONING_AUDIT_VIA,
       runId,
-      ...(failedStep === undefined ? {} : { step: failedStep }),
+      ...(isUndefined(failedStep) ? {} : { step: failedStep }),
     },
   });
 }
 
-export async function markRunNotStarted(tenantId: string): Promise<void> {
+export async function markRunNotStarted(
+  tenant: Pick<TTenant, 'id' | 'contentSource'>,
+): Promise<void> {
+  const { id: tenantId, contentSource } = tenant;
+  const [firstStep] = PROVISIONING_STEPS_BY_CONTENT_SOURCE[contentSource];
   await reportStep({
     tenantId,
-    step: TENANT_PROVISIONING_STEP.SANITY_PROJECT,
+    step: firstStep,
     status: TENANT_PROVISIONING_STEP_STATUS.FAILED,
     error: 'The provisioning run could not be started.',
   });

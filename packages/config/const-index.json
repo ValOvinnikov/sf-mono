@@ -15922,6 +15922,22 @@
         "file": "apps/worker/src/constants/newsletter-send.ts"
       }
     ],
+    "owner_access.invite_failed": [
+      {
+        "ref": "OWNER_ACCESS_LOG.INVITE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
+    "owner_access.start_failed": [
+      {
+        "ref": "OWNER_ACCESS_LOG.START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
     "owner_access.check_failed": [
       {
         "ref": "OWNER_ACCESS_LOG.CHECK_FAILED",
@@ -16101,6 +16117,78 @@
     "provisioning.begin_failed": [
       {
         "ref": "PROVISIONING_LOG.BEGIN_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.start_failed": [
+      {
+        "ref": "PROVISIONING_LOG.START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_step_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_STEP_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_run_start_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_RUN_START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_run_finish_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_RUN_FINISH_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.audit_event_failed": [
+      {
+        "ref": "PROVISIONING_LOG.AUDIT_EVENT_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_missing_tenant_id": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_MISSING_TENANT_ID",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_finished": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_FINISHED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_owner_access_not_started": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_OWNER_ACCESS_NOT_STARTED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_failed": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_FAILED",
         "scope": "app:worker",
         "from": "@worker/constants/provisioning",
         "file": "apps/worker/src/constants/provisioning.ts"
