@@ -88,7 +88,8 @@ new upstream here means auditing every consumer's `paths` and vitest alias.
   with `of`, in the same shape as a named rich-text type.
   Plain data and pure functions — no React, Sanity or database import — and
   reached only through the `@shinefold/config/content-model` subpath, never
-  the root barrel.
+  the root barrel, except `generated/content-types.ts`, which the root
+  barrel re-exports as the content types every layer reads.
 - `content-model/generated/` — the content types `@shinefold/config` exports,
   written by `pnpm typegen` from the content model, and the type-only check
   that they cover the Studio baseline; never edited by hand.

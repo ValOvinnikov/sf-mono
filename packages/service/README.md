@@ -18,8 +18,9 @@ function and never sees GROQ or a `SanityDocument`.
   package in the monorepo that imports the Sanity SDKs (`next-sanity`,
   `@sanity/image-url`, `groqd`) — no other package may. It is a **sibling to
   `@shinefold/db`**, not a dependent: the two never import each other. Content
-  shapes come from the generated types in `@shinefold/config`
-  (`packages/config/src/sanity/generated/types.ts`) and are never
+  shapes come from the content types `@shinefold/config` generates from the
+  content model (`packages/config/src/content-model/generated/content-types.ts`)
+  and are never
   hand-redeclared here.
 
 ## Layout

@@ -41,8 +41,9 @@ hand-redeclaring them.
   `pnpm --filter @shinefold/studio typegen`. Never hand-edited — the next typegen run
   reverts a manual edit, and CI's typegen drift guard catches it.
 
-Three `package.json` `exports` subpaths: `.` (the `src/index.ts` barrel —
-constants, `routes`, generated Sanity types, shared types, `client/objects`,
+The main `package.json` `exports` subpaths: `.` (the `src/index.ts` barrel —
+constants, `routes`, the content types generated from the content model
+(`content-model/generated/content-types.ts`), shared types, `client/objects`,
 `utils`), `./react` (the polymorphic helper, kept off the barrel), and
 `./constants` (`constants/index.ts` directly).
 

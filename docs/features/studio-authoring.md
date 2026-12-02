@@ -45,7 +45,7 @@ This is how content is modelled and edited in the Sanity Studio: the desk an edi
 
 - `schemaTypes` = documents + objects + Portable Text types (./rich-text.md) + modules (./module-system.md). Each type is a named `{localName}Schema` export.
 - Desk list modes (`buildSections`): `list` (a plain document list), `singleton` (document id = type name), `byLanguage` (one list per live language plus "All pages", each creating in its language), `onePerLanguage` (opens the language's one document; the default language's id is the type name), `pageTree` (an orderable parent/child tree, ./landing-tree.md). With one live language, per-language sub-lists collapse to a single list.
-- Generated types: `pnpm typegen` runs `scripts/typegen.mjs` (`sanity schema extract`, then `sanity typegen generate` per `sanity.cli.ts`) into `packages/config/src/sanity/generated/{schema.json,types.ts}`. Every other layer types content from there.
+- Generated types: `pnpm typegen` runs `scripts/typegen.mjs` (`sanity schema extract`, then `sanity typegen generate` per `sanity.cli.ts`) into `packages/config/src/sanity/generated/{schema.json,types.ts}`, the baseline read only by the coverage check until cutover. Every other layer types content from `packages/config/src/content-model/generated/content-types.ts`, generated from the content model.
 - The Studio reads and writes the tenant's own dataset from the browser; nothing here caches. Publishing fires the tenant's revalidation webhook (./rendering-and-caching.md).
 
 ## Configuration

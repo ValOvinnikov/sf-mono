@@ -4,7 +4,7 @@ import {
   buildStarterDocuments,
 } from '@shinefold/config/starter-content';
 import { MOCK_PUBLISHED_AT } from '@shinefold/config/testing/starter-published-at';
-import { isString } from '@shinefold/utils/primitives';
+import { isNull, isString } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
 
 import {
@@ -51,7 +51,7 @@ const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
 const toDocumentLanguage = (documents: readonly TFixtureDocument[]) =>
   documents.map(({ language }) => language).find(isLocaleValue);
 
-const buildStarterSiteDocuments = (
+export const mockStarterSiteDocuments = (
   siteType: TSiteType,
   locale: TLocaleIsoCode,
 ) =>
@@ -67,21 +67,23 @@ const buildStarterCase = (
   locale: TLocaleIsoCode,
 ): TFixtureDocumentCase => ({
   case: `${siteType} in ${locale} without its Growth layer`,
-  documents: buildStarterSiteDocuments(siteType, locale),
+  documents: mockStarterSiteDocuments(siteType, locale),
   context: toEntitledContext(locale),
 });
 
-const buildGrowthCase = (
+const buildGrowthCases = (
   siteType: TSiteType,
   locale: TLocaleIsoCode,
-): TFixtureDocumentCase => {
+): TFixtureDocumentCase[] => {
   const growth = buildGrowthLayer({
     siteType,
     locale,
     placeholderImages: MOCK_PLACEHOLDER_IMAGES,
   });
-  const growthSlots = growth?.homeSlots.map(({ slot }) => slot) ?? [];
-  const starterDocuments = buildStarterSiteDocuments(siteType, locale).map(
+  if (isNull(growth)) return [];
+
+  const growthSlots = growth.homeSlots.map(({ slot }) => slot);
+  const starterDocuments = mockStarterSiteDocuments(siteType, locale).map(
     (document) =>
       document._type === HOME_TEMPLATE_TYPE
         ? {
@@ -91,18 +93,20 @@ const buildGrowthCase = (
         : document,
   );
 
-  return {
-    case: `${siteType} in ${locale} with its Growth layer`,
-    documents: [...starterDocuments, ...(growth?.documents ?? [])],
-    context: toEntitledContext(locale),
-  };
+  return [
+    {
+      case: `${siteType} in ${locale} with its Growth layer`,
+      documents: [...starterDocuments, ...growth.documents],
+      context: toEntitledContext(locale),
+    },
+  ];
 };
 
 const starterCases = (): TFixtureDocumentCase[] =>
   values(SITE_TYPE).flatMap((siteType) =>
     values(LOCALE_ISO_CODES).flatMap((locale) => [
       buildStarterCase(siteType, locale),
-      buildGrowthCase(siteType, locale),
+      ...buildGrowthCases(siteType, locale),
     ]),
   );
 
