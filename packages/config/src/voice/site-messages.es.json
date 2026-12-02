@@ -344,7 +344,8 @@
         "CONTACT_FORM": "Formulario de contacto",
         "READER_ACCOUNTS": "Cuentas de lectores y marcadores",
         "NEWSLETTER_SUBSCRIBERS": "Suscriptores del boletín incluidos",
-        "TAKEAWAYS_PER_MONTH": "Resúmenes con IA al mes"
+        "TAKEAWAYS_PER_MONTH": "Resúmenes con IA al mes",
+        "IMAGE_STORAGE": "Almacenamiento de imágenes"
       }
     }
   },

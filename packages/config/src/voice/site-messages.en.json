@@ -344,7 +344,8 @@
         "CONTACT_FORM": "Contact form",
         "READER_ACCOUNTS": "Reader accounts and bookmarks",
         "NEWSLETTER_SUBSCRIBERS": "Newsletter subscribers included",
-        "TAKEAWAYS_PER_MONTH": "AI takeaways a month"
+        "TAKEAWAYS_PER_MONTH": "AI takeaways a month",
+        "IMAGE_STORAGE": "Image storage"
       }
     }
   },

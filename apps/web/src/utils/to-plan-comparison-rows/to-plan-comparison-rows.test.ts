@@ -1,18 +1,23 @@
 import { TENANT_PLAN } from '@shinefold/config/constants';
 import type * as TDbConstants from '@shinefold/db/constants';
-import { PLAN_COMPARISON_ROW } from '@web/constants/pricing';
+import { PLAN_COMPARISON_ROW, STORAGE_UNIT } from '@web/constants/pricing';
 
 import { toPlanComparisonRows } from './to-plan-comparison-rows';
 
-const { MOCK_GROWTH_SEATS } = await vi.hoisted(async () => {
-  const { faker } = await import('@faker-js/faker');
-  faker.seed(29);
-  return { MOCK_GROWTH_SEATS: faker.number.int({ min: 4, max: 50 }) };
-});
+const { MOCK_GROWTH_SEATS, MOCK_FREE_STORAGE_MB, MOCK_GROWTH_STORAGE_GB } =
+  await vi.hoisted(async () => {
+    const { faker } = await import('@faker-js/faker');
+    faker.seed(29);
+    return {
+      MOCK_GROWTH_SEATS: faker.number.int({ min: 4, max: 50 }),
+      MOCK_FREE_STORAGE_MB: faker.number.int({ min: 2, max: 1000 }),
+      MOCK_GROWTH_STORAGE_GB: faker.number.int({ min: 2, max: 100 }),
+    };
+  });
 
 vi.mock('@shinefold/db/constants', async (importOriginal) => {
   const actual = await importOriginal<typeof TDbConstants>();
-  const { CAPABILITY, TENANT_PLAN } =
+  const { BYTES_PER_GB, BYTES_PER_MB, CAPABILITY, TENANT_PLAN } =
     await import('@shinefold/config/constants');
   return {
     ...actual,
@@ -25,6 +30,10 @@ vi.mock('@shinefold/db/constants', async (importOriginal) => {
     },
     PLAN_ENTITLEMENTS: {
       ...actual.PLAN_ENTITLEMENTS,
+      [TENANT_PLAN.FREE]: {
+        ...actual.PLAN_ENTITLEMENTS[TENANT_PLAN.FREE],
+        mediaStorageBytes: MOCK_FREE_STORAGE_MB * BYTES_PER_MB,
+      },
       [TENANT_PLAN.STARTER]: {
         ...actual.PLAN_ENTITLEMENTS[TENANT_PLAN.STARTER],
         modulePacks: actual.PLAN_ENTITLEMENTS[TENANT_PLAN.FREE].modulePacks,
@@ -33,6 +42,7 @@ vi.mock('@shinefold/db/constants', async (importOriginal) => {
         ...actual.PLAN_ENTITLEMENTS[TENANT_PLAN.GROWTH],
         seats: MOCK_GROWTH_SEATS,
         hasCustomDomain: false,
+        mediaStorageBytes: MOCK_GROWTH_STORAGE_GB * BYTES_PER_GB,
       },
     },
   };
@@ -72,5 +82,23 @@ describe(toPlanComparisonRows, () => {
     expect(sectionTypes?.[TENANT_PLAN.STARTER]).toBe(
       Number(sectionTypes?.[TENANT_PLAN.FREE]) + 1,
     );
+  });
+
+  it('gives storage under a gigabyte in megabytes', () => {
+    expect(
+      valuesOf(PLAN_COMPARISON_ROW.IMAGE_STORAGE)?.[TENANT_PLAN.FREE],
+    ).toStrictEqual({
+      amount: MOCK_FREE_STORAGE_MB,
+      unit: STORAGE_UNIT.MEGABYTE,
+    });
+  });
+
+  it('gives storage of a gigabyte or more in gigabytes', () => {
+    expect(
+      valuesOf(PLAN_COMPARISON_ROW.IMAGE_STORAGE)?.[TENANT_PLAN.GROWTH],
+    ).toStrictEqual({
+      amount: MOCK_GROWTH_STORAGE_GB,
+      unit: STORAGE_UNIT.GIGABYTE,
+    });
   });
 });

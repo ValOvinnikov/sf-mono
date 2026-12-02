@@ -12,6 +12,7 @@ import {
   type TPlanComparisonValue,
 } from '@web/utils/to-plan-comparison-rows';
 import { useFormatter, useTranslations } from 'next-intl';
+import { isBoolean, isNumber } from 'remeda';
 
 import { planComparisonTableVariants } from './plan-comparison-table-variants';
 
@@ -23,7 +24,7 @@ export const PlanComparisonTable = () => {
   const heading = t('heading');
 
   const renderValue = (value: TPlanComparisonValue) => {
-    if (typeof value === 'boolean') {
+    if (isBoolean(value)) {
       return (
         <>
           <Icon
@@ -36,7 +37,11 @@ export const PlanComparisonTable = () => {
         </>
       );
     }
-    if (typeof value === 'number') return format.number(value);
+    if (isNumber(value)) return format.number(value);
+    if ('unit' in value) {
+      const { amount, unit } = value;
+      return format.number(amount, { style: 'unit', unit });
+    }
     const { count, total } = value;
     return count === total ? t('all') : t('share', { count, total });
   };

@@ -344,7 +344,8 @@
         "CONTACT_FORM": "Kontaktformular",
         "READER_ACCOUNTS": "Leserkonten und Lesezeichen",
         "NEWSLETTER_SUBSCRIBERS": "Enthaltene Newsletter-Abonnenten",
-        "TAKEAWAYS_PER_MONTH": "KI-Kernaussagen pro Monat"
+        "TAKEAWAYS_PER_MONTH": "KI-Kernaussagen pro Monat",
+        "IMAGE_STORAGE": "Bildspeicher"
       }
     }
   },
