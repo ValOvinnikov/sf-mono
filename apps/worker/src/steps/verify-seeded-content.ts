@@ -1,26 +1,25 @@
 import type { TMaybeNull } from '@shinefold/config';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import type { TSanityWebhook } from '@shinefold/db/utils/sanity-management-client/sanity-webhooks';
-import { hasLength } from '@shinefold/utils/primitives';
 import { errorMessage } from '@worker/utils/error-message/error-message';
 import { grantPropagationRetryOptions } from '@worker/utils/grant-propagation-retry/grant-propagation-retry';
-import { assertHomeMetaTitleLength } from '@worker/utils/home-meta-title-length/home-meta-title-length';
 import type { TProvisionEnv } from '@worker/utils/provision-env/provision-env';
 import {
   retryWithBackoff,
   type TRetryWithBackoffOptions,
 } from '@worker/utils/retry-with-backoff/retry-with-backoff';
+import {
+  assertHomePageRenderable,
+  assertNavigationLinksResolve,
+  assertRequiredSingletons,
+  assertTenantDomainMapped,
+  REQUIRED_SINGLETON_TYPES,
+} from '@worker/utils/seeded-content-checks/seeded-content-checks';
 import type { TVerifyTenantSeededContentDeps } from '@worker/utils/step-deps/step-deps';
 import { requireTenantManagementToken } from '@worker/utils/tenant-management-token/tenant-management-token';
 import type { TVercelDomain } from '@worker/utils/vercel-client/vercel-client';
 
 import { revalidateWebhookUrl } from './create-revalidate-webhook';
-
-const REQUIRED_SINGLETON_TYPES = [
-  'settings_site',
-  'settings_navigation',
-  'settings_footer',
-] as const;
 
 async function readWithGrantPropagationRetry<T>(
   read: () => Promise<T>,
@@ -75,15 +74,7 @@ export async function verifyTenantSeededContent(
     'persisted Sanity read token failed against its dataset',
   );
 
-  const missingTypes = REQUIRED_SINGLETON_TYPES.filter(
-    (type) => !foundTypes.includes(type),
-  );
-
-  if (hasLength(missingTypes)) {
-    throw new Error(
-      `verifyTenantSeededContent: tenant "${tenant.id}"'s dataset is missing required starter document(s): ${missingTypes.join(', ')}.`,
-    );
-  }
+  assertRequiredSingletons(tenant.id, foundTypes);
 
   const navigationItems = await readWithGrantPropagationRetry<
     TMaybeNull<TNavigationItemLinkCheck[]>
@@ -97,15 +88,10 @@ export async function verifyTenantSeededContent(
     '"settings_navigation" items read failed',
   );
 
-  const unresolvedNavigationItemCount = (navigationItems ?? []).filter(
-    (item) => !item.resolved,
-  ).length;
-
-  if (unresolvedNavigationItemCount > 0) {
-    throw new Error(
-      `verifyTenantSeededContent: tenant "${tenant.id}"'s "settings_navigation" has ${unresolvedNavigationItemCount} item(s) with no resolvable "link" reference — re-run the "Seed content" step.`,
-    );
-  }
+  assertNavigationLinksResolve(
+    tenant.id,
+    (navigationItems ?? []).filter((item) => !item.resolved).length,
+  );
 
   const homePage = await readWithGrantPropagationRetry<THomePageParseFields>(
     () =>
@@ -117,25 +103,13 @@ export async function verifyTenantSeededContent(
     '"page_home" read failed',
   );
 
-  if (!homePage) {
-    throw new Error(
-      `verifyTenantSeededContent: tenant "${tenant.id}"'s dataset has no "page_home" document — re-run the "Seed content" step.`,
-    );
-  }
-
-  if (!homePage.headingBlock?.heading) {
-    throw new Error(
-      `verifyTenantSeededContent: tenant "${tenant.id}"'s "page_home" is missing a non-empty headingBlock.heading, which the home page's render query requires — re-run the "Seed content" step.`,
-    );
-  }
-
-  if (!homePage.seo?.metaTitle) {
-    throw new Error(
-      `verifyTenantSeededContent: tenant "${tenant.id}"'s "page_home" is missing a non-empty seo.metaTitle, which the home page's render query requires — re-run the "Seed content" step.`,
-    );
-  }
-
-  assertHomeMetaTitleLength(tenant.id, homePage.seo.metaTitle);
+  assertHomePageRenderable(
+    tenant.id,
+    homePage && {
+      heading: homePage.headingBlock?.heading,
+      metaTitle: homePage.seo?.metaTitle,
+    },
+  );
 
   const managementToken = await requireTenantManagementToken(tenant.id);
   const webhooks = await readWithGrantPropagationRetry<TSanityWebhook[]>(
@@ -168,9 +142,5 @@ export async function verifyTenantSeededContent(
     'domain mapping check against the shared Vercel project failed',
   );
 
-  if (!domains.some((domain) => domain.name === tenant.primaryDomain)) {
-    throw new Error(
-      `verifyTenantSeededContent: tenant "${tenant.id}"'s domain "${tenant.primaryDomain}" is not mapped on the shared Vercel project.`,
-    );
-  }
+  assertTenantDomainMapped(tenant, domains);
 }

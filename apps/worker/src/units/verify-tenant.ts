@@ -1,8 +1,13 @@
 import { TENANT_PROVISIONING_STEP } from '@shinefold/db/constants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
+import { verifyPostgresSeededContent } from '@worker/steps/verify-postgres-seeded-content';
 import { verifyTenantSeededContent } from '@worker/steps/verify-seeded-content';
 import { getProvisionEnv } from '@worker/utils/provision-env/provision-env';
-import { verifyContentDeps } from '@worker/utils/step-deps/step-deps';
+import {
+  verifyContentDeps,
+  verifyPostgresContentDeps,
+} from '@worker/utils/step-deps/step-deps';
 
 import {
   loadTenant,
@@ -24,7 +29,10 @@ export async function verifyTenant(
     tenantId,
     ctx,
     step: TENANT_PROVISIONING_STEP.VERIFY_CONTENT,
-    run: () => verifyTenantSeededContent(tenant, env, verifyContentDeps),
+    run: () =>
+      isPostgresContentSource(tenant.contentSource)
+        ? verifyPostgresSeededContent(tenant, env, verifyPostgresContentDeps)
+        : verifyTenantSeededContent(tenant, env, verifyContentDeps),
   });
 }
 
