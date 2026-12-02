@@ -4,6 +4,7 @@ import type { TDataCacheOptions } from '@shinefold/service/shared/types/cache/da
 import type { TTenantReadOptions } from '@shinefold/service/shared/types/tenant/tenant-read-options';
 
 export type TStoreDocumentRow = {
+  draft: TMaybeNull<TContentDocument>;
   published: TMaybeNull<TContentDocument>;
   revision: number;
   createdAt: Date;
@@ -35,7 +36,7 @@ export type TStoreCacheQuery = (
 ) => Promise<unknown>;
 
 export type TStoreDocumentSource = {
-  load: () => Promise<TStoreRows>;
+  load: (isDraftRead: boolean) => Promise<TStoreRows>;
   cacheQuery: TStoreCacheQuery;
 };
 
