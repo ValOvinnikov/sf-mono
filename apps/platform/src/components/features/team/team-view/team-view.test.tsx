@@ -390,7 +390,13 @@ describe(`<${TeamView.name}/>`, () => {
         team: mockTeamViewModel({
           hasStudioAccess: false,
           hasEditor: true,
-          members: [mockTeamOwnerRow(), mockTeamMemberRow()],
+          members: [
+            mockTeamOwnerRow(),
+            mockTeamMemberRow({
+              access: STUDIO_ACCESS.INVITE_SENT,
+              canRequestAccess: true,
+            }),
+          ],
           invites: [mockTeamInviteRow()],
         }),
       });
@@ -401,7 +407,9 @@ describe(`<${TeamView.name}/>`, () => {
       const accessHeaders = screen.queryAllByRole('columnheader', {
         name: STUDIO_ACCESS_COLUMN,
       });
-      const badges = screen.queryAllByText(/Ready|Starts once they join/);
+      const badges = screen.queryAllByText(
+        /Ready|Invite sent|Starts once they join/,
+      );
 
       expect(member).toBeVisible();
       expect(accessHeaders).toEqual([]);
