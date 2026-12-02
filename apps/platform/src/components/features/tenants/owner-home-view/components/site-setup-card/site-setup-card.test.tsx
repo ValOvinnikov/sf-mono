@@ -13,10 +13,10 @@ import {
   SEED_CONTENT_STEP_TITLE,
   CONNECT_DOMAIN_STEP_TITLE,
   CONFIRM_CONTENT_STEP_TITLE,
+  MOCK_POSTGRES_CONTENT_SOURCE,
 } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
-  CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
@@ -98,7 +98,7 @@ describe(`<${SiteSetupCard.name}/>`, () => {
   it("lists only a Postgres site's three steps", () => {
     setup({
       tenant: mockClientTenant({
-        contentSource: CONTENT_SOURCE.POSTGRES,
+        ...MOCK_POSTGRES_CONTENT_SOURCE,
         provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
       }),
     });

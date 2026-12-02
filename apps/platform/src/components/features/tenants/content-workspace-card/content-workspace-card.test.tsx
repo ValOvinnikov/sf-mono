@@ -4,8 +4,8 @@ import {
   mockClientTenant,
   MOCK_SANITY_PROJECT_ID,
   MOCK_TENANT_CREATED_AT,
+  MOCK_POSTGRES_CONTENT_SOURCE,
 } from '@platform/testing/tenants/fixtures';
-import { CONTENT_SOURCE } from '@shinefold/db/constants';
 
 import { ContentWorkspaceCard } from './content-workspace-card';
 
@@ -63,10 +63,12 @@ describe(`<${ContentWorkspaceCard.name}/>`, () => {
 
   it("names a Postgres tenant's content source and shows no Sanity rows", () => {
     setup({
-      tenant: mockClientTenant({ contentSource: CONTENT_SOURCE.POSTGRES }),
+      tenant: mockClientTenant(MOCK_POSTGRES_CONTENT_SOURCE),
     });
 
-    const contentSource = screen.getByText(CONTENT_SOURCE.POSTGRES);
+    const contentSource = screen.getByText(
+      MOCK_POSTGRES_CONTENT_SOURCE.contentSource,
+    );
     const contentSourceLabel = screen.getByText('Content source');
     const sanityProjectLabel = screen.queryByText('Sanity project');
     const notSetTexts = screen.queryAllByText('Not set');
