@@ -20,9 +20,7 @@ vi.mock('@web/components/pages/tag-page', () => ({
   ),
 }));
 
-vi.mock('@web/metadata/tag-metadata', () => ({
-  buildTagMetadata: vi.fn(),
-}));
+vi.mock('@web/metadata/tag-metadata/build-tag-metadata');
 
 const setup = customRenderAsync(TagDetailPage, { params });
 

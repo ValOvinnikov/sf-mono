@@ -13,9 +13,7 @@ import TagNumberedPage, { generateMetadata, revalidate } from './page';
 
 vi.mock('@web/server/request-context/request-context');
 
-vi.mock('@web/metadata/tag-metadata', () => ({
-  buildTagMetadata: vi.fn(),
-}));
+vi.mock('@web/metadata/tag-metadata/build-tag-metadata');
 
 vi.mock('@web/components/pages/tag-page', () => ({
   TagPage: ({ slug, page }: { slug: string; page: number }) => (
