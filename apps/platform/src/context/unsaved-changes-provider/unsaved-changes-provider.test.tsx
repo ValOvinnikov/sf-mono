@@ -178,4 +178,36 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
       }),
     );
   });
+
+  describe('with a save to finish before leaving', () => {
+    it('saves, then navigates without asking', async () => {
+      const saveBeforeLeaving = vi.fn().mockResolvedValue(true);
+      setup({ guard: mockGuard({ saveBeforeLeaving }) });
+      const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
+
+      await user.click(link);
+
+      await waitFor(() => expect(push).toHaveBeenCalledWith(MOCK_HREF));
+      const dialog = screen.queryByRole('alertdialog');
+      expect(saveBeforeLeaving).toHaveBeenCalledTimes(1);
+      expect(dialog).not.toBeInTheDocument();
+    });
+
+    it('asks before leaving when that save fails', async () => {
+      setup({
+        guard: mockGuard({
+          saveBeforeLeaving: vi.fn().mockResolvedValue(false),
+        }),
+      });
+      const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
+
+      await user.click(link);
+
+      const dialog = await screen.findByRole('alertdialog', {
+        name: t('title'),
+      });
+      expect(dialog).toBeInTheDocument();
+      expect(push).not.toHaveBeenCalled();
+    });
+  });
 });

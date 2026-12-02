@@ -115,8 +115,19 @@ export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 
+export const CONTENT_DRAFT_SAVE_REFUSAL = {
+  ARCHIVED: 'ARCHIVED',
+  NOT_FOUND: 'NOT_FOUND',
+  CHANGED_ELSEWHERE: 'CHANGED_ELSEWHERE',
+} as const;
+
+export type TContentDraftSaveRefusal = TValueOf<
+  typeof CONTENT_DRAFT_SAVE_REFUSAL
+>;
+
 export const CONTENT_EDITOR_LOG = {
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
+  SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
 } as const;

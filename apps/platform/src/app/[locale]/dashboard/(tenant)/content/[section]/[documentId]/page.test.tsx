@@ -7,6 +7,7 @@ import { loadContentEditorDocument } from '@platform/server/content-editor/load-
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
@@ -39,6 +40,7 @@ describe(`<${DashboardContentDocumentPage.name}/>`, () => {
     );
     vi.mocked(loadContentEditorDocument).mockResolvedValue({
       document: mockLinkDocument(),
+      revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
     });
   });

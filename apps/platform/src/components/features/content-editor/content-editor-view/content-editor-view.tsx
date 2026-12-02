@@ -14,6 +14,7 @@ import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenan
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
@@ -25,6 +26,8 @@ import { contentEditorViewVariants } from './content-editor-view-variants';
 
 export type TContentEditorViewProps = {
   document: TContentDocument;
+  revision: number;
+  saveDraft: TSaveContentDraft;
   status: TContentDocumentStatus;
   context: TContentModelContext;
   archivedAt: TMaybeUndefined<Date>;
@@ -32,6 +35,8 @@ export type TContentEditorViewProps = {
 
 export const ContentEditorView = ({
   document,
+  revision,
+  saveDraft,
   status,
   context,
   archivedAt,
@@ -42,13 +47,15 @@ export const ContentEditorView = ({
   return (
     <ContentDocumentFormProvider
       initialDocument={document}
+      revision={revision}
+      saveDraft={saveDraft}
       context={context}
       archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
     >
       <PageStack className={root()}>
         <PageHeader
           title={<DocumentTitle />}
-          badges={<DocumentStatusBadge status={status} />}
+          badges={<DocumentStatusBadge loadedStatus={status} />}
           actions={
             <>
               <SaveStatus />

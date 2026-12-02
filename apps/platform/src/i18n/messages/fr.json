@@ -3135,6 +3135,13 @@
       "DRAFT": "Brouillon",
       "PUBLISHED": "Publié",
       "CHANGED": "Modifié"
+    },
+    "saveStatus": {
+      "UNSAVED": "Modifications non enregistrées",
+      "SAVING": "Enregistrement…",
+      "SAVED": "Brouillon enregistré à {time}",
+      "FAILED": "Impossible d’enregistrer",
+      "retry": "Réessayer"
     }
   },
   "contentDocumentForm": {

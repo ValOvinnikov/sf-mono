@@ -6082,6 +6082,12 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       },
       {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
         "ref": "CONTRAST_STATUS.FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/release",
@@ -7018,6 +7024,12 @@
         "file": "packages/db/src/constants/tenant.ts"
       },
       {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
         "ref": "DRAFT_PREVIEW_REFUSAL.ARCHIVED",
         "scope": "app:platform",
         "from": "@platform/constants/draft-preview",
@@ -7254,6 +7266,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/membership.ts"
+      },
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
       },
       {
         "ref": "DRAFT_PREVIEW_REFUSAL.NOT_FOUND",
@@ -10220,6 +10238,30 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       }
     ],
+    "SAVED": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.SAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "UNSAVED": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.UNSAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "SAVING": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.SAVING",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
     "more": [
       {
         "ref": "CONTENT_SECTION.MORE",
@@ -10376,6 +10418,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "CHANGED_ELSEWHERE": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.revalidate_error": [
       {
         "ref": "CONTENT_EDITOR_LOG.REVALIDATE_ERROR",
@@ -10395,6 +10445,14 @@
     "content_editor.revalidate_skipped": [
       {
         "ref": "CONTENT_EDITOR_LOG.REVALIDATE_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.save_draft_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
