@@ -1,8 +1,13 @@
 import { faker } from '@faker-js/faker';
 import { documentContentTypes } from '@shinefold/config/content-model/documents/registry';
+import { pageContentTypes } from '@shinefold/config/content-model/pages/registry';
+import { templateContentTypes } from '@shinefold/config/content-model/templates/registry';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import { mockFixtureDocumentCases } from '@shinefold/config/testing/content-model/fixture-documents';
-import { mockUnseededLibraryDocuments } from '@shinefold/config/testing/content-model/unseeded-library-documents';
+import {
+  mockUnseededLibraryDocuments,
+  mockUnseededPageDocuments,
+} from '@shinefold/config/testing/content-model/unseeded-documents';
 
 import {
   type TContentType,
@@ -24,6 +29,11 @@ const FIXTURE_CASES = [
     documents: mockUnseededLibraryDocuments(),
     context: mockContentModelContext(),
   },
+  {
+    case: 'the pages no starter content seeds',
+    documents: mockUnseededPageDocuments(),
+    context: mockContentModelContext(),
+  },
 ];
 
 const CONTENT_FAMILIES = [
@@ -32,6 +42,8 @@ const CONTENT_FAMILIES = [
   { family: 'proof modules', types: proofModuleContentTypes },
   { family: 'conversion modules', types: conversionModuleContentTypes },
   { family: 'post modules', types: postModuleContentTypes },
+  { family: 'pages', types: pageContentTypes },
+  { family: 'templates', types: templateContentTypes },
   { family: 'settings and library documents', types: documentContentTypes },
 ];
 
