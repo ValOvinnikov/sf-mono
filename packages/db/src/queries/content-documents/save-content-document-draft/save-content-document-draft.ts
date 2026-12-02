@@ -5,6 +5,10 @@ import type {
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
+  findContentDocumentLastSave,
+  type TContentDocumentLastSave,
+} from '@shinefold/db/queries/content-documents/content-document-last-save';
+import {
   writeContentDocumentWithReferences,
   writtenDocumentColumns,
 } from '@shinefold/db/queries/content-documents/content-document-references';
@@ -12,11 +16,6 @@ import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-
-import {
-  findContentDocumentLastSave,
-  type TContentDocumentLastSave,
-} from './content-document-last-save';
 
 export type TSaveContentDocumentDraftResult = TResult<
   { revision: number },

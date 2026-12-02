@@ -4,6 +4,7 @@ import type {
 } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
+import { raisedContentVersionCtes } from '@shinefold/db/queries/content-documents/content-version';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
@@ -24,7 +25,11 @@ type TWrittenDocument = WithSubqueryWithSelection<
   string
 >;
 
-type TReferenceWrite = { copy: TContentCopy; isDraftCleared: boolean };
+type TReferenceWrite = {
+  copy: TContentCopy;
+  isDraftCleared: boolean;
+  raisesContentVersionOf?: string;
+};
 
 function insertReferences(
   written: TWrittenDocument,
@@ -101,9 +106,13 @@ export async function writeContentDocumentWithReferences(
   const references = db
     .$with('references')
     .as(insertReferences(written, document, referenceWrite.copy));
+  const raisedVersions = raisedContentVersionCtes(
+    referenceWrite.raisesContentVersionOf,
+    exists(db.select({ id: written.id }).from(written)),
+  );
 
   const [row] = await db
-    .with(written, staleReferences, references)
+    .with(written, staleReferences, references, ...raisedVersions)
     .select({ revision: written.revision })
     .from(written);
 

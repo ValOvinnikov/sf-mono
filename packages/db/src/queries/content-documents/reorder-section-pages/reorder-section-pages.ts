@@ -1,8 +1,8 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { raiseContentVersionWhere } from '@shinefold/db/queries/content-documents/content-version';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { tenants } from '@shinefold/db/schema/tenants';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 
@@ -91,18 +91,14 @@ export async function reorderSectionPages({
 
   const changedPublished = sql`${updated.published} is distinct from ${siblings.published}`;
 
-  const versioned = db.$with('versioned').as(
-    db
-      .update(tenants)
-      .set({ contentVersion: sql`${tenants.contentVersion} + 1` })
-      .where(
-        and(
-          eq(tenants.id, tenantId),
-          sql`exists (select 1 from ${updated} join ${siblings} on ${updated.id} = ${siblings.id} where ${changedPublished})`,
-        ),
-      )
-      .returning({ contentVersion: tenants.contentVersion }),
-  );
+  const versioned = db
+    .$with('versioned')
+    .as(
+      raiseContentVersionWhere(
+        tenantId,
+        sql`exists (select 1 from ${updated} join ${siblings} on ${updated.id} = ${siblings.id} where ${changedPublished})`,
+      ),
+    );
 
   const rows = await db
     .with(wanted, siblings, verdict, updated, versioned)
