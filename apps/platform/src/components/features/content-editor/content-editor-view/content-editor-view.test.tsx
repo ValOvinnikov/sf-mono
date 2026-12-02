@@ -1,10 +1,10 @@
 import {
   CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
+  CONTENT_DRAFT_SAVE_REFUSAL,
 } from '@platform/constants/content-draft-save';
 import {
   CONTENT_DOCUMENT_STATUS,
-  CONTENT_DRAFT_SAVE_REFUSAL,
   CONTENT_PUBLISH_BAR_TEST_ID,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
@@ -32,7 +32,9 @@ const { saveStatus: SAVE_STATUS, status: STATUS } = messages.contentEditor;
 const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
 const editorViewFaker = createMockFaker(8415);
 const MOCK_EDIT = editorViewFaker.string.alpha(1);
-const MOCK_SAVE_TIME = editorViewFaker.date.recent();
+const MOCK_SAVE_TIME = new Date(
+  new Date(editorViewFaker.date.recent()).setSeconds(0, 0),
+);
 const EDITED_DOCUMENT = mockLinkDocument({
   title: `${MOCK_LINK_TITLE}${MOCK_EDIT}`,
 });
@@ -259,6 +261,35 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
         expect(saveDraft).toHaveBeenCalledTimes(2);
       });
+    });
+
+    it('keeps a draft that can never save from being retried', async () => {
+      saveDraft.mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
+      });
+      await saveAnEdit();
+
+      await waitFor(CONTENT_DRAFT_RETRY_DELAYS_MS[0]);
+
+      const status = screen.getByRole('status');
+      expect(saveDraft).toHaveBeenCalledTimes(1);
+      expect(status).toHaveTextContent(SAVE_STATUS.FAILED);
+    });
+
+    it('saves again when the browser is back online after the last retry', async () => {
+      saveDraft.mockRejectedValue(new Error());
+      await saveAnEdit();
+      for (const delay of CONTENT_DRAFT_RETRY_DELAYS_MS) await waitFor(delay);
+      const callsWhileOffline = saveDraft.mock.calls.length;
+      saveDraft.mockImplementation(mockSaveContentDraft());
+
+      await act(async () => {
+        window.dispatchEvent(new Event('online'));
+      });
+
+      expect(callsWhileOffline).toBe(CONTENT_DRAFT_RETRY_DELAYS_MS.length + 1);
+      expect(saveDraft).toHaveBeenCalledTimes(callsWhileOffline + 1);
     });
 
     it('stops saving once the draft has changed elsewhere', async () => {

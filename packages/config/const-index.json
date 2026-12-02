@@ -7026,8 +7026,8 @@
       {
         "ref": "CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED",
         "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
       },
       {
         "ref": "DRAFT_PREVIEW_REFUSAL.ARCHIVED",
@@ -7270,8 +7270,8 @@
       {
         "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND",
         "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
       },
       {
         "ref": "DRAFT_PREVIEW_REFUSAL.NOT_FOUND",
@@ -10238,6 +10238,22 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       }
     ],
+    "NOT_ALLOWED": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "CHANGED_ELSEWHERE": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
     "SAVED": [
       {
         "ref": "CONTENT_DRAFT_SAVE_STATE.SAVED",
@@ -10418,14 +10434,6 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
-    "CHANGED_ELSEWHERE": [
-      {
-        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
-      }
-    ],
     "content_editor.revalidate_error": [
       {
         "ref": "CONTENT_EDITOR_LOG.REVALIDATE_ERROR",
@@ -10453,6 +10461,14 @@
     "content_editor.save_draft_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.save_draft_refused": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"

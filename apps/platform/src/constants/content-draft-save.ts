@@ -1,3 +1,16 @@
+import type { TValueOf } from '@shinefold/config/utils';
+
+export const CONTENT_DRAFT_SAVE_REFUSAL = {
+  ARCHIVED: 'ARCHIVED',
+  NOT_ALLOWED: 'NOT_ALLOWED',
+  NOT_FOUND: 'NOT_FOUND',
+  CHANGED_ELSEWHERE: 'CHANGED_ELSEWHERE',
+} as const;
+
+export type TContentDraftSaveRefusal = TValueOf<
+  typeof CONTENT_DRAFT_SAVE_REFUSAL
+>;
+
 export const CONTENT_DRAFT_SAVE_STATE = {
   SAVED: 'SAVED',
   UNSAVED: 'UNSAVED',

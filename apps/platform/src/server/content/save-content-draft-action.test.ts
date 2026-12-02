@@ -1,9 +1,9 @@
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import {
-  CONTENT_DRAFT_SAVE_REFUSAL,
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -25,7 +25,7 @@ import { errorResult, okResult } from '@shinefold/utils';
 import { saveContentDraftAction } from './save-content-draft-action';
 
 vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
+  findContentEditor: vi.fn(),
 }));
 
 vi.mock('@shinefold/db', () => ({
@@ -53,7 +53,7 @@ const save = (document = MOCK_DOCUMENT) =>
 
 describe(saveContentDraftAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(findContentEditor).mockResolvedValue(MOCK_CONTEXT);
     saveContentDocumentDraft.mockResolvedValue(
       okResult({ revision: NEXT_REVISION }),
     );
@@ -72,6 +72,22 @@ describe(saveContentDraftAction, () => {
     );
   });
 
+  it('refuses, and logs, a save by someone no longer allowed to edit', async () => {
+    vi.mocked(findContentEditor).mockResolvedValueOnce(undefined);
+
+    await expect(save()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED,
+      expect.objectContaining({
+        reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+      }),
+    );
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['another document', mockLinkDocument({ _id: MOCK_OTHER_DOCUMENT_ID })],
     [
@@ -87,7 +103,7 @@ describe(saveContentDraftAction, () => {
   });
 
   it('refuses a save on an archived site', async () => {
-    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+    vi.mocked(findContentEditor).mockResolvedValueOnce(
       mockMembershipContext(
         mockReadyTenant({
           id: MOCK_TENANT_ID,
@@ -123,13 +139,17 @@ describe(saveContentDraftAction, () => {
     });
   });
 
-  it('refuses a document that has left the live documents', async () => {
+  it('refuses, and logs, a document that has left the live documents', async () => {
     saveContentDocumentDraft.mockResolvedValueOnce(errorResult(undefined));
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
     });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED,
+      expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
+    );
   });
 
   it('logs a failed write and reports a server error', async () => {

@@ -1,4 +1,4 @@
-import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-editor';
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import { isOutcomeRefused } from '@shinefold/config';
 import type { TMaybeUndefined, TReasonValues } from '@shinefold/config/types';

@@ -1,5 +1,4 @@
 import {
-  CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
   CONTENT_DRAFT_SAVE_STATE,
 } from '@platform/constants/content-draft-save';
@@ -8,7 +7,7 @@ import type {
   TSaveContentDraftResult,
 } from '@platform/server/content/save-content-draft-action';
 import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
-import { isOutcomeSuccess } from '@shinefold/config';
+import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -18,6 +17,7 @@ import { isUndefined } from '@shinefold/utils/primitives';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { changedElsewhereOf } from './changed-elsewhere-of';
+import { useDraftRetry } from './use-draft-retry';
 
 type TDraftAutosaveOptions = {
   document: TContentDocument;
@@ -43,6 +43,7 @@ export const useDraftAutosave = ({
   const [isSaving, setIsSaving] = useState(false);
   const [failures, setFailures] = useState(0);
   const [changedElsewhere, setChangedElsewhere] = useState<TReasonValues>();
+  const [isRefused, setIsRefused] = useState(false);
   const inFlightRef = useRef<Promise<TSaveAttempt>>(undefined);
 
   const finish = (
@@ -60,6 +61,7 @@ export const useDraftAutosave = ({
 
     const refusal = changedElsewhereOf(result);
     if (refusal) setChangedElsewhere(refusal);
+    else if (result && isOutcomeRefused(result)) setIsRefused(true);
     setFailures(failures + 1);
     return { document: saved, revision: undefined };
   };
@@ -95,13 +97,11 @@ export const useDraftAutosave = ({
 
   const saveLatest = useEffectEvent(() => void save(document));
 
-  useEffect(() => {
-    const retryDelay = CONTENT_DRAFT_RETRY_DELAYS_MS[failures - 1];
-    if (isSaving || changedElsewhere || isUndefined(retryDelay)) return;
-
-    const retry = setTimeout(saveLatest, retryDelay);
-    return () => clearTimeout(retry);
-  }, [failures, isSaving, changedElsewhere]);
+  useDraftRetry({
+    failures,
+    canRetry: !isSaving && !changedElsewhere && !isRefused,
+    retry: () => void save(document),
+  });
 
   useEffect(() => () => saveLatest(), []);
 
@@ -120,12 +120,13 @@ export const useDraftAutosave = ({
     savedDocument,
     changedElsewhere,
     noteChange: () => {
-      if (!isEnabled || changedElsewhere) return;
+      if (!isEnabled || changedElsewhere || isRefused) return;
       setFailures(0);
       timer.schedule();
     },
     saveNow: () => {
       setFailures(0);
+      setIsRefused(false);
       return save(document);
     },
   };

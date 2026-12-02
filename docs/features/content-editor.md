@@ -80,7 +80,13 @@ Drafts save themselves; Publish is the only explicit act.
   "Couldn't save" with Retry, in a polite live region. After the first save a
   Published document shows Changed; a Draft stays Draft.
 - A failed save retries after 2, 5 and 15 seconds
-  (`CONTENT_DRAFT_RETRY_DELAYS_MS`), then waits for Retry or the next change.
+  (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
+  Retry, the next change, or the browser's `online` event.
+- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`
+  or `ARCHIVED` cannot succeed, so it is never retried and later changes do
+  not save until Retry; the action logs each one as
+  `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
+  The refusals live in `constants/content-draft-save.ts`.
 - A save refused as `CHANGED_ELSEWHERE` (someone saved a later revision)
   stops saving; the refusal carries the saver's name, time and revision, and
   is held on the form for the "changed elsewhere" dialog.

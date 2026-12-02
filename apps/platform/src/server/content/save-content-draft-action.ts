@@ -2,12 +2,14 @@
 
 import {
   CONTENT_DRAFT_SAVE_REFUSAL,
+  type TContentDraftSaveRefusal,
+} from '@platform/constants/content-draft-save';
+import {
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION_EDITORS,
-  type TContentDraftSaveRefusal,
   type TEditableContentSection,
 } from '@platform/constants/content-editor';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
 import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
@@ -73,16 +75,27 @@ export const saveContentDraftAction = async (
   documentId: string,
   input: TSaveContentDraftInput,
 ): Promise<TSaveContentDraftResult> => {
-  const { tenant, membership } = await requireContentEditor(tenantId);
+  const refuse = (reason: TContentDraftSaveRefusal) => {
+    logger.warn(CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED, {
+      tenantId,
+      documentId,
+      reason,
+    });
+    return refusedOutcome(reason);
+  };
+
+  const editor = await findContentEditor(tenantId);
+  if (!editor) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED);
+
+  const { tenant, membership } = editor;
   const parsed =
     isEditableContentSection(section) &&
     saveInputSchema(section, documentId).safeParse(input);
   if (!parsed || !parsed.success) {
-    return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+    return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   }
 
-  if (tenant.isArchived)
-    return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
+  if (tenant.isArchived) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
 
   const { document, revision } = parsed.data;
 
@@ -99,7 +112,7 @@ export const saveContentDraftAction = async (
 
     return saved.error
       ? changedElsewhere(saved.error)
-      : refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+      : refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED, {
       tenantId: tenant.id,
