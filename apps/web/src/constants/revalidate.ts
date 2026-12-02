@@ -32,6 +32,8 @@ export const REVALIDATE_LOG = {
   SCHEDULED_PURGE_ENQUEUE_SKIPPED: 'revalidate.scheduled_purge_enqueue_skipped',
   SCHEDULED_PURGE_ENQUEUE_REFUSED: 'revalidate.scheduled_purge_enqueue_refused',
   SCHEDULED_PURGE_ENQUEUE_FAILED: 'revalidate.scheduled_purge_enqueue_failed',
+  CONTENT_SECRET_MISSING: 'revalidate.content_secret_missing',
+  CONTENT_SANITY_TENANT_REFUSED: 'revalidate.content_sanity_tenant_refused',
 } as const;
 
 export const WHOLE_SITE_PURGE_ARGS = ['/', 'layout'] as const;
@@ -43,6 +45,12 @@ export const LANDING_ROUTE_PURGE_ARGS = [
 ] as const;
 
 export const TENANT_LOOKUP_FAILED_MESSAGE = 'Tenant lookup failed.';
+
+export const SECRET_MISSING_MESSAGE = 'Revalidation secret is not configured.';
+
+export const SECRET_REFUSED_MESSAGE = 'Invalid or missing secret.';
+
+export const MALFORMED_BODY_MESSAGE = 'Malformed request body.';
 
 export const DOCUMENT_NOT_FOUND_REASON = 'document_not_found';
 

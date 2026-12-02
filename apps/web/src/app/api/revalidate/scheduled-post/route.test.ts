@@ -13,21 +13,18 @@ import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { getRevalidateTagsForType } from '@web/utils/revalidate-tags';
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 import { POST } from './route';
 
 const {
   getTenantSanityCredentialsMock,
   deriveRevalidatePathsMock,
-  revalidateTagMock,
-  revalidatePathMock,
   resolveReferencingModuleTagsMock,
   envMock,
 } = vi.hoisted(() => ({
   getTenantSanityCredentialsMock: vi.fn(),
   deriveRevalidatePathsMock: vi.fn(),
-  revalidateTagMock: vi.fn(),
-  revalidatePathMock: vi.fn(),
   resolveReferencingModuleTagsMock: vi.fn(),
   envMock: {} as { SANITY_REVALIDATE_SECRET?: string },
 }));
@@ -51,10 +48,13 @@ vi.mock(
   () => ({ resolveReferencingModuleTags: resolveReferencingModuleTagsMock }),
 );
 
-vi.mock('next/cache', () => ({
-  revalidateTag: revalidateTagMock,
-  revalidatePath: revalidatePathMock,
-}));
+vi.mock(
+  'next/cache',
+  () => import('@web/testing/server/next-cache/revalidating-next-cache'),
+);
+
+const revalidateTagMock = vi.mocked(revalidateTag);
+const revalidatePathMock = vi.mocked(revalidatePath);
 
 vi.mock('@web/utils/env/env', () => ({ env: envMock }));
 

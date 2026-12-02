@@ -3,7 +3,7 @@ import {
   type TMaybeNull,
   type TMaybeUndefined,
 } from '@shinefold/config';
-import type { TTenantSanityContext } from '@shinefold/service';
+import type { TTenantContentContext } from '@shinefold/service';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import {
   DOCUMENT_NOT_FOUND_REASON,
@@ -30,7 +30,7 @@ export type TDeriveRevalidatePathsInput = {
   operation: TMaybeNull<string>;
   redirect: IRevalidateWebhookRedirect;
   tenantId: string;
-  tenant: TTenantSanityContext;
+  tenant: TTenantContentContext;
 };
 
 const toRenamedDocument = ({

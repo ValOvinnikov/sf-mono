@@ -16554,6 +16554,22 @@
         "file": "apps/web/src/constants/revalidate.ts"
       }
     ],
+    "revalidate.content_secret_missing": [
+      {
+        "ref": "REVALIDATE_LOG.CONTENT_SECRET_MISSING",
+        "scope": "app:web",
+        "from": "@web/constants/revalidate",
+        "file": "apps/web/src/constants/revalidate.ts"
+      }
+    ],
+    "revalidate.content_sanity_tenant_refused": [
+      {
+        "ref": "REVALIDATE_LOG.CONTENT_SANITY_TENANT_REFUSED",
+        "scope": "app:web",
+        "from": "@web/constants/revalidate",
+        "file": "apps/web/src/constants/revalidate.ts"
+      }
+    ],
     "rss.posts_fetch_failed": [
       {
         "ref": "RSS_LOG.POSTS_FETCH_FAILED",

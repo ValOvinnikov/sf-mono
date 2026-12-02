@@ -2,7 +2,9 @@ import { SIGNATURE_HEADER_NAME } from '@sanity/webhook';
 import { HTTP_STATUS } from '@shinefold/config/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 import {
+  MALFORMED_BODY_MESSAGE,
   REVALIDATE_LOG,
+  SECRET_MISSING_MESSAGE,
   TENANT_LOOKUP_FAILED_MESSAGE,
 } from '@web/constants/revalidate';
 import { buildRevalidatedTags } from '@web/server/revalidate/build-revalidated-tags/build-revalidated-tags';
@@ -30,14 +32,12 @@ export const SANITY_PROJECT_ID_HEADER = 'sanity-project-id';
 // Unpublish arrives as 'delete' too: it deletes the published document and spawns a draft.
 export const SANITY_OPERATION_HEADER = 'sanity-operation';
 
-const MALFORMED_BODY_MESSAGE = 'Malformed request body.';
-
 export async function POST(request: Request): Promise<NextResponse> {
   const secret = env.SANITY_REVALIDATE_SECRET;
   if (!secret) {
     logger.error(REVALIDATE_LOG.SECRET_MISSING);
     return NextResponse.json(
-      { message: 'Revalidation secret is not configured.' },
+      { message: SECRET_MISSING_MESSAGE },
       { status: HTTP_STATUS.INTERNAL_SERVER_ERROR },
     );
   }
@@ -89,9 +89,9 @@ export async function POST(request: Request): Promise<NextResponse> {
   const { _type: type, _id: id, slug, previousSlug, ...redirect } = parsedBody;
   const tenantId = verified.data;
 
-  const tenantRefusal = await resolveWebhookTenant(tenantId, tenantProjectId);
-  if (tenantRefusal) {
-    return tenantRefusal;
+  const webhookTenant = await resolveWebhookTenant(tenantId, tenantProjectId);
+  if ('refusal' in webhookTenant) {
+    return webhookTenant.refusal;
   }
 
   const baseTags = getRevalidateTagsForType(type, id);
@@ -105,8 +105,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     type,
     id,
     tenantId,
-    tenantProjectId,
-    tenantSanity,
+    cacheScope: tenantProjectId,
+    tenant: tenantSanity,
   });
   const operation = request.headers.get(SANITY_OPERATION_HEADER);
   const pathPurged = await purgeRevalidatedCache({

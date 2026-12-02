@@ -1,4 +1,4 @@
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { logger } from '@web/utils/logger/logger';
 
@@ -6,7 +6,7 @@ export type TResolveReferencingModuleTagsInput = {
   type: string;
   id: string;
   tenantId: string;
-  tenant: TTenantSanityContext;
+  tenant: TTenantContentContext;
 };
 
 /**

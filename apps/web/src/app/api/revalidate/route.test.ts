@@ -27,6 +27,7 @@ import {
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { getRevalidateTagsForType } from '@web/utils/revalidate-tags';
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 import {
   POST,
@@ -38,8 +39,6 @@ faker.seed(5722);
 
 const {
   verifyRevalidateSignatureMock,
-  revalidateTagMock,
-  revalidatePathMock,
   getTenantByIdMock,
   getTenantSanityCredentialsMock,
   removeBookmarksForPostMock,
@@ -53,8 +52,6 @@ const {
   envMock,
 } = vi.hoisted(() => ({
   verifyRevalidateSignatureMock: vi.fn(),
-  revalidateTagMock: vi.fn(),
-  revalidatePathMock: vi.fn(),
   getTenantByIdMock: vi.fn(),
   getTenantSanityCredentialsMock: vi.fn(),
   removeBookmarksForPostMock: vi.fn(),
@@ -73,10 +70,13 @@ vi.mock(
   () => ({ verifyRevalidateSignature: verifyRevalidateSignatureMock }),
 );
 
-vi.mock('next/cache', () => ({
-  revalidateTag: revalidateTagMock,
-  revalidatePath: revalidatePathMock,
-}));
+vi.mock(
+  'next/cache',
+  () => import('@web/testing/server/next-cache/revalidating-next-cache'),
+);
+
+const revalidateTagMock = vi.mocked(revalidateTag);
+const revalidatePathMock = vi.mocked(revalidatePath);
 
 vi.mock('@web/utils/env/env', () => ({ env: envMock }));
 
