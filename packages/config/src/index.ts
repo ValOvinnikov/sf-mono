@@ -6,6 +6,7 @@ export * from './embed';
 export * from './money';
 export * from './newsletter-post';
 export * from './portable-text';
+export * from './post-summary';
 export * from './routes';
 export * from './content-model/generated/content-types';
 export * from './sanity/studio-migration-ids';
