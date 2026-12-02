@@ -6,7 +6,7 @@ import {
   NEWSLETTER_RESULT,
 } from '@shinefold/config/constants';
 
-import { pageHref, pricingPageUrl, routes } from './routes';
+import { pageHref, pricingPageUrl, routes, slugPagePath } from './routes';
 
 faker.seed(6028);
 
@@ -170,6 +170,22 @@ describe(pageHref, () => {
     'has no path for the unknown type %s',
     (type) => {
       expect(pageHref(type)).toBeUndefined();
+    },
+  );
+});
+
+describe(slugPagePath, () => {
+  it.each([
+    ['page_post', '/blog/'],
+    ['page_landing', '/'],
+  ])('gives the path prefix of %s for an empty slug', (type, expected) => {
+    expect(slugPagePath(type, '')).toBe(expected);
+  });
+
+  it.each(['page_home', undefined])(
+    'has no path for %s, which takes no slug',
+    (type) => {
+      expect(slugPagePath(type, MOCK_SLUG)).toBeUndefined();
     },
   );
 });

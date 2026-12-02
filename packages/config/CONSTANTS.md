@@ -814,6 +814,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **METER_TONE**: `BRAND`, `WARN`, `BAD`
 
+### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
+
+- **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
+
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 
 - **NEWSLETTER_PAUSE_REFUSAL**: `NOT_PAUSED`

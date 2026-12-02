@@ -16,19 +16,7 @@ set -u
 payload=$(cat)
 
 read_field() {
-	printf '%s' "$payload" | node -e '
-  let s = "";
-  process.stdin.on("data", (c) => (s += c));
-  process.stdin.on("end", () => {
-    try {
-      const j = JSON.parse(s);
-      const v = process.argv[1] === "cwd" ? j.cwd : j.tool_input?.command;
-      process.stdout.write(v ?? "");
-    } catch {
-      /* malformed payload -> empty field */
-    }
-  });
-' "$1"
+	printf '%s' "$payload" | node "$(dirname "$0")/lib/payload-field.mjs" "$1"
 }
 
 # CLAUDE_PROJECT_DIR is the primary checkout even when the session works in a
@@ -41,7 +29,7 @@ else
 fi
 [ -L "$root/node_modules" ] || exit 0 # private/real tree: installs are fine
 
-command=$(read_field command)
+command=$(read_field tool_input.command)
 
 case "$command" in
 *pnpm*) ;;

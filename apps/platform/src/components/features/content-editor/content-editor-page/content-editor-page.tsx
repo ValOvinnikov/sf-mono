@@ -23,8 +23,9 @@ export const ContentEditorPage = async ({
   section,
   documentId,
 }: TContentEditorPageProps) => {
+  const { id, primaryDomain, archivedAt } = tenant;
   const [{ document, status }, context] = await Promise.all([
-    loadContentEditorDocument(tenant.id, section, documentId),
+    loadContentEditorDocument(id, section, documentId),
     buildContentModelContext(tenant),
   ]);
   const EditorView = EDITOR_VIEWS[CONTENT_SECTION_EDITORS[section].view];
@@ -34,7 +35,8 @@ export const ContentEditorPage = async ({
       document={document}
       status={status}
       context={context}
-      archivedAt={tenant.archivedAt}
+      siteAddress={primaryDomain}
+      archivedAt={archivedAt}
     />
   );
 };

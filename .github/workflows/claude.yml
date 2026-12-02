@@ -62,11 +62,11 @@ jobs:
       - name: Run Claude Code
         id: claude
         uses: anthropics/claude-code-action@c84e279f859e2591391e95bd309286eb111c345f # v1.0.284
-        # `.mcp.json` authenticates the github MCP server with
-        # `Bearer ${GITHUB_PAT}`. Secrets are never auto-exposed as env vars, so
-        # without this the header expands to a bare "Bearer " and the server
-        # rejects the connection with a 400, leaving every mcp__github__* tool
-        # unavailable in cloud runs. The secret is named GH_PAT because GitHub
+        # `.mcp.json`'s headersHelper builds the github MCP server's bearer
+        # header from GITHUB_PAT, and a runner has no `gh` login to fall back
+        # on. Secrets are never auto-exposed as env vars, so without this the
+        # helper finds no token and every mcp__github__* tool is unavailable
+        # in cloud runs. The secret is named GH_PAT because GitHub
         # refuses to create any Actions secret whose name starts with GITHUB_.
         env:
           GITHUB_PAT: ${{ secrets.GH_PAT }}
