@@ -1,4 +1,5 @@
 import { DOMAIN_PATTERN } from '@shinefold/config';
+import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import {
   isPersonalDataKey,
   isPersonalDataKeyring,
@@ -8,11 +9,8 @@ import {
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
-import { contentSourceSchema } from './content-source-schema';
-
 export const env = createEnv({
   server: {
-    // Optional so a missing Blob store surfaces as an upload error, not an import-time crash.
     // @env-optional
     BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
     // @env-required: development, production
@@ -41,7 +39,9 @@ export const env = createEnv({
       .optional(),
     // @env-optional
     MARKETING_SITE_URL: z.string().url().optional(),
-    NEW_TENANT_CONTENT_SOURCE: contentSourceSchema,
+    NEW_TENANT_CONTENT_SOURCE: z
+      .enum(CONTENT_SOURCE)
+      .default(CONTENT_SOURCE.SANITY),
     // @env-optional
     VERCEL_API_TOKEN: z.string().min(1).optional(),
     // The one shared `apps/web` project every tenant's custom domain is added to.
