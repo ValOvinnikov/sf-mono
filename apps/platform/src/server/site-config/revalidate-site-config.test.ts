@@ -4,10 +4,15 @@ import {
   MOCK_REVALIDATE_SECRET,
   MOCK_WEB_APP_URL,
 } from '@platform/testing/env/fixtures';
+import { mockedEnv } from '@platform/testing/env/mocked-env';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { env } from '@platform/utils/env/env';
+import { stubWebRevalidateFetch } from '@platform/testing/web-revalidate/stub-web-revalidate-fetch';
 import { logger } from '@platform/utils/logger/logger';
-import { HTTP_METHOD, HTTP_STATUS } from '@shinefold/config/constants';
+import {
+  HTTP_METHOD,
+  HTTP_STATUS,
+  MEDIA_TYPE,
+} from '@shinefold/config/constants';
 
 import { revalidateSiteConfig } from './revalidate-site-config';
 
@@ -15,19 +20,13 @@ faker.seed(5998);
 
 vi.mock('@platform/utils/env/env');
 
-const envMock: Partial<Record<keyof typeof env, string>> = env;
-
 const MOCK_NETWORK_ERROR_MESSAGE = faker.lorem.words(2);
 
 describe(revalidateSiteConfig, () => {
   const fetchMock = vi.fn<typeof fetch>();
 
   beforeEach(() => {
-    fetchMock.mockReset();
-    vi.stubGlobal('fetch', fetchMock);
-    envMock.WEB_APP_URL = MOCK_WEB_APP_URL;
-    envMock.SITE_CONFIG_REVALIDATE_SECRET = MOCK_REVALIDATE_SECRET;
-    fetchMock.mockResolvedValue(new Response(null, { status: HTTP_STATUS.OK }));
+    stubWebRevalidateFetch(fetchMock);
   });
 
   afterEach(() => {
@@ -47,7 +46,7 @@ describe(revalidateSiteConfig, () => {
       method: HTTP_METHOD.POST,
       headers: {
         Authorization: `Bearer ${MOCK_REVALIDATE_SECRET}`,
-        'Content-Type': 'application/json',
+        'Content-Type': MEDIA_TYPE.JSON,
       },
       body: JSON.stringify({ tenantId: MOCK_TENANT_ID }),
     });
@@ -57,7 +56,7 @@ describe(revalidateSiteConfig, () => {
   it.each(['WEB_APP_URL', 'SITE_CONFIG_REVALIDATE_SECRET'] as const)(
     'logs and skips the call when %s is not configured',
     async (missingKey) => {
-      envMock[missingKey] = undefined;
+      mockedEnv[missingKey] = undefined;
 
       await revalidateSiteConfig(MOCK_TENANT_ID);
 

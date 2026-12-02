@@ -23,6 +23,8 @@ code:
   - apps/web/src/server/tenant/tenant-entitlements/**
   - apps/web/src/server/settings-features/get-effective-settings-features/**
   - apps/platform/src/server/site-config/revalidate-site-config.ts
+  - apps/platform/src/server/content/revalidate-content.ts
+  - apps/platform/src/server/web-revalidate/**
   - apps/web/src/server/draft-preview/**
   - packages/utils/src/preview-token/**
   - apps/web/src/app/[tenant]/[locale]/~preview/**
@@ -112,7 +114,7 @@ A member can see an unpublished draft on the tenant's real site through a signed
 - `packages/config/src/constants/cache.ts`
 - `packages/utils/src/preview-token/preview-token.ts`
 - `apps/web/src/app/api/internal/pages/[id]/path/route.ts`
-- `apps/platform/src/server/site-config/revalidate-site-config.ts`
+- `apps/platform/src/server/site-config/revalidate-site-config.ts`, `apps/platform/src/server/content/revalidate-content.ts` — the platform's two callers, both through `postWebRevalidate` (`apps/platform/src/server/web-revalidate/`), which posts under `SITE_CONFIG_REVALIDATE_SECRET` with a 5-second timeout and logs, never throws, on a skip, a refusal or an error
 
 ## Tests and stories
 

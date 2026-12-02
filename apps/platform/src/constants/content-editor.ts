@@ -30,3 +30,9 @@ export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
   MEMBERSHIP_ROLE.OWNER,
   MEMBERSHIP_ROLE.EDITOR,
 ];
+
+export const CONTENT_EDITOR_LOG = {
+  REVALIDATE_ERROR: 'content_editor.revalidate_error',
+  REVALIDATE_FAILED: 'content_editor.revalidate_failed',
+  REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
+} as const;

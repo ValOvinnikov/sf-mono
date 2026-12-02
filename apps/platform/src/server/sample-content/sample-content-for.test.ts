@@ -29,6 +29,18 @@ describe(sampleContentFor, () => {
     });
   });
 
+  it('offers removal on a site whose content is in Postgres', () => {
+    const site = mockReadyTenant({
+      siteType: SITE_TYPE.BLOG,
+      ...MOCK_POSTGRES_CONTENT_SOURCE,
+    });
+
+    expect(sampleContentFor(site, ownerViewer)).toEqual({
+      tenantId: MOCK_TENANT_ID,
+      isWritable: true,
+    });
+  });
+
   it('offers removal to an operator', () => {
     const viewer = mockOperatorViewer(ADMIN_ROLE.ADMIN);
 
@@ -62,14 +74,6 @@ describe(sampleContentFor, () => {
     {
       case: 'a site still being set up',
       tenant: mockTenant({ siteType: SITE_TYPE.BLOG }),
-      viewer: ownerViewer,
-    },
-    {
-      case: 'a site whose content is in Postgres',
-      tenant: mockReadyTenant({
-        siteType: SITE_TYPE.BLOG,
-        ...MOCK_POSTGRES_CONTENT_SOURCE,
-      }),
       viewer: ownerViewer,
     },
     {

@@ -7,23 +7,26 @@ import {
   type TSampleContentRefusal,
 } from '@platform/constants/sample-content';
 import { requireTenantManager } from '@platform/server/auth/require-tenant-manager';
+import { revalidateContent } from '@platform/server/content/revalidate-content';
 import {
   isWorkerRequestFailure,
   sendWorkerRequest,
 } from '@platform/server/provisioning/enqueue-provisioning';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, HTTP_STATUS } from '@shinefold/config';
+import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { isTenantWritable } from '@shinefold/db/utils/is-tenant-writable/is-tenant-writable';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
 import {
   sampleRemovalResponseSchema,
+  type TChangedPublishedCopy,
   type TKeptSamples,
   toKeptSample,
 } from './kept-sample';
 
-// The worker removes every sample in one Sanity transaction before it answers.
+// The worker removes every sample in one transaction or statement before it answers.
 const SAMPLE_REMOVAL_TIMEOUT_MS = 60_000;
 
 const workerRefusalSchema = z.object({
@@ -34,6 +37,18 @@ const refused = (): TRemoveSampleContentResult => ({
   outcome: ACTION_OUTCOME.REFUSED,
   reason: SAMPLE_CONTENT_REFUSAL.NOT_WRITABLE,
 });
+
+const revalidateChangedCopy =
+  (tenantId: string) =>
+  ({ before, after }: TChangedPublishedCopy): Promise<void> =>
+    revalidateContent({
+      tenantId,
+      operation: after
+        ? SANITY_WEBHOOK_OPERATION.UPDATE
+        : SANITY_WEBHOOK_OPERATION.DELETE,
+      before,
+      after: after ?? null,
+    });
 
 export type TRemoveSampleContentResult =
   | ({
@@ -86,7 +101,12 @@ export const removeSampleContentAction = async (
     return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
   }
 
-  const { removed, keptEdited, keptReferenced } = parsed.data;
+  const { removed, keptEdited, keptReferenced, changedPublishedCopies } =
+    parsed.data;
+  await Promise.all(
+    changedPublishedCopies.map(revalidateChangedCopy(tenantId)),
+  );
+
   return {
     outcome: ACTION_OUTCOME.SUCCESS,
     removedCount: removed.length,
