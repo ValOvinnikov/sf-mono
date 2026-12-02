@@ -15426,6 +15426,30 @@
         "file": "apps/worker/src/constants/canary.ts"
       }
     ],
+    "content_trash.sweep_not_configured": [
+      {
+        "ref": "CONTENT_TRASH_LOG.SWEEP_NOT_CONFIGURED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.sweep_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.SWEEP_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.swept": [
+      {
+        "ref": "CONTENT_TRASH_LOG.SWEPT",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
     "cookie_statement.seed_start_failed": [
       {
         "ref": "COOKIE_STATEMENT_LOG.SEED_START_FAILED",

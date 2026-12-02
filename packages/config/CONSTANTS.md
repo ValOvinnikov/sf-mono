@@ -1353,6 +1353,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CANARY_LOG**: `NOT_CONFIGURED`=`"canary.not_configured"`, `FAILED`=`"canary.failed"`
 - **CANARY_FAILURE**: `START_FAILED`, `RUN_FAILED`, `TIMED_OUT`
 
+### `@worker/constants/content-trash` — `apps/worker/src/constants/content-trash.ts`
+
+- **CONTENT_TRASH_LOG**: `SWEEP_NOT_CONFIGURED`=`"content_trash.sweep_not_configured"`, `SWEEP_FAILED`=`"content_trash.sweep_failed"`, `SWEPT`=`"content_trash.swept"`
+
 ### `@worker/constants/cookie-statement` — `apps/worker/src/constants/cookie-statement.ts`
 
 - **COOKIE_STATEMENT_LOG**: `SEED_START_FAILED`=`"cookie_statement.seed_start_failed"`, `SEED_FAILED`=`"cookie_statement.seed_failed"`
