@@ -756,6 +756,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **GROWTH_LAYER_PATH**: `APPLY`=`"/api/growth-layer/apply"`
 - **GROWTH_LAYER_LOG**: `APPLY_ENQUEUE_REJECTED`=`"growth_layer.apply_enqueue_rejected"`
 
+### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
+
+- **HTML_TAG**: `BUTTON`=`"button"`
+
 ### `@platform/constants/icon` — `apps/platform/src/constants/icon.ts`
 
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
@@ -1025,7 +1029,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/text-input` — `apps/platform/src/constants/text-input.ts`
 
-- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`
+- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`, `DATE`=`"date"`, `TIME`=`"time"`
 
 ### `@platform/constants/theme` — `apps/platform/src/constants/theme.ts`
 

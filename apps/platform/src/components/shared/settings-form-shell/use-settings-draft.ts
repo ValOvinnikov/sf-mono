@@ -11,6 +11,8 @@ import {
   writeSettingsDraft,
   type TSettingsDraftKey,
 } from '@platform/utils/settings-draft-storage/settings-draft-storage';
+import { subscribeToNothing } from '@platform/utils/subscribe-to-nothing/subscribe-to-nothing';
+import { isNull } from '@shinefold/utils/primitives';
 import {
   useEffect,
   useEffectEvent,
@@ -25,8 +27,6 @@ export type TSettingsFormDraft<TValues> = TSettingsDraftKey & {
   fields: TSettingsDraftField<TValues>[];
   onRestore: (values: TValues) => void;
 };
-
-const subscribeToNothing = () => () => {};
 
 export const useSettingsDraft = <TValues>(
   draft: TSettingsFormDraft<TValues>,
@@ -47,7 +47,7 @@ export const useSettingsDraft = <TValues>(
     isHydrated && !isOfferSettled && storedOnArrival
       ? toDraftOffer(storedOnArrival, savedValues, fields)
       : null;
-  const isOfferPending = offer !== null;
+  const isOfferPending = !isNull(offer);
   const valuesSnapshot = JSON.stringify(values);
   const savedSnapshot = JSON.stringify(savedValues);
 
