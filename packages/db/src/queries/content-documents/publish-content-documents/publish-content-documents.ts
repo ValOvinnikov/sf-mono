@@ -13,9 +13,14 @@ import {
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { indexBy, uniqueBy } from 'remeda';
+import { indexBy, partition, uniqueBy } from 'remeda';
 
 import { writePublishedCopies } from './published-copies-write';
+import {
+  listedRedirects,
+  NO_REDIRECT_WRITES,
+  type TRedirectWrites,
+} from './redirect-writes';
 
 export type TPublishedContentDocument = {
   id: string;
@@ -24,16 +29,24 @@ export type TPublishedContentDocument = {
   after: TContentDocument;
 };
 
+export type TWrittenRedirect = {
+  id: string;
+  before: TMaybeUndefined<TContentDocument>;
+  after: TMaybeUndefined<TContentDocument>;
+};
+
 export type TPublishContentDocumentsResult = TResult<
-  TPublishedContentDocument[],
+  { documents: TPublishedContentDocument[]; redirects: TWrittenRedirect[] },
   TContentWriteRefusal[]
 >;
 
-async function readListedDocuments(
+async function readListed(
   tenantId: string,
   listed: readonly TContentDocumentAtRevision[],
+  redirects: TRedirectWrites,
 ) {
-  return getDb()
+  const redirectsListed = listedRedirects(redirects);
+  const read = await getDb()
     .select({
       ...contentWriteStateColumns,
       draft: contentDocuments.draft,
@@ -43,42 +56,56 @@ async function readListedDocuments(
     .where(
       tenantDocumentsWithIds(
         tenantId,
-        listed.map(({ id }) => id),
+        [...listed, ...redirectsListed].map(({ id }) => id),
       ),
     );
-}
+  const refusals = await Promise.all([
+    findContentWriteRefusals(tenantId, listed, read, true),
+    findContentWriteRefusals(tenantId, redirectsListed, read, false),
+  ]);
 
-async function refusePublish(
-  tenantId: string,
-  listed: readonly TContentDocumentAtRevision[],
-): Promise<TPublishContentDocumentsResult> {
-  const documents = await readListedDocuments(tenantId, listed);
-
-  return errorResult(
-    await findContentWriteRefusals(tenantId, listed, documents, true),
-  );
+  return { read, refusals: refusals.flat() };
 }
 
 export async function publishContentDocuments(
   tenantId: string,
   documents: readonly TContentDocumentAtRevision[],
   userId: string,
+  redirects: TRedirectWrites = NO_REDIRECT_WRITES,
 ): Promise<TPublishContentDocumentsResult> {
   const listed = uniqueBy(documents, ({ id }) => id);
-  if (!hasArrayGotItems(listed)) return okResult([]);
+  if (!hasArrayGotItems(listed)) {
+    return okResult({ documents: [], redirects: [] });
+  }
 
-  const read = await readListedDocuments(tenantId, listed);
-  const refusals = await findContentWriteRefusals(tenantId, listed, read, true);
+  const { read, refusals } = await readListed(tenantId, listed, redirects);
   if (hasArrayGotItems(refusals)) return errorResult(refusals);
 
-  const drafts = read.flatMap(({ draft }) => (draft ? [draft] : []));
-  const written = await writePublishedCopies(tenantId, listed, drafts, userId);
-  if (written.length !== listed.length) return refusePublish(tenantId, listed);
+  const listedIds = new Set(listed.map(({ id }) => id));
+  const drafts = read.flatMap(({ id, draft }) =>
+    draft && listedIds.has(id) ? [draft] : [],
+  );
+  const written = await writePublishedCopies(
+    tenantId,
+    listed,
+    drafts,
+    redirects,
+    userId,
+  );
+  const [writtenDocuments, writtenRedirects] = partition(written, ({ id }) =>
+    listedIds.has(id),
+  );
+  if (writtenDocuments.length !== listed.length) {
+    const reread = await readListed(tenantId, listed, redirects);
+
+    return errorResult(reread.refusals);
+  }
 
   const beforeById = indexBy(read, ({ id }) => id);
+  const removedIds = new Set(redirects.remove.map(({ id }) => id));
 
-  return okResult(
-    written.flatMap(({ id, revision, published }) =>
+  return okResult({
+    documents: writtenDocuments.flatMap(({ id, revision, published }) =>
       published
         ? [
             {
@@ -90,5 +117,10 @@ export async function publishContentDocuments(
           ]
         : [],
     ),
-  );
+    redirects: writtenRedirects.map(({ id, published }) => ({
+      id,
+      before: beforeById[id]?.published ?? undefined,
+      after: removedIds.has(id) ? undefined : (published ?? undefined),
+    })),
+  });
 }
