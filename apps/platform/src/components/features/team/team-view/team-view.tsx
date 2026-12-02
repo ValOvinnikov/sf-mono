@@ -26,7 +26,8 @@ export const TeamView = ({
 }: TTeamViewProps) => {
   const t = useTranslations('teamPage');
   const { root, headerActions } = teamViewVariants();
-  const { seats, shownUsed, isFull, seatsOver, invites } = team;
+  const { seats, shownUsed, isFull, seatsOver, invites, hasStudioAccess } =
+    team;
 
   return (
     <div className={root()}>
@@ -51,7 +52,11 @@ export const TeamView = ({
       <TeamSeatNotice plan={plan} team={team} canUpgrade={canUpgrade} />
       <MembersTable tenantId={tenantId} team={team} />
       {hasLength(invites) && (
-        <PendingInvitesTable tenantId={tenantId} invites={invites} />
+        <PendingInvitesTable
+          tenantId={tenantId}
+          invites={invites}
+          hasStudioAccess={hasStudioAccess}
+        />
       )}
     </div>
   );
