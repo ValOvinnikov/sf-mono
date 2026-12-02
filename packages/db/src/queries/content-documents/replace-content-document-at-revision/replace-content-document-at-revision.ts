@@ -2,11 +2,11 @@ import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
+import { liveDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import {
   writeContentDocumentWithReferences,
   writtenDocumentColumns,
 } from '@shinefold/db/queries/content-documents/content-document-references';
-import { liveDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-revision';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { sql } from 'drizzle-orm';

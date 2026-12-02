@@ -1,5 +1,5 @@
 import { getDb } from '@shinefold/db/client';
-import { liveDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-revision';
+import { liveDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { and, eq, isNotNull, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';

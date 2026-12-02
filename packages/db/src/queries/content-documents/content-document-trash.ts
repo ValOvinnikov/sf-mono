@@ -3,11 +3,11 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { raiseContentVersionWhen } from '@shinefold/db/queries/content-documents/content-version';
 import {
   contentDocuments,
   type TContentDocumentRow,
 } from '@shinefold/db/schema/content-documents';
+import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { isNull } from '@shinefold/utils/primitives';
 import {
   and,
@@ -57,7 +57,7 @@ export async function changeContentDocumentTrashState(
   const raisedVersion = db
     .$with('raised_content_version')
     .as(
-      raiseContentVersionWhen(
+      raiseContentVersionWhere(
         tenantId,
         exists(
           db

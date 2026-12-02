@@ -1,6 +1,6 @@
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
-import { insertTestContentDocumentAtRevision } from '@shinefold/db/testing/content-documents/content-document-editor';
+import { insertTestContentDocumentAtRevision } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   readTestContentDocuments,

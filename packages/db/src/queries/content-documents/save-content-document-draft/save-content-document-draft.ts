@@ -5,14 +5,14 @@ import type {
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
-  writeContentDocumentWithReferences,
-  writtenDocumentColumns,
-} from '@shinefold/db/queries/content-documents/content-document-references';
-import {
   findContentDocumentLastSave,
   liveDocumentAtRevision,
   type TContentDocumentLastSave,
-} from '@shinefold/db/queries/content-documents/content-document-revision';
+} from '@shinefold/db/queries/content-documents/content-document-last-save';
+import {
+  writeContentDocumentWithReferences,
+  writtenDocumentColumns,
+} from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';

@@ -1,6 +1,6 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-editor';
+import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,

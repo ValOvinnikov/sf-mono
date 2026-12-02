@@ -5,7 +5,7 @@ import {
   findMovedContentDocumentLastSave,
   liveDocumentAtRevision,
   type TContentDocumentLastSave,
-} from '@shinefold/db/queries/content-documents/content-document-revision';
+} from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';

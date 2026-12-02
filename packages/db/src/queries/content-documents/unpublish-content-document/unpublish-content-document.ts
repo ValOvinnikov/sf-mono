@@ -7,10 +7,10 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
   findMovedContentDocumentLastSave,
   type TContentDocumentLastSave,
-} from '@shinefold/db/queries/content-documents/content-document-revision';
-import { raiseContentVersionWhen } from '@shinefold/db/queries/content-documents/content-version';
+} from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { copyPublishedReferencesToDraft } from '@shinefold/db/queries/content-documents/published-references-to-draft';
 import { contentReferences } from '@shinefold/db/schema/content-references';
+import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { and, eq, exists, sql } from 'drizzle-orm';
 
@@ -63,7 +63,7 @@ export async function unpublishContentDocument(
   const raisedVersion = db
     .$with('raised_content_version')
     .as(
-      raiseContentVersionWhen(
+      raiseContentVersionWhere(
         tenantId,
         exists(db.select({ id: unpublished.id }).from(unpublished)),
       ),
