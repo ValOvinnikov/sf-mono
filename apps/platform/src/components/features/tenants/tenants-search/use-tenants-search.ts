@@ -1,9 +1,8 @@
 import { TENANTS_SEARCH_DEBOUNCE_MS } from '@platform/constants/tenant';
 import type { TTenantsListQuery } from '@platform/utils/tenants-list-query/tenants-list-query';
+import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
 import { useTenantsListNavigation } from '@platform/utils/use-tenants-list-navigation/use-tenants-list-navigation';
 import { useState } from 'react';
-
-import { useDebouncedCallback } from './use-debounced-callback';
 
 export const useTenantsSearch = (listQuery: TTenantsListQuery) => {
   const { navigateInPlace } = useTenantsListNavigation(listQuery);

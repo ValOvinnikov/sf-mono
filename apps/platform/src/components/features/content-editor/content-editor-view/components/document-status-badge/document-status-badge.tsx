@@ -1,3 +1,6 @@
+'use client';
+
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import type { TStatusBadgeVariants } from '@platform/components/shared/status-badge/status-badge-variants';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
@@ -17,11 +20,18 @@ const STATUS_TONE = {
 >;
 
 export const DocumentStatusBadge = ({
-  status,
+  loadedStatus,
 }: {
-  status: TContentDocumentStatus;
+  loadedStatus: TContentDocumentStatus;
 }) => {
+  const {
+    draftSave: { savedAt },
+  } = useContentDocumentForm();
   const t = useTranslations('contentEditor');
+  const status =
+    savedAt && loadedStatus === CONTENT_DOCUMENT_STATUS.PUBLISHED
+      ? CONTENT_DOCUMENT_STATUS.CHANGED
+      : loadedStatus;
 
   return (
     <StatusBadge tone={STATUS_TONE[status]}>
