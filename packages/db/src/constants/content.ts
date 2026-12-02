@@ -13,3 +13,5 @@ export const CONTENT_SOURCE = {
 } as const;
 
 export type TContentSource = TValueOf<typeof CONTENT_SOURCE>;
+
+export const POST_SUMMARY_FIELD = 'postTakeaways';

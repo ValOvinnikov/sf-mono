@@ -1,13 +1,19 @@
-import { CONTENT_COPY } from '@shinefold/db/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { CONTENT_COPY, POST_SUMMARY_FIELD } from '@shinefold/db/constants';
 import { userPersonalColumns } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import * as schema from '@shinefold/db/schema';
 import type { TUser } from '@shinefold/db/schema';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_DELETED_AT,
-  readTestContentDocuments,
+  readTestContentDocument,
 } from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  buildTestPost,
+  buildTestPostTakeaways,
+} from '@shinefold/db/testing/content-documents/post-fixtures';
 import {
   insertTestContentReference,
   mockReferringContentDocument,
@@ -20,17 +26,15 @@ import {
   insertTestUser,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 import { eq } from 'drizzle-orm';
 
 import { saveContentDocumentDraft } from './save-content-document-draft';
 
 vi.mock('@shinefold/db/client');
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
+const { db, tenant } = useContentDocumentTestDb();
 let saver: TUser;
+const KEPT_FIELDS = [POST_SUMMARY_FIELD];
 
 beforeEach(async () => {
   saver = await insertTestUser(
@@ -40,14 +44,11 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  await db().delete(schema.contentDocuments);
   await db().delete(schema.users);
 });
 
-async function readStored(tenantId: string = tenant().id) {
-  const [stored] = await readTestContentDocuments(db(), tenantId);
-
-  return stored;
+function readStored(tenantId: string = tenant().id) {
+  return readTestContentDocument(db(), tenantId);
 }
 
 describe(saveContentDocumentDraft, () => {
@@ -178,6 +179,57 @@ describe(saveContentDocumentDraft, () => {
           copy: CONTENT_COPY.PUBLISHED,
         },
       ]);
+    });
+  });
+
+  describe('with kept fields', () => {
+    const storedTakeaways = buildTestPostTakeaways();
+    const withoutSummary = buildTestPost();
+    const sent = { ...withoutSummary, postTakeaways: buildTestPostTakeaways() };
+
+    async function saveKept(revision: TMaybeUndefined<number>) {
+      return saveContentDocumentDraft(
+        tenant().id,
+        sent,
+        revision,
+        saver.id,
+        KEPT_FIELDS,
+      );
+    }
+
+    it.each([
+      ['draft', { draft: buildTestPost({ postTakeaways: storedTakeaways }) }],
+      [
+        'published copy when there is no draft',
+        { published: buildTestPost({ postTakeaways: storedTakeaways }) },
+      ],
+    ])('keeps the stored summary from the %s', async (_, copies) => {
+      await insertTestContentDocument(db(), tenant().id, copies);
+
+      const result = await saveKept((await readStored())?.revision);
+
+      expect(result.ok).toBe(true);
+      expect((await readStored())?.draft).toEqual({
+        ...sent,
+        postTakeaways: storedTakeaways,
+      });
+    });
+
+    it('leaves a field absent from the draft absent, whatever the published copy holds', async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        draft: buildTestPost(),
+        published: buildTestPost({ postTakeaways: storedTakeaways }),
+      });
+
+      await saveKept((await readStored())?.revision);
+
+      expect((await readStored())?.draft).toEqual(withoutSummary);
+    });
+
+    it('leaves the field absent from a new document', async () => {
+      await saveKept(undefined);
+
+      expect((await readStored())?.draft).toEqual(withoutSummary);
     });
   });
 

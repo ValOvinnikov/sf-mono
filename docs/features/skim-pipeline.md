@@ -12,6 +12,7 @@ code:
   - packages/service/src/sanity/write-client/**
   - packages/studio/src/schema-types/objects/post-takeaways/**
   - packages/studio/src/schema-types/validation/validate-max-words/**
+  - packages/db/src/queries/content-documents/set-post-summary-draft/**
 epics: [1028]
 ---
 
@@ -38,6 +39,7 @@ When a post is first published, the public site asks Claude for a short summary 
 - **Sanity:** `page_post.postTakeaways` of type `postTakeaways`: `summary` (restricted Portable Text: style `normal` only, `bullet` and `number` lists, `strong` and `em` decorators, no annotations or custom blocks; required once the object is set, at most 8 blocks (`POST_SUMMARY_MAX_BLOCKS`) and at most 100 words (`POST_SUMMARY_MAX_WORDS`, checked by `validateMaxWords`)), `generatedAt` (datetime), `model` (string). Written to `drafts.<postId>` only. A dev post still carrying a `takeaways` value shows it as an unknown field until its summary is regenerated or the field cleared; no content migration runs before launch.
 - **Read step:** `service.editorial.skim.v1.getPublishedPostBody` reads the published post's `content` by `_id`, behind `PUBLISHED_POST_FILTER`, with no ISR tags, so it is never served stale. A post scheduled for the future fails this read.
 - **Neon:** the tenant row resolved from the request host supplies the read credentials and the write credentials (`sanityProjectId`, `sanityDataset`, `sanityReadTokenEncrypted`, `sanityWriteTokenEncrypted`, decrypted with `TENANT_TOKEN_ENCRYPTION_KEY`), and `status` and `deprovisionedAt` for the write gate.
+- **Postgres store:** a Postgres site's post summary is written by `queries.contentDocuments.setPostSummaryDraft(tenantId, postId, takeaways)`. In one statement it replaces `postTakeaways` in the post's draft copy, creating the draft from the published copy when there is none (copying the published copy's reference rows as `DRAFT` rows), and sets `updated_at`. It leaves `revision` and `updated_by` as they were and never touches the published copy or the tenant's `content_version`; it returns `false` and writes nothing for a document that is not a `page_post`, is in the trash, or does not exist. It is the one write that does not raise the revision, which is safe because the draft save never carries the summary: `saveContentDocumentDraft` takes an optional list of kept top-level fields (`POST_SUMMARY_FIELD` for a post), and for each the stored value — from the draft copy where there is one, else the published copy — replaces the caller's, while a field absent there stays absent. So a save made at the revision read before a summary write still succeeds and keeps the new summary. Publishing copies the whole draft, summary included; discarding drops it with the draft.
 - **Allowance counter:** `takeaway_generation_counts` holds one row per tenant per UTC calendar month (`month` is the month's first day) with the number of generations claimed. `queries.takeawayGenerations.claimTakeawayGeneration` adds one in a single upsert only while the count is under `takeawaysPerMonth` for the plan on the uncached `tenants` row, which that same statement reads, so two requests racing for the last generation get one claim; `releaseTakeawayGeneration` gives a claim back and never goes below zero. `countTakeawayGenerationsThisMonth` reads the current UTC month's count on the same month rule as the claim, 0 when the month has no row. Rows cascade with the tenant.
 - **Cache:** no trigger caches anything. Writing a draft does not revalidate the site; readers see the summary after the next publish, through the normal publish webhook (./rendering-and-caching.md).
 
@@ -83,6 +85,8 @@ When a post is first published, the public site asks Claude for a short summary 
 - `apps/worker/src/workflows/generate-scheduled-post-skim.ts`
 - `apps/worker/src/units/scheduled-post-skim/request-scheduled-post-skim.ts`
 - `packages/db/src/queries/takeaway-generations/`
+- `packages/db/src/queries/content-documents/set-post-summary-draft/set-post-summary-draft.ts`
+- `packages/db/src/queries/content-documents/save-content-document-draft/kept-stored-fields.ts`
 - `apps/web/src/server/tenant/tenant-sanity-context/tenant-sanity-context.ts`
 - `packages/service/src/features/editorial/skim/application/service.ts`
 - `packages/service/src/features/editorial/skim/adaptor/get-post-body/{query,loader}.ts`
@@ -95,7 +99,7 @@ When a post is first published, the public site asks Claude for a short summary 
 ## Tests and stories
 
 - `apps/web/src/app/api/generate-skim/route.test.ts` (the shared pipeline, through the manual route), `apps/web/src/app/api/generate-skim/scheduled/route.test.ts` (go-live guard, including the retry no-op), `apps/web/src/server/revalidate/start-skim-generation/start-skim-generation.test.ts`, `apps/web/src/app/api/revalidate/route.test.ts`, `apps/web/src/server/skim/generate-takeaways/generate-takeaways.test.ts`, `apps/web/src/server/skim/to-summary-portable-text/to-summary-portable-text.test.ts`, `apps/web/src/server/tenant/tenant-sanity-context/tenant-sanity-context.test.ts`.
-- `packages/db/src/queries/takeaway-generations/**/*.test.ts`.
+- `packages/db/src/queries/takeaway-generations/**/*.test.ts`, `packages/db/src/queries/content-documents/set-post-summary-draft/set-post-summary-draft.test.ts`, `packages/db/src/queries/content-documents/save-content-document-draft/save-content-document-draft.test.ts` (kept fields).
 - `apps/worker/src/app/api/scheduled-post-skim/route.test.ts`, `apps/worker/src/workflows/generate-scheduled-post-skim.test.ts`, `apps/worker/src/units/scheduled-post-skim/request-scheduled-post-skim.test.ts`; the shared run, enqueue route and web call are covered by `apps/worker/src/workflows/scheduled-post-run.test.ts`, `apps/worker/src/utils/scheduled-post/start-scheduled-post-run.test.ts` and `apps/worker/src/utils/scheduled-post/post-to-web.test.ts`.
 - `packages/service/src/features/editorial/skim/**/*.test.ts`, `packages/service/src/sanity/write-client/write-client.test.ts`.
 - No stories: the pipeline has no UI of its own.
