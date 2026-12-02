@@ -8,7 +8,6 @@ import { findFailedStep } from '@platform/utils/run-steps/run-steps';
 import type { TUseProvisioningPollResult } from '@platform/utils/use-provisioning-poll/use-provisioning-poll';
 import { ALERT_TYPE, SIZE } from '@shinefold/config';
 import {
-  CORE_PROVISIONING_STEPS,
   ELEVATE_TENANT_OWNER_OUTCOME,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP_STATUS,
@@ -23,6 +22,7 @@ export type TProvisioningBannerProps = {
   poll: Pick<
     TUseProvisioningPollResult,
     | 'provisioningStatus'
+    | 'stepKeys'
     | 'stepStatuses'
     | 'isOverallFailed'
     | 'isProvisioningRunning'
@@ -42,6 +42,7 @@ export const ProvisioningBanner = ({
 }: TProvisioningBannerProps) => {
   const {
     provisioningStatus,
+    stepKeys,
     stepStatuses,
     isOverallFailed,
     isProvisioningRunning,
@@ -90,7 +91,7 @@ export const ProvisioningBanner = ({
   }
 
   if (isOverallFailed) {
-    const failedStep = findFailedStep(stepStatuses, CORE_PROVISIONING_STEPS);
+    const failedStep = findFailedStep(stepStatuses, stepKeys);
     const failedDescription =
       errorKind && failedStep
         ? t('failedDescription', {
@@ -103,10 +104,8 @@ export const ProvisioningBanner = ({
       <Alert
         type={ALERT_TYPE.ERROR}
         title={t('failedTitle', {
-          step: failedStep
-            ? CORE_PROVISIONING_STEPS.indexOf(failedStep) + 1
-            : 0,
-          total: CORE_PROVISIONING_STEPS.length,
+          step: failedStep ? stepKeys.indexOf(failedStep) + 1 : 0,
+          total: stepKeys.length,
         })}
         description={failedDescription}
         action={viewStepsButton}
@@ -125,7 +124,7 @@ export const ProvisioningBanner = ({
         type={ALERT_TYPE.WARNING}
         title={t('runningTitle', {
           step: currentStep,
-          total: CORE_PROVISIONING_STEPS.length,
+          total: stepKeys.length,
         })}
         description={t('runningDescription')}
         action={viewStepsButton}

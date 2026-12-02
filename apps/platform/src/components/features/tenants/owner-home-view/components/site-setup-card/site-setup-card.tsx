@@ -10,7 +10,6 @@ import { useProvisioningPoll } from '@platform/utils/use-provisioning-poll/use-p
 import { useRefreshOnSettle } from '@platform/utils/use-refresh-on-settle/use-refresh-on-settle';
 import { ACTION_OUTCOME, ALERT_TYPE, SIZE } from '@shinefold/config';
 import {
-  CORE_PROVISIONING_STEPS,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP_STATUS,
 } from '@shinefold/db/constants';
@@ -31,6 +30,7 @@ export const SiteSetupCard = ({ siteSetup }: TSiteSetupCardProps) => {
     dispatchNotice,
     handleDispatch,
     isDispatchPending,
+    stepKeys,
     displayStepStatuses,
     stepUpdatedAt,
     isAwaitingRunner,
@@ -42,7 +42,7 @@ export const SiteSetupCard = ({ siteSetup }: TSiteSetupCardProps) => {
   useRefreshOnSettle(isProvisioningRunning);
   const { root } = siteSetupCardVariants();
 
-  const steps = CORE_PROVISIONING_STEPS.map((stepKey, index) => ({
+  const steps = stepKeys.map((stepKey, index) => ({
     key: stepKey,
     title: tSteps(`stepLabel.${stepKey}`),
     status: displayStepStatuses[index] ?? TENANT_PROVISIONING_STEP_STATUS.IDLE,

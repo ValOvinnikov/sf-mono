@@ -1,10 +1,14 @@
+import { PROVISIONING_ERROR_KIND } from '@platform/constants/provisioning';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import {
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP_STATUS,
 } from '@shinefold/db';
-import { ELEVATE_TENANT_OWNER_OUTCOME } from '@shinefold/db/constants';
+import {
+  ELEVATE_TENANT_OWNER_OUTCOME,
+  PROVISIONING_STEPS_BY_CONTENT_SOURCE,
+} from '@shinefold/db/constants';
 
 import {
   ProvisioningBanner,
@@ -17,6 +21,7 @@ type TPoll = TProvisioningBannerProps['poll'];
 
 const IDLE_POLL: TPoll = {
   provisioningStatus: TENANT_PROVISIONING_STATUS.PENDING,
+  stepKeys: PROVISIONING_STEPS_BY_CONTENT_SOURCE.SANITY,
   stepStatuses: [IDLE, IDLE, IDLE, IDLE, IDLE, IDLE],
   isOverallFailed: false,
   isProvisioningRunning: false,
@@ -78,13 +83,42 @@ describe(`<${ProvisioningBanner.name}/>`, () => {
       provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
       stepStatuses: [DONE, DONE, DONE, FAILED, IDLE, IDLE],
       isOverallFailed: true,
-      errorKind: 'duplicate',
+      errorKind: PROVISIONING_ERROR_KIND.DUPLICATE,
     });
 
     const failure = screen.getByText('Provisioning failed at step 4 of 6');
     const error = screen.getByText(
       'Connect domain — Already in use by another tenant',
     );
+
+    expect(failure).toBeVisible();
+    expect(error).toBeVisible();
+  });
+
+  it("counts a Postgres site's steps out of three", () => {
+    setup({
+      provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
+      stepKeys: PROVISIONING_STEPS_BY_CONTENT_SOURCE.POSTGRES,
+      stepStatuses: [DONE, RUNNING, IDLE],
+      isProvisioningRunning: true,
+    });
+
+    const progress = screen.getByText('Provisioning — step 2 of 3');
+
+    expect(progress).toBeVisible();
+  });
+
+  it("names a Postgres site's failed step by its position out of three", () => {
+    setup({
+      provisioningStatus: TENANT_PROVISIONING_STATUS.FAILED,
+      stepKeys: PROVISIONING_STEPS_BY_CONTENT_SOURCE.POSTGRES,
+      stepStatuses: [DONE, FAILED, IDLE],
+      isOverallFailed: true,
+      errorKind: PROVISIONING_ERROR_KIND.NETWORK,
+    });
+
+    const failure = screen.getByText('Provisioning failed at step 2 of 3');
+    const error = screen.getByText(/^Seed content — /);
 
     expect(failure).toBeVisible();
     expect(error).toBeVisible();
@@ -153,7 +187,10 @@ describe(`<${ProvisioningBanner.name}/>`, () => {
     },
     {
       stepStatus: FAILED,
-      poll: { isOverallFailed: true, errorKind: 'duplicate' as const },
+      poll: {
+        isOverallFailed: true,
+        errorKind: PROVISIONING_ERROR_KIND.DUPLICATE,
+      },
       outcome: ELEVATE_TENANT_OWNER_OUTCOME.AMBIGUOUS_MEMBERSHIP,
       heading: OWNER_MEMBERSHIP_UNCLEAR,
     },

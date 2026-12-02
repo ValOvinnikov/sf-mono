@@ -10,6 +10,13 @@ import type {
   TTenantProvisioningState,
 } from '@shinefold/db/schema/tenants';
 
+export const CREATE_WORKSPACE_STEP_TITLE = 'Create workspace';
+export const SEED_CONTENT_STEP_TITLE = 'Seed content';
+export const ISSUE_READ_CREDENTIALS_STEP_TITLE = 'Issue read credentials';
+export const CONNECT_DOMAIN_STEP_TITLE = 'Connect domain';
+export const WIRE_UP_CMS_STEP_TITLE = 'Wire up CMS to website';
+export const CONFIRM_CONTENT_STEP_TITLE = 'Confirm content is ready';
+
 export const mockIdleProvisioningSteps = (): TTenantProvisioningState => {
   const idle: TProvisioningStepState = {
     status: TENANT_PROVISIONING_STEP_STATUS.IDLE,
