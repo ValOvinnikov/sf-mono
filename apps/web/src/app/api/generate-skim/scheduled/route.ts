@@ -2,6 +2,7 @@ import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isTenantStoreContext } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
+import { messageResponse } from '@web/server/message-response/message-response';
 import { readSignedTenantRequest } from '@web/server/signed-request/read-signed-tenant-request/read-signed-tenant-request';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import {
@@ -10,7 +11,6 @@ import {
 } from '@web/server/skim/go-live-request/go-live-request';
 import { hasExistingTakeaways } from '@web/server/skim/has-existing-takeaways/has-existing-takeaways';
 import { refuseUnlessGoingLive } from '@web/server/skim/refuse-unless-going-live/refuse-unless-going-live';
-import { skimResponse } from '@web/server/skim/skim-response/skim-response';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
 import { toTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
@@ -89,7 +89,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     writeContext,
   });
   if (!result.isGenerated) {
-    return skimResponse(result.message, result.status);
+    return messageResponse(result.message, result.status);
   }
 
   return NextResponse.json(

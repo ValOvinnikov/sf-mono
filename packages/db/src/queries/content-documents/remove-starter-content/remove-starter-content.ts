@@ -14,6 +14,7 @@ import {
   unlinksCte,
   verdictCte,
 } from './starter-content-ctes';
+import { hasOutsideReference } from './starter-content-outside-references';
 import {
   changedCte,
   isListedTwice,
@@ -35,7 +36,7 @@ export type TChangedPublishedCopy = {
   after: TMaybeUndefined<TContentDocument>;
 };
 
-// One statement, because `neon-http` has no transactions: every listed revision is checked, and the whole removal written, together or not at all.
+// One statement, because `neon-http` has no transactions: every listed revision and every live referrer of a removal is checked, and the whole removal written, together or not at all.
 export async function removeStarterContent({
   tenantId,
   unlinks,
@@ -47,7 +48,12 @@ export async function removeStarterContent({
   if (isListedTwice(unlinks, removals)) return undefined;
 
   const db = getDb();
-  const verdict = verdictCte(db, tenantId, [...unlinks, ...removals]);
+  const verdict = verdictCte(
+    db,
+    tenantId,
+    [...unlinks, ...removals],
+    hasOutsideReference(db, tenantId, unlinks, removals),
+  );
   const isCurrent = sql`(select ${verdict.isCurrent} from ${verdict})`;
   const unlinkRows = unlinksCte(db, unlinks);
   const removalRows = removalsCte(db, removals);

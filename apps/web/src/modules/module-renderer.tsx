@@ -4,10 +4,12 @@ import {
   MODULE_RENDERER_LOG,
   MODULE_SLOT_TEST_ID,
 } from '@web/constants/module-renderer';
+import { PreviewModuleFrame } from '@web/modules/components/preview-module-frame/preview-module-frame';
 import { ModuleGate } from '@web/modules/module-gate/module-gate';
 import { isModuleEntitled } from '@web/server/settings-features/is-module-entitled/is-module-entitled';
 import { logger } from '@web/utils/logger/logger';
 import type { PropsWithChildren, ReactNode } from 'react';
+import { isNullish } from 'remeda';
 
 import { moduleSlotVariants } from './module-renderer-variants';
 
@@ -79,9 +81,11 @@ export const renderModules = ({
 
         return (
           <ModuleGate key={module.id} moduleType={module.type}>
-            <Component id={module.id} context={context}>
-              {module.id === slotHostId ? slot?.node : undefined}
-            </Component>
+            <PreviewModuleFrame moduleId={module.id}>
+              <Component id={module.id} context={context}>
+                {module.id === slotHostId ? slot?.node : undefined}
+              </Component>
+            </PreviewModuleFrame>
           </ModuleGate>
         );
       })}
@@ -107,5 +111,8 @@ export const renderHeroModule = async ({
 
   if (!(await isModuleEntitled(hero.type))) return null;
 
-  return Component({ id: hero.id });
+  const heroNode = await Component({ id: hero.id });
+  if (isNullish(heroNode)) return heroNode;
+
+  return <PreviewModuleFrame moduleId={hero.id}>{heroNode}</PreviewModuleFrame>;
 };

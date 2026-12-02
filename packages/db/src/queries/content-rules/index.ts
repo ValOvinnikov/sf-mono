@@ -3,6 +3,7 @@ export type {
   TContentRuleProblem,
 } from './content-rule-check';
 export * from './content-rule-checks';
+export * from './read-landing-placement';
 export * from './validate-has-page';
 export * from './validate-landing-parent';
 export * from './validate-landing-slug-unique-among-siblings';

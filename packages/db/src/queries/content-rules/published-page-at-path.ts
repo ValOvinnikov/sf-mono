@@ -10,10 +10,9 @@ import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 
 import { listDocumentsOfType } from './current-documents';
 import { languageOrNone, readReferenceId, readSlug } from './document-fields';
-import { toLandingAncestorChain } from './landing-ancestor-chain';
+import { LANDING_TYPE, toLandingAncestorChain } from './landing-ancestor-chain';
 import { isAtOrBeneathPath } from './site-path';
 
-const LANDING_TYPE = 'page_landing';
 const PAGE_NUMBER = /^\d+$/;
 
 function readPageNumber(segment: TMaybeUndefined<string>) {

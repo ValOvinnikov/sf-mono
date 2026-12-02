@@ -12,6 +12,7 @@ import { getDb } from '@shinefold/db/client';
 import { isNotDeprovisioned } from '@shinefold/db/queries/tenants/not-deprovisioned';
 import { tenantDomains } from '@shinefold/db/schema/tenant-domains';
 import { tenants } from '@shinefold/db/schema/tenants';
+import { toContainsLikePattern } from '@shinefold/db/utils/like-pattern/like-pattern';
 import {
   and,
   asc,
@@ -43,10 +44,6 @@ const DEFAULT_SORT: TTenantSort = {
   column: TENANT_SORT_COLUMN.NAME,
   direction: SORT_DIRECTION.ASCENDING,
 };
-
-function toLikePattern(search: string): string {
-  return `%${search.replace(/[\\%_]/g, (character) => `\\${character}`)}%`;
-}
 
 function matchesSearch(pattern: string): TMaybeUndefined<SQL> {
   const matchingDomain = getDb()
@@ -85,7 +82,7 @@ export function buildTenantListCriteria({
 }: TTenantListFilters) {
   const order = sort.direction === SORT_DIRECTION.ASCENDING ? asc : desc;
   const trimmedSearch = search.trim();
-  const pattern = toLikePattern(trimmedSearch);
+  const pattern = toContainsLikePattern(trimmedSearch);
 
   return {
     where: and(

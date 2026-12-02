@@ -24,7 +24,7 @@ export async function publishContentDocument(
     userId,
   );
   if (result.ok) {
-    const [published] = result.data;
+    const [published] = result.data.documents;
 
     return published ? okResult(published) : errorResult(undefined);
   }

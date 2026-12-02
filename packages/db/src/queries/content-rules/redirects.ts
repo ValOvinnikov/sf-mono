@@ -13,6 +13,8 @@ import { listOtherDocumentsOfType } from './current-documents';
 import { languageOrNone } from './document-fields';
 import { isAtOrBeneathPath } from './site-path';
 
+export const REDIRECT_TYPE = 'redirect';
+
 export type TRedirect = {
   source: TMaybeUndefined<string>;
   destination: TMaybeUndefined<string>;
