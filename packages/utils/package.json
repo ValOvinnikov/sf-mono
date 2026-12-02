@@ -16,6 +16,7 @@
     "./merge": "./src/merge/index.ts",
     "./newsletter-unsubscribe-token": "./src/newsletter-unsubscribe-token/index.ts",
     "./normalize-email-identity": "./src/normalize-email-identity/index.ts",
+    "./object-position": "./src/object-position/index.ts",
     "./pagination": "./src/pagination/index.ts",
     "./preview-token": "./src/preview-token/index.ts",
     "./portable-text": "./src/portable-text/index.ts",

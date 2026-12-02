@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
@@ -86,14 +87,17 @@ describe(schedulePostPurge, () => {
     },
   );
 
-  it('reads the date from the published post in its tenant', async () => {
-    await schedulePostPurge(MOCK_PUBLISH);
+  it.each([
+    ['Sanity', MOCK_TENANT_SANITY_CONTEXT],
+    ['store', mockStoreTenant({}, { tenantId: MOCK_TENANT_ID })],
+  ])(
+    'reads the date from the published post in its %s tenant',
+    async (_label, tenant) => {
+      await schedulePostPurge({ ...MOCK_PUBLISH, tenant });
 
-    expect(getPostPublishedAtMock).toHaveBeenCalledWith(
-      MOCK_POST_ID,
-      MOCK_TENANT_SANITY_CONTEXT,
-    );
-  });
+      expect(getPostPublishedAtMock).toHaveBeenCalledWith(MOCK_POST_ID, tenant);
+    },
+  );
 
   it.each([
     ['a date already passed', MOCK_PAST_PUBLISHED_AT],
@@ -111,7 +115,7 @@ describe(schedulePostPurge, () => {
     ['a delete', { operation: SANITY_WEBHOOK_OPERATION.DELETE }],
     ['another document type', { type: MOCK_OTHER_TYPE }],
     ['an unresolved tenant', { tenantId: undefined }],
-    ['no tenant Sanity context', { tenant: undefined }],
+    ['no tenant content context', { tenant: undefined }],
   ])('reads and enqueues nothing for %s', async (_label, override) => {
     await schedulePostPurge({ ...MOCK_PUBLISH, ...override });
 

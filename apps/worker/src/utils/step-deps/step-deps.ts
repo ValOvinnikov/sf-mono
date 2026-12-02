@@ -1,9 +1,11 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import { createContentAssetIfMissing } from '@shinefold/db/queries/content-assets';
 import {
   createContentDocumentIfMissing,
   getContentDocument,
   listContentDocuments,
+  replaceContentDocumentAtRevision,
 } from '@shinefold/db/queries/content-documents';
 import {
   getTenantSanityCredentials,
@@ -31,6 +33,17 @@ export type TSeedPostgresContentDeps = {
   raiseContentVersion: typeof raiseTenantContentVersion;
 };
 
+export type TCreatePostgresContentDeps = Pick<
+  TSeedPostgresContentDeps,
+  'createDocumentIfMissing' | 'raiseContentVersion'
+>;
+
+export type TApplyPostgresGrowthLayerDeps = TCreatePostgresContentDeps & {
+  getDocument: typeof getContentDocument;
+  replaceDocumentAtRevision: typeof replaceContentDocumentAtRevision;
+  createAssetIfMissing: typeof createContentAssetIfMissing;
+};
+
 export type TVerifyTenantSeededContentDeps = TStepSanityDeps & {
   getCredentials: typeof getTenantSanityCredentials;
   listWebhooks: typeof listSanityWebhooks;
@@ -53,6 +66,14 @@ export const seedContentDeps: TSeedContentDeps = {
 export const seedPostgresContentDeps: TSeedPostgresContentDeps = {
   listDocuments: listContentDocuments,
   createDocumentIfMissing: createContentDocumentIfMissing,
+  raiseContentVersion: raiseTenantContentVersion,
+};
+
+export const applyPostgresGrowthLayerDeps: TApplyPostgresGrowthLayerDeps = {
+  getDocument: getContentDocument,
+  createDocumentIfMissing: createContentDocumentIfMissing,
+  replaceDocumentAtRevision: replaceContentDocumentAtRevision,
+  createAssetIfMissing: createContentAssetIfMissing,
   raiseContentVersion: raiseTenantContentVersion,
 };
 

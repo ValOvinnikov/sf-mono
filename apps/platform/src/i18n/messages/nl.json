@@ -36,7 +36,9 @@
     "draftPreview": "Conceptvoorbeeld",
     "team": "Team",
     "subscribers": "Abonnees",
-    "contentMore": "Meer content"
+    "contentMore": "Meer content",
+    "contentEditor": "Inhoud bewerken",
+    "contentSiteDetails": "Sitegegevens"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -3127,6 +3129,395 @@
         "name": "Prullenbak",
         "description": "Verwijderde items, 30 dagen bewaard."
       }
+    },
+    "untitled": "{type} zonder titel",
+    "status": {
+      "DRAFT": "Concept",
+      "PUBLISHED": "Gepubliceerd",
+      "CHANGED": "Gewijzigd"
+    }
+  },
+  "contentDocumentForm": {
+    "show": "Tonen",
+    "hide": "Verbergen",
+    "switchOn": "Aan",
+    "switchOff": "Uit",
+    "comingSoon": "Binnenkort kun je dit hier bewerken.",
+    "currencyOption": "{code} · {name}",
+    "lock": {
+      "NOT_ON_PLAN": "Je abonnement bevat dit niet.",
+      "FEATURE_OFF": "Zet dit aan bij Functies om het te gebruiken."
+    }
+  },
+  "contentModel": {
+    "blog_topic": {
+      "title": "Onderwerp",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Naam van het onderwerp, getoond in filters en navigatie.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Vul een titel in."
+          }
+        },
+        "description": {
+          "label": "Beschrijving",
+          "help": "Een korte uitleg waar dit onderwerp over gaat, getoond op de onderwerppagina."
+        }
+      }
+    },
+    "blog_tag": {
+      "title": "Tag",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Naam van de tag, getoond op tag-labels en de tagpagina.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Vul een titel in."
+          }
+        },
+        "description": {
+          "label": "Beschrijving",
+          "help": "Een korte samenvatting, getoond op de tagpagina en gebruikt als zoekbeschrijving."
+        }
+      }
+    },
+    "person": {
+      "title": "Persoon",
+      "fields": {
+        "name": {
+          "label": "Naam",
+          "help": "De volledige naam, getoond bij berichten en in elke hero die deze persoon voorstelt.",
+          "problems": {
+            "MAX": "Houd de naam op maximaal {limit} tekens."
+          }
+        },
+        "image": {
+          "label": "Afbeelding",
+          "help": "De foto bij berichten, in de profielhero van deze persoon en op hun teamkaart. Laat leeg om initialen te tonen."
+        },
+        "bio": {
+          "label": "Bio",
+          "help": "Een korte biografie in de profielhero van deze persoon, en op hun teamkaart als die module bio’s toont."
+        },
+        "role": {
+          "label": "Rol",
+          "help": "De functie of rol onder de naam, bijvoorbeeld ‘Senior engineer’.",
+          "problems": {
+            "MAX_LENGTH": "Houd de rol op maximaal {limit} tekens."
+          }
+        },
+        "socialLinks": {
+          "label": "Sociale links",
+          "help": "Links naar sociale profielen, als pictogrammen getoond in de profielhero van deze persoon en op hun teamkaart."
+        },
+        "profilePage": {
+          "label": "Profielpagina",
+          "help": "Een optionele link voor de naamregel van deze persoon."
+        }
+      }
+    },
+    "block_faq": {
+      "title": "Veelgestelde vraag",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een duidelijke naam om dit terug te vinden. Alleen jij ziet die."
+        },
+        "question": {
+          "label": "Vraag",
+          "help": "De vraag zoals een bezoeker die zou stellen.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Vul de vraag in."
+          }
+        },
+        "answer": {
+          "label": "Antwoord",
+          "help": "Het antwoord, met vet, cursief, lijsten en links.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Beantwoord de vraag."
+          }
+        }
+      }
+    },
+    "block_testimonial": {
+      "title": "Getuigenis",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een duidelijke naam om dit terug te vinden. Alleen jij ziet die."
+        },
+        "name": {
+          "label": "Naam",
+          "help": "Wie het zei.",
+          "problems": {
+            "REQUIRED": "Vul in wie het zei."
+          }
+        },
+        "quote": {
+          "label": "Citaat",
+          "help": "Hun woorden, zonder aanhalingstekens. De site voegt die toe.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Een getuigenis heeft het citaat nodig."
+          }
+        },
+        "role": {
+          "label": "Rol",
+          "help": "Eén regel onder de naam: een functie, een bedrijf of beide, geschreven zoals je het wilt tonen."
+        },
+        "image": {
+          "label": "Afbeelding",
+          "help": "Een afbeelding bij deze getuigenis, niet per se een portret. Zonder afbeelding toont de site de initialen."
+        },
+        "link": {
+          "label": "Link",
+          "help": "Optioneel. Maakt van de naam een link, bijvoorbeeld naar hun site of een case study."
+        }
+      }
+    },
+    "block_feature": {
+      "title": "Functiekaart",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een duidelijke naam om dit terug te vinden. Alleen jij ziet die."
+        },
+        "headingBlock": {
+          "label": "Kop",
+          "help": "De kop van de kaart en de ondersteunende regel.",
+          "problems": {
+            "HEADING_BLOCK_REQUIRED": "Voeg een kop toe."
+          }
+        },
+        "icon": {
+          "label": "Pictogram",
+          "help": "Het pictogram van deze kaart als die geen afbeelding heeft.",
+          "options": {
+            "CODE": "Code",
+            "LAYERS": "Lagen",
+            "CPU": "Processor",
+            "WRENCH": "Moersleutel",
+            "SETTINGS": "Instellingen",
+            "ROCKET": "Raket",
+            "ZAP": "Bliksem",
+            "TARGET": "Doelwit",
+            "CHART": "Grafiek",
+            "TRENDING_UP": "Stijgende trend",
+            "SEARCH": "Zoeken",
+            "CHECK": "Vinkje",
+            "SHIELD_CHECK": "Schild",
+            "LOCK": "Slot",
+            "CLOCK": "Klok",
+            "CLOUD": "Wolk",
+            "GRID": "Raster",
+            "PALETTE": "Palet",
+            "STAR": "Ster",
+            "LIGHTBULB": "Gloeilamp",
+            "BOOK": "Boek",
+            "PEN": "Pen",
+            "USERS": "Mensen",
+            "COMMENT": "Tekstballon",
+            "MAIL": "Envelop",
+            "PHONE": "Telefoon",
+            "SMILE": "Glimlach",
+            "HEART": "Hart",
+            "GLOBE": "Wereldbol",
+            "MAP_PIN": "Kaartspeld",
+            "CAMERA": "Camera"
+          },
+          "problems": {
+            "FEATURE_VISUAL_REQUIRED": "Voeg een pictogram of afbeelding toe zodat de kaart iets toont."
+          }
+        },
+        "image": {
+          "label": "Afbeelding",
+          "help": "De afbeelding van deze kaart, bijgesneden tot de vorm die de functiemodule kiest. Die gaat voor het pictogram.",
+          "problems": {
+            "FEATURE_VISUAL_REQUIRED": "Voeg een pictogram of afbeelding toe zodat de kaart iets toont."
+          }
+        },
+        "link": {
+          "label": "Link",
+          "help": "Waar deze kaart naartoe linkt, als dat zo is."
+        }
+      }
+    },
+    "link": {
+      "title": "Link",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een duidelijke naam om dit terug te vinden. Alleen jij ziet die."
+        },
+        "label": {
+          "label": "Linktekst",
+          "help": "De linktekst die lezers zien overal waar deze link wordt gebruikt.",
+          "problems": {
+            "LINK_LABEL_REQUIRED": "Vul een linktekst in.",
+            "MAX_LENGTH": "Houd elke linktekst op maximaal {limit} tekens."
+          }
+        },
+        "linkType": {
+          "label": "Gaat naar",
+          "help": "Een pagina op je site, of een webadres daarbuiten.",
+          "options": {
+            "INTERNAL": "Een pagina op deze site",
+            "EXTERNAL": "Een webadres"
+          }
+        },
+        "internalReference": {
+          "label": "Pagina",
+          "help": "De pagina waar deze link naartoe gaat.",
+          "problems": {
+            "LINK_INTERNAL_PAGE_REQUIRED": "Kies een pagina."
+          }
+        },
+        "url": {
+          "label": "Webadres",
+          "help": "Het volledige webadres, inclusief https://."
+        },
+        "openInNewTab": {
+          "label": "Openen in een nieuw tabblad",
+          "help": "Opent de link in een nieuw tabblad in plaats van de pagina te verlaten."
+        }
+      }
+    },
+    "settings_site": {
+      "title": "Sitegegevens",
+      "fields": {
+        "title": {
+          "label": "Sitenaam",
+          "help": "De naam van je site, gebruikt overal waar de site zichzelf noemt."
+        },
+        "currency": {
+          "label": "Valuta",
+          "help": "De valuta waarin elke prijs op de site wordt getoond."
+        },
+        "pricePeriodSuffix": {
+          "label": "Tekst bij prijsperiodes",
+          "help": "Hoe elke factuurperiode na een prijs in elke prijsmodule luidt, in de taal van de lezer. Een lege periode gebruikt de ingebouwde tekst.",
+          "fields": {
+            "ONE_TIME": {
+              "label": "Eenmalig",
+              "help": "Getoond na een eenmalige prijs, bijvoorbeeld ‘eenmalig’."
+            },
+            "HOUR": {
+              "label": "Uur",
+              "help": "Getoond na een uurprijs, bijvoorbeeld ‘/uur’."
+            },
+            "SESSION": {
+              "label": "Sessie",
+              "help": "Getoond na een prijs per sessie, bijvoorbeeld ‘/sessie’."
+            },
+            "MONTH": {
+              "label": "Maand",
+              "help": "Getoond na een maandprijs, bijvoorbeeld ‘/maand’."
+            },
+            "YEAR": {
+              "label": "Jaar",
+              "help": "Getoond na een jaarprijs, bijvoorbeeld ‘/jaar’."
+            }
+          }
+        }
+      }
+    },
+    "socialProfile": {
+      "title": "Sociaal profiel",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "De opgeslagen link waar dit profiel naar verwijst."
+        },
+        "platform": {
+          "label": "Platform",
+          "help": "Welk sociaal netwerk dit is, zodat het juiste pictogram verschijnt.",
+          "options": {
+            "X": "X",
+            "GITHUB": "GitHub",
+            "LINKEDIN": "LinkedIn",
+            "YOUTUBE": "YouTube",
+            "INSTAGRAM": "Instagram",
+            "MASTODON": "Mastodon",
+            "BLUESKY": "Bluesky",
+            "FACEBOOK": "Facebook",
+            "THREADS": "Threads",
+            "RSS": "RSS-feed"
+          }
+        }
+      }
+    },
+    "localizedImageWithAlt": {
+      "title": "Afbeelding",
+      "fields": {
+        "alt": {
+          "label": "Alternatieve tekst",
+          "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        }
+      }
+    },
+    "moduleHeadingBlock": {
+      "title": "Kopblok",
+      "fields": {
+        "heading": {
+          "label": "Kop",
+          "help": "De kop die lezers zien. Selecteer woorden en druk op Markeren om ze te laten opvallen."
+        },
+        "supportingText": {
+          "label": "Ondersteunende tekst",
+          "help": "Een optionele regel onder de kop."
+        }
+      }
+    },
+    "groups": {
+      "CONTENT": "Inhoud",
+      "APPEARANCE": "Weergave"
+    },
+    "groupsLabel": "Velden om te tonen",
+    "rules": {
+      "REQUIRED": "Vul dit in.",
+      "MIN": "Hier zijn er minstens {limit} nodig.",
+      "MAX": "Hier zijn er maximaal {limit} toegestaan.",
+      "MAX_LENGTH": "Gebruik maximaal {limit} tekens.",
+      "UNIQUE": "Verwijder het dubbele item.",
+      "INTEGER": "Vul een heel getal in.",
+      "PRECISION": "Gebruik maximaal {limit} decimalen.",
+      "URI": "Vul een volledig webadres in, inclusief https://.",
+      "MEMBER_TYPE_DECLARED": "Dit soort item kan hier niet staan.",
+      "ARRAY_TYPE_AT_MOST_ONCE": "Elk soort kan maar één keer worden toegevoegd.",
+      "DEFAULT_LANGUAGE_FILLED": "Vul dit in voor de hoofdtaal van je site.",
+      "EMBED_URL": "Vul het adres in van iets dat hier kan worden ingesloten.",
+      "IMAGE_ALT_FILLED": "Beschrijf de afbeelding voor mensen die die niet kunnen zien.",
+      "LANDING_SLUG": "Gebruik alleen kleine letters, cijfers en koppeltekens.",
+      "LEGAL_DOCUMENT_SLUG": "Gebruik alleen kleine letters, cijfers en koppeltekens.",
+      "MAX_WORDS": "Gebruik maximaal {limit} woorden.",
+      "MODULES_ENTITLED": "Een van deze secties zit niet in je abonnement.",
+      "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Maak de oude prijs hoger dan de prijs.",
+      "PRICING_PRICE_PERIODS_UNIQUE": "Gebruik elke factuurperiode maar één keer.",
+      "PRICING_SINGLE_HIGHLIGHTED_TIER": "Laat maximaal één abonnement opvallen.",
+      "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Kies hoe vaak dit abonnement wordt gefactureerd.",
+      "PRICING_TIER_PRICE_LABEL_REQUIRED": "Vul in hoe de prijs luidt.",
+      "TABLE_COLUMN_COUNT": "Geef elke rij hetzelfde aantal kolommen.",
+      "TIMELINE_HORIZONTAL_ITEM_CAP": "Een tijdlijn naast elkaar heeft ruimte voor minder stappen. Verwijder er een paar of zet ze onder elkaar.",
+      "TIMELINE_MARKER_REQUIRED": "Geef elke stap een markering.",
+      "CTA_ACTION_VARIANT_UNIQUE": "Geef elke knop een andere stijl.",
+      "CTA_PRIMARY_ACTION_FIRST": "Zet de hoofdknop vooraan.",
+      "HERO_IMAGE_REQUIRED": "Voeg een afbeelding toe voor deze opmaak.",
+      "HERO_PINNED_POST_REQUIRED": "Kies het bericht dat wordt uitgelicht.",
+      "MODULE_ONCE_PER_PAGE": "Deze sectie kan maar één keer per pagina voorkomen.",
+      "HEADING_BLOCK_REQUIRED": "Voeg een kop toe.",
+      "CTA_IMAGE_REQUIRED": "Voeg een afbeelding toe voor deze opmaak.",
+      "CTA_BAND_TONE_CONTRASTS": "Kies een kleur die afsteekt tegen de sectie erachter.",
+      "POST_CAROUSEL_FILLS_ROW": "Toon genoeg berichten om een rij te vullen.",
+      "PINNED_POSTS_REQUIRED": "Kies de berichten die worden getoond.",
+      "FEATURED_POST_LIMIT_REQUIRED": "Kies hoeveel berichten worden uitgelicht.",
+      "LINK_ADDRESS": "Vul een volledig webadres in, inclusief https://.",
+      "TIMELINE_ITEM_BODY_LENGTH": "Kort de tekst van deze stap in zodat die past.",
+      "FEATURE_VISUAL_REQUIRED": "Voeg een pictogram of afbeelding toe.",
+      "LINK_LABEL_REQUIRED": "Vul een linktekst in.",
+      "LINK_INTERNAL_PAGE_REQUIRED": "Kies een pagina.",
+      "REDIRECT_SOURCE_NOT_HOME": "De homepage kan niet worden doorgestuurd.",
+      "REDIRECT_SITE_PATH": "Vul een adres op deze site in dat met / begint.",
+      "REDIRECT_DESTINATION_DIFFERS": "Stuur bezoekers naar een ander adres dan waar ze begonnen."
     }
   }
 }

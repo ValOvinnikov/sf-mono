@@ -23,6 +23,8 @@ function qaEmail(...parts: string[]): string {
   return `qa.${parts.join('.')}@${QA_EMAIL_DOMAIN}`.toLowerCase();
 }
 
+export const QA_SITELESS_EMAIL = qaEmail('siteless');
+
 function tenantMember(
   tenant: TTenant,
   membershipRole: TMembershipRole,

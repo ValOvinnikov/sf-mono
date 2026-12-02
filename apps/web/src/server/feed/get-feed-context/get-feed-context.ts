@@ -3,7 +3,7 @@ import {
   routes,
   type TMaybeUndefined,
 } from '@shinefold/config';
-import type { TFeedPost, TTenantSanityContext } from '@shinefold/service';
+import type { TFeedPost, TTenantContentContext } from '@shinefold/service';
 import { routing } from '@web/i18n/routing';
 import { getTenantBaseUrl } from '@web/server/tenant/tenant-base-url/tenant-base-url';
 import { getHostTenantSanityContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
@@ -12,7 +12,7 @@ import { toLocalizedPathname } from '@web/utils/to-localized-pathname';
 import { hasLocale } from 'next-intl';
 
 export type TFeedContext = {
-  tenant: TTenantSanityContext;
+  tenant: TTenantContentContext;
   language: string;
   toLocalizedUrl: (href: string) => string;
   toRssItem: (post: TFeedPost) => TRssItem;

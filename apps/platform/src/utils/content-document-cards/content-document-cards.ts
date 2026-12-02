@@ -1,0 +1,37 @@
+import type { TFieldGroup } from '@shinefold/config/constants';
+import type { TDocumentType, TFieldset } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+
+export type TContentDocumentCard = {
+  key: string;
+  fieldset: TMaybeUndefined<TFieldset>;
+  fieldNames: readonly string[];
+};
+
+const MAIN_CARD_KEY = '';
+
+export const contentDocumentCards = (
+  { fields, fieldsets = [], groups = [] }: TDocumentType,
+  group: TMaybeUndefined<TFieldGroup>,
+): readonly TContentDocumentCard[] =>
+  fields
+    .filter((field) => !group || (field.group ?? groups[0]) === group)
+    .reduce<readonly TContentDocumentCard[]>((cards, field) => {
+      const key = field.fieldset ?? MAIN_CARD_KEY;
+      const existing = cards.find((card) => card.key === key);
+
+      return existing
+        ? cards.map((card) =>
+            card === existing
+              ? { ...card, fieldNames: [...card.fieldNames, field.name] }
+              : card,
+          )
+        : [
+            ...cards,
+            {
+              key,
+              fieldset: fieldsets.find(({ name }) => name === key),
+              fieldNames: [field.name],
+            },
+          ];
+    }, []);

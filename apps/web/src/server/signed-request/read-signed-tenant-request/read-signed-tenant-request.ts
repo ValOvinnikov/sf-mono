@@ -1,8 +1,11 @@
 import type { TMaybeUndefined } from '@shinefold/config';
 import { HTTP_STATUS, type THttpStatus } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
-import type { TTenantSanityCredentials } from '@shinefold/db/queries/tenants/get-tenant-sanity-credentials/get-tenant-sanity-credentials';
 import { isUndefined } from '@shinefold/utils/primitives';
+import {
+  toTenantContentContext,
+  type TTenantRowContentContext,
+} from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { readSignedRequestBody } from '@web/server/signed-request/read-signed-request-body/read-signed-request-body';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
 import { logger } from '@web/utils/logger/logger';
@@ -10,7 +13,7 @@ import type { NextResponse } from 'next/server';
 import type { z } from 'zod';
 
 export type TSignedTenantRequest<TBody> =
-  { refusal: NextResponse } | { body: TBody; tenant: TTenantSanityCredentials };
+  { refusal: NextResponse } | { body: TBody; tenant: TTenantRowContentContext };
 
 export type TSignedTenantRequestOptions = {
   secret: TMaybeUndefined<string>;
@@ -50,9 +53,12 @@ export const readSignedTenantRequest = async <
   }
   const body = parsedBody.data;
 
-  let tenant;
+  let tenant: TMaybeUndefined<TTenantRowContentContext>;
   try {
-    tenant = await queries.tenants.getTenantSanityCredentials(body.tenantId);
+    const row = await queries.tenants.getTenantById(body.tenantId, {
+      includeArchived: true,
+    });
+    tenant = row && toTenantContentContext(row, false);
   } catch (error) {
     logger.error(log.TENANT_LOOKUP_FAILED, {
       tenantId: body.tenantId,

@@ -10,6 +10,8 @@ export interface ISanityImageHotspot {
   width: number;
 }
 
+export type TImageFocalPoint = Pick<ISanityImageHotspot, 'x' | 'y'>;
+
 export interface ISanityImageCrop {
   top: number;
   bottom: number;

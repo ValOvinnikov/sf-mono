@@ -13,7 +13,10 @@ import {
   arrangeSignedWritableTenant,
   MOCK_SUSPENDED_WRITABLE_TENANT,
 } from '@worker/testing/signed-tenant-request/fixtures';
-import { MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  mockPostgresTenant,
+  MOCK_TENANT_ID,
+} from '@worker/testing/tenant/fixtures';
 import { logger } from '@worker/utils/logger/logger';
 import { seedCookieStatements } from '@worker/workflows/seed-cookie-statements';
 import { start } from 'workflow/api';
@@ -64,6 +67,18 @@ describe('POST /api/cookie-statement/seed', () => {
     const response = await POST(seedRequest());
 
     expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
+  });
+
+  it('starts the seed run for a Postgres tenant', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+    const response = await POST(seedRequest());
+
+    expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
+    expect(start).toHaveBeenCalledWith(seedCookieStatements, [
+      MOCK_TENANT_ID,
+      MOCK_LOCALES,
+    ]);
   });
 
   it.each([

@@ -14,6 +14,7 @@ import { contentChangeBodySchema } from '@web/server/revalidate/content-change-b
 import { purgeRevalidatedCache } from '@web/server/revalidate/purge-revalidated-cache/purge-revalidated-cache';
 import { recordTenantActivity } from '@web/server/revalidate/record-tenant-activity/record-tenant-activity';
 import { resolveWebhookTenant } from '@web/server/revalidate/resolve-webhook-tenant/resolve-webhook-tenant';
+import { runPostSideEffects } from '@web/server/revalidate/run-post-side-effects/run-post-side-effects';
 import { toRevalidateWebhookBody } from '@web/server/revalidate/to-revalidate-webhook-body/to-revalidate-webhook-body';
 import { env } from '@web/utils/env/env';
 import { logger } from '@web/utils/logger/logger';
@@ -86,9 +87,16 @@ export async function POST(request: Request): Promise<NextResponse> {
     tenantId,
     tenant,
   });
+  const bookmarksRemoved = await runPostSideEffects({
+    operation,
+    type,
+    id,
+    tenantId,
+    tenant,
+  });
 
   return NextResponse.json(
-    { revalidated, pathPurged, type, id },
+    { revalidated, pathPurged, type, id, bookmarksRemoved },
     { status: HTTP_STATUS.OK },
   );
 }

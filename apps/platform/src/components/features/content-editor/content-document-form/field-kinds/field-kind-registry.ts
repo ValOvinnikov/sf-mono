@@ -1,0 +1,38 @@
+import { BooleanField } from '@platform/components/features/content-editor/content-document-form/field-kinds/boolean-field/boolean-field';
+import { ChoiceDropdownField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-dropdown-field/choice-dropdown-field';
+import { ChoiceRadioField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-radio-field/choice-radio-field';
+import { ChoiceSegmentedField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-segmented-field/choice-segmented-field';
+import { ComingSoonField } from '@platform/components/features/content-editor/content-document-form/field-kinds/coming-soon-field/coming-soon-field';
+import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
+import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
+import { StringField } from '@platform/components/features/content-editor/content-document-form/field-kinds/string-field/string-field';
+import { TextField } from '@platform/components/features/content-editor/content-document-form/field-kinds/text-field/text-field';
+import { UrlField } from '@platform/components/features/content-editor/content-document-form/field-kinds/url-field/url-field';
+import {
+  CONTENT_FIELD_KIND,
+  type TContentFieldKind,
+} from '@platform/constants/content-editor';
+import type { ComponentType } from 'react';
+
+export const FIELD_KIND_COMPONENTS = {
+  [CONTENT_FIELD_KIND.STRING]: StringField,
+  [CONTENT_FIELD_KIND.TEXT]: TextField,
+  [CONTENT_FIELD_KIND.NUMBER]: NumberField,
+  [CONTENT_FIELD_KIND.URL]: UrlField,
+  [CONTENT_FIELD_KIND.BOOLEAN]: BooleanField,
+  [CONTENT_FIELD_KIND.CHOICE_DROPDOWN]: ChoiceDropdownField,
+  [CONTENT_FIELD_KIND.CHOICE_RADIO]: ChoiceRadioField,
+  [CONTENT_FIELD_KIND.CHOICE_SEGMENTED]: ChoiceSegmentedField,
+  [CONTENT_FIELD_KIND.CHOICE_TILES]: ComingSoonField,
+  [CONTENT_FIELD_KIND.SLUG]: ComingSoonField,
+  [CONTENT_FIELD_KIND.DATETIME]: ComingSoonField,
+  [CONTENT_FIELD_KIND.REFERENCE]: ComingSoonField,
+  [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ComingSoonField,
+  [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ComingSoonField,
+  [CONTENT_FIELD_KIND.IMAGE]: ComingSoonField,
+  [CONTENT_FIELD_KIND.RICH_TEXT]: ComingSoonField,
+  [CONTENT_FIELD_KIND.CODE]: ComingSoonField,
+} as const satisfies Record<
+  Exclude<TContentFieldKind, typeof CONTENT_FIELD_KIND.GROUP>,
+  ComponentType<TFieldKindProps>
+>;
