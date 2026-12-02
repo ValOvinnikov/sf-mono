@@ -1,9 +1,9 @@
 import type { ISanityImage } from '@shinefold/config';
+import { MOCK_IMAGE_ASSET_UPDATED_AT } from '@shinefold/service/testing/shared/image';
 import { STATIC_SANITY_IMAGE_BASE_URL } from '@web/testing/providers';
 
 const MOCK_IMAGE_ASSET_ID =
   'image-6205dacc42424f7a83d8e20a7000d895f7cdc7dd-2400x1260-png';
-const MOCK_IMAGE_ASSET_UPDATED_AT = '2026-05-06T07:08:09.000Z';
 
 export const mockSanityImage = ({
   assetId = MOCK_IMAGE_ASSET_ID,

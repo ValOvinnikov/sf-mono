@@ -6,7 +6,10 @@ import {
 } from '@shinefold/service/testing/store/fixtures';
 import { createStoreDocumentSource } from '@web/server/content-store/store-document-source/store-document-source';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
-import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
+import {
+  MOCK_TENANT_ID,
+  MOCK_TENANT_SANITY_CONTEXT,
+} from '@web/testing/shared/tenant/fixtures';
 
 import { findHostStoreAsset } from './find-host-store-asset';
 
@@ -15,7 +18,12 @@ const { getTenantContentStoreMock } = vi.hoisted(() => ({
 }));
 
 vi.mock('@shinefold/db', () => ({
-  queries: { tenants: { getTenantContentStore: getTenantContentStoreMock } },
+  queries: {
+    tenants: {
+      getTenantContentStore: getTenantContentStoreMock,
+      toTenantSanityCredentials: () => MOCK_TENANT_SANITY_CONTEXT,
+    },
+  },
 }));
 vi.mock('@web/server/tenant/request-tenant/request-tenant');
 vi.mock(

@@ -15766,6 +15766,14 @@
         "file": "apps/web/src/constants/http.ts"
       }
     ],
+    "public, max-age=31536000, s-maxage=31536000, immutable": [
+      {
+        "ref": "CACHE_CONTROL.PUBLIC_IMMUTABLE_CDN",
+        "scope": "app:web",
+        "from": "@web/constants/http",
+        "file": "apps/web/src/constants/http.ts"
+      }
+    ],
     "noindex": [
       {
         "ref": "ROBOTS_DIRECTIVE.NOINDEX",

@@ -10,4 +10,6 @@ export const SHARE_IMAGE_PATH = '/api/share-image';
 
 export const IMAGE_CENTRE = 0.5;
 
+export const SHARE_IMAGE_FOCAL_POINT_DECIMALS = 2;
+
 export const SHARE_IMAGE_BACKGROUND = '#ffffff';

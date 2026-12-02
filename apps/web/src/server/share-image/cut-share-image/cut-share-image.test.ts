@@ -1,26 +1,26 @@
-import { SHARE_IMAGE_SIZE } from '@web/constants/share-image';
+import { IMAGE_CENTRE, SHARE_IMAGE_SIZE } from '@web/constants/share-image';
 import sharp from 'sharp';
 
 import { cutShareImage, toShareImageFrame } from './cut-share-image';
 
-const SQUARE = { width: 1000, height: 1000 };
-const PANORAMA = { width: 4000, height: 1000 };
-const CENTRE = { x: 0.5, y: 0.5 };
-const RED = { r: 255, g: 0, b: 0 };
-const BLUE = { r: 0, g: 0, b: 255 };
-const RED_CHANNEL = 0;
-const BLUE_CHANNEL = 2;
+const MOCK_SQUARE = { width: 1000, height: 1000 };
+const MOCK_PANORAMA = { width: 4000, height: 1000 };
+const MOCK_CENTRE = { x: IMAGE_CENTRE, y: IMAGE_CENTRE };
+const MOCK_RED = { r: 255, g: 0, b: 0 };
+const MOCK_BLUE = { r: 0, g: 0, b: 255 };
+const MOCK_RED_CHANNEL = 0;
+const MOCK_BLUE_CHANNEL = 2;
 
 const twoToneImage = async (): Promise<ArrayBuffer> => {
-  const half = { width: PANORAMA.width / 2, height: PANORAMA.height };
-  const tile = (background: typeof RED) =>
+  const half = { width: MOCK_PANORAMA.width / 2, height: MOCK_PANORAMA.height };
+  const tile = (background: typeof MOCK_RED) =>
     sharp({ create: { ...half, channels: 3, background } })
       .png()
       .toBuffer();
   const file = await sharp({
-    create: { ...PANORAMA, channels: 3, background: RED },
+    create: { ...MOCK_PANORAMA, channels: 3, background: MOCK_RED },
   })
-    .composite([{ input: await tile(BLUE), left: half.width, top: 0 }])
+    .composite([{ input: await tile(MOCK_BLUE), left: half.width, top: 0 }])
     .png()
     .toBuffer();
   return new Uint8Array(file).buffer;
@@ -28,7 +28,7 @@ const twoToneImage = async (): Promise<ArrayBuffer> => {
 
 describe(toShareImageFrame, () => {
   it('keeps the full width of an image taller than the frame', () => {
-    expect(toShareImageFrame(SQUARE, CENTRE)).toEqual({
+    expect(toShareImageFrame(MOCK_SQUARE, MOCK_CENTRE)).toEqual({
       left: 0,
       top: 238,
       width: 1000,
@@ -37,7 +37,7 @@ describe(toShareImageFrame, () => {
   });
 
   it('keeps the full height of an image wider than the frame', () => {
-    expect(toShareImageFrame(PANORAMA, CENTRE)).toEqual({
+    expect(toShareImageFrame(MOCK_PANORAMA, MOCK_CENTRE)).toEqual({
       left: 1048,
       top: 0,
       width: 1905,
@@ -46,20 +46,22 @@ describe(toShareImageFrame, () => {
   });
 
   it('follows the focal point across the image', () => {
-    expect(toShareImageFrame(SQUARE, { x: 0.5, y: 0.3 }).top).toBe(38);
+    expect(
+      toShareImageFrame(MOCK_SQUARE, { x: IMAGE_CENTRE, y: 0.3 }).top,
+    ).toBe(38);
   });
 
   it.each([
-    { edge: 'top', focalPoint: { x: 0.5, y: 0 }, top: 0 },
-    { edge: 'bottom', focalPoint: { x: 0.5, y: 1 }, top: 475 },
+    { edge: 'top', focalPoint: { x: IMAGE_CENTRE, y: 0 }, top: 0 },
+    { edge: 'bottom', focalPoint: { x: IMAGE_CENTRE, y: 1 }, top: 475 },
   ])('stops at the $edge edge of the image', ({ focalPoint, top }) => {
-    expect(toShareImageFrame(SQUARE, focalPoint).top).toBe(top);
+    expect(toShareImageFrame(MOCK_SQUARE, focalPoint).top).toBe(top);
   });
 });
 
 describe(cutShareImage, () => {
   it('answers a JPEG at the share-image size', async () => {
-    const image = await cutShareImage(await twoToneImage(), CENTRE);
+    const image = await cutShareImage(await twoToneImage(), MOCK_CENTRE);
 
     expect(await sharp(image).metadata()).toMatchObject({
       format: 'jpeg',
@@ -69,12 +71,15 @@ describe(cutShareImage, () => {
   });
 
   it.each([
-    { side: 'left', x: 0, shown: RED_CHANNEL, hidden: BLUE_CHANNEL },
-    { side: 'right', x: 1, shown: BLUE_CHANNEL, hidden: RED_CHANNEL },
+    { side: 'left', x: 0, shown: MOCK_RED_CHANNEL, hidden: MOCK_BLUE_CHANNEL },
+    { side: 'right', x: 1, shown: MOCK_BLUE_CHANNEL, hidden: MOCK_RED_CHANNEL },
   ])(
     'shows only the $side half for a focal point at that edge',
     async ({ x, shown, hidden }) => {
-      const image = await cutShareImage(await twoToneImage(), { x, y: 0.5 });
+      const image = await cutShareImage(await twoToneImage(), {
+        x,
+        y: IMAGE_CENTRE,
+      });
 
       const { channels } = await sharp(image).stats();
 

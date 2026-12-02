@@ -22,20 +22,36 @@ faker.seed(8364);
 
 const MOCK_ASSET = mockStoreAssetRow();
 const MOCK_FILE_SIZE = { width: 800, height: 800 };
-const OUT_OF_RANGE = '1.5';
+const MOCK_FILE_BACKGROUND = '#808080';
+const MOCK_X = '0.2';
+const MOCK_Y = '0.85';
+const MOCK_CANONICAL_SEARCH = {
+  [SHARE_IMAGE_SEARCH_PARAM.X]: MOCK_X,
+  [SHARE_IMAGE_SEARCH_PARAM.Y]: MOCK_Y,
+  [SHARE_IMAGE_SEARCH_PARAM.VERSION]: MOCK_ASSET.updatedAt.toISOString(),
+};
 
-const requestShareImage = (search: Record<string, string> = {}) =>
-  GET(
+const requestShareImage = (overrides: Record<string, string> = {}) => {
+  const search = new URLSearchParams({
+    ...MOCK_CANONICAL_SEARCH,
+    ...overrides,
+  });
+  return GET(
     new Request(
-      `${MOCK_TENANT_BASE_URL}${SHARE_IMAGE_PATH}/${MOCK_ASSET.id}?${new URLSearchParams(search)}`,
+      `${MOCK_TENANT_BASE_URL}${SHARE_IMAGE_PATH}/${MOCK_ASSET.id}?${search}`,
     ),
     { params: Promise.resolve({ assetId: MOCK_ASSET.id }) },
   );
+};
 
 describe('GET /api/share-image/[assetId]', () => {
   beforeEach(async () => {
     const file = await sharp({
-      create: { ...MOCK_FILE_SIZE, channels: 3, background: '#808080' },
+      create: {
+        ...MOCK_FILE_SIZE,
+        channels: 3,
+        background: MOCK_FILE_BACKGROUND,
+      },
     })
       .png()
       .toBuffer();
@@ -46,19 +62,15 @@ describe('GET /api/share-image/[assetId]', () => {
     vi.mocked(findHostStoreAsset).mockResolvedValue(MOCK_ASSET);
   });
 
-  it('answers a long-lived JPEG cut to the share-image size', async () => {
-    const response = await requestShareImage({
-      [SHARE_IMAGE_SEARCH_PARAM.X]: '0.2',
-      [SHARE_IMAGE_SEARCH_PARAM.Y]: '0.8',
-      [SHARE_IMAGE_SEARCH_PARAM.VERSION]: faker.date.recent().toISOString(),
-    });
+  it('answers a JPEG cut to the share-image size that the CDN keeps', async () => {
+    const response = await requestShareImage();
 
     expect(response.status).toBe(HTTP_STATUS.OK);
     expect(response.headers.get(REQUEST_HEADER.CONTENT_TYPE)).toBe(
       MEDIA_TYPE.JPEG,
     );
     expect(response.headers.get(CACHE_CONTROL_HEADER)).toBe(
-      CACHE_CONTROL.PUBLIC_IMMUTABLE,
+      CACHE_CONTROL.PUBLIC_IMMUTABLE_CDN,
     );
     expect(
       await sharp(Buffer.from(await response.arrayBuffer())).metadata(),
@@ -83,12 +95,29 @@ describe('GET /api/share-image/[assetId]', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it.each([SHARE_IMAGE_SEARCH_PARAM.X, SHARE_IMAGE_SEARCH_PARAM.Y])(
-    'answers 400 for a focal point %s outside the image',
-    async (param) => {
-      const response = await requestShareImage({ [param]: OUT_OF_RANGE });
-
-      expect(response.status).toBe(HTTP_STATUS.BAD_REQUEST);
+  it.each([
+    {
+      case: "a version other than the asset's last change",
+      overrides: {
+        [SHARE_IMAGE_SEARCH_PARAM.VERSION]: faker.date.past().toISOString(),
+      },
     },
-  );
+    {
+      case: 'a focal point finer than the share-image precision',
+      overrides: { [SHARE_IMAGE_SEARCH_PARAM.X]: `${MOCK_X}0001` },
+    },
+    {
+      case: 'a focal point written in a non-canonical form',
+      overrides: { [SHARE_IMAGE_SEARCH_PARAM.Y]: `${MOCK_Y}0` },
+    },
+    {
+      case: 'a focal point outside the image',
+      overrides: { [SHARE_IMAGE_SEARCH_PARAM.X]: '1.5' },
+    },
+  ])('answers 404 for $case without cutting', async ({ overrides }) => {
+    const response = await requestShareImage(overrides);
+
+    expect(response.status).toBe(HTTP_STATUS.NOT_FOUND);
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });
