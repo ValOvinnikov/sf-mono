@@ -14,9 +14,9 @@ import { writeContentDocumentWithReferences } from '@shinefold/db/queries/conten
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { sql } from 'drizzle-orm';
 
-import { withoutFields, withStoredFields } from './kept-stored-fields';
+import { withoutFields } from './kept-stored-fields';
+import { draftDocumentColumns, savedDraftColumns } from './saved-draft-columns';
 
 export type TSaveContentDocumentDraftResult = TResult<
   { revision: number },
@@ -31,11 +31,6 @@ function writeDraft(
   keptFields: readonly string[],
 ) {
   const db = getDb();
-  const draft = {
-    type: document._type,
-    language: document.language ?? null,
-    updatedBy: userId,
-  };
 
   if (isUndefined(revision)) {
     return db
@@ -43,7 +38,7 @@ function writeDraft(
       .values({
         tenantId,
         id: document._id,
-        ...draft,
+        ...draftDocumentColumns(document, userId),
         draft: withoutFields(document, keptFields),
       })
       .onConflictDoNothing()
@@ -52,12 +47,7 @@ function writeDraft(
 
   return db
     .update(contentDocuments)
-    .set({
-      ...draft,
-      draft: withStoredFields(document, keptFields),
-      revision: sql`${contentDocuments.revision} + 1`,
-      updatedAt: new Date(),
-    })
+    .set(savedDraftColumns(document, userId, keptFields))
     .where(liveDocumentAtRevision(tenantId, document._id, revision))
     .returning(writtenDocumentColumns);
 }

@@ -50,7 +50,12 @@ describe(publishContentDocument, () => {
     const result = await publish(revision);
 
     expect(result).toEqual(
-      okResult({ revision: revision + 1, before: undefined, after: draft }),
+      okResult({
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        revision: revision + 1,
+        before: undefined,
+        after: draft,
+      }),
     );
     expect(await readStored()).toMatchObject({
       draft: null,
@@ -69,7 +74,12 @@ describe(publishContentDocument, () => {
     const result = await publish(revision);
 
     expect(result).toEqual(
-      okResult({ revision: revision + 1, before: published, after: draft }),
+      okResult({
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        revision: revision + 1,
+        before: published,
+        after: draft,
+      }),
     );
   });
 

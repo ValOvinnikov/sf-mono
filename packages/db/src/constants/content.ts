@@ -13,3 +13,13 @@ export const CONTENT_SOURCE = {
 } as const;
 
 export type TContentSource = TValueOf<typeof CONTENT_SOURCE>;
+
+export const CONTENT_WRITE_REFUSAL = {
+  REVISION_MOVED: 'REVISION_MOVED',
+  NO_DRAFT: 'NO_DRAFT',
+  IN_TRASH: 'IN_TRASH',
+  ID_TAKEN: 'ID_TAKEN',
+  NOT_FOUND: 'NOT_FOUND',
+} as const;
+
+export type TContentWriteRefusalReason = TValueOf<typeof CONTENT_WRITE_REFUSAL>;

@@ -3,6 +3,11 @@ export type { TContentDocumentLastSave } from './content-document-last-save';
 export type { TContentLanguages } from './content-document-missing-languages';
 export type { TContentDocumentListRow } from './content-document-rows';
 export type { TContentDocumentPublishedCopy } from './content-document-trash';
+export type {
+  TContentDocumentAtRevision,
+  TContentWriteRefusal,
+} from './content-document-write-refusal';
+export * from './copy-modules-for-page';
 export * from './count-content-documents';
 export * from './count-pages-and-posts';
 export * from './count-pages-and-posts-per-tenant';
@@ -24,6 +29,7 @@ export * from './list-starter-content';
 export * from './list-trashed-content-documents';
 export * from './move-content-document-to-trash';
 export * from './publish-content-document';
+export * from './publish-content-documents';
 export * from './remove-starter-content';
 export * from './reorder-section-pages';
 export * from './replace-content-document';
