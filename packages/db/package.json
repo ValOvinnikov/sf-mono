@@ -13,6 +13,7 @@
     "db:seed-tenant": "tsx --conditions=react-server scripts/seed-tenant.ts",
     "db:seed-admin": "tsx --conditions=react-server scripts/seed-admin.ts",
     "db:seed-qa-users": "tsx --conditions=react-server scripts/seed-qa-users/run.ts",
+    "db:seed-qa-tenant": "tsx --conditions=react-server scripts/seed-qa-tenant/run.ts",
     "db:deprovision-tenant": "tsx --conditions=react-server scripts/deprovision-tenant/run.ts",
     "db:invalidate-tenant-cache": "tsx --conditions=react-server scripts/invalidate-tenant-cache/run.ts",
     "db:recheck-tenant-owners": "tsx --conditions=react-server scripts/recheck-tenant-owners/run.ts",

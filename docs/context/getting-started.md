@@ -54,7 +54,7 @@ Scope to one workspace with `pnpm --filter <name>`, e.g.
 
 Manual and Playwright tests run against five dev tenants whose content comes
 from one committed seed. The owner creates the tenants; the seed only fills
-their datasets.
+their content.
 
 | Fixture     | Tenant                          | Content                                                        |
 | ----------- | ------------------------------- | -------------------------------------------------------------- |
@@ -71,8 +71,20 @@ Sanity project:
 SANITY_AUTH_TOKEN=<tenant write token> pnpm --filter @shinefold/studio qa:seed --fixture=GROWTH_EN --project-id=<tenant project id> --dataset=development
 ```
 
-Every document has a fixed id, so a re-run replaces the fixture's documents,
-drops their unpublished drafts and restores them instead of adding copies. The script refuses any dataset but
+For a tenant whose content source is `POSTGRES`, seed the fixture into the
+development database instead, naming the tenant by a domain it serves:
+
+```bash
+DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-tenant -- --fixture=GROWTH_EN --tenant=<domain>
+```
+
+It records the two starter placeholder images as asset rows pointing at the
+site's `/starter-images/` files, writes each fixture document as a published
+copy and raises the tenant's content version. It refuses a tenant on `SANITY`,
+and writes nothing unless `DATABASE_URL`'s host is the development database's.
+
+Every document has a fixed id, so a re-run of either seed replaces the fixture's documents,
+drops their unpublished drafts and restores them instead of adding copies. The Studio script refuses any dataset but
 `development`, the name dev tenants' datasets carry. Fixture content uses the
 `starter.*`, `provisioning.*` and singleton ids provisioning seeds, plus its own
 `qa.*` ids; a test that needs more content adds it under `qa.<issue>.*` and

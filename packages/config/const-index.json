@@ -6832,6 +6832,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/rich-text.ts"
+      },
+      {
+        "ref": "TYPESCRIPT_TYPE.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
       }
     ],
     "strong": [
@@ -7272,6 +7278,30 @@
         "scope": "app:worker",
         "from": "@worker/constants/provisioning",
         "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "_createdAt": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.CREATED_AT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
+    "_updatedAt": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.UPDATED_AT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
+    "_rev": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.REV",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
       }
     ],
     "create": [
@@ -7898,6 +7928,46 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      }
+    ],
+    "string": [
+      {
+        "ref": "TYPESCRIPT_TYPE.STRING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "boolean": [
+      {
+        "ref": "TYPESCRIPT_TYPE.BOOLEAN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "unknown": [
+      {
+        "ref": "TYPESCRIPT_TYPE.UNKNOWN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "never": [
+      {
+        "ref": "TYPESCRIPT_TYPE.NEVER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "null": [
+      {
+        "ref": "TYPESCRIPT_TYPE.NULL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
       }
     ],
     "UNLINKED": [
@@ -15718,6 +15788,14 @@
         "scope": "app:web",
         "from": "@web/constants/icon",
         "file": "apps/web/src/constants/icon.ts"
+      }
+    ],
+    ".svg": [
+      {
+        "ref": "IMAGE_FILE_EXTENSION.SVG",
+        "scope": "app:web",
+        "from": "@web/constants/image",
+        "file": "apps/web/src/constants/image.ts"
       }
     ],
     "internal_pages.secret_missing": [

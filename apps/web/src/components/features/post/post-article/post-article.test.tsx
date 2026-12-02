@@ -1,11 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { ASIDE_KIND, routes, SITE_MESSAGES } from '@shinefold/config';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config/constants';
-import {
-  service,
-  type TPortableTextBody,
-  urlForSanityImage,
-} from '@shinefold/service';
+import { service, type TPortableTextBody } from '@shinefold/service';
 import { errorResult, okResult } from '@shinefold/utils';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { POST_LOG } from '@web/constants/post';
@@ -37,6 +33,7 @@ import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixture
 import { MOCK_TAG_SLUG, mockTag } from '@web/testing/shared/tag/fixtures';
 import { MOCK_TENANT_SANITY_CONTEXT } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
+import { toAuthorImageUrl } from '@web/utils/to-author-image-url';
 import { notFound } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 
@@ -334,16 +331,16 @@ describe(`<${PostArticle.name}/>`, () => {
       expect(authorLink).toHaveAttribute('href', author.profileUrl);
     });
 
-    it('builds the author avatar at a fixed 64x64 crop, not the full-size asset', () => {
-      const expectedAvatarUrl = urlForSanityImage(
-        MOCK_POST_DETAIL_AUTHOR_IMAGE,
-        MOCK_TENANT_SANITY_CONTEXT,
-        { width: 64, height: 64, fit: 'crop', quality: 75 },
-      );
-
+    it('shows the author avatar built for the tenant', () => {
       const avatarImage = screen.getByRole('presentation');
 
-      expect(avatarImage).toHaveAttribute('src', expectedAvatarUrl);
+      expect(avatarImage).toHaveAttribute(
+        'src',
+        toAuthorImageUrl(
+          MOCK_POST_DETAIL_AUTHOR_IMAGE,
+          MOCK_TENANT_SANITY_CONTEXT,
+        ),
+      );
     });
 
     it('renders no Summary button without a summary', () => {
@@ -393,7 +390,7 @@ describe(`<${PostArticle.name}/>`, () => {
     it('starts with the summary card closed', () => {
       const card = screen.queryByRole('region', { name: summaryCardName });
 
-      expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, 'false');
+      expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, String(false));
       expect(card).not.toBeInTheDocument();
     });
 
@@ -409,7 +406,7 @@ describe(`<${PostArticle.name}/>`, () => {
           MOCK_POST_SUMMARY_PARAGRAPH,
         );
 
-        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, 'true');
+        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, String(true));
         expect(summaryButton).toHaveAttribute(ARIA_CONTROLS, card.id);
         expect(summaryParagraph).toBeInTheDocument();
         expect(summaryItems.map((item) => item.textContent)).toEqual(
@@ -423,7 +420,7 @@ describe(`<${PostArticle.name}/>`, () => {
 
         const card = screen.queryByRole('region', { name: summaryCardName });
 
-        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, 'false');
+        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, String(false));
         expect(card).not.toBeInTheDocument();
         expect(summaryButton).toHaveFocus();
       });

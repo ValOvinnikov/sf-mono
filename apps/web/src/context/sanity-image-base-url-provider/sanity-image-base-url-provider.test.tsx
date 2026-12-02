@@ -60,6 +60,20 @@ describe(`<${SanityImageBaseUrlProvider.name}/>`, () => {
     expect(baseUrl).toHaveTextContent(MOCK_OTHER_BASE_URL);
   });
 
+  it('exposes no base URL when given none', () => {
+    renderElement(
+      <SanityImageBaseUrlProvider baseUrl={MOCK_BASE_URL}>
+        <SanityImageBaseUrlProvider baseUrl={undefined}>
+          <ReadBaseUrl />
+        </SanityImageBaseUrlProvider>
+      </SanityImageBaseUrlProvider>,
+    );
+
+    const baseUrl = screen.getByTestId('base-url');
+
+    expect(baseUrl).toBeEmptyDOMElement();
+  });
+
   it('throws when read outside its provider', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
 
