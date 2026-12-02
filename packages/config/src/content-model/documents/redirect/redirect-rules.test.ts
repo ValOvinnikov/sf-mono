@@ -1,4 +1,9 @@
 import { faker } from '@faker-js/faker';
+import {
+  REDIRECT_IS_AUTOMATIC_FIELD,
+  REDIRECT_SOURCE_FIELD,
+} from '@shinefold/config/content-model/fields';
+import { routes } from '@shinefold/config/routes';
 import { ANSWERS_CASE_TITLE } from '@shinefold/config/testing/content-model/case-title';
 import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
 
@@ -6,10 +11,7 @@ import {
   isAutomaticRedirect,
   isDestinationOtherThanSource,
   isNotHomePath,
-  HOME_PATH,
   isSitePath,
-  REDIRECT_IS_AUTOMATIC_FIELD,
-  REDIRECT_SOURCE_FIELD,
 } from './redirect-rules';
 
 faker.seed(8374);
@@ -21,7 +23,7 @@ const HOME_PATH_CASE = 'the home path';
 describe(isSitePath, () => {
   it.each([
     { case: 'no path', value: undefined, expected: true },
-    { case: HOME_PATH_CASE, value: HOME_PATH, expected: true },
+    { case: HOME_PATH_CASE, value: routes.home(), expected: true },
     { case: 'a nested path', value: MOCK_OTHER_PATH, expected: true },
     {
       case: 'a path without a leading slash',
@@ -56,7 +58,7 @@ describe(isSitePath, () => {
 
 describe(isNotHomePath, () => {
   it.each([
-    { case: HOME_PATH_CASE, value: HOME_PATH, expected: false },
+    { case: HOME_PATH_CASE, value: routes.home(), expected: false },
     { case: 'another path', value: MOCK_PATH, expected: true },
     { case: 'no path', value: undefined, expected: true },
   ])(ANSWERS_CASE_TITLE, ({ value, expected }) => {

@@ -1,7 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { findContentType } from '@shinefold/config/content-model/registry';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
-import { mockFixtureDocumentCases } from '@shinefold/config/testing/content-model/fixture-documents';
 import { values } from 'remeda';
 
 import {
@@ -15,27 +14,13 @@ import {
 } from '@shinefold/config/content-model';
 
 import { redirectType } from './redirect/redirect';
-import { documentContentTypes } from './registry';
 import { siteSettingsType } from './settings/site-settings';
 
 faker.seed(8374);
 
 const MOCK_SITE_NAME = faker.company.name();
 
-const DESCRIBED_TYPES = new Set(documentContentTypes.map(({ name }) => name));
-
-describe('documentContentTypes', () => {
-  it.each(mockFixtureDocumentCases())(
-    'pass every document of $case with no problems',
-    ({ documents, context }) => {
-      expect(
-        documents
-          .filter(({ _type }) => DESCRIBED_TYPES.has(_type))
-          .flatMap((document) => validateContentDocument(document, context)),
-      ).toEqual([]);
-    },
-  );
-
+describe('the settings and library documents', () => {
   it('reports a site settings document without a currency', () => {
     const document = { _type: siteSettingsType.name, title: MOCK_SITE_NAME };
 

@@ -1,6 +1,10 @@
 import {
   dropdownField,
   LANGUAGE_FIELD,
+  REDIRECT_DESTINATION_FIELD,
+  REDIRECT_IS_AUTOMATIC_FIELD,
+  REDIRECT_IS_PREFIX_FIELD,
+  REDIRECT_SOURCE_FIELD,
 } from '@shinefold/config/content-model/fields';
 import {
   contentType,
@@ -24,8 +28,6 @@ import {
   isDestinationOtherThanSource,
   isNotHomePath,
   isSitePath,
-  REDIRECT_IS_AUTOMATIC_FIELD,
-  REDIRECT_SOURCE_FIELD,
 } from './redirect-rules';
 
 const DESCRIPTION_ROWS = 3;
@@ -59,7 +61,7 @@ export const redirectType = contentType({
         automaticRedirectUnchanged(),
       ],
     }),
-    field.string('destination', {
+    field.string(REDIRECT_DESTINATION_FIELD, {
       isReadOnly: isAutomaticRedirect,
       rules: [
         rule.required(),
@@ -73,7 +75,7 @@ export const redirectType = contentType({
         automaticRedirectUnchanged(),
       ],
     }),
-    field.boolean('isPrefix', { default: false }),
+    field.boolean(REDIRECT_IS_PREFIX_FIELD, { default: false }),
     field.string('status', {
       options: REDIRECT_STATUS,
       display: FIELD_DISPLAY.RADIO,
