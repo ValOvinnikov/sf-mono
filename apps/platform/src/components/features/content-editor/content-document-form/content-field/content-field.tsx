@@ -5,22 +5,34 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { FIELD_KIND_COMPONENTS } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-registry';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
 import { useContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { useSwitchReveal } from '@platform/components/features/content-editor/content-document-form/use-switch-reveal';
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
 import type { TContentPath } from '@shinefold/config/content-model';
+import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 export type TContentFieldProps = {
   path: TContentPath;
+  isUnderItsSwitch?: boolean;
 };
 
-export const ContentField = ({ path }: TContentFieldProps) => {
+export const ContentField = ({
+  path,
+  isUnderItsSwitch = false,
+}: TContentFieldProps) => {
   const state = useContentField(path);
+  const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
   const copy = useContentFieldCopy(state);
   const t = useTranslations('contentDocumentForm');
   const { archivedNoticeId } = useContentDocumentForm();
 
-  if (!state || !copy || state.isHidden) {
+  if (
+    !state ||
+    !copy ||
+    state.isHidden ||
+    (isRevealedBySwitch && !isUnderItsSwitch)
+  ) {
     return null;
   }
 
@@ -49,6 +61,17 @@ export const ContentField = ({ path }: TContentFieldProps) => {
         onChange={setValue}
         copy={copy}
         access={{ isReadOnly, lockReason, describedBy: archivedNoticeId }}
+        dependentFields={
+          hasLength(dependents)
+            ? dependents.map((name) => (
+                <ContentField
+                  key={name}
+                  path={[...path.slice(0, -1), name]}
+                  isUnderItsSwitch={true}
+                />
+              ))
+            : undefined
+        }
       />
     </div>
   );

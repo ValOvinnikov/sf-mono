@@ -77,7 +77,15 @@ of epic #8390.
   rules, and the form renders every field through it, so a view that places
   fields itself behaves the same.
 - `isHidden` and `isReadOnly` are evaluated on every change; a hidden field
-  keeps its value. A field whose named type is a module the plan leaves out,
+  keeps its value.
+- A switch reveals the fields that depend on it: a sibling in the same card
+  that is hidden while the switch is off and shown while it is on renders
+  indented under the switch (`fields/revealing-switch-field/`), not in its own
+  place. The dependents are found by evaluating each sibling's `isHidden`
+  with the switch off and on (`utils/switch-dependents/`). The switch carries
+  `aria-expanded` and `aria-controls` naming the group; turning it off keeps
+  the fields' values, and a locked or read-only switch leaves them as they
+  are. A field whose named type is a module the plan leaves out,
   or whose feature is off, is locked with that reason.
 - A `LOCALIZED` field reads and writes the default language's value, through
   `useContentField`, which takes the language from the provider.
