@@ -1,15 +1,11 @@
 import { getDb } from '@shinefold/db/client';
 import { translationsOf } from '@shinefold/db/queries/content-documents/translation-group';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { and, eq, exists, type SQL, sql } from 'drizzle-orm';
+import { and, eq, exists, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
 const translationMembers = alias(contentDocuments, 'translation_members');
 const entry = sql.identifier('entry');
-
-export function asJsonb(value: unknown): SQL {
-  return sql`${JSON.stringify(value)}::jsonb`;
-}
 
 export function translationsKeepingLiveEntries(
   tenantId: string,

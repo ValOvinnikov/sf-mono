@@ -344,7 +344,8 @@
         "CONTACT_FORM": "Contactformulier",
         "READER_ACCOUNTS": "Lezersaccounts en bladwijzers",
         "NEWSLETTER_SUBSCRIBERS": "Inbegrepen nieuwsbriefabonnees",
-        "TAKEAWAYS_PER_MONTH": "AI-kernpunten per maand"
+        "TAKEAWAYS_PER_MONTH": "AI-kernpunten per maand",
+        "IMAGE_STORAGE": "Opslag voor afbeeldingen"
       }
     }
   },

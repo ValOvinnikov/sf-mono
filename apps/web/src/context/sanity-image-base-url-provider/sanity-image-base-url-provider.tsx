@@ -8,7 +8,7 @@ const SanityImageBaseUrlContext =
   createContext<TMaybeUndefined<string>>(undefined);
 
 export interface ISanityImageBaseUrlProviderProps {
-  baseUrl: string;
+  baseUrl: TMaybeUndefined<string>;
   children: ReactNode;
 }
 

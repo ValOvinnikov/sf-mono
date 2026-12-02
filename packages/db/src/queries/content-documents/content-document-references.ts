@@ -32,7 +32,7 @@ export async function writeContentDocumentWithReferences(
   const [row] = await db
     .with(
       written,
-      ...contentDocumentReferenceCtes(written, document, referenceWrite),
+      ...contentDocumentReferenceCtes(written, [document], referenceWrite),
       ...raisedVersions,
     )
     .select({ revision: written.revision })

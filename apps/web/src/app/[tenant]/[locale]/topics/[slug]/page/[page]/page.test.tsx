@@ -17,9 +17,7 @@ const MOCK_TOPIC_SLUG = faker.lorem.slug();
 
 vi.mock('@web/server/request-context/request-context');
 
-vi.mock('@web/metadata/topic-metadata', () => ({
-  buildTopicMetadata: vi.fn(),
-}));
+vi.mock('@web/metadata/topic-metadata/build-topic-metadata');
 
 vi.mock('@web/components/pages/topic-page', () => ({
   TopicPage: ({ slug, page }: { slug: string; page: number }) => (

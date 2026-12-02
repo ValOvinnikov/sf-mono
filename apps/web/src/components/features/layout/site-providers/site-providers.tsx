@@ -1,5 +1,8 @@
 import { CAPABILITY, SITE_MESSAGES_BY_LOCALE } from '@shinefold/config';
-import { getSanityImageBaseUrl } from '@shinefold/service';
+import {
+  getSanityImageBaseUrl,
+  isTenantStoreContext,
+} from '@shinefold/service';
 import { ConsentPreferencesDialog } from '@web/components/shared/consent-preferences-dialog';
 import { BusyStyleProvider } from '@web/context/busy-style-provider';
 import { ConsentPreferencesProvider } from '@web/context/consent-preferences-provider';
@@ -48,7 +51,13 @@ export const SiteProviders = async ({ children }: ISiteProvidersProps) => {
   );
 
   return (
-    <SanityImageBaseUrlProvider baseUrl={getSanityImageBaseUrl(sanityContext)}>
+    <SanityImageBaseUrlProvider
+      baseUrl={
+        isTenantStoreContext(sanityContext)
+          ? undefined
+          : getSanityImageBaseUrl(sanityContext)
+      }
+    >
       {/* locale, now and timeZone are passed explicitly so the provider never resolves them dynamically, keeping the page static. */}
       <NextIntlClientProvider
         locale={locale}

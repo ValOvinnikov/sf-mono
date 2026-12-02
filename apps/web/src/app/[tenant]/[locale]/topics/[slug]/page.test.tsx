@@ -20,9 +20,7 @@ vi.mock('@web/components/pages/topic-page', () => ({
   ),
 }));
 
-vi.mock('@web/metadata/topic-metadata', () => ({
-  buildTopicMetadata: vi.fn(),
-}));
+vi.mock('@web/metadata/topic-metadata/build-topic-metadata');
 
 const setup = customRenderAsync(TopicDetailPage, { params });
 

@@ -4,6 +4,7 @@ import type { TUser } from '@shinefold/db/schema';
 import {
   insertTestContentDocument,
   readTestContentDocument,
+  readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestUser,
@@ -51,12 +52,27 @@ export function useContentEditorTestDb() {
     await db().delete(schema.users);
   });
 
+  function readAllStored(tenantId: string = tenant().id) {
+    return readTestContentDocuments(db(), tenantId);
+  }
+
   return {
     db,
     tenant,
     editor: () => editor,
     readStored: (tenantId: string = tenant().id) =>
       readTestContentDocument(db(), tenantId),
+    readAllStored,
+    expectNothingWritten: async <TResult>(
+      act: () => Promise<TResult>,
+      tenantId: string = tenant().id,
+    ): Promise<TResult> => {
+      const before = await readAllStored(tenantId);
+      const result = await act();
+      expect(await readAllStored(tenantId)).toEqual(before);
+
+      return result;
+    },
     storeAtRevision: (
       copies: TTestContentCopies,
       tenantId: string = tenant().id,

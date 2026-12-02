@@ -11,8 +11,8 @@ import {
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  useTestTenant,
   readTestContentVersion,
+  useTestTenant,
 } from '@shinefold/db/testing/test-tenant';
 import { eq } from 'drizzle-orm';
 

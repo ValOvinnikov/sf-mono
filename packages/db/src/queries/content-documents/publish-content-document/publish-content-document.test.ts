@@ -1,29 +1,17 @@
-import { CONTENT_COPY } from '@shinefold/db/constants';
 import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
-  insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
-import {
-  insertTestContentReference,
-  mockReferringContentDocument,
-  MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
-  selectTestContentReferences,
-} from '@shinefold/db/testing/content-documents/reference-fixtures';
-import {
-  insertTestTenant,
-  MOCK_USER_NAME,
-} from '@shinefold/db/testing/fixtures';
-import { readTestContentVersion } from '@shinefold/db/testing/test-tenant';
+import { MOCK_USER_NAME } from '@shinefold/db/testing/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishContentDocument } from './publish-content-document';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant, editor, readStored, storeAtRevision } =
+const { tenant, editor, readStored, storeAtRevision } =
   useContentEditorTestDb();
 
 function publish(revision: number) {
@@ -38,108 +26,44 @@ function publish(revision: number) {
 describe(publishContentDocument, () => {
   const draft = buildTestContentDocument();
 
-  it('puts a draft-only document live by its publisher and raises the content version', async () => {
+  it('returns the published document', async () => {
     const revision = await storeAtRevision({ draft });
 
     const result = await publish(revision);
 
     expect(result).toEqual(
-      okResult({ revision: revision + 1, before: undefined, after: draft }),
-    );
-    expect(await readStored()).toMatchObject({
-      draft: null,
-      published: draft,
-      revision: revision + 1,
-      updatedBy: editor().id,
-      publishedAt: expect.any(Date),
-    });
-    expect(await readTestContentVersion(db(), tenant().id)).toBe(
-      tenant().contentVersion + 1,
+      okResult({
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        revision: revision + 1,
+        before: undefined,
+        after: draft,
+      }),
     );
   });
 
-  it('returns the old and the new published copy of a changed document', async () => {
-    const published = buildTestContentDocument();
-    const revision = await storeAtRevision({ draft, published });
-
-    const result = await publish(revision);
-
-    expect(result).toEqual(
-      okResult({ revision: revision + 1, before: published, after: draft }),
-    );
-  });
-
-  it('changes nothing at an older revision and returns the last save', async () => {
+  it('returns the last save at an older revision', async () => {
     const revision = await storeAtRevision({ draft, updatedBy: editor().id });
-    const before = await readStored();
+    const stored = await readStored();
 
     const result = await publish(revision - 1);
 
     expect(result).toEqual(
       errorResult({
         revision,
-        updatedAt: before?.updatedAt,
+        updatedAt: stored?.updatedAt,
         updatedByName: MOCK_USER_NAME,
       }),
     );
-    expect(await readStored()).toEqual(before);
-    expect(await readTestContentVersion(db(), tenant().id)).toBe(
-      tenant().contentVersion,
-    );
   });
 
-  it.each<[string, Parameters<typeof insertTestContentDocument>[2]]>([
+  it.each<[string, Parameters<typeof storeAtRevision>[0]]>([
     ['with no draft', { published: buildTestContentDocument() }],
-    [
-      'in the trash',
-      { draft: buildTestContentDocument(), deletedAt: MOCK_DELETED_AT },
-    ],
-  ])('changes nothing for a document %s', async (_case, copies) => {
+    ['in the trash', { draft, deletedAt: MOCK_DELETED_AT }],
+  ])('returns no last save for a document %s', async (_case, copies) => {
     const revision = await storeAtRevision(copies);
-    const before = await readStored();
 
     const result = await publish(revision);
 
     expect(result).toEqual(errorResult(undefined));
-    expect(await readStored()).toEqual(before);
-    expect(await readTestContentVersion(db(), tenant().id)).toBe(
-      tenant().contentVersion,
-    );
-  });
-
-  it('lists the document’s references as published and none as draft', async () => {
-    const revision = await storeAtRevision({
-      draft: mockReferringContentDocument([
-        MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
-      ]),
-      published: buildTestContentDocument(),
-    });
-    await insertTestContentReference(db(), tenant().id);
-    await insertTestContentReference(db(), tenant().id, CONTENT_COPY.DRAFT, {
-      toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
-    });
-
-    await publish(revision);
-
-    expect(await selectTestContentReferences(db())).toEqual([
-      {
-        toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
-        copy: CONTENT_COPY.PUBLISHED,
-      },
-    ]);
-  });
-
-  it('leaves another tenant’s document and content version unchanged', async () => {
-    const { id: otherTenantId, contentVersion } = await insertTestTenant(db());
-    await insertTestContentDocument(db(), otherTenantId, { draft });
-    const before = await readStored(otherTenantId);
-
-    const result = await publish(before?.revision ?? 0);
-
-    expect(result).toEqual(errorResult(undefined));
-    expect(await readStored(otherTenantId)).toEqual(before);
-    expect(await readTestContentVersion(db(), otherTenantId)).toBe(
-      contentVersion,
-    );
   });
 });

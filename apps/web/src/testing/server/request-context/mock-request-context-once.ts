@@ -1,7 +1,5 @@
-import {
-  getRequestContext,
-  type TRequestContext,
-} from '@web/server/request-context/request-context';
+import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
+import { getRequestContext } from '@web/server/request-context/request-context';
 import { MOCK_REQUEST_CONTEXT } from '@web/testing/shared/tenant/fixtures';
 
 export const mockRequestContextOnce = (overrides: Partial<TRequestContext>) =>

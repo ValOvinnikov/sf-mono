@@ -7220,6 +7220,12 @@
         "file": "packages/db/src/constants/billing.ts"
       },
       {
+        "ref": "CONTENT_WRITE_REFUSAL.NOT_FOUND",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      },
+      {
         "ref": "MEMBERSHIP_REMOVAL_OUTCOME.NOT_FOUND",
         "scope": "db",
         "from": "@shinefold/db/constants",
@@ -8231,6 +8237,38 @@
     "POSTGRES": [
       {
         "ref": "CONTENT_SOURCE.POSTGRES",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "REVISION_MOVED": [
+      {
+        "ref": "CONTENT_WRITE_REFUSAL.REVISION_MOVED",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "NO_DRAFT": [
+      {
+        "ref": "CONTENT_WRITE_REFUSAL.NO_DRAFT",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "IN_TRASH": [
+      {
+        "ref": "CONTENT_WRITE_REFUSAL.IN_TRASH",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/content.ts"
+      }
+    ],
+    "ID_TAKEN": [
+      {
+        "ref": "CONTENT_WRITE_REFUSAL.ID_TAKEN",
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
@@ -16221,6 +16259,30 @@
     "TAKEAWAYS_PER_MONTH": [
       {
         "ref": "PLAN_COMPARISON_ROW.TAKEAWAYS_PER_MONTH",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "IMAGE_STORAGE": [
+      {
+        "ref": "PLAN_COMPARISON_ROW.IMAGE_STORAGE",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "megabyte": [
+      {
+        "ref": "STORAGE_UNIT.MEGABYTE",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "gigabyte": [
+      {
+        "ref": "STORAGE_UNIT.GIGABYTE",
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"

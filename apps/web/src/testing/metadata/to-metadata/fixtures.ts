@@ -5,7 +5,7 @@ import {
   SITE_MESSAGES_BY_LOCALE,
 } from '@shinefold/config';
 import type { TSeoResolved } from '@shinefold/service';
-import type { TRequestContext } from '@web/server/request-context/request-context';
+import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
 import { mockSeo } from '@web/testing/shared/seo/fixtures';
 import { MOCK_OG_IMAGE } from '@web/testing/shared/seo/og-image-fixtures';
 import { MOCK_REQUEST_CONTEXT } from '@web/testing/shared/tenant/fixtures';
