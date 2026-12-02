@@ -19,12 +19,12 @@ export const writtenDocumentColumns = {
 };
 
 type TWrittenDocumentColumns = typeof writtenDocumentColumns;
-type TWrittenDocument = WithSubqueryWithSelection<
+export type TWrittenDocument = WithSubqueryWithSelection<
   TWrittenDocumentColumns,
   string
 >;
 
-type TReferenceWrite = { copy: TContentCopy; isDraftCleared: boolean };
+export type TReferenceWrite = { copy: TContentCopy; isDraftCleared: boolean };
 
 function insertReferences(
   written: TWrittenDocument,
@@ -87,6 +87,23 @@ function deleteStaleReferences(
     .returning({ toId: contentReferences.toId });
 }
 
+export function contentDocumentReferenceCtes(
+  written: TWrittenDocument,
+  document: TContentDocument,
+  referenceWrite: TReferenceWrite,
+) {
+  const db = getDb();
+
+  return [
+    db
+      .$with('stale_references')
+      .as(deleteStaleReferences(written, document, referenceWrite)),
+    db
+      .$with('references')
+      .as(insertReferences(written, document, referenceWrite.copy)),
+  ] as const;
+}
+
 // One statement, because `neon-http` has no transactions: a document and its reference rows are written together or not at all.
 export async function writeContentDocumentWithReferences(
   write: TypedQueryBuilder<TWrittenDocumentColumns>,
@@ -95,15 +112,12 @@ export async function writeContentDocumentWithReferences(
 ): Promise<TMaybeUndefined<{ revision: number }>> {
   const db = getDb();
   const written = db.$with('written').as(write);
-  const staleReferences = db
-    .$with('stale_references')
-    .as(deleteStaleReferences(written, document, referenceWrite));
-  const references = db
-    .$with('references')
-    .as(insertReferences(written, document, referenceWrite.copy));
 
   const [row] = await db
-    .with(written, staleReferences, references)
+    .with(
+      written,
+      ...contentDocumentReferenceCtes(written, document, referenceWrite),
+    )
     .select({ revision: written.revision })
     .from(written);
 

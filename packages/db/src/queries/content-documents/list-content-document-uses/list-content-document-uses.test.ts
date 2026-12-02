@@ -1,7 +1,7 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
-import { TRANSLATION_METADATA_TYPE } from '@shinefold/db/queries/content-documents/content-document-rows';
+import { TRANSLATION_METADATA_TYPE } from '@shinefold/db/queries/content-documents/translation-group';
 import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   MOCK_CONTENT_DOCUMENT_TITLE_PATH,

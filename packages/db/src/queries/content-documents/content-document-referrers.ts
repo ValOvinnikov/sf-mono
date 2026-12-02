@@ -1,6 +1,6 @@
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import { liveDocumentsWithCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
-import { TRANSLATION_METADATA_TYPE } from '@shinefold/db/queries/content-documents/content-document-rows';
+import { TRANSLATION_METADATA_TYPE } from '@shinefold/db/queries/content-documents/translation-group';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { and, eq, inArray, isNull, ne, or } from 'drizzle-orm';
