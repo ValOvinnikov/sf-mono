@@ -1,7 +1,7 @@
 ---
 title: Embedded Studio
 status: built
-layers: [studio, platform, db, config]
+layers: [studio, platform, db, config, web]
 code:
   - packages/studio/src/studio-mount.tsx
   - packages/studio/src/studio-mount.test.tsx
@@ -20,6 +20,13 @@ code:
   - apps/platform/src/components/features/draft-preview/**
   - apps/platform/src/app/**/preview/**
   - apps/platform/src/server/draft-preview/**
+  - apps/web/src/app/[tenant]/[locale]/~preview/layout.tsx
+  - apps/web/src/components/features/draft-preview/**
+  - apps/web/src/modules/components/preview-module-frame/**
+  - apps/web/src/utils/apply-preview-frame-focus/**
+  - apps/web/src/utils/apply-preview-color-mode/**
+  - apps/web/src/utils/read-preview-frame-message/**
+  - apps/web/src/utils/to-same-origin-path/**
 epics: [4840, 4956, 4959, 4035, 1036]
 ---
 
@@ -281,6 +288,29 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   Stripe-only `frame-src` and the frame is blocked. Anything that opens the
   preview (the Studio's preview action included) uses a full navigation, never
   `Link` or `router.push`.
+- The preview frame: a draft render can be steered by the editor framing it.
+  The draft routes' layout (`~preview/layout.tsx`) wraps the page in
+  `apps/web`'s `DraftPreviewFrame`, which listens for `postMessage` only from
+  `PLATFORM_APP_URL`'s origin and only from its parent window, reading the
+  `PREVIEW_FRAME_MESSAGE_TYPE` messages from `@shinefold/config`; anything else
+  is ignored. With no `PLATFORM_APP_URL` there is no listener, and a published
+  page never has one.
+  - Refresh moves to the given address with `router.replace`, keeping the
+    scroll position, only when it is on the site's own origin, so the proxy
+    verifies the new token and the latest saved draft renders.
+  - Focus finds modules by the `data-preview-module-id` attribute that
+    `renderModules` and `renderHeroModule` put on a `display: contents`
+    wrapper round each module, in a draft render only. Outline draws the
+    outline in the colour the message carries and scrolls the first named
+    module into view when it is off screen; dim the rest fades every other
+    module and the page's own content. An empty list clears both. Both are
+    inline styles that never move focus.
+  - Colour mode sets or clears the `dark` class and `color-scheme` on the
+    document; reader follows the browser's preference.
+  - After every load, the frame posts loaded to the platform, which re-sends
+    focus and colour mode.
+- Cost: each refresh is one uncached draft render; the editor sends at most
+  one refresh every 2 seconds while a person types.
 
 ## Dependencies
 
@@ -316,6 +346,9 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
 - `apps/platform/src/utils/content-security-policy/content-security-policy.ts`
 - `apps/platform/src/server/draft-preview/resolve-draft-preview.ts`
 - `apps/platform/src/components/features/draft-preview/draft-preview-page-content/draft-preview-page-content.tsx`
+- `apps/web/src/app/[tenant]/[locale]/~preview/layout.tsx`
+- `apps/web/src/components/features/draft-preview/draft-preview-frame/draft-preview-frame.tsx`
+- `apps/web/src/modules/components/preview-module-frame/preview-module-frame.tsx`
 
 ## Tests and stories
 
@@ -328,7 +361,9 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   and `server/owner-access/request-owner-access.test.ts`.
 - `apps/platform/src/utils/content-security-policy/content-security-policy.test.ts`.
 - Draft preview: `server/draft-preview/*.test.ts` and
-  `components/features/draft-preview/**/*.test.tsx`.
+  `components/features/draft-preview/**/*.test.tsx` in both apps; in
+  `apps/web` also `modules/module-renderer.test.tsx` and
+  `utils/{apply-preview-frame-focus,apply-preview-color-mode,read-preview-frame-message,to-same-origin-path}/*.test.ts(x)`.
 - Capability and plan warnings: `packages/studio/src/schema-types/inputs/requirement-warning-input/**/*.test.ts(x)`.
 - Login provider: `packages/studio/src/auth/login-provider-auth.test.ts`.
 - No Storybook in either workspace.
