@@ -1,6 +1,7 @@
 import type { TContentDocument, TMaybeNull } from '@shinefold/config';
 import type { TSanityProjectRef } from '@shinefold/service/sanity/project-cache/project-cache';
 import type { TDataCacheOptions } from '@shinefold/service/shared/types/cache/data-cache-options';
+import type { TImageFocalPoint } from '@shinefold/service/shared/types/image/image-focal-point';
 import type { TTenantReadOptions } from '@shinefold/service/shared/types/tenant/tenant-read-options';
 
 export type TStoreDocumentRow = {
@@ -21,6 +22,7 @@ export type TStoreAssetRow = {
   blurPlaceholder: TMaybeNull<string>;
   width: number;
   height: number;
+  focalPoint?: TImageFocalPoint;
   createdAt: Date;
 };
 

@@ -12,6 +12,8 @@ export const MOCK_IMAGE_ASSET_DOCUMENT = {
   url: MOCK_IMAGE_URL,
 };
 
+export const MOCK_IMAGE_FOCAL_POINT = { x: 0.25, y: 0.75 };
+
 const IMAGE_LQIP = 'data:image/png;base64,abc123';
 
 function mockImageDimensions() {
@@ -26,7 +28,11 @@ export function mockRawSanityImage(alt = MOCK_IMAGE_ALT): TRawSanityImage {
     asset: {
       _id: MOCK_IMAGE_ASSET_ID,
       url: MOCK_IMAGE_URL,
-      metadata: { lqip: IMAGE_LQIP, dimensions: mockImageDimensions() },
+      metadata: {
+        lqip: IMAGE_LQIP,
+        dimensions: mockImageDimensions(),
+        focalPoint: null,
+      },
     },
   };
 }
