@@ -392,7 +392,8 @@
     "REVALIDATION_FAILED": "Échec de la revalidation",
     "CONTRAST_REGRESSION": "Régression du contraste",
     "OWNER_ACCESS_CHECK_FAILED": "Échec de la vérification de l'accès du propriétaire",
-    "DOCUMENT_CAP_APPROACHING": "Limite de documents bientôt atteinte"
+    "DOCUMENT_CAP_APPROACHING": "Limite de documents bientôt atteinte",
+    "CONTENT_CEILING_APPROACHING": "Plafond de contenu bientôt atteint"
   },
   "ownerHomePage": {
     "description": "Votre site en un coup d'œil. Tout ce qui figure ici est en ligne.",
@@ -579,7 +580,13 @@
       "ADMIN_INVITE_CANCELLED": "Invitation d’administrateur de la plateforme annulée",
       "ADMIN_REMOVED": "Administrateur de la plateforme retiré",
       "ENTITLEMENT_GRANTED": "Fonctionnalité accordée",
-      "ENTITLEMENT_REVOKED": "Fonctionnalité accordée révoquée"
+      "ENTITLEMENT_REVOKED": "Fonctionnalité accordée révoquée",
+      "CONTENT_PUBLISHED": "Contenu publié",
+      "CONTENT_UNPUBLISHED": "Contenu dépublié",
+      "CONTENT_TRASHED": "Contenu placé dans la corbeille",
+      "CONTENT_RESTORED": "Contenu restauré",
+      "CONTENT_DELETED_FOREVER": "Contenu supprimé définitivement",
+      "CONTENT_TRASH_EMPTIED": "Corbeille vidée"
     },
     "detail": {
       "field": {

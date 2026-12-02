@@ -392,7 +392,8 @@
     "REVALIDATION_FAILED": "Revalidierung fehlgeschlagen",
     "CONTRAST_REGRESSION": "Kontrastregression",
     "OWNER_ACCESS_CHECK_FAILED": "Prüfung des Inhaberzugriffs schlägt fehl",
-    "DOCUMENT_CAP_APPROACHING": "Dokumentlimit bald erreicht"
+    "DOCUMENT_CAP_APPROACHING": "Dokumentlimit bald erreicht",
+    "CONTENT_CEILING_APPROACHING": "Inhaltsobergrenze bald erreicht"
   },
   "ownerHomePage": {
     "description": "Ihre Website auf einen Blick. Alles hier ist live.",
@@ -579,7 +580,13 @@
       "ADMIN_INVITE_CANCELLED": "Plattform-Admin-Einladung storniert",
       "ADMIN_REMOVED": "Plattform-Admin entfernt",
       "ENTITLEMENT_GRANTED": "Funktion freigeschaltet",
-      "ENTITLEMENT_REVOKED": "Funktionsfreischaltung widerrufen"
+      "ENTITLEMENT_REVOKED": "Funktionsfreischaltung widerrufen",
+      "CONTENT_PUBLISHED": "Inhalt veröffentlicht",
+      "CONTENT_UNPUBLISHED": "Veröffentlichung von Inhalt aufgehoben",
+      "CONTENT_TRASHED": "Inhalt in den Papierkorb verschoben",
+      "CONTENT_RESTORED": "Inhalt wiederhergestellt",
+      "CONTENT_DELETED_FOREVER": "Inhalt endgültig gelöscht",
+      "CONTENT_TRASH_EMPTIED": "Papierkorb geleert"
     },
     "detail": {
       "field": {
