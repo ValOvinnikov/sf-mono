@@ -15816,6 +15816,14 @@
         "file": "apps/web/src/constants/generate-skim.ts"
       }
     ],
+    "generate_skim.content_source_mismatch": [
+      {
+        "ref": "GENERATE_SKIM_LOG.CONTENT_SOURCE_MISMATCH",
+        "scope": "app:web",
+        "from": "@web/constants/generate-skim",
+        "file": "apps/web/src/constants/generate-skim.ts"
+      }
+    ],
     "PARAGRAPH": [
       {
         "ref": "SUMMARY_BLOCK_STYLE.PARAGRAPH",

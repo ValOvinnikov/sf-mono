@@ -36,19 +36,16 @@ export const getHostTenantSanityContext = cache(
   },
 );
 
-export type TTenantSanityWriteContext = {
+export type TTenantWriteContext = {
   tenant: TMaybeUndefined<TTenantContentContext>;
   tenantId: TMaybeUndefined<string>;
   isActive: boolean;
 };
 
-export type THostTenantSanityWriteContext =
-  | ({ isResolvable: true } & TTenantSanityWriteContext)
-  | { isResolvable: false };
+export type THostTenantWriteContext =
+  ({ isResolvable: true } & TTenantWriteContext) | { isResolvable: false };
 
-export const toTenantSanityWriteContext = (
-  tenant: TTenant,
-): TTenantSanityWriteContext => ({
+export const toTenantWriteContext = (tenant: TTenant): TTenantWriteContext => ({
   tenant:
     tenant.contentSource === CONTENT_SOURCE.POSTGRES
       ? toTenantContentContext(tenant, false)
@@ -57,8 +54,8 @@ export const toTenantSanityWriteContext = (
   isActive: isTenantActive(tenant),
 });
 
-export const getHostTenantSanityWriteContext = cache(
-  async (): Promise<THostTenantSanityWriteContext> => {
+export const getHostTenantWriteContext = cache(
+  async (): Promise<THostTenantWriteContext> => {
     const resolvedTenant = await resolveRequestTenant();
 
     if (!resolvedTenant) {
@@ -75,7 +72,7 @@ export const getHostTenantSanityWriteContext = cache(
 
     return {
       isResolvable: true,
-      ...toTenantSanityWriteContext(resolvedTenant),
+      ...toTenantWriteContext(resolvedTenant),
     };
   },
 );

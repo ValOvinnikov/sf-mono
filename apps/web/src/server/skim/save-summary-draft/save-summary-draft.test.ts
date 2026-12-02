@@ -1,10 +1,10 @@
 import { queries } from '@shinefold/db';
-import type * as ServiceModule from '@shinefold/service';
 import {
   MOCK_SKIM_MODEL,
   mockSkimDraftInput,
 } from '@shinefold/service/testing/editorial/fixtures';
 import { okResult } from '@shinefold/utils';
+import { saveSkimDraftMock } from '@web/testing/server/skim/skim-service';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
@@ -13,21 +13,14 @@ import {
 
 import { saveSummaryDraft } from './save-summary-draft';
 
-const { saveSkimDraftMock } = vi.hoisted(() => ({
-  saveSkimDraftMock: vi.fn(),
-}));
-
 vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { setPostSummaryDraft: vi.fn() } },
 }));
 
-vi.mock('@shinefold/service', async (importActual) => ({
-  isTenantStoreContext: (await importActual<typeof ServiceModule>())
-    .isTenantStoreContext,
-  service: {
-    editorial: { skim: { v1: { saveSkimDraft: saveSkimDraftMock } } },
-  },
-}));
+vi.mock(
+  '@shinefold/service',
+  () => import('@web/testing/server/skim/skim-service'),
+);
 
 const MOCK_NOW = '2026-12-02T09:30:00.000Z';
 const MOCK_INPUT = mockSkimDraftInput();

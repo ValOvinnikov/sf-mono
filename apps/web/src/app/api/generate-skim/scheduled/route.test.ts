@@ -9,7 +9,7 @@ import { RETRY_AFTER_HEADER } from '@web/constants/http';
 import { MS_PER_SECOND } from '@web/constants/time';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
-import { toTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import { toTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { mockSignedRequest } from '@web/testing/server/signed-request/fixtures';
 import {
   getPostPublishedAtMock,
@@ -95,7 +95,7 @@ describe(POST, () => {
     getPostPublishedAtMock.mockResolvedValue(okResult(MOCK_GO_LIVE_AT));
     hasPostTakeawaysMock.mockResolvedValue(okResult(false));
     vi.mocked(resolveTenantById).mockResolvedValue(MOCK_TENANT);
-    vi.mocked(toTenantSanityWriteContext).mockReturnValue(MOCK_WRITE_CONTEXT);
+    vi.mocked(toTenantWriteContext).mockReturnValue(MOCK_WRITE_CONTEXT);
     vi.mocked(generatePostSkim).mockResolvedValue({
       isGenerated: true,
       count: MOCK_TAKEAWAY_COUNT,
@@ -301,7 +301,7 @@ describe(POST, () => {
   });
 
   it('leaves a tenant without write credentials to the write gate', async () => {
-    vi.mocked(toTenantSanityWriteContext).mockReturnValue({
+    vi.mocked(toTenantWriteContext).mockReturnValue({
       ...MOCK_WRITE_CONTEXT,
       tenant: undefined,
     });

@@ -6,7 +6,7 @@ import {
 import { okResult, safeAsync, type TResult } from '@shinefold/utils';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { hasStoredPostTakeaways } from '@web/server/skim/has-stored-post-takeaways/has-stored-post-takeaways';
-import type { TTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import type { TTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { logger } from '@web/utils/logger/logger';
 
 const readStoredPostTakeaways = safeAsync(hasStoredPostTakeaways);
@@ -22,7 +22,7 @@ const readPostTakeaways = (
 // Without tenant write credentials nothing can read the draft; the write gate refuses that tenant later.
 export const hasExistingTakeaways = async (
   postId: string,
-  { tenant, tenantId }: TTenantSanityWriteContext,
+  { tenant, tenantId }: TTenantWriteContext,
 ): Promise<TResult<boolean>> => {
   if (!tenant) return okResult(false);
 

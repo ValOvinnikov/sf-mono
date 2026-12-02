@@ -3,6 +3,7 @@ import {
   SANITY_WEBHOOK_OPERATION,
   STARTER_DOCUMENT_ID_PREFIX,
 } from '@shinefold/config/constants';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { errorResult, okResult } from '@shinefold/utils';
 import {
   GENERATE_SKIM_LOG,
@@ -12,7 +13,7 @@ import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive
 import { enqueueWorkerRun } from '@web/server/revalidate/enqueue-worker-run/enqueue-worker-run';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
-import { toTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import { toTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import {
   getPostPublishedAtMock,
   hasPostTakeawaysMock,
@@ -59,7 +60,7 @@ vi.mock('@web/server/tenant/resolve-tenant/resolve-tenant', () => ({
 
 vi.mock(
   '@web/server/tenant/tenant-sanity-context/tenant-sanity-context',
-  () => ({ toTenantSanityWriteContext: vi.fn() }),
+  () => ({ toTenantWriteContext: vi.fn() }),
 );
 
 vi.mock('@web/utils/env/env', () => ({ env: envMock }));
@@ -79,6 +80,7 @@ const MOCK_FUTURE_PUBLISHED_AT = faker.date
   .soon({ refDate: MOCK_NOW })
   .toISOString();
 const MOCK_TENANT = mockTenant();
+const MOCK_POSTGRES_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
 const MOCK_WRITE_CONTEXT = {
   tenant: MOCK_TENANT_SANITY_CONTEXT,
   tenantId: MOCK_TENANT_ID,
@@ -108,7 +110,7 @@ describe(startSkimGeneration, () => {
     getPostPublishedAtMock.mockResolvedValue(okResult(MOCK_PAST_PUBLISHED_AT));
     hasPostTakeawaysMock.mockResolvedValue(okResult(false));
     vi.mocked(resolveTenantById).mockResolvedValue(MOCK_TENANT);
-    vi.mocked(toTenantSanityWriteContext).mockReturnValue(MOCK_WRITE_CONTEXT);
+    vi.mocked(toTenantWriteContext).mockReturnValue(MOCK_WRITE_CONTEXT);
   });
 
   afterEach(() => {
@@ -120,7 +122,7 @@ describe(startSkimGeneration, () => {
 
     expect(enqueueWorkerRun).not.toHaveBeenCalled();
     expect(after).toHaveBeenCalledOnce();
-    expect(toTenantSanityWriteContext).toHaveBeenCalledWith(MOCK_TENANT);
+    expect(toTenantWriteContext).toHaveBeenCalledWith(MOCK_TENANT);
     expect(generatePostSkim).toHaveBeenCalledWith({
       postId: MOCK_POST_ID,
       apiKey: MOCK_API_KEY,
@@ -130,6 +132,8 @@ describe(startSkimGeneration, () => {
   });
 
   it("generates a store tenant's post with its store context", async () => {
+    vi.mocked(resolveTenantById).mockResolvedValue(MOCK_POSTGRES_TENANT);
+
     await start({ ...MOCK_FIRST_PUBLISH, tenant: MOCK_TENANT_STORE_CONTEXT });
 
     expect(getPostPublishedAtMock).toHaveBeenCalledWith(
@@ -142,6 +146,35 @@ describe(startSkimGeneration, () => {
       readTenant: MOCK_TENANT_STORE_CONTEXT,
       writeContext: MOCK_WRITE_CONTEXT,
     });
+  });
+
+  it.each([
+    [
+      'a Sanity publish on a Postgres tenant',
+      MOCK_TENANT_SANITY_CONTEXT,
+      MOCK_POSTGRES_TENANT,
+    ],
+    [
+      'a store publish on a Sanity tenant',
+      MOCK_TENANT_STORE_CONTEXT,
+      MOCK_TENANT,
+    ],
+  ])('logs %s and spends nothing', async (_case, readTenant, tenant) => {
+    vi.mocked(resolveTenantById).mockResolvedValue(tenant);
+
+    await start({ ...MOCK_FIRST_PUBLISH, tenant: readTenant });
+
+    expect(logger.warn).toHaveBeenCalledWith(
+      GENERATE_SKIM_LOG.CONTENT_SOURCE_MISMATCH,
+      {
+        tenantId: MOCK_TENANT_ID,
+        postId: MOCK_POST_ID,
+        contentSource: tenant.contentSource,
+      },
+    );
+    expect(getPostPublishedAtMock).not.toHaveBeenCalled();
+    expect(enqueueWorkerRun).not.toHaveBeenCalled();
+    expect(generatePostSkim).not.toHaveBeenCalled();
   });
 
   it.each([

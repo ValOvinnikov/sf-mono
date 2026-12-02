@@ -206,11 +206,11 @@ describe('request-scoped memoization', () => {
   });
 
   it('resolves once for the read and write contexts in one render pass', async () => {
-    const { getHostTenantSanityContext, getHostTenantSanityWriteContext } =
+    const { getHostTenantSanityContext, getHostTenantWriteContext } =
       await import('@web/server/tenant/tenant-sanity-context/tenant-sanity-context');
 
     await getHostTenantSanityContext();
-    await getHostTenantSanityWriteContext();
+    await getHostTenantWriteContext();
 
     expect(queries.tenantDomains.getTenantByDomain).toHaveBeenCalledTimes(1);
   });

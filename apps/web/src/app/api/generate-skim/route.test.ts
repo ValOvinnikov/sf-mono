@@ -27,7 +27,7 @@ const {
   saveSkimDraftMock,
   generateTakeawaysMock,
   getHostTenantSanityContextMock,
-  getHostTenantSanityWriteContextMock,
+  getHostTenantWriteContextMock,
   getPlatformSanityWriteContextMock,
   claimTakeawayGenerationMock,
   releaseTakeawayGenerationMock,
@@ -38,7 +38,7 @@ const {
   saveSkimDraftMock: vi.fn(),
   generateTakeawaysMock: vi.fn(),
   getHostTenantSanityContextMock: vi.fn(),
-  getHostTenantSanityWriteContextMock: vi.fn(),
+  getHostTenantWriteContextMock: vi.fn(),
   getPlatformSanityWriteContextMock: vi.fn(),
   claimTakeawayGenerationMock: vi.fn(),
   releaseTakeawayGenerationMock: vi.fn(),
@@ -83,7 +83,7 @@ vi.mock(
   '@web/server/tenant/tenant-sanity-context/tenant-sanity-context',
   () => ({
     getHostTenantSanityContext: getHostTenantSanityContextMock,
-    getHostTenantSanityWriteContext: getHostTenantSanityWriteContextMock,
+    getHostTenantWriteContext: getHostTenantWriteContextMock,
   }),
 );
 
@@ -161,8 +161,8 @@ describe(POST, () => {
       isResolvable: true,
       tenant: MOCK_PLATFORM_CREDENTIALS,
     });
-    getHostTenantSanityWriteContextMock.mockReset();
-    getHostTenantSanityWriteContextMock.mockResolvedValue({
+    getHostTenantWriteContextMock.mockReset();
+    getHostTenantWriteContextMock.mockResolvedValue({
       isResolvable: true,
       tenant: undefined,
       tenantId: undefined,
@@ -252,7 +252,7 @@ describe(POST, () => {
   });
 
   it('saves the draft with the active tenant write credentials', async () => {
-    getHostTenantSanityWriteContextMock.mockResolvedValue({
+    getHostTenantWriteContextMock.mockResolvedValue({
       isResolvable: true,
       tenant: MOCK_WRITE_CREDENTIALS,
       tenantId: MOCK_TENANT_ID,
@@ -272,7 +272,7 @@ describe(POST, () => {
 
   it.each([
     ['read', getHostTenantSanityContextMock],
-    ['write', getHostTenantSanityWriteContextMock],
+    ['write', getHostTenantWriteContextMock],
   ])(
     'answers not found when the %s-side tenant is unresolvable',
     async (_side, resolver) => {
@@ -300,7 +300,7 @@ describe(POST, () => {
   });
 
   it('refuses a tenant without write credentials and logs it', async () => {
-    getHostTenantSanityWriteContextMock.mockResolvedValue({
+    getHostTenantWriteContextMock.mockResolvedValue({
       isResolvable: true,
       tenant: undefined,
       tenantId: MOCK_TENANT_ID,
@@ -320,7 +320,7 @@ describe(POST, () => {
   });
 
   it('refuses an inactive tenant and logs it', async () => {
-    getHostTenantSanityWriteContextMock.mockResolvedValue({
+    getHostTenantWriteContextMock.mockResolvedValue({
       isResolvable: true,
       tenant: MOCK_WRITE_CREDENTIALS,
       tenantId: MOCK_TENANT_ID,
@@ -382,7 +382,7 @@ describe(POST, () => {
 
   describe('for a resolved tenant', () => {
     beforeEach(() => {
-      getHostTenantSanityWriteContextMock.mockResolvedValue({
+      getHostTenantWriteContextMock.mockResolvedValue({
         isResolvable: true,
         tenant: MOCK_WRITE_CREDENTIALS,
         tenantId: MOCK_TENANT_ID,

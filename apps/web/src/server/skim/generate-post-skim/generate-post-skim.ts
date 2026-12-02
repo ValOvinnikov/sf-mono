@@ -13,14 +13,14 @@ import {
   releaseSkimGeneration,
   type TSkimRefusal,
 } from '@web/server/skim/skim-write-gate/skim-write-gate';
-import type { TTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import type { TTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { logger } from '@web/utils/logger/logger';
 
 export type TGeneratePostSkimInput = {
   postId: string;
   apiKey: string;
   readTenant: TTenantContentContext;
-  writeContext: TTenantSanityWriteContext;
+  writeContext: TTenantWriteContext;
 };
 
 export type TGeneratePostSkimResult =
