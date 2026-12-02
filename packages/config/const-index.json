@@ -1792,6 +1792,14 @@
         "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
+    "HERO_PINNED_POST_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.HERO_PINNED_POST_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
     "MODULE_ONCE_PER_PAGE": [
       {
         "ref": "CONTENT_RULE.MODULE_ONCE_PER_PAGE",
@@ -2022,6 +2030,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/contrast.ts"
+      },
+      {
+        "ref": "PREVIEW_FRAME_MESSAGE_TYPE.FOCUS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/preview-frame.ts"
       }
     ],
     "DECORATIVE": [
@@ -6372,6 +6386,52 @@
         "file": "packages/config/src/constants/preset.ts"
       }
     ],
+    "REFRESH": [
+      {
+        "ref": "PREVIEW_FRAME_MESSAGE_TYPE.REFRESH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/preview-frame.ts"
+      }
+    ],
+    "COLOR_MODE": [
+      {
+        "ref": "PREVIEW_FRAME_MESSAGE_TYPE.COLOR_MODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/preview-frame.ts"
+      }
+    ],
+    "LOADED": [
+      {
+        "ref": "PREVIEW_FRAME_MESSAGE_TYPE.LOADED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/preview-frame.ts"
+      },
+      {
+        "ref": "BILLING_OVERVIEW_STATE.LOADED",
+        "scope": "app:platform",
+        "from": "@platform/constants/billing",
+        "file": "apps/platform/src/constants/billing.ts"
+      }
+    ],
+    "OUTLINE": [
+      {
+        "ref": "PREVIEW_FRAME_FOCUS_MODE.OUTLINE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/preview-frame.ts"
+      }
+    ],
+    "DIM_REST": [
+      {
+        "ref": "PREVIEW_FRAME_FOCUS_MODE.DIM_REST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/preview-frame.ts"
+      }
+    ],
     "ONE_TIME": [
       {
         "ref": "PRICE_PERIOD.ONE_TIME",
@@ -9589,14 +9649,6 @@
       },
       {
         "ref": "BILLING_REFUSAL.NO_CUSTOMER",
-        "scope": "app:platform",
-        "from": "@platform/constants/billing",
-        "file": "apps/platform/src/constants/billing.ts"
-      }
-    ],
-    "LOADED": [
-      {
-        "ref": "BILLING_OVERVIEW_STATE.LOADED",
         "scope": "app:platform",
         "from": "@platform/constants/billing",
         "file": "apps/platform/src/constants/billing.ts"

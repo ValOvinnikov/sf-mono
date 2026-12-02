@@ -1,4 +1,7 @@
-import { linkReferenceField } from '@shinefold/config/content-model/fields';
+import {
+  linkReferenceField,
+  localizedImageField,
+} from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
@@ -19,7 +22,7 @@ export const personType = contentType({
     field.string('name', {
       rules: [rule.required(), rule.max(NAME_MAX_LENGTH)],
     }),
-    field.named('localizedImageWithAlt', { name: 'image' }),
+    localizedImageField(),
     field.localized('bio', field.richText({ type: 'paragraphText' })),
     field.localized('role', field.string(), {
       rules: [rule.maxLength(ROLE_MAX_LENGTH)],

@@ -1,5 +1,6 @@
 import {
   linkReferenceField,
+  localizedImageField,
   TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
@@ -27,7 +28,7 @@ export const testimonialBlockType = contentType({
       rules: [rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED)],
     }),
     field.localized('role', field.string()),
-    field.named('localizedImageWithAlt', { name: 'image' }),
+    localizedImageField(),
     linkReferenceField(),
   ],
 });

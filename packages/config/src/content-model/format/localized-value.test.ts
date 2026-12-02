@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import {
   mockLocalizedEntry,
+  mockReference,
   mockTextBlock,
 } from '@shinefold/config/testing/content-model/content-value';
 
@@ -8,6 +9,7 @@ import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 
 import {
   getLocalizedValue,
+  hasLocalizedValue,
   readLocalizedBlockText,
   readLocalizedString,
   readLocalizedStrings,
@@ -105,5 +107,27 @@ describe(readLocalizedBlockText, () => {
     { case: NO_ENTRY_CASE, value: [] },
   ])(READS_AS_EMPTY, ({ value }) => {
     expect(readLocalizedBlockText(value, NL)).toBeUndefined();
+  });
+});
+
+describe(hasLocalizedValue, () => {
+  it.each([
+    { case: 'text', value: MOCK_DUTCH_TEXT },
+    { case: 'a block list', value: MOCK_BLOCKS },
+    { case: 'a set reference', value: mockReference() },
+  ])('reads $case as present', ({ value }) => {
+    expect(hasLocalizedValue([mockLocalizedEntry(NL, value)], NL)).toBe(true);
+  });
+
+  it.each([
+    { case: 'only spaces', value: [mockLocalizedEntry(NL, ' ')] },
+    { case: 'an empty block list', value: [mockLocalizedEntry(NL, [])] },
+    {
+      case: 'an unset reference',
+      value: [mockLocalizedEntry(NL, { _ref: '' })],
+    },
+    { case: NO_ENTRY_CASE, value: [mockLocalizedEntry(EN, MOCK_ENGLISH_TEXT)] },
+  ])('reads $case as absent', ({ value }) => {
+    expect(hasLocalizedValue(value, NL)).toBe(false);
   });
 });

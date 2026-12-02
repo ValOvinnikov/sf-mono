@@ -1,11 +1,13 @@
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
   writeContentDocumentWithReferences,
   writtenDocumentColumns,
 } from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 
 export async function replaceContentDocumentAtRevision(
@@ -15,7 +17,7 @@ export async function replaceContentDocumentAtRevision(
 ): Promise<boolean> {
   const published = publishedCopyColumns(document);
 
-  return writeContentDocumentWithReferences(
+  const written = await writeContentDocumentWithReferences(
     getDb()
       .update(contentDocuments)
       .set({
@@ -33,6 +35,8 @@ export async function replaceContentDocumentAtRevision(
       )
       .returning(writtenDocumentColumns),
     document,
-    { isDraftCleared: false },
+    { copy: CONTENT_COPY.PUBLISHED, isDraftCleared: false },
   );
+
+  return !isUndefined(written);
 }

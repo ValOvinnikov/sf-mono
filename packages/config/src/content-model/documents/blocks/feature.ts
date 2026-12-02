@@ -1,6 +1,7 @@
 import {
   dropdownField,
   linkReferenceField,
+  localizedImageField,
   moduleHeadingBlockField,
   TITLE_FIELD,
   titleField,
@@ -8,7 +9,6 @@ import {
 } from '@shinefold/config/content-model/fields';
 import {
   contentType,
-  field,
   rule,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
@@ -40,10 +40,7 @@ export const featureBlockType = contentType({
     dropdownField(ICON_FIELD, toOptionSubset(FEATURE_ICONS), {
       rules: [featureVisualRequired()],
     }),
-    field.named('localizedImageWithAlt', {
-      name: IMAGE_FIELD,
-      rules: [featureVisualRequired()],
-    }),
+    localizedImageField({ rules: [featureVisualRequired()] }),
     linkReferenceField(),
   ],
 });

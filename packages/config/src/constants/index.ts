@@ -77,6 +77,7 @@ export * from './platform-plan-interval';
 export * from './portable-text-block-type';
 export * from './post-summary';
 export * from './preset';
+export * from './preview-frame';
 export * from './preset-registry';
 export * from './price-period';
 export * from './redirect';
