@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { pageContentTypes } from '@shinefold/config/content-model/pages/registry';
 import { templateContentTypes } from '@shinefold/config/content-model/templates/registry';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
@@ -11,6 +12,8 @@ import {
 
 import { explainerModuleContentTypes } from './explainers/registry';
 import { heroModuleContentTypes } from './heroes/registry';
+
+faker.seed(8371);
 
 const FIXTURE_CASES = [
   ...mockFixtureDocumentCases(),
