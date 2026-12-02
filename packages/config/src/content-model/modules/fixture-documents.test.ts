@@ -9,8 +9,11 @@ import {
   validateContentDocument,
 } from '@shinefold/config/content-model';
 
+import { conversionModuleContentTypes } from './conversion/registry';
 import { explainerModuleContentTypes } from './explainers/registry';
 import { heroModuleContentTypes } from './heroes/registry';
+import { postModuleContentTypes } from './posts/registry';
+import { proofModuleContentTypes } from './proof/registry';
 
 faker.seed(8374);
 
@@ -26,6 +29,9 @@ const FIXTURE_CASES = [
 const CONTENT_FAMILIES = [
   { family: 'hero modules', types: heroModuleContentTypes },
   { family: 'explainer modules', types: explainerModuleContentTypes },
+  { family: 'proof modules', types: proofModuleContentTypes },
+  { family: 'conversion modules', types: conversionModuleContentTypes },
+  { family: 'post modules', types: postModuleContentTypes },
   { family: 'settings and library documents', types: documentContentTypes },
 ];
 
