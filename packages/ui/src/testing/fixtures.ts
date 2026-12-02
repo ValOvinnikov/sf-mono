@@ -31,3 +31,7 @@ export const MOCK_SITE_INITIAL = 'N';
 
 export const MOCK_BRIGHT_PHOTO_URL =
   'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600&h=900&fit=crop';
+
+export const MOCK_TALL_PORTRAIT_URL = 'https://picsum.photos/id/64/300/900';
+
+export const MOCK_TOP_FOCAL_POINT = { x: 0.5, y: 0.15 };

@@ -20,6 +20,7 @@ const MOCK_LABEL_ID = faker.string.alpha(8);
 const MOCK_BADGE_ID = faker.string.alpha(8);
 const MOCK_FIELD_LABEL = faker.lorem.word();
 const MOCK_BADGE = faker.lorem.word();
+const MOCK_CONTROLS_ID = faker.string.alpha(8);
 
 const onCheckedChange = vi.fn();
 
@@ -75,13 +76,44 @@ describe(`<${Switch.name}/>`, () => {
     },
   );
 
-  it('toggles once when the track itself is clicked', async () => {
-    setup();
+  it.each([
+    { state: 'shown', isChecked: true },
+    { state: 'hidden', isChecked: false },
+  ])(
+    'tells assistive tech the content it controls is $state',
+    ({ isChecked }) => {
+      setup({
+        isChecked,
+        aria: { label: MOCK_ARIA_LABEL, controls: MOCK_CONTROLS_ID },
+      });
 
-    const toggle = screen.getByRole('switch', { name: MOCK_ARIA_LABEL });
-    await user.click(toggle);
+      const toggle = screen.getByRole('switch', { name: MOCK_ARIA_LABEL });
 
-    expect(reportedStates()).toEqual([true]);
+      expect(toggle).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(isChecked),
+      );
+      expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, MOCK_CONTROLS_ID);
+    },
+  );
+
+  describe('controlling nothing', () => {
+    let toggle: HTMLElement;
+
+    beforeEach(() => {
+      setup();
+      toggle = screen.getByRole('switch', { name: MOCK_ARIA_LABEL });
+    });
+
+    it('claims no expanded state', () => {
+      expect(toggle).not.toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED);
+    });
+
+    it('toggles once when the track itself is clicked', async () => {
+      await user.click(toggle);
+
+      expect(reportedStates()).toEqual([true]);
+    });
   });
 
   it('ignores clicks on its caption while disabled', async () => {
@@ -135,7 +167,7 @@ describe(`<${Switch.name}/>`, () => {
         expect(toggle).toHaveFocus();
         expect(toggle).toBeChecked();
         expect(toggle).toBeEnabled();
-        expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+        expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
       });
 
       it('ignores Space', async () => {

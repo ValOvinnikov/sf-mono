@@ -3144,6 +3144,10 @@
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
     "generateFrom": "Aus {source} erzeugen",
+    "dateLabel": "Datum",
+    "timeLabel": "Uhrzeit",
+    "clear": "Leeren",
+    "timeZoneHint": "Zeiten sind in {zone}.",
     "currencyOption": "{code} · {name}",
     "lock": {
       "NOT_ON_PLAN": "Dein Tarif enthält das nicht.",

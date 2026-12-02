@@ -25,6 +25,7 @@
     "@shinefold/insight": "workspace:*",
     "@shinefold/utils": "workspace:*",
     "@t3-oss/env-nextjs": "^0.13.11",
+    "@vercel/blob": "2.9.0",
     "@vercel/functions": "3.11.3",
     "next": "16.4.5",
     "react": "catalog:",

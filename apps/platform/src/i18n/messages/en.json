@@ -3144,6 +3144,10 @@
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
     "generateFrom": "Generate from {source}",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "clear": "Clear",
+    "timeZoneHint": "Times are in {zone}.",
     "currencyOption": "{code} · {name}",
     "lock": {
       "NOT_ON_PLAN": "Your plan doesn’t include this.",

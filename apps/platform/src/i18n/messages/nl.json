@@ -3144,6 +3144,10 @@
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
     "generateFrom": "Genereren uit {source}",
+    "dateLabel": "Datum",
+    "timeLabel": "Tijd",
+    "clear": "Wissen",
+    "timeZoneHint": "Tijden zijn in {zone}.",
     "currencyOption": "{code} · {name}",
     "lock": {
       "NOT_ON_PLAN": "Je abonnement bevat dit niet.",
