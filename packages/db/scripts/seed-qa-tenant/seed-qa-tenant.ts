@@ -2,14 +2,13 @@ import { buildQaFixtureDocuments } from '@shinefold/config';
 import type { TQaFixture } from '@shinefold/config/constants';
 import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import { createContentAssetIfMissing } from '@shinefold/db/queries/content-assets/create-content-asset-if-missing';
-import { replaceContentDocument } from '@shinefold/db/queries/content-documents/replace-content-document';
-import { raiseTenantContentVersion } from '@shinefold/db/queries/tenants/raise-tenant-content-version';
-import type { TTenant } from '@shinefold/db/schema/tenants';
-
 import {
   listPlaceholderAssets,
   PLACEHOLDER_ASSET_IDS,
-} from './placeholder-assets';
+} from '@shinefold/db/queries/content-assets/starter-placeholder-assets';
+import { replaceContentDocument } from '@shinefold/db/queries/content-documents/replace-content-document';
+import { raiseTenantContentVersion } from '@shinefold/db/queries/tenants/raise-tenant-content-version';
+import type { TTenant } from '@shinefold/db/schema/tenants';
 
 export async function seedQaTenant({
   tenant,

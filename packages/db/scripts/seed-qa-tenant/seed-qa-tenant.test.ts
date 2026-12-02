@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { buildQaFixtureDocuments } from '@shinefold/config';
 import { QA_FIXTURE } from '@shinefold/config/constants';
+import { PLACEHOLDER_ASSET_IDS } from '@shinefold/db/queries/content-assets/starter-placeholder-assets';
 import * as schema from '@shinefold/db/schema';
 import { readTestContentAssets } from '@shinefold/db/testing/content-assets/fixtures';
 import { readTestContentDocuments } from '@shinefold/db/testing/content-documents/fixtures';
@@ -17,7 +18,6 @@ import {
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id/collect-reference-ids';
 import { and, eq } from 'drizzle-orm';
 
-import { PLACEHOLDER_ASSET_IDS } from './placeholder-assets';
 import { seedQaTenant } from './seed-qa-tenant';
 
 vi.mock('@shinefold/db/client');
