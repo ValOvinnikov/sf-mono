@@ -1,4 +1,8 @@
 import { faker } from '@faker-js/faker';
+import {
+  MOCK_TALL_PORTRAIT_URL,
+  MOCK_TOP_FOCAL_POINT,
+} from '@shinefold/ui/testing/fixtures';
 import { PostMetaActions } from '@shinefold/ui/testing/post-meta-actions';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -59,6 +63,16 @@ export const WithLinkedAuthor: TStory = {
       name: faker.person.fullName(),
       imageUrl: faker.image.avatarGitHub(),
       href: `/authors/${faker.lorem.slug()}`,
+    },
+  },
+};
+
+export const TallPortraitWithTopFocalPoint: TStory = {
+  args: {
+    author: {
+      name: faker.person.fullName(),
+      imageUrl: MOCK_TALL_PORTRAIT_URL,
+      imageFocalPoint: MOCK_TOP_FOCAL_POINT,
     },
   },
 };
