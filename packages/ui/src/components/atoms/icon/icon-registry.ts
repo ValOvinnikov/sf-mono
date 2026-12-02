@@ -71,8 +71,12 @@ import GripComponent from '@shinefold/ui/assets/icons/grip.svg';
 import GripUrl from '@shinefold/ui/assets/icons/grip.svg?url';
 import HeartComponent from '@shinefold/ui/assets/icons/heart.svg';
 import HeartUrl from '@shinefold/ui/assets/icons/heart.svg?url';
+import HighlightComponent from '@shinefold/ui/assets/icons/highlight.svg';
+import HighlightUrl from '@shinefold/ui/assets/icons/highlight.svg?url';
 import HouseComponent from '@shinefold/ui/assets/icons/house.svg';
 import HouseUrl from '@shinefold/ui/assets/icons/house.svg?url';
+import ImageComponent from '@shinefold/ui/assets/icons/image.svg';
+import ImageUrl from '@shinefold/ui/assets/icons/image.svg?url';
 import InfoComponent from '@shinefold/ui/assets/icons/info.svg';
 import InfoUrl from '@shinefold/ui/assets/icons/info.svg?url';
 import InstagramComponent from '@shinefold/ui/assets/icons/instagram.svg';
@@ -147,10 +151,18 @@ import SpinnerComponent from '@shinefold/ui/assets/icons/spinner.svg';
 import SpinnerUrl from '@shinefold/ui/assets/icons/spinner.svg?url';
 import StarComponent from '@shinefold/ui/assets/icons/star.svg';
 import StarUrl from '@shinefold/ui/assets/icons/star.svg?url';
+import StrikeThroughComponent from '@shinefold/ui/assets/icons/strike-through.svg';
+import StrikeThroughUrl from '@shinefold/ui/assets/icons/strike-through.svg?url';
 import StudioComponent from '@shinefold/ui/assets/icons/studio.svg';
 import StudioUrl from '@shinefold/ui/assets/icons/studio.svg?url';
+import SubscriptComponent from '@shinefold/ui/assets/icons/subscript.svg';
+import SubscriptUrl from '@shinefold/ui/assets/icons/subscript.svg?url';
 import SunComponent from '@shinefold/ui/assets/icons/sun.svg';
 import SunUrl from '@shinefold/ui/assets/icons/sun.svg?url';
+import SuperscriptComponent from '@shinefold/ui/assets/icons/superscript.svg';
+import SuperscriptUrl from '@shinefold/ui/assets/icons/superscript.svg?url';
+import TableComponent from '@shinefold/ui/assets/icons/table.svg';
+import TableUrl from '@shinefold/ui/assets/icons/table.svg?url';
 import TabletComponent from '@shinefold/ui/assets/icons/tablet.svg';
 import TabletUrl from '@shinefold/ui/assets/icons/tablet.svg?url';
 import TargetComponent from '@shinefold/ui/assets/icons/target.svg';
@@ -161,6 +173,8 @@ import TickComponent from '@shinefold/ui/assets/icons/tick.svg';
 import TickUrl from '@shinefold/ui/assets/icons/tick.svg?url';
 import TrendingUpComponent from '@shinefold/ui/assets/icons/trending-up.svg';
 import TrendingUpUrl from '@shinefold/ui/assets/icons/trending-up.svg?url';
+import UnderlineComponent from '@shinefold/ui/assets/icons/underline.svg';
+import UnderlineUrl from '@shinefold/ui/assets/icons/underline.svg?url';
 import UnfoldComponent from '@shinefold/ui/assets/icons/unfold.svg';
 import UnfoldUrl from '@shinefold/ui/assets/icons/unfold.svg?url';
 import UploadComponent from '@shinefold/ui/assets/icons/upload.svg';
@@ -297,4 +311,14 @@ export const ICON_REGISTRY: Record<TIconName, TIconRegistryEntry> = {
   [ICONS.EYE_OFF]: { component: EyeOffComponent, url: EyeOffUrl },
   [ICONS.GRIP]: { component: GripComponent, url: GripUrl },
   [ICONS.MORE]: { component: MoreComponent, url: MoreUrl },
+  [ICONS.HIGHLIGHT]: { component: HighlightComponent, url: HighlightUrl },
+  [ICONS.IMAGE]: { component: ImageComponent, url: ImageUrl },
+  [ICONS.STRIKE_THROUGH]: {
+    component: StrikeThroughComponent,
+    url: StrikeThroughUrl,
+  },
+  [ICONS.SUBSCRIPT]: { component: SubscriptComponent, url: SubscriptUrl },
+  [ICONS.SUPERSCRIPT]: { component: SuperscriptComponent, url: SuperscriptUrl },
+  [ICONS.TABLE]: { component: TableComponent, url: TableUrl },
+  [ICONS.UNDERLINE]: { component: UnderlineComponent, url: UnderlineUrl },
 };
