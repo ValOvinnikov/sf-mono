@@ -29,8 +29,12 @@ function collectAncestors(
 }
 
 export function toLandingAncestorChain(
-  landingsById: TLandingsById,
+  landings: readonly TContentDocument[],
   parentId: string,
 ): TContentDocument[] {
-  return collectAncestors(landingsById, parentId, LANDING_PAGE_MAX_DEPTH);
+  return collectAncestors(
+    new Map(landings.map((landing) => [landing._id, landing])),
+    parentId,
+    LANDING_PAGE_MAX_DEPTH,
+  );
 }

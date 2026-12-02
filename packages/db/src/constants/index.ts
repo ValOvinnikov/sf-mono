@@ -12,6 +12,7 @@ export * from './lead';
 export * from './look';
 export * from './membership';
 export * from './newsletter';
+export * from './plan-entitlements';
 export * from './retention';
 export * from './row-lock';
 export * from './site-config-saved-at';
