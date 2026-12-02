@@ -1,12 +1,10 @@
-import type { ISanityImageHotspot } from '@shinefold/config';
+import type { TImageFocalPoint } from '@shinefold/config';
 import {
   SHARE_IMAGE_BACKGROUND,
   SHARE_IMAGE_SIZE,
 } from '@web/constants/share-image';
 import { clamp } from 'remeda';
 import sharp, { type Region } from 'sharp';
-
-export type TShareImageFocalPoint = Pick<ISanityImageHotspot, 'x' | 'y'>;
 
 type TImageSize = { width: number; height: number };
 
@@ -21,7 +19,7 @@ const centredOffset = (focus: number, extent: number, frame: number): number =>
 
 export const toShareImageFrame = (
   { width, height }: TImageSize,
-  { x, y }: TShareImageFocalPoint,
+  { x, y }: TImageFocalPoint,
 ): Region => {
   const frameWidth = Math.min(
     width,
@@ -42,7 +40,7 @@ export const toShareImageFrame = (
 
 export const cutShareImage = async (
   file: ArrayBuffer,
-  focalPoint: TShareImageFocalPoint,
+  focalPoint: TImageFocalPoint,
 ): Promise<Buffer> => {
   const image = sharp(Buffer.from(file), { autoOrient: true });
   const { autoOrient } = await image.metadata();

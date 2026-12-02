@@ -2,16 +2,14 @@ import {
   HTTP_STATUS,
   MEDIA_TYPE,
   REQUEST_HEADER,
+  type TImageFocalPoint,
   type TMaybeNull,
   type TMaybeUndefined,
 } from '@shinefold/config';
 import { isNull, isUndefined } from '@shinefold/utils/primitives';
 import { CACHE_CONTROL, CACHE_CONTROL_HEADER } from '@web/constants/http';
 import { SHARE_IMAGE_SEARCH_PARAM } from '@web/constants/share-image';
-import {
-  cutShareImage,
-  type TShareImageFocalPoint,
-} from '@web/server/share-image/cut-share-image/cut-share-image';
+import { cutShareImage } from '@web/server/share-image/cut-share-image/cut-share-image';
 import { findHostStoreAsset } from '@web/server/share-image/find-host-store-asset/find-host-store-asset';
 import { toShareImageCoordinate } from '@web/utils/to-share-image-coordinate';
 import { NextResponse } from 'next/server';
@@ -30,7 +28,7 @@ const toCoordinate = (value: TMaybeNull<string>): TMaybeUndefined<number> => {
 
 const toFocalPoint = (
   search: URLSearchParams,
-): TMaybeUndefined<TShareImageFocalPoint> => {
+): TMaybeUndefined<TImageFocalPoint> => {
   const x = toCoordinate(search.get(SHARE_IMAGE_SEARCH_PARAM.X));
   const y = toCoordinate(search.get(SHARE_IMAGE_SEARCH_PARAM.Y));
   return isUndefined(x) || isUndefined(y) ? undefined : { x, y };
