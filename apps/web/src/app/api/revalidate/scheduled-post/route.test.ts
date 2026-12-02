@@ -3,6 +3,8 @@ import {
   HTTP_STATUS,
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { okResult } from '@shinefold/utils';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
@@ -10,21 +12,22 @@ import type * as DeriveRevalidatePathsModule from '@web/server/revalidate/derive
 import { mockSignedRequest } from '@web/testing/server/signed-request/fixtures';
 import { mockTenantSanityCredentials } from '@web/testing/server/tenant/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
-import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
+import {
+  MOCK_TENANT_ID,
+  mockTenant,
+} from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { getRevalidateTagsForType } from '@web/utils/revalidate-tags';
 
 import { POST } from './route';
 
 const {
-  getTenantSanityCredentialsMock,
   deriveRevalidatePathsMock,
   revalidateTagMock,
   revalidatePathMock,
   resolveReferencingModuleTagsMock,
   envMock,
 } = vi.hoisted(() => ({
-  getTenantSanityCredentialsMock: vi.fn(),
   deriveRevalidatePathsMock: vi.fn(),
   revalidateTagMock: vi.fn(),
   revalidatePathMock: vi.fn(),
@@ -32,11 +35,10 @@ const {
   envMock: {} as { SANITY_REVALIDATE_SECRET?: string },
 }));
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    tenants: { getTenantSanityCredentials: getTenantSanityCredentialsMock },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 
 vi.mock(
   '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths',
@@ -66,6 +68,7 @@ const MOCK_SECRET = faker.string.alphanumeric(32);
 const MOCK_POST_ID = faker.string.uuid();
 const MOCK_POST_PATH = `/${MOCK_TENANT_ID}/${faker.lorem.slug()}`;
 const MOCK_CREDENTIALS = mockTenantSanityCredentials();
+const MOCK_TENANT = mockTenant();
 const MOCK_BODY = { tenantId: MOCK_TENANT_ID, postId: MOCK_POST_ID };
 
 const POST_TAGS = getRevalidateTagsForType(POST_TYPE, MOCK_POST_ID);
@@ -80,7 +83,10 @@ const signedRequest = (body: unknown): Request =>
 describe(POST, () => {
   beforeEach(() => {
     envMock.SANITY_REVALIDATE_SECRET = MOCK_SECRET;
-    getTenantSanityCredentialsMock.mockResolvedValue(MOCK_CREDENTIALS);
+    vi.mocked(queries.tenants.getTenantById).mockResolvedValue(MOCK_TENANT);
+    vi.mocked(queries.tenants.toTenantSanityCredentials).mockReturnValue(
+      MOCK_CREDENTIALS,
+    );
     deriveRevalidatePathsMock.mockResolvedValue(okResult([MOCK_POST_PATH]));
     resolveReferencingModuleTagsMock.mockResolvedValue([]);
   });
@@ -96,10 +102,27 @@ describe(POST, () => {
     expect(revalidatePathMock.mock.calls).toEqual([[MOCK_POST_PATH]]);
   });
 
+  it("purges a Postgres tenant's tags under its own tenant id", async () => {
+    vi.mocked(queries.tenants.getTenantById).mockResolvedValue(
+      mockTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+
+    const response = await POST(signedRequest(MOCK_BODY));
+
+    expect(response.status).toBe(HTTP_STATUS.OK);
+    expect(revalidateTagMock.mock.calls.map(([tag]) => tag)).toEqual([
+      ...POST_TAGS,
+      ...POST_TAGS.map((tag) => `t:${MOCK_TENANT_ID}:${tag}`),
+    ]);
+    expect(revalidatePathMock.mock.calls).toEqual([[MOCK_POST_PATH]]);
+  });
+
   it('resolves the post within the signed tenant only', async () => {
     await POST(signedRequest(MOCK_BODY));
 
-    expect(getTenantSanityCredentialsMock).toHaveBeenCalledWith(MOCK_TENANT_ID);
+    expect(queries.tenants.getTenantById).toHaveBeenCalledWith(MOCK_TENANT_ID, {
+      includeArchived: true,
+    });
     expect(deriveRevalidatePathsMock).toHaveBeenCalledWith({
       type: POST_TYPE,
       id: MOCK_POST_ID,
@@ -112,7 +135,7 @@ describe(POST, () => {
   });
 
   it('logs and fails when the tenant lookup throws', async () => {
-    getTenantSanityCredentialsMock.mockRejectedValue(MOCK_ERROR);
+    vi.mocked(queries.tenants.getTenantById).mockRejectedValue(MOCK_ERROR);
 
     const response = await POST(signedRequest(MOCK_BODY));
 

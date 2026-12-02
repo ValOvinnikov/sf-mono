@@ -1719,6 +1719,13 @@ tenant's own documents for `POSTGRES`. Resolution: no tenant serves the
 platform project; a `POSTGRES` tenant never falls back; a `SANITY` tenant
 without credentials 404s in production and falls back to the platform project
 elsewhere.
+The same function serves every other entry point that reads a tenant's
+content — the sitemap, feeds and legal-page API (`getHostTenantSanityContext`),
+the translation map, the site-config path purge and the signed worker and
+internal-page requests (`readSignedTenantRequest`). Those resolved through the
+host cache call `toHostTenantContentContext(row)`, which for a `POSTGRES`
+tenant reads `content_version` fresh (`getTenantContentStore`), so a publish
+is never hidden behind a cached host lookup.
 
 `app/global-not-found.tsx` (formerly the root `app/not-found.tsx`) serves
 URLs that match no route. It has no `[tenant]` route param to thread even

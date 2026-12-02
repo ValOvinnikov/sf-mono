@@ -1,5 +1,5 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { RETRY_AFTER_HEADER } from '@web/constants/http';
 import { MS_PER_SECOND } from '@web/constants/time';
@@ -10,7 +10,7 @@ import type { NextResponse } from 'next/server';
 
 export const refuseUnlessGoingLive = async (
   { tenantId, postId, publishedAt }: TGoLiveRequest,
-  readTenant: TTenantSanityContext,
+  readTenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<NextResponse>> => {
   const result = await service.entities.posts.v1.getPostPublishedAt(
     postId,

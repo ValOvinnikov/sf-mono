@@ -1,10 +1,17 @@
 import type { TMaybeUndefined } from '@shinefold/config';
-import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
+import {
+  SANITY_PERSPECTIVE,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import type { TTenantContentContext } from '@shinefold/service';
 import { createStoreDocumentSource } from '@web/server/content-store/store-document-source/store-document-source';
+
+export type TTenantRowContentContext = TTenantContentContext & {
+  defaultLocale: TLocaleIsoCode;
+};
 
 const toPerspective = (isDraftPreview: boolean) =>
   isDraftPreview ? { perspective: SANITY_PERSPECTIVE.DRAFTS } : {};
@@ -12,7 +19,7 @@ const toPerspective = (isDraftPreview: boolean) =>
 export const toTenantContentContext = (
   row: TTenant,
   isDraftPreview: boolean,
-): TMaybeUndefined<TTenantContentContext> => {
+): TMaybeUndefined<TTenantRowContentContext> => {
   const { id, locale, contentSource, contentVersion } = row;
 
   if (contentSource === CONTENT_SOURCE.POSTGRES) {

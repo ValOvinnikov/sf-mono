@@ -1,10 +1,16 @@
 import { faker } from '@faker-js/faker';
 import { HTTP_METHOD, HTTP_STATUS } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
+import { isTenantStoreContext } from '@shinefold/service';
 import { ENQUEUE_MAX_AGE_MS } from '@shinefold/utils/enqueue-signature';
 import { mockSignedRequest } from '@web/testing/server/signed-request/fixtures';
 import { mockTenantSanityCredentials } from '@web/testing/server/tenant/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
-import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
+import {
+  MOCK_TENANT_ID,
+  mockTenant,
+} from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { z } from 'zod';
 
@@ -13,15 +19,12 @@ import {
   type TSignedTenantRequestOptions,
 } from './read-signed-tenant-request';
 
-const { getTenantSanityCredentialsMock } = vi.hoisted(() => ({
-  getTenantSanityCredentialsMock: vi.fn(),
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    tenants: { getTenantSanityCredentials: getTenantSanityCredentialsMock },
-  },
-}));
+const getTenantByIdMock = vi.mocked(queries.tenants.getTenantById);
 
 faker.seed(7180);
 
@@ -32,6 +35,7 @@ const MOCK_PATH = `/api/${faker.lorem.slug()}`;
 const MOCK_OTHER_PATH = `/api/${faker.lorem.slug()}`;
 const MOCK_URL = `${faker.internet.url({ appendSlash: false })}${MOCK_PATH}`;
 const MOCK_CREDENTIALS = mockTenantSanityCredentials();
+const MOCK_TENANT = mockTenant();
 const MOCK_LOG = {
   SECRET_MISSING: faker.lorem.slug(),
   TENANT_LOOKUP_FAILED: faker.lorem.slug(),
@@ -64,7 +68,10 @@ const readStatus = async (
 describe(readSignedTenantRequest, () => {
   beforeEach(() => {
     vi.useFakeTimers({ now: MOCK_NOW });
-    getTenantSanityCredentialsMock.mockResolvedValue(MOCK_CREDENTIALS);
+    getTenantByIdMock.mockResolvedValue(MOCK_TENANT);
+    vi.mocked(queries.tenants.toTenantSanityCredentials).mockReturnValue(
+      MOCK_CREDENTIALS,
+    );
   });
 
   afterEach(() => {
@@ -79,9 +86,24 @@ describe(readSignedTenantRequest, () => {
         MOCK_OPTIONS,
       ),
     ).toEqual({ body: MOCK_BODY, tenant: MOCK_CREDENTIALS });
-    expect(getTenantSanityCredentialsMock).toHaveBeenCalledExactlyOnceWith(
-      MOCK_TENANT_ID,
+    expect(getTenantByIdMock).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
+      includeArchived: true,
+    });
+  });
+
+  it("returns a Postgres tenant's store context", async () => {
+    getTenantByIdMock.mockResolvedValue(
+      mockTenant(MOCK_POSTGRES_CONTENT_STORE),
     );
+
+    const result = await readSignedTenantRequest(
+      signedRequest(MOCK_RAW_BODY),
+      bodySchema,
+      MOCK_OPTIONS,
+    );
+
+    assert('tenant' in result && isTenantStoreContext(result.tenant));
+    expect(result.tenant.tenantId).toBe(MOCK_TENANT_ID);
   });
 
   it.each([
@@ -119,7 +141,7 @@ describe(readSignedTenantRequest, () => {
     ],
   ])('refuses a request that is %s', async (_case, createRequest) => {
     expect(await readStatus(createRequest())).toBe(HTTP_STATUS.UNAUTHORIZED);
-    expect(getTenantSanityCredentialsMock).not.toHaveBeenCalled();
+    expect(getTenantByIdMock).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -132,7 +154,7 @@ describe(readSignedTenantRequest, () => {
   });
 
   it('answers not found for an unknown tenant', async () => {
-    getTenantSanityCredentialsMock.mockResolvedValue(undefined);
+    getTenantByIdMock.mockResolvedValue(undefined);
 
     expect(await readStatus(signedRequest(MOCK_RAW_BODY))).toBe(
       HTTP_STATUS.NOT_FOUND,
@@ -140,7 +162,7 @@ describe(readSignedTenantRequest, () => {
   });
 
   it('logs and fails when the tenant lookup throws', async () => {
-    getTenantSanityCredentialsMock.mockRejectedValue(MOCK_ERROR);
+    getTenantByIdMock.mockRejectedValue(MOCK_ERROR);
 
     expect(await readStatus(signedRequest(MOCK_RAW_BODY))).toBe(
       HTTP_STATUS.INTERNAL_SERVER_ERROR,

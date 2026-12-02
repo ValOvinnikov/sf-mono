@@ -1,6 +1,7 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { TENANT_STATUS } from '@shinefold/db/constants';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { service, type TTranslationMap } from '@shinefold/service';
 import { errorResult, okResult } from '@shinefold/utils';
 import { TRANSLATION_MAP_LOG } from '@web/constants/translation-map';
@@ -14,7 +15,12 @@ import { logger } from '@web/utils/logger/logger';
 import { getTenantTranslationMap } from './get-tenant-translation-map';
 
 vi.mock('@shinefold/db', () => ({
-  queries: { tenants: { toTenantSanityCredentials: vi.fn() } },
+  queries: {
+    tenants: {
+      getTenantContentStore: vi.fn(),
+      toTenantSanityCredentials: vi.fn(),
+    },
+  },
 }));
 vi.mock('@shinefold/service', () => ({
   service: {
@@ -63,6 +69,22 @@ describe(getTenantTranslationMap, () => {
 
     expect(result).toBe(MOCK_TRANSLATION_MAP);
     expect(getTranslationMap).toHaveBeenCalledWith(MOCK_CREDENTIALS);
+  });
+
+  it("loads a Postgres tenant's map from its own documents", async () => {
+    const storeTenant = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
+    vi.mocked(queries.tenants.getTenantContentStore).mockResolvedValue(
+      MOCK_POSTGRES_CONTENT_STORE,
+    );
+    getTranslationMap.mockResolvedValueOnce(okResult(MOCK_TRANSLATION_MAP));
+
+    expect(await getTenantTranslationMap(storeTenant)).toBe(
+      MOCK_TRANSLATION_MAP,
+    );
+    expect(getTranslationMap).toHaveBeenCalledWith(
+      expect.objectContaining({ tenantId: storeTenant.id }),
+    );
+    expect(toCredentials).not.toHaveBeenCalled();
   });
 
   it('is undefined for a tenant without Sanity credentials', async () => {

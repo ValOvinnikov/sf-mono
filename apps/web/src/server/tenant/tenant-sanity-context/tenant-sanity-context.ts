@@ -3,8 +3,10 @@ import { queries } from '@shinefold/db';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import {
   getPlatformSanityContext,
+  type TTenantContentContext,
   type TTenantSanityContext,
 } from '@shinefold/service';
+import { toHostTenantContentContext } from '@web/server/content-store/to-host-tenant-content-context/to-host-tenant-content-context';
 import {
   isRequestHostPlatformFallback,
   resolveRequestTenant,
@@ -13,7 +15,7 @@ import { isTenantActive } from '@web/server/tenant/write-gate/write-gate';
 import { cache } from 'react';
 
 export type THostTenantSanityContext =
-  | { isResolvable: true; tenant: TTenantSanityContext }
+  | { isResolvable: true; tenant: TTenantContentContext }
   | { isResolvable: false };
 
 /** For routes `proxy.ts` excludes, which never get `x-tenant-id`; when unresolvable, render no content rather than the platform's own project. */
@@ -21,8 +23,7 @@ export const getHostTenantSanityContext = cache(
   async (): Promise<THostTenantSanityContext> => {
     const resolvedTenant = await resolveRequestTenant();
     const tenant =
-      resolvedTenant &&
-      queries.tenants.toTenantSanityCredentials(resolvedTenant);
+      resolvedTenant && (await toHostTenantContentContext(resolvedTenant));
     if (tenant) {
       return { isResolvable: true, tenant };
     }

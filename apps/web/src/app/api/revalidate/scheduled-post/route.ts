@@ -2,6 +2,7 @@ import {
   HTTP_STATUS,
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
+import { toCacheScope } from '@shinefold/service';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { buildRevalidatedTags } from '@web/server/revalidate/build-revalidated-tags/build-revalidated-tags';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
@@ -40,8 +41,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     type: POST_TYPE,
     id: postId,
     tenantId,
-    tenantProjectId: tenant.projectId,
-    tenantSanity: tenant,
+    cacheScope: toCacheScope(tenant),
+    tenant,
   });
   const pathPurged = await purgeRevalidatedCache({
     tags: revalidated,

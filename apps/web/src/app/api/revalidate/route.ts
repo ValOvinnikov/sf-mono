@@ -105,8 +105,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     type,
     id,
     tenantId,
-    tenantProjectId,
-    tenantSanity,
+    cacheScope: tenantProjectId,
+    tenant: tenantSanity,
   });
   const operation = request.headers.get(SANITY_OPERATION_HEADER);
   const pathPurged = await purgeRevalidatedCache({

@@ -1,4 +1,4 @@
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import {
   DOCUMENT_NOT_FOUND_REASON,
@@ -12,7 +12,7 @@ import { logger } from '@web/utils/logger/logger';
 export type TDerivePostPublishPathsInput = {
   id: string;
   tenantId: string;
-  tenant: TTenantSanityContext;
+  tenant: TTenantContentContext;
   previousSlug?: string;
 };
 
