@@ -1,7 +1,6 @@
 import { STARTER_TEMPLATE_VERSION } from '@shinefold/config';
 import { ERROR_CODE, PRESET_ID, SITE_TYPE } from '@shinefold/config/constants';
 import {
-  TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
 } from '@shinefold/db/constants';
@@ -12,9 +11,9 @@ import {
   updateProvisioningStep,
 } from '@shinefold/db/queries/tenants';
 import { errorResult } from '@shinefold/utils/result';
-import { POSTGRES_SEEDING_UNAVAILABLE_ERROR } from '@worker/constants/provisioning';
 import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
 import { seedTenantContent } from '@worker/steps/seed-content';
+import { seedPostgresTenantContent } from '@worker/steps/seed-postgres-content';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
 import { MOCK_RUN_CONTEXT } from '@worker/testing/run/fixtures';
 import {
@@ -30,6 +29,7 @@ import { applySiteTemplate } from './apply-site-template';
 vi.mock('@shinefold/db/queries/tenants');
 vi.mock('@worker/utils/provision-env/provision-env');
 vi.mock('@worker/steps/seed-content');
+vi.mock('@worker/steps/seed-postgres-content');
 vi.mock('@worker/steps/entitled-growth-layer');
 vi.mock('@shinefold/db/queries/site-config');
 vi.mock('workflow');
@@ -55,6 +55,7 @@ describe(applySiteTemplate, () => {
 
     expect(result).toEqual({ ok: true, data: undefined });
     expect(seedTenantContent).toHaveBeenCalledOnce();
+    expect(seedPostgresTenantContent).not.toHaveBeenCalled();
     expect(reportedStatuses()).toEqual([
       TENANT_PROVISIONING_STEP_STATUS.RUNNING,
       TENANT_PROVISIONING_STEP_STATUS.DONE,
@@ -66,22 +67,43 @@ describe(applySiteTemplate, () => {
     });
   });
 
-  it('fails SEED_CONTENT for a Postgres tenant without touching Sanity', async () => {
-    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+  describe('for a Postgres tenant with no Sanity project', () => {
+    const tenant = mockPostgresTenant({ siteType: SITE_TYPE.DOCS });
 
-    const result = await applySiteTemplate(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+    let result: Awaited<ReturnType<typeof applySiteTemplate>>;
 
-    expect(result).toEqual({
-      ok: false,
-      error: TENANT_PROVISIONING_STEP.SEED_CONTENT,
+    beforeEach(async () => {
+      vi.mocked(getTenantById).mockResolvedValue(tenant);
+      result = await applySiteTemplate(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
     });
-    expect(seedTenantContent).not.toHaveBeenCalled();
-    expect(updateProvisioningStep).toHaveBeenLastCalledWith({
-      tenantId: MOCK_TENANT_ID,
-      step: TENANT_PROVISIONING_STEP.SEED_CONTENT,
-      status: TENANT_PROVISIONING_STEP_STATUS.FAILED,
-      error: POSTGRES_SEEDING_UNAVAILABLE_ERROR,
-      provisioningStatus: TENANT_PROVISIONING_STATUS.FAILED,
+
+    it('seeds Postgres and reports SEED_CONTENT done', () => {
+      expect(result).toEqual({ ok: true, data: undefined });
+      expect(seedPostgresTenantContent).toHaveBeenCalledExactlyOnceWith(
+        tenant,
+        SITE_TYPE.DOCS,
+        expect.any(Object),
+      );
+      expect(reportedStatuses()).toEqual([
+        TENANT_PROVISIONING_STEP_STATUS.RUNNING,
+        TENANT_PROVISIONING_STEP_STATUS.DONE,
+      ]);
+    });
+
+    it('touches neither Sanity nor the Growth layer', () => {
+      expect(seedTenantContent).not.toHaveBeenCalled();
+      expect(getEntitledGrowthLayer).not.toHaveBeenCalled();
+    });
+
+    it('records the preset and the template version', () => {
+      expect(insertSiteConfigIfMissing).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        PRESET_ID.CONSOLE,
+      );
+      expect(setTenantSiteTemplateVersion).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        STARTER_TEMPLATE_VERSION,
+      );
     });
   });
 
