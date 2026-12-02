@@ -10,16 +10,18 @@ import {
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type { TPlanPageAccess } from '@platform/utils/plan-page-access/plan-page-access';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { studioNavItem } from '@platform/utils/studio-nav-item/studio-nav-item';
+import {
+  contentNavSections,
+  type TStudioNav,
+} from '@platform/utils/studio-nav-item/studio-nav-item';
 import { teamNavItem } from '@platform/utils/team-nav-item/team-nav-item';
 import { ICONS } from '@shinefold/config';
-import type { TStudioAccess } from '@shinefold/config/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 
 export const dashboardNavSections = (
   t: TLooseTranslator,
   access: TPlanPageAccess,
-  studioAccess?: TStudioAccess,
+  studio: TStudioNav,
 ): TSidebarNavSection[] => {
   const hrefs: TTenantNavHrefs = {
     look: adminRoutes.dashboardLook(),
@@ -52,10 +54,7 @@ export const dashboardNavSections = (
         },
       ],
     },
-    {
-      label: t('contentSectionLabel'),
-      items: [studioNavItem(t, hrefs.studio, studioAccess)],
-    },
+    ...contentNavSections(t, hrefs.studio, studio),
     {
       label: t('configurationSectionLabel'),
       items: configurationNavItems(t, hrefs, access),

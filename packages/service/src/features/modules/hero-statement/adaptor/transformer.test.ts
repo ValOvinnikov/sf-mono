@@ -12,10 +12,8 @@ import {
   mockRawCtaButton,
 } from '@shinefold/service/testing/modules/fixtures';
 import { mockRawHeroStatementModule } from '@shinefold/service/testing/modules/hero-statement/fixtures';
-import {
-  mockRawHeroLayout,
-  mockRawSanityImage,
-} from '@shinefold/service/testing/shared/fixtures';
+import { mockRawHeroLayout } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import {
   mockRawModuleHeadingBlock,
   mockModuleHeadingBlockView,

@@ -1,20 +1,25 @@
+import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
-import {
-  contentDocuments,
-  type TContentDocument,
-} from '@shinefold/db/schema/content-documents';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
+import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
+import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
+import { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { isUndefined } from '@shinefold/utils/primitives';
 
 export async function createContentDocumentIfMissing(
   tenantId: string,
   document: TContentDocument,
 ): Promise<boolean> {
-  const inserted = await getDb()
-    .insert(contentDocuments)
-    .values({ tenantId, ...publishedCopyColumns(document) })
-    .onConflictDoNothing()
-    .returning({ id: contentDocuments.id });
+  const written = await writeContentDocumentWithReferences(
+    getDb()
+      .insert(contentDocuments)
+      .values({ tenantId, ...publishedCopyColumns(document) })
+      .onConflictDoNothing()
+      .returning(writtenDocumentColumns),
+    document,
+    { copy: CONTENT_COPY.PUBLISHED, isDraftCleared: false },
+  );
 
-  return hasArrayGotItems(inserted);
+  return !isUndefined(written);
 }

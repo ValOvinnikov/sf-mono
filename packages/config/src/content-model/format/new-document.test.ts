@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
+import { mockFindContentType } from '@shinefold/config/testing/content-model/find-content-type';
 
 import {
   BRAND_TAGLINE_SEPARATORS,
@@ -9,9 +10,8 @@ import {
   HERO_VARIANT,
   LOCALE_ISO_CODES,
 } from '@shinefold/config/constants';
-import type { TMaybeUndefined } from '@shinefold/config/types';
 
-import { contentType, type TContentType } from './content-type';
+import { contentType } from './content-type';
 import { field } from './field';
 import { buildNewDocument } from './new-document';
 
@@ -62,8 +62,10 @@ const MOCK_DOCUMENT_TYPE = contentType({
   ],
 });
 
-const findMockType = (name: string): TMaybeUndefined<TContentType> =>
-  [MOCK_TAGLINE_TYPE, MOCK_DOCUMENT_TYPE].find((type) => type.name === name);
+const findMockType = mockFindContentType([
+  MOCK_TAGLINE_TYPE,
+  MOCK_DOCUMENT_TYPE,
+]);
 
 describe(buildNewDocument, () => {
   it.each([LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL, LOCALE_ISO_CODES.DE])(

@@ -4,7 +4,9 @@ import type { ISanityImage } from '@shinefold/config';
 import {
   MOCK_IMAGE_ALT,
   MOCK_IMAGE_ASSET_ID,
-} from '@shinefold/service/testing/shared/fixtures';
+  MOCK_IMAGE_URL,
+} from '@shinefold/service/testing/shared/image';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 
 import { urlForImage, urlForSanityImage } from './image';
@@ -24,6 +26,13 @@ const MOCK_OTHER_PROJECT = {
 };
 const MOCK_CROP = { top: 0.1, bottom: 0.1, left: 0.1, right: 0.1 };
 const MOCK_HOTSPOT = { x: 0.5, y: 0.5, height: 0.8, width: 0.8 };
+const OPTION_CASES = [
+  { case: 'without options', options: undefined },
+  {
+    case: 'with transform options',
+    options: { width: 64, height: 64, fit: 'crop' as const },
+  },
+];
 
 const MOCK_IMAGE_SOURCE: SanityImageSource = {
   asset: { _ref: MOCK_IMAGE_ASSET_ID },
@@ -31,6 +40,7 @@ const MOCK_IMAGE_SOURCE: SanityImageSource = {
 
 const MOCK_SANITY_IMAGE: ISanityImage = {
   assetId: MOCK_IMAGE_ASSET_ID,
+  url: MOCK_IMAGE_URL,
   alt: MOCK_IMAGE_ALT,
   hotspot: undefined,
   crop: undefined,
@@ -115,17 +125,14 @@ describe(urlForImage, () => {
 });
 
 describe(urlForSanityImage, () => {
-  it.each([
-    { case: 'without options', options: undefined },
-    {
-      case: 'with transform options',
-      options: { width: 64, height: 64, fit: 'crop' as const },
-    },
-  ])('builds the same URL as urlForImage $case', ({ options }) => {
-    const url = urlForSanityImage(MOCK_SANITY_IMAGE, MOCK_PROJECT, options);
+  it.each(OPTION_CASES)(
+    'builds the same URL as urlForImage $case',
+    ({ options }) => {
+      const url = urlForSanityImage(MOCK_SANITY_IMAGE, MOCK_PROJECT, options);
 
-    expect(url).toBe(urlForImage(MOCK_IMAGE_SOURCE, MOCK_PROJECT, options));
-  });
+      expect(url).toBe(urlForImage(MOCK_IMAGE_SOURCE, MOCK_PROJECT, options));
+    },
+  );
 
   it.each([
     {
@@ -190,4 +197,17 @@ describe(urlForSanityImage, () => {
 
     expect(hasRect(url)).toBe(false);
   });
+
+  it.each(OPTION_CASES)(
+    "returns a store image's own file URL $case",
+    ({ options }) => {
+      const url = urlForSanityImage(
+        { ...MOCK_SANITY_IMAGE, crop: MOCK_CROP, hotspot: MOCK_HOTSPOT },
+        mockStoreTenant(),
+        options,
+      );
+
+      expect(url).toBe(MOCK_IMAGE_URL);
+    },
+  );
 });

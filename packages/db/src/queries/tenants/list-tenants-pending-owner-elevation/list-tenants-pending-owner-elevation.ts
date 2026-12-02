@@ -1,5 +1,6 @@
 import { getDb } from '@shinefold/db/client';
 import {
+  CONTENT_SOURCE,
   WRITABLE_TENANT_STATUSES,
   TENANT_PROVISIONING_STATUS,
 } from '@shinefold/db/constants';
@@ -17,6 +18,7 @@ export async function listTenantsPendingOwnerElevation(): Promise<TTenant[]> {
       and(
         inArray(tenants.status, WRITABLE_TENANT_STATUSES),
         eq(tenants.provisioningStatus, TENANT_PROVISIONING_STATUS.READY),
+        eq(tenants.contentSource, CONTENT_SOURCE.SANITY),
       ),
     );
 }

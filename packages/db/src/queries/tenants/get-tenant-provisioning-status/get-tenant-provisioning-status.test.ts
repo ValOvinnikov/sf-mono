@@ -7,10 +7,8 @@ import * as schema from '@shinefold/db/schema';
 import type { TTenantProvisioningState } from '@shinefold/db/schema/tenants';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import {
-  MOCK_IDLE_PROVISIONING_STEPS,
-  MOCK_MISSING_TENANT_ID,
-} from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_MISSING_TENANT_ID } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 
 import { getTenantProvisioningStatus } from './get-tenant-provisioning-status';
 

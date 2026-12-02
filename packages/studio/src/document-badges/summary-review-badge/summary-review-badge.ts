@@ -1,8 +1,6 @@
+import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
-import {
-  PAGE_POST_TYPE,
-  POST_TAKEAWAYS_FIELD,
-} from '@shinefold/studio/schema-types/documents/pages/post/post-type';
+import { PAGE_POST_TYPE } from '@shinefold/studio/schema-types/documents/pages/post/post-type';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import type { DocumentBadgeComponent, SanityDocument } from 'sanity';
 

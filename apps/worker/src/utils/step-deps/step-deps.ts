@@ -1,5 +1,9 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 
+import {
+  getContentDocument,
+  listContentDocuments,
+} from '@shinefold/db/queries/content-documents';
 import { getTenantSanityCredentials } from '@shinefold/db/queries/tenants';
 import {
   createSanityRobotToken,
@@ -23,6 +27,12 @@ export type TVerifyTenantSeededContentDeps = TStepSanityDeps & {
   listDomains: typeof listVercelProjectDomains;
 };
 
+export type TVerifyPostgresSeededContentDeps = {
+  listDocuments: typeof listContentDocuments;
+  getDocument: typeof getContentDocument;
+  listDomains: typeof listVercelProjectDomains;
+};
+
 export const seedContentDeps: TSeedContentDeps = {
   createClient: createTenantSanityClient,
   mintWriteToken: createSanityRobotToken,
@@ -36,4 +46,10 @@ export const verifyContentDeps: TVerifyTenantSeededContentDeps = {
   listWebhooks: listSanityWebhooks,
   listDomains: listVercelProjectDomains,
   sleep,
+};
+
+export const verifyPostgresContentDeps: TVerifyPostgresSeededContentDeps = {
+  listDocuments: listContentDocuments,
+  getDocument: getContentDocument,
+  listDomains: listVercelProjectDomains,
 };

@@ -3,6 +3,7 @@ import {
   MOCK_WEB_APP_URL,
   MOCK_REVALIDATE_SECRET,
 } from '@platform/testing/env/fixtures';
+import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import {
   MOCK_ENCRYPTION_KEY,
   MOCK_SHORT_KEY,
@@ -36,6 +37,7 @@ const OPTIONAL_VALID_VALUE = {
 const VALID_VALUE = {
   ...OPTIONAL_VALID_VALUE,
   WORKER_ENQUEUE_URL: MOCK_WORKER_URL,
+  NEW_TENANT_CONTENT_SOURCE: CONTENT_SOURCE.POSTGRES,
 } as const;
 
 const INVALID_VALUE = {
@@ -43,6 +45,7 @@ const INVALID_VALUE = {
   PERSONAL_DATA_ENCRYPTION_KEY: `v2:${MOCK_ENCRYPTION_KEY},v1:${MOCK_SHORT_KEY}`,
   TENANT_PROVISIONING_GITHUB_REPO: MOCK_INVALID_GITHUB_REPO,
   WORKER_ENQUEUE_URL: MOCK_INVALID_URL,
+  NEW_TENANT_CONTENT_SOURCE: faker.lorem.word(),
 } as const;
 
 const ENV_KEYS = [
@@ -116,6 +119,14 @@ describe('env', () => {
     expect(env[key]).toBeUndefined();
   });
 
+  it('starts new tenants on Sanity when NEW_TENANT_CONTENT_SOURCE is absent', async () => {
+    delete process.env['NEW_TENANT_CONTENT_SOURCE'];
+
+    const { env } = await importEnvOnServer();
+
+    expect(env.NEW_TENANT_CONTENT_SOURCE).toBe(CONTENT_SOURCE.SANITY);
+  });
+
   it('accepts personal-data keys that are 32 bytes of base64', async () => {
     process.env['PERSONAL_DATA_ENCRYPTION_KEY'] = `v1:${MOCK_ENCRYPTION_KEY}`;
     process.env['PERSONAL_DATA_INDEX_KEY'] = MOCK_ENCRYPTION_KEY;
@@ -142,10 +153,23 @@ describe('env', () => {
         await expect(importEnvOnServer()).rejects.toThrow();
       },
     );
+
+    it('names an unknown NEW_TENANT_CONTENT_SOURCE in the failure it reports', async () => {
+      process.env['NEW_TENANT_CONTENT_SOURCE'] =
+        INVALID_VALUE.NEW_TENANT_CONTENT_SOURCE;
+
+      await importEnvOnServer().catch(() => undefined);
+
+      expect(console.error).toHaveBeenCalledWith(expect.any(String), [
+        expect.objectContaining({
+          path: ['NEW_TENANT_CONTENT_SOURCE'],
+        }),
+      ]);
+    });
   });
 
   it('skips validation entirely when SKIP_ENV_VALIDATION is set', async () => {
-    process.env['SKIP_ENV_VALIDATION'] = 'true';
+    vi.stubEnv('SKIP_ENV_VALIDATION', 'true');
     delete process.env['AUTH_SECRET'];
 
     await expect(importEnvOnServer()).resolves.toBeDefined();

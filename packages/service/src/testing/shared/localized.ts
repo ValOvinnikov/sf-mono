@@ -3,16 +3,12 @@ import { LINK_TYPE } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TRawModuleHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-module-heading-block';
 import { mockReference } from '@shinefold/service/testing/shared/fixtures';
+import { MOCK_IMAGE_ASSET_DOCUMENT_ID } from '@shinefold/service/testing/shared/image';
 
 type TLocalizedText = Partial<Record<string, string>>;
 
 export const MOCK_ENGLISH_TEXT = 'Read on.';
 export const MOCK_DUTCH_TEXT = 'Lees verder.';
-export const MOCK_IMAGE_ASSET_DOCUMENT_ID = 'image-1';
-export const MOCK_IMAGE_ASSET_DOCUMENT = {
-  _id: MOCK_IMAGE_ASSET_DOCUMENT_ID,
-  _type: 'sanity.imageAsset',
-};
 
 export function mockLocalizedEntry(language: string, value: unknown) {
   return { _key: language, language, value };

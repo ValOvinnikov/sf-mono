@@ -17,10 +17,12 @@ import {
   MOCK_LINK_LABEL,
   MOCK_POST_HREF,
   MOCK_POST_SLUG,
-  mockRawSanityImage,
   mockRawWideLayout,
-  mockSanityImageView,
 } from '@shinefold/service/testing/shared/fixtures';
+import {
+  mockRawSanityImage,
+  mockSanityImageView,
+} from '@shinefold/service/testing/shared/image';
 import {
   mockRawModuleHeadingBlock,
   mockModuleHeadingBlockView,

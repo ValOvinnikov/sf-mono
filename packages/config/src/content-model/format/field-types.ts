@@ -16,13 +16,23 @@ import type { TContentRuleDescription } from './rule';
 
 export type TOptionConst = Readonly<Record<string, string>>;
 
+export type TRichTextShape = {
+  styles: readonly string[];
+  lists: readonly string[];
+  decorators: readonly string[];
+  annotations: readonly string[];
+  embeds: readonly string[];
+  isOneLine?: boolean;
+  maxBlocks?: number;
+};
+
 export type TFieldset = {
   name: string;
   isCollapsed?: boolean;
   isHidden?: TFieldCondition;
 };
 
-type TFieldBase<TValue> = {
+export type TFieldBase<TValue> = {
   group?: TFieldGroup;
   fieldset?: string;
   isHidden?: TFieldCondition;
@@ -63,11 +73,13 @@ export type TFieldOptionsByKind = {
   [FIELD_KIND.OBJECT]: TFieldBase<TContentValue> & {
     fields: readonly TNamedField[];
     fieldsets?: readonly TFieldset[];
+    isCollapsed?: boolean;
   };
   [FIELD_KIND.NAMED]: TFieldBase<TContentValue> & { type: string };
   [FIELD_KIND.IMAGE]: TFieldBase<never> & { fields?: readonly TNamedField[] };
   [FIELD_KIND.CODE]: TFieldBase<never>;
-  [FIELD_KIND.RICH_TEXT]: TFieldBase<never> & { type: string };
+  [FIELD_KIND.RICH_TEXT]: TFieldBase<never> &
+    ({ type: string } | { of: TRichTextShape });
   [FIELD_KIND.LOCALIZED]: TFieldBase<never> & { of: TLocalizableField };
 };
 
@@ -83,9 +95,13 @@ export type TField = {
 
 export type TNamedField = TField & { name: string };
 
-export type TLocalizableField = TFieldOf<
-  | typeof FIELD_KIND.STRING
-  | typeof FIELD_KIND.TEXT
-  | typeof FIELD_KIND.RICH_TEXT
-  | typeof FIELD_KIND.REFERENCE
+export type TLocalizableField = Extract<
+  TField,
+  {
+    kind:
+      | typeof FIELD_KIND.STRING
+      | typeof FIELD_KIND.TEXT
+      | typeof FIELD_KIND.RICH_TEXT
+      | typeof FIELD_KIND.REFERENCE;
+  }
 >;

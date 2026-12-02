@@ -24,7 +24,11 @@ import {
   HOUR_MS,
 } from '@platform/utils/format-relative-time/format-relative-time';
 import { STUDIO_ACCESS, TENANT_PLAN } from '@shinefold/config/constants';
-import { ADMIN_ROLE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import {
+  ADMIN_ROLE,
+  CONTENT_SOURCE,
+  MEMBERSHIP_ROLE,
+} from '@shinefold/db/constants';
 
 import { teamViewModel } from './team-view-model';
 
@@ -165,6 +169,26 @@ describe(teamViewModel, () => {
     expect(canRequestFor(mockTeamOwnerViewer())).toBe(true);
     expect(canRequestFor(mockOperatorViewer(ADMIN_ROLE.SUPERADMIN))).toBe(true);
     expect(canRequestFor(mockOperatorViewer(ADMIN_ROLE.MODERATOR))).toBe(false);
+  });
+
+  it('shows Studio access on a Sanity site', () => {
+    expect(modelFor().hasStudioAccess).toBe(true);
+  });
+
+  it('shows no Studio access and offers no Studio buttons on a Postgres site', () => {
+    const { hasStudioAccess, members } = modelFor({
+      tenant: mockTenant({ contentSource: CONTENT_SOURCE.POSTGRES }),
+      members: [
+        MOCK_OWNER,
+        mockTenantMember({ studioAccess: STUDIO_ACCESS.INVITE_SENT }),
+      ],
+    });
+
+    expect(hasStudioAccess).toBe(false);
+    expect(members.map(({ canRequestAccess }) => canRequestAccess)).toEqual([
+      false,
+      false,
+    ]);
   });
 
   it('offers no Studio buttons on a member with no address', () => {

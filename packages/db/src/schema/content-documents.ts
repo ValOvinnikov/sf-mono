@@ -1,3 +1,4 @@
+import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { sql } from 'drizzle-orm';
 import {
@@ -16,13 +17,6 @@ import { users } from './auth';
 import { timestampColumns } from './columns';
 import { tenants } from './tenants';
 
-export type TContentDocument = {
-  _id: string;
-  _type: string;
-  language?: string;
-  [field: string]: unknown;
-};
-
 export const contentDocuments = pgTable(
   'content_documents',
   {
@@ -38,6 +32,9 @@ export const contentDocuments = pgTable(
     ).$type<TContentDocument>(),
     revision: integer('revision').notNull().default(1),
     ...timestampColumns,
+    updatedBy: text('updated_by').references(() => users.id, {
+      onDelete: 'set null',
+    }),
     publishedAt: timestamp('published_at', { mode: 'date' }),
     deletedAt: timestamp('deleted_at', { mode: 'date' }),
     deletedBy: text('deleted_by').references(() => users.id, {

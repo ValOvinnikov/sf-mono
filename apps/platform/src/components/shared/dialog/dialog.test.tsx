@@ -9,7 +9,6 @@ import { Dialog } from './dialog';
 faker.seed(5995);
 
 const MOCK_TITLE = faker.lorem.sentence();
-const MOCK_DESCRIPTION = faker.lorem.sentence();
 const MOCK_BODY = faker.lorem.sentence();
 const MOCK_FOOTER_LABEL = faker.lorem.words(2);
 
@@ -19,7 +18,6 @@ const setup = customRender(Dialog, {
   isOpen: true,
   onOpenChange: onOpenChangeMock,
   title: MOCK_TITLE,
-  description: MOCK_DESCRIPTION,
   footer: <button type="button">{MOCK_FOOTER_LABEL}</button>,
   children: <p>{MOCK_BODY}</p>,
 });
@@ -32,7 +30,7 @@ describe(`<${Dialog.name}/>`, () => {
     onOpenChangeMock.mockReset();
   });
 
-  it('shows the title, description, body and footer in a named dialog', () => {
+  it('shows the title, body and footer in a named dialog', () => {
     setup();
 
     const dialog = screen.getByRole('dialog', { name: MOCK_TITLE });
@@ -41,7 +39,7 @@ describe(`<${Dialog.name}/>`, () => {
       name: MOCK_FOOTER_LABEL,
     });
 
-    expect(dialog).toHaveAccessibleDescription(MOCK_DESCRIPTION);
+    expect(dialog).toBeVisible();
     expect(body).toBeVisible();
     expect(footerButton).toBeVisible();
   });

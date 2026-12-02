@@ -15,3 +15,4 @@ export const TIMELINE_ORIENTATION = {
 export type TTimelineOrientation = TValueOf<typeof TIMELINE_ORIENTATION>;
 
 export const TIMELINE_HORIZONTAL_ITEM_CAP = 5;
+export const TIMELINE_ITEM_BODY_MAX_LENGTH = 300;

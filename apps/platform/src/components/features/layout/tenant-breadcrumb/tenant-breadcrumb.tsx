@@ -30,7 +30,10 @@ export const TenantBreadcrumb = ({
   const leafLabel = isOverview
     ? undefined
     : navLabelForPathname(
-        tenantNavSections(t, tenantId, tenantName, EVERY_PLAN_PAGE),
+        tenantNavSections(t, tenantId, tenantName, {
+          ...EVERY_PLAN_PAGE,
+          hasStudio: true,
+        }),
         pathname,
       );
 

@@ -6,10 +6,8 @@ import {
 import * as schema from '@shinefold/db/schema';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import {
-  MOCK_IDLE_PROVISIONING_STEPS,
-  MOCK_STEP_ERROR,
-} from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_STEP_ERROR } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_PROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 
 import { listTenantsWedgedInProvisioning } from './list-tenants-wedged-in-provisioning';
 

@@ -4,6 +4,7 @@ import type {
 } from '@shinefold/config/constants';
 
 export * from './action-result';
+export * from './content-document';
 export * from './contrast-result';
 export * from './embed';
 export * from './email-send-count-failure';
@@ -12,6 +13,7 @@ export * from './oauth-credentials';
 export * from './outcome';
 export * from './page-module';
 export * from './post-summary';
+export * from './preview-frame-message';
 
 export type TMaybeUndefined<T> = T | undefined;
 

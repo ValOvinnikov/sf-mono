@@ -392,7 +392,8 @@
     "REVALIDATION_FAILED": "Revalidation failed",
     "CONTRAST_REGRESSION": "Contrast regression",
     "OWNER_ACCESS_CHECK_FAILED": "Owner access check failing",
-    "DOCUMENT_CAP_APPROACHING": "Nearing document cap"
+    "DOCUMENT_CAP_APPROACHING": "Nearing document cap",
+    "CONTENT_CEILING_APPROACHING": "Nearing content ceiling"
   },
   "ownerHomePage": {
     "description": "Your site at a glance. Everything here is live.",
@@ -521,6 +522,7 @@
     "ownerNotSignedInYet": "<time>{date}</time>, not signed in yet",
     "contentWorkspaceCardTitle": "Content workspace",
     "platformBadge": "platform",
+    "contentSourceLabel": "Content source",
     "sanityProjectLabel": "Sanity project",
     "datasetLabel": "Dataset",
     "readTokenLabel": "Read token",
@@ -579,7 +581,13 @@
       "ADMIN_INVITE_CANCELLED": "Platform admin invite cancelled",
       "ADMIN_REMOVED": "Platform admin removed",
       "ENTITLEMENT_GRANTED": "Feature granted",
-      "ENTITLEMENT_REVOKED": "Feature grant revoked"
+      "ENTITLEMENT_REVOKED": "Feature grant revoked",
+      "CONTENT_PUBLISHED": "Content published",
+      "CONTENT_UNPUBLISHED": "Content unpublished",
+      "CONTENT_TRASHED": "Content moved to trash",
+      "CONTENT_RESTORED": "Content restored",
+      "CONTENT_DELETED_FOREVER": "Content deleted for good",
+      "CONTENT_TRASH_EMPTIED": "Trash emptied"
     },
     "detail": {
       "field": {
@@ -1579,22 +1587,22 @@
     "queuedRunBody": "Steps begin once the workflow picks up the run and finishes setting up, usually within a minute or two.",
     "queuedRunElapsed": "{elapsed} waiting",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Missing permission to complete this step",
         "body": "The provisioning credentials aren't allowed to do what this step needs — often inviting a project member or granting access. It may need to be finished manually in the Sanity Manage or Vercel dashboard.",
         "nextStep": "Grant the missing permission, then retry."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Already in use by another tenant",
         "body": "Something this step is trying to create — a project handle, an email invite, or a domain — is already claimed elsewhere.",
         "nextStep": "Resolve the conflict, then retry."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Couldn't reach the provisioning service",
         "body": "The request to Sanity or Vercel timed out or the connection dropped before finishing. This is often temporary.",
         "nextStep": "Wait a moment, then retry."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "This step failed",
         "body": "Provisioning hit an error that isn't recognized yet. The technical details below may help diagnose it.",
         "nextStep": "Retry, or check the technical details before asking for help."
@@ -1617,22 +1625,22 @@
     },
     "failedStepLabel": "Failed while running \"{step}\".",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Missing permission to complete this step",
         "body": "The teardown credentials aren't allowed to do what this step needs — often revoking a token or removing a project member. It may need to be finished manually in the Sanity Manage or Vercel dashboard.",
         "nextStep": "Grant the missing permission, then re-dispatch teardown."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Already in use elsewhere",
         "body": "Something this step is trying to remove or reassign — a domain mapping, a token — is already claimed or referenced elsewhere.",
         "nextStep": "Resolve the conflict, then re-dispatch teardown."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Couldn't reach the teardown service",
         "body": "The request to Sanity or Vercel timed out or the connection dropped before finishing. This is often temporary.",
         "nextStep": "Wait a moment, then re-dispatch teardown."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "This step failed",
         "body": "Teardown hit an error that isn't recognized yet. The technical details below may help diagnose it.",
         "nextStep": "Re-dispatch teardown, or check the technical details before asking for help."

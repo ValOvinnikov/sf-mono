@@ -29,11 +29,18 @@ import {
   mockMapDomainFailedProvisioningSteps,
   MOCK_TENANT_ID,
   RUN_FINISHED_PENDING_TEXT,
+  CREATE_WORKSPACE_STEP_TITLE,
+  SEED_CONTENT_STEP_TITLE,
+  ISSUE_READ_CREDENTIALS_STEP_TITLE,
+  CONNECT_DOMAIN_STEP_TITLE,
+  WIRE_UP_CMS_STEP_TITLE,
+  CONFIRM_CONTENT_STEP_TITLE,
 } from '@platform/testing/tenants/fixtures';
 import { STEP_POLL_INTERVAL_MS } from '@platform/utils/use-provisioning-poll/use-provisioning-poll';
 import { STEP_REVEAL_DWELL_MS } from '@platform/utils/use-staged-step-statuses/use-staged-step-statuses';
 import { ACTION_OUTCOME, type TMaybeUndefined } from '@shinefold/config';
 import {
+  CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
@@ -205,6 +212,59 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
     expect(completionBadge).toBeVisible();
   });
 
+  describe('for a Postgres site', () => {
+    it('lists its three steps in run order and counts out of three', () => {
+      setup({
+        tenant: mockClientTenant({
+          contentSource: CONTENT_SOURCE.POSTGRES,
+          provisioningSteps: {
+            ...mockIdleProvisioningSteps(),
+            [TENANT_PROVISIONING_STEP.MAP_DOMAIN]: {
+              status: TENANT_PROVISIONING_STEP_STATUS.DONE,
+            },
+          },
+        }),
+      });
+
+      const stepsCard = screen.getByTestId(PROVISIONING_STEPS);
+      const stepTitles = within(stepsCard)
+        .getAllByText(
+          new RegExp(
+            `^(${[CREATE_WORKSPACE_STEP_TITLE, SEED_CONTENT_STEP_TITLE, CONNECT_DOMAIN_STEP_TITLE, CONFIRM_CONTENT_STEP_TITLE].join('|')})$`,
+          ),
+        )
+        .map((stepTitle) => stepTitle.textContent);
+      const completionBadge = within(stepsCard).getByText('1 of 3 done');
+
+      expect(stepTitles).toEqual([
+        CONNECT_DOMAIN_STEP_TITLE,
+        SEED_CONTENT_STEP_TITLE,
+        CONFIRM_CONTENT_STEP_TITLE,
+      ]);
+      expect(completionBadge).toBeVisible();
+    });
+
+    it('starts a new run on Retry after a failed step', async () => {
+      setup({
+        tenant: mockClientTenant({
+          contentSource: CONTENT_SOURCE.POSTGRES,
+          provisioningStatus: TENANT_PROVISIONING_STATUS.FAILED,
+          provisioningSteps:
+            mockMapDomainFailedProvisioningSteps(MOCK_DOMAINS_FAILURE),
+        }),
+      });
+
+      const retryButton = screen.getByRole('button', {
+        name: RETRY_PROVISIONING,
+      });
+      await user.click(retryButton);
+
+      expect(retryProvisioningStepActionMock).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+      );
+    });
+  });
+
   describe('with every step idle', () => {
     beforeEach(() => {
       setup();
@@ -213,12 +273,12 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
     it('lists all six provisioning steps in operator language', () => {
       const stepsCard = screen.getByTestId(PROVISIONING_STEPS);
       const stepTitles = [
-        'Create workspace',
-        'Seed content',
-        'Issue read credentials',
-        'Connect domain',
-        'Wire up CMS to website',
-        'Confirm content is ready',
+        CREATE_WORKSPACE_STEP_TITLE,
+        SEED_CONTENT_STEP_TITLE,
+        ISSUE_READ_CREDENTIALS_STEP_TITLE,
+        CONNECT_DOMAIN_STEP_TITLE,
+        WIRE_UP_CMS_STEP_TITLE,
+        CONFIRM_CONTENT_STEP_TITLE,
       ].map((title) => within(stepsCard).getByText(title));
 
       for (const stepTitle of stepTitles) {
@@ -569,7 +629,7 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
       });
 
       it('is aria-disabled and never dispatches on click', async () => {
-        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
 
         await user.click(button);
 
@@ -624,7 +684,10 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
         name: STEPS_TOGGLE_NAME,
       });
 
-      expect(stepsToggle).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+      expect(stepsToggle).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(true),
+      );
 
       await advance(STEP_POLL_INTERVAL_MS);
       for (let reveal = 0; reveal < REVEALS_UNTIL_ALL_DONE; reveal += 1) {

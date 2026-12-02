@@ -14,6 +14,7 @@ import { helpNavSection } from '@platform/utils/help-nav-section/help-nav-sectio
 import { ownerStudioAccessFor } from '@platform/utils/owner-studio-access/owner-studio-access';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { toTenantSwitcherItems } from '@platform/utils/tenant-switcher-items/tenant-switcher-items';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { Suspense } from 'react';
 
@@ -39,7 +40,10 @@ export default async function DashboardTenantLayout({ children }: TProps) {
     <PlatformShell
       isSidebarInitiallyCollapsed={isSidebarInitiallyCollapsed}
       sections={[
-        ...dashboardNavSections(tNavSections, access, studioAccess),
+        ...dashboardNavSections(tNavSections, access, {
+          hasStudio: !isPostgresContentSource(tenant.contentSource),
+          studioAccess,
+        }),
         helpNavSection(tNavSections, adminRoutes.dashboardHelp()),
       ]}
       switcher={

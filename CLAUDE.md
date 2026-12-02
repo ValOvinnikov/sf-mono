@@ -37,7 +37,7 @@ graph is acyclic
   invites, admins and their pinned tenants, site config, feature toggles, owner analytics ids, email
   config and templates, subscribers, bookmarks, contact-form leads, magic-link send counters, AI takeaway generation counts, email
   send and delivery-outcome counts, newsletter post-send claims, Stripe
-  billing state, handled Stripe webhook event ids and the Stripe price and promotion-code catalogue, tenant content documents, audit events and findings (comments are planned; no table exists yet). It never imports React or `@shinefold/service`
+  billing state, handled Stripe webhook event ids and the Stripe price and promotion-code catalogue, tenant content documents, the references between them and the files they use, audit events and findings (comments are planned; no table exists yet). It never imports React or `@shinefold/service`
   (siblings, not dependents — `.claude/agents/db.md`), and is **imported only
   by the three apps (`web`, `platform`, `worker`) and `@shinefold/auth`**, which
   binds the Auth.js adapter to its tables. It imports no Sanity SDK, and its `src/` never imports
@@ -386,7 +386,8 @@ except the Gate 0 `board-keeper` dispatch and the board write after
   that list in the same change.
 - **File size budgets, in non-blank lines:** a component `.tsx` 150, a hook
   120, any other `.ts` 120. Exempt: `*-variants` files, registries and
-  catalogs (`icon-registry.ts`, `look-option-glyph-registry.ts`), Studio
+  catalogs (`icon-registry.ts`, `look-option-glyph-registry.ts`,
+  `packages/config/src/constants/currency.ts`), Studio
   schema definitions, generated files, tests and stories. A file over budget sits in
   `scripts/file-size-baseline.json` at its exact count and never grows, and a
   diff that edits one extracts the part it changes — not the whole file, and

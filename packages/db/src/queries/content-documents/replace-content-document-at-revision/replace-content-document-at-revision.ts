@@ -1,11 +1,13 @@
+import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
-import {
-  contentDocuments,
-  type TContentDocument,
-} from '@shinefold/db/schema/content-documents';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { liveDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-last-save';
+import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
+import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
+import { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { isUndefined } from '@shinefold/utils/primitives';
+import { sql } from 'drizzle-orm';
 
 export async function replaceContentDocumentAtRevision(
   tenantId: string,
@@ -14,22 +16,19 @@ export async function replaceContentDocumentAtRevision(
 ): Promise<boolean> {
   const published = publishedCopyColumns(document);
 
-  const replaced = await getDb()
-    .update(contentDocuments)
-    .set({
-      ...published,
-      revision: sql`${contentDocuments.revision} + 1`,
-      updatedAt: published.publishedAt,
-    })
-    .where(
-      and(
-        eq(contentDocuments.tenantId, tenantId),
-        eq(contentDocuments.id, published.id),
-        eq(contentDocuments.revision, revision),
-        isNull(contentDocuments.deletedAt),
-      ),
-    )
-    .returning({ id: contentDocuments.id });
+  const written = await writeContentDocumentWithReferences(
+    getDb()
+      .update(contentDocuments)
+      .set({
+        ...published,
+        revision: sql`${contentDocuments.revision} + 1`,
+        updatedAt: published.publishedAt,
+      })
+      .where(liveDocumentAtRevision(tenantId, published.id, revision))
+      .returning(writtenDocumentColumns),
+    document,
+    { copy: CONTENT_COPY.PUBLISHED, isDraftCleared: false },
+  );
 
-  return hasArrayGotItems(replaced);
+  return !isUndefined(written);
 }

@@ -7,7 +7,7 @@ import {
   type TSiteType,
 } from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
-import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import { MEMBERSHIP_ROLE, type TContentSource } from '@shinefold/db/constants';
 import { insertAuditEvent } from '@shinefold/db/queries/audit-events/insert-audit-event';
 import { upsertSettingsFeatures } from '@shinefold/db/queries/settings-features/upsert-settings-features';
 import { insertSiteConfigIfMissing } from '@shinefold/db/queries/site-config/insert-site-config-if-missing';
@@ -44,6 +44,7 @@ export type TCreateSelfServeTenantInput = {
   preset: TPresetId;
   accentHue: number;
   owner: { userId: string; email: string };
+  contentSource?: TContentSource;
 };
 
 export async function createSelfServeTenant(
@@ -81,6 +82,7 @@ export async function createSelfServeTenant(
         locale: normalizeLocaleCode(locale),
         ...trial,
         siteType,
+        contentSource: input.contentSource,
         selfServeOwnerEmailIndex: requireEmailIndex(
           normalizedEmail.address,
           personalDataIndex,

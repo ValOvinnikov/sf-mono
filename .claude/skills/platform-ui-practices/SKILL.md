@@ -624,7 +624,10 @@ tools you have are `loading.tsx`, `<Suspense>`, `cache`, `use`,
   its footer buttons full width and stacked with the primary or danger one on
   top; from `md` up it is centred at `max-w-md`. `AlertDialogShell` owns this
   for `ConfirmDialog` and `LeavePageDialog`, and the shared `Dialog` shares its
-  classes.
+  classes. Content that needs room (a picker grid) passes `isWide`: from `md`
+  up `max-w-3xl` and at most 80% of the viewport's height, below it a sheet
+  from the top gutter down; the title and footer stay put and the body scrolls
+  between them.
 - Tables scroll sideways inside their card, and fact lists stack the term above
   the value below `md`. A table may opt into stacked rows instead
   (`DataTableShell`'s `isStacked`: head row hidden, each cell named by its

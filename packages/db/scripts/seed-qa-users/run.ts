@@ -1,9 +1,9 @@
 import { hasLength } from '@shinefold/utils/primitives';
 
+import { assertDevelopmentDatabase } from '../lib/development-database';
 import { requireEnv } from '../lib/require-env';
 import { runIfEntrypoint } from '../lib/run-if-entrypoint';
 
-import { assertDevelopmentDatabase } from './development-database';
 import { resolveQaTenant } from './resolve-qa-tenant';
 import { seedQaUsers } from './seed-qa-users';
 
@@ -22,6 +22,7 @@ function readTenantDomains(argv: string[]): string[] {
 
 async function main(): Promise<void> {
   assertDevelopmentDatabase(
+    TOOL,
     requireEnv(TOOL, 'DATABASE_URL'),
     requireEnv(TOOL, 'DEVELOPMENT_DB_HOST'),
   );

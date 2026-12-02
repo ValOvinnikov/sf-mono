@@ -1,20 +1,14 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES, TENANT_PLAN } from '@shinefold/config/constants';
 import {
-  DEPROVISIONING_STEP,
   TENANT_PROVISIONING_STATUS,
-  TENANT_PROVISIONING_STEP,
-  TENANT_PROVISIONING_STEP_STATUS,
   TENANT_STATUS,
 } from '@shinefold/db/constants';
-import type {
-  TTenant,
-  TTenantDeprovisioningState,
-  TTenantProvisioningState,
-} from '@shinefold/db/schema/tenants';
+import type { TTenant } from '@shinefold/db/schema/tenants';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 import { MOCK_NO_BILLING } from '@shinefold/db/testing/tenants/billing';
+import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { MOCK_NO_HOLD } from '@shinefold/db/testing/tenants/inactivity';
 import { MOCK_NO_OWNER_ACCESS } from '@shinefold/db/testing/tenants/owner-access';
 import type { TResult } from '@shinefold/utils';
@@ -86,6 +80,7 @@ export function mockTenant(overrides: Partial<TTenant> = {}): TTenant {
     lastActivityAt: createdAt,
     ...MOCK_NO_HOLD,
     ...MOCK_NO_BILLING,
+    ...MOCK_SANITY_CONTENT_STORE,
     contentMigrationFailedAt: null,
     firstPostPublishedAt: null,
     createdAt,
@@ -99,28 +94,6 @@ export const MOCK_PROVISIONING_REGISTRY = tenantsFaker.word.noun();
 export const MOCK_STEP_ERROR = tenantsFaker.lorem.sentence();
 export const MOCK_TENANT_MANAGEMENT_ROBOT_ID =
   tenantsFaker.string.alphanumeric(10);
-
-const MOCK_IDLE_STEP = { status: TENANT_PROVISIONING_STEP_STATUS.IDLE };
-
-export const MOCK_IDLE_PROVISIONING_STEPS: TTenantProvisioningState = {
-  [TENANT_PROVISIONING_STEP.SANITY_PROJECT]: MOCK_IDLE_STEP,
-  [TENANT_PROVISIONING_STEP.SEED_CONTENT]: MOCK_IDLE_STEP,
-  [TENANT_PROVISIONING_STEP.PERSIST_TOKEN]: MOCK_IDLE_STEP,
-  [TENANT_PROVISIONING_STEP.MAP_DOMAIN]: MOCK_IDLE_STEP,
-  [TENANT_PROVISIONING_STEP.CREATE_WEBHOOK]: MOCK_IDLE_STEP,
-  [TENANT_PROVISIONING_STEP.VERIFY_CONTENT]: MOCK_IDLE_STEP,
-  [TENANT_PROVISIONING_STEP.OWNER_ELEVATION]: MOCK_IDLE_STEP,
-};
-
-export const MOCK_IDLE_DEPROVISIONING_STEPS: TTenantDeprovisioningState = {
-  [DEPROVISIONING_STEP.REMOVE_DOMAIN]: MOCK_IDLE_STEP,
-  [DEPROVISIONING_STEP.ARCHIVE_SANITY_PROJECT]: MOCK_IDLE_STEP,
-  [DEPROVISIONING_STEP.REVOKE_SANITY_TOKENS]: MOCK_IDLE_STEP,
-  [DEPROVISIONING_STEP.CLEAR_ARTIFACTS]: MOCK_IDLE_STEP,
-  [DEPROVISIONING_STEP.ARCHIVE_TENANT]: MOCK_IDLE_STEP,
-  [DEPROVISIONING_STEP.PURGE_READER_DATA]: MOCK_IDLE_STEP,
-  [DEPROVISIONING_STEP.INVALIDATE_TENANT_CACHE]: MOCK_IDLE_STEP,
-};
 
 export function unwrapOk<T, E>(result: TResult<T, E>): T {
   if (!result.ok) {

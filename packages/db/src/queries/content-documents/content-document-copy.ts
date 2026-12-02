@@ -1,9 +1,15 @@
+import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
+import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import {
-  contentDocuments,
-  type TContentDocument,
-} from '@shinefold/db/schema/content-documents';
-import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+  type AnyColumn,
+  and,
+  eq,
+  isNotNull,
+  isNull,
+  type SQL,
+  sql,
+} from 'drizzle-orm';
 
 export type TContentDocumentEntry = {
   document: TContentDocument;
@@ -12,14 +18,25 @@ export type TContentDocumentEntry = {
   updatedAt: Date;
 };
 
-export function contentDocumentEntryColumns(copy: TContentCopy) {
-  const document =
-    copy === CONTENT_COPY.DRAFT
-      ? sql`coalesce(${contentDocuments.draft}, ${contentDocuments.published})`
-      : sql`${contentDocuments.published}`;
+export function currentCopy({
+  draft,
+  published,
+}: {
+  draft: AnyColumn;
+  published: AnyColumn;
+} = contentDocuments): SQL {
+  return sql`coalesce(${draft}, ${published})`;
+}
 
+export function copyOf(copy: TContentCopy): SQL {
+  return copy === CONTENT_COPY.DRAFT
+    ? currentCopy()
+    : sql`${contentDocuments.published}`;
+}
+
+export function contentDocumentEntryColumns(copy: TContentCopy) {
   return {
-    document: document.mapWith(contentDocuments.published),
+    document: copyOf(copy).mapWith(contentDocuments.published),
     revision: contentDocuments.revision,
     createdAt: contentDocuments.createdAt,
     updatedAt: contentDocuments.updatedAt,

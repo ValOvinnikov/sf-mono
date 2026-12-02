@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import {
+  CONTENT_SOURCE,
   MEMBERSHIP_ROLE,
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
@@ -81,6 +82,16 @@ describe(listMembersPendingStudioAccess, () => {
       async () => {
         const { id } = await insertTestTenant(db(), {
           provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
+        });
+        return insertEditor({}, id);
+      },
+    ],
+    [
+      'an editor of a tenant whose content is in Postgres',
+      async () => {
+        const { id } = await insertTestTenant(db(), {
+          ...READY_TENANT,
+          contentSource: CONTENT_SOURCE.POSTGRES,
         });
         return insertEditor({}, id);
       },

@@ -9,7 +9,7 @@ import * as schema from '@shinefold/db/schema';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW, useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { MOCK_IDLE_DEPROVISIONING_STEPS } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_DEPROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import { MOCK_LAST_ACTIVITY_AT } from '@shinefold/db/testing/tenants/inactivity';
 import {
   MOCK_RESUME_CASES,

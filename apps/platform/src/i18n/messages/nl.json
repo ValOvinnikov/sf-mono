@@ -392,7 +392,8 @@
     "REVALIDATION_FAILED": "Hervalidatie mislukt",
     "CONTRAST_REGRESSION": "Contrastregressie",
     "OWNER_ACCESS_CHECK_FAILED": "Controle van eigenaarstoegang mislukt",
-    "DOCUMENT_CAP_APPROACHING": "Documentlimiet bijna bereikt"
+    "DOCUMENT_CAP_APPROACHING": "Documentlimiet bijna bereikt",
+    "CONTENT_CEILING_APPROACHING": "Contentplafond bijna bereikt"
   },
   "ownerHomePage": {
     "description": "Uw site in één oogopslag. Alles hier is live.",
@@ -521,6 +522,7 @@
     "ownerNotSignedInYet": "<time>{date}</time>, nog niet aangemeld",
     "contentWorkspaceCardTitle": "Contentwerkruimte",
     "platformBadge": "platform",
+    "contentSourceLabel": "Contentbron",
     "sanityProjectLabel": "Sanity-project",
     "datasetLabel": "Dataset",
     "readTokenLabel": "Leestoken",
@@ -579,7 +581,13 @@
       "ADMIN_INVITE_CANCELLED": "Uitnodiging platformbeheerder geannuleerd",
       "ADMIN_REMOVED": "Platformbeheerder verwijderd",
       "ENTITLEMENT_GRANTED": "Functie toegekend",
-      "ENTITLEMENT_REVOKED": "Functietoekenning ingetrokken"
+      "ENTITLEMENT_REVOKED": "Functietoekenning ingetrokken",
+      "CONTENT_PUBLISHED": "Content gepubliceerd",
+      "CONTENT_UNPUBLISHED": "Publicatie van content ingetrokken",
+      "CONTENT_TRASHED": "Content naar de prullenbak verplaatst",
+      "CONTENT_RESTORED": "Content hersteld",
+      "CONTENT_DELETED_FOREVER": "Content definitief verwijderd",
+      "CONTENT_TRASH_EMPTIED": "Prullenbak geleegd"
     },
     "detail": {
       "field": {
@@ -1579,22 +1587,22 @@
     "queuedRunBody": "De stappen beginnen zodra de workflow de run oppakt en klaar is met opstarten, meestal binnen een à twee minuten.",
     "queuedRunElapsed": "{elapsed} aan het wachten",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Ontbrekende rechten om deze stap te voltooien",
         "body": "De inrichtingsgegevens hebben geen rechten voor wat deze stap nodig heeft — vaak het uitnodigen van een projectlid of het verlenen van toegang. Mogelijk moet de stap handmatig worden afgerond in Sanity Manage of het Vercel-dashboard.",
         "nextStep": "Verleen de ontbrekende rechten en probeer het opnieuw."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Al in gebruik door een andere tenant",
         "body": "Iets wat deze stap probeert aan te maken — een projecthandle, een e-mailuitnodiging of een domein — is elders al in gebruik.",
         "nextStep": "Los het conflict op en probeer het opnieuw."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Inrichtingsdienst niet bereikbaar",
         "body": "Het verzoek aan Sanity of Vercel duurde te lang of de verbinding werd verbroken voordat het klaar was. Dit is vaak tijdelijk.",
         "nextStep": "Wacht even en probeer het opnieuw."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Deze stap is mislukt",
         "body": "De inrichting liep tegen een fout aan die nog niet wordt herkend. De technische details hieronder kunnen helpen bij de diagnose.",
         "nextStep": "Probeer het opnieuw, of bekijk de technische details voordat u om hulp vraagt."
@@ -1617,22 +1625,22 @@
     },
     "failedStepLabel": "Mislukt tijdens \"{step}\".",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Ontbrekende rechten om deze stap te voltooien",
         "body": "De ontmantelingsgegevens hebben geen rechten voor wat deze stap nodig heeft — vaak het intrekken van een token of het verwijderen van een projectlid. Mogelijk moet de stap handmatig worden afgerond in Sanity Manage of het Vercel-dashboard.",
         "nextStep": "Verleen de ontbrekende rechten en start de ontmanteling opnieuw."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Elders al in gebruik",
         "body": "Iets wat deze stap probeert te verwijderen of opnieuw toe te wijzen — een domeinkoppeling, een token — is elders al in gebruik of wordt elders nog gebruikt.",
         "nextStep": "Los het conflict op en start de ontmanteling opnieuw."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Ontmantelingsdienst niet bereikbaar",
         "body": "Het verzoek aan Sanity of Vercel duurde te lang of de verbinding werd verbroken voordat het klaar was. Dit is vaak tijdelijk.",
         "nextStep": "Wacht even en start de ontmanteling opnieuw."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Deze stap is mislukt",
         "body": "De ontmanteling liep tegen een fout aan die nog niet wordt herkend. De technische details hieronder kunnen helpen bij de diagnose.",
         "nextStep": "Start de ontmanteling opnieuw, of bekijk de technische details voordat u om hulp vraagt."

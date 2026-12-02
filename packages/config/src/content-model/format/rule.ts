@@ -19,11 +19,41 @@ export const BUILT_IN_CONTENT_RULES = [
   CONTENT_RULE.URI,
 ] as const satisfies readonly TContentRule[];
 
-type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
+export type TBuiltInContentRule = (typeof BUILT_IN_CONTENT_RULES)[number];
 
-type TNamedContentRule = Exclude<TContentRule, TBuiltInContentRule>;
+type TLocalOnlyContentRule =
+  | typeof CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE
+  | typeof CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST
+  | typeof CONTENT_RULE.HERO_IMAGE_REQUIRED
+  | typeof CONTENT_RULE.HERO_PINNED_POST_REQUIRED
+  | typeof CONTENT_RULE.MODULE_ONCE_PER_PAGE
+  | typeof CONTENT_RULE.HEADING_BLOCK_REQUIRED
+  | typeof CONTENT_RULE.TIMELINE_ITEM_BODY_LENGTH
+  | typeof CONTENT_RULE.FEATURE_VISUAL_REQUIRED
+  | typeof CONTENT_RULE.LINK_LABEL_REQUIRED
+  | typeof CONTENT_RULE.LINK_INTERNAL_PAGE_REQUIRED
+  | typeof CONTENT_RULE.REDIRECT_SOURCE_NOT_HOME
+  | typeof CONTENT_RULE.REDIRECT_SITE_PATH
+  | typeof CONTENT_RULE.REDIRECT_DESTINATION_DIFFERS
+  | typeof CONTENT_RULE.CTA_IMAGE_REQUIRED
+  | typeof CONTENT_RULE.CTA_BAND_TONE_CONTRASTS
+  | typeof CONTENT_RULE.POST_CAROUSEL_FILLS_ROW
+  | typeof CONTENT_RULE.PINNED_POSTS_REQUIRED
+  | typeof CONTENT_RULE.FEATURED_POST_LIMIT_REQUIRED;
 
-type TRuleParam = string | number | boolean | readonly string[];
+type TCustomContentRule = Exclude<
+  TContentRule,
+  TBuiltInContentRule | typeof CONTENT_RULE.MEMBER_TYPE_DECLARED
+>;
+
+export type TNamedContentRule = Exclude<
+  TCustomContentRule,
+  TLocalOnlyContentRule
+>;
+
+type TContentRuleParam = string | number | boolean | readonly string[];
+
+export type TContentRuleParams = Readonly<Record<string, TContentRuleParam>>;
 
 type TRuleOptions = { level?: TRuleLevel };
 
@@ -50,11 +80,11 @@ export type TBuiltInRule = TLeveled &
 
 export type TNamedRule = TLeveled & {
   code: TNamedContentRule;
-  params?: Readonly<Record<string, TRuleParam>>;
+  params?: TContentRuleParams;
 };
 
 export type TLocalRule = TLeveled & {
-  code: TNamedContentRule;
+  code: TCustomContentRule;
   isValid: (scope: TFieldScope) => boolean;
 };
 
@@ -94,7 +124,7 @@ export const rule = {
     options?: TRuleOptions,
   ): TNamedRule => ({ code, params, ...toLevel(options) }),
   local: (
-    code: TNamedContentRule,
+    code: TCustomContentRule,
     isValid: TLocalRule['isValid'],
     options?: TRuleOptions,
   ): TLocalRule => ({ code, isValid, ...toLevel(options) }),

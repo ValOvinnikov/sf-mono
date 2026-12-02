@@ -1,14 +1,14 @@
 import { faker } from '@faker-js/faker';
+import { mockRawPersonCard } from '@shinefold/service/testing/entities/author';
 import {
   MOCK_AUTHOR_ID,
   MOCK_AUTHOR_NAME,
 } from '@shinefold/service/testing/entities/fixtures';
-import { mockRawPersonCard } from '@shinefold/service/testing/pages/fixtures';
+import { mockRawExternalLinkDocument } from '@shinefold/service/testing/shared/fixtures';
 import {
-  mockRawExternalLinkDocument,
   mockRawSanityImage,
   mockSanityImageView,
-} from '@shinefold/service/testing/shared/fixtures';
+} from '@shinefold/service/testing/shared/image';
 
 import { toPersonCard } from './to-person-card';
 

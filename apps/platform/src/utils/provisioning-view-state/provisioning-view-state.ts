@@ -9,10 +9,12 @@ import {
 } from '@platform/utils/run-steps/run-steps';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import {
-  CORE_PROVISIONING_STEPS,
+  PROVISIONING_STEPS_BY_CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
+  type TContentSource,
+  type TCoreProvisioningStep,
   type TElevateTenantOwnerOutcome,
   type TTenantProvisioningStatus,
   type TTenantProvisioningStepStatus,
@@ -21,6 +23,7 @@ import type {
   TProvisioningRun,
   TTenantProvisioningState,
 } from '@shinefold/db/schema/tenants';
+import { isUndefined } from '@shinefold/utils/primitives';
 
 const OVERALL_STATUS_PRIORITY: TTenantProvisioningStepStatus[] = [
   TENANT_PROVISIONING_STEP_STATUS.FAILED,
@@ -30,6 +33,7 @@ const OVERALL_STATUS_PRIORITY: TTenantProvisioningStepStatus[] = [
 ];
 
 export type TProvisioningViewState = {
+  stepKeys: readonly TCoreProvisioningStep[];
   stepStatuses: TTenantProvisioningStepStatus[];
   displayStepStatuses: TTenantProvisioningStepStatus[];
   stepUpdatedAt: TMaybeUndefined<string>[];
@@ -45,13 +49,12 @@ export type TProvisioningViewState = {
 };
 
 export const provisioningViewState = (
+  contentSource: TContentSource,
   provisioningSteps: TMaybeNull<TTenantProvisioningState>,
   provisioningStatus: TMaybeNull<TTenantProvisioningStatus>,
 ): TProvisioningViewState => {
-  const stepStatuses = stepStatusesFor(
-    provisioningSteps,
-    CORE_PROVISIONING_STEPS,
-  );
+  const stepKeys = PROVISIONING_STEPS_BY_CONTENT_SOURCE[contentSource];
+  const stepStatuses = stepStatusesFor(provisioningSteps, stepKeys);
   const provisioningRun = provisioningSteps?.run;
   const isProvisioningRunning =
     provisioningStatus === TENANT_PROVISIONING_STATUS.PROVISIONING;
@@ -63,13 +66,14 @@ export const provisioningViewState = (
     overallStepStatus === TENANT_PROVISIONING_STEP_STATUS.FAILED &&
     provisioningStatus === TENANT_PROVISIONING_STATUS.FAILED;
   const failedStep = isOverallFailed
-    ? findFailedStep(stepStatuses, CORE_PROVISIONING_STEPS)
+    ? findFailedStep(stepStatuses, stepKeys)
     : undefined;
   const failedStepError = failedStep
     ? provisioningSteps?.[failedStep]?.error
     : undefined;
 
   return {
+    stepKeys,
     stepStatuses,
     // A retry keeps the previous run's FAILED entries until the runner reaches them again.
     displayStepStatuses: isProvisioningRunning
@@ -79,7 +83,7 @@ export const provisioningViewState = (
             : status,
         )
       : stepStatuses,
-    stepUpdatedAt: stepUpdatedAtFor(provisioningSteps, CORE_PROVISIONING_STEPS),
+    stepUpdatedAt: stepUpdatedAtFor(provisioningSteps, stepKeys),
     provisioningRun,
     allIdle: stepStatuses.every(
       (status) => status === TENANT_PROVISIONING_STEP_STATUS.IDLE,
@@ -87,7 +91,7 @@ export const provisioningViewState = (
     isProvisioningRunning,
     // The runner's start replaces the whole run entry, dropping the admission stamp.
     isAwaitingRunner:
-      isProvisioningRunning && provisioningRun?.admittedAt !== undefined,
+      isProvisioningRunning && !isUndefined(provisioningRun?.admittedAt),
     isOverallFailed,
     displayOverallStatus: isProvisioningRunning
       ? TENANT_PROVISIONING_STEP_STATUS.RUNNING

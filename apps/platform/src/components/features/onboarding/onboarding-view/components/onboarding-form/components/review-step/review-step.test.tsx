@@ -1,7 +1,12 @@
 import { faker } from '@faker-js/faker';
 import { ONBOARDING_STEP } from '@platform/constants/onboarding';
+import { SanityInviteProvider } from '@platform/context/sanity-invite-provider';
 import messages from '@platform/i18n/messages/en.json';
-import { customRender, screen } from '@platform/testing/custom-render';
+import {
+  customRender,
+  renderWithIntl,
+  screen,
+} from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MOCK_SITE_NAME,
@@ -33,7 +38,7 @@ const tHue = makeEnTranslator('logoHueField');
 const MOCK_HUE = faker.number.int({ min: 0, max: 360 });
 const MOCK_ACCEPTANCE = { name: new RegExp(`^${ACCEPT_TERMS_LEAD}`) };
 
-const setup = customRender(ReviewStep, {
+const DEFAULT_PROPS: TReviewStepProps = {
   values: {
     siteType: SITE_TYPE.BLOG,
     name: MOCK_SITE_NAME,
@@ -48,7 +53,9 @@ const setup = customRender(ReviewStep, {
   hasTermsError: false,
   onFieldChange: vi.fn(),
   onEdit: vi.fn(),
-});
+};
+
+const setup = customRender(ReviewStep, DEFAULT_PROPS);
 
 describe(`<${ReviewStep.name}/>`, () => {
   beforeEach(() => {
@@ -135,5 +142,21 @@ describe(`<${ReviewStep.name}/> without the terms accepted`, () => {
     const checkbox = screen.getByRole('checkbox', MOCK_ACCEPTANCE);
 
     expect(checkbox).toHaveAccessibleDescription(TERMS_NOT_ACCEPTED);
+  });
+});
+
+describe(`<${ReviewStep.name}/> while new sites start on Postgres`, () => {
+  beforeEach(() => {
+    renderWithIntl(
+      <SanityInviteProvider hasSanityInvite={false}>
+        <ReviewStep {...DEFAULT_PROPS} />
+      </SanityInviteProvider>,
+    );
+  });
+
+  it('says nothing about an email from Sanity', () => {
+    const note = screen.queryByText(EDITOR_INVITE_NOTE);
+
+    expect(note).not.toBeInTheDocument();
   });
 });

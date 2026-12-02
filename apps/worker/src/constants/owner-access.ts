@@ -13,6 +13,8 @@ export const SANITY_PENDING_INVITE_STATUS = 'pending';
 export const OWNER_ACCESS_FINDING_AFTER_MS = 30 * 60_000;
 export const OWNER_ACCESS_FINDING_IDENTIFIER = 'owner-access';
 export const OWNER_ACCESS_LOG = {
+  INVITE_FAILED: 'owner_access.invite_failed',
+  START_FAILED: 'owner_access.start_failed',
   CHECK_FAILED: 'owner_access.check_failed',
   CHECK_NOW_FAILED: 'owner_access.check_now_failed',
   RESEND_FAILED: 'owner_access.resend_failed',

@@ -18,6 +18,7 @@ import {
 import {
   resolveTenantEntitlements,
   type TResolvableGrant,
+  type TTenantEntitlements,
 } from './resolve-tenant-entitlements';
 
 const MOCK_GRANTED_LOCALE_LIMIT = 5;
@@ -26,6 +27,13 @@ const CONTACT_FORM_GRANT = mockEntitlementGrant();
 
 function resolveFree(grants: TResolvableGrant[]) {
   return resolveTenantEntitlements(TENANT_PLAN.FREE, grants, MOCK_NOW);
+}
+
+function mediaLimits({
+  mediaStorageBytes,
+  mediaUploadBytes,
+}: TTenantEntitlements) {
+  return { mediaStorageBytes, mediaUploadBytes };
 }
 
 describe(resolveTenantEntitlements, () => {
@@ -114,6 +122,33 @@ describe(resolveTenantEntitlements, () => {
       expect(
         resolveTenantEntitlements(plan, [], MOCK_NOW).unlockedPresets,
       ).toEqual([]);
+    },
+  );
+
+  it.each(Object.values(TENANT_PLAN))(
+    "keeps %s's media storage and upload limits whatever is granted",
+    (plan) => {
+      const granted = resolveTenantEntitlements(
+        plan,
+        [
+          CONTACT_FORM_GRANT,
+          MOCK_SHINEFOLD_PRESET_GRANT,
+          mockEntitlementGrant({
+            kind: ENTITLEMENT_KIND.LOCALE_LIMIT,
+            key: ENTITLEMENT_KIND.LOCALE_LIMIT,
+            value: MOCK_GRANTED_LOCALE_LIMIT,
+          }),
+          mockEntitlementGrant({
+            kind: ENTITLEMENT_KIND.MODULE_PACK,
+            key: MODULE_PACK.GROWTH,
+          }),
+        ],
+        MOCK_NOW,
+      );
+
+      expect(mediaLimits(granted)).toEqual(
+        mediaLimits(resolveTenantEntitlements(plan, [], MOCK_NOW)),
+      );
     },
   );
 

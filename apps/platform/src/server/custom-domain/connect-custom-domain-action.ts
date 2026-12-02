@@ -11,6 +11,7 @@ import { requireTenantManager } from '@platform/server/auth/require-tenant-manag
 import { env } from '@platform/utils/env/env';
 import { isCustomDomain } from '@platform/utils/is-custom-domain/is-custom-domain';
 import { isReservedDomain } from '@platform/utils/is-reserved-domain/is-reserved-domain';
+import { isTenantProvisioned } from '@platform/utils/is-tenant-provisioned/is-tenant-provisioned';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import {
@@ -56,14 +57,15 @@ export const connectCustomDomainAction = async (
     return fieldError(CUSTOM_DOMAIN_FIELD_ERROR.DOMAIN_INVALID);
   }
   const { domain } = parsed.data;
-  const { id, entitlements, isArchived, sanityProjectId, primaryDomain } =
-    tenant;
+  const { id, entitlements, isArchived, primaryDomain } = tenant;
 
   if (isArchived) return refused(CUSTOM_DOMAIN_REFUSAL.ARCHIVED);
   if (!entitlements.hasCustomDomain) {
     return refused(CUSTOM_DOMAIN_REFUSAL.NOT_ON_PLAN);
   }
-  if (!sanityProjectId) return refused(CUSTOM_DOMAIN_REFUSAL.NOT_PROVISIONED);
+  if (!isTenantProvisioned(tenant)) {
+    return refused(CUSTOM_DOMAIN_REFUSAL.NOT_PROVISIONED);
+  }
   const rootDomain = env.TENANT_ROOT_DOMAIN;
   if (!rootDomain) {
     logger.error(CUSTOM_DOMAIN_LOG.ROOT_DOMAIN_MISSING, { tenantId: id });

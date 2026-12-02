@@ -1,10 +1,16 @@
 import type { ISanityImage } from '@shinefold/config';
+import { STATIC_SANITY_IMAGE_BASE_URL } from '@web/testing/providers';
 
-export const mockSanityImage = (
-  overrides: Partial<ISanityImage> = {},
-): ISanityImage => {
+const MOCK_IMAGE_ASSET_ID =
+  'image-6205dacc42424f7a83d8e20a7000d895f7cdc7dd-2400x1260-png';
+
+export const mockSanityImage = ({
+  assetId = MOCK_IMAGE_ASSET_ID,
+  ...overrides
+}: Partial<ISanityImage> = {}): ISanityImage => {
   return {
-    assetId: 'image-6205dacc42424f7a83d8e20a7000d895f7cdc7dd-2400x1260-png',
+    assetId,
+    url: `${STATIC_SANITY_IMAGE_BASE_URL}${assetId}`,
     alt: 'A scenic mountain range',
     hotspot: { x: 0.5, y: 0.5, width: 1, height: 1 },
     crop: undefined,

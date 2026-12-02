@@ -5,9 +5,9 @@ import {
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
+import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import { mockRawTopic } from '@shinefold/service/testing/entities/fixtures';
 import {
-  mockRawAuthor,
   mockRawPostDetail,
   mockSlugPageDocument,
 } from '@shinefold/service/testing/pages/fixtures';

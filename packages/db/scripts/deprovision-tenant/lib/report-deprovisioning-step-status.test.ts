@@ -6,11 +6,11 @@ import * as schema from '@shinefold/db/schema';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import {
-  MOCK_IDLE_DEPROVISIONING_STEPS,
   MOCK_MISSING_TENANT_ID,
   MOCK_RUN_AT,
   MOCK_STEP_ERROR,
 } from '@shinefold/db/testing/tenants/fixtures';
+import { MOCK_IDLE_DEPROVISIONING_STEPS } from '@shinefold/db/testing/tenants/idle-steps';
 import { eq } from 'drizzle-orm';
 
 import { reportDeprovisioningStepStatus } from './report-deprovisioning-step-status';

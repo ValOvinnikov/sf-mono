@@ -15,15 +15,18 @@ import { useLocale, useTranslations } from 'next-intl';
 
 export type TMembersTableProps = {
   tenantId: string;
-  team: Pick<TTeamViewModel, 'members' | 'hasEditor' | 'freeSeats'>;
+  team: Pick<
+    TTeamViewModel,
+    'members' | 'hasEditor' | 'freeSeats' | 'hasStudioAccess'
+  >;
 };
 
 export const MembersTable = ({ tenantId, team }: TMembersTableProps) => {
   const t = useTranslations('teamPage.members');
   const tRole = useTranslations('roleLabel');
   const locale = useLocale();
-  const columns = useTeamTableColumns();
-  const { members, hasEditor, freeSeats } = team;
+  const { members, hasEditor, freeSeats, hasStudioAccess } = team;
+  const columns = useTeamTableColumns(hasStudioAccess);
 
   return (
     <DataTableShell
@@ -62,9 +65,11 @@ export const MembersTable = ({ tenantId, team }: TMembersTableProps) => {
             >
               {tRole(role)}
             </DataTableShell.Cell>
-            <DataTableShell.Cell column={TEAM_COLUMN.ACCESS}>
-              <MemberStudioAccess tenantId={tenantId} member={member} />
-            </DataTableShell.Cell>
+            {hasStudioAccess && (
+              <DataTableShell.Cell column={TEAM_COLUMN.ACCESS}>
+                <MemberStudioAccess tenantId={tenantId} member={member} />
+              </DataTableShell.Cell>
+            )}
             {member.canRemove && (
               <DataTableShell.Cell column={TEAM_COLUMN.ACTIONS}>
                 <RemoveMemberControl

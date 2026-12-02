@@ -1,5 +1,6 @@
 import { getDb } from '@shinefold/db/client';
 import {
+  CONTENT_SOURCE,
   MEMBERSHIP_ROLE,
   TENANT_PROVISIONING_STATUS,
   WRITABLE_TENANT_STATUSES,
@@ -30,6 +31,7 @@ export async function listMembersPendingStudioAccess(): Promise<
         ),
         inArray(tenants.status, WRITABLE_TENANT_STATUSES),
         eq(tenants.provisioningStatus, TENANT_PROVISIONING_STATUS.READY),
+        eq(tenants.contentSource, CONTENT_SOURCE.SANITY),
       ),
     )
     .orderBy(asc(memberships.createdAt), asc(memberships.id));

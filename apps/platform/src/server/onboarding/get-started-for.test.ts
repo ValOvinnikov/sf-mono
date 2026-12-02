@@ -9,6 +9,7 @@ import {
 import { mockSiteConfig } from '@platform/testing/site-config/fixtures';
 import {
   MOCK_ARCHIVED_AT,
+  MOCK_POSTGRES_CONTENT_SOURCE,
   MOCK_TENANT_DOMAIN,
   MOCK_TENANT_ID,
   MOCK_TENANT_URL,
@@ -116,6 +117,31 @@ describe(getStartedFor, () => {
 
       expect(getStarted).toBeUndefined();
     });
+  });
+
+  it('shows a Postgres site only Look and Voice', async () => {
+    const tenant = mockReadyTenant(MOCK_POSTGRES_CONTENT_SOURCE);
+
+    const getStarted = await getStartedFor(tenant, owner);
+
+    expect(getStarted?.doneSteps).toEqual({
+      [GET_STARTED_STEP.LOOK]: false,
+      [GET_STARTED_STEP.VOICE]: false,
+    });
+  });
+
+  it('shows a Postgres site nothing once Look and Voice are saved', async () => {
+    getSiteConfigMock.mockResolvedValue(
+      mockSiteConfig({
+        lookSavedAt: MOCK_SAVED_AT,
+        voiceSavedAt: MOCK_SAVED_AT,
+      }),
+    );
+    const tenant = mockReadyTenant(MOCK_POSTGRES_CONTENT_SOURCE);
+
+    const getStarted = await getStartedFor(tenant, owner);
+
+    expect(getStarted).toBeUndefined();
   });
 
   it.each([

@@ -49,6 +49,10 @@ Seeded starter content is badged: `SampleBadge` (`packages/studio/src/document-b
   Studio is not mounted — the owner's access is pending, or the tenant is
   archived or not provisioned — the page's title and notice keep the padding
   of every other dashboard page.
+- A site whose content is in Postgres (`isPostgresContentSource`) has no
+  Studio: both trees show no Content section, and both routes answer 404
+  (`resolveStudioTenant`), as a page closed by plan does. Its Overview shows
+  no sample-content card and its empty Subscribers page no Studio link.
 - The sidebar shows a Studio item under "Content" in both trees. Under
   `/dashboard`, while the owner's access is not READY, the item carries one
   muted line under its label, inside the link: a 12px icon and text —
@@ -67,7 +71,7 @@ Seeded starter content is badged: `SampleBadge` (`packages/studio/src/document-b
   tooltip. The line follows the current state without a reload (see
   [platform-shell](./platform-shell.md)). Operators never see it.
 - `/dashboard/preview/{documentId}` and `/tenants/{id}/preview/{documentId}`:
-  the draft preview of one post or landing page (see "Draft preview" below).
+  the draft preview of one page (see "Draft preview" below).
 - Outside the platform, `pnpm --filter @shinefold/studio dev` runs the same config
   standalone through the Sanity CLI (`sanity.config.ts`, title "Blog").
 
@@ -230,7 +234,10 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
 - On every load the page asks `apps/web`'s
   `POST /api/internal/pages/{documentId}/path` (signed under
   `INTERNAL_PAGES_SECRET`, through `postToInternalPagesRoute`, which the
-  Leads page's title lookup shares) for the draft's public path, then signs
+  Leads page's title lookup shares) for the draft's public path. Every page
+  type has one; a one-per-language page with no language takes the site's
+  default language, and a non-page document or a page with no slug yet has
+  none. It then signs
   `{ tenantId, path, expiresAt }` with `@shinefold/utils/preview-token` under
   `PREVIEW_LINK_SECRET`, valid for five minutes. The frame's address is the
   tenant's main address (`siteUrl`, a custom domain when that is the primary
