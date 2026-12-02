@@ -25,6 +25,7 @@ export interface ISanityImageDimensions {
 
 export interface ISanityImage {
   assetId: string;
+  assetUpdatedAt: string;
   url: string;
   alt: string;
   hotspot: TMaybeUndefined<ISanityImageHotspot>;

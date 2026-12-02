@@ -49,6 +49,7 @@ const toStoreAssetRow = ({
     'width',
     'height',
     'createdAt',
+    'updatedAt',
   ]),
   ...(!isNull(focalX) &&
     !isNull(focalY) && { focalPoint: { x: focalX, y: focalY } }),

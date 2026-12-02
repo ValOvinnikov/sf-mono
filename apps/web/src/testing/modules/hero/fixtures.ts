@@ -1,4 +1,5 @@
 import type { ISanityImage } from '@shinefold/config';
+import { MOCK_IMAGE_ASSET_UPDATED_AT } from '@shinefold/service/testing/shared/image';
 import { STATIC_SANITY_IMAGE_BASE_URL } from '@web/testing/providers';
 
 const MOCK_IMAGE_ASSET_ID =
@@ -10,6 +11,7 @@ export const mockSanityImage = ({
 }: Partial<ISanityImage> = {}): ISanityImage => {
   return {
     assetId,
+    assetUpdatedAt: MOCK_IMAGE_ASSET_UPDATED_AT,
     url: `${STATIC_SANITY_IMAGE_BASE_URL}${assetId}`,
     alt: 'A scenic mountain range',
     hotspot: { x: 0.5, y: 0.5, width: 1, height: 1 },

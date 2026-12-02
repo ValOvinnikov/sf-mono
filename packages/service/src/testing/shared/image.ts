@@ -12,6 +12,8 @@ export const MOCK_IMAGE_ASSET_DOCUMENT = {
   url: MOCK_IMAGE_URL,
 };
 
+export const MOCK_IMAGE_ASSET_UPDATED_AT = '2026-05-06T07:08:09.000Z';
+
 export const MOCK_IMAGE_FOCAL_POINT = { x: 0.25, y: 0.75 };
 
 const IMAGE_LQIP = 'data:image/png;base64,abc123';
@@ -27,6 +29,7 @@ export function mockRawSanityImage(alt = MOCK_IMAGE_ALT): TRawSanityImage {
     crop: null,
     asset: {
       _id: MOCK_IMAGE_ASSET_ID,
+      _updatedAt: MOCK_IMAGE_ASSET_UPDATED_AT,
       url: MOCK_IMAGE_URL,
       metadata: {
         lqip: IMAGE_LQIP,
@@ -40,6 +43,7 @@ export function mockRawSanityImage(alt = MOCK_IMAGE_ALT): TRawSanityImage {
 export function mockSanityImageView(alt = MOCK_IMAGE_ALT): ISanityImage {
   return {
     assetId: MOCK_IMAGE_ASSET_ID,
+    assetUpdatedAt: MOCK_IMAGE_ASSET_UPDATED_AT,
     url: MOCK_IMAGE_URL,
     alt,
     hotspot: undefined,

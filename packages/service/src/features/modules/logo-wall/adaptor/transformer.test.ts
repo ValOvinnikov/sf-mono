@@ -16,6 +16,7 @@ import {
 } from '@shinefold/service/testing/shared/fixtures';
 import {
   MOCK_IMAGE_ASSET_ID,
+  MOCK_IMAGE_ASSET_UPDATED_AT,
   mockSanityImageView,
 } from '@shinefold/service/testing/shared/image';
 
@@ -92,6 +93,7 @@ describe(toLogoWallModule, () => {
           imageDark: {
             asset: {
               _id: MOCK_DARK_IMAGE_ASSET_ID,
+              _updatedAt: MOCK_IMAGE_ASSET_UPDATED_AT,
               url: MOCK_DARK_IMAGE_URL,
               metadata: {
                 lqip: null,
