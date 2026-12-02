@@ -33,7 +33,7 @@ A reader saves a post for later with a toggle in the post header and finds every
 
 - Neon `bookmarks`: `tenant_id` (FK `tenants`, cascade), `user_id` (FK `users`, cascade), `post_id` (a Sanity document `_id` as plain text, no FK), `created_at`. Primary key (`tenant_id`, `user_id`, `post_id`).
 - `/bookmarks` lists the rows, resolves them to posts through `service.entities.posts.v1.getPostsByIds` in one call and keeps the bookmark order. A bookmark whose post no longer resolves is dropped from the list.
-- Deleting a post in Sanity: the revalidation webhook (`POST /api/revalidate`, a `delete` operation on a post) removes that post's bookmarks for the tenant.
+- Unpublishing or deleting a post: the revalidation webhook (`POST /api/revalidate`, or `POST /api/revalidate-content` for a site whose content is in Postgres; a `delete` operation on a post) removes that post's bookmarks for the tenant.
 - Deprovisioning a tenant purges its bookmarks; deleting a reader's account cascades theirs.
 - Nothing is cached; reads hit Neon per request.
 
@@ -66,7 +66,7 @@ A reader saves a post for later with a toggle in the post header and finds every
 - `apps/web/src/components/shared/bookmark-button/bookmark-button.tsx`
 - `apps/web/src/components/features/post/bookmark-button-gate/bookmark-button-gate.tsx`
 - `apps/web/src/components/pages/bookmarks-page/bookmarks-page.tsx`
-- `apps/web/src/app/api/revalidate/route.ts` — post-delete cleanup
+- `apps/web/src/app/api/revalidate/route.ts`, `apps/web/src/app/api/revalidate-content/route.ts` — post-delete cleanup
 
 ## Tests and stories
 
