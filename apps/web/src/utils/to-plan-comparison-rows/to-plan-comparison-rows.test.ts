@@ -84,21 +84,13 @@ describe(toPlanComparisonRows, () => {
     );
   });
 
-  it('gives storage under a gigabyte in megabytes', () => {
-    expect(
-      valuesOf(PLAN_COMPARISON_ROW.IMAGE_STORAGE)?.[TENANT_PLAN.FREE],
-    ).toStrictEqual({
-      amount: MOCK_FREE_STORAGE_MB,
-      unit: STORAGE_UNIT.MEGABYTE,
-    });
-  });
-
-  it('gives storage of a gigabyte or more in gigabytes', () => {
-    expect(
-      valuesOf(PLAN_COMPARISON_ROW.IMAGE_STORAGE)?.[TENANT_PLAN.GROWTH],
-    ).toStrictEqual({
-      amount: MOCK_GROWTH_STORAGE_GB,
-      unit: STORAGE_UNIT.GIGABYTE,
+  it.each([
+    [TENANT_PLAN.FREE, MOCK_FREE_STORAGE_MB, STORAGE_UNIT.MEGABYTE],
+    [TENANT_PLAN.GROWTH, MOCK_GROWTH_STORAGE_GB, STORAGE_UNIT.GIGABYTE],
+  ])("gives %s's image storage as %i %s", (plan, amount, unit) => {
+    expect(valuesOf(PLAN_COMPARISON_ROW.IMAGE_STORAGE)?.[plan]).toStrictEqual({
+      amount,
+      unit,
     });
   });
 });

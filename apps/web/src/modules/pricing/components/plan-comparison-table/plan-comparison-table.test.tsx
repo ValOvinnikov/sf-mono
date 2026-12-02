@@ -15,7 +15,7 @@ const { MOCK_GROWTH_LANGUAGES, MOCK_GROWTH_STORAGE_GB } = await vi.hoisted(
     faker.seed(31);
     return {
       MOCK_GROWTH_LANGUAGES: faker.number.int({ min: 4, max: 9 }),
-      MOCK_GROWTH_STORAGE_GB: faker.number.int({ min: 2, max: 100 }),
+      MOCK_GROWTH_STORAGE_GB: faker.number.int({ min: 21, max: 100 }),
     };
   },
 );
