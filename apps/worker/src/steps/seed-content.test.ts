@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 import {
-  buildStarterDocuments,
   SANITY_ROBOT_ROLE,
   STUDIO_MIGRATION_IDS,
   type TStarterSiteType,
@@ -24,6 +23,7 @@ import {
   MOCK_INSUFFICIENT_PERMISSIONS_MESSAGE,
   MOCK_MALFORMED_DOCUMENT_MESSAGE,
 } from '@worker/testing/sanity-client-error/fixtures';
+import { starterDocumentsFor } from '@worker/testing/starter-content/fixtures';
 import {
   MOCK_SANITY_DATASET,
   MOCK_SANITY_PROJECT_ID,
@@ -56,15 +56,6 @@ function baseTenant(overrides: Partial<TTenant> = {}): TTenant {
   return mockProvisionedTenant({
     provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
     ...overrides,
-  });
-}
-
-function starterDocumentsFor(siteType: TStarterSiteType, tenant: TTenant) {
-  return buildStarterDocuments({
-    siteType,
-    siteName: tenant.name,
-    locale: tenant.locale,
-    publishedAt: MOCK_NOW.toISOString(),
   });
 }
 
