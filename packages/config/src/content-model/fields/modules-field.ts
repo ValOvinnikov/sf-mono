@@ -11,7 +11,7 @@ import {
   RULE_LEVEL,
 } from '@shinefold/config/constants';
 
-const MODULES_FIELD = 'modules';
+export const MODULES_FIELD = 'modules';
 
 const DEFAULT_MODULES = ['module_cta', 'module_newsletter'];
 

@@ -1,4 +1,5 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
@@ -8,6 +9,7 @@ import {
   MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
   MOCK_OTHER_CONTENT_DOCUMENT_ID,
+  MOCK_TITLE_PATH_BY_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -26,8 +28,15 @@ const MOCK_DRAFT_TITLE = rowsFaker.lorem.sentence();
 const MOCK_PUBLISHED_TITLE = rowsFaker.lorem.sentence();
 const MOCK_NESTED_TITLE_PATH = 'seo.heading';
 const TRANSLATION_METADATA_TYPE = 'translation.metadata';
-const MOCK_TITLE_PATH_BY_TYPE = {
-  [MOCK_CONTENT_DOCUMENT_TYPE]: MOCK_CONTENT_DOCUMENT_TITLE_PATH,
+const MOCK_PUBLISHED_DATE = rowsFaker.date.past().toISOString();
+const MOCK_DRAFT_DATE = rowsFaker.date.future().toISOString();
+const MOCK_PUBLISHED_TOPIC_ID = rowsFaker.string.uuid();
+const MOCK_DRAFT_TOPIC_ID = rowsFaker.string.uuid();
+const MOCK_VALUES_BY_TYPE = {
+  [MOCK_CONTENT_DOCUMENT_TYPE]: {
+    publishedAt: { path: 'publishedAt', copy: CONTENT_COPY.PUBLISHED },
+    topicId: { path: 'topic._ref', copy: CONTENT_COPY.DRAFT },
+  },
 };
 
 const db = useQueryTestDb();
@@ -39,6 +48,21 @@ afterEach(async () => {
 
 async function listRows(titlePathByType: Record<string, string>) {
   return listContentDocumentRows(tenant().id, titlePathByType);
+}
+
+async function listRowsWithValues() {
+  return listContentDocumentRows(
+    tenant().id,
+    { ...MOCK_TITLE_PATH_BY_TYPE, [MOCK_OTHER_TYPE]: MOCK_NESTED_TITLE_PATH },
+    MOCK_VALUES_BY_TYPE,
+  );
+}
+
+function buildTestPost(publishedAt: string, topicId: string) {
+  return buildTestContentDocument({
+    publishedAt,
+    topic: { _ref: topicId },
+  });
 }
 
 describe(listContentDocumentRows, () => {
@@ -194,6 +218,114 @@ describe(listContentDocumentRows, () => {
 
     it('returns no rows when no types are asked for', async () => {
       const rows = await listRows({});
+
+      expect(rows).toEqual([]);
+    });
+  });
+  describe('with named values', () => {
+    it('reads each value from its own copy of a changed document, without its body', async () => {
+      const draft = buildTestPost(MOCK_DRAFT_DATE, MOCK_DRAFT_TOPIC_ID);
+      await insertTestContentDocument(db(), tenant().id, {
+        draft,
+        published: buildTestPost(MOCK_PUBLISHED_DATE, MOCK_PUBLISHED_TOPIC_ID),
+      });
+
+      const rows = await listRowsWithValues();
+
+      expect(rows).toEqual([
+        {
+          id: MOCK_CONTENT_DOCUMENT_ID,
+          type: MOCK_CONTENT_DOCUMENT_TYPE,
+          language: LOCALE_ISO_CODES.EN,
+          title: draft[MOCK_CONTENT_DOCUMENT_TITLE_PATH],
+          hasDraft: true,
+          hasPublished: true,
+          updatedAt: expect.any(Date),
+          translationGroupId: undefined,
+          values: {
+            publishedAt: MOCK_PUBLISHED_DATE,
+            topicId: MOCK_DRAFT_TOPIC_ID,
+          },
+        },
+      ]);
+    });
+
+    it('reads a current-copy value from the published copy of a published-only document', async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        published: buildTestPost(MOCK_PUBLISHED_DATE, MOCK_PUBLISHED_TOPIC_ID),
+      });
+
+      const [row] = await listRowsWithValues();
+
+      expect(row?.values).toEqual({
+        publishedAt: MOCK_PUBLISHED_DATE,
+        topicId: MOCK_PUBLISHED_TOPIC_ID,
+      });
+    });
+
+    it('returns no published-copy value for a draft-only document', async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        draft: buildTestPost(MOCK_DRAFT_DATE, MOCK_DRAFT_TOPIC_ID),
+      });
+
+      const [row] = await listRowsWithValues();
+
+      expect(row?.values).toStrictEqual({ topicId: MOCK_DRAFT_TOPIC_ID });
+    });
+
+    it('returns no value whose path is absent', async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        published: buildTestContentDocument(),
+      });
+
+      const [row] = await listRowsWithValues();
+
+      expect(row?.values).toStrictEqual({});
+    });
+
+    it('returns a value as stored when it is not text', async () => {
+      const topic = { _ref: MOCK_PUBLISHED_TOPIC_ID };
+      await insertTestContentDocument(db(), tenant().id, {
+        published: buildTestContentDocument({ topic }),
+      });
+
+      const [row] = await listContentDocumentRows(
+        tenant().id,
+        MOCK_TITLE_PATH_BY_TYPE,
+        {
+          [MOCK_CONTENT_DOCUMENT_TYPE]: {
+            topic: { path: 'topic', copy: CONTENT_COPY.PUBLISHED },
+          },
+        },
+      );
+
+      expect(row?.values).toEqual({ topic });
+    });
+
+    it('returns a row of a type that asks for no values as it would without them', async () => {
+      const published = buildTestContentDocument({
+        _id: MOCK_OTHER_CONTENT_DOCUMENT_ID,
+        _type: MOCK_OTHER_TYPE,
+        seo: { heading: MOCK_PUBLISHED_TITLE },
+      });
+      await insertTestContentDocument(db(), tenant().id, { published });
+
+      const [withValues] = await listRowsWithValues();
+      const [withoutValues] = await listRows({
+        [MOCK_OTHER_TYPE]: MOCK_NESTED_TITLE_PATH,
+      });
+
+      expect(withValues).toStrictEqual(withoutValues);
+      expect(withValues?.values).toBeUndefined();
+    });
+
+    it('never lists another tenant’s documents', async () => {
+      const { id: otherTenantId } = await insertTestTenant(db());
+      await insertTestContentDocument(db(), otherTenantId, {
+        published: buildTestPost(MOCK_PUBLISHED_DATE, MOCK_PUBLISHED_TOPIC_ID),
+      });
+
+      const rows = await listRowsWithValues();
 
       expect(rows).toEqual([]);
     });

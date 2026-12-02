@@ -17,6 +17,7 @@ import { alignmentFields } from './alignment-fields';
 import { brandVariantField } from './brand-variant-field';
 import { contentPositionFields } from './content-position-fields';
 import { HERO_FIELDSET_CONTENT_POSITION } from './hero-fieldsets';
+import { localizedImageField } from './image-fields';
 import { mediaOrderField } from './media-order-field';
 import { isNotVariant, VARIANT_FIELD, variantField } from './variant-field';
 
@@ -36,8 +37,7 @@ export const isHeroImageSetForVariant = ({
   !VARIANTS_NEEDING_IMAGE.includes(parent[VARIANT_FIELD]);
 
 export const heroImageField = () =>
-  field.named('localizedImageWithAlt', {
-    name: 'image',
+  localizedImageField({
     rules: [
       rule.local(CONTENT_RULE.HERO_IMAGE_REQUIRED, isHeroImageSetForVariant),
     ],

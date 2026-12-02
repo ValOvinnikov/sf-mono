@@ -1,10 +1,13 @@
 import { faker } from '@faker-js/faker';
+import { hasLength } from '@shinefold/utils/primitives';
+
+import { mockUniqueSlugs } from '@shinefold/config/testing/unique-slugs';
+
 import {
   EMPTY_REDIRECT_PLAN,
   planLandingRedirects,
   type TLandingMove,
-} from '@shinefold/studio/document-actions/plan-landing-redirects/plan-landing-redirects';
-import { mockUniqueSlugs } from '@shinefold/studio/testing/mock-unique-slugs';
+} from './plan-landing-redirects';
 
 faker.seed(6017);
 
@@ -41,7 +44,7 @@ const mockLandingMove = (
 ): TLandingMove => ({
   from,
   to,
-  isPrefix: livePaths.length > 0,
+  isPrefix: hasLength(livePaths),
   livePaths,
 });
 
