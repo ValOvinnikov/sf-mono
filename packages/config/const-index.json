@@ -1792,6 +1792,14 @@
         "file": "packages/config/src/constants/content-model.ts"
       }
     ],
+    "HERO_PINNED_POST_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.HERO_PINNED_POST_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
     "MODULE_ONCE_PER_PAGE": [
       {
         "ref": "CONTENT_RULE.MODULE_ONCE_PER_PAGE",
@@ -5087,6 +5095,30 @@
     "TEMPORARY": [
       {
         "ref": "REDIRECT_STATUS.TEMPORARY",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/redirect.ts"
+      }
+    ],
+    "DUPLICATE": [
+      {
+        "ref": "REDIRECT_CHAIN_CASE.DUPLICATE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/redirect.ts"
+      }
+    ],
+    "SENT_HERE": [
+      {
+        "ref": "REDIRECT_CHAIN_CASE.SENT_HERE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/redirect.ts"
+      }
+    ],
+    "LOOP": [
+      {
+        "ref": "REDIRECT_CHAIN_CASE.LOOP",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/redirect.ts"
