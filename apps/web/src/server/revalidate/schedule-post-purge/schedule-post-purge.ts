@@ -1,6 +1,6 @@
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
 import { enqueueWorkerRun } from '@web/server/revalidate/enqueue-worker-run/enqueue-worker-run';
@@ -10,7 +10,7 @@ import { logger } from '@web/utils/logger/logger';
 const SCHEDULED_POST_PURGE_PATH = '/api/scheduled-post-purge';
 
 export type TSchedulePostPurgeInput = TPostWebhookEvent & {
-  tenant: TMaybeUndefined<TTenantSanityContext>;
+  tenant: TMaybeUndefined<TTenantContentContext>;
 };
 
 // The worker refuses a date already passed; that publish is purged now, like any other.
