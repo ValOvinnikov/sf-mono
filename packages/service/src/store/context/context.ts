@@ -27,6 +27,7 @@ export type TStoreAssetRow = {
   height: TMaybeNull<number>;
   focalPoint?: TImageFocalPoint;
   createdAt: Date;
+  updatedAt: Date;
 };
 
 export type TStoreRows = {

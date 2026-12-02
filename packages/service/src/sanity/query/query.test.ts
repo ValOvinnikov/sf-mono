@@ -237,6 +237,7 @@ describe(runQuery, () => {
       expect(result).toEqual({
         asset: {
           _id: asset.id,
+          _updatedAt: asset.updatedAt.toISOString(),
           url: asset.url,
           metadata: {
             lqip: asset.blurPlaceholder,
