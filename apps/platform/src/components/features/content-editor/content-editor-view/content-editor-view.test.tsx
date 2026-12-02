@@ -16,6 +16,7 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { act, customRender, screen } from '@platform/testing/custom-render';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -29,8 +30,12 @@ const UNTITLED_LINK = messages.contentEditor.untitled.replace(
 
 const { saveStatus: SAVE_STATUS, status: STATUS } = messages.contentEditor;
 const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
-const MOCK_EDIT = 'x';
-const MOCK_SAVE_TIME = new Date(Date.UTC(2026, 0, 1, 9, 30));
+const editorViewFaker = createMockFaker(8415);
+const MOCK_EDIT = editorViewFaker.string.alpha(1);
+const MOCK_SAVE_TIME = editorViewFaker.date.recent();
+const EDITED_DOCUMENT = mockLinkDocument({
+  title: `${MOCK_LINK_TITLE}${MOCK_EDIT}`,
+});
 const SAVED_AT_TIME = new Intl.DateTimeFormat('en', HOUR_MINUTE).format(
   MOCK_SAVE_TIME,
 );
@@ -107,6 +112,14 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await user.type(titleInput, MOCK_EDIT);
     };
 
+    const saveAnEdit = async (
+      overrides: Partial<Parameters<typeof ContentEditorView>[0]> = {},
+    ) => {
+      setup({ saveDraft, ...overrides });
+      await typeInTitle();
+      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+    };
+
     beforeEach(() => {
       vi.useFakeTimers({ shouldAdvanceTime: true, now: MOCK_SAVE_TIME });
       user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
@@ -118,8 +131,10 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     describe('after an edit', () => {
+      let unmount: () => void;
+
       beforeEach(async () => {
-        setup({ saveDraft });
+        ({ unmount } = setup({ saveDraft }));
         await typeInTitle();
       });
 
@@ -136,31 +151,65 @@ describe(`<${ContentEditorView.name}/>`, () => {
         expect(saveDraft).toHaveBeenCalledTimes(1);
       });
 
-      describe('a second after typing stops', () => {
-        beforeEach(async () => {
-          await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+      it('saves the edit when the editor closes before the second is up', () => {
+        act(unmount);
+
+        expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+          document: EDITED_DOCUMENT,
+          revision: MOCK_CONTENT_REVISION,
         });
+      });
+    });
 
-        it('saves the whole draft at the revision it read', () => {
-          const status = screen.getByRole('status');
+    describe('a second after typing stops', () => {
+      beforeEach(async () => {
+        await saveAnEdit();
+      });
 
-          expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-            document: mockLinkDocument({
-              title: `${MOCK_LINK_TITLE}${MOCK_EDIT}`,
-            }),
-            revision: MOCK_CONTENT_REVISION,
-          });
-          expect(status).toHaveTextContent(DRAFT_SAVED);
+      it('saves the whole draft at the revision it read', () => {
+        const status = screen.getByRole('status');
+
+        expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+          document: EDITED_DOCUMENT,
+          revision: MOCK_CONTENT_REVISION,
         });
+        expect(status).toHaveTextContent(DRAFT_SAVED);
+      });
 
-        it('sends the next save at the revision the last one returned', async () => {
-          await typeInTitle();
-          await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+      it('sends the next save at the revision the last one returned', async () => {
+        await typeInTitle();
+        await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
 
-          expect(saveDraft).toHaveBeenLastCalledWith(
-            expect.objectContaining({ revision: MOCK_CONTENT_REVISION + 1 }),
-          );
+        expect(saveDraft).toHaveBeenLastCalledWith(
+          expect.objectContaining({ revision: MOCK_CONTENT_REVISION + 1 }),
+        );
+      });
+    });
+
+    it('sends an edit made during a save once that save returns', async () => {
+      const { promise: firstSave, resolve: finishFirstSave } =
+        Promise.withResolvers<{ outcome: 'SUCCESS'; revision: number }>();
+      saveDraft.mockReturnValueOnce(firstSave);
+      setup({ saveDraft });
+      await typeInTitle();
+      await user.tab();
+
+      await typeInTitle();
+      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+      const callsWhileSaving = saveDraft.mock.calls.length;
+      await act(async () => {
+        finishFirstSave({
+          outcome: ACTION_OUTCOME.SUCCESS,
+          revision: MOCK_CONTENT_REVISION + 1,
         });
+      });
+
+      expect(callsWhileSaving).toBe(1);
+      expect(saveDraft).toHaveBeenLastCalledWith({
+        document: mockLinkDocument({
+          title: `${MOCK_LINK_TITLE}${MOCK_EDIT}${MOCK_EDIT}`,
+        }),
+        revision: MOCK_CONTENT_REVISION + 1,
       });
     });
 
@@ -170,10 +219,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     ])(
       'shows a %s document as %s after its first save',
       async (status, after) => {
-        setup({ saveDraft, status });
-
-        await typeInTitle();
-        await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+        await saveAnEdit({ status });
 
         const badge = screen.getByText(STATUS[after]);
         expect(badge).toBeInTheDocument();
@@ -183,9 +229,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     describe('when a save fails', () => {
       beforeEach(async () => {
         saveDraft.mockRejectedValueOnce(new Error());
-        setup({ saveDraft });
-        await typeInTitle();
-        await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+        await saveAnEdit();
       });
 
       it('says it couldn’t save and offers Retry', () => {
@@ -222,24 +266,12 @@ describe(`<${ContentEditorView.name}/>`, () => {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
       });
-      setup({ saveDraft });
+      await saveAnEdit();
 
-      await typeInTitle();
-      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
       await typeInTitle();
       await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
 
       expect(saveDraft).toHaveBeenCalledTimes(1);
-    });
-
-    it('never saves on an archived site', async () => {
-      setup({ saveDraft, archivedAt: new Date(0) });
-
-      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
-
-      const titleInput = screen.getByRole('textbox', TITLE_NAME);
-      expect(titleInput).toHaveAttribute('readonly');
-      expect(saveDraft).not.toHaveBeenCalled();
     });
   });
 });

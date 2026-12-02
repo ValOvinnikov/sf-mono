@@ -7,9 +7,11 @@ import { requireContentEditor } from '@platform/server/auth/require-content-edit
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
+  MOCK_PERSON_NAME,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -33,8 +35,10 @@ vi.mock('@shinefold/db', () => ({
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
 const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const MOCK_DOCUMENT = mockLinkDocument();
-const MOCK_SAVER = 'Mara';
-const MOCK_SAVED_AT = new Date('2026-12-01T09:30:00.000Z');
+const saveDraftFaker = createMockFaker(8415);
+const MOCK_OTHER_DOCUMENT_ID = saveDraftFaker.string.uuid();
+const MOCK_OTHER_TYPE = saveDraftFaker.lorem.word();
+const MOCK_SAVED_AT = saveDraftFaker.date.past();
 const NEXT_REVISION = MOCK_CONTENT_REVISION + 1;
 
 const { saveContentDocumentDraft } = vi.mocked(queries.contentDocuments);
@@ -69,8 +73,11 @@ describe(saveContentDraftAction, () => {
   });
 
   it.each([
-    ['another document', mockLinkDocument({ _id: MOCK_SAVER })],
-    ['a type outside the section', mockLinkDocument({ _type: MOCK_SAVER })],
+    ['another document', mockLinkDocument({ _id: MOCK_OTHER_DOCUMENT_ID })],
+    [
+      'a type outside the section',
+      mockLinkDocument({ _type: MOCK_OTHER_TYPE }),
+    ],
   ])('refuses %s', async (_, document) => {
     await expect(save(document)).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -101,7 +108,7 @@ describe(saveContentDraftAction, () => {
       errorResult({
         revision: NEXT_REVISION,
         updatedAt: MOCK_SAVED_AT,
-        updatedByName: MOCK_SAVER,
+        updatedByName: MOCK_PERSON_NAME,
       }),
     );
 
@@ -111,7 +118,7 @@ describe(saveContentDraftAction, () => {
       values: {
         revision: NEXT_REVISION,
         savedAt: MOCK_SAVED_AT.getTime(),
-        savedBy: MOCK_SAVER,
+        savedBy: MOCK_PERSON_NAME,
       },
     });
   });

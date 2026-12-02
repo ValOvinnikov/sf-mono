@@ -87,8 +87,9 @@ Drafts save themselves; Publish is the only explicit act.
 - Leaving: an in-app link first finishes the pending save through the
   unsaved-changes guard's `saveBeforeLeaving`, and opens `LeavePageDialog`
   only if that save fails, or straight away once a save has failed or the
-  draft changed elsewhere. Closing the tab with anything unsaved shows the
-  browser's leave prompt.
+  draft changed elsewhere. Leaving any other way (Back, a plain link) sends
+  the pending save as the editor closes. Closing the tab with anything unsaved
+  shows the browser's leave prompt.
 - An archived site never saves.
 
 ### The form engine

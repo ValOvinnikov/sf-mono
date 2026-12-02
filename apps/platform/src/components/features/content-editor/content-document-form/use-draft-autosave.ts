@@ -2,18 +2,19 @@ import {
   CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
   CONTENT_DRAFT_SAVE_STATE,
-  type TContentDraftSaveState,
 } from '@platform/constants/content-draft-save';
 import type {
   TSaveContentDraft,
   TSaveContentDraftResult,
 } from '@platform/server/content/save-content-draft-action';
+import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
 import { isOutcomeSuccess } from '@shinefold/config';
 import type {
   TContentDocument,
   TMaybeUndefined,
   TReasonValues,
 } from '@shinefold/config/types';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { changedElsewhereOf } from './changed-elsewhere-of';
@@ -25,110 +26,107 @@ type TDraftAutosaveOptions = {
   isEnabled: boolean;
 };
 
+type TSaveAttempt = {
+  document: TContentDocument;
+  revision: TMaybeUndefined<number>;
+};
+
 export const useDraftAutosave = ({
   document,
-  revision,
+  revision: loadedRevision,
   saveDraft,
   isEnabled,
 }: TDraftAutosaveOptions) => {
-  const [state, setState] = useState<TContentDraftSaveState>(
-    CONTENT_DRAFT_SAVE_STATE.SAVED,
-  );
-  const [savedAt, setSavedAt] = useState<Date>();
+  const [revision, setRevision] = useState(loadedRevision);
   const [savedDocument, setSavedDocument] = useState(document);
+  const [savedAt, setSavedAt] = useState<Date>();
+  const [isSaving, setIsSaving] = useState(false);
+  const [failures, setFailures] = useState(0);
   const [changedElsewhere, setChangedElsewhere] = useState<TReasonValues>();
-  const documentRef = useRef(document);
-  const savedDocumentRef = useRef(document);
-  const revisionRef = useRef(revision);
-  const inFlightRef = useRef<Promise<boolean>>(undefined);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const failuresRef = useRef(0);
-  const isStoppedRef = useRef(false);
-
-  const schedule = (delay: number) => {
-    clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => void saveNow(), delay);
-  };
+  const inFlightRef = useRef<Promise<TSaveAttempt>>(undefined);
 
   const finish = (
     saved: TContentDocument,
     result: TMaybeUndefined<TSaveContentDraftResult>,
-  ): boolean => {
+  ): TSaveAttempt => {
+    setIsSaving(false);
     if (result && isOutcomeSuccess(result)) {
-      revisionRef.current = result.revision;
-      savedDocumentRef.current = saved;
+      setRevision(result.revision);
       setSavedDocument(saved);
-      failuresRef.current = 0;
       setSavedAt(new Date());
-      setState(
-        documentRef.current === saved
-          ? CONTENT_DRAFT_SAVE_STATE.SAVED
-          : CONTENT_DRAFT_SAVE_STATE.UNSAVED,
-      );
-      return true;
+      setFailures(0);
+      return { document: saved, revision: result.revision };
     }
 
     const refusal = changedElsewhereOf(result);
-    const retryDelay = CONTENT_DRAFT_RETRY_DELAYS_MS[failuresRef.current];
-    failuresRef.current += 1;
-    isStoppedRef.current = Boolean(refusal);
     if (refusal) setChangedElsewhere(refusal);
-    else if (retryDelay) schedule(retryDelay);
-    setState(
-      refusal
-        ? CONTENT_DRAFT_SAVE_STATE.UNSAVED
-        : CONTENT_DRAFT_SAVE_STATE.FAILED,
-    );
-    return false;
+    setFailures(failures + 1);
+    return { document: saved, revision: undefined };
   };
 
-  const saveNow = async (): Promise<boolean> => {
-    clearTimeout(timerRef.current);
-    if (inFlightRef.current) {
-      await inFlightRef.current;
-      return saveNow();
+  const save = async (
+    toSave: TContentDocument,
+    atRevision = revision,
+  ): Promise<boolean> => {
+    const running = inFlightRef.current;
+    if (running) {
+      const previous = await running;
+      if (previous.document === toSave) return !isUndefined(previous.revision);
+      return save(toSave, previous.revision ?? atRevision);
     }
+    if (changedElsewhere) return false;
+    if (toSave === savedDocument) return true;
 
-    const toSave = documentRef.current;
-    if (isStoppedRef.current) return false;
-    if (toSave === savedDocumentRef.current) return true;
-
-    setState(CONTENT_DRAFT_SAVE_STATE.SAVING);
-    const inFlight = saveDraft({
-      document: toSave,
-      revision: revisionRef.current,
-    })
+    setIsSaving(true);
+    const attempt = saveDraft({ document: toSave, revision: atRevision })
       .catch(() => undefined)
       .then((result) => {
         inFlightRef.current = undefined;
         return finish(toSave, result);
       });
-    inFlightRef.current = inFlight;
-    return inFlight;
+    inFlightRef.current = attempt;
+    return !isUndefined((await attempt).revision);
   };
 
-  const handleChange = useEffectEvent((changed: TContentDocument) => {
-    documentRef.current = changed;
-    if (!isEnabled || isStoppedRef.current) return;
-    if (changed === savedDocumentRef.current) return;
+  const timer = useDebouncedCallback(
+    () => void save(document),
+    CONTENT_DRAFT_SAVE_DELAY_MS,
+  );
 
-    failuresRef.current = 0;
-    if (!inFlightRef.current) setState(CONTENT_DRAFT_SAVE_STATE.UNSAVED);
-    schedule(CONTENT_DRAFT_SAVE_DELAY_MS);
-  });
+  const saveLatest = useEffectEvent(() => void save(document));
 
-  useEffect(() => handleChange(document), [document]);
+  useEffect(() => {
+    const retryDelay = CONTENT_DRAFT_RETRY_DELAYS_MS[failures - 1];
+    if (isSaving || changedElsewhere || isUndefined(retryDelay)) return;
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+    const retry = setTimeout(saveLatest, retryDelay);
+    return () => clearTimeout(retry);
+  }, [failures, isSaving, changedElsewhere]);
+
+  useEffect(() => () => saveLatest(), []);
+
+  const stateOf = () => {
+    if (isSaving) return CONTENT_DRAFT_SAVE_STATE.SAVING;
+    if (changedElsewhere) return CONTENT_DRAFT_SAVE_STATE.UNSAVED;
+    if (failures > 0) return CONTENT_DRAFT_SAVE_STATE.FAILED;
+    return document === savedDocument
+      ? CONTENT_DRAFT_SAVE_STATE.SAVED
+      : CONTENT_DRAFT_SAVE_STATE.UNSAVED;
+  };
 
   return {
-    state,
+    state: stateOf(),
     savedAt,
     savedDocument,
     changedElsewhere,
+    noteChange: () => {
+      if (!isEnabled || changedElsewhere) return;
+      setFailures(0);
+      timer.schedule();
+    },
     saveNow: () => {
-      failuresRef.current = 0;
-      return saveNow();
+      setFailures(0);
+      return save(document);
     },
   };
 };

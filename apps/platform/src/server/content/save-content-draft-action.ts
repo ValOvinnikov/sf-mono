@@ -9,8 +9,10 @@ import {
 } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
+import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import {
   ACTION_OUTCOME,
   type TActionResult,
@@ -19,9 +21,7 @@ import {
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TContentDocumentLastSave } from '@shinefold/db/queries/content-documents';
-import { isOneOf } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { keys } from 'remeda';
 import { z } from 'zod';
 
 type TSaveContentDraftFailure = Exclude<
@@ -56,26 +56,16 @@ const saveInputSchema = (
     }),
   });
 
-const refused = (
-  reason: TContentDraftSaveRefusal,
-): TSaveContentDraftResult => ({
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason,
-});
-
 const changedElsewhere = ({
   revision,
   updatedAt,
   updatedByName,
-}: TContentDocumentLastSave): TSaveContentDraftResult => ({
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
-  values: {
+}: TContentDocumentLastSave): TSaveContentDraftResult =>
+  refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE, {
     revision,
     savedAt: updatedAt.getTime(),
     ...(updatedByName && { savedBy: updatedByName }),
-  },
-});
+  });
 
 export const saveContentDraftAction = async (
   tenantId: string,
@@ -85,13 +75,14 @@ export const saveContentDraftAction = async (
 ): Promise<TSaveContentDraftResult> => {
   const { tenant, membership } = await requireContentEditor(tenantId);
   const parsed =
-    isOneOf(keys(CONTENT_SECTION_EDITORS), section) &&
+    isEditableContentSection(section) &&
     saveInputSchema(section, documentId).safeParse(input);
   if (!parsed || !parsed.success) {
-    return refused(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+    return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   }
 
-  if (tenant.isArchived) return refused(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
+  if (tenant.isArchived)
+    return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
 
   const { document, revision } = parsed.data;
 
@@ -108,7 +99,7 @@ export const saveContentDraftAction = async (
 
     return saved.error
       ? changedElsewhere(saved.error)
-      : refused(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+      : refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED, {
       tenantId: tenant.id,

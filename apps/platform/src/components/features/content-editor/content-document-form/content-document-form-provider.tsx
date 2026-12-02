@@ -78,7 +78,7 @@ export const ContentDocumentFormProvider = ({
     language,
     problems,
     archivedNoticeId,
-    setFieldValue: (steps, fieldValue) =>
+    setFieldValue: (steps, fieldValue) => {
       setDocument(
         (current) =>
           ({
@@ -86,7 +86,9 @@ export const ContentDocumentFormProvider = ({
             _id: current._id,
             _type: current._type,
           }) satisfies TContentDocument,
-      ),
+      );
+      draftSave.noteChange();
+    },
     isFieldLeft: (path) => leftPaths.has(toPathKey(path)),
     markFieldLeft: (path) => {
       setLeftPaths((current) => new Set(current).add(toPathKey(path)));
