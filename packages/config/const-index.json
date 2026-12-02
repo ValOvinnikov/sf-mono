@@ -15690,6 +15690,14 @@
         "file": "apps/web/src/constants/icon.ts"
       }
     ],
+    ".svg": [
+      {
+        "ref": "IMAGE_FILE_EXTENSION.SVG",
+        "scope": "app:web",
+        "from": "@web/constants/image",
+        "file": "apps/web/src/constants/image.ts"
+      }
+    ],
     "internal_pages.secret_missing": [
       {
         "ref": "INTERNAL_PAGES_LOG.SECRET_MISSING",

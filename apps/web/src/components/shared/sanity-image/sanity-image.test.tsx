@@ -9,7 +9,7 @@ import {
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import { STATIC_SANITY_IMAGE_BASE_URL } from '@web/testing/providers';
 
-import { SanityImage } from './sanity-image';
+import { type ISanityImageProps, SanityImage } from './sanity-image';
 
 faker.seed(6007);
 
@@ -24,6 +24,32 @@ const MOCK_ALT = faker.lorem.words(2);
 const MOCK_SIZES = '(min-width: 1024px) 50vw, 100vw';
 const MOCK_LQIP = 'data:image/webp;base64,fake';
 const ENTROPY_CROP = 'crop=entropy';
+
+const MOCK_STORE_URL = `https://store.public.blob.vercel-storage.com/${faker.string.uuid()}.jpg`;
+const MOCK_STORE_SVG_URL = '/starter-images/placeholder-illustration.svg';
+const MOCK_STORE_IMAGE = mockSanityImage({
+  alt: faker.lorem.words(3),
+  url: MOCK_STORE_URL,
+  hotspot: { x: 0.2, y: 0.8, width: 1, height: 1 },
+  crop: { top: 0.1, bottom: 0, left: 0.2, right: 0 },
+});
+
+const renderStoreImage = (overrides: Partial<ISanityImageProps> = {}) => {
+  renderElement(
+    <SanityImageBaseUrlProvider baseUrl={undefined}>
+      <SanityImage
+        image={MOCK_STORE_IMAGE}
+        width={800}
+        height={600}
+        {...overrides}
+      />
+    </SanityImageBaseUrlProvider>,
+  );
+
+  return screen.getByRole('img', {
+    name: overrides.image?.alt ?? MOCK_STORE_IMAGE.alt,
+  });
+};
 
 const focalParamPattern = (param: string) =>
   new RegExp(`[?&]fp-${param.replace(/\./, '\\.')}(?:&|$)`);
@@ -165,4 +191,62 @@ describe(`<${SanityImage.name}/>`, () => {
       expect(src).toMatch(focal.y);
     },
   );
+
+  describe('without a base URL', () => {
+    describe('with the default store image', () => {
+      let img: HTMLElement;
+
+      beforeEach(() => {
+        img = renderStoreImage();
+      });
+
+      it('renders the stored file through the image optimizer', () => {
+        const src = new URL(img.getAttribute('src') ?? '', MOCK_STORE_URL);
+
+        expect(src.searchParams.get('url')).toBe(MOCK_STORE_URL);
+        expect(img.getAttribute('src')).not.toContain(
+          STATIC_SANITY_IMAGE_BASE_URL,
+        );
+      });
+
+      it('covers its box positioned at the focal point, ignoring the crop', () => {
+        expect(img.style.objectFit).toBe('cover');
+        expect(img.style.objectPosition).toBe('20% 80%');
+      });
+    });
+
+    it('positions a hotspot-less image at its centre', () => {
+      const img = renderStoreImage({
+        image: { ...MOCK_STORE_IMAGE, hotspot: undefined },
+      });
+
+      expect(img.style.objectPosition).toBe('50% 50%');
+    });
+
+    it('shows the blur placeholder for a non-priority image', () => {
+      const img = renderStoreImage({
+        image: { ...MOCK_STORE_IMAGE, lqip: MOCK_LQIP },
+      });
+
+      expect(img.style.backgroundImage).toContain(MOCK_LQIP);
+    });
+
+    it('loads a priority image with high priority and no blur placeholder', () => {
+      const img = renderStoreImage({
+        priority: true,
+        image: { ...MOCK_STORE_IMAGE, lqip: MOCK_LQIP },
+      });
+
+      expect(img).toHaveAttribute('fetchpriority', 'high');
+      expect(img.style.backgroundImage).not.toContain(MOCK_LQIP);
+    });
+
+    it('serves an SVG file as stored', () => {
+      const img = renderStoreImage({
+        image: { ...MOCK_STORE_IMAGE, url: MOCK_STORE_SVG_URL },
+      });
+
+      expect(img).toHaveAttribute('src', MOCK_STORE_SVG_URL);
+    });
+  });
 });

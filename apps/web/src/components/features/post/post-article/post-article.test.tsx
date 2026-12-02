@@ -12,6 +12,7 @@ import { POST_LOG } from '@web/constants/post';
 import { SESSION_STATUS } from '@web/constants/session';
 import { ToastProvider } from '@web/context/toast-provider';
 import { getBookmarkStatus } from '@web/server/bookmarks/bookmark-actions/bookmark-actions';
+import { getRequestContext } from '@web/server/request-context/request-context';
 import { isCapabilityEnabled } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { isReaderAccountFeatureEnabled } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import {
@@ -35,7 +36,11 @@ import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { mockAsideBlock } from '@web/testing/shared/portable-text/aside-fixtures';
 import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixtures';
 import { MOCK_TAG_SLUG, mockTag } from '@web/testing/shared/tag/fixtures';
-import { MOCK_TENANT_SANITY_CONTEXT } from '@web/testing/shared/tenant/fixtures';
+import {
+  MOCK_REQUEST_CONTEXT,
+  MOCK_TENANT_ID,
+  MOCK_TENANT_SANITY_CONTEXT,
+} from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { notFound } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -117,6 +122,22 @@ const readFullArticleName = readFullArticle.replace(
   '{count}',
   String(MOCK_POST_DETAIL.readingTimeMinutes),
 );
+
+const MOCK_STORE_AVATAR_URL = `https://store.public.blob.vercel-storage.com/${faker.string.uuid()}.jpg`;
+const MOCK_STORE_POST = {
+  ...MOCK_POST,
+  author: {
+    ...author,
+    image: { ...MOCK_POST_DETAIL_AUTHOR_IMAGE, url: MOCK_STORE_AVATAR_URL },
+  },
+};
+const MOCK_STORE_REQUEST_CONTEXT = {
+  ...MOCK_REQUEST_CONTEXT,
+  sanityContext: {
+    tenantId: MOCK_TENANT_ID,
+    documentSource: { load: vi.fn(), cacheQuery: vi.fn() },
+  },
+};
 
 const setup = customRenderServerAsync(
   PostArticle,
@@ -362,6 +383,27 @@ describe(`<${PostArticle.name}/>`, () => {
       expect(typeScriptLink).not.toBeInTheDocument();
     });
   });
+  describe('for a store tenant', () => {
+    beforeEach(async () => {
+      vi.mocked(getRequestContext).mockResolvedValue(
+        MOCK_STORE_REQUEST_CONTEXT,
+      );
+      getPostMock.mockResolvedValue(okResult(MOCK_STORE_POST));
+      await setup();
+    });
+
+    it('builds the author avatar from the stored file at the avatar size', () => {
+      const avatarImage = screen.getByRole('presentation');
+      const src = new URL(
+        avatarImage.getAttribute('src') ?? '',
+        MOCK_STORE_AVATAR_URL,
+      );
+
+      expect(src.searchParams.get('url')).toBe(MOCK_STORE_AVATAR_URL);
+      expect(Number(src.searchParams.get('w'))).toBeGreaterThanOrEqual(64);
+    });
+  });
+
   describe('with a summary', () => {
     let user: UserEvent;
     let summaryButton: HTMLElement;
@@ -393,7 +435,7 @@ describe(`<${PostArticle.name}/>`, () => {
     it('starts with the summary card closed', () => {
       const card = screen.queryByRole('region', { name: summaryCardName });
 
-      expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, 'false');
+      expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, String(false));
       expect(card).not.toBeInTheDocument();
     });
 
@@ -409,7 +451,7 @@ describe(`<${PostArticle.name}/>`, () => {
           MOCK_POST_SUMMARY_PARAGRAPH,
         );
 
-        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, 'true');
+        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, String(true));
         expect(summaryButton).toHaveAttribute(ARIA_CONTROLS, card.id);
         expect(summaryParagraph).toBeInTheDocument();
         expect(summaryItems.map((item) => item.textContent)).toEqual(
@@ -423,7 +465,7 @@ describe(`<${PostArticle.name}/>`, () => {
 
         const card = screen.queryByRole('region', { name: summaryCardName });
 
-        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, 'false');
+        expect(summaryButton).toHaveAttribute(ARIA_EXPANDED, String(false));
         expect(card).not.toBeInTheDocument();
         expect(summaryButton).toHaveFocus();
       });

@@ -7,8 +7,11 @@ import type {
   ISanityImageHotspot,
   TMaybeUndefined,
 } from '@shinefold/config';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { useSanityImageBaseUrl } from '@web/context/sanity-image-base-url-provider';
 import { SanityImage as SanityImageBase } from 'sanity-image';
+
+import { StoreImage } from './components/store-image';
 
 export interface ISanityImageProps {
   image: ISanityImage;
@@ -36,18 +39,21 @@ const toCenterFocalPoint = (
   };
 };
 
-export const SanityImage = ({
-  image,
-  width,
-  height,
-  mode = 'cover',
-  sizes,
-  loading = 'eager',
-  priority = false,
-  className,
-  alt,
-}: ISanityImageProps) => {
+export const SanityImage = (props: ISanityImageProps) => {
   const baseUrl = useSanityImageBaseUrl();
+  if (isUndefined(baseUrl)) return <StoreImage {...props} />;
+
+  const {
+    image,
+    width,
+    height,
+    mode = 'cover',
+    sizes,
+    loading = 'eager',
+    priority = false,
+    className,
+    alt,
+  } = props;
 
   return (
     <SanityImageBase

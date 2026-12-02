@@ -1,5 +1,6 @@
 // The constants barrel pulls in aliased runtime imports Next's config transpiler cannot resolve, so import the one file.
 import { EMBED_ORIGINS } from '@shinefold/config/constants/embed';
+import { URI_SCHEME } from '@shinefold/config/constants/uri-scheme';
 import { createNextConfig } from '@shinefold/next-config/preset';
 import { withBotId } from 'botid/next/config';
 
@@ -33,8 +34,12 @@ export default withBotId(
       disableStaticImages: true,
       remotePatterns: [
         {
-          protocol: 'https',
+          protocol: URI_SCHEME.HTTPS,
           hostname: 'cdn.sanity.io',
+        },
+        {
+          protocol: URI_SCHEME.HTTPS,
+          hostname: '*.blob.vercel-storage.com',
         },
       ],
     },

@@ -1,8 +1,4 @@
 import { routes } from '@shinefold/config';
-import {
-  type TImageTransformOptions,
-  urlForSanityImage,
-} from '@shinefold/service';
 import { Prose } from '@shinefold/ui/components/atoms/prose';
 import { Article } from '@shinefold/ui/components/organisms/article';
 import { ContentsRailLayout } from '@web/components/shared/contents-rail-layout';
@@ -17,6 +13,7 @@ import { PostSummaryProvider } from '@web/context/post-summary-provider';
 import { getPostPage } from '@web/server/post/get-post-page/get-post-page';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { guardPageLoaderResult } from '@web/utils/guard-page-loader-result';
+import { toAuthorImageUrl } from '@web/utils/to-author-image-url';
 import { getFormatter, getTranslations } from 'next-intl/server';
 
 import { ArticleBodyFocusTarget } from './components/article-body-focus-target/article-body-focus-target';
@@ -29,15 +26,6 @@ export type TPostArticleProps = {
 };
 
 const s = postArticleVariants();
-
-// Twice the 32px `SIZE.SM` avatar `PostMeta` renders, for 2x DPR displays.
-const AUTHOR_AVATAR_SIZE_PX = 64;
-const AUTHOR_AVATAR_TRANSFORM: TImageTransformOptions = {
-  width: AUTHOR_AVATAR_SIZE_PX,
-  height: AUTHOR_AVATAR_SIZE_PX,
-  fit: 'crop',
-  quality: 75,
-};
 
 export const PostArticle = async ({ slug }: TPostArticleProps) => {
   const result = await getPostPage(slug);
@@ -64,7 +52,7 @@ export const PostArticle = async ({ slug }: TPostArticleProps) => {
     getRequestContext(),
   ]);
   const authorImageUrl = author.image
-    ? urlForSanityImage(author.image, sanityContext, AUTHOR_AVATAR_TRANSFORM)
+    ? toAuthorImageUrl(author.image, sanityContext)
     : undefined;
 
   const readingTime = blogPostT('readingTime', { count: readingTimeMinutes });

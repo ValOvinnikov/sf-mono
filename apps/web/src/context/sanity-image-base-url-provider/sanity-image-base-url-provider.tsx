@@ -1,32 +1,40 @@
 'use client';
 
 import type { TMaybeUndefined } from '@shinefold/config';
+import type { IWithChildren } from '@shinefold/config/react';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo } from 'react';
+
+interface ISanityImageBaseUrlContextValue {
+  baseUrl: TMaybeUndefined<string>;
+}
 
 const SanityImageBaseUrlContext =
-  createContext<TMaybeUndefined<string>>(undefined);
+  createContext<TMaybeUndefined<ISanityImageBaseUrlContextValue>>(undefined);
 
-export interface ISanityImageBaseUrlProviderProps {
+export interface ISanityImageBaseUrlProviderProps extends IWithChildren {
   baseUrl: TMaybeUndefined<string>;
-  children: ReactNode;
 }
 
 export const SanityImageBaseUrlProvider = ({
   baseUrl,
   children,
-}: ISanityImageBaseUrlProviderProps) => (
-  <SanityImageBaseUrlContext.Provider value={baseUrl}>
-    {children}
-  </SanityImageBaseUrlContext.Provider>
-);
+}: ISanityImageBaseUrlProviderProps) => {
+  const value = useMemo(() => ({ baseUrl }), [baseUrl]);
 
-export const useSanityImageBaseUrl = (): string => {
+  return (
+    <SanityImageBaseUrlContext.Provider value={value}>
+      {children}
+    </SanityImageBaseUrlContext.Provider>
+  );
+};
+
+export const useSanityImageBaseUrl = (): TMaybeUndefined<string> => {
   const context = useContext(SanityImageBaseUrlContext);
   if (isUndefined(context)) {
     throw new Error(
       'useSanityImageBaseUrl must be used within a SanityImageBaseUrlProvider',
     );
   }
-  return context;
+  return context.baseUrl;
 };
