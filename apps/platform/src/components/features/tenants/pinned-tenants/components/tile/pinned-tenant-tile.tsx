@@ -56,10 +56,9 @@ export const PinnedTenantTile = ({
       <IconSoloButton
         ref={unpinButtonRef}
         ariaLabel={unpinLabel}
-        tooltip={unpinLabel}
+        tooltip={{ isEndAligned: true }}
         icon={ICONS.PIN}
         onClick={onUnpin}
-        isTooltipEndAligned={true}
         className={unpin()}
       />
     </li>

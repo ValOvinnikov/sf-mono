@@ -1,23 +1,29 @@
 import {
+  MOCK_MEMBER_KEY,
+  MOCK_OTHER_MEMBER_KEY,
+} from '@platform/testing/content-editor/fixtures';
+
+import {
   countMemberSegments,
   startsWithContentPath,
   toContentPathKey,
 } from './content-path';
 
-const MOCK_MEMBER = { _key: 'a1' };
+const MOCK_MEMBER = { _key: MOCK_MEMBER_KEY };
 const MOCK_PATH = ['items', MOCK_MEMBER, 'title'];
 
 describe(startsWithContentPath, () => {
   it('matches a prefix that names the same member', () => {
-    expect(startsWithContentPath(MOCK_PATH, ['items', { _key: 'a1' }])).toBe(
-      true,
-    );
+    expect(startsWithContentPath(MOCK_PATH, ['items', MOCK_MEMBER])).toBe(true);
   });
 
   it('rejects a prefix naming another member', () => {
-    expect(startsWithContentPath(MOCK_PATH, ['items', { _key: 'b2' }])).toBe(
-      false,
-    );
+    expect(
+      startsWithContentPath(MOCK_PATH, [
+        'items',
+        { _key: MOCK_OTHER_MEMBER_KEY },
+      ]),
+    ).toBe(false);
   });
 });
 

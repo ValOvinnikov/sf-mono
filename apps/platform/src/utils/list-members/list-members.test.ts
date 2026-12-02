@@ -1,4 +1,7 @@
-import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_SOCIAL_LINKS,
+} from '@platform/testing/content-editor/fixtures';
 import { field, rule } from '@shinefold/config/content-model';
 
 import {
@@ -9,7 +12,7 @@ import {
 
 const MOCK_MAX = 3;
 const MOCK_MEMBER_TYPE = 'socialProfile';
-const MOCK_LIST = field.array('socialLinks', {
+const MOCK_LIST = field.array(MOCK_SOCIAL_LINKS, {
   of: [field.named(MOCK_MEMBER_TYPE)],
   rules: [rule.max(MOCK_MAX)],
 });

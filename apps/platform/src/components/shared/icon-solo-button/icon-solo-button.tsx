@@ -6,17 +6,20 @@ import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
 import type { IWithClassName } from '@shinefold/config/types';
 import type { Ref } from 'react';
 
+type TIconSoloButtonTooltip = { label?: string; isEndAligned?: boolean };
+
 export type TIconSoloButtonProps = IWithClassName & {
   ariaLabel: string;
-  tooltip: string;
+  tooltip?: TIconSoloButtonTooltip;
   icon: TRegisteredIconName;
   onClick: () => void;
   isDisabled?: boolean;
-  isTooltipEndAligned?: boolean;
   ref?: Ref<HTMLButtonElement>;
 };
 
 export const IconSoloButton = ({
+  ariaLabel,
+  tooltip: { label: tooltip = ariaLabel, isEndAligned } = {},
   onClick,
   isDisabled,
   ref,
@@ -24,6 +27,9 @@ export const IconSoloButton = ({
 }: TIconSoloButtonProps) => (
   <IconSoloControl
     {...control}
+    ariaLabel={ariaLabel}
+    tooltip={tooltip}
+    isTooltipEndAligned={isEndAligned}
     control={<Button ref={ref} onClick={onClick} disabled={isDisabled} />}
   />
 );

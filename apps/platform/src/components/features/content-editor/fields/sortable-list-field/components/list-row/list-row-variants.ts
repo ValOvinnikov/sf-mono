@@ -10,7 +10,7 @@ export const listRowVariants = tv({
       'text-platform-13-5 text-platform-text max-md:text-platform-15',
     ],
     head: [
-      'flex min-h-11 items-center gap-2.5 rounded-[inherit] px-3 py-[7px] max-md:min-h-[52px]',
+      'flex min-h-11 items-center gap-2.5 rounded-[inherit] px-3 py-platform-row-y max-md:min-h-platform-row',
     ],
     grip: [
       'inline-flex size-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-platform-control text-platform-faint max-md:hidden',

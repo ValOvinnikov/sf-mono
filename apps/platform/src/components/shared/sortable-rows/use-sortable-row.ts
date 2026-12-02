@@ -11,9 +11,8 @@ import {
 import { useSortableRows } from './sortable-rows-context';
 
 export const useSortableRow = (id: string) => {
-  const { heldId, onGripKeyDown } = useSortableRows();
+  const { heldId, gripFocus, onGripKeyDown } = useSortableRows();
   const {
-    index,
     isDragging,
     listeners,
     setNodeRef,
@@ -26,10 +25,10 @@ export const useSortableRow = (id: string) => {
   const isHeld = heldId === id;
 
   useEffect(() => {
-    if (isHeld) {
+    if (gripFocus?.id === id) {
       gripButton?.focus();
     }
-  }, [isHeld, index, gripButton]);
+  }, [gripFocus, id, gripButton]);
 
   const rowStyle: CSSProperties = {
     transform: CSS.Translate.toString(transform),

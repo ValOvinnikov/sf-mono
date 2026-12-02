@@ -91,8 +91,12 @@ export const useListMembers = ({
     },
     remove: (key: string) =>
       onChange(stored.filter((member) => member._key !== key)),
-    move: (from: number, to: number) =>
-      onChange(arrayMove([...stored], from, to)),
+    move: (from: number, to: number) => {
+      const storedIndexOf = (index: number) =>
+        stored.findIndex(({ _key: key }) => key === members[index]?.key);
+
+      onChange(arrayMove([...stored], storedIndexOf(from), storedIndexOf(to)));
+    },
     reveal: (member: TListMember) => revealProblemsUnder(member.path),
   };
 };

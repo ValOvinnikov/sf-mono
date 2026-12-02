@@ -1,8 +1,11 @@
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext, type KeyboardEvent } from 'react';
 
+export type TGripFocus = { id: string };
+
 export type TSortableRowsContext = {
   heldId: TMaybeUndefined<string>;
+  gripFocus: TMaybeUndefined<TGripFocus>;
   onGripKeyDown: (id: string, event: KeyboardEvent<HTMLElement>) => void;
   move: (id: string, offset: number) => void;
 };

@@ -30,7 +30,7 @@ type TListRowProps = IWithChildren & {
 
 export const ListRow = ({
   member: { key, title, kind, problem },
-  position: { index, total },
+  position,
   isOpen,
   onOpenChange,
   onRemove,
@@ -88,12 +88,7 @@ export const ListRow = ({
           )}
           <div className={classes.actions()}>
             {!isReadOnly && (
-              <ListRowMoves
-                id={key}
-                title={title}
-                isFirst={index === 0}
-                isLast={index === total - 1}
-              />
+              <ListRowMoves id={key} title={title} position={position} />
             )}
             <Button
               ref={editRef}
@@ -101,6 +96,7 @@ export const ListRow = ({
               variant={BUTTON_VARIANT.SECONDARY}
               aria-expanded={isOpen}
               aria-controls={panelId}
+              aria-describedby={titleId}
               onClick={() => onOpenChange(!isOpen)}
               className={classes.editButton()}
             >
@@ -109,7 +105,6 @@ export const ListRow = ({
             {isOpen && (
               <IconSoloButton
                 ariaLabel={t('close')}
-                tooltip={t('close')}
                 icon={ICONS.X}
                 onClick={() => onOpenChange(false)}
                 className={classes.closeButton()}

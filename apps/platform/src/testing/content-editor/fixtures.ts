@@ -21,6 +21,10 @@ export const MOCK_LINK_URL = contentEditorFaker.internet.url();
 const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
 const LINK_TYPE_NAME = 'link';
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
+export const MOCK_SOCIAL_LINKS = 'socialLinks';
+export const MOCK_SOCIAL_LINKS_PATH = [MOCK_SOCIAL_LINKS];
+export const MOCK_MEMBER_KEY = contentEditorFaker.string.alphanumeric(12);
+export const MOCK_OTHER_MEMBER_KEY = contentEditorFaker.string.alphanumeric(12);
 
 export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   defaultLanguage: LOCALE_ISO_CODES.EN,

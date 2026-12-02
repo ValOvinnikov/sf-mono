@@ -14,7 +14,7 @@ const SIDEBAR_TRIGGER = [
 ];
 
 const EXPANDED_TRIGGER =
-  'flex min-h-[52px] w-full items-center gap-2.5 px-2.5 py-2 text-left';
+  'flex min-h-platform-row w-full items-center gap-2.5 px-2.5 py-2 text-left';
 
 export const accountMenuVariants = tv({
   slots: {

@@ -1,4 +1,5 @@
 import type { TContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { contentPreviewTitlePath } from '@platform/utils/content-document-title/content-document-title';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
 import {
   contentFieldCopyKey,
@@ -7,7 +8,6 @@ import {
 import type { TListMemberType } from '@platform/utils/list-members/list-members';
 import { FIELD_KIND, type TLocaleIsoCode } from '@shinefold/config/constants';
 import {
-  findContentType,
   readLocalizedValue,
   type TContentValue,
   type TNamedField,
@@ -73,9 +73,8 @@ export const memberCopy = (
   fallback: TContentFieldCopy['label'],
 ): TMemberCopy => {
   const fields = getGroupFields(memberType.field)?.fields ?? [];
-  const namedType = memberType.typeName && findContentType(memberType.typeName);
   const previewTitle =
-    namedType && 'preview' in namedType ? namedType.preview?.title : undefined;
+    memberType.typeName && contentPreviewTitlePath(memberType.typeName);
   const titleField =
     fields.find(({ name }) => name === previewTitle) ??
     fields.find(isTextField);

@@ -1,6 +1,7 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
 import messages from '@platform/i18n/messages/en.json';
 import {
+  MOCK_SOCIAL_LINKS_PATH,
   mockPersonDocument,
   mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
@@ -13,12 +14,14 @@ import {
 } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
+import { omit } from 'remeda';
+
+import { SortableListField } from './sortable-list-field';
 
 const t = createTranslator({ locale: LOCALE_ISO_CODES.EN, messages });
 const listCopy = messages.sortableListField;
 const { socialProfile } = messages.contentModel;
 const { options: PLATFORM_NAMES } = socialProfile.fields.platform;
-const MOCK_SOCIAL_LINKS_PATH = ['socialLinks'];
 const MOCK_FIRST = PLATFORM_NAMES[SOCIAL_PLATFORMS.GITHUB];
 const MOCK_SECOND = PLATFORM_NAMES[SOCIAL_PLATFORMS.BLUESKY];
 const MOCK_FIRST_PICKED_UP = { title: MOCK_FIRST, position: 1, total: 2 };
@@ -42,6 +45,8 @@ const rowTitles = () =>
     .map((row) => within(row).getAllByText(/./)[0]?.textContent);
 
 const MOVE_DOWN_KEY = 'sortableListField.moveDown';
+const REORDER_KEY = 'sortableListField.reorder';
+const MOVE_UP_KEY = 'sortableListField.moveUp';
 
 const button = (name: string) => screen.getByRole('button', { name });
 
@@ -49,7 +54,7 @@ beforeEach(() => {
   user = userEvent.setup();
 });
 
-describe('sortable list field', () => {
+describe(`<${SortableListField.name}/>`, () => {
   describe('with two members', () => {
     beforeEach(() => {
       renderList();
@@ -102,7 +107,7 @@ describe('sortable list field', () => {
 
       beforeEach(async () => {
         status = screen.getByRole('status');
-        button(t('sortableListField.reorder', { title: MOCK_FIRST })).focus();
+        button(t(REORDER_KEY, { title: MOCK_FIRST })).focus();
         await user.keyboard(USER_EVENT_KEY.ENTER);
       });
 
@@ -134,13 +139,12 @@ describe('sortable list field', () => {
 
         expect(rowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
         expect(status).toHaveTextContent(messages.sortableRows.cancelled);
+        expect(button(t(REORDER_KEY, { title: MOCK_FIRST }))).toHaveFocus();
       });
     });
 
     it('locks Move up on the first row and Move down on the last', () => {
-      const firstUp = button(
-        t('sortableListField.moveUp', { title: MOCK_FIRST }),
-      );
+      const firstUp = button(t(MOVE_UP_KEY, { title: MOCK_FIRST }));
       const lastDown = button(t(MOVE_DOWN_KEY, { title: MOCK_SECOND }));
 
       expect(firstUp).toBeDisabled();
@@ -153,7 +157,27 @@ describe('sortable list field', () => {
       await user.click(firstDown);
 
       expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
+      expect(button(t(MOVE_UP_KEY, { title: MOCK_FIRST }))).toHaveFocus();
     });
+
+    it('keeps focus on the moved row when Move up reaches the top', async () => {
+      await user.click(button(t(MOVE_UP_KEY, { title: MOCK_SECOND })));
+
+      expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
+      expect(button(t(MOVE_DOWN_KEY, { title: MOCK_SECOND }))).toHaveFocus();
+    });
+  });
+
+  it('moves the right row past a stored item it cannot show', async () => {
+    renderList([
+      omit(mockSocialProfile(), ['_key']),
+      mockSocialProfile({ platform: SOCIAL_PLATFORMS.GITHUB }),
+      mockSocialProfile({ platform: SOCIAL_PLATFORMS.BLUESKY }),
+    ]);
+
+    await user.click(button(t(MOVE_DOWN_KEY, { title: MOCK_FIRST })));
+
+    expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
   });
 
   it('marks a member with a problem, and Fix opens it with the problem shown', async () => {

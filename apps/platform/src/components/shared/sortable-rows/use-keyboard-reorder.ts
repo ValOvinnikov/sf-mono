@@ -4,7 +4,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useState, type KeyboardEvent } from 'react';
 
-import type { TSortableRowsContext } from './sortable-rows-context';
+import type { TGripFocus, TSortableRowsContext } from './sortable-rows-context';
 
 export type TSortableRowsOrder = {
   ids: readonly string[];
@@ -29,6 +29,9 @@ export const useKeyboardReorder = ({
   const t = useTranslations('sortableRows');
   const announce = useAnnounce();
   const [held, setHeld] = useState<TMaybeUndefined<THeld>>(undefined);
+  const [gripFocus, setGripFocus] =
+    useState<TMaybeUndefined<TGripFocus>>(undefined);
+  const keepGripFocus = (id: string) => setGripFocus({ id });
   const total = ids.length;
   const toValues = (id: string, index: number) => ({
     title: titleOf(id),
@@ -54,6 +57,7 @@ export const useKeyboardReorder = ({
 
     if (PICK_KEYS.includes(event.key)) {
       event.preventDefault();
+      keepGripFocus(id);
       setHeld(held ? undefined : { id, startIndex: index });
       announce(
         held
@@ -70,6 +74,7 @@ export const useKeyboardReorder = ({
     if (offset) {
       event.preventDefault();
       move(id, offset);
+      keepGripFocus(id);
       return;
     }
 
@@ -77,9 +82,10 @@ export const useKeyboardReorder = ({
       event.preventDefault();
       onMove(index, held.startIndex);
       setHeld(undefined);
+      keepGripFocus(id);
       announce(t('cancelled'));
     }
   };
 
-  return { heldId: held?.id, onGripKeyDown, move };
+  return { heldId: held?.id, gripFocus, onGripKeyDown, move };
 };

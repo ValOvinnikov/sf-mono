@@ -1,10 +1,13 @@
+import {
+  MOCK_MEMBER_KEY,
+  MOCK_SOCIAL_LINKS_PATH,
+} from '@platform/testing/content-editor/fixtures';
 import { CONTENT_RULE, RULE_LEVEL } from '@shinefold/config/constants';
 import type { TContentProblem } from '@shinefold/config/content-model';
 
 import { findContentFieldProblem } from './content-field-problem';
 
 const MOCK_GROUP_PATH = ['headingBlock'];
-const MOCK_LIST_PATH = ['socialLinks'];
 const MOCK_NESTED_PATH = [...MOCK_GROUP_PATH, 'supportingText'];
 
 const mockProblem = (
@@ -36,11 +39,15 @@ describe(findContentFieldProblem, () => {
   });
 
   it('gives a list its own problems but not its members’ ones', () => {
-    const own = mockProblem(MOCK_LIST_PATH);
-    const member = mockProblem([...MOCK_LIST_PATH, { _key: 'a1' }, 'title']);
+    const own = mockProblem(MOCK_SOCIAL_LINKS_PATH);
+    const member = mockProblem([
+      ...MOCK_SOCIAL_LINKS_PATH,
+      { _key: MOCK_MEMBER_KEY },
+      'title',
+    ]);
 
-    expect(findContentFieldProblem([member, own], MOCK_LIST_PATH, true)).toBe(
-      own,
-    );
+    expect(
+      findContentFieldProblem([member, own], MOCK_SOCIAL_LINKS_PATH, true),
+    ).toBe(own);
   });
 });
