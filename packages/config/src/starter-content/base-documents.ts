@@ -1,4 +1,8 @@
-import { PRICE_PERIOD, type TLocaleIsoCode } from '@shinefold/config/constants';
+import {
+  CURRENCY,
+  PRICE_PERIOD,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import type {
   Page_home,
   Page_postIndex,
@@ -7,7 +11,7 @@ import type {
   Settings_site,
   Template_home,
   Template_postIndex,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 import { SITE_MESSAGES_BY_LOCALE } from '@shinefold/config/voice';
 
 import type { TStarterCopy } from './copy/starter-copy';
@@ -22,7 +26,7 @@ import { localizedString } from './starter-fields';
 import { pageFields, starterTemplate } from './starter-pages';
 
 // TODO(#5684): seed the tenant's own currency once tenants record one.
-const DEFAULT_SITE_CURRENCY = 'USD';
+const DEFAULT_SITE_CURRENCY = CURRENCY.USD;
 
 function pricePeriodWording(locale: TLocaleIsoCode) {
   const { period } = SITE_MESSAGES_BY_LOCALE[locale].pricingModule;

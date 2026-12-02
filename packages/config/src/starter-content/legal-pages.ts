@@ -1,5 +1,6 @@
 import {
   PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_LIST,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import type {
@@ -8,7 +9,7 @@ import type {
   Page_privacyIndex,
   Template_legalIndex,
   Template_privacyIndex,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import {
   buildCookieStatementDocument,
@@ -41,7 +42,7 @@ function legalIndexIntro(intro: string, cookieStatementTitle: string) {
         },
         { link: cookieStatementTitle },
       ),
-      listItem: 'bullet',
+      listItem: RICH_TEXT_LIST.BULLET,
       level: 1,
     },
   ] satisfies ArticleText;

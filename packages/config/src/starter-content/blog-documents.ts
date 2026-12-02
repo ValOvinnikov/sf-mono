@@ -1,5 +1,5 @@
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type { Blog_topic } from '@shinefold/config/sanity/generated/types';
+import type { Blog_topic } from '@shinefold/config/content-model/generated/content-types';
 
 import { buildBaseDocuments } from './base-documents';
 import { buildBlogIndexPages } from './blog-index-pages';

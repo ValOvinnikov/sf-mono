@@ -2,7 +2,7 @@ import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type {
   Page_landing,
   Template_landing,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterDocumentUnion, TStarterPage } from './starter-document';
 import type { TStarterTemplate } from './starter-document-shape';

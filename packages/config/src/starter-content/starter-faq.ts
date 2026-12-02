@@ -2,7 +2,7 @@ import { BRAND_VARIANT } from '@shinefold/config/constants';
 import type {
   Block_faq,
   Module_faq,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterDocumentUnion, TStarterModule } from './starter-document';
 import type { TStarterDocument } from './starter-document-shape';

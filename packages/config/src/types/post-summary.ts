@@ -1,4 +1,4 @@
-import type { PostTakeaways } from '@shinefold/config/sanity/generated/types';
+import type { PostTakeaways } from '@shinefold/config/content-model/generated/content-types';
 
 export type TPostSummary = NonNullable<PostTakeaways['summary']>;
 

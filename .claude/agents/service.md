@@ -27,7 +27,7 @@ Before writing any code:
 1. Read the context brief: issue summary, acceptance criteria, and what the
    `studio` agent produced (new type and field names).
 2. Confirm the types you will query exist in
-   `packages/config/src/sanity/generated/types.ts` — never query a type that
+   `packages/config/src/content-model/generated/content-types.ts` — never query a type that
    has not been generated yet.
 3. **Decide each field's `.notNull()` from the `studio` agent's report**, which
    lists every field as required or optional. Generated types mark every field

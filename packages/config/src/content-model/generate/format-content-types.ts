@@ -10,6 +10,8 @@ const GENERATED_NOTICE =
 
 const BASELINE_MODULE = '@shinefold/config/sanity/generated/types';
 
+const REFERENCE_SYMBOL = 'internalGroqTypeReferenceTo';
+
 const EXPORT_TYPE_PATTERN = /^export type (\w+)/gm;
 
 const MEDIA_PLUGIN_TYPE_NAMES = [
@@ -30,7 +32,7 @@ export const BASELINE_TYPES_REPO_PATH =
 export const formatContentTypes = (types: readonly TGeneratedType[]): string =>
   [
     GENERATED_NOTICE,
-    `import type { internalGroqTypeReferenceTo } from '${BASELINE_MODULE}';`,
+    `export declare const ${REFERENCE_SYMBOL}: unique symbol;`,
     ...types.map(({ name, source }) => `export type ${name} = ${source};`),
     '',
   ].join('\n\n');
@@ -68,12 +70,13 @@ export const formatContentTypesCheck = (
 
   return [
     GENERATED_NOTICE,
-    `import type * as Baseline from '${BASELINE_MODULE}';\nimport type { TIsIdentical } from '@shinefold/config/utils';\n\nimport type * as Generated from './content-types';`,
-    'type TAssertIdentical<T extends true> = T;',
-    `export type TContentTypesMatchBaseline = [\n${shared
+    `import type { TCoversBaseline } from '@shinefold/config/content-model/generate/covers-baseline';\nimport type * as Baseline from '${BASELINE_MODULE}';\n\nimport type * as Generated from './content-types';`,
+    'type TAssertCovered<T extends true> = T;',
+    `type TCovers<TModel, TBaseline> = TCoversBaseline<TModel, TBaseline, typeof Generated.${REFERENCE_SYMBOL}, typeof Baseline.${REFERENCE_SYMBOL}>;`,
+    `export type TContentTypesCoverBaseline = [\n${shared
       .map(
         ({ name }) =>
-          `  TAssertIdentical<TIsIdentical<Generated.${name}, ${checkedSource(name, baselineOnly)}>>,`,
+          `  TAssertCovered<TCovers<Generated.${name}, ${checkedSource(name, baselineOnly)}>>,`,
       )
       .join('\n')}\n];`,
     '',
