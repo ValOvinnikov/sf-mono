@@ -105,6 +105,11 @@
         "../../packages/config/src/sanity/generated/types.ts"
       ]
     },
+    "@shinefold/config#typegen": {
+      "cache": false,
+      "dependsOn": ["@shinefold/studio#typegen"],
+      "outputs": ["src/content-model/generated/*.ts"]
+    },
     "format": {
       "cache": false
     },

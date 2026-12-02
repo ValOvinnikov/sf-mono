@@ -1,4 +1,8 @@
-import { HTTP_STATUS, type TMaybeNull } from '@shinefold/config';
+import {
+  HTTP_STATUS,
+  type THttpStatus,
+  type TMaybeNull,
+} from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TTakeawayGenerationClaim } from '@shinefold/db/queries/takeaway-generations/claim-takeaway-generation';
 import type { TTenantSanityContext } from '@shinefold/service';
@@ -6,7 +10,7 @@ import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import type { TTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { logger } from '@web/utils/logger/logger';
 
-export type TSkimRefusal = { message: string; status: number };
+export type TSkimRefusal = { message: string; status: THttpStatus };
 
 type TSkimWriteGate =
   | {
@@ -16,7 +20,7 @@ type TSkimWriteGate =
     }
   | { isAllowed: false; refusal: TSkimRefusal };
 
-const refuse = (message: string, status: number): TSkimWriteGate => ({
+const refuse = (message: string, status: THttpStatus): TSkimWriteGate => ({
   isAllowed: false,
   refusal: { message, status },
 });

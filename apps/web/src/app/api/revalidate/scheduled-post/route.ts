@@ -40,8 +40,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     type: POST_TYPE,
     id: postId,
     tenantId,
-    tenantProjectId: tenant.projectId,
-    tenantSanity: tenant,
+    cacheScope: tenant.projectId,
+    tenant,
   });
   const pathPurged = await purgeRevalidatedCache({
     tags: revalidated,

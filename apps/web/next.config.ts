@@ -1,5 +1,6 @@
 // The constants barrel pulls in aliased runtime imports Next's config transpiler cannot resolve, so import the one file.
 import { EMBED_ORIGINS } from '@shinefold/config/constants/embed';
+import { URI_SCHEME } from '@shinefold/config/constants/uri-scheme';
 import { createNextConfig } from '@shinefold/next-config/preset';
 import { withBotId } from 'botid/next/config';
 
@@ -7,6 +8,7 @@ import {
   buildContentSecurityPolicy,
   FRAME_ANCESTORS_NONE,
 } from './src/config/content-security-policy';
+import { IMAGE_HOST } from './src/config/image-hosts';
 import { PREVIEW_TOKEN_QUERY_PARAM } from './src/server/draft-preview/constants/constants';
 
 // withBotId wraps last: its own headers for the challenge path must follow, and so override, the site-wide CSP and X-Frame-Options.
@@ -33,8 +35,12 @@ export default withBotId(
       disableStaticImages: true,
       remotePatterns: [
         {
-          protocol: 'https',
-          hostname: 'cdn.sanity.io',
+          protocol: URI_SCHEME.HTTPS,
+          hostname: IMAGE_HOST.SANITY_CDN,
+        },
+        {
+          protocol: URI_SCHEME.HTTPS,
+          hostname: IMAGE_HOST.VERCEL_BLOB,
         },
       ],
     },

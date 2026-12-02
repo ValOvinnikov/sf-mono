@@ -4,6 +4,7 @@ import {
   GOOGLE_ANALYTICS_SCRIPT_SOURCES,
   PLAUSIBLE_ORIGIN,
 } from './analytics-origins';
+import { IMAGE_HOST } from './image-hosts';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -36,12 +37,12 @@ export const buildContentSecurityPolicy = (
   [
     "default-src 'self'",
     // Google has served profile photos from several lhN.googleusercontent.com subdomains, hence the wildcard.
-    `img-src 'self' https://cdn.sanity.io https://avatars.githubusercontent.com https://*.googleusercontent.com https://*.blob.vercel-storage.com ${GOOGLE_ANALYTICS_IMG_SOURCES.join(' ')} data:`,
+    `img-src 'self' https://${IMAGE_HOST.SANITY_CDN} https://avatars.githubusercontent.com https://*.googleusercontent.com https://${IMAGE_HOST.VERCEL_BLOB} ${GOOGLE_ANALYTICS_IMG_SOURCES.join(' ')} data:`,
     scriptSrc,
     // Next.js and Tailwind inject per-render inline <style> tags, so there is no static set to hash.
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
-    `connect-src 'self' https://cdn.sanity.io ${ANALYTICS_CONNECT_SOURCES}`,
+    `connect-src 'self' https://${IMAGE_HOST.SANITY_CDN} ${ANALYTICS_CONNECT_SOURCES}`,
     `frame-src ${frameSources.join(' ')}`,
     `frame-ancestors ${frameAncestors}`,
     "base-uri 'self'",

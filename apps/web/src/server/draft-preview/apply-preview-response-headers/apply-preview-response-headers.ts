@@ -13,17 +13,12 @@ import {
   PREVIEW_TOKEN_HEADER,
   PREVIEW_TOKEN_QUERY_PARAM,
 } from '@web/server/draft-preview/constants/constants';
-import { env } from '@web/utils/env/env';
+import { getPlatformOrigin } from '@web/server/draft-preview/get-platform-origin/get-platform-origin';
 import type { NextRequest, NextResponse } from 'next/server';
-
-const toPlatformFrameAncestor = (): string =>
-  env.PLATFORM_APP_URL
-    ? new URL(env.PLATFORM_APP_URL).origin
-    : FRAME_ANCESTORS_NONE;
 
 const buildDraftPreviewHeaders = (): Record<string, string> => ({
   'Content-Security-Policy': buildContentSecurityPolicy(
-    toPlatformFrameAncestor(),
+    getPlatformOrigin() ?? FRAME_ANCESTORS_NONE,
     EMBED_ORIGINS,
   ),
   [CACHE_CONTROL_HEADER]: CACHE_CONTROL.PRIVATE_NO_STORE,

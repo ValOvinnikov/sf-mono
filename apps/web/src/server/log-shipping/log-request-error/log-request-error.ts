@@ -1,6 +1,7 @@
 import { REQUEST_LOG } from '@web/constants/request';
 import { isErrorLogged } from '@web/utils/logged-error';
 import { logger } from '@web/utils/logger/logger';
+import { toUrlPathname } from '@web/utils/to-url-pathname';
 import type { Instrumentation } from 'next';
 
 export const logRequestError: Instrumentation.onRequestError = (
@@ -17,6 +18,6 @@ export const logRequestError: Instrumentation.onRequestError = (
     routePath: context.routePath,
     routeType: context.routeType,
     method: request.method,
-    path: new URL(request.path, 'http://localhost').pathname,
+    path: toUrlPathname(request.path),
   });
 };

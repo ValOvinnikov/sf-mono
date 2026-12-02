@@ -1,6 +1,6 @@
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { CONTENT_COPY, ROW_LOCK } from '@shinefold/db/constants';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
   contentDocumentReferenceCtes,
   writtenDocumentColumns,
@@ -8,53 +8,39 @@ import {
 import type { TContentDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-write-refusal';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { raisedContentVersionCte } from '@shinefold/db/utils/raise-content-version/raise-content-version';
+import { and, eq, exists, inArray, sql } from 'drizzle-orm';
+
 import {
-  and,
-  eq,
-  exists,
-  inArray,
-  isNotNull,
-  isNull,
-  or,
-  sql,
-} from 'drizzle-orm';
+  isEveryListedRowLocked,
+  lockedDraftsCte,
+  lockedRedirectsCte,
+} from './locked-rows';
+import { redirectWriteCtes } from './redirect-write-ctes';
+import { listedRedirects, type TRedirectWrites } from './redirect-writes';
 
-function listedDrafts(
-  tenantId: string,
-  listed: readonly TContentDocumentAtRevision[],
-) {
-  return and(
-    eq(contentDocuments.tenantId, tenantId),
-    isNull(contentDocuments.deletedAt),
-    isNotNull(contentDocuments.draft),
-    or(
-      ...listed.map(({ id, revision }) =>
-        and(
-          eq(contentDocuments.id, id),
-          eq(contentDocuments.revision, revision),
-        ),
-      ),
-    ),
-  );
-}
-
-// One statement, because `neon-http` has no transactions: every listed document goes live, or none does.
+// One statement, because `neon-http` has no transactions: every listed document and redirect write lands, or none does.
 export async function writePublishedCopies(
   tenantId: string,
   listed: readonly TContentDocumentAtRevision[],
   drafts: readonly TContentDocument[],
+  redirects: TRedirectWrites,
   userId: string,
 ) {
   const db = getDb();
   const publishedAt = new Date();
-  const lockedDrafts = db
-    .$with('locked_drafts')
-    .as(
-      db
-        .select({ id: contentDocuments.id })
-        .from(contentDocuments)
-        .where(listedDrafts(tenantId, listed))
-        .for(ROW_LOCK.UPDATE),
+  const lockedDrafts = lockedDraftsCte(tenantId, listed);
+  const lockedRedirects = lockedRedirectsCte(tenantId, redirects);
+  const isAllLocked = isEveryListedRowLocked([
+    [lockedDrafts, listed.length],
+    [lockedRedirects, listedRedirects(redirects).length],
+  ]);
+  const [createdRedirects, updatedRedirects, deletedRedirects] =
+    redirectWriteCtes(
+      tenantId,
+      redirects,
+      lockedRedirects,
+      isAllLocked,
+      userId,
     );
   const written = db.$with('written').as(
     db
@@ -74,7 +60,7 @@ export async function writePublishedCopies(
             contentDocuments.id,
             db.select({ id: lockedDrafts.id }).from(lockedDrafts),
           ),
-          sql`(select count(*) from ${lockedDrafts}) = ${listed.length}`,
+          isAllLocked,
         ),
       )
       .returning({
@@ -86,21 +72,34 @@ export async function writePublishedCopies(
     tenantId,
     exists(db.select({ id: written.id }).from(written)),
   );
+  const writtenRows = db.$with('written_rows').as(
+    db
+      .select({
+        id: written.id,
+        revision: written.revision,
+        published: written.published,
+      })
+      .from(written)
+      .unionAll(db.select().from(createdRedirects))
+      .unionAll(db.select().from(updatedRedirects))
+      .unionAll(db.select().from(deletedRedirects)),
+  );
 
   return db
     .with(
       lockedDrafts,
+      lockedRedirects,
       written,
+      createdRedirects,
+      updatedRedirects,
+      deletedRedirects,
       ...contentDocumentReferenceCtes(written, drafts, {
         copy: CONTENT_COPY.PUBLISHED,
         isDraftCleared: true,
       }),
       raisedVersion,
+      writtenRows,
     )
-    .select({
-      id: written.id,
-      revision: written.revision,
-      published: written.published,
-    })
-    .from(written);
+    .select()
+    .from(writtenRows);
 }

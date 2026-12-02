@@ -25,23 +25,24 @@ import {
   STRIPE_CATALOGUE_CACHE_TAG,
   TENANT_BY_HOST_CACHE_TAG,
 } from '@web/utils/tenant-cache-tags';
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 import { POST } from './route';
 
 faker.seed(8147);
 
-const { revalidateTagMock, revalidatePathMock, listTenantsMock, envMock } =
-  vi.hoisted(() => ({
-    revalidateTagMock: vi.fn(),
-    revalidatePathMock: vi.fn(),
-    listTenantsMock: vi.fn(),
-    envMock: {} as { SITE_CONFIG_REVALIDATE_SECRET?: string },
-  }));
-
-vi.mock('next/cache', () => ({
-  revalidateTag: revalidateTagMock,
-  revalidatePath: revalidatePathMock,
+const { listTenantsMock, envMock } = vi.hoisted(() => ({
+  listTenantsMock: vi.fn(),
+  envMock: {} as { SITE_CONFIG_REVALIDATE_SECRET?: string },
 }));
+
+vi.mock(
+  'next/cache',
+  () => import('@web/testing/server/next-cache/revalidating-next-cache'),
+);
+
+const revalidateTagMock = vi.mocked(revalidateTag);
+const revalidatePathMock = vi.mocked(revalidatePath);
 
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -93,15 +94,10 @@ const makeRequest = (authorization?: string, body?: string): Request => {
 describe(POST, () => {
   beforeEach(() => {
     envMock.SITE_CONFIG_REVALIDATE_SECRET = MOCK_REVALIDATE_SECRET;
-    revalidateTagMock.mockReset();
-    revalidatePathMock.mockReset();
-    listTenantsMock.mockReset();
     listTenantsMock.mockResolvedValue([
       mockTenant({ id: MOCK_TENANT_ID }),
       mockTenant({ id: MOCK_OTHER_TENANT_ID }),
     ]);
-    vi.mocked(logger.warn).mockReset();
-    vi.mocked(expireProxyTenantCache).mockClear();
     vi.mocked(resolveTenantSitePaths).mockResolvedValue(
       okResult(MOCK_TENANT_PATHS),
     );

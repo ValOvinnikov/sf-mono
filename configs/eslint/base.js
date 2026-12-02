@@ -92,6 +92,7 @@ export default [
       'node_modules/**',
       'storybook-static/**',
       '**/sanity/generated/types.ts',
+      '**/content-model/generated/*.ts',
     ],
   },
   js.configs.recommended,

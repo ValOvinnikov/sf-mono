@@ -1,5 +1,5 @@
 import type { TMaybeUndefined } from '@shinefold/config';
-import type { TTenantSanityContext } from '@shinefold/service';
+import type { TTenantContentContext } from '@shinefold/service';
 import { errorResult, type TResult } from '@shinefold/utils';
 import {
   FETCH_FAILED_REASON,
@@ -15,7 +15,7 @@ export type TResolveDerivedRevalidatePathsInput = Omit<
   'tenantId' | 'tenant'
 > & {
   tenantId: TMaybeUndefined<string>;
-  tenant: TMaybeUndefined<TTenantSanityContext>;
+  tenant: TMaybeUndefined<TTenantContentContext>;
 };
 
 export const resolveDerivedRevalidatePaths = async ({
