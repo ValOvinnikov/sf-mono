@@ -4,9 +4,13 @@ import {
   readObject,
   type TContentPath,
   type TContentProblem,
-  type TRichTextType,
+  type TRichTextShape,
 } from '@shinefold/config/content-model/format';
 import { isString } from '@shinefold/utils/primitives';
+import { isNumber } from 'remeda';
+
+import { CONTENT_RULE, RULE_LEVEL } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { toUndeclaredMemberProblem } from './member-field';
 
@@ -37,13 +41,30 @@ const checkDeclared =
       : [toUndeclaredMemberProblem(member, path)];
   };
 
+const checkBlockLimit = (
+  maxBlocks: TMaybeUndefined<number>,
+  value: unknown,
+  path: TContentPath,
+): TContentProblem[] =>
+  isNumber(maxBlocks) && readMembers(value).length > maxBlocks
+    ? [
+        {
+          path,
+          level: RULE_LEVEL.ERROR,
+          code: CONTENT_RULE.MAX,
+          params: { limit: maxBlocks },
+        },
+      ]
+    : [];
+
 export const checkRichText = (
-  { embeds, annotations }: TRichTextType,
+  { embeds, annotations, maxBlocks }: TRichTextShape,
   value: unknown,
   path: TContentPath,
   checkNamed: TCheckNamedValue,
-): TContentProblem[] =>
-  checkMembers(value, path, (block, blockPath) => {
+): TContentProblem[] => [
+  ...checkBlockLimit(maxBlocks, value, path),
+  ...checkMembers(value, path, (block, blockPath) => {
     const { _type: type, markDefs } = readObject(block);
 
     return type === 'block'
@@ -53,4 +74,5 @@ export const checkRichText = (
           checkDeclared(annotations, checkNamed),
         )
       : checkDeclared(embeds, checkNamed)(block, blockPath);
-  });
+  }),
+];

@@ -16,6 +16,16 @@ import type { TContentRuleDescription } from './rule';
 
 export type TOptionConst = Readonly<Record<string, string>>;
 
+export type TRichTextShape = {
+  styles: readonly string[];
+  lists: readonly string[];
+  decorators: readonly string[];
+  annotations: readonly string[];
+  embeds: readonly string[];
+  isOneLine?: boolean;
+  maxBlocks?: number;
+};
+
 export type TFieldset = {
   name: string;
   isCollapsed?: boolean;
@@ -68,7 +78,8 @@ export type TFieldOptionsByKind = {
   [FIELD_KIND.NAMED]: TFieldBase<TContentValue> & { type: string };
   [FIELD_KIND.IMAGE]: TFieldBase<never> & { fields?: readonly TNamedField[] };
   [FIELD_KIND.CODE]: TFieldBase<never>;
-  [FIELD_KIND.RICH_TEXT]: TFieldBase<never> & { type: string };
+  [FIELD_KIND.RICH_TEXT]: TFieldBase<never> &
+    ({ type: string } | { of: TRichTextShape });
   [FIELD_KIND.LOCALIZED]: TFieldBase<never> & { of: TLocalizableField };
 };
 

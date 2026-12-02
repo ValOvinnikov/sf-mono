@@ -1,5 +1,6 @@
 import {
   getMemberSegment,
+  hasUriScheme,
   readLocalizedStrings,
   readMembers,
   reportWhen,
@@ -18,7 +19,6 @@ import {
   CONTENT_RULE,
   FIELD_KIND,
   type TFieldKind,
-  URI_SCHEME,
 } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -33,11 +33,6 @@ const REQUIRED_KEY_BY_KIND: Partial<Record<TFieldKind, string>> = {
   [FIELD_KIND.SLUG]: 'current',
   [FIELD_KIND.REFERENCE]: '_ref',
 };
-
-const DEFAULT_URI_SCHEMES: readonly string[] = [
-  URI_SCHEME.HTTP,
-  URI_SCHEME.HTTPS,
-];
 
 const isMissing = (field: TField, value: unknown): boolean => {
   if (isNullish(value) || value === '') {
@@ -78,16 +73,11 @@ const isSizeBeyond =
 const toDecimals = (value: number): number =>
   String(value).split('.')[1]?.length ?? 0;
 
-const hasAllowedScheme = (field: TField, value: string): boolean => {
-  const schemes =
-    (field.kind === FIELD_KIND.URL ? field.schemes : undefined) ??
-    DEFAULT_URI_SCHEMES;
-
-  return (
-    URL.canParse(value) &&
-    schemes.includes(new URL(value).protocol.replace(/:$/, ''))
+const hasAllowedScheme = (field: TField, value: string): boolean =>
+  hasUriScheme(
+    value,
+    field.kind === FIELD_KIND.URL ? field.schemes : undefined,
   );
-};
 
 const toStrings = (field: TField, value: unknown): readonly string[] =>
   field.kind === FIELD_KIND.LOCALIZED

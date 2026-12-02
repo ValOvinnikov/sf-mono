@@ -11,6 +11,11 @@ import {
 import { toOptionSubset } from './option-subset';
 import { tileField } from './tile-field';
 
+export const LEFT_OR_CENTER_ALIGNMENTS: readonly TContentAlignment[] = [
+  CONTENT_ALIGNMENT.LEFT,
+  CONTENT_ALIGNMENT.CENTER,
+];
+
 type TAlignmentField = {
   name: string;
   allow?: readonly TContentAlignment[];
@@ -35,7 +40,7 @@ export const alignmentFields = (
 ) => [
   alignmentField({
     name: 'contentAlignment',
-    allow: allow ?? [CONTENT_ALIGNMENT.LEFT, CONTENT_ALIGNMENT.CENTER],
+    allow: allow ?? LEFT_OR_CENTER_ALIGNMENTS,
     default: defaultValue ?? CONTENT_ALIGNMENT.LEFT,
     fieldset,
   }),

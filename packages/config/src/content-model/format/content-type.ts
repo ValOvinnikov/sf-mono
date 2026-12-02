@@ -5,9 +5,12 @@ import type {
   TFieldGroup,
 } from '@shinefold/config/constants';
 
-import type { TFieldset, TNamedField } from './field-types';
+import type { TFieldset, TNamedField, TRichTextShape } from './field-types';
+import type { TBuiltInRule, TContentRuleDescription } from './rule';
 
 type TPreview = { title?: string; media?: string };
+
+export type TTypeRule = Exclude<TContentRuleDescription, TBuiltInRule>;
 
 type TTypeWithFields = {
   name: string;
@@ -15,6 +18,7 @@ type TTypeWithFields = {
   groups?: readonly TFieldGroup[];
   fieldsets?: readonly TFieldset[];
   preview?: TPreview;
+  rules?: readonly TTypeRule[];
 };
 
 export type TDocumentType = TTypeWithFields & {
@@ -25,18 +29,12 @@ export type TDocumentType = TTypeWithFields & {
 
 export type TObjectType = TTypeWithFields & {
   kind: typeof CONTENT_TYPE_KIND.OBJECT;
+  isImage?: boolean;
 };
 
-export type TRichTextType = {
+export type TRichTextType = TRichTextShape & {
   name: string;
   kind: typeof CONTENT_TYPE_KIND.RICH_TEXT;
-  styles: readonly string[];
-  lists: readonly string[];
-  decorators: readonly string[];
-  annotations: readonly string[];
-  embeds: readonly string[];
-  isOneLine?: boolean;
-  maxBlocks?: number;
 };
 
 export type TContentType = TDocumentType | TObjectType | TRichTextType;

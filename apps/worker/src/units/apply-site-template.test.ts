@@ -1,6 +1,7 @@
 import { STARTER_TEMPLATE_VERSION } from '@shinefold/config';
 import { ERROR_CODE, PRESET_ID, SITE_TYPE } from '@shinefold/config/constants';
 import {
+  TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
 } from '@shinefold/db/constants';
@@ -11,11 +12,16 @@ import {
   updateProvisioningStep,
 } from '@shinefold/db/queries/tenants';
 import { errorResult } from '@shinefold/utils/result';
+import { POSTGRES_SEEDING_UNAVAILABLE_ERROR } from '@worker/constants/provisioning';
 import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
 import { seedTenantContent } from '@worker/steps/seed-content';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
 import { MOCK_RUN_CONTEXT } from '@worker/testing/run/fixtures';
-import { mockTenant, MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  mockPostgresTenant,
+  mockTenant,
+  MOCK_TENANT_ID,
+} from '@worker/testing/tenant/fixtures';
 import { atStepAttempt } from '@worker/testing/workflow/step-attempt';
 import { FatalError } from 'workflow';
 
@@ -57,6 +63,25 @@ describe(applySiteTemplate, () => {
       tenantId: MOCK_TENANT_ID,
       step: TENANT_PROVISIONING_STEP.SEED_CONTENT,
       status: TENANT_PROVISIONING_STEP_STATUS.RUNNING,
+    });
+  });
+
+  it('fails SEED_CONTENT for a Postgres tenant without touching Sanity', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+    const result = await applySiteTemplate(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+
+    expect(result).toEqual({
+      ok: false,
+      error: TENANT_PROVISIONING_STEP.SEED_CONTENT,
+    });
+    expect(seedTenantContent).not.toHaveBeenCalled();
+    expect(updateProvisioningStep).toHaveBeenLastCalledWith({
+      tenantId: MOCK_TENANT_ID,
+      step: TENANT_PROVISIONING_STEP.SEED_CONTENT,
+      status: TENANT_PROVISIONING_STEP_STATUS.FAILED,
+      error: POSTGRES_SEEDING_UNAVAILABLE_ERROR,
+      provisioningStatus: TENANT_PROVISIONING_STATUS.FAILED,
     });
   });
 
