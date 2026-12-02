@@ -12,6 +12,7 @@ type TAlertDialogShellProps = {
   description?: ReactNode;
   actions: ReactNode;
   finalFocus?: ComponentProps<typeof AlertDialog.Popup>['finalFocus'];
+  isWide?: boolean;
   children?: ReactNode;
 };
 
@@ -20,13 +21,15 @@ export const AlertDialogShell = ({
   description,
   actions,
   finalFocus,
+  isWide = false,
   children,
 }: TAlertDialogShellProps) => {
   const {
     popup,
     description: descriptionSlot,
+    body,
     actions: actionsSlot,
-  } = alertDialogShellVariants();
+  } = alertDialogShellVariants({ isWide });
 
   return (
     <AlertDialog.Portal>
@@ -42,7 +45,7 @@ export const AlertDialogShell = ({
             {description}
           </AlertDialog.Description>
         )}
-        {children}
+        <div className={body()}>{children}</div>
         <div className={actionsSlot()}>{actions}</div>
       </AlertDialog.Popup>
     </AlertDialog.Portal>
