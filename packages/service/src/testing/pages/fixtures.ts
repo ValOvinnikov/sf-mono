@@ -11,12 +11,12 @@ import type { TRawTagIndexPage } from '@shinefold/service/features/pages/tag-ind
 import type { TRawTopicPage } from '@shinefold/service/features/pages/topic/adaptor/detail-page/transformer';
 import type { TRawTopicIndexPage } from '@shinefold/service/features/pages/topic-index/adaptor/transformer';
 import type { TModule } from '@shinefold/service/shared/transformers/module/to-module';
-import type { TRawPersonCard } from '@shinefold/service/shared/transformers/person/to-person-card';
 import type { TRawPostCard } from '@shinefold/service/shared/transformers/post/to-post-card';
 import {
-  MOCK_AUTHOR_AVATAR_ALT,
-  MOCK_AUTHOR_ID,
-  MOCK_AUTHOR_NAME,
+  mockRawAuthor,
+  mockRawPersonCard,
+} from '@shinefold/service/testing/entities/author';
+import {
   MOCK_TAG_SLUG,
   MOCK_TAG_TITLE,
   MOCK_TOPIC_SLUG,
@@ -37,10 +37,10 @@ import {
   MOCK_POST_SLUG,
   MOCK_POST_TITLE,
   mockRawHeadingBlock,
-  mockRawSanityImage,
   mockRawSeo,
   mockReference,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import { mockTranslationLink } from '@shinefold/service/testing/shared/localized';
 
 export const MOCK_HOME_PAGE_ID = 'home-1';
@@ -55,29 +55,6 @@ export const MOCK_CURATED_SUPPORTING_TEXT = 'Hand-picked reads.';
 export const MOCK_TEMPLATE_REFERENCE = mockReference('template-a');
 
 const POST_LIST_MODULE_ID = 'post-list-1';
-
-export function mockRawAuthor(
-  overrides: Partial<TRawPostDetail['author']> = {},
-): TRawPostDetail['author'] {
-  return {
-    _id: MOCK_AUTHOR_ID,
-    name: MOCK_AUTHOR_NAME,
-    image: mockRawSanityImage(MOCK_AUTHOR_AVATAR_ALT),
-    profilePage: null,
-    role: 'Writer',
-    bio: null,
-    socialLinks: null,
-    ...overrides,
-  };
-}
-
-export function mockRawPersonCard(
-  overrides: Partial<TRawPersonCard> = {},
-): TRawPersonCard {
-  const { _id, name } = mockRawAuthor();
-
-  return { _id, name, image: null, profilePage: null, ...overrides };
-}
 
 export function mockRawHeroRef() {
   return { _id: MOCK_HERO_MODULE_ID, _type: 'module_heroBlog' } as const;

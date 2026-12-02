@@ -12,8 +12,8 @@ import {
   evaluateGroqExpression,
   evaluateModuleQuery,
 } from '@shinefold/service/testing/shared/groq';
+import { MOCK_IMAGE_ASSET_DOCUMENT } from '@shinefold/service/testing/shared/image';
 import {
-  MOCK_IMAGE_ASSET_DOCUMENT,
   mockLocalizedImage,
   mockLocalizedStrings,
 } from '@shinefold/service/testing/shared/localized';

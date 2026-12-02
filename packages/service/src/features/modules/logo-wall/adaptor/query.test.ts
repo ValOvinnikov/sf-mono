@@ -7,12 +7,14 @@ import {
 import {
   mockRawLogoItem,
   mockRawLogoWallModule,
-} from '@shinefold/service/testing/modules/fixtures';
+} from '@shinefold/service/testing/modules/logo-wall/fixtures';
 import { mockReference } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateModuleQuery } from '@shinefold/service/testing/shared/groq';
 import {
   MOCK_IMAGE_ASSET_DOCUMENT,
   MOCK_IMAGE_ASSET_DOCUMENT_ID,
+} from '@shinefold/service/testing/shared/image';
+import {
   mockLocalizedHeadingBlock,
   mockParagraphBlocks,
 } from '@shinefold/service/testing/shared/localized';

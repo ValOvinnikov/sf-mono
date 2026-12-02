@@ -9,8 +9,8 @@ import {
   MOCK_EXTERNAL_URL,
   mockRawBodyImageBlock,
   mockRawPortableTextMarkDef,
-  mockSanityImageView,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
 
 import {
   toPortableTextBody,

@@ -3,8 +3,8 @@ import { BRAND_VARIANT, HERO_VARIANT } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { MOCK_HERO_MODULE_ID } from '@shinefold/service/testing/pages/fixtures';
 import { evaluateModuleQuery } from '@shinefold/service/testing/shared/groq';
+import { MOCK_IMAGE_ASSET_DOCUMENT } from '@shinefold/service/testing/shared/image';
 import {
-  MOCK_IMAGE_ASSET_DOCUMENT,
   mockLocalizedHeadingBlock,
   mockLocalizedImage,
   mockLocalizedStrings,

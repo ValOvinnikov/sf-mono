@@ -23,8 +23,8 @@ import {
   mockRawExternalLinkDocument,
   mockRawInternalLinkDocument,
   mockRawPortableTextMarkDef,
-  mockRawSanityImage,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import { MOCK_UNSET_MODULE_APPEARANCE } from '@shinefold/service/testing/shared/module-appearance';
 
 import { toTestimonialModule } from './transformer';

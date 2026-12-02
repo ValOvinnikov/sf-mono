@@ -5,6 +5,7 @@ export const sanityImageAssetFragment = q
   .fragmentForType<'sanity.imageAsset'>()
   .project((sub) => ({
     _id: true,
+    url: sub.field('url').notNull(),
     metadata: sub
       .field('metadata')
       .project((metaSub) => ({

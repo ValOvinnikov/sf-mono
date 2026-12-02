@@ -82,6 +82,7 @@ export function toSanityImage(
 
   return {
     assetId: raw.asset._id,
+    url: raw.asset.url,
     alt: raw.alt ?? '',
     hotspot: toHotspot(raw.hotspot),
     crop: toCrop(raw.crop),
