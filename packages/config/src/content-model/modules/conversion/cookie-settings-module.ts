@@ -2,6 +2,7 @@ import {
   brandVariantField,
   layoutField,
   moduleHeadingBlockField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import { contentType } from '@shinefold/config/content-model/format';
@@ -17,7 +18,7 @@ export const cookieSettingsModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.CONVERSION,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     brandVariantField(),

@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import {
   mockLocalizedEntry,
+  mockReference,
   mockRuleScope,
   mockTextBlock,
 } from '@shinefold/config/testing/content-model/content-value';
@@ -38,6 +39,12 @@ describe(checkDefaultLanguageFilled, () => {
       expected: [{}],
     },
     { case: 'an unset field', value: undefined, params: {}, expected: [{}] },
+    {
+      case: 'a set reference',
+      value: [mockLocalizedEntry(EN, mockReference())],
+      params: {},
+      expected: [],
+    },
     {
       case: 'blocks in the default language',
       value: [mockLocalizedEntry(EN, [mockTextBlock('')])],

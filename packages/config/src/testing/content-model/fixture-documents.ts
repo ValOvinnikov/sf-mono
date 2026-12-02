@@ -3,6 +3,7 @@ import {
   buildQaFixtureDocuments,
   buildStarterDocuments,
 } from '@shinefold/config/starter-content';
+import { MOCK_PUBLISHED_AT } from '@shinefold/config/testing/starter-published-at';
 import { isString } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
 
@@ -25,16 +26,15 @@ import { mockContentModelContext } from './content-model-context';
 
 type TFixtureDocument = TContentValue & { _type: string };
 
-type TFixtureCase = {
+type TFixtureDocumentCase = {
   case: string;
   documents: readonly TFixtureDocument[];
   context: TContentModelContext;
 };
 
 const MOCK_SITE_NAME = 'Fixture Site';
-const MOCK_PUBLISHED_AT = '2026-12-01T09:00:00.000Z';
 
-const toFullContext = (defaultLanguage: TLocaleIsoCode) =>
+const toEntitledContext = (defaultLanguage: TLocaleIsoCode) =>
   mockContentModelContext({
     defaultLanguage,
     liveLanguages: [defaultLanguage],
@@ -49,7 +49,7 @@ const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
 const toDocumentLanguage = (documents: readonly TFixtureDocument[]) =>
   documents.map(({ language }) => language).find(isLocaleValue);
 
-const starterCases = (): TFixtureCase[] =>
+const starterCases = (): TFixtureDocumentCase[] =>
   values(SITE_TYPE).flatMap((siteType) =>
     values(LOCALE_ISO_CODES).map((locale) => ({
       case: `${siteType} in ${locale}`,
@@ -66,11 +66,11 @@ const starterCases = (): TFixtureCase[] =>
           placeholderImages: MOCK_PLACEHOLDER_IMAGES,
         })?.documents ?? []),
       ],
-      context: toFullContext(locale),
+      context: toEntitledContext(locale),
     })),
   );
 
-const qaCases = (): TFixtureCase[] =>
+const qaCases = (): TFixtureDocumentCase[] =>
   values(QA_FIXTURE).map((fixture) => {
     const documents: readonly TFixtureDocument[] = buildQaFixtureDocuments({
       fixture,
@@ -81,13 +81,13 @@ const qaCases = (): TFixtureCase[] =>
     return {
       case: `the ${fixture} QA fixture`,
       documents,
-      context: toFullContext(
+      context: toEntitledContext(
         toDocumentLanguage(documents) ?? LOCALE_ISO_CODES.EN,
       ),
     };
   });
 
-export const buildFixtureCases = (): TFixtureCase[] => [
+export const mockFixtureDocumentCases = (): TFixtureDocumentCase[] => [
   ...starterCases(),
   ...qaCases(),
 ];

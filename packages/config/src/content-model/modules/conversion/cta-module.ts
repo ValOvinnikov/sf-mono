@@ -6,12 +6,14 @@ import {
   contentPositionFields,
   ctaButtonsField,
   ctaLayoutField,
+  eyebrowField,
   footnoteField,
   isNotVariant,
   isVariantDocument,
   mediaOrderField,
   moduleAppearance,
   moduleHeadingBlockField,
+  TITLE_FIELD,
   titleField,
   variantField,
   variantImageField,
@@ -42,7 +44,7 @@ export const ctaModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.CONVERSION,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   ...moduleAppearance({
     fieldsets: [
       { ...CARDS_FIELDSET, isHidden: isVariantDocument(CTA_VARIANT.BANNER) },
@@ -50,7 +52,7 @@ export const ctaModule = contentType({
     content: [
       titleField(),
       moduleHeadingBlockField(),
-      field.localized('eyebrow', field.string()),
+      eyebrowField(),
       variantImageField({
         code: CONTENT_RULE.CTA_IMAGE_REQUIRED,
         variantsNeedingImage: [CTA_VARIANT.BANNER, CTA_VARIANT.SPLIT],

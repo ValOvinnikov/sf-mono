@@ -5,6 +5,7 @@ import {
   displayModeField,
   layoutField,
   moduleHeadingBlockField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import {
@@ -26,7 +27,7 @@ export const logoWallModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.PROOF,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     brandVariantField(),

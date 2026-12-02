@@ -2,6 +2,7 @@ import {
   cardModuleAppearance,
   moduleHeadingBlockField,
   showImagesField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import {
@@ -27,7 +28,7 @@ export const postLatestModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.POSTS,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   ...cardModuleAppearance({
     content: [
       titleField(),

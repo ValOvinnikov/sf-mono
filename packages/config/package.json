@@ -14,6 +14,7 @@
     "./testing/button-colors": "./src/testing/button-colors.ts",
     "./testing/placeholder-images": "./src/testing/placeholder-images.ts",
     "./testing/theme-css": "./src/testing/theme-css.ts",
+    "./testing/unique-slugs": "./src/testing/unique-slugs.ts",
     "./theme": "./src/theme/index.ts",
     "./types": "./src/types/index.ts",
     "./utils": "./src/utils.ts",

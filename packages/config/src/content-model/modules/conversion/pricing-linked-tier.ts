@@ -5,7 +5,9 @@ import {
 } from '@shinefold/config/content-model/format';
 import { isPricingTierLinked } from '@shinefold/config/content-model/rules/is-pricing-tier-linked';
 
+export const TIERS_FIELD = 'tiers';
+
 export const hasLinkedPricingTier = ({ parent }: TFieldScope): boolean =>
-  readMembers(parent['tiers']).some((tier) =>
+  readMembers(parent[TIERS_FIELD]).some((tier) =>
     isPricingTierLinked(readObject(tier)),
   );

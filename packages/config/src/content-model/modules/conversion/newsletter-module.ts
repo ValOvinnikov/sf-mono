@@ -4,6 +4,7 @@ import {
   isVariantDocument,
   layoutField,
   moduleHeadingBlockField,
+  TITLE_FIELD,
   titleField,
   variantField,
 } from '@shinefold/config/content-model/fields';
@@ -29,7 +30,7 @@ export const newsletterModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.CONVERSION,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     brandVariantField(),

@@ -6,6 +6,7 @@ code:
   - packages/config/src/constants/landing-page.ts
   - packages/config/src/constants/reserved-slug.ts
   - packages/config/src/constants/redirect.ts
+  - packages/config/src/content-model/landing-redirects/**
   - packages/studio/src/schema-types/documents/pages/landing/**
   - packages/studio/src/schema-types/documents/redirect/**
   - packages/studio/src/schema-types/inputs/landing-section-navigation-field/**
@@ -71,7 +72,7 @@ Landing pages are the site's free-form pages, and they nest: an editor puts a pa
 
 ## Dependencies
 
-- Layers: `config` (depth, reserved slugs, redirect status), `studio`, `service` (`service.pages.landing.v1`), `web`.
+- Layers: `config` (depth, reserved slugs, redirect status, redirect planning), `studio`, `service` (`service.pages.landing.v1`), `web`.
 - Features: [page-types](./page-types.md), [section-pages-module](./section-pages-module.md) (cards for a page's children), [languages](./languages.md), [seo-and-feeds](./seo-and-feeds.md) (sitemap entries, metadata), [navigation](./navigation.md), [links](./links.md), [errors-and-404](./errors-and-404.md).
 - Env vars: none of its own.
 
@@ -90,7 +91,8 @@ Landing pages are the site's free-form pages, and they nest: an editor puts a pa
 
 ## Tests and stories
 
-- Studio: `validate-landing-parent`, `validate-landing-slug`, `validate-landing-slug-unique-among-siblings`, `validate-redirect-chain`, `validate-redirect-page`, `validate-setting-matches-default-language`, `is-inside-section`, `landing-parent-chain`, `page-tree`, `plan-landing-redirects` and `apply-landing-redirects` tests beside their sources.
+- Studio: `validate-landing-parent`, `validate-landing-slug`, `validate-landing-slug-unique-among-siblings`, `validate-redirect-chain`, `validate-redirect-page`, `validate-setting-matches-default-language`, `is-inside-section`, `landing-parent-chain`, `page-tree` and `apply-landing-redirects` tests beside their sources.
+- Config: `plan-landing-redirects.test.ts` and `landing-paths.test.ts` in `content-model/landing-redirects/`.
 - Service: `packages/service/src/features/pages/landing/**/*.test.ts`, `landing-page-path.test.ts`.
 - Web: `landing-page.test.tsx`, `landing-module-renderer.test.tsx`, `landing-breadcrumbs.test.tsx`, `section-navigation.test.tsx`, `sidebar-nav.test.tsx`, `adjacent-page-links.test.tsx`, `redirect-moved-landing-page.test.ts`, `build-landing-page-metadata.test.ts`.
 - Stories: `landing-page-layout.stories.tsx`, `section-navigation.stories.tsx`, `sidebar-nav.stories.tsx`, `adjacent-page-links.stories.tsx`.

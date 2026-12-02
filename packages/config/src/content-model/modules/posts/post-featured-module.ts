@@ -1,8 +1,9 @@
 import {
   cardModuleAppearance,
-  dropdownField,
   moduleHeadingBlockField,
+  postSourceField,
   showImagesField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import {
@@ -12,7 +13,6 @@ import {
 } from '@shinefold/config/content-model/format';
 
 import {
-  CONTENT_LOOKUP_RULE,
   CONTENT_RULE,
   CONTENT_TYPE_KIND,
   DOCUMENT_KIND,
@@ -25,7 +25,8 @@ import {
 import {
   arePinnedPostsSet,
   isFeaturedPostLimitSet,
-  isNotPostSource,
+  isNotNewestFeatured,
+  isNotPinned,
 } from './post-source';
 
 const POSTS_FIELDSET = 'posts';
@@ -36,19 +37,15 @@ export const postFeaturedModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.POSTS,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   ...cardModuleAppearance({
     fieldsets: [{ name: POSTS_FIELDSET }],
     content: [
       titleField(),
       moduleHeadingBlockField(),
-      dropdownField('postSource', POST_SOURCE, {
-        fieldset: POSTS_FIELDSET,
+      postSourceField({
         default: POST_SOURCE.PINNED,
-        rules: [
-          rule.required(),
-          rule.lookup(CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE),
-        ],
+        fieldset: POSTS_FIELDSET,
       }),
       field.array('posts', {
         fieldset: POSTS_FIELDSET,
@@ -58,7 +55,7 @@ export const postFeaturedModule = contentType({
             filter: REFERENCE_FILTER.PUBLISHED_POST,
           }),
         ],
-        isHidden: isNotPostSource(POST_SOURCE.PINNED),
+        isHidden: isNotPinned,
         rules: [
           rule.unique(),
           rule.max(FEATURED_POSTS_MAX),
@@ -68,7 +65,7 @@ export const postFeaturedModule = contentType({
       field.number('limit', {
         fieldset: POSTS_FIELDSET,
         default: FEATURED_POSTS_MAX,
-        isHidden: isNotPostSource(POST_SOURCE.NEWEST_FEATURED),
+        isHidden: isNotNewestFeatured,
         rules: [
           rule.integer(),
           rule.min(1),

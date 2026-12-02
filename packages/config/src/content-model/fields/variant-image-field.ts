@@ -1,11 +1,11 @@
 import {
-  field,
   rule,
   type TFieldScope,
   type TLocalRule,
 } from '@shinefold/config/content-model/format';
 import { isPlainObject } from '@shinefold/utils/primitives';
 
+import { localizedImageField } from './image-fields';
 import { VARIANT_FIELD } from './variant-field';
 
 type TVariantImageFieldOptions = {
@@ -23,7 +23,6 @@ export const variantImageField = ({
   code,
   variantsNeedingImage,
 }: TVariantImageFieldOptions) =>
-  field.named('localizedImageWithAlt', {
-    name: 'image',
+  localizedImageField({
     rules: [rule.local(code, isImageSetForVariants(variantsNeedingImage))],
   });

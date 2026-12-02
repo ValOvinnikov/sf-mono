@@ -1,4 +1,4 @@
-import { buildFixtureCases } from '@shinefold/config/testing/content-model/fixture-documents';
+import { mockFixtureDocumentCases } from '@shinefold/config/testing/content-model/fixture-documents';
 
 import {
   type TContentType,
@@ -6,15 +6,19 @@ import {
 } from '@shinefold/config/content-model';
 
 import { conversionModuleContentTypes } from './conversion/registry';
+import { explainerModuleContentTypes } from './explainers/registry';
+import { heroModuleContentTypes } from './heroes/registry';
 import { postModuleContentTypes } from './posts/registry';
 import { proofModuleContentTypes } from './proof/registry';
 
-const FIXTURE_CASES = buildFixtureCases();
+const FIXTURE_CASES = mockFixtureDocumentCases();
 
 const MODULE_FAMILIES = [
+  { family: 'hero', types: heroModuleContentTypes },
+  { family: 'explainer', types: explainerModuleContentTypes },
   { family: 'proof', types: proofModuleContentTypes },
   { family: 'conversion', types: conversionModuleContentTypes },
-  { family: 'posts', types: postModuleContentTypes },
+  { family: 'post', types: postModuleContentTypes },
 ];
 
 const toNames = (types: readonly TContentType[]) =>

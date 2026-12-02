@@ -3,6 +3,7 @@ import {
   ctaButtonsField,
   moduleHeadingBlockField,
   showToggleField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import {
@@ -18,7 +19,7 @@ import {
   MODULE_KIND,
 } from '@shinefold/config/constants';
 
-import { hasLinkedPricingTier } from './pricing-linked-tier';
+import { hasLinkedPricingTier, TIERS_FIELD } from './pricing-linked-tier';
 
 const TIERS_MAX = 4;
 const FOOTNOTE_MAX_LENGTH = 160;
@@ -28,12 +29,12 @@ export const pricingModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.CONVERSION,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   ...cardModuleAppearance({
     content: [
       titleField(),
       moduleHeadingBlockField(),
-      field.array('tiers', {
+      field.array(TIERS_FIELD, {
         of: [field.named('pricingTier')],
         rules: [
           rule.required(),

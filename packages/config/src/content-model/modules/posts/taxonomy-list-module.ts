@@ -4,6 +4,7 @@ import {
   dropdownField,
   moduleHeadingBlockField,
   showToggleField,
+  TITLE_FIELD,
   titleField,
   wideLayoutField,
 } from '@shinefold/config/content-model/fields';
@@ -28,7 +29,7 @@ export const taxonomyListModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.POSTS,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fieldsets: [{ name: TERMS_FIELDSET }],
   fields: [
     titleField(),

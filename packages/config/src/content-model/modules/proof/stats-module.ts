@@ -3,6 +3,7 @@ import {
   brandVariantField,
   ctaButtonsField,
   moduleHeadingBlockField,
+  TITLE_FIELD,
   titleField,
   wideLayoutField,
 } from '@shinefold/config/content-model/fields';
@@ -28,7 +29,7 @@ export const statsModule = contentType({
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.PROOF,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     brandVariantField(),
