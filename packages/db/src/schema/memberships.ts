@@ -39,6 +39,7 @@ export const memberships = pgTable(
     sanityLoginProvider: text(
       'sanity_login_provider',
     ).$type<TSanityLoginProvider>(),
+    authorPersonId: text('author_person_id'),
   },
   (membership) => [unique().on(membership.userId, membership.tenantId)],
 );

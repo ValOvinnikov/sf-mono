@@ -43,6 +43,13 @@
       "when": 1796194112239,
       "tag": "0005_content_assets",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796211845463,
+      "tag": "0006_memberships_author_person_id",
+      "breakpoints": true
     }
   ]
 }

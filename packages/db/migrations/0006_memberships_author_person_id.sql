@@ -1,0 +1,1 @@
+ALTER TABLE "memberships" ADD COLUMN "author_person_id" text;

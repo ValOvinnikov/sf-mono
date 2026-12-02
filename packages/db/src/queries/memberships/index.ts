@@ -1,5 +1,6 @@
 export * from './count-memberships-over-seats';
 export * from './create-membership';
+export * from './get-member-author-person-id';
 export * from './get-member-studio-access';
 export * from './get-member-studio-identity';
 export * from './get-membership';
@@ -11,4 +12,5 @@ export * from './list-memberships-with-tenants-for-user';
 export * from './list-tenant-members';
 export * from './lock-memberships-over-seats';
 export * from './remove-membership';
+export * from './set-member-author-person-id';
 export * from './set-member-studio-access';

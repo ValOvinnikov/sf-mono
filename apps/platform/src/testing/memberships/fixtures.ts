@@ -30,6 +30,7 @@ export const mockMembership = (
   sanityInviteAcceptedAt: null,
   sanityUserId: null,
   sanityLoginProvider: null,
+  authorPersonId: null,
   ...overrides,
 });
 
