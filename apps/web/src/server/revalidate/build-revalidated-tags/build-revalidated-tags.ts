@@ -1,5 +1,5 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
-import type { TTenantSanityContext } from '@shinefold/service';
+import type { TTenantContentContext } from '@shinefold/service';
 import { resolveReferencingModuleTags } from '@web/server/revalidate/resolve-referencing-module-tags/resolve-referencing-module-tags';
 
 export type TBuildRevalidatedTagsInput = {
@@ -7,8 +7,8 @@ export type TBuildRevalidatedTagsInput = {
   type: string;
   id: string;
   tenantId: TMaybeUndefined<string>;
-  tenantProjectId: TMaybeNull<string>;
-  tenantSanity: TMaybeUndefined<TTenantSanityContext>;
+  cacheScope: TMaybeNull<string>;
+  tenant: TMaybeUndefined<TTenantContentContext>;
 };
 
 export const buildRevalidatedTags = async ({
@@ -16,21 +16,16 @@ export const buildRevalidatedTags = async ({
   type,
   id,
   tenantId,
-  tenantProjectId,
-  tenantSanity,
+  cacheScope,
+  tenant,
 }: TBuildRevalidatedTagsInput): Promise<string[]> => {
   const moduleTags =
-    tenantId && tenantSanity
-      ? await resolveReferencingModuleTags({
-          type,
-          id,
-          tenantId,
-          tenant: tenantSanity,
-        })
+    tenantId && tenant
+      ? await resolveReferencingModuleTags({ type, id, tenantId, tenant })
       : [];
 
   const allTags = [...baseTags, ...moduleTags];
-  return tenantProjectId
-    ? [...allTags, ...allTags.map((tag) => `t:${tenantProjectId}:${tag}`)]
+  return cacheScope
+    ? [...allTags, ...allTags.map((tag) => `t:${cacheScope}:${tag}`)]
     : allTags;
 };

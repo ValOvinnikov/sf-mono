@@ -1,11 +1,12 @@
 import { faker } from '@faker-js/faker';
+import {
+  PREVIEW_MODULE_FRAME_TEST_ID,
+  PREVIEW_MODULE_ID_ATTRIBUTE,
+} from '@web/constants/draft-preview';
 import { MODULE_RENDERER_LOG } from '@web/constants/module-renderer';
 import { isModuleEntitled } from '@web/server/settings-features/is-module-entitled/is-module-entitled';
-import {
-  customRenderAsync,
-  customRenderServerAsync,
-  screen,
-} from '@web/testing/custom-render';
+import { customRenderServerAsync, screen } from '@web/testing/custom-render';
+import { mockRequestContextForTest } from '@web/testing/shared/request-context/mock-request-context-for-test';
 import { logger } from '@web/utils/logger/logger';
 import type { PropsWithChildren } from 'react';
 
@@ -18,6 +19,7 @@ import {
 faker.seed(6011);
 
 vi.mock('@web/server/settings-features/is-module-entitled/is-module-entitled');
+vi.mock('@web/server/request-context/request-context');
 
 const isModuleEntitledMock = vi.mocked(isModuleEntitled);
 
@@ -94,9 +96,10 @@ const entitleOnly =
 beforeEach(() => {
   isModuleEntitledMock.mockReset();
   isModuleEntitledMock.mockResolvedValue(true);
+  mockRequestContextForTest({ isDraftPreview: false });
 });
 
-const setupHero = customRenderAsync(renderHeroModule, {
+const setupHero = customRenderServerAsync(renderHeroModule, {
   hero: { id: MOCK_HERO_ID, type: 'module_heroBlog' },
   map: heroMap,
 });
@@ -219,5 +222,50 @@ describe(renderHeroModule, () => {
     const { container } = await setupHero();
 
     expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe('module frames in a draft render', () => {
+  beforeEach(() => {
+    mockRequestContextForTest({ isDraftPreview: true });
+  });
+
+  it('marks each module with its document id', async () => {
+    await setupModules({ modules: MOCK_CTA_AND_POST_LIST_MODULES });
+
+    const frameIds = screen
+      .getAllByTestId(PREVIEW_MODULE_FRAME_TEST_ID)
+      .map((frame) => frame.getAttribute(PREVIEW_MODULE_ID_ATTRIBUTE));
+
+    expect(frameIds).toEqual([MOCK_CTA_ID, MOCK_POST_LIST_ID]);
+  });
+
+  it('marks the hero with its document id', async () => {
+    await setupHero();
+
+    const frame = screen.getByTestId(PREVIEW_MODULE_FRAME_TEST_ID);
+    const stub = screen.getByTestId(STUB_TEST_ID);
+
+    expect(frame).toHaveAttribute(PREVIEW_MODULE_ID_ATTRIBUTE, MOCK_HERO_ID);
+    expect(frame).toContainElement(stub);
+  });
+
+  it('marks nothing for a hero that renders nothing', async () => {
+    const { container } = await setupHero({
+      map: { module_heroBlog: async () => null },
+    });
+
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe('module frames in a published render', () => {
+  it('marks nothing', async () => {
+    await setupModules({ modules: MOCK_CTA_AND_POST_LIST_MODULES });
+    await setupHero();
+
+    const frame = screen.queryByTestId(PREVIEW_MODULE_FRAME_TEST_ID);
+
+    expect(frame).not.toBeInTheDocument();
   });
 });

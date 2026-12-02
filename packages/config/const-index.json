@@ -5866,6 +5866,50 @@
         "file": "packages/config/src/constants/media-ratio.ts"
       }
     ],
+    "NEWEST": [
+      {
+        "ref": "MEDIA_SORT.NEWEST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-sort.ts"
+      }
+    ],
+    "OLDEST": [
+      {
+        "ref": "MEDIA_SORT.OLDEST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-sort.ts"
+      }
+    ],
+    "NAME": [
+      {
+        "ref": "MEDIA_SORT.NAME",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-sort.ts"
+      },
+      {
+        "ref": "TENANT_SORT_COLUMN.NAME",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/tenant-sort.ts"
+      },
+      {
+        "ref": "TENANT_DETAILS_FIELD.NAME",
+        "scope": "app:platform",
+        "from": "@platform/constants/tenant",
+        "file": "apps/platform/src/constants/tenant.ts"
+      }
+    ],
+    "LARGEST": [
+      {
+        "ref": "MEDIA_SORT.LARGEST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-sort.ts"
+      }
+    ],
     "CORE": [
       {
         "ref": "MODULE_PACK.CORE",
@@ -6790,6 +6834,12 @@
         "file": "packages/config/src/constants/rich-text.ts"
       },
       {
+        "ref": "TYPESCRIPT_TYPE.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      },
+      {
         "ref": "TEXT_INPUT_TYPE.NUMBER",
         "scope": "app:platform",
         "from": "@platform/constants/text-input",
@@ -7242,6 +7292,30 @@
         "file": "apps/worker/src/constants/provisioning.ts"
       }
     ],
+    "_createdAt": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.CREATED_AT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
+    "_updatedAt": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.UPDATED_AT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
+    "_rev": [
+      {
+        "ref": "SANITY_SYSTEM_FIELD.REV",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/sanity-system-field.ts"
+      }
+    ],
     "create": [
       {
         "ref": "SANITY_WEBHOOK_OPERATION.CREATE",
@@ -7604,20 +7678,6 @@
         "file": "packages/config/src/constants/taxonomy.ts"
       }
     ],
-    "NAME": [
-      {
-        "ref": "TENANT_SORT_COLUMN.NAME",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/tenant-sort.ts"
-      },
-      {
-        "ref": "TENANT_DETAILS_FIELD.NAME",
-        "scope": "app:platform",
-        "from": "@platform/constants/tenant",
-        "file": "apps/platform/src/constants/tenant.ts"
-      }
-    ],
     "PLAN": [
       {
         "ref": "TENANT_SORT_COLUMN.PLAN",
@@ -7880,6 +7940,46 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      }
+    ],
+    "string": [
+      {
+        "ref": "TYPESCRIPT_TYPE.STRING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "boolean": [
+      {
+        "ref": "TYPESCRIPT_TYPE.BOOLEAN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "unknown": [
+      {
+        "ref": "TYPESCRIPT_TYPE.UNKNOWN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "never": [
+      {
+        "ref": "TYPESCRIPT_TYPE.NEVER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "null": [
+      {
+        "ref": "TYPESCRIPT_TYPE.NULL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
       }
     ],
     "UNLINKED": [
@@ -15800,6 +15900,14 @@
         "file": "apps/web/src/constants/icon.ts"
       }
     ],
+    ".svg": [
+      {
+        "ref": "IMAGE_FILE_EXTENSION.SVG",
+        "scope": "app:web",
+        "from": "@web/constants/image",
+        "file": "apps/web/src/constants/image.ts"
+      }
+    ],
     "internal_pages.secret_missing": [
       {
         "ref": "INTERNAL_PAGES_LOG.SECRET_MISSING",
@@ -16659,6 +16767,22 @@
     "revalidate.scheduled_purge_enqueue_failed": [
       {
         "ref": "REVALIDATE_LOG.SCHEDULED_PURGE_ENQUEUE_FAILED",
+        "scope": "app:web",
+        "from": "@web/constants/revalidate",
+        "file": "apps/web/src/constants/revalidate.ts"
+      }
+    ],
+    "revalidate.content_secret_missing": [
+      {
+        "ref": "REVALIDATE_LOG.CONTENT_SECRET_MISSING",
+        "scope": "app:web",
+        "from": "@web/constants/revalidate",
+        "file": "apps/web/src/constants/revalidate.ts"
+      }
+    ],
+    "revalidate.content_sanity_tenant_refused": [
+      {
+        "ref": "REVALIDATE_LOG.CONTENT_SANITY_TENANT_REFUSED",
         "scope": "app:web",
         "from": "@web/constants/revalidate",
         "file": "apps/web/src/constants/revalidate.ts"
@@ -18312,6 +18436,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/dns",
         "file": "apps/platform/src/constants/dns.ts"
+      },
+      {
+        "ref": "EXPIRE_NOW.expire",
+        "scope": "app:web",
+        "from": "@web/constants/revalidate",
+        "file": "apps/web/src/constants/revalidate.ts"
       }
     ],
     "1": [

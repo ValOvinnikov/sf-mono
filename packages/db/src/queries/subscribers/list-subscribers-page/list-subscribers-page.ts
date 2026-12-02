@@ -7,6 +7,7 @@ import {
   type TConfirmedSubscriber,
 } from '@shinefold/db/queries/subscribers/confirmed-subscribers';
 import { subscribers } from '@shinefold/db/schema/subscribers';
+import { toPageOffset } from '@shinefold/utils/pagination';
 import { count } from 'drizzle-orm';
 
 export type TSubscribersPageRequest = {
@@ -33,7 +34,7 @@ export async function listSubscribersPage(
       .where(isConfirmed)
       .orderBy(...NEWEST_CONFIRMED_FIRST)
       .limit(pageSize)
-      .offset(Math.max(page - 1, 0) * pageSize),
+      .offset(toPageOffset(page, pageSize)),
     db.select({ total: count() }).from(subscribers).where(isConfirmed),
   ]);
 

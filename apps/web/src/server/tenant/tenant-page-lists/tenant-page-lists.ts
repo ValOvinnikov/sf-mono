@@ -1,5 +1,5 @@
 import type { TLocaleIsoCode } from '@shinefold/config';
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import type { TResult } from '@shinefold/utils';
 import type { TTranslatedPage } from '@web/utils/to-translated-sitemap-entry';
 
@@ -22,7 +22,7 @@ export type TTenantPageListResults = {
 };
 
 export const getTenantPageListResults = async (
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
   locales: TLocaleIsoCode[],
 ): Promise<TTenantPageListResults> => {
   const [

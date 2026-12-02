@@ -45,20 +45,24 @@ const unlinkedReferrer: TContentDocument = {
 const starter = buildTestStarterDocument();
 const MOCK_OTHER_REFERENCES_FIELD = `${MOCK_REFERENCES_FIELD}_other`;
 
+function referencesIn(copy: TContentCopy, toIds: string[]) {
+  return copy === CONTENT_COPY.DRAFT
+    ? { draftToIds: toIds }
+    : { publishedToIds: toIds };
+}
+
 async function insertSamples(
   tenantId: string,
   copy: TContentCopy,
 ): Promise<void> {
-  const isDraft = copy === CONTENT_COPY.DRAFT;
-
   await insertTestContentDocument(
     db(),
     tenantId,
-    isDraft ? { draft: starter } : { published: starter },
+    copy === CONTENT_COPY.DRAFT ? { draft: starter } : { published: starter },
   );
   await insertTestReferrer(db(), tenantId, {
     id: MOCK_STARTER_REFERRER_ID,
-    ...(isDraft ? { draftToIds: MEMBER_IDS } : { publishedToIds: MEMBER_IDS }),
+    ...referencesIn(copy, MEMBER_IDS),
     overrides: referrer,
   });
 }
@@ -182,6 +186,33 @@ describe(removeStarterContent, () => {
         otherRowsBefore,
       );
     });
+
+    it.each([CONTENT_COPY.DRAFT, CONTENT_COPY.PUBLISHED])(
+      'changes nothing when another document has started to reference the sample in its %s copy',
+      async (copy) => {
+        await insertTestReferrer(db(), tenant().id, {
+          id: MOCK_CONTENT_DOCUMENT_ID,
+          ...referencesIn(copy, [MOCK_STARTER_DOCUMENT_ID]),
+        });
+        const rowsWithReferrer = await readTestContentDocuments(
+          db(),
+          tenant().id,
+        );
+
+        const changed = await remove(tenant().id, revisions);
+
+        expect(changed).toBeUndefined();
+        expect(await readTestContentDocuments(db(), tenant().id)).toEqual(
+          rowsWithReferrer,
+        );
+        expect(await selectTestContentReferences(db())).toHaveLength(
+          MEMBER_IDS.length + 1,
+        );
+        expect(await readTestContentVersion(db(), tenant().id)).toBe(
+          versionBefore,
+        );
+      },
+    );
 
     it('refuses a document listed both to unlink and to remove', async () => {
       const changed = await removeStarterContent({

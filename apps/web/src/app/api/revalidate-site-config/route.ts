@@ -1,12 +1,17 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
 import { queries } from '@shinefold/db';
-import { isSecretMatch } from '@shinefold/utils';
 import {
   hasLength,
   isPlainObject,
   isString,
 } from '@shinefold/utils/primitives';
+import {
+  EXPIRE_NOW,
+  SECRET_MISSING_MESSAGE,
+  SECRET_REFUSED_MESSAGE,
+} from '@web/constants/revalidate';
 import { REVALIDATE_SITE_CONFIG_LOG } from '@web/constants/revalidate-site-config';
+import { isBearerSecretMatch } from '@web/server/bearer-secret/is-bearer-secret-match/is-bearer-secret-match';
 import { purgeDerivedPaths } from '@web/server/revalidate/purge-derived-paths/purge-derived-paths';
 import { resolveTenantSitePaths } from '@web/server/revalidate/resolve-tenant-site-paths/resolve-tenant-site-paths';
 import { expireProxyTenantCache } from '@web/server/tenant/proxy-tenant-cache/proxy-tenant-cache';
@@ -22,10 +27,7 @@ import {
 import { revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 
-// `revalidateTag` requires the Node.js runtime (it isn't supported on Edge).
 export const runtime = 'nodejs';
-
-const BEARER_PREFIX = 'Bearer ';
 
 const buildTagsForTenant = (tenantId: string): string[] => [
   buildSiteConfigCacheTag(tenantId),
@@ -62,19 +64,14 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (!secret) {
     logger.error(REVALIDATE_SITE_CONFIG_LOG.SECRET_MISSING);
     return NextResponse.json(
-      { message: 'Revalidation secret is not configured.' },
+      { message: SECRET_MISSING_MESSAGE },
       { status: HTTP_STATUS.INTERNAL_SERVER_ERROR },
     );
   }
 
-  const authHeader = request.headers.get('authorization');
-  const providedSecret = authHeader?.startsWith(BEARER_PREFIX)
-    ? authHeader.slice(BEARER_PREFIX.length)
-    : null;
-
-  if (!isSecretMatch(providedSecret, secret)) {
+  if (!isBearerSecretMatch(request, secret)) {
     return NextResponse.json(
-      { message: 'Invalid or missing secret.' },
+      { message: SECRET_REFUSED_MESSAGE },
       { status: HTTP_STATUS.UNAUTHORIZED },
     );
   }
@@ -88,7 +85,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   ];
 
   for (const tag of revalidatedTags) {
-    revalidateTag(tag, { expire: 0 });
+    revalidateTag(tag, EXPIRE_NOW);
   }
 
   purgeDerivedPaths(await resolveTenantSitePaths(requestedTenantId), {

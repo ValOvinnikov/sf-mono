@@ -1,5 +1,8 @@
 import { hasLength } from '@shinefold/utils/primitives';
-import { LANDING_ROUTE_PURGE_ARGS } from '@web/constants/revalidate';
+import {
+  EXPIRE_NOW,
+  LANDING_ROUTE_PURGE_ARGS,
+} from '@web/constants/revalidate';
 import { isLandingRoutePurged } from '@web/server/revalidate/is-landing-route-purged/is-landing-route-purged';
 import { purgeDerivedPaths } from '@web/server/revalidate/purge-derived-paths/purge-derived-paths';
 import {
@@ -17,8 +20,7 @@ export const purgeRevalidatedCache = async ({
   ...document
 }: TPurgeRevalidatedCacheInput): Promise<boolean> => {
   for (const tag of tags) {
-    // A profile such as 'max' serves stale while revalidating; 0 expires now.
-    revalidateTag(tag, { expire: 0 });
+    revalidateTag(tag, EXPIRE_NOW);
   }
 
   if (!hasLength(tags)) {

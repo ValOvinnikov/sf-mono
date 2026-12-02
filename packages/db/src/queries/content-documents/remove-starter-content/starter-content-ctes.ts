@@ -88,6 +88,7 @@ export function verdictCte(
   db: TDb,
   tenantId: string,
   listed: TStarterContentRemoval[],
+  outsideReference: SQL,
 ) {
   const pairs = uniqueBy(
     listed,
@@ -104,7 +105,10 @@ export function verdictCte(
   return db.$with('verdict').as(
     db
       .select({
-        isCurrent: sql<boolean>`count(*) = ${pairs.length}`.as('is_current'),
+        isCurrent:
+          sql<boolean>`count(*) = ${pairs.length} and not ${outsideReference}`.as(
+            'is_current',
+          ),
       })
       .from(contentDocuments)
       .where(
