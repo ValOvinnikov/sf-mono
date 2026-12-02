@@ -20,9 +20,7 @@ import {
 } from '@shinefold/config/constants';
 
 import {
-  hasExternalUrl,
   hasLinkLabel,
-  isEveryExternalUrlWebAddress,
   isInternalPageSet,
   isLinkType,
   LINK_TYPE_FIELD,
@@ -64,13 +62,7 @@ export const linkType = contentType({
     }),
     field.localized('url', field.string(), {
       isHidden: isNotExternal,
-      rules: [
-        rule.local(CONTENT_RULE.LINK_URL_REQUIRED, hasExternalUrl),
-        rule.local(
-          CONTENT_RULE.LINK_URL_WEB_ADDRESS,
-          isEveryExternalUrlWebAddress,
-        ),
-      ],
+      rules: [rule.named(CONTENT_RULE.LINK_ADDRESS)],
     }),
     field.boolean('openInNewTab', { default: false, isHidden: isNotExternal }),
   ],

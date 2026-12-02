@@ -8,6 +8,7 @@ export const PORTABLE_TEXT_BLOCK_TYPE = {
   COOKIE_LIST: 'cookieList',
   EXPANDABLE_SECTION: 'expandableSection',
   TABLE: 'table',
+  CODE: 'code',
 } as const;
 
 export type TPortableTextBlockType = TValueOf<typeof PORTABLE_TEXT_BLOCK_TYPE>;

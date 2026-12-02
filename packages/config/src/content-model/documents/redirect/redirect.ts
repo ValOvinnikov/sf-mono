@@ -20,6 +20,7 @@ import {
   FIELD_DISPLAY,
   LOCALE_ISO_CODES,
   REDIRECT_STATUS,
+  SHORT_TEXT_ROWS,
   RULE_LEVEL,
 } from '@shinefold/config/constants';
 
@@ -29,8 +30,6 @@ import {
   isNotHomePath,
   isSitePath,
 } from './redirect-rules';
-
-const DESCRIPTION_ROWS = 3;
 
 const warning = { level: RULE_LEVEL.WARNING };
 
@@ -81,7 +80,7 @@ export const redirectType = contentType({
       display: FIELD_DISPLAY.RADIO,
       default: REDIRECT_STATUS.PERMANENT,
     }),
-    field.text('description', { rows: DESCRIPTION_ROWS }),
+    field.text('description', { rows: SHORT_TEXT_ROWS }),
     field.boolean(REDIRECT_IS_AUTOMATIC_FIELD, {
       isReadOnly: true,
       isHidden: ({ value }) => value !== true,
