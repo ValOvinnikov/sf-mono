@@ -8,6 +8,7 @@ import {
 } from '@platform/server/owner-access/request-owner-access';
 import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { notFound } from 'next/navigation';
 
 import { teamTargetIdSchema } from './team-input';
@@ -17,6 +18,11 @@ const isUnlockedEditor = async (tenantId: string, membershipId: string) =>
   (await queries.memberships.getMemberStudioAccess(tenantId, membershipId))
     ?.role === MEMBERSHIP_ROLE.EDITOR;
 
+const hasStudio = async (tenantId: string) => {
+  const tenant = await queries.tenants.getTenantById(tenantId);
+  return !!tenant && !isPostgresContentSource(tenant.contentSource);
+};
+
 export const requestMemberAccess = async (
   path: string,
   tenantId: string,
@@ -24,7 +30,11 @@ export const requestMemberAccess = async (
 ): Promise<TOwnerAccessRequestResult> => {
   await requireTenantOwnerOrAdmin(tenantId, isSuperAdmin);
 
-  if (!(await isUnlockedEditor(tenantId, membershipId))) {
+  const [isStudioTenant, isEditor] = await Promise.all([
+    hasStudio(tenantId),
+    isUnlockedEditor(tenantId, membershipId),
+  ]);
+  if (!isStudioTenant || !isEditor) {
     notFound();
   }
 

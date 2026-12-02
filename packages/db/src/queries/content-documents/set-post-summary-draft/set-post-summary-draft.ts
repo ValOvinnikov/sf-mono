@@ -3,7 +3,7 @@ import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
 import type { TPostTakeaways } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
-import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-references';
+import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import { copyPublishedReferencesToDraft } from '@shinefold/db/queries/content-documents/published-references-to-draft';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { sqlTextArray } from '@shinefold/db/utils/sql-text-array/sql-text-array';

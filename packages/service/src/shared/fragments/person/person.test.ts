@@ -4,17 +4,19 @@ import { q } from '@shinefold/service/sanity/query/query';
 import {
   mockRawAuthor,
   mockRawPersonCard,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/entities/author';
 import {
   MOCK_BIO_BLOCK_KEY,
   mockRawExternalLinkDocument,
   mockRawPortableTextMarkDef,
-  mockRawSanityImage,
   mockRawSocialProfile,
 } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqExpression } from '@shinefold/service/testing/shared/groq';
 import {
+  mockRawSanityImage,
   MOCK_IMAGE_ASSET_DOCUMENT,
+} from '@shinefold/service/testing/shared/image';
+import {
   mockLocalizedImage,
   mockLocalizedParagraphText,
   mockLocalizedStrings,

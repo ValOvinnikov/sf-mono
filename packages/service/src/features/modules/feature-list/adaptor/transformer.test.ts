@@ -15,10 +15,8 @@ import {
   mockCtaButtonView,
   mockRawCtaButton,
 } from '@shinefold/service/testing/modules/fixtures';
-import {
-  mockLinkView,
-  mockRawSanityImage,
-} from '@shinefold/service/testing/shared/fixtures';
+import { mockLinkView } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import { MOCK_AUTHORED_MODULE_APPEARANCE } from '@shinefold/service/testing/shared/module-appearance';
 
 import { toFeatureListModule } from './transformer';

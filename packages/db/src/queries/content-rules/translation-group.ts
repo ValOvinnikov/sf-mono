@@ -2,10 +2,9 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
+import { findTranslationGroup } from '@shinefold/db/queries/content-documents/translation-group';
 import { isPlainObject } from '@shinefold/utils/primitives';
-import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 
-import { listDocumentsOfType } from './current-documents';
 import { readReferenceId } from './document-fields';
 
 type TTranslation = { language: unknown; id: TMaybeUndefined<string> };
@@ -27,9 +26,5 @@ export async function listTranslations(
   tenantId: string,
   pageId: string,
 ): Promise<TTranslation[]> {
-  const groups = await listDocumentsOfType(tenantId, 'translation.metadata');
-
-  return readTranslations(
-    groups.find((candidate) => collectReferenceIds(candidate).includes(pageId)),
-  );
+  return readTranslations(await findTranslationGroup(tenantId, pageId));
 }

@@ -1,7 +1,7 @@
 import {
   mockRawSanityImage,
   mockSanityImageView,
-} from '@shinefold/service/testing/shared/fixtures';
+} from '@shinefold/service/testing/shared/image';
 
 import { toSanityImage } from './to-sanity-image';
 

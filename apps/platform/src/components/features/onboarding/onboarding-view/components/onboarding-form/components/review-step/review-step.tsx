@@ -10,6 +10,7 @@ import {
   ONBOARDING_STEP,
   type TOnboardingStep,
 } from '@platform/constants/onboarding';
+import { useHasSanityInvite } from '@platform/context/sanity-invite-provider';
 import type { TCreateSiteInput } from '@platform/server/onboarding/create-site-input';
 import type { TLegalPageUrls } from '@platform/utils/legal-page-urls/legal-page-urls';
 import { SIZE, type TMaybeUndefined } from '@shinefold/config';
@@ -47,6 +48,7 @@ export const ReviewStep = ({
   const tLanguage = useTranslations('languageNames');
   const tPreset = useTranslations('presetPicker');
   const tHue = useTranslations('logoHueField');
+  const hasSanityInvite = useHasSanityInvite();
   const { edit, swatch } = reviewStepVariants();
   const { siteType, name, locale, preset, accentHue, hasAcceptedTerms } =
     values;
@@ -117,7 +119,9 @@ export const ReviewStep = ({
         }
         hasError={hasTermsError}
       />
-      <Text variant="supporting">{t('editorInviteNote')}</Text>
+      {hasSanityInvite && (
+        <Text variant="supporting">{t('editorInviteNote')}</Text>
+      )}
     </>
   );
 };

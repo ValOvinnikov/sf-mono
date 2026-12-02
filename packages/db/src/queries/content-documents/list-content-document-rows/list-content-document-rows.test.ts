@@ -1,4 +1,5 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import {
@@ -27,7 +28,6 @@ const MOCK_GROUP_ID = rowsFaker.string.uuid();
 const MOCK_DRAFT_TITLE = rowsFaker.lorem.sentence();
 const MOCK_PUBLISHED_TITLE = rowsFaker.lorem.sentence();
 const MOCK_NESTED_TITLE_PATH = 'seo.heading';
-const TRANSLATION_METADATA_TYPE = 'translation.metadata';
 const MOCK_PUBLISHED_DATE = rowsFaker.date.past().toISOString();
 const MOCK_DRAFT_DATE = rowsFaker.date.future().toISOString();
 const MOCK_PUBLISHED_TOPIC_ID = rowsFaker.string.uuid();

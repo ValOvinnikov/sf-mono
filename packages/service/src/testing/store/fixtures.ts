@@ -35,6 +35,7 @@ export function mockStoreDocumentRow(
   overrides: Partial<TStoreDocumentRow> = {},
 ): TStoreDocumentRow {
   return {
+    draft: null,
     published: mockStoreDocument(),
     revision: faker.number.int({ min: 1, max: 50 }),
     createdAt: faker.date.past(),

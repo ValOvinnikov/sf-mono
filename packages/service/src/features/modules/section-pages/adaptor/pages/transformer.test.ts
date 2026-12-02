@@ -3,10 +3,8 @@ import {
   MOCK_SECTION_PAGES_PARENT_PATH,
   mockRawSectionPage,
 } from '@shinefold/service/testing/modules/section-pages/fixtures';
-import {
-  mockRawHeadingBlock,
-  mockSanityImageView,
-} from '@shinefold/service/testing/shared/fixtures';
+import { mockRawHeadingBlock } from '@shinefold/service/testing/shared/fixtures';
+import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
 
 import { toSectionPageCards } from './transformer';
 

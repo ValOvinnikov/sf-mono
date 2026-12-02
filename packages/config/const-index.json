@@ -460,6 +460,20 @@
         "file": "packages/config/src/constants/audit.ts"
       }
     ],
+    "CONTENT": [
+      {
+        "ref": "AUDIT_TARGET_TYPE.CONTENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      },
+      {
+        "ref": "FIELD_GROUP.CONTENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
     "CREATED": [
       {
         "ref": "AUDIT_ACTION.CREATED",
@@ -741,6 +755,54 @@
     "ENTITLEMENT_REVOKED": [
       {
         "ref": "AUDIT_ACTION.ENTITLEMENT_REVOKED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_PUBLISHED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_PUBLISHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_UNPUBLISHED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_UNPUBLISHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_TRASHED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_TRASHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_RESTORED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_RESTORED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_DELETED_FOREVER": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_DELETED_FOREVER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_TRASH_EMPTIED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_TRASH_EMPTIED",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/audit.ts"
@@ -1419,14 +1481,6 @@
     "SHARED": [
       {
         "ref": "DOCUMENT_KIND.SHARED",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
-      }
-    ],
-    "CONTENT": [
-      {
-        "ref": "FIELD_GROUP.CONTENT",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
@@ -3967,6 +4021,14 @@
     "DOCUMENT_CAP_APPROACHING": [
       {
         "ref": "FINDING_KIND.DOCUMENT_CAP_APPROACHING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/finding.ts"
+      }
+    ],
+    "CONTENT_CEILING_APPROACHING": [
+      {
+        "ref": "FINDING_KIND.CONTENT_CEILING_APPROACHING",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/finding.ts"
@@ -16906,6 +16968,30 @@
         "file": "apps/worker/src/constants/canary.ts"
       }
     ],
+    "content_trash.sweep_not_configured": [
+      {
+        "ref": "CONTENT_TRASH_LOG.SWEEP_NOT_CONFIGURED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.sweep_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.SWEEP_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.swept": [
+      {
+        "ref": "CONTENT_TRASH_LOG.SWEPT",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
     "cookie_statement.seed_start_failed": [
       {
         "ref": "COOKIE_STATEMENT_LOG.SEED_START_FAILED",
@@ -17402,6 +17488,22 @@
         "file": "apps/worker/src/constants/newsletter-send.ts"
       }
     ],
+    "owner_access.invite_failed": [
+      {
+        "ref": "OWNER_ACCESS_LOG.INVITE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
+    "owner_access.start_failed": [
+      {
+        "ref": "OWNER_ACCESS_LOG.START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
     "owner_access.check_failed": [
       {
         "ref": "OWNER_ACCESS_LOG.CHECK_FAILED",
@@ -17581,6 +17683,78 @@
     "provisioning.begin_failed": [
       {
         "ref": "PROVISIONING_LOG.BEGIN_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.start_failed": [
+      {
+        "ref": "PROVISIONING_LOG.START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_step_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_STEP_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_run_start_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_RUN_START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_run_finish_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_RUN_FINISH_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.audit_event_failed": [
+      {
+        "ref": "PROVISIONING_LOG.AUDIT_EVENT_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_missing_tenant_id": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_MISSING_TENANT_ID",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_finished": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_FINISHED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_owner_access_not_started": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_OWNER_ACCESS_NOT_STARTED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_failed": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_FAILED",
         "scope": "app:worker",
         "from": "@worker/constants/provisioning",
         "file": "apps/worker/src/constants/provisioning.ts"

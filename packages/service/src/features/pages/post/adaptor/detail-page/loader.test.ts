@@ -9,6 +9,7 @@ import {
   MOCK_SKIM_MODEL,
   MOCK_SKIM_SUMMARY,
 } from '@shinefold/service/testing/editorial/fixtures';
+import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import {
   MOCK_TAG_ID,
   MOCK_TAG_SLUG,
@@ -17,10 +18,7 @@ import {
 } from '@shinefold/service/testing/entities/fixtures';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import { MOCK_NEWSLETTER_MODULE_ID } from '@shinefold/service/testing/modules/fixtures';
-import {
-  mockRawAuthor,
-  mockRawPostDetail,
-} from '@shinefold/service/testing/pages/fixtures';
+import { mockRawPostDetail } from '@shinefold/service/testing/pages/fixtures';
 import {
   MOCK_AUTHOR_CACHE_TAG,
   MOCK_LINK_TARGET_CACHE_TAGS,
@@ -34,8 +32,8 @@ import {
   mockRawHeadingBlock,
   mockRawParagraphTextBlock,
   mockRawSeo,
-  mockSanityImageView,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 
 import { getPost } from './loader';

@@ -1,10 +1,13 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
+import {
+  liveTranslationGroupOf,
+  translationGroups,
+} from '@shinefold/db/queries/content-documents/translation-group';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isNull as isNullValue } from '@shinefold/utils/primitives';
-import { and, eq, isNotNull, isNull, type SQL, sql } from 'drizzle-orm';
-import { alias } from 'drizzle-orm/pg-core';
+import { isNotNull, type SQL, sql } from 'drizzle-orm';
 import { entries, isEmpty } from 'remeda';
 
 export type TContentDocumentListRow = {
@@ -23,10 +26,7 @@ type TNullableRowFields = {
   translationGroupId: TMaybeNull<string>;
 };
 
-export const TRANSLATION_METADATA_TYPE = 'translation.metadata';
 const PATH_SEPARATOR = '.';
-
-const translationGroups = alias(contentDocuments, 'translation_groups');
 
 function pathSegments(path: string): SQL {
   return sql.join(
@@ -69,19 +69,10 @@ export function titleByType(titlePathByType: Record<string, string>): SQL {
 }
 
 function translationGroupOf(tenantId: string): SQL<TMaybeNull<string>> {
-  const groupMember = sql`jsonb_build_array(jsonb_build_object('value', jsonb_build_object('_ref', ${contentDocuments.id}::text)))`;
-
   return sql`(${getDb()
     .select({ id: translationGroups.id })
     .from(translationGroups)
-    .where(
-      and(
-        eq(translationGroups.tenantId, tenantId),
-        eq(translationGroups.type, TRANSLATION_METADATA_TYPE),
-        isNull(translationGroups.deletedAt),
-        sql`${currentCopy(translationGroups)} -> 'translations' @> ${groupMember}`,
-      ),
-    )
+    .where(liveTranslationGroupOf(tenantId, contentDocuments.id))
     .limit(1)})`;
 }
 

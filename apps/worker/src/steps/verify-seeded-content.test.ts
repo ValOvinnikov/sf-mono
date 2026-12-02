@@ -269,11 +269,7 @@ describe(verifyTenantSeededContent, () => {
   });
 
   it.each([
-    [
-      'there is no page_home document',
-      null,
-      /dataset has no "page_home" document/,
-    ],
+    ['there is no page_home document', null, /has no "page_home" document/],
     [
       'page_home has no headingBlock.heading',
       { headingBlock: null, seo: MOCK_VALID_HOME_PAGE.seo },

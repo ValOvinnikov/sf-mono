@@ -1,6 +1,6 @@
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import type { TWrittenDocument } from '@shinefold/db/queries/content-documents/content-document-references';
+import type { TWrittenDocument } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
 import { and, eq, type SQL, sql } from 'drizzle-orm';
