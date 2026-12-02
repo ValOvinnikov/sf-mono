@@ -1,30 +1,16 @@
 import {
+  hasUriScheme,
   readLocalizedStrings,
   reportWhen,
   type TRuleCheck,
   type TRuleFinding,
 } from '@shinefold/config/content-model/format';
-import { hasLength, isOneOf, isUndefined } from '@shinefold/utils/primitives';
+import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 
-import {
-  LINK_ADDRESS_PROBLEM,
-  LINK_TYPE,
-  URI_SCHEME,
-} from '@shinefold/config/constants';
+import { LINK_ADDRESS_PROBLEM, LINK_TYPE } from '@shinefold/config/constants';
 
-const WEB_SCHEMES = [URI_SCHEME.HTTP, URI_SCHEME.HTTPS] as const;
-
-const isWebAddress = (address: string): boolean => {
-  if (!URL.canParse(address)) {
-    return false;
-  }
-
-  const { protocol, hostname } = new URL(address);
-
-  return (
-    isOneOf(WEB_SCHEMES, protocol.replace(/:$/, '')) && hasLength(hostname)
-  );
-};
+const isWebAddress = (address: string): boolean =>
+  hasUriScheme(address) && hasLength(new URL(address).hostname);
 
 export const checkLinkAddress = (address: string): readonly TRuleFinding[] =>
   hasLength(address.trim())

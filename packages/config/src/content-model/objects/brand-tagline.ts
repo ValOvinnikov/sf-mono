@@ -1,4 +1,7 @@
-import { dropdownField } from '@shinefold/config/content-model/fields';
+import {
+  dropdownField,
+  filledLocalizedStringField,
+} from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
@@ -7,18 +10,14 @@ import {
 
 import {
   BRAND_TAGLINE_SEPARATORS,
-  CONTENT_RULE,
   CONTENT_TYPE_KIND,
 } from '@shinefold/config/constants';
 
 const ITEM_TEXT_MAX_LENGTH = 15;
 const ITEMS_MAX = 4;
 
-const itemTextField = field.localized('text', field.string(), {
-  rules: [
-    rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED),
-    rule.maxLength(ITEM_TEXT_MAX_LENGTH),
-  ],
+const itemTextField = filledLocalizedStringField('text', {
+  maxLength: ITEM_TEXT_MAX_LENGTH,
 });
 
 export const brandTaglineItemType = contentType({

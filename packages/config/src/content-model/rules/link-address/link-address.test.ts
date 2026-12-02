@@ -20,8 +20,8 @@ const { EN, NL } = LOCALE_ISO_CODES;
 const MOCK_WEB_ADDRESS = faker.internet.url();
 const MOCK_BARE_HOST = faker.internet.domainName();
 const MOCK_MAIL_ADDRESS = `mailto:${faker.internet.email()}`;
-const MISSING = [{ params: { reason: LINK_ADDRESS_PROBLEM.MISSING } }];
-const INVALID = [{ params: { reason: LINK_ADDRESS_PROBLEM.INVALID } }];
+const MOCK_MISSING = [{ params: { reason: LINK_ADDRESS_PROBLEM.MISSING } }];
+const MOCK_INVALID = [{ params: { reason: LINK_ADDRESS_PROBLEM.INVALID } }];
 
 const checkExternal = (value: unknown) =>
   checkLinkAddressField(
@@ -31,13 +31,17 @@ const checkExternal = (value: unknown) =>
 describe(checkLinkAddress, () => {
   it.each([
     { case: 'a web address', address: MOCK_WEB_ADDRESS, expected: [] },
-    { case: 'a blank address', address: ' ', expected: MISSING },
+    { case: 'a blank address', address: ' ', expected: MOCK_MISSING },
     {
       case: 'a host without a scheme',
       address: MOCK_BARE_HOST,
-      expected: INVALID,
+      expected: MOCK_INVALID,
     },
-    { case: 'another scheme', address: MOCK_MAIL_ADDRESS, expected: INVALID },
+    {
+      case: 'another scheme',
+      address: MOCK_MAIL_ADDRESS,
+      expected: MOCK_INVALID,
+    },
   ])(ANSWERS_CASE_TITLE, ({ address, expected }) => {
     expect(checkLinkAddress(address)).toEqual(expected);
   });
@@ -51,14 +55,14 @@ describe(checkLinkAddressField, () => {
   });
 
   it.each([
-    { case: 'no address in any language', value: [], expected: MISSING },
+    { case: 'no address in any language', value: [], expected: MOCK_MISSING },
     {
       case: 'one language with an invalid address',
       value: [
         mockLocalizedEntry(EN, MOCK_WEB_ADDRESS),
         mockLocalizedEntry(NL, MOCK_BARE_HOST),
       ],
-      expected: INVALID,
+      expected: MOCK_INVALID,
     },
     {
       case: 'a web address in one language only',

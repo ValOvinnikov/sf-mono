@@ -1,8 +1,9 @@
 import {
   dropdownField,
   linkReferenceField,
+  variantField,
 } from '@shinefold/config/content-model/fields';
-import { contentType, rule } from '@shinefold/config/content-model/format';
+import { contentType } from '@shinefold/config/content-model/format';
 
 import {
   CONTENT_TYPE_KIND,
@@ -28,10 +29,10 @@ const ctaButtonType = ({
     name,
     kind: CONTENT_TYPE_KIND.OBJECT,
     fields: [
-      dropdownField('variant', CTA_ACTION_VARIANT, {
+      variantField({
+        values: CTA_ACTION_VARIANT,
         default: variant,
         isHidden: isVariantHidden,
-        rules: [rule.required()],
       }),
       dropdownField('appearance', CTA_ACTION_APPEARANCE, {
         default: CTA_ACTION_APPEARANCE.CONTAINED,

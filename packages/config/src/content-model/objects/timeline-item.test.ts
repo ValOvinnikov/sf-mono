@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { ANSWERS_CASE_TITLE } from '@shinefold/config/testing/content-model/case-title';
 import {
   mockLocalizedEntry,
   mockTextBlock,
@@ -18,37 +19,35 @@ const { EN, NL } = LOCALE_ISO_CODES;
 
 const MOCK_HALF = faker.string.alpha(TIMELINE_ITEM_BODY_MAX_LENGTH / 2);
 
-const isShort = (value: unknown) =>
-  isEachTimelineItemBodyShort(mockFieldScope({ value }));
-
 describe(isEachTimelineItemBodyShort, () => {
-  it('passes a body of exactly the limit', () => {
-    expect(
-      isShort([
+  it.each([
+    {
+      case: 'a body of exactly the limit',
+      value: [
         mockLocalizedEntry(EN, [mockTextBlock(MOCK_HALF.slice(1), MOCK_HALF)]),
-      ]),
-    ).toBe(true);
-  });
-
-  it('counts the space between spans, as the Studio does', () => {
-    expect(
-      isShort([mockLocalizedEntry(EN, [mockTextBlock(MOCK_HALF, MOCK_HALF)])]),
-    ).toBe(false);
-  });
-
-  it('reports a body over the limit in any one language', () => {
-    expect(
-      isShort([
+      ],
+      expected: true,
+    },
+    {
+      case: 'a body over the limit once the space between spans is counted',
+      value: [mockLocalizedEntry(EN, [mockTextBlock(MOCK_HALF, MOCK_HALF)])],
+      expected: false,
+    },
+    {
+      case: 'a body over the limit in one language only',
+      value: [
         mockLocalizedEntry(EN, [mockTextBlock(MOCK_HALF)]),
         mockLocalizedEntry(NL, [
           mockTextBlock(MOCK_HALF),
           mockTextBlock(MOCK_HALF),
         ]),
-      ]),
-    ).toBe(false);
-  });
-
-  it('passes an item with no body', () => {
-    expect(isShort(undefined)).toBe(true);
+      ],
+      expected: false,
+    },
+    { case: 'an item with no body', value: undefined, expected: true },
+  ])(ANSWERS_CASE_TITLE, ({ value, expected }) => {
+    expect(isEachTimelineItemBodyShort(mockFieldScope({ value }))).toBe(
+      expected,
+    );
   });
 });

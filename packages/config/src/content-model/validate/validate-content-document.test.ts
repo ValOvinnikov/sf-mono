@@ -294,23 +294,21 @@ describe(validateContentDocument, () => {
     ]);
   });
 
-  it('runs the rules of a named type on its value', () => {
-    expect(
-      validate({ tally: { _type: MOCK_TALLY_TYPE_NAME, count: 0 } }),
-    ).toEqual([
+  it.each([
+    {
+      case: 'on a field',
+      document: { rank: 0 },
+      path: ['rank'],
+    },
+    {
+      case: 'on a named type, run on its value',
+      document: { tally: { _type: MOCK_TALLY_TYPE_NAME, count: 0 } },
+      path: ['tally'],
+    },
+  ])('reports a local rule $case under its own code', ({ document, path }) => {
+    expect(validate(document)).toEqual([
       {
-        path: ['tally'],
-        level: ERROR,
-        code: CONTENT_RULE.MAX_WORDS,
-        params: MOCK_NO_PARAMS,
-      },
-    ]);
-  });
-
-  it('reports a local rule under its own code', () => {
-    expect(validate({ rank: 0 })).toEqual([
-      {
-        path: ['rank'],
+        path,
         level: ERROR,
         code: CONTENT_RULE.MAX_WORDS,
         params: MOCK_NO_PARAMS,

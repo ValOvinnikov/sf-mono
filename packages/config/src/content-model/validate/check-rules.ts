@@ -12,6 +12,7 @@ import {
 } from '@shinefold/config/content-model/format';
 import { namedRuleChecks } from '@shinefold/config/content-model/rules';
 import { isOneOf } from '@shinefold/utils/primitives';
+import { isNullish } from 'remeda';
 
 import { builtInRuleChecks } from './built-in-rules';
 
@@ -80,8 +81,10 @@ export const checkTypeRules = (
   scope: TFieldScope,
   path: TContentPath,
 ): TContentProblem[] =>
-  rules.flatMap((rule) =>
-    'lookup' in rule
-      ? []
-      : toProblems(rule, findCustomProblems(rule, scope), path),
-  );
+  isNullish(scope.value)
+    ? []
+    : rules.flatMap((rule) =>
+        'lookup' in rule
+          ? []
+          : toProblems(rule, findCustomProblems(rule, scope), path),
+      );

@@ -3,12 +3,14 @@ import {
   dropdownField,
   footnoteField,
   toOptionSubset,
+  filledLocalizedStringField,
 } from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
   rule,
   type TContentRuleDescription,
+  type TFieldCondition,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
 import { isPricingTierLinked } from '@shinefold/config/content-model/rules/is-pricing-tier-linked';
@@ -36,18 +38,21 @@ const isParentLinked = ({ parent }: TFieldScope): boolean =>
 export const isPlatformPlanHidden = ({ value, context }: TFieldScope) =>
   !context.canLinkPlatformPlans && !value;
 
-const nameField = field.localized('name', field.string(), {
-  rules: [
-    rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED),
-    rule.maxLength(NAME_MAX_LENGTH),
-  ],
+const nameField = filledLocalizedStringField('name', {
+  maxLength: NAME_MAX_LENGTH,
 });
+
+type TLabelFieldOptions = {
+  isHidden?: TFieldCondition;
+  rules?: readonly TContentRuleDescription[];
+};
 
 const labelField = (
   name: string,
-  rules: readonly TContentRuleDescription[] = [],
+  { isHidden, rules = [] }: TLabelFieldOptions = {},
 ) =>
   field.localized(name, field.string(), {
+    isHidden,
     rules: [rule.maxLength(LABEL_MAX_LENGTH), ...rules],
   });
 
@@ -77,9 +82,10 @@ export const pricingTierType = contentType({
         rule.named(CONTENT_RULE.PRICING_PRICE_PERIODS_UNIQUE),
       ],
     }),
-    labelField('priceLabel', [
-      rule.named(CONTENT_RULE.PRICING_TIER_PRICE_LABEL_REQUIRED),
-    ]),
+    labelField('priceLabel', {
+      isHidden: isParentLinked,
+      rules: [rule.named(CONTENT_RULE.PRICING_TIER_PRICE_LABEL_REQUIRED)],
+    }),
     field.array('features', {
       of: [field.named(pricingFeatureType.name)],
       rules: [rule.max(FEATURES_MAX)],

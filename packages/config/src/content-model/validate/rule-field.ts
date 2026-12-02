@@ -16,5 +16,5 @@ export const toRuleField = (
   findType: TFindContentType,
 ): TField =>
   field.kind === FIELD_KIND.NAMED && isImageType(findType(field.type))
-    ? fieldOf.image(field.type, { rules: field.rules })
+    ? fieldOf.image(field.name ?? field.type, { rules: field.rules })
     : field;

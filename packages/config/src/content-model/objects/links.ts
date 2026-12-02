@@ -1,6 +1,7 @@
 import {
   linkReferenceField,
   markerField,
+  filledLocalizedStringField,
 } from '@shinefold/config/content-model/fields';
 import {
   contentType,
@@ -9,7 +10,6 @@ import {
 } from '@shinefold/config/content-model/format';
 
 import {
-  CONTENT_RULE,
   CONTENT_TYPE_KIND,
   FIELD_DISPLAY,
   PORTABLE_TEXT_BLOCK_TYPE,
@@ -22,9 +22,7 @@ const linkRefsField = (name: string) =>
     rules: [rule.required(), rule.min(1)],
   });
 
-const footerHeadingField = field.localized('heading', field.string(), {
-  rules: [rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED)],
-});
+const footerHeadingField = filledLocalizedStringField('heading');
 
 const logoNameField = field.string('name', { rules: [rule.required()] });
 

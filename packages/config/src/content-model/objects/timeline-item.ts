@@ -1,3 +1,4 @@
+import { filledLocalizedStringField } from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
@@ -34,11 +35,8 @@ export const isEachTimelineItemBodyShort = ({ value }: TFieldScope): boolean =>
       TIMELINE_ITEM_BODY_MAX_LENGTH,
   );
 
-const headingField = field.localized('heading', field.string(), {
-  rules: [
-    rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED),
-    rule.maxLength(HEADING_MAX_LENGTH),
-  ],
+const headingField = filledLocalizedStringField('heading', {
+  maxLength: HEADING_MAX_LENGTH,
 });
 
 export const timelineItemType = contentType({

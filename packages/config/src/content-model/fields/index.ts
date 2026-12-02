@@ -9,6 +9,7 @@ export * from './content-position-fields';
 export * from './cta-buttons-field';
 export * from './display-mode-field';
 export * from './embed-url-field';
+export * from './filled-localized-string-field';
 export * from './footnote-field';
 export * from './heading-block-fields';
 export * from './hero-fields';

@@ -1,14 +1,11 @@
 import {
   embedUrlField,
   TITLE_FIELD,
+  filledLocalizedStringField,
 } from '@shinefold/config/content-model/fields';
-import {
-  contentType,
-  field,
-  rule,
-} from '@shinefold/config/content-model/format';
+import { contentType, field } from '@shinefold/config/content-model/format';
 
-import { CONTENT_RULE, CONTENT_TYPE_KIND } from '@shinefold/config/constants';
+import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 
 export const embedType = contentType({
   name: 'embed',
@@ -16,9 +13,7 @@ export const embedType = contentType({
   preview: { title: TITLE_FIELD },
   fields: [
     embedUrlField(),
-    field.localized(TITLE_FIELD, field.string(), {
-      rules: [rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED)],
-    }),
+    filledLocalizedStringField(TITLE_FIELD),
     field.localized('caption', field.string()),
   ],
 });

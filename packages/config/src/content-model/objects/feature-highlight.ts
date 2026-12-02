@@ -1,3 +1,4 @@
+import { filledLocalizedStringField } from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
@@ -10,9 +11,7 @@ import { CONTENT_RULE, CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import { secondaryCtaButtonType } from './cta-buttons';
 import { localizedImageWithAltType } from './images';
 
-const headingField = field.localized('heading', field.string(), {
-  rules: [rule.named(CONTENT_RULE.DEFAULT_LANGUAGE_FILLED)],
-});
+const headingField = filledLocalizedStringField('heading');
 
 const imageField = field.named(localizedImageWithAltType.name, {
   name: 'image',
