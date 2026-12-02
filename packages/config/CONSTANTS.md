@@ -603,6 +603,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **COPY_STATUS**: `IDLE`, `COPIED`, `FAILED`
 
+### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
+
+- **CONTENT_SECTION**: `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
+
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`
 
 - **CONTRAST_RESULT_LOG**: `RECORD_FAILED`=`"contrast_result.record_failed"`, `SECRET_MISSING`=`"contrast_result.secret_missing"`

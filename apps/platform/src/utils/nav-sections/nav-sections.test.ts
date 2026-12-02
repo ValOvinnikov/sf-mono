@@ -1,5 +1,6 @@
 import type { TSidebarNavSection } from '@platform/components/features/layout/sidebar';
 import { ICON_REGISTRY } from '@platform/components/shared/icon/icon-registry';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   itemKeyed,
   labelsOf,
@@ -8,6 +9,7 @@ import {
   tNavSections as t,
   EVERY_TENANT_NAV,
   translated,
+  WITH_CONTENT_EDITOR,
   WITH_STUDIO,
   WITHOUT_STUDIO,
 } from '@platform/testing/layout/nav-sections';
@@ -140,6 +142,23 @@ describe(tenantNavSections, () => {
 
     expect(labels).not.toContain(t('contentSectionLabel'));
     expect(labels).toContain(t('configurationSectionLabel'));
+  });
+
+  it('puts only More in the Content section of a Postgres site, linked to the tenant', () => {
+    const [, postgresContent] = tenantNavSections(
+      t,
+      MOCK_TENANT_ID,
+      MOCK_TENANT_NAME,
+      { ...EVERY_PLAN_PAGE, ...WITH_CONTENT_EDITOR },
+    );
+    const [more, ...rest] = postgresContent!.items;
+
+    expect(postgresContent!.label).toBe(t('contentSectionLabel'));
+    expect(more?.label).toBe(t('contentMore'));
+    expect(more?.href).toBe(
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
+    );
+    expect(rest).toEqual([]);
   });
 
   it('lists every Configuration destination, Look through Subscribers', () => {

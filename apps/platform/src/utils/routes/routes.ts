@@ -7,6 +7,7 @@ import {
   SELECT_TENANT_SEARCH_PARAM,
 } from '@platform/constants/select-tenant';
 import { SUBSCRIBERS_SEARCH_PARAM } from '@platform/constants/subscribers';
+import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { DRAFT_PREVIEW_SEGMENT } from '@platform/utils/draft-preview-routes/draft-preview-routes';
 import {
   ARCHIVED_PARAM_ON,
@@ -15,11 +16,7 @@ import {
 } from '@platform/utils/tenants-list-query/tenants-list-query';
 import { routes } from '@shinefold/config/routes';
 
-/**
- * The final path segment both Studio routes share — also matched against
- * `useSelectedLayoutSegment()` by `ShellFrame` to switch `PlatformShell`'s
- * content column into full-bleed mode.
- */
+/** Also matched by `ShellFrame` against `useSelectedLayoutSegment()` to make the content column full-bleed. */
 export const STUDIO_SEGMENT = 'studio';
 
 const STUDIO_STRUCTURE_TOOL = 'structure';
@@ -31,6 +28,7 @@ const pagedPath = (path: string, page: number) =>
   page > 1 ? `${path}?page=${page}` : path;
 
 export const adminRoutes = {
+  ...contentEditorRoutes,
   home: () => '/',
   signIn: (callbackUrl = '/') =>
     `${SIGN_IN_PATH}?${new URLSearchParams({ callbackUrl })}`,

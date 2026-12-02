@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { auth } from '@platform/server/auth/auth';
 import { mockAdmin } from '@platform/testing/admins/fixtures';
@@ -16,6 +17,7 @@ import {
   MOCK_OTHER_TENANT_ID,
   MOCK_OTHER_TENANT_NAME,
   MOCK_TENANT_DOMAIN,
+  MOCK_POSTGRES_CONTENT_SOURCE,
   MOCK_TENANT_ID,
   mockTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -23,7 +25,7 @@ import { noEntitlementGrantQueries } from '@platform/testing/tenants/no-entitlem
 import { ACTIVE_TENANT_COOKIE } from '@platform/utils/active-tenant-cookie/active-tenant-cookie';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { TENANT_PLAN } from '@shinefold/config/constants';
-import { ADMIN_ROLE } from '@shinefold/db/constants';
+import { ADMIN_ROLE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import DashboardTenantLayout from './layout';
@@ -228,6 +230,39 @@ describe(`<${DashboardTenantLayout.name}/>`, () => {
       const teamLink = screen.getByRole('link', { name: navSections.team });
 
       expect(teamLink).toHaveAttribute('href', adminRoutes.dashboardTeam());
+    },
+  );
+
+  it.each([
+    [MEMBERSHIP_ROLE.OWNER, true],
+    [MEMBERSHIP_ROLE.EDITOR, true],
+    [MEMBERSHIP_ROLE.READER, false],
+  ])(
+    'gives the %s of a Postgres site More in the sidebar: %s',
+    async (role, hasMore) => {
+      const postgresTenant = mockTenant(MOCK_POSTGRES_CONTENT_SOURCE);
+      listMembershipsWithTenantsForUserMock.mockResolvedValue([
+        {
+          membership: mockMembership({ tenantId: MOCK_TENANT_ID, role }),
+          tenant: postgresTenant,
+        },
+      ]);
+
+      await setup();
+      const moreLink = screen.queryByRole('link', {
+        name: navSections.contentMore,
+      });
+      const studioLink = screen.queryByRole('link', {
+        name: navSections.studio,
+      });
+
+      expect(Boolean(moreLink)).toBe(hasMore);
+      expect(moreLink?.getAttribute('href') ?? undefined).toBe(
+        hasMore
+          ? adminRoutes.dashboardContent(CONTENT_SECTION.MORE)
+          : undefined,
+      );
+      expect(studioLink).not.toBeInTheDocument();
     },
   );
 });

@@ -4,7 +4,9 @@ import {
   Breadcrumbs,
   type TBreadcrumbItem,
 } from '@platform/components/shared/breadcrumbs';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { usePathname } from '@platform/i18n/navigation';
+import { contentCrumbs } from '@platform/utils/content-crumbs/content-crumbs';
 import { dashboardNavSections } from '@platform/utils/dashboard-nav-sections/dashboard-nav-sections';
 import { navLabelForPathname } from '@platform/utils/nav-sections/nav-sections';
 import { EVERY_PLAN_PAGE } from '@platform/utils/plan-page-access/plan-page-access';
@@ -16,6 +18,7 @@ export const DashboardBreadcrumb = () => {
   const pathname = usePathname();
   const t = useTranslations('navSections');
   const tTopbar = useTranslations('topbar');
+  const tContent = useTranslations('contentEditor');
 
   const homeHref = adminRoutes.dashboard();
   const home: TBreadcrumbItem = { label: t('dashboardLabel') };
@@ -30,10 +33,16 @@ export const DashboardBreadcrumb = () => {
     dashboardNavSections(t, EVERY_PLAN_PAGE, { hasStudio: true }),
     pathname,
   );
+  const trail = contentCrumbs({
+    pathname,
+    moreHref: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    tNavSections: t,
+    tContentEditor: tContent,
+  });
 
   const items: TBreadcrumbItem[] = [
     { ...home, href: homeHref },
-    ...(leafLabel ? [{ label: leafLabel }] : []),
+    ...(trail ?? (leafLabel ? [{ label: leafLabel }] : [])),
   ];
 
   return (

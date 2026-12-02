@@ -1,4 +1,5 @@
 import type { TSidebarNavSection } from '@platform/components/features/layout/sidebar';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { isSuperAdmin } from '@platform/server/auth/is-super-admin';
 import { billingNavItem } from '@platform/utils/billing-nav-item/billing-nav-item';
 import {
@@ -54,8 +55,9 @@ export const tenantNavSections = (
     subscribers,
     billing,
     hasStudio,
+    canEditContent,
   }: Pick<TPlanPageAccess, 'subscribers' | 'billing'> &
-    Pick<TStudioNav, 'hasStudio'>,
+    Pick<TStudioNav, 'hasStudio' | 'canEditContent'>,
 ): TSidebarNavSection[] => {
   const hrefs: TTenantNavHrefs = {
     look: adminRoutes.look(tenantId),
@@ -67,6 +69,7 @@ export const tenantNavSections = (
     signIn: adminRoutes.tenantSignIn(tenantId),
     email: adminRoutes.email(tenantId),
     studio: adminRoutes.tenantStudio(tenantId),
+    contentMore: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
     subscribers: adminRoutes.tenantSubscribers(tenantId),
   };
 
@@ -81,7 +84,7 @@ export const tenantNavSections = (
         },
       ],
     },
-    ...contentNavSections(t, hrefs.studio, { hasStudio }),
+    ...contentNavSections(t, hrefs, { hasStudio, canEditContent }),
     {
       label: t('configurationSectionLabel'),
       items: configurationNavItems(t, hrefs, {

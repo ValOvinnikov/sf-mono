@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import { customRender, screen } from '@platform/testing/custom-render';
@@ -24,6 +25,7 @@ const {
   domain,
   email,
   studio,
+  contentMore: more,
 } = messages.navSections;
 
 const setup = customRender(DashboardBreadcrumb, {});
@@ -89,5 +91,36 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
 
     expect(dashboardItem).toBeVisible();
     expect(featuresItem).not.toBeInTheDocument();
+  });
+
+  it('ends the More page with an unlinked More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(
+      adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    );
+    setup();
+
+    const moreItem = screen.getByText(more);
+    const moreLink = screen.queryByRole('link', { name: more });
+
+    expect(moreItem).toBeVisible();
+    expect(moreLink).not.toBeInTheDocument();
+  });
+
+  it('names a content section under a linked More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(
+      adminRoutes.dashboardContent(CONTENT_SECTION.TOPICS),
+    );
+    setup();
+
+    const moreLink = screen.getByRole('link', { name: more });
+    const topicsItem = screen.getByText(
+      messages.contentEditor.sections.topics.name,
+    );
+
+    expect(moreLink).toHaveAttribute(
+      'href',
+      adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    );
+    expect(topicsItem).toBeVisible();
   });
 });

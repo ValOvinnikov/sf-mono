@@ -19,6 +19,10 @@ export const NO_PLAN_PAGE: TPlanPageAccess = {
 
 export const WITH_STUDIO: TStudioNav = { hasStudio: true };
 export const WITHOUT_STUDIO: TStudioNav = { hasStudio: false };
+export const WITH_CONTENT_EDITOR: TStudioNav = {
+  hasStudio: false,
+  canEditContent: true,
+};
 export const EVERY_TENANT_NAV = { ...EVERY_PLAN_PAGE, ...WITH_STUDIO };
 
 export const CONFIGURATION_KEYS = [

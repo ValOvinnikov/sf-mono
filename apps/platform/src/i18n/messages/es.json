@@ -35,7 +35,8 @@
     "help": "Ayuda",
     "draftPreview": "Vista previa del borrador",
     "team": "Equipo",
-    "subscribers": "Suscriptores"
+    "subscribers": "Suscriptores",
+    "contentMore": "Más contenido"
   },
   "signInPage": {
     "heading": "Iniciar sesión",
@@ -271,7 +272,8 @@
     "dataRequests": "Solicitudes de datos",
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Soporte",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "contentMore": "Más"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3093,5 +3095,38 @@
     "gone": "Esa invitación ya no está pendiente.",
     "alreadyAdmin": "{email} ya es administrador.",
     "failed": "No se pudo enviar la invitación a {email}; inténtalo de nuevo."
+  },
+  "contentEditor": {
+    "moreTitle": "Más contenido",
+    "sections": {
+      "topics": {
+        "name": "Temas",
+        "description": "Agrupa las entradas por tema."
+      },
+      "tags": {
+        "name": "Etiquetas",
+        "description": "Etiqueta las entradas con palabras clave."
+      },
+      "people": {
+        "name": "Personas",
+        "description": "Autores y miembros del equipo."
+      },
+      "reusable-blocks": {
+        "name": "Bloques reutilizables",
+        "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos."
+      },
+      "links": {
+        "name": "Enlaces",
+        "description": "Enlaces guardados que se usan en menús y botones."
+      },
+      "site-details": {
+        "name": "Detalles del sitio",
+        "description": "El nombre, la moneda y la forma de expresar los precios de tu sitio."
+      },
+      "trash": {
+        "name": "Papelera",
+        "description": "Elementos eliminados, se conservan 30 días."
+      }
+    }
   }
 }

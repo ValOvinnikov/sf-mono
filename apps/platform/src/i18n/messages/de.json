@@ -35,7 +35,8 @@
     "help": "Hilfe",
     "draftPreview": "Entwurfsvorschau",
     "team": "Team",
-    "subscribers": "Abonnenten"
+    "subscribers": "Abonnenten",
+    "contentMore": "Weitere Inhalte"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -271,7 +272,8 @@
     "dataRequests": "Datenanfragen",
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "contentMore": "Mehr"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3093,5 +3095,38 @@
     "gone": "Diese Einladung ist nicht mehr offen.",
     "alreadyAdmin": "{email} ist bereits Admin.",
     "failed": "Die Einladung an {email} konnte nicht gesendet werden – versuche es erneut."
+  },
+  "contentEditor": {
+    "moreTitle": "Weitere Inhalte",
+    "sections": {
+      "topics": {
+        "name": "Themen",
+        "description": "Beiträge nach Thema gruppieren."
+      },
+      "tags": {
+        "name": "Schlagwörter",
+        "description": "Beiträge mit Schlagwörtern versehen."
+      },
+      "people": {
+        "name": "Personen",
+        "description": "Autorinnen, Autoren und Teammitglieder."
+      },
+      "reusable-blocks": {
+        "name": "Wiederverwendbare Blöcke",
+        "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden."
+      },
+      "links": {
+        "name": "Links",
+        "description": "Gespeicherte Links für Menüs und Schaltflächen."
+      },
+      "site-details": {
+        "name": "Website-Details",
+        "description": "Name, Währung und Preisformulierung deiner Website."
+      },
+      "trash": {
+        "name": "Papierkorb",
+        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt."
+      }
+    }
   }
 }
