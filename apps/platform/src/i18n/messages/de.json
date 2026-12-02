@@ -3143,6 +3143,7 @@
     "switchOn": "An",
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
+    "generateFrom": "Aus {source} erzeugen",
     "dateLabel": "Datum",
     "timeLabel": "Uhrzeit",
     "clear": "Leeren",

@@ -10,6 +10,7 @@ import {
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 
 import { ContentEditorView } from './content-editor-view';
 
@@ -23,6 +24,7 @@ const setup = customRender(ContentEditorView, {
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   context: MOCK_CONTENT_MODEL_CONTEXT,
   references: mockContentReferences(),
+  siteAddress: MOCK_TENANT_DOMAIN,
   archivedAt: undefined,
 });
 

@@ -1,3 +1,5 @@
+import { mapValues } from 'remeda';
+
 import {
   COOKIE_STATEMENT_SLUG,
   NEWSLETTER_RESULT_SLUGS,
@@ -66,21 +68,40 @@ export const routes = {
 export const pricingPageUrl = (marketingSiteUrl: string) =>
   new URL(routes.pricingComparison(), marketingSiteUrl).href;
 
+const SLUG_PAGE_PATHS = {
+  page_landing: routes.landingPage,
+  page_post: routes.post,
+  page_topic: (slug) => routes.topic(slug),
+  page_tag: (slug) => routes.tag(slug),
+  page_privacyDocument: routes.privacyDocument,
+  page_legalDocument: routes.legalDocument,
+} satisfies Record<string, (slug: string) => string>;
+
+const isSlugPageType = (
+  type: TNullable<string>,
+): type is keyof typeof SLUG_PAGE_PATHS =>
+  Boolean(type && type in SLUG_PAGE_PATHS);
+
+/** Unlike `pageHref`, an empty slug still gives the page kind's path prefix. */
+export const slugPagePath = (
+  type: TNullable<string>,
+  slug: string,
+): TMaybeUndefined<string> =>
+  isSlugPageType(type) ? SLUG_PAGE_PATHS[type](slug) : undefined;
+
+const toSluggedHref =
+  (type: keyof typeof SLUG_PAGE_PATHS) => (slug: TNullable<string>) =>
+    slug ? slugPagePath(type, slug) : undefined;
+
 const PAGE_HREF_BUILDERS = {
   page_home: () => routes.home(),
-  page_landing: (slug) => (slug ? routes.landingPage(slug) : undefined),
-  page_post: (slug) => (slug ? routes.post(slug) : undefined),
   page_postIndex: () => routes.blogIndex(),
-  page_topic: (slug) => (slug ? routes.topic(slug) : undefined),
   page_topicIndex: () => routes.topics(),
-  page_tag: (slug) => (slug ? routes.tag(slug) : undefined),
   page_tagIndex: () => routes.tags(),
   page_privacyIndex: () => routes.privacy(),
-  page_privacyDocument: (slug) =>
-    slug ? routes.privacyDocument(slug) : undefined,
   page_legalIndex: () => routes.legal(),
-  page_legalDocument: (slug) => (slug ? routes.legalDocument(slug) : undefined),
   page_cookieStatement: () => routes.cookieStatement(),
+  ...mapValues(SLUG_PAGE_PATHS, (_toPath, type) => toSluggedHref(type)),
 } satisfies Record<
   string,
   (slug: TNullable<string>) => TMaybeUndefined<string>

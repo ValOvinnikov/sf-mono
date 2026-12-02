@@ -2,11 +2,13 @@ import type { TContentReferences } from '@platform/components/features/content-e
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
   PERSON_TYPE,
+  POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -58,6 +60,17 @@ export const mockFeatureDocument = (): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: 'block_feature',
   title: MOCK_LINK_TITLE,
+});
+
+export const MOCK_POST_TITLE = 'Pricing, Explained!';
+export const MOCK_POST_SLUG = 'pricing-explained';
+export const MOCK_POST_PREFIX = `${MOCK_TENANT_DOMAIN}/blog/`;
+
+export const mockPostDocument = (): TContentDocument => ({
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: POST_PAGE_TYPE,
+  language: LOCALE_ISO_CODES.EN,
+  title: MOCK_POST_TITLE,
 });
 
 export const mockPersonDocument = (): TContentDocument => ({

@@ -24,9 +24,10 @@ export const ContentEditorPage = async ({
   section,
   documentId,
 }: TContentEditorPageProps) => {
+  const { id, primaryDomain, archivedAt } = tenant;
   const [{ document, status, referencedDocuments }, context] =
     await Promise.all([
-      loadContentEditorDocument(tenant.id, section, documentId).then(
+      loadContentEditorDocument(id, section, documentId).then(
         async (entry) => ({
           ...entry,
           referencedDocuments: await loadReferencedDocuments(
@@ -44,8 +45,9 @@ export const ContentEditorPage = async ({
       document={document}
       status={status}
       context={context}
-      references={{ tenantId: tenant.id, documents: referencedDocuments }}
-      archivedAt={tenant.archivedAt}
+      references={{ tenantId: id, documents: referencedDocuments }}
+      siteAddress={primaryDomain}
+      archivedAt={archivedAt}
     />
   );
 };

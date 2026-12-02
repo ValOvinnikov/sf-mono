@@ -9186,6 +9186,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/accordion",
         "file": "apps/platform/src/constants/accordion.ts"
+      },
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "FOOT": [
@@ -12088,6 +12094,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/meter",
         "file": "apps/platform/src/constants/meter.ts"
+      }
+    ],
+    "TILE": [
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "NOT_PAUSED": [

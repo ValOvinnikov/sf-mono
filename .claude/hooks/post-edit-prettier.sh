@@ -14,18 +14,7 @@ set -u
 
 payload=$(cat)
 
-file_path=$(printf '%s' "$payload" | node -e '
-  let s = "";
-  process.stdin.on("data", (c) => (s += c));
-  process.stdin.on("end", () => {
-    try {
-      const j = JSON.parse(s);
-      process.stdout.write(j.tool_input?.file_path ?? "");
-    } catch {
-      /* malformed payload -> empty path -> no-op */
-    }
-  });
-')
+file_path=$(printf '%s' "$payload" | node "$(dirname "$0")/lib/payload-field.mjs" tool_input.file_path)
 
 # File may have been renamed/deleted later in the same turn.
 [ -f "$file_path" ] || exit 0

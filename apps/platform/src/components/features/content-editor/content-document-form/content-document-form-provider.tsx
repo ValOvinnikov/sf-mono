@@ -31,6 +31,7 @@ type TContentDocumentFormContext = {
   rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
+  siteAddress: string;
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
@@ -45,6 +46,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   initialDocument: TContentDocument;
   context: TContentModelContext;
   references: TContentReferences;
+  siteAddress: string;
   archivedNoticeId?: string;
 };
 
@@ -54,6 +56,7 @@ export const ContentDocumentFormProvider = ({
   initialDocument,
   context,
   references: { tenantId, documents: initialReferences },
+  siteAddress,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
@@ -76,6 +79,7 @@ export const ContentDocumentFormProvider = ({
       })),
     context,
     language: context.defaultLanguage,
+    siteAddress,
     problems,
     archivedNoticeId,
     setFieldValue: (steps, fieldValue) =>

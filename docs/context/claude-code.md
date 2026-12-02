@@ -234,6 +234,16 @@ XModuleView` block that the rule already forbade and no review had
     the maintainability items. Skipped when every changed file is styling,
     copy, a story or a doc; `reviewer` then runs the general pass itself
     (`develop-feature` §6).
+  - `migration-reviewer` — read-only Drizzle migration audit, dispatched
+    alongside `reviewer` whenever a diff touches `packages/db/src/schema/**`,
+    `packages/db/migrations/**` or a const a `pgEnum` is built from. It
+    enforces what `develop-feature` § "Migrations" and `db.md` § "Migrations"
+    state but nothing checked: every table change has its generated
+    migration and no migration lacks one, an applied migration is never
+    edited, a `NOT NULL` column added to an existing table has a default, no
+    enum value is reordered or removed (compared through the
+    `meta/*_snapshot.json` enum values), and no data statements ship before
+    launch.
   - `a11y-reviewer` — read-only accessibility audit of
     `packages/ui`/`apps/web`/`apps/platform` diffs against
     `react-component-practices` → "Accessible by construction" plus each
@@ -343,14 +353,16 @@ XModuleView` block that the rule already forbade and no review had
     compaction) and blocked the session for the minutes CI took.
 
   `reviewer`, `correctness-reviewer`, `a11y-reviewer`, `seo-auditor`,
-  `explore`, `ci-watcher`, and
+  `migration-reviewer`, `explore`, `ci-watcher`, and
   `verify-runner` are read-only by **enforcement**, not just prose (#425,
   #464, #466); `test-writer` reuses the same `Bash` guard although it isn't
-  fully read-only (#396). All eight run under `permissionMode: dontAsk`, plus
+  fully read-only (#396). All nine run under `permissionMode: dontAsk`, plus
   a per-agent `PreToolUse` guard (`read-only-agent-guard.sh`) that denies the
   write-shaped commands the project allow-list would otherwise admit
   (`git commit` — including with leading global flags like `git -C dir
-commit`, `mkdir`, `cp`, `mv`, `tee`, `pnpm typegen`, `pnpm exec`/
+commit`, `mkdir`, `cp`, `mv`, `tee`, `pnpm typegen`, the writing
+  `pnpm gen:*` scripts (their `:check` forms stay allowed),
+  `pnpm check:file-size --update`, `pnpm exec`/
   `pnpm --filter ... exec`, …) plus `sed -i`/`--in-place`, `perl -i`, and
   shell redirection (`>`, `>>`, and their fd-qualified forms) to anything
   other than a harmless sink like `/dev/null` or an fd duplication
@@ -392,8 +404,9 @@ file` are all denied alike) — an earlier version only handled the
   false-positive cost.
 
 - **Hooks** (`.claude/hooks/`):
-  - `post-edit.sh` → `post-edit-prettier.sh` → `post-edit-lint.sh` — the one
-    `PostToolUse` hook (`Edit|MultiEdit|Write`, `timeout: 120`) so every
+  - `post-edit.sh` → `post-edit-prettier.sh` → `post-edit-regen.sh` →
+    `post-edit-lint.sh` → `post-edit-test.sh` — the one
+    `PostToolUse` hook (`Edit|MultiEdit|Write`, `timeout: 240`) so every
     agent-edited/written file is Prettier-formatted, then linted on the
     formatted content, in the same turn. `post-edit.sh` reads the stdin
     payload once and pipes it to each script in order. It is one entry
@@ -428,7 +441,32 @@ file` are all denied alike) — an earlier version only handled the
     config resolves at all stays silent. Report-only (never
     `--fix`); the commit-time gates (lint-staged) stay authoritative. Both
     scripts fall back to `git rev-parse --show-toplevel` (from the file's
-    directory) when `CLAUDE_PROJECT_DIR` is unset.
+    directory) when `CLAUDE_PROJECT_DIR` is unset. `post-edit.sh` returns 2
+    when any script does, so one script's feedback survives the scripts
+    after it, and otherwise the first other failure, so a broken script is
+    not reported as a pass. Every post-edit script, `stop-diff-hygiene.sh`
+    and `pre-bash-worktree-install-guard.sh` read payload fields through
+    `.claude/hooks/lib/payload-field.mjs` rather than each carrying its own
+    `JSON.parse` snippet.
+
+    `post-edit-regen.sh` keeps generated files in step: an edited const file
+    the const index reads (`packages/config/src/constants/`,
+    `packages/db/src/constants/`, `apps/*/src/constants/`) reruns
+    `scripts/gen-const-index.mjs`, rewriting `CONSTANTS.md` and
+    `const-index.json` at once instead of failing `gen:const-index:check` at
+    pre-push. It takes the tree from the edited file's git toplevel, not
+    `CLAUDE_PROJECT_DIR`, which names the primary checkout even for a layer
+    agent editing in its own worktree. An edited Studio schema type
+    (`packages/studio/src/schema-types/`, its `index.ts` included) tells the
+    agent, once per session,
+    that `pnpm typegen` is due — typegen is too slow for every save, and
+    read-only agents are denied it.
+
+    `post-edit-test.sh` is opt-in with `BLOG_TEST_ON_EDIT=1`: it runs
+    `vitest related --run` from the edited file's workspace and feeds the
+    tail of a failing run back. It is off by default because a related run
+    can take tens of seconds per save, which cloud sessions would pay on
+    every edit.
 
     lint-staged's own ESLint pass (`.husky/pre-commit`, root `package.json`)
     is report-only too — bare `eslint`, never `eslint --fix` — so a lint
@@ -444,6 +482,14 @@ file` are all denied alike) — an earlier version only handled the
     60s default) is headroom for a loaded machine: several sessions running
     turbo in parallel have pushed the same ~2s lint past 20s.
 
+  - `stop-diff-hygiene.sh` — `Stop` hook for the main session: runs
+    `scripts/check-diff-hygiene.mjs` (well under a second) in the git
+    toplevel of the payload's `cwd`, so a worktree session checks its own
+    branch, and on a finding keeps the turn going with the findings as
+    feedback, so a leftover `console.*`, `debugger`, focused test or
+    conflict marker is fixed before `reviewer` is dispatched. It nudges once
+    per turn (`stop_hook_active`), and stays quiet with no `node` on `PATH`
+    or no `node_modules`.
   - `pre-bash-worktree-install-guard.sh` — `PreToolUse` hook that blocks
     dependency-mutating pnpm commands inside a shared-deps agent worktree
     (see below) before pnpm can write anything. It checks the `node_modules`
@@ -965,7 +1011,10 @@ file` are all denied alike) — an earlier version only handled the
     (one screenshot page per issue) and `[human]` steps (one list across
     issues).
 - **Settings** (`.claude/settings.json`) — permission allowlist for the standard
-  pnpm/turbo/sanity/git/gh commands and hook wiring; deploys and hand-edits to
+  pnpm/turbo/sanity/git/gh commands — including `pnpm verify`, every
+  `pnpm check:*` and `pnpm gen:*` script and `pnpm branch:name`, which every
+  delivery loop runs and which only read or regenerate local files — and hook
+  wiring; deploys and hand-edits to
   the generated Sanity types (`packages/config/src/sanity/generated/`, regenerate
   via `pnpm typegen`) are denied, as are reads/writes of real env files
   (`.env`, `.env.local`, `.env.*.local`) — the tracked `.env.example` templates
@@ -975,9 +1024,11 @@ file` are all denied alike) — an earlier version only handled the
   `use-context7` skill), **superpowers** (required by `develop-feature` and
   the plugin skills above), **frontend-design**, **typescript-lsp**,
   **vercel**, **code-simplifier**, **claude-md-management**, **skill-creator**,
-  **code-review**, **feature-dev**, **security-guidance**,
-  **claude-code-setup**, **playwright**, and **sanity** — all from the single
-  `claude-plugins-official` marketplace. Because the `vercel` plugin bundles a
+  **security-guidance**, **claude-code-setup**, **playwright**, and
+  **sanity** — all from the single `claude-plugins-official` marketplace.
+  **code-review** and **feature-dev** are listed but set to `false`: their
+  generic review and feature workflows compete with `review-pull-request`
+  and `develop-feature` when a skill is picked, and skip this repo's gates. Because the `vercel` plugin bundles a
   `/deploy` command and `deployment-expert` subagent that can trigger a real
   deploy, the deny list also blocks the underlying `vercel --prod` /
   `vercel deploy --prod` / `vercel promote` / `vercel rollback` commands and
@@ -986,12 +1037,17 @@ file` are all denied alike) — an earlier version only handled the
   `.claude/settings.local.json`.
 - **`.mcp.json`** (project root) — declares the `github` MCP server (Copilot's
   hosted `https://api.githubcopilot.com/mcp` endpoint), authenticated with a
-  static `Authorization: Bearer ${GITHUB_PAT}` header rather than OAuth —
-  GitHub's auth server doesn't support the dynamic client registration
-  Claude Code's automatic MCP login needs. Each contributor exports their own
-  `GITHUB_PAT` (a GitHub personal access token) in their shell profile; never
-  put the token value in this repo. Cloud runs have no shell profile to read,
-  so `claude.yml` supplies the same variable from the `GH_PAT` Actions secret
+  bearer token rather than OAuth — GitHub's auth server doesn't support the
+  dynamic client registration Claude Code's automatic MCP login needs. The
+  header comes from `headersHelper` (`.claude/mcp/github-headers.sh`, found
+  through `git rev-parse --show-toplevel` so a session started in a
+  subfolder still finds it), which
+  uses `GITHUB_PAT` when set and otherwise the token `gh auth token` holds. A
+  static `Bearer ${GITHUB_PAT}` header broke whenever Claude Code started
+  without the shell profile — the desktop app launched from the Dock — and
+  the server rejected the empty header as malformed. Never put a token value
+  in this repo. Cloud runs have neither a shell profile nor `gh`,
+  so `claude.yml` supplies `GITHUB_PAT` from the `GH_PAT` Actions secret
   (see [`docs/context/ci-automation.md`](./ci-automation.md)) — without it every `mcp__github__*` tool is
   silently absent from the run. That server also exposes write tools this
   repo's gates reserve for a human or for local git, so the deny list blocks
