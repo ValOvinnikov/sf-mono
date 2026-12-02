@@ -31,6 +31,8 @@ const MOCK_TITLE = faker.lorem.sentence();
 const MOCK_CACHED_TITLE = faker.lorem.sentence();
 const MOCK_DRAFT_TITLE = faker.lorem.sentence();
 const MOCK_DRAFT_ONLY_SLUG = faker.lorem.slug();
+const MOCK_ASSET_WIDTH = faker.number.int({ min: 1, max: 4000 });
+const MOCK_ASSET_HEIGHT = faker.number.int({ min: 1, max: 4000 });
 
 const { mockFetch, getClientMock } = vi.hoisted(() => {
   const mockFetch = vi.fn();
@@ -200,7 +202,10 @@ describe(runQuery, () => {
     });
 
     it("resolves a dereferenced image asset from the tenant's asset rows", async () => {
-      const asset = mockStoreAssetRow();
+      const asset = mockStoreAssetRow({
+        width: MOCK_ASSET_WIDTH,
+        height: MOCK_ASSET_HEIGHT,
+      });
       const heroAssetQuery = q.star
         .filterByType('page_post')
         .slice(0)
@@ -234,9 +239,9 @@ describe(runQuery, () => {
           metadata: {
             lqip: asset.blurPlaceholder,
             dimensions: {
-              width: asset.width,
-              height: asset.height,
-              aspectRatio: asset.width / asset.height,
+              width: MOCK_ASSET_WIDTH,
+              height: MOCK_ASSET_HEIGHT,
+              aspectRatio: MOCK_ASSET_WIDTH / MOCK_ASSET_HEIGHT,
             },
           },
         },
