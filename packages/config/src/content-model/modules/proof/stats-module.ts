@@ -3,6 +3,7 @@ import {
   brandVariantField,
   ctaButtonsField,
   footnoteField,
+  MODULE_FOOTNOTE_MAX_LENGTH,
   moduleHeadingBlockField,
   TITLE_FIELD,
   titleField,
@@ -23,7 +24,6 @@ import {
 
 const STATS_MIN = 2;
 const STATS_MAX = 6;
-const FOOTNOTE_MAX_LENGTH = 160;
 
 export const statsModule = contentType({
   name: 'module_stats',
@@ -40,7 +40,7 @@ export const statsModule = contentType({
       rules: [rule.required(), rule.min(STATS_MIN), rule.max(STATS_MAX)],
     }),
     footnoteField({
-      maxLength: FOOTNOTE_MAX_LENGTH,
+      maxLength: MODULE_FOOTNOTE_MAX_LENGTH,
       level: RULE_LEVEL.WARNING,
     }),
     ctaButtonsField(),

@@ -4,6 +4,8 @@ import { RULE_LEVEL, type TRuleLevel } from '@shinefold/config/constants';
 
 const FOOTNOTE_MAX_LENGTH = 120;
 
+export const MODULE_FOOTNOTE_MAX_LENGTH = 160;
+
 type TFootnoteFieldOptions = { maxLength?: number; level?: TRuleLevel };
 
 export const footnoteField = ({

@@ -2,6 +2,7 @@ import {
   cardModuleAppearance,
   ctaButtonsField,
   footnoteField,
+  MODULE_FOOTNOTE_MAX_LENGTH,
   moduleHeadingBlockField,
   showToggleField,
   TITLE_FIELD,
@@ -23,7 +24,6 @@ import {
 import { hasLinkedPricingTier, TIERS_FIELD } from './pricing-linked-tier';
 
 const TIERS_MAX = 4;
-const FOOTNOTE_MAX_LENGTH = 160;
 
 export const pricingModule = contentType({
   name: 'module_pricing',
@@ -44,7 +44,7 @@ export const pricingModule = contentType({
           rule.named(CONTENT_RULE.PRICING_SINGLE_HIGHLIGHTED_TIER),
         ],
       }),
-      footnoteField({ maxLength: FOOTNOTE_MAX_LENGTH }),
+      footnoteField({ maxLength: MODULE_FOOTNOTE_MAX_LENGTH }),
       showToggleField({
         name: 'showPlanComparison',
         default: true,
