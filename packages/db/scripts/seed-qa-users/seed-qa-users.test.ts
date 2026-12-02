@@ -16,18 +16,21 @@ import { eq, ne } from 'drizzle-orm';
 import { listQaUsers } from './qa-users';
 import type { TQaTenant } from './resolve-qa-tenant';
 import { seedQaUsers, type TSeededSession } from './seed-qa-users';
+import { insertTestQaTenant } from './testing/qa-tenant';
 
 vi.mock('@shinefold/db/client');
 
 faker.seed(8294);
 
 const MOCK_OWNER_EMAIL = faker.internet.email().toLowerCase();
+const MOCK_POSTGRES_OWNER_EMAIL = faker.internet.email().toLowerCase();
 
 type TSessionRow = { sessionToken: string; app: TAuthApp };
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
 const otherTenant = useTestTenant(db);
+const postgresTenant = useTestTenant(db);
 
 afterEach(async () => {
   await db().delete(schema.users);
@@ -175,6 +178,49 @@ describe(seedQaUsers, () => {
       const memberships = await db().select().from(schema.memberships);
       expect(admins.length + memberships.length).toBe(
         listQaUsers([tenant(), otherTenant()]).length + qaTenants.length,
+      );
+    });
+  });
+
+  describe('with a Postgres QA tenant', () => {
+    let postgresQaTenant: TQaTenant;
+
+    beforeEach(async () => {
+      postgresQaTenant = await insertTestQaTenant(
+        db(),
+        postgresTenant(),
+        MOCK_POSTGRES_OWNER_EMAIL,
+      );
+    });
+
+    it('signs in its owner and an editor on the platform', async () => {
+      const seeded = await seedQaUsers(qaTenants, postgresQaTenant);
+
+      const [editor] = listQaUsers([], postgresTenant()).filter(
+        ({ grant }) => 'tenantId' in grant,
+      );
+      expect(
+        seeded
+          .filter(
+            ({ tenant: domain }) => domain === postgresTenant().primaryDomain,
+          )
+          .map(({ email, app }) => ({ email, app })),
+      ).toEqual([
+        { email: editor?.email, app: AUTH_APP.PLATFORM },
+        { email: MOCK_POSTGRES_OWNER_EMAIL, app: AUTH_APP.PLATFORM },
+      ]);
+    });
+
+    it('leaves one owner and one editor on it when run twice', async () => {
+      await seedQaUsers(qaTenants, postgresQaTenant);
+      await seedQaUsers(qaTenants, postgresQaTenant);
+
+      const roles = await db()
+        .select({ role: schema.memberships.role })
+        .from(schema.memberships)
+        .where(eq(schema.memberships.tenantId, postgresTenant().id));
+      expect(roles.map(({ role }) => role).sort()).toEqual(
+        [MEMBERSHIP_ROLE.EDITOR, MEMBERSHIP_ROLE.OWNER].sort(),
       );
     });
   });
