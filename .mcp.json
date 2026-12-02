@@ -3,9 +3,7 @@
     "github": {
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${GITHUB_PAT}"
-      }
+      "headersHelper": "sh \"$(git rev-parse --show-toplevel)/.claude/mcp/github-headers.sh\""
     }
   }
 }

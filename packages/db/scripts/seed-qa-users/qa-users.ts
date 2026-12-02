@@ -6,6 +6,7 @@ import {
   type TMembershipRole,
 } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
+import { isDefined } from 'remeda';
 
 const QA_EMAIL_DOMAIN = 'shinefold.test';
 
@@ -39,8 +40,11 @@ function tenantMember(
   };
 }
 
-// The editor sits on the first tenant only.
-export function listQaUsers(tenants: TTenant[]): TQaUser[] {
+// The editor sits on the first Sanity tenant and on the Postgres tenant, which gets no reader.
+export function listQaUsers(
+  tenants: TTenant[],
+  postgresTenant?: TTenant,
+): TQaUser[] {
   const [editorTenant] = tenants;
 
   const operators = Object.values(ADMIN_ROLE).map((adminRole): TQaUser => ({
@@ -51,9 +55,9 @@ export function listQaUsers(tenants: TTenant[]): TQaUser[] {
   const readers = tenants.map((tenant) =>
     tenantMember(tenant, MEMBERSHIP_ROLE.READER),
   );
-  const editor = editorTenant
-    ? [tenantMember(editorTenant, MEMBERSHIP_ROLE.EDITOR)]
-    : [];
+  const editors = [editorTenant, postgresTenant]
+    .filter(isDefined)
+    .map((tenant) => tenantMember(tenant, MEMBERSHIP_ROLE.EDITOR));
 
-  return [...operators, ...readers, ...editor];
+  return [...operators, ...readers, ...editors];
 }

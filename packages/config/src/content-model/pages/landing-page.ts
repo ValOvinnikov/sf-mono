@@ -21,6 +21,7 @@ import {
   rule,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
+import { templateModulesField } from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -34,6 +35,7 @@ import {
 import { getTranslatedPageKind } from './translated-page-kind';
 
 const LANDING_PAGE_TYPE = 'page_landing' satisfies TPageType;
+const LANDING_TEMPLATE_TYPE = 'template_landing';
 
 const SECTION_ROOT_ONLY_SETTINGS: readonly string[] = [
   SHOW_PREVIOUS_NEXT_LINKS_FIELD,
@@ -93,7 +95,8 @@ export const landingPage = contentType({
       ],
     }),
     ...pageHeadingBlockField(),
-    templateField({ type: 'template_landing' }),
+    templateField({ type: LANDING_TEMPLATE_TYPE }),
+    templateModulesField(LANDING_TEMPLATE_TYPE),
     ...sectionNavigationFields,
     seoField(),
   ],

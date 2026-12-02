@@ -3150,6 +3150,10 @@
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
+    "dateLabel": "Date",
+    "timeLabel": "Heure",
+    "clear": "Effacer",
+    "timeZoneHint": "Les heures sont en {zone}.",
     "currencyOption": "{code} · {name}",
     "lock": {
       "NOT_ON_PLAN": "Votre offre n’inclut pas ceci.",
