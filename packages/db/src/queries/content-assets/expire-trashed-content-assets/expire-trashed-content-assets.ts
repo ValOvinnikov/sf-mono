@@ -1,4 +1,8 @@
 import { getDb } from '@shinefold/db/client';
+import {
+  storedAssetFileUrl,
+  storedFileUrls,
+} from '@shinefold/db/queries/content-assets/stored-asset-file';
 import { contentAssets } from '@shinefold/db/schema/content-assets';
 import { lt } from 'drizzle-orm';
 
@@ -8,7 +12,7 @@ export async function expireTrashedContentAssets(
   const expired = await getDb()
     .delete(contentAssets)
     .where(lt(contentAssets.deletedAt, cutoff))
-    .returning({ url: contentAssets.url });
+    .returning({ fileUrl: storedAssetFileUrl });
 
-  return expired.map(({ url }) => url);
+  return storedFileUrls(expired);
 }

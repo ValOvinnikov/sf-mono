@@ -1,23 +1,20 @@
-import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { liveReferencesToAsset } from '@shinefold/db/queries/content-assets/content-asset-trash';
 import { referringDocumentJoin } from '@shinefold/db/queries/content-documents/content-document-referrers';
 import {
   parseJsonText,
+  type TContentDocumentListRow,
   titleByType,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { asc, sql } from 'drizzle-orm';
 
-export type TContentAssetUse = {
-  id: string;
-  type: string;
-  language: TMaybeUndefined<string>;
-  title: unknown;
-  isUsedByPublishedCopy: boolean;
-};
+export type TContentAssetUse = Pick<
+  TContentDocumentListRow,
+  'id' | 'type' | 'language' | 'title'
+> & { isUsedByPublishedCopy: boolean };
 
 export async function listContentAssetUses(
   tenantId: string,

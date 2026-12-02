@@ -1,5 +1,9 @@
 import { getDb } from '@shinefold/db/client';
 import { trashedContentAssets } from '@shinefold/db/queries/content-assets/content-asset-trash';
+import {
+  storedAssetFileUrl,
+  storedFileUrls,
+} from '@shinefold/db/queries/content-assets/stored-asset-file';
 import { contentAssets } from '@shinefold/db/schema/content-assets';
 
 export async function emptyContentAssetTrash(
@@ -8,7 +12,7 @@ export async function emptyContentAssetTrash(
   const deleted = await getDb()
     .delete(contentAssets)
     .where(trashedContentAssets(tenantId))
-    .returning({ url: contentAssets.url });
+    .returning({ fileUrl: storedAssetFileUrl });
 
-  return deleted.map(({ url }) => url);
+  return storedFileUrls(deleted);
 }

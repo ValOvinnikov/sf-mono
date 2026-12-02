@@ -7,26 +7,21 @@ import {
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestReferrer } from '@shinefold/db/testing/content-documents/reference-fixtures';
-import {
-  insertTestTenant,
-  insertTestUser,
-} from '@shinefold/db/testing/fixtures';
+import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { moveContentAssetToTrash } from './move-content-asset-to-trash';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant } = useContentAssetTestDb();
+const { db, tenant, editor } = useContentAssetTestDb();
 
 const NOT_FOUND = errorResult({
   reason: CONTENT_ASSET_TRASH_REFUSAL.NOT_FOUND,
 });
-let userId: string;
 let assetId: string;
 
 beforeEach(async () => {
-  ({ id: userId } = await insertTestUser(db()));
   ({ id: assetId } = await insertTestContentAsset(db(), tenant().id, {
     updatedAt: MOCK_EARLIER_CREATED_AT,
   }));
@@ -40,11 +35,15 @@ async function readStored(tenantId = tenant().id) {
 
 describe(moveContentAssetToTrash, () => {
   it('trashes an unused image by its deleter and keeps its file’s change time', async () => {
-    const result = await moveContentAssetToTrash(tenant().id, assetId, userId);
+    const result = await moveContentAssetToTrash(
+      tenant().id,
+      assetId,
+      editor().id,
+    );
 
     const stored = await readStored();
     expect(result).toEqual(okResult(undefined));
-    expect(stored?.deletedBy).toBe(userId);
+    expect(stored?.deletedBy).toBe(editor().id);
     expect(stored?.deletedAt).toBeInstanceOf(Date);
     expect(stored?.updatedAt).toEqual(MOCK_EARLIER_CREATED_AT);
   });
@@ -60,7 +59,11 @@ describe(moveContentAssetToTrash, () => {
       });
     }
 
-    const result = await moveContentAssetToTrash(tenant().id, assetId, userId);
+    const result = await moveContentAssetToTrash(
+      tenant().id,
+      assetId,
+      editor().id,
+    );
 
     const stored = await readStored();
     expect(result).toEqual(
@@ -77,16 +80,20 @@ describe(moveContentAssetToTrash, () => {
       deletedAt: MOCK_DELETED_AT,
     });
 
-    const result = await moveContentAssetToTrash(tenant().id, assetId, userId);
+    const result = await moveContentAssetToTrash(
+      tenant().id,
+      assetId,
+      editor().id,
+    );
 
     expect(result).toEqual(okResult(undefined));
   });
 
   it('refuses an image already in the trash', async () => {
-    await moveContentAssetToTrash(tenant().id, assetId, userId);
+    await moveContentAssetToTrash(tenant().id, assetId, editor().id);
 
     await expect(
-      moveContentAssetToTrash(tenant().id, assetId, userId),
+      moveContentAssetToTrash(tenant().id, assetId, editor().id),
     ).resolves.toEqual(NOT_FOUND);
   });
 
@@ -96,7 +103,7 @@ describe(moveContentAssetToTrash, () => {
     const result = await moveContentAssetToTrash(
       otherTenantId,
       assetId,
-      userId,
+      editor().id,
     );
 
     expect(result).toEqual(NOT_FOUND);

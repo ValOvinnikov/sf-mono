@@ -1,13 +1,12 @@
 import * as schema from '@shinefold/db/schema';
-import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
+import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 
 export function useContentAssetTestDb() {
-  const { db, tenant } = useContentDocumentTestDb();
+  const { db, tenant, editor } = useContentEditorTestDb();
 
   afterEach(async () => {
     await db().delete(schema.contentAssets);
-    await db().delete(schema.users);
   });
 
-  return { db, tenant };
+  return { db, tenant, editor };
 }
