@@ -1,0 +1,27 @@
+import { ContentEditorPage } from '@platform/components/features/content-editor/content-editor-page';
+import {
+  CONTENT_SECTION,
+  SITE_DETAILS_DOCUMENT_ID,
+} from '@platform/constants/content-editor';
+import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
+import type { Metadata } from 'next';
+
+type TProps = {
+  params: Promise<{ tenantId: string }>;
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('contentSiteDetails');
+}
+
+export default async function TenantSiteDetailsPage({ params }: TProps) {
+  const { tenantId } = await params;
+  const { tenant } = await requireContentEditor(tenantId);
+
+  return ContentEditorPage({
+    tenant,
+    section: CONTENT_SECTION.SITE_DETAILS,
+    documentId: SITE_DETAILS_DOCUMENT_ID,
+  });
+}

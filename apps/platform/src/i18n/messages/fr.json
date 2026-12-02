@@ -36,7 +36,9 @@
     "draftPreview": "Aperçu du brouillon",
     "team": "Équipe",
     "subscribers": "Abonnés",
-    "contentMore": "Plus de contenu"
+    "contentMore": "Plus de contenu",
+    "contentEditor": "Modifier le contenu",
+    "contentSiteDetails": "Détails du site"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -3127,6 +3129,395 @@
         "name": "Corbeille",
         "description": "Éléments supprimés, conservés 30 jours."
       }
+    },
+    "untitled": "{type} sans titre",
+    "status": {
+      "DRAFT": "Brouillon",
+      "PUBLISHED": "Publié",
+      "CHANGED": "Modifié"
+    }
+  },
+  "contentDocumentForm": {
+    "show": "Afficher",
+    "hide": "Masquer",
+    "switchOn": "Oui",
+    "switchOff": "Non",
+    "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
+    "currencyOption": "{code} · {name}",
+    "lock": {
+      "NOT_ON_PLAN": "Votre offre n’inclut pas ceci.",
+      "FEATURE_OFF": "Activez-le dans Fonctionnalités pour l’utiliser."
+    }
+  },
+  "contentModel": {
+    "blog_topic": {
+      "title": "Thème",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Nom du thème, affiché dans les filtres et la navigation.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Saisissez un titre."
+          }
+        },
+        "description": {
+          "label": "Description",
+          "help": "Une courte explication de ce que couvre ce thème, affichée sur la page du thème."
+        }
+      }
+    },
+    "blog_tag": {
+      "title": "Étiquette",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Nom de l’étiquette, affiché sur les pastilles et la page de l’étiquette.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Saisissez un titre."
+          }
+        },
+        "description": {
+          "label": "Description",
+          "help": "Un court résumé, affiché sur la page de l’étiquette et utilisé comme description pour les moteurs de recherche."
+        }
+      }
+    },
+    "person": {
+      "title": "Personne",
+      "fields": {
+        "name": {
+          "label": "Nom",
+          "help": "Le nom complet affiché sur les articles et dans tout bandeau présentant cette personne.",
+          "problems": {
+            "MAX": "Le nom ne doit pas dépasser {limit} caractères."
+          }
+        },
+        "image": {
+          "label": "Image",
+          "help": "La photo affichée sur les articles, dans le bandeau de profil de cette personne et sur sa carte d’équipe. Laissez vide pour afficher ses initiales."
+        },
+        "bio": {
+          "label": "Biographie",
+          "help": "Une courte biographie affichée dans le bandeau de profil de cette personne, et sur sa carte d’équipe quand ce module affiche les biographies."
+        },
+        "role": {
+          "label": "Fonction",
+          "help": "L’intitulé de poste ou la fonction affiché sous son nom, par exemple « Ingénieure senior ».",
+          "problems": {
+            "MAX_LENGTH": "La fonction ne doit pas dépasser {limit} caractères."
+          }
+        },
+        "socialLinks": {
+          "label": "Liens vers les réseaux sociaux",
+          "help": "Liens vers des profils sociaux, affichés sous forme d’icônes dans le bandeau de profil de cette personne et sur sa carte d’équipe."
+        },
+        "profilePage": {
+          "label": "Page de profil",
+          "help": "Un lien facultatif pour la signature de cette personne."
+        }
+      }
+    },
+    "block_faq": {
+      "title": "Question fréquente",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un nom clair pour le retrouver. Vous seul le voyez."
+        },
+        "question": {
+          "label": "Question",
+          "help": "La question telle qu’un visiteur la poserait.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Saisissez la question."
+          }
+        },
+        "answer": {
+          "label": "Réponse",
+          "help": "La réponse, avec gras, italique, listes et liens.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Répondez à la question."
+          }
+        }
+      }
+    },
+    "block_testimonial": {
+      "title": "Témoignage",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un nom clair pour le retrouver. Vous seul le voyez."
+        },
+        "name": {
+          "label": "Nom",
+          "help": "Qui l’a dit.",
+          "problems": {
+            "REQUIRED": "Indiquez qui l’a dit."
+          }
+        },
+        "quote": {
+          "label": "Citation",
+          "help": "Ses mots, sans guillemets. Le site les ajoute.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Un témoignage a besoin de la citation."
+          }
+        },
+        "role": {
+          "label": "Fonction",
+          "help": "Une ligne sous le nom : un titre, une entreprise ou les deux, écrite comme vous voulez l’afficher."
+        },
+        "image": {
+          "label": "Image",
+          "help": "Une image pour ce témoignage, pas forcément un portrait. Sans image, le site affiche les initiales."
+        },
+        "link": {
+          "label": "Lien",
+          "help": "Facultatif. Transforme le nom en lien, par exemple vers son site ou une étude de cas."
+        }
+      }
+    },
+    "block_feature": {
+      "title": "Carte de fonctionnalité",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un nom clair pour le retrouver. Vous seul le voyez."
+        },
+        "headingBlock": {
+          "label": "Titre",
+          "help": "Le titre de la carte et sa ligne d’accompagnement.",
+          "problems": {
+            "HEADING_BLOCK_REQUIRED": "Ajoutez un titre."
+          }
+        },
+        "icon": {
+          "label": "Icône",
+          "help": "L’icône affichée sur cette carte quand elle n’a pas d’image.",
+          "options": {
+            "CODE": "Code",
+            "LAYERS": "Calques",
+            "CPU": "Processeur",
+            "WRENCH": "Clé",
+            "SETTINGS": "Réglages",
+            "ROCKET": "Fusée",
+            "ZAP": "Éclair",
+            "TARGET": "Cible",
+            "CHART": "Graphique",
+            "TRENDING_UP": "Tendance à la hausse",
+            "SEARCH": "Recherche",
+            "CHECK": "Coche",
+            "SHIELD_CHECK": "Bouclier",
+            "LOCK": "Cadenas",
+            "CLOCK": "Horloge",
+            "CLOUD": "Nuage",
+            "GRID": "Grille",
+            "PALETTE": "Palette",
+            "STAR": "Étoile",
+            "LIGHTBULB": "Ampoule",
+            "BOOK": "Livre",
+            "PEN": "Stylo",
+            "USERS": "Personnes",
+            "COMMENT": "Bulle",
+            "MAIL": "Enveloppe",
+            "PHONE": "Téléphone",
+            "SMILE": "Sourire",
+            "HEART": "Cœur",
+            "GLOBE": "Globe",
+            "MAP_PIN": "Repère",
+            "CAMERA": "Appareil photo"
+          },
+          "problems": {
+            "FEATURE_VISUAL_REQUIRED": "Ajoutez une icône ou une image pour que la carte affiche quelque chose."
+          }
+        },
+        "image": {
+          "label": "Image",
+          "help": "L’image de cette carte, recadrée selon la forme choisie par le module de fonctionnalités. Elle prime sur l’icône.",
+          "problems": {
+            "FEATURE_VISUAL_REQUIRED": "Ajoutez une icône ou une image pour que la carte affiche quelque chose."
+          }
+        },
+        "link": {
+          "label": "Lien",
+          "help": "Où mène cette carte, le cas échéant."
+        }
+      }
+    },
+    "link": {
+      "title": "Lien",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un nom clair pour le retrouver. Vous seul le voyez."
+        },
+        "label": {
+          "label": "Libellé",
+          "help": "Le texte du lien que les lecteurs voient partout où il est utilisé.",
+          "problems": {
+            "LINK_LABEL_REQUIRED": "Saisissez un libellé.",
+            "MAX_LENGTH": "Chaque libellé ne doit pas dépasser {limit} caractères."
+          }
+        },
+        "linkType": {
+          "label": "Destination",
+          "help": "Une page de votre site, ou une adresse web en dehors.",
+          "options": {
+            "INTERNAL": "Une page de ce site",
+            "EXTERNAL": "Une adresse web"
+          }
+        },
+        "internalReference": {
+          "label": "Page",
+          "help": "La page vers laquelle pointe ce lien.",
+          "problems": {
+            "LINK_INTERNAL_PAGE_REQUIRED": "Choisissez une page."
+          }
+        },
+        "url": {
+          "label": "Adresse web",
+          "help": "L’adresse web complète, avec https://."
+        },
+        "openInNewTab": {
+          "label": "Ouvrir dans un nouvel onglet",
+          "help": "Ouvre le lien dans un nouvel onglet au lieu de quitter la page."
+        }
+      }
+    },
+    "settings_site": {
+      "title": "Détails du site",
+      "fields": {
+        "title": {
+          "label": "Nom du site",
+          "help": "Le nom de votre site, utilisé partout où le site se nomme."
+        },
+        "currency": {
+          "label": "Devise",
+          "help": "La devise dans laquelle chaque prix du site est affiché."
+        },
+        "pricePeriodSuffix": {
+          "label": "Libellés des périodes de prix",
+          "help": "Comment chaque période de facturation s’affiche après un prix dans chaque module de tarifs, dans la langue du lecteur. Une période vide utilise le libellé intégré.",
+          "fields": {
+            "ONE_TIME": {
+              "label": "Paiement unique",
+              "help": "Affiché après un prix unique, par exemple « paiement unique »."
+            },
+            "HOUR": {
+              "label": "Heure",
+              "help": "Affiché après un prix horaire, par exemple « /heure »."
+            },
+            "SESSION": {
+              "label": "Séance",
+              "help": "Affiché après un prix par séance, par exemple « /séance »."
+            },
+            "MONTH": {
+              "label": "Mois",
+              "help": "Affiché après un prix mensuel, par exemple « /mois »."
+            },
+            "YEAR": {
+              "label": "Année",
+              "help": "Affiché après un prix annuel, par exemple « /an »."
+            }
+          }
+        }
+      }
+    },
+    "socialProfile": {
+      "title": "Profil social",
+      "fields": {
+        "link": {
+          "label": "Lien",
+          "help": "Le lien enregistré vers lequel pointe ce profil."
+        },
+        "platform": {
+          "label": "Plateforme",
+          "help": "Le réseau social concerné, pour afficher la bonne icône.",
+          "options": {
+            "X": "X",
+            "GITHUB": "GitHub",
+            "LINKEDIN": "LinkedIn",
+            "YOUTUBE": "YouTube",
+            "INSTAGRAM": "Instagram",
+            "MASTODON": "Mastodon",
+            "BLUESKY": "Bluesky",
+            "FACEBOOK": "Facebook",
+            "THREADS": "Threads",
+            "RSS": "Flux RSS"
+          }
+        }
+      }
+    },
+    "localizedImageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Texte alternatif",
+          "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        }
+      }
+    },
+    "moduleHeadingBlock": {
+      "title": "Bloc de titre",
+      "fields": {
+        "heading": {
+          "label": "Titre",
+          "help": "Le titre que voient les lecteurs. Sélectionnez des mots et cliquez sur Surligner pour les faire ressortir."
+        },
+        "supportingText": {
+          "label": "Texte d’accompagnement",
+          "help": "Une ligne facultative sous le titre."
+        }
+      }
+    },
+    "groups": {
+      "CONTENT": "Contenu",
+      "APPEARANCE": "Apparence"
+    },
+    "groupsLabel": "Champs à afficher",
+    "rules": {
+      "REQUIRED": "Remplissez ce champ.",
+      "MIN": "Il en faut au moins {limit}.",
+      "MAX": "{limit} au maximum.",
+      "MAX_LENGTH": "{limit} caractères au maximum.",
+      "UNIQUE": "Supprimez le doublon.",
+      "INTEGER": "Saisissez un nombre entier.",
+      "PRECISION": "{limit} décimales au maximum.",
+      "URI": "Saisissez une adresse web complète, avec https://.",
+      "MEMBER_TYPE_DECLARED": "Ce type d’élément n’a pas sa place ici.",
+      "ARRAY_TYPE_AT_MOST_ONCE": "Chaque type ne peut être ajouté qu’une fois.",
+      "DEFAULT_LANGUAGE_FILLED": "Remplissez-le dans la langue principale de votre site.",
+      "EMBED_URL": "Saisissez l’adresse d’un contenu intégrable.",
+      "IMAGE_ALT_FILLED": "Décrivez l’image pour les personnes qui ne la voient pas.",
+      "LANDING_SLUG": "Utilisez uniquement des minuscules, des chiffres et des tirets.",
+      "LEGAL_DOCUMENT_SLUG": "Utilisez uniquement des minuscules, des chiffres et des tirets.",
+      "MAX_WORDS": "{limit} mots au maximum.",
+      "MODULES_ENTITLED": "Votre offre n’inclut pas l’une de ces sections.",
+      "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Le prix barré doit être supérieur au prix.",
+      "PRICING_PRICE_PERIODS_UNIQUE": "Utilisez chaque période de facturation une seule fois.",
+      "PRICING_SINGLE_HIGHLIGHTED_TIER": "Mettez en avant une offre au maximum.",
+      "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choisissez la fréquence de facturation de cette offre.",
+      "PRICING_TIER_PRICE_LABEL_REQUIRED": "Indiquez comment le prix s’affiche.",
+      "TABLE_COLUMN_COUNT": "Donnez le même nombre de colonnes à chaque ligne.",
+      "TIMELINE_HORIZONTAL_ITEM_CAP": "Une chronologie horizontale contient moins d’étapes. Supprimez-en ou empilez-les.",
+      "TIMELINE_MARKER_REQUIRED": "Donnez un repère à chaque étape.",
+      "CTA_ACTION_VARIANT_UNIQUE": "Donnez un style différent à chaque bouton.",
+      "CTA_PRIMARY_ACTION_FIRST": "Placez le bouton principal en premier.",
+      "HERO_IMAGE_REQUIRED": "Ajoutez une image pour cette mise en page.",
+      "HERO_PINNED_POST_REQUIRED": "Choisissez l’article à mettre en avant.",
+      "MODULE_ONCE_PER_PAGE": "Cette section ne peut apparaître qu’une fois par page.",
+      "HEADING_BLOCK_REQUIRED": "Ajoutez un titre.",
+      "CTA_IMAGE_REQUIRED": "Ajoutez une image pour cette mise en page.",
+      "CTA_BAND_TONE_CONTRASTS": "Choisissez une couleur qui se détache de la section derrière.",
+      "POST_CAROUSEL_FILLS_ROW": "Affichez assez d’articles pour remplir une ligne.",
+      "PINNED_POSTS_REQUIRED": "Choisissez les articles à afficher.",
+      "FEATURED_POST_LIMIT_REQUIRED": "Choisissez combien d’articles mettre en avant.",
+      "LINK_ADDRESS": "Saisissez une adresse web complète, avec https://.",
+      "TIMELINE_ITEM_BODY_LENGTH": "Raccourcissez le texte de cette étape pour qu’il tienne.",
+      "FEATURE_VISUAL_REQUIRED": "Ajoutez une icône ou une image.",
+      "LINK_LABEL_REQUIRED": "Saisissez un libellé.",
+      "LINK_INTERNAL_PAGE_REQUIRED": "Choisissez une page.",
+      "REDIRECT_SOURCE_NOT_HOME": "La page d’accueil ne peut pas être redirigée.",
+      "REDIRECT_SITE_PATH": "Saisissez une adresse de ce site commençant par /.",
+      "REDIRECT_DESTINATION_DIFFERS": "Envoyez les visiteurs ailleurs que leur point de départ."
     }
   }
 }

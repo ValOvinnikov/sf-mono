@@ -1,4 +1,4 @@
-export { FormField } from './form-field';
+export { FormField, type TFormFieldProps } from './form-field';
 export {
   FormFieldControlProvider,
   useFormFieldControl,

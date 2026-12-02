@@ -1,0 +1,90 @@
+'use client';
+
+import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
+import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import {
+  type TContentModelContext,
+  type TContentProblem,
+  validateContentDocument,
+} from '@shinefold/config/content-model';
+import type { IWithChildren } from '@shinefold/config/react';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
+import { createContext, useContext, useMemo, useState } from 'react';
+
+type TContentDocumentFormContext = {
+  document: TContentDocument;
+  context: TContentModelContext;
+  language: TLocaleIsoCode;
+  problems: readonly TContentProblem[];
+  archivedNoticeId: TMaybeUndefined<string>;
+  setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
+  isFieldLeft: (path: readonly string[]) => boolean;
+  markFieldLeft: (path: readonly string[]) => void;
+};
+
+const ContentDocumentFormContext =
+  createContext<TMaybeUndefined<TContentDocumentFormContext>>(undefined);
+
+type TContentDocumentFormProviderProps = IWithChildren & {
+  initialDocument: TContentDocument;
+  context: TContentModelContext;
+  archivedNoticeId?: string;
+};
+
+const toPathKey = (path: readonly string[]) => path.join('.');
+
+export const ContentDocumentFormProvider = ({
+  initialDocument,
+  context,
+  archivedNoticeId,
+  children,
+}: TContentDocumentFormProviderProps) => {
+  const [document, setDocument] = useState(initialDocument);
+  const [leftPaths, setLeftPaths] = useState<ReadonlySet<string>>(new Set());
+  const problems = useMemo(
+    () => validateContentDocument(document, context),
+    [document, context],
+  );
+
+  const value: TContentDocumentFormContext = {
+    document,
+    context,
+    language: context.defaultLanguage,
+    problems,
+    archivedNoticeId,
+    setFieldValue: (steps, fieldValue) =>
+      setDocument(
+        (current) =>
+          ({
+            ...writeContentValueAt(current, steps, fieldValue),
+            _id: current._id,
+            _type: current._type,
+          }) satisfies TContentDocument,
+      ),
+    isFieldLeft: (path) => leftPaths.has(toPathKey(path)),
+    markFieldLeft: (path) =>
+      setLeftPaths((current) => new Set(current).add(toPathKey(path))),
+  };
+
+  return (
+    <ContentDocumentFormContext value={value}>
+      {children}
+    </ContentDocumentFormContext>
+  );
+};
+
+export const useContentDocumentForm = (): TContentDocumentFormContext => {
+  const value = useContext(ContentDocumentFormContext);
+
+  if (!value) {
+    throw new Error(
+      'useContentDocumentForm must be used within ContentDocumentFormProvider',
+    );
+  }
+
+  return value;
+};
