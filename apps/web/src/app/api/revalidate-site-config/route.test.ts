@@ -94,15 +94,10 @@ const makeRequest = (authorization?: string, body?: string): Request => {
 describe(POST, () => {
   beforeEach(() => {
     envMock.SITE_CONFIG_REVALIDATE_SECRET = MOCK_REVALIDATE_SECRET;
-    revalidateTagMock.mockReset();
-    revalidatePathMock.mockReset();
-    listTenantsMock.mockReset();
     listTenantsMock.mockResolvedValue([
       mockTenant({ id: MOCK_TENANT_ID }),
       mockTenant({ id: MOCK_OTHER_TENANT_ID }),
     ]);
-    vi.mocked(logger.warn).mockReset();
-    vi.mocked(expireProxyTenantCache).mockClear();
     vi.mocked(resolveTenantSitePaths).mockResolvedValue(
       okResult(MOCK_TENANT_PATHS),
     );

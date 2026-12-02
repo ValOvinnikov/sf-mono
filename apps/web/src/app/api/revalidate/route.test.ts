@@ -9,6 +9,7 @@ import {
 import { errorResult, okResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
 import {
+  EXPIRE_NOW,
   FETCH_FAILED_REASON,
   LANDING_ROUTE_PURGE_ARGS,
   REVALIDATE_LOG,
@@ -19,6 +20,7 @@ import {
 } from '@web/constants/revalidate';
 import type * as DeriveRevalidatePathsModule from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
+import { withScopedTags } from '@web/testing/server/revalidate/scoped-tags';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_ID,
@@ -147,7 +149,6 @@ const AUTHOR_DOCUMENT_TYPE = 'person';
 const REDIRECT_DOCUMENT_TYPE = 'redirect';
 const UNTAGGED_DOCUMENT_TYPE = 'settings_voice';
 const NAVIGATION_DOCUMENT_TYPE = 'settings_navigation';
-const EXPIRE_NOW = { expire: 0 };
 
 const MOCK_NOW = faker.date.between({
   from: '2025-01-01T00:00:00Z',
@@ -186,10 +187,8 @@ const MOCK_CTA_MODULE_TAG = `module:${faker.string.uuid()}`;
 const POST_TAGS = getRevalidateTagsForType(POST_TYPE, MOCK_POST_ID);
 const TOPIC_TAGS = getRevalidateTagsForType(TOPIC_DOCUMENT_TYPE, MOCK_TOPIC_ID);
 
-const withTenantScope = (tags: string[]): string[] => [
-  ...tags,
-  ...tags.map((tag) => `t:${MOCK_TENANT_PROJECT_ID}:${tag}`),
-];
+const withTenantScope = (tags: string[]): string[] =>
+  withScopedTags(tags, MOCK_TENANT_PROJECT_ID);
 
 const purgedTags = (): unknown[] =>
   revalidateTagMock.mock.calls.map(([tag]) => tag);
@@ -227,22 +226,11 @@ describe(POST, () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(MOCK_NOW);
     envMock.SANITY_REVALIDATE_SECRET = MOCK_REVALIDATE_SECRET;
-    verifyRevalidateSignatureMock.mockReset();
     verifyRevalidateSignatureMock.mockResolvedValue(okResult(undefined));
-    revalidateTagMock.mockReset();
-    revalidatePathMock.mockReset();
-    getTenantByIdMock.mockReset();
     getTenantByIdMock.mockResolvedValue(mockTenant());
-    getTenantSanityCredentialsMock.mockReset();
-    removeBookmarksForPostMock.mockReset();
-    deriveRevalidatePathsMock.mockReset();
     deriveRevalidatePathsMock.mockResolvedValue(okResult([]));
-    resolveReferencingModuleTagsMock.mockReset();
     resolveReferencingModuleTagsMock.mockResolvedValue([]);
-    recordTenantActivityMock.mockReset();
     recordTenantActivityMock.mockResolvedValue(undefined);
-    vi.mocked(logger.error).mockReset();
-    vi.mocked(logger.warn).mockReset();
   });
 
   afterEach(() => {

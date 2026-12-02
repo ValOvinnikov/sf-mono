@@ -7,6 +7,7 @@ import { okResult } from '@shinefold/utils';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
 import type * as DeriveRevalidatePathsModule from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
+import { withScopedTags } from '@web/testing/server/revalidate/scoped-tags';
 import { mockSignedRequest } from '@web/testing/server/signed-request/fixtures';
 import { mockTenantSanityCredentials } from '@web/testing/server/tenant/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
@@ -89,10 +90,9 @@ describe(POST, () => {
     const response = await POST(signedRequest(MOCK_BODY));
 
     expect(response.status).toBe(HTTP_STATUS.OK);
-    expect(revalidateTagMock.mock.calls.map(([tag]) => tag)).toEqual([
-      ...POST_TAGS,
-      ...POST_TAGS.map((tag) => `t:${MOCK_CREDENTIALS.projectId}:${tag}`),
-    ]);
+    expect(revalidateTagMock.mock.calls.map(([tag]) => tag)).toEqual(
+      withScopedTags(POST_TAGS, MOCK_CREDENTIALS.projectId),
+    );
     expect(revalidatePathMock.mock.calls).toEqual([[MOCK_POST_PATH]]);
   });
 

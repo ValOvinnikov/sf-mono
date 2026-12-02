@@ -11,19 +11,15 @@ import { buildRevalidatedTags } from '@web/server/revalidate/build-revalidated-t
 import { isRevalidateWebhookBody } from '@web/server/revalidate/is-revalidate-webhook-body/is-revalidate-webhook-body';
 import { loadTenantSanityCredentials } from '@web/server/revalidate/load-tenant-sanity-credentials/load-tenant-sanity-credentials';
 import { purgeRevalidatedCache } from '@web/server/revalidate/purge-revalidated-cache/purge-revalidated-cache';
-import { removeDeletedPostBookmarks } from '@web/server/revalidate/remove-deleted-post-bookmarks/remove-deleted-post-bookmarks';
+import { recordTenantActivity } from '@web/server/revalidate/record-tenant-activity/record-tenant-activity';
 import { resolveWebhookTenant } from '@web/server/revalidate/resolve-webhook-tenant/resolve-webhook-tenant';
-import { schedulePostPurge } from '@web/server/revalidate/schedule-post-purge/schedule-post-purge';
-import { stampFirstPostPublished } from '@web/server/revalidate/stamp-first-post-published/stamp-first-post-published';
-import { startNewsletterPostSend } from '@web/server/revalidate/start-newsletter-post-send/start-newsletter-post-send';
-import { startSkimGeneration } from '@web/server/revalidate/start-skim-generation/start-skim-generation';
+import { runPostSideEffects } from '@web/server/revalidate/run-post-side-effects/run-post-side-effects';
 import { verifyRevalidateSignature } from '@web/server/revalidate/verify-revalidate-signature/verify-revalidate-signature';
 import { env } from '@web/utils/env/env';
 import { logger } from '@web/utils/logger/logger';
 import { getRevalidateTagsForType } from '@web/utils/revalidate-tags';
 import { NextResponse } from 'next/server';
 
-// `revalidateTag` requires the Node.js runtime (it isn't supported on Edge).
 export const runtime = 'nodejs';
 
 // Sent by Sanity on every webhook request; no Sanity SDK exports it.
@@ -93,6 +89,9 @@ export async function POST(request: Request): Promise<NextResponse> {
   if ('refusal' in webhookTenant) {
     return webhookTenant.refusal;
   }
+  if (webhookTenant.tenant) {
+    await recordTenantActivity(webhookTenant.tenant.id, new Date());
+  }
 
   const baseTags = getRevalidateTagsForType(type, id);
   const tenantSanity =
@@ -120,12 +119,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     tenantId,
     tenant: tenantSanity,
   });
-  const postEvent = { operation, type, id, tenantId };
-  const bookmarksRemoved = await removeDeletedPostBookmarks(postEvent);
-  await stampFirstPostPublished(postEvent);
-  await startNewsletterPostSend(postEvent);
-  await schedulePostPurge({ ...postEvent, tenant: tenantSanity });
-  startSkimGeneration({ ...postEvent, tenant: tenantSanity });
+  const bookmarksRemoved = await runPostSideEffects({
+    operation,
+    type,
+    id,
+    tenantId,
+    tenant: tenantSanity,
+  });
 
   return NextResponse.json(
     { revalidated, pathPurged, type, id, bookmarksRemoved },

@@ -1,4 +1,4 @@
-import { HTTP_STATUS, type THttpStatus } from '@shinefold/config/constants';
+import { HTTP_STATUS } from '@shinefold/config/constants';
 import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import {
   MALFORMED_BODY_MESSAGE,
@@ -8,9 +8,11 @@ import {
 } from '@web/constants/revalidate';
 import { isBearerSecretMatch } from '@web/server/bearer-secret/is-bearer-secret-match/is-bearer-secret-match';
 import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
+import { messageResponse } from '@web/server/message-response/message-response';
 import { buildRevalidatedTags } from '@web/server/revalidate/build-revalidated-tags/build-revalidated-tags';
 import { contentChangeBodySchema } from '@web/server/revalidate/content-change-body/content-change-body';
 import { purgeRevalidatedCache } from '@web/server/revalidate/purge-revalidated-cache/purge-revalidated-cache';
+import { recordTenantActivity } from '@web/server/revalidate/record-tenant-activity/record-tenant-activity';
 import { resolveWebhookTenant } from '@web/server/revalidate/resolve-webhook-tenant/resolve-webhook-tenant';
 import { toRevalidateWebhookBody } from '@web/server/revalidate/to-revalidate-webhook-body/to-revalidate-webhook-body';
 import { env } from '@web/utils/env/env';
@@ -18,7 +20,6 @@ import { logger } from '@web/utils/logger/logger';
 import { getRevalidateTagsForType } from '@web/utils/revalidate-tags';
 import { NextResponse } from 'next/server';
 
-// `revalidateTag` requires the Node.js runtime (it isn't supported on Edge).
 export const runtime = 'nodejs';
 
 const parseBody = async (request: Request) => {
@@ -30,23 +31,23 @@ const parseBody = async (request: Request) => {
   }
 };
 
-const respond = (message: string, status: THttpStatus): NextResponse =>
-  NextResponse.json({ message }, { status });
-
 export async function POST(request: Request): Promise<NextResponse> {
   const secret = env.SITE_CONFIG_REVALIDATE_SECRET;
   if (!secret) {
     logger.error(REVALIDATE_LOG.CONTENT_SECRET_MISSING);
-    return respond(SECRET_MISSING_MESSAGE, HTTP_STATUS.INTERNAL_SERVER_ERROR);
+    return messageResponse(
+      SECRET_MISSING_MESSAGE,
+      HTTP_STATUS.INTERNAL_SERVER_ERROR,
+    );
   }
   if (!isBearerSecretMatch(request, secret)) {
-    return respond(SECRET_REFUSED_MESSAGE, HTTP_STATUS.UNAUTHORIZED);
+    return messageResponse(SECRET_REFUSED_MESSAGE, HTTP_STATUS.UNAUTHORIZED);
   }
 
   const body = await parseBody(request);
   const document = body && toRevalidateWebhookBody(body);
   if (!body || !document) {
-    return respond(MALFORMED_BODY_MESSAGE, HTTP_STATUS.BAD_REQUEST);
+    return messageResponse(MALFORMED_BODY_MESSAGE, HTTP_STATUS.BAD_REQUEST);
   }
   const { tenantId, operation } = body;
   const { _type: type, _id: id, slug, previousSlug, ...redirect } = document;
@@ -58,8 +59,12 @@ export async function POST(request: Request): Promise<NextResponse> {
   const { tenant: row } = webhookTenant;
   if (row?.contentSource !== CONTENT_SOURCE.POSTGRES) {
     logger.warn(REVALIDATE_LOG.CONTENT_SANITY_TENANT_REFUSED, { tenantId });
-    return respond('Tenant content is on Sanity.', HTTP_STATUS.CONFLICT);
+    return messageResponse(
+      'Tenant content is on Sanity.',
+      HTTP_STATUS.CONFLICT,
+    );
   }
+  await recordTenantActivity(tenantId, new Date());
   const tenant = toTenantContentContext(row, false);
 
   const revalidated = await buildRevalidatedTags({

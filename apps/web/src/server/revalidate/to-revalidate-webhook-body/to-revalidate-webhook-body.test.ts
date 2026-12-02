@@ -35,41 +35,39 @@ const mockRedirect = (
 });
 
 describe(toRevalidateWebhookBody, () => {
-  it('reads the new slug from after the write and the old one from before', () => {
-    expect(
-      toRevalidateWebhookBody({
-        before: mockPost(MOCK_PREVIOUS_SLUG),
-        after: mockPost(MOCK_SLUG),
-      }),
-    ).toEqual({
-      _type: POST_TYPE,
-      _id: MOCK_ID,
+  it.each([
+    {
+      case: 'a republish',
+      before: mockPost(MOCK_PREVIOUS_SLUG),
+      after: mockPost(MOCK_SLUG),
       slug: MOCK_SLUG,
       previousSlug: MOCK_PREVIOUS_SLUG,
-    });
-  });
-
-  it('has no previous slug on a first publish', () => {
-    expect(
-      toRevalidateWebhookBody({ before: null, after: mockPost(MOCK_SLUG) }),
-    ).toEqual({
-      _type: POST_TYPE,
-      _id: MOCK_ID,
+    },
+    {
+      case: 'a first publish',
+      before: null,
+      after: mockPost(MOCK_SLUG),
       slug: MOCK_SLUG,
       previousSlug: undefined,
-    });
-  });
-
-  it('describes an unpublished document by its last published copy', () => {
-    expect(
-      toRevalidateWebhookBody({ before: mockPost(MOCK_SLUG), after: null }),
-    ).toEqual({
-      _type: POST_TYPE,
-      _id: MOCK_ID,
+    },
+    {
+      case: 'an unpublish',
+      before: mockPost(MOCK_SLUG),
+      after: null,
       slug: MOCK_SLUG,
       previousSlug: MOCK_SLUG,
-    });
-  });
+    },
+  ])(
+    'reads the slugs of $case from the copies before and after it',
+    ({ before, after, slug, previousSlug }) => {
+      expect(toRevalidateWebhookBody({ before, after })).toEqual({
+        _type: POST_TYPE,
+        _id: MOCK_ID,
+        slug,
+        previousSlug,
+      });
+    },
+  );
 
   it("carries a redirect's current and previous source, language and prefix flag", () => {
     expect(

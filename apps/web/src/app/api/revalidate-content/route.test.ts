@@ -6,9 +6,10 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
-import type { TTenantStoreContext } from '@shinefold/service';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { okResult } from '@shinefold/utils';
 import {
+  EXPIRE_NOW,
   LANDING_ROUTE_PURGE_ARGS,
   MALFORMED_BODY_MESSAGE,
   REVALIDATE_LOG,
@@ -17,6 +18,7 @@ import {
 } from '@web/constants/revalidate';
 import type * as DeriveRevalidatePathsModule from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
+import { withScopedTags } from '@web/testing/server/revalidate/scoped-tags';
 import {
   MOCK_TENANT_ID,
   mockTenant,
@@ -83,7 +85,6 @@ vi.mock(
 );
 
 const REDIRECT_DOCUMENT_TYPE = 'redirect';
-const EXPIRE_NOW = { expire: 0 };
 
 const MOCK_SECRET = faker.string.alphanumeric(32);
 const MOCK_URL = faker.internet.url();
@@ -100,11 +101,7 @@ const MOCK_REDIRECT_SOURCE = `/${faker.lorem.slug()}`;
 
 const MOCK_STORE_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
 
-const MOCK_STORE_CONTEXT: TTenantStoreContext = {
-  tenantId: MOCK_TENANT_ID,
-  defaultLocale: LOCALE_ISO_CODES.EN,
-  documentSource: { load: vi.fn(), cacheQuery: vi.fn() },
-};
+const MOCK_STORE_CONTEXT = mockStoreTenant({}, { tenantId: MOCK_TENANT_ID });
 
 const mockPostCopy = (slug: string) => ({
   _id: MOCK_POST_ID,
@@ -144,19 +141,10 @@ describe(POST, () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(MOCK_NOW);
     envMock.SITE_CONFIG_REVALIDATE_SECRET = MOCK_SECRET;
-    revalidateTagMock.mockReset();
-    revalidatePathMock.mockReset();
-    getTenantByIdMock.mockReset();
     getTenantByIdMock.mockResolvedValue(MOCK_STORE_TENANT);
-    toTenantContentContextMock.mockReset();
     toTenantContentContextMock.mockReturnValue(MOCK_STORE_CONTEXT);
-    deriveRevalidatePathsMock.mockReset();
     deriveRevalidatePathsMock.mockResolvedValue(okResult([MOCK_POST_PATH]));
-    resolveReferencingModuleTagsMock.mockReset();
     resolveReferencingModuleTagsMock.mockResolvedValue([MOCK_MODULE_TAG]);
-    recordTenantActivityMock.mockReset();
-    vi.mocked(logger.error).mockReset();
-    vi.mocked(logger.warn).mockReset();
   });
 
   afterEach(() => {
@@ -173,17 +161,16 @@ describe(POST, () => {
     it('purges the document and the modules embedding it under the tenant scope', async () => {
       expect(response.status).toBe(HTTP_STATUS.OK);
       expect(await response.json()).toEqual({
-        revalidated: [
-          ...POST_TAGS,
-          ...POST_TAGS.map((tag) => `t:${MOCK_TENANT_ID}:${tag}`),
-        ],
+        revalidated: withScopedTags(POST_TAGS, MOCK_TENANT_ID),
         pathPurged: true,
         type: POST_TYPE,
         id: MOCK_POST_ID,
       });
-      expect(revalidateTagMock).toHaveBeenCalledWith(
-        `t:${MOCK_TENANT_ID}:${MOCK_MODULE_TAG}`,
-        EXPIRE_NOW,
+      expect(revalidateTagMock.mock.calls).toEqual(
+        withScopedTags(POST_TAGS, MOCK_TENANT_ID).map((tag) => [
+          tag,
+          EXPIRE_NOW,
+        ]),
       );
     });
 
@@ -300,6 +287,7 @@ describe(POST, () => {
       REVALIDATE_LOG.CONTENT_SANITY_TENANT_REFUSED,
       { tenantId: MOCK_TENANT_ID },
     );
+    expect(recordTenantActivityMock).not.toHaveBeenCalled();
     expectNothingPurged();
   });
 

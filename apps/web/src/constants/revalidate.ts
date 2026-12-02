@@ -36,6 +36,9 @@ export const REVALIDATE_LOG = {
   CONTENT_SANITY_TENANT_REFUSED: 'revalidate.content_sanity_tenant_refused',
 } as const;
 
+// A profile such as 'max' serves stale while revalidating; 0 expires now.
+export const EXPIRE_NOW = { expire: 0 } as const;
+
 export const WHOLE_SITE_PURGE_ARGS = ['/', 'layout'] as const;
 
 // Purges every tenant's landing pages: a tenant-scoped pattern matches nothing.

@@ -6,14 +6,13 @@ import {
   REVALIDATE_LOG,
   TENANT_LOOKUP_FAILED_MESSAGE,
 } from '@web/constants/revalidate';
-import { recordTenantActivity } from '@web/server/revalidate/record-tenant-activity/record-tenant-activity';
 import { logger } from '@web/utils/logger/logger';
 import { NextResponse } from 'next/server';
 
-export type TWebhookTenant =
+type TWebhookTenant =
   { refusal: NextResponse } | { tenant: TMaybeUndefined<TTenant> };
 
-/** A served tenant has its activity recorded; an unknown or archived one ends the request with a refusal. */
+/** An unknown or archived tenant ends the request with a refusal. */
 export const resolveWebhookTenant = async (
   tenantId: TMaybeUndefined<string>,
   tenantProjectId: TMaybeNull<string>,
@@ -47,6 +46,5 @@ export const resolveWebhookTenant = async (
     };
   }
 
-  await recordTenantActivity(tenantId, new Date());
   return { tenant };
 };

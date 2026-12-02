@@ -6,6 +6,7 @@ import {
   isString,
 } from '@shinefold/utils/primitives';
 import {
+  EXPIRE_NOW,
   SECRET_MISSING_MESSAGE,
   SECRET_REFUSED_MESSAGE,
 } from '@web/constants/revalidate';
@@ -26,7 +27,6 @@ import {
 import { revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 
-// `revalidateTag` requires the Node.js runtime (it isn't supported on Edge).
 export const runtime = 'nodejs';
 
 const buildTagsForTenant = (tenantId: string): string[] => [
@@ -85,7 +85,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   ];
 
   for (const tag of revalidatedTags) {
-    revalidateTag(tag, { expire: 0 });
+    revalidateTag(tag, EXPIRE_NOW);
   }
 
   purgeDerivedPaths(await resolveTenantSitePaths(requestedTenantId), {

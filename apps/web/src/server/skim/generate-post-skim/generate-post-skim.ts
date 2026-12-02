@@ -1,4 +1,4 @@
-import { HTTP_STATUS } from '@shinefold/config';
+import { HTTP_STATUS, type THttpStatus } from '@shinefold/config';
 import {
   getPlatformSanityWriteContext,
   service,
@@ -28,7 +28,10 @@ export type TGeneratePostSkimResult =
 
 const SAVE_FAILED_MESSAGE = 'Failed to save the skim draft.';
 
-const refuse = (message: string, status: number): TGeneratePostSkimResult => ({
+const refuse = (
+  message: string,
+  status: THttpStatus,
+): TGeneratePostSkimResult => ({
   isGenerated: false,
   message,
   status,
