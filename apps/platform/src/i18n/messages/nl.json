@@ -3143,6 +3143,7 @@
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
+    "generateFrom": "Genereren uit {source}",
     "currencyOption": "{code} · {name}",
     "lock": {
       "NOT_ON_PLAN": "Je abonnement bevat dit niet.",

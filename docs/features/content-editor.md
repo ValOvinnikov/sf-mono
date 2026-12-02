@@ -85,9 +85,18 @@ of epic #8390.
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
-  number, URL, switch, dropdown, radio and segmented choices. Slug, date,
-  reference, both kinds of list, option tiles, image, rich text and code show
-  locked with "You can edit this here soon." until their own tickets.
+  number, URL, switch, dropdown, radio and segmented choices, and the address
+  field for a slug. Date, reference, both kinds of list, option tiles, image,
+  rich text and code show locked with "You can edit this here soon." until
+  their own tickets.
+- The address field (`content-editor/fields/address-field/`) tidies what is
+  typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
+  when the slug names a `source` (the source field's default-language value),
+  and describes the input with the full web address: the tenant's primary
+  domain, the path prefix for the slug's `urlPreview` page kind
+  (`utils/page-address`, from the shared `routes`), and the slug. An empty
+  address shows the prefix alone. A nested landing page's ancestors are not
+  part of the prefix yet.
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`).
 

@@ -3143,6 +3143,7 @@
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
+    "generateFrom": "Generar a partir de {source}",
     "currencyOption": "{code} · {name}",
     "lock": {
       "NOT_ON_PLAN": "Tu plan no incluye esto.",

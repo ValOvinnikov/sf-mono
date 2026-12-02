@@ -3,6 +3,7 @@ import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
   PERSON_TYPE,
+  POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -16,6 +17,7 @@ export const MOCK_LINK_LABEL = contentEditorFaker.lorem.words(3);
 export const MOCK_LINK_URL = contentEditorFaker.internet.url();
 const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
 const LINK_TYPE_NAME = 'link';
+export const MOCK_SITE_ADDRESS = contentEditorFaker.internet.domainName();
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
 
 export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
@@ -50,6 +52,15 @@ export const mockFeatureDocument = (): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: 'block_feature',
   title: MOCK_LINK_TITLE,
+});
+
+const MOCK_POST_TITLE = 'Pricing, Explained!';
+
+export const mockPostDocument = (): TContentDocument => ({
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: POST_PAGE_TYPE,
+  language: LOCALE_ISO_CODES.EN,
+  title: MOCK_POST_TITLE,
 });
 
 export const mockPersonDocument = (): TContentDocument => ({
