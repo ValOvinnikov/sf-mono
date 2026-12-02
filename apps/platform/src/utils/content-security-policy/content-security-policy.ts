@@ -23,8 +23,8 @@ export const buildContentSecurityPolicy = ({
     "style-src 'self' 'unsafe-inline'",
     // The embedded Studio's @font-face for Inter, which stays loaded on every route after one Studio visit.
     "font-src 'self' https://design-system-static.sanity.io",
-    // Wildcard on purpose: Studio calls a browser-redacted sanity.io host that could not be listed; `sanity-cdn.com` is its version check.
-    "connect-src 'self' https://*.sanity.io https://sanity-cdn.com https://api.stripe.com https://checkout.stripe.com",
+    // Wildcard on purpose: Studio calls a browser-redacted sanity.io host that could not be listed; `sanity-cdn.com` is its version check; `vercel.com/api/blob/` is `@vercel/blob/client`'s upload endpoint, the trailing slash matching every path under it.
+    "connect-src 'self' https://*.sanity.io https://sanity-cdn.com https://api.stripe.com https://checkout.stripe.com https://vercel.com/api/blob/",
     `frame-src ${canFrameAnySecureSite ? 'https:' : STRIPE_FRAME_SOURCES}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",

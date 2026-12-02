@@ -1,8 +1,9 @@
-import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import {
-  buildPngBuffer,
-  MOCK_MIME_TYPE,
-} from '@platform/testing/upload/fixtures';
+  UPLOAD_REFUSAL,
+  IMAGE_CONTENT_TYPE,
+  DETECTED_IMAGE_TYPE,
+} from '@platform/constants/upload';
+import { buildPngBuffer } from '@platform/testing/upload/fixtures';
 import {
   EMAIL_LOGO_MAX_DIMENSION_PX,
   MAX_EMAIL_LOGO_BYTES,
@@ -56,14 +57,14 @@ describe(validateEmailLogoUpload, () => {
     [
       'PNG',
       buildPngBuffer(MOCK_WIDTH_PX, MOCK_HEIGHT_PX),
-      'png',
-      MOCK_MIME_TYPE.PNG,
+      DETECTED_IMAGE_TYPE.PNG,
+      IMAGE_CONTENT_TYPE.PNG,
     ],
     [
       'GIF',
       buildGifBuffer(MOCK_WIDTH_PX, MOCK_HEIGHT_PX),
-      'gif',
-      MOCK_MIME_TYPE.GIF,
+      DETECTED_IMAGE_TYPE.GIF,
+      IMAGE_CONTENT_TYPE.GIF,
     ],
   ])(
     'accepts a %s within the limits',
@@ -86,15 +87,15 @@ describe(validateEmailLogoUpload, () => {
     );
 
     const result = await validateEmailLogoUpload(
-      toFile(bytes, 'png', MOCK_MIME_TYPE.PNG),
+      toFile(bytes, DETECTED_IMAGE_TYPE.PNG, IMAGE_CONTENT_TYPE.PNG),
     );
 
     expect(result).toEqual({
       ok: true,
       data: {
         buffer: bytes,
-        contentType: MOCK_MIME_TYPE.PNG,
-        extension: 'png',
+        contentType: IMAGE_CONTENT_TYPE.PNG,
+        extension: DETECTED_IMAGE_TYPE.PNG,
       },
     });
   });
@@ -102,7 +103,7 @@ describe(validateEmailLogoUpload, () => {
   it('rejects an SVG even though the site-logo validator accepts it', async () => {
     const result = await validateEmailLogoUpload(
       new File([MOCK_SVG_MARKUP], `${MOCK_FILE_NAME}.svg`, {
-        type: MOCK_MIME_TYPE.SVG,
+        type: IMAGE_CONTENT_TYPE.SVG,
       }),
     );
 
@@ -113,8 +114,8 @@ describe(validateEmailLogoUpload, () => {
     const result = await validateEmailLogoUpload(
       toFile(
         buildWebpBuffer(MOCK_WIDTH_PX, MOCK_HEIGHT_PX),
-        'webp',
-        MOCK_MIME_TYPE.WEBP,
+        DETECTED_IMAGE_TYPE.WEBP,
+        IMAGE_CONTENT_TYPE.WEBP,
       ),
     );
 
@@ -125,8 +126,8 @@ describe(validateEmailLogoUpload, () => {
     const result = await validateEmailLogoUpload(
       toFile(
         pngBytes(MOCK_HEIGHT_PX, MOCK_HEIGHT_PX, MAX_EMAIL_LOGO_BYTES),
-        'png',
-        MOCK_MIME_TYPE.PNG,
+        DETECTED_IMAGE_TYPE.PNG,
+        IMAGE_CONTENT_TYPE.PNG,
       ),
     );
 
@@ -142,7 +143,11 @@ describe(validateEmailLogoUpload, () => {
     'rejects a %i by %i image over the dimension ceiling',
     async (width, height) => {
       const result = await validateEmailLogoUpload(
-        toFile(buildPngBuffer(width, height), 'png', MOCK_MIME_TYPE.PNG),
+        toFile(
+          buildPngBuffer(width, height),
+          DETECTED_IMAGE_TYPE.PNG,
+          IMAGE_CONTENT_TYPE.PNG,
+        ),
       );
 
       expect(result).toEqual(
@@ -155,7 +160,7 @@ describe(validateEmailLogoUpload, () => {
 
   it('rejects an empty file', async () => {
     const result = await validateEmailLogoUpload(
-      new File([], `${MOCK_FILE_NAME}.png`, { type: MOCK_MIME_TYPE.PNG }),
+      new File([], `${MOCK_FILE_NAME}.png`, { type: IMAGE_CONTENT_TYPE.PNG }),
     );
 
     expect(result).toEqual(refused(UPLOAD_REFUSAL.FILE_MISSING));

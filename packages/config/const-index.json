@@ -210,6 +210,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/action-outcome.ts"
+      },
+      {
+        "ref": "MEDIA_UPLOAD_PHASE.REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "SERVER_ERROR": [
@@ -6082,6 +6088,12 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       },
       {
+        "ref": "MEDIA_UPLOAD_PHASE.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      },
+      {
         "ref": "CONTRAST_STATUS.FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/release",
@@ -8954,6 +8966,12 @@
         "file": "packages/db/src/constants/tenant-provisioning.ts"
       },
       {
+        "ref": "MEDIA_UPLOAD_PHASE.DONE",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      },
+      {
         "ref": "STEP_INDICATOR_STATE.DONE",
         "scope": "app:platform",
         "from": "@platform/constants/step-indicator",
@@ -9198,6 +9216,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/accordion",
         "file": "apps/platform/src/constants/accordion.ts"
+      },
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "FOOT": [
@@ -10198,6 +10222,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/billing",
         "file": "apps/platform/src/constants/billing.ts"
+      }
+    ],
+    "public": [
+      {
+        "ref": "BLOB_ACCESS.PUBLIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/blob",
+        "file": "apps/platform/src/constants/blob.ts"
+      }
+    ],
+    "blob.generate-client-token": [
+      {
+        "ref": "BLOB_UPLOAD_EVENT.GENERATE_CLIENT_TOKEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/blob",
+        "file": "apps/platform/src/constants/blob.ts"
       }
     ],
     "GHOST": [
@@ -12124,6 +12164,54 @@
         "file": "apps/platform/src/constants/media-query.ts"
       }
     ],
+    "UPLOADING": [
+      {
+        "ref": "MEDIA_UPLOAD_PHASE.UPLOADING",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "PROCESSING": [
+      {
+        "ref": "MEDIA_UPLOAD_PHASE.PROCESSING",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.upload_refused": [
+      {
+        "ref": "MEDIA_LOG.UPLOAD_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.upload_recorded": [
+      {
+        "ref": "MEDIA_LOG.UPLOAD_RECORDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.upload_failed": [
+      {
+        "ref": "MEDIA_LOG.UPLOAD_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.upload_delete_failed": [
+      {
+        "ref": "MEDIA_LOG.UPLOAD_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
     "DESKTOP": [
       {
         "ref": "MENU_RADIO_GROUP_SIZE.DESKTOP",
@@ -12158,6 +12246,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/meter",
         "file": "apps/platform/src/constants/meter.ts"
+      }
+    ],
+    "TILE": [
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "NOT_PAUSED": [
@@ -14882,6 +14978,30 @@
         "file": "apps/platform/src/constants/upload.ts"
       }
     ],
+    "MEDIA_TYPE_UNSUPPORTED": [
+      {
+        "ref": "UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "STORAGE_FULL": [
+      {
+        "ref": "UPLOAD_REFUSAL.STORAGE_FULL",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "UPLOAD_NOT_OURS": [
+      {
+        "ref": "UPLOAD_REFUSAL.UPLOAD_NOT_OURS",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
     "CLEAR": [
       {
         "ref": "UPLOAD_OPERATION.CLEAR",
@@ -14894,6 +15014,94 @@
         "scope": "app:worker",
         "from": "@worker/constants/document-cap",
         "file": "apps/worker/src/constants/document-cap.ts"
+      }
+    ],
+    "image/png": [
+      {
+        "ref": "IMAGE_CONTENT_TYPE.PNG",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "image/jpeg": [
+      {
+        "ref": "IMAGE_CONTENT_TYPE.JPEG",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "image/webp": [
+      {
+        "ref": "IMAGE_CONTENT_TYPE.WEBP",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "image/avif": [
+      {
+        "ref": "IMAGE_CONTENT_TYPE.AVIF",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "image/gif": [
+      {
+        "ref": "IMAGE_CONTENT_TYPE.GIF",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "png": [
+      {
+        "ref": "DETECTED_IMAGE_TYPE.PNG",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "jpg": [
+      {
+        "ref": "DETECTED_IMAGE_TYPE.JPG",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "webp": [
+      {
+        "ref": "DETECTED_IMAGE_TYPE.WEBP",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "avif": [
+      {
+        "ref": "DETECTED_IMAGE_TYPE.AVIF",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "gif": [
+      {
+        "ref": "DETECTED_IMAGE_TYPE.GIF",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "svg": [
+      {
+        "ref": "DETECTED_IMAGE_TYPE.SVG",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
       }
     ],
     "TAKEAWAYS": [

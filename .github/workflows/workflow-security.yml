@@ -78,6 +78,9 @@ jobs:
           bash .claude/hooks/test-writer-scope-guard.test.sh
           bash .claude/hooks/pre-agent-gate0-guard.test.sh
           bash .claude/hooks/post-edit.test.sh
+          bash .claude/hooks/post-edit-regen.test.sh
+          bash .claude/hooks/post-edit-test.test.sh
+          bash .claude/hooks/stop-diff-hygiene.test.sh
           bash .claude/hooks/subagent-stop-commit-guard.test.sh
           bash .claude/hooks/layer-scope-guard.test.sh
           bash .claude/hooks/board-keeper-graphql-guard.test.sh

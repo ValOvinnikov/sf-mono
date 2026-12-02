@@ -1,0 +1,375 @@
+import { MEDIA_LOG, MEDIA_MAX_DIMENSION_PX } from '@platform/constants/media';
+import { IMAGE_CONTENT_TYPE, UPLOAD_REFUSAL } from '@platform/constants/upload';
+import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
+import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
+import { mockedEnv } from '@platform/testing/env/mocked-env';
+import {
+  MOCK_DENIED_MEDIA_UPLOADER_CASES,
+  MOCK_MEDIA_FILENAME,
+  MOCK_REWRITTEN_FILENAME,
+  MOCK_SAME_LENGTH_SCRIPTED_SVG,
+  MOCK_SVG_VIEWBOX_HEIGHT,
+  MOCK_SVG_VIEWBOX_WIDTH,
+  mockBlobUrl,
+  mockMediaHeadResult,
+} from '@platform/testing/media/fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import {
+  buildMockJpegBuffer,
+  buildPngBuffer,
+  MOCK_JPEG_HEIGHT,
+  MOCK_JPEG_WIDTH,
+} from '@platform/testing/upload/fixtures';
+import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { logger } from '@platform/utils/logger/logger';
+import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
+import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
+import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
+import { BlobNotFoundError, del, head, put } from '@vercel/blob';
+
+import { recordMediaUploadAction } from './record-media-upload-action';
+
+const { sumStorageBytesMock, recordContentAssetMock } = vi.hoisted(() => ({
+  sumStorageBytesMock: vi.fn(),
+  recordContentAssetMock: vi.fn(),
+}));
+
+vi.mock('@platform/server/auth/require-tenant-membership');
+vi.mock('@platform/server/auth/resolve-dashboard-tenant');
+vi.mock('@platform/utils/env/env');
+vi.mock('@shinefold/db', () => ({
+  queries: {
+    contentAssets: {
+      sumContentAssetStorageBytes: sumStorageBytesMock,
+      recordContentAsset: recordContentAssetMock,
+    },
+  },
+}));
+vi.mock(import('@vercel/blob'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  head: vi.fn(),
+  put: vi.fn(),
+  del: vi.fn(),
+}));
+
+const BLUR_PLACEHOLDER_PREFIX = `data:${IMAGE_CONTENT_TYPE.WEBP};base64,`;
+const MOCK_REWRITTEN_URL = mockBlobUrl(
+  mediaBlobPathname(MOCK_TENANT_ID, MOCK_REWRITTEN_FILENAME),
+);
+const editorContext = mockContentEditorContext();
+const { userId } = editorContext.membership;
+const { mediaUploadBytes, mediaStorageBytes } =
+  editorContext.tenant.entitlements;
+
+const fetchMock = vi.fn();
+const MOCK_BITMAP_SIGNATURE = 'BM';
+const MOCK_SCRIPT_TAG = '<script';
+const MOCK_QUARTER_TURN_ORIENTATION = 6;
+const UPLOAD_NOT_OURS_FAILURE = {
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
+};
+
+const storeUpload = (bytes: Buffer, contentType: string) => {
+  const blob = mockMediaHeadResult({ size: bytes.byteLength, contentType });
+  vi.mocked(head).mockResolvedValueOnce(blob);
+  fetchMock.mockResolvedValueOnce(new Response(new Uint8Array(bytes)));
+  return blob;
+};
+
+const recordUpload = (url: string) =>
+  recordMediaUploadAction(MOCK_TENANT_ID, url, MOCK_MEDIA_FILENAME);
+
+describe(recordMediaUploadAction, () => {
+  let jpeg: Buffer;
+
+  beforeAll(async () => {
+    jpeg = await buildMockJpegBuffer();
+  });
+
+  beforeEach(() => {
+    Object.assign(mockedEnv, { BLOB_READ_WRITE_TOKEN: MOCK_BLOB_TOKEN });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.mocked(requireTenantMembership).mockResolvedValue(editorContext);
+    sumStorageBytesMock.mockResolvedValue(0);
+    recordContentAssetMock.mockImplementation(async (tenantId, upload) =>
+      mockContentAssetRow(tenantId, upload),
+    );
+    vi.mocked(put).mockResolvedValue({
+      url: MOCK_REWRITTEN_URL,
+      downloadUrl: MOCK_REWRITTEN_URL,
+      pathname: mediaBlobPathname(MOCK_TENANT_ID, MOCK_REWRITTEN_FILENAME),
+      contentType: IMAGE_CONTENT_TYPE.SVG,
+      contentDisposition: MOCK_MEDIA_FILENAME,
+      etag: MOCK_MEDIA_FILENAME,
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  describe('for a photo within the limits', () => {
+    let url: string;
+
+    beforeEach(() => {
+      ({ url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG));
+    });
+
+    it('records it with its real size, dimensions, filename and blur', async () => {
+      await recordUpload(url);
+
+      const [[tenantId, { blurPlaceholder, ...upload }, storageLimit] = []] =
+        recordContentAssetMock.mock.calls;
+      expect(tenantId).toBe(MOCK_TENANT_ID);
+      expect(upload).toEqual({
+        url,
+        mediaType: IMAGE_CONTENT_TYPE.JPEG,
+        sizeBytes: jpeg.byteLength,
+        width: MOCK_JPEG_WIDTH,
+        height: MOCK_JPEG_HEIGHT,
+        originalFilename: MOCK_MEDIA_FILENAME,
+        createdBy: userId,
+      });
+      expect(storageLimit).toBe(mediaStorageBytes);
+      expect(blurPlaceholder.startsWith(BLUR_PLACEHOLDER_PREFIX)).toBe(true);
+    });
+
+    it('refuses it and deletes it when a racing upload filled the storage first', async () => {
+      recordContentAssetMock.mockResolvedValueOnce(undefined);
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.STORAGE_FULL,
+      });
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+    });
+
+    it('returns the recorded image and keeps its file', async () => {
+      const result = await recordUpload(url);
+
+      const [[, upload] = []] = recordContentAssetMock.mock.calls;
+      const { id } = mockContentAssetRow(MOCK_TENANT_ID, upload);
+      expect(result).toEqual({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        asset: { id, url },
+      });
+      expect(del).not.toHaveBeenCalled();
+    });
+
+    it('deletes it and reports a server error when recording fails', async () => {
+      recordContentAssetMock.mockRejectedValueOnce(
+        new Error(MOCK_MEDIA_FILENAME),
+      );
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual({ outcome: ACTION_OUTCOME.SERVER_ERROR });
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+      expect(
+        vi.mocked(logger).error.mock.calls.map(([event]) => event),
+      ).toEqual([MEDIA_LOG.UPLOAD_FAILED]);
+    });
+  });
+
+  it('records a phone photo turned a quarter with its displayed width and height', async () => {
+    const rotated = await buildMockJpegBuffer(
+      MOCK_JPEG_WIDTH,
+      MOCK_JPEG_HEIGHT,
+      MOCK_QUARTER_TURN_ORIENTATION,
+    );
+    const { url } = storeUpload(rotated, IMAGE_CONTENT_TYPE.JPEG);
+
+    await recordUpload(url);
+
+    const [[, { width, height }] = []] = recordContentAssetMock.mock.calls;
+    expect({ width, height }).toEqual({
+      width: MOCK_JPEG_HEIGHT,
+      height: MOCK_JPEG_WIDTH,
+    });
+  });
+
+  describe('for an SVG whose sanitised markup is as long as the upload', () => {
+    let url: string;
+
+    beforeEach(() => {
+      ({ url } = storeUpload(
+        Buffer.from(MOCK_SAME_LENGTH_SCRIPTED_SVG),
+        IMAGE_CONTENT_TYPE.SVG,
+      ));
+    });
+
+    it('deletes both copies when recording fails', async () => {
+      recordContentAssetMock.mockRejectedValueOnce(
+        new Error(MOCK_MEDIA_FILENAME),
+      );
+
+      await recordUpload(url);
+
+      expect(vi.mocked(del).mock.calls.map(([deleted]) => deleted)).toEqual([
+        url,
+        MOCK_REWRITTEN_URL,
+      ]);
+    });
+
+    it('records the sanitised copy, sized from its viewBox, with no blur', async () => {
+      await recordUpload(url);
+
+      const [written] = vi
+        .mocked(put)
+        .mock.calls.map(([, body]) => String(body));
+      const [[, upload] = []] = recordContentAssetMock.mock.calls;
+      expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
+      expect(upload).toEqual({
+        url: MOCK_REWRITTEN_URL,
+        mediaType: IMAGE_CONTENT_TYPE.SVG,
+        sizeBytes: Buffer.byteLength(written ?? ''),
+        width: MOCK_SVG_VIEWBOX_WIDTH,
+        height: MOCK_SVG_VIEWBOX_HEIGHT,
+        blurPlaceholder: null,
+        originalFilename: MOCK_MEDIA_FILENAME,
+        createdBy: userId,
+      });
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+    });
+  });
+
+  it.each([
+    {
+      scenario: 'plain text disguised as a JPEG',
+      bytes: () => Buffer.from(MOCK_MEDIA_FILENAME),
+      usedBytes: 0,
+      failure: {
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED,
+      },
+    },
+    {
+      scenario: 'a bitmap disguised as a JPEG',
+      bytes: () => Buffer.from(MOCK_BITMAP_SIGNATURE),
+      usedBytes: 0,
+      failure: {
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED,
+      },
+    },
+    {
+      scenario: 'a file over the plan’s per-upload limit',
+      bytes: () => Buffer.concat([jpeg, Buffer.alloc(mediaUploadBytes)]),
+      usedBytes: 0,
+      failure: {
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
+        values: { limit: formatMegabytes(mediaUploadBytes) },
+      },
+    },
+    {
+      scenario: 'an image wider than the largest side',
+      bytes: () => buildPngBuffer(MEDIA_MAX_DIMENSION_PX + 1, 1),
+      usedBytes: 0,
+      failure: {
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.IMAGE_TOO_LARGE,
+        values: { size: MEDIA_MAX_DIMENSION_PX },
+      },
+    },
+    {
+      scenario: 'a file larger than the storage left',
+      bytes: () => jpeg,
+      usedBytes: 1,
+      failure: {
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.STORAGE_FULL,
+      },
+    },
+  ])(
+    'refuses $scenario and deletes it',
+    async ({ bytes, usedBytes, failure }) => {
+      const upload = bytes();
+      sumStorageBytesMock.mockResolvedValueOnce(
+        usedBytes && mediaStorageBytes - upload.byteLength + usedBytes,
+      );
+      const { url } = storeUpload(upload, IMAGE_CONTENT_TYPE.JPEG);
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual(failure);
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+    },
+  );
+
+  describe('for a file that is not this site’s upload', () => {
+    it.each([
+      {
+        scenario: 'another tenant’s media folder',
+        arrange: () =>
+          vi.mocked(head).mockResolvedValueOnce(
+            mockMediaHeadResult({
+              pathname: mediaBlobPathname(
+                MOCK_MEDIA_FILENAME,
+                MOCK_MEDIA_FILENAME,
+              ),
+            }),
+          ),
+      },
+      {
+        scenario: 'outside our store',
+        arrange: () =>
+          vi.mocked(head).mockRejectedValueOnce(new BlobNotFoundError()),
+      },
+    ])('refuses a file from $scenario and keeps it', async ({ arrange }) => {
+      arrange();
+
+      const result = await recordUpload(mockMediaHeadResult().url);
+
+      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+      expect(del).not.toHaveBeenCalled();
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+    });
+
+    it('refuses a URL off our Blob host without asking the store', async () => {
+      const result = await recordUpload(MOCK_MEDIA_FILENAME);
+
+      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+      expect(head).not.toHaveBeenCalled();
+    });
+  });
+
+  it.each(MOCK_DENIED_MEDIA_UPLOADER_CASES)(
+    '404s for $scenario and records nothing',
+    async ({ context }) => {
+      vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);
+
+      await expect(recordUpload(mockMediaHeadResult().url)).rejects.toThrow(
+        NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+      );
+      expect(head).not.toHaveBeenCalled();
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it('passes on the failure of the sign-in gate', async () => {
+    vi.mocked(requireTenantMembership).mockRejectedValueOnce(
+      new Error(NEXT_NAVIGATION_ERROR.NEXT_REDIRECT),
+    );
+
+    await expect(recordUpload(mockMediaHeadResult().url)).rejects.toThrow(
+      NEXT_NAVIGATION_ERROR.NEXT_REDIRECT,
+    );
+  });
+
+  it('refuses when uploads are not configured', async () => {
+    Object.assign(mockedEnv, { BLOB_READ_WRITE_TOKEN: undefined });
+
+    const result = await recordUpload(mockMediaHeadResult().url);
+
+    expect(result).toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: UPLOAD_REFUSAL.UPLOADS_NOT_CONFIGURED,
+    });
+  });
+});

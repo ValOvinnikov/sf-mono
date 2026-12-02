@@ -1,12 +1,15 @@
 import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import { listContentAssetsByIds } from '@shinefold/db/queries/content-assets/list-content-assets-by-ids';
 import { listContentAssetsPage } from '@shinefold/db/queries/content-assets/list-content-assets-page';
+import type { TContentAssetUpload } from '@shinefold/db/queries/content-assets/record-content-asset';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentAssetUpload,
   MOCK_MEDIA_FIRST_PAGE,
+  MOCK_STORAGE_LIMIT_BYTES,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
+import { firstRowOrThrow } from '@shinefold/db/testing/first-row-or-throw';
 import {
   insertTestTenant,
   insertTestUser,
@@ -26,12 +29,25 @@ afterEach(async () => {
   await db().delete(schema.users);
 });
 
+async function recordWithinLimit(
+  tenantId: string,
+  upload: TContentAssetUpload,
+) {
+  const recorded = await recordContentAsset(
+    tenantId,
+    upload,
+    MOCK_STORAGE_LIMIT_BYTES,
+  );
+
+  return firstRowOrThrow(recorded ? [recorded] : [], recordContentAsset.name);
+}
+
 describe(recordContentAsset, () => {
   it('stores the upload for the tenant and returns it', async () => {
     const { id: createdBy } = await insertTestUser(db());
     const upload = buildTestContentAssetUpload({ createdBy });
 
-    const recorded = await recordContentAsset(tenant().id, upload);
+    const recorded = await recordWithinLimit(tenant().id, upload);
 
     expect(recorded).toMatchObject(upload);
     expect(recorded.id.startsWith(CONTENT_ASSET_ID_PREFIX)).toBe(true);
@@ -41,16 +57,62 @@ describe(recordContentAsset, () => {
   });
 
   it('gives every upload its own id', async () => {
-    const first = await recordContentAsset(
+    const first = await recordWithinLimit(
       tenant().id,
       buildTestContentAssetUpload(),
     );
-    const second = await recordContentAsset(
+    const second = await recordWithinLimit(
       tenant().id,
       buildTestContentAssetUpload(),
     );
 
     expect(second.id).not.toBe(first.id);
+  });
+
+  describe('against the storage limit', () => {
+    let stored: TContentAssetUpload;
+    let upload: TContentAssetUpload;
+
+    beforeEach(async () => {
+      upload = buildTestContentAssetUpload();
+      stored = buildTestContentAssetUpload();
+      await recordContentAsset(tenant().id, stored, MOCK_STORAGE_LIMIT_BYTES);
+    });
+
+    it('keeps an upload that fills the space left exactly', async () => {
+      const recorded = await recordContentAsset(
+        tenant().id,
+        upload,
+        stored.sizeBytes + upload.sizeBytes,
+      );
+
+      expect(recorded).toMatchObject(upload);
+    });
+
+    it('takes back an upload that would exceed it and returns nothing', async () => {
+      const recorded = await recordContentAsset(
+        tenant().id,
+        upload,
+        stored.sizeBytes + upload.sizeBytes - 1,
+      );
+
+      expect(recorded).toBeUndefined();
+      await expect(
+        readTestContentAssets(db(), tenant().id),
+      ).resolves.toMatchObject([stored]);
+    });
+
+    it('counts only the tenant’s own files', async () => {
+      const { id: otherTenantId } = await insertTestTenant(db());
+
+      const recorded = await recordContentAsset(
+        otherTenantId,
+        upload,
+        upload.sizeBytes,
+      );
+
+      expect(recorded).toMatchObject(upload);
+    });
   });
 
   describe('beside another tenant', () => {
@@ -61,7 +123,7 @@ describe(recordContentAsset, () => {
     });
 
     it('lists the upload in Media for its tenant and never for another', async () => {
-      const { id } = await recordContentAsset(
+      const { id } = await recordWithinLimit(
         tenant().id,
         buildTestContentAssetUpload(),
       );
@@ -79,7 +141,7 @@ describe(recordContentAsset, () => {
     });
 
     it('is fetched by its id for its tenant and never for another', async () => {
-      const recorded = await recordContentAsset(
+      const recorded = await recordWithinLimit(
         tenant().id,
         buildTestContentAssetUpload(),
       );

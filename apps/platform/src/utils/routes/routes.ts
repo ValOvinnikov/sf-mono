@@ -36,6 +36,7 @@ export const adminRoutes = {
   noAccess: (reason: TNoAccessReason) =>
     `/no-access?${new URLSearchParams({ [NO_ACCESS_SEARCH_PARAM.REASON]: reason })}`,
   adminInvite: () => '/api/admin-invite',
+  mediaUpload: () => '/api/content/media-upload',
   signUp: () => '/signup',
   onboarding: () => '/onboarding',
   tenants: ({

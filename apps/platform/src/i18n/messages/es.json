@@ -1304,6 +1304,9 @@
     "emailLogoSvg": "No se admiten logotipos SVG: Gmail, Outlook y Yahoo no muestran SVG en el correo, así que llegaría como una imagen ausente.",
     "emailLogoWebp": "No se admiten logotipos WebP: demasiados clientes de correo no muestran WebP de forma fiable.",
     "emailLogoTypeUnsupported": "Elija una imagen PNG, JPEG o GIF.",
+    "mediaTypeUnsupported": "Elija una imagen JPEG, PNG, WebP, AVIF, GIF o SVG.",
+    "storageFull": "Su almacenamiento está lleno. Elimine las imágenes que no use o cambie a un plan mayor.",
+    "uploadNotOurs": "No se encontró esa subida. Inténtelo de nuevo.",
     "uploadFailed": "No se pudo subir {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelva a intentarlo.",
     "removeFailed": "No se pudo quitar {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelva a intentarlo."
   },
@@ -3200,6 +3203,7 @@
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
+    "generateFrom": "Generar a partir de {source}",
     "dateLabel": "Fecha",
     "timeLabel": "Hora",
     "clear": "Borrar",

@@ -1,10 +1,4 @@
-export const MOCK_MIME_TYPE = {
-  PNG: 'image/png',
-  JPEG: 'image/jpeg',
-  GIF: 'image/gif',
-  WEBP: 'image/webp',
-  SVG: 'image/svg+xml',
-} as const;
+import sharp from 'sharp';
 
 export const buildPngBuffer = (width: number, height: number): Buffer => {
   const buffer = Buffer.alloc(33);
@@ -17,3 +11,16 @@ export const buildPngBuffer = (width: number, height: number): Buffer => {
   buffer[25] = 6;
   return buffer;
 };
+
+export const MOCK_JPEG_WIDTH = 48;
+export const MOCK_JPEG_HEIGHT = 32;
+
+export const buildMockJpegBuffer = (
+  width = MOCK_JPEG_WIDTH,
+  height = MOCK_JPEG_HEIGHT,
+  orientation = 1,
+): Promise<Buffer> =>
+  sharp({ create: { width, height, channels: 3, background: '#336699' } })
+    .jpeg()
+    .withMetadata({ orientation })
+    .toBuffer();
