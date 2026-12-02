@@ -1,5 +1,6 @@
+import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { CONTENT_COPY, POST_SUMMARY_FIELD } from '@shinefold/db/constants';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { userPersonalColumns } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import * as schema from '@shinefold/db/schema';
 import type { TUser } from '@shinefold/db/schema';
@@ -34,7 +35,7 @@ vi.mock('@shinefold/db/client');
 
 const { db, tenant } = useContentDocumentTestDb();
 let saver: TUser;
-const KEPT_FIELDS = [POST_SUMMARY_FIELD];
+const KEPT_FIELDS = [POST_TAKEAWAYS_FIELD];
 
 beforeEach(async () => {
   saver = await insertTestUser(

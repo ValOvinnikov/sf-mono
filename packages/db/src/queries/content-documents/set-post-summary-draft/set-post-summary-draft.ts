@@ -1,7 +1,8 @@
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
+import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
 import type { TPostTakeaways } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { CONTENT_COPY, POST_SUMMARY_FIELD } from '@shinefold/db/constants';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
@@ -41,7 +42,7 @@ export async function setPostSummaryDraft(
     db
       .update(contentDocuments)
       .set({
-        draft: sql`jsonb_set(${currentCopy()}, ${sqlTextArray([POST_SUMMARY_FIELD])}, ${sql.param(takeaways, contentDocuments.draft)}::jsonb)`,
+        draft: sql`jsonb_set(${currentCopy()}, ${sqlTextArray([POST_TAKEAWAYS_FIELD])}, ${sql.param(takeaways, contentDocuments.draft)}::jsonb)`,
         updatedAt: new Date(),
       })
       .where(livePost(tenantId, postId))

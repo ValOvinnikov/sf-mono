@@ -22,6 +22,7 @@ export * from './marker-field';
 export * from './media-order-field';
 export * from './modules-field';
 export * from './option-subset';
+export * from './post-takeaways-field';
 export * from './price-period-wording-field';
 export * from './reference-fields';
 export * from './seo-field';
