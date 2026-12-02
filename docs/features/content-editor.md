@@ -137,6 +137,15 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   role.
 - An archived tenant fails `requireTenantMembership`, so its operator content
   routes answer 404, and the operator sidebar offers no More there.
+- The worker's daily trash sweep (`GET /api/content-trash-sweep`) deletes
+  documents and images trashed more than 30 days ago; an image goes row first,
+  then its Blob file, and a failed file delete is logged
+  (`content_trash.file_delete_failed`) without stopping the rest. The same
+  sweep deletes files under `tenants/<tenantId>/media/` uploaded more than a
+  day ago that no asset row holds, paging through the Blob listing; brand and
+  email logos under `tenants/` are left alone. Without `BLOB_READ_WRITE_TOKEN`
+  it still expires documents and logs `content_trash.blob_not_configured`
+  instead of the image steps.
 
 ## Entry points
 
