@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse guard for the read-only subagents (reviewer,
-# correctness-reviewer, a11y-reviewer, seo-auditor, explore, ci-watcher,
-# verify-runner) — issue #425 — reused for Bash-mutation denial by
+# correctness-reviewer, a11y-reviewer, seo-auditor, migration-reviewer,
+# explore, ci-watcher, verify-runner) — issue #425 — reused for Bash-mutation denial by
 # test-writer (#396), which isn't fully read-only.
 #
 # Wired in each agent's frontmatter, so it fires ONLY for that agent's Bash
@@ -77,6 +77,10 @@ DENY_PREFIXES=(
   "pnpm install"
   "pnpm create"
   "pnpm typegen"
+  "pnpm gen:ui-index"
+  "pnpm gen:const-index"
+  "pnpm gen:migration-ids"
+  "pnpm check:file-size --update"
   "pnpm format"
   "npx sanity"
   "drizzle-kit"

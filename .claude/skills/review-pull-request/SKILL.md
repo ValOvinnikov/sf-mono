@@ -125,7 +125,7 @@ also named as `TOUCHED_BASE_REF=origin/<baseRefName>` for the scripts.
   criteria verbatim — skipped under `develop-feature` §6's rule (every
   changed file is styling, copy, a story or a doc), in which case
   `reviewer`'s prompt says so.
-- **`a11y-reviewer`** and **`seo-auditor`** under the same rules as
+- **`a11y-reviewer`**, **`seo-auditor`** and **`migration-reviewer`** under the same rules as
   `develop-feature` §6.
 
 ## 5. Verify the findings yourself
