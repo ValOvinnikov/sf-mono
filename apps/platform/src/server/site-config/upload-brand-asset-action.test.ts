@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { BLOB_ACCESS } from '@platform/constants/blob';
 import {
   UPLOAD_REFUSAL,
   IMAGE_CONTENT_TYPE,
@@ -201,7 +202,7 @@ describe(uploadBrandAssetAction, () => {
       `tenants/${MOCK_TENANT_ID}/${brandAssetKindSchema.enum.logo}.${MOCK_VALIDATED_UPLOAD.extension}`,
       MOCK_VALIDATED_UPLOAD.buffer,
       {
-        access: 'public',
+        access: BLOB_ACCESS.PUBLIC,
         addRandomSuffix: true,
         contentType: IMAGE_CONTENT_TYPE.PNG,
         token: MOCK_BLOB_TOKEN,

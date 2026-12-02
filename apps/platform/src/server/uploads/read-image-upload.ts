@@ -23,6 +23,9 @@ type TReadImageUploadResult = TResult<
   TUploadFailure
 >;
 
+// EXIF orientations 5 to 8 turn the image a quarter, so it displays with its stored width and height swapped.
+const FIRST_QUARTER_TURN_ORIENTATION = 5;
+
 // Reads the real bytes: a browser-reported `type` and `size` are attacker-controlled.
 export const readImageUpload = async (
   file: Blob,
@@ -47,8 +50,14 @@ export const readImageUpload = async (
   const buffer = Buffer.from(await file.arrayBuffer());
 
   try {
-    const { type, width, height } = imageSize(buffer);
-    return okResult({ buffer, type, width, height });
+    const { type, width, height, orientation = 1 } = imageSize(buffer);
+    const isQuarterTurned = orientation >= FIRST_QUARTER_TURN_ORIENTATION;
+    return okResult({
+      buffer,
+      type,
+      width: isQuarterTurned ? height : width,
+      height: isQuarterTurned ? width : height,
+    });
   } catch {
     return errorResult({
       outcome: ACTION_OUTCOME.REFUSED,

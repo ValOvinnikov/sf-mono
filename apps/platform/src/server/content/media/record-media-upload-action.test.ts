@@ -4,21 +4,23 @@ import { requireTenantMembership } from '@platform/server/auth/require-tenant-me
 import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
 import {
-  buildJpegBuffer,
-  DENIED_MEDIA_UPLOADER_CASES,
-  MOCK_MEDIA_HEIGHT,
-  MOCK_MEDIA_WIDTH,
+  MOCK_DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_FILENAME,
-  MOCK_MEDIA_SVG,
   MOCK_REWRITTEN_FILENAME,
+  MOCK_SAME_LENGTH_SCRIPTED_SVG,
   MOCK_SVG_VIEWBOX_HEIGHT,
   MOCK_SVG_VIEWBOX_WIDTH,
   mockBlobUrl,
-  mockContentEditorContext,
   mockMediaHeadResult,
 } from '@platform/testing/media/fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { buildPngBuffer } from '@platform/testing/upload/fixtures';
+import {
+  buildMockJpegBuffer,
+  buildPngBuffer,
+  MOCK_JPEG_HEIGHT,
+  MOCK_JPEG_WIDTH,
+} from '@platform/testing/upload/fixtures';
 import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
 import { logger } from '@platform/utils/logger/logger';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
@@ -63,6 +65,7 @@ const { mediaUploadBytes, mediaStorageBytes } =
 const fetchMock = vi.fn();
 const MOCK_BITMAP_SIGNATURE = 'BM';
 const MOCK_SCRIPT_TAG = '<script';
+const MOCK_QUARTER_TURN_ORIENTATION = 6;
 const UPLOAD_NOT_OURS_FAILURE = {
   outcome: ACTION_OUTCOME.REFUSED,
   reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
@@ -82,7 +85,7 @@ describe(recordMediaUploadAction, () => {
   let jpeg: Buffer;
 
   beforeAll(async () => {
-    jpeg = await buildJpegBuffer();
+    jpeg = await buildMockJpegBuffer();
   });
 
   beforeEach(() => {
@@ -117,19 +120,32 @@ describe(recordMediaUploadAction, () => {
     it('records it with its real size, dimensions, filename and blur', async () => {
       await recordUpload(url);
 
-      const [[tenantId, { blurPlaceholder, ...upload }] = []] =
+      const [[tenantId, { blurPlaceholder, ...upload }, storageLimit] = []] =
         recordContentAssetMock.mock.calls;
       expect(tenantId).toBe(MOCK_TENANT_ID);
       expect(upload).toEqual({
         url,
         mediaType: IMAGE_CONTENT_TYPE.JPEG,
         sizeBytes: jpeg.byteLength,
-        width: MOCK_MEDIA_WIDTH,
-        height: MOCK_MEDIA_HEIGHT,
+        width: MOCK_JPEG_WIDTH,
+        height: MOCK_JPEG_HEIGHT,
         originalFilename: MOCK_MEDIA_FILENAME,
         createdBy: userId,
       });
+      expect(storageLimit).toBe(mediaStorageBytes);
       expect(blurPlaceholder.startsWith(BLUR_PLACEHOLDER_PREFIX)).toBe(true);
+    });
+
+    it('refuses it and deletes it when a racing upload filled the storage first', async () => {
+      recordContentAssetMock.mockResolvedValueOnce(undefined);
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.STORAGE_FULL,
+      });
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
     });
 
     it('returns the recorded image and keeps its file', async () => {
@@ -159,28 +175,66 @@ describe(recordMediaUploadAction, () => {
     });
   });
 
-  it('records an SVG sanitised, sized from its viewBox, with no blur', async () => {
-    const { url } = storeUpload(
-      Buffer.from(MOCK_MEDIA_SVG),
-      IMAGE_CONTENT_TYPE.SVG,
+  it('records a phone photo turned a quarter with its displayed width and height', async () => {
+    const rotated = await buildMockJpegBuffer(
+      MOCK_JPEG_WIDTH,
+      MOCK_JPEG_HEIGHT,
+      MOCK_QUARTER_TURN_ORIENTATION,
     );
+    const { url } = storeUpload(rotated, IMAGE_CONTENT_TYPE.JPEG);
 
     await recordUpload(url);
 
-    const [written] = vi.mocked(put).mock.calls.map(([, body]) => String(body));
-    const [[, upload] = []] = recordContentAssetMock.mock.calls;
-    expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
-    expect(upload).toEqual({
-      url: MOCK_REWRITTEN_URL,
-      mediaType: IMAGE_CONTENT_TYPE.SVG,
-      sizeBytes: Buffer.byteLength(written ?? ''),
-      width: MOCK_SVG_VIEWBOX_WIDTH,
-      height: MOCK_SVG_VIEWBOX_HEIGHT,
-      blurPlaceholder: null,
-      originalFilename: MOCK_MEDIA_FILENAME,
-      createdBy: userId,
+    const [[, { width, height }] = []] = recordContentAssetMock.mock.calls;
+    expect({ width, height }).toEqual({
+      width: MOCK_JPEG_HEIGHT,
+      height: MOCK_JPEG_WIDTH,
     });
-    expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+  });
+
+  describe('for an SVG whose sanitised markup is as long as the upload', () => {
+    let url: string;
+
+    beforeEach(() => {
+      ({ url } = storeUpload(
+        Buffer.from(MOCK_SAME_LENGTH_SCRIPTED_SVG),
+        IMAGE_CONTENT_TYPE.SVG,
+      ));
+    });
+
+    it('deletes both copies when recording fails', async () => {
+      recordContentAssetMock.mockRejectedValueOnce(
+        new Error(MOCK_MEDIA_FILENAME),
+      );
+
+      await recordUpload(url);
+
+      expect(vi.mocked(del).mock.calls.map(([deleted]) => deleted)).toEqual([
+        url,
+        MOCK_REWRITTEN_URL,
+      ]);
+    });
+
+    it('records the sanitised copy, sized from its viewBox, with no blur', async () => {
+      await recordUpload(url);
+
+      const [written] = vi
+        .mocked(put)
+        .mock.calls.map(([, body]) => String(body));
+      const [[, upload] = []] = recordContentAssetMock.mock.calls;
+      expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
+      expect(upload).toEqual({
+        url: MOCK_REWRITTEN_URL,
+        mediaType: IMAGE_CONTENT_TYPE.SVG,
+        sizeBytes: Buffer.byteLength(written ?? ''),
+        width: MOCK_SVG_VIEWBOX_WIDTH,
+        height: MOCK_SVG_VIEWBOX_HEIGHT,
+        blurPlaceholder: null,
+        originalFilename: MOCK_MEDIA_FILENAME,
+        createdBy: userId,
+      });
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+    });
   });
 
   it.each([
@@ -285,7 +339,7 @@ describe(recordMediaUploadAction, () => {
     });
   });
 
-  it.each(DENIED_MEDIA_UPLOADER_CASES)(
+  it.each(MOCK_DENIED_MEDIA_UPLOADER_CASES)(
     '404s for $scenario and records nothing',
     async ({ context }) => {
       vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);

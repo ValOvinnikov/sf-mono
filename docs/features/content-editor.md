@@ -18,6 +18,9 @@ code:
   - apps/platform/src/server/content/media/**
   - apps/platform/src/server/uploads/**
   - apps/platform/src/constants/media.ts
+  - apps/platform/src/constants/blob.ts
+  - apps/platform/src/server/blob/put-public-blob.ts
+  - apps/platform/src/utils/refused-outcome/**
   - apps/platform/src/utils/media-*/**
 epics: [8390, 8392]
 ---
@@ -127,22 +130,27 @@ refused (with its catalogue line) or failed.
   content editor of a live Postgres site, for a path under
   `tenants/<tenantId>/media/` and a declared size within the plan's
   `mediaUploadBytes` and what is left of `mediaStorageBytes`. The token allows
-  the six `ACCEPTED_MEDIA_TYPES` up to the per-upload limit. No upload-completed
-  webhook is used.
+  the six `ACCEPTED_MEDIA_TYPES` up to the smaller of the two. No
+  upload-completed webhook is used.
 - **Record** — the action re-runs the gate, confirms with `head` that the URL
   is in our store under this tenant's media folder (else `UPLOAD_NOT_OURS`,
   and the file is left alone), downloads it and decides from its bytes: the
   type, the size against the per-upload limit and the storage left, each side
-  at most `MEDIA_MAX_DIMENSION_PX`. An SVG is sanitised; a file whose bytes or
-  served type change is written again and the original deleted. A raster image
-  gets a 16 px WebP blur placeholder from `sharp`, whose input-pixel limit
-  refuses a decompression bomb. The row is written with
-  `recordContentAsset`, the filename trimmed to its last segment and
-  `MEDIA_FILENAME_MAX_LENGTH`. Any refusal after the ownership check deletes the
-  upload; a file left unrecorded is removed by the daily sweep.
+  at most `MEDIA_MAX_DIMENSION_PX`. Only the folder and a single segment are
+  checked, since Blob adds a random suffix to the name. An SVG is always
+  written again sanitised, and a raster file whose served type is wrong is
+  written again; the original is then deleted. A JPEG's EXIF orientation 5–8
+  swaps its recorded width and height. A raster image gets a 16 px WebP blur
+  placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
+  decompression bomb. `recordContentAsset` writes the row and takes it back
+  when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
+  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
+  after the ownership check deletes every copy written; a file left unrecorded
+  is removed by the daily sweep.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
-  in `server/uploads/image-format.ts`, `sanitizeSvgMarkup` and
-  `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
+  in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
+  `refusedOutcome` and `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
   stay brand-only.
 
 ## Data

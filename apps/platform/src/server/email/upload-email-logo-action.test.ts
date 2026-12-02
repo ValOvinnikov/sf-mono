@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { BLOB_ACCESS } from '@platform/constants/blob';
 import { UPLOAD_REFUSAL, IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
 import {
@@ -107,7 +108,7 @@ describe(uploadEmailLogoAction, () => {
       `tenants/${MOCK_TENANT_ID}/email-logo.png`,
       MOCK_LOGO_BYTES,
       {
-        access: 'public',
+        access: BLOB_ACCESS.PUBLIC,
         addRandomSuffix: true,
         contentType: IMAGE_CONTENT_TYPE.PNG,
         token: MOCK_BLOB_TOKEN,
@@ -137,7 +138,7 @@ describe(uploadEmailLogoAction, () => {
       `tenants/${MOCK_TENANT_ID}/email-logo-magic_link.png`,
       MOCK_LOGO_BYTES,
       {
-        access: 'public',
+        access: BLOB_ACCESS.PUBLIC,
         addRandomSuffix: true,
         contentType: IMAGE_CONTENT_TYPE.PNG,
         token: MOCK_BLOB_TOKEN,

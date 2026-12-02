@@ -8,9 +8,11 @@ import { env } from '@platform/utils/env/env';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { toMediaFilename } from '@platform/utils/media-blob-path/media-blob-path';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
+import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
 import { findOwnedMediaBlob } from './find-owned-media-blob';
@@ -29,12 +31,6 @@ const recordMediaUploadInputSchema = z.object({
   filename: z.string(),
 });
 
-const refused = (
-  reason:
-    | typeof UPLOAD_REFUSAL.UPLOADS_NOT_CONFIGURED
-    | typeof UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
-): TUploadFailure => ({ outcome: ACTION_OUTCOME.REFUSED, reason });
-
 export const recordMediaUploadAction = async (
   tenantId: string,
   url: string,
@@ -42,10 +38,10 @@ export const recordMediaUploadAction = async (
 ): Promise<TRecordMediaUploadResult> => {
   const allowance = await resolveMediaUploadAllowance(tenantId);
   const token = env.BLOB_READ_WRITE_TOKEN;
-  if (!token) return refused(UPLOAD_REFUSAL.UPLOADS_NOT_CONFIGURED);
+  if (!token) return refusedOutcome(UPLOAD_REFUSAL.UPLOADS_NOT_CONFIGURED);
 
   const input = recordMediaUploadInputSchema.safeParse({ url, filename });
-  if (!input.success) return refused(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
+  if (!input.success) return refusedOutcome(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
 
   const logContext = { tenantId: allowance.tenantId, url: input.data.url };
   const blob = await findOwnedMediaBlob(
@@ -58,18 +54,31 @@ export const recordMediaUploadAction = async (
       ...logContext,
       reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
     });
-    return refused(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
+    return refusedOutcome(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
   }
-  const deleteUpload = () =>
-    deleteBlobBestEffort(blob.url, MEDIA_LOG.UPLOAD_DELETE_FAILED, logContext);
+  const storedUrls = new Set([blob.url]);
+  const deleteStored = (keptUrl?: string) =>
+    Promise.all(
+      [...storedUrls]
+        .filter((storedUrl) => storedUrl !== keptUrl)
+        .map((storedUrl) =>
+          deleteBlobBestEffort(
+            storedUrl,
+            MEDIA_LOG.UPLOAD_DELETE_FAILED,
+            logContext,
+          ),
+        ),
+    );
+  const refuse = async (failure: TUploadFailure) => {
+    await deleteStored();
+    logger.warn(MEDIA_LOG.UPLOAD_REFUSED, { ...logContext, ...failure });
+    return failure;
+  };
 
   try {
     const stored = await storeMediaUpload(blob, allowance, token);
-    if (!stored.ok) {
-      await deleteUpload();
-      logger.warn(MEDIA_LOG.UPLOAD_REFUSED, { ...logContext, ...stored.error });
-      return stored.error;
-    }
+    if (!stored.ok) return await refuse(stored.error);
+    storedUrls.add(stored.data.url);
 
     const asset = await queries.contentAssets.recordContentAsset(
       allowance.tenantId,
@@ -80,8 +89,12 @@ export const recordMediaUploadAction = async (
           toMediaFilename(blob.pathname),
         createdBy: allowance.userId,
       },
+      allowance.storageLimitBytes,
     );
-    if (asset.url !== blob.url) await deleteUpload();
+    if (!asset) {
+      return await refuse(refusedOutcome(UPLOAD_REFUSAL.STORAGE_FULL));
+    }
+    await deleteStored(asset.url);
     logger.info(MEDIA_LOG.UPLOAD_RECORDED, {
       ...logContext,
       assetId: asset.id,
@@ -96,7 +109,7 @@ export const recordMediaUploadAction = async (
       ...logContext,
       ...toLoggableError(error),
     });
-    await deleteUpload();
-    return { outcome: ACTION_OUTCOME.SERVER_ERROR };
+    await deleteStored();
+    return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
   }
 };

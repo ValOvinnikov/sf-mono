@@ -1,5 +1,6 @@
 'use client';
 
+import { BLOB_ACCESS } from '@platform/constants/blob';
 import {
   MEDIA_UPLOAD_BATCH_FILES,
   MEDIA_UPLOAD_PHASE,
@@ -50,7 +51,7 @@ export const useMediaUpload = ({
   const uploadOne = async ({ id, file }: TQueuedFile) => {
     try {
       const blob = await upload(mediaBlobPathname(tenantId, file.name), file, {
-        access: 'public',
+        access: BLOB_ACCESS.PUBLIC,
         contentType: file.type,
         handleUploadUrl: adminRoutes.mediaUpload(),
         clientPayload: serializeMediaUploadPayload({

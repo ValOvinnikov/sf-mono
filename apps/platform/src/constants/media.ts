@@ -21,10 +21,6 @@ export const MEDIA_FILENAME_MAX_LENGTH = 200;
 // Fits the blur placeholder well under 1 KB as a WebP `data:` URL.
 export const MEDIA_BLUR_PLACEHOLDER_PX = 16;
 
-export const BLOB_UPLOAD_EVENT = {
-  GENERATE_CLIENT_TOKEN: 'blob.generate-client-token',
-} as const;
-
 export const MEDIA_UPLOAD_PHASE = {
   UPLOADING: 'UPLOADING',
   PROCESSING: 'PROCESSING',

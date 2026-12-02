@@ -1,17 +1,15 @@
-import {
-  ACCEPTED_MEDIA_TYPES,
-  BLOB_UPLOAD_EVENT,
-} from '@platform/constants/media';
+import { BLOB_UPLOAD_EVENT } from '@platform/constants/blob';
+import { ACCEPTED_MEDIA_TYPES } from '@platform/constants/media';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
 import { MOCK_PLATFORM_ORIGIN } from '@platform/testing/auth/fixtures';
 import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
 import {
-  DENIED_MEDIA_UPLOADER_CASES,
+  MOCK_DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_FILENAME,
-  mockContentEditorContext,
 } from '@platform/testing/media/fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
@@ -72,7 +70,7 @@ const requestToken = ({
     }),
   );
 
-describe('media upload route', () => {
+describe(POST, () => {
   beforeEach(() => {
     Object.assign(mockedEnv, { BLOB_READ_WRITE_TOKEN: MOCK_BLOB_TOKEN });
     vi.mocked(requireTenantMembership).mockResolvedValue(editorContext);
@@ -87,20 +85,36 @@ describe('media upload route', () => {
     await expect(response.json()).resolves.toEqual(MOCK_CLIENT_TOKEN);
   });
 
-  it('limits the token to the accepted images and the plan’s upload size', async () => {
-    await requestToken();
-
-    const [options] = vi
-      .mocked(handleUpload)
-      .mock.calls.map(([uploadOptions]) => uploadOptions);
-    await expect(
-      options?.onBeforeGenerateToken(MOCK_PATHNAME, null, false),
-    ).resolves.toEqual({
-      allowedContentTypes: [...ACCEPTED_MEDIA_TYPES],
+  it.each([
+    {
+      scenario: 'the plan’s upload size',
+      used: 0,
       maximumSizeInBytes: mediaUploadBytes,
-      addRandomSuffix: true,
-    });
-  });
+    },
+    {
+      scenario: 'the storage left when that is smaller',
+      used: mediaStorageBytes - 1,
+      maximumSizeInBytes: 1,
+    },
+  ])(
+    'limits the token to the accepted images and $scenario',
+    async ({ used, maximumSizeInBytes }) => {
+      sumStorageBytesMock.mockResolvedValueOnce(used);
+
+      await requestToken();
+
+      const [options] = vi
+        .mocked(handleUpload)
+        .mock.calls.map(([uploadOptions]) => uploadOptions);
+      await expect(
+        options?.onBeforeGenerateToken(MOCK_PATHNAME, null, false),
+      ).resolves.toEqual({
+        allowedContentTypes: [...ACCEPTED_MEDIA_TYPES],
+        maximumSizeInBytes,
+        addRandomSuffix: true,
+      });
+    },
+  );
 
   it.each([
     {
@@ -150,7 +164,7 @@ describe('media upload route', () => {
     expect(handleUpload).not.toHaveBeenCalled();
   });
 
-  it.each(DENIED_MEDIA_UPLOADER_CASES)(
+  it.each(MOCK_DENIED_MEDIA_UPLOADER_CASES)(
     '404s for $scenario',
     async ({ context }) => {
       vi.mocked(requireTenantMembership).mockResolvedValueOnce(context);

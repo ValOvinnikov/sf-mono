@@ -14,18 +14,19 @@ import {
   type TImageFormat,
 } from '@platform/server/uploads/image-format';
 import { readImageUpload } from '@platform/server/uploads/read-image-upload';
-import { sanitizeSvgMarkup } from '@platform/server/uploads/sanitize-svg-markup';
+import {
+  readSanitizedSvg,
+  type TImageDimensions,
+} from '@platform/server/uploads/read-sanitized-svg';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
-import { ACTION_OUTCOME, isOutcomeRefused } from '@shinefold/config';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
+import { isOutcomeRefused } from '@shinefold/config';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
-import { imageSize } from 'image-size';
 import { values } from 'remeda';
 
 import { buildMediaBlurPlaceholder } from './media-blur-placeholder';
-
-type TImageDimensions = { width: number; height: number };
 
 export type TInspectedMediaFile = TImageFormat &
   TImageDimensions & {
@@ -33,33 +34,15 @@ export type TInspectedMediaFile = TImageFormat &
     blurPlaceholder: TMaybeNull<string>;
   };
 
-const MEDIA_IMAGE_TYPES = values(DETECTED_IMAGE_TYPE);
+type TMediaImage = { bytes: Buffer; dimensions: TMaybeNull<TImageDimensions> };
 
-const refused = (
-  reason:
-    | typeof UPLOAD_REFUSAL.UNREADABLE_IMAGE
-    | typeof UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED,
-) => errorResult<TUploadFailure>({ outcome: ACTION_OUTCOME.REFUSED, reason });
+const MEDIA_IMAGE_TYPES = values(DETECTED_IMAGE_TYPE);
 
 const isUnreadableRefusal = (failure: TUploadFailure): boolean =>
   isOutcomeRefused(failure) &&
   failure.reason === UPLOAD_REFUSAL.UNREADABLE_IMAGE;
 
-const sanitizeSvg = async (buffer: Buffer): Promise<TMaybeNull<Buffer>> => {
-  const clean = await sanitizeSvgMarkup(buffer.toString('utf-8'));
-  return clean ? Buffer.from(clean, 'utf-8') : null;
-};
-
-const measureSvg = (bytes: Buffer): TMaybeNull<TImageDimensions> => {
-  try {
-    const { width, height } = imageSize(bytes);
-    return { width, height };
-  } catch {
-    return null;
-  }
-};
-
-const isWithinDimensionBounds = (width: number, height: number): boolean =>
+const isWithinDimensionBounds = ({ width, height }: TImageDimensions) =>
   Math.max(width, height) <= MEDIA_MAX_DIMENSION_PX;
 
 export const inspectMediaFile = async (
@@ -74,25 +57,30 @@ export const inspectMediaFile = async (
   );
   if (!read.ok) {
     return isUnreadableRefusal(read.error)
-      ? refused(UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED)
+      ? errorResult(refusedOutcome(UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED))
       : read;
   }
   const { buffer, type, width, height } = read.data;
 
   const format = toAcceptedImageFormat(type, MEDIA_IMAGE_TYPES);
-  if (!format) return refused(UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED);
+  if (!format) {
+    return errorResult(refusedOutcome(UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED));
+  }
   const isSvg = format.extension === DETECTED_IMAGE_TYPE.SVG;
 
-  const bytes = isSvg ? await sanitizeSvg(buffer) : buffer;
-  if (!bytes) return refused(UPLOAD_REFUSAL.UNREADABLE_IMAGE);
-  const size = isSvg ? measureSvg(bytes) : { width, height };
-  if (!size || size.width < 1 || size.height < 1) {
-    return refused(UPLOAD_REFUSAL.UNREADABLE_IMAGE);
+  const image: TMaybeNull<TMediaImage> = isSvg
+    ? await readSanitizedSvg(buffer)
+    : { bytes: buffer, dimensions: { width, height } };
+  if (!image?.dimensions) {
+    return errorResult(refusedOutcome(UPLOAD_REFUSAL.UNREADABLE_IMAGE));
   }
-  if (!isWithinDimensionBounds(size.width, size.height)) {
+  const { bytes, dimensions } = image;
+  if (Math.min(dimensions.width, dimensions.height) < 1) {
+    return errorResult(refusedOutcome(UPLOAD_REFUSAL.UNREADABLE_IMAGE));
+  }
+  if (!isWithinDimensionBounds(dimensions)) {
     return errorResult({
-      outcome: ACTION_OUTCOME.REFUSED,
-      reason: UPLOAD_REFUSAL.IMAGE_TOO_LARGE,
+      ...refusedOutcome(UPLOAD_REFUSAL.IMAGE_TOO_LARGE),
       values: { size: MEDIA_MAX_DIMENSION_PX },
     });
   }
@@ -101,5 +89,5 @@ export const inspectMediaFile = async (
   if (sizeRefusal) return errorResult(sizeRefusal);
 
   const blurPlaceholder = isSvg ? null : await buildMediaBlurPlaceholder(bytes);
-  return okResult({ ...format, bytes, ...size, blurPlaceholder });
+  return okResult({ ...format, bytes, ...dimensions, blurPlaceholder });
 };

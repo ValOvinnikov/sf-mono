@@ -14,6 +14,7 @@ export const buildMediaBlurPlaceholder = async (
   image: Buffer,
 ): Promise<string> => {
   const placeholder = await sharp(image, { limitInputPixels: MAX_INPUT_PIXELS })
+    .rotate()
     .resize(MEDIA_BLUR_PLACEHOLDER_PX, MEDIA_BLUR_PLACEHOLDER_PX, {
       fit: 'inside',
     })

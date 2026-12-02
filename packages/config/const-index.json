@@ -10206,6 +10206,22 @@
         "file": "apps/platform/src/constants/billing.ts"
       }
     ],
+    "public": [
+      {
+        "ref": "BLOB_ACCESS.PUBLIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/blob",
+        "file": "apps/platform/src/constants/blob.ts"
+      }
+    ],
+    "blob.generate-client-token": [
+      {
+        "ref": "BLOB_UPLOAD_EVENT.GENERATE_CLIENT_TOKEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/blob",
+        "file": "apps/platform/src/constants/blob.ts"
+      }
+    ],
     "GHOST": [
       {
         "ref": "BUTTON_VARIANT.GHOST",
@@ -12048,14 +12064,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/media-query",
         "file": "apps/platform/src/constants/media-query.ts"
-      }
-    ],
-    "blob.generate-client-token": [
-      {
-        "ref": "BLOB_UPLOAD_EVENT.GENERATE_CLIENT_TOKEN",
-        "scope": "app:platform",
-        "from": "@platform/constants/media",
-        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "UPLOADING": [

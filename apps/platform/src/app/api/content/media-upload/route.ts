@@ -1,8 +1,5 @@
-import {
-  ACCEPTED_MEDIA_TYPES,
-  BLOB_UPLOAD_EVENT,
-  MEDIA_LOG,
-} from '@platform/constants/media';
+import { BLOB_UPLOAD_EVENT } from '@platform/constants/blob';
+import { ACCEPTED_MEDIA_TYPES, MEDIA_LOG } from '@platform/constants/media';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import {
   refuseMediaUploadSize,
@@ -14,6 +11,7 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { isMediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { parseMediaUploadPayload } from '@platform/utils/media-upload-payload/media-upload-payload';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME, HTTP_STATUS } from '@shinefold/config';
 import { handleUpload } from '@vercel/blob/client';
 import { NextResponse } from 'next/server';
@@ -31,19 +29,13 @@ const tokenRequestSchema = z.object({
 const refused = (failure: TUploadFailure, status: number): NextResponse =>
   NextResponse.json(failure, { status });
 
-const UPLOAD_NOT_OURS_FAILURE: TUploadFailure = {
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
-};
+const UPLOAD_NOT_OURS_FAILURE = refusedOutcome(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
 
 export async function POST(request: Request): Promise<NextResponse> {
   const token = env.BLOB_READ_WRITE_TOKEN;
   if (!token) {
     return refused(
-      {
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: UPLOAD_REFUSAL.UPLOADS_NOT_CONFIGURED,
-      },
+      refusedOutcome(UPLOAD_REFUSAL.UPLOADS_NOT_CONFIGURED),
       HTTP_STATUS.SERVICE_UNAVAILABLE,
     );
   }
@@ -59,7 +51,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const allowance = await resolveMediaUploadAllowance(upload.tenantId);
-  const { tenantId, uploadLimitBytes } = allowance;
+  const { tenantId, uploadLimitBytes, remainingBytes } = allowance;
   if (!isMediaBlobPathname(tenantId, parsed.data.payload.pathname)) {
     return refused(UPLOAD_NOT_OURS_FAILURE, HTTP_STATUS.BAD_REQUEST);
   }
@@ -76,7 +68,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       body: parsed.data,
       onBeforeGenerateToken: async () => ({
         allowedContentTypes: [...ACCEPTED_MEDIA_TYPES],
-        maximumSizeInBytes: uploadLimitBytes,
+        maximumSizeInBytes: Math.min(uploadLimitBytes, remainingBytes),
         addRandomSuffix: true,
       }),
     });

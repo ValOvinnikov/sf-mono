@@ -12,6 +12,7 @@ const mediaBlobPrefix = (tenantId: string): string =>
 export const mediaBlobPathname = (tenantId: string, name: string): string =>
   `${mediaBlobPrefix(tenantId)}${toMediaFilename(name)}`;
 
+// Blob adds a random suffix to the stored name, so only the folder and a single segment are checked, never the name's length.
 export const isMediaBlobPathname = (
   tenantId: string,
   pathname: string,
@@ -19,5 +20,5 @@ export const isMediaBlobPathname = (
   const prefix = mediaBlobPrefix(tenantId);
   if (!pathname.startsWith(prefix)) return false;
   const filename = pathname.slice(prefix.length);
-  return hasLength(filename) && toMediaFilename(filename) === filename;
+  return hasLength(filename) && !PATH_SEPARATOR.test(filename);
 };

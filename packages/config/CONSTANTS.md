@@ -609,6 +609,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **UPGRADE_SEARCH_PARAM**: `PROMO`=`"promo"`, `SESSION_ID`=`"session_id"`
 - **UPGRADE_POLL**: `INTERVAL_MS`=`2000`, `MAX_TICKS`=`30`
 
+### `@platform/constants/blob` — `apps/platform/src/constants/blob.ts`
+
+- **BLOB_ACCESS**: `PUBLIC`=`"public"`
+- **BLOB_UPLOAD_EVENT**: `GENERATE_CLIENT_TOKEN`=`"blob.generate-client-token"`
+
 ### `@platform/constants/button` — `apps/platform/src/constants/button.ts`
 
 - **BUTTON_VARIANT**: `PRIMARY`, `SECONDARY`, `GHOST`, `DANGER`, `UNSTYLED`, `LINK`
@@ -804,7 +809,6 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
 
-- **BLOB_UPLOAD_EVENT**: `GENERATE_CLIENT_TOKEN`=`"blob.generate-client-token"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
 

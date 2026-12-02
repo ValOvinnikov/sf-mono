@@ -1,10 +1,12 @@
 import 'server-only';
 
+import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
+import { putPublicBlob } from '@platform/server/blob/put-public-blob';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import type { TContentAssetUpload } from '@shinefold/db/queries/content-assets/record-content-asset';
 import { okResult, type TResult } from '@shinefold/utils';
-import { type HeadBlobResult, put } from '@vercel/blob';
+import type { HeadBlobResult } from '@vercel/blob';
 
 import { inspectMediaFile } from './inspect-media-file';
 import type { TMediaUploadAllowance } from './media-upload-allowance';
@@ -22,7 +24,7 @@ const downloadBlob = async (url: string): Promise<Blob> => {
   return response.blob();
 };
 
-// The upload is rewritten when its bytes or its served type change, so the recorded URL never serves an unsanitised SVG or a mislabelled file.
+// An SVG is always rewritten sanitised, and a raster file when its served type is wrong, so the recorded URL never serves either as uploaded.
 export const storeMediaUpload = async (
   blob: HeadBlobResult,
   allowance: TMediaUploadAllowance,
@@ -33,19 +35,19 @@ export const storeMediaUpload = async (
     allowance,
   );
   if (!inspected.ok) return inspected;
-  const { bytes, contentType, width, height, blurPlaceholder } = inspected.data;
+  const { bytes, contentType, extension, width, height, blurPlaceholder } =
+    inspected.data;
 
-  const isUnchanged =
-    contentType === blob.contentType && bytes.byteLength === blob.size;
-  const url = isUnchanged
+  const isServedAsUploaded =
+    extension !== DETECTED_IMAGE_TYPE.SVG && contentType === blob.contentType;
+  const url = isServedAsUploaded
     ? blob.url
     : (
-        await put(mediaBlobPathname(allowance.tenantId, blob.pathname), bytes, {
-          access: 'public',
-          addRandomSuffix: true,
-          contentType,
-          token,
-        })
+        await putPublicBlob(
+          mediaBlobPathname(allowance.tenantId, blob.pathname),
+          bytes,
+          { contentType, token },
+        )
       ).url;
 
   return okResult({
