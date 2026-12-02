@@ -96,6 +96,7 @@ export const mockTeamViewModel = (
   graceEndsAt: undefined,
   lockedCount: 0,
   emailsLosingAccess: [],
+  hasStudioAccess: true,
   hasEditor: false,
   members: [mockTeamOwnerRow()],
   invites: [],
