@@ -5,7 +5,7 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TTakeawayGenerationClaim } from '@shinefold/db/queries/takeaway-generations/claim-takeaway-generation';
-import type { TTenantSanityContext } from '@shinefold/service';
+import type { TTenantContentContext } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import type { TTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { logger } from '@web/utils/logger/logger';
@@ -34,7 +34,7 @@ const refuseInactive = (): TSkimWriteGate =>
 const claimGeneration = async (
   postId: string,
   tenantId: string,
-  tenant: TTenantSanityContext,
+  tenant: TTenantContentContext,
 ): Promise<TSkimWriteGate> => {
   let claim: TMaybeNull<TTakeawayGenerationClaim>;
   try {

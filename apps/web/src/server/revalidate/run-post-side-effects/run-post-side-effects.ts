@@ -1,8 +1,5 @@
 import type { TMaybeUndefined } from '@shinefold/config';
-import {
-  isTenantStoreContext,
-  type TTenantContentContext,
-} from '@shinefold/service';
+import type { TTenantContentContext } from '@shinefold/service';
 import type { TPostWebhookEvent } from '@web/server/revalidate/post-webhook-event/post-webhook-event';
 import { removeDeletedPostBookmarks } from '@web/server/revalidate/remove-deleted-post-bookmarks/remove-deleted-post-bookmarks';
 import { schedulePostPurge } from '@web/server/revalidate/schedule-post-purge/schedule-post-purge';
@@ -23,8 +20,6 @@ export const runPostSideEffects = async ({
   await stampFirstPostPublished(postEvent);
   await startNewsletterPostSend(postEvent);
   await schedulePostPurge({ ...postEvent, tenant });
-  if (!tenant || !isTenantStoreContext(tenant)) {
-    startSkimGeneration({ ...postEvent, tenant });
-  }
+  startSkimGeneration({ ...postEvent, tenant });
   return bookmarksRemoved;
 };

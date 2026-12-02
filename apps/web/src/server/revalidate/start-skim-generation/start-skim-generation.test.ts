@@ -13,10 +13,15 @@ import { enqueueWorkerRun } from '@web/server/revalidate/enqueue-worker-run/enqu
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
 import { toTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import {
+  getPostPublishedAtMock,
+  hasPostTakeawaysMock,
+} from '@web/testing/server/skim/skim-service';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
+  MOCK_TENANT_STORE_CONTEXT,
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
@@ -24,20 +29,15 @@ import { after } from 'next/server';
 
 import { startSkimGeneration } from './start-skim-generation';
 
-const { getPostPublishedAtMock, hasPostTakeawaysMock, envMock, afterWork } =
-  vi.hoisted(() => ({
-    getPostPublishedAtMock: vi.fn(),
-    hasPostTakeawaysMock: vi.fn(),
-    envMock: {} as { ANTHROPIC_API_KEY?: string },
-    afterWork: [] as Promise<void>[],
-  }));
-
-vi.mock('@shinefold/service', () => ({
-  service: {
-    entities: { posts: { v1: { getPostPublishedAt: getPostPublishedAtMock } } },
-    editorial: { skim: { v1: { hasPostTakeaways: hasPostTakeawaysMock } } },
-  },
+const { envMock, afterWork } = vi.hoisted(() => ({
+  envMock: {} as { ANTHROPIC_API_KEY?: string },
+  afterWork: [] as Promise<void>[],
 }));
+
+vi.mock(
+  '@shinefold/service',
+  () => import('@web/testing/server/skim/skim-service'),
+);
 
 vi.mock('next/server', () => ({
   after: vi.fn((callback: () => Promise<void>) => {
@@ -129,13 +129,28 @@ describe(startSkimGeneration, () => {
     });
   });
 
+  it("generates a store tenant's post with its store context", async () => {
+    await start({ ...MOCK_FIRST_PUBLISH, tenant: MOCK_TENANT_STORE_CONTEXT });
+
+    expect(getPostPublishedAtMock).toHaveBeenCalledWith(
+      MOCK_POST_ID,
+      MOCK_TENANT_STORE_CONTEXT,
+    );
+    expect(generatePostSkim).toHaveBeenCalledWith({
+      postId: MOCK_POST_ID,
+      apiKey: MOCK_API_KEY,
+      readTenant: MOCK_TENANT_STORE_CONTEXT,
+      writeContext: MOCK_WRITE_CONTEXT,
+    });
+  });
+
   it.each([
     ['an update', { operation: SANITY_WEBHOOK_OPERATION.UPDATE }],
     ['a delete', { operation: SANITY_WEBHOOK_OPERATION.DELETE }],
     ['another document type', { type: MOCK_OTHER_TYPE }],
     ['a starter post', { id: `${STARTER_DOCUMENT_ID_PREFIX}${MOCK_POST_ID}` }],
     ['no tenant', { tenantId: undefined }],
-    ['no tenant Sanity context', { tenant: undefined }],
+    ['no tenant content context', { tenant: undefined }],
   ])('starts nothing for %s', async (_case, override) => {
     await start({ ...MOCK_FIRST_PUBLISH, ...override });
 

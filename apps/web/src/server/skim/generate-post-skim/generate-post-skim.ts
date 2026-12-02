@@ -2,11 +2,12 @@ import { HTTP_STATUS, type THttpStatus } from '@shinefold/config';
 import {
   getPlatformSanityWriteContext,
   service,
-  type TTenantSanityContext,
+  type TTenantContentContext,
 } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { draftSummary } from '@web/server/skim/draft-summary/draft-summary';
 import { SKIM_GENERATION_MODEL } from '@web/server/skim/generate-takeaways/generate-takeaways';
+import { saveSummaryDraft } from '@web/server/skim/save-summary-draft/save-summary-draft';
 import {
   gateSkimWrite,
   releaseSkimGeneration,
@@ -18,7 +19,7 @@ import { logger } from '@web/utils/logger/logger';
 export type TGeneratePostSkimInput = {
   postId: string;
   apiKey: string;
-  readTenant: TTenantSanityContext;
+  readTenant: TTenantContentContext;
   writeContext: TTenantSanityWriteContext;
 };
 
@@ -77,7 +78,7 @@ export const generatePostSkim = async ({
   }
   const summary = draft.data;
 
-  let resolvedWriteTenant: TTenantSanityContext;
+  let resolvedWriteTenant: TTenantContentContext;
   try {
     resolvedWriteTenant = writeTenant ?? getPlatformSanityWriteContext();
   } catch (error) {
@@ -89,7 +90,7 @@ export const generatePostSkim = async ({
     return refuse(SAVE_FAILED_MESSAGE, HTTP_STATUS.SERVICE_UNAVAILABLE);
   }
 
-  const saveResult = await service.editorial.skim.v1.saveSkimDraft(
+  const saveResult = await saveSummaryDraft(
     { postId, summary, model: SKIM_GENERATION_MODEL },
     resolvedWriteTenant,
   );

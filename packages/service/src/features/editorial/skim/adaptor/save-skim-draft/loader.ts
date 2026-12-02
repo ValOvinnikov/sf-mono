@@ -1,4 +1,4 @@
-import type { PostTakeaways } from '@shinefold/config';
+import { toGeneratedPostTakeaways } from '@shinefold/config';
 import type { TTenantSanityContext } from '@shinefold/service/sanity/client/client';
 import { getWriteClient } from '@shinefold/service/sanity/write-client/write-client';
 import { toDraftId, toPublishedId } from '@shinefold/utils/sanity-document-id';
@@ -21,16 +21,11 @@ export async function saveSkimDraft(
     );
   }
 
-  const postTakeaways: PostTakeaways = {
-    _type: 'postTakeaways',
-    summary,
-    generatedAt: new Date().toISOString(),
-    model,
-  };
-
   await client
     .transaction()
     .createIfNotExists({ ...published, _id: draftId })
-    .patch(draftId, { set: { postTakeaways } })
+    .patch(draftId, {
+      set: { postTakeaways: toGeneratedPostTakeaways(summary, model) },
+    })
     .commit();
 }

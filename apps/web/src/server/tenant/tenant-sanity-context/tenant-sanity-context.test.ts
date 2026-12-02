@@ -135,6 +135,22 @@ describe(getHostTenantSanityWriteContext, () => {
     });
   });
 
+  it('resolves a Postgres tenant to its own store, never Sanity write credentials', async () => {
+    vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
+      mockServableTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+
+    await expect(getHostTenantSanityWriteContext()).resolves.toMatchObject({
+      isResolvable: true,
+      tenant: { tenantId: MOCK_TENANT_ID },
+      tenantId: MOCK_TENANT_ID,
+      isActive: true,
+    });
+    expect(
+      queries.tenants.toTenantSanityWriteCredentials,
+    ).not.toHaveBeenCalled();
+  });
+
   it('reports a suspended resolved tenant as not active', async () => {
     vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
       mockServableTenant({ status: TENANT_STATUS.SUSPENDED }),

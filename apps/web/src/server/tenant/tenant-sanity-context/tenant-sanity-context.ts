@@ -1,12 +1,13 @@
 import type { TMaybeUndefined } from '@shinefold/config';
 import { queries } from '@shinefold/db';
+import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import {
   getPlatformSanityContext,
   type TTenantContentContext,
-  type TTenantSanityContext,
 } from '@shinefold/service';
 import { toHostTenantContentContext } from '@web/server/content-store/to-host-tenant-content-context/to-host-tenant-content-context';
+import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import {
   isRequestHostPlatformFallback,
   resolveRequestTenant,
@@ -36,7 +37,7 @@ export const getHostTenantSanityContext = cache(
 );
 
 export type TTenantSanityWriteContext = {
-  tenant: TMaybeUndefined<TTenantSanityContext>;
+  tenant: TMaybeUndefined<TTenantContentContext>;
   tenantId: TMaybeUndefined<string>;
   isActive: boolean;
 };
@@ -48,7 +49,10 @@ export type THostTenantSanityWriteContext =
 export const toTenantSanityWriteContext = (
   tenant: TTenant,
 ): TTenantSanityWriteContext => ({
-  tenant: queries.tenants.toTenantSanityWriteCredentials(tenant),
+  tenant:
+    tenant.contentSource === CONTENT_SOURCE.POSTGRES
+      ? toTenantContentContext(tenant, false)
+      : queries.tenants.toTenantSanityWriteCredentials(tenant),
   tenantId: tenant.id,
   isActive: isTenantActive(tenant),
 });

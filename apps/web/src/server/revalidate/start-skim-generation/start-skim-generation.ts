@@ -3,7 +3,7 @@ import {
   STARTER_DOCUMENT_ID_PREFIX,
 } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import {
   GENERATE_SKIM_LOG,
   SKIM_GO_LIVE_PATH,
@@ -20,20 +20,20 @@ import { logger } from '@web/utils/logger/logger';
 import { after } from 'next/server';
 
 export type TStartSkimGenerationInput = TPostWebhookEvent & {
-  tenant: TMaybeUndefined<TTenantSanityContext>;
+  tenant: TMaybeUndefined<TTenantContentContext>;
 };
 
 type TFirstPublish = {
   postId: string;
   tenantId: string;
-  readTenant: TTenantSanityContext;
+  readTenant: TTenantContentContext;
   apiKey: string;
 };
 
 const readPublishedAt = async (
   postId: string,
   tenantId: string,
-  readTenant: TTenantSanityContext,
+  readTenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<string>> => {
   const result = await service.entities.posts.v1.getPostPublishedAt(
     postId,
