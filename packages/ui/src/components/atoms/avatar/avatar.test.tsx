@@ -38,12 +38,33 @@ describe(`<${Avatar.name}/>`, () => {
     });
   });
 
-  it('renders the image when src is provided', () => {
-    setup({ src: MOCK_PHOTO_SRC, alt: MOCK_PHOTO_ALT });
+  describe('with an image and no focal point', () => {
+    let photo: HTMLElement;
+
+    beforeEach(() => {
+      setup({ src: MOCK_PHOTO_SRC, alt: MOCK_PHOTO_ALT });
+      photo = screen.getByRole('img', { name: MOCK_PHOTO_ALT });
+    });
+
+    it('renders the image', () => {
+      expect(photo).toBeVisible();
+    });
+
+    it('centres the image', () => {
+      expect(photo.style.objectPosition).toBe('');
+    });
+  });
+
+  it('keeps the focal point of the image in view', () => {
+    setup({
+      src: MOCK_PHOTO_SRC,
+      alt: MOCK_PHOTO_ALT,
+      focalPoint: { x: 0.5, y: 0.1 },
+    });
 
     const photo = screen.getByRole('img', { name: MOCK_PHOTO_ALT });
 
-    expect(photo).toBeVisible();
+    expect(photo.style.objectPosition).toBe('50% 10%');
   });
 
   it.each([
