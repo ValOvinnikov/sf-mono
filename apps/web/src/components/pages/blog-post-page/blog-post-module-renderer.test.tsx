@@ -19,6 +19,7 @@ import { BlogPostModuleRenderer } from './blog-post-module-renderer';
 faker.seed(8143);
 
 vi.mock('@web/modules/module-gate/module-gate');
+vi.mock('@web/modules/components/preview-module-frame/preview-module-frame');
 vi.mock('@web/server/settings-features/is-module-entitled/is-module-entitled');
 
 vi.mock('@web/modules/cta/cta-module');

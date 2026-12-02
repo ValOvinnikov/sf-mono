@@ -12,6 +12,7 @@ export const createNextNavigationMock = () => ({
   }),
   unstable_isUnrecognizedActionError: vi.fn(() => false),
   usePathname: vi.fn(() => '/'),
+  useSearchParams: vi.fn(() => new URLSearchParams()),
   useRouter: vi.fn(() => ({
     push: vi.fn(),
     replace: vi.fn(),
