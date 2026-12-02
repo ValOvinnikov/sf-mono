@@ -7,7 +7,7 @@ import {
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
-  readTestContentDocuments,
+  readTestContentDocument,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestContentReference,
@@ -48,10 +48,8 @@ afterEach(async () => {
   await db().delete(schema.users);
 });
 
-async function readStored(tenantId: string = tenant().id) {
-  const [stored] = await readTestContentDocuments(db(), tenantId);
-
-  return stored;
+function readStored(tenantId: string = tenant().id) {
+  return readTestContentDocument(db(), tenantId);
 }
 
 async function readContentVersion(tenantId: string = tenant().id) {
