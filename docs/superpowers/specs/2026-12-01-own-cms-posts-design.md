@@ -8,6 +8,7 @@ The canvas is https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. This epic build
 
 - Posts in the Content section of a Postgres site's sidebar, and the Posts list with its topic column, the Scheduled status and filter, and the Sample badge on starter content.
 - A writing-first post editor: title and body in one column, a side panel of cards beside it, and the side panel as a second tab on phones.
+- The author set for you: a new post is credited to the person its writer is on that site, asked once (#8623, #8624, #8625).
 - Publish date and scheduling: a post dated ahead is Scheduled; its date can be moved, the schedule cancelled, or the post published at once.
 - The summary on a Postgres site: generated after the first publish, written into the post's draft, reviewed and edited in the editor, written again on request, within the plan's monthly allowance.
 - The newsletter on the post: send to subscribers when published, the send status and Send emails, and a test sent to the person editing; Growth only, locked on other plans.
@@ -25,8 +26,8 @@ Board: `#artboard-Main`.
 - **Filter.** All, Published, Drafts, Changed and Scheduled, each with its count. The board omits Changed; the foundation's filter has it, and a post can be Changed.
 - **Columns.** Title, Status, Topic, Languages, Updated and the row menu. Topic is the post's topic title, read from the draft where there is one, else the published copy; "None yet" in `platform-muted` when it has none.
 - **Sample.** A starter document (its id starts with `STARTER_DOCUMENT_ID_PREFIX`) carries a Sample badge after its title, in every content list and in its editor's header, as the Studio's `SampleBadge` does. The badge says nothing about edits: the Studio marks a starter document by its id alone, and removal of sample content (#8396) removes by id. Removing sample content is #8396's.
-- **New post** creates a draft in the site's default language (the switcher, #8395, later picks the language) with the content model's defaults, which turn Send to subscribers on.
-- **Duplicate** of a post clears its address, as for any document, and also its publish date and summary, which belong to the original.
+- **New post** creates a draft in the site's default language (the switcher, #8395, later picks the language) with the content model's defaults, which turn Send to subscribers on. Its author is the person the member is on this site ("The author of a post", below).
+- **Duplicate** of a post clears its address, as for any document, and also its publish date and summary, which belong to the original. It keeps the author.
 
 ### Status of a post
 
@@ -93,14 +94,14 @@ Under the writing column's card, two cards reuse the page editor's pieces (#8393
 
 A column of cards beside the writing column from `lg`; its narrow width is the board's.
 
-| Card               | Holds                                                                                                                         | Notes                                                                                              |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Publishing         | Publish date (`publishedAt`, the date and time field #8419), Address (`slug`, the address field #8424), Featured (`featured`) | Scheduling help and actions below                                                                  |
-| Organise           | Author (`author`), Topic (`topic`), Tags (`tags`), Cover image (`heroImage`)                                                  | Reference fields #8420; cover image is the image field of #8392 with its media picker and alt text |
-| Summary            | `postTakeaways`                                                                                                               | Its own card (below)                                                                               |
-| Newsletter         | `sendToSubscribers` and the send status                                                                                       | Its own card (below)                                                                               |
-| Search and sharing | `seo` (title, description, sharing image)                                                                                     | Starts folded, with the foundation's Show toggle                                                   |
-| Layout             | Heading alignment (`contentAlignment`, option tiles #8422)                                                                    | Starts folded. Not on the board; holds the post field the board does not draw                      |
+| Card               | Holds                                                                                                                         | Notes                                                                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Publishing         | Publish date (`publishedAt`, the date and time field #8419), Address (`slug`, the address field #8424), Featured (`featured`) | Scheduling help and actions below                                                                                                                    |
+| Organise           | Author (`author`), Topic (`topic`), Tags (`tags`), Cover image (`heroImage`)                                                  | Reference fields #8420; Author starts as the member's own person (below); cover image is the image field of #8392 with its media picker and alt text |
+| Summary            | `postTakeaways`                                                                                                               | Its own card (below)                                                                                                                                 |
+| Newsletter         | `sendToSubscribers` and the send status                                                                                       | Its own card (below)                                                                                                                                 |
+| Search and sharing | `seo` (title, description, sharing image)                                                                                     | Starts folded, with the foundation's Show toggle                                                                                                     |
+| Layout             | Heading alignment (`contentAlignment`, option tiles #8422)                                                                    | Starts folded. Not on the board; holds the post field the board does not draw                                                                        |
 
 - Featured and Send to subscribers render as the engine's `BOOLEAN` switch in a `SettingRow`, not the board's checkboxes: component choice follows the platform standard.
 - The post's sections sit under the writing column, not in the panel, because a section opens its form in place and needs the writing column's width (below).
@@ -112,6 +113,33 @@ A column of cards beside the writing column from `lg`; its narrow width is the b
 - Below `lg` the two columns become tabs, "Post" and "Details", in the existing `ViewTabs` (`components/shared/view-tabs/`), sticky under the topbar. `ViewTabs` today knows only Edit and Preview; it gains the views and labels as props, Edit and Preview staying the default, rather than a second tab component.
 - The foundation's publish bar sits at the foot of the screen on both tabs.
 - A problem in the publish dialog that points at a side panel field switches to Details, opens its card if folded, and focuses the field.
+
+## The author of a post
+
+Not drawn on the canvas; built from the platform standard.
+
+A post's author is a `person` document, the public byline: name, image, bio, role, social links and profile page. A person need not be anyone who signs in, so a guest writer or a former colleague can be an author, and `author` stays a required reference that any editor can change on any post. What this adds is the starting value: a new post is credited to the member who starts it.
+
+### The link
+
+- Each member of a site is linked to at most one person of that site: `memberships.author_person_id`, a nullable text column holding the person's document id (#8623).
+- The link is on the membership and not in the person document, so no user id sits in content the public site reads, and one user can be a different person on each site.
+- `getMemberAuthorPersonId(tenantId, userId)` reads the link as none while the person is in the trash or deleted, and as linked again once the person is restored. `setMemberAuthorPersonId(tenantId, userId, personId | null)` refuses an id that is not a person of that site.
+- An operator has no membership of the site, so has no link: their new post starts with no author and nothing asks them.
+
+### New post
+
+- With a link, the create action sets the draft's `author` to that person.
+- With no link, "New post" first opens a dialog, "Who are you on this site?", with "Posts you start are credited to this person. You can change the author on any post." under it (#8624). It lists the site's people as one radio group (name, and role where there is one), then a last option "Add me as" with a "Your name" input, prefilled with the account's name when it has one. "Continue" is primary; "Not now" is secondary, and Escape does the same.
+- Choosing a person stores the link. "Add me as" creates a person with that name, publishes it at once, and stores the link; an empty name is refused with "Enter the name to show on your posts.". It is published at once because a post cannot be published while its author is only a draft.
+- "Not now" creates the post with no author and stores nothing, so the next "New post" asks again.
+- No post is published without an author, whatever was answered: the content model's required rule refuses Publish, the problem is listed as the foundation lists every problem (#8416), and Fix moves focus to Author.
+
+### People
+
+- In the People list the row of the signed-in member's own person carries a neutral "You" badge after its name (#8625).
+- Every other person's row menu has "This is me", confirmed with "New posts you start will be credited to {name}."; the linked person's has "This is not me", confirmed with "New posts you start will ask who you are.".
+- Changing or clearing the link changes new posts only. Posts already written keep their author.
 
 ## Publish date and scheduling
 
@@ -276,17 +304,29 @@ The foundation's inventory covers the header, cards, fields, list table, dialogs
 | Summary dialog              | Not drawn                                                          | `Dialog` (bottom sheet below `md`), rich-text field, meta word count, Cancel and Save summary |
 | Send emails dialog          | Not drawn                                                          | `AlertDialogShell`, focus on Cancel                                                           |
 
+### Author link (not drawn)
+
+| Element             | Board     | Built as                                                               |
+| ------------------- | --------- | ---------------------------------------------------------------------- |
+| Author dialog       | Not drawn | `Dialog` in `author-link-dialog/`, heading "Who are you on this site?" |
+| People options      | Not drawn | One radio group: each person's name, and role where there is one       |
+| Add me as           | Not drawn | Last radio option with a "Your name" `Input`                           |
+| Continue, Not now   | Not drawn | `Button` primary and secondary                                         |
+| You                 | Not drawn | `StatusBadge` `neutral` after the person's name in the People list     |
+| This is me / not me | Not drawn | Items in the People row menu, each confirmed with its message          |
+
 ## Accessibility
 
-| Component       | Requirements                                                                                                                       |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Title input     | Named "Title"; one `h1` stays "Edit post"                                                                                          |
-| Address line    | Plain text, not a live region                                                                                                      |
-| Phone tabs      | Tabs pattern from `ViewTabs`; the active tab's panel is the only one shown                                                         |
-| Summary card    | "Writing a summary…" and a finished write announced in a polite live region; a locked button keeps focus with its reason           |
-| Summary dialog  | Labelled by its title; the word count is the field's description; focus to the field; Escape cancels; focus returns to the trigger |
-| Newsletter card | A status change announced politely; Send emails' confirm dialog focuses Cancel; a locked switch keeps its reason in `describedBy`  |
-| List            | The Scheduled badge's date is in its text; the Sample badge is text, not colour alone                                              |
+| Component       | Requirements                                                                                                                                                                |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title input     | Named "Title"; one `h1` stays "Edit post"                                                                                                                                   |
+| Address line    | Plain text, not a live region                                                                                                                                               |
+| Phone tabs      | Tabs pattern from `ViewTabs`; the active tab's panel is the only one shown                                                                                                  |
+| Summary card    | "Writing a summary…" and a finished write announced in a polite live region; a locked button keeps focus with its reason                                                    |
+| Summary dialog  | Labelled by its title; the word count is the field's description; focus to the field; Escape cancels; focus returns to the trigger                                          |
+| Newsletter card | A status change announced politely; Send emails' confirm dialog focuses Cancel; a locked switch keeps its reason in `describedBy`                                           |
+| Author dialog   | Named by its heading; focus moves to the first option; the options are one radio group; Escape closes it as "Not now" does; the empty-name error is the input's description |
+| List            | The Scheduled badge's date is in its text; the Sample badge is text, not colour alone                                                                                       |
 
 ## What stays out
 

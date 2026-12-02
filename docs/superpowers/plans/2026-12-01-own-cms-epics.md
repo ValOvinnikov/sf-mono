@@ -217,7 +217,7 @@ page shows them).
 - `test(platform-app)`: flow spec — add a module to a page, publish, see it
   on the site.
 
-### 8. Posts (14)
+### 8. Posts (17)
 
 **epic: an editor writes, schedules and sends a post**
 
@@ -226,6 +226,8 @@ page shows them).
 - `feat(platform-app)`: publish date and the Scheduled status.
 - `feat(platform-app)`: the summary with its review state and allowance.
 - `feat(platform-app)`: send to subscribers and send a test.
+- `feat(db)`: a site member is linked to the person who is them on that site (#8623).
+- `feat(platform-app)`: a new post is credited to the member who starts it, asked once who they are; People marks that person as "You" (#8624, #8625).
 - `test(platform-app)`: flow spec — write a post, publish, see it on the blog
   index.
 
@@ -290,7 +292,7 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 - `chore(deploy)`: Sanity secrets, CSP entries and CI workflows removed.
 - `docs`: `SPEC.md`, `CLAUDE.md`, the agent guides and the feature pages.
 
-Total: about 200 PRs.
+Total: about 203 PRs.
 
 ## Existing issues this changes
 
