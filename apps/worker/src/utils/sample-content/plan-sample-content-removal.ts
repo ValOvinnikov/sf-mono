@@ -1,4 +1,3 @@
-import type { SanityDocument } from '@sanity/client';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { hasArrayGotItems, isUndefined } from '@shinefold/utils/primitives';
@@ -7,28 +6,29 @@ import {
   listDocumentReferences,
   type TDocumentReference,
 } from './document-references';
-import { listEditedIds } from './edited-samples';
 import { listKeptSamples, type TKeptSample } from './kept-samples';
+import type { TSampleDocument } from './sample-document';
 
-export type TSampleContentSnapshot = {
-  starterDocuments: SanityDocument[];
-  pendingIds: string[];
-  referrers: SanityDocument[];
+export type TSampleContentSnapshot<TRevision> = {
+  starterDocuments: TSampleDocument<TRevision>[];
+  editedIds: Set<string>;
+  referrers: TSampleDocument<TRevision>[];
   locale: TLocaleIsoCode;
 };
 
-type TSampleContentUnlink = {
+type TSampleContentRemoval<TRevision> = {
   documentId: string;
-  revision: string;
+  revision: TRevision;
+};
+
+type TSampleContentUnlink<TRevision> = TSampleContentRemoval<TRevision> & {
   field: string;
   keys: string[];
 };
 
-type TSampleContentRemoval = { documentId: string; revision: string };
-
-export type TSampleContentRemovalPlan = {
-  removals: TSampleContentRemoval[];
-  unlinks: TSampleContentUnlink[];
+export type TSampleContentRemovalPlan<TRevision> = {
+  removals: TSampleContentRemoval<TRevision>[];
+  unlinks: TSampleContentUnlink<TRevision>[];
   keptEdited: TKeptSample[];
   keptReferenced: TKeptSample[];
 };
@@ -41,67 +41,67 @@ const UNLINKABLE_FIELD_BY_DOCUMENT_ID: Record<string, string> = {
   [STARTER_DOCUMENT_IDS.NAVIGATION]: 'items',
 };
 
-type TOutsideReference = {
-  document: SanityDocument;
+type TOutsideReference<TRevision> = {
+  document: TSampleDocument<TRevision>;
   reference: TDocumentReference;
 };
 
-function listOutsideReferences(
-  documents: SanityDocument[],
+function listOutsideReferences<TRevision>(
+  documents: TSampleDocument<TRevision>[],
   removable: Set<string>,
-): TOutsideReference[] {
+): TOutsideReference<TRevision>[] {
   return documents
-    .filter((document) => !removable.has(document._id))
+    .filter((document) => !removable.has(document.id))
     .flatMap((document) =>
-      listDocumentReferences(document)
+      document.copies
+        .flatMap(listDocumentReferences)
         .filter((reference) => removable.has(reference.targetId))
         .map((reference) => ({ document, reference })),
     );
 }
 
-function isUnlinkable(
-  { document, reference: { arrayItem } }: TOutsideReference,
+function isUnlinkable<TRevision>(
+  { document, reference: { arrayItem } }: TOutsideReference<TRevision>,
   removable: Set<string>,
 ): boolean {
   return (
     !isUndefined(arrayItem) &&
-    UNLINKABLE_FIELD_BY_DOCUMENT_ID[document._id] === arrayItem.field &&
+    UNLINKABLE_FIELD_BY_DOCUMENT_ID[document.id] === arrayItem.field &&
     arrayItem.targetIds.every((id) => removable.has(id))
   );
 }
 
-function listUnlinks(
-  outsideReferences: TOutsideReference[],
-): TSampleContentUnlink[] {
-  const unlinks = new Map<string, TSampleContentUnlink>();
+function listUnlinks<TRevision>(
+  outsideReferences: TOutsideReference<TRevision>[],
+): TSampleContentUnlink<TRevision>[] {
+  const unlinks = new Map<string, TSampleContentUnlink<TRevision>>();
   const arrayItems = outsideReferences.flatMap(
     ({ document, reference: { arrayItem } }) =>
       arrayItem ? [{ document, arrayItem }] : [],
   );
   for (const { document, arrayItem } of arrayItems) {
     const { field, key } = arrayItem;
-    const unlink = unlinks.get(document._id) ?? {
-      documentId: document._id,
-      revision: document._rev,
+    const unlink = unlinks.get(document.id) ?? {
+      documentId: document.id,
+      revision: document.revision,
       field,
       keys: [],
     };
     if (!unlink.keys.includes(key)) unlink.keys.push(key);
-    unlinks.set(document._id, unlink);
+    unlinks.set(document.id, unlink);
   }
 
   return [...unlinks.values()];
 }
 
-export function planSampleContentRemoval({
+export function planSampleContentRemoval<TRevision>({
   starterDocuments,
-  pendingIds,
+  editedIds,
   referrers,
   locale,
-}: TSampleContentSnapshot): TSampleContentRemovalPlan {
-  const edited = listEditedIds(starterDocuments, pendingIds);
+}: TSampleContentSnapshot<TRevision>): TSampleContentRemovalPlan<TRevision> {
   const removable = new Set(
-    starterDocuments.map(({ _id }) => _id).filter((id) => !edited.has(id)),
+    starterDocuments.map(({ id }) => id).filter((id) => !editedIds.has(id)),
   );
   const documents = [...referrers, ...starterDocuments];
   const keptReferenced = new Set<string>();
@@ -119,11 +119,11 @@ export function planSampleContentRemoval({
 
   return {
     removals: starterDocuments
-      .filter(({ _id }) => removable.has(_id))
-      .map(({ _id, _rev }) => ({ documentId: _id, revision: _rev }))
+      .filter(({ id }) => removable.has(id))
+      .map(({ id, revision }) => ({ documentId: id, revision }))
       .sort((a, b) => a.documentId.localeCompare(b.documentId)),
     unlinks: listUnlinks(listOutsideReferences(documents, removable)),
-    keptEdited: listKeptSamples(starterDocuments, edited, locale),
+    keptEdited: listKeptSamples(starterDocuments, editedIds, locale),
     keptReferenced: listKeptSamples(starterDocuments, keptReferenced, locale),
   };
 }

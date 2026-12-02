@@ -2,20 +2,22 @@ import {
   STARTER_PRESET_BY_SITE_TYPE,
   STARTER_TEMPLATE_VERSION,
   toStarterSiteType,
+  type TStarterSiteType,
 } from '@shinefold/config';
 import { TENANT_PROVISIONING_STEP } from '@shinefold/db/constants';
 import { insertSiteConfigIfMissing } from '@shinefold/db/queries/site-config';
 import { setTenantSiteTemplateVersion } from '@shinefold/db/queries/tenants';
+import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
-import {
-  POSTGRES_SEEDING_UNAVAILABLE_ERROR,
-  PROVISIONING_UNIT_MAX_RETRIES,
-} from '@worker/constants/provisioning';
+import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
 import { getEntitledGrowthLayer } from '@worker/steps/entitled-growth-layer';
 import { seedTenantContent } from '@worker/steps/seed-content';
+import { seedPostgresTenantContent } from '@worker/steps/seed-postgres-content';
 import { getProvisionEnv } from '@worker/utils/provision-env/provision-env';
-import { seedContentDeps } from '@worker/utils/step-deps/step-deps';
-import { FatalError } from 'workflow';
+import {
+  seedContentDeps,
+  seedPostgresContentDeps,
+} from '@worker/utils/step-deps/step-deps';
 
 import {
   loadTenant,
@@ -24,13 +26,27 @@ import {
   type TUnitResult,
 } from './run-reported-step';
 
+async function seedSanityTenantContent(
+  tenant: TTenant,
+  siteType: TStarterSiteType,
+): Promise<void> {
+  const { productName } = getProvisionEnv();
+  const afterSeed = await getEntitledGrowthLayer(tenant);
+  await seedTenantContent({
+    tenant,
+    siteType,
+    productName,
+    deps: seedContentDeps,
+    afterSeed,
+  });
+}
+
 export async function applySiteTemplate(
   tenantId: string,
   ctx: TUnitContext,
 ): Promise<TUnitResult> {
   'use step';
 
-  const { productName } = getProvisionEnv();
   const tenant = await loadTenant(tenantId);
   const siteType = toStarterSiteType(tenant.siteType);
 
@@ -39,17 +55,9 @@ export async function applySiteTemplate(
     ctx,
     step: TENANT_PROVISIONING_STEP.SEED_CONTENT,
     run: async () => {
-      if (isPostgresContentSource(tenant.contentSource)) {
-        throw new FatalError(POSTGRES_SEEDING_UNAVAILABLE_ERROR);
-      }
-      const afterSeed = await getEntitledGrowthLayer(tenant);
-      await seedTenantContent({
-        tenant,
-        siteType,
-        productName,
-        deps: seedContentDeps,
-        afterSeed,
-      });
+      await (isPostgresContentSource(tenant.contentSource)
+        ? seedPostgresTenantContent(tenant, siteType, seedPostgresContentDeps)
+        : seedSanityTenantContent(tenant, siteType));
       await insertSiteConfigIfMissing(
         tenantId,
         STARTER_PRESET_BY_SITE_TYPE[siteType],

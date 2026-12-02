@@ -5,6 +5,7 @@ import {
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import { sanityImageAssetFragment } from '@shinefold/service/shared/fragments/image/image';
+import { MOCK_IMAGE_FOCAL_POINT } from '@shinefold/service/testing/shared/image';
 import { MOCK_ABOUT_SLUG } from '@shinefold/service/testing/shared/translated-pages-dataset';
 import {
   MOCK_STORE_TENANT_ID,
@@ -200,7 +201,7 @@ describe(runQuery, () => {
     });
 
     it("resolves a dereferenced image asset from the tenant's asset rows", async () => {
-      const asset = mockStoreAssetRow();
+      const asset = mockStoreAssetRow({ focalPoint: MOCK_IMAGE_FOCAL_POINT });
       const heroAssetQuery = q.star
         .filterByType('page_post')
         .slice(0)
@@ -238,6 +239,7 @@ describe(runQuery, () => {
               height: asset.height,
               aspectRatio: asset.width / asset.height,
             },
+            focalPoint: MOCK_IMAGE_FOCAL_POINT,
           },
         },
       });

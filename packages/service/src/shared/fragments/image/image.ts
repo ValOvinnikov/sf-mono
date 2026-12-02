@@ -1,5 +1,6 @@
-import type { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config';
+import type { PORTABLE_TEXT_BLOCK_TYPE, TMaybeNull } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
+import type { TImageFocalPoint } from '@shinefold/service/shared/types/image/image-focal-point';
 
 export const sanityImageAssetFragment = q
   .fragmentForType<'sanity.imageAsset'>()
@@ -18,6 +19,7 @@ export const sanityImageAssetFragment = q
             aspectRatio: dimSub.field('aspectRatio').nullable(true),
           }))
           .nullable(true),
+        focalPoint: metaSub.raw<TMaybeNull<TImageFocalPoint>>('focalPoint'),
       }))
       .nullable(true),
   }));
