@@ -13,6 +13,7 @@ import {
   listSanityProjectUsers,
 } from '@shinefold/db/utils/sanity-management-client/sanity-project-users';
 import { okResult } from '@shinefold/utils/result';
+import { OWNER_ACCESS_LOG } from '@worker/constants/owner-access';
 import { PROVISIONING_UNIT_MAX_RETRIES } from '@worker/constants/provisioning';
 import { MOCK_SANITY_OUTAGE } from '@worker/testing/outage/fixtures';
 import {
@@ -25,6 +26,7 @@ import {
 import { MOCK_RUN_CONTEXT } from '@worker/testing/run/fixtures';
 import {
   MOCK_TENANT_ID,
+  mockPostgresTenant,
   mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
 import { atStepAttempt } from '@worker/testing/workflow/step-attempt';
@@ -88,6 +90,17 @@ describe(inviteOwner, () => {
     );
   });
 
+  it('sends nothing for a Postgres tenant', async () => {
+    vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+
+    const result = await inviteOwner(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+
+    expect(result).toEqual({ ok: true, data: undefined });
+    expect(listSanityProjectInvites).not.toHaveBeenCalled();
+    expect(createSanityProjectInvite).not.toHaveBeenCalled();
+    expect(sendOwnerEmailOnce).not.toHaveBeenCalled();
+  });
+
   describe('when the invite cannot be sent', () => {
     beforeEach(() => {
       vi.mocked(listSanityProjectInvites).mockRejectedValue(
@@ -107,11 +120,14 @@ describe(inviteOwner, () => {
       const result = await inviteOwner(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
 
       expect(result).toEqual({ ok: true, data: undefined });
-      expect(logger.error).toHaveBeenCalledWith('owner_access.invite_failed', {
-        tenantId: MOCK_TENANT_ID,
-        runId: MOCK_RUN_CONTEXT.runId,
-        error: MOCK_SANITY_OUTAGE,
-      });
+      expect(logger.error).toHaveBeenCalledWith(
+        OWNER_ACCESS_LOG.INVITE_FAILED,
+        {
+          tenantId: MOCK_TENANT_ID,
+          runId: MOCK_RUN_CONTEXT.runId,
+          error: MOCK_SANITY_OUTAGE,
+        },
+      );
     });
   });
 });

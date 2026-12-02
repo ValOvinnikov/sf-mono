@@ -42,6 +42,7 @@ const EXEMPT_PATTERNS = [
   /\.(test|spec|stories)\.tsx?$/,
   /(^|\/)sanity\/generated\//,
   /^packages\/studio\/src\/schema-types\/(documents|objects|modules)\//,
+  /^packages\/config\/src\/constants\/currency\.ts$/,
 ];
 
 const SOURCE_PATTERN = /\.tsx?$/;

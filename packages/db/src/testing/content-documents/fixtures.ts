@@ -13,6 +13,7 @@ const MOCK_DRAFT_ONLY_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 const MOCK_TRASHED_CONTENT_DOCUMENT_ID = contentFaker.string.uuid();
 export const MOCK_CONTENT_DOCUMENT_TYPE = contentFaker.word.noun();
 export const LANDING_PAGE_TYPE = 'page_landing';
+export const HOME_PAGE_TYPE = 'page_home';
 export const MOCK_DELETED_AT = contentFaker.date.past();
 export const MOCK_CONTENT_DOCUMENT_TITLE_PATH = 'title';
 export const MOCK_TITLE_PATH_BY_TYPE = {
@@ -57,6 +58,12 @@ export async function readTestContentDocuments(db: TTestDb, tenantId: string) {
     .select()
     .from(schema.contentDocuments)
     .where(eq(schema.contentDocuments.tenantId, tenantId));
+}
+
+export async function readTestContentDocument(db: TTestDb, tenantId: string) {
+  const [stored] = await readTestContentDocuments(db, tenantId);
+
+  return stored;
 }
 
 function sortById(documents: TContentDocument[]): TContentDocument[] {

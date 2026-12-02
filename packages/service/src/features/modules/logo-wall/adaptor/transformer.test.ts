@@ -3,17 +3,21 @@ import { BRAND_VARIANT, DISPLAY_MODE } from '@shinefold/config';
 import {
   mockCtaButtonView,
   mockRawCtaButton,
+} from '@shinefold/service/testing/modules/fixtures';
+import {
   mockRawLogoImage,
   mockRawLogoItem,
   mockRawLogoWallModule,
-} from '@shinefold/service/testing/modules/fixtures';
+} from '@shinefold/service/testing/modules/logo-wall/fixtures';
 import {
-  MOCK_IMAGE_ASSET_ID,
   mockLinkView,
   mockRawExternalLinkDocument,
   mockRawInternalLinkDocument,
-  mockSanityImageView,
 } from '@shinefold/service/testing/shared/fixtures';
+import {
+  MOCK_IMAGE_ASSET_ID,
+  mockSanityImageView,
+} from '@shinefold/service/testing/shared/image';
 
 import { toLogoWallModule } from './transformer';
 
@@ -22,6 +26,7 @@ faker.seed(6014);
 const MOCK_LOGO_NAME = faker.company.name();
 const MOCK_LOGO_KEY = faker.string.uuid();
 const MOCK_DARK_IMAGE_ASSET_ID = faker.string.uuid();
+const MOCK_DARK_IMAGE_URL = faker.image.url();
 const MOCK_DARK_IMAGE_WIDTH = 400;
 const MOCK_DARK_IMAGE_HEIGHT = 100;
 const MOCK_DARK_ASPECT_RATIO = MOCK_DARK_IMAGE_WIDTH / MOCK_DARK_IMAGE_HEIGHT;
@@ -87,6 +92,7 @@ describe(toLogoWallModule, () => {
           imageDark: {
             asset: {
               _id: MOCK_DARK_IMAGE_ASSET_ID,
+              url: MOCK_DARK_IMAGE_URL,
               metadata: {
                 lqip: null,
                 dimensions: {
@@ -110,6 +116,7 @@ describe(toLogoWallModule, () => {
     );
     expect(logo?.imageDark).toMatchObject({
       assetId: MOCK_DARK_IMAGE_ASSET_ID,
+      url: MOCK_DARK_IMAGE_URL,
       alt: MOCK_LOGO_NAME,
       dimensions: { aspectRatio: MOCK_DARK_ASPECT_RATIO },
     });

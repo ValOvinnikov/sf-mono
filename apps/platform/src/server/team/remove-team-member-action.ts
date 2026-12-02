@@ -23,6 +23,7 @@ import {
   MEMBERSHIP_REMOVAL_OUTCOME,
   MEMBERSHIP_ROLE,
 } from '@shinefold/db/constants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { after } from 'next/server';
 
@@ -42,7 +43,7 @@ export const removeTeamMemberAction = async (
   tenantId: string,
   membershipId: string,
 ): Promise<TRefusalResult<TTeamRefusal>> => {
-  const { membership } = await requireTenantManager(tenantId);
+  const { membership, tenant } = await requireTenantManager(tenantId);
 
   if (!teamTargetIdSchema.safeParse(membershipId).success) {
     return refusedAction(TEAM_REFUSAL.NOT_FOUND);
@@ -61,7 +62,10 @@ export const removeTeamMemberAction = async (
       return refusedAction(outcome);
 
     const { role, email, sanityUserId } = removed;
-    if (role === MEMBERSHIP_ROLE.EDITOR) {
+    if (
+      role === MEMBERSHIP_ROLE.EDITOR &&
+      !isPostgresContentSource(tenant.contentSource)
+    ) {
       if (email) {
         after(() =>
           revokeMemberStudioAccess(tenantId, {

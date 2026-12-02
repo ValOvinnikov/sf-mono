@@ -31,8 +31,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/audit.ts`
 
-- **AUDIT_TARGET_TYPE**: `TENANT`, `SITE_CONFIG`, `SETTINGS_FEATURES`, `RELEASE`, `BLOCKED_SIGNUP_IDENTITY`, `PERSONAL_DATA`, `TEAM_MEMBER`, `PLATFORM_ADMIN`
-- **AUDIT_ACTION**: `CREATED`, `DEPROVISION_REQUESTED`, `DEPROVISIONED`, `REACTIVATED`, `SUSPENSION_APPLIED`, `SUSPENSION_LIFTED`, `PROVISIONED`, `PROVISIONING_FAILED`, `SETTINGS_UPDATED`, `DELETED`, `READER_DATA_PURGED`, `RELEASE_STARTED`, `RELEASE_OVERRIDE`, `CONTRAST_CHECK_STARTED`, `TENANT_MIGRATIONS_STARTED`, `SIGNUP_BLOCK_ADDED`, `SIGNUP_BLOCK_REMOVED`, `PERSONAL_DATA_LOOKED_UP`, `PERSONAL_DATA_EXPORTED`, `PERSONAL_DATA_ERASED`, `OAUTH_APP_SAVED`, `OAUTH_APP_REPLACED`, `OAUTH_APP_REMOVED`, `NEWSLETTER_PAUSE_CLEARED`, `MEMBER_INVITED`, `MEMBER_REMOVED`, `MEMBER_INVITE_CANCELLED`, `ADMIN_INVITED`, `ADMIN_INVITE_CANCELLED`, `ADMIN_REMOVED`, `ENTITLEMENT_GRANTED`, `ENTITLEMENT_REVOKED`
+- **AUDIT_TARGET_TYPE**: `TENANT`, `SITE_CONFIG`, `SETTINGS_FEATURES`, `RELEASE`, `BLOCKED_SIGNUP_IDENTITY`, `PERSONAL_DATA`, `TEAM_MEMBER`, `PLATFORM_ADMIN`, `CONTENT`
+- **AUDIT_ACTION**: `CREATED`, `DEPROVISION_REQUESTED`, `DEPROVISIONED`, `REACTIVATED`, `SUSPENSION_APPLIED`, `SUSPENSION_LIFTED`, `PROVISIONED`, `PROVISIONING_FAILED`, `SETTINGS_UPDATED`, `DELETED`, `READER_DATA_PURGED`, `RELEASE_STARTED`, `RELEASE_OVERRIDE`, `CONTRAST_CHECK_STARTED`, `TENANT_MIGRATIONS_STARTED`, `SIGNUP_BLOCK_ADDED`, `SIGNUP_BLOCK_REMOVED`, `PERSONAL_DATA_LOOKED_UP`, `PERSONAL_DATA_EXPORTED`, `PERSONAL_DATA_ERASED`, `OAUTH_APP_SAVED`, `OAUTH_APP_REPLACED`, `OAUTH_APP_REMOVED`, `NEWSLETTER_PAUSE_CLEARED`, `MEMBER_INVITED`, `MEMBER_REMOVED`, `MEMBER_INVITE_CANCELLED`, `ADMIN_INVITED`, `ADMIN_INVITE_CANCELLED`, `ADMIN_REMOVED`, `ENTITLEMENT_GRANTED`, `ENTITLEMENT_REVOKED`, `CONTENT_PUBLISHED`, `CONTENT_UNPUBLISHED`, `CONTENT_TRASHED`, `CONTENT_RESTORED`, `CONTENT_DELETED_FOREVER`, `CONTENT_TRASH_EMPTIED`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/auth-app.ts`
 
@@ -85,7 +85,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **RULE_LEVEL**: `ERROR`, `WARNING`
 - **MODULE_KIND**: `HEROES`, `EXPLAINERS`, `PROOF`, `CONVERSION`, `POSTS`
 - **REFERENCE_FILTER**: `PUBLISHED_POST`, `ENTITLED_MODULE`, `ONE_PAGE_PER_TRANSLATION_GROUP`, `OTHER_PAGE_IN_SAME_LANGUAGE`
-- **CONTENT_RULE**: `REQUIRED`, `MIN`, `MAX`, `MAX_LENGTH`, `UNIQUE`, `INTEGER`, `PRECISION`, `URI`, `MEMBER_TYPE_DECLARED`, `ARRAY_TYPE_AT_MOST_ONCE`, `DEFAULT_LANGUAGE_FILLED`, `EMBED_URL`, `IMAGE_ALT_FILLED`, `LANDING_SLUG`, `LEGAL_DOCUMENT_SLUG`, `MAX_WORDS`, `MODULES_ENTITLED`, `PRICING_COMPARE_AT_ABOVE_AMOUNT`, `PRICING_PRICE_PERIODS_UNIQUE`, `PRICING_SINGLE_HIGHLIGHTED_TIER`, `PRICING_TIER_PLAN_INTERVAL_REQUIRED`, `PRICING_TIER_PRICE_LABEL_REQUIRED`, `TABLE_COLUMN_COUNT`, `TIMELINE_HORIZONTAL_ITEM_CAP`, `TIMELINE_MARKER_REQUIRED`, `CTA_ACTION_VARIANT_UNIQUE`, `CTA_PRIMARY_ACTION_FIRST`, `HERO_IMAGE_REQUIRED`, `MODULE_ONCE_PER_PAGE`, `HEADING_BLOCK_REQUIRED`
+
+### `@shinefold/config/constants` — `packages/config/src/constants/content-rule.ts`
+
+- **CONTENT_RULE**: `REQUIRED`, `MIN`, `MAX`, `MAX_LENGTH`, `UNIQUE`, `INTEGER`, `PRECISION`, `URI`, `MEMBER_TYPE_DECLARED`, `ARRAY_TYPE_AT_MOST_ONCE`, `DEFAULT_LANGUAGE_FILLED`, `EMBED_URL`, `IMAGE_ALT_FILLED`, `LANDING_SLUG`, `LEGAL_DOCUMENT_SLUG`, `MAX_WORDS`, `MODULES_ENTITLED`, `PRICING_COMPARE_AT_ABOVE_AMOUNT`, `PRICING_PRICE_PERIODS_UNIQUE`, `PRICING_SINGLE_HIGHLIGHTED_TIER`, `PRICING_TIER_PLAN_INTERVAL_REQUIRED`, `PRICING_TIER_PRICE_LABEL_REQUIRED`, `TABLE_COLUMN_COUNT`, `TIMELINE_HORIZONTAL_ITEM_CAP`, `TIMELINE_MARKER_REQUIRED`, `CTA_ACTION_VARIANT_UNIQUE`, `CTA_PRIMARY_ACTION_FIRST`, `HERO_IMAGE_REQUIRED`, `HERO_PINNED_POST_REQUIRED`, `MODULE_ONCE_PER_PAGE`, `HEADING_BLOCK_REQUIRED`, `CTA_IMAGE_REQUIRED`, `CTA_BAND_TONE_CONTRASTS`, `POST_CAROUSEL_FILLS_ROW`, `PINNED_POSTS_REQUIRED`, `FEATURED_POST_LIMIT_REQUIRED`, `LINK_ADDRESS`, `TIMELINE_ITEM_BODY_LENGTH`, `FEATURE_VISUAL_REQUIRED`, `LINK_LABEL_REQUIRED`, `LINK_INTERNAL_PAGE_REQUIRED`, `REDIRECT_SOURCE_NOT_HOME`, `REDIRECT_SITE_PATH`, `REDIRECT_DESTINATION_DIFFERS`
 - **CONTENT_LOOKUP_RULE**: `ONE_PER_LANGUAGE`, `SLUG_UNIQUE_IN_LANGUAGE`, `LANDING_SLUG_UNIQUE_AMONG_SIBLINGS`, `LANDING_PARENT`, `SETTING_MATCHES_DEFAULT_LANGUAGE`, `TEMPLATE_MATCHES_DEFAULT_LANGUAGE`, `UNIQUE_LEGAL_PAGE_KIND`, `UNIQUE_TAXONOMY_REFERENCE`, `TERM_HAS_PAGE`, `REDIRECT_SOURCE_NOT_CHAINED`, `REDIRECT_DESTINATION_NOT_CHAINED`, `REDIRECT_DESTINATION_PUBLISHED`, `REDIRECT_SOURCE_NOT_SHADOWED`, `AUTOMATIC_REDIRECT_UNCHANGED`, `NEWEST_FEATURED_HAS_CANDIDATE`, `PINNED_POST_TRANSLATED`, `TAXONOMY_LIST_MATCHES_KIND`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/contrast.ts`
@@ -98,6 +101,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CTA_VARIANT**: `BANNER`, `SPLIT`, `CALLOUT`
 - **CTA_ACTION_APPEARANCE**: `CONTAINED`, `INLINE`
 - **CTA_ACTION_VARIANT**: `PRIMARY`, `SECONDARY`
+
+### `@shinefold/config/constants` — `packages/config/src/constants/currency.ts`
+
+- **CURRENCY**: `AED`, `AFN`, `ALL`, `AMD`, `ANG`, `AOA`, `ARS`, `AUD`, `AWG`, `AZN`, `BAM`, `BBD`, `BDT`, `BGN`, `BHD`, `BIF`, `BMD`, `BND`, `BOB`, `BRL`, `BSD`, `BTN`, `BWP`, `BYN`, `BZD`, `CAD`, `CDF`, `CHF`, `CLP`, `CNY`, `COP`, `CRC`, `CUC`, `CUP`, `CVE`, `CZK`, `DJF`, `DKK`, `DOP`, `DZD`, `EGP`, `ERN`, `ETB`, `EUR`, `FJD`, `FKP`, `GBP`, `GEL`, `GHS`, `GIP`, `GMD`, `GNF`, `GTQ`, `GYD`, `HKD`, `HNL`, `HRK`, `HTG`, `HUF`, `IDR`, `ILS`, `INR`, `IQD`, `IRR`, `ISK`, `JMD`, `JOD`, `JPY`, `KES`, `KGS`, `KHR`, `KMF`, `KPW`, `KRW`, `KWD`, `KYD`, `KZT`, `LAK`, `LBP`, `LKR`, `LRD`, `LSL`, `LYD`, `MAD`, `MDL`, `MGA`, `MKD`, `MMK`, `MNT`, `MOP`, `MRU`, `MUR`, `MVR`, `MWK`, `MXN`, `MYR`, `MZN`, `NAD`, `NGN`, `NIO`, `NOK`, `NPR`, `NZD`, `OMR`, `PAB`, `PEN`, `PGK`, `PHP`, `PKR`, `PLN`, `PYG`, `QAR`, `RON`, `RSD`, `RUB`, `RWF`, `SAR`, `SBD`, `SCR`, `SDG`, `SEK`, `SGD`, `SHP`, `SLE`, `SLL`, `SOS`, `SRD`, `SSP`, `STN`, `SVC`, `SYP`, `SZL`, `THB`, `TJS`, `TMT`, `TND`, `TOP`, `TRY`, `TTD`, `TWD`, `TZS`, `UAH`, `UGX`, `USD`, `UYU`, `UZS`, `VES`, `VND`, `VUV`, `WST`, `XAF`, `XCD`, `XCG`, `XDR`, `XOF`, `XPF`, `XSU`, `YER`, `ZAR`, `ZMW`, `ZWG`, `ZWL`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/depth.ts`
 
@@ -138,7 +145,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/finding.ts`
 
 - **FINDING_SOURCE**: `DOCUMENT_VALIDATION`, `TENANT_PROVISIONING`, `RECHECK_TENANT_OWNERS`, `DOMAIN_VERIFICATION`, `SITE_CONFIG_REVALIDATION`, `CONTRAST_CHECK`, `DOCUMENT_COUNT_CHECK`
-- **FINDING_KIND**: `SCHEMA_VALIDATION_ERROR`, `PROVISIONING_STEP_FAILED`, `OWNER_CHECK_STALLED`, `OWNER_CHECK_AMBIGUOUS`, `DOMAIN_NOT_ADDED`, `REVALIDATION_FAILED`, `CONTRAST_REGRESSION`, `OWNER_ACCESS_CHECK_FAILED`, `DOCUMENT_CAP_APPROACHING`
+- **FINDING_KIND**: `SCHEMA_VALIDATION_ERROR`, `PROVISIONING_STEP_FAILED`, `OWNER_CHECK_STALLED`, `OWNER_CHECK_AMBIGUOUS`, `DOMAIN_NOT_ADDED`, `REVALIDATION_FAILED`, `CONTRAST_REGRESSION`, `OWNER_ACCESS_CHECK_FAILED`, `DOCUMENT_CAP_APPROACHING`, `CONTENT_CEILING_APPROACHING`
 - **FINDING_SEVERITY**: `INFO`, `WARNING`, `CRITICAL`
 - **FINDING_STATUS**: `OPEN`, `RESOLVED`
 
@@ -237,6 +244,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/link.ts`
 
 - **LINK_TYPE**: `INTERNAL`, `EXTERNAL`
+- **LINK_ADDRESS_PROBLEM**: `MISSING`, `INVALID`
 - **SOCIAL_PLATFORMS**: `X`, `GITHUB`, `LINKEDIN`, `YOUTUBE`, `INSTAGRAM`, `MASTODON`, `BLUESKY`, `FACEBOOK`, `THREADS`, `RSS`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/magic-link-refusal.ts`
@@ -306,7 +314,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/portable-text-block-type.ts`
 
-- **PORTABLE_TEXT_BLOCK_TYPE**: `BODY_IMAGE`=`"bodyImage"`, `ASIDE`=`"aside"`, `LINK_REF`=`"linkRef"`, `COOKIE_PREFERENCES_LINK`=`"cookiePreferencesLink"`, `COOKIE_LIST`=`"cookieList"`, `EXPANDABLE_SECTION`=`"expandableSection"`, `TABLE`=`"table"`
+- **PORTABLE_TEXT_BLOCK_TYPE**: `BODY_IMAGE`=`"bodyImage"`, `ASIDE`=`"aside"`, `LINK_REF`=`"linkRef"`, `COOKIE_PREFERENCES_LINK`=`"cookiePreferencesLink"`, `COOKIE_LIST`=`"cookieList"`, `EXPANDABLE_SECTION`=`"expandableSection"`, `TABLE`=`"table"`, `CODE`=`"code"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/preset.ts`
 
@@ -328,6 +336,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/redirect.ts`
 
 - **REDIRECT_STATUS**: `PERMANENT`, `TEMPORARY`
+- **REDIRECT_CHAIN_CASE**: `DUPLICATE`, `SENT_HERE`, `LOOP`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/release.ts`
 
@@ -337,6 +346,12 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/reserved-slug.ts`
 
 - **LANDING_SLUG_PROBLEM**: `SLASH`, `RESERVED`
+
+### `@shinefold/config/constants` — `packages/config/src/constants/rich-text.ts`
+
+- **RICH_TEXT_STYLE**: `NORMAL`=`"normal"`
+- **RICH_TEXT_LIST**: `BULLET`=`"bullet"`, `NUMBER`=`"number"`
+- **RICH_TEXT_DECORATOR**: `STRONG`=`"strong"`, `EM`=`"em"`, `CODE`=`"code"`, `UNDERLINE`=`"underline"`, `STRIKE_THROUGH`=`"strike-through"`, `SUB`=`"sub"`, `SUP`=`"sup"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/sanity-document-action.ts`
 
@@ -828,6 +843,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/provisioning` — `apps/platform/src/constants/provisioning.ts`
 
+- **PROVISIONING_ERROR_KIND**: `PERMISSION`, `DUPLICATE`, `NETWORK`, `UNKNOWN`
 - **PROVISIONING_LOG**: `DEPROVISION_AUDIT_FAILED`=`"provisioning.deprovision_audit_failed"`, `DEPROVISION_ENQUEUE_REJECTED`=`"provisioning.deprovision_enqueue_rejected"`, `DOMAIN_CHECK_ERROR`=`"provisioning.domain_check_error"`, `DOMAIN_CHECK_FAILED`=`"provisioning.domain_check_failed"`, `DOMAIN_CONFIG_CHECK_FAILED`=`"provisioning.domain_config_check_failed"`, `DOMAIN_CHECK_INVALID_DOMAIN`=`"provisioning.domain_check_invalid_domain"`, `ENQUEUE_FAILED`=`"provisioning.enqueue_failed"`, `ENQUEUE_NOT_FOUND`=`"provisioning.enqueue_not_found"`, `REACTIVATE_AUDIT_FAILED`=`"provisioning.reactivate_audit_failed"`
 
 ### `@platform/constants/release` — `apps/platform/src/constants/release.ts`
@@ -1353,6 +1369,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CANARY_LOG**: `NOT_CONFIGURED`=`"canary.not_configured"`, `FAILED`=`"canary.failed"`
 - **CANARY_FAILURE**: `START_FAILED`, `RUN_FAILED`, `TIMED_OUT`
 
+### `@worker/constants/content-trash` — `apps/worker/src/constants/content-trash.ts`
+
+- **CONTENT_TRASH_LOG**: `SWEEP_NOT_CONFIGURED`=`"content_trash.sweep_not_configured"`, `SWEEP_FAILED`=`"content_trash.sweep_failed"`, `SWEPT`=`"content_trash.swept"`
+
 ### `@worker/constants/cookie-statement` — `apps/worker/src/constants/cookie-statement.ts`
 
 - **COOKIE_STATEMENT_LOG**: `SEED_START_FAILED`=`"cookie_statement.seed_start_failed"`, `SEED_FAILED`=`"cookie_statement.seed_failed"`
@@ -1401,7 +1421,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@worker/constants/owner-access` — `apps/worker/src/constants/owner-access.ts`
 
-- **OWNER_ACCESS_LOG**: `CHECK_FAILED`=`"owner_access.check_failed"`, `CHECK_NOW_FAILED`=`"owner_access.check_now_failed"`, `RESEND_FAILED`=`"owner_access.resend_failed"`, `REPORT_FAILED`=`"owner_access.report_failed"`, `ACTIVITY_TOUCH_FAILED`=`"owner_access.activity_touch_failed"`, `INVITE_DELETE_FAILED`=`"owner_access.invite_delete_failed"`, `FINDING_OPEN_FAILED`=`"owner_access.finding_open_failed"`, `SWEEP_NOT_CONFIGURED`=`"owner_access.sweep_not_configured"`, `SWEEP_FAILED`=`"owner_access.sweep_failed"`, `SWEEP_TENANT_FAILED`=`"owner_access.sweep_tenant_failed"`, `SWEEP_STARTED`=`"owner_access.sweep_started"`, `SWEEP_STEP_STARTED`=`"owner_access.sweep_step_started"`, `SWEEP_STEP_DONE`=`"owner_access.sweep_step_done"`, `SWEEP_FINISHED`=`"owner_access.sweep_finished"`, `SWEEP_SKIPPED`=`"owner_access.sweep_skipped"`
+- **OWNER_ACCESS_LOG**: `INVITE_FAILED`=`"owner_access.invite_failed"`, `START_FAILED`=`"owner_access.start_failed"`, `CHECK_FAILED`=`"owner_access.check_failed"`, `CHECK_NOW_FAILED`=`"owner_access.check_now_failed"`, `RESEND_FAILED`=`"owner_access.resend_failed"`, `REPORT_FAILED`=`"owner_access.report_failed"`, `ACTIVITY_TOUCH_FAILED`=`"owner_access.activity_touch_failed"`, `INVITE_DELETE_FAILED`=`"owner_access.invite_delete_failed"`, `FINDING_OPEN_FAILED`=`"owner_access.finding_open_failed"`, `SWEEP_NOT_CONFIGURED`=`"owner_access.sweep_not_configured"`, `SWEEP_FAILED`=`"owner_access.sweep_failed"`, `SWEEP_TENANT_FAILED`=`"owner_access.sweep_tenant_failed"`, `SWEEP_STARTED`=`"owner_access.sweep_started"`, `SWEEP_STEP_STARTED`=`"owner_access.sweep_step_started"`, `SWEEP_STEP_DONE`=`"owner_access.sweep_step_done"`, `SWEEP_FINISHED`=`"owner_access.sweep_finished"`, `SWEEP_SKIPPED`=`"owner_access.sweep_skipped"`
 - **OWNER_ACCESS_SWEEP_STEP**: `LIST_TENANTS`, `WAKE_OWNER`, `LIST_MEMBERS`, `WAKE_MEMBER`, `REVOKE_LOCKED_MEMBERS`
 
 ### `@worker/constants/owner-email` — `apps/worker/src/constants/owner-email.ts`
@@ -1412,7 +1432,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@worker/constants/provisioning` — `apps/worker/src/constants/provisioning.ts`
 
 - **PROVISION_CLI_RESULT**: `SUCCEEDED`, `FAILED`, `ALREADY_IN_PROGRESS`, `NOT_FOUND`
-- **PROVISIONING_LOG**: `BEGIN_FAILED`=`"provisioning.begin_failed"`
+- **PROVISIONING_LOG**: `BEGIN_FAILED`=`"provisioning.begin_failed"`, `START_FAILED`=`"provisioning.start_failed"`, `REPORT_STEP_FAILED`=`"provisioning.report_step_failed"`, `REPORT_RUN_START_FAILED`=`"provisioning.report_run_start_failed"`, `REPORT_RUN_FINISH_FAILED`=`"provisioning.report_run_finish_failed"`, `AUDIT_EVENT_FAILED`=`"provisioning.audit_event_failed"`, `CLI_MISSING_TENANT_ID`=`"provisioning.cli_missing_tenant_id"`, `CLI_FINISHED`=`"provisioning.cli_finished"`, `CLI_OWNER_ACCESS_NOT_STARTED`=`"provisioning.cli_owner_access_not_started"`, `CLI_FAILED`=`"provisioning.cli_failed"`
 
 ### `@worker/constants/retention` — `apps/worker/src/constants/retention.ts`
 

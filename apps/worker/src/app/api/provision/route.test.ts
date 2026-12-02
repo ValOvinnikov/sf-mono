@@ -25,7 +25,11 @@ import {
 import { mockSignedRequest } from '@worker/testing/enqueue/sign-enqueue-request';
 import { MOCK_DB_DOWN, MOCK_QUEUE_DOWN } from '@worker/testing/outage/fixtures';
 import { MOCK_RUN_ID } from '@worker/testing/run/fixtures';
-import { mockTenant, MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  mockPostgresTenant,
+  mockTenant,
+  MOCK_TENANT_ID,
+} from '@worker/testing/tenant/fixtures';
 import { env as mockEnv } from '@worker/utils/env/__mocks__/env';
 import { provisionTenant } from '@worker/workflows/provision-tenant';
 import { start } from 'workflow/api';
@@ -241,6 +245,21 @@ describe('POST /api/provision', () => {
       expect(finishProvisioningRun).toHaveBeenCalledWith({
         tenantId: MOCK_TENANT_ID,
       });
+    });
+
+    it('marks a Postgres tenant failed at its domain step', async () => {
+      vi.mocked(beginTenantProvisioning).mockResolvedValue(
+        okResult({
+          tenant: mockPostgresTenant(),
+          previousProvisioningStatus: null,
+        }),
+      );
+
+      await POST(enqueueRequest());
+
+      const [failure] = vi.mocked(updateProvisioningStep).mock.lastCall ?? [];
+      expect(failure?.step).toBe(TENANT_PROVISIONING_STEP.MAP_DOMAIN);
+      expect(failure?.status).toBe(TENANT_PROVISIONING_STEP_STATUS.FAILED);
     });
   });
 

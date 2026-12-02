@@ -10,6 +10,7 @@ export type TClientTenant = Pick<
   | 'locale'
   | 'plan'
   | 'status'
+  | 'contentSource'
   | 'sanityProjectId'
   | 'sanityDataset'
   | 'webhookCreatedAt'
@@ -33,6 +34,7 @@ export const toClientTenant = (
     locale,
     plan,
     status,
+    contentSource,
     sanityProjectId,
     sanityDataset,
     sanityReadTokenEncrypted,
@@ -52,6 +54,7 @@ export const toClientTenant = (
     locale,
     plan,
     status,
+    contentSource,
     sanityProjectId,
     sanityDataset,
     hasSanityReadToken: Boolean(sanityReadTokenEncrypted),

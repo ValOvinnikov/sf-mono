@@ -8,6 +8,10 @@ import {
   createProjectCache,
   type TSanityProjectRef,
 } from '@shinefold/service/sanity/project-cache/project-cache';
+import {
+  isTenantStoreContext,
+  type TTenantStoreContext,
+} from '@shinefold/service/store/context/context';
 
 const getCachedImageUrlBuilder =
   createProjectCache<ReturnType<typeof createImageUrlBuilder>>();
@@ -43,13 +47,15 @@ export function urlForImage(
 
 export function urlForSanityImage(
   image: ISanityImage,
-  project: TSanityProjectRef,
+  context: TSanityProjectRef | TTenantStoreContext,
   options?: TImageTransformOptions,
 ): string {
+  if (isTenantStoreContext(context)) return image.url;
+
   const source: SanityImageSource = {
     asset: { _id: image.assetId },
     hotspot: image.hotspot,
     crop: image.crop,
   };
-  return urlForImage(source, project, options);
+  return urlForImage(source, context, options);
 }

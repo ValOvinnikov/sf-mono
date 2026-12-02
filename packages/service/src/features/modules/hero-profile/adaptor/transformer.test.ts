@@ -18,8 +18,8 @@ import {
   mockLinkView,
   mockRawExternalLinkDocument,
   mockRawHeroLayout,
-  mockRawSanityImage,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import {
   mockRawModuleHeadingBlock,
   mockModuleHeadingBlockView,

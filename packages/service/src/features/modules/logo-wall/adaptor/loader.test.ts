@@ -4,7 +4,7 @@ import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import {
   mockRawLogoItem,
   mockRawLogoWallModule,
-} from '@shinefold/service/testing/modules/fixtures';
+} from '@shinefold/service/testing/modules/logo-wall/fixtures';
 import {
   MOCK_LINK_TARGET_CACHE_TAGS,
   mockCacheTag,

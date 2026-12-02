@@ -1,6 +1,13 @@
 export const PROVISION_PATH = '/api/provision';
 export const DEPROVISION_PATH = '/api/deprovision';
 
+export const PROVISIONING_ERROR_KIND = {
+  PERMISSION: 'PERMISSION',
+  DUPLICATE: 'DUPLICATE',
+  NETWORK: 'NETWORK',
+  UNKNOWN: 'UNKNOWN',
+} as const;
+
 export const PROVISIONING_LOG = {
   DEPROVISION_AUDIT_FAILED: 'provisioning.deprovision_audit_failed',
   DEPROVISION_ENQUEUE_REJECTED: 'provisioning.deprovision_enqueue_rejected',

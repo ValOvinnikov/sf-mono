@@ -1,3 +1,5 @@
+import type { TValueOf } from '@shinefold/config/utils';
+
 import { ICONS, type TIconName } from './icon';
 
 export const LINK_TYPE = {
@@ -5,7 +7,12 @@ export const LINK_TYPE = {
   EXTERNAL: 'EXTERNAL',
 } as const;
 
-export type TLinkType = (typeof LINK_TYPE)[keyof typeof LINK_TYPE];
+export type TLinkType = TValueOf<typeof LINK_TYPE>;
+
+export const LINK_ADDRESS_PROBLEM = {
+  MISSING: 'MISSING',
+  INVALID: 'INVALID',
+} as const;
 
 export const SOCIAL_PLATFORMS = {
   X: 'X',
@@ -20,8 +27,7 @@ export const SOCIAL_PLATFORMS = {
   RSS: 'RSS',
 } as const;
 
-export type TSocialPlatform =
-  (typeof SOCIAL_PLATFORMS)[keyof typeof SOCIAL_PLATFORMS];
+export type TSocialPlatform = TValueOf<typeof SOCIAL_PLATFORMS>;
 
 export const SOCIAL_PLATFORM_LABEL: Record<TSocialPlatform, string> = {
   [SOCIAL_PLATFORMS.X]: 'X',

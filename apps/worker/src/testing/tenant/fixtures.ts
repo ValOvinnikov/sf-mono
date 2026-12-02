@@ -3,7 +3,10 @@ import { TENANT_STATUS } from '@shinefold/db/constants';
 import type { TTenantSanityCredentials } from '@shinefold/db/queries/tenants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { MOCK_NO_BILLING } from '@shinefold/db/testing/tenants/billing';
-import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
+import {
+  MOCK_POSTGRES_CONTENT_STORE,
+  MOCK_SANITY_CONTENT_STORE,
+} from '@shinefold/db/testing/tenants/content-store';
 import { MOCK_NO_HOLD } from '@shinefold/db/testing/tenants/inactivity';
 import { MOCK_NO_OWNER_ACCESS } from '@shinefold/db/testing/tenants/owner-access';
 import { createMockFaker } from '@worker/testing/mock-faker';
@@ -78,6 +81,10 @@ export function mockProvisionedTenant(
     sanityDataset: MOCK_SANITY_DATASET,
     ...overrides,
   });
+}
+
+export function mockPostgresTenant(overrides: Partial<TTenant> = {}): TTenant {
+  return mockTenant({ ...MOCK_POSTGRES_CONTENT_STORE, ...overrides });
 }
 
 export function mockTenantWithWebhook(

@@ -195,12 +195,14 @@ allowance is set in this epic (working values Free 500 MB, Starter 5 GB,
 Growth 20 GB, 10 MB per upload; the owner confirms them before the pricing
 page shows them).
 
-### 7. Pages, modules and templates (27)
+### 7. Pages, modules and templates (31)
 
 **epic: an owner builds a page from modules**
 
 - `feat(config)`: every kind of page has a template, blog posts included, and a page holds its own sections after its template's.
-- `feat(platform-app)`: the page tree with reorderable section pages.
+- `feat(platform-app)`: the page tree with reorderable sub-pages.
+- `feat(platform-app)`: the Guide builder — a set of pages with a sidebar is
+  built as that sidebar, its pages published together (#8586–#8589).
 - `feat(platform-app)`: the page editor with its sortable sections.
 - `feat(platform-app)`: the module picker, with plan and feature locks.
 - `feat(platform-app)`: the Modules library with "Used on".
@@ -215,7 +217,7 @@ page shows them).
 - `test(platform-app)`: flow spec — add a module to a page, publish, see it
   on the site.
 
-### 8. Posts (14)
+### 8. Posts (17)
 
 **epic: an editor writes, schedules and sends a post**
 
@@ -224,6 +226,8 @@ page shows them).
 - `feat(platform-app)`: publish date and the Scheduled status.
 - `feat(platform-app)`: the summary with its review state and allowance.
 - `feat(platform-app)`: send to subscribers and send a test.
+- `feat(db)`: a site member is linked to the person who is them on that site (#8623).
+- `feat(platform-app)`: a new post is credited to the member who starts it, asked once who they are; People marks that person as "You" (#8624, #8625).
 - `test(platform-app)`: flow spec — write a post, publish, see it on the blog
   index.
 
@@ -288,7 +292,7 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 - `chore(deploy)`: Sanity secrets, CSP entries and CI workflows removed.
 - `docs`: `SPEC.md`, `CLAUDE.md`, the agent guides and the feature pages.
 
-Total: about 196 PRs.
+Total: about 203 PRs.
 
 ## Existing issues this changes
 

@@ -29,6 +29,8 @@ const MOCK_NEXT = { revalidate: MOCK_REVALIDATE_SECONDS, tags: [MOCK_TAG] };
 const MOCK_SLUG = faker.lorem.slug();
 const MOCK_TITLE = faker.lorem.sentence();
 const MOCK_CACHED_TITLE = faker.lorem.sentence();
+const MOCK_DRAFT_TITLE = faker.lorem.sentence();
+const MOCK_DRAFT_ONLY_SLUG = faker.lorem.slug();
 
 const { mockFetch, getClientMock } = vi.hoisted(() => {
   const mockFetch = vi.fn();
@@ -300,6 +302,91 @@ describe(runQuery, () => {
           expect(tenant.documentSource.load).toHaveBeenCalled();
         },
       );
+    });
+
+    describe('read with the drafts perspective', () => {
+      const nullableSlugQuery = slugQuery.nullable(true);
+
+      function mockDraftTenant(
+        rows: Parameters<typeof mockStoreTenant>[0] = {},
+      ) {
+        return {
+          ...mockPostTenant(rows),
+          perspective: SANITY_PERSPECTIVE.DRAFTS,
+        };
+      }
+
+      function draftOnlyRow() {
+        return mockStoreDocumentRow({
+          draft: mockStoreDocument({
+            title: MOCK_DRAFT_TITLE,
+            slug: { current: MOCK_DRAFT_ONLY_SLUG },
+          }),
+          published: null,
+        });
+      }
+
+      it('returns the draft copy of a document that has one', async () => {
+        const tenant = mockDraftTenant({
+          documents: [
+            mockStoreDocumentRow({
+              draft: mockStoreDocument({
+                title: MOCK_DRAFT_TITLE,
+                slug: { current: MOCK_SLUG },
+              }),
+            }),
+          ],
+        });
+
+        const result = await runQuery(slugQuery, {
+          parameters: { slug: MOCK_SLUG },
+          tenant,
+        });
+
+        expect(result).toEqual({ title: MOCK_DRAFT_TITLE });
+      });
+
+      it('returns the published copy of a document with no draft', async () => {
+        const result = await runQuery(slugQuery, {
+          parameters: { slug: MOCK_SLUG },
+          tenant: mockDraftTenant(),
+        });
+
+        expect(result).toEqual({ title: MOCK_TITLE });
+      });
+
+      it('sees a document that exists only as a draft', async () => {
+        const result = await runQuery(nullableSlugQuery, {
+          parameters: { slug: MOCK_DRAFT_ONLY_SLUG },
+          tenant: mockDraftTenant({ documents: [draftOnlyRow()] }),
+        });
+
+        expect(result).toEqual({ title: MOCK_DRAFT_TITLE });
+      });
+
+      it('hides a draft-only document from a published read', async () => {
+        const result = await runQuery(nullableSlugQuery, {
+          parameters: { slug: MOCK_DRAFT_ONLY_SLUG },
+          tenant: mockPostTenant({ documents: [draftOnlyRow()] }),
+        });
+
+        expect(result).toBeNull();
+      });
+
+      it('evaluates outside the Data Cache, loading the draft copies', async () => {
+        const tenant = mockDraftTenant();
+
+        await runQuery(slugQuery, {
+          parameters: { slug: MOCK_SLUG },
+          next: MOCK_NEXT,
+          tenant,
+        });
+
+        expect(tenant.documentSource.cacheQuery).not.toHaveBeenCalled();
+        expect(tenant.documentSource.load).toHaveBeenCalledExactlyOnceWith(
+          true,
+        );
+      });
     });
   });
 });

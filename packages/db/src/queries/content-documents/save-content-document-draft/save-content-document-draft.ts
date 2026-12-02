@@ -5,18 +5,18 @@ import type {
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
-  writeContentDocumentWithReferences,
-  writtenDocumentColumns,
-} from '@shinefold/db/queries/content-documents/content-document-references';
+  findContentDocumentLastSave,
+  liveDocumentAtRevision,
+  type TContentDocumentLastSave,
+} from '@shinefold/db/queries/content-documents/content-document-last-save';
+import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
+import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 
-import {
-  findContentDocumentLastSave,
-  type TContentDocumentLastSave,
-} from './content-document-last-save';
+import { withoutFields, withStoredFields } from './kept-stored-fields';
 
 export type TSaveContentDocumentDraftResult = TResult<
   { revision: number },
@@ -28,19 +28,24 @@ function writeDraft(
   document: TContentDocument,
   revision: TMaybeUndefined<number>,
   userId: string,
+  keptFields: readonly string[],
 ) {
   const db = getDb();
   const draft = {
     type: document._type,
     language: document.language ?? null,
-    draft: document,
     updatedBy: userId,
   };
 
   if (isUndefined(revision)) {
     return db
       .insert(contentDocuments)
-      .values({ tenantId, id: document._id, ...draft })
+      .values({
+        tenantId,
+        id: document._id,
+        ...draft,
+        draft: withoutFields(document, keptFields),
+      })
       .onConflictDoNothing()
       .returning(writtenDocumentColumns);
   }
@@ -49,17 +54,11 @@ function writeDraft(
     .update(contentDocuments)
     .set({
       ...draft,
+      draft: withStoredFields(document, keptFields),
       revision: sql`${contentDocuments.revision} + 1`,
       updatedAt: new Date(),
     })
-    .where(
-      and(
-        eq(contentDocuments.tenantId, tenantId),
-        eq(contentDocuments.id, document._id),
-        eq(contentDocuments.revision, revision),
-        isNull(contentDocuments.deletedAt),
-      ),
-    )
+    .where(liveDocumentAtRevision(tenantId, document._id, revision))
     .returning(writtenDocumentColumns);
 }
 
@@ -68,9 +67,10 @@ export async function saveContentDocumentDraft(
   document: TContentDocument,
   revision: TMaybeUndefined<number>,
   userId: string,
+  keptFields: readonly string[] = [],
 ): Promise<TSaveContentDocumentDraftResult> {
   const written = await writeContentDocumentWithReferences(
-    writeDraft(tenantId, document, revision, userId),
+    writeDraft(tenantId, document, revision, userId, keptFields),
     document,
     { copy: CONTENT_COPY.DRAFT, isDraftCleared: false },
   );

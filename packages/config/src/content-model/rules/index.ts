@@ -8,6 +8,7 @@ import { checkEmbedUrl } from '@shinefold/config/content-model/rules/embed-url/e
 import { checkImageAltFilled } from '@shinefold/config/content-model/rules/image-alt-filled/image-alt-filled';
 import { checkLandingSlug } from '@shinefold/config/content-model/rules/landing-slug/landing-slug';
 import { checkLegalDocumentSlug } from '@shinefold/config/content-model/rules/legal-document-slug/legal-document-slug';
+import { checkLinkAddressField } from '@shinefold/config/content-model/rules/link-address/link-address';
 import { checkMaxWords } from '@shinefold/config/content-model/rules/max-words/max-words';
 import { checkModulesEntitled } from '@shinefold/config/content-model/rules/modules-entitled/modules-entitled';
 import { checkPricingCompareAtAboveAmount } from '@shinefold/config/content-model/rules/pricing-compare-at-above-amount/pricing-compare-at-above-amount';
@@ -29,6 +30,7 @@ export const namedRuleChecks: Readonly<Record<TNamedContentRule, TRuleCheck>> =
     [CONTENT_RULE.IMAGE_ALT_FILLED]: checkImageAltFilled,
     [CONTENT_RULE.LANDING_SLUG]: checkLandingSlug,
     [CONTENT_RULE.LEGAL_DOCUMENT_SLUG]: checkLegalDocumentSlug,
+    [CONTENT_RULE.LINK_ADDRESS]: checkLinkAddressField,
     [CONTENT_RULE.MAX_WORDS]: checkMaxWords,
     [CONTENT_RULE.MODULES_ENTITLED]: checkModulesEntitled,
     [CONTENT_RULE.PRICING_COMPARE_AT_ABOVE_AMOUNT]:

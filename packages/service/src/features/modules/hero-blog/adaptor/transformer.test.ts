@@ -24,9 +24,11 @@ import {
   mockLinkView,
   mockRawHeroLayout,
   mockRawInternalLinkDocument,
+} from '@shinefold/service/testing/shared/fixtures';
+import {
   mockRawSanityImage,
   mockSanityImageView,
-} from '@shinefold/service/testing/shared/fixtures';
+} from '@shinefold/service/testing/shared/image';
 
 import { toHeroBlogModule, type TRawHeroBlogModule } from './transformer';
 

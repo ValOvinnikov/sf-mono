@@ -48,6 +48,7 @@ export type TUseProvisioningPollResult = TProvisioningViewState &
 export const useProvisioningPoll = (
   tenant: TClientTenant,
 ): TUseProvisioningPollResult => {
+  const { id, contentSource } = tenant;
   const router = useRouter();
   const pollErrorWarning = usePollErrorWarning();
   const [isDispatchPending, setIsDispatchPending] = useState(false);
@@ -64,7 +65,7 @@ export const useProvisioningPoll = (
     setValue,
     restart,
   } = usePolledValue<TTenantProvisioningStatusResult>(
-    tenant.id,
+    id,
     tenant,
     getTenantProvisioningStatusAction,
     {
@@ -72,6 +73,7 @@ export const useProvisioningPoll = (
       maxTicks: MAX_POLL_TICKS,
       isActive: (polled) =>
         provisioningViewState(
+          contentSource,
           polled.provisioningSteps,
           statusDuringDispatch(polled.provisioningStatus),
         ).isProvisioningRunning,
@@ -82,6 +84,7 @@ export const useProvisioningPoll = (
 
   const provisioningStatus = statusDuringDispatch(polledProvisioningStatus);
   const viewState = provisioningViewState(
+    contentSource,
     provisioningSteps,
     provisioningStatus,
   );
@@ -91,7 +94,7 @@ export const useProvisioningPoll = (
     setIsDispatchPending(true);
     restart();
     startTransition(async () => {
-      const result = await settleAction(retryProvisioningStepAction(tenant.id));
+      const result = await settleAction(retryProvisioningStepAction(id));
 
       const isRunUnderway =
         isOutcomeSuccess(result) ||

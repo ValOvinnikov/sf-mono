@@ -38,6 +38,7 @@ import {
   RESERVED_SUBDOMAINS,
 } from '@shinefold/config';
 import { TENANT_PLAN } from '@shinefold/config/constants';
+import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 import { redirect } from 'next/navigation';
 import type { Session } from 'next-auth';
@@ -60,6 +61,7 @@ const MOCK_TENANT_DRAFT_FIELDS = {
   domain: MOCK_TENANT_DOMAIN,
   locale: LOCALE_ISO_CODES.EN,
   plan: TENANT_PLAN.FREE,
+  contentSource: CONTENT_SOURCE.SANITY,
 };
 
 const FOUND_OWNER = { type: 'user', userId: MOCK_OWNER_USER_ID } as const;
@@ -148,7 +150,10 @@ describe(createTenantAction, () => {
     insertAuditEventMock.mockResolvedValue({ id: MOCK_AUDIT_EVENT_ID });
     loggerErrorMock.mockReset();
     loggerWarnMock.mockReset();
-    Object.assign(env, { TENANT_ROOT_DOMAIN: MOCK_TENANT_ROOT_DOMAIN });
+    Object.assign(env, {
+      TENANT_ROOT_DOMAIN: MOCK_TENANT_ROOT_DOMAIN,
+      NEW_TENANT_CONTENT_SOURCE: CONTENT_SOURCE.SANITY,
+    });
   });
 
   it.each([
@@ -220,6 +225,20 @@ describe(createTenantAction, () => {
       });
     },
   );
+
+  it('creates the tenant on the content source new tenants start on', async () => {
+    Object.assign(env, { NEW_TENANT_CONTENT_SOURCE: CONTENT_SOURCE.POSTGRES });
+
+    await expect(createTenantAction(validInput)).rejects.toThrow(
+      NEXT_NAVIGATION_ERROR.NEXT_REDIRECT,
+    );
+
+    expect(createTenantDraftMock).toHaveBeenCalledWith({
+      ...MOCK_TENANT_DRAFT_FIELDS,
+      owner: FOUND_OWNER,
+      contentSource: CONTENT_SOURCE.POSTGRES,
+    });
+  });
 
   describe('when the owner email matches no user', () => {
     beforeEach(() => {
