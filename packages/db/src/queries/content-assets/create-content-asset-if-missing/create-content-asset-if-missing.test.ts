@@ -6,7 +6,10 @@ import {
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
-import { insertTestUser } from '@shinefold/db/testing/fixtures';
+import {
+  insertTestTenant,
+  insertTestUser,
+} from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
@@ -62,6 +65,32 @@ describe(createContentAssetIfMissing, () => {
     expect(stored?.deletedAt).toBeNull();
     expect(stored?.deletedBy).toBeNull();
     expect(stored?.updatedAt).toBeInstanceOf(Date);
+  });
+
+  it('stores the asset for the tenant given, whatever tenant the asset carries', async () => {
+    const { id: otherTenantId } = await insertTestTenant(db());
+    const rowFromOtherTenant = {
+      ...buildTestContentAsset(),
+      tenantId: otherTenantId,
+    };
+
+    await createContentAssetIfMissing(tenant().id, rowFromOtherTenant);
+
+    await expect(
+      readTestContentAssets(db(), tenant().id),
+    ).resolves.toHaveLength(1);
+    await expect(readTestContentAssets(db(), otherTenantId)).resolves.toEqual(
+      [],
+    );
+  });
+
+  it('refuses a focal point with only one coordinate', async () => {
+    await expect(
+      createContentAssetIfMissing(
+        tenant().id,
+        buildTestContentAsset({ focalX: 0.5 }),
+      ),
+    ).rejects.toThrow();
   });
 
   it('refuses a focal point outside the image', async () => {

@@ -1,5 +1,5 @@
 {
-  "id": "3b833e8a-a67f-4cf5-8ada-a6cb881fe9b3",
+  "id": "231838e8-3fc0-415b-8d95-de6044e4d17e",
   "prevId": "20eb61d5-5d32-484e-8a0f-48ad01b83e4c",
   "version": "7",
   "dialect": "postgresql",
@@ -835,7 +835,7 @@
       "checkConstraints": {
         "content_assets_focal_point_in_image": {
           "name": "content_assets_focal_point_in_image",
-          "value": "\"content_assets\".\"focal_x\" between 0 and 1 and \"content_assets\".\"focal_y\" between 0 and 1"
+          "value": "(\"content_assets\".\"focal_x\" is null) = (\"content_assets\".\"focal_y\" is null) and \"content_assets\".\"focal_x\" between 0 and 1 and \"content_assets\".\"focal_y\" between 0 and 1"
         }
       },
       "isRLSEnabled": false

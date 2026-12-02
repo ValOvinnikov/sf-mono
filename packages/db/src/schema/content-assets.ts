@@ -51,7 +51,7 @@ export const contentAssets = pgTable(
     ),
     check(
       'content_assets_focal_point_in_image',
-      sql`${asset.focalX} between 0 and 1 and ${asset.focalY} between 0 and 1`,
+      sql`(${asset.focalX} is null) = (${asset.focalY} is null) and ${asset.focalX} between 0 and 1 and ${asset.focalY} between 0 and 1`,
     ),
   ],
 );

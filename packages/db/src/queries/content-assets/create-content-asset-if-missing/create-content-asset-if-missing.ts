@@ -11,7 +11,7 @@ export async function createContentAssetIfMissing(
 ): Promise<boolean> {
   const created = await getDb()
     .insert(contentAssets)
-    .values({ tenantId, ...asset })
+    .values({ ...asset, tenantId })
     .onConflictDoNothing()
     .returning({ id: contentAssets.id });
 

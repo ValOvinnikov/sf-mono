@@ -17,7 +17,7 @@ CREATE TABLE "content_assets" (
 	"deleted_at" timestamp,
 	"deleted_by" text,
 	CONSTRAINT "content_assets_tenant_id_id_pk" PRIMARY KEY("tenant_id","id"),
-	CONSTRAINT "content_assets_focal_point_in_image" CHECK ("content_assets"."focal_x" between 0 and 1 and "content_assets"."focal_y" between 0 and 1)
+	CONSTRAINT "content_assets_focal_point_in_image" CHECK (("content_assets"."focal_x" is null) = ("content_assets"."focal_y" is null) and "content_assets"."focal_x" between 0 and 1 and "content_assets"."focal_y" between 0 and 1)
 );
 --> statement-breakpoint
 ALTER TABLE "content_assets" ADD CONSTRAINT "content_assets_tenant_id_tenants_id_fk" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
