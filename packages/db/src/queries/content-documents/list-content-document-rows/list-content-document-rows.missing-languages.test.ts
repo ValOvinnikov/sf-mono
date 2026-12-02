@@ -28,7 +28,7 @@ vi.mock('@shinefold/db/client');
 faker.seed(8510);
 
 const { EN, NL, FR } = LOCALE_ISO_CODES;
-const OFFERED_LANGUAGES = [NL, FR];
+const OFFERED_LANGUAGES: TLocaleIsoCode[] = [NL, FR];
 
 const documents = mockLocalizedDocuments();
 const sharedDocumentCases = Object.entries(omit(documents, ['itemKey'])).map(
@@ -64,7 +64,7 @@ async function listMissingLanguages(languages = OFFERED_LANGUAGES) {
 }
 
 function findModelMissingLanguages(document: Record<string, unknown>) {
-  return OFFERED_LANGUAGES.filter((language: TLocaleIsoCode) =>
+  return OFFERED_LANGUAGES.filter((language) =>
     hasLength(
       findMissingLocalizedPaths(document, MOCK_LOCALIZED_DOCUMENT_TYPE, {
         defaultLanguage: EN,
