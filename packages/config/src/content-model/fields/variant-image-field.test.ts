@@ -3,13 +3,14 @@ import { mockFieldScope } from '@shinefold/config/testing/content-model/field-sc
 
 import { HERO_VARIANT } from '@shinefold/config/constants';
 
-import { isHeroImageSetForVariant } from './hero-fields';
+import { isImageSetForVariants } from './variant-image-field';
 
 faker.seed(8369);
 
 const MOCK_IMAGE = { asset: { _ref: faker.string.uuid() } };
+const MOCK_VARIANTS_NEEDING_IMAGE = [HERO_VARIANT.SPLIT, HERO_VARIANT.BANNER];
 
-describe(isHeroImageSetForVariant, () => {
+describe(isImageSetForVariants, () => {
   it.each([
     { variant: HERO_VARIANT.SPLIT, value: undefined, expected: false },
     { variant: HERO_VARIANT.BANNER, value: {}, expected: false },
@@ -21,7 +22,7 @@ describe(isHeroImageSetForVariant, () => {
     'answers $expected for $variant with image $value',
     ({ variant, value, expected }) => {
       expect(
-        isHeroImageSetForVariant(
+        isImageSetForVariants(MOCK_VARIANTS_NEEDING_IMAGE)(
           mockFieldScope({ parent: { variant }, value }),
         ),
       ).toBe(expected);

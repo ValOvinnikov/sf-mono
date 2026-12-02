@@ -1,3 +1,4 @@
+import { PROVISIONING_ERROR_KIND } from '@platform/constants/provisioning';
 import { getTenantDeprovisioningStatusAction } from '@platform/server/provisioning/get-tenant-deprovisioning-status-action';
 import type { TClientTenant } from '@platform/server/tenants/to-client-tenant';
 import { act, renderHook } from '@platform/testing/custom-render';
@@ -199,7 +200,9 @@ describe(useDeprovisioningPoll, () => {
         expect(result.current.isFailed).toBe(true);
         expect(result.current.failedStep).toBe(REVOKE_SANITY_TOKENS);
         expect(result.current.failedStepError).toBe(MOCK_STEP_ERROR);
-        expect(result.current.errorKind).toBe('permission');
+        expect(result.current.errorKind).toBe(
+          PROVISIONING_ERROR_KIND.PERMISSION,
+        );
       });
 
       it('treats a request newer than a stale FAILED run as a fresh start', () => {

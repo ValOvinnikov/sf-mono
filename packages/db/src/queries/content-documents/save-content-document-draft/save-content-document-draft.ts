@@ -6,6 +6,7 @@ import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
   findContentDocumentLastSave,
+  liveDocumentAtRevision,
   type TContentDocumentLastSave,
 } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
@@ -13,7 +14,7 @@ import { writeContentDocumentWithReferences } from '@shinefold/db/queries/conten
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 
 import { withoutFields, withStoredFields } from './kept-stored-fields';
 
@@ -57,14 +58,7 @@ function writeDraft(
       revision: sql`${contentDocuments.revision} + 1`,
       updatedAt: new Date(),
     })
-    .where(
-      and(
-        eq(contentDocuments.tenantId, tenantId),
-        eq(contentDocuments.id, document._id),
-        eq(contentDocuments.revision, revision),
-        isNull(contentDocuments.deletedAt),
-      ),
-    )
+    .where(liveDocumentAtRevision(tenantId, document._id, revision))
     .returning(writtenDocumentColumns);
 }
 

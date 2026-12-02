@@ -23,21 +23,13 @@ import { publishContentDocument } from './publish-content-document';
 
 vi.mock('@shinefold/db/client');
 
-const { db, tenant, editor, readStored } = useContentEditorTestDb();
+const { db, tenant, editor, readStored, storeAtRevision } =
+  useContentEditorTestDb();
 
 async function readContentVersion(tenantId: string = tenant().id) {
   const { contentVersion } = await readTestTenant(db(), tenantId);
 
   return contentVersion;
-}
-
-async function insertStored(
-  copies: Parameters<typeof insertTestContentDocument>[2],
-) {
-  await insertTestContentDocument(db(), tenant().id, copies);
-  const stored = await readStored();
-
-  return stored?.revision ?? 0;
 }
 
 function publish(revision: number) {
@@ -53,7 +45,7 @@ describe(publishContentDocument, () => {
   const draft = buildTestContentDocument();
 
   it('puts a draft-only document live by its publisher and raises the content version', async () => {
-    const revision = await insertStored({ draft });
+    const revision = await storeAtRevision({ draft });
 
     const result = await publish(revision);
 
@@ -72,7 +64,7 @@ describe(publishContentDocument, () => {
 
   it('returns the old and the new published copy of a changed document', async () => {
     const published = buildTestContentDocument();
-    const revision = await insertStored({ draft, published });
+    const revision = await storeAtRevision({ draft, published });
 
     const result = await publish(revision);
 
@@ -82,7 +74,7 @@ describe(publishContentDocument, () => {
   });
 
   it('changes nothing at an older revision and returns the last save', async () => {
-    const revision = await insertStored({ draft, updatedBy: editor().id });
+    const revision = await storeAtRevision({ draft, updatedBy: editor().id });
     const before = await readStored();
 
     const result = await publish(revision - 1);
@@ -105,7 +97,7 @@ describe(publishContentDocument, () => {
       { draft: buildTestContentDocument(), deletedAt: MOCK_DELETED_AT },
     ],
   ])('changes nothing for a document %s', async (_case, copies) => {
-    const revision = await insertStored(copies);
+    const revision = await storeAtRevision(copies);
     const before = await readStored();
 
     const result = await publish(revision);
@@ -116,7 +108,7 @@ describe(publishContentDocument, () => {
   });
 
   it('lists the document’s references as published and none as draft', async () => {
-    const revision = await insertStored({
+    const revision = await storeAtRevision({
       draft: mockReferringContentDocument([
         MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
       ]),

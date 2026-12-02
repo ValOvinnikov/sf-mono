@@ -9,9 +9,14 @@ import {
   mockIdleProvisioningSteps,
   mockClientTenant,
   MOCK_TENANT_ID,
+  CREATE_WORKSPACE_STEP_TITLE,
+  SEED_CONTENT_STEP_TITLE,
+  CONNECT_DOMAIN_STEP_TITLE,
+  CONFIRM_CONTENT_STEP_TITLE,
 } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
+  CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
@@ -88,6 +93,25 @@ describe(`<${SiteSetupCard.name}/>`, () => {
     expect(settingUpYourSiteHeading).toBeVisible();
     expect(setupStoppedText).not.toBeInTheDocument();
     expect(notStartedText).not.toBeInTheDocument();
+  });
+
+  it("lists only a Postgres site's three steps", () => {
+    setup({
+      tenant: mockClientTenant({
+        contentSource: CONTENT_SOURCE.POSTGRES,
+        provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
+      }),
+    });
+
+    const connectDomain = screen.getByText(CONNECT_DOMAIN_STEP_TITLE);
+    const seedContent = screen.getByText(SEED_CONTENT_STEP_TITLE);
+    const confirmContent = screen.getByText(CONFIRM_CONTENT_STEP_TITLE);
+    const createWorkspace = screen.queryByText(CREATE_WORKSPACE_STEP_TITLE);
+
+    expect(connectDomain).toBeVisible();
+    expect(seedContent).toBeVisible();
+    expect(confirmContent).toBeVisible();
+    expect(createWorkspace).not.toBeInTheDocument();
   });
 
   it('points a viewer who cannot start setup at their platform contact', () => {

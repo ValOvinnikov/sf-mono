@@ -8,6 +8,8 @@ import { BRAND_VARIANT, type TBrandVariant } from '@shinefold/config/constants';
 
 import { dropdownField } from './tile-field';
 
+export const BRAND_VARIANT_FIELD = 'brandVariant';
+
 type TBrandVariantFieldOptions = {
   name?: string;
   default?: TBrandVariant;
@@ -16,7 +18,7 @@ type TBrandVariantFieldOptions = {
 };
 
 export const brandVariantField = ({
-  name = 'brandVariant',
+  name = BRAND_VARIANT_FIELD,
   default: defaultValue = BRAND_VARIANT.PRIMARY,
   isHidden,
   rules = [rule.required()],

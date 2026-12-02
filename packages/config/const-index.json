@@ -1876,6 +1876,46 @@
         "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
+    "CTA_IMAGE_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.CTA_IMAGE_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "CTA_BAND_TONE_CONTRASTS": [
+      {
+        "ref": "CONTENT_RULE.CTA_BAND_TONE_CONTRASTS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "POST_CAROUSEL_FILLS_ROW": [
+      {
+        "ref": "CONTENT_RULE.POST_CAROUSEL_FILLS_ROW",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "PINNED_POSTS_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.PINNED_POSTS_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "FEATURED_POST_LIMIT_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.FEATURED_POST_LIMIT_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
     "LINK_ADDRESS": [
       {
         "ref": "CONTENT_RULE.LINK_ADDRESS",
@@ -12054,6 +12094,44 @@
         "file": "apps/platform/src/constants/preview.ts"
       }
     ],
+    "PERMISSION": [
+      {
+        "ref": "PROVISIONING_ERROR_KIND.PERMISSION",
+        "scope": "app:platform",
+        "from": "@platform/constants/provisioning",
+        "file": "apps/platform/src/constants/provisioning.ts"
+      }
+    ],
+    "DUPLICATE": [
+      {
+        "ref": "PROVISIONING_ERROR_KIND.DUPLICATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/provisioning",
+        "file": "apps/platform/src/constants/provisioning.ts"
+      }
+    ],
+    "NETWORK": [
+      {
+        "ref": "PROVISIONING_ERROR_KIND.NETWORK",
+        "scope": "app:platform",
+        "from": "@platform/constants/provisioning",
+        "file": "apps/platform/src/constants/provisioning.ts"
+      }
+    ],
+    "UNKNOWN": [
+      {
+        "ref": "PROVISIONING_ERROR_KIND.UNKNOWN",
+        "scope": "app:platform",
+        "from": "@platform/constants/provisioning",
+        "file": "apps/platform/src/constants/provisioning.ts"
+      },
+      {
+        "ref": "CONSENT_STATUS.UNKNOWN",
+        "scope": "app:web",
+        "from": "@web/constants/consent",
+        "file": "apps/web/src/constants/consent.ts"
+      }
+    ],
     "provisioning.deprovision_audit_failed": [
       {
         "ref": "PROVISIONING_LOG.DEPROVISION_AUDIT_FAILED",
@@ -14510,14 +14588,6 @@
         "scope": "app:web",
         "from": "@web/constants/clipboard",
         "file": "apps/web/src/constants/clipboard.ts"
-      }
-    ],
-    "UNKNOWN": [
-      {
-        "ref": "CONSENT_STATUS.UNKNOWN",
-        "scope": "app:web",
-        "from": "@web/constants/consent",
-        "file": "apps/web/src/constants/consent.ts"
       }
     ],
     "UNANSWERED": [

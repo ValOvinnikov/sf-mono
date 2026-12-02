@@ -6,14 +6,15 @@ import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { publishedCopyColumns } from '@shinefold/db/queries/content-documents/content-document-copy';
 import {
-  findContentDocumentLastSave,
+  findMovedContentDocumentLastSave,
+  liveDocumentAtRevision,
   type TContentDocumentLastSave,
 } from '@shinefold/db/queries/content-documents/content-document-last-save';
 import { writtenDocumentColumns } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import { writeContentDocumentWithReferences } from '@shinefold/db/queries/content-documents/content-document-references';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
-import { and, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import { and, isNotNull, sql } from 'drizzle-orm';
 
 export type TPublishedContentDocument = {
   revision: number;
@@ -28,10 +29,7 @@ export type TPublishContentDocumentResult = TResult<
 
 function draftAtRevision(tenantId: string, id: string, revision: number) {
   return and(
-    eq(contentDocuments.tenantId, tenantId),
-    eq(contentDocuments.id, id),
-    eq(contentDocuments.revision, revision),
-    isNull(contentDocuments.deletedAt),
+    liveDocumentAtRevision(tenantId, id, revision),
     isNotNull(contentDocuments.draft),
   );
 }
@@ -41,9 +39,9 @@ async function refusePublish(
   id: string,
   revision: number,
 ): Promise<TPublishContentDocumentResult> {
-  const lastSave = await findContentDocumentLastSave(tenantId, id);
-
-  return errorResult(lastSave?.revision === revision ? undefined : lastSave);
+  return errorResult(
+    await findMovedContentDocumentLastSave(tenantId, id, revision),
+  );
 }
 
 export async function publishContentDocument(

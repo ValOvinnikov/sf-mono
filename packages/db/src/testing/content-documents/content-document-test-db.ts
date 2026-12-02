@@ -1,10 +1,29 @@
 import { userPersonalColumns } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import * as schema from '@shinefold/db/schema';
 import type { TUser } from '@shinefold/db/schema';
-import { readTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
-import { insertTestUser, MOCK_USER_NAME } from '@shinefold/db/testing/fixtures';
+import {
+  insertTestContentDocument,
+  readTestContentDocument,
+} from '@shinefold/db/testing/content-documents/fixtures';
+import {
+  insertTestUser,
+  MOCK_USER_NAME,
+  type TTestDb,
+} from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
+
+type TTestContentCopies = Parameters<typeof insertTestContentDocument>[2];
+
+export async function insertTestContentDocumentAtRevision(
+  db: TTestDb,
+  tenantId: string,
+  copies: TTestContentCopies,
+): Promise<number> {
+  await insertTestContentDocument(db, tenantId, copies);
+
+  return (await readTestContentDocument(db, tenantId))?.revision ?? 0;
+}
 
 export function useContentDocumentTestDb() {
   const db = useQueryTestDb();
@@ -38,5 +57,9 @@ export function useContentEditorTestDb() {
     editor: () => editor,
     readStored: (tenantId: string = tenant().id) =>
       readTestContentDocument(db(), tenantId),
+    storeAtRevision: (
+      copies: TTestContentCopies,
+      tenantId: string = tenant().id,
+    ) => insertTestContentDocumentAtRevision(db(), tenantId, copies),
   };
 }

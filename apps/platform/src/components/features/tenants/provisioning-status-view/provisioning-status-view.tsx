@@ -15,10 +15,7 @@ import { useProvisioningPoll } from '@platform/utils/use-provisioning-poll/use-p
 import { useRelativeTimeTick } from '@platform/utils/use-relative-time-tick/use-relative-time-tick';
 import { useStagedStepStatuses } from '@platform/utils/use-staged-step-statuses/use-staged-step-statuses';
 import { SIZE, type TMaybeUndefined } from '@shinefold/config';
-import {
-  CORE_PROVISIONING_STEPS,
-  TENANT_PROVISIONING_STEP_STATUS,
-} from '@shinefold/db/constants';
+import { TENANT_PROVISIONING_STEP_STATUS } from '@shinefold/db/constants';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
@@ -40,6 +37,7 @@ export const ProvisioningStatusView = ({
   const {
     dispatchNotice,
     handleDispatch,
+    stepKeys,
     displayStepStatuses,
     stepUpdatedAt,
     provisioningRun,
@@ -59,7 +57,7 @@ export const ProvisioningStatusView = ({
   const archivedNoticeId = useId();
   const { root, ownerRow, cardsRow } = provisioningStatusViewVariants();
 
-  const steps = CORE_PROVISIONING_STEPS.map((stepKey, index) => ({
+  const steps = stepKeys.map((stepKey, index) => ({
     key: stepKey,
     title: t(`stepLabel.${stepKey}`),
     status: stagedStatuses[index] ?? TENANT_PROVISIONING_STEP_STATUS.IDLE,
