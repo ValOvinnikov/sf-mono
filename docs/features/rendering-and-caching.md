@@ -23,6 +23,8 @@ code:
   - apps/web/src/server/tenant/tenant-entitlements/**
   - apps/web/src/server/settings-features/get-effective-settings-features/**
   - apps/platform/src/server/site-config/revalidate-site-config.ts
+  - apps/platform/src/server/content/revalidate-content.ts
+  - apps/platform/src/server/web-revalidate/**
   - apps/web/src/server/draft-preview/**
   - packages/utils/src/preview-token/**
   - apps/web/src/app/[tenant]/[locale]/~preview/**
@@ -112,11 +114,11 @@ A member can see an unpublished draft on the tenant's real site through a signed
 - `packages/config/src/constants/cache.ts`
 - `packages/utils/src/preview-token/preview-token.ts`
 - `apps/web/src/app/api/internal/pages/[id]/path/route.ts`
-- `apps/platform/src/server/site-config/revalidate-site-config.ts`
+- `apps/platform/src/server/site-config/revalidate-site-config.ts`, `apps/platform/src/server/content/revalidate-content.ts` — the platform's two callers, both through `postWebRevalidate` (`apps/platform/src/server/web-revalidate/`), which posts under `SITE_CONFIG_REVALIDATE_SECRET` with a 5-second timeout and logs, never throws, on a skip, a refusal or an error
 
 ## Tests and stories
 
-- Web: `app/api/revalidate/route.test.ts`, `app/api/revalidate-site-config/route.test.ts`, `app/api/revalidate-content/route.test.ts`, `to-revalidate-webhook-body.test.ts`, `revalidate-tags.test.ts`, `tenant-cache-tags.test.ts`, `derive-revalidate-paths.test.ts`, `derive-post-publish-paths.test.ts`, `derive-tenant-site-paths.test.ts`, `build-tenant-site-paths.test.ts`, `build-next-page-paths.test.ts`, `tenant-live-locales.test.ts`, `resolve-tenant-site-paths.test.ts`, `resolve-referencing-module-tags.test.ts`, `build-post-publish-paths.test.ts`, `get-site-config.test.ts`, `get-tenant-entitlements.test.ts`, `tenant-entitlements.test.ts`, `get-effective-settings-features.test.ts`, `has-draft-preview-token.test.ts`, `enter-draft-preview.test.ts`, `store-document-source.test.ts`, `document-set-cache.test.ts`, and the draft preview cases in `proxy.test.ts` and `request-context.test.ts`; each route's `page.test.tsx` asserts its `revalidate` literal.
+- Web: `app/api/revalidate/route.test.ts`, `app/api/revalidate-site-config/route.test.ts`, `app/api/revalidate-content/route.test.ts`; platform: `server/web-revalidate/post-web-revalidate.test.ts` (the request and its logged failures); `to-revalidate-webhook-body.test.ts`, `revalidate-tags.test.ts`, `tenant-cache-tags.test.ts`, `derive-revalidate-paths.test.ts`, `derive-post-publish-paths.test.ts`, `derive-tenant-site-paths.test.ts`, `build-tenant-site-paths.test.ts`, `build-next-page-paths.test.ts`, `tenant-live-locales.test.ts`, `resolve-tenant-site-paths.test.ts`, `resolve-referencing-module-tags.test.ts`, `build-post-publish-paths.test.ts`, `get-site-config.test.ts`, `get-tenant-entitlements.test.ts`, `tenant-entitlements.test.ts`, `get-effective-settings-features.test.ts`, `has-draft-preview-token.test.ts`, `enter-draft-preview.test.ts`, `store-document-source.test.ts`, `document-set-cache.test.ts`, and the draft preview cases in `proxy.test.ts` and `request-context.test.ts`; each route's `page.test.tsx` asserts its `revalidate` literal.
 - Service: `packages/service/src/sanity/query/isr.test.ts`.
 - Utils: `packages/utils/src/preview-token/preview-token.test.ts`.
 - Scripts: `scripts/check-revalidate-tags-sync.test.mjs`.
