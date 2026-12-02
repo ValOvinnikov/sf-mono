@@ -2,6 +2,7 @@ import { HTTP_STATUS, type THttpStatus } from '@shinefold/config/constants';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getTenantById } from '@shinefold/db/queries/tenants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { isTenantWritable } from '@shinefold/db/utils/is-tenant-writable/is-tenant-writable';
 import {
   ENQUEUE_SIGNATURE_HEADER,
@@ -81,18 +82,26 @@ export async function readSignedTenantRequest(
   return signed.ok ? okResult(signed.data.tenantId) : signed;
 }
 
-export type TWriteRefusalOptions = { requiresWritableStatus?: boolean };
+export type TWriteRefusalOptions = {
+  requiresWritableStatus?: boolean;
+  acceptsPostgres?: boolean;
+};
 
 async function refuseTenantWithout(
   tenantId: string,
   pickToken: (tenant: TTenant) => TMaybeNull<string>,
-  { requiresWritableStatus = false }: TWriteRefusalOptions = {},
+  {
+    requiresWritableStatus = false,
+    acceptsPostgres = false,
+  }: TWriteRefusalOptions = {},
 ): Promise<TMaybeUndefined<Response>> {
   const tenant = await getTenantById(tenantId);
   if (!tenant) {
     return respondError(HTTP_STATUS.NOT_FOUND, ENQUEUE_ERROR.NOT_FOUND);
   }
-  if (!tenant.sanityProjectId || !pickToken(tenant)) {
+  const isAcceptedPostgres =
+    acceptsPostgres && isPostgresContentSource(tenant.contentSource);
+  if (!isAcceptedPostgres && (!tenant.sanityProjectId || !pickToken(tenant))) {
     return respondError(HTTP_STATUS.CONFLICT, ENQUEUE_ERROR.NOT_PROVISIONED);
   }
   if (requiresWritableStatus && !isTenantWritable(tenant)) {

@@ -5,6 +5,7 @@ import {
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import { sanityImageAssetFragment } from '@shinefold/service/shared/fragments/image/image';
+import { MOCK_IMAGE_FOCAL_POINT } from '@shinefold/service/testing/shared/image';
 import { MOCK_ABOUT_SLUG } from '@shinefold/service/testing/shared/translated-pages-dataset';
 import {
   MOCK_STORE_TENANT_ID,
@@ -31,6 +32,8 @@ const MOCK_TITLE = faker.lorem.sentence();
 const MOCK_CACHED_TITLE = faker.lorem.sentence();
 const MOCK_DRAFT_TITLE = faker.lorem.sentence();
 const MOCK_DRAFT_ONLY_SLUG = faker.lorem.slug();
+const MOCK_ASSET_WIDTH = faker.number.int({ min: 1, max: 4000 });
+const MOCK_ASSET_HEIGHT = faker.number.int({ min: 1, max: 4000 });
 
 const { mockFetch, getClientMock } = vi.hoisted(() => {
   const mockFetch = vi.fn();
@@ -200,7 +203,11 @@ describe(runQuery, () => {
     });
 
     it("resolves a dereferenced image asset from the tenant's asset rows", async () => {
-      const asset = mockStoreAssetRow();
+      const asset = mockStoreAssetRow({
+        width: MOCK_ASSET_WIDTH,
+        height: MOCK_ASSET_HEIGHT,
+        focalPoint: MOCK_IMAGE_FOCAL_POINT,
+      });
       const heroAssetQuery = q.star
         .filterByType('page_post')
         .slice(0)
@@ -234,10 +241,11 @@ describe(runQuery, () => {
           metadata: {
             lqip: asset.blurPlaceholder,
             dimensions: {
-              width: asset.width,
-              height: asset.height,
-              aspectRatio: asset.width / asset.height,
+              width: MOCK_ASSET_WIDTH,
+              height: MOCK_ASSET_HEIGHT,
+              aspectRatio: MOCK_ASSET_WIDTH / MOCK_ASSET_HEIGHT,
             },
+            focalPoint: MOCK_IMAGE_FOCAL_POINT,
           },
         },
       });

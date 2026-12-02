@@ -4,7 +4,6 @@ import {
   FINDING_SOURCE,
 } from '@shinefold/config/constants';
 import type { TValueOf } from '@shinefold/config/utils';
-import { openFinding } from '@shinefold/db/queries/findings';
 import { toTenantSanityCredentials } from '@shinefold/db/queries/tenants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isUndefined } from '@shinefold/utils/primitives';
@@ -15,6 +14,7 @@ import {
   PLAN_DOCUMENT_CAP,
 } from '@worker/constants/document-cap';
 import { resolveOpenFinding } from '@worker/utils/finding/find-open-finding';
+import { openFindingOrThrow } from '@worker/utils/finding/open-finding-or-throw';
 
 import { countTenantDocuments } from './count-tenant-documents';
 
@@ -37,7 +37,7 @@ export async function checkTenantDocumentCap(
     return DOCUMENT_CAP_CHECK.CLEAR;
   }
 
-  const opened = await openFinding({
+  await openFindingOrThrow({
     tenantId,
     source: FINDING_SOURCE.DOCUMENT_COUNT_CHECK,
     kind: FINDING_KIND.DOCUMENT_CAP_APPROACHING,
@@ -45,10 +45,5 @@ export async function checkTenantDocumentCap(
     severity: FINDING_SEVERITY.WARNING,
     details: { documentCount, documentCap },
   });
-  if (!opened.ok) {
-    throw new Error(
-      `Tenant "${tenantId}"'s document-cap finding could not be opened (${opened.error}).`,
-    );
-  }
   return DOCUMENT_CAP_CHECK.NEARING;
 }

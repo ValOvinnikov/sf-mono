@@ -1,5 +1,14 @@
-import type { TContentDocument } from '@shinefold/config';
+import type { TContentDocument, TMaybeNull } from '@shinefold/config';
 import type { TStoreAssetRow } from '@shinefold/service/store/context/context';
+import { isNull } from '@shinefold/utils/primitives';
+
+function toImageDimensions(
+  width: TMaybeNull<number>,
+  height: TMaybeNull<number>,
+) {
+  if (isNull(width) || isNull(height)) return undefined;
+  return { width, height, aspectRatio: width / height };
+}
 
 export function toStoreImageAsset({
   id,
@@ -10,6 +19,7 @@ export function toStoreImageAsset({
   blurPlaceholder,
   width,
   height,
+  focalPoint,
   createdAt,
 }: TStoreAssetRow): TContentDocument {
   return {
@@ -22,7 +32,8 @@ export function toStoreImageAsset({
     originalFilename,
     metadata: {
       lqip: blurPlaceholder,
-      dimensions: { width, height, aspectRatio: width / height },
+      dimensions: toImageDimensions(width, height),
+      ...(focalPoint && { focalPoint }),
     },
   };
 }

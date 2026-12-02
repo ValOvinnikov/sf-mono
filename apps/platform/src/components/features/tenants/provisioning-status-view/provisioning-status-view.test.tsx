@@ -35,12 +35,12 @@ import {
   CONNECT_DOMAIN_STEP_TITLE,
   WIRE_UP_CMS_STEP_TITLE,
   CONFIRM_CONTENT_STEP_TITLE,
+  MOCK_POSTGRES_CONTENT_SOURCE,
 } from '@platform/testing/tenants/fixtures';
 import { STEP_POLL_INTERVAL_MS } from '@platform/utils/use-provisioning-poll/use-provisioning-poll';
 import { STEP_REVEAL_DWELL_MS } from '@platform/utils/use-staged-step-statuses/use-staged-step-statuses';
 import { ACTION_OUTCOME, type TMaybeUndefined } from '@shinefold/config';
 import {
-  CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
@@ -216,7 +216,7 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
     it('lists its three steps in run order and counts out of three', () => {
       setup({
         tenant: mockClientTenant({
-          contentSource: CONTENT_SOURCE.POSTGRES,
+          ...MOCK_POSTGRES_CONTENT_SOURCE,
           provisioningSteps: {
             ...mockIdleProvisioningSteps(),
             [TENANT_PROVISIONING_STEP.MAP_DOMAIN]: {
@@ -247,7 +247,7 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
     it('starts a new run on Retry after a failed step', async () => {
       setup({
         tenant: mockClientTenant({
-          contentSource: CONTENT_SOURCE.POSTGRES,
+          ...MOCK_POSTGRES_CONTENT_SOURCE,
           provisioningStatus: TENANT_PROVISIONING_STATUS.FAILED,
           provisioningSteps:
             mockMapDomainFailedProvisioningSteps(MOCK_DOMAINS_FAILURE),
