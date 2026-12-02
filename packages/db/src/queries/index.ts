@@ -4,6 +4,7 @@ export * as admins from './admins';
 export * as auditEvents from './audit-events';
 export * as blockedSignupIdentities from './blocked-signup-identities';
 export * as bookmarks from './bookmarks';
+export * as contentAssets from './content-assets';
 export * as contentDocuments from './content-documents';
 export * as contentRules from './content-rules';
 export * as customDomainClaims from './custom-domain-claims';
