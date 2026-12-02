@@ -36,7 +36,9 @@
     "draftPreview": "Draft preview",
     "team": "Team",
     "subscribers": "Subscribers",
-    "contentMore": "More content"
+    "contentMore": "More content",
+    "contentEditor": "Edit content",
+    "contentSiteDetails": "Site details"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -3127,6 +3129,395 @@
         "name": "Trash",
         "description": "Deleted items, kept for 30 days."
       }
+    },
+    "untitled": "Untitled {type}",
+    "status": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "CHANGED": "Changed"
+    }
+  },
+  "contentDocumentForm": {
+    "show": "Show",
+    "hide": "Hide",
+    "switchOn": "On",
+    "switchOff": "Off",
+    "comingSoon": "You can edit this here soon.",
+    "currencyOption": "{code} · {name}",
+    "lock": {
+      "NOT_ON_PLAN": "Your plan doesn’t include this.",
+      "FEATURE_OFF": "Turn this on in Features to use it."
+    }
+  },
+  "contentModel": {
+    "blog_topic": {
+      "title": "Topic",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "The topic’s name, shown in filters and navigation.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Enter a title."
+          }
+        },
+        "description": {
+          "label": "Description",
+          "help": "A short explanation of what this topic covers, shown on the topic page."
+        }
+      }
+    },
+    "blog_tag": {
+      "title": "Tag",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "The tag’s name, shown on tag chips and the tag page.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Enter a title."
+          }
+        },
+        "description": {
+          "label": "Description",
+          "help": "A short summary, shown on the tag page and used as its search description."
+        }
+      }
+    },
+    "person": {
+      "title": "Person",
+      "fields": {
+        "name": {
+          "label": "Name",
+          "help": "The full name shown on posts and on any hero introducing this person.",
+          "problems": {
+            "MAX": "Keep the name to {limit} characters or fewer."
+          }
+        },
+        "image": {
+          "label": "Image",
+          "help": "The photo shown on posts, on this person’s profile hero and on their team card. Leave it empty to show initials instead."
+        },
+        "bio": {
+          "label": "Bio",
+          "help": "A short biography shown on this person’s profile hero, and on their team card when that module shows bios."
+        },
+        "role": {
+          "label": "Role",
+          "help": "The job title or role shown beneath their name, such as “Senior engineer”.",
+          "problems": {
+            "MAX_LENGTH": "Keep the role to {limit} characters or fewer."
+          }
+        },
+        "socialLinks": {
+          "label": "Social links",
+          "help": "Links to social profiles, shown as icons on this person’s profile hero and their team card."
+        },
+        "profilePage": {
+          "label": "Profile page",
+          "help": "An optional link for this person’s byline."
+        }
+      }
+    },
+    "block_faq": {
+      "title": "FAQ item",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A clear name to find this by. Only you see it."
+        },
+        "question": {
+          "label": "Question",
+          "help": "The question as a visitor would ask it.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Enter the question."
+          }
+        },
+        "answer": {
+          "label": "Answer",
+          "help": "The answer, with bold, italics, lists and links.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "Answer the question."
+          }
+        }
+      }
+    },
+    "block_testimonial": {
+      "title": "Testimonial",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A clear name to find this by. Only you see it."
+        },
+        "name": {
+          "label": "Name",
+          "help": "Who said it.",
+          "problems": {
+            "REQUIRED": "Say who said it."
+          }
+        },
+        "quote": {
+          "label": "Quote",
+          "help": "Their words, without quotation marks. The site adds them.",
+          "problems": {
+            "DEFAULT_LANGUAGE_FILLED": "A testimonial needs the quote."
+          }
+        },
+        "role": {
+          "label": "Role",
+          "help": "One line under the name: a title, a company, or both, written as you want it shown."
+        },
+        "image": {
+          "label": "Image",
+          "help": "An image for this testimonial, not necessarily a portrait. Without one, the site shows their initials."
+        },
+        "link": {
+          "label": "Link",
+          "help": "Optional. Makes the name a link, such as to their site or a case study."
+        }
+      }
+    },
+    "block_feature": {
+      "title": "Feature card",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A clear name to find this by. Only you see it."
+        },
+        "headingBlock": {
+          "label": "Heading",
+          "help": "The card’s heading and its supporting line.",
+          "problems": {
+            "HEADING_BLOCK_REQUIRED": "Add a heading."
+          }
+        },
+        "icon": {
+          "label": "Icon",
+          "help": "The icon shown for this card when it has no image.",
+          "options": {
+            "CODE": "Code",
+            "LAYERS": "Layers",
+            "CPU": "Processor",
+            "WRENCH": "Wrench",
+            "SETTINGS": "Settings",
+            "ROCKET": "Rocket",
+            "ZAP": "Lightning",
+            "TARGET": "Target",
+            "CHART": "Chart",
+            "TRENDING_UP": "Rising trend",
+            "SEARCH": "Search",
+            "CHECK": "Tick",
+            "SHIELD_CHECK": "Shield",
+            "LOCK": "Lock",
+            "CLOCK": "Clock",
+            "CLOUD": "Cloud",
+            "GRID": "Grid",
+            "PALETTE": "Palette",
+            "STAR": "Star",
+            "LIGHTBULB": "Light bulb",
+            "BOOK": "Book",
+            "PEN": "Pen",
+            "USERS": "People",
+            "COMMENT": "Speech bubble",
+            "MAIL": "Envelope",
+            "PHONE": "Phone",
+            "SMILE": "Smile",
+            "HEART": "Heart",
+            "GLOBE": "Globe",
+            "MAP_PIN": "Map pin",
+            "CAMERA": "Camera"
+          },
+          "problems": {
+            "FEATURE_VISUAL_REQUIRED": "Add an icon or an image so this card has something to show."
+          }
+        },
+        "image": {
+          "label": "Image",
+          "help": "The image shown for this card, cropped to the shape the Features module chooses. It takes priority over the icon.",
+          "problems": {
+            "FEATURE_VISUAL_REQUIRED": "Add an icon or an image so this card has something to show."
+          }
+        },
+        "link": {
+          "label": "Link",
+          "help": "Where this card links to, if anywhere."
+        }
+      }
+    },
+    "link": {
+      "title": "Link",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A clear name to find this by. Only you see it."
+        },
+        "label": {
+          "label": "Label",
+          "help": "The link text readers see wherever this link is used.",
+          "problems": {
+            "LINK_LABEL_REQUIRED": "Enter a label.",
+            "MAX_LENGTH": "Keep each label to {limit} characters or fewer."
+          }
+        },
+        "linkType": {
+          "label": "Goes to",
+          "help": "A page on your site, or a web address outside it.",
+          "options": {
+            "INTERNAL": "A page on this site",
+            "EXTERNAL": "A web address"
+          }
+        },
+        "internalReference": {
+          "label": "Page",
+          "help": "The page this links to.",
+          "problems": {
+            "LINK_INTERNAL_PAGE_REQUIRED": "Choose a page."
+          }
+        },
+        "url": {
+          "label": "Web address",
+          "help": "The full web address, including https://."
+        },
+        "openInNewTab": {
+          "label": "Open in a new tab",
+          "help": "Opens the link in a new browser tab instead of leaving the page."
+        }
+      }
+    },
+    "settings_site": {
+      "title": "Site details",
+      "fields": {
+        "title": {
+          "label": "Site name",
+          "help": "Your site’s name, used wherever the site names itself."
+        },
+        "currency": {
+          "label": "Currency",
+          "help": "The currency every price on the site is shown in."
+        },
+        "pricePeriodSuffix": {
+          "label": "Price period wording",
+          "help": "How each billing period reads after a price on every Pricing module, in the reader’s language. An empty period uses the built-in wording.",
+          "fields": {
+            "ONE_TIME": {
+              "label": "One-time",
+              "help": "Shown after a one-time price, such as “one-time”."
+            },
+            "HOUR": {
+              "label": "Hour",
+              "help": "Shown after an hourly price, such as “/hour”."
+            },
+            "SESSION": {
+              "label": "Session",
+              "help": "Shown after a price per session, such as “/session”."
+            },
+            "MONTH": {
+              "label": "Month",
+              "help": "Shown after a monthly price, such as “/month”."
+            },
+            "YEAR": {
+              "label": "Year",
+              "help": "Shown after a yearly price, such as “/year”."
+            }
+          }
+        }
+      }
+    },
+    "socialProfile": {
+      "title": "Social profile",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "The saved link this profile points to."
+        },
+        "platform": {
+          "label": "Platform",
+          "help": "Which social network this is, so the right icon shows next to it.",
+          "options": {
+            "X": "X",
+            "GITHUB": "GitHub",
+            "LINKEDIN": "LinkedIn",
+            "YOUTUBE": "YouTube",
+            "INSTAGRAM": "Instagram",
+            "MASTODON": "Mastodon",
+            "BLUESKY": "Bluesky",
+            "FACEBOOK": "Facebook",
+            "THREADS": "Threads",
+            "RSS": "RSS feed"
+          }
+        }
+      }
+    },
+    "localizedImageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Alternative text",
+          "help": "Describe the image for screen readers and search engines."
+        }
+      }
+    },
+    "moduleHeadingBlock": {
+      "title": "Heading block",
+      "fields": {
+        "heading": {
+          "label": "Heading",
+          "help": "The heading readers see. Select words and press Highlight to make them stand out."
+        },
+        "supportingText": {
+          "label": "Supporting text",
+          "help": "An optional line shown beneath the heading."
+        }
+      }
+    },
+    "groups": {
+      "CONTENT": "Content",
+      "APPEARANCE": "Appearance"
+    },
+    "groupsLabel": "Fields to show",
+    "rules": {
+      "REQUIRED": "Fill this in.",
+      "MIN": "This needs at least {limit}.",
+      "MAX": "This can have at most {limit}.",
+      "MAX_LENGTH": "Keep this to {limit} characters or fewer.",
+      "UNIQUE": "Remove the duplicate.",
+      "INTEGER": "Enter a whole number.",
+      "PRECISION": "Use {limit} decimal places or fewer.",
+      "URI": "Enter a full web address, including https://.",
+      "MEMBER_TYPE_DECLARED": "This kind of item can’t go here.",
+      "ARRAY_TYPE_AT_MOST_ONCE": "Each kind can be added only once.",
+      "DEFAULT_LANGUAGE_FILLED": "Fill this in for your site’s main language.",
+      "EMBED_URL": "Enter the address of something this can embed.",
+      "IMAGE_ALT_FILLED": "Describe the image for people who can’t see it.",
+      "LANDING_SLUG": "Use lowercase letters, numbers and hyphens only.",
+      "LEGAL_DOCUMENT_SLUG": "Use lowercase letters, numbers and hyphens only.",
+      "MAX_WORDS": "Keep this to {limit} words or fewer.",
+      "MODULES_ENTITLED": "Your plan doesn’t include one of these sections.",
+      "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Make the earlier price higher than the price.",
+      "PRICING_PRICE_PERIODS_UNIQUE": "Use each billing period once.",
+      "PRICING_SINGLE_HIGHLIGHTED_TIER": "Highlight one plan at most.",
+      "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choose how often this plan is billed.",
+      "PRICING_TIER_PRICE_LABEL_REQUIRED": "Enter how the price reads.",
+      "TABLE_COLUMN_COUNT": "Give every row the same number of columns.",
+      "TIMELINE_HORIZONTAL_ITEM_CAP": "A side-by-side timeline holds fewer steps. Remove some or stack them.",
+      "TIMELINE_MARKER_REQUIRED": "Give each step a marker.",
+      "CTA_ACTION_VARIANT_UNIQUE": "Give each button a different style.",
+      "CTA_PRIMARY_ACTION_FIRST": "Put the main button first.",
+      "HERO_IMAGE_REQUIRED": "Add an image for this layout.",
+      "HERO_PINNED_POST_REQUIRED": "Choose the post to feature.",
+      "MODULE_ONCE_PER_PAGE": "This section can appear once per page.",
+      "HEADING_BLOCK_REQUIRED": "Add a heading.",
+      "CTA_IMAGE_REQUIRED": "Add an image for this layout.",
+      "CTA_BAND_TONE_CONTRASTS": "Choose a colour that stands out from the section behind it.",
+      "POST_CAROUSEL_FILLS_ROW": "Show enough posts to fill a row.",
+      "PINNED_POSTS_REQUIRED": "Choose the posts to show.",
+      "FEATURED_POST_LIMIT_REQUIRED": "Choose how many posts to feature.",
+      "LINK_ADDRESS": "Enter a full web address, including https://.",
+      "TIMELINE_ITEM_BODY_LENGTH": "Shorten this step’s text so it fits.",
+      "FEATURE_VISUAL_REQUIRED": "Add an icon or an image.",
+      "LINK_LABEL_REQUIRED": "Enter a label.",
+      "LINK_INTERNAL_PAGE_REQUIRED": "Choose a page.",
+      "REDIRECT_SOURCE_NOT_HOME": "The home page can’t be redirected.",
+      "REDIRECT_SITE_PATH": "Enter an address on this site, starting with /.",
+      "REDIRECT_DESTINATION_DIFFERS": "Send visitors somewhere other than where they started."
     }
   }
 }

@@ -16,7 +16,7 @@ export const saveBarVariants = tv({
     root: [
       'fixed inset-x-0 bottom-0 z-20 flex flex-col gap-2 rounded-none border-t border-platform-line',
       'bg-platform-surface text-platform-text shadow-platform-unsaved',
-      'px-4 pt-2.5 pb-[calc(--spacing(3.5)+env(safe-area-inset-bottom))]',
+      'px-4 pt-2.5 pb-safe-3.5',
       'md:left-platform-sidebar md:min-h-platform-dock group-data-[collapsed=true]/shell:md:left-platform-rail',
       'md:flex-row md:items-center md:gap-3 md:px-platform-content md:py-2 md:shadow-platform-dock',
     ],

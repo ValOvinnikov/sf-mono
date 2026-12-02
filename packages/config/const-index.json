@@ -6838,6 +6838,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/typescript-type.ts"
+      },
+      {
+        "ref": "TEXT_INPUT_TYPE.NUMBER",
+        "scope": "app:platform",
+        "from": "@platform/constants/text-input",
+        "file": "apps/platform/src/constants/text-input.ts"
       }
     ],
     "strong": [
@@ -7060,6 +7066,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/sanity-project.ts"
+      },
+      {
+        "ref": "CONTENT_DOCUMENT_STATUS.CHANGED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "ALREADY_IN_STATE": [
@@ -8294,6 +8306,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
+      },
+      {
+        "ref": "CONTENT_DOCUMENT_STATUS.DRAFT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "PUBLISHED": [
@@ -8302,6 +8320,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
+      },
+      {
+        "ref": "CONTENT_DOCUMENT_STATUS.PUBLISHED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "POSTGRES": [
@@ -10240,6 +10264,98 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "STANDARD": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.STANDARD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "CHOICE_DROPDOWN": [
+      {
+        "ref": "CONTENT_FIELD_KIND.CHOICE_DROPDOWN",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "CHOICE_RADIO": [
+      {
+        "ref": "CONTENT_FIELD_KIND.CHOICE_RADIO",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "CHOICE_SEGMENTED": [
+      {
+        "ref": "CONTENT_FIELD_KIND.CHOICE_SEGMENTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "CHOICE_TILES": [
+      {
+        "ref": "CONTENT_FIELD_KIND.CHOICE_TILES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "ARRAY_OF_REFERENCES": [
+      {
+        "ref": "CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "ARRAY_OF_OBJECTS": [
+      {
+        "ref": "CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "GROUP": [
+      {
+        "ref": "CONTENT_FIELD_KIND.GROUP",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "NOT_ON_PLAN": [
+      {
+        "ref": "CONTENT_FIELD_LOCK.NOT_ON_PLAN",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
+        "ref": "CUSTOM_DOMAIN_REFUSAL.NOT_ON_PLAN",
+        "scope": "app:platform",
+        "from": "@platform/constants/custom-domain",
+        "file": "apps/platform/src/constants/custom-domain.ts"
+      },
+      {
+        "ref": "SIGN_IN_APP_REFUSAL.NOT_ON_PLAN",
+        "scope": "app:platform",
+        "from": "@platform/constants/sign-in-apps",
+        "file": "apps/platform/src/constants/sign-in-apps.ts"
+      }
+    ],
+    "FEATURE_OFF": [
+      {
+        "ref": "CONTENT_FIELD_LOCK.FEATURE_OFF",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "contrast_result.record_failed": [
       {
         "ref": "CONTRAST_RESULT_LOG.RECORD_FAILED",
@@ -10364,20 +10480,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/custom-domain",
         "file": "apps/platform/src/constants/custom-domain.ts"
-      }
-    ],
-    "NOT_ON_PLAN": [
-      {
-        "ref": "CUSTOM_DOMAIN_REFUSAL.NOT_ON_PLAN",
-        "scope": "app:platform",
-        "from": "@platform/constants/custom-domain",
-        "file": "apps/platform/src/constants/custom-domain.ts"
-      },
-      {
-        "ref": "SIGN_IN_APP_REFUSAL.NOT_ON_PLAN",
-        "scope": "app:platform",
-        "from": "@platform/constants/sign-in-apps",
-        "file": "apps/platform/src/constants/sign-in-apps.ts"
       }
     ],
     "NOT_PROVISIONED": [
@@ -14498,6 +14600,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/tenant",
         "file": "apps/platform/src/constants/tenant.ts"
+      }
+    ],
+    "url": [
+      {
+        "ref": "TEXT_INPUT_TYPE.URL",
+        "scope": "app:platform",
+        "from": "@platform/constants/text-input",
+        "file": "apps/platform/src/constants/text-input.ts"
       }
     ],
     "SYSTEM": [
