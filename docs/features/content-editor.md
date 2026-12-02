@@ -111,7 +111,15 @@ rest of epic #8390.
   rules, and the form renders every field through it, so a view that places
   fields itself behaves the same.
 - `isHidden` and `isReadOnly` are evaluated on every change; a hidden field
-  keeps its value. A field whose named type is a module the plan leaves out,
+  keeps its value.
+- A switch reveals the fields that depend on it: a sibling in the same card
+  that is hidden while the switch is off and shown while it is on renders
+  indented under the switch (`fields/revealing-switch-field/`), not in its own
+  place. The dependents are found by evaluating each sibling's `isHidden`
+  with the switch off and on (`utils/switch-dependents/`). The switch carries
+  `aria-expanded` and `aria-controls` naming the group; turning it off keeps
+  the fields' values, and a locked or read-only switch leaves them as they
+  are. A field whose named type is a module the plan leaves out,
   or whose feature is off, is locked with that reason.
 - A `LOCALIZED` field reads and writes the default language's value, through
   `useContentField`, which takes the language from the provider.
@@ -119,9 +127,14 @@ rest of epic #8390.
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
-  number, URL, switch, dropdown, radio and segmented choices. Slug, date,
+  number, URL, switch, dropdown, radio and segmented choices, and date. Slug,
   reference, both kinds of list, option tiles, image, rich text and code show
   locked with "You can edit this here soon." until their own tickets.
+- A date field is a group named by its label, holding the browser's own date
+  and time controls (side by side from `md`, stacked below it). It stores the
+  ISO string of the chosen local moment; a day chosen without a time is kept at
+  00:00. The hint names the editor's time zone ("Times are in {zone}."), read
+  from `Intl` on the client, and an optional filled field offers "Clear".
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`).
 
@@ -163,6 +176,15 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   role.
 - An archived tenant fails `requireTenantMembership`, so its operator content
   routes answer 404, and the operator sidebar offers no More there.
+- The worker's daily trash sweep (`GET /api/content-trash-sweep`) deletes
+  documents and images trashed more than 30 days ago; an image goes row first,
+  then its Blob file, and a failed file delete is logged
+  (`content_trash.file_delete_failed`) without stopping the rest. The same
+  sweep deletes files under `tenants/<tenantId>/media/` uploaded more than a
+  day ago that no asset row holds, paging through the Blob listing; brand and
+  email logos under `tenants/` are left alone. Without `BLOB_READ_WRITE_TOKEN`
+  it still expires documents and logs `content_trash.blob_not_configured`
+  instead of the image steps.
 
 ## Entry points
 

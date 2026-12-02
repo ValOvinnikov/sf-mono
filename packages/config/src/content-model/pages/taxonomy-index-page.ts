@@ -3,6 +3,7 @@ import {
   TAXONOMY_LIST_MODULE_TYPE,
 } from '@shinefold/config/content-model/fields';
 import { field, rule } from '@shinefold/config/content-model/format';
+import type { TTemplateType } from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -16,7 +17,7 @@ export const taxonomyIndexPage = ({
   templateType,
 }: {
   name: TPageType;
-  templateType: string;
+  templateType: TTemplateType;
 }) =>
   indexPage({
     name,

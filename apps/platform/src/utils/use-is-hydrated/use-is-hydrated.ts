@@ -1,6 +1,5 @@
+import { subscribeToNothing } from '@platform/utils/subscribe-to-nothing/subscribe-to-nothing';
 import { useSyncExternalStore } from 'react';
-
-const subscribeToNothing = () => () => {};
 
 export const useIsHydrated = () =>
   useSyncExternalStore(

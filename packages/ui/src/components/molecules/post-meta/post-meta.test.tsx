@@ -4,6 +4,7 @@ import {
   MOCK_FORMATTED_DATE,
   MOCK_PERSON_NAME,
   MOCK_PUBLISHED_AT,
+  MOCK_TOP_FOCAL_POINT,
 } from '@shinefold/ui/testing/fixtures';
 import { MOCK_LINK_TEST_ID, MockLink } from '@shinefold/ui/testing/mock-link';
 
@@ -85,6 +86,13 @@ describe(`<${PostMeta.name}/>`, () => {
 
     expect(avatarImage).not.toBeInTheDocument();
     expect(authorNames).toHaveLength(1);
+  });
+
+  it("keeps the author image's focal point in view", () => {
+    setup({ author: { ...author, imageFocalPoint: MOCK_TOP_FOCAL_POINT } });
+    const avatarImage = screen.getByRole('presentation');
+
+    expect(avatarImage.style.objectPosition).toBe('50% 15%');
   });
 
   it('renders the actions', () => {
