@@ -5,13 +5,10 @@ import {
   type TLocaleIsoCode,
   type TMaybeUndefined,
 } from '@shinefold/config';
-import {
-  type TPostDetail,
-  type TTenantContentContext,
-  urlForSanityImage,
-} from '@shinefold/service';
+import type { TPostDetail, TTenantContentContext } from '@shinefold/service';
 import { hasLength } from '@shinefold/utils/primitives';
 import { toLocalizedPathname } from '@web/utils/to-localized-pathname';
+import { toSharingImage } from '@web/utils/to-sharing-image';
 
 export type TBlogPostingSchema = {
   '@context': 'https://schema.org';
@@ -46,7 +43,7 @@ export const buildBlogPostingSchema = (
     headline: post.title,
     description: post.excerpt,
     image: post.heroImage
-      ? urlForSanityImage(post.heroImage, context)
+      ? new URL(toSharingImage(post.heroImage, context).url, base).href
       : undefined,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,

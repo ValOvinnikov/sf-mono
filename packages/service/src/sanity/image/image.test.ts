@@ -4,6 +4,7 @@ import type { ISanityImage } from '@shinefold/config';
 import {
   MOCK_IMAGE_ALT,
   MOCK_IMAGE_ASSET_ID,
+  MOCK_IMAGE_ASSET_UPDATED_AT,
   MOCK_IMAGE_URL,
 } from '@shinefold/service/testing/shared/image';
 import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
@@ -40,6 +41,7 @@ const MOCK_IMAGE_SOURCE: SanityImageSource = {
 
 const MOCK_SANITY_IMAGE: ISanityImage = {
   assetId: MOCK_IMAGE_ASSET_ID,
+  assetUpdatedAt: MOCK_IMAGE_ASSET_UPDATED_AT,
   url: MOCK_IMAGE_URL,
   alt: MOCK_IMAGE_ALT,
   hotspot: undefined,

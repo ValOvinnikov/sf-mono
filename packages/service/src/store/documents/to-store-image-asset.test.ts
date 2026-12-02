@@ -7,6 +7,7 @@ import { toStoreImageAsset } from './to-store-image-asset';
 faker.seed(8354);
 
 const MOCK_CREATED_AT_ISO = '2026-03-04T05:06:07.000Z';
+const MOCK_UPDATED_AT_ISO = '2026-04-05T06:07:08.000Z';
 const MOCK_WIDTH = 1200;
 const MOCK_HEIGHT = 800;
 
@@ -16,12 +17,14 @@ describe(toStoreImageAsset, () => {
       width: MOCK_WIDTH,
       height: MOCK_HEIGHT,
       createdAt: new Date(MOCK_CREATED_AT_ISO),
+      updatedAt: new Date(MOCK_UPDATED_AT_ISO),
     });
 
     expect(toStoreImageAsset(row)).toEqual({
       _id: row.id,
       _type: 'sanity.imageAsset',
       _createdAt: MOCK_CREATED_AT_ISO,
+      _updatedAt: MOCK_UPDATED_AT_ISO,
       url: row.url,
       mimeType: row.mediaType,
       size: row.sizeBytes,

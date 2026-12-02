@@ -4506,6 +4506,14 @@
         "file": "packages/config/src/constants/http-headers.ts"
       }
     ],
+    "image/jpeg": [
+      {
+        "ref": "MEDIA_TYPE.JPEG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
     "true": [
       {
         "ref": "VERCEL_BYPASS_COOKIE.SAME_SITE_LAX",
@@ -16830,6 +16838,30 @@
         "file": "apps/web/src/constants/settings-features.ts"
       }
     ],
+    "x": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.X",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
+    "y": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.Y",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
+    "v": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.VERSION",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
     "auth.site_oauth_credentials_failed": [
       {
         "ref": "SIGN_IN_LOG.SITE_CREDENTIALS_FAILED",
@@ -18732,12 +18764,28 @@
         "file": "apps/platform/src/constants/device-frame.ts"
       }
     ],
+    "630": [
+      {
+        "ref": "SHARE_IMAGE_SIZE.HEIGHT",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
     "900": [
       {
         "ref": "LOOK_LAYOUT_LIMIT.TWO_COLUMN_MIN_WIDTH",
         "scope": "app:platform",
         "from": "@platform/constants/look-layout",
         "file": "apps/platform/src/constants/look-layout.ts"
+      }
+    ],
+    "1200": [
+      {
+        "ref": "SHARE_IMAGE_SIZE.WIDTH",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
       }
     ],
     "1500": [

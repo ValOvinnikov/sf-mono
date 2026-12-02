@@ -58,6 +58,7 @@ export function mockStoreAssetRow(
     width: faker.number.int({ min: 1, max: 4000 }),
     height: faker.number.int({ min: 1, max: 4000 }),
     createdAt: faker.date.past(),
+    updatedAt: faker.date.recent(),
     ...overrides,
   };
 }
