@@ -1,4 +1,5 @@
 import { LOCALE_ISO_CODES, MEDIA_SORT } from '@shinefold/config/constants';
+import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset';
 import type { TContentAssetsPageRequest } from '@shinefold/db/queries/content-assets/list-content-assets-page';
 import {
   CONTENT_ASSET_ID_PREFIX,
@@ -7,10 +8,7 @@ import {
 import type { TContentAssetFile } from '@shinefold/db/queries/content-assets/replace-content-asset-file';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets/update-content-asset-focal-point';
 import * as schema from '@shinefold/db/schema';
-import type {
-  TContentAssetRow,
-  TNewContentAsset,
-} from '@shinefold/db/schema/content-assets';
+import type { TNewContentAsset } from '@shinefold/db/schema/content-assets';
 import type { TTestDb } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
@@ -89,8 +87,8 @@ export async function insertTestContentAsset(
 
 export function mockContentAssetRow(
   tenantId: string,
-  overrides: Partial<TContentAssetRow> = {},
-): TContentAssetRow {
+  overrides: Partial<TContentAssetDetails> = {},
+): TContentAssetDetails {
   const { width, height, blurPlaceholder, ...asset } = buildTestContentAsset();
 
   return {
@@ -105,6 +103,7 @@ export function mockContentAssetRow(
     createdAt: MOCK_NOW,
     updatedAt: MOCK_NOW,
     createdBy: null,
+    createdByName: undefined,
     deletedAt: null,
     deletedBy: null,
     ...overrides,
