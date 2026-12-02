@@ -454,6 +454,20 @@
         "file": "packages/config/src/constants/audit.ts"
       }
     ],
+    "CONTENT": [
+      {
+        "ref": "AUDIT_TARGET_TYPE.CONTENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      },
+      {
+        "ref": "FIELD_GROUP.CONTENT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-model.ts"
+      }
+    ],
     "CREATED": [
       {
         "ref": "AUDIT_ACTION.CREATED",
@@ -735,6 +749,54 @@
     "ENTITLEMENT_REVOKED": [
       {
         "ref": "AUDIT_ACTION.ENTITLEMENT_REVOKED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_PUBLISHED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_PUBLISHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_UNPUBLISHED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_UNPUBLISHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_TRASHED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_TRASHED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_RESTORED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_RESTORED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_DELETED_FOREVER": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_DELETED_FOREVER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/audit.ts"
+      }
+    ],
+    "CONTENT_TRASH_EMPTIED": [
+      {
+        "ref": "AUDIT_ACTION.CONTENT_TRASH_EMPTIED",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/audit.ts"
@@ -1413,14 +1475,6 @@
     "SHARED": [
       {
         "ref": "DOCUMENT_KIND.SHARED",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
-      }
-    ],
-    "CONTENT": [
-      {
-        "ref": "FIELD_GROUP.CONTENT",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
@@ -2551,6 +2605,14 @@
     "DOCUMENT_CAP_APPROACHING": [
       {
         "ref": "FINDING_KIND.DOCUMENT_CAP_APPROACHING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/finding.ts"
+      }
+    ],
+    "CONTENT_CEILING_APPROACHING": [
+      {
+        "ref": "FINDING_KIND.CONTENT_CEILING_APPROACHING",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/finding.ts"
