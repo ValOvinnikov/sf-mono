@@ -6,7 +6,7 @@ import { messageResponse } from '@web/server/message-response/message-response';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import {
   getHostTenantSanityContext,
-  getHostTenantSanityWriteContext,
+  getHostTenantWriteContext,
 } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { env } from '@web/utils/env/env';
 import { logger } from '@web/utils/logger/logger';
@@ -62,7 +62,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return messageResponse(STORE_TENANT_MESSAGE, HTTP_STATUS.NOT_FOUND);
   }
 
-  const writeContext = await getHostTenantSanityWriteContext();
+  const writeContext = await getHostTenantWriteContext();
   if (!writeContext.isResolvable) {
     logger.error(GENERATE_SKIM_LOG.WRITE_TENANT_UNRESOLVABLE, { postId });
     return messageResponse(UNRESOLVED_TENANT_MESSAGE, HTTP_STATUS.NOT_FOUND);

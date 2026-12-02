@@ -1740,9 +1740,10 @@ is never hidden behind a cached host lookup.
 The translation map is not a cached render: the proxy reads it on every
 unprefixed request from a visitor whose language is not the default, and the
 language switch on every switch, so for a `POSTGRES` tenant each of those
-requests makes that version read. The skim routes answer a store context
-without generating (404 on the Studio call, 204 on the worker's), since a
-`POSTGRES` tenant has no draft to write takeaways into.
+requests makes that version read. The Studio's manual skim route answers a
+store context 404; the worker's go-live route and the publish trigger
+generate for it, writing the summary into the post's draft copy through
+`@shinefold/db`.
 
 `app/global-not-found.tsx` (formerly the root `app/not-found.tsx`) serves
 URLs that match no route. It has no `[tenant]` route param to thread even

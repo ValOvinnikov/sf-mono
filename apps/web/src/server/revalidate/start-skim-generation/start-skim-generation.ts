@@ -3,7 +3,7 @@ import {
   STARTER_DOCUMENT_ID_PREFIX,
 } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { service, type TTenantSanityContext } from '@shinefold/service';
+import { service, type TTenantContentContext } from '@shinefold/service';
 import {
   GENERATE_SKIM_LOG,
   SKIM_GO_LIVE_PATH,
@@ -13,27 +13,28 @@ import { enqueueWorkerRun } from '@web/server/revalidate/enqueue-worker-run/enqu
 import type { TPostWebhookEvent } from '@web/server/revalidate/post-webhook-event/post-webhook-event';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import { hasExistingTakeaways } from '@web/server/skim/has-existing-takeaways/has-existing-takeaways';
+import { isReadSourceMismatch } from '@web/server/skim/is-read-source-mismatch/is-read-source-mismatch';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
-import { toTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import { toTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { env } from '@web/utils/env/env';
 import { logger } from '@web/utils/logger/logger';
 import { after } from 'next/server';
 
 export type TStartSkimGenerationInput = TPostWebhookEvent & {
-  tenant: TMaybeUndefined<TTenantSanityContext>;
+  tenant: TMaybeUndefined<TTenantContentContext>;
 };
 
 type TFirstPublish = {
   postId: string;
   tenantId: string;
-  readTenant: TTenantSanityContext;
+  readTenant: TTenantContentContext;
   apiKey: string;
 };
 
 const readPublishedAt = async (
   postId: string,
   tenantId: string,
-  readTenant: TTenantSanityContext,
+  readTenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<string>> => {
   const result = await service.entities.posts.v1.getPostPublishedAt(
     postId,
@@ -55,6 +56,20 @@ const generateFirstPublishSkim = async ({
   readTenant,
   apiKey,
 }: TFirstPublish): Promise<void> => {
+  const tenant = await resolveTenantById(tenantId);
+  if (!tenant) {
+    logger.warn(GENERATE_SKIM_LOG.TENANT_NOT_SERVABLE, { tenantId, postId });
+    return;
+  }
+  if (isReadSourceMismatch(readTenant, tenant)) {
+    logger.warn(GENERATE_SKIM_LOG.CONTENT_SOURCE_MISMATCH, {
+      tenantId,
+      postId,
+      contentSource: tenant.contentSource,
+    });
+    return;
+  }
+
   const publishedAt = await readPublishedAt(postId, tenantId, readTenant);
   if (!publishedAt) return;
 
@@ -71,13 +86,7 @@ const generateFirstPublishSkim = async ({
     return;
   }
 
-  const tenant = await resolveTenantById(tenantId);
-  if (!tenant) {
-    logger.warn(GENERATE_SKIM_LOG.TENANT_NOT_SERVABLE, { tenantId, postId });
-    return;
-  }
-  const writeContext = toTenantSanityWriteContext(tenant);
-
+  const writeContext = toTenantWriteContext(tenant);
   const existing = await hasExistingTakeaways(postId, writeContext);
   if (!existing.ok || existing.data) return;
 

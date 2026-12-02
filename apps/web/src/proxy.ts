@@ -126,6 +126,7 @@ export const config = {
     '/api/newsletter/confirm',
     '/api/switch-language',
     '/api/generate-skim',
+    '/api/share-image/:path*',
     '/(.*[~%].*)',
     { source: '/:path*', has: [{ type: 'query', key: 'preview' }] },
   ],

@@ -16046,6 +16046,14 @@
         "file": "apps/web/src/constants/generate-skim.ts"
       }
     ],
+    "generate_skim.content_source_mismatch": [
+      {
+        "ref": "GENERATE_SKIM_LOG.CONTENT_SOURCE_MISMATCH",
+        "scope": "app:web",
+        "from": "@web/constants/generate-skim",
+        "file": "apps/web/src/constants/generate-skim.ts"
+      }
+    ],
     "PARAGRAPH": [
       {
         "ref": "SUMMARY_BLOCK_STYLE.PARAGRAPH",
@@ -16137,6 +16145,14 @@
     "public, max-age=31536000, immutable": [
       {
         "ref": "CACHE_CONTROL.PUBLIC_IMMUTABLE",
+        "scope": "app:web",
+        "from": "@web/constants/http",
+        "file": "apps/web/src/constants/http.ts"
+      }
+    ],
+    "public, max-age=31536000, s-maxage=31536000, immutable": [
+      {
+        "ref": "CACHE_CONTROL.PUBLIC_IMMUTABLE_CDN",
         "scope": "app:web",
         "from": "@web/constants/http",
         "file": "apps/web/src/constants/http.ts"
@@ -17212,6 +17228,30 @@
         "scope": "app:web",
         "from": "@web/constants/settings-features",
         "file": "apps/web/src/constants/settings-features.ts"
+      }
+    ],
+    "x": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.X",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
+    "y": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.Y",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
+    "v": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.VERSION",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
       }
     ],
     "auth.site_oauth_credentials_failed": [
@@ -19148,12 +19188,28 @@
         "file": "apps/platform/src/constants/device-frame.ts"
       }
     ],
+    "630": [
+      {
+        "ref": "SHARE_IMAGE_SIZE.HEIGHT",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
     "900": [
       {
         "ref": "LOOK_LAYOUT_LIMIT.TWO_COLUMN_MIN_WIDTH",
         "scope": "app:platform",
         "from": "@platform/constants/look-layout",
         "file": "apps/platform/src/constants/look-layout.ts"
+      }
+    ],
+    "1200": [
+      {
+        "ref": "SHARE_IMAGE_SIZE.WIDTH",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
       }
     ],
     "1500": [

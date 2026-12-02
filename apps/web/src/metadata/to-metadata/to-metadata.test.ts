@@ -1,10 +1,18 @@
 import { faker } from '@faker-js/faker';
 import { routes, type TMaybeNull } from '@shinefold/config';
+import { MOCK_IMAGE_ASSET_UPDATED_AT } from '@shinefold/service/testing/shared/image';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { ALTERNATE_TYPE, OG_TYPE, TWITTER_CARD } from '@web/constants/metadata';
+import { SHARE_IMAGE_PATH, SHARE_IMAGE_SIZE } from '@web/constants/share-image';
+import { getRequestContext } from '@web/server/request-context/request-context';
 import { mockMetadataSeo } from '@web/testing/metadata/to-metadata/fixtures';
+import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import { MOCK_EN_POST_SLUG } from '@web/testing/shared/post/fixtures';
 import { MOCK_OG_IMAGE_URL } from '@web/testing/shared/seo/og-image-fixtures';
-import { MOCK_TENANT_BASE_URL } from '@web/testing/shared/tenant/fixtures';
+import {
+  MOCK_REQUEST_CONTEXT,
+  MOCK_TENANT_BASE_URL,
+} from '@web/testing/shared/tenant/fixtures';
 import type { Metadata } from 'next';
 import {
   resolveOpenGraph,
@@ -27,6 +35,23 @@ type TOpenGraphWithType = { type?: string };
 type TTwitterWithCard = { card?: string };
 
 const MOCK_SEO = mockMetadataSeo();
+const MOCK_STORE_ASSET_ID = faker.string.uuid();
+const MOCK_STORE_OG_IMAGE = mockSanityImage({
+  assetId: MOCK_STORE_ASSET_ID,
+  hotspot: { x: 0.25, y: 0.75, width: 1, height: 1 },
+});
+const MOCK_STORE_SHARE_IMAGE_PATH = `${SHARE_IMAGE_PATH}/${MOCK_STORE_ASSET_ID}?x=0.25&y=0.75&v=${encodeURIComponent(MOCK_IMAGE_ASSET_UPDATED_AT)}`;
+
+const toMetadataForStoreTenant = async () => {
+  vi.mocked(getRequestContext).mockResolvedValueOnce({
+    ...MOCK_REQUEST_CONTEXT,
+    sanityContext: mockStoreTenant(),
+  });
+  return toMetadata(
+    { ...MOCK_SEO, ogImage: MOCK_STORE_OG_IMAGE },
+    { canonical: BLOG_PATH, ogType: OG_TYPE.WEBSITE },
+  );
+};
 const { title, description, ogTitle, ogDescription } = MOCK_SEO;
 
 describe(toMetadata, () => {
@@ -149,7 +174,7 @@ describe(toMetadata, () => {
       );
       expect(metadata.twitter?.title).toBe(ogTitle);
       expect(metadata.twitter?.description).toBe(ogDescription);
-      expect(metadata.twitter?.images).toEqual([MOCK_OG_IMAGE_URL]);
+      expect(metadata.twitter?.images).toEqual([{ url: MOCK_OG_IMAGE_URL }]);
     });
 
     it('omits the published time and authors without article details', () => {
@@ -164,6 +189,27 @@ describe(toMetadata, () => {
 
     it('omits the alternate types without a feed url', () => {
       expect(metadata.alternates?.types).toBeUndefined();
+    });
+  });
+
+  describe('for a store tenant', () => {
+    let metadata: Metadata;
+
+    beforeEach(async () => {
+      metadata = await toMetadataForStoreTenant();
+    });
+
+    it.each([
+      { channel: 'Open Graph', read: (m: Metadata) => m.openGraph?.images },
+      { channel: 'Twitter', read: (m: Metadata) => m.twitter?.images },
+    ])('declares the cut-to-size $channel image', ({ read }) => {
+      expect(read(metadata)).toEqual([
+        {
+          url: MOCK_STORE_SHARE_IMAGE_PATH,
+          width: SHARE_IMAGE_SIZE.WIDTH,
+          height: SHARE_IMAGE_SIZE.HEIGHT,
+        },
+      ]);
     });
   });
 });
@@ -224,5 +270,25 @@ describe('toMetadata output resolved by Next itself', () => {
     );
 
     expect(resolved?.images).toEqual([{ url: new URL(MOCK_OG_IMAGE_URL) }]);
+  });
+
+  it("resolves a store tenant's share image to an absolute URL on the tenant's host", async () => {
+    const metadata = await toMetadataForStoreTenant();
+
+    const resolved = await resolveOpenGraph(
+      metadata.openGraph,
+      metadataBase,
+      Promise.resolve(BLOG_PATH),
+      metadataContext,
+      null,
+    );
+
+    expect(resolved?.images).toEqual([
+      {
+        url: new URL(`${MOCK_TENANT_BASE_URL}${MOCK_STORE_SHARE_IMAGE_PATH}`),
+        width: SHARE_IMAGE_SIZE.WIDTH,
+        height: SHARE_IMAGE_SIZE.HEIGHT,
+      },
+    ]);
   });
 });
