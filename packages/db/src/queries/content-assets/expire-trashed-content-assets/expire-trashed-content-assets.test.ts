@@ -27,7 +27,7 @@ beforeEach(async () => {
 });
 
 describe(expireTrashedContentAssets, () => {
-  it('deletes images trashed before the cutoff in every tenant and returns their files’ URLs', async () => {
+  it('deletes images trashed before the cutoff in every tenant, returning URLs', async () => {
     const own = await insertTestContentAsset(
       db(),
       tenant().id,

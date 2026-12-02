@@ -35,7 +35,7 @@ describe(listUnrecordedContentAssetUrls, () => {
     ).resolves.toEqual([UNRECORDED_URL]);
   });
 
-  it('never returns a recorded file passed more than once, and an unrecorded one only once', async () => {
+  it('returns a repeated URL once, and a repeated recorded one never', async () => {
     const { url } = await insertTestContentAsset(db(), tenant().id);
 
     await expect(
