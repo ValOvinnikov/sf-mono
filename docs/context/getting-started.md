@@ -118,7 +118,16 @@ development database, with no inbox. It creates (or reuses) these QA users,
 grants their roles, replaces each one's session, and prints every token once:
 
 - a super admin, an admin and a moderator;
-- a site reader for each `--tenant`, and an editor on the first one.
+- a site reader for each `--tenant`, and an editor on the first one;
+- `qa.siteless@shinefold.test`, a platform user with no role and no site, who
+  lands on onboarding.
+
+Each run first deprovisions and deletes every site the siteless user owns from
+an earlier run, with `db:deprovision-tenant`'s steps, so it starts with no site
+again. A run that finds such a site also needs that tool's variables
+(`SANITY_MANAGEMENT_TOKEN`, `VERCEL_TOKEN`, `VERCEL_PROJECT_ID_WEB`,
+`TENANT_ROOT_DOMAIN`, `WEB_APP_URL` and `SITE_CONFIG_REVALIDATE_SECRET`), and
+stops before seeding anyone else if a teardown fails.
 
 Each `--tenant` keeps its one existing owner: the script adds one platform
 session per owner account, printed against every QA tenant it owns, and leaves
@@ -162,6 +171,9 @@ dev; no CI job runs them.
 | `look-save.spec.ts`           | the Scratch owner | a saved brand name reaches the site header    |
 | `free-locked-setting.spec.ts` | the Free owner    | the heading font is locked to Growth on Look  |
 
+A spec that signs up uses the siteless QA user, whose token goes in
+`PLATFORM_E2E_SITELESS_TOKEN`; the next seed run removes the site it created.
+
 `look-save.spec.ts` saves a brand name on the Scratch tenant and restores the
 previous one afterwards. Set each value from the seed's output, then run:
 
@@ -171,6 +183,7 @@ export PLATFORM_E2E_OPERATOR_TOKEN=<PLATFORM token of qa.admin@shinefold.test>
 export PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain> PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its owner's token>
 export PLATFORM_E2E_FREE_DOMAIN=<FREE domain> PLATFORM_E2E_FREE_OWNER_TOKEN=<its owner's token>
 export PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain> PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its owner's token>
+export PLATFORM_E2E_SITELESS_TOKEN=<PLATFORM token of qa.siteless@shinefold.test>
 ```
 
 ```bash
