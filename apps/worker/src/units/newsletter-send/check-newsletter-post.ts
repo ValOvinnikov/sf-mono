@@ -6,7 +6,6 @@ import {
   markNewsletterPostSkipped,
   setNewsletterPostSendSchedule,
 } from '@shinefold/db/queries/newsletter-post-sends';
-import { getTenantSanityCredentials } from '@shinefold/db/queries/tenants';
 import { isUndefined } from '@shinefold/utils/primitives';
 import {
   NEWSLETTER_POST_STATE,
@@ -15,9 +14,11 @@ import {
 import { SCHEDULED_POST_RECHECK_MS } from '@worker/constants/workflow';
 import {
   readNewsletterPost,
+  readStoreNewsletterPost,
   type TNewsletterPost,
 } from '@worker/utils/newsletter-send/read-newsletter-post';
 import { isOffCauseRecorded } from '@worker/utils/newsletter-send/sending-off-cause';
+import { readTenantContent } from '@worker/utils/tenant-content/read-tenant-content';
 
 export type TNewsletterPostCheck =
   | { state: typeof NEWSLETTER_POST_STATE.READY; post: TNewsletterPost }
@@ -71,10 +72,10 @@ export async function checkNewsletterPost(
     return { state: NEWSLETTER_POST_STATE.SKIPPED };
   }
 
-  const credentials = await getTenantSanityCredentials(tenantId);
-  if (!credentials) return CANCELLED;
-
-  const post = await readNewsletterPost(credentials, postId);
+  const post = await readTenantContent(tenantId, {
+    fromStore: (tenant) => readStoreNewsletterPost(tenant, postId),
+    fromSanity: (credentials) => readNewsletterPost(credentials, postId),
+  });
   const isSwitchedOn = !!claim.handStartedAt || !!post?.isSendToSubscribersOn;
   if (!post || !isSwitchedOn) return CANCELLED;
 

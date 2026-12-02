@@ -1,4 +1,7 @@
-import { getTenantSanityCredentials } from '@shinefold/db/queries/tenants';
+import {
+  getTenantById,
+  toTenantSanityCredentials,
+} from '@shinefold/db/queries/tenants';
 import { SCHEDULED_POST_STATE } from '@worker/constants/scheduled-post';
 import { SCHEDULED_POST_RECHECK_MS } from '@worker/constants/workflow';
 import { MOCK_ONE_HOUR_MS } from '@worker/testing/clock/frozen-clock';
@@ -10,8 +13,13 @@ import {
 import {
   MOCK_SANITY_CREDENTIALS,
   MOCK_TENANT_ID,
+  mockPostgresTenant,
+  mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
-import { readPostPublishedAt } from '@worker/utils/scheduled-post/read-post-published-at';
+import {
+  readPostPublishedAt,
+  readStorePostPublishedAt,
+} from '@worker/utils/scheduled-post/read-post-published-at';
 
 import { checkScheduledPost } from './check-scheduled-post';
 
@@ -32,7 +40,8 @@ function atTime(ms: number) {
 describe(checkScheduledPost, () => {
   beforeEach(() => {
     atTime(MOCK_PUBLISH_MS - MOCK_ONE_HOUR_MS);
-    vi.mocked(getTenantSanityCredentials).mockResolvedValue(
+    vi.mocked(getTenantById).mockResolvedValue(mockProvisionedTenant());
+    vi.mocked(toTenantSanityCredentials).mockReturnValue(
       MOCK_SANITY_CREDENTIALS,
     );
     vi.mocked(readPostPublishedAt).mockResolvedValue(MOCK_PUBLISHED_AT);
@@ -88,10 +97,55 @@ describe(checkScheduledPost, () => {
     await expect(runCheck()).resolves.toEqual(STALE);
   });
 
-  it('is stale when the tenant can no longer be read', async () => {
-    vi.mocked(getTenantSanityCredentials).mockResolvedValue(undefined);
+  it.each([
+    [
+      'no longer exists',
+      () => vi.mocked(getTenantById).mockResolvedValue(undefined),
+    ],
+    [
+      'has no Sanity credentials',
+      () => vi.mocked(toTenantSanityCredentials).mockReturnValue(undefined),
+    ],
+  ])('is stale when the tenant %s', async (_label, arrange) => {
+    arrange();
 
     await expect(runCheck()).resolves.toEqual(STALE);
     expect(readPostPublishedAt).not.toHaveBeenCalled();
+  });
+
+  describe('for a tenant on the content store', () => {
+    beforeEach(() => {
+      vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+      vi.mocked(readStorePostPublishedAt).mockResolvedValue(MOCK_PUBLISHED_AT);
+    });
+
+    it('reads the post’s date from the store', async () => {
+      await expect(runCheck()).resolves.toEqual({
+        state: SCHEDULED_POST_STATE.SCHEDULED,
+        waitMs: MOCK_ONE_HOUR_MS,
+      });
+      expect(readStorePostPublishedAt).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        MOCK_POST_ID,
+      );
+      expect(readPostPublishedAt).not.toHaveBeenCalled();
+    });
+
+    it('reports the new date read from the store', async () => {
+      vi.mocked(readStorePostPublishedAt).mockResolvedValue(
+        MOCK_LATER_PUBLISHED_AT,
+      );
+
+      await expect(runCheck()).resolves.toEqual({
+        state: SCHEDULED_POST_STATE.REDATED,
+        publishedAt: MOCK_LATER_PUBLISHED_AT,
+      });
+    });
+
+    it('is stale when the post was unpublished', async () => {
+      vi.mocked(readStorePostPublishedAt).mockResolvedValue(undefined);
+
+      await expect(runCheck()).resolves.toEqual(STALE);
+    });
   });
 });

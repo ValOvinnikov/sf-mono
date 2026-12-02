@@ -1,7 +1,10 @@
-import { getTenantSanityCredentials } from '@shinefold/db/queries/tenants';
 import { SCHEDULED_POST_STATE } from '@worker/constants/scheduled-post';
 import { SCHEDULED_POST_RECHECK_MS } from '@worker/constants/workflow';
-import { readPostPublishedAt } from '@worker/utils/scheduled-post/read-post-published-at';
+import {
+  readPostPublishedAt,
+  readStorePostPublishedAt,
+} from '@worker/utils/scheduled-post/read-post-published-at';
+import { readTenantContent } from '@worker/utils/tenant-content/read-tenant-content';
 
 export type TScheduledPostCheck =
   | { state: typeof SCHEDULED_POST_STATE.DUE }
@@ -18,10 +21,10 @@ export async function checkScheduledPost(
 ): Promise<TScheduledPostCheck> {
   'use step';
 
-  const credentials = await getTenantSanityCredentials(tenantId);
-  if (!credentials) return STALE;
-
-  const currentPublishedAt = await readPostPublishedAt(credentials, postId);
+  const currentPublishedAt = await readTenantContent(tenantId, {
+    fromStore: ({ id }) => readStorePostPublishedAt(id, postId),
+    fromSanity: (credentials) => readPostPublishedAt(credentials, postId),
+  });
   const publishAtMs = Date.parse(publishedAt);
   if (!currentPublishedAt || Number.isNaN(Date.parse(currentPublishedAt))) {
     return STALE;

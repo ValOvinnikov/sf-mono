@@ -10,7 +10,10 @@ import {
   releaseNewsletterPostSend,
   setNewsletterPostSendSchedule,
 } from '@shinefold/db/queries/newsletter-post-sends';
-import { getTenantSanityCredentials } from '@shinefold/db/queries/tenants';
+import {
+  getTenantById,
+  toTenantSanityCredentials,
+} from '@shinefold/db/queries/tenants';
 import { mockNewsletterPostSend } from '@shinefold/db/testing/newsletter-post-sends/fixtures';
 import { errorResult, okResult } from '@shinefold/utils/result';
 import { NEWSLETTER_POST_STATE } from '@worker/constants/newsletter-send';
@@ -24,8 +27,13 @@ import { MOCK_POST_ID } from '@worker/testing/post/fixtures';
 import {
   MOCK_SANITY_CREDENTIALS,
   MOCK_TENANT_ID,
+  mockPostgresTenant,
+  mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
-import { readNewsletterPost } from '@worker/utils/newsletter-send/read-newsletter-post';
+import {
+  readNewsletterPost,
+  readStoreNewsletterPost,
+} from '@worker/utils/newsletter-send/read-newsletter-post';
 
 import { checkNewsletterPost } from './check-newsletter-post';
 
@@ -37,6 +45,10 @@ const MOCK_NOW = new Date('2031-05-15T12:00:00Z');
 const MOCK_PUBLISH_DATE = new Date(MOCK_NOW.getTime() + MOCK_ONE_HOUR_MS);
 const MOCK_CLAIMED_AT_DATE = new Date(MOCK_CLAIMED_AT);
 const CANCELLED = { state: NEWSLETTER_POST_STATE.CANCELLED };
+const UNSENDABLE_POSTS = [
+  ['unpublished', undefined],
+  ['switched off', { ...MOCK_NEWSLETTER_POST, isSendToSubscribersOn: false }],
+] as const;
 
 function runCheck() {
   return checkNewsletterPost(MOCK_TENANT_ID, MOCK_POST_ID, MOCK_CLAIMED_AT);
@@ -61,7 +73,8 @@ describe(checkNewsletterPost, () => {
     vi.mocked(getNewsletterSendingOffCause).mockResolvedValue(
       okResult(undefined),
     );
-    vi.mocked(getTenantSanityCredentials).mockResolvedValue(
+    vi.mocked(getTenantById).mockResolvedValue(mockProvisionedTenant());
+    vi.mocked(toTenantSanityCredentials).mockReturnValue(
       MOCK_SANITY_CREDENTIALS,
     );
     vi.mocked(readNewsletterPost).mockResolvedValue(MOCK_NEWSLETTER_POST);
@@ -151,13 +164,49 @@ describe(checkNewsletterPost, () => {
     });
   });
 
-  it.each([
-    ['unpublished', undefined],
-    ['switched off', { ...MOCK_NEWSLETTER_POST, isSendToSubscribersOn: false }],
-  ])('cancels a post that is %s', async (_, post) => {
+  it.each(UNSENDABLE_POSTS)('cancels a post that is %s', async (_, post) => {
     vi.mocked(readNewsletterPost).mockResolvedValue(post);
 
     await expect(runCheck()).resolves.toEqual(CANCELLED);
+  });
+
+  it('cancels the send for a tenant with no Sanity credentials', async () => {
+    vi.mocked(toTenantSanityCredentials).mockReturnValue(undefined);
+
+    await expect(runCheck()).resolves.toEqual(CANCELLED);
+    expect(readNewsletterPost).not.toHaveBeenCalled();
+  });
+
+  describe('for a tenant on the content store', () => {
+    const storeTenant = mockPostgresTenant();
+
+    beforeEach(() => {
+      vi.mocked(getTenantById).mockResolvedValue(storeTenant);
+      vi.mocked(readStoreNewsletterPost).mockResolvedValue(
+        MOCK_NEWSLETTER_POST,
+      );
+    });
+
+    it('is ready with the post read from the store', async () => {
+      await expect(runCheck()).resolves.toEqual({
+        state: NEWSLETTER_POST_STATE.READY,
+        post: MOCK_NEWSLETTER_POST,
+      });
+      expect(readStoreNewsletterPost).toHaveBeenCalledExactlyOnceWith(
+        storeTenant,
+        MOCK_POST_ID,
+      );
+      expect(readNewsletterPost).not.toHaveBeenCalled();
+    });
+
+    it.each(UNSENDABLE_POSTS)(
+      'cancels a stored post that is %s',
+      async (_, post) => {
+        vi.mocked(readStoreNewsletterPost).mockResolvedValue(post);
+
+        await expect(runCheck()).resolves.toEqual(CANCELLED);
+      },
+    );
   });
 
   it('cancels a hand send whose post was unpublished', async () => {
