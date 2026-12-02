@@ -7,7 +7,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
   contentDocumentReferenceCtes,
   writtenDocumentColumns,
-} from '@shinefold/db/queries/content-documents/content-document-references';
+} from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import {
   listContentDocumentTranslations,
   type TContentDocumentTranslation,

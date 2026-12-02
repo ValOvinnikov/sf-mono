@@ -1,4 +1,8 @@
+import { faker } from '@faker-js/faker';
+import { documentContentTypes } from '@shinefold/config/content-model/documents/registry';
+import { mockContentModelContext } from '@shinefold/config/testing/content-model/content-model-context';
 import { mockFixtureDocumentCases } from '@shinefold/config/testing/content-model/fixture-documents';
+import { mockUnseededLibraryDocuments } from '@shinefold/config/testing/content-model/unseeded-library-documents';
 
 import {
   type TContentType,
@@ -8,17 +12,27 @@ import {
 import { explainerModuleContentTypes } from './explainers/registry';
 import { heroModuleContentTypes } from './heroes/registry';
 
-const FIXTURE_CASES = mockFixtureDocumentCases();
+faker.seed(8374);
 
-const MODULE_FAMILIES = [
-  { family: 'hero', types: heroModuleContentTypes },
-  { family: 'explainer', types: explainerModuleContentTypes },
+const FIXTURE_CASES = [
+  ...mockFixtureDocumentCases(),
+  {
+    case: 'the library documents no starter content seeds',
+    documents: mockUnseededLibraryDocuments(),
+    context: mockContentModelContext(),
+  },
+];
+
+const CONTENT_FAMILIES = [
+  { family: 'hero modules', types: heroModuleContentTypes },
+  { family: 'explainer modules', types: explainerModuleContentTypes },
+  { family: 'settings and library documents', types: documentContentTypes },
 ];
 
 const toNames = (types: readonly TContentType[]) =>
   new Set(types.map(({ name }) => name));
 
-describe.each(MODULE_FAMILIES)('the $family modules', ({ types }) => {
+describe.each(CONTENT_FAMILIES)('the $family', ({ types }) => {
   const names = toNames(types);
 
   it.each(FIXTURE_CASES)(

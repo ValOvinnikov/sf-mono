@@ -3,7 +3,7 @@ import {
   TRANSLATION_METADATA_TYPE,
 } from '@shinefold/config/content-model';
 import { getDb } from '@shinefold/db/client';
-import type { TWrittenDocument } from '@shinefold/db/queries/content-documents/content-document-references';
+import type { TWrittenDocument } from '@shinefold/db/queries/content-documents/content-document-reference-ctes';
 import {
   liveTranslationGroupOf,
   translationGroups,

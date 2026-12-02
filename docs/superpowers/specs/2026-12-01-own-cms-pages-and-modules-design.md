@@ -2,11 +2,12 @@
 
 The design behind epic #8393, "an owner builds a page from modules". The plan it belongs to is `docs/superpowers/plans/2026-12-01-own-cms-epics.md`; the brief it implements is `docs/superpowers/specs/2026-12-01-own-content-editor-design.md`; the editor it builds on is `docs/superpowers/specs/2026-12-01-own-cms-editor-foundation-design.md`; the store, read path and content model it reads and writes are their own design pages beside it.
 
-The canvas is https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. This epic builds from seven of its boards: `#artboard-Pages`, `#artboard-PageEditor`, `#artboard-ModulePicker`, `#artboard-Modules`, `#artboard-Templates`, `#artboard-SiteParts` (Navigation and Redirects) and `#artboard-PagePhone`. The Footer has no board; it is built from the Navigation board's repeater pattern, as the board's own note says.
+The canvas is https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. This epic builds from nine of its boards: `#artboard-Pages`, `#artboard-SectionBuilder` (the Guide builder), `#artboard-SectionNav` (a guide in "New page", in Pages and in the page editor), `#artboard-PageEditor`, `#artboard-ModulePicker`, `#artboard-Modules`, `#artboard-Templates`, `#artboard-SiteParts` (Navigation and Redirects) and `#artboard-PagePhone`. The Footer has no board; it is built from the Navigation board's repeater pattern, as the board's own note says.
 
 ## What this epic delivers
 
-- **Pages**: a tree of the site's pages, with section pages reordered and moved by drag, keyboard or Move up and down.
+- **Pages**: a tree of the site's pages, with sub-pages reordered and moved by drag, keyboard or Move up and down.
+- **The Guide builder**: a set of pages with a sidebar is built as that sidebar, with the chosen page previewed beside it and one Publish for every changed page.
 - **The page editor**: the template's sections fixed above the page's own sortable sections, each opening in place; page details; search and sharing; a preview of the real site reading the draft.
 - **The module picker**: a glyph for each of the 24 module types grouped by kind, plan and feature locks, and the library.
 - **Modules**: the library grouped by kind, with where each module is used.
@@ -27,7 +28,7 @@ Nine template types hold a `hero` and an ordered `modules` list of module refere
 - Only `page_post` carries its own `modules` (related posts, latest posts, topics and tags). Every other page shows its heading and then its template's hero and modules, nothing of its own (`packages/service/src/features/pages/home/adaptor/query.ts` reads `template->hero` and `template->modules[]`).
 - There is no `template_post`.
 - The starter content gives every landing page its own `template_landing` (`packages/config/src/starter-content/starter-content-page.ts`, `starter-section-pages.ts`), so a landing "template" is in practice the page's own sections.
-- Landing pages nest through `parent` and order among siblings by `orderRank`, a hidden string the Studio's orderable list writes; the site sorts section pages by it (`packages/service/src/shared/expressions/landing-page/landing-page-section.ts`). The starter content sets none.
+- Landing pages nest through `parent` and order among siblings by `orderRank`, a hidden string the Studio's orderable list writes; the site sorts a parent's pages by it (`packages/service/src/shared/expressions/landing-page/landing-page-section.ts`). The starter content sets none.
 
 ### What the owner decided
 
@@ -72,6 +73,7 @@ A new page or post refers to its kind's template; when a kind has several, the o
 | -------------------------------------------------- | ---------------------------------------------- |
 | `/dashboard/content/pages`                         | The page tree                                  |
 | `/dashboard/content/pages/<documentId>`            | The page editor                                |
+| `/dashboard/content/pages/guides/<documentId>`     | The Guide builder, for a guide's top page      |
 | `/dashboard/content/modules`                       | The Modules library                            |
 | `/dashboard/content/modules/<documentId>`          | The module editor                              |
 | `/dashboard/content/templates`                     | The first template tab                         |
@@ -99,10 +101,10 @@ The limits are #8396's, as the foundation's are; this epic builds every action b
 
 Board: `#artboard-Pages`.
 
-- **Header:** the content lists' header (so the language switcher every content list carries shows here), "Pages", "Your site's fixed pages, and the pages you add.", and a primary "New page" that opens a menu of the kinds that can be many: Page, Topic page, Tag page, Privacy document, Legal document. Choosing one creates a draft of that kind with its template and opens its editor. Posts are created in Posts.
+- **Header:** the content lists' header (so the language switcher every content list carries shows here), "Pages", "Your site's fixed pages, and the pages you add.", and a primary "New page" that opens a menu of the kinds that can be many: Page, Guide, Topic page, Tag page, Privacy document, Legal document. Choosing one creates a draft of that kind with its template and opens its editor. Posts are created in Posts.
 - **Three cards:**
   - "Your site": Home, Blog (the blog index), Topics (the topics index, "{count} topic pages"), Tags (the tags index, "{count} tag pages"). Topics and Tags expand to their pages.
-  - "Pages you added": the landing pages as a tree, section pages nested under their parent, a "+ Add a section page" row at the end of an open parent's children.
+  - "Pages you added": the landing pages as a tree, sub-pages nested under their parent, a "+ Add a sub-page" row at the end of an open parent's children. A guide is one row that does not expand: a neutral "Guide" badge, "{count} pages" and "Open guide".
   - "Legal": Privacy ("{count} documents"), Legal ("{count} documents"), and the cookie statement, marked Locked with "kept up to date for you".
 - **A row:** the grip (pages you added only), an expand toggle where the page has children, the title (a link to its editor), the address in `font-platform-mono` with the count beside it where it has one, the languages, and the status badge. A one-per-language page has no row menu; a page you added and a topic, tag, privacy or legal page has a row menu with Duplicate and Delete (the foundation's).
 - **The note** under the cards: "Home, Blog, Topics, Tags and the legal pages exist once per language and can't be added or deleted. Drag a page you added to reorder it or move it under another."
@@ -120,6 +122,28 @@ Board: `#artboard-Pages`.
 - Phones: no grip; "Move {title} up" and "Move {title} down" buttons reorder among siblings; moving under another page is done from the page's Page details (its Parent field).
 - Ranks are fixed-width strings that sort in order; siblings with no rank (starter content made before this epic) get one the first time any sibling moves.
 
+## The Guide builder
+
+Boards: `#artboard-SectionBuilder`, `#artboard-SectionNav`.
+
+A **guide** is a landing page with `sectionNavigation` on, together with the pages under it; its second-level pages are its **chapters**. "Section" keeps one meaning in the editor: a part of a page ("Sections on this page", "Add section"). Nothing new is stored: a guide is the same landing pages, `parent`, `orderRank` and five section-navigation fields the site reads today.
+
+- **Where a guide shows:** "New page" offers Guide, which creates the top page with `sectionNavigation` on and opens the builder; Pages lists a guide as one row; a page inside a guide shows a small "Guide" card in its editor, "This page is part of {guide}." with "Open guide".
+- **Header:** the guide's title with a "Guide" badge and its status, the language switcher, and "Publish {count} changes".
+- **Left, the "Sidebar" card:** the sidebar as readers get it. "Sidebar title" (`sectionNavigationTitle`), then each chapter with its pages, "Add a page to {title}" under each chapter and "Add a chapter" at the end. An add row opens an input in place: Enter creates a landing page draft under that parent and keeps the input open; pasting several lines creates one draft per line, up to 50. Pages reorder within a chapter and chapters within the guide; a page dragged to another chapter moves there. A page cannot be dropped under a page, so a guide is never deeper than chapter and page.
+- **Right, the preview:** the chosen page on the real site reading the draft, with "Edit page" opening its page editor.
+- **Right, "What readers get":** three switches, each showing in the preview as it is switched.
+
+| Control                        | Field                                      | Set on          |
+| ------------------------------ | ------------------------------------------ | --------------- |
+| Sidebar title                  | `sectionNavigationTitle`                   | The top page    |
+| Previous and next links        | `showPreviousNextLinks`                    | The top page    |
+| List pages under their chapter | `showSubPagesInNavigation`                 | The top page    |
+| Full width for {title}         | `showSectionNavigation`, on when it is off | The chosen page |
+
+- **Languages:** the sidebar title is per language. The three switches follow the default language's page: on another language they show its values, locked, with "Set on the {language} page.", and saving on the default language writes the same value to each translation's draft, which keeps the content rule `SETTING_MATCHES_DEFAULT_LANGUAGE` true.
+- **Saving and publishing:** each change autosaves the draft of the page it belongs to. A reorder goes live at once and a move on Publish, as in the page tree. "Publish {count} changes" publishes every changed page of the guide; a page that fails its rules is listed and the others are published.
+
 ## The page editor
 
 Boards: `#artboard-PageEditor`, `#artboard-PagePhone`.
@@ -131,7 +155,7 @@ Boards: `#artboard-PageEditor`, `#artboard-PagePhone`.
 - **Cards, in order:**
   1. "From the template", with "Edit template: {template title}" in its header linking to the template: a fixed row for the hero ("Hero · {module type}") and one per template module, each on `platform-surface-2` with muted text and a neutral "Fixed" badge, and the line "Shared by every page that uses this template." A fixed module with unpublished changes adds "Changed in the template". A page with no template, or a template with nothing in it, shows "This page's template adds nothing yet."
   2. "Sections on this page" with "{count} sections" in its header: the page's own `modules` as the foundation's sortable list, each row showing the module's title and on the right either its kind or a `platform-brand-weak` pill "Used on {count} pages" when other pages use it; "+ Add section" opens the picker.
-  3. "Page details", folded with Show: title, address (the foundation's address field with the full prefix, ancestors included for a nested page), parent (landing pages; the foundation's reference picker), heading block, content alignment, and the section-navigation switches of a landing page.
+  3. "Page details", folded with Show: title, address (the foundation's address field with the full prefix, ancestors included for a nested page), parent (landing pages; the foundation's reference picker), heading block and content alignment. A landing page's five section-navigation settings are in none of the cards; the Guide builder edits them.
   4. "Search and sharing", folded with Show: the `seo` object.
 - **A section opened in place:** the row's Edit opens the module's own form inside the row (the open-row rule), with its Content and Appearance groups as a `SegmentedControl`. It edits the module document, not the page: it saves the module's draft on its own, and every page that uses it shows the change once it is published. "Remove from page" in the open form's foot takes the section off this page and leaves the module in the library.
 - **A module outside the plan** already on the page shows its row in `platform-warn` with the plan's reason, from the `MODULES_ENTITLED` rule; readers do not see it.
@@ -351,27 +375,28 @@ The boards set layout, elements, states and copy. Sizes, radii, type and colours
 
 | Screen      | States                                                                                                                                                                                                                                                                                                                                  |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pages       | loading; Topics or Tags expanded and collapsed; a parent expanded with "Add a section page"; a drag in progress with "Moving here"; a refused drop; Locked cookie statement; stacked rows on phones                                                                                                                                     |
+| Pages       | loading; Topics or Tags expanded and collapsed; a parent expanded with "Add a sub-page"; a guide as one row; a drag in progress with "Moving here"; a refused drop; Locked cookie statement; stacked rows on phones                                                                                                                     |
 | Page editor | the foundation's save and publish states across several documents; a section open; a section in error with Fix; a shared section with its pill; a section outside the plan; a page whose template adds nothing; preview loading, ready, refused (the draft-preview refusals: not found, language off, suspended, archived, unavailable) |
 | Picker      | New and Library tabs; a tile picked; plan-locked and feature-locked tiles; library empty ("No modules to add yet."); no matches                                                                                                                                                                                                         |
 | Publish     | nothing shared; one shared module; several; copy made                                                                                                                                                                                                                                                                                   |
 | Modules     | loading; grouped rows; each filter; empty; empty after filtering; a plan-locked type                                                                                                                                                                                                                                                    |
 | Templates   | each tab; several templates of a kind; no hero; preview with dimmed content                                                                                                                                                                                                                                                             |
 | Navigation  | an item open with sub-items; a broken link; empty menu ("No menu items yet.")                                                                                                                                                                                                                                                           |
+| Guide       | a chapter with and without pages; an add input open; a paste over 50 lines refused; a switch locked on another language; nothing to publish; some pages refused at Publish                                                                                                                                                              |
 | Redirects   | automatic read-only; manual open; the loop refusal once #8396 lands                                                                                                                                                                                                                                                                     |
 
 ## Accessibility
 
-| Component            | Requirements                                                                                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Page tree            | A `ul` tree with `aria-level`, `aria-expanded` on parents; the toggle named "Show section pages of {title}"; keyboard pick-up, move, indent and outdent with live announcements |
-| Sections list        | The foundation's sortable list; the in-place module form labelled by its row title                                                                                              |
-| Picker               | Tabs with arrow keys; tiles a radio group; a locked tile focusable with its reason as its description; the dialog `dialog` role with focus to the first tile                    |
-| Shared-change dialog | `alertdialog`; focus to "Publish everywhere"; each "View" names its page and that it opens a new tab                                                                            |
-| Preview              | The frame titled "Preview of {page title}"; the device and mode controls a labelled toolbar; the outline is decorative                                                          |
-| Glyphs               | Decorative (`aria-hidden`); the type's name is always text beside it                                                                                                            |
-| Modules table        | Group heading rows as `rowheader`s spanning the row                                                                                                                             |
-| Redirects            | The read-only notice is the form's description                                                                                                                                  |
+| Component            | Requirements                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page tree            | A `ul` tree with `aria-level`, `aria-expanded` on parents; the toggle named "Show sub-pages of {title}"; keyboard pick-up, move, indent and outdent with live announcements |
+| Sections list        | The foundation's sortable list; the in-place module form labelled by its row title                                                                                          |
+| Picker               | Tabs with arrow keys; tiles a radio group; a locked tile focusable with its reason as its description; the dialog `dialog` role with focus to the first tile                |
+| Shared-change dialog | `alertdialog`; focus to "Publish everywhere"; each "View" names its page and that it opens a new tab                                                                        |
+| Preview              | The frame titled "Preview of {page title}"; the device and mode controls a labelled toolbar; the outline is decorative                                                      |
+| Glyphs               | Decorative (`aria-hidden`); the type's name is always text beside it                                                                                                        |
+| Modules table        | Group heading rows as `rowheader`s spanning the row                                                                                                                         |
+| Redirects            | The read-only notice is the form's description                                                                                                                              |
 
 ## What stays out
 

@@ -19,8 +19,10 @@ export const validateContentValue = (
     throw new Error(`No content type describes "${typeName}".`);
   }
 
-  return checkNamedValue(typeName, value, [], {
-    document: readObject(value),
+  const document = readObject(value);
+
+  return checkNamedValue(typeName, value, [], document, {
+    document,
     context,
     findType,
   });
