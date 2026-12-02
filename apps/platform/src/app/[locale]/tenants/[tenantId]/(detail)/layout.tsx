@@ -9,6 +9,7 @@ import {
   tenantNavSections,
 } from '@platform/utils/nav-sections/nav-sections';
 import { adminRoutes } from '@platform/utils/routes/routes';
+import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 import { getTranslations } from 'next-intl/server';
 
 type TProps = {
@@ -36,6 +37,7 @@ export default async function TenantDetailLayout({ children, params }: TProps) {
         ...tenantNavSections(tNavSections, tenant.id, tenant.name, {
           subscribers: canOperatorOpenSubscribers(tenant, viewer),
           billing: viewer.isSuperAdmin,
+          hasStudio: !isPostgresContentSource(tenant.contentSource),
         }),
         helpNavSection(tNavSections, adminRoutes.tenantHelp(tenant.id)),
       ]}

@@ -285,6 +285,10 @@ site as a 14-day Growth trial, with no card.
     then, or "once your editor access is set up" between acceptance and
     READY — then links to the Studio.
 
+  A site whose content is in Postgres (`isPostgresContentSource`) has no
+  Studio, so its card lists Pick a look and Set your voice only, counts
+  "N of 2 done", and is gone once both are done.
+
   The Look and Voice saves stamp after revalidating, best-effort
   (`stampSavedAt`): a failed stamp is logged as
   `site_config.saved_at_stamp_failed` and never fails the save.

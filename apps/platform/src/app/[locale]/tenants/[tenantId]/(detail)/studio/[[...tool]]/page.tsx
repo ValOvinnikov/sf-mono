@@ -2,6 +2,7 @@ import { StudioMountView } from '@platform/components/features/studio/studio-mou
 import { requireTenantById } from '@platform/server/auth/require-tenant-by-id';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import { renderTenantScopedPage } from '@platform/server/tenant-pages/render-tenant-scoped-page';
+import { resolveStudioTenant } from '@platform/server/tenant-pages/resolve-studio-tenant';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 
@@ -17,7 +18,7 @@ export default async function TenantStudioPage({ params }: TProps) {
   const { tenantId } = await params;
 
   return renderTenantScopedPage(
-    () => requireTenantById(tenantId),
+    resolveStudioTenant(() => requireTenantById(tenantId)),
     ({ tenant }) =>
       StudioMountView({
         tenant,

@@ -10,6 +10,7 @@ import {
 import type { TGetStarted } from '@platform/server/onboarding/get-started-for';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { STUDIO_ACCESS } from '@shinefold/config/constants';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
@@ -84,6 +85,8 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
     },
   ];
 
+  const shownSteps = steps.filter(({ step }) => !isUndefined(doneSteps[step]));
+
   return (
     <Card>
       <Card.Header
@@ -98,11 +101,11 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
       <Card.Body className={body()}>
         <LiveSiteBlock siteAddress={siteAddress} siteUrl={siteUrl} />
         <ol className={list()}>
-          {steps.map(({ step, description, isLocked, actions }) => (
+          {shownSteps.map(({ step, description, isLocked, actions }) => (
             <ChecklistRow
               key={step}
               title={t(`stepTitle.${step}`)}
-              isDone={doneSteps[step]}
+              isDone={!!doneSteps[step]}
               isLocked={isLocked}
               description={description}
               actions={actions}

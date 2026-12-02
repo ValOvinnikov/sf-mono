@@ -12,6 +12,7 @@ import type { TTenant } from '@shinefold/db/schema/tenants';
 import { mockTenant } from './mock-tenant';
 import { MOCK_TENANT_DOMAIN, MOCK_TENANT_NAME } from './tenant-identity';
 
+export * from './content-source';
 export * from './entitlement-grants';
 export * from './mock-tenant';
 export * from './provisioning-steps';

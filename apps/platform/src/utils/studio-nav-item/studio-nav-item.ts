@@ -1,4 +1,7 @@
-import type { TSidebarNavItem } from '@platform/components/features/layout/sidebar';
+import type {
+  TSidebarNavItem,
+  TSidebarNavSection,
+} from '@platform/components/features/layout/sidebar';
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { isPendingStudioAccess } from '@platform/utils/pending-studio-access/pending-studio-access';
@@ -9,6 +12,11 @@ import {
   type TStudioAccess,
   type TPendingStudioAccess,
 } from '@shinefold/config/constants';
+
+export type TStudioNav = {
+  hasStudio: boolean;
+  studioAccess?: TStudioAccess;
+};
 
 const STUDIO_ACCESS_LINE_ICON: Record<
   TPendingStudioAccess,
@@ -35,3 +43,17 @@ export const studioNavItem = (
     },
   }),
 });
+
+export const contentNavSections = (
+  t: TLooseTranslator,
+  href: string,
+  { hasStudio, studioAccess }: TStudioNav,
+): TSidebarNavSection[] =>
+  hasStudio
+    ? [
+        {
+          label: t('contentSectionLabel'),
+          items: [studioNavItem(t, href, studioAccess)],
+        },
+      ]
+    : [];

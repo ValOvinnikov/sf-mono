@@ -6,6 +6,8 @@ import {
   NO_PLAN_PAGE,
   tNavSections as t,
   translated,
+  WITH_STUDIO,
+  WITHOUT_STUDIO,
 } from '@platform/testing/layout/nav-sections';
 import {
   EVERY_PLAN_PAGE,
@@ -17,15 +19,14 @@ import { STUDIO_ACCESS } from '@shinefold/config/constants';
 import { dashboardNavSections } from './dashboard-nav-sections';
 
 const configurationOfDashboard = (access: TPlanPageAccess = EVERY_PLAN_PAGE) =>
-  dashboardNavSections(t, access)[2]!;
+  dashboardNavSections(t, access, WITH_STUDIO)[2]!;
 
 describe(dashboardNavSections, () => {
   it("gives the Studio link the owner's access line", () => {
-    const [, content] = dashboardNavSections(
-      t,
-      EVERY_PLAN_PAGE,
-      STUDIO_ACCESS.STALLED,
-    );
+    const [, content] = dashboardNavSections(t, EVERY_PLAN_PAGE, {
+      hasStudio: true,
+      studioAccess: STUDIO_ACCESS.STALLED,
+    });
 
     expect(content!.items[0]?.status?.text).toBe(
       t(`studioAccessLine.${STUDIO_ACCESS.STALLED}`),
@@ -33,7 +34,7 @@ describe(dashboardNavSections, () => {
   });
 
   it('opens with a Dashboard section holding only Overview', () => {
-    const [dashboard] = dashboardNavSections(t, EVERY_PLAN_PAGE);
+    const [dashboard] = dashboardNavSections(t, EVERY_PLAN_PAGE, WITH_STUDIO);
     const [overview, ...rest] = dashboard!.items;
 
     expect(dashboard!.label).toBe(t('dashboardLabel'));
@@ -43,12 +44,21 @@ describe(dashboardNavSections, () => {
   });
 
   it('links Studio in the Content section', () => {
-    const [, content] = dashboardNavSections(t, EVERY_PLAN_PAGE);
+    const [, content] = dashboardNavSections(t, EVERY_PLAN_PAGE, WITH_STUDIO);
     const [studio, ...rest] = content!.items;
 
     expect(studio?.label).toBe(t('studio'));
     expect(studio?.href).toBe(adminRoutes.dashboardStudio());
     expect(rest).toEqual([]);
+  });
+
+  it('has no Content section for a site without the Studio', () => {
+    const labels = dashboardNavSections(t, EVERY_PLAN_PAGE, WITHOUT_STUDIO).map(
+      (section) => section.label,
+    );
+
+    expect(labels).not.toContain(t('contentSectionLabel'));
+    expect(labels).toContain(t('configurationSectionLabel'));
   });
 
   it('lists every Configuration page when the plan can use them all', () => {
@@ -97,7 +107,7 @@ describe(dashboardNavSections, () => {
   });
 
   it('never includes the platform-only entries or a tenant label', () => {
-    const sections = dashboardNavSections(t, EVERY_PLAN_PAGE);
+    const sections = dashboardNavSections(t, EVERY_PLAN_PAGE, WITH_STUDIO);
     const labels = [
       ...sections.map((section) => section.label),
       ...sections.flatMap(labelsOf),
@@ -112,7 +122,9 @@ describe(dashboardNavSections, () => {
   });
 
   it('ends with an Account section linking Team, then Billing', () => {
-    const account = dashboardNavSections(t, EVERY_PLAN_PAGE).at(-1)!;
+    const account = dashboardNavSections(t, EVERY_PLAN_PAGE, WITH_STUDIO).at(
+      -1,
+    )!;
     const [team, billing, ...rest] = account.items;
 
     expect(account.label).toBe(t('accountSectionLabel'));
@@ -131,17 +143,18 @@ describe(dashboardNavSections, () => {
   ] as const)(
     'leaves %s out of Account when the member cannot open it',
     (_page, hidden, labels) => {
-      const account = dashboardNavSections(t, {
-        ...EVERY_PLAN_PAGE,
-        ...hidden,
-      }).at(-1)!;
+      const account = dashboardNavSections(
+        t,
+        { ...EVERY_PLAN_PAGE, ...hidden },
+        WITH_STUDIO,
+      ).at(-1)!;
 
       expect(labelsOf(account)).toEqual(labels);
     },
   );
 
   it('has no Account section for a member who can open neither Team nor Billing', () => {
-    const labels = dashboardNavSections(t, NO_PLAN_PAGE).map(
+    const labels = dashboardNavSections(t, NO_PLAN_PAGE, WITH_STUDIO).map(
       (section) => section.label,
     );
 
