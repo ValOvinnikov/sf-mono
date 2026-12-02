@@ -114,6 +114,7 @@ export type TContentFieldLock = TValueOf<typeof CONTENT_FIELD_LOCK>;
 export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
+export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 
 export const CONTENT_EDITOR_LOG = {
   REVALIDATE_ERROR: 'content_editor.revalidate_error',

@@ -73,6 +73,8 @@ export const env = createEnv({
       .refine(isPersonalDataKey, PERSONAL_DATA_KEY_FORMAT)
       .optional(),
     // @env-optional
+    BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
+    // @env-optional
     LOKI_PUSH_URL: z.string().min(1).optional(),
     // @env-optional
     LOKI_USER: z.string().min(1).optional(),
@@ -105,6 +107,7 @@ export const env = createEnv({
     NEWSLETTER_UNSUBSCRIBE_KEY: process.env.NEWSLETTER_UNSUBSCRIBE_KEY,
     PERSONAL_DATA_ENCRYPTION_KEY: process.env.PERSONAL_DATA_ENCRYPTION_KEY,
     PERSONAL_DATA_INDEX_KEY: process.env.PERSONAL_DATA_INDEX_KEY,
+    BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
     LOKI_PUSH_URL: process.env.LOKI_PUSH_URL,
     LOKI_USER: process.env.LOKI_USER,
     LOKI_TOKEN: process.env.LOKI_TOKEN,
