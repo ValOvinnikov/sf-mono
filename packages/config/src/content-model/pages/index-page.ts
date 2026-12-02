@@ -12,6 +12,10 @@ import {
   type TTypeRule,
   type TNamedField,
 } from '@shinefold/config/content-model/format';
+import {
+  templateModulesField,
+  type TTemplateType,
+} from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -23,7 +27,7 @@ import { getTranslatedPageKind } from './translated-page-kind';
 
 type TIndexPageOptions = {
   name: TPageType;
-  templateType: string;
+  templateType: TTemplateType;
   rules?: readonly TTypeRule[];
   fields?: readonly TNamedField[];
 };
@@ -45,6 +49,7 @@ export const indexPage = ({
       titleField(),
       ...pageHeadingBlockField(),
       templateField({ type: templateType }),
+      templateModulesField(templateType),
       seoField(),
       ...fields,
     ],

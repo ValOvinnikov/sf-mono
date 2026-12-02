@@ -13,6 +13,10 @@ import {
   field,
   rule,
 } from '@shinefold/config/content-model/format';
+import {
+  templateModulesField,
+  type TTemplateType,
+} from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -22,7 +26,7 @@ import {
 
 import { getTranslatedPageKind } from './translated-page-kind';
 
-type TTaxonomyPageOptions = { name: TPageType; templateType: string };
+type TTaxonomyPageOptions = { name: TPageType; templateType: TTemplateType };
 
 const findTaxonomyPage = (name: TPageType) => {
   const page = TAXONOMY_PAGES.find(({ pageType }) => pageType === name);
@@ -58,6 +62,7 @@ export const taxonomyPage = ({ name, templateType }: TTaxonomyPageOptions) => {
       }),
       ...pageHeadingBlockField(),
       templateField({ type: templateType }),
+      templateModulesField(templateType),
       seoField(),
     ],
   });

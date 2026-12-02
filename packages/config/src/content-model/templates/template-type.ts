@@ -1,6 +1,5 @@
 import {
   heroField,
-  modulesField,
   TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
@@ -11,21 +10,16 @@ import {
 
 import { CONTENT_TYPE_KIND, DOCUMENT_KIND } from '@shinefold/config/constants';
 
-type TTemplateTypeOptions = {
-  name: string;
-  heroes: readonly string[];
-  modules: readonly string[];
-  once?: readonly string[];
-  rules?: readonly TTypeRule[];
-};
+import {
+  TEMPLATE_SECTIONS,
+  templateModulesField,
+  type TTemplateType,
+} from './template-sections';
 
-export const templateType = ({
-  name,
-  heroes,
-  modules,
-  once,
-  rules = [],
-}: TTemplateTypeOptions) =>
+export const templateType = (
+  name: TTemplateType,
+  rules: readonly TTypeRule[] = [],
+) =>
   contentType({
     name,
     kind: CONTENT_TYPE_KIND.DOCUMENT,
@@ -34,7 +28,7 @@ export const templateType = ({
     preview: { title: TITLE_FIELD },
     fields: [
       titleField(),
-      heroField({ allow: heroes }),
-      modulesField({ extend: modules, once }),
+      heroField({ allow: TEMPLATE_SECTIONS[name].heroes }),
+      templateModulesField(name),
     ],
   });
