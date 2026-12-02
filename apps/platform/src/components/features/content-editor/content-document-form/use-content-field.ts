@@ -11,15 +11,13 @@ import { toContentFieldKind } from '@platform/utils/content-field-kind/content-f
 import { contentFieldLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { readContentValueAt } from '@platform/utils/content-value-at/content-value-at';
-import {
-  readLocalizedFieldValue,
-  writeLocalizedFieldValue,
-} from '@platform/utils/localized-field-value/localized-field-value';
+import { writeLocalizedFieldValue } from '@platform/utils/localized-field-value/localized-field-value';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
   findContentType,
   isFieldHidden,
   isFieldReadOnly,
+  readLocalizedValue,
   readObject,
   type TContentProblem,
   type TField,
@@ -72,7 +70,7 @@ export const useContentField = (
     kind,
     valueField,
     value: isLocalized
-      ? readLocalizedFieldValue(storedValue, language)
+      ? readLocalizedValue(storedValue, language)
       : storedValue,
     setValue: (value) =>
       form.setFieldValue(
