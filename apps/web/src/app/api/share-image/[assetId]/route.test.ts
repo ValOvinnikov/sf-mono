@@ -31,7 +31,7 @@ const MOCK_CANONICAL_SEARCH = {
   [SHARE_IMAGE_SEARCH_PARAM.VERSION]: MOCK_ASSET.updatedAt.toISOString(),
 };
 
-const requestShareImage = (overrides: Record<string, string> = {}) => {
+const requestShareImage = (overrides: Partial<Record<string, string>> = {}) => {
   const search = new URLSearchParams({
     ...MOCK_CANONICAL_SEARCH,
     ...overrides,
