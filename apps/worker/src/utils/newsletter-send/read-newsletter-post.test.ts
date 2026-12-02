@@ -1,7 +1,9 @@
 import { getContentAsset } from '@shinefold/db/queries/content-assets';
-import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
 import {
-  MOCK_POST_COVER_ASSET_ID,
+  MOCK_CONTENT_ASSET_ID,
+  mockContentAssetRow,
+} from '@shinefold/db/testing/content-assets/fixtures';
+import {
   MOCK_POST_COVER_PATH,
   MOCK_POST_ID,
   mockStorePost,
@@ -48,7 +50,7 @@ describe(readStoreNewsletterPost, () => {
     });
     expect(getContentAsset).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      MOCK_POST_COVER_ASSET_ID,
+      MOCK_CONTENT_ASSET_ID,
     );
   });
 

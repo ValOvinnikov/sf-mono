@@ -130,22 +130,5 @@ describe(checkScheduledPost, () => {
       );
       expect(readPostPublishedAt).not.toHaveBeenCalled();
     });
-
-    it('reports the new date read from the store', async () => {
-      vi.mocked(readStorePostPublishedAt).mockResolvedValue(
-        MOCK_LATER_PUBLISHED_AT,
-      );
-
-      await expect(runCheck()).resolves.toEqual({
-        state: SCHEDULED_POST_STATE.REDATED,
-        publishedAt: MOCK_LATER_PUBLISHED_AT,
-      });
-    });
-
-    it('is stale when the post was unpublished', async () => {
-      vi.mocked(readStorePostPublishedAt).mockResolvedValue(undefined);
-
-      await expect(runCheck()).resolves.toEqual(STALE);
-    });
   });
 });

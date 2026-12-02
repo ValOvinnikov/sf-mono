@@ -3,11 +3,12 @@ import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type {
   TContentDocument,
   TMaybeUndefined,
+  TWithoutSanitySystemFields,
 } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { getContentDocument } from '@shinefold/db/queries/content-documents';
 
-export type TStorePost = Omit<Page_post, '_createdAt' | '_updatedAt' | '_rev'>;
+export type TStorePost = TWithoutSanitySystemFields<Page_post>;
 
 function isStorePost(
   document: TContentDocument,

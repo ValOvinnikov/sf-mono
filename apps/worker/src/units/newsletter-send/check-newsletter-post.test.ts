@@ -45,7 +45,7 @@ const MOCK_NOW = new Date('2031-05-15T12:00:00Z');
 const MOCK_PUBLISH_DATE = new Date(MOCK_NOW.getTime() + MOCK_ONE_HOUR_MS);
 const MOCK_CLAIMED_AT_DATE = new Date(MOCK_CLAIMED_AT);
 const CANCELLED = { state: NEWSLETTER_POST_STATE.CANCELLED };
-const UNSENDABLE_POSTS = [
+const MOCK_UNSENDABLE_POSTS = [
   ['unpublished', undefined],
   ['switched off', { ...MOCK_NEWSLETTER_POST, isSendToSubscribersOn: false }],
 ] as const;
@@ -164,14 +164,26 @@ describe(checkNewsletterPost, () => {
     });
   });
 
-  it.each(UNSENDABLE_POSTS)('cancels a post that is %s', async (_, post) => {
-    vi.mocked(readNewsletterPost).mockResolvedValue(post);
+  it.each(MOCK_UNSENDABLE_POSTS)(
+    'cancels a post that is %s',
+    async (_, post) => {
+      vi.mocked(readNewsletterPost).mockResolvedValue(post);
 
-    await expect(runCheck()).resolves.toEqual(CANCELLED);
-  });
+      await expect(runCheck()).resolves.toEqual(CANCELLED);
+    },
+  );
 
-  it('cancels the send for a tenant with no Sanity credentials', async () => {
-    vi.mocked(toTenantSanityCredentials).mockReturnValue(undefined);
+  it.each([
+    [
+      'an unknown tenant',
+      () => vi.mocked(getTenantById).mockResolvedValue(undefined),
+    ],
+    [
+      'a tenant with no Sanity credentials',
+      () => vi.mocked(toTenantSanityCredentials).mockReturnValue(undefined),
+    ],
+  ])('cancels the send for %s', async (_, arrange) => {
+    arrange();
 
     await expect(runCheck()).resolves.toEqual(CANCELLED);
     expect(readNewsletterPost).not.toHaveBeenCalled();
@@ -199,7 +211,7 @@ describe(checkNewsletterPost, () => {
       expect(readNewsletterPost).not.toHaveBeenCalled();
     });
 
-    it.each(UNSENDABLE_POSTS)(
+    it.each(MOCK_UNSENDABLE_POSTS)(
       'cancels a stored post that is %s',
       async (_, post) => {
         vi.mocked(readStoreNewsletterPost).mockResolvedValue(post);
