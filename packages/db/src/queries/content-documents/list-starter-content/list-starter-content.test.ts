@@ -1,4 +1,5 @@
 import * as schema from '@shinefold/db/schema';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   buildTestContentDocument,
   insertTestContentDocument,
@@ -17,18 +18,14 @@ import {
   insertTestTenant,
   insertTestUser,
 } from '@shinefold/db/testing/fixtures';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import { listStarterContent } from './list-starter-content';
 
 vi.mock('@shinefold/db/client');
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
+const { db, tenant } = useContentDocumentTestDb();
 
 afterEach(async () => {
-  await db().delete(schema.contentDocuments);
   await db().delete(schema.users);
 });
 

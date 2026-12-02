@@ -45,18 +45,16 @@ export function unlinkedCte(
   unlinkRows: TUnlinkRows,
   isCurrent: SQL,
 ) {
-  const field = sql`${unlinkRows.field}`;
-  const keys = sql`${unlinkRows.keys}`;
+  const membersByField = sql`${unlinkRows.membersByField}`;
 
   return db.$with('unlinked').as(
     db
       .update(contentDocuments)
       .set({
-        draft: withoutMembers(sql`${contentDocuments.draft}`, field, keys),
+        draft: withoutMembers(sql`${contentDocuments.draft}`, membersByField),
         published: withoutMembers(
           sql`${contentDocuments.published}`,
-          field,
-          keys,
+          membersByField,
         ),
         revision: sql`${contentDocuments.revision} + 1`,
         updatedAt: sql`now()`,

@@ -1,8 +1,11 @@
 import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
+import { useContentDocumentTestDb } from '@shinefold/db/testing/content-documents/content-document-test-db';
 import {
   insertTestContentDocument,
+  MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_DELETED_AT,
   readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
@@ -18,18 +21,13 @@ import {
   MOCK_STARTER_REFERRER_ID,
 } from '@shinefold/db/testing/content-documents/starter-content-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import {
-  readTestTenant,
-  useTestTenant,
-} from '@shinefold/db/testing/test-tenant';
+import { readTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import { removeStarterContent } from './remove-starter-content';
 
 vi.mock('@shinefold/db/client');
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
+const { db, tenant } = useContentDocumentTestDb();
 
 const MEMBER_IDS = [
   MOCK_STARTER_DOCUMENT_ID,
@@ -45,10 +43,7 @@ const unlinkedReferrer: TContentDocument = {
   ])[MOCK_REFERENCES_FIELD],
 };
 const starter = buildTestStarterDocument();
-
-afterEach(async () => {
-  await db().delete(schema.contentDocuments);
-});
+const MOCK_OTHER_REFERENCES_FIELD = `${MOCK_REFERENCES_FIELD}_other`;
 
 async function insertSamples(
   tenantId: string,
@@ -110,12 +105,14 @@ describe(removeStarterContent, () => {
   describe('with a published sample its referrer holds in both copies', () => {
     let revisions: Awaited<ReturnType<typeof readRevisions>>;
     let versionBefore: number;
+    let rowsBefore: Awaited<ReturnType<typeof readTestContentDocuments>>;
 
     beforeEach(async () => {
       await insertSamples(tenant().id, CONTENT_COPY.PUBLISHED);
       await db().update(schema.contentDocuments).set({ draft: referrer });
       revisions = await readRevisions(tenant().id);
       versionBefore = await readContentVersion(tenant().id);
+      rowsBefore = await readTestContentDocuments(db(), tenant().id);
     });
 
     describe('when removed at the revisions read', () => {
@@ -156,8 +153,6 @@ describe(removeStarterContent, () => {
     });
 
     it('changes nothing when a revision has moved since the read', async () => {
-      const rowsBefore = await readTestContentDocuments(db(), tenant().id);
-
       const changed = await remove(tenant().id, {
         ...revisions,
         starter: revisions.starter - 1,
@@ -188,6 +183,98 @@ describe(removeStarterContent, () => {
       expect(await readTestContentDocuments(db(), otherTenantId)).toEqual(
         otherRowsBefore,
       );
+    });
+
+    it('refuses a document listed both to unlink and to remove', async () => {
+      const changed = await removeStarterContent({
+        tenantId: tenant().id,
+        unlinks: [
+          {
+            documentId: MOCK_STARTER_DOCUMENT_ID,
+            revision: revisions.starter,
+            field: MOCK_REFERENCES_FIELD,
+            keys: [MOCK_STARTER_DOCUMENT_ID],
+          },
+        ],
+        removals: [
+          { documentId: MOCK_STARTER_DOCUMENT_ID, revision: revisions.starter },
+        ],
+      });
+
+      expect(changed).toBeUndefined();
+      expect(await readTestContentDocuments(db(), tenant().id)).toEqual(
+        rowsBefore,
+      );
+    });
+
+    it('keeps the references a trashed document holds to the sample', async () => {
+      await insertTestReferrer(db(), tenant().id, {
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        publishedToIds: [MOCK_STARTER_DOCUMENT_ID],
+        deletedAt: MOCK_DELETED_AT,
+      });
+
+      await remove(tenant().id, revisions);
+
+      expect(await selectTestContentReferences(db())).toEqual([
+        {
+          toId: MOCK_REFERENCED_CONTENT_DOCUMENT_ID,
+          copy: CONTENT_COPY.PUBLISHED,
+        },
+        { toId: MOCK_STARTER_DOCUMENT_ID, copy: CONTENT_COPY.PUBLISHED },
+      ]);
+    });
+  });
+
+  describe('with a referrer holding the sample in two fields', () => {
+    const twoFieldReferrer: TContentDocument = {
+      ...referrer,
+      [MOCK_OTHER_REFERENCES_FIELD]: referrer[MOCK_REFERENCES_FIELD],
+    };
+    let changed: Awaited<ReturnType<typeof removeStarterContent>>;
+
+    beforeEach(async () => {
+      await insertTestContentDocument(db(), tenant().id, {
+        published: starter,
+      });
+      await insertTestReferrer(db(), tenant().id, {
+        id: MOCK_STARTER_REFERRER_ID,
+        publishedToIds: MEMBER_IDS,
+        overrides: twoFieldReferrer,
+      });
+      const revisions = await readRevisions(tenant().id);
+      const unlink = {
+        documentId: MOCK_STARTER_REFERRER_ID,
+        revision: revisions.referrer,
+        keys: [MOCK_STARTER_DOCUMENT_ID],
+      };
+
+      changed = await removeStarterContent({
+        tenantId: tenant().id,
+        unlinks: [
+          { ...unlink, field: MOCK_REFERENCES_FIELD },
+          { ...unlink, field: MOCK_OTHER_REFERENCES_FIELD },
+        ],
+        removals: [
+          { documentId: MOCK_STARTER_DOCUMENT_ID, revision: revisions.starter },
+        ],
+      });
+    });
+
+    it('removes the member from every listed field', async () => {
+      const [row] = await readTestContentDocuments(db(), tenant().id);
+
+      expect(row?.published).toEqual({
+        ...unlinkedReferrer,
+        [MOCK_OTHER_REFERENCES_FIELD]: unlinkedReferrer[MOCK_REFERENCES_FIELD],
+      });
+    });
+
+    it('reports the referrer once', () => {
+      expect(changed?.map(({ before }) => before._id)).toEqual([
+        MOCK_STARTER_REFERRER_ID,
+        MOCK_STARTER_DOCUMENT_ID,
+      ]);
     });
   });
 
