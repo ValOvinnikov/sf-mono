@@ -16,6 +16,10 @@
     {
       "path": "/api/document-cap-sweep",
       "schedule": "29 4 * * *"
+    },
+    {
+      "path": "/api/content-trash-sweep",
+      "schedule": "53 3 * * *"
     }
   ]
 }
