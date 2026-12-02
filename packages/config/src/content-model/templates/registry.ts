@@ -17,11 +17,7 @@ const FAQ = 'module_faq';
 
 const EVERY_HERO = [HERO_BLOG, 'module_heroStatement', 'module_heroProfile'];
 
-const HOME_MODULES = [
-  CONTENT,
-  POST_LATEST,
-  TAXONOMY_LIST,
-  POST_FEATURED,
+const SHOWCASE_MODULES = [
   'module_featureList',
   'module_featureHighlights',
   'module_logoWall',
@@ -36,7 +32,22 @@ const HOME_MODULES = [
   'module_cookieSettings',
 ];
 
-const LANDING_MODULES = [...HOME_MODULES, 'module_sectionPages'];
+const HOME_MODULES = [
+  CONTENT,
+  POST_LATEST,
+  TAXONOMY_LIST,
+  POST_FEATURED,
+  ...SHOWCASE_MODULES,
+];
+
+const LANDING_MODULES = [
+  CONTENT,
+  POST_LATEST,
+  POST_FEATURED,
+  TAXONOMY_LIST,
+  ...SHOWCASE_MODULES,
+  'module_sectionPages',
+];
 
 const TERM_MODULES = [POST_LIST, POST_LATEST, TAXONOMY_LIST, CONTENT, FAQ];
 

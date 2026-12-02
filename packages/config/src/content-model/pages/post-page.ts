@@ -18,9 +18,10 @@ import {
 import {
   CONTENT_LOOKUP_RULE,
   CONTENT_TYPE_KIND,
-  DOCUMENT_KIND,
   POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
+
+import { getTranslatedPageKind } from './translated-page-kind';
 
 const POST_TAGS_MAX = 6;
 
@@ -31,7 +32,7 @@ const POST_RELATED_TYPE = 'module_postRelated';
 export const postPage = contentType({
   name: POST_PAGE_TYPE,
   kind: CONTENT_TYPE_KIND.DOCUMENT,
-  documentKind: DOCUMENT_KIND.MANY_PER_LANGUAGE,
+  documentKind: getTranslatedPageKind(POST_PAGE_TYPE),
   preview: { title: TITLE_FIELD, media: HERO_IMAGE_FIELD },
   fields: [
     languageField(),

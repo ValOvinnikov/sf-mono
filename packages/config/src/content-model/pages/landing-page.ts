@@ -26,12 +26,14 @@ import {
   CONTENT_LOOKUP_RULE,
   CONTENT_RULE,
   CONTENT_TYPE_KIND,
-  DOCUMENT_KIND,
   REFERENCE_FILTER,
   RULE_LEVEL,
+  type TPageType,
 } from '@shinefold/config/constants';
 
-const LANDING_PAGE_TYPE = 'page_landing';
+import { getTranslatedPageKind } from './translated-page-kind';
+
+const LANDING_PAGE_TYPE = 'page_landing' satisfies TPageType;
 
 const SECTION_ROOT_ONLY_SETTINGS: readonly string[] = [
   SHOW_PREVIOUS_NEXT_LINKS_FIELD,
@@ -71,10 +73,10 @@ const sectionNavigationFields = LANDING_SECTION_SETTINGS.flatMap((setting) =>
 export const landingPage = contentType({
   name: LANDING_PAGE_TYPE,
   kind: CONTENT_TYPE_KIND.DOCUMENT,
-  documentKind: DOCUMENT_KIND.MANY_PER_LANGUAGE,
+  documentKind: getTranslatedPageKind(LANDING_PAGE_TYPE),
   preview: { title: TITLE_FIELD },
   fields: [
-    field.string(ORDER_RANK_FIELD, { isHidden: true }),
+    field.string(ORDER_RANK_FIELD, { isHidden: true, isReadOnly: true }),
     languageField(),
     titleField(),
     field.reference(LANDING_PARENT_FIELD, {

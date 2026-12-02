@@ -1,6 +1,9 @@
 import { field, rule } from '@shinefold/config/content-model/format';
 
-import { CONTENT_LOOKUP_RULE } from '@shinefold/config/constants';
+import {
+  CONTENT_LOOKUP_RULE,
+  type TPageType,
+} from '@shinefold/config/constants';
 
 import { indexPage } from './index-page';
 
@@ -8,7 +11,7 @@ export const taxonomyIndexPage = ({
   name,
   templateType,
 }: {
-  name: string;
+  name: TPageType;
   templateType: string;
 }) =>
   indexPage({

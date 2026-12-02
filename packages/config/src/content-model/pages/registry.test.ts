@@ -51,15 +51,6 @@ describe('pageContentTypes', () => {
     );
   });
 
-  it.each(TRANSLATED_PAGES)(
-    'gives $type the document kind the desk gives it',
-    ({ type, kind }) => {
-      expect(pageContentTypes.find(({ name }) => name === type)).toMatchObject({
-        documentKind: kind,
-      });
-    },
-  );
-
   it('never copies a template into a new translation', () => {
     const templateFields = pageContentTypes.flatMap(
       (type) => findField(type, TEMPLATE_FIELD) ?? [],

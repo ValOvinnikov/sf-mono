@@ -11,13 +11,17 @@ import { contentType, rule } from '@shinefold/config/content-model/format';
 import {
   CONTENT_LOOKUP_RULE,
   CONTENT_TYPE_KIND,
-  DOCUMENT_KIND,
+  type TPageType,
 } from '@shinefold/config/constants';
 
+import { getTranslatedPageKind } from './translated-page-kind';
+
+const COOKIE_STATEMENT_TYPE = 'page_cookieStatement' satisfies TPageType;
+
 export const cookieStatementPage = contentType({
-  name: 'page_cookieStatement',
+  name: COOKIE_STATEMENT_TYPE,
   kind: CONTENT_TYPE_KIND.DOCUMENT,
-  documentKind: DOCUMENT_KIND.ONE_PER_LANGUAGE,
+  documentKind: getTranslatedPageKind(COOKIE_STATEMENT_TYPE),
   rules: [rule.lookup(CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE)],
   preview: { title: TITLE_FIELD },
   fields: [

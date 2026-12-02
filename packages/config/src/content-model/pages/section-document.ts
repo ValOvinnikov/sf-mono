@@ -17,12 +17,14 @@ import {
 import {
   CONTENT_LOOKUP_RULE,
   CONTENT_TYPE_KIND,
-  DOCUMENT_KIND,
   type TLegalPageKind,
+  type TPageType,
 } from '@shinefold/config/constants';
 
+import { getTranslatedPageKind } from './translated-page-kind';
+
 type TSectionDocumentOptions = {
-  name: string;
+  name: TPageType;
   kinds: readonly TLegalPageKind[];
   slugRules?: readonly TContentRuleDescription[];
 };
@@ -35,7 +37,7 @@ export const sectionDocument = ({
   contentType({
     name,
     kind: CONTENT_TYPE_KIND.DOCUMENT,
-    documentKind: DOCUMENT_KIND.MANY_PER_LANGUAGE,
+    documentKind: getTranslatedPageKind(name),
     preview: { title: TITLE_FIELD },
     fields: [
       languageField(),

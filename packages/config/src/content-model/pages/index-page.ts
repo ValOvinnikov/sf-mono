@@ -16,11 +16,13 @@ import {
 import {
   CONTENT_LOOKUP_RULE,
   CONTENT_TYPE_KIND,
-  DOCUMENT_KIND,
+  type TPageType,
 } from '@shinefold/config/constants';
 
+import { getTranslatedPageKind } from './translated-page-kind';
+
 type TIndexPageOptions = {
-  name: string;
+  name: TPageType;
   templateType: string;
   rules?: readonly TLookupRule[];
   fields?: readonly TNamedField[];
@@ -35,7 +37,7 @@ export const indexPage = ({
   contentType({
     name,
     kind: CONTENT_TYPE_KIND.DOCUMENT,
-    documentKind: DOCUMENT_KIND.ONE_PER_LANGUAGE,
+    documentKind: getTranslatedPageKind(name),
     rules: [rule.lookup(CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE), ...rules],
     preview: { title: TITLE_FIELD },
     fields: [

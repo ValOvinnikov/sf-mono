@@ -16,11 +16,13 @@ import {
 import {
   CONTENT_LOOKUP_RULE,
   CONTENT_TYPE_KIND,
-  DOCUMENT_KIND,
+  type TPageType,
 } from '@shinefold/config/constants';
 
+import { getTranslatedPageKind } from './translated-page-kind';
+
 type TTaxonomyPageOptions = {
-  name: string;
+  name: TPageType;
   termField: string;
   termType: string;
   templateType: string;
@@ -35,7 +37,7 @@ export const taxonomyPage = ({
   contentType({
     name,
     kind: CONTENT_TYPE_KIND.DOCUMENT,
-    documentKind: DOCUMENT_KIND.MANY_PER_LANGUAGE,
+    documentKind: getTranslatedPageKind(name),
     preview: { title: TITLE_FIELD },
     fields: [
       languageField(),
