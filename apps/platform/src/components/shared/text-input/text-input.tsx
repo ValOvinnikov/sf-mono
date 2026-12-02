@@ -2,6 +2,7 @@
 
 import { Input } from '@base-ui/react/input';
 import { useFormFieldControl } from '@platform/components/shared/form-field';
+import type { TControlAria } from '@shinefold/config';
 import type { Ref } from 'react';
 
 import {
@@ -15,6 +16,7 @@ export type TTextInputProps = {
   type?: string;
   placeholder?: string;
   isReadOnly?: TTextInputVariants['isReadOnly'];
+  aria?: Pick<TControlAria, 'label'>;
   className?: string;
   ref?: Ref<HTMLInputElement>;
 };
@@ -25,6 +27,7 @@ export const TextInput = ({
   type,
   placeholder,
   isReadOnly,
+  aria,
   className,
   ref,
 }: TTextInputProps) => {
@@ -40,6 +43,7 @@ export const TextInput = ({
       readOnly={isInert}
       value={value}
       onValueChange={(nextValue) => onChange(nextValue)}
+      aria-label={aria?.label}
       aria-describedby={describedBy}
       aria-disabled={isLocked || undefined}
       className={({ disabled }) =>
