@@ -82,7 +82,7 @@ export async function publishContentDocument(
     {
       copy: CONTENT_COPY.PUBLISHED,
       isDraftCleared: true,
-      raisesContentVersionOf: tenantId,
+      isContentVersionRaised: true,
     },
   );
   if (!written) return refusePublish(tenantId, id, revision);

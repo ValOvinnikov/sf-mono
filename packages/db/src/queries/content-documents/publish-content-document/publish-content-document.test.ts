@@ -43,7 +43,6 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  await db().delete(schema.contentReferences);
   await db().delete(schema.contentDocuments);
   await db().delete(schema.users);
 });

@@ -4,10 +4,10 @@ import type {
 } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
-import { raisedContentVersionCtes } from '@shinefold/db/queries/content-documents/content-version';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
+import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 import { and, eq, exists, notInArray, or, sql } from 'drizzle-orm';
 import type { WithSubqueryWithSelection } from 'drizzle-orm/pg-core';
@@ -28,7 +28,7 @@ type TWrittenDocument = WithSubqueryWithSelection<
 type TReferenceWrite = {
   copy: TContentCopy;
   isDraftCleared: boolean;
-  raisesContentVersionOf?: string;
+  isContentVersionRaised?: boolean;
 };
 
 function insertReferences(
@@ -106,10 +106,17 @@ export async function writeContentDocumentWithReferences(
   const references = db
     .$with('references')
     .as(insertReferences(written, document, referenceWrite.copy));
-  const raisedVersions = raisedContentVersionCtes(
-    referenceWrite.raisesContentVersionOf,
-    exists(db.select({ id: written.id }).from(written)),
-  );
+  const raisedVersions = referenceWrite.isContentVersionRaised
+    ? [
+        db
+          .$with('raised_content_version')
+          .as(
+            raiseContentVersionWhere(
+              sql`(${db.select({ tenantId: written.tenantId }).from(written)})`,
+            ),
+          ),
+      ]
+    : [];
 
   const [row] = await db
     .with(written, staleReferences, references, ...raisedVersions)

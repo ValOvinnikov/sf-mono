@@ -1,8 +1,8 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { raiseContentVersionWhere } from '@shinefold/db/queries/content-documents/content-version';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 
