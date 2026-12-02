@@ -7,6 +7,8 @@ import type {
 
 import { readReferenceId } from './document-fields';
 
+export const LANDING_TYPE = 'page_landing';
+
 type TLandingsById = ReadonlyMap<string, TContentDocument>;
 
 function collectAncestors(
