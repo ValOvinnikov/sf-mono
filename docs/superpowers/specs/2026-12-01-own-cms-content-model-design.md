@@ -49,6 +49,8 @@ A content type has:
 - For a module, `moduleKind`: `HEROES`, `EXPLAINERS`, `PROOF`, `CONVERSION` or `POSTS`, which orders the module picker and the Modules list.
 - `fields`, in order; optional `groups` and `fieldsets`.
 - `preview` — the field paths a list shows as title and picture. How a subtitle is composed is the editor's.
+- `rules` — for a rule the schema sets on the whole type rather than one field (the table's column warning, a page's one-per-language check). Only named, local and lookup rules; a built-in rule always belongs to a field.
+- For an object, `isImage` when it is a named image type (`imageWithAlt`, `localizedImageWithAlt`, `bodyImage`): its `fields` are the ones beside the asset, focal point and crop, and `required` on a field of that type means an asset is set.
 
 A field is built only through the `field.*` constructors, so a field written as a raw object fails type-check. A field has:
 
@@ -88,7 +90,7 @@ A field is built only through the `field.*` constructors, so a field written as 
 
 ### Rich text
 
-A `RICH_TEXT` type names its block styles, list types, decorators, annotations and embeds, whether it is one line, and its block limit. Today there are five: `articleText` (paragraph, three heading levels and quote; seven marks; links; image, code, aside, cookie list, expandable section and table), `expandableSectionText` (the same with H4 only and no expandable section or table), `listedText` (bold, italic, subscript, superscript, lists, links), `paragraphText` (as listed text without lists) and `headingText` (one line, the highlight mark). The table's cells are a one-line rich text with bold, italic and links.
+A `RICH_TEXT` type names its block styles, list types, decorators, annotations and embeds, whether it is one line, and its block limit. Rich text written on one field only (the post summary, a table cell) is a `RICH_TEXT` field whose `of` holds the same shape instead of a type name. The values are the `RICH_TEXT_STYLE`, `RICH_TEXT_LIST` and `RICH_TEXT_DECORATOR` consts, which keep Portable Text's own spelling. Today there are five: `articleText` (paragraph, three heading levels and quote; seven marks; links; image, code, aside, cookie list, expandable section and table), `expandableSectionText` (the same with H4 only and no expandable section or table), `listedText` (bold, italic, subscript, superscript, lists, links), `paragraphText` (as listed text without lists) and `headingText` (one line, the highlight mark). The table's cells are a one-line rich text with bold, italic and links.
 
 ### A worked example
 
@@ -259,6 +261,8 @@ A database failure throws. The Studio's fail-safe, which let a failed fetch pass
 | `validate-newest-featured-has-candidate`       | lookup rule    | db `NEWEST_FEATURED_HAS_CANDIDATE`                                                                                  |
 | `validate-pinned-post-translated`              | lookup rule    | db `PINNED_POST_TRANSLATED`                                                                                         |
 | `validate-taxonomy-list-matches-kind`          | lookup rule    | db `TAXONOMY_LIST_MATCHES_KIND`                                                                                     |
+
+The `link` document's address rule, written inline in the Studio, is the named rule `LINK_ADDRESS` (`rules/link-address/`), so the link dialog can check a single address with `checkLinkAddress` and get the same problem the document reports; its `reason` param is `MISSING` or `INVALID`.
 
 That is 20 rules and 6 helpers that need no lookup, 4 tenant settings, 2 lookup helpers, and 17 lookup rules in 14 folders. The two GROQ helpers in `schema-types/queries/` (`landing-parent-chain`, `published-page-at-path`) become db helpers beside the rules that use them.
 

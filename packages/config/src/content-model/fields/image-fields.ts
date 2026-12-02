@@ -1,4 +1,8 @@
-import { field, rule } from '@shinefold/config/content-model/format';
+import {
+  field,
+  rule,
+  type TContentRuleDescription,
+} from '@shinefold/config/content-model/format';
 
 import type { TCardImageShape } from '@shinefold/config/constants';
 
@@ -21,3 +25,8 @@ export const imageShapeField = ({
     default: defaultValue,
     rules: [rule.required()],
   });
+
+export const localizedImageField = ({
+  rules,
+}: { rules?: readonly TContentRuleDescription[] } = {}) =>
+  field.named('localizedImageWithAlt', { name: 'image', rules });

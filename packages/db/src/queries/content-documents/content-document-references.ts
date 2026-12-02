@@ -8,6 +8,7 @@ import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { contentReferences } from '@shinefold/db/schema/content-references';
 import { castTo } from '@shinefold/db/utils/insert-select-columns/insert-select-columns';
 import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
+import { sqlTextArray } from '@shinefold/db/utils/sql-text-array/sql-text-array';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 import { and, eq, exists, notInArray, or, sql } from 'drizzle-orm';
 import type { WithSubqueryWithSelection } from 'drizzle-orm/pg-core';
@@ -37,10 +38,7 @@ function insertReferences(
   copy: TContentCopy,
 ) {
   const db = getDb();
-  const toIds = sql`array[${sql.join(
-    collectReferenceIds(document).map((toId) => sql`${toId}`),
-    sql`, `,
-  )}]::text[]`;
+  const toIds = sqlTextArray(collectReferenceIds(document));
 
   return db
     .insert(contentReferences)
