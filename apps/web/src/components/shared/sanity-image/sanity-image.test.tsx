@@ -8,6 +8,10 @@ import {
 } from '@web/testing/custom-render';
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import { STATIC_SANITY_IMAGE_BASE_URL } from '@web/testing/providers';
+import {
+  MOCK_STARTER_ILLUSTRATION_PATH,
+  mockStoreImageUrl,
+} from '@web/testing/shared/store-image/fixtures';
 
 import { type ISanityImageProps, SanityImage } from './sanity-image';
 
@@ -25,13 +29,14 @@ const MOCK_SIZES = '(min-width: 1024px) 50vw, 100vw';
 const MOCK_LQIP = 'data:image/webp;base64,fake';
 const ENTROPY_CROP = 'crop=entropy';
 
-const MOCK_STORE_URL = `https://store.public.blob.vercel-storage.com/${faker.string.uuid()}.jpg`;
-const MOCK_STORE_SVG_URL = '/starter-images/placeholder-illustration.svg';
+const MOCK_HOTSPOT = { x: 0.2, y: 0.8, width: 1, height: 1 };
+const MOCK_CROP = { top: 0.1, bottom: 0, left: 0.2, right: 0 };
+const MOCK_STORE_URL = mockStoreImageUrl(`${faker.string.uuid()}.jpg`);
 const MOCK_STORE_IMAGE = mockSanityImage({
   alt: faker.lorem.words(3),
   url: MOCK_STORE_URL,
-  hotspot: { x: 0.2, y: 0.8, width: 1, height: 1 },
-  crop: { top: 0.1, bottom: 0, left: 0.2, right: 0 },
+  hotspot: MOCK_HOTSPOT,
+  crop: MOCK_CROP,
 });
 
 const renderStoreImage = (overrides: Partial<ISanityImageProps> = {}) => {
@@ -166,15 +171,10 @@ describe(`<${SanityImage.name}/>`, () => {
 
   it.each([
     ['the centre for a hotspot-less image', {}, 0.5, 0.5],
-    [
-      'a real hotspot',
-      { hotspot: { x: 0.2, y: 0.8, width: 1, height: 1 } },
-      0.2,
-      0.8,
-    ],
+    ['a real hotspot', { hotspot: MOCK_HOTSPOT }, 0.2, 0.8],
     [
       'the centre of the cropped area when a crop is set',
-      { crop: { top: 0.1, bottom: 0, left: 0.2, right: 0 } },
+      { crop: MOCK_CROP },
       0.5,
       0.5,
     ],
@@ -215,6 +215,13 @@ describe(`<${SanityImage.name}/>`, () => {
       });
     });
 
+    it('centres a contained image whatever its focal point', () => {
+      const img = renderStoreImage({ mode: 'contain' });
+
+      expect(img.style.objectFit).toBe('contain');
+      expect(img.style.objectPosition).toBe('');
+    });
+
     it('positions a hotspot-less image at its centre', () => {
       const img = renderStoreImage({
         image: { ...MOCK_STORE_IMAGE, hotspot: undefined },
@@ -243,10 +250,10 @@ describe(`<${SanityImage.name}/>`, () => {
 
     it('serves an SVG file as stored', () => {
       const img = renderStoreImage({
-        image: { ...MOCK_STORE_IMAGE, url: MOCK_STORE_SVG_URL },
+        image: { ...MOCK_STORE_IMAGE, url: MOCK_STARTER_ILLUSTRATION_PATH },
       });
 
-      expect(img).toHaveAttribute('src', MOCK_STORE_SVG_URL);
+      expect(img).toHaveAttribute('src', MOCK_STARTER_ILLUSTRATION_PATH);
     });
   });
 });

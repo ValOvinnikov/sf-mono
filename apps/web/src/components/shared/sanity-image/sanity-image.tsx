@@ -12,14 +12,15 @@ import { useSanityImageBaseUrl } from '@web/context/sanity-image-base-url-provid
 import { SanityImage as SanityImageBase } from 'sanity-image';
 
 import { StoreImage } from './components/store-image';
+import type { TImageLoading, TImageMode } from './types';
 
 export interface ISanityImageProps {
   image: ISanityImage;
   width: number;
   height?: number;
-  mode?: 'cover' | 'contain';
+  mode?: TImageMode;
   sizes?: string;
-  loading?: 'eager' | 'lazy';
+  loading?: TImageLoading;
   priority?: boolean;
   className?: string;
   alt?: string;
@@ -39,38 +40,59 @@ const toCenterFocalPoint = (
   };
 };
 
-export const SanityImage = (props: ISanityImageProps) => {
+export const SanityImage = ({
+  image,
+  width,
+  height,
+  mode = 'cover',
+  sizes,
+  loading = 'eager',
+  priority = false,
+  className,
+  alt,
+}: ISanityImageProps) => {
   const baseUrl = useSanityImageBaseUrl();
-  if (isUndefined(baseUrl)) return <StoreImage {...props} />;
+  const isStoreImage = isUndefined(baseUrl);
+  const focalPoint =
+    image.hotspot ?? toCenterFocalPoint(isStoreImage ? undefined : image.crop);
+  const fetchPriority = priority ? 'high' : undefined;
+  // A preview gates the full-size swap on hydration, which would delay the LCP image.
+  const preview = priority ? undefined : image.lqip;
+  const resolvedAlt = alt ?? image.alt;
 
-  const {
-    image,
-    width,
-    height,
-    mode = 'cover',
-    sizes,
-    loading = 'eager',
-    priority = false,
-    className,
-    alt,
-  } = props;
+  if (isStoreImage) {
+    return (
+      <StoreImage
+        image={image}
+        focalPoint={focalPoint}
+        width={width}
+        height={height}
+        mode={mode}
+        sizes={sizes}
+        loading={loading}
+        fetchPriority={fetchPriority}
+        preview={preview}
+        className={className}
+        alt={resolvedAlt}
+      />
+    );
+  }
 
   return (
     <SanityImageBase
       id={image.assetId}
       baseUrl={baseUrl}
-      hotspot={image.hotspot ?? toCenterFocalPoint(image.crop)}
+      hotspot={focalPoint}
       crop={image.crop}
-      // A preview gates the full-size swap on hydration, which would delay the LCP image.
-      preview={priority ? undefined : image.lqip}
+      preview={preview}
       width={width}
       height={height}
       mode={mode}
       sizes={sizes}
       loading={loading}
-      fetchPriority={priority ? 'high' : undefined}
+      fetchPriority={fetchPriority}
       className={className}
-      alt={alt ?? image.alt}
+      alt={resolvedAlt}
     />
   );
 };

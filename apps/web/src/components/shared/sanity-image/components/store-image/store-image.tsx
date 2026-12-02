@@ -1,55 +1,69 @@
-import type { ISanityImage, ISanityImageHotspot } from '@shinefold/config';
-import type { ISanityImageProps } from '@web/components/shared/sanity-image/sanity-image';
+import type {
+  ISanityImage,
+  ISanityImageHotspot,
+  TMaybeUndefined,
+} from '@shinefold/config';
+import type {
+  TImageLoading,
+  TImageMode,
+} from '@web/components/shared/sanity-image/types';
 import { isSvgUrl } from '@web/utils/is-svg-url';
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 
-const CENTRE_FOCAL_POINT: Pick<ISanityImageHotspot, 'x' | 'y'> = {
-  x: 0.5,
-  y: 0.5,
-};
+export interface IStoreImageProps {
+  image: ISanityImage;
+  focalPoint: ISanityImageHotspot;
+  width: number;
+  height: TMaybeUndefined<number>;
+  mode: TImageMode;
+  sizes: TMaybeUndefined<string>;
+  loading: TImageLoading;
+  fetchPriority: TMaybeUndefined<'high'>;
+  preview: TMaybeUndefined<string>;
+  className: TMaybeUndefined<string>;
+  alt: string;
+}
 
 const toPercent = (fraction: number): string => `${fraction * 100}%`;
 
-const toHeight = (
-  { dimensions }: ISanityImage,
-  width: number,
-  height: ISanityImageProps['height'],
-): number =>
-  height ?? (dimensions ? Math.round(width / dimensions.aspectRatio) : width);
+const toObjectFit = (
+  mode: IStoreImageProps['mode'],
+  { x, y }: ISanityImageHotspot,
+): CSSProperties =>
+  mode === 'cover'
+    ? { objectFit: mode, objectPosition: `${toPercent(x)} ${toPercent(y)}` }
+    : { objectFit: mode };
 
 export const StoreImage = ({
-  image,
+  image: { url, dimensions },
+  focalPoint,
   width,
   height,
-  mode = 'cover',
+  mode,
   sizes,
-  loading = 'eager',
-  priority = false,
+  loading,
+  fetchPriority,
+  preview,
   className,
   alt,
-}: ISanityImageProps) => {
-  const { url, lqip, hotspot } = image;
-  const { x, y } = hotspot ?? CENTRE_FOCAL_POINT;
-  const blurDataURL = priority ? undefined : lqip;
-
-  return (
-    <Image
-      src={url}
-      alt={alt ?? image.alt}
-      width={width}
-      height={toHeight(image, width, height)}
-      sizes={sizes}
-      loading={loading}
-      preload={priority}
-      fetchPriority={priority ? 'high' : undefined}
-      placeholder={blurDataURL ? 'blur' : 'empty'}
-      blurDataURL={blurDataURL}
-      unoptimized={isSvgUrl(url)}
-      className={className}
-      style={{
-        objectFit: mode,
-        objectPosition: `${toPercent(x)} ${toPercent(y)}`,
-      }}
-    />
-  );
-};
+}: IStoreImageProps) => (
+  <Image
+    src={url}
+    alt={alt}
+    width={width}
+    height={
+      height ??
+      (dimensions ? Math.round(width / dimensions.aspectRatio) : width)
+    }
+    sizes={sizes}
+    loading={loading}
+    preload={Boolean(fetchPriority)}
+    fetchPriority={fetchPriority}
+    placeholder={preview ? 'blur' : 'empty'}
+    blurDataURL={preview}
+    unoptimized={isSvgUrl(url)}
+    className={className}
+    style={toObjectFit(mode, focalPoint)}
+  />
+);

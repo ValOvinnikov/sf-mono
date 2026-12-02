@@ -8,6 +8,7 @@ import {
   buildContentSecurityPolicy,
   FRAME_ANCESTORS_NONE,
 } from './src/config/content-security-policy';
+import { IMAGE_HOST } from './src/config/image-hosts';
 import { PREVIEW_TOKEN_QUERY_PARAM } from './src/server/draft-preview/constants/constants';
 
 // withBotId wraps last: its own headers for the challenge path must follow, and so override, the site-wide CSP and X-Frame-Options.
@@ -35,11 +36,11 @@ export default withBotId(
       remotePatterns: [
         {
           protocol: URI_SCHEME.HTTPS,
-          hostname: 'cdn.sanity.io',
+          hostname: IMAGE_HOST.SANITY_CDN,
         },
         {
           protocol: URI_SCHEME.HTTPS,
-          hostname: '*.blob.vercel-storage.com',
+          hostname: IMAGE_HOST.VERCEL_BLOB,
         },
       ],
     },

@@ -1,27 +1,37 @@
+import {
+  MOCK_STARTER_ILLUSTRATION_PATH,
+  mockStoreImageUrl,
+} from '@web/testing/shared/store-image/fixtures';
+
 import { getOptimizedImageUrl } from './get-optimized-image-url';
 
-const RASTER_URL = 'https://store.public.blob.vercel-storage.com/avatar.jpg';
-const SVG_URL = '/starter-images/placeholder-logo.svg';
-const SIZE_PX = 64;
+const MOCK_RASTER_URL = mockStoreImageUrl();
+const MOCK_SIZE_PX = 64;
 
 describe(getOptimizedImageUrl, () => {
   it('routes a raster image through the optimizer at the requested size', () => {
     const url = new URL(
       getOptimizedImageUrl({
-        url: RASTER_URL,
-        width: SIZE_PX,
-        height: SIZE_PX,
+        url: MOCK_RASTER_URL,
+        width: MOCK_SIZE_PX,
+        height: MOCK_SIZE_PX,
       }),
-      RASTER_URL,
+      MOCK_RASTER_URL,
     );
 
-    expect(url.searchParams.get('url')).toBe(RASTER_URL);
-    expect(Number(url.searchParams.get('w'))).toBeGreaterThanOrEqual(SIZE_PX);
+    expect(url.searchParams.get('url')).toBe(MOCK_RASTER_URL);
+    expect(Number(url.searchParams.get('w'))).toBeGreaterThanOrEqual(
+      MOCK_SIZE_PX,
+    );
   });
 
   it('returns an SVG image unchanged', () => {
     expect(
-      getOptimizedImageUrl({ url: SVG_URL, width: SIZE_PX, height: SIZE_PX }),
-    ).toBe(SVG_URL);
+      getOptimizedImageUrl({
+        url: MOCK_STARTER_ILLUSTRATION_PATH,
+        width: MOCK_SIZE_PX,
+        height: MOCK_SIZE_PX,
+      }),
+    ).toBe(MOCK_STARTER_ILLUSTRATION_PATH);
   });
 });
