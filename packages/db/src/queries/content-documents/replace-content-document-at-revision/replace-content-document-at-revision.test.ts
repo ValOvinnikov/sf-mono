@@ -1,8 +1,8 @@
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
+import { insertTestContentDocumentAtRevision } from '@shinefold/db/testing/content-documents/content-document-editor';
 import {
   buildTestContentDocument,
-  insertTestContentDocument,
   readTestContentDocuments,
   MOCK_DELETED_AT,
 } from '@shinefold/db/testing/content-documents/fixtures';
@@ -28,14 +28,11 @@ afterEach(async () => {
   await db().delete(schema.contentDocuments);
 });
 
-async function insertAndReadRevision(
+function insertAndReadRevision(
   tenantId: string,
-  copies: Parameters<typeof insertTestContentDocument>[2],
+  copies: Parameters<typeof insertTestContentDocumentAtRevision>[2],
 ): Promise<number> {
-  await insertTestContentDocument(db(), tenantId, copies);
-  const [row] = await readTestContentDocuments(db(), tenantId);
-
-  return row?.revision ?? 0;
+  return insertTestContentDocumentAtRevision(db(), tenantId, copies);
 }
 
 describe(replaceContentDocumentAtRevision, () => {

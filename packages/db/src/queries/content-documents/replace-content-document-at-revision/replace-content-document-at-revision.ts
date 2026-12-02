@@ -6,9 +6,10 @@ import {
   writeContentDocumentWithReferences,
   writtenDocumentColumns,
 } from '@shinefold/db/queries/content-documents/content-document-references';
+import { liveDocumentAtRevision } from '@shinefold/db/queries/content-documents/content-document-revision';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 
 export async function replaceContentDocumentAtRevision(
   tenantId: string,
@@ -25,14 +26,7 @@ export async function replaceContentDocumentAtRevision(
         revision: sql`${contentDocuments.revision} + 1`,
         updatedAt: published.publishedAt,
       })
-      .where(
-        and(
-          eq(contentDocuments.tenantId, tenantId),
-          eq(contentDocuments.id, published.id),
-          eq(contentDocuments.revision, revision),
-          isNull(contentDocuments.deletedAt),
-        ),
-      )
+      .where(liveDocumentAtRevision(tenantId, published.id, revision))
       .returning(writtenDocumentColumns),
     document,
     { copy: CONTENT_COPY.PUBLISHED, isDraftCleared: false },

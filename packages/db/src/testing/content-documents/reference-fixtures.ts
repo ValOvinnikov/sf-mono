@@ -43,6 +43,16 @@ export async function insertTestContentReference(
   });
 }
 
+export async function insertTestContentReferenceForEachCopy(
+  db: TTestDb,
+  tenantId: string,
+): Promise<void> {
+  await insertTestContentReference(db, tenantId, CONTENT_COPY.DRAFT, {
+    toId: MOCK_OTHER_REFERENCED_CONTENT_DOCUMENT_ID,
+  });
+  await insertTestContentReference(db, tenantId);
+}
+
 export async function selectTestContentReferences(db: TTestDb) {
   const { toId, copy } = schema.contentReferences;
 

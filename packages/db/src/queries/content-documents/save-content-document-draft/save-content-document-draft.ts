@@ -8,15 +8,15 @@ import {
   writeContentDocumentWithReferences,
   writtenDocumentColumns,
 } from '@shinefold/db/queries/content-documents/content-document-references';
+import {
+  findContentDocumentLastSave,
+  liveDocumentAtRevision,
+  type TContentDocumentLastSave,
+} from '@shinefold/db/queries/content-documents/content-document-revision';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { and, eq, isNull, sql } from 'drizzle-orm';
-
-import {
-  findContentDocumentLastSave,
-  type TContentDocumentLastSave,
-} from './content-document-last-save';
+import { sql } from 'drizzle-orm';
 
 export type TSaveContentDocumentDraftResult = TResult<
   { revision: number },
@@ -52,14 +52,7 @@ function writeDraft(
       revision: sql`${contentDocuments.revision} + 1`,
       updatedAt: new Date(),
     })
-    .where(
-      and(
-        eq(contentDocuments.tenantId, tenantId),
-        eq(contentDocuments.id, document._id),
-        eq(contentDocuments.revision, revision),
-        isNull(contentDocuments.deletedAt),
-      ),
-    )
+    .where(liveDocumentAtRevision(tenantId, document._id, revision))
     .returning(writtenDocumentColumns);
 }
 
