@@ -1,15 +1,17 @@
+import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
+import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
 import type { TMaybeUndefined } from '@shinefold/config';
-import { BYTES_PER_MB, MEDIA_TYPE } from '@shinefold/config/constants';
+import { BYTES_PER_MB } from '@shinefold/config/constants';
 import { z } from 'zod';
 
 export const brandAssetKindSchema = z.enum(['logo', 'logoDark', 'favicon']);
 export type TBrandAssetKind = z.infer<typeof brandAssetKindSchema>;
 
 export const ACCEPTED_IMAGE_MIME_TYPES = [
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-  MEDIA_TYPE.SVG,
+  IMAGE_CONTENT_TYPE.PNG,
+  IMAGE_CONTENT_TYPE.JPEG,
+  IMAGE_CONTENT_TYPE.WEBP,
+  IMAGE_CONTENT_TYPE.SVG,
 ] as const;
 type TAcceptedImageMimeType = (typeof ACCEPTED_IMAGE_MIME_TYPES)[number];
 
@@ -33,9 +35,8 @@ export const DIMENSION_BOUNDS_PX: Record<
   favicon: { min: 16, max: 512 },
 };
 
-export const maxUploadMbLabel = (kind: TBrandAssetKind): string => {
-  return `${(MAX_UPLOAD_BYTES[kind] / BYTES_PER_MB).toFixed(1)} MB`;
-};
+export const maxUploadMbLabel = (kind: TBrandAssetKind): string =>
+  formatMegabytes(MAX_UPLOAD_BYTES[kind]);
 
 export type TBrandAssetQuickCheckError =
   { key: 'unsupportedType' } | { key: 'tooLarge'; limit: string };

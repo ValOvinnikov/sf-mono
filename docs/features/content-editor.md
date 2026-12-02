@@ -14,7 +14,15 @@ code:
   - apps/platform/src/server/content-editor/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**
-epics: [8390]
+  - apps/platform/src/app/api/content/media-upload/**
+  - apps/platform/src/server/content/media/**
+  - apps/platform/src/server/uploads/**
+  - apps/platform/src/constants/media.ts
+  - apps/platform/src/constants/blob.ts
+  - apps/platform/src/server/blob/put-public-blob.ts
+  - apps/platform/src/utils/refused-outcome/**
+  - apps/platform/src/utils/media-*/**
+epics: [8390, 8392]
 ---
 
 # Content editor
@@ -131,6 +139,43 @@ Every label, help line, option name and problem message comes from the
 A test walks every type reachable from `CONTENT_SECTION_EDITORS` and fails when
 one of its keys is missing from any catalogue.
 
+### Media upload
+
+An image goes from the browser straight to the Blob store, because a function
+request carries at most 4.5 MB. `useMediaUpload` (`content-editor/media/`)
+checks each file's reported type and size, takes up to
+`MEDIA_UPLOAD_BATCH_FILES` per drop and uploads `MEDIA_UPLOADS_IN_FLIGHT` at a
+time with `upload()`, then calls `recordMediaUploadAction`. Each file moves
+through `MEDIA_UPLOAD_PHASE`: uploading (with progress), processing, then done,
+refused (with its catalogue line) or failed.
+
+- **Token** — `POST /api/content/media-upload` issues a client token only to a
+  content editor of a live Postgres site, for a path under
+  `tenants/<tenantId>/media/` and a declared size within the plan's
+  `mediaUploadBytes` and what is left of `mediaStorageBytes`. The token allows
+  the six `ACCEPTED_MEDIA_TYPES` up to the smaller of the two. No
+  upload-completed webhook is used.
+- **Record** — the action re-runs the gate, confirms with `head` that the URL
+  is in our store under this tenant's media folder (else `UPLOAD_NOT_OURS`,
+  and the file is left alone), downloads it and decides from its bytes: the
+  type, the size against the per-upload limit and the storage left, each side
+  at most `MEDIA_MAX_DIMENSION_PX`. Only the folder and a single segment are
+  checked, since Blob adds a random suffix to the name. An SVG is always
+  written again sanitised, and a raster file whose served type is wrong is
+  written again; the original is then deleted. A JPEG's EXIF orientation 5–8
+  swaps its recorded width and height. A raster image gets a 16 px WebP blur
+  placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
+  decompression bomb. `recordContentAsset` writes the row and takes it back
+  when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
+  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
+  after the ownership check deletes every copy written; a file left unrecorded
+  is removed by the daily sweep.
+- **Shared with the brand uploads** — `readImageUpload`, the detected-type map
+  in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
+  `refusedOutcome` and `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
+  stay brand-only.
+
 ## Data
 
 The sections are `CONTENT_SECTION` in
@@ -168,12 +213,16 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-more-view/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/app/api/content/media-upload/route.ts`
+- `apps/platform/src/server/content/media/record-media-upload-action.ts`
+- `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 
 ## Tests and stories
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the editor routes and view, the form
-engine's behaviour and the catalogue's completeness.
+engine's behaviour and the catalogue's completeness, and the media upload's
+token route, record action and client hook.
 
 ## Related
 

@@ -4,6 +4,7 @@ import { SITE_CONFIG_LOG } from '@platform/constants/site-config';
 import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireTenantManager } from '@platform/server/auth/require-tenant-manager';
 import { deleteBlobBestEffort } from '@platform/server/blob/delete-blob-best-effort';
+import { putPublicBlob } from '@platform/server/blob/put-public-blob';
 import { readUploadedFile } from '@platform/server/blob/read-uploaded-file';
 import { UNRECOGNIZED_UPLOAD_TARGET_RESULT } from '@platform/server/blob/unrecognized-upload-target';
 import {
@@ -25,7 +26,6 @@ import {
   AUDIT_TARGET_TYPE,
 } from '@shinefold/config';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { put } from '@vercel/blob';
 
 // `kind` is re-validated although the client only sends one of two literals: a Server Action is a public endpoint.
 export const uploadBrandAssetAction = async (
@@ -54,12 +54,7 @@ export const uploadBrandAssetAction = async (
   try {
     const previousUrl = await getBrandAssetUrl(tenant.id, targetKind);
 
-    const blob = await put(pathname, buffer, {
-      access: 'public',
-      addRandomSuffix: true,
-      contentType,
-      token,
-    });
+    const blob = await putPublicBlob(pathname, buffer, { contentType, token });
 
     await setBrandAssetUrl(tenant.id, targetKind, blob.url);
     await revalidateSiteConfig(tenant.id);

@@ -10,9 +10,7 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
 import { resolveGatedDashboardTenant } from './resolve-gated-dashboard-tenant';
 
-vi.mock('@platform/server/auth/resolve-dashboard-tenant', () => ({
-  resolveDashboardTenant: vi.fn(),
-}));
+vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 vi.mock('@platform/server/auth/resolve-tenant-page-access', () => ({
   resolveTenantPageAccess: vi.fn(),
 }));

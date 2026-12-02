@@ -7,14 +7,20 @@ import {
 import type { TTenantByIdContext } from '@platform/server/auth/require-tenant-by-id';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { mockAdmin } from '@platform/testing/admins/fixtures';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_POSTGRES_CONTENT_SOURCE,
+  MOCK_TENANT_ID,
+  mockReadyTenant,
+} from '@platform/testing/tenants/fixtures';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import {
   ADMIN_ROLE,
   MEMBERSHIP_ROLE,
   type TAdminRole,
+  type TMembershipRole,
 } from '@shinefold/db/constants';
 import type { TMembership } from '@shinefold/db/schema/memberships';
+import type { TTenant } from '@shinefold/db/schema/tenants';
 
 export const mockMembership = (
   overrides: Partial<TMembership> = {},
@@ -58,6 +64,19 @@ export const mockEditorMembershipContext = (
   mockMembershipContext(
     tenant,
     mockMembership({ tenantId: tenant.id, role: MEMBERSHIP_ROLE.EDITOR }),
+  );
+
+export const mockContentEditorContext = (
+  role: TMembershipRole = MEMBERSHIP_ROLE.EDITOR,
+  tenantOverrides: Partial<TTenant> = {},
+): TTenantMembershipContext =>
+  mockMembershipContext(
+    mockReadyTenant({
+      id: MOCK_TENANT_ID,
+      ...MOCK_POSTGRES_CONTENT_SOURCE,
+      ...tenantOverrides,
+    }),
+    mockMembership({ tenantId: MOCK_TENANT_ID, role }),
   );
 
 export const mockOperatorMembershipContext = (
