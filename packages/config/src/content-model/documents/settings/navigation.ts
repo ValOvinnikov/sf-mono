@@ -1,6 +1,7 @@
 import {
   languageSwitcherField,
   linkReferenceField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import { contentType, field } from '@shinefold/config/content-model/format';
@@ -15,7 +16,7 @@ export const navigationSettingsType = contentType({
   name: 'settings_navigation',
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SINGLETON,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     field.array('items', {

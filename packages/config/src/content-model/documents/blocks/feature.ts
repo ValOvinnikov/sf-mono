@@ -2,6 +2,7 @@ import {
   dropdownField,
   linkReferenceField,
   moduleHeadingBlockField,
+  TITLE_FIELD,
   titleField,
   toOptionSubset,
 } from '@shinefold/config/content-model/fields';
@@ -32,7 +33,7 @@ export const featureBlockType = contentType({
   name: 'block_feature',
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
-  preview: { title: 'title', media: IMAGE_FIELD },
+  preview: { title: TITLE_FIELD, media: IMAGE_FIELD },
   fields: [
     titleField(),
     moduleHeadingBlockField(),

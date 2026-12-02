@@ -35,7 +35,6 @@ const KIND = { COMPONENT: 'component', HOOK: 'hook', MODULE: 'module' };
 const REGISTRIES = new Set([
   'icon-registry.ts',
   'look-option-glyph-registry.ts',
-  'currency.ts',
 ]);
 
 const EXEMPT_PATTERNS = [
@@ -43,6 +42,7 @@ const EXEMPT_PATTERNS = [
   /\.(test|spec|stories)\.tsx?$/,
   /(^|\/)sanity\/generated\//,
   /^packages\/studio\/src\/schema-types\/(documents|objects|modules)\//,
+  /^packages\/config\/src\/constants\/currency\.ts$/,
 ];
 
 const SOURCE_PATTERN = /\.tsx?$/;

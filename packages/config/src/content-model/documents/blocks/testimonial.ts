@@ -1,5 +1,6 @@
 import {
   linkReferenceField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import {
@@ -18,7 +19,7 @@ export const testimonialBlockType = contentType({
   name: 'block_testimonial',
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
-  preview: { title: 'title', media: 'image' },
+  preview: { title: TITLE_FIELD, media: 'image' },
   fields: [
     titleField(),
     field.string('name', { rules: [rule.required()] }),

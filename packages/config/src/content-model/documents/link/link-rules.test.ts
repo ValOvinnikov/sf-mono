@@ -1,6 +1,9 @@
 import { faker } from '@faker-js/faker';
 import { ANSWERS_CASE_TITLE } from '@shinefold/config/testing/content-model/case-title';
-import { mockLocalizedEntry } from '@shinefold/config/testing/content-model/content-value';
+import {
+  mockLocalizedEntry,
+  mockReference,
+} from '@shinefold/config/testing/content-model/content-value';
 import { mockFieldScope } from '@shinefold/config/testing/content-model/field-scope';
 
 import { LINK_TYPE, LOCALE_ISO_CODES } from '@shinefold/config/constants';
@@ -21,7 +24,7 @@ const { INTERNAL, EXTERNAL } = LINK_TYPE;
 
 const MOCK_WEB_ADDRESS = faker.internet.url();
 const MOCK_MAIL_ADDRESS = `mailto:${faker.internet.email()}`;
-const MOCK_PAGE = { _ref: faker.string.alphanumeric(20) };
+const MOCK_PAGE = mockReference();
 const MOCK_BLANK = '   ';
 
 const toLinkScope = (linkType: string, value: unknown) =>

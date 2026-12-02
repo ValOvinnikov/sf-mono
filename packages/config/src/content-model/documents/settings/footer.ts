@@ -1,5 +1,6 @@
 import {
   languageSwitcherField,
+  TITLE_FIELD,
   titleField,
 } from '@shinefold/config/content-model/fields';
 import {
@@ -21,7 +22,7 @@ export const footerSettingsType = contentType({
   name: 'settings_footer',
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SINGLETON,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     field.array('social', { of: [field.named('socialProfile')] }),

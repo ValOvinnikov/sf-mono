@@ -2,8 +2,9 @@ import type { TFieldScope } from '@shinefold/config/content-model/format';
 import { isString } from '@shinefold/utils/primitives';
 
 export const REDIRECT_SOURCE_FIELD = 'source';
+export const REDIRECT_IS_AUTOMATIC_FIELD = 'isAutomatic';
 
-const HOME_PATH = '/';
+export const HOME_PATH = '/';
 const SITE_PATH = /^\/(?:[^\s/?#]+(?:\/[^\s/?#]+)*)?$/;
 
 export const isSitePath = ({ value }: TFieldScope): boolean =>
@@ -18,4 +19,4 @@ export const isDestinationOtherThanSource = ({
 }: TFieldScope): boolean => !value || value !== document[REDIRECT_SOURCE_FIELD];
 
 export const isAutomaticRedirect = ({ document }: TFieldScope): boolean =>
-  document.isAutomatic === true;
+  document[REDIRECT_IS_AUTOMATIC_FIELD] === true;

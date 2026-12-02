@@ -24,6 +24,7 @@ import {
   isDestinationOtherThanSource,
   isNotHomePath,
   isSitePath,
+  REDIRECT_IS_AUTOMATIC_FIELD,
   REDIRECT_SOURCE_FIELD,
 } from './redirect-rules';
 
@@ -79,7 +80,7 @@ export const redirectType = contentType({
       default: REDIRECT_STATUS.PERMANENT,
     }),
     field.text('description', { rows: DESCRIPTION_ROWS }),
-    field.boolean('isAutomatic', {
+    field.boolean(REDIRECT_IS_AUTOMATIC_FIELD, {
       isReadOnly: true,
       isHidden: ({ value }) => value !== true,
     }),

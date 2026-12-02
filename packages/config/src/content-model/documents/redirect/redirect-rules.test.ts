@@ -6,7 +6,9 @@ import {
   isAutomaticRedirect,
   isDestinationOtherThanSource,
   isNotHomePath,
+  HOME_PATH,
   isSitePath,
+  REDIRECT_IS_AUTOMATIC_FIELD,
   REDIRECT_SOURCE_FIELD,
 } from './redirect-rules';
 
@@ -14,7 +16,6 @@ faker.seed(8374);
 
 const MOCK_PATH = `/${faker.lorem.slug()}`;
 const MOCK_OTHER_PATH = `/${faker.lorem.slug()}/${faker.lorem.slug()}`;
-const HOME_PATH = '/';
 const HOME_PATH_CASE = 'the home path';
 
 describe(isSitePath, () => {
@@ -45,7 +46,7 @@ describe(isSitePath, () => {
     { case: 'a path with a space', value: `${MOCK_PATH} x`, expected: false },
     {
       case: 'a full web address',
-      value: `https://example.com${MOCK_PATH}`,
+      value: `${faker.internet.url({ appendSlash: false })}${MOCK_PATH}`,
       expected: false,
     },
   ])(ANSWERS_CASE_TITLE, ({ value, expected }) => {
@@ -89,7 +90,11 @@ describe(isAutomaticRedirect, () => {
     },
   ])(ANSWERS_CASE_TITLE, ({ isAutomatic, expected }) => {
     expect(
-      isAutomaticRedirect(mockFieldScope({ document: { isAutomatic } })),
+      isAutomaticRedirect(
+        mockFieldScope({
+          document: { [REDIRECT_IS_AUTOMATIC_FIELD]: isAutomatic },
+        }),
+      ),
     ).toBe(expected);
   });
 });

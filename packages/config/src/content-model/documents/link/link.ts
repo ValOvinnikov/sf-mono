@@ -1,4 +1,5 @@
 import {
+  TITLE_FIELD,
   titleField,
   translatedPageReferenceField,
 } from '@shinefold/config/content-model/fields';
@@ -39,7 +40,7 @@ export const linkType = contentType({
   name: 'link',
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
-  preview: { title: 'title' },
+  preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
     field.localized('label', field.string(), {
