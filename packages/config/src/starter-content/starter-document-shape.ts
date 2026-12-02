@@ -1,11 +1,12 @@
-import type { TModuleKind } from '@shinefold/config/types';
-
-type TSanitySystemField = '_createdAt' | '_updatedAt' | '_rev';
+import type {
+  TModuleKind,
+  TWithoutSanitySystemFields,
+} from '@shinefold/config/types';
 
 export type TStarterDocument<
   TDocument extends { _id: string; _type: string },
   TRequiredField extends keyof TDocument,
-> = Omit<TDocument, TSanitySystemField> &
+> = TWithoutSanitySystemFields<TDocument> &
   Required<Pick<TDocument, TRequiredField>>;
 
 export type TStarterModuleSlot<
