@@ -5,6 +5,8 @@ import {
   HTTP_STATUS,
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config/constants';
+import type * as ServiceModule from '@shinefold/service';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 import { isNull } from '@shinefold/utils/primitives';
 import {
@@ -56,7 +58,9 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-vi.mock('@shinefold/service', () => ({
+vi.mock('@shinefold/service', async (importActual) => ({
+  isTenantStoreContext: (await importActual<typeof ServiceModule>())
+    .isTenantStoreContext,
   service: {
     editorial: {
       skim: {
@@ -155,7 +159,7 @@ describe(POST, () => {
     getHostTenantSanityContextMock.mockReset();
     getHostTenantSanityContextMock.mockResolvedValue({
       isResolvable: true,
-      tenant: undefined,
+      tenant: MOCK_PLATFORM_CREDENTIALS,
     });
     getHostTenantSanityWriteContextMock.mockReset();
     getHostTenantSanityWriteContextMock.mockResolvedValue({
@@ -215,7 +219,7 @@ describe(POST, () => {
     expect(claimTakeawayGenerationMock).not.toHaveBeenCalled();
     expect(getPublishedPostBodyMock).toHaveBeenCalledWith(
       MOCK_POST_ID,
-      undefined,
+      MOCK_PLATFORM_CREDENTIALS,
     );
     expect(saveSkimDraftMock).toHaveBeenCalledWith(
       MOCK_SAVED_DRAFT,
@@ -280,6 +284,20 @@ describe(POST, () => {
       expect(getPublishedPostBodyMock).not.toHaveBeenCalled();
     },
   );
+
+  it('refuses a Postgres tenant before claiming an allowance', async () => {
+    getHostTenantSanityContextMock.mockResolvedValue({
+      isResolvable: true,
+      tenant: mockStoreTenant(),
+    });
+
+    const response = await POST(postRequest());
+
+    expect(response.status).toBe(HTTP_STATUS.NOT_FOUND);
+    expect(claimTakeawayGenerationMock).not.toHaveBeenCalled();
+    expect(getPublishedPostBodyMock).not.toHaveBeenCalled();
+    expect(logger.error).not.toHaveBeenCalled();
+  });
 
   it('refuses a tenant without write credentials and logs it', async () => {
     getHostTenantSanityWriteContextMock.mockResolvedValue({

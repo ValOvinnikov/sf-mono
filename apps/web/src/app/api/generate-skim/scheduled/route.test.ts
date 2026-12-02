@@ -1,6 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { HTTP_STATUS } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
+import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
+import type * as ServiceModule from '@shinefold/service';
 import { errorResult, okResult } from '@shinefold/utils';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { RETRY_AFTER_HEADER } from '@web/constants/http';
@@ -36,7 +38,9 @@ vi.mock(
   () => import('@web/testing/server/tenant/tenant-resolution-db'),
 );
 
-vi.mock('@shinefold/service', () => ({
+vi.mock('@shinefold/service', async (importActual) => ({
+  isTenantStoreContext: (await importActual<typeof ServiceModule>())
+    .isTenantStoreContext,
   service: {
     entities: { posts: { v1: { getPostPublishedAt: getPostPublishedAtMock } } },
     editorial: { skim: { v1: { hasPostTakeaways: hasPostTakeawaysMock } } },
@@ -144,6 +148,19 @@ describe(POST, () => {
 
     expect(response.status).toBe(HTTP_STATUS.NO_CONTENT);
     expect(generatePostSkim).not.toHaveBeenCalled();
+  });
+
+  it('settles a Postgres tenant without generating, so the worker never retries', async () => {
+    vi.mocked(queries.tenants.getTenantById).mockResolvedValue(
+      mockTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+
+    const response = await goLive();
+
+    expect(response.status).toBe(HTTP_STATUS.NO_CONTENT);
+    expect(getPostPublishedAtMock).not.toHaveBeenCalled();
+    expect(generatePostSkim).not.toHaveBeenCalled();
+    expect(logger.error).not.toHaveBeenCalled();
   });
 
   it('refuses an unsigned call before reading anything', async () => {

@@ -1,5 +1,6 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
 import type { TTenant } from '@shinefold/db/schema/tenants';
+import { isTenantStoreContext } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { readSignedTenantRequest } from '@web/server/signed-request/read-signed-tenant-request/read-signed-tenant-request';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
@@ -56,6 +57,9 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
   const { body, tenant: readTenant } = signed;
   const { tenantId, postId } = body;
+  if (isTenantStoreContext(readTenant)) {
+    return respondEmpty(HTTP_STATUS.NO_CONTENT);
+  }
 
   const { ANTHROPIC_API_KEY: apiKey } = env;
   if (!apiKey) {

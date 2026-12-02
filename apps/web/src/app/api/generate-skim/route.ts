@@ -1,4 +1,5 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
+import { isTenantStoreContext } from '@shinefold/service';
 import { isSecretMatch } from '@shinefold/utils';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
@@ -18,6 +19,7 @@ export const runtime = 'nodejs';
 const requestBodySchema = z.object({ _id: z.string().min(1) });
 
 const UNRESOLVED_TENANT_MESSAGE = 'Failed to resolve the requesting tenant.';
+const STORE_TENANT_MESSAGE = 'Skim generation is not available for this site.';
 
 const parsePostId = async (
   request: Request,
@@ -55,6 +57,9 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (!hostTenant.isResolvable) {
     logger.error(GENERATE_SKIM_LOG.HOST_UNRESOLVABLE, { postId });
     return skimResponse(UNRESOLVED_TENANT_MESSAGE, HTTP_STATUS.NOT_FOUND);
+  }
+  if (isTenantStoreContext(hostTenant.tenant)) {
+    return skimResponse(STORE_TENANT_MESSAGE, HTTP_STATUS.NOT_FOUND);
   }
 
   const writeContext = await getHostTenantSanityWriteContext();

@@ -14,14 +14,10 @@ import { logger } from '@web/utils/logger/logger';
 
 import { getTenantTranslationMap } from './get-tenant-translation-map';
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    tenants: {
-      getTenantContentStore: vi.fn(),
-      toTenantSanityCredentials: vi.fn(),
-    },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 vi.mock('@shinefold/service', () => ({
   service: {
     global: { translationMap: { v1: { getTranslationMap: vi.fn() } } },

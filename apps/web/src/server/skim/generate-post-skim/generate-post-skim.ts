@@ -2,7 +2,6 @@ import { HTTP_STATUS } from '@shinefold/config';
 import {
   getPlatformSanityWriteContext,
   service,
-  type TTenantContentContext,
   type TTenantSanityContext,
 } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
@@ -19,7 +18,7 @@ import { logger } from '@web/utils/logger/logger';
 export type TGeneratePostSkimInput = {
   postId: string;
   apiKey: string;
-  readTenant: TTenantContentContext;
+  readTenant: TTenantSanityContext;
   writeContext: TTenantSanityWriteContext;
 };
 

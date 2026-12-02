@@ -1,7 +1,6 @@
 import type { TMaybeUndefined } from '@shinefold/config';
 import { HTTP_STATUS, type THttpStatus } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
-import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isUndefined } from '@shinefold/utils/primitives';
 import {
   toTenantContentContext,
@@ -54,11 +53,12 @@ export const readSignedTenantRequest = async <
   }
   const body = parsedBody.data;
 
-  let row: TMaybeUndefined<TTenant>;
+  let tenant: TMaybeUndefined<TTenantRowContentContext>;
   try {
-    row = await queries.tenants.getTenantById(body.tenantId, {
+    const row = await queries.tenants.getTenantById(body.tenantId, {
       includeArchived: true,
     });
+    tenant = row && toTenantContentContext(row, false);
   } catch (error) {
     logger.error(log.TENANT_LOOKUP_FAILED, {
       tenantId: body.tenantId,
@@ -66,7 +66,6 @@ export const readSignedTenantRequest = async <
     });
     return refuse(HTTP_STATUS.INTERNAL_SERVER_ERROR);
   }
-  const tenant = row && toTenantContentContext(row, false);
   if (!tenant) {
     return refuse(HTTP_STATUS.NOT_FOUND);
   }

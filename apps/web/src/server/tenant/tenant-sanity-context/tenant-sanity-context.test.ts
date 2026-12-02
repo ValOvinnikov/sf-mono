@@ -26,16 +26,10 @@ import {
 faker.seed(9154);
 
 vi.mock('@web/server/tenant/request-tenant/request-tenant');
-vi.mock('@shinefold/db', async () => ({
-  ...(await import('@shinefold/db/constants')),
-  queries: {
-    tenants: {
-      getTenantContentStore: vi.fn(),
-      toTenantSanityCredentials: vi.fn(),
-      toTenantSanityWriteCredentials: vi.fn(),
-    },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/tenant/tenant-resolution-db'),
+);
 vi.mock('@shinefold/service', () => ({ getPlatformSanityContext: vi.fn() }));
 
 const MOCK_PLATFORM_SANITY_CONTEXT = {

@@ -153,16 +153,39 @@ describe(readSignedTenantRequest, () => {
     );
   });
 
-  it('answers not found for an unknown tenant', async () => {
-    getTenantByIdMock.mockResolvedValue(undefined);
+  it.each([
+    ['an unknown tenant', () => getTenantByIdMock.mockResolvedValue(undefined)],
+    [
+      'a Sanity tenant without credentials',
+      () =>
+        vi
+          .mocked(queries.tenants.toTenantSanityCredentials)
+          .mockReturnValue(undefined),
+    ],
+  ])('answers not found for %s', async (_case, arrange) => {
+    arrange();
 
     expect(await readStatus(signedRequest(MOCK_RAW_BODY))).toBe(
       HTTP_STATUS.NOT_FOUND,
     );
   });
 
-  it('logs and fails when the tenant lookup throws', async () => {
-    getTenantByIdMock.mockRejectedValue(MOCK_ERROR);
+  it.each([
+    [
+      'the tenant lookup throws',
+      () => getTenantByIdMock.mockRejectedValue(MOCK_ERROR),
+    ],
+    [
+      "the tenant's token fails to decrypt",
+      () =>
+        vi
+          .mocked(queries.tenants.toTenantSanityCredentials)
+          .mockImplementation(() => {
+            throw MOCK_ERROR;
+          }),
+    ],
+  ])('logs and fails when %s', async (_case, arrange) => {
+    arrange();
 
     expect(await readStatus(signedRequest(MOCK_RAW_BODY))).toBe(
       HTTP_STATUS.INTERNAL_SERVER_ERROR,
