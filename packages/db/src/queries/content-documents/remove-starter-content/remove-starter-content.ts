@@ -3,9 +3,9 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
-import { tenants } from '@shinefold/db/schema/tenants';
+import { raiseContentVersionWhere } from '@shinefold/db/utils/raise-content-version/raise-content-version';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { and, eq, exists, sql } from 'drizzle-orm';
+import { exists, sql } from 'drizzle-orm';
 
 import {
   removalsCte,
@@ -62,18 +62,14 @@ export async function removeStarterContent({
     unlinked,
     isCurrent,
   );
-  const versioned = db.$with('versioned').as(
-    db
-      .update(tenants)
-      .set({ contentVersion: sql`${tenants.contentVersion} + 1` })
-      .where(
-        and(
-          eq(tenants.id, tenantId),
-          exists(db.select({ before: changed.before }).from(changed)),
-        ),
-      )
-      .returning({ id: tenants.id }),
-  );
+  const versioned = db
+    .$with('versioned')
+    .as(
+      raiseContentVersionWhere(
+        tenantId,
+        exists(db.select({ before: changed.before }).from(changed)),
+      ),
+    );
 
   const rows = await db
     .with(
