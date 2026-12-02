@@ -52,3 +52,9 @@ export function isTenantStoreContext(
 ): context is TTenantStoreContext {
   return 'documentSource' in context;
 }
+
+export function toCacheScope(
+  context: TSanityProjectRef | TTenantStoreContext,
+): string {
+  return isTenantStoreContext(context) ? context.tenantId : context.projectId;
+}
