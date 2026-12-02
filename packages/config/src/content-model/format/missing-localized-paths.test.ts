@@ -7,6 +7,7 @@ import {
 } from '@shinefold/config/testing/content-model/localized-document';
 
 import {
+  CONTENT_TYPE_KIND,
   LOCALE_ISO_CODES,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
@@ -16,6 +17,7 @@ import {
   type TDocumentType,
   type TObjectType,
 } from './content-type';
+import { field } from './field';
 import { findMissingLocalizedPaths } from './missing-localized-paths';
 
 faker.seed(8508);
@@ -24,8 +26,8 @@ const { EN, NL } = LOCALE_ISO_CODES;
 
 const MOCK_PLAIN_TYPE = contentType({
   name: faker.lorem.word(),
-  kind: MOCK_LOCALIZED_DOCUMENT_TYPE.kind,
-  fields: [],
+  kind: CONTENT_TYPE_KIND.OBJECT,
+  fields: [field.string('label')],
 });
 
 const documents = mockLocalizedDocuments();
