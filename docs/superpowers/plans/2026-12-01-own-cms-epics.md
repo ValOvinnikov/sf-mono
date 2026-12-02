@@ -195,12 +195,14 @@ allowance is set in this epic (working values Free 500 MB, Starter 5 GB,
 Growth 20 GB, 10 MB per upload; the owner confirms them before the pricing
 page shows them).
 
-### 7. Pages, modules and templates (27)
+### 7. Pages, modules and templates (31)
 
 **epic: an owner builds a page from modules**
 
 - `feat(config)`: every kind of page has a template, blog posts included, and a page holds its own sections after its template's.
-- `feat(platform-app)`: the page tree with reorderable section pages.
+- `feat(platform-app)`: the page tree with reorderable sub-pages.
+- `feat(platform-app)`: the Guide builder — a set of pages with a sidebar is
+  built as that sidebar, its pages published together (#8586–#8589).
 - `feat(platform-app)`: the page editor with its sortable sections.
 - `feat(platform-app)`: the module picker, with plan and feature locks.
 - `feat(platform-app)`: the Modules library with "Used on".
@@ -288,7 +290,7 @@ Design: `docs/superpowers/specs/2026-12-01-own-cms-provisioning-design.md`.
 - `chore(deploy)`: Sanity secrets, CSP entries and CI workflows removed.
 - `docs`: `SPEC.md`, `CLAUDE.md`, the agent guides and the feature pages.
 
-Total: about 196 PRs.
+Total: about 200 PRs.
 
 ## Existing issues this changes
 
