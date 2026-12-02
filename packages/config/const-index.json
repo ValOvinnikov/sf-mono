@@ -17512,6 +17512,38 @@
         "file": "apps/worker/src/constants/content-trash.ts"
       }
     ],
+    "content_trash.images_expired": [
+      {
+        "ref": "CONTENT_TRASH_LOG.IMAGES_EXPIRED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.unrecorded_files_deleted": [
+      {
+        "ref": "CONTENT_TRASH_LOG.UNRECORDED_FILES_DELETED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.file_delete_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.blob_not_configured": [
+      {
+        "ref": "CONTENT_TRASH_LOG.BLOB_NOT_CONFIGURED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
     "cookie_statement.seed_start_failed": [
       {
         "ref": "COOKIE_STATEMENT_LOG.SEED_START_FAILED",
