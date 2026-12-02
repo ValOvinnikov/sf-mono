@@ -11,7 +11,7 @@ import type {
   Module_heroBlog,
   Module_postLatest,
   Module_taxonomyList,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterCopy } from './copy/starter-copy';
 import type { TStarterDocumentUnion, TStarterModule } from './starter-document';

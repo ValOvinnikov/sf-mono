@@ -6,7 +6,7 @@ import type {
   Module_postFeatured,
   Module_postRelated,
   Page_post,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type {
   TStarterDocumentUnion,

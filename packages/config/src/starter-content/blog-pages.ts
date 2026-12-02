@@ -4,7 +4,7 @@ import type {
   Page_topic,
   Template_landing,
   Template_topic,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterCopy } from './copy/starter-copy';
 import type { TStarterDocumentUnion, TStarterPage } from './starter-document';

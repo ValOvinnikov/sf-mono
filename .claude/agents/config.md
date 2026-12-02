@@ -89,7 +89,11 @@ new upstream here means auditing every consumer's `paths` and vitest alias.
   Plain data and pure functions — no React, Sanity or database import — and
   reached only through the `@shinefold/config/content-model` subpath, never
   the root barrel.
-- `sanity/generated/` — the `studio` agent's typegen output
+- `content-model/generated/` — the content types `@shinefold/config` exports,
+  written by `pnpm typegen` from the content model, and the type-only check
+  that they cover the Studio baseline; never edited by hand.
+- `sanity/generated/` — the `studio` agent's typegen output, read only by
+  that check until cutover
   (`pnpm --filter @shinefold/studio typegen`): confirm a regeneration landed, never
   edit it, by tool or shell (`studio-schema-practices` → "Typegen" → "Never hand-edit the generated
   types"). A wrong generated type is a `studio` schema fix.

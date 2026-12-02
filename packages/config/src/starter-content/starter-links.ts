@@ -5,7 +5,7 @@ import {
   PORTABLE_TEXT_BLOCK_TYPE,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
-import type { Link } from '@shinefold/config/sanity/generated/types';
+import type { Link } from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterDocument } from './starter-document-shape';
 import { localizedString, reference } from './starter-fields';

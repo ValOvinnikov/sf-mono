@@ -1,5 +1,5 @@
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type { ArticleText } from '@shinefold/config/sanity/generated/types';
+import type { ArticleText } from '@shinefold/config/content-model/generated/content-types';
 
 function localizedBlocks<
   TValueType extends

@@ -9,6 +9,7 @@
     "./constants": "./src/constants/index.ts",
     "./constants/*": "./src/constants/*.ts",
     "./content-model": "./src/content-model/index.ts",
+    "./content-model/generated/content-types": "./src/content-model/generated/content-types.ts",
     "./client/objects": "./src/client/objects.ts",
     "./sanity/generated/types": "./src/sanity/generated/types.ts",
     "./testing/button-colors": "./src/testing/button-colors.ts",

@@ -6,7 +6,7 @@ import type {
   Module_sectionPages,
   Page_landing,
   Template_landing,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import {
   buildContentPage,

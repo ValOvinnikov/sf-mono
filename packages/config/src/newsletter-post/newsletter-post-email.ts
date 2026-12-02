@@ -1,4 +1,4 @@
-import type { Page_post } from '@shinefold/config/sanity/generated/types';
+import type { Page_post } from '@shinefold/config/content-model/generated/content-types';
 import type { TMaybeUndefined, TPostSummary } from '@shinefold/config/types';
 
 export const NEWSLETTER_POST_EMAIL_PROJECTION = `title, slug, headingBlock, seo, postTakeaways, "coverImageUrl": heroImage.asset->url`;

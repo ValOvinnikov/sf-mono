@@ -51,7 +51,27 @@ const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
 const toDocumentLanguage = (documents: readonly TFixtureDocument[]) =>
   documents.map(({ language }) => language).find(isLocaleValue);
 
+const buildStarterSiteDocuments = (
+  siteType: TSiteType,
+  locale: TLocaleIsoCode,
+) =>
+  buildStarterDocuments({
+    siteType,
+    locale,
+    siteName: MOCK_SITE_NAME,
+    publishedAt: MOCK_PUBLISHED_AT,
+  });
+
 const buildStarterCase = (
+  siteType: TSiteType,
+  locale: TLocaleIsoCode,
+): TFixtureDocumentCase => ({
+  case: `${siteType} in ${locale} without its Growth layer`,
+  documents: buildStarterSiteDocuments(siteType, locale),
+  context: toEntitledContext(locale),
+});
+
+const buildGrowthCase = (
   siteType: TSiteType,
   locale: TLocaleIsoCode,
 ): TFixtureDocumentCase => {
@@ -61,19 +81,18 @@ const buildStarterCase = (
     placeholderImages: MOCK_PLACEHOLDER_IMAGES,
   });
   const growthSlots = growth?.homeSlots.map(({ slot }) => slot) ?? [];
-  const starterDocuments = buildStarterDocuments({
-    siteType,
-    locale,
-    siteName: MOCK_SITE_NAME,
-    publishedAt: MOCK_PUBLISHED_AT,
-  }).map((document) =>
-    document._type === HOME_TEMPLATE_TYPE
-      ? { ...document, modules: [...(document.modules ?? []), ...growthSlots] }
-      : document,
+  const starterDocuments = buildStarterSiteDocuments(siteType, locale).map(
+    (document) =>
+      document._type === HOME_TEMPLATE_TYPE
+        ? {
+            ...document,
+            modules: [...(document.modules ?? []), ...growthSlots],
+          }
+        : document,
   );
 
   return {
-    case: `${siteType} in ${locale}`,
+    case: `${siteType} in ${locale} with its Growth layer`,
     documents: [...starterDocuments, ...(growth?.documents ?? [])],
     context: toEntitledContext(locale),
   };
@@ -81,9 +100,10 @@ const buildStarterCase = (
 
 const starterCases = (): TFixtureDocumentCase[] =>
   values(SITE_TYPE).flatMap((siteType) =>
-    values(LOCALE_ISO_CODES).map((locale) =>
+    values(LOCALE_ISO_CODES).flatMap((locale) => [
       buildStarterCase(siteType, locale),
-    ),
+      buildGrowthCase(siteType, locale),
+    ]),
   );
 
 const qaCases = (): TFixtureDocumentCase[] =>

@@ -7,7 +7,7 @@ export * from './money';
 export * from './newsletter-post';
 export * from './portable-text';
 export * from './routes';
-export * from './sanity/generated/types';
+export * from './content-model/generated/content-types';
 export * from './sanity/studio-migration-ids';
 export * from './starter-content';
 export * from './theme';
