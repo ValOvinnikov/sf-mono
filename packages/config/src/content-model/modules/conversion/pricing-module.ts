@@ -1,6 +1,7 @@
 import {
   cardModuleAppearance,
   ctaButtonsField,
+  footnoteField,
   moduleHeadingBlockField,
   showToggleField,
   TITLE_FIELD,
@@ -43,9 +44,7 @@ export const pricingModule = contentType({
           rule.named(CONTENT_RULE.PRICING_SINGLE_HIGHLIGHTED_TIER),
         ],
       }),
-      field.localized('footnote', field.string(), {
-        rules: [rule.maxLength(FOOTNOTE_MAX_LENGTH)],
-      }),
+      footnoteField({ maxLength: FOOTNOTE_MAX_LENGTH }),
       showToggleField({
         name: 'showPlanComparison',
         default: true,

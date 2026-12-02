@@ -2,6 +2,7 @@ import {
   alignmentFields,
   brandVariantField,
   ctaButtonsField,
+  footnoteField,
   moduleHeadingBlockField,
   TITLE_FIELD,
   titleField,
@@ -38,10 +39,9 @@ export const statsModule = contentType({
       of: [field.named('stat')],
       rules: [rule.required(), rule.min(STATS_MIN), rule.max(STATS_MAX)],
     }),
-    field.localized('footnote', field.string(), {
-      rules: [
-        rule.maxLength(FOOTNOTE_MAX_LENGTH, { level: RULE_LEVEL.WARNING }),
-      ],
+    footnoteField({
+      maxLength: FOOTNOTE_MAX_LENGTH,
+      level: RULE_LEVEL.WARNING,
     }),
     ctaButtonsField(),
     ...alignmentFields(),
