@@ -4,6 +4,7 @@ import {
   dropdownField,
   moduleHeadingBlockField,
   showToggleField,
+  TAXONOMY_LIST_MODULE_TYPE,
   TITLE_FIELD,
   titleField,
   wideLayoutField,
@@ -25,7 +26,7 @@ import {
 const TERMS_FIELDSET = 'terms';
 
 export const taxonomyListModule = contentType({
-  name: 'module_taxonomyList',
+  name: TAXONOMY_LIST_MODULE_TYPE,
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   moduleKind: MODULE_KIND.POSTS,
