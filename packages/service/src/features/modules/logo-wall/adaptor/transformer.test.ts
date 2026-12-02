@@ -100,6 +100,7 @@ describe(toLogoWallModule, () => {
                   height: MOCK_DARK_IMAGE_HEIGHT,
                   aspectRatio: MOCK_DARK_ASPECT_RATIO,
                 },
+                focalPoint: null,
               },
             },
             hotspot: null,

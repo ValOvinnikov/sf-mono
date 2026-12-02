@@ -19,6 +19,7 @@ export function toStoreImageAsset({
   blurPlaceholder,
   width,
   height,
+  focalPoint,
   createdAt,
 }: TStoreAssetRow): TContentDocument {
   return {
@@ -32,6 +33,7 @@ export function toStoreImageAsset({
     metadata: {
       lqip: blurPlaceholder,
       dimensions: toImageDimensions(width, height),
+      ...(focalPoint && { focalPoint }),
     },
   };
 }

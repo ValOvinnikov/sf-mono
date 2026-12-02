@@ -10,7 +10,7 @@ import {
 import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
-import { MOCK_NOW } from '@worker/testing/clock/frozen-clock';
+import { mockContentDocumentEntry } from '@worker/testing/content-store/fixtures';
 import { MOCK_PROVISION_ENV } from '@worker/testing/provision-env/fake-provision-env';
 import { starterDocumentsFor } from '@worker/testing/starter-content/fixtures';
 import {
@@ -29,22 +29,20 @@ const { vercelToken, vercelTeamId, vercelWebProjectId } = MOCK_PROVISION_ENV;
 
 const tenant: TTenant = mockTenant();
 
-function entryOf(document: TContentDocument) {
-  return { document, revision: 1, createdAt: MOCK_NOW, updatedAt: MOCK_NOW };
-}
-
 function storeDeps(
   documents: TContentDocument[],
   domains = [{ name: MOCK_TENANT_DOMAIN }],
 ): TVerifyPostgresSeededContentDeps {
   return {
     listDocuments: vi.fn(async (_tenantId, _copy, type) =>
-      documents.filter(({ _type }) => _type === type).map(entryOf),
+      documents
+        .filter(({ _type }) => _type === type)
+        .map(mockContentDocumentEntry),
     ),
     getDocument: vi.fn(async (_tenantId, id) => {
       const document = documents.find(({ _id }) => _id === id);
 
-      return document && entryOf(document);
+      return document && mockContentDocumentEntry(document);
     }),
     listDomains: vi.fn().mockResolvedValue(domains),
   };

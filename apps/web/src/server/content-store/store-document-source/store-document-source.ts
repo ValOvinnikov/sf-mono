@@ -8,6 +8,7 @@ import type {
   TStoreDocumentSource,
   TStoreRows,
 } from '@shinefold/service';
+import { isNull } from '@shinefold/utils/primitives';
 import {
   DOCUMENT_SET_CACHE_MAX_BYTES,
   STORE_QUERY_CACHE_KEY,
@@ -33,8 +34,12 @@ const toStoreDocumentRow = ({
   deletedAt: null,
 });
 
-const toStoreAssetRow = (row: TContentAssetRow): TStoreAssetRow =>
-  pick(row, [
+const toStoreAssetRow = ({
+  focalX,
+  focalY,
+  ...row
+}: TContentAssetRow): TStoreAssetRow => ({
+  ...pick(row, [
     'id',
     'url',
     'mediaType',
@@ -44,7 +49,10 @@ const toStoreAssetRow = (row: TContentAssetRow): TStoreAssetRow =>
     'width',
     'height',
     'createdAt',
-  ]);
+  ]),
+  ...(!isNull(focalX) &&
+    !isNull(focalY) && { focalPoint: { x: focalX, y: focalY } }),
+});
 
 const readStoreRows = async (
   tenantId: string,

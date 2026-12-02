@@ -30,6 +30,8 @@ vi.mock(
 
 const MOCK_CONTENT_VERSION = faker.number.int({ min: 1, max: 100 });
 const MOCK_NEWER_CONTENT_VERSION = MOCK_CONTENT_VERSION + 1;
+const MOCK_FOCAL_X = faker.number.float({ min: 0, max: 1 });
+const MOCK_FOCAL_Y = faker.number.float({ min: 0, max: 1 });
 const MOCK_QUERY_RESULT = { title: faker.lorem.sentence() };
 
 const MOCK_DOCUMENT_ENTRY: TContentDocumentEntry = {
@@ -122,6 +124,18 @@ describe('createStoreDocumentSource', () => {
         },
       ],
     });
+  });
+
+  it("carries an asset's focal point onto its store row", async () => {
+    listContentAssetsMock.mockResolvedValueOnce([
+      { ...MOCK_ASSET_ROW, focalX: MOCK_FOCAL_X, focalY: MOCK_FOCAL_Y },
+    ]);
+
+    const {
+      assets: [asset],
+    } = await source.load(false);
+
+    expect(asset?.focalPoint).toEqual({ x: MOCK_FOCAL_X, y: MOCK_FOCAL_Y });
   });
 
   describe('after a published read', () => {
