@@ -18,25 +18,12 @@ const keptSampleSchema = z.object({
   title: z.string().optional(),
 });
 
-const contentDocumentSchema = z.looseObject({
-  _id: z.string(),
-  _type: z.string(),
-  language: z.string().optional(),
-});
-
-const changedPublishedCopySchema = z.object({
-  before: contentDocumentSchema,
-  after: contentDocumentSchema.optional(),
-});
-
 export const sampleRemovalResponseSchema = z.object({
   removed: z.array(z.string()),
   keptEdited: z.array(keptSampleSchema),
   keptReferenced: z.array(keptSampleSchema),
-  changedPublishedCopies: z.array(changedPublishedCopySchema).default([]),
+  changedPublishedCopies: z.unknown().optional(),
 });
-
-export type TChangedPublishedCopy = z.infer<typeof changedPublishedCopySchema>;
 
 const KIND_BY_TYPE_PREFIX = [
   ['module_', SAMPLE_KIND.SECTION],

@@ -7,7 +7,7 @@ import {
 import { WORKER_LOG } from '@platform/constants/worker';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
 import { revalidateContent } from '@platform/server/content/revalidate-content';
-import { mockPublishedCopy } from '@platform/testing/content/fixtures';
+import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_KEPT_SAMPLE_TITLE } from '@platform/testing/sample-content/fixtures';
 import {
@@ -94,8 +94,9 @@ describe(removeSampleContentAction, () => {
   });
 
   it('purges each changed copy of a Postgres site, removed or unlinked', async () => {
-    const removedCopy = mockPublishedCopy();
-    const unlinkedBefore = mockPublishedCopy({
+    const [removedId] = MOCK_REMOVED_IDS;
+    const removedCopy = mockLinkDocument({ _id: removedId });
+    const unlinkedBefore = mockLinkDocument({
       _id: MOCK_HOME_TEMPLATE_ID,
       modules: MOCK_REMOVED_IDS,
     });
@@ -135,6 +136,33 @@ describe(removeSampleContentAction, () => {
     await removeSampleContentAction(MOCK_TENANT_ID);
 
     expect(revalidateContent).not.toHaveBeenCalled();
+  });
+
+  it('purges a changed copy whose language is null', async () => {
+    const removedCopy = { ...mockLinkDocument(), language: null };
+    answer({
+      ...MOCK_WORKER_RESULT,
+      changedPublishedCopies: [{ before: removedCopy }],
+    });
+
+    await removeSampleContentAction(MOCK_TENANT_ID);
+
+    expect(revalidateContent).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ operation: SANITY_WEBHOOK_OPERATION.DELETE }),
+    );
+  });
+
+  it('keeps a finished removal and logs when the changed copies cannot be read', async () => {
+    answer({ ...MOCK_WORKER_RESULT, changedPublishedCopies: [{}] });
+
+    const result = await removeSampleContentAction(MOCK_TENANT_ID);
+
+    expect(result).toMatchObject({ outcome: ACTION_OUTCOME.SUCCESS });
+    expect(revalidateContent).not.toHaveBeenCalled();
+    expect(loggerErrorMock).toHaveBeenCalledExactlyOnceWith(
+      SAMPLE_CONTENT_LOG.CHANGED_COPIES_INVALID,
+      { tenantId: MOCK_TENANT_ID },
+    );
   });
 
   it('names a document type it does not know as a plain sample', async () => {

@@ -3,7 +3,11 @@ import 'server-only';
 import { env } from '@platform/utils/env/env';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
-import { HTTP_METHOD, MEDIA_TYPE } from '@shinefold/config/constants';
+import {
+  HTTP_METHOD,
+  MEDIA_TYPE,
+  REQUEST_HEADER,
+} from '@shinefold/config/constants';
 
 const WEB_REVALIDATE_TIMEOUT_MS = 5000;
 
@@ -38,7 +42,7 @@ export const postWebRevalidate = async ({
       method: HTTP_METHOD.POST,
       headers: {
         Authorization: `Bearer ${secret}`,
-        'Content-Type': MEDIA_TYPE.JSON,
+        [REQUEST_HEADER.CONTENT_TYPE]: MEDIA_TYPE.JSON,
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(WEB_REVALIDATE_TIMEOUT_MS),

@@ -12902,6 +12902,14 @@
         "file": "apps/platform/src/constants/sample-content.ts"
       }
     ],
+    "sample_content.changed_copies_invalid": [
+      {
+        "ref": "SAMPLE_CONTENT_LOG.CHANGED_COPIES_INVALID",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
     "sample_content.removal_failed": [
       {
         "ref": "SAMPLE_CONTENT_LOG.REMOVAL_FAILED",
