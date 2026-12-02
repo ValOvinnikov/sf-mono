@@ -8,6 +8,7 @@ export * from './hash';
 export * from './is-secret-match';
 export * from './merge';
 export * from './normalize-email-identity';
+export * from './object-position';
 export * from './pagination';
 export * from './portable-text';
 export * from './primitives';
