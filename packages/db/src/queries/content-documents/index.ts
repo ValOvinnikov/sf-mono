@@ -1,4 +1,5 @@
 export type { TContentDocumentEntry } from './content-document-copy';
+export type { TContentLanguages } from './content-document-missing-languages';
 export type { TContentDocumentListRow } from './content-document-rows';
 export type { TContentDocumentPublishedCopy } from './content-document-trash';
 export * from './count-content-documents';
