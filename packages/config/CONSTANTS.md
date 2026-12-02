@@ -1204,7 +1204,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/http` — `apps/web/src/constants/http.ts`
 
-- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`
+- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`, `PUBLIC_IMMUTABLE_CDN`=`"public, max-age=31536000, s-maxage=31536000, immutable"`
 - **ROBOTS_DIRECTIVE**: `NOINDEX`=`"noindex"`
 
 ### `@web/constants/icon` — `apps/web/src/constants/icon.ts`
@@ -1331,6 +1331,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@web/constants/settings-features` — `apps/web/src/constants/settings-features.ts`
 
 - **SETTINGS_FEATURES_LOG**: `PLAN_FETCH_FAILED`=`"settings_features.plan_fetch_failed"`, `EFFECTIVE_FETCH_FAILED`=`"settings_features.effective_fetch_failed"`
+
+### `@web/constants/share-image` — `apps/web/src/constants/share-image.ts`
+
+- **SHARE_IMAGE_SIZE**: `WIDTH`=`1200`, `HEIGHT`=`630`
+- **SHARE_IMAGE_SEARCH_PARAM**: `X`=`"x"`, `Y`=`"y"`, `VERSION`=`"v"`
 
 ### `@web/constants/sign-in` — `apps/web/src/constants/sign-in.ts`
 
