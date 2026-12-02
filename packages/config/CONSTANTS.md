@@ -438,6 +438,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **TOAST_TYPE**: `SUCCESS`, `INFO`, `WARNING`, `ERROR`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/typescript-type.ts`
+
+- **TYPESCRIPT_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `UNKNOWN`=`"unknown"`, `NEVER`=`"never"`, `NULL`=`"null"`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/unlink-provider-outcome.ts`
 
 - **UNLINK_PROVIDER_OUTCOME**: `UNLINKED`, `LAST_METHOD`

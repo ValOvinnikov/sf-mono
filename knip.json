@@ -43,7 +43,12 @@
       ]
     },
     "packages/config": {
-      "entry": ["scripts/*.ts!"],
+      // The generated check is read only by type-check: it asserts the
+      // generated content types match Sanity's, and imports them to do so.
+      "entry": [
+        "scripts/*.ts!",
+        "src/content-model/generated/content-types-check.ts!"
+      ],
       "project": ["**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}!", "!src/testing/**!"]
     },
     "packages/service": {

@@ -112,3 +112,4 @@ export * from './toast';
 export * from './unlink-provider-outcome';
 export * from './starter-document';
 export * from './uri-scheme';
+export * from './typescript-type';

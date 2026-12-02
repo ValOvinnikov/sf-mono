@@ -25,6 +25,7 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "gen:skins": "tsx scripts/gen-skins.ts",
+    "typegen": "tsx scripts/gen-content-types.ts",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest"
   },

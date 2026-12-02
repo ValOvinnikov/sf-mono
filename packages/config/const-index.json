@@ -6788,6 +6788,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/rich-text.ts"
+      },
+      {
+        "ref": "TYPESCRIPT_TYPE.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
       }
     ],
     "strong": [
@@ -7868,6 +7874,46 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      }
+    ],
+    "string": [
+      {
+        "ref": "TYPESCRIPT_TYPE.STRING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "boolean": [
+      {
+        "ref": "TYPESCRIPT_TYPE.BOOLEAN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "unknown": [
+      {
+        "ref": "TYPESCRIPT_TYPE.UNKNOWN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "never": [
+      {
+        "ref": "TYPESCRIPT_TYPE.NEVER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
+      }
+    ],
+    "null": [
+      {
+        "ref": "TYPESCRIPT_TYPE.NULL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/typescript-type.ts"
       }
     ],
     "UNLINKED": [
