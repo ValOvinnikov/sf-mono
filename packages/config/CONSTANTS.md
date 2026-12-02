@@ -485,6 +485,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_COPY**: `DRAFT`, `PUBLISHED`
 - **CONTENT_SOURCE**: `SANITY`, `POSTGRES`
 - **CONTENT_WRITE_REFUSAL**: `REVISION_MOVED`, `NO_DRAFT`, `IN_TRASH`, `ID_TAKEN`, `NOT_FOUND`
+- **CONTENT_ASSET_TRASH_REFUSAL**: `IN_USE`, `NOT_FOUND`
 
 ### `@shinefold/db/constants` — `packages/db/src/constants/downgrade-grace.ts`
 
