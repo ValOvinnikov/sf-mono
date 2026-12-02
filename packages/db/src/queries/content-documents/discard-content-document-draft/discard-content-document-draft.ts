@@ -31,6 +31,8 @@ export async function discardContentDocumentDraft(
       .update(contentDocuments)
       .set({
         draft: null,
+        type: sql`${contentDocuments.published}->>'_type'`,
+        language: sql`${contentDocuments.published}->>'language'`,
         updatedAt: new Date(),
         updatedBy: userId,
         revision: sql`${contentDocuments.revision} + 1`,

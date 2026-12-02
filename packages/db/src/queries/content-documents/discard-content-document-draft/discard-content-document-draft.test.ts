@@ -1,9 +1,11 @@
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { useContentEditorTestDb } from '@shinefold/db/testing/content-documents/content-document-editor';
 import {
   buildTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_DELETED_AT,
+  MOCK_OTHER_CONTENT_DOCUMENT_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
   insertTestContentReferenceForEachCopy,
@@ -83,6 +85,23 @@ describe(discardContentDocumentDraft, () => {
       );
       expect(await readStored()).toMatchObject({ draft, revision });
       expect(await selectTestContentReferences(db())).toHaveLength(2);
+    });
+  });
+
+  it('takes the type and language columns back from the published copy', async () => {
+    const revision = await storeAtRevision({
+      draft: buildTestContentDocument({
+        _type: MOCK_OTHER_CONTENT_DOCUMENT_TYPE,
+        language: LOCALE_ISO_CODES.NL,
+      }),
+      published,
+    });
+
+    await discardAt(revision);
+
+    expect(await readStored()).toMatchObject({
+      type: published._type,
+      language: published.language,
     });
   });
 
