@@ -20,7 +20,7 @@ The Sanity schema is frozen while this epic runs and keeps driving the Studio un
 
 - `packages/config/src/content-model/` holds the format, the shared fields, every description, the validator and the generated types.
 - It is exported through its own subpath, `@shinefold/config/content-model`, not the root barrel, so the public site never loads the descriptions. The generated types are re-exported from the root barrel, as the Sanity ones are today.
-- The vocabulary of the format is key/value consts in `packages/config/src/constants/content-model.ts`: content type kinds, field kinds, document kinds, groups, displays, rule levels, module kinds, reference filters, `CONTENT_RULE` for the rules that need no lookup and `CONTENT_LOOKUP_RULE` for the 17 that do.
+- The vocabulary of the format is key/value consts in `packages/config/src/constants/content-model.ts` (content type kinds, field kinds, document kinds, groups, displays, rule levels, module kinds, reference filters) and `packages/config/src/constants/content-rule.ts` (`CONTENT_RULE` for the rules that need no lookup and `CONTENT_LOOKUP_RULE` for the 17 that do).
 - Descriptions are plain data built by pure functions. They import no React, no Sanity and no database. `@shinefold/config` still imports only `@shinefold/utils`.
 
 Each family of descriptions has its own folder and its own registry file, all listed once in `content-model/registry.ts`, so describing one family never edits another family's files.
@@ -48,7 +48,10 @@ A content type has:
 - For a document, `documentKind`: `SINGLETON` (the three settings), `ONE_PER_LANGUAGE` (home, the five indexes and the cookie statement), `MANY_PER_LANGUAGE` (landing, post, topic, tag, privacy and legal documents) or `SHARED` (everything else). The first three are the language-per-document shape: the document carries a `language` field and its translations are linked by a `translation.metadata` document.
 - For a module, `moduleKind`: `HEROES`, `EXPLAINERS`, `PROOF`, `CONVERSION` or `POSTS`, which orders the module picker and the Modules list.
 - `fields`, in order; optional `groups` and `fieldsets`.
+- Optional `rules` on a document or object: the rules that check the whole value rather than one field (a topic or tag has a page; one page per language), whose problems sit at the value's root path.
 - `preview` — the field paths a list shows as title and picture. How a subtitle is composed is the editor's.
+- `rules` — for a rule the schema sets on the whole type rather than one field (the table's column warning, a page's one-per-language check). Only named, local and lookup rules; a built-in rule always belongs to a field.
+- For an object, `isImage` when it is a named image type (`imageWithAlt`, `localizedImageWithAlt`, `bodyImage`): its `fields` are the ones beside the asset, focal point and crop, and `required` on a field of that type means an asset is set.
 
 A field is built only through the `field.*` constructors, so a field written as a raw object fails type-check. A field has:
 
@@ -88,7 +91,7 @@ A field is built only through the `field.*` constructors, so a field written as 
 
 ### Rich text
 
-A `RICH_TEXT` type names its block styles, list types, decorators, annotations and embeds, whether it is one line, and its block limit. Today there are five: `articleText` (paragraph, three heading levels and quote; seven marks; links; image, code, aside, cookie list, expandable section and table), `expandableSectionText` (the same with H4 only and no expandable section or table), `listedText` (bold, italic, subscript, superscript, lists, links), `paragraphText` (as listed text without lists) and `headingText` (one line, the highlight mark). The table's cells are a one-line rich text with bold, italic and links.
+A `RICH_TEXT` type names its block styles, list types, decorators, annotations and embeds, whether it is one line, and its block limit. Rich text written on one field only (the post summary, a table cell) is a `RICH_TEXT` field whose `of` holds the same shape instead of a type name. The values are the `RICH_TEXT_STYLE`, `RICH_TEXT_LIST` and `RICH_TEXT_DECORATOR` consts, which keep Portable Text's own spelling. Today there are five: `articleText` (paragraph, three heading levels and quote; seven marks; links; image, code, aside, cookie list, expandable section and table), `expandableSectionText` (the same with H4 only and no expandable section or table), `listedText` (bold, italic, subscript, superscript, lists, links), `paragraphText` (as listed text without lists) and `headingText` (one line, the highlight mark). The table's cells are a one-line rich text with bold, italic and links.
 
 ### A worked example
 
@@ -142,7 +145,7 @@ export const statsModule = contentType({
 | `enabled-state-boolean-input`                                                                                                   | `BOOLEAN`, which is always a switch                                        |
 | `landing-section-navigation-field`                                                                                              | a `BOOLEAN` whose siblings' `isHidden` reads it                            |
 | `slug-url-preview`, `landing-slug-url-preview`                                                                                  | `SLUG` with `urlPreview`                                                   |
-| `automatic-redirect-notice-input`                                                                                               | `isReadOnly` on an automatic redirect's fields                             |
+| `automatic-redirect-notice-input`                                                                                               | `isReadOnly` on an automatic redirect's language, source and destination   |
 | `requirement-warning-input`, `entitlement-gates`                                                                                | gating read from `MODULE_PACK_BY_TYPE` and `CAPABILITY_BY_MODULE_TYPE`     |
 | `translation-link-input`, `localization-notice-input`, `single-language-input`, `language-switcher-field`                       | editor behaviour from `documentKind` and `LOCALIZED`; nothing in the model |
 | `send-to-subscribers-field`                                                                                                     | a plain `BOOLEAN`; the send action is the post editor's                    |
@@ -259,6 +262,8 @@ A database failure throws. The Studio's fail-safe, which let a failed fetch pass
 | `validate-newest-featured-has-candidate`       | lookup rule    | db `NEWEST_FEATURED_HAS_CANDIDATE`                                                                                  |
 | `validate-pinned-post-translated`              | lookup rule    | db `PINNED_POST_TRANSLATED`                                                                                         |
 | `validate-taxonomy-list-matches-kind`          | lookup rule    | db `TAXONOMY_LIST_MATCHES_KIND`                                                                                     |
+
+The `link` document's address rule, written inline in the Studio, is the named rule `LINK_ADDRESS` (`rules/link-address/`), so the link dialog can check a single address with `checkLinkAddress` and get the same problem the document reports; its `reason` param is `MISSING` or `INVALID`.
 
 That is 20 rules and 6 helpers that need no lookup, 4 tenant settings, 2 lookup helpers, and 17 lookup rules in 14 folders. The two GROQ helpers in `schema-types/queries/` (`landing-parent-chain`, `published-page-at-path`) become db helpers beside the rules that use them.
 

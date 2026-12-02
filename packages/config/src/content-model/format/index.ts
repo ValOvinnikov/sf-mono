@@ -10,3 +10,4 @@ export * from './missing-localized-paths';
 export * from './new-document';
 export * from './rule';
 export * from './text-blocks';
+export * from './uri-scheme';

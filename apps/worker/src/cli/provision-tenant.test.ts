@@ -10,7 +10,11 @@ import {
 import { errorResult, okResult } from '@shinefold/utils/result';
 import { PROVISION_CLI_RESULT } from '@worker/constants/provisioning';
 import { MOCK_REGISTRY_UNREACHABLE } from '@worker/testing/outage/fixtures';
-import { mockTenant, MOCK_TENANT_ID } from '@worker/testing/tenant/fixtures';
+import {
+  mockPostgresTenant,
+  mockTenant,
+  MOCK_TENANT_ID,
+} from '@worker/testing/tenant/fixtures';
 import { runProvisioningSequence } from '@worker/workflows/provisioning-sequence';
 
 import { provisionTenantOnce } from './provision-tenant';
@@ -27,9 +31,11 @@ describe(provisionTenantOnce, () => {
   });
 
   it('runs the provisioning sequence once, without durable retries', async () => {
-    const result = await provisionTenantOnce(MOCK_TENANT_ID);
+    const { result, needsOwnerAccess } =
+      await provisionTenantOnce(MOCK_TENANT_ID);
 
     expect(result).toBe(PROVISION_CLI_RESULT.SUCCEEDED);
+    expect(needsOwnerAccess).toBe(true);
     const [tenantId, ctx] =
       vi.mocked(runProvisioningSequence).mock.lastCall ?? [];
     expect(tenantId).toBe(MOCK_TENANT_ID);
@@ -42,9 +48,25 @@ describe(provisionTenantOnce, () => {
       errorResult({ failedStep: TENANT_PROVISIONING_STEP.SEED_CONTENT }),
     );
 
-    const result = await provisionTenantOnce(MOCK_TENANT_ID);
+    const { result } = await provisionTenantOnce(MOCK_TENANT_ID);
 
     expect(result).toBe(PROVISION_CLI_RESULT.FAILED);
+  });
+
+  it('runs the same sequence for a Postgres tenant and asks for no owner access', async () => {
+    vi.mocked(beginTenantProvisioning).mockResolvedValue(
+      okResult({
+        tenant: mockPostgresTenant(),
+        previousProvisioningStatus: null,
+      }),
+    );
+
+    const { result, needsOwnerAccess } =
+      await provisionTenantOnce(MOCK_TENANT_ID);
+
+    expect(result).toBe(PROVISION_CLI_RESULT.SUCCEEDED);
+    expect(needsOwnerAccess).toBe(false);
+    expect(runProvisioningSequence).toHaveBeenCalledOnce();
   });
 
   it.each([
@@ -58,7 +80,7 @@ describe(provisionTenantOnce, () => {
     async (error, expected) => {
       vi.mocked(beginTenantProvisioning).mockResolvedValue(errorResult(error));
 
-      const result = await provisionTenantOnce(MOCK_TENANT_ID);
+      const { result } = await provisionTenantOnce(MOCK_TENANT_ID);
 
       expect(result).toBe(expected);
       expect(runProvisioningSequence).not.toHaveBeenCalled();

@@ -138,6 +138,12 @@
         "file": "packages/config/src/constants/action-outcome.ts"
       },
       {
+        "ref": "LINK_ADDRESS_PROBLEM.INVALID",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/link.ts"
+      },
+      {
         "ref": "FIELD_ERROR.INVALID",
         "scope": "app:web",
         "from": "@web/constants/field-error",
@@ -1399,7 +1405,7 @@
         "ref": "CONTENT_LOOKUP_RULE.ONE_PER_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MANY_PER_LANGUAGE": [
@@ -1561,7 +1567,7 @@
         "ref": "CONTENT_RULE.REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       },
       {
         "ref": "SIGN_IN_APP_FIELD_ERROR.REQUIRED",
@@ -1581,7 +1587,7 @@
         "ref": "CONTENT_RULE.MIN",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MAX": [
@@ -1589,7 +1595,7 @@
         "ref": "CONTENT_RULE.MAX",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MAX_LENGTH": [
@@ -1597,7 +1603,7 @@
         "ref": "CONTENT_RULE.MAX_LENGTH",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "UNIQUE": [
@@ -1605,7 +1611,7 @@
         "ref": "CONTENT_RULE.UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "INTEGER": [
@@ -1613,7 +1619,7 @@
         "ref": "CONTENT_RULE.INTEGER",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRECISION": [
@@ -1621,7 +1627,7 @@
         "ref": "CONTENT_RULE.PRECISION",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "URI": [
@@ -1629,7 +1635,7 @@
         "ref": "CONTENT_RULE.URI",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MEMBER_TYPE_DECLARED": [
@@ -1637,7 +1643,7 @@
         "ref": "CONTENT_RULE.MEMBER_TYPE_DECLARED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "ARRAY_TYPE_AT_MOST_ONCE": [
@@ -1645,7 +1651,7 @@
         "ref": "CONTENT_RULE.ARRAY_TYPE_AT_MOST_ONCE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "DEFAULT_LANGUAGE_FILLED": [
@@ -1653,7 +1659,7 @@
         "ref": "CONTENT_RULE.DEFAULT_LANGUAGE_FILLED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "EMBED_URL": [
@@ -1661,7 +1667,7 @@
         "ref": "CONTENT_RULE.EMBED_URL",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "IMAGE_ALT_FILLED": [
@@ -1669,7 +1675,7 @@
         "ref": "CONTENT_RULE.IMAGE_ALT_FILLED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LANDING_SLUG": [
@@ -1677,7 +1683,7 @@
         "ref": "CONTENT_RULE.LANDING_SLUG",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LEGAL_DOCUMENT_SLUG": [
@@ -1685,7 +1691,7 @@
         "ref": "CONTENT_RULE.LEGAL_DOCUMENT_SLUG",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MAX_WORDS": [
@@ -1693,7 +1699,7 @@
         "ref": "CONTENT_RULE.MAX_WORDS",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MODULES_ENTITLED": [
@@ -1701,7 +1707,7 @@
         "ref": "CONTENT_RULE.MODULES_ENTITLED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_COMPARE_AT_ABOVE_AMOUNT": [
@@ -1709,7 +1715,7 @@
         "ref": "CONTENT_RULE.PRICING_COMPARE_AT_ABOVE_AMOUNT",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_PRICE_PERIODS_UNIQUE": [
@@ -1717,7 +1723,7 @@
         "ref": "CONTENT_RULE.PRICING_PRICE_PERIODS_UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_SINGLE_HIGHLIGHTED_TIER": [
@@ -1725,7 +1731,7 @@
         "ref": "CONTENT_RULE.PRICING_SINGLE_HIGHLIGHTED_TIER",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_TIER_PLAN_INTERVAL_REQUIRED": [
@@ -1733,7 +1739,7 @@
         "ref": "CONTENT_RULE.PRICING_TIER_PLAN_INTERVAL_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PRICING_TIER_PRICE_LABEL_REQUIRED": [
@@ -1741,7 +1747,7 @@
         "ref": "CONTENT_RULE.PRICING_TIER_PRICE_LABEL_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TABLE_COLUMN_COUNT": [
@@ -1749,7 +1755,7 @@
         "ref": "CONTENT_RULE.TABLE_COLUMN_COUNT",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TIMELINE_HORIZONTAL_ITEM_CAP": [
@@ -1757,7 +1763,7 @@
         "ref": "CONTENT_RULE.TIMELINE_HORIZONTAL_ITEM_CAP",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TIMELINE_MARKER_REQUIRED": [
@@ -1765,7 +1771,7 @@
         "ref": "CONTENT_RULE.TIMELINE_MARKER_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "CTA_ACTION_VARIANT_UNIQUE": [
@@ -1773,7 +1779,7 @@
         "ref": "CONTENT_RULE.CTA_ACTION_VARIANT_UNIQUE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "CTA_PRIMARY_ACTION_FIRST": [
@@ -1781,7 +1787,7 @@
         "ref": "CONTENT_RULE.CTA_PRIMARY_ACTION_FIRST",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "HERO_IMAGE_REQUIRED": [
@@ -1789,7 +1795,7 @@
         "ref": "CONTENT_RULE.HERO_IMAGE_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "HERO_PINNED_POST_REQUIRED": [
@@ -1797,7 +1803,7 @@
         "ref": "CONTENT_RULE.HERO_PINNED_POST_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "MODULE_ONCE_PER_PAGE": [
@@ -1805,7 +1811,7 @@
         "ref": "CONTENT_RULE.MODULE_ONCE_PER_PAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "HEADING_BLOCK_REQUIRED": [
@@ -1813,7 +1819,71 @@
         "ref": "CONTENT_RULE.HEADING_BLOCK_REQUIRED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "LINK_ADDRESS": [
+      {
+        "ref": "CONTENT_RULE.LINK_ADDRESS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "TIMELINE_ITEM_BODY_LENGTH": [
+      {
+        "ref": "CONTENT_RULE.TIMELINE_ITEM_BODY_LENGTH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "FEATURE_VISUAL_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.FEATURE_VISUAL_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "LINK_LABEL_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.LINK_LABEL_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "LINK_INTERNAL_PAGE_REQUIRED": [
+      {
+        "ref": "CONTENT_RULE.LINK_INTERNAL_PAGE_REQUIRED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "REDIRECT_SOURCE_NOT_HOME": [
+      {
+        "ref": "CONTENT_RULE.REDIRECT_SOURCE_NOT_HOME",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "REDIRECT_SITE_PATH": [
+      {
+        "ref": "CONTENT_RULE.REDIRECT_SITE_PATH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "REDIRECT_DESTINATION_DIFFERS": [
+      {
+        "ref": "CONTENT_RULE.REDIRECT_DESTINATION_DIFFERS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "SLUG_UNIQUE_IN_LANGUAGE": [
@@ -1821,7 +1891,7 @@
         "ref": "CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": [
@@ -1829,7 +1899,7 @@
         "ref": "CONTENT_LOOKUP_RULE.LANDING_SLUG_UNIQUE_AMONG_SIBLINGS",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LANDING_PARENT": [
@@ -1837,7 +1907,7 @@
         "ref": "CONTENT_LOOKUP_RULE.LANDING_PARENT",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "SETTING_MATCHES_DEFAULT_LANGUAGE": [
@@ -1845,7 +1915,7 @@
         "ref": "CONTENT_LOOKUP_RULE.SETTING_MATCHES_DEFAULT_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": [
@@ -1853,7 +1923,7 @@
         "ref": "CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "UNIQUE_LEGAL_PAGE_KIND": [
@@ -1861,7 +1931,7 @@
         "ref": "CONTENT_LOOKUP_RULE.UNIQUE_LEGAL_PAGE_KIND",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "UNIQUE_TAXONOMY_REFERENCE": [
@@ -1869,7 +1939,7 @@
         "ref": "CONTENT_LOOKUP_RULE.UNIQUE_TAXONOMY_REFERENCE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TERM_HAS_PAGE": [
@@ -1877,7 +1947,7 @@
         "ref": "CONTENT_LOOKUP_RULE.TERM_HAS_PAGE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_SOURCE_NOT_CHAINED": [
@@ -1885,7 +1955,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_CHAINED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_DESTINATION_NOT_CHAINED": [
@@ -1893,7 +1963,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_NOT_CHAINED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_DESTINATION_PUBLISHED": [
@@ -1901,7 +1971,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_DESTINATION_PUBLISHED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "REDIRECT_SOURCE_NOT_SHADOWED": [
@@ -1909,7 +1979,7 @@
         "ref": "CONTENT_LOOKUP_RULE.REDIRECT_SOURCE_NOT_SHADOWED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "AUTOMATIC_REDIRECT_UNCHANGED": [
@@ -1917,7 +1987,7 @@
         "ref": "CONTENT_LOOKUP_RULE.AUTOMATIC_REDIRECT_UNCHANGED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "NEWEST_FEATURED_HAS_CANDIDATE": [
@@ -1925,7 +1995,7 @@
         "ref": "CONTENT_LOOKUP_RULE.NEWEST_FEATURED_HAS_CANDIDATE",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "PINNED_POST_TRANSLATED": [
@@ -1933,7 +2003,7 @@
         "ref": "CONTENT_LOOKUP_RULE.PINNED_POST_TRANSLATED",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "TAXONOMY_LIST_MATCHES_KIND": [
@@ -1941,7 +2011,7 @@
         "ref": "CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND",
         "scope": "config",
         "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/content-model.ts"
+        "file": "packages/config/src/constants/content-rule.ts"
       }
     ],
     "LARGE_TEXT": [
@@ -2078,6 +2148,1344 @@
         "scope": "app:platform",
         "from": "@platform/constants/button",
         "file": "apps/platform/src/constants/button.ts"
+      }
+    ],
+    "AED": [
+      {
+        "ref": "CURRENCY.AED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "AFN": [
+      {
+        "ref": "CURRENCY.AFN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ALL": [
+      {
+        "ref": "CURRENCY.ALL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      },
+      {
+        "ref": "DATA_REQUEST_KIND_FILTER.ALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-request",
+        "file": "apps/platform/src/constants/data-request.ts"
+      },
+      {
+        "ref": "TENANT_VISIBILITY.ALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/tenant",
+        "file": "apps/platform/src/constants/tenant.ts"
+      }
+    ],
+    "AMD": [
+      {
+        "ref": "CURRENCY.AMD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ANG": [
+      {
+        "ref": "CURRENCY.ANG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "AOA": [
+      {
+        "ref": "CURRENCY.AOA",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ARS": [
+      {
+        "ref": "CURRENCY.ARS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "AUD": [
+      {
+        "ref": "CURRENCY.AUD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "AWG": [
+      {
+        "ref": "CURRENCY.AWG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "AZN": [
+      {
+        "ref": "CURRENCY.AZN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BAM": [
+      {
+        "ref": "CURRENCY.BAM",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BBD": [
+      {
+        "ref": "CURRENCY.BBD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BDT": [
+      {
+        "ref": "CURRENCY.BDT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BGN": [
+      {
+        "ref": "CURRENCY.BGN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BHD": [
+      {
+        "ref": "CURRENCY.BHD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BIF": [
+      {
+        "ref": "CURRENCY.BIF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BMD": [
+      {
+        "ref": "CURRENCY.BMD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BND": [
+      {
+        "ref": "CURRENCY.BND",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BOB": [
+      {
+        "ref": "CURRENCY.BOB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BRL": [
+      {
+        "ref": "CURRENCY.BRL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BSD": [
+      {
+        "ref": "CURRENCY.BSD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BTN": [
+      {
+        "ref": "CURRENCY.BTN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BWP": [
+      {
+        "ref": "CURRENCY.BWP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BYN": [
+      {
+        "ref": "CURRENCY.BYN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "BZD": [
+      {
+        "ref": "CURRENCY.BZD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CAD": [
+      {
+        "ref": "CURRENCY.CAD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CDF": [
+      {
+        "ref": "CURRENCY.CDF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CHF": [
+      {
+        "ref": "CURRENCY.CHF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CLP": [
+      {
+        "ref": "CURRENCY.CLP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CNY": [
+      {
+        "ref": "CURRENCY.CNY",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "COP": [
+      {
+        "ref": "CURRENCY.COP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CRC": [
+      {
+        "ref": "CURRENCY.CRC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CUC": [
+      {
+        "ref": "CURRENCY.CUC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CUP": [
+      {
+        "ref": "CURRENCY.CUP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CVE": [
+      {
+        "ref": "CURRENCY.CVE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "CZK": [
+      {
+        "ref": "CURRENCY.CZK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "DJF": [
+      {
+        "ref": "CURRENCY.DJF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "DKK": [
+      {
+        "ref": "CURRENCY.DKK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "DOP": [
+      {
+        "ref": "CURRENCY.DOP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "DZD": [
+      {
+        "ref": "CURRENCY.DZD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "EGP": [
+      {
+        "ref": "CURRENCY.EGP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ERN": [
+      {
+        "ref": "CURRENCY.ERN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ETB": [
+      {
+        "ref": "CURRENCY.ETB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "EUR": [
+      {
+        "ref": "CURRENCY.EUR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      },
+      {
+        "ref": "BILLING_CURRENCY.EUR",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/billing.ts"
+      }
+    ],
+    "FJD": [
+      {
+        "ref": "CURRENCY.FJD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "FKP": [
+      {
+        "ref": "CURRENCY.FKP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GBP": [
+      {
+        "ref": "CURRENCY.GBP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      },
+      {
+        "ref": "BILLING_CURRENCY.GBP",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/billing.ts"
+      }
+    ],
+    "GEL": [
+      {
+        "ref": "CURRENCY.GEL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GHS": [
+      {
+        "ref": "CURRENCY.GHS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GIP": [
+      {
+        "ref": "CURRENCY.GIP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GMD": [
+      {
+        "ref": "CURRENCY.GMD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GNF": [
+      {
+        "ref": "CURRENCY.GNF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GTQ": [
+      {
+        "ref": "CURRENCY.GTQ",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "GYD": [
+      {
+        "ref": "CURRENCY.GYD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "HKD": [
+      {
+        "ref": "CURRENCY.HKD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "HNL": [
+      {
+        "ref": "CURRENCY.HNL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "HRK": [
+      {
+        "ref": "CURRENCY.HRK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "HTG": [
+      {
+        "ref": "CURRENCY.HTG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "HUF": [
+      {
+        "ref": "CURRENCY.HUF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "IDR": [
+      {
+        "ref": "CURRENCY.IDR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ILS": [
+      {
+        "ref": "CURRENCY.ILS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "INR": [
+      {
+        "ref": "CURRENCY.INR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "IQD": [
+      {
+        "ref": "CURRENCY.IQD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "IRR": [
+      {
+        "ref": "CURRENCY.IRR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ISK": [
+      {
+        "ref": "CURRENCY.ISK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "JMD": [
+      {
+        "ref": "CURRENCY.JMD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "JOD": [
+      {
+        "ref": "CURRENCY.JOD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "JPY": [
+      {
+        "ref": "CURRENCY.JPY",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KES": [
+      {
+        "ref": "CURRENCY.KES",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KGS": [
+      {
+        "ref": "CURRENCY.KGS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KHR": [
+      {
+        "ref": "CURRENCY.KHR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KMF": [
+      {
+        "ref": "CURRENCY.KMF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KPW": [
+      {
+        "ref": "CURRENCY.KPW",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KRW": [
+      {
+        "ref": "CURRENCY.KRW",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KWD": [
+      {
+        "ref": "CURRENCY.KWD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KYD": [
+      {
+        "ref": "CURRENCY.KYD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "KZT": [
+      {
+        "ref": "CURRENCY.KZT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "LAK": [
+      {
+        "ref": "CURRENCY.LAK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "LBP": [
+      {
+        "ref": "CURRENCY.LBP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "LKR": [
+      {
+        "ref": "CURRENCY.LKR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "LRD": [
+      {
+        "ref": "CURRENCY.LRD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "LSL": [
+      {
+        "ref": "CURRENCY.LSL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "LYD": [
+      {
+        "ref": "CURRENCY.LYD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MAD": [
+      {
+        "ref": "CURRENCY.MAD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MDL": [
+      {
+        "ref": "CURRENCY.MDL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MGA": [
+      {
+        "ref": "CURRENCY.MGA",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MKD": [
+      {
+        "ref": "CURRENCY.MKD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MMK": [
+      {
+        "ref": "CURRENCY.MMK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MNT": [
+      {
+        "ref": "CURRENCY.MNT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MOP": [
+      {
+        "ref": "CURRENCY.MOP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MRU": [
+      {
+        "ref": "CURRENCY.MRU",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MUR": [
+      {
+        "ref": "CURRENCY.MUR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MVR": [
+      {
+        "ref": "CURRENCY.MVR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MWK": [
+      {
+        "ref": "CURRENCY.MWK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MXN": [
+      {
+        "ref": "CURRENCY.MXN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MYR": [
+      {
+        "ref": "CURRENCY.MYR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "MZN": [
+      {
+        "ref": "CURRENCY.MZN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "NAD": [
+      {
+        "ref": "CURRENCY.NAD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "NGN": [
+      {
+        "ref": "CURRENCY.NGN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "NIO": [
+      {
+        "ref": "CURRENCY.NIO",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "NOK": [
+      {
+        "ref": "CURRENCY.NOK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "NPR": [
+      {
+        "ref": "CURRENCY.NPR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "NZD": [
+      {
+        "ref": "CURRENCY.NZD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "OMR": [
+      {
+        "ref": "CURRENCY.OMR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "PAB": [
+      {
+        "ref": "CURRENCY.PAB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "PEN": [
+      {
+        "ref": "CURRENCY.PEN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      },
+      {
+        "ref": "ICONS.PEN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "PGK": [
+      {
+        "ref": "CURRENCY.PGK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "PHP": [
+      {
+        "ref": "CURRENCY.PHP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "PKR": [
+      {
+        "ref": "CURRENCY.PKR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "PLN": [
+      {
+        "ref": "CURRENCY.PLN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "PYG": [
+      {
+        "ref": "CURRENCY.PYG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "QAR": [
+      {
+        "ref": "CURRENCY.QAR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "RON": [
+      {
+        "ref": "CURRENCY.RON",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "RSD": [
+      {
+        "ref": "CURRENCY.RSD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "RUB": [
+      {
+        "ref": "CURRENCY.RUB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "RWF": [
+      {
+        "ref": "CURRENCY.RWF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SAR": [
+      {
+        "ref": "CURRENCY.SAR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SBD": [
+      {
+        "ref": "CURRENCY.SBD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SCR": [
+      {
+        "ref": "CURRENCY.SCR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SDG": [
+      {
+        "ref": "CURRENCY.SDG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SEK": [
+      {
+        "ref": "CURRENCY.SEK",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SGD": [
+      {
+        "ref": "CURRENCY.SGD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SHP": [
+      {
+        "ref": "CURRENCY.SHP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SLE": [
+      {
+        "ref": "CURRENCY.SLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SLL": [
+      {
+        "ref": "CURRENCY.SLL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SOS": [
+      {
+        "ref": "CURRENCY.SOS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SRD": [
+      {
+        "ref": "CURRENCY.SRD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SSP": [
+      {
+        "ref": "CURRENCY.SSP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "STN": [
+      {
+        "ref": "CURRENCY.STN",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SVC": [
+      {
+        "ref": "CURRENCY.SVC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SYP": [
+      {
+        "ref": "CURRENCY.SYP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "SZL": [
+      {
+        "ref": "CURRENCY.SZL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "THB": [
+      {
+        "ref": "CURRENCY.THB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TJS": [
+      {
+        "ref": "CURRENCY.TJS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TMT": [
+      {
+        "ref": "CURRENCY.TMT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TND": [
+      {
+        "ref": "CURRENCY.TND",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TOP": [
+      {
+        "ref": "CURRENCY.TOP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      },
+      {
+        "ref": "DEVICE_FRAME_SCROLL_TARGET.TOP",
+        "scope": "app:platform",
+        "from": "@platform/constants/device-frame",
+        "file": "apps/platform/src/constants/device-frame.ts"
+      }
+    ],
+    "TRY": [
+      {
+        "ref": "CURRENCY.TRY",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TTD": [
+      {
+        "ref": "CURRENCY.TTD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TWD": [
+      {
+        "ref": "CURRENCY.TWD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "TZS": [
+      {
+        "ref": "CURRENCY.TZS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "UAH": [
+      {
+        "ref": "CURRENCY.UAH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "UGX": [
+      {
+        "ref": "CURRENCY.UGX",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "USD": [
+      {
+        "ref": "CURRENCY.USD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      },
+      {
+        "ref": "BILLING_CURRENCY.USD",
+        "scope": "db",
+        "from": "@shinefold/db/constants",
+        "file": "packages/db/src/constants/billing.ts"
+      }
+    ],
+    "UYU": [
+      {
+        "ref": "CURRENCY.UYU",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "UZS": [
+      {
+        "ref": "CURRENCY.UZS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "VES": [
+      {
+        "ref": "CURRENCY.VES",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "VND": [
+      {
+        "ref": "CURRENCY.VND",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "VUV": [
+      {
+        "ref": "CURRENCY.VUV",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "WST": [
+      {
+        "ref": "CURRENCY.WST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XAF": [
+      {
+        "ref": "CURRENCY.XAF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XCD": [
+      {
+        "ref": "CURRENCY.XCD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XCG": [
+      {
+        "ref": "CURRENCY.XCG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XDR": [
+      {
+        "ref": "CURRENCY.XDR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XOF": [
+      {
+        "ref": "CURRENCY.XOF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XPF": [
+      {
+        "ref": "CURRENCY.XPF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "XSU": [
+      {
+        "ref": "CURRENCY.XSU",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "YER": [
+      {
+        "ref": "CURRENCY.YER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ZAR": [
+      {
+        "ref": "CURRENCY.ZAR",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ZMW": [
+      {
+        "ref": "CURRENCY.ZMW",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ZWG": [
+      {
+        "ref": "CURRENCY.ZWG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
+      }
+    ],
+    "ZWL": [
+      {
+        "ref": "CURRENCY.ZWL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/currency.ts"
       }
     ],
     "SKIM": [
@@ -3522,14 +4930,6 @@
         "file": "packages/config/src/constants/icon.ts"
       }
     ],
-    "PEN": [
-      {
-        "ref": "ICONS.PEN",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/icon.ts"
-      }
-    ],
     "STAR": [
       {
         "ref": "ICONS.STAR",
@@ -4222,6 +5622,14 @@
         "file": "packages/config/src/constants/link.ts"
       }
     ],
+    "MISSING": [
+      {
+        "ref": "LINK_ADDRESS_PROBLEM.MISSING",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/link.ts"
+      }
+    ],
     "NETWORK_LIMIT": [
       {
         "ref": "MAGIC_LINK_REFUSAL.NETWORK_LIMIT",
@@ -4890,6 +6298,20 @@
         "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
+    "code": [
+      {
+        "ref": "PORTABLE_TEXT_BLOCK_TYPE.CODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/portable-text-block-type.ts"
+      },
+      {
+        "ref": "RICH_TEXT_DECORATOR.CODE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
     "CONSOLE": [
       {
         "ref": "PRESET_ID.CONSOLE",
@@ -5178,6 +6600,78 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/reserved-slug.ts"
+      }
+    ],
+    "normal": [
+      {
+        "ref": "RICH_TEXT_STYLE.NORMAL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "bullet": [
+      {
+        "ref": "RICH_TEXT_LIST.BULLET",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "number": [
+      {
+        "ref": "RICH_TEXT_LIST.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "strong": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.STRONG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "em": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.EM",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "underline": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.UNDERLINE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "strike-through": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.STRIKE_THROUGH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "sub": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.SUB",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
+      }
+    ],
+    "sup": [
+      {
+        "ref": "RICH_TEXT_DECORATOR.SUP",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/rich-text.ts"
       }
     ],
     "publish": [
@@ -6314,30 +7808,6 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/admin.ts"
-      }
-    ],
-    "USD": [
-      {
-        "ref": "BILLING_CURRENCY.USD",
-        "scope": "db",
-        "from": "@shinefold/db/constants",
-        "file": "packages/db/src/constants/billing.ts"
-      }
-    ],
-    "EUR": [
-      {
-        "ref": "BILLING_CURRENCY.EUR",
-        "scope": "db",
-        "from": "@shinefold/db/constants",
-        "file": "packages/db/src/constants/billing.ts"
-      }
-    ],
-    "GBP": [
-      {
-        "ref": "BILLING_CURRENCY.GBP",
-        "scope": "db",
-        "from": "@shinefold/db/constants",
-        "file": "packages/db/src/constants/billing.ts"
       }
     ],
     "ONCE": [
@@ -8872,20 +10342,6 @@
         "file": "apps/platform/src/constants/data-request.ts"
       }
     ],
-    "ALL": [
-      {
-        "ref": "DATA_REQUEST_KIND_FILTER.ALL",
-        "scope": "app:platform",
-        "from": "@platform/constants/data-request",
-        "file": "apps/platform/src/constants/data-request.ts"
-      },
-      {
-        "ref": "TENANT_VISIBILITY.ALL",
-        "scope": "app:platform",
-        "from": "@platform/constants/tenant",
-        "file": "apps/platform/src/constants/tenant.ts"
-      }
-    ],
     "KIND": [
       {
         "ref": "DATA_REQUEST_MATCH_COLUMN.KIND",
@@ -8979,14 +10435,6 @@
     "FULLSCREEN": [
       {
         "ref": "DEVICE_FRAME_FIT.FULLSCREEN",
-        "scope": "app:platform",
-        "from": "@platform/constants/device-frame",
-        "file": "apps/platform/src/constants/device-frame.ts"
-      }
-    ],
-    "TOP": [
-      {
-        "ref": "DEVICE_FRAME_SCROLL_TARGET.TOP",
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
@@ -15954,6 +17402,22 @@
         "file": "apps/worker/src/constants/newsletter-send.ts"
       }
     ],
+    "owner_access.invite_failed": [
+      {
+        "ref": "OWNER_ACCESS_LOG.INVITE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
+    "owner_access.start_failed": [
+      {
+        "ref": "OWNER_ACCESS_LOG.START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/owner-access",
+        "file": "apps/worker/src/constants/owner-access.ts"
+      }
+    ],
     "owner_access.check_failed": [
       {
         "ref": "OWNER_ACCESS_LOG.CHECK_FAILED",
@@ -16133,6 +17597,78 @@
     "provisioning.begin_failed": [
       {
         "ref": "PROVISIONING_LOG.BEGIN_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.start_failed": [
+      {
+        "ref": "PROVISIONING_LOG.START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_step_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_STEP_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_run_start_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_RUN_START_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.report_run_finish_failed": [
+      {
+        "ref": "PROVISIONING_LOG.REPORT_RUN_FINISH_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.audit_event_failed": [
+      {
+        "ref": "PROVISIONING_LOG.AUDIT_EVENT_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_missing_tenant_id": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_MISSING_TENANT_ID",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_finished": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_FINISHED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_owner_access_not_started": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_OWNER_ACCESS_NOT_STARTED",
+        "scope": "app:worker",
+        "from": "@worker/constants/provisioning",
+        "file": "apps/worker/src/constants/provisioning.ts"
+      }
+    ],
+    "provisioning.cli_failed": [
+      {
+        "ref": "PROVISIONING_LOG.CLI_FAILED",
         "scope": "app:worker",
         "from": "@worker/constants/provisioning",
         "file": "apps/worker/src/constants/provisioning.ts"

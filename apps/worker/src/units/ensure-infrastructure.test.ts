@@ -25,6 +25,7 @@ import {
   MOCK_SANITY_PROJECT_ID,
   MOCK_TENANT_DOMAIN,
   MOCK_TENANT_ID,
+  mockPostgresTenant,
   mockProvisionedTenant,
   mockTenant,
 } from '@worker/testing/tenant/fixtures';
@@ -204,5 +205,55 @@ describe(ensureInfrastructure, () => {
     ).rejects.toThrow(FatalError);
 
     expect(updateProvisioningStep).not.toHaveBeenCalled();
+  });
+
+  describe('for a Postgres tenant', () => {
+    beforeEach(() => {
+      vi.mocked(getTenantById).mockResolvedValue(mockPostgresTenant());
+      vi.mocked(reactivateTenant).mockResolvedValue(
+        okResult(mockPostgresTenant()),
+      );
+    });
+
+    it('reactivates the tenant and reports only the domain step', async () => {
+      const result = await ensureInfrastructure(
+        MOCK_TENANT_ID,
+        MOCK_RUN_CONTEXT,
+      );
+
+      expect(result).toEqual({ ok: true, data: undefined });
+      expect(reactivateTenant).toHaveBeenCalledWith(MOCK_TENANT_ID);
+      expect(runningSteps()).toEqual([TENANT_PROVISIONING_STEP.MAP_DOMAIN]);
+      expect(mapTenantDomain).toHaveBeenCalledWith(
+        MOCK_TENANT_DOMAIN,
+        MOCK_PROVISION_ENV,
+      );
+    });
+
+    it('creates no Sanity project, token or webhook', async () => {
+      await ensureInfrastructure(MOCK_TENANT_ID, MOCK_RUN_CONTEXT);
+
+      expect(unarchiveSanityProject).not.toHaveBeenCalled();
+      expect(createTenantSanityProject).not.toHaveBeenCalled();
+      expect(persistTenantSanityToken).not.toHaveBeenCalled();
+      expect(createTenantRevalidateWebhook).not.toHaveBeenCalled();
+    });
+
+    it('fails the domain step when the tenant cannot be reactivated', async () => {
+      vi.mocked(reactivateTenant).mockResolvedValue(
+        errorResult(ERROR_CODE.DB_NOT_FOUND),
+      );
+
+      const result = await ensureInfrastructure(
+        MOCK_TENANT_ID,
+        MOCK_RUN_CONTEXT,
+      );
+
+      expect(result).toEqual({
+        ok: false,
+        error: TENANT_PROVISIONING_STEP.MAP_DOMAIN,
+      });
+      expect(mapTenantDomain).not.toHaveBeenCalled();
+    });
   });
 });
