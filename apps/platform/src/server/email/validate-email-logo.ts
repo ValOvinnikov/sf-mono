@@ -1,9 +1,12 @@
 import 'server-only';
 
-import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import {
+  DETECTED_IMAGE_TYPE,
+  UPLOAD_REFUSAL,
+} from '@platform/constants/upload';
+import { toAcceptedImageFormat } from '@platform/server/uploads/image-format';
 import {
   readImageUpload,
-  type TImageFormat,
   type TImageUploadValidationResult,
 } from '@platform/server/uploads/read-image-upload';
 import {
@@ -14,11 +17,11 @@ import {
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { errorResult, okResult } from '@shinefold/utils';
 
-const IMAGE_FORMAT_BY_DETECTED_TYPE: Record<string, TImageFormat> = {
-  png: { contentType: 'image/png', extension: 'png' },
-  jpg: { contentType: 'image/jpeg', extension: 'jpg' },
-  gif: { contentType: 'image/gif', extension: 'gif' },
-};
+const EMAIL_LOGO_IMAGE_TYPES = [
+  DETECTED_IMAGE_TYPE.PNG,
+  DETECTED_IMAGE_TYPE.JPG,
+  DETECTED_IMAGE_TYPE.GIF,
+];
 
 /**
  * Email clients, not browsers, decide what survives here, so SVG and WebP
@@ -38,20 +41,20 @@ export const validateEmailLogoUpload = async (
   }
   const { buffer, type, width, height } = read.data;
 
-  if (type === 'svg') {
+  if (type === DETECTED_IMAGE_TYPE.SVG) {
     return errorResult({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: UPLOAD_REFUSAL.EMAIL_LOGO_SVG,
     });
   }
-  if (type === 'webp') {
+  if (type === DETECTED_IMAGE_TYPE.WEBP) {
     return errorResult({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: UPLOAD_REFUSAL.EMAIL_LOGO_WEBP,
     });
   }
 
-  const format = type ? IMAGE_FORMAT_BY_DETECTED_TYPE[type] : undefined;
+  const format = toAcceptedImageFormat(type, EMAIL_LOGO_IMAGE_TYPES);
   if (!format) {
     return errorResult({
       outcome: ACTION_OUTCOME.REFUSED,

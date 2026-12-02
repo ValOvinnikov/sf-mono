@@ -1,0 +1,43 @@
+import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
+import type { TValueOf } from '@shinefold/config/utils';
+
+export const ACCEPTED_MEDIA_TYPES = [
+  IMAGE_CONTENT_TYPE.JPEG,
+  IMAGE_CONTENT_TYPE.PNG,
+  IMAGE_CONTENT_TYPE.WEBP,
+  IMAGE_CONTENT_TYPE.AVIF,
+  IMAGE_CONTENT_TYPE.GIF,
+  IMAGE_CONTENT_TYPE.SVG,
+] as const;
+
+export const MEDIA_MAX_DIMENSION_PX = 8000;
+
+export const MEDIA_UPLOAD_BATCH_FILES = 20;
+
+export const MEDIA_UPLOADS_IN_FLIGHT = 3;
+
+export const MEDIA_FILENAME_MAX_LENGTH = 200;
+
+// Fits the blur placeholder well under 1 KB as a WebP `data:` URL.
+export const MEDIA_BLUR_PLACEHOLDER_PX = 16;
+
+export const BLOB_UPLOAD_EVENT = {
+  GENERATE_CLIENT_TOKEN: 'blob.generate-client-token',
+} as const;
+
+export const MEDIA_UPLOAD_PHASE = {
+  UPLOADING: 'UPLOADING',
+  PROCESSING: 'PROCESSING',
+  DONE: 'DONE',
+  REFUSED: 'REFUSED',
+  FAILED: 'FAILED',
+} as const;
+
+export type TMediaUploadPhase = TValueOf<typeof MEDIA_UPLOAD_PHASE>;
+
+export const MEDIA_LOG = {
+  UPLOAD_REFUSED: 'media.upload_refused',
+  UPLOAD_RECORDED: 'media.upload_recorded',
+  UPLOAD_FAILED: 'media.upload_failed',
+  UPLOAD_DELETE_FAILED: 'media.upload_delete_failed',
+} as const;

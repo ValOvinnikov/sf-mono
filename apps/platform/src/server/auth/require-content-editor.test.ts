@@ -24,9 +24,7 @@ import {
 } from './require-content-editor';
 
 vi.mock('@platform/server/auth/require-tenant-membership');
-vi.mock('@platform/server/auth/resolve-dashboard-tenant', () => ({
-  resolveDashboardTenant: vi.fn(),
-}));
+vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 
 const postgresTenant = mockReadyTenant({
   id: MOCK_TENANT_ID,

@@ -1,5 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import {
+  UPLOAD_REFUSAL,
+  IMAGE_CONTENT_TYPE,
+  DETECTED_IMAGE_TYPE,
+} from '@platform/constants/upload';
 import { auth } from '@platform/server/auth/auth';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
 import { revalidateSiteConfig } from '@platform/server/site-config/revalidate-site-config';
@@ -15,7 +19,6 @@ import {
   mockSiteConfigThemeAndAssets,
 } from '@platform/testing/site-config/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { MOCK_MIME_TYPE } from '@platform/testing/upload/fixtures';
 import { brandAssetKindSchema } from '@platform/utils/brand-asset-limits/brand-asset-limits';
 import { env } from '@platform/utils/env/env';
 import {
@@ -73,13 +76,13 @@ vi.mock('@vercel/blob', () => ({
 
 vi.mock('@platform/utils/env/env');
 
-const MOCK_FILE_NAME = faker.system.commonFileName('png');
+const MOCK_FILE_NAME = faker.system.commonFileName(DETECTED_IMAGE_TYPE.PNG);
 const MOCK_UPLOADED_URL = faker.internet.url();
 const MOCK_NEW_URL = faker.internet.url();
 const MOCK_VALIDATED_UPLOAD = {
   buffer: Buffer.from(faker.lorem.word()),
-  contentType: MOCK_MIME_TYPE.PNG,
-  extension: 'png',
+  contentType: IMAGE_CONTENT_TYPE.PNG,
+  extension: DETECTED_IMAGE_TYPE.PNG,
 };
 const MOCK_BLOB_ERROR_MESSAGE = faker.lorem.words(3);
 const MOCK_DB_ERROR_MESSAGE = faker.lorem.words(3);
@@ -93,7 +96,9 @@ const mockFormData = (file: TMaybeNull<File>): FormData => {
 };
 
 const mockImageFormData = (): FormData =>
-  mockFormData(new File(['x'], MOCK_FILE_NAME, { type: MOCK_MIME_TYPE.PNG }));
+  mockFormData(
+    new File(['x'], MOCK_FILE_NAME, { type: IMAGE_CONTENT_TYPE.PNG }),
+  );
 
 describe(uploadBrandAssetAction, () => {
   beforeEach(() => {
@@ -198,7 +203,7 @@ describe(uploadBrandAssetAction, () => {
       {
         access: 'public',
         addRandomSuffix: true,
-        contentType: MOCK_MIME_TYPE.PNG,
+        contentType: IMAGE_CONTENT_TYPE.PNG,
         token: MOCK_BLOB_TOKEN,
       },
     );

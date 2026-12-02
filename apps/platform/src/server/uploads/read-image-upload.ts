@@ -1,13 +1,12 @@
 import 'server-only';
 
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import type { TImageFormat } from '@platform/server/uploads/image-format';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { imageSize } from 'image-size';
-
-export type TImageFormat = { contentType: string; extension: string };
 
 export type TImageUploadValidationResult = TResult<
   TImageFormat & { buffer: Buffer },
@@ -24,12 +23,9 @@ type TReadImageUploadResult = TResult<
   TUploadFailure
 >;
 
-/**
- * Reads the real header bytes rather than trusting the browser-reported
- * `File.type`/`.size`, which are attacker-controlled.
- */
+// Reads the real bytes: a browser-reported `type` and `size` are attacker-controlled.
 export const readImageUpload = async (
-  file: File,
+  file: Blob,
   maxBytes: number,
   maxSizeLabel: string,
 ): Promise<TReadImageUploadResult> => {
