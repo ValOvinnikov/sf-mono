@@ -20,7 +20,7 @@ export const getLocalizedValue = <TValue>(
 ): TMaybeUndefined<TValue> =>
   entries?.find((entry) => entry.language === language)?.value;
 
-const readLocalizedEntries = (value: unknown): readonly TContentValue[] =>
+export const readLocalizedEntries = (value: unknown): readonly TContentValue[] =>
   Array.isArray(value) ? value.filter(isPlainObject) : [];
 
 const isFilledString = (value: unknown): value is string =>
