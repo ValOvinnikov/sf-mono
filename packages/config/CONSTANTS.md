@@ -328,6 +328,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/redirect.ts`
 
 - **REDIRECT_STATUS**: `PERMANENT`, `TEMPORARY`
+- **REDIRECT_CHAIN_CASE**: `DUPLICATE`, `SENT_HERE`, `LOOP`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/release.ts`
 
