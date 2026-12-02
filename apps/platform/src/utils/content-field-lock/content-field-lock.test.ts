@@ -5,8 +5,8 @@ import { field } from '@shinefold/config/content-model';
 
 import { contentFieldLock } from './content-field-lock';
 
-const NEWSLETTER_FIELD = field.named('module_newsletter');
-const CORE_CONTEXT = {
+const MOCK_NEWSLETTER_FIELD = field.named('module_newsletter');
+const MOCK_CORE_CONTEXT = {
   ...MOCK_CONTENT_MODEL_CONTEXT,
   entitledModulePacks: [MODULE_PACK.CORE],
 };
@@ -16,20 +16,20 @@ describe(contentFieldLock, () => {
     {
       case: 'a module the plan leaves out',
       field: field.named('module_pricing'),
-      context: CORE_CONTEXT,
+      context: MOCK_CORE_CONTEXT,
       expected: CONTENT_FIELD_LOCK.NOT_ON_PLAN,
     },
     {
       case: 'a module whose feature is off',
-      field: NEWSLETTER_FIELD,
-      context: CORE_CONTEXT,
+      field: MOCK_NEWSLETTER_FIELD,
+      context: MOCK_CORE_CONTEXT,
       expected: CONTENT_FIELD_LOCK.FEATURE_OFF,
     },
     {
       case: 'a module whose feature is on',
-      field: NEWSLETTER_FIELD,
+      field: MOCK_NEWSLETTER_FIELD,
       context: {
-        ...CORE_CONTEXT,
+        ...MOCK_CORE_CONTEXT,
         enabledCapabilities: [CAPABILITY.NEWSLETTER],
       },
       expected: undefined,

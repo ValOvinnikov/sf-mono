@@ -26,22 +26,30 @@ export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   canLinkPlatformPlans: false,
 };
 
+export const mockLocalizedString = (value: string) => [
+  {
+    _key: LOCALE_ISO_CODES.EN,
+    _type: 'internationalizedArrayStringValue',
+    language: LOCALE_ISO_CODES.EN,
+    value,
+  },
+];
+
 export const mockLinkDocument = (
   overrides: Partial<TContentDocument> = {},
 ): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: LINK_TYPE_NAME,
   title: MOCK_LINK_TITLE,
-  label: [
-    {
-      _key: LOCALE_ISO_CODES.EN,
-      _type: 'internationalizedArrayStringValue',
-      language: LOCALE_ISO_CODES.EN,
-      value: MOCK_LINK_LABEL,
-    },
-  ],
+  label: mockLocalizedString(MOCK_LINK_LABEL),
   linkType: LINK_TYPE.INTERNAL,
   ...overrides,
+});
+
+export const mockFeatureDocument = (): TContentDocument => ({
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: 'block_feature',
+  title: MOCK_LINK_TITLE,
 });
 
 export const mockPersonDocument = (): TContentDocument => ({

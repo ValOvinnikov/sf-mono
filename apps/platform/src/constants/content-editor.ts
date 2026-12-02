@@ -1,4 +1,4 @@
-import { PERSON_TYPE } from '@shinefold/config/constants';
+import { FIELD_KIND, PERSON_TYPE } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content';
 import type { TValueOf } from '@shinefold/config/utils';
 import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
@@ -48,23 +48,23 @@ export const CONTENT_DOCUMENT_STATUS = {
 export type TContentDocumentStatus = TValueOf<typeof CONTENT_DOCUMENT_STATUS>;
 
 export const CONTENT_FIELD_KIND = {
-  STRING: 'STRING',
-  TEXT: 'TEXT',
-  NUMBER: 'NUMBER',
-  URL: 'URL',
-  BOOLEAN: 'BOOLEAN',
+  STRING: FIELD_KIND.STRING,
+  TEXT: FIELD_KIND.TEXT,
+  NUMBER: FIELD_KIND.NUMBER,
+  URL: FIELD_KIND.URL,
+  BOOLEAN: FIELD_KIND.BOOLEAN,
   CHOICE_DROPDOWN: 'CHOICE_DROPDOWN',
   CHOICE_RADIO: 'CHOICE_RADIO',
   CHOICE_SEGMENTED: 'CHOICE_SEGMENTED',
   CHOICE_TILES: 'CHOICE_TILES',
-  SLUG: 'SLUG',
-  DATETIME: 'DATETIME',
-  REFERENCE: 'REFERENCE',
+  SLUG: FIELD_KIND.SLUG,
+  DATETIME: FIELD_KIND.DATETIME,
+  REFERENCE: FIELD_KIND.REFERENCE,
   ARRAY_OF_REFERENCES: 'ARRAY_OF_REFERENCES',
   ARRAY_OF_OBJECTS: 'ARRAY_OF_OBJECTS',
-  IMAGE: 'IMAGE',
-  RICH_TEXT: 'RICH_TEXT',
-  CODE: 'CODE',
+  IMAGE: FIELD_KIND.IMAGE,
+  RICH_TEXT: FIELD_KIND.RICH_TEXT,
+  CODE: FIELD_KIND.CODE,
   GROUP: 'GROUP',
 } as const;
 

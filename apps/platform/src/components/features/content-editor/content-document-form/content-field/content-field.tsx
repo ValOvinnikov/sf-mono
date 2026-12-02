@@ -29,7 +29,7 @@ export const ContentField = ({ path }: TContentFieldProps) => {
 
   if (kind === CONTENT_FIELD_KIND.GROUP) {
     return (
-      <ContentFieldGroup label={copy.label} lockReason={lockReason}>
+      <ContentFieldGroup copy={copy} lockReason={lockReason} onLeave={leave}>
         {getGroupFields(at.field)?.fields.map(({ name }) => (
           <ContentField key={name} path={[...path, name]} />
         ))}

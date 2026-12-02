@@ -6,7 +6,7 @@ import {
   type TEditableContentSection,
 } from '@platform/constants/content-editor';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
-import { TITLE_FIELD, findContentType } from '@shinefold/config/content-model';
+import { contentPreviewTitlePath } from '@platform/utils/content-document-title/content-document-title';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -16,12 +16,6 @@ import { mapToObj } from 'remeda';
 type TContentEditorDocument = {
   document: TContentDocument;
   status: TContentDocumentStatus;
-};
-
-const previewTitlePath = (typeName: string): string => {
-  const type = findContentType(typeName);
-
-  return (type && 'preview' in type && type.preview?.title) || TITLE_FIELD;
 };
 
 export const loadContentEditorDocument = async (
@@ -38,7 +32,7 @@ export const loadContentEditorDocument = async (
     ),
     queries.contentDocuments.listContentDocumentRows(
       tenantId,
-      mapToObj(types, (type) => [type, previewTitlePath(type)]),
+      mapToObj(types, (type) => [type, contentPreviewTitlePath(type)]),
     ),
   ]);
   const row = rows.find(({ id }) => id === documentId);

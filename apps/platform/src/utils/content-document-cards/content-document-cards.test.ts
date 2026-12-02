@@ -7,17 +7,17 @@ import { contentType, field } from '@shinefold/config/content-model';
 
 import { contentDocumentCards } from './content-document-cards';
 
-const SEO_FIELDSET = 'seo';
+const MOCK_SEO_FIELDSET = 'seo';
 
 const MOCK_TYPE = contentType({
   name: 'mock_document',
   kind: CONTENT_TYPE_KIND.DOCUMENT,
   documentKind: DOCUMENT_KIND.SHARED,
   groups: [FIELD_GROUP.CONTENT, FIELD_GROUP.APPEARANCE],
-  fieldsets: [{ name: SEO_FIELDSET, isCollapsed: true }],
+  fieldsets: [{ name: MOCK_SEO_FIELDSET, isCollapsed: true }],
   fields: [
     field.string('heading'),
-    field.string('metaTitle', { fieldset: SEO_FIELDSET }),
+    field.string('metaTitle', { fieldset: MOCK_SEO_FIELDSET }),
     field.string('summary'),
     field.boolean('isWide', { group: FIELD_GROUP.APPEARANCE }),
   ],
@@ -31,7 +31,7 @@ describe(contentDocumentCards, () => {
       ),
     ).toEqual([
       [undefined, ['heading', 'summary']],
-      [SEO_FIELDSET, ['metaTitle']],
+      [MOCK_SEO_FIELDSET, ['metaTitle']],
     ]);
   });
 

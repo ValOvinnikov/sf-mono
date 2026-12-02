@@ -609,7 +609,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_SECTION**: `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
 - **CONTENT_EDITOR_VIEW**: `STANDARD`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`
-- **CONTENT_FIELD_KIND**: `STRING`, `TEXT`, `NUMBER`, `URL`, `BOOLEAN`, `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `SLUG`, `DATETIME`, `REFERENCE`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `IMAGE`, `RICH_TEXT`, `CODE`, `GROUP`
+- **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`

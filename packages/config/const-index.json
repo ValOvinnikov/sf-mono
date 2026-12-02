@@ -1318,12 +1318,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.RICH_TEXT",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "STRING": [
@@ -1332,12 +1326,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.STRING",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "TEXT": [
@@ -1354,12 +1342,6 @@
         "file": "packages/config/src/constants/contrast.ts"
       },
       {
-        "ref": "CONTENT_FIELD_KIND.TEXT",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
-      },
-      {
         "ref": "SPINNER_TONE.TEXT",
         "scope": "app:platform",
         "from": "@platform/constants/spinner",
@@ -1374,12 +1356,6 @@
         "file": "packages/config/src/constants/content-model.ts"
       },
       {
-        "ref": "CONTENT_FIELD_KIND.NUMBER",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
-      },
-      {
         "ref": "SUMMARY_BLOCK_STYLE.NUMBER",
         "scope": "app:web",
         "from": "@web/constants/generate-skim",
@@ -1392,12 +1368,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.BOOLEAN",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "SLUG": [
@@ -1406,12 +1376,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.SLUG",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "URL": [
@@ -1420,12 +1384,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.URL",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "DATETIME": [
@@ -1434,12 +1392,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.DATETIME",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "REFERENCE": [
@@ -1448,12 +1400,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.REFERENCE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "ARRAY": [
@@ -1484,12 +1430,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.IMAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "CODE": [
@@ -1504,12 +1444,6 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
-      },
-      {
-        "ref": "CONTENT_FIELD_KIND.CODE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "LOCALIZED": [

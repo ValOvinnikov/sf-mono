@@ -4,12 +4,13 @@ import {
   MOCK_LINK_LABEL,
   MOCK_LINK_TITLE,
   MOCK_LINK_URL,
+  mockFeatureDocument,
   mockLinkDocument,
+  mockLocalizedString,
   mockPersonDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentDocumentForm } from './content-document-form';
@@ -17,18 +18,9 @@ import { ContentField } from './content-field/content-field';
 
 const { link: linkCopy } = messages.contentModel;
 const { REQUIRED: REQUIRED_MESSAGE } = messages.contentModel.rules;
-const TITLE_PATH = ['title'];
+const MOCK_TITLE_PATH = ['title'];
 const TITLE_NAME = { name: linkCopy.fields.title.label };
 const URL_NAME = { name: linkCopy.fields.url.label };
-
-const MOCK_EXTERNAL_URL = [
-  {
-    _key: LOCALE_ISO_CODES.EN,
-    _type: 'internationalizedArrayStringValue',
-    language: LOCALE_ISO_CODES.EN,
-    value: MOCK_LINK_URL,
-  },
-];
 
 let user: UserEvent;
 
@@ -47,7 +39,7 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
   describe('with a link', () => {
     beforeEach(() => {
       renderInContentDocumentForm(<ContentDocumentForm />, {
-        document: mockLinkDocument({ url: MOCK_EXTERNAL_URL }),
+        document: mockLinkDocument({ url: mockLocalizedString(MOCK_LINK_URL) }),
       });
     });
 
@@ -109,6 +101,25 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
     expect(lockedNotes).toHaveLength(4);
   });
 
+  it('shows a nested object’s own problem once one of its fields is left', async () => {
+    const { headingBlock } = messages.contentModel.block_feature.fields;
+    renderInContentDocumentForm(<ContentDocumentForm />, {
+      document: mockFeatureDocument(),
+    });
+    const supportingText = screen.getByRole('textbox', {
+      name: messages.contentModel.moduleHeadingBlock.fields.supportingText
+        .label,
+    });
+
+    await user.click(supportingText);
+    await user.tab();
+    const problem = screen.getByText(
+      headingBlock.problems.HEADING_BLOCK_REQUIRED,
+    );
+
+    expect(problem).toBeInTheDocument();
+  });
+
   it('makes every field read-only on an archived site', () => {
     renderInContentDocumentForm(<ContentDocumentForm />, {
       archivedNoticeId: MOCK_ARCHIVED_NOTICE_ID,
@@ -124,7 +135,7 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
 describe(`<${ContentField.name}/>`, () => {
   it.each([
     { placement: 'in the form', ui: <ContentDocumentForm /> },
-    { placement: 'on its own', ui: <ContentField path={TITLE_PATH} /> },
+    { placement: 'on its own', ui: <ContentField path={MOCK_TITLE_PATH} /> },
   ])('labels, describes and checks a field $placement', async ({ ui }) => {
     renderInContentDocumentForm(ui);
 

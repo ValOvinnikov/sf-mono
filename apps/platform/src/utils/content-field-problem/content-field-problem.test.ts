@@ -3,8 +3,8 @@ import type { TContentProblem } from '@shinefold/config/content-model';
 
 import { findContentFieldProblem } from './content-field-problem';
 
-const GROUP_PATH = ['headingBlock'];
-const NESTED_PATH = [...GROUP_PATH, 'supportingText'];
+const MOCK_GROUP_PATH = ['headingBlock'];
+const MOCK_NESTED_PATH = [...MOCK_GROUP_PATH, 'supportingText'];
 
 const mockProblem = (
   path: TContentProblem['path'],
@@ -18,17 +18,19 @@ const mockProblem = (
 
 describe(findContentFieldProblem, () => {
   it('prefers an error over a warning on the same field', () => {
-    const warning = mockProblem(NESTED_PATH, RULE_LEVEL.WARNING);
-    const error = mockProblem([...NESTED_PATH, { _key: 'en' }, 'value']);
+    const warning = mockProblem(MOCK_NESTED_PATH, RULE_LEVEL.WARNING);
+    const error = mockProblem([...MOCK_NESTED_PATH, { _key: 'en' }, 'value']);
 
-    expect(findContentFieldProblem([warning, error], NESTED_PATH, false)).toBe(
-      error,
-    );
+    expect(
+      findContentFieldProblem([warning, error], MOCK_NESTED_PATH, false),
+    ).toBe(error);
   });
 
   it('gives a group only the problems on the group itself', () => {
-    const nested = mockProblem(NESTED_PATH);
+    const nested = mockProblem(MOCK_NESTED_PATH);
 
-    expect(findContentFieldProblem([nested], GROUP_PATH, true)).toBeUndefined();
+    expect(
+      findContentFieldProblem([nested], MOCK_GROUP_PATH, true),
+    ).toBeUndefined();
   });
 });
