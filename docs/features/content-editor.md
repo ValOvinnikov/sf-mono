@@ -89,11 +89,13 @@ of epic #8390.
   date, reference, both kinds of list, image, rich text and code show locked
   with "You can edit this here soon." until their own tickets.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
-  per option with its catalogue name and its picture. The pictures live in
-  `content-editor/fields/option-tile-glyph/`, a registry keyed by option value
-  (alignment, display mode, image shape, card style, corners, density,
-  columns), redrawn from the Studio's pictures in the platform glyph tokens; a
-  value with no picture shows its name alone. A plan or read-only lock covers
+  per option with its catalogue name and its picture. The pictures are SVG
+  files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
+  card style, columns), redrawn from the Studio's pictures in the platform
+  glyph tokens; corners and density reuse the Look page's drawings. The
+  registry in `content-editor/fields/option-tile-glyph/` is keyed by option
+  value, so two consts sharing a value fail to compile; a value with no
+  picture shows its name alone. A plan or read-only lock covers
   the whole field: every tile stays focusable, greyed, and the field shows its
   reason.
 - The validation context comes from the tenant on the server
