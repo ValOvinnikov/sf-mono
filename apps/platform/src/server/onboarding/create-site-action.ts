@@ -95,6 +95,7 @@ export const createSiteAction = async (
     preset,
     accentHue,
     owner: { userId, email },
+    contentSource: env.NEW_TENANT_CONTENT_SOURCE,
   });
   if (!created.ok) return created.error;
 

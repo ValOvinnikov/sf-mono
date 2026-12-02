@@ -75,6 +75,7 @@
         "HELP_CENTRE_URL",
         "PRODUCT_NAME",
         "MARKETING_SITE_URL",
+        "NEW_TENANT_CONTENT_SOURCE",
         "CONTRAST_RESULT_SECRET",
         "SANITY_LIVE_CONTENT"
       ],
