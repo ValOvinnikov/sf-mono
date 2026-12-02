@@ -22,6 +22,7 @@ export const sampleRemovalResponseSchema = z.object({
   removed: z.array(z.string()),
   keptEdited: z.array(keptSampleSchema),
   keptReferenced: z.array(keptSampleSchema),
+  changedPublishedCopies: z.unknown().optional(),
 });
 
 const KIND_BY_TYPE_PREFIX = [

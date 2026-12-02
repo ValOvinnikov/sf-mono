@@ -8,7 +8,7 @@ import type {
   Module_team,
   Module_testimonial,
   Person,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterDocumentUnion, TStarterModule } from './starter-document';
 import type { TStarterDocument } from './starter-document-shape';

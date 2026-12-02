@@ -22,8 +22,17 @@ const ownerViewer = mockViewer();
 const blogSite = mockReadyTenant({ siteType: SITE_TYPE.BLOG });
 
 describe(sampleContentFor, () => {
-  it('offers removal on a ready site that was seeded with samples', () => {
-    expect(sampleContentFor(blogSite, ownerViewer)).toEqual({
+  it.each([
+    { case: 'a Sanity site', tenant: blogSite },
+    {
+      case: 'a Postgres site',
+      tenant: mockReadyTenant({
+        siteType: SITE_TYPE.BLOG,
+        ...MOCK_POSTGRES_CONTENT_SOURCE,
+      }),
+    },
+  ])('offers removal on $case seeded with samples', ({ tenant }) => {
+    expect(sampleContentFor(tenant, ownerViewer)).toEqual({
       tenantId: MOCK_TENANT_ID,
       isWritable: true,
     });
@@ -62,14 +71,6 @@ describe(sampleContentFor, () => {
     {
       case: 'a site still being set up',
       tenant: mockTenant({ siteType: SITE_TYPE.BLOG }),
-      viewer: ownerViewer,
-    },
-    {
-      case: 'a site whose content is in Postgres',
-      tenant: mockReadyTenant({
-        siteType: SITE_TYPE.BLOG,
-        ...MOCK_POSTGRES_CONTENT_SOURCE,
-      }),
       viewer: ownerViewer,
     },
     {

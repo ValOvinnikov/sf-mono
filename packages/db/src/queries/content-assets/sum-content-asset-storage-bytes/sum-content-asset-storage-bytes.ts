@@ -1,9 +1,7 @@
 import { getDb } from '@shinefold/db/client';
+import { isStoredAssetFile } from '@shinefold/db/queries/content-assets/stored-asset-file';
 import { contentAssets } from '@shinefold/db/schema/content-assets';
 import { and, eq, sql } from 'drizzle-orm';
-
-// Our Blob store's files have absolute URLs; the starter placeholders are served from the site's own paths and cost no storage.
-const STORED_FILE_URL_PATTERN = '^https?://';
 
 export async function sumContentAssetStorageBytes(
   tenantId: string,
@@ -16,12 +14,7 @@ export async function sumContentAssetStorageBytes(
         ),
     })
     .from(contentAssets)
-    .where(
-      and(
-        eq(contentAssets.tenantId, tenantId),
-        sql`${contentAssets.url} ~* ${STORED_FILE_URL_PATTERN}`,
-      ),
-    );
+    .where(and(eq(contentAssets.tenantId, tenantId), isStoredAssetFile));
 
   return row?.usedBytes ?? 0;
 }

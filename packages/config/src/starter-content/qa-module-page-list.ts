@@ -1,4 +1,4 @@
-import type { Template_landing } from '@shinefold/config/sanity/generated/types';
+import type { Template_landing } from '@shinefold/config/content-model/generated/content-types';
 import type { TModuleKind } from '@shinefold/config/types';
 
 import { QA_DOCUMENT_IDS } from './qa-document-ids';

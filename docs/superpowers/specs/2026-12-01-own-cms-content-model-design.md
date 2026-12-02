@@ -190,9 +190,9 @@ The output matches what Sanity's typegen writes today:
 
 ### Compatibility
 
-The baseline is `packages/config/src/sanity/generated/types.ts`. The generator also writes a type-only check that, for every name both files export, asserts the two types are identical, not merely assignable: mutual assignability lets a missing optional field through. Until the switch, the generated file imports `internalGroqTypeReferenceTo` from the baseline file, so the reference keys are the same symbol and the comparison is exact. A difference fails `pnpm type-check`.
+The baseline is `packages/config/src/sanity/generated/types.ts`. The generator also writes a type-only check that, for every name both files export, asserts the model type covers the baseline type: every baseline field is present, equally optional and covered in turn, while anything the model adds beside it — a field, a union member, a type — passes. Mutual assignability would let a missing optional field through, so the check compares field by field. The generated file declares its own `internalGroqTypeReferenceTo`, and the check reads it as the baseline's symbol. A difference fails `pnpm type-check`.
 
-When every family is described, the root barrel and the starter content read the generated types from the model instead of the baseline, the symbol is declared in the generated file, and the baseline is left to the Studio until cutover. `MediaFolder`, `MediaFolderReference` and `MediaTag` come from the media plugin and are read by nothing, so they are not described and leave the union; every other name in the baseline is generated identically.
+When every family is described, the root barrel and the starter content read the generated types from the model instead of the baseline, the symbol is declared in the generated file, and the baseline is left to the Studio until cutover. `MediaFolder`, `MediaFolderReference` and `MediaTag` come from the media plugin and are read by nothing, so they are not described and leave the union; every other name in the baseline is covered.
 
 ## Validation
 

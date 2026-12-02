@@ -34,7 +34,7 @@ import type {
   Template_tagIndex,
   Template_topic,
   Template_topicIndex,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TGrowthDocumentUnion } from './growth-document';
 import type {

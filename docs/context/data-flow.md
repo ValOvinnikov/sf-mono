@@ -8,7 +8,9 @@ Sanity Studio (packages/studio)
       │  pnpm typegen  (sanity schema extract → schema.json,
       │                 sanity typegen generate → types.ts)
       ▼
-packages/config/src/sanity/generated/{schema.json,types.ts}   (committed)
+packages/config/src/sanity/generated/{schema.json,types.ts}   (committed baseline)
+      │  covered by
+packages/config/src/content-model/generated/content-types.ts  (committed, from the content model)
       ▼
 @shinefold/service
   ├─ service.pages.<page>   ──thin query──►  { title, hero?, modules[]: TModule, seo }

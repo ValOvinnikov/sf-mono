@@ -1,4 +1,4 @@
-import type { AllSanitySchemaTypes } from '@shinefold/config/sanity/generated/types';
+import type { AllSanitySchemaTypes } from '@shinefold/config/content-model/generated/content-types';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export type TModuleType = Extract<

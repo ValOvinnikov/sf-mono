@@ -1,4 +1,4 @@
-import type { AllSanitySchemaTypes } from '@shinefold/config/sanity/generated/types';
+import type { AllSanitySchemaTypes } from '@shinefold/config/content-model/generated/content-types';
 
 import { DOCUMENT_KIND, type TDocumentKind } from './content-model';
 

@@ -11,7 +11,7 @@ import type {
   Module_heroProfile,
   Module_postList,
   Person,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterModule } from './starter-document';
 import type { TStarterDocument } from './starter-document-shape';

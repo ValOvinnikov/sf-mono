@@ -10,7 +10,7 @@ import type {
   Module_embed,
   Module_newsletter,
   Module_postFeatured,
-} from '@shinefold/config/sanity/generated/types';
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';

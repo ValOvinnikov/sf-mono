@@ -6,6 +6,8 @@ import {
 } from '@platform/constants/sample-content';
 import { WORKER_LOG } from '@platform/constants/worker';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
+import { revalidateContent } from '@platform/server/content/revalidate-content';
+import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_KEPT_SAMPLE_TITLE } from '@platform/testing/sample-content/fixtures';
 import {
@@ -18,6 +20,7 @@ import {
 } from '@platform/testing/worker/stub-worker-fetch';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, HTTP_STATUS } from '@shinefold/config';
+import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { TENANT_STATUS } from '@shinefold/db/constants';
 
 import { removeSampleContentAction } from './remove-sample-content-action';
@@ -25,6 +28,8 @@ import { removeSampleContentAction } from './remove-sample-content-action';
 vi.mock('@platform/server/auth/require-tenant-membership');
 
 vi.mock('@platform/utils/env/env');
+
+vi.mock('@platform/server/content/revalidate-content');
 
 const fetchMock: TWorkerFetchMock = vi.fn();
 const loggerErrorMock = vi.mocked(logger.error);
@@ -34,6 +39,7 @@ const MOCK_POST_ID = 'starter.blog.welcomePost';
 const MOCK_LINK_ID = 'starter.blog.aboutLink';
 const MOCK_SECTION_ID = 'starter.docs.guidesList';
 const MOCK_UNKNOWN_ID = 'starter.blog.somethingNew';
+const MOCK_HOME_TEMPLATE_ID = 'starter.blog.homeTemplate';
 const MOCK_REMOVED_IDS = ['starter.blog.hero', 'starter.blog.cta'];
 const MOCK_GATEWAY_PAGE = '<html>Bad gateway</html>';
 
@@ -85,6 +91,78 @@ describe(removeSampleContentAction, () => {
         { id: MOCK_SECTION_ID, kind: SAMPLE_KIND.SECTION },
       ],
     });
+  });
+
+  it('purges each changed copy of a Postgres site, removed or unlinked', async () => {
+    const [removedId] = MOCK_REMOVED_IDS;
+    const removedCopy = mockLinkDocument({ _id: removedId });
+    const unlinkedBefore = mockLinkDocument({
+      _id: MOCK_HOME_TEMPLATE_ID,
+      modules: MOCK_REMOVED_IDS,
+    });
+    const unlinkedAfter = { ...unlinkedBefore, modules: [] };
+    answer({
+      ...MOCK_WORKER_RESULT,
+      changedPublishedCopies: [
+        { before: removedCopy },
+        { before: unlinkedBefore, after: unlinkedAfter },
+      ],
+    });
+
+    const result = await removeSampleContentAction(MOCK_TENANT_ID);
+
+    expect(result).toMatchObject({ outcome: ACTION_OUTCOME.SUCCESS });
+    expect(vi.mocked(revalidateContent).mock.calls).toEqual([
+      [
+        {
+          tenantId: MOCK_TENANT_ID,
+          operation: SANITY_WEBHOOK_OPERATION.DELETE,
+          before: removedCopy,
+          after: null,
+        },
+      ],
+      [
+        {
+          tenantId: MOCK_TENANT_ID,
+          operation: SANITY_WEBHOOK_OPERATION.UPDATE,
+          before: unlinkedBefore,
+          after: unlinkedAfter,
+        },
+      ],
+    ]);
+  });
+
+  it('purges nothing itself for a Sanity site', async () => {
+    await removeSampleContentAction(MOCK_TENANT_ID);
+
+    expect(revalidateContent).not.toHaveBeenCalled();
+  });
+
+  it('purges a changed copy whose language is null', async () => {
+    const removedCopy = { ...mockLinkDocument(), language: null };
+    answer({
+      ...MOCK_WORKER_RESULT,
+      changedPublishedCopies: [{ before: removedCopy }],
+    });
+
+    await removeSampleContentAction(MOCK_TENANT_ID);
+
+    expect(revalidateContent).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ operation: SANITY_WEBHOOK_OPERATION.DELETE }),
+    );
+  });
+
+  it('keeps a finished removal and logs when the changed copies cannot be read', async () => {
+    answer({ ...MOCK_WORKER_RESULT, changedPublishedCopies: [{}] });
+
+    const result = await removeSampleContentAction(MOCK_TENANT_ID);
+
+    expect(result).toMatchObject({ outcome: ACTION_OUTCOME.SUCCESS });
+    expect(revalidateContent).not.toHaveBeenCalled();
+    expect(loggerErrorMock).toHaveBeenCalledExactlyOnceWith(
+      SAMPLE_CONTENT_LOG.CHANGED_COPIES_INVALID,
+      { tenantId: MOCK_TENANT_ID },
+    );
   });
 
   it('names a document type it does not know as a plain sample', async () => {

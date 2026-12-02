@@ -82,8 +82,9 @@ Map each changed file to its workspace and read its imports against `CLAUDE.md`
 
 - No `any`; `unknown` is narrowed; `strict` and `noUncheckedIndexedAccess`
   (`configs/tsconfig/base.json`) honoured.
-- Content shapes come from `packages/config/src/sanity/generated/types.ts`,
-  never hand-redeclared. `@shinefold/ui` defines its own prop types and imports no
+- Content shapes come from
+  `packages/config/src/content-model/generated/content-types.ts`, never
+  hand-redeclared. `@shinefold/ui` defines its own prop types and imports no
   service view-model.
 - A schema change commits its `pnpm typegen` output and updates `service`. An
   existing-shape change carries a migration or rules one out explicitly; a

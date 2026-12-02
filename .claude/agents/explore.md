@@ -64,7 +64,7 @@ SPEC.md      architecture core — layer contracts, data flow, cross-cutting rul
 - `SPEC.md` and `docs/context/*.md` (`content-model`, `data-flow`,
   `surfaces-and-routing`, …) — read before concluding something does not exist.
 - `docs/features/<feature>.md` — the per-feature reference, where one exists.
-- `packages/config/src/sanity/generated/types.ts` — every content shape (grep
+- `packages/config/src/content-model/generated/content-types.ts` — every content shape (grep
   it; see below).
 - `packages/service/src/index.ts` — the whole data-access surface.
 - `packages/ui/COMPONENTS.md` — generated index of every `@shinefold/ui` component
