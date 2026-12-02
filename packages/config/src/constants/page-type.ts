@@ -11,6 +11,11 @@ type TTranslatedPage = { type: TPageType; kind: TDocumentKind };
 
 export const POST_PAGE_TYPE = 'page_post' satisfies TPageType;
 
+export const PERSON_TYPE = 'person' satisfies Extract<
+  AllSanitySchemaTypes,
+  { _type: string }
+>['_type'];
+
 export const TEMPLATE_TYPE_PREFIX = 'template_';
 
 export const TRANSLATED_PAGES: readonly TTranslatedPage[] = [
