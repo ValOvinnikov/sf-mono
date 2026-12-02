@@ -1,4 +1,7 @@
-import { filledLocalizedStringField } from '@shinefold/config/content-model/fields';
+import {
+  filledLocalizedStringField,
+  localizedImageField,
+} from '@shinefold/config/content-model/fields';
 import {
   contentType,
   field,
@@ -9,14 +12,10 @@ import { listedTextType } from '@shinefold/config/content-model/rich-text/listed
 import { CONTENT_RULE, CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 
 import { secondaryCtaButtonType } from './cta-buttons';
-import { localizedImageWithAltType } from './images';
 
 const headingField = filledLocalizedStringField('heading');
 
-const imageField = field.named(localizedImageWithAltType.name, {
-  name: 'image',
-  rules: [rule.required()],
-});
+const imageField = localizedImageField({ rules: [rule.required()] });
 
 export const featureHighlightType = contentType({
   name: 'featureHighlight',

@@ -1,10 +1,8 @@
 import { articleContentField } from '@shinefold/config/content-model/fields';
-import { validateContentValue } from '@shinefold/config/content-model/validate';
 import {
-  buildSeededDatasets,
   collectNestedObjects,
-  mockSeededContext,
-} from '@shinefold/config/testing/content-model/seeded-content';
+  mockSeededValueCases,
+} from '@shinefold/config/testing/content-model/seeded-values';
 import { hasLength, isString } from '@shinefold/utils/primitives';
 
 import { richTextContentTypes } from './registry';
@@ -20,38 +18,26 @@ const findLocalizedRichText = (type: unknown) =>
       isString(type) && toLocalizedValueType(name) === type.toLowerCase(),
   );
 
-const SEEDED_CASES = buildSeededDatasets().map((dataset) => ({
-  name: dataset.name,
-  dataset,
-  texts: [
-    ...dataset.documents
-      .flatMap(collectNestedObjects)
-      .flatMap(({ _type: type, value }) => {
-        const richText = findLocalizedRichText(type);
+const SEEDED_CASES = mockSeededValueCases((document) => [
+  ...collectNestedObjects(document).flatMap(({ _type: type, value }) => {
+    const richText = findLocalizedRichText(type);
 
-        return richText ? [{ type: richText.name, value }] : [];
-      }),
-    ...dataset.documents.flatMap((document) =>
-      'type' in contentField && document[contentField.name]
-        ? [{ type: contentField.type, value: document[contentField.name] }]
-        : [],
-    ),
-  ],
-}));
+    return richText ? [{ type: richText.name, value }] : [];
+  }),
+  ...('type' in contentField && document[contentField.name]
+    ? [{ type: contentField.type, value: document[contentField.name] }]
+    : []),
+]);
 
 describe('richTextContentTypes', () => {
   it.each(SEEDED_CASES)(
-    'accepts every rich-text value seeded for $name',
-    ({ dataset, texts }) => {
-      expect(
-        texts.flatMap(({ type, value }) =>
-          validateContentValue(type, value, mockSeededContext(dataset)),
-        ),
-      ).toEqual([]);
+    'accepts every rich-text value seeded for $case',
+    ({ problems }) => {
+      expect(problems).toEqual([]);
     },
   );
 
   it('meets rich-text values in the seeded content', () => {
-    expect(SEEDED_CASES.every(({ texts }) => hasLength(texts))).toBe(true);
+    expect(SEEDED_CASES.every(({ seeded }) => hasLength(seeded))).toBe(true);
   });
 });

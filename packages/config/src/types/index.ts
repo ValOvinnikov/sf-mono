@@ -13,6 +13,7 @@ export * from './oauth-credentials';
 export * from './outcome';
 export * from './page-module';
 export * from './post-summary';
+export * from './preview-frame-message';
 
 export type TMaybeUndefined<T> = T | undefined;
 
