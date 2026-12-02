@@ -521,6 +521,7 @@
     "ownerNotSignedInYet": "<time>{date}</time>, aún no ha iniciado sesión",
     "contentWorkspaceCardTitle": "Espacio de contenido",
     "platformBadge": "plataforma",
+    "contentSourceLabel": "Origen del contenido",
     "sanityProjectLabel": "Proyecto de Sanity",
     "datasetLabel": "Dataset",
     "readTokenLabel": "Token de lectura",
@@ -1579,22 +1580,22 @@
     "queuedRunBody": "Los pasos empiezan cuando el flujo de trabajo recoge la ejecución y termina de prepararse, normalmente en uno o dos minutos.",
     "queuedRunElapsed": "{elapsed} en espera",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Falta un permiso para completar este paso",
         "body": "Las credenciales de aprovisionamiento no tienen permiso para lo que requiere este paso, a menudo invitar a un miembro del proyecto o conceder acceso. Puede que haya que completarlo manualmente en el panel de Sanity Manage o de Vercel.",
         "nextStep": "Conceda el permiso que falta y vuelva a intentarlo."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Ya lo usa otro cliente",
         "body": "Algo que este paso intenta crear (un identificador de proyecto, una invitación por correo o un dominio) ya está reclamado en otro lugar.",
         "nextStep": "Resuelva el conflicto y vuelva a intentarlo."
       },
-      "network": {
+      "NETWORK": {
         "headline": "No se pudo contactar con el servicio de aprovisionamiento",
         "body": "La solicitud a Sanity o Vercel superó el tiempo de espera o la conexión se interrumpió antes de terminar. Suele ser algo temporal.",
         "nextStep": "Espere un momento y vuelva a intentarlo."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Este paso ha fallado",
         "body": "El aprovisionamiento ha encontrado un error que aún no se reconoce. Los detalles técnicos de abajo pueden ayudar a diagnosticarlo.",
         "nextStep": "Vuelva a intentarlo o revise los detalles técnicos antes de pedir ayuda."
@@ -1617,22 +1618,22 @@
     },
     "failedStepLabel": "Falló al ejecutar «{step}».",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Falta un permiso para completar este paso",
         "body": "Las credenciales de desmontaje no tienen permiso para lo que requiere este paso, a menudo revocar un token o quitar a un miembro del proyecto. Puede que haya que completarlo manualmente en el panel de Sanity Manage o de Vercel.",
         "nextStep": "Conceda el permiso que falta y vuelva a lanzar el desmontaje."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Ya se usa en otro lugar",
         "body": "Algo que este paso intenta quitar o reasignar (una asignación de dominio, un token) ya está reclamado o referenciado en otro lugar.",
         "nextStep": "Resuelva el conflicto y vuelva a lanzar el desmontaje."
       },
-      "network": {
+      "NETWORK": {
         "headline": "No se pudo contactar con el servicio de desmontaje",
         "body": "La solicitud a Sanity o Vercel superó el tiempo de espera o la conexión se interrumpió antes de terminar. Suele ser algo temporal.",
         "nextStep": "Espere un momento y vuelva a lanzar el desmontaje."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Este paso ha fallado",
         "body": "El desmontaje ha encontrado un error que aún no se reconoce. Los detalles técnicos de abajo pueden ayudar a diagnosticarlo.",
         "nextStep": "Vuelva a lanzar el desmontaje o revise los detalles técnicos antes de pedir ayuda."

@@ -521,6 +521,7 @@
     "ownerNotSignedInYet": "<time>{date}</time>, pas encore connecté",
     "contentWorkspaceCardTitle": "Espace de contenu",
     "platformBadge": "plateforme",
+    "contentSourceLabel": "Source du contenu",
     "sanityProjectLabel": "Projet Sanity",
     "datasetLabel": "Dataset",
     "readTokenLabel": "Jeton de lecture",
@@ -1579,22 +1580,22 @@
     "queuedRunBody": "Les étapes commencent dès que le workflow prend en charge l’exécution et termine sa préparation, généralement en une à deux minutes.",
     "queuedRunElapsed": "En attente depuis {elapsed}",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Autorisation manquante pour terminer cette étape",
         "body": "Les identifiants de provisionnement ne permettent pas d'effectuer ce que requiert cette étape — souvent inviter un membre du projet ou accorder un accès. Il peut être nécessaire de la terminer manuellement dans Sanity Manage ou le tableau de bord Vercel.",
         "nextStep": "Accordez l'autorisation manquante, puis réessayez."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Déjà utilisé par un autre locataire",
         "body": "Un élément que cette étape tente de créer — un identifiant de projet, une invitation par e-mail ou un domaine — est déjà utilisé ailleurs.",
         "nextStep": "Résolvez le conflit, puis réessayez."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Impossible de joindre le service de provisionnement",
         "body": "La requête vers Sanity ou Vercel a expiré, ou la connexion a été interrompue avant la fin. Ce problème est souvent temporaire.",
         "nextStep": "Patientez un instant, puis réessayez."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Cette étape a échoué",
         "body": "Le provisionnement a rencontré une erreur qui n'est pas encore reconnue. Les détails techniques ci-dessous peuvent aider à la diagnostiquer.",
         "nextStep": "Réessayez, ou consultez les détails techniques avant de demander de l'aide."
@@ -1617,22 +1618,22 @@
     },
     "failedStepLabel": "Échec pendant l'étape « {step} ».",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Autorisation manquante pour terminer cette étape",
         "body": "Les identifiants de démantèlement ne permettent pas d'effectuer ce que requiert cette étape — souvent révoquer un jeton ou retirer un membre du projet. Il peut être nécessaire de la terminer manuellement dans Sanity Manage ou le tableau de bord Vercel.",
         "nextStep": "Accordez l'autorisation manquante, puis relancez le démantèlement."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Déjà utilisé ailleurs",
         "body": "Un élément que cette étape tente de supprimer ou de réattribuer — un mappage de domaine, un jeton — est déjà utilisé ou référencé ailleurs.",
         "nextStep": "Résolvez le conflit, puis relancez le démantèlement."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Impossible de joindre le service de démantèlement",
         "body": "La requête vers Sanity ou Vercel a expiré, ou la connexion a été interrompue avant la fin. Ce problème est souvent temporaire.",
         "nextStep": "Patientez un instant, puis relancez le démantèlement."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Cette étape a échoué",
         "body": "Le démantèlement a rencontré une erreur qui n'est pas encore reconnue. Les détails techniques ci-dessous peuvent aider à la diagnostiquer.",
         "nextStep": "Relancez le démantèlement, ou consultez les détails techniques avant de demander de l'aide."

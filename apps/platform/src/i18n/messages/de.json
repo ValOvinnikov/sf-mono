@@ -521,6 +521,7 @@
     "ownerNotSignedInYet": "<time>{date}</time>, noch nicht angemeldet",
     "contentWorkspaceCardTitle": "Inhaltsbereich",
     "platformBadge": "Plattform",
+    "contentSourceLabel": "Inhaltsquelle",
     "sanityProjectLabel": "Sanity-Projekt",
     "datasetLabel": "Dataset",
     "readTokenLabel": "Lese-Token",
@@ -1579,22 +1580,22 @@
     "queuedRunBody": "Die Schritte beginnen, sobald der Workflow den Lauf übernommen und seine Einrichtung abgeschlossen hat, meist innerhalb von ein bis zwei Minuten.",
     "queuedRunElapsed": "Wartet seit {elapsed}",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Fehlende Berechtigung für diesen Schritt",
         "body": "Die Zugangsdaten für die Bereitstellung dürfen nicht ausführen, was dieser Schritt benötigt — häufig das Einladen eines Projektmitglieds oder das Erteilen von Zugriff. Eventuell muss er manuell in Sanity Manage oder im Vercel-Dashboard abgeschlossen werden.",
         "nextStep": "Erteilen Sie die fehlende Berechtigung und versuchen Sie es dann erneut."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Bereits von einem anderen Mandanten verwendet",
         "body": "Etwas, das dieser Schritt anlegen möchte — ein Projekt-Handle, eine E-Mail-Einladung oder eine Domain — ist bereits anderweitig vergeben.",
         "nextStep": "Lösen Sie den Konflikt und versuchen Sie es dann erneut."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Bereitstellungsdienst nicht erreichbar",
         "body": "Die Anfrage an Sanity oder Vercel hat das Zeitlimit überschritten oder die Verbindung wurde vorzeitig getrennt. Das ist oft nur vorübergehend.",
         "nextStep": "Warten Sie einen Moment und versuchen Sie es dann erneut."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Dieser Schritt ist fehlgeschlagen",
         "body": "Bei der Bereitstellung ist ein noch unbekannter Fehler aufgetreten. Die technischen Details unten können bei der Diagnose helfen.",
         "nextStep": "Versuchen Sie es erneut oder prüfen Sie die technischen Details, bevor Sie um Hilfe bitten."
@@ -1617,22 +1618,22 @@
     },
     "failedStepLabel": "Fehlgeschlagen bei „{step}“.",
     "errorKind": {
-      "permission": {
+      "PERMISSION": {
         "headline": "Fehlende Berechtigung für diesen Schritt",
         "body": "Die Zugangsdaten für den Rückbau dürfen nicht ausführen, was dieser Schritt benötigt — häufig das Widerrufen eines Tokens oder das Entfernen eines Projektmitglieds. Eventuell muss er manuell in Sanity Manage oder im Vercel-Dashboard abgeschlossen werden.",
         "nextStep": "Erteilen Sie die fehlende Berechtigung und starten Sie den Rückbau dann erneut."
       },
-      "duplicate": {
+      "DUPLICATE": {
         "headline": "Bereits anderweitig in Verwendung",
         "body": "Etwas, das dieser Schritt entfernen oder neu zuweisen möchte — eine Domain-Zuordnung, ein Token — ist bereits anderweitig vergeben oder referenziert.",
         "nextStep": "Lösen Sie den Konflikt und starten Sie den Rückbau dann erneut."
       },
-      "network": {
+      "NETWORK": {
         "headline": "Rückbaudienst nicht erreichbar",
         "body": "Die Anfrage an Sanity oder Vercel hat das Zeitlimit überschritten oder die Verbindung wurde vorzeitig getrennt. Das ist oft nur vorübergehend.",
         "nextStep": "Warten Sie einen Moment und starten Sie den Rückbau dann erneut."
       },
-      "unknown": {
+      "UNKNOWN": {
         "headline": "Dieser Schritt ist fehlgeschlagen",
         "body": "Beim Rückbau ist ein noch unbekannter Fehler aufgetreten. Die technischen Details unten können bei der Diagnose helfen.",
         "nextStep": "Starten Sie den Rückbau erneut oder prüfen Sie die technischen Details, bevor Sie um Hilfe bitten."

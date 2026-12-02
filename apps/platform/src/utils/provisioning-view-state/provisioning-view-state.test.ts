@@ -1,3 +1,4 @@
+import { PROVISIONING_ERROR_KIND } from '@platform/constants/provisioning';
 import {
   MOCK_RUN_PLUS_1_MIN_AT,
   MOCK_RUN_PLUS_2_MIN_AT,
@@ -8,6 +9,7 @@ import {
   mockMapDomainFailedProvisioningSteps,
 } from '@platform/testing/tenants/fixtures';
 import {
+  CONTENT_SOURCE,
   ELEVATE_TENANT_OWNER_OUTCOME,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
@@ -17,9 +19,15 @@ import type { TProvisioningRun } from '@shinefold/db/schema/tenants';
 
 import { provisioningViewState } from './provisioning-view-state';
 
+const { SANITY, POSTGRES } = CONTENT_SOURCE;
 const { PROVISIONING, FAILED, PENDING, READY } = TENANT_PROVISIONING_STATUS;
-const { SANITY_PROJECT, SEED_CONTENT, OWNER_ELEVATION } =
-  TENANT_PROVISIONING_STEP;
+const {
+  SANITY_PROJECT,
+  SEED_CONTENT,
+  MAP_DOMAIN,
+  VERIFY_CONTENT,
+  OWNER_ELEVATION,
+} = TENANT_PROVISIONING_STEP;
 const STEP_STATUS = TENANT_PROVISIONING_STEP_STATUS;
 const MOCK_NETWORK_ERROR = 'fetch failed';
 const MOCK_DOMAINS_API_ERROR = 'Vercel Domains API returned 500';
@@ -35,13 +43,14 @@ describe(provisioningViewState, () => {
       ['has not reported yet', mockIdleProvisioningSteps()],
       ['provisioningSteps is null', null],
     ])('is undefined when %s', (_label, provisioningSteps) => {
-      const state = provisioningViewState(provisioningSteps, PENDING);
+      const state = provisioningViewState(SANITY, provisioningSteps, PENDING);
 
       expect(state.ownerElevationOutcome).toBeUndefined();
     });
 
     it('reads the detail off the OWNER_ELEVATION step once reported', () => {
       const state = provisioningViewState(
+        SANITY,
         {
           ...mockIdleProvisioningSteps(),
           [OWNER_ELEVATION]: {
@@ -59,6 +68,7 @@ describe(provisioningViewState, () => {
 
     it('leaves a ready tenant ready whatever the owner elevation outcome', () => {
       const state = provisioningViewState(
+        SANITY,
         {
           ...mockDoneProvisioningSteps(),
           [OWNER_ELEVATION]: {
@@ -82,6 +92,7 @@ describe(provisioningViewState, () => {
         finishedAt: MOCK_RUN_PLUS_1_MIN_AT,
       };
       const state = provisioningViewState(
+        SANITY,
         { ...mockIdleProvisioningSteps(), run },
         PENDING,
       );
@@ -91,6 +102,7 @@ describe(provisioningViewState, () => {
 
     it('exposes stepUpdatedAt in core step order', () => {
       const state = provisioningViewState(
+        SANITY,
         {
           ...mockIdleProvisioningSteps(),
           [SANITY_PROJECT]: {
@@ -108,7 +120,11 @@ describe(provisioningViewState, () => {
 
   describe('status derivation', () => {
     it('reports allIdle and IDLE overall status when every step is idle', () => {
-      const state = provisioningViewState(mockIdleProvisioningSteps(), PENDING);
+      const state = provisioningViewState(
+        SANITY,
+        mockIdleProvisioningSteps(),
+        PENDING,
+      );
 
       expect(state.allIdle).toBe(true);
       expect(state.isOverallFailed).toBe(false);
@@ -125,6 +141,7 @@ describe(provisioningViewState, () => {
       'reports a failure and classifies its error when %s',
       (_label, steps) => {
         const state = provisioningViewState(
+          SANITY,
           {
             ...mockIdleProvisioningSteps(),
             ...steps,
@@ -138,12 +155,13 @@ describe(provisioningViewState, () => {
 
         expect(state.isOverallFailed).toBe(true);
         expect(state.failedStepError).toBe(MOCK_NETWORK_ERROR);
-        expect(state.errorKind).toBe('network');
+        expect(state.errorKind).toBe(PROVISIONING_ERROR_KIND.NETWORK);
       },
     );
 
     it('ignores a stale FAILED step while provisioningStatus is non-terminal', () => {
       const state = provisioningViewState(
+        SANITY,
         {
           ...mockIdleProvisioningSteps(),
           [SANITY_PROJECT]: {
@@ -161,6 +179,7 @@ describe(provisioningViewState, () => {
 
     it('masks a stale FAILED step and reports RUNNING once a retry is PROVISIONING', () => {
       const state = provisioningViewState(
+        SANITY,
         mockMapDomainFailedProvisioningSteps(MOCK_DOMAINS_API_ERROR),
         PROVISIONING,
       );
@@ -174,6 +193,7 @@ describe(provisioningViewState, () => {
 
     it('keeps a step FAILED in displayStepStatuses once the tenant is FAILED', () => {
       const state = provisioningViewState(
+        SANITY,
         mockMapDomainFailedProvisioningSteps(MOCK_DOMAINS_API_ERROR),
         FAILED,
       );
@@ -213,6 +233,7 @@ describe(provisioningViewState, () => {
       'is $isAwaitingRunner when $name',
       ({ run, status, isAwaitingRunner }) => {
         const state = provisioningViewState(
+          SANITY,
           { ...mockIdleProvisioningSteps(), run },
           status,
         );
@@ -220,5 +241,43 @@ describe(provisioningViewState, () => {
         expect(state.isAwaitingRunner).toBe(isAwaitingRunner);
       },
     );
+  });
+
+  describe('a Postgres tenant', () => {
+    it('reads only the three steps it runs, domain then content then verify', () => {
+      const state = provisioningViewState(
+        POSTGRES,
+        {
+          ...mockIdleProvisioningSteps(),
+          [MAP_DOMAIN]: { status: STEP_STATUS.DONE },
+          [SEED_CONTENT]: { status: STEP_STATUS.DONE },
+          [VERIFY_CONTENT]: { status: STEP_STATUS.RUNNING },
+        },
+        PROVISIONING,
+      );
+
+      expect(state.stepKeys).toEqual([
+        MAP_DOMAIN,
+        SEED_CONTENT,
+        VERIFY_CONTENT,
+      ]);
+      expect(state.stepStatuses).toEqual([
+        STEP_STATUS.DONE,
+        STEP_STATUS.DONE,
+        STEP_STATUS.RUNNING,
+      ]);
+    });
+
+    it('reports the failed step error from its own steps', () => {
+      const state = provisioningViewState(
+        POSTGRES,
+        mockMapDomainFailedProvisioningSteps(MOCK_DOMAINS_API_ERROR),
+        FAILED,
+      );
+
+      expect(state.isOverallFailed).toBe(true);
+      expect(state.displayStepStatuses[0]).toBe(STEP_STATUS.FAILED);
+      expect(state.failedStepError).toBe(MOCK_DOMAINS_API_ERROR);
+    });
   });
 });
