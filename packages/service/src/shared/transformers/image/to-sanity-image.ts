@@ -35,6 +35,15 @@ function toHotspot(
   return { x: raw.x, y: raw.y, height: raw.height, width: raw.width };
 }
 
+function toFocalPointHotspot(
+  metadata: NonNullable<TRawSanityImageInput['asset']>['metadata'],
+): TMaybeUndefined<ISanityImageHotspot> {
+  const focalPoint = metadata?.focalPoint;
+  if (!focalPoint) return undefined;
+
+  return { x: focalPoint.x, y: focalPoint.y, height: 1, width: 1 };
+}
+
 function toCrop(
   raw: TRawSanityImageInput['crop'],
 ): TMaybeUndefined<ISanityImageCrop> {
@@ -79,14 +88,15 @@ export function toSanityImage(
   raw: TRawSanityImageInput | null | undefined,
 ): TMaybeUndefined<ISanityImage> {
   if (!raw?.asset) return undefined;
+  const { _id, url, metadata } = raw.asset;
 
   return {
-    assetId: raw.asset._id,
-    url: raw.asset.url,
+    assetId: _id,
+    url,
     alt: raw.alt ?? '',
-    hotspot: toHotspot(raw.hotspot),
+    hotspot: toHotspot(raw.hotspot) ?? toFocalPointHotspot(metadata),
     crop: toCrop(raw.crop),
-    lqip: raw.asset.metadata?.lqip ?? undefined,
-    dimensions: toDimensions(raw.asset.metadata),
+    lqip: metadata?.lqip ?? undefined,
+    dimensions: toDimensions(metadata),
   };
 }

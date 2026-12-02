@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { MOCK_IMAGE_FOCAL_POINT } from '@shinefold/service/testing/shared/image';
 import { mockStoreAssetRow } from '@shinefold/service/testing/store/fixtures';
 
 import { toStoreImageAsset } from './to-store-image-asset';
@@ -33,6 +34,14 @@ describe(toStoreImageAsset, () => {
           aspectRatio: 1.5,
         },
       },
+    });
+  });
+
+  it("carries the row's focal point in the asset's metadata", () => {
+    const row = mockStoreAssetRow({ focalPoint: MOCK_IMAGE_FOCAL_POINT });
+
+    expect(toStoreImageAsset(row).metadata).toMatchObject({
+      focalPoint: MOCK_IMAGE_FOCAL_POINT,
     });
   });
 });
