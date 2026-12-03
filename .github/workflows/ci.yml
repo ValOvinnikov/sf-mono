@@ -93,8 +93,9 @@ jobs:
       # any of them changing drops `--affected`, so turbo's own detection is
       # not the only thing standing between a root change and a skipped task.
       # `test-full` adds what Vitest's import graph cannot see — a workspace
-      # manifest, tsconfig, vitest config, setup file or `__mocks__` file — so
-      # the Test job runs every suite rather than only the changed files' tests.
+      # manifest, tsconfig, vitest config, setup file, `__mocks__` file or a
+      # file a test reads from disk — so the Test job runs every suite rather
+      # than only the changed files' tests.
       # With `full`, no pull-request base, or when this file changes, every
       # output is set, so a gated check runs rather than skipping and reading
       # as passed.
@@ -138,7 +139,7 @@ jobs:
                   test_full=true ;;
               esac
               case "${file}" in
-                */package.json | tsconfig*.json | */tsconfig*.json | */vitest.config.* | */vitest-setup.ts | */test-setup.ts | */src/testing/*setup.ts | */src/testing/rtl-cleanup.ts | */__mocks__/*)
+                */package.json | tsconfig*.json | */tsconfig*.json | */vitest.config.* | */vitest-setup.ts | */test-setup.ts | */src/testing/*setup.ts | */src/testing/rtl-cleanup.ts | */__mocks__/* | docs/brand/*)
                   test_full=true ;;
               esac
               case "${file}" in

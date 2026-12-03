@@ -137,8 +137,9 @@ head against its base (merge-base, triple-dot) with no install, setting six
 - `test-full` — everything `full` covers, plus what Vitest's import graph
   cannot see: a workspace `package.json`, any `tsconfig*.json`, a
   `vitest.config.*`, a test setup file (`vitest-setup.ts`, `test-setup.ts`,
-  `src/testing/*setup.ts`, `src/testing/rtl-cleanup.ts`) or a `__mocks__/`
-  file. The Test job runs every suite in full when it is set, and otherwise
+  `src/testing/*setup.ts`, `src/testing/rtl-cleanup.ts`), a `__mocks__/`
+  file, or `docs/brand/**` (the logo SVGs `@shinefold/utils`' logo test reads
+  from disk). The Test job runs every suite in full when it is set, and otherwise
   only the changed files' tests (see "PR tests run only what a change
   reaches" below).
 - `studio` — `packages/studio/**`, `packages/config/**`, `packages/utils/**` or
@@ -228,7 +229,16 @@ changed since the merge-base (`git diff <base>...HEAD`). Every package's
 `exports` point at `src/`, and the vitest configs alias `@shinefold/*` to
 source, so a change in a shared package selects the tests in every workspace
 that imports it. A workspace with no reached test file prints "No affected
-test files found" and exits 0. Vitest's own `forceRerunTriggers`
+test files found" and exits 0. **A test that reads a file from disk must
+import it or have its path in `test-full`**: `readFileSync` is invisible to
+the import graph, so a PR changing only that file would run none of the
+tests that check it. Import CSS or source as text with `?raw` (the shared
+preset passes `?raw` CSS through), or read a package's sources through
+`import.meta.glob` with `query: '?raw'`, as `@shinefold/email`'s client-safe
+entry-point guard does. `--changed` reaches every affected workspace's `test`
+script, and `@shinefold/eslint-config`'s `node --test` rejects it; that is
+safe only because nothing makes that package affected except a `configs/**`
+change, which sets `test-full`. Vitest's own `forceRerunTriggers`
 (`**/package.json`, `**/{vitest,vite}.config.*`) also run a whole suite, but
 `test-full` covers them before Vitest is reached. The full suite still runs
 on `test-full`, in the Full gate (`full: true`, which Deploy Production
