@@ -144,27 +144,27 @@ describe(tenantNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links Pages, then More, to the tenant on a Postgres site', () => {
+  it('puts Pages, Media then More in a Postgres site’s Content section', () => {
     const [, postgresContent] = tenantNavSections(
       t,
       MOCK_TENANT_ID,
       MOCK_TENANT_NAME,
       { ...EVERY_PLAN_PAGE, ...WITH_CONTENT_EDITOR },
     );
+    const [pages, media, more, ...rest] = postgresContent!.items;
 
     expect(postgresContent!.label).toBe(t('contentSectionLabel'));
-    expect(
-      postgresContent!.items.map(({ label, href }) => ({ label, href })),
-    ).toEqual([
-      {
-        label: t('contentPages'),
-        href: adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.PAGES),
-      },
-      {
-        label: t('contentMore'),
-        href: adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
-      },
-    ]);
+    expect(pages?.label).toBe(t('contentPages'));
+    expect(pages?.href).toBe(
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.PAGES),
+    );
+    expect(media?.label).toBe(t('contentMedia'));
+    expect(media?.href).toBe(adminRoutes.tenantMedia(MOCK_TENANT_ID));
+    expect(more?.label).toBe(t('contentMore'));
+    expect(more?.href).toBe(
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
+    );
+    expect(rest).toEqual([]);
   });
 
   it('lists every Configuration destination, Look through Subscribers', () => {

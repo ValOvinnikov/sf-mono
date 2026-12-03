@@ -1,0 +1,57 @@
+import { MEDIA_LIST_SEARCH_PARAM } from '@platform/constants/media';
+import {
+  firstSearchParam,
+  parseListSearch,
+} from '@platform/utils/list-search-param/list-search-param';
+import { parsePage } from '@platform/utils/pagination/pagination';
+import { MEDIA_SORT, type TMediaSort } from '@shinefold/config/constants';
+import type { TSearchParam } from '@shinefold/config/types';
+import type { TValueOf } from '@shinefold/config/utils';
+import { z } from 'zod';
+
+export type TMediaListQuery = {
+  search: string;
+  sort: TMediaSort;
+  page: number;
+  image?: string;
+};
+
+export type TMediaListSearchParams = Partial<
+  Record<TValueOf<typeof MEDIA_LIST_SEARCH_PARAM>, TSearchParam>
+>;
+
+const sortSchema = z.enum(MEDIA_SORT).catch(MEDIA_SORT.NEWEST);
+
+const imageSchema = z.string().trim().min(1).optional().catch(undefined);
+
+export const parseMediaListQuery = ({
+  search,
+  sort,
+  page,
+  image,
+}: TMediaListSearchParams): TMediaListQuery => ({
+  search: parseListSearch(search),
+  sort: sortSchema.parse(firstSearchParam(sort)),
+  page: parsePage(firstSearchParam(page)),
+  image: imageSchema.parse(firstSearchParam(image)),
+});
+
+export const mediaListHref = (
+  basePath: string,
+  {
+    search = '',
+    sort = MEDIA_SORT.NEWEST,
+    page = 1,
+    image,
+  }: Partial<TMediaListQuery> = {},
+): string => {
+  const params = new URLSearchParams();
+  if (search) params.set(MEDIA_LIST_SEARCH_PARAM.SEARCH, search);
+  if (sort !== MEDIA_SORT.NEWEST)
+    params.set(MEDIA_LIST_SEARCH_PARAM.SORT, sort);
+  if (page > 1) params.set(MEDIA_LIST_SEARCH_PARAM.PAGE, String(page));
+  if (image) params.set(MEDIA_LIST_SEARCH_PARAM.IMAGE, image);
+  const query = params.toString();
+
+  return query ? `${basePath}?${query}` : basePath;
+};

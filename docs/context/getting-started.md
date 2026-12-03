@@ -121,6 +121,8 @@ grants their roles, replaces each one's session, and prints every token once:
 - a site reader for each `--tenant`, and an editor on the first one;
 - with `--postgres-tenant=<domain>`, an editor on the Postgres QA site, which
   gets no reader;
+- a QA owner for each `--tenant` and the Postgres QA site,
+  `qa.owner.<domain with dots as dashes>@shinefold.test`;
 - `qa.siteless@shinefold.test`, a platform user with no role and no site, who
   lands on onboarding.
 
@@ -131,11 +133,9 @@ again. A run that finds such a site also needs that tool's variables
 `TENANT_ROOT_DOMAIN`, `WEB_APP_URL` and `SITE_CONFIG_REVALIDATE_SECRET`), and
 stops before seeding anyone else if a teardown fails.
 
-Each `--tenant` keeps its one existing owner: the script adds one platform
-session per owner account, printed against every QA tenant it owns, and leaves
-the owner's other sessions alone. An owner's earlier seeded tokens stay valid
-until they expire after 30 days: they look the same as the owner's own
-sessions, so a re-run cannot revoke them.
+Each QA owner becomes its site's only owner: the run removes every other
+account's owner membership on a QA site, and leaves that account's sessions
+and its other sites alone.
 
 ```bash
 set -a && source apps/web/.env.local && set +a
@@ -152,8 +152,7 @@ tenant with no owner account yet.
 The Postgres QA site is the `GROWTH_EN` fixture on a Growth tenant, with
 English its default language and Dutch live: move it with
 `db:set-content-source`, fill it with `db:seed-qa-tenant`, then pass it as
-`--postgres-tenant`. Its owner gets a platform session the way each
-`--tenant`'s owner does. The run refuses a site that is on Sanity, is not on
+`--postgres-tenant`. It gets a QA owner the way each `--tenant` does. The run refuses a site that is on Sanity, is not on
 Growth, or does not have English default and Dutch live.
 
 To check the content ceiling, fill a Postgres QA site with draft pages and
@@ -200,12 +199,12 @@ previous one afterwards. Set each value from the seed's output, then run:
 ```bash
 export PLATFORM_E2E_URL=<dev platform origin>
 export PLATFORM_E2E_OPERATOR_TOKEN=<PLATFORM token of qa.admin@shinefold.test>
-export PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain> PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its owner's token>
-export PLATFORM_E2E_FREE_DOMAIN=<FREE domain> PLATFORM_E2E_FREE_OWNER_TOKEN=<its owner's token>
-export PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain> PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its owner's token>
+export PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain> PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its QA owner's token>
+export PLATFORM_E2E_FREE_DOMAIN=<FREE domain> PLATFORM_E2E_FREE_OWNER_TOKEN=<its QA owner's token>
+export PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain> PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its QA owner's token>
 export PLATFORM_E2E_SITELESS_TOKEN=<PLATFORM token of qa.siteless@shinefold.test>
 export PLATFORM_E2E_POSTGRES_DOMAIN=<Postgres QA domain>
-export PLATFORM_E2E_POSTGRES_OWNER_TOKEN=<its owner's token> PLATFORM_E2E_POSTGRES_EDITOR_TOKEN=<its editor's token>
+export PLATFORM_E2E_POSTGRES_OWNER_TOKEN=<its QA owner's token> PLATFORM_E2E_POSTGRES_EDITOR_TOKEN=<its editor's token>
 ```
 
 ```bash

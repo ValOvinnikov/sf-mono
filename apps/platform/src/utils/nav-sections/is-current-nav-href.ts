@@ -23,6 +23,7 @@ const isInsideContent = (href: string, pathname: string) => {
   return (
     !isUndefined(base) &&
     pathname.startsWith(base) &&
+    !pathname.startsWith(`${base}${CONTENT_SECTION.MEDIA}`) &&
     !isAtOrBelow(`${base}${CONTENT_SECTION.PAGES}`, pathname)
   );
 };

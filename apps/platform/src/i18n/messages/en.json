@@ -40,7 +40,8 @@
     "contentEditor": "Edit content",
     "contentList": "Content",
     "contentSiteDetails": "Site details",
-    "contentPages": "Pages"
+    "contentPages": "Pages",
+    "contentMedia": "Media"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -278,7 +279,8 @@
     "supportSectionLabel": "Support",
     "help": "Help",
     "contentMore": "More",
-    "contentPages": "Pages"
+    "contentPages": "Pages",
+    "contentMedia": "Media"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3114,6 +3116,10 @@
         "description": "Your site’s fixed pages, and the pages you add.",
         "newAction": "New page"
       },
+      "media": {
+        "name": "Media",
+        "description": "Images you can use anywhere on your site."
+      },
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
@@ -3175,6 +3181,39 @@
       "SAVED": "Draft saved {time}",
       "FAILED": "Couldn’t save",
       "retry": "Retry"
+    },
+    "media": {
+      "title": "Media",
+      "description": "Images you can use anywhere on your site.",
+      "upload": "Upload",
+      "searchLabel": "Search",
+      "sortLabel": "Sort",
+      "sorts": {
+        "NEWEST": "Newest first",
+        "OLDEST": "Oldest first",
+        "NAME": "Name",
+        "LARGEST": "Largest first"
+      },
+      "dropTitle": "Drop images here",
+      "dropLimit": "Up to {size} each",
+      "dropToUpload": "Drop to upload",
+      "uploading": "Uploading… {percent}%",
+      "processingUpload": "Processing…",
+      "dismiss": "Dismiss",
+      "uploaded": "{filename} uploaded.",
+      "uploadFailed": "Couldn't upload {filename}. Try again.",
+      "showing": "Showing {from, number}–{to, number} of {count, number}",
+      "emptyTitle": "No images yet.",
+      "emptyDescription": "Upload one to use it anywhere on your site.",
+      "noMatches": "No images match \"{search}\".",
+      "updating": "Updating images…",
+      "detailsLabel": "Image details",
+      "size": "Size",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Uploaded",
+      "uploadedBy": "{date}, by {name}",
+      "backToMedia": "Back to Media"
     }
   },
   "contentList": {

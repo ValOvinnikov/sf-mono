@@ -8,6 +8,7 @@ export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
   PAGES: 'pages',
+  MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',
   TAGS: 'tags',

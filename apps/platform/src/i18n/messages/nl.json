@@ -40,7 +40,8 @@
     "contentEditor": "Inhoud bewerken",
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
-    "contentPages": "Pagina’s"
+    "contentPages": "Pagina’s",
+    "contentMedia": "Media"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -278,7 +279,8 @@
     "supportSectionLabel": "Ondersteuning",
     "help": "Help",
     "contentMore": "Meer",
-    "contentPages": "Pagina’s"
+    "contentPages": "Pagina’s",
+    "contentMedia": "Media"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3114,6 +3116,10 @@
         "description": "De vaste pagina’s van je site, en de pagina’s die je toevoegt.",
         "newAction": "Nieuwe pagina"
       },
+      "media": {
+        "name": "Media",
+        "description": "Afbeeldingen die je overal op je site kunt gebruiken."
+      },
       "topics": {
         "name": "Onderwerpen",
         "description": "Groepeer berichten op onderwerp.",
@@ -3175,6 +3181,39 @@
       "SAVED": "Concept opgeslagen {time}",
       "FAILED": "Opslaan mislukt",
       "retry": "Opnieuw proberen"
+    },
+    "media": {
+      "title": "Media",
+      "description": "Afbeeldingen die je overal op je site kunt gebruiken.",
+      "upload": "Uploaden",
+      "searchLabel": "Zoeken",
+      "sortLabel": "Sorteren",
+      "sorts": {
+        "NEWEST": "Nieuwste eerst",
+        "OLDEST": "Oudste eerst",
+        "NAME": "Naam",
+        "LARGEST": "Grootste eerst"
+      },
+      "dropTitle": "Zet afbeeldingen hier neer",
+      "dropLimit": "Tot {size} per stuk",
+      "dropToUpload": "Neerzetten om te uploaden",
+      "uploading": "Uploaden… {percent}%",
+      "processingUpload": "Verwerken…",
+      "dismiss": "Sluiten",
+      "uploaded": "{filename} geüpload.",
+      "uploadFailed": "{filename} kon niet worden geüpload. Probeer het opnieuw.",
+      "showing": "{from, number}–{to, number} van {count, number}",
+      "emptyTitle": "Nog geen afbeeldingen.",
+      "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
+      "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
+      "updating": "Afbeeldingen bijwerken…",
+      "detailsLabel": "Afbeeldingsdetails",
+      "size": "Grootte",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Geüpload",
+      "uploadedBy": "{date}, door {name}",
+      "backToMedia": "Terug naar Media"
     }
   },
   "contentList": {

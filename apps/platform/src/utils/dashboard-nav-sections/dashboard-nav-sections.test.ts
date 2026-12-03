@@ -63,24 +63,24 @@ describe(dashboardNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links Pages, then More, on a Postgres site the viewer may edit', () => {
+  it('links Pages, Media then More in a Postgres site’s Content section', () => {
     const [, content] = dashboardNavSections(
       t,
       EVERY_PLAN_PAGE,
       WITH_CONTENT_EDITOR,
     );
+    const [pages, media, more, ...rest] = content!.items;
 
     expect(content!.label).toBe(t('contentSectionLabel'));
-    expect(content!.items.map(({ label, href }) => ({ label, href }))).toEqual([
-      {
-        label: t('contentPages'),
-        href: adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
-      },
-      {
-        label: t('contentMore'),
-        href: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
-      },
-    ]);
+    expect(pages?.label).toBe(t('contentPages'));
+    expect(pages?.href).toBe(
+      adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
+    );
+    expect(media?.label).toBe(t('contentMedia'));
+    expect(media?.href).toBe(adminRoutes.dashboardMedia());
+    expect(more?.label).toBe(t('contentMore'));
+    expect(more?.href).toBe(adminRoutes.dashboardContent(CONTENT_SECTION.MORE));
+    expect(rest).toEqual([]);
   });
 
   it('keeps the Studio and no More for a Sanity site, whatever the role', () => {

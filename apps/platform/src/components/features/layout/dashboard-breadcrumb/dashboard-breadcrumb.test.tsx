@@ -138,4 +138,17 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
     expect(pagesLink).not.toBeInTheDocument();
     expect(moreItem).not.toBeInTheDocument();
   });
+
+  it('names Media on its own, not under More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(adminRoutes.dashboardMedia());
+    setup();
+
+    const mediaItem = screen.getByText(
+      messages.contentEditor.sections.media.name,
+    );
+    const moreItem = screen.queryByText(more);
+
+    expect(mediaItem).toBeVisible();
+    expect(moreItem).not.toBeInTheDocument();
+  });
 });

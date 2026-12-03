@@ -19,7 +19,7 @@ import {
   type TImageDimensions,
 } from '@platform/server/uploads/read-sanitized-svg';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { isOutcomeRefused } from '@shinefold/config';
 import type { TMaybeNull } from '@shinefold/config/types';
@@ -53,7 +53,7 @@ export const inspectMediaFile = async (
   const read = await readImageUpload(
     file,
     uploadLimitBytes,
-    formatMegabytes(uploadLimitBytes),
+    formatByteSize(uploadLimitBytes),
   );
   if (!read.ok) {
     return isUnreadableRefusal(read.error)

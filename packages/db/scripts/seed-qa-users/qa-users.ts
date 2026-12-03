@@ -46,6 +46,7 @@ export function listQaUsers(
   postgresTenant?: TTenant,
 ): TQaUser[] {
   const [editorTenant] = tenants;
+  const everyTenant = [...tenants, postgresTenant].filter(isDefined);
 
   const operators = Object.values(ADMIN_ROLE).map((adminRole): TQaUser => ({
     email: qaEmail(adminRole),
@@ -59,5 +60,9 @@ export function listQaUsers(
     .filter(isDefined)
     .map((tenant) => tenantMember(tenant, MEMBERSHIP_ROLE.EDITOR));
 
-  return [...operators, ...readers, ...editors];
+  const owners = everyTenant.map((tenant) =>
+    tenantMember(tenant, MEMBERSHIP_ROLE.OWNER),
+  );
+
+  return [...operators, ...readers, ...editors, ...owners];
 }
