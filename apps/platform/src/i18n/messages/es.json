@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Confirmado",
       "columnActions": "Acciones",
       "showing": "Mostrando {from, number}–{to, number} de {count, number}",
-      "showingShort": "{from, number}–{to, number} de {count, number}",
-      "confirmedOn": "Confirmado el {date}",
+      "confirmedOn": "<label>Confirmado el</label> {date}",
       "emailUnavailable": "Correo no disponible"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "Sin correo registrado",
       "joined": "Se unió el <time>{date}</time>",
       "joinedToday": "Se unió <time>hoy</time>",
-      "joinedWithRole": "Se unió el <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "Se unió <time>hoy</time> · {role}",
       "noEditorsNoFreeSeats": "Todavía no hay editores. Cada plaza libre está reservada por una invitación pendiente.",
       "noEditors": "Todavía no hay editores. Invita hasta a {free, plural, one {# persona} other {# personas}} a escribir y publicar en Studio contigo."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# invitación} other {# invitaciones}}",
       "invited": "Invitado el <time>{date}</time> · aún no se ha unido",
       "invitedToday": "Invitado <time>hoy</time> · aún no se ha unido",
-      "invitedWithRole": "Invitado el <time>{date}</time> · aún no se ha unido · {role}",
-      "invitedTodayWithRole": "Invitado <time>hoy</time> · aún no se ha unido · {role}",
       "studioAccess": "Empieza cuando se una"
     },
     "studioAccess": {

@@ -46,9 +46,7 @@ vi.mock('@platform/server/billing/get-tenant-band-action');
 vi.mock('@platform/server/subscribers/export-subscribers-action', () => ({
   exportSubscribersAction: vi.fn(),
 }));
-vi.mock('@platform/server/subscribers/remove-subscriber-action', () => ({
-  removeSubscriberAction: vi.fn(),
-}));
+vi.mock('@platform/server/subscribers/remove-subscriber-action');
 vi.mock('@platform/server/subscribers/set-email-new-posts-action', () => ({
   setEmailNewPostsAction: vi.fn(),
 }));

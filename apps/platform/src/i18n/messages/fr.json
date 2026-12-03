@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Confirmé",
       "columnActions": "Actions",
       "showing": "{from, number}–{to, number} sur {count, number}",
-      "showingShort": "{from, number}–{to, number} sur {count, number}",
-      "confirmedOn": "Confirmé le {date}",
+      "confirmedOn": "<label>Confirmé le</label> {date}",
       "emailUnavailable": "E-mail indisponible"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "Aucune adresse e-mail enregistrée",
       "joined": "A rejoint le <time>{date}</time>",
       "joinedToday": "A rejoint <time>aujourd'hui</time>",
-      "joinedWithRole": "A rejoint le <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "A rejoint <time>aujourd'hui</time> · {role}",
       "noEditorsNoFreeSeats": "Aucun éditeur pour l'instant. Chaque place libre est réservée par une invitation en attente.",
       "noEditors": "Aucun éditeur pour l'instant. Invitez jusqu'à {free, plural, one {# personne} other {# personnes}} à rédiger et publier avec vous dans Studio."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# invitation} other {# invitations}}",
       "invited": "Invité le <time>{date}</time> · n'a pas encore rejoint",
       "invitedToday": "Invité <time>aujourd'hui</time> · n'a pas encore rejoint",
-      "invitedWithRole": "Invité le <time>{date}</time> · n'a pas encore rejoint · {role}",
-      "invitedTodayWithRole": "Invité <time>aujourd'hui</time> · n'a pas encore rejoint · {role}",
       "studioAccess": "Commence dès qu'il rejoint le site"
     },
     "studioAccess": {

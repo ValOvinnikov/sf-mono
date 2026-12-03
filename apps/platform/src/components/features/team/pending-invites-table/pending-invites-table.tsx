@@ -42,51 +42,41 @@ export const PendingInvitesTable = ({
       emptyMessage={t('title')}
       columns={columns}
       isStacked={true}
-      renderRow={({ inviteId, email, role, invitedAt, isInvitedToday }) => {
-        const values = {
-          ...richDate(invitedAt, locale),
-          role: tRole(role),
-        };
-
-        return (
-          <DataTableShell.Row key={inviteId}>
-            <DataTableShell.Cell column={TEAM_COLUMN.PERSON}>
-              <TeamPerson
-                email={email}
-                avatarVariant={AVATAR_VARIANT.PENDING}
-                detail={t.rich(
-                  isInvitedToday ? 'invitedToday' : 'invited',
-                  values,
-                )}
-                stackedDetail={t.rich(
-                  isInvitedToday ? 'invitedTodayWithRole' : 'invitedWithRole',
-                  values,
-                )}
-              />
+      renderRow={({ inviteId, email, role, invitedAt, isInvitedToday }) => (
+        <DataTableShell.Row key={inviteId}>
+          <DataTableShell.Cell column={TEAM_COLUMN.PERSON}>
+            <TeamPerson
+              email={email}
+              avatarVariant={AVATAR_VARIANT.PENDING}
+              detail={t.rich(
+                isInvitedToday ? 'invitedToday' : 'invited',
+                richDate(invitedAt, locale),
+              )}
+            />
+          </DataTableShell.Cell>
+          <DataTableShell.Cell column={TEAM_COLUMN.ROLE}>
+            {tRole(role)}
+          </DataTableShell.Cell>
+          {hasStudioAccess && (
+            <DataTableShell.Cell column={TEAM_COLUMN.ACCESS}>
+              <span className={accessNote()}>{t('studioAccess')}</span>
             </DataTableShell.Cell>
-            <DataTableShell.Cell column={TEAM_COLUMN.ROLE}>
-              {tRole(role)}
-            </DataTableShell.Cell>
-            {hasStudioAccess && (
-              <DataTableShell.Cell column={TEAM_COLUMN.ACCESS}>
-                <span className={accessNote()}>{t('studioAccess')}</span>
-              </DataTableShell.Cell>
-            )}
-            <DataTableShell.Cell column={TEAM_COLUMN.ACTIONS}>
-              <CancelInviteControl
-                tenantId={tenantId}
-                inviteId={inviteId}
-                email={email}
-                returnFocusId={returnFocusId}
-              />
-            </DataTableShell.Cell>
-          </DataTableShell.Row>
-        );
-      }}
+          )}
+          <DataTableShell.Cell column={TEAM_COLUMN.ACTIONS}>
+            <CancelInviteControl
+              tenantId={tenantId}
+              inviteId={inviteId}
+              email={email}
+              returnFocusId={returnFocusId}
+            />
+          </DataTableShell.Cell>
+        </DataTableShell.Row>
+      )}
     >
       <DataTableShell.Title
         id={TEAM_INVITES_HEADING_ID}
         count={t('count', { count: invites.length })}
+        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a catalogue key, not POST_FIELD.SUPPORTING_TEXT
         supportingText={t('supportingText')}
       >
         {t('title')}
