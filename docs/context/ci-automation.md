@@ -609,9 +609,13 @@ on `https`, `authjs.session-token` on `http://localhost`.
 - The newsletter spec subscribes `delivered@resend.dev`, Resend's test
   inbox, so a run sends nothing to a real address and never bounces. Its row
   stays pending, and a repeat run within the confirmation cooldown sends no
-  second email. Each run still writes or touches that subscriber row and can
-  send one Resend email, which counts against the plan's quota once a deploy
-  gate runs the spec.
+  second email.
+- The newsletter spec's confirm-from-inbox test is skipped when `CI` is set:
+  Vercel BotID blocks a headless sign-up there, and each blocked try logs a
+  warning that can fire Grafana's web warnings burst alert. Check it with a
+  local run or by hand. A run with `CI` unset writes or touches that
+  subscriber row and can send one Resend email, which counts against the
+  plan's quota. The invalid-address test still runs in CI and does neither.
 - A Free spec fails at once, naming `SMOKE_FREE_URL`, when that variable is
   unset; the bookmark spec does the same for `SMOKE_READER_SESSION_TOKEN`.
 - The bookmark spec removes the bookmark it adds, and starts by removing one
