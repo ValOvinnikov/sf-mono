@@ -12,7 +12,6 @@ export type TTeamPersonProps = {
   avatarVariant: typeof AVATAR_VARIANT.MEMBER | typeof AVATAR_VARIANT.PENDING;
   isYou?: boolean;
   detail: ReactNode;
-  stackedDetail: ReactNode;
 };
 
 export const TeamPerson = ({
@@ -20,7 +19,6 @@ export const TeamPerson = ({
   avatarVariant,
   isYou = false,
   detail,
-  stackedDetail,
 }: TTeamPersonProps) => {
   const t = useTranslations('teamPage.members');
   const {
@@ -28,7 +26,6 @@ export const TeamPerson = ({
     lines,
     address,
     detail: detailSlot,
-    stackedDetail: stackedDetailSlot,
   } = teamPersonVariants({ hasEmail: !!email });
 
   return (
@@ -47,7 +44,6 @@ export const TeamPerson = ({
           )}
         </span>
         <span className={detailSlot()}>{detail}</span>
-        <span className={stackedDetailSlot()}>{stackedDetail}</span>
       </div>
     </div>
   );

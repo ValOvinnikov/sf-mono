@@ -5,7 +5,6 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { AlertDialogShell } from '@platform/components/shared/alert-dialog-shell';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { isPermanentContentType } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 
 import { ChangedElsewhereTitle } from './components/changed-elsewhere-title/changed-elsewhere-title';
@@ -22,9 +21,13 @@ export const ChangedElsewhereDialog = (
     document,
     draftSave: { changedElsewhere },
   } = useContentDocumentForm();
-  const { isLoading, isCopying, loadTheirs, keepMine } =
-    useChangedElsewhereChoice(choiceOptions);
-  const canCopy = !isPermanentContentType(document._type);
+  const {
+    isLoading,
+    isCopying,
+    loadTheirs,
+    canKeepMine: canCopy,
+    keepMine,
+  } = useChangedElsewhereChoice(choiceOptions);
 
   return (
     <AlertDialog.Root open={Boolean(changedElsewhere)}>

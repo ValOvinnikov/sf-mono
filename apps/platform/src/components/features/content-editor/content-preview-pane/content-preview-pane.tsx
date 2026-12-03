@@ -1,6 +1,9 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  useContentDocumentForm,
+  useEditorDraftSave,
+} from '@platform/components/features/content-editor/content-document-form';
 import { DeviceFrame } from '@platform/components/shared/device-frame';
 import { DraftPreviewIframe } from '@platform/components/shared/draft-preview-iframe';
 import { DraftPreviewRefusal } from '@platform/components/shared/draft-preview-refusal';
@@ -40,8 +43,10 @@ export const ContentPreviewPane = ({
   const t = useTranslations('contentPreview');
   const {
     references: { tenantId },
-    draftSave: { savedAt },
   } = useContentDocumentForm();
+  const {
+    combined: { savedAt },
+  } = useEditorDraftSave();
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
   const [device, setDevice] = useState<TPreviewDevice>(PREVIEW_DEVICE.DESKTOP);
   const colorScheme = usePreviewColorScheme(LOCKED_PREVIEW_MODE[siteColorMode]);

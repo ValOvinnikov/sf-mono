@@ -1,7 +1,11 @@
 import { RemoveSubscriberControl } from '@platform/components/features/subscribers/remove-subscriber-control';
-import { SubscribersPhoneList } from '@platform/components/features/subscribers/subscribers-phone-list';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
+import {
+  DATA_TABLE_COLUMN,
+  DATA_TABLE_PHONE_ROLE,
+} from '@platform/constants/data-table';
+import { SUBSCRIBERS_COLUMN } from '@platform/constants/subscribers';
 import type { TSubscribersPageData } from '@platform/server/subscribers/load-subscribers-page';
 import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { toSubscribersRange } from '@platform/utils/subscribers-range/subscribers-range';
@@ -20,72 +24,80 @@ export const SubscribersList = ({ tenantId, data }: TSubscribersListProps) => {
   const format = useFormatter();
   const titleId = useId();
   const { list, page, pageHref, totalPages } = data;
-  const { rows } = list;
-  const range = toSubscribersRange(data);
-  const { wide, narrow, email, unavailable, date } = subscribersListVariants();
+  const { email, unavailable, date, dateLabel } = subscribersListVariants();
 
   return (
-    <>
-      <div className={wide()}>
-        <DataTableShell
-          items={rows}
-          ariaLabel={t('title')}
-          emptyMessage={t('title')}
-          columns={[
-            { key: 'email', label: t('columnEmail') },
-            { key: 'confirmed', label: t('columnConfirmed') },
-            {
-              key: 'actions',
-              label: t('columnActions'),
-              isLabelHidden: true,
-            },
-          ]}
-          renderRow={(subscriber) => (
-            <DataTableShell.Row key={subscriber.id}>
-              <DataTableShell.Cell>
-                {subscriber.email ? (
-                  <span className={email()}>{subscriber.email}</span>
-                ) : (
-                  <span className={unavailable()}>{t('emailUnavailable')}</span>
-                )}
-              </DataTableShell.Cell>
-              <DataTableShell.Cell>
-                <time
-                  className={date()}
-                  dateTime={subscriber.confirmedAt.toISOString()}
-                >
-                  {format.dateTime(
-                    subscriber.confirmedAt,
-                    DAY_MONTH_YEAR_SHORT_UTC,
-                  )}
-                </time>
-              </DataTableShell.Cell>
-              <DataTableShell.Cell>
-                <RemoveSubscriberControl
-                  tenantId={tenantId}
-                  subscriber={subscriber}
-                />
-              </DataTableShell.Cell>
-            </DataTableShell.Row>
-          )}
-        >
-          <DataTableShell.Title id={titleId} count={t('order')}>
-            {t('title')}
-          </DataTableShell.Title>
-          <DataTableShell.Footer>
-            <span>{t('showing', range)}</span>
-            <Pagination
-              page={page}
-              totalPages={totalPages}
-              pageHref={pageHref}
-              hasStatus={false}
+    <DataTableShell
+      items={list.rows}
+      ariaLabel={t('title')}
+      emptyMessage={t('title')}
+      isStacked={true}
+      columns={[
+        {
+          key: SUBSCRIBERS_COLUMN.EMAIL,
+          label: t('columnEmail'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.TITLE,
+        },
+        {
+          key: SUBSCRIBERS_COLUMN.CONFIRMED,
+          label: t('columnConfirmed'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+        },
+        {
+          key: DATA_TABLE_COLUMN.ACTIONS,
+          label: t('columnActions'),
+          isLabelHidden: true,
+          phoneRole: DATA_TABLE_PHONE_ROLE.ACTION,
+        },
+      ]}
+      renderRow={(subscriber) => (
+        <DataTableShell.Row key={subscriber.id}>
+          <DataTableShell.Cell column={SUBSCRIBERS_COLUMN.EMAIL}>
+            {subscriber.email ? (
+              <span className={email()}>{subscriber.email}</span>
+            ) : (
+              <span className={unavailable()}>{t('emailUnavailable')}</span>
+            )}
+          </DataTableShell.Cell>
+          <DataTableShell.Cell column={SUBSCRIBERS_COLUMN.CONFIRMED}>
+            <time
+              className={date()}
+              dateTime={subscriber.confirmedAt.toISOString()}
+            >
+              {t.rich('confirmedOn', {
+                date: format.dateTime(
+                  subscriber.confirmedAt,
+                  DAY_MONTH_YEAR_SHORT_UTC,
+                ),
+                label: (chunks) => (
+                  <span className={dateLabel()} aria-hidden={true}>
+                    {chunks}
+                  </span>
+                ),
+              })}
+            </time>
+          </DataTableShell.Cell>
+          <DataTableShell.Cell column={DATA_TABLE_COLUMN.ACTIONS}>
+            <RemoveSubscriberControl
+              tenantId={tenantId}
+              subscriber={subscriber}
             />
-          </DataTableShell.Footer>
-        </DataTableShell>
-      </div>
-      <div className={narrow()}>
-        <SubscribersPhoneList tenantId={tenantId} data={data} />
-      </div>
-    </>
+          </DataTableShell.Cell>
+        </DataTableShell.Row>
+      )}
+    >
+      <DataTableShell.Title id={titleId} count={t('order')}>
+        {t('title')}
+      </DataTableShell.Title>
+      <DataTableShell.Footer>
+        <span>{t('showing', toSubscribersRange(data))}</span>
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          pageHref={pageHref}
+          hasStatus={false}
+        />
+      </DataTableShell.Footer>
+    </DataTableShell>
   );
 };

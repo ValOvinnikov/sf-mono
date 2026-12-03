@@ -63,17 +63,19 @@ describe(`<${SortableListField.name}/>`, () => {
     });
 
     it('opens a member in place and folds it again', async () => {
-      const [firstEdit] = screen.getAllByRole('button', {
-        name: listCopy.edit,
-      });
+      const firstEdit = buttonNamed(
+        t('sortableListField.editItem', { title: MOCK_FIRST }),
+      );
 
-      await user.click(firstEdit!);
+      await user.click(firstEdit);
       const form = screen.getByRole('group', { name: MOCK_FIRST });
       const platform = within(form).getByRole('radio', { name: MOCK_FIRST });
 
       expect(platform).toBeChecked();
 
-      const [close] = screen.getAllByRole('button', { name: listCopy.close });
+      const [close] = screen.getAllByRole('button', {
+        name: t('sortableListField.closeItem', { title: MOCK_FIRST }),
+      });
       await user.click(close!);
       const closedForm = screen.queryByRole('group', { name: MOCK_FIRST });
 
@@ -189,7 +191,11 @@ describe(`<${SortableListField.name}/>`, () => {
 
     expect(rowProblem).toBeInTheDocument();
 
-    await user.click(buttonNamed(listCopy.fix));
+    await user.click(
+      buttonNamed(
+        t('sortableListField.fixItem', { title: socialProfile.title }),
+      ),
+    );
     const form = screen.getByRole('group', { name: socialProfile.title });
     const fieldProblem = within(form).getByText(REQUIRED);
 
