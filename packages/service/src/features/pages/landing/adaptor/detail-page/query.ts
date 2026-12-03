@@ -1,4 +1,4 @@
-import type { TPageLandingType } from '@shinefold/config';
+import type { TPageLandingType, TMaybeNull } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
 import {
   LANDING_PAGE_PATH_EXPRESSION,
@@ -8,9 +8,11 @@ import {
   LANDING_PAGE_SECTION_CHAIN_EXPRESSION,
   landingPageSectionChainParser,
 } from '@shinefold/service/shared/expressions/landing-page/landing-page-section';
-import { PAGE_MODULES_EXPRESSION } from '@shinefold/service/shared/expressions/module/page-modules';
+import {
+  PAGE_MODULES_EXPRESSION,
+  TEMPLATE_HERO_EXPRESSION,
+} from '@shinefold/service/shared/expressions/module/page-modules';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
-import { moduleFragment } from '@shinefold/service/shared/fragments/module/module';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
 import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { translationsQuery } from '@shinefold/service/shared/localization/page-translations/translations';
@@ -34,14 +36,9 @@ export const landingPageQuery = q
       .project(pageHeadingBlockFragment)
       .notNull(),
     ...moduleContentAlignmentLeftCenterFragment,
-    hero: sub
-      .field('template')
-      .deref()
-      .field('hero')
-      .deref()
-      .project(moduleFragment)
-      .as<TRawModule<TPageLandingType>>()
-      .nullable(),
+    hero: sub.raw<TMaybeNull<TRawModule<TPageLandingType>>>(
+      TEMPLATE_HERO_EXPRESSION,
+    ),
     modules: sub.raw<TRawModule<TPageLandingType>[]>(PAGE_MODULES_EXPRESSION),
     seo: sub.field('seo').project(seoFragment).notNull(),
     showSectionNavigation: sub.field('showSectionNavigation').nullable(true),
