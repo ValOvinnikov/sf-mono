@@ -3161,6 +3161,13 @@
       "DRAFT": "Entwurf",
       "PUBLISHED": "Veröffentlicht",
       "CHANGED": "Geändert"
+    },
+    "saveStatus": {
+      "UNSAVED": "Ungespeicherte Änderungen",
+      "SAVING": "Wird gespeichert…",
+      "SAVED": "Entwurf gespeichert {time}",
+      "FAILED": "Speichern fehlgeschlagen",
+      "retry": "Erneut versuchen"
     }
   },
   "contentList": {

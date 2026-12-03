@@ -59,6 +59,7 @@ Every public page emits the title, description, canonical, Open Graph and Twitte
 - A page document missing `seo` or `metaTitle` fails to parse and the route answers 500 through the page-loader guard; Studio validation is the editing experience, the query is the guarantee.
 - The document's own `title` never reaches metadata.
 - Twitter card is `summary_large_image` only when an OG image is authored, else `summary`.
+- **Sharing images** — a Sanity tenant's OG, Twitter and `BlogPosting` image is the Sanity CDN URL of the uncropped image. A store tenant's points at `/api/share-image/<assetId>?x=&y=&v=` on its own host, declared as 1200 × 630: the route serves only the host tenant's own assets, cuts the largest 1200 × 630 frame centred on the focal point (the image's centre without one) and clamped to the image's edges, resizes it with `sharp` to a JPEG, and answers with an immutable browser and CDN cache lifetime. `x` and `y` are rounded to two decimals and `v` is the asset's last change time, so a replaced file or a moved focal point is a new URL; any other asset, version, or focal-point spelling is 404, so the URL space a caller can force a cut for stays bounded. An operator-suspended site answers the route with 503, as it does its other gated routes.
 - Canonicals are self-referencing, language-prefixed per the `as-needed` scheme, including paginated pages.
 - **Indexing gate** — `isProductionEnvironment()` (`NEXT_PUBLIC_SANITY_DATASET === 'production'`) is the single discriminator. Outside production the locale layout emits `robots: noindex, nofollow` on every page and `robots.txt` allows crawling but omits the sitemap, so crawlers can still see the `noindex`.
 - `account` and `bookmarks` metadata is always `noindex`.
@@ -70,7 +71,7 @@ Every public page emits the title, description, canonical, Open Graph and Twitte
 
 ## Dependencies
 
-- Layers: `studio` (seo object), `service` (fragment, `resolveSeo`, page loaders, params queries, feed queries), `web` (metadata builders, route handlers, JSON-LD).
+- Layers: `studio` (seo object), `service` (fragment, `resolveSeo`, page loaders, params queries, feed queries), `web` (metadata builders, route handlers, JSON-LD, the share-image route).
 - Features: [page-types](./page-types.md), [posts](./posts.md), [topics-and-tags](./topics-and-tags.md), [landing-tree](./landing-tree.md), [faq-module](./faq-module.md), [languages](./languages.md), [multi-tenancy](./multi-tenancy.md), [rendering-and-caching](./rendering-and-caching.md).
 - Env vars: `NEXT_PUBLIC_SANITY_DATASET` (indexing gate), `NEXT_PUBLIC_SITE_URL` (base URL when a tenant has no primary domain).
 

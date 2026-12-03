@@ -100,10 +100,45 @@ rest of epic #8390.
   is a document path under Site details or Trash.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds three slots that render
-  nothing yet: the save status, More actions and Publish. Below `md` the
+  copy) or Changed (both). Its actions row holds the save status, then two
+  slots that render nothing yet: More actions and Publish. Below `md` the
   Publish slot moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
+
+### Saving
+
+Drafts save themselves; Publish is the only explicit act.
+
+- `useDraftAutosave` (`content-document-form/use-draft-autosave.ts`) saves 1
+  second after the last change (`CONTENT_DRAFT_SAVE_DELAY_MS`), and at once
+  when a field is left. One save is in flight at a time; changes made during
+  it go in the next one.
+- Each save sends the whole draft and the revision the editor last read to
+  `saveContentDraftAction` (`server/content/save-content-draft-action.ts`),
+  which checks the draft's `_id` is the route's and its `_type` belongs to the
+  section, refuses an archived site, and writes only at that revision. The
+  content rules are not checked on save: an invalid draft is a fine draft.
+- The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
+  "Couldn't save" with Retry, in a polite live region. After the first save a
+  Published document shows Changed; a Draft stays Draft.
+- A failed save retries after 2, 5 and 15 seconds
+  (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
+  Retry, the next change, or the browser's `online` event.
+- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`
+  or `ARCHIVED` cannot succeed, so it is never retried and later changes do
+  not save until Retry; the action logs each one as
+  `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
+  The refusals live in `constants/content-draft-save.ts`.
+- A save refused as `CHANGED_ELSEWHERE` (someone saved a later revision)
+  stops saving; the refusal carries the saver's name, time and revision, and
+  is held on the form for the "changed elsewhere" dialog.
+- Leaving: an in-app link first finishes the pending save through the
+  unsaved-changes guard's `saveBeforeLeaving`, and opens `LeavePageDialog`
+  only if that save fails, or straight away once a save has failed or the
+  draft changed elsewhere. Leaving any other way (Back, a plain link) sends
+  the pending save as the editor closes. Closing the tab with anything unsaved
+  shows the browser's leave prompt.
+- An archived site never saves.
 
 ### The form engine
 
@@ -135,10 +170,20 @@ rest of epic #8390.
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
-  number, URL, switch, dropdown, radio and segmented choices, date, and the
-  address field for a slug. Reference, both kinds of list, option tiles,
-  image, rich text and code show locked with "You can edit this here soon."
-  until their own tickets.
+  number, URL, switch, dropdown, radio, segmented and tile choices, date, and
+  the address field for a slug. Reference, both kinds of list, image, rich
+  text and code show locked with "You can edit this here soon." until their
+  own tickets.
+- A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
+  per option with its catalogue name and its picture. The pictures are SVG
+  files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
+  card style, columns), redrawn from the Studio's pictures in the platform
+  glyph tokens; corners and density reuse the Look page's drawings. The
+  registry in `content-editor/fields/option-tile-glyph/` is keyed by option
+  value, so two consts sharing a value fail to compile; a value with no
+  picture shows its name alone. A plan or read-only lock covers
+  the whole field: every tile stays focusable, greyed, and the field shows its
+  reason.
 - A date field is a group named by its label, holding the browser's own date
   and time controls (side by side from `md`, stacked below it). It stores the
   ISO string of the chosen local moment; a day chosen without a time is kept at
@@ -250,6 +295,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
@@ -259,8 +305,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the editor routes and view, the form
-engine's behaviour and the catalogue's completeness, and the media upload's
-token route, record action and client hook.
+engine's behaviour, autosave and the save action, the catalogue's
+completeness, and the media upload's token route, record action and client
+hook.
 
 ## Related
 

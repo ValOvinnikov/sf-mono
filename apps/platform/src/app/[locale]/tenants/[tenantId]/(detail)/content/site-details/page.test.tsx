@@ -5,7 +5,10 @@ import {
 } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
-import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_CONTENT_REVISION,
+} from '@platform/testing/content-editor/fixtures';
 import { customRenderAsync } from '@platform/testing/custom-render';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
@@ -40,6 +43,7 @@ describe(`<${TenantSiteDetailsPage.name}/>`, () => {
     );
     vi.mocked(loadContentEditorDocument).mockResolvedValueOnce({
       document: { _id: SITE_DETAILS_DOCUMENT_ID, _type: 'settings_site' },
+      revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
     });
 

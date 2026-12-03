@@ -622,6 +622,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **COPY_STATUS**: `IDLE`, `COPIED`, `FAILED`
 
+### `@platform/constants/content-draft-save` — `apps/platform/src/constants/content-draft-save.ts`
+
+- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`
+- **CONTENT_DRAFT_SAVE_STATE**: `SAVED`, `UNSAVED`, `SAVING`, `FAILED`
+
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
 - **CONTENT_SECTION**: `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
@@ -629,7 +634,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`
+- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
@@ -1181,7 +1186,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/generate-skim` — `apps/web/src/constants/generate-skim.ts`
 
-- **GENERATE_SKIM_LOG**: `CONFIG_MISSING`=`"generate_skim.config_missing"`, `HOST_UNRESOLVABLE`=`"generate_skim.host_unresolvable"`, `WRITE_TENANT_UNRESOLVABLE`=`"generate_skim.write_tenant_unresolvable"`, `TENANT_WRITE_CREDENTIALS_MISSING`=`"generate_skim.tenant_write_credentials_missing"`, `TENANT_NOT_ACTIVE`=`"generate_skim.tenant_not_active"`, `ALLOWANCE_USED`=`"generate_skim.allowance_used"`, `CLAIM_FAILED`=`"generate_skim.claim_failed"`, `CLAIM_RELEASE_FAILED`=`"generate_skim.claim_release_failed"`, `POST_BODY_FETCH_FAILED`=`"generate_skim.post_body_fetch_failed"`, `GENERATION_FAILED`=`"generate_skim.generation_failed"`, `SUMMARY_OVER_WORD_LIMIT`=`"generate_skim.summary_over_word_limit"`, `SUMMARY_EMPTY`=`"generate_skim.summary_empty"`, `WRITE_CLIENT_UNCONFIGURED`=`"generate_skim.write_client_unconfigured"`, `DRAFT_SAVE_FAILED`=`"generate_skim.draft_save_failed"`, `PUBLISHED_AT_LOOKUP_FAILED`=`"generate_skim.published_at_lookup_failed"`, `PUBLISH_START_FAILED`=`"generate_skim.publish_start_failed"`, `GO_LIVE_ENQUEUE_SKIPPED`=`"generate_skim.go_live_enqueue_skipped"`, `GO_LIVE_ENQUEUE_REFUSED`=`"generate_skim.go_live_enqueue_refused"`, `GO_LIVE_ENQUEUE_FAILED`=`"generate_skim.go_live_enqueue_failed"`, `GO_LIVE_SECRET_MISSING`=`"generate_skim.go_live_secret_missing"`, `GO_LIVE_TENANT_LOOKUP_FAILED`=`"generate_skim.go_live_tenant_lookup_failed"`, `SUMMARY_LOOKUP_FAILED`=`"generate_skim.summary_lookup_failed"`, `TENANT_NOT_SERVABLE`=`"generate_skim.tenant_not_servable"`, `TENANT_RESOLVE_FAILED`=`"generate_skim.tenant_resolve_failed"`
+- **GENERATE_SKIM_LOG**: `CONFIG_MISSING`=`"generate_skim.config_missing"`, `HOST_UNRESOLVABLE`=`"generate_skim.host_unresolvable"`, `WRITE_TENANT_UNRESOLVABLE`=`"generate_skim.write_tenant_unresolvable"`, `TENANT_WRITE_CREDENTIALS_MISSING`=`"generate_skim.tenant_write_credentials_missing"`, `TENANT_NOT_ACTIVE`=`"generate_skim.tenant_not_active"`, `ALLOWANCE_USED`=`"generate_skim.allowance_used"`, `CLAIM_FAILED`=`"generate_skim.claim_failed"`, `CLAIM_RELEASE_FAILED`=`"generate_skim.claim_release_failed"`, `POST_BODY_FETCH_FAILED`=`"generate_skim.post_body_fetch_failed"`, `GENERATION_FAILED`=`"generate_skim.generation_failed"`, `SUMMARY_OVER_WORD_LIMIT`=`"generate_skim.summary_over_word_limit"`, `SUMMARY_EMPTY`=`"generate_skim.summary_empty"`, `WRITE_CLIENT_UNCONFIGURED`=`"generate_skim.write_client_unconfigured"`, `DRAFT_SAVE_FAILED`=`"generate_skim.draft_save_failed"`, `PUBLISHED_AT_LOOKUP_FAILED`=`"generate_skim.published_at_lookup_failed"`, `PUBLISH_START_FAILED`=`"generate_skim.publish_start_failed"`, `GO_LIVE_ENQUEUE_SKIPPED`=`"generate_skim.go_live_enqueue_skipped"`, `GO_LIVE_ENQUEUE_REFUSED`=`"generate_skim.go_live_enqueue_refused"`, `GO_LIVE_ENQUEUE_FAILED`=`"generate_skim.go_live_enqueue_failed"`, `GO_LIVE_SECRET_MISSING`=`"generate_skim.go_live_secret_missing"`, `GO_LIVE_TENANT_LOOKUP_FAILED`=`"generate_skim.go_live_tenant_lookup_failed"`, `SUMMARY_LOOKUP_FAILED`=`"generate_skim.summary_lookup_failed"`, `TENANT_NOT_SERVABLE`=`"generate_skim.tenant_not_servable"`, `TENANT_RESOLVE_FAILED`=`"generate_skim.tenant_resolve_failed"`, `CONTENT_SOURCE_MISMATCH`=`"generate_skim.content_source_mismatch"`
 - **SUMMARY_BLOCK_STYLE**: `PARAGRAPH`, `BULLET`, `NUMBER`
 
 ### `@web/constants/header-action` — `apps/web/src/constants/header-action.ts`
@@ -1210,7 +1215,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/http` — `apps/web/src/constants/http.ts`
 
-- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`
+- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`, `PUBLIC_IMMUTABLE_CDN`=`"public, max-age=31536000, s-maxage=31536000, immutable"`
 - **ROBOTS_DIRECTIVE**: `NOINDEX`=`"noindex"`
 
 ### `@web/constants/icon` — `apps/web/src/constants/icon.ts`
@@ -1337,6 +1342,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@web/constants/settings-features` — `apps/web/src/constants/settings-features.ts`
 
 - **SETTINGS_FEATURES_LOG**: `PLAN_FETCH_FAILED`=`"settings_features.plan_fetch_failed"`, `EFFECTIVE_FETCH_FAILED`=`"settings_features.effective_fetch_failed"`
+
+### `@web/constants/share-image` — `apps/web/src/constants/share-image.ts`
+
+- **SHARE_IMAGE_SIZE**: `WIDTH`=`1200`, `HEIGHT`=`630`
+- **SHARE_IMAGE_SEARCH_PARAM**: `X`=`"x"`, `Y`=`"y"`, `VERSION`=`"v"`
 
 ### `@web/constants/sign-in` — `apps/web/src/constants/sign-in.ts`
 

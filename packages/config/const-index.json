@@ -6088,6 +6088,12 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       },
       {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
         "ref": "MEDIA_UPLOAD_PHASE.FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
@@ -7030,6 +7036,12 @@
         "file": "packages/db/src/constants/tenant.ts"
       },
       {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
         "ref": "DRAFT_PREVIEW_REFUSAL.ARCHIVED",
         "scope": "app:platform",
         "from": "@platform/constants/draft-preview",
@@ -7266,6 +7278,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/membership.ts"
+      },
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
       },
       {
         "ref": "DRAFT_PREVIEW_REFUSAL.NOT_FOUND",
@@ -10272,6 +10290,46 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       }
     ],
+    "NOT_ALLOWED": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "CHANGED_ELSEWHERE": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "SAVED": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.SAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "UNSAVED": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.UNSAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
+    "SAVING": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_STATE.SAVING",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
     "more": [
       {
         "ref": "CONTENT_SECTION.MORE",
@@ -10447,6 +10505,22 @@
     "content_editor.revalidate_skipped": [
       {
         "ref": "CONTENT_EDITOR_LOG.REVALIDATE_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.save_draft_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.save_draft_refused": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -16118,6 +16192,14 @@
         "file": "apps/web/src/constants/generate-skim.ts"
       }
     ],
+    "generate_skim.content_source_mismatch": [
+      {
+        "ref": "GENERATE_SKIM_LOG.CONTENT_SOURCE_MISMATCH",
+        "scope": "app:web",
+        "from": "@web/constants/generate-skim",
+        "file": "apps/web/src/constants/generate-skim.ts"
+      }
+    ],
     "PARAGRAPH": [
       {
         "ref": "SUMMARY_BLOCK_STYLE.PARAGRAPH",
@@ -16209,6 +16291,14 @@
     "public, max-age=31536000, immutable": [
       {
         "ref": "CACHE_CONTROL.PUBLIC_IMMUTABLE",
+        "scope": "app:web",
+        "from": "@web/constants/http",
+        "file": "apps/web/src/constants/http.ts"
+      }
+    ],
+    "public, max-age=31536000, s-maxage=31536000, immutable": [
+      {
+        "ref": "CACHE_CONTROL.PUBLIC_IMMUTABLE_CDN",
         "scope": "app:web",
         "from": "@web/constants/http",
         "file": "apps/web/src/constants/http.ts"
@@ -17284,6 +17374,30 @@
         "scope": "app:web",
         "from": "@web/constants/settings-features",
         "file": "apps/web/src/constants/settings-features.ts"
+      }
+    ],
+    "x": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.X",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
+    "y": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.Y",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
+    "v": [
+      {
+        "ref": "SHARE_IMAGE_SEARCH_PARAM.VERSION",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
       }
     ],
     "auth.site_oauth_credentials_failed": [
@@ -19220,12 +19334,28 @@
         "file": "apps/platform/src/constants/device-frame.ts"
       }
     ],
+    "630": [
+      {
+        "ref": "SHARE_IMAGE_SIZE.HEIGHT",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
+      }
+    ],
     "900": [
       {
         "ref": "LOOK_LAYOUT_LIMIT.TWO_COLUMN_MIN_WIDTH",
         "scope": "app:platform",
         "from": "@platform/constants/look-layout",
         "file": "apps/platform/src/constants/look-layout.ts"
+      }
+    ],
+    "1200": [
+      {
+        "ref": "SHARE_IMAGE_SIZE.WIDTH",
+        "scope": "app:web",
+        "from": "@web/constants/share-image",
+        "file": "apps/web/src/constants/share-image.ts"
       }
     ],
     "1500": [

@@ -1,7 +1,6 @@
 import { LIST_SEARCH_DEBOUNCE_MS } from '@platform/constants/list-search';
+import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
 import { useState } from 'react';
-
-import { useDebouncedCallback } from './use-debounced-callback';
 
 export const useListSearch = (
   appliedSearch: string,

@@ -3161,6 +3161,13 @@
       "DRAFT": "Borrador",
       "PUBLISHED": "Publicado",
       "CHANGED": "Modificado"
+    },
+    "saveStatus": {
+      "UNSAVED": "Cambios sin guardar",
+      "SAVING": "Guardando…",
+      "SAVED": "Borrador guardado {time}",
+      "FAILED": "No se pudo guardar",
+      "retry": "Reintentar"
     }
   },
   "contentList": {

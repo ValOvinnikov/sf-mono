@@ -1,6 +1,5 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
 import type { TTenant } from '@shinefold/db/schema/tenants';
-import { isTenantStoreContext } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { messageResponse } from '@web/server/message-response/message-response';
 import { readSignedTenantRequest } from '@web/server/signed-request/read-signed-tenant-request/read-signed-tenant-request';
@@ -12,7 +11,7 @@ import {
 import { hasExistingTakeaways } from '@web/server/skim/has-existing-takeaways/has-existing-takeaways';
 import { refuseUnlessGoingLive } from '@web/server/skim/refuse-unless-going-live/refuse-unless-going-live';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
-import { toTenantSanityWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
+import { toTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
 import { env } from '@web/utils/env/env';
 import { logger } from '@web/utils/logger/logger';
@@ -57,9 +56,6 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
   const { body, tenant: readTenant } = signed;
   const { tenantId, postId } = body;
-  if (isTenantStoreContext(readTenant)) {
-    return respondEmpty(HTTP_STATUS.NO_CONTENT);
-  }
 
   const { ANTHROPIC_API_KEY: apiKey } = env;
   if (!apiKey) {
@@ -72,7 +68,7 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const tenant = await resolveGoLiveTenant(body);
   if (tenant instanceof NextResponse) return tenant;
-  const writeContext = toTenantSanityWriteContext(tenant);
+  const writeContext = toTenantWriteContext(tenant);
 
   const existing = await hasExistingTakeaways(postId, writeContext);
   if (!existing.ok) {

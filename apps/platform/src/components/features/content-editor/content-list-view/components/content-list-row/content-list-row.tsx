@@ -1,7 +1,7 @@
 import { ContentLanguages } from '@platform/components/features/content-editor/content-list-view/components/content-languages/content-languages';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-list-view/components/content-row-menu/content-row-menu';
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
-import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
+import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
@@ -30,7 +30,7 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
         <TextLink href={href}>{shownTitle}</TextLink>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>
-        <DocumentStatusBadge status={status} />
+        <ContentStatusBadge status={status} />
       </DataTableShell.Cell>
       {hasKind && (
         <DataTableShell.Cell column={CONTENT_LIST_COLUMN.KIND}>

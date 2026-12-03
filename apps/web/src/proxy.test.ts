@@ -21,6 +21,7 @@ import {
   ROBOTS_DIRECTIVE,
 } from '@web/constants/http';
 import { PROXY_LOG } from '@web/constants/proxy';
+import { SHARE_IMAGE_PATH } from '@web/constants/share-image';
 import {
   DRAFT_PREVIEW_MARKER,
   PREVIEW_TOKEN_HEADER,
@@ -106,6 +107,7 @@ const BOTID_PREFIX =
   '/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3';
 const ROBOTS_PATH = '/robots.txt';
 const SITEMAP_PATH = '/sitemap.xml';
+const SHARE_IMAGE_ASSET_PATH = `${SHARE_IMAGE_PATH}/${faker.string.uuid()}`;
 const DOTTED_SEGMENT_PATH = '/blog/v1.2/post';
 const DOTTED_POST_PATH = '/blog/v1.2-release-notes';
 const DOTTED_PAGE_PATH = '/guides/v2.0';
@@ -308,6 +310,7 @@ describe('proxy matcher for an operator-suspended site', () => {
     NEWSLETTER_CONFIRM_PATH,
     '/api/switch-language',
     '/api/generate-skim',
+    SHARE_IMAGE_ASSET_PATH,
   ])('runs the proxy for %s', (path) => {
     expect(matches(path)).toBe(true);
   });
@@ -730,7 +733,7 @@ describe(proxy, () => {
       },
     );
 
-    it.each([SITEMAP_PATH, NEWSLETTER_CONFIRM_PATH])(
+    it.each([SITEMAP_PATH, NEWSLETTER_CONFIRM_PATH, SHARE_IMAGE_ASSET_PATH])(
       'answers %s with service unavailable',
       async (path) => {
         const response = await visit(path);
