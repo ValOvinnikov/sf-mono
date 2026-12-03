@@ -30,9 +30,14 @@ import { BlobNotFoundError, del, head, put } from '@vercel/blob';
 
 import { recordMediaUploadAction } from './record-media-upload-action';
 
-const { sumStorageBytesMock, recordContentAssetMock } = vi.hoisted(() => ({
+const {
+  sumStorageBytesMock,
+  recordContentAssetMock,
+  listUnrecordedContentAssetUrlsMock,
+} = vi.hoisted(() => ({
   sumStorageBytesMock: vi.fn(),
   recordContentAssetMock: vi.fn(),
+  listUnrecordedContentAssetUrlsMock: vi.fn(),
 }));
 
 vi.mock('@platform/server/auth/require-tenant-membership');
@@ -43,6 +48,7 @@ vi.mock('@shinefold/db', () => ({
     contentAssets: {
       sumContentAssetStorageBytes: sumStorageBytesMock,
       recordContentAsset: recordContentAssetMock,
+      listUnrecordedContentAssetUrls: listUnrecordedContentAssetUrlsMock,
     },
   },
 }));
@@ -93,6 +99,9 @@ describe(recordMediaUploadAction, () => {
     vi.stubGlobal('fetch', fetchMock);
     vi.mocked(requireTenantMembership).mockResolvedValue(editorContext);
     sumStorageBytesMock.mockResolvedValue(0);
+    listUnrecordedContentAssetUrlsMock.mockImplementation(
+      async (urls: string[]) => urls,
+    );
     recordContentAssetMock.mockImplementation(async (tenantId, upload) =>
       mockContentAssetRow(tenantId, upload),
     );
@@ -215,25 +224,49 @@ describe(recordMediaUploadAction, () => {
       ]);
     });
 
-    it('records the sanitised copy, sized from its viewBox, with no blur', async () => {
+    it('deletes both copies, and nothing else, when the storage is full', async () => {
+      recordContentAssetMock.mockResolvedValueOnce(undefined);
+
       await recordUpload(url);
 
-      const [written] = vi
-        .mocked(put)
-        .mock.calls.map(([, body]) => String(body));
-      const [[, upload] = []] = recordContentAssetMock.mock.calls;
-      expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
-      expect(upload).toEqual({
-        url: MOCK_REWRITTEN_URL,
-        mediaType: IMAGE_CONTENT_TYPE.SVG,
-        sizeBytes: Buffer.byteLength(written ?? ''),
-        width: MOCK_SVG_VIEWBOX_WIDTH,
-        height: MOCK_SVG_VIEWBOX_HEIGHT,
-        blurPlaceholder: null,
-        originalFilename: MOCK_MEDIA_FILENAME,
-        createdBy: userId,
+      expect(vi.mocked(del).mock.calls.map(([deleted]) => deleted)).toEqual([
+        url,
+        MOCK_REWRITTEN_URL,
+      ]);
+    });
+
+    describe('once recorded', () => {
+      beforeEach(async () => {
+        await recordUpload(url);
       });
-      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+
+      it('deletes the unsanitised original before recording the sanitised copy', async () => {
+        const [deleteOrder] = vi.mocked(del).mock.invocationCallOrder;
+        const [recordOrder] = recordContentAssetMock.mock.invocationCallOrder;
+        expect(deleteOrder).toBeLessThan(recordOrder ?? 0);
+        expect(vi.mocked(del).mock.calls.map(([deleted]) => deleted)).toEqual([
+          url,
+        ]);
+      });
+
+      it('records the sanitised copy, sized from its viewBox, with no blur', async () => {
+        const [written] = vi
+          .mocked(put)
+          .mock.calls.map(([, body]) => String(body));
+        const [[, upload] = []] = recordContentAssetMock.mock.calls;
+        expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
+        expect(upload).toEqual({
+          url: MOCK_REWRITTEN_URL,
+          mediaType: IMAGE_CONTENT_TYPE.SVG,
+          sizeBytes: Buffer.byteLength(written ?? ''),
+          width: MOCK_SVG_VIEWBOX_WIDTH,
+          height: MOCK_SVG_VIEWBOX_HEIGHT,
+          blurPlaceholder: null,
+          originalFilename: MOCK_MEDIA_FILENAME,
+          createdBy: userId,
+        });
+        expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+      });
     });
   });
 
@@ -301,6 +334,33 @@ describe(recordMediaUploadAction, () => {
       expect(recordContentAssetMock).not.toHaveBeenCalled();
     },
   );
+
+  describe('for a file an asset already uses', () => {
+    it('refuses it, records nothing and keeps the file', async () => {
+      listUnrecordedContentAssetUrlsMock.mockResolvedValueOnce([]);
+      const { url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG);
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+      expect(del).not.toHaveBeenCalled();
+      expect(put).not.toHaveBeenCalled();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('keeps the file when the lookup fails', async () => {
+      listUnrecordedContentAssetUrlsMock.mockRejectedValueOnce(
+        new Error(MOCK_MEDIA_FILENAME),
+      );
+      const { url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG);
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual({ outcome: ACTION_OUTCOME.SERVER_ERROR });
+      expect(del).not.toHaveBeenCalled();
+    });
+  });
 
   describe('for a file that is not this site’s upload', () => {
     it.each([
