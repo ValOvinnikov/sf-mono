@@ -3471,6 +3471,7 @@
     "title": "Papierkorb",
     "columnItem": "Eintrag",
     "columnKind": "Art",
+    "kindImage": "Bild",
     "columnDeleted": "Gelöscht",
     "columnKeptFor": "Aufbewahrt für",
     "columnActions": "Aktionen",

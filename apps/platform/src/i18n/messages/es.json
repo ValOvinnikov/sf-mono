@@ -3471,6 +3471,7 @@
     "title": "Papelera",
     "columnItem": "Elemento",
     "columnKind": "Tipo",
+    "kindImage": "Imagen",
     "columnDeleted": "Eliminado",
     "columnKeptFor": "Se conserva",
     "columnActions": "Acciones",

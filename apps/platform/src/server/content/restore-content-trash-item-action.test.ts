@@ -1,4 +1,8 @@
-import { CONTENT_TRASH_REFUSAL } from '@platform/constants/content-trash';
+import {
+  CONTENT_TRASH_ITEM_KIND,
+  CONTENT_TRASH_REFUSAL,
+  type TContentTrashItemKind,
+} from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -13,6 +17,7 @@ import {
   mockContentEditorContext,
   mockEditorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -24,9 +29,10 @@ import {
 } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { restoreContentDocumentAction } from './restore-content-document-action';
+import { restoreContentTrashItemAction } from './restore-content-trash-item-action';
 import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
@@ -34,15 +40,33 @@ vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { restoreContentDocument: vi.fn() } },
+  queries: {
+    contentDocuments: { restoreContentDocument: vi.fn() },
+    contentAssets: { restoreContentAsset: vi.fn() },
+  },
 }));
 
+const MOCK_UNKNOWN_TRASH_ITEM_KIND = createMockFaker(
+  8799,
+).lorem.word() as TContentTrashItemKind;
 const { restoreContentDocument } = vi.mocked(queries.contentDocuments);
+const { restoreContentAsset } = vi.mocked(queries.contentAssets);
 
-const restore = () =>
-  restoreContentDocumentAction(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID);
+const restoreDocument = () =>
+  restoreContentTrashItemAction(
+    MOCK_TENANT_ID,
+    CONTENT_TRASH_ITEM_KIND.DOCUMENT,
+    MOCK_CONTENT_DOCUMENT_ID,
+  );
 
-describe(restoreContentDocumentAction, () => {
+const restoreImage = () =>
+  restoreContentTrashItemAction(
+    MOCK_TENANT_ID,
+    CONTENT_TRASH_ITEM_KIND.IMAGE,
+    MOCK_CONTENT_ASSET_ID,
+  );
+
+describe(restoreContentTrashItemAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(
       mockEditorMembershipContext(mockReadyTenant({ id: MOCK_TENANT_ID })),
@@ -50,10 +74,11 @@ describe(restoreContentDocumentAction, () => {
     restoreContentDocument.mockResolvedValue(
       okResult({ published: undefined }),
     );
+    restoreContentAsset.mockResolvedValue(true);
   });
 
   it('lets an editor restore a draft, telling no reader', async () => {
-    const result = await restore();
+    const result = await restoreDocument();
 
     expect(restoreContentDocument).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -67,7 +92,7 @@ describe(restoreContentDocumentAction, () => {
     const published = mockLinkDocument();
     restoreContentDocument.mockResolvedValueOnce(okResult({ published }));
 
-    await restore();
+    await restoreDocument();
 
     expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
       tenantId: MOCK_TENANT_ID,
@@ -82,7 +107,36 @@ describe(restoreContentDocumentAction, () => {
       errorResult(ERROR_CODE.DB_NOT_FOUND),
     );
 
-    await expect(restore()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+    await expect(restoreDocument()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+  });
+
+  it('lets an editor put an image back in Media', async () => {
+    const result = await restoreImage();
+
+    expect(restoreContentAsset).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      MOCK_CONTENT_ASSET_ID,
+    );
+    expect(restoreContentDocument).not.toHaveBeenCalled();
+    expect(result).toEqual(MOCK_TRASH_SUCCESS);
+  });
+
+  it('refuses an image no longer in the trash', async () => {
+    restoreContentAsset.mockResolvedValueOnce(false);
+
+    await expect(restoreImage()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+  });
+
+  it('refuses an unknown kind without restoring', async () => {
+    const result = await restoreContentTrashItemAction(
+      MOCK_TENANT_ID,
+      MOCK_UNKNOWN_TRASH_ITEM_KIND,
+      MOCK_CONTENT_DOCUMENT_ID,
+    );
+
+    expect(result).toEqual(MOCK_TRASH_NOT_FOUND);
+    expect(restoreContentDocument).not.toHaveBeenCalled();
+    expect(restoreContentAsset).not.toHaveBeenCalled();
   });
 
   it('refuses on an archived site without restoring', async () => {
@@ -92,9 +146,9 @@ describe(restoreContentDocumentAction, () => {
       }),
     );
 
-    await expect(restore()).resolves.toEqual(
+    await expect(restoreImage()).resolves.toEqual(
       mockTrashRefusal(CONTENT_TRASH_REFUSAL.ARCHIVED),
     );
-    expect(restoreContentDocument).not.toHaveBeenCalled();
+    expect(restoreContentAsset).not.toHaveBeenCalled();
   });
 });

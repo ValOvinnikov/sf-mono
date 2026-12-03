@@ -1326,6 +1326,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_ITEM_KIND.DOCUMENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "OBJECT": [
@@ -1466,6 +1472,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_ITEM_KIND.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "CODE": [
@@ -11150,6 +11162,20 @@
         "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
+    "content_trash.file_delete_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
+      }
+    ],
     "ITEM": [
       {
         "ref": "CONTENT_TRASH_COLUMN.ITEM",
@@ -18923,14 +18949,6 @@
     "content_trash.unrecorded_files_deleted": [
       {
         "ref": "CONTENT_TRASH_LOG.UNRECORDED_FILES_DELETED",
-        "scope": "app:worker",
-        "from": "@worker/constants/content-trash",
-        "file": "apps/worker/src/constants/content-trash.ts"
-      }
-    ],
-    "content_trash.file_delete_failed": [
-      {
-        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
         "scope": "app:worker",
         "from": "@worker/constants/content-trash",
         "file": "apps/worker/src/constants/content-trash.ts"

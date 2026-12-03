@@ -9,6 +9,7 @@ import {
   runContentTrashWrite,
   type TContentTrashResult,
 } from './content-trash-access';
+import { deleteTrashedFiles } from './delete-trashed-files';
 
 export const emptyContentTrashAction = async (
   tenantId: string,
@@ -25,6 +26,10 @@ export const emptyContentTrashAction = async (
     logContext: { tenantId: tenant.id },
     write: async () => {
       await queries.contentDocuments.emptyContentTrash(tenant.id);
+      const fileUrls = await queries.contentAssets.emptyContentAssetTrash(
+        tenant.id,
+      );
+      await deleteTrashedFiles(tenant.id, fileUrls);
       return contentTrashSuccess();
     },
   });

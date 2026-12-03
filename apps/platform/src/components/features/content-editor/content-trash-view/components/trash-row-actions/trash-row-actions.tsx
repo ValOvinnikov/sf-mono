@@ -3,10 +3,13 @@
 import { Button } from '@platform/components/shared/button';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { CONTENT_TRASH_HEADING_ID } from '@platform/constants/content-trash';
+import {
+  CONTENT_TRASH_HEADING_ID,
+  type TContentTrashItemKind,
+} from '@platform/constants/content-trash';
 import { useToast } from '@platform/context/toast-provider';
-import { deleteContentDocumentForeverAction } from '@platform/server/content/delete-content-document-forever-action';
-import { restoreContentDocumentAction } from '@platform/server/content/restore-content-document-action';
+import { deleteContentTrashItemForeverAction } from '@platform/server/content/delete-content-trash-item-forever-action';
+import { restoreContentTrashItemAction } from '@platform/server/content/restore-content-trash-item-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeSuccess, SIZE } from '@shinefold/config';
 import { errorResult, okResult } from '@shinefold/utils/result';
@@ -18,14 +21,16 @@ import { trashRowActionsVariants } from './trash-row-actions-variants';
 
 export type TTrashRowActionsProps = {
   tenantId: string;
-  documentId: string;
+  itemKind: TContentTrashItemKind;
+  itemId: string;
   title: string;
   canManage: boolean;
 };
 
 export const TrashRowActions = ({
   tenantId,
-  documentId,
+  itemKind,
+  itemId,
   title,
   canManage,
 }: TTrashRowActionsProps) => {
@@ -38,7 +43,7 @@ export const TrashRowActions = ({
   const restore = () =>
     startRestoring(async () => {
       const result = await settleAction(
-        restoreContentDocumentAction(tenantId, documentId),
+        restoreContentTrashItemAction(tenantId, itemKind, itemId),
       );
       if (!isOutcomeSuccess(result)) {
         toast.error({ message: t('restoreFailed') });
@@ -51,7 +56,7 @@ export const TrashRowActions = ({
   const deleteForever = async () =>
     isOutcomeSuccess(
       await settleAction(
-        deleteContentDocumentForeverAction(tenantId, documentId),
+        deleteContentTrashItemForeverAction(tenantId, itemKind, itemId),
       ),
     )
       ? okResult()

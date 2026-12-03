@@ -11,10 +11,8 @@ import {
   waitFor,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import {
-  MOCK_MEDIA_FILENAME,
-  mockMediaHeadResult,
-} from '@platform/testing/media/fixtures';
+import { mockMediaHeadResult } from '@platform/testing/media/blob-head';
+import { MOCK_MEDIA_FILENAME } from '@platform/testing/media/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
