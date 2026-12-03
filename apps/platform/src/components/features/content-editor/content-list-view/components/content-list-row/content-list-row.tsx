@@ -2,11 +2,15 @@ import { ContentLanguages } from '@platform/components/features/content-editor/c
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { PersonLinkMenuItem } from '@platform/components/features/content-editor/person-link-menu-item';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
+import { StatusBadge } from '@platform/components/shared/status-badge';
 import { TextLink } from '@platform/components/shared/text-link';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
+import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
@@ -18,9 +22,14 @@ import { contentListRowVariants } from './content-list-row-variants';
 export type TContentListRowProps = {
   row: TContentListRow;
   target: TContentListTarget;
+  personLink?: TPersonLink;
 };
 
-export const ContentListRow = ({ row, target }: TContentListRowProps) => {
+export const ContentListRow = ({
+  row,
+  target,
+  personLink,
+}: TContentListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
   const {
@@ -37,6 +46,7 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = target.section === CONTENT_SECTION.POSTS;
+  const isLinked = personLink?.linkedPersonId === id;
   const { title: titleClass, muted } = contentListRowVariants();
 
   return (
@@ -46,6 +56,11 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
           <TextLink href={href}>
             {title ?? <span className={muted()}>{shownTitle}</span>}
           </TextLink>
+          {isLinked && (
+            <StatusBadge tone={BADGE_TONE.NEUTRAL}>
+              {t('personLink.you')}
+            </StatusBadge>
+          )}
           <SampleBadge documentId={id} />
         </span>
       </DataTableShell.Cell>
@@ -74,7 +89,16 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
           documentId={id}
           title={shownTitle}
           status={status}
-        />
+        >
+          {personLink && (
+            <PersonLinkMenuItem
+              tenantId={target.tenantId}
+              personId={id}
+              name={shownTitle}
+              isLinked={isLinked}
+            />
+          )}
+        </ContentRowMenu>
       </DataTableShell.Cell>
     </DataTableShell.Row>
   );

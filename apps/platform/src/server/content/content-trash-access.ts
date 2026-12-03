@@ -1,8 +1,10 @@
 import 'server-only';
 
 import {
+  CONTENT_TRASH_ITEM_KIND,
   type CONTENT_TRASH_LOG,
   CONTENT_TRASH_REFUSAL,
+  type TContentTrashItemKind,
   type TContentTrashRefusal,
 } from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
@@ -13,7 +15,9 @@ import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome'
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
 import type { TValueOf } from '@shinefold/config/utils';
+import { isOneOf } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
+import { values } from 'remeda';
 
 export type TContentTrashResult =
   | TOutcome<typeof ACTION_OUTCOME.SUCCESS>
@@ -41,6 +45,11 @@ export const contentTrashSuccess = (): TContentTrashResult =>
 export const contentTrashRefusal = (
   reason: TContentTrashRefusal,
 ): TContentTrashResult => refusedOutcome(reason);
+
+export const isContentTrashItemKind = (
+  kind: unknown,
+): kind is TContentTrashItemKind =>
+  isOneOf(values(CONTENT_TRASH_ITEM_KIND), kind);
 
 export const admitContentTrashAction = async (
   tenantId: string,

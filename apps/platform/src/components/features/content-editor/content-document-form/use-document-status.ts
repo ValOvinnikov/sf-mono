@@ -23,5 +23,6 @@ export const useDocumentStatus = (
           ? current
           : CONTENT_DOCUMENT_STATUS.CHANGED,
       ),
+    markUnpublished: () => setStatus(CONTENT_DOCUMENT_STATUS.DRAFT),
   };
 };

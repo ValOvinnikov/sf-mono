@@ -57,7 +57,7 @@ export const ContentTrashView = ({
         ]}
         renderRow={(row) => (
           <ContentTrashRow
-            key={row.id}
+            key={`${row.itemKind}-${row.id}`}
             tenantId={tenantId}
             row={row}
             canManage={canManage}

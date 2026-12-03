@@ -32,9 +32,17 @@ export const PostEditorView = ({
 }: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
   const postSummary = usePostSummary(summary, loaded.document._id);
-  const { publishContent } = actions;
+  const { publishContent, revert } = actions;
   const postActions: typeof actions = {
     ...actions,
+    revert: {
+      ...revert,
+      unpublish: async (input) => {
+        const result = await revert.unpublish(input);
+        if (isOutcomeSuccess(result)) void postSummary.reload();
+        return result;
+      },
+    },
     publishContent:
       publishContent &&
       (async (input) => {
@@ -59,7 +67,7 @@ export const PostEditorView = ({
     >
       <PageStack className={postEditorViewVariants()}>
         <BackLink href={links.back.href}>{links.back.label}</BackLink>
-        <PostEditorHeader links={links} moveToTrash={actions.moveToTrash} />
+        <PostEditorHeader links={links} actions={postActions} />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}

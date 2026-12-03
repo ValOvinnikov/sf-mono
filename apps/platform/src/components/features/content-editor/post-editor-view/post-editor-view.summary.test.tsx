@@ -56,7 +56,9 @@ const SAVE = t('dialog.save');
 const EDIT = t('edit');
 const WRITING = t('writing');
 const NO_SUMMARY_NOTE = t('notes.NO_SUMMARY');
+const FIRST_PUBLISH_NOTE = t('notes.BEFORE_FIRST_PUBLISH');
 const PUBLISH_ACTION = messages.contentEditor.publish.publishAction;
+const UNPUBLISH_NAME = { name: messages.contentEditor.revert.UNPUBLISH.action };
 const MOCK_WORD_COUNT = 12;
 const MOCK_SUMMARY = [
   mockTextBlock({ text: createMockFaker(85002).lorem.words(MOCK_WORD_COUNT) }),
@@ -116,7 +118,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
     {
       case: 'a post never published',
       publication: POST_PUBLICATION.UNPUBLISHED,
-      note: t('notes.BEFORE_FIRST_PUBLISH'),
+      note: FIRST_PUBLISH_NOTE,
     },
     {
       case: 'a post scheduled ahead',
@@ -179,6 +181,30 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
     expect(card).toHaveTextContent(t('wordCount', { count: MOCK_WORD_COUNT }));
     expect(buttons).toEqual([]);
+  });
+
+  it('reads the summary again after the post is unpublished', async () => {
+    const summary = mockPostSummarySetup(
+      mockPostSummaryRead({ publication: POST_PUBLICATION.LIVE }),
+    );
+    summary.read.mockResolvedValue(mockPostSummaryRead());
+    setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED);
+    const moreActions = screen.getByRole('button', {
+      name: messages.contentTrash.moreActions,
+    });
+    await user.click(moreActions);
+    const unpublishItem = await screen.findByRole('menuitem', UNPUBLISH_NAME);
+    await user.click(unpublishItem);
+    const confirmDialog = await screen.findByRole('alertdialog');
+    const confirmButton = within(confirmDialog).getByRole(
+      'button',
+      UNPUBLISH_NAME,
+    );
+    await user.click(confirmButton);
+
+    await waitFor(() => {
+      expect(summaryCard()).toHaveTextContent(FIRST_PUBLISH_NOTE);
+    });
   });
 
   describe('after the first publish of a live post', () => {

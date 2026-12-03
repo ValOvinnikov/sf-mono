@@ -75,6 +75,8 @@ export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
   PUBLISH_REFUSED: 'content_editor.publish_refused',
+  UNPUBLISH_FAILED: 'content_editor.unpublish_failed',
+  DISCARD_DRAFT_FAILED: 'content_editor.discard_draft_failed',
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',

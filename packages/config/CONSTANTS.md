@@ -637,7 +637,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -655,13 +655,19 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
 
+### `@platform/constants/content-revert` — `apps/platform/src/constants/content-revert.ts`
+
+- **CONTENT_REVERT_REFUSAL**: `ALWAYS_PUBLISHED`
+- **CONTENT_REVERT**: `UNPUBLISH`, `DISCARD`
+
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
 - **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
-- **CONTENT_TRASH_LOG**: `MOVE_FAILED`=`"content_trash.move_failed"`, `RESTORE_FAILED`=`"content_trash.restore_failed"`, `DELETE_FOREVER_FAILED`=`"content_trash.delete_forever_failed"`, `EMPTY_FAILED`=`"content_trash.empty_failed"`
+- **CONTENT_TRASH_LOG**: `MOVE_FAILED`=`"content_trash.move_failed"`, `RESTORE_FAILED`=`"content_trash.restore_failed"`, `DELETE_FOREVER_FAILED`=`"content_trash.delete_forever_failed"`, `EMPTY_FAILED`=`"content_trash.empty_failed"`, `FILE_DELETE_FAILED`=`"content_trash.file_delete_failed"`
+- **CONTENT_TRASH_ITEM_KIND**: `DOCUMENT`, `IMAGE`
 - **CONTENT_TRASH_COLUMN**: `ITEM`, `KIND`, `DELETED`, `KEPT_FOR`
 
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`

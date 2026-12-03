@@ -9,14 +9,14 @@ import {
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { discardContentChangesAction } from '@platform/server/content/discard-content-changes-action';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
-import { loadPostSummary } from '@platform/server/content/load-post-summary';
+import { loadPostSummarySetup } from '@platform/server/content/load-post-summary-setup';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
-import { readPostSummaryAction } from '@platform/server/content/read-post-summary-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
-import { savePostSummaryAction } from '@platform/server/content/save-post-summary-action';
+import { unpublishContentAction } from '@platform/server/content/unpublish-content-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
@@ -50,7 +50,7 @@ export const ContentEditorPage = async ({
     siteCurrency,
     tNavSections,
     tContentEditor,
-    loadedSummary,
+    summarySetup,
   ] = await Promise.all([
     loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
       loaded: entry,
@@ -63,7 +63,7 @@ export const ContentEditorPage = async ({
     loadSiteCurrency(id),
     getTranslations('navSections'),
     getTranslations('contentEditor'),
-    isPost ? loadPostSummary(tenant, documentId) : undefined,
+    isPost ? loadPostSummarySetup(tenant, documentId) : undefined,
   ]);
   const setup = {
     context,
@@ -83,6 +83,15 @@ export const ContentEditorPage = async ({
         section,
         documentId,
       ),
+      revert: {
+        unpublish: unpublishContentAction.bind(null, id, section, documentId),
+        discardChanges: discardContentChangesAction.bind(
+          null,
+          id,
+          section,
+          documentId,
+        ),
+      },
     },
     setup,
     archivedAt,
@@ -98,17 +107,8 @@ export const ContentEditorPage = async ({
     },
   };
 
-  if (loadedSummary) {
-    return (
-      <PostEditorView
-        {...viewProps}
-        summary={{
-          loaded: loadedSummary,
-          read: readPostSummaryAction.bind(null, id, documentId),
-          save: savePostSummaryAction.bind(null, id, documentId),
-        }}
-      />
-    );
+  if (summarySetup) {
+    return <PostEditorView {...viewProps} summary={summarySetup} />;
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {

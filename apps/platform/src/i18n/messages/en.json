@@ -3372,6 +3372,25 @@
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Unpublish",
+        "pending": "Unpublishing…",
+        "title": "Unpublish “{title}”?",
+        "description": "Readers stop seeing it now. It stays here as a draft.",
+        "done": "Unpublished.",
+        "failed": "Couldn’t unpublish. Try again."
+      },
+      "DISCARD": {
+        "action": "Discard changes",
+        "pending": "Discarding…",
+        "title": "Discard your changes to “{title}”?",
+        "description": "It goes back to what readers see now. This can’t be undone.",
+        "done": "Changes discarded.",
+        "failed": "Couldn’t discard your changes. Try again.",
+        "reloadFailed": "Changes discarded, but the page couldn’t reload. Refresh to see what readers see."
+      }
+    },
     "openPreview": "Open preview"
   },
   "contentList": {
@@ -3439,6 +3458,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Enter the name to show on your posts."
       }
+    },
+    "personLink": {
+      "you": "You",
+      "isMe": "This is me",
+      "notMe": "This is not me",
+      "linked": "New posts you start will be credited to {name}.",
+      "unlinked": "New posts you start will ask who you are.",
+      "changeFailed": "Who you are couldn’t be changed. Try again."
     }
   },
   "contentTrash": {
@@ -3448,6 +3475,7 @@
     "title": "Trash",
     "columnItem": "Item",
     "columnKind": "Kind",
+    "kindImage": "Image",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",
