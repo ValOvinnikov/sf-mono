@@ -1,4 +1,12 @@
+import { mkdir, symlink, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import { faker } from '@faker-js/faker';
+import {
+  SANITY_EXPORT_ASSET_KIND,
+  SANITY_EXPORT_FILE,
+} from '@platform/constants/content-export';
+import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
 import {
   MOCK_EXPORT_IMAGE_ID,
   MOCK_EXPORT_ORIGINAL_FILENAME,
@@ -7,12 +15,18 @@ import {
   writeMockContentExport,
 } from '@platform/testing/content-export/fixtures';
 import { buildMockJpegBuffer } from '@platform/testing/upload/fixtures';
+import { c as createTar } from 'tar';
 
 import { openContentExport } from './open-content-export';
 
 faker.seed(8538);
 
 const MOCK_DOCUMENT = mockExportDocument();
+const MOCK_OUTSIDE_FILENAME = faker.system.commonFileName(
+  DETECTED_IMAGE_TYPE.JPG,
+);
+const MOCK_LINKED_EXPORT_FOLDER = faker.lorem.slug();
+const MOCK_IMAGE_FOLDER = `${SANITY_EXPORT_ASSET_KIND.IMAGE}s`;
 
 describe(openContentExport, () => {
   let image: Buffer;
@@ -47,6 +61,31 @@ describe(openContentExport, () => {
       originalFilename: MOCK_EXPORT_ORIGINAL_FILENAME,
       isSameImage: true,
     });
+  });
+
+  it('never extracts a link, so no file outside the export is read', async () => {
+    const outside = path.join(
+      path.dirname(written.file),
+      MOCK_OUTSIDE_FILENAME,
+    );
+    await writeFile(outside, image);
+    const root = path.dirname(written.file);
+    const linked = path.join(root, MOCK_LINKED_EXPORT_FOLDER);
+    await mkdir(path.join(linked, MOCK_IMAGE_FOLDER), { recursive: true });
+    await writeFile(path.join(linked, SANITY_EXPORT_FILE.DATA), '');
+    await symlink(
+      outside,
+      path.join(linked, MOCK_IMAGE_FOLDER, MOCK_OUTSIDE_FILENAME),
+    );
+    const file = path.join(root, `${MOCK_LINKED_EXPORT_FOLDER}.tar.gz`);
+    await createTar({ gzip: true, file, cwd: root }, [
+      MOCK_LINKED_EXPORT_FOLDER,
+    ]);
+
+    const opened = await openContentExport(file);
+    await opened.close();
+
+    expect(opened.assetFiles).toEqual([]);
   });
 
   it('rejects a file that is not an export', async () => {

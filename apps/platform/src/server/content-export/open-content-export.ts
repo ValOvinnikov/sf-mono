@@ -11,7 +11,7 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
-import { x as extractTar } from 'tar';
+import { type ReadEntry, x as extractTar } from 'tar';
 
 import { toExportAssetId } from './export-asset-id';
 
@@ -28,6 +28,11 @@ export type TOpenContentExport = {
 };
 
 const TEMP_DIRECTORY_PREFIX = 'content-export-';
+const EXTRACTED_ENTRY_TYPES = new Set(['File', 'OldFile', 'Directory']);
+
+// Links are never extracted, so nothing read afterwards can resolve outside the temporary directory.
+const isPlainEntry = (_path: string, entry: ReadEntry | object): boolean =>
+  'type' in entry && EXTRACTED_ENTRY_TYPES.has(String(entry.type));
 
 const readDirectory = async (directory: string): Promise<string[]> =>
   readdir(directory).catch(() => []);
@@ -93,7 +98,12 @@ export const openContentExport = async (
   const close = () => rm(directory, { recursive: true, force: true });
 
   try {
-    await extractTar({ file, cwd: directory, strict: true });
+    await extractTar({
+      file,
+      cwd: directory,
+      strict: true,
+      filter: isPlainEntry,
+    });
     const root = await findExportRoot(directory);
     const entries = parseEntries(
       await readFile(path.join(root, SANITY_EXPORT_FILE.DATA), 'utf8'),
