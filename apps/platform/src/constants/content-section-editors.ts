@@ -3,7 +3,12 @@ import {
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
-import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import {
+  CONTENT_TYPE_KIND,
+  PERSON_TYPE,
+  POST_PAGE_TYPE,
+} from '@shinefold/config/constants';
+import { contentTypes } from '@shinefold/config/content-model';
 import type { TValueOf } from '@shinefold/config/utils';
 import { flatMap, values } from 'remeda';
 
@@ -17,13 +22,21 @@ type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
 
 export type TContentSectionEditor = {
   types: readonly string[];
+  inPlaceTypes?: readonly string[];
   view: TContentEditorView;
   hasListValues?: boolean;
 };
 
+const MODULE_TYPES = contentTypes.flatMap((type) =>
+  type.kind === CONTENT_TYPE_KIND.DOCUMENT && type.moduleKind
+    ? [type.name]
+    : [],
+);
+
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
     types: PAGE_TREE_TYPES,
+    inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.PAGE,
   },
   [CONTENT_SECTION.POSTS]: {
