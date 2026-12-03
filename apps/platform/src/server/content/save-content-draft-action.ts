@@ -22,9 +22,10 @@ import {
 } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import type { TContentDocumentLastSave } from '@shinefold/db/queries/content-documents';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
+
+import { changedElsewhereValues } from './changed-elsewhere-values';
 
 type TSaveContentDraftFailure = Exclude<
   TActionResult<
@@ -56,17 +57,6 @@ const saveInputSchema = (
       _id: z.literal(documentId),
       _type: z.enum(CONTENT_SECTION_EDITORS[section].types),
     }),
-  });
-
-const changedElsewhere = ({
-  revision,
-  updatedAt,
-  updatedByName,
-}: TContentDocumentLastSave): TSaveContentDraftResult =>
-  refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE, {
-    revision,
-    savedAt: updatedAt.getTime(),
-    ...(updatedByName && { savedBy: updatedByName }),
   });
 
 export const saveContentDraftAction = async (
@@ -111,7 +101,10 @@ export const saveContentDraftAction = async (
     }
 
     return saved.error
-      ? changedElsewhere(saved.error)
+      ? refusedOutcome(
+          CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
+          changedElsewhereValues(saved.error),
+        )
       : refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED, {

@@ -3194,6 +3194,16 @@
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
     },
+    "publish": {
+      "publishAction": "Publier",
+      "publishing": "Publication…",
+      "nothingToPublish": "Rien à publier",
+      "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Retour à l’édition",
+      "publishedToast": "Publié.",
+      "failed": "Impossible de publier. Réessayez."
+    },
     "media": {
       "title": "Médias",
       "description": "Des images à utiliser partout sur votre site.",

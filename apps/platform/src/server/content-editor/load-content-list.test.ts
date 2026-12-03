@@ -1,11 +1,9 @@
-import {
-  MOCK_LINK_TYPE_NAME,
-  mockContentListRow,
-} from '@platform/testing/content-editor/fixtures';
+import { MOCK_LINK_TYPE_NAME } from '@platform/testing/content-editor/fixtures';
 import {
   mockContentDocumentHref,
-  mockContentListTarget,
   mockContentListQuery,
+  mockContentListRow,
+  mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';

@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
+  type TContentDocumentActions,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
@@ -15,17 +16,13 @@ import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
-import type { TContentDocumentStatus } from '@platform/constants/content-editor';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import {
   isAutomaticRedirectDocument,
   type TContentModelContext,
 } from '@shinefold/config/content-model';
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
@@ -33,10 +30,8 @@ import { useId } from 'react';
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
 export type TContentEditorViewProps = {
-  document: TContentDocument;
-  revision: number;
-  saveDraft: TSaveContentDraft;
-  status: TContentDocumentStatus;
+  loaded: TContentEditorDocument;
+  actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
   siteAddress: string;
@@ -44,10 +39,8 @@ export type TContentEditorViewProps = {
 };
 
 export const ContentEditorView = ({
-  document,
-  revision,
-  saveDraft,
-  status,
+  loaded,
+  actions,
   context,
   references,
   siteAddress,
@@ -56,7 +49,7 @@ export const ContentEditorView = ({
   const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
-  const isAutomatic = isAutomaticRedirectDocument(document);
+  const isAutomatic = isAutomaticRedirectDocument(loaded.document);
   const readOnlyNoticeId = [
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
@@ -65,9 +58,8 @@ export const ContentEditorView = ({
 
   return (
     <ContentDocumentFormProvider
-      initialDocument={document}
-      revision={revision}
-      saveDraft={saveDraft}
+      loaded={loaded}
+      actions={actions}
       context={context}
       references={references}
       siteAddress={siteAddress}
@@ -76,7 +68,7 @@ export const ContentEditorView = ({
       <PageStack className={root()}>
         <PageHeader
           title={<DocumentTitle />}
-          badges={<DocumentStatusBadge loadedStatus={status} />}
+          badges={<DocumentStatusBadge />}
           actions={
             <>
               <SaveStatus />

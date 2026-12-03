@@ -3194,6 +3194,16 @@
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
     },
+    "publish": {
+      "publishAction": "Veröffentlichen",
+      "publishing": "Wird veröffentlicht…",
+      "nothingToPublish": "Nichts zu veröffentlichen",
+      "problemsTitle": "Vor dem Veröffentlichen {count, plural, one {# Sache} other {# Sachen}} beheben",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Zurück zum Bearbeiten",
+      "publishedToast": "Veröffentlicht.",
+      "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
+    },
     "media": {
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",

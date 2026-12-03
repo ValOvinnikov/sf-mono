@@ -5,6 +5,7 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { FIELD_KIND_COMPONENTS } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-registry';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
 import { useContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { useRevealFocus } from '@platform/components/features/content-editor/content-document-form/use-reveal-focus';
 import { useSwitchReveal } from '@platform/components/features/content-editor/content-document-form/use-switch-reveal';
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
@@ -26,6 +27,7 @@ export const ContentField = ({
   const copy = useContentFieldCopy(state);
   const t = useTranslations('contentDocumentForm');
   const { readOnlyNoticeId } = useContentDocumentForm();
+  const revealId = useRevealFocus(path);
 
   if (
     !state ||
@@ -42,18 +44,20 @@ export const ContentField = ({
 
   if (kind === CONTENT_FIELD_KIND.GROUP) {
     return (
-      <ContentFieldGroup copy={copy} lockReason={lockReason} onLeave={leave}>
-        {getGroupFields(at.field)?.fields.map(({ name }) => (
-          <ContentField key={name} path={[...path, name]} />
-        ))}
-      </ContentFieldGroup>
+      <div id={revealId}>
+        <ContentFieldGroup copy={copy} lockReason={lockReason} onLeave={leave}>
+          {getGroupFields(at.field)?.fields.map(({ name }) => (
+            <ContentField key={name} path={[...path, name]} />
+          ))}
+        </ContentFieldGroup>
+      </div>
     );
   }
 
   const KindComponent = FIELD_KIND_COMPONENTS[kind];
 
   return (
-    <div onBlur={leave}>
+    <div id={revealId} onBlur={leave}>
       <KindComponent
         path={path}
         field={valueField}

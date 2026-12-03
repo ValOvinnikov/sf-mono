@@ -114,14 +114,14 @@ rest of epic #8390.
   is a document path under Site details or Trash.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then two
-  slots that render nothing yet: More actions and Publish. Below `md` the
-  Publish slot moves into a sticky bar at the foot of the screen.
+  copy) or Changed (both). Its actions row holds the save status, then a
+  More actions slot that renders nothing yet, then Publish. Below `md`
+  Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
-  never saves a draft. Hiding Publish and keeping Delete for it is part of
-  the Publish and Delete actions, which are not built yet.
+  never saves a draft. Keeping Delete for it is part of the Delete action,
+  which is not built yet.
 - A language field's options read as language names.
 
 ### Saving
@@ -158,6 +158,54 @@ Drafts save themselves; Publish is the only explicit act.
   the pending save as the editor closes. Closing the tab with anything unsaved
   shows the browser's leave prompt.
 - An archived site never saves.
+
+### Publishing
+
+Publish is the only explicit act. `PublishAction`
+(`content-editor-view/components/publish-action/`) is a primary `LG` button,
+in the header and in the phone publish bar alike; it takes the Server Action
+it calls, defaulting to the form's `publishContent`, so an editor that
+publishes a document together with others can pass its own.
+
+- With nothing to publish (a Published document with nothing unsaved) it
+  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site or
+  an automatic redirect it is `isAriaDisabled` and described by that
+  read-only notice.
+- Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
+  holds autosave, flushes the pending save, shows "Publishing…", then calls
+  `publishContentAction` (`server/content/publish-content-action.ts`) at the
+  revision that save wrote. Edits typed while the publish is pending are not
+  saved until it returns; `publishHeld` then saves the latest document at the
+  revision the publish returned, even if the editor has closed meanwhile.
+  `saveNow` during a publish waits for that save.
+- The action re-checks the editor (`requireContentEditor`), refuses an
+  archived site, reads the stored draft and runs `validateContentDocument`
+  with the tenant's context. Errors return `INVALID` with the problems;
+  warnings never block. Otherwise it publishes at the revision the editor
+  read and calls `revalidateContent` with `operation` `create` when there was
+  no published copy before, else `update`. A failed revalidation is logged
+  and never changes the result.
+- Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
+  `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
+  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
+  "Couldn't publish. Try again." `NOT_FOUND`
+  and `ARCHIVED` are logged as `content_editor.publish_refused`.
+- Success shows `toast.success` "Published.", the badge turns Published and
+  the save status clears; the next save shows Changed.
+- With errors, every field's problem shows, and `PublishProblemsDialog`
+  (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
+  {field}" over its message on `platform-bad-weak`, with "Back to editing".
+  The link is a `LINK` button, since it reveals a field rather than
+  navigating.
+- Choosing a problem closes the dialog and calls the form's `revealField`
+  with the problem's full path. It trims the path to the deepest field the
+  form renders (`utils/content-field-reveal/`), so a member of a list
+  (`['content', { _key }, 'kind']`) or a value inside rich text lands on its
+  field. Each container opens itself when the revealed field lies under it
+  (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
+  container (a rich-text block) adds the same hook. The field then takes
+  focus (`useRevealFocus`).
 
 ### The form engine
 

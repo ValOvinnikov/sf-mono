@@ -3194,6 +3194,16 @@
       "FAILED": "Couldn’t save",
       "retry": "Retry"
     },
+    "publish": {
+      "publishAction": "Publish",
+      "publishing": "Publishing…",
+      "nothingToPublish": "Nothing to publish",
+      "problemsTitle": "Fix {count, plural, one {# thing} other {# things}} before publishing",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Back to editing",
+      "publishedToast": "Published.",
+      "failed": "Couldn’t publish. Try again."
+    },
     "media": {
       "title": "Media",
       "description": "Images you can use anywhere on your site.",

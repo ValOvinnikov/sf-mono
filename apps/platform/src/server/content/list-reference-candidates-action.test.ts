@@ -7,8 +7,8 @@ import { listContentRows } from '@platform/server/content-editor/list-content-ro
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
-  mockContentListRow,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockTenant } from '@platform/testing/tenants/mock-tenant';
