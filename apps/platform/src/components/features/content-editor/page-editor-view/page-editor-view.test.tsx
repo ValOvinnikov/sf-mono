@@ -80,7 +80,7 @@ describe(`<${PageEditorView.name}/>`, () => {
 
     it('shows the form and the preview side by side, not as tab panels', () => {
       const preview = screen.getByRole('region', {
-        name: tPreview('heading'),
+        name: tPreview('paneHeading'),
       });
       const sections = screen.getByRole('heading', {
         name: tPageEditor('sections'),

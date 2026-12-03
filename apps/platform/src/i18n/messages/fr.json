@@ -3473,7 +3473,7 @@
     "searchAndSharing": "Recherche et partage"
   },
   "contentPreview": {
-    "heading": "Aperçu · brouillon",
+    "paneHeading": "Aperçu · brouillon",
     "frameTitle": "Aperçu de {title}",
     "note": "Le vrai site, avec votre brouillon. Les lecteurs le verront une fois publié."
   },

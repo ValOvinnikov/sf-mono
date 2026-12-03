@@ -77,7 +77,7 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
     it('names the preview as the draft and says when readers see it', () => {
       const heading = screen.getByRole('heading', {
         level: 2,
-        name: t('heading'),
+        name: t('paneHeading'),
       });
       const note = screen.getByText(t('note'));
 

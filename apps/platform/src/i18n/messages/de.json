@@ -3473,7 +3473,7 @@
     "searchAndSharing": "Suche und Teilen"
   },
   "contentPreview": {
-    "heading": "Vorschau · Entwurf",
+    "paneHeading": "Vorschau · Entwurf",
     "frameTitle": "Vorschau von {title}",
     "note": "Die echte Website mit Ihrem Entwurf. Leser sehen ihn, sobald Sie veröffentlichen."
   },

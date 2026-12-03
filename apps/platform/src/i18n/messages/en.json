@@ -3473,7 +3473,7 @@
     "searchAndSharing": "Search and sharing"
   },
   "contentPreview": {
-    "heading": "Preview · draft",
+    "paneHeading": "Preview · draft",
     "frameTitle": "Preview of {title}",
     "note": "The real site, reading your draft. Readers see it after you publish."
   },

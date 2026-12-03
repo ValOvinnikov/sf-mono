@@ -58,10 +58,10 @@ export const ContentPreviewPane = ({
 
   return (
     <PreviewFrame
-      ariaLabel={t('heading')}
+      ariaLabel={t('paneHeading')}
       controls={
         <Heading level={2} size="previewTitle">
-          {t('heading')}
+          {t('paneHeading')}
         </Heading>
       }
       actions={

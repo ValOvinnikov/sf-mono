@@ -3473,7 +3473,7 @@
     "searchAndSharing": "Búsqueda y compartir"
   },
   "contentPreview": {
-    "heading": "Vista previa · borrador",
+    "paneHeading": "Vista previa · borrador",
     "frameTitle": "Vista previa de {title}",
     "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },

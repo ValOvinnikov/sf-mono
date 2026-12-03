@@ -3473,7 +3473,7 @@
     "searchAndSharing": "Zoeken en delen"
   },
   "contentPreview": {
-    "heading": "Voorbeeld · concept",
+    "paneHeading": "Voorbeeld · concept",
     "frameTitle": "Voorbeeld van {title}",
     "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
