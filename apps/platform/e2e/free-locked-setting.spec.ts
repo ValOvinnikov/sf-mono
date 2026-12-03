@@ -4,6 +4,7 @@ import { openLookRow } from './helpers/look';
 import { messages } from './helpers/messages';
 import { qaFreeOwner } from './helpers/qa-env';
 import { openSidebarPage, test } from './helpers/test';
+import { startsWith } from './helpers/text-match';
 
 const { lookForm: LOOK_FORM, growthBadge: GROWTH_BADGE } = messages;
 
@@ -16,7 +17,7 @@ test('a Free owner sees the heading font locked to Growth', async ({
 
   await openLookRow(page, LOOK_FORM.typeHeading);
   const headingFont = page.getByRole('combobox', {
-    name: new RegExp(`^${LOOK_FORM.headingFontLabel}`),
+    name: startsWith(LOOK_FORM.headingFontLabel),
   });
 
   await expect(headingFont).toBeDisabled();

@@ -83,7 +83,7 @@ describe(`<${DataRequestMatchesTable.name}/>`, () => {
 
     const rows = bodyRows();
     const status = screen.getByText(
-      t('pagination.pageOfTotal', { page: 2, totalPages: 2 }),
+      t('pagination.status', { page: 2, totalPages: 2 }),
     );
 
     expect(rows).toHaveLength(EXTRA_ROWS);

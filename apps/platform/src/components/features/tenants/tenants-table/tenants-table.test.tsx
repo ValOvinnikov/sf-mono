@@ -272,7 +272,7 @@ describe(`<${TenantsTable.name}/>`, () => {
 
       it('shows the current page out of the page count', () => {
         const position = screen.getByText(
-          tPagination('pageOfTotal', {
+          tPagination('status', {
             page: MOCK_MIDDLE_PAGE,
             totalPages: MOCK_TOTAL_PAGES,
           }),

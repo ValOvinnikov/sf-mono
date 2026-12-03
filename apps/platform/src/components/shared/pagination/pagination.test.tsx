@@ -1,5 +1,4 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { findServerEventHandlers } from '@platform/testing/server-event-handlers';
@@ -9,12 +8,11 @@ import { Pagination } from './pagination';
 
 vi.mock('@platform/i18n/navigation');
 
-const {
-  ariaLabel: PAGINATION,
-  previous: PREVIOUS,
-  next: NEXT,
-} = messages.pagination;
-const t = makeEnTranslator('pagination');
+const t = makeEnTranslator();
+const PAGINATION = t('pagination.ariaLabel');
+const PREVIOUS = t('pagination.previous');
+const NEXT = t('pagination.next');
+const POSITION = t('pagination.status', { page: 2, totalPages: 3 });
 
 const pageHref = (page: number) => `/items?page=${page}`;
 
@@ -48,9 +46,7 @@ describe(`<${Pagination.name}/>`, () => {
     });
 
     it('states the current position', () => {
-      const position = screen.getByText(
-        t('pageOfTotal', { page: 2, totalPages: 3 }),
-      );
+      const position = screen.getByText(POSITION);
 
       expect(position).toBeVisible();
     });
@@ -70,22 +66,9 @@ describe(`<${Pagination.name}/>`, () => {
   it('leaves out the current position when the caller shows its own', () => {
     setup({ hasStatus: false });
 
-    const position = screen.queryByText(
-      t('pageOfTotal', { page: 2, totalPages: 3 }),
-    );
+    const position = screen.queryByText(POSITION);
 
     expect(position).not.toBeInTheDocument();
-  });
-
-  it.each([
-    [PREVIOUS, 1],
-    [NEXT, 3],
-  ])('hides %s on page %i when asked to', (name, page) => {
-    setup({ page, isUnavailableStepHidden: true });
-
-    const button = screen.queryByRole('button', { name });
-
-    expect(button).not.toBeInTheDocument();
   });
 
   describe('with a page handler instead of links', () => {

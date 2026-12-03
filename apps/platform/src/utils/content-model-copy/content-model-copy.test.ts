@@ -1,4 +1,7 @@
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import {
+  CONTENT_SECTION_EDITORS,
+  type TContentSectionEditor,
+} from '@platform/constants/content-section-editors';
 import de from '@platform/i18n/messages/de.json';
 import en from '@platform/i18n/messages/en.json';
 import es from '@platform/i18n/messages/es.json';
@@ -96,14 +99,18 @@ const repeaterKeys = (moduleType: string, listName: string): string[] => {
   ];
 };
 
+const EDITED_TYPES = flatMap(
+  values(CONTENT_SECTION_EDITORS),
+  (editor: TContentSectionEditor) => [
+    ...editor.types,
+    ...(editor.inPlaceTypes ?? []),
+  ],
+);
+
 const REQUIRED_KEYS = unique([
-  ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
-    types.flatMap(typeKeys),
-  ),
+  ...EDITED_TYPES.flatMap(typeKeys),
   ...values(REPEATER).flatMap(({ type, list }) => repeaterKeys(type, list)),
-  ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
-    types.flatMap(referenceTargetTypes).map(contentModelCopy.typeTitle),
-  ),
+  ...EDITED_TYPES.flatMap(referenceTargetTypes).map(contentModelCopy.typeTitle),
   ...values(CONTENT_RULE).map(contentModelCopy.rule),
 ]);
 

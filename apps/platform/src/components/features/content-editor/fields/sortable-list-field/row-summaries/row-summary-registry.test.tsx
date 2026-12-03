@@ -203,7 +203,7 @@ describe('row summaries', () => {
 
     it('shows the one-highlighted-tier problem once a second is highlighted', async () => {
       const [, secondEdit] = screen.getAllByRole('button', {
-        name: listCopy.edit,
+        name: (name) => name.startsWith(listCopy.edit),
       });
 
       await user.click(secondEdit!);
@@ -230,7 +230,9 @@ describe('row summaries', () => {
           ],
         }),
       ]);
-      await user.click(buttonNamed(listCopy.edit));
+      await user.click(
+        buttonNamed(t('sortableListField.editItem', { title: MOCK_TIER_NAME })),
+      );
     });
 
     it('offers to add a price and a feature', () => {

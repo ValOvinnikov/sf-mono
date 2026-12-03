@@ -6310,6 +6310,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/newsletter-result.ts"
+      },
+      {
+        "ref": "SUBSCRIBERS_COLUMN.CONFIRMED",
+        "scope": "app:platform",
+        "from": "@platform/constants/subscribers",
+        "file": "apps/platform/src/constants/subscribers.ts"
       }
     ],
     "CONFIRM_INVALID": [
@@ -11628,6 +11634,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/data-request",
         "file": "apps/platform/src/constants/data-request.ts"
+      },
+      {
+        "ref": "SUBSCRIBERS_COLUMN.EMAIL",
+        "scope": "app:platform",
+        "from": "@platform/constants/subscribers",
+        "file": "apps/platform/src/constants/subscribers.ts"
       }
     ],
     "JSON": [

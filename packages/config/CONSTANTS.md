@@ -1080,6 +1080,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/subscribers` — `apps/platform/src/constants/subscribers.ts`
 
 - **SUBSCRIBERS_SEARCH_PARAM**: `MOVED_UP`
+- **SUBSCRIBERS_COLUMN**: `EMAIL`, `CONFIRMED`
 - **SUBSCRIBER_LIMIT_STATE**: `UNDER`, `NEAR`, `PAUSED`
 - **SUBSCRIBERS_NOTICE**: `OPERATOR_PAUSE`, `BAND_PAUSED`, `EMAILS_PAUSED`, `BAND_NEAR`, `EMAILS_NEAR`, `MOVED_UP`
 - **SUBSCRIBERS_REFUSAL**: `NOT_FOUND`

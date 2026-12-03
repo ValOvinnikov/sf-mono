@@ -2078,7 +2078,7 @@
     "ariaLabel": "Paginering",
     "previous": "Vorige",
     "next": "Volgende",
-    "pageOfTotal": "Pagina {page} van {totalPages}"
+    "status": "Pagina {page} van {totalPages}"
   },
   "deleteLeadControl": {
     "triggerButton": "Verwijderen",
@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Bevestigd",
       "columnActions": "Acties",
       "showing": "{from, number}–{to, number} van {count, number} weergegeven",
-      "showingShort": "{from, number}–{to, number} van {count, number}",
-      "confirmedOn": "Bevestigd op {date}",
+      "confirmedOn": "<label>Bevestigd op</label> {date}",
       "emailUnavailable": "E-mailadres niet beschikbaar"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "Geen e-mailadres bekend",
       "joined": "Lid sinds <time>{date}</time>",
       "joinedToday": "<time>Vandaag</time> lid geworden",
-      "joinedWithRole": "Lid sinds <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "<time>Vandaag</time> lid geworden · {role}",
       "noEditorsNoFreeSeats": "Nog geen redacteuren. Elke vrije plek is bezet door een openstaande uitnodiging.",
       "noEditors": "Nog geen redacteuren. Nodig maximaal {free, plural, one {# persoon} other {# personen}} uit om samen met jou in Studio te schrijven en te publiceren."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# uitnodiging} other {# uitnodigingen}}",
       "invited": "Uitgenodigd op <time>{date}</time> · nog geen lid",
       "invitedToday": "<time>Vandaag</time> uitgenodigd · nog geen lid",
-      "invitedWithRole": "Uitgenodigd op <time>{date}</time> · nog geen lid · {role}",
-      "invitedTodayWithRole": "<time>Vandaag</time> uitgenodigd · nog geen lid · {role}",
       "studioAccess": "Begint zodra die lid wordt"
     },
     "studioAccess": {
@@ -3260,7 +3255,8 @@
         "links": "deze link",
         "redirects": "deze doorverwijzing",
         "site-details": "deze websitegegevens",
-        "other": "dit item"
+        "other": "dit item",
+        "section": "deze sectie"
       },
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
@@ -3272,7 +3268,8 @@
         "links": "Deze link is naar de prullenbak verplaatst.",
         "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
         "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
-        "other": "Dit item is naar de prullenbak verplaatst."
+        "other": "Dit item is naar de prullenbak verplaatst.",
+        "section": "Deze sectie is naar de prullenbak verplaatst."
       }
     },
     "media": {
@@ -3318,7 +3315,8 @@
       "usedOn": "Gebruikt op",
       "notUsedYet": "Nog niet gebruikt.",
       "deleteTitle": "\"{filename}\" verwijderen?",
-      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd."
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
+      "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
     "focalPoint": {
       "label": "Focuspunt",
@@ -4683,7 +4681,71 @@
       "fields": {
         "tiers": {
           "label": "Pakketten"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "footnote": {
+          "label": "Voetnoot"
+        },
+        "showPlanComparison": {
+          "label": "Vergelijking van abonnementen tonen"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
         }
+      },
+      "fieldsets": {
+        "cards": "Kaarten"
       }
     },
     "module_timeline": {
@@ -4691,6 +4753,55 @@
       "fields": {
         "items": {
           "label": "Stappen"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "markerStyle": {
+          "label": "Stijl van de markering",
+          "options": {
+            "NUMBERED": "Genummerd",
+            "LABELLED": "Met label"
+          }
+        },
+        "orientation": {
+          "label": "Oriëntatie",
+          "options": {
+            "VERTICAL": "Verticaal",
+            "HORIZONTAL": "Horizontaal"
+          }
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "itemAlignment": {
+          "label": "Uitlijning van de items",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
         }
       }
     },
@@ -4699,6 +4810,37 @@
       "fields": {
         "stats": {
           "label": "Cijfers"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "footnote": {
+          "label": "Voetnoot"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
         }
       }
     },
@@ -4707,6 +4849,41 @@
       "fields": {
         "logos": {
           "label": "Logo’s"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
         }
       }
     },
@@ -4714,64 +4891,1126 @@
       "title": "Berichtsjabloon"
     },
     "module_cta": {
-      "title": "Oproep tot actie"
+      "title": "Oproep tot actie",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "eyebrow": {
+          "label": "Bovenregel"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "content": {
+          "label": "Inhoud"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "footnote": {
+          "label": "Voetnoot"
+        },
+        "variant": {
+          "label": "Vorm",
+          "options": {
+            "BANNER": "Banner",
+            "SPLIT": "Gesplitst",
+            "CALLOUT": "Uitgelicht"
+          }
+        },
+        "brandVariant": {
+          "label": "Achtergrond van de kaart",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "bandTone": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "mobileMediaOrder": {
+          "label": "Volgorde van de afbeelding op telefoons",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_newsletter": {
-      "title": "Aanmelding voor de nieuwsbrief"
+      "title": "Aanmelding voor de nieuwsbrief",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "variant": {
+          "label": "Vorm",
+          "options": {
+            "FULL": "Volledig",
+            "COMPACT": "Compact"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "content": {
+          "label": "Inhoud"
+        },
+        "trustCues": {
+          "label": "Vertrouwenssignalen"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_postRelated": {
-      "title": "Verder lezen"
+      "title": "Verder lezen",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "limit": {
+          "label": "Aantal"
+        },
+        "showImages": {
+          "label": "Afbeeldingen tonen"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_postLatest": {
-      "title": "Nieuwste berichten"
+      "title": "Nieuwste berichten",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "limit": {
+          "label": "Aantal"
+        },
+        "showImages": {
+          "label": "Afbeeldingen tonen"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_taxonomyList": {
-      "title": "Onderwerpen en tags"
+      "title": "Onderwerpen en tags",
+      "fieldsets": {
+        "terms": "Onderwerpen of tags"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "taxonomy": {
+          "label": "Tonen",
+          "options": {
+            "TOPICS": "Onderwerpen",
+            "TAGS": "Tags"
+          }
+        },
+        "sortOrder": {
+          "label": "Volgorde",
+          "options": {
+            "ALPHABETICAL": "Alfabetisch",
+            "MOST_POSTS": "Meeste berichten"
+          }
+        },
+        "limit": {
+          "label": "Aantal"
+        },
+        "showLatestPosts": {
+          "label": "Nieuwste berichten tonen"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "template_home": {
       "title": "Sjabloon voor de startpagina"
     },
     "module_content": {
-      "title": "Inhoud"
+      "title": "Inhoud",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "body": {
+          "label": "Tekst"
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_postFeatured": {
-      "title": "Uitgelichte berichten"
+      "title": "Uitgelichte berichten",
+      "fieldsets": {
+        "posts": "Berichten",
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "postSource": {
+          "label": "Bron",
+          "options": {
+            "PINNED": "Vastgezet",
+            "NEWEST_FEATURED": "Nieuwste uitgelichte"
+          }
+        },
+        "posts": {
+          "label": "Vastgezette berichten"
+        },
+        "limit": {
+          "label": "Aantal"
+        },
+        "showImages": {
+          "label": "Afbeeldingen tonen"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_featureList": {
-      "title": "Functies"
+      "title": "Functies",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "features": {
+          "label": "Kenmerkkaarten"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "imageShape": {
+          "label": "Vorm van de afbeelding",
+          "options": {
+            "WIDE": "Breed",
+            "SQUARE": "Vierkant",
+            "CIRCLE": "Cirkel",
+            "ICON": "Pictogram"
+          }
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardAlignment": {
+          "label": "Uitlijning van de kaarten",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_featureHighlights": {
-      "title": "Uitgelichte functies"
+      "title": "Uitgelichte functies",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "highlights": {
+          "label": "Hoogtepunten"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "mediaOrder": {
+          "label": "Volgorde van de afbeelding",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_testimonial": {
-      "title": "Getuigenis"
+      "title": "Getuigenis",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "testimonials": {
+          "label": "Getuigenissen"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "cardAlignment": {
+          "label": "Uitlijning van de kaarten",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_team": {
-      "title": "Team"
+      "title": "Team",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "members": {
+          "label": "Leden"
+        },
+        "showBios": {
+          "label": "Biografieën tonen"
+        },
+        "showSocialLinks": {
+          "label": "Sociale links tonen"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "imageShape": {
+          "label": "Vorm van de afbeelding",
+          "options": {
+            "CIRCLE": "Cirkel",
+            "SQUARE": "Vierkant"
+          }
+        },
+        "displayMode": {
+          "label": "Weergave",
+          "options": {
+            "GRID": "Raster",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardAlignment": {
+          "label": "Uitlijning van de kaarten",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_faq": {
-      "title": "Veelgestelde vragen"
+      "title": "Veelgestelde vragen",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "questions": {
+          "label": "Vragen"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_embed": {
-      "title": "Insluiting"
+      "title": "Insluiting",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "embed": {
+          "label": "Insluiting"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_contactForm": {
-      "title": "Contactformulier"
+      "title": "Contactformulier",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "successMessage": {
+          "label": "Bevestigingsbericht"
+        },
+        "privacyNote": {
+          "label": "Privacyopmerking"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_cookieSettings": {
-      "title": "Cookie-instellingen"
+      "title": "Cookie-instellingen",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "template_landing": {
       "title": "Sjabloon voor landingspagina’s"
     },
     "module_sectionPages": {
-      "title": "Sectiepagina’s"
+      "title": "Sectiepagina’s",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "template_postIndex": {
       "title": "Sjabloon voor het berichtenoverzicht"
     },
     "module_postList": {
-      "title": "Berichtenlijst"
+      "title": "Berichtenlijst",
+      "fieldsets": {
+        "cards": "Kaarten"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "pageSize": {
+          "label": "Berichten per pagina"
+        },
+        "showImages": {
+          "label": "Afbeeldingen tonen"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "cardStyle": {
+          "label": "Kaartstijl",
+          "options": {
+            "ACCENT_BAR": "Accentbalk",
+            "OUTLINED": "Omlijnd",
+            "FILLED": "Gevuld",
+            "RAISED": "Verhoogd",
+            "PLAIN": "Kaal"
+          }
+        },
+        "radiusScale": {
+          "label": "Hoeken",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "density": {
+          "label": "Dichtheid",
+          "options": {
+            "DEFAULT": "Comfortabel",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Kolommen",
+          "options": {
+            "TWO": "Twee",
+            "THREE": "Drie",
+            "FOUR": "Vier"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "template_topic": {
       "title": "Sjabloon voor onderwerpen"
@@ -4792,13 +6031,479 @@
       "title": "Sjabloon voor het juridische overzicht"
     },
     "module_heroBlog": {
-      "title": "Bloghero"
+      "title": "Bloghero",
+      "fieldsets": {
+        "post": "Bericht",
+        "primaryAction": "Hoofdactie",
+        "contentPosition": "Positie van de inhoud"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "variant": {
+          "label": "Vorm",
+          "options": {
+            "SPLIT": "Gesplitst",
+            "STACKED": "Gestapeld",
+            "BANNER": "Banner"
+          }
+        },
+        "postSource": {
+          "label": "Bron",
+          "options": {
+            "PINNED": "Vastgezet",
+            "NEWEST_FEATURED": "Nieuwste uitgelichte"
+          }
+        },
+        "post": {
+          "label": "Bericht"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "eyebrow": {
+          "label": "Bovenregel"
+        },
+        "primaryActionLabel": {
+          "label": "Tekst"
+        },
+        "primaryActionAppearance": {
+          "label": "Weergave",
+          "options": {
+            "CONTAINED": "Knop",
+            "INLINE": "Tekstlink"
+          }
+        },
+        "secondaryAction": {
+          "label": "Tweede actie"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Volgorde van de afbeelding op telefoons",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "mediaOrderStacked": {
+          "label": "Volgorde van de afbeelding",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_heroStatement": {
-      "title": "Statementhero"
+      "title": "Statementhero",
+      "fieldsets": {
+        "contentPosition": "Positie van de inhoud"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "variant": {
+          "label": "Vorm",
+          "options": {
+            "SPLIT": "Gesplitst",
+            "STACKED": "Gestapeld",
+            "BANNER": "Banner"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "eyebrow": {
+          "label": "Bovenregel"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "footnote": {
+          "label": "Voetnoot"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Volgorde van de afbeelding op telefoons",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "mediaOrderStacked": {
+          "label": "Volgorde van de afbeelding",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
     },
     "module_heroProfile": {
-      "title": "Profielhero"
+      "title": "Profielhero",
+      "fieldsets": {
+        "contentPosition": "Positie van de inhoud"
+      },
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "brandVariant": {
+          "label": "Achtergrond",
+          "options": {
+            "PRIMARY": "Kaal",
+            "SECONDARY": "Gearceerd",
+            "BRAND_PRIMARY": "Merktint",
+            "INK": "Inkt"
+          }
+        },
+        "variant": {
+          "label": "Vorm",
+          "options": {
+            "SPLIT": "Gesplitst",
+            "STACKED": "Gestapeld",
+            "BANNER": "Banner"
+          }
+        },
+        "headingBlock": {
+          "label": "Kopblok"
+        },
+        "author": {
+          "label": "Auteur"
+        },
+        "showRole": {
+          "label": "Rol tonen"
+        },
+        "eyebrow": {
+          "label": "Bovenregel"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "ctaButtons": {
+          "label": "Acties"
+        },
+        "showSocialLinks": {
+          "label": "Sociale links tonen"
+        },
+        "showBio": {
+          "label": "Biografie tonen"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "RIGHT": "Rechts"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Positie van de inhoud",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden",
+            "RIGHT": "Rechts"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Volgorde van de afbeelding op telefoons",
+          "options": {
+            "LAST": "Laatst",
+            "FIRST": "Eerst"
+          }
+        },
+        "layout": {
+          "label": "Indeling"
+        }
+      }
+    },
+    "ctaSecondaryButton": {
+      "title": "Actie",
+      "fields": {
+        "variant": {
+          "label": "Stijl",
+          "options": {
+            "PRIMARY": "Primair",
+            "SECONDARY": "Secundair"
+          }
+        },
+        "appearance": {
+          "label": "Weergave",
+          "options": {
+            "CONTAINED": "Knop",
+            "INLINE": "Tekstlink"
+          }
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "heroLayout": {
+      "title": "Ruimte en scheidingslijnen",
+      "fields": {
+        "spacingTop": {
+          "label": "Ruimte boven",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "spacingBottom": {
+          "label": "Ruimte onder",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "dividerTop": {
+          "label": "Scheidingslijn boven"
+        },
+        "dividerBottom": {
+          "label": "Scheidingslijn onder"
+        }
+      }
+    },
+    "layout": {
+      "title": "Ruimte, scheidingslijnen en breedte",
+      "fields": {
+        "spacingTop": {
+          "label": "Ruimte boven",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "spacingBottom": {
+          "label": "Ruimte onder",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "containerWidth": {
+          "label": "Breedte",
+          "options": {
+            "NARROW": "Smal",
+            "WIDE": "Breed",
+            "FULL": "Volledig"
+          }
+        },
+        "dividerTop": {
+          "label": "Scheidingslijn boven"
+        },
+        "dividerBottom": {
+          "label": "Scheidingslijn onder"
+        }
+      }
+    },
+    "wideLayout": {
+      "title": "Ruimte, scheidingslijnen en breedte",
+      "fields": {
+        "spacingTop": {
+          "label": "Ruimte boven",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "spacingBottom": {
+          "label": "Ruimte onder",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "containerWidth": {
+          "label": "Breedte",
+          "options": {
+            "WIDE": "Breed",
+            "FULL": "Volledig"
+          }
+        },
+        "dividerTop": {
+          "label": "Scheidingslijn boven"
+        },
+        "dividerBottom": {
+          "label": "Scheidingslijn onder"
+        }
+      }
+    },
+    "featureHighlight": {
+      "title": "Hoogtepunt",
+      "fields": {
+        "heading": {
+          "label": "Kop"
+        },
+        "body": {
+          "label": "Tekst"
+        },
+        "image": {
+          "label": "Afbeelding"
+        },
+        "action": {
+          "label": "Actie"
+        }
+      }
+    },
+    "embed": {
+      "title": "Insluiting",
+      "fields": {
+        "url": {
+          "label": "Webadres"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "caption": {
+          "label": "Bijschrift"
+        }
+      }
+    },
+    "ctaLayout": {
+      "title": "Ruimte, scheidingslijnen en breedte",
+      "fields": {
+        "spacingTop": {
+          "label": "Ruimte boven",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "spacingBottom": {
+          "label": "Ruimte onder",
+          "options": {
+            "NONE": "Geen",
+            "SM": "Klein",
+            "MD": "Middel",
+            "LG": "Groot",
+            "XL": "Extra groot"
+          }
+        },
+        "containerWidth": {
+          "label": "Breedte",
+          "options": {
+            "NARROW": "Smal",
+            "WIDE": "Breed",
+            "FULL": "Volledig"
+          }
+        },
+        "dividerTop": {
+          "label": "Scheidingslijn boven"
+        },
+        "dividerBottom": {
+          "label": "Scheidingslijn onder"
+        }
+      }
+    },
+    "newsletterTrustCue": {
+      "title": "Vertrouwenssignaal",
+      "fields": {
+        "text": {
+          "label": "Tekst"
+        }
+      }
     },
     "imageWithAlt": {
       "title": "Afbeelding",
@@ -4812,11 +6517,14 @@
   },
   "sortableListField": {
     "edit": "Bewerken",
+    "editItem": "Bewerken: {title}",
     "close": "Sluiten",
+    "closeItem": "Sluiten: {title}",
     "remove": "Verwijderen",
     "add": "{item} toevoegen",
     "addUnder": "Item toevoegen onder {title}",
     "fix": "Herstellen",
+    "fixItem": "Herstellen: {title}",
     "addLimit": "Je kunt er maximaal {max} toevoegen.",
     "addTier": "Pakket toevoegen",
     "addPrice": "Prijs toevoegen",
@@ -4900,5 +6608,10 @@
     "organise": "Ordenen",
     "searchAndSharing": "Zoeken en delen",
     "layout": "Opmaak"
+  },
+  "inPlaceDocument": {
+    "loading": "Wordt geopend…",
+    "loadFailed": "Kon niet worden geopend.",
+    "retry": "Opnieuw proberen"
   }
 }
