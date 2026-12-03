@@ -330,7 +330,16 @@ publishes a document together with others can pass its own.
   fields with no fieldset, then a card per fieldset in the order their fields
   appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
   with groups shows a Content/Appearance switch above the cards. A nested
-  object is a group of fields under an `h3`.
+  object is a group of fields under an `h3`, its fields on the same left edge
+  as the card's others: a hairline in the card's line colour sits above it and
+  below it when a field follows, and two groups in a row share one. A group
+  inside a group (or inside a list item) has no hairline and a smaller `h4`.
+  Inside a group, a field drops its visible label when the label repeats the
+  group's heading or the field is the only one the group shows; the label
+  stays the control's accessible name, and its hint, problem and lock reason
+  stay visible. Only fields drawn as a `FormField` follow this rule: a switch and
+  a reference field keep their own label. A list of items keeps its own layout,
+  its heading an `h4` when it sits inside a group.
 - `ContentDocumentFormProvider` holds the document, its problems and the change
   handler; `useContentDocumentForm` reads them. `ContentField` renders one
   field by its path, with its label, help, problem, hidden, read-only and lock
@@ -570,12 +579,17 @@ refused (with its catalogue line) or failed.
   upload-completed webhook is used.
 - **Record** — the action re-runs the gate, confirms with `head` that the URL
   is in our store under this tenant's media folder (else `UPLOAD_NOT_OURS`,
-  and the file is left alone), downloads it and decides from its bytes: the
+  and the file is left alone). A URL a `content_assets` row already uses is
+  refused the same way before anything is stored or deleted, so a repeated
+  submit never counts a file twice or deletes a file in use. It then downloads
+  the file and decides from its bytes: the
   type, the size against the per-upload limit and the storage left, each side
   at most `MEDIA_MAX_DIMENSION_PX`. Only the folder and a single segment are
   checked, since Blob adds a random suffix to the name. An SVG is always
   written again sanitised, and a raster file whose served type is wrong is
-  written again; the original is then deleted. A JPEG's EXIF orientation 5–8
+  written again; the original is deleted as soon as the new copy exists,
+  before the row is written, so an unsanitised SVG is served only between its
+  upload and its record. A JPEG's EXIF orientation 5–8
   swaps its recorded width and height. A raster image gets a 16 px WebP blur
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
