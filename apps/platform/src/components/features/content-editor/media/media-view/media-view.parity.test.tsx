@@ -1,14 +1,19 @@
 import { MediaDetailPanel } from '@platform/components/features/content-editor/media/media-detail-panel';
-import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import { FOCAL_POINT_PREVIEWS_TEST_ID } from '@platform/constants/focal-point';
+import {
+  MEDIA_BOARD_GRID_ANCHOR,
+  MEDIA_BOARD_PARITY_NAME as NAME,
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+} from '@platform/constants/parity';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
 } from '@platform/constants/preview';
+import messages from '@platform/i18n/messages/en.json';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
-  MEDIA_BOARD_GRID_ANCHOR,
   MEDIA_BOARD_OUT_OF_DATE,
-  MEDIA_BOARD_PARITY_NAME as NAME,
   MOCK_MEDIA_BOARD_TILES,
   MOCK_MEDIA_BOARD_UPLOAD_LIMIT_BYTES,
   mockMediaBoardLibrary,
@@ -47,6 +52,13 @@ const [OPEN_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
 const OPEN_FILENAME = OPEN_TILE?.filename ?? '';
 const OTHER_FILENAME = OTHER_TILE?.filename ?? '';
 const TILE_COLUMN_PROPERTIES = ['left', 'width'] as const;
+const SHARED_BUTTON_PROPERTIES = ['height', 'font-weight'] as const;
+const SELECTED_OUTLINE_PROPERTIES = [
+  'border-top-color',
+  'border-right-color',
+  'border-bottom-color',
+  'border-left-color',
+] as const;
 
 const gridAnchor = () => ({
   name: MEDIA_BOARD_GRID_ANCHOR,
@@ -100,7 +112,27 @@ const pageElements = () => [
     name: NAME.PAGE_TITLE,
     locator: page.getByRole('heading', { level: 1, name: t('title') }),
   },
+  {
+    name: NAME.UPLOAD,
+    locator: page.getByRole('button', {
+      name: messages.contentEditor.media.upload,
+    }),
+    skipped: SHARED_BUTTON_PROPERTIES,
+  },
   ...gridElements(),
+];
+
+const panelElements = () => [
+  {
+    name: NAME.SELECTED_TILE,
+    locator: page.getByRole('link', { name: OPEN_FILENAME }),
+    anchor: gridAnchor(),
+    skipped: [...TILE_COLUMN_PROPERTIES, ...SELECTED_OUTLINE_PROPERTIES],
+  },
+  {
+    name: NAME.CROP_PREVIEWS,
+    locator: page.getByTestId(FOCAL_POINT_PREVIEWS_TEST_ID),
+  },
 ];
 
 const renderMedia = (device: TPreviewDevice, panel?: ReactNode) =>
@@ -149,7 +181,7 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
     await expectScreenMatchesBoard({
       board: BOARD,
       device: PREVIEW_DEVICE.DESKTOP,
-      elements: pageElements(),
+      elements: [...pageElements(), ...panelElements()],
       outdatedOnBoard: MEDIA_BOARD_OUT_OF_DATE,
     });
   });

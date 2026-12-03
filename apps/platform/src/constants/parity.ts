@@ -22,6 +22,24 @@ export const PARITY_BOARD = {
 
 export type TParityBoard = TValueOf<typeof PARITY_BOARD>;
 
+// Values are the board export's own `data-parity` names.
+export const MEDIA_BOARD_PARITY_NAME = {
+  PAGE_TITLE: 'page-title',
+  UPLOAD: 'upload',
+  STORAGE_METER: 'storage-meter',
+  DROP_TILE: 'drop-tile',
+  DROP_TILE_ICON: 'drop-tile-icon',
+  DROP_TILE_TITLE: 'drop-tile-title',
+  DROP_TILE_LIMIT: 'drop-tile-limit',
+  IMAGE_TILE: 'image-tile',
+  IMAGE_NAME: 'image-name',
+  SELECTED_TILE: 'selected-tile',
+  FOCAL_POINT: 'focal-point',
+  CROP_PREVIEWS: 'crop-previews',
+} as const;
+
+export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
+
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
 
 export const PARITY_BOARD_PATH = {

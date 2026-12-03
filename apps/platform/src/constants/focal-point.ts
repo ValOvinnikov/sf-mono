@@ -18,3 +18,5 @@ export const FOCAL_POINT_PREVIEW = {
 export type TFocalPointPreview = TValueOf<typeof FOCAL_POINT_PREVIEW>;
 
 export const FOCAL_POINT_IMAGE_TEST_ID = 'focal-point-image';
+
+export const FOCAL_POINT_PREVIEWS_TEST_ID = 'focal-point-previews';

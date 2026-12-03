@@ -1,3 +1,4 @@
+import { MEDIA_BOARD_PARITY_NAME } from '@platform/constants/parity';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
   mockMediaLibrary,
@@ -41,29 +42,11 @@ export const mockMediaBoardLibrary = (
     ...overrides,
   });
 
-export const MEDIA_BOARD_PARITY_NAME = {
-  PAGE_TITLE: 'page-title',
-  UPLOAD: 'upload',
-  STORAGE_METER: 'storage-meter',
-  DROP_TILE: 'drop-tile',
-  DROP_TILE_ICON: 'drop-tile-icon',
-  DROP_TILE_TITLE: 'drop-tile-title',
-  DROP_TILE_LIMIT: 'drop-tile-limit',
-  IMAGE_TILE: 'image-tile',
-  IMAGE_NAME: 'image-name',
-  SELECTED_TILE: 'selected-tile',
-  FOCAL_POINT: 'focal-point',
-  CROP_PREVIEWS: 'crop-previews',
-} as const;
-
-export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
-
 export const MEDIA_BOARD_OUT_OF_DATE = [
-  MEDIA_BOARD_PARITY_NAME.UPLOAD,
-  MEDIA_BOARD_PARITY_NAME.SELECTED_TILE,
+  'upload height and weight',
+  'selected outline colour',
   MEDIA_BOARD_PARITY_NAME.STORAGE_METER,
   MEDIA_BOARD_PARITY_NAME.FOCAL_POINT,
-  MEDIA_BOARD_PARITY_NAME.CROP_PREVIEWS,
   'tile width',
   'search and sort bar',
   'phone header',
