@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { queries } from '@shinefold/db';
 import {
+  CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
 } from '@shinefold/db/constants';
@@ -43,6 +44,13 @@ const MOCK_TENANT_WITHOUT_SANITY_CREDENTIALS = mockServableTenant({
   sanityReadTokenEncrypted: null,
 });
 
+const MOCK_POSTGRES_TENANT = mockServableTenant({
+  contentSource: CONTENT_SOURCE.POSTGRES,
+  sanityProjectId: null,
+  sanityDataset: null,
+  sanityReadTokenEncrypted: null,
+});
+
 beforeEach(() => {
   vi.resetAllMocks();
 });
@@ -67,6 +75,16 @@ describe(resolveTenant, () => {
 
     await expect(resolveTenant(MOCK_TENANT_HOST)).resolves.toBeUndefined();
     expect(queries.tenants.listTenants).not.toHaveBeenCalled();
+  });
+
+  it('resolves a matched Postgres tenant with no Sanity credentials', async () => {
+    vi.mocked(queries.tenantDomains.getTenantByDomain).mockResolvedValue(
+      MOCK_POSTGRES_TENANT,
+    );
+
+    await expect(resolveTenant(MOCK_TENANT_HOST)).resolves.toEqual(
+      MOCK_POSTGRES_TENANT,
+    );
   });
 
   it('resolves a matched suspended tenant', async () => {
@@ -246,6 +264,45 @@ describe(isTenantServable, () => {
       name: 'rejects an archived ready tenant in production',
       isProduction: true,
       tenant: mockServableTenant({ status: TENANT_STATUS.ARCHIVED }),
+      expected: false,
+    },
+    {
+      name: 'accepts a ready Postgres tenant with no Sanity credentials in production',
+      isProduction: true,
+      tenant: MOCK_POSTGRES_TENANT,
+      expected: true,
+    },
+    {
+      name: 'accepts a Postgres tenant with no Sanity credentials outside production',
+      isProduction: false,
+      tenant: MOCK_POSTGRES_TENANT,
+      expected: true,
+    },
+    {
+      name: 'rejects a Postgres tenant still provisioning in production',
+      isProduction: true,
+      tenant: {
+        ...MOCK_POSTGRES_TENANT,
+        provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
+      },
+      expected: false,
+    },
+    {
+      name: 'rejects an archived Postgres tenant',
+      isProduction: false,
+      tenant: { ...MOCK_POSTGRES_TENANT, status: TENANT_STATUS.ARCHIVED },
+      expected: false,
+    },
+    {
+      name: 'rejects a Sanity tenant missing its read token',
+      isProduction: false,
+      tenant: mockServableTenant({ sanityReadTokenEncrypted: null }),
+      expected: false,
+    },
+    {
+      name: 'rejects a Sanity tenant missing its dataset',
+      isProduction: false,
+      tenant: mockServableTenant({ sanityDataset: null }),
       expected: false,
     },
   ])('$name', ({ isProduction, tenant, expected }) => {

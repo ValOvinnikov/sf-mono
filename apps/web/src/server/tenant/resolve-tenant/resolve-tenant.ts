@@ -5,6 +5,7 @@ import {
   type TMaybeUndefined,
 } from '@shinefold/config';
 import {
+  CONTENT_SOURCE,
   queries,
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
@@ -18,15 +19,19 @@ import { unstable_cache } from 'next/cache';
 
 export type TResolvedHost = { tenant: TTenant; isOwnHost: boolean };
 
+const hasContentSource = ({
+  contentSource,
+  sanityProjectId,
+  sanityDataset,
+  sanityReadTokenEncrypted,
+}: TTenant): boolean =>
+  contentSource === CONTENT_SOURCE.POSTGRES ||
+  Boolean(sanityProjectId && sanityDataset && sanityReadTokenEncrypted);
+
 /** Only production requires READY: local/dev rows predate `provisioningStatus`. */
 export const isTenantServable = (tenant: TTenant): boolean => {
-  const hasCredentials =
-    tenant.status !== TENANT_STATUS.ARCHIVED &&
-    Boolean(tenant.sanityProjectId) &&
-    Boolean(tenant.sanityDataset) &&
-    Boolean(tenant.sanityReadTokenEncrypted);
-
-  if (!hasCredentials) return false;
+  if (tenant.status === TENANT_STATUS.ARCHIVED) return false;
+  if (!hasContentSource(tenant)) return false;
 
   if (!isProductionEnvironment()) return true;
 
