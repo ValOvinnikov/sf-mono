@@ -3386,7 +3386,9 @@
       "noImage": "No image chosen.",
       "focalPointTitle": "Focal point for this use",
       "useImageFocalPoint": "Use the image's focal point",
-      "done": "Done"
+      "done": "Done",
+      "loadFailed": "This image couldn't load.",
+      "retry": "Try again"
     },
     "mediaPicker": {
       "title": "Choose an image",
@@ -3394,7 +3396,8 @@
       "choose": "Choose",
       "loading": "Loading images…",
       "loadFailed": "Images couldn't load. Try again.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."
     }
   },
   "contentList": {

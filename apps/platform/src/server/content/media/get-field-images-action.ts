@@ -2,12 +2,11 @@
 
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { pickImageAssetIds } from '@platform/utils/image-asset-ids/image-asset-ids';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { queries } from '@shinefold/db';
-import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
-import { unique } from 'remeda';
 import { z } from 'zod';
 
 import { toMediaTile, type TMediaTile } from './media-library-shapes';
@@ -17,7 +16,10 @@ const MAX_REFERENCE_IDS = 500;
 
 const getFieldImagesInputSchema = z.object({
   tenantId: tenantIdSchema,
-  referenceIds: z.array(z.string().min(1)).max(MAX_REFERENCE_IDS),
+  referenceIds: z
+    .array(z.string().min(1))
+    .transform(pickImageAssetIds)
+    .pipe(z.array(z.string()).max(MAX_REFERENCE_IDS)),
 });
 
 type TGetFieldImagesInput = z.input<typeof getFieldImagesInputSchema>;
@@ -33,9 +35,7 @@ export const getFieldImagesAction = async (
   if (!parsed.success) return { isLoaded: false };
 
   const { tenant } = await requireContentEditor(parsed.data.tenantId);
-  const assetIds = unique(parsed.data.referenceIds).filter((id) =>
-    id.startsWith(CONTENT_ASSET_ID_PREFIX),
-  );
+  const { referenceIds: assetIds } = parsed.data;
 
   try {
     const rows = await queries.contentAssets.listContentAssetsByIds(

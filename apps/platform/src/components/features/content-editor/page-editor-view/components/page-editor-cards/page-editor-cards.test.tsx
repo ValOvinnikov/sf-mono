@@ -42,7 +42,6 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorCards } from './page-editor-cards';
 
-vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/i18n/base-navigation');
 
 const cardsFaker = createMockFaker(8481);

@@ -2,39 +2,45 @@
 
 import { useEditorImages } from '@platform/components/features/content-editor/media/editor-images-provider';
 import { MediaGrid } from '@platform/components/features/content-editor/media/media-grid';
+import { MediaUploadInput } from '@platform/components/features/content-editor/media/media-upload-input';
 import { useMediaGridUpload } from '@platform/components/features/content-editor/media/use-media-grid-upload';
+import { Alert } from '@platform/components/shared/alert';
 import { Button } from '@platform/components/shared/button';
-import { Dialog } from '@platform/components/shared/dialog';
-import { Spinner } from '@platform/components/shared/spinner';
-import { Text } from '@platform/components/shared/text';
-import { BUTTON_VARIANT } from '@platform/constants/button';
-import { INPUT_TYPE } from '@platform/constants/input-type';
 import {
-  ACCEPTED_MEDIA_TYPES,
-  MEDIA_UPLOAD_INPUT_TEST_ID,
-} from '@platform/constants/media';
-import { getFieldImagesAction } from '@platform/server/content/media/get-field-images-action';
+  Dialog,
+  type TDialogFinalFocus,
+} from '@platform/components/shared/dialog';
+import { useAnnounce } from '@platform/components/shared/live-region';
+import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
+import type { TMediaListQuery } from '@platform/utils/media-list-query/media-list-query';
+import { toMediaStorageSummary } from '@platform/utils/media-storage-summary/media-storage-summary';
+import { ALERT_TYPE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
-import { mediaPickerVariants } from './media-picker-variants';
+import { MediaPickerStatus } from './components/media-picker-status';
 import { useMediaPickerFocus } from './use-media-picker-focus';
 import { useMediaPickerListing } from './use-media-picker-listing';
+import { usePickerUploadChoice } from './use-picker-upload-choice';
 
 export type TMediaPickerProps = {
   isOpen: boolean;
   onClose: () => void;
   onChoose: (image: TMediaTile) => void;
+  finalFocus: TDialogFinalFocus;
 };
 
 export const MediaPicker = ({
   isOpen,
   onClose,
   onChoose,
+  finalFocus,
 }: TMediaPickerProps) => {
   const t = useTranslations('contentEditor.mediaPicker');
+  const tMedia = useTranslations('contentEditor.media');
+  const announce = useAnnounce();
   const { tenantId, rememberImage } = useEditorImages();
   const storageNoteId = useId();
   const [pickedId, setPickedId] = useState<TMaybeUndefined<string>>();
@@ -44,8 +50,11 @@ export const MediaPicker = ({
   const tiles = loaded?.tiles ?? [];
   const findSearchInput = useMediaPickerFocus(isOpen && Boolean(loaded));
 
+  const uploadChoice = usePickerUploadChoice(tenantId, isOpen);
+
   const close = () => {
     setPickedId(undefined);
+    uploadChoice.forgetUpload();
     onClose();
   };
 
@@ -55,38 +64,44 @@ export const MediaPicker = ({
     close();
   };
 
+  const chooseUploaded = async (assetId: string) => {
+    const image = await uploadChoice.chooseUploaded(assetId);
+    if (!image) return;
+    announce(tMedia('uploaded', { filename: image.filename }));
+    choose(image);
+  };
+
   const chooseId = (id: TMaybeUndefined<string>) => {
     const tile = tiles.find((candidate) => candidate.id === id);
     if (tile) choose(tile);
   };
 
-  const chooseUploaded = async (assetId: string) => {
-    reload();
-    const result = await getFieldImagesAction({
-      tenantId,
-      referenceIds: [assetId],
-    });
-    const [image] = result.isLoaded ? result.images : [];
-    if (image) choose(image);
+  const changePickerQuery = (changes: Partial<TMediaListQuery>) => {
+    setPickedId(undefined);
+    changeQuery(changes);
   };
 
   const { gridUpload, inputRef, handleChosen } = useMediaGridUpload(
     loaded?.uploadLimits,
     {
-      isStorageFull: false,
+      isStorageFull: loaded
+        ? toMediaStorageSummary(loaded.storage).isFull
+        : false,
       storageNoteId,
       canUpgrade: loaded?.canUpgrade ?? false,
     },
-    (assetId) => void chooseUploaded(assetId),
+    (assetId) => {
+      reload();
+      void chooseUploaded(assetId);
+    },
   );
-  const { status } = mediaPickerVariants();
 
   return (
     <Dialog
       isOpen={isOpen}
       onOpenChange={(nextIsOpen) => !nextIsOpen && close()}
       heading={{ title: t('title') }}
-      popup={{ isWide: true, initialFocus: findSearchInput }}
+      popup={{ isWide: true, initialFocus: findSearchInput, finalFocus }}
       footer={
         <>
           <Button variant={BUTTON_VARIANT.SECONDARY} onClick={close}>
@@ -102,46 +117,40 @@ export const MediaPicker = ({
         </>
       }
     >
-      {loaded && (
+      {uploadChoice.hasChoiceFailed && (
+        <Alert type={ALERT_TYPE.ERROR} description={t('uploadNotChosen')} />
+      )}
+      {loaded ? (
         <MediaGrid
           tiles={tiles}
           total={loaded.total}
           totalPages={loaded.totalPages}
           listQuery={query}
-          upload={gridUpload}
+          upload={
+            gridUpload && {
+              ...gridUpload,
+              onFiles: uploadChoice.expecting(gridUpload.onFiles),
+            }
+          }
           choice={{
             label: t('title'),
             pickedId,
             isPending,
-            onQuery: changeQuery,
+            onQuery: changePickerQuery,
             onPick: setPickedId,
             onChoose: chooseId,
           }}
         />
-      )}
-      {!loaded && (
-        <div className={status()}>
-          {listing && !isPending ? (
-            <>
-              <Text variant="supporting">{t('loadFailed')}</Text>
-              <Button variant={BUTTON_VARIANT.SECONDARY} onClick={reload}>
-                {t('retry')}
-              </Button>
-            </>
-          ) : (
-            <Spinner label={t('loading')} />
-          )}
-        </div>
+      ) : (
+        <MediaPickerStatus
+          hasFailed={Boolean(listing) && !isPending}
+          onRetry={reload}
+        />
       )}
       {gridUpload && (
-        <input
-          ref={inputRef}
-          type={INPUT_TYPE.FILE}
-          multiple={true}
-          accept={ACCEPTED_MEDIA_TYPES.join(',')}
-          hidden={true}
-          onChange={handleChosen}
-          data-testid={MEDIA_UPLOAD_INPUT_TEST_ID}
+        <MediaUploadInput
+          inputRef={inputRef}
+          onChange={uploadChoice.expecting(handleChosen)}
         />
       )}
     </Dialog>

@@ -51,7 +51,7 @@ export const MediaGrid = ({
     root,
     dropArea,
     tiles: tilesClass,
-    leading,
+    grid,
     empty,
     emptyTitle,
     footer,
@@ -90,7 +90,7 @@ export const MediaGrid = ({
       )}
       <div className={dropArea()} {...dropHandlers}>
         <div className={tilesClass()}>
-          <ul role={ARIA_ROLE.LIST} className={leading()}>
+          <ul role={ARIA_ROLE.LIST} className={grid()}>
             {upload && (
               <li>
                 <MediaDropTile
@@ -128,7 +128,11 @@ export const MediaGrid = ({
               ))}
           </ul>
           {!isPending && choice && (
-            <MediaChoiceTiles tiles={tiles} choice={choice} />
+            <MediaChoiceTiles
+              tiles={tiles}
+              choice={choice}
+              className={grid()}
+            />
           )}
         </div>
       </div>

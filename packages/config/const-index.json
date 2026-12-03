@@ -6182,6 +6182,12 @@
         "file": "apps/platform/src/constants/media.ts"
       },
       {
+        "ref": "FIELD_IMAGE_STATUS.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      },
+      {
         "ref": "CONTRAST_STATUS.FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/release",

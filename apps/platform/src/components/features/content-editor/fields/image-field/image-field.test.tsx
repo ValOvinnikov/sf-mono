@@ -12,25 +12,25 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { imageFieldOf } from '@platform/testing/content-editor/image-field-of';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { screen, within } from '@platform/testing/custom-render';
+import { act, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import {
   MOCK_MEDIA_ALT_TEXT,
   MOCK_MEDIA_FILENAME,
   mockBlobUrl,
+  mockMediaLibrary,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
-import { mockMediaStorage } from '@platform/testing/media/storage';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { mockMediaUploadLimits } from '@platform/testing/media/storage';
 import { toAssetReference } from '@platform/utils/reference-value/reference-value';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import {
-  BYTES_PER_MB,
-  LOCALE_ISO_CODES,
-  PERSON_TYPE,
-} from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, PERSON_TYPE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { upload } from '@vercel/blob/client';
+import { omit } from 'remeda';
+
+import { ImageField } from './image-field';
 
 vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/server/content/media/list-media-action');
@@ -50,7 +50,23 @@ const MOCK_TILE = mockMediaTile({
   altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_ALT_TEXT },
 });
 const MOCK_UPLOADED_TILE = mockMediaTile({ filename: MOCK_MEDIA_FILENAME });
-const MOCK_ROOM_BYTES = 10 * BYTES_PER_MB;
+
+const MOCK_UPLOADED_URL = mockBlobUrl(MOCK_MEDIA_FILENAME);
+const MOCK_RECORDED = {
+  outcome: ACTION_OUTCOME.SUCCESS,
+  asset: { id: MOCK_UPLOADED_TILE.id, url: MOCK_UPLOADED_URL },
+} as const;
+
+const uploadFile = () => {
+  const fileInput = screen.getByTestId(MEDIA_UPLOAD_INPUT_TEST_ID);
+
+  return user.upload(
+    fileInput,
+    new File([new Uint8Array(1)], MOCK_MEDIA_FILENAME, {
+      type: IMAGE_CONTENT_TYPE.JPEG,
+    }),
+  );
+};
 
 const personWithImage = () =>
   mockPersonDocument({
@@ -71,22 +87,28 @@ let user: UserEvent;
 
 beforeEach(() => {
   user = userEvent.setup();
+  vi.mocked(upload).mockResolvedValue({
+    url: MOCK_UPLOADED_URL,
+    downloadUrl: MOCK_UPLOADED_URL,
+    pathname: MOCK_MEDIA_FILENAME,
+    contentType: IMAGE_CONTENT_TYPE.JPEG,
+    contentDisposition: MOCK_MEDIA_FILENAME,
+    etag: MOCK_MEDIA_FILENAME,
+  });
   vi.mocked(listMediaAction).mockResolvedValue({
     isLoaded: true,
-    tiles: [MOCK_TILE],
-    total: 1,
-    totalPages: 1,
     canUpgrade: false,
-    storage: mockMediaStorage(),
-    uploadLimits: {
-      tenantId: MOCK_TENANT_ID,
-      uploadLimitBytes: MOCK_ROOM_BYTES,
-      remainingBytes: MOCK_ROOM_BYTES,
-    },
+    ...omit(
+      mockMediaLibrary({
+        tiles: [MOCK_TILE],
+        uploadLimits: mockMediaUploadLimits(),
+      }),
+      ['openImage'],
+    ),
   });
 });
 
-describe('image field', () => {
+describe(`<${ImageField.name}/>`, () => {
   describe('with no image chosen', () => {
     beforeEach(() => {
       renderInContentDocumentForm(<ContentField path={IMAGE_PATH} />, {
@@ -109,6 +131,7 @@ describe('image field', () => {
       let tile: HTMLElement;
 
       beforeEach(async () => {
+        vi.mocked(recordMediaUploadAction).mockResolvedValue(MOCK_RECORDED);
         const choose = screen.getByRole('button', {
           name: t('chooseNamed', FIELD),
         });
@@ -140,27 +163,9 @@ describe('image field', () => {
       });
 
       it('chooses a file uploaded there once it is recorded', async () => {
-        const uploadedUrl = mockBlobUrl(MOCK_MEDIA_FILENAME);
-        vi.mocked(upload).mockResolvedValue({
-          url: uploadedUrl,
-          downloadUrl: uploadedUrl,
-          pathname: MOCK_MEDIA_FILENAME,
-          contentType: IMAGE_CONTENT_TYPE.JPEG,
-          contentDisposition: MOCK_MEDIA_FILENAME,
-          etag: MOCK_MEDIA_FILENAME,
-        });
-        vi.mocked(recordMediaUploadAction).mockResolvedValue({
-          outcome: ACTION_OUTCOME.SUCCESS,
-          asset: { id: MOCK_UPLOADED_TILE.id, url: uploadedUrl },
-        });
         answerImages([MOCK_UPLOADED_TILE]);
-        const fileInput = screen.getByTestId(MEDIA_UPLOAD_INPUT_TEST_ID);
-        await user.upload(
-          fileInput,
-          new File([new Uint8Array(1)], MOCK_MEDIA_FILENAME, {
-            type: IMAGE_CONTENT_TYPE.JPEG,
-          }),
-        );
+
+        await uploadFile();
         const replace = await screen.findByRole('button', {
           name: t('replaceNamed', FIELD),
         });
@@ -170,9 +175,34 @@ describe('image field', () => {
         expect(filename).toBeVisible();
       });
 
+      it('leaves the field alone when the picker is cancelled before the upload lands', async () => {
+        const recording = Promise.withResolvers<typeof MOCK_RECORDED>();
+        vi.mocked(recordMediaUploadAction).mockReturnValue(recording.promise);
+
+        await uploadFile();
+        const cancel = within(picker).getByRole('button', {
+          name: tPicker('cancel'),
+        });
+        await user.click(cancel);
+        await act(async () => recording.resolve(MOCK_RECORDED));
+        const note = screen.getByText(t('noImage'));
+
+        expect(note).toBeVisible();
+        expect(getFieldImagesAction).not.toHaveBeenCalled();
+      });
+
+      it('says so when the uploaded file cannot be chosen', async () => {
+        await uploadFile();
+        const alert = await within(picker).findByText(
+          tPicker('uploadNotChosen'),
+        );
+
+        expect(alert).toBeVisible();
+      });
+
       it('chooses a tile on Enter', async () => {
         await user.click(tile);
-        await user.keyboard('{Enter}');
+        await user.keyboard(USER_EVENT_KEY.ENTER);
         const closedPicker = screen.queryByRole('dialog', {
           name: tPicker('title'),
         });
@@ -200,6 +230,19 @@ describe('image field', () => {
     expect(note).toBeVisible();
     expect(choose).toBeVisible();
     expect(remove).toBeVisible();
+  });
+
+  it('says when the image could not be loaded, and loads it on Retry', async () => {
+    vi.mocked(getFieldImagesAction).mockResolvedValueOnce({ isLoaded: false });
+    answerImages();
+    renderInContentDocumentForm(<ContentField path={IMAGE_PATH} />, {
+      document: personWithImage(),
+    });
+    const retry = await screen.findByRole('button', { name: t('retry') });
+    await user.click(retry);
+    const filename = await screen.findByText(MOCK_TILE.filename);
+
+    expect(filename).toBeVisible();
   });
 
   it('shows the image without its controls on an archived site', async () => {
@@ -232,7 +275,7 @@ describe('image field', () => {
       });
       await user.click(openFocal);
       const point = screen.getByRole('slider');
-      await user.type(point, '{ArrowRight}');
+      await user.type(point, USER_EVENT_KEY.ARROW_RIGHT);
       const done = screen.getByRole('button', { name: t('done') });
       await user.click(done);
       await user.click(openFocal);

@@ -5,7 +5,7 @@ import { Button } from '@platform/components/shared/button';
 import { Dialog } from '@platform/components/shared/dialog';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
-import { imageFocalPoint } from '@platform/utils/image-field-value/image-field-value';
+import { mediaFocalPoint } from '@platform/utils/media-focal-point/media-focal-point';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
 import { useTranslations } from 'next-intl';
@@ -58,7 +58,7 @@ export const ImageFocalPointDialog = ({
     >
       <FocalPointControl
         image={image}
-        focalPoint={point ?? imageFocalPoint(image)}
+        focalPoint={point ?? mediaFocalPoint(image)}
         onChange={setPoint}
       />
     </Dialog>

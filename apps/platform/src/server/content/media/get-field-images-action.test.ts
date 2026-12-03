@@ -51,6 +51,18 @@ describe(getFieldImagesAction, () => {
     ]);
   });
 
+  it('counts only distinct image ids against its limit', async () => {
+    const longBody = [
+      ...Array.from({ length: 600 }, () => MOCK_CONTENT_DOCUMENT_ID),
+      ...Array.from({ length: 600 }, () => MOCK_CONTENT_ASSET_ID),
+    ];
+
+    await expect(getImages(longBody)).resolves.toMatchObject({
+      isLoaded: true,
+      askedIds: [MOCK_CONTENT_ASSET_ID],
+    });
+  });
+
   it('loads nothing for a malformed site id', async () => {
     await expect(
       getFieldImagesAction({ tenantId: '', referenceIds: [] }),

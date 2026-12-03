@@ -15,7 +15,6 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ReferenceField } from './reference-field';
 
-vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/server/content/list-reference-candidates-action');
 
 const PAGE_FIELD = ['internalReference'];

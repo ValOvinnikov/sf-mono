@@ -88,7 +88,6 @@ export const ContentField = ({
         onChange={setValue}
         copy={{ ...copy, isLabelHidden: isFieldLabelHidden(copy.label, group) }}
         access={{ isReadOnly, lockReason, describedBy: readOnlyNoticeId }}
-        renderSubfield={(name) => <ContentField path={[...path, name]} />}
         dependentFields={
           hasLength(dependents)
             ? dependents.map((name) => (

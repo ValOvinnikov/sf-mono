@@ -21,6 +21,7 @@ type TEditorImagesContext = {
   tenantId: string;
   imageOf: (assetId: string) => TFieldImageState;
   rememberImage: (image: TMediaTile) => void;
+  retryLookup: () => void;
   pickerListing: TMaybeUndefined<TMediaPickerListing>;
   keepPickerListing: (listing: TMaybeUndefined<TMediaPickerListing>) => void;
 };

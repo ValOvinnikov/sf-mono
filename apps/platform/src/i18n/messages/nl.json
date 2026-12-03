@@ -3386,7 +3386,9 @@
       "noImage": "Geen afbeelding gekozen.",
       "focalPointTitle": "Focuspunt voor dit gebruik",
       "useImageFocalPoint": "Focuspunt van de afbeelding gebruiken",
-      "done": "Klaar"
+      "done": "Klaar",
+      "loadFailed": "Deze afbeelding kon niet worden geladen.",
+      "retry": "Opnieuw proberen"
     },
     "mediaPicker": {
       "title": "Een afbeelding kiezen",
@@ -3394,7 +3396,8 @@
       "choose": "Kiezen",
       "loading": "Afbeeldingen laden…",
       "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
-      "retry": "Opnieuw proberen"
+      "retry": "Opnieuw proberen",
+      "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
     }
   },
   "contentList": {

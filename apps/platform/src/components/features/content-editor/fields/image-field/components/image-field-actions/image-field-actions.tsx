@@ -2,6 +2,7 @@ import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
+import type { Ref } from 'react';
 
 import { imageFieldActionsVariants } from './image-field-actions-variants';
 
@@ -10,9 +11,8 @@ export type TImageFieldActionsProps = {
   hasImage: boolean;
   canFocus: boolean;
   canRemove: boolean;
-  onChoose: () => void;
-  onFocalPoint: () => void;
-  onRemove: () => void;
+  chooseRef: Ref<HTMLButtonElement>;
+  on: { choose: () => void; focalPoint: () => void; remove: () => void };
 };
 
 export const ImageFieldActions = ({
@@ -20,52 +20,39 @@ export const ImageFieldActions = ({
   hasImage,
   canFocus,
   canRemove,
-  onChoose,
-  onFocalPoint,
-  onRemove,
+  chooseRef,
+  on,
 }: TImageFieldActionsProps) => {
   const t = useTranslations('contentEditor.imageField');
   const field = { field: label };
 
-  if (!hasImage) {
-    return (
-      <Button
-        size={SIZE.SM}
-        variant={BUTTON_VARIANT.SECONDARY}
-        aria-label={t('chooseNamed', field)}
-        onClick={onChoose}
-      >
-        {t('choose')}
-      </Button>
-    );
-  }
-
   return (
     <div className={imageFieldActionsVariants()}>
       <Button
-        size={SIZE.XS}
+        ref={chooseRef}
+        size={hasImage ? SIZE.XS : SIZE.SM}
         variant={BUTTON_VARIANT.SECONDARY}
-        aria-label={t('replaceNamed', field)}
-        onClick={onChoose}
+        aria-label={t(hasImage ? 'replaceNamed' : 'chooseNamed', field)}
+        onClick={on.choose}
       >
-        {t('replace')}
+        {t(hasImage ? 'replace' : 'choose')}
       </Button>
-      {canFocus && (
+      {hasImage && canFocus && (
         <Button
           size={SIZE.XS}
           variant={BUTTON_VARIANT.SECONDARY}
           aria-label={t('focalPointNamed', field)}
-          onClick={onFocalPoint}
+          onClick={on.focalPoint}
         >
           {t('focalPoint')}
         </Button>
       )}
-      {canRemove && (
+      {hasImage && canRemove && (
         <Button
           size={SIZE.XS}
           variant={BUTTON_VARIANT.GHOST}
           aria-label={t('removeNamed', field)}
-          onClick={onRemove}
+          onClick={on.remove}
         >
           {t('remove')}
         </Button>

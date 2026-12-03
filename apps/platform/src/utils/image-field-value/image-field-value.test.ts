@@ -35,7 +35,7 @@ const MOCK_IMAGE = mockMediaTile({
     [LOCALE_ISO_CODES.NL]: MOCK_DUTCH_ALT,
   },
 });
-const DUTCH_LIVE_CONTEXT = {
+const MOCK_DUTCH_LIVE_CONTEXT = {
   ...MOCK_CONTENT_MODEL_CONTEXT,
   liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
 };
@@ -44,9 +44,9 @@ const PERSON_IMAGE = imageFieldOf(PERSON_TYPE);
 const HERO_IMAGE = imageFieldOf(POST_PAGE_TYPE, HERO_IMAGE_FIELD);
 
 describe(chooseImageValue, () => {
-  it('points the field at the image and drops the previous image’s focal point', () => {
+  it('points at the image and drops the old focal point and crop', () => {
     const chosen = chooseImageValue(
-      { hotspot: MOCK_POINT },
+      { hotspot: MOCK_POINT, crop: MOCK_POINT },
       PERSON_IMAGE,
       MOCK_IMAGE,
       MOCK_CONTENT_MODEL_CONTEXT,
@@ -54,6 +54,7 @@ describe(chooseImageValue, () => {
 
     expect(readImageAssetId(chosen)).toBe(MOCK_IMAGE.id);
     expect(readImageHotspot(chosen)).toBeUndefined();
+    expect(chosen).not.toHaveProperty('crop');
   });
 
   it('keeps typed alt text and fills each empty live language from the image', () => {
@@ -61,7 +62,7 @@ describe(chooseImageValue, () => {
       { alt: mockLocalizedString(MOCK_KEPT_ALT) },
       PERSON_IMAGE,
       MOCK_IMAGE,
-      DUTCH_LIVE_CONTEXT,
+      MOCK_DUTCH_LIVE_CONTEXT,
     );
 
     expect(readLocalizedString(alt, LOCALE_ISO_CODES.EN)).toBe(MOCK_KEPT_ALT);

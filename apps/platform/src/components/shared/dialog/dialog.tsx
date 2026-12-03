@@ -2,9 +2,14 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { AlertDialogShell } from '@platform/components/shared/alert-dialog-shell';
 import type { ComponentProps, ReactNode } from 'react';
 
+export type TDialogFinalFocus = ComponentProps<
+  typeof BaseDialog.Popup
+>['finalFocus'];
+
 type TDialogPopup = {
   isWide?: boolean;
   initialFocus?: ComponentProps<typeof BaseDialog.Popup>['initialFocus'];
+  finalFocus?: TDialogFinalFocus;
 };
 
 type TDialogProps = {
@@ -22,7 +27,7 @@ export const Dialog = ({
   onOpenChange,
   isPending = false,
   heading: { title, description },
-  popup: { isWide = false, initialFocus } = {},
+  popup: { isWide = false, initialFocus, finalFocus } = {},
   footer,
   children,
 }: TDialogProps) => {
@@ -38,6 +43,7 @@ export const Dialog = ({
         description={description}
         isWide={isWide}
         initialFocus={initialFocus}
+        finalFocus={finalFocus}
         actions={footer}
       >
         {children}

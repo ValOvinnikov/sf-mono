@@ -43,7 +43,6 @@ import { createFormatter, createTranslator } from 'next-intl';
 
 import { ChangedElsewhereDialog } from './changed-elsewhere-dialog';
 
-vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/i18n/base-navigation');
 
 const MINUTE_MS = 60_000;

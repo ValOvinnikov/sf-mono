@@ -1,5 +1,6 @@
 'use client';
 
+import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { ImageField } from '@platform/components/features/content-editor/fields/image-field';
 import { isContentFieldRequired } from '@platform/utils/content-field-required/content-field-required';
@@ -14,7 +15,7 @@ export const ImageKind = ({
   onChange,
   copy,
   access,
-  renderSubfield,
+  path,
 }: TFieldKindProps) => (
   <ImageField
     field={field}
@@ -23,6 +24,8 @@ export const ImageKind = ({
     copy={copy}
     access={access}
     isRequired={isContentFieldRequired(field)}
-    altText={imageAltField(field) && renderSubfield?.(IMAGE_ALT_FIELD)}
+    altText={
+      imageAltField(field) && <ContentField path={[...path, IMAGE_ALT_FIELD]} />
+    }
   />
 );

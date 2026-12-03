@@ -60,6 +60,7 @@ export const FIELD_IMAGE_STATUS = {
   LOADING: 'LOADING',
   FOUND: 'FOUND',
   DELETED: 'DELETED',
+  FAILED: 'FAILED',
 } as const;
 
 export const IMAGE_FIELD_DIALOG = {

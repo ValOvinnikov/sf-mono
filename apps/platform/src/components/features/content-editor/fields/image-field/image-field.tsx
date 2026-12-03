@@ -12,10 +12,10 @@ import {
   IMAGE_FIELD_DIALOG,
   type TImageFieldDialog,
 } from '@platform/constants/media';
+import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import {
   chooseImageValue,
-  imageFocalPoint,
   readImageAltText,
   readImageAssetId,
   readImageHotspot,
@@ -23,13 +23,15 @@ import {
 } from '@platform/utils/image-field-value/image-field-value';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useLocale, useTranslations } from 'next-intl';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { DeletedImageNote } from './components/deleted-image-note';
 import { ImageFieldActions } from './components/image-field-actions';
 import { ImageFieldThumbnail } from './components/image-field-thumbnail';
 import { ImageFocalPointDialog } from './components/image-focal-point-dialog';
+import { ImageLoadFailedNote } from './components/image-load-failed-note';
 import { imageFieldVariants } from './image-field-variants';
+import { useImageFieldFocus } from './use-image-field-focus';
 
 export type TImageFieldProps = Pick<
   TFieldKindProps,
@@ -51,7 +53,9 @@ export const ImageField = ({
   const t = useTranslations('contentEditor.imageField');
   const locale = useLocale();
   const { context, language } = useContentDocumentForm();
-  const { imageOf } = useEditorImages();
+  const { imageOf, retryLookup } = useEditorImages();
+  const { chooseRef, focusChooseNext, pickerFinalFocus } = useImageFieldFocus();
+  const latest = useRef({ value, onChange });
   const [dialog, setDialog] = useState<TMaybeUndefined<TImageFieldDialog>>();
   const assetId = readImageAssetId(value);
   const imageState = assetId ? imageOf(assetId) : undefined;
@@ -64,9 +68,20 @@ export const ImageField = ({
   const { label } = copy;
   const { body, details, facts, filename } = imageFieldVariants();
 
+  useEffect(() => {
+    latest.current = { value, onChange };
+  });
+
   const closeDialog = () => setDialog(undefined);
   const openPicker = () => setDialog(IMAGE_FIELD_DIALOG.PICKER);
-  const remove = () => onChange(undefined);
+  const remove = () => {
+    onChange(undefined);
+    focusChooseNext();
+  };
+  const choose = (chosen: TMediaTile) => {
+    const { value: current, onChange: change } = latest.current;
+    change(chooseImageValue(current, field, chosen, context));
+  };
 
   return (
     <FormField {...toFormFieldProps(copy, access, true)}>
@@ -81,7 +96,7 @@ export const ImageField = ({
         <div className={body()}>
           <ImageFieldThumbnail
             image={image}
-            focalPoint={ownPoint ?? (image && imageFocalPoint(image))}
+            focalPoint={ownPoint}
             alt={readImageAltText(value, language)}
           />
           <div className={details()}>
@@ -94,15 +109,21 @@ export const ImageField = ({
               </span>
             )}
             {!assetId && <Text variant="meta">{t('noImage')}</Text>}
+            {imageState?.status === FIELD_IMAGE_STATUS.FAILED && (
+              <ImageLoadFailedNote onRetry={retryLookup} />
+            )}
             {canEdit && (
               <ImageFieldActions
                 label={label}
                 hasImage={Boolean(assetId)}
                 canFocus={Boolean(image)}
                 canRemove={!isRequired}
-                onChoose={openPicker}
-                onFocalPoint={() => setDialog(IMAGE_FIELD_DIALOG.FOCAL_POINT)}
-                onRemove={remove}
+                chooseRef={chooseRef}
+                on={{
+                  choose: openPicker,
+                  focalPoint: () => setDialog(IMAGE_FIELD_DIALOG.FOCAL_POINT),
+                  remove,
+                }}
               />
             )}
           </div>
@@ -113,9 +134,8 @@ export const ImageField = ({
         <MediaPicker
           isOpen={dialog === IMAGE_FIELD_DIALOG.PICKER}
           onClose={closeDialog}
-          onChoose={(chosen) =>
-            onChange(chooseImageValue(value, field, chosen, context))
-          }
+          onChoose={choose}
+          finalFocus={pickerFinalFocus}
         />
       )}
       {image && dialog === IMAGE_FIELD_DIALOG.FOCAL_POINT && (

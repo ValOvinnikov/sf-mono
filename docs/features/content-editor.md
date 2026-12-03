@@ -885,12 +885,14 @@ and `XS` Replace and Focal point, plus a ghost Remove when the field is
 optional; each button's name carries the field's ("Replace cover image"). Alt
 text sits below as the field's own `alt` subfield, through the form's
 per-language handling, once an image is chosen. An image deleted from Media
-shows a `platform-bad-weak` note with Choose and Remove. Read-only or locked,
+shows a `platform-bad-weak` note with Choose and Remove; an image that failed to
+load says so with Retry. Choosing or removing keeps focus on the field's Choose
+or Replace button. Read-only or locked,
 no button shows.
 
 `EditorImagesProvider` (`media/editor-images-provider/`), inside the form
-provider, calls `getFieldImagesAction` once with every asset id the opened
-document refers to; an id it does not return is a deleted image. The picker's
+provider, calls `getFieldImagesAction` once with the distinct image asset ids the
+opened document refers to (none, no call); an id it does not return is a deleted image. The picker's
 listing is kept there too, so it loads once per editor.
 
 `MediaPicker` (`media/media-picker/`) is the wide "Choose an image" dialog: the
@@ -898,7 +900,10 @@ Media grid in choosing mode (a radio group of tiles) with search, sort, pages
 and the drop tile, loaded through `listMediaAction` on first open, with focus
 in the search box. Enter or a double-click on a tile chooses it; Choose stays
 disabled until one is picked. A file uploaded there is chosen once it is
-recorded. Choosing writes `{_type, asset}`, keeps the alt text, fills each
+recorded, only while that picker is still open with nothing else chosen, and
+only the first of several; the rest stay in Media. Its arrival is announced from
+outside the dialog, and one that cannot be read back says so in the picker.
+Paging, searching or sorting clears the pick. Choosing writes `{_type, asset}`, keeps the alt text, fills each
 empty language's alt text from the image's, and drops this use's hotspot;
 Remove clears the field. "Focal point for this use" writes
 `hotspot {x, y, width: 1, height: 1}` on Done, and "Use the image's focal

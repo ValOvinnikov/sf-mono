@@ -23,8 +23,6 @@ import { omit } from 'remeda';
 
 import { SortableListField } from './sortable-list-field';
 
-vi.mock('@platform/server/content/media/get-field-images-action');
-
 const t = createTranslator({ locale: LOCALE_ISO_CODES.EN, messages });
 const listCopy = messages.sortableListField;
 const { socialProfile } = messages.contentModel;

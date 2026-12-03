@@ -3386,7 +3386,9 @@
       "noImage": "No hay ninguna imagen elegida.",
       "focalPointTitle": "Punto focal para este uso",
       "useImageFocalPoint": "Usar el punto focal de la imagen",
-      "done": "Listo"
+      "done": "Listo",
+      "loadFailed": "No se pudo cargar esta imagen.",
+      "retry": "Reintentar"
     },
     "mediaPicker": {
       "title": "Elegir una imagen",
@@ -3394,7 +3396,8 @@
       "choose": "Elegir",
       "loading": "Cargando imágenes…",
       "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
     }
   },
   "contentList": {

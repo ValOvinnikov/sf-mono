@@ -4,10 +4,9 @@ import { RadioGroup } from '@base-ui/react/radio-group';
 import { MediaChoiceTile } from '@platform/components/features/content-editor/media/media-grid/components/media-choice-tile';
 import type { TMediaGridChoice } from '@platform/components/features/content-editor/media/media-grid/media-grid-choice';
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
+import type { IWithClassName } from '@shinefold/config/types';
 
-import { mediaChoiceTilesVariants } from './media-choice-tiles-variants';
-
-export type TMediaChoiceTilesProps = {
+export type TMediaChoiceTilesProps = IWithClassName & {
   tiles: TMediaTile[];
   choice: TMediaGridChoice;
 };
@@ -15,12 +14,13 @@ export type TMediaChoiceTilesProps = {
 export const MediaChoiceTiles = ({
   tiles,
   choice: { label, pickedId, onPick, onChoose },
+  className,
 }: TMediaChoiceTilesProps) => (
   <RadioGroup
     aria-label={label}
     value={pickedId ?? null}
     onValueChange={(id) => onPick(String(id))}
-    className={mediaChoiceTilesVariants()}
+    className={className}
   >
     {tiles.map((tile) => (
       <MediaChoiceTile

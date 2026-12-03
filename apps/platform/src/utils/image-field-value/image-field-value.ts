@@ -20,7 +20,7 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
-import { isNull, isString, isUndefined } from '@shinefold/utils/primitives';
+import { isString, isUndefined } from '@shinefold/utils/primitives';
 import { omit } from 'remeda';
 import { z } from 'zod';
 
@@ -46,12 +46,6 @@ export const readImageAltText = (
 
   return (isString(alt) ? alt : readLocalizedString(alt, language)) ?? '';
 };
-
-export const imageFocalPoint = ({
-  focalX,
-  focalY,
-}: TMediaTile): TMaybeUndefined<TFocalPoint> =>
-  isNull(focalX) || isNull(focalY) ? undefined : { x: focalX, y: focalY };
 
 export const readImageHotspot = (
   value: unknown,
@@ -95,7 +89,7 @@ export const chooseImageValue = (
     fillAltText(current[IMAGE_ALT_FIELD], altField, image.altText, context);
 
   return {
-    ...omit(current, ['hotspot']),
+    ...omit(current, ['hotspot', 'crop']),
     _type: imageTypeName(field),
     asset: toAssetReference(image.id),
     ...(!isUndefined(alt) && { [IMAGE_ALT_FIELD]: alt }),

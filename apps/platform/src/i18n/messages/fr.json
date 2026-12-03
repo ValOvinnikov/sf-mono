@@ -3386,7 +3386,9 @@
       "noImage": "Aucune image choisie.",
       "focalPointTitle": "Point focal pour cet usage",
       "useImageFocalPoint": "Utiliser le point focal de l’image",
-      "done": "Terminé"
+      "done": "Terminé",
+      "loadFailed": "Impossible de charger cette image.",
+      "retry": "Réessayer"
     },
     "mediaPicker": {
       "title": "Choisir une image",
@@ -3394,7 +3396,8 @@
       "choose": "Choisir",
       "loading": "Chargement des images…",
       "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."
     }
   },
   "contentList": {
