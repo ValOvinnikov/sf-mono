@@ -10,6 +10,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { draftSaveState } from './draft-save-state';
 import { useDraftRetry } from './use-draft-retry';
+import { type THeldPublish, usePublishHold } from './use-publish-hold';
 import { useSaveOutcome } from './use-save-outcome';
 
 type TDraftAutosaveOptions = {
@@ -24,11 +25,6 @@ type TSaveAttempt = {
   revision: TMaybeUndefined<number>;
 };
 
-type THeldPublish<T> = {
-  publish: (revision: number) => Promise<T>;
-  publishedRevision: (result: T) => TMaybeUndefined<number>;
-};
-
 export const useDraftAutosave = ({
   document,
   revision: loadedRevision,
@@ -39,16 +35,15 @@ export const useDraftAutosave = ({
   const { revision, savedDocument, failures, changedElsewhere, isRefused } =
     outcome;
   const [isSaving, setIsSaving] = useState(false);
-  const [isPublishing, setIsPublishing] = useState(false);
+  const hold = usePublishHold(document);
   const inFlightRef = useRef<Promise<TSaveAttempt>>(undefined);
-  const isHeldRef = useRef(false);
 
   const save = async (
     toSave: TContentDocument,
     atRevision = revision,
     isPublishFlush = false,
   ): Promise<TMaybeUndefined<number>> => {
-    if (isHeldRef.current && !isPublishFlush) return undefined;
+    if (hold.isHeld() && !isPublishFlush) return undefined;
     const running = inFlightRef.current;
     if (running) {
       const previous = await running;
@@ -79,14 +74,12 @@ export const useDraftAutosave = ({
 
   useDraftRetry({
     failures,
-    canRetry: !isSaving && !isPublishing && !changedElsewhere && !isRefused,
+    canRetry:
+      !isSaving && !hold.isPublishing && !changedElsewhere && !isRefused,
     retry: () => void save(document),
   });
 
   useEffect(() => () => saveLatest(), []);
-  useEffect(() => {
-    if (!isPublishing) saveLatest();
-  }, [isPublishing]);
 
   return {
     state: draftSaveState({
@@ -105,26 +98,17 @@ export const useDraftAutosave = ({
     },
     saveNow: async () => {
       outcome.clearFailures(true);
-      return !isUndefined(await save(document));
+      const held = hold.awaitHold();
+      return !isUndefined(await (held ?? save(document)));
     },
-    publishHeld: async <T>({
-      publish,
-      publishedRevision,
-    }: THeldPublish<T>): Promise<TMaybeUndefined<T>> => {
-      isHeldRef.current = true;
-      setIsPublishing(true);
-      try {
-        const flushed = await save(document, revision, true);
-        if (isUndefined(flushed)) return undefined;
-        const result = await publish(flushed);
-        const published = publishedRevision(result);
-        if (!isUndefined(published)) outcome.adoptRevision(published);
-        return result;
-      } finally {
-        isHeldRef.current = false;
-        setIsPublishing(false);
-      }
-    },
+    publishHeld: <T>(request: THeldPublish<T>) =>
+      hold.publishHeld(request, {
+        document,
+        revision,
+        flush: (toSave, atRevision) => save(toSave, atRevision, true),
+        save: (toSave, atRevision) => save(toSave, atRevision),
+        adoptRevision: outcome.adoptRevision,
+      }),
     noteChangedElsewhere: outcome.noteChangedElsewhere,
   };
 };

@@ -155,12 +155,13 @@ publishes a document together with others can pass its own.
 - With nothing to publish (a Published document with nothing unsaved) it
   reads "Nothing to publish" and is `isAriaDisabled`; on an archived site it
   is `isAriaDisabled` and described by the archived notice.
-- Pressing it runs `useDraftAutosave`'s `publishHeld`: it holds autosave,
-  flushes the pending save, shows "Publishing…", then calls
+- Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
+  holds autosave, flushes the pending save, shows "Publishing…", then calls
   `publishContentAction` (`server/content/publish-content-action.ts`) at the
   revision that save wrote. Edits typed while the publish is pending are not
-  saved until it returns; then they save at the revision the publish
-  returned.
+  saved until it returns; `publishHeld` then saves the latest document at the
+  revision the publish returned, even if the editor has closed meanwhile.
+  `saveNow` during a publish waits for that save.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, reads the stored draft and runs `validateContentDocument`
   with the tenant's context. Errors return `INVALID` with the problems;

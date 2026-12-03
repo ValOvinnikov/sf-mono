@@ -382,12 +382,13 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
 
     const publishDraft = async (overrides: TSetupOptions = {}) => {
-      setup({
+      const view = setup({
         publishContent,
         status: CONTENT_DOCUMENT_STATUS.DRAFT,
         ...overrides,
       });
       await user.click(publishButton());
+      return view;
     };
 
     beforeEach(() => {
@@ -461,28 +462,51 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
     });
 
-    it('saves what was typed during a publish at the revision it returns', async () => {
-      const { promise: pendingPublish, resolve: finishPublish } =
-        Promise.withResolvers<TPublishContentResult>();
-      publishContent.mockReturnValueOnce(pendingPublish);
-      const saveDraft = mockSaveContentDraft();
-      await publishDraft({ saveDraft });
-      const titleInput = screen.getByRole('textbox', TITLE_NAME);
+    describe('with an edit typed while the publish is pending', () => {
+      let saveDraft: ReturnType<typeof mockSaveContentDraft>;
+      let unmount: () => void;
+      let finishPublish: (result: TPublishContentResult) => void;
 
-      await user.type(titleInput, MOCK_EDIT);
-      await user.tab();
-      const savesWhilePublishing = saveDraft.mock.calls.length;
-      await act(async () => {
-        finishPublish({
-          outcome: ACTION_OUTCOME.SUCCESS,
+      const publishReturns = () =>
+        act(async () => {
+          finishPublish({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            revision: MOCK_NEXT_CONTENT_REVISION,
+          });
+        });
+
+      beforeEach(async () => {
+        const pending = Promise.withResolvers<TPublishContentResult>();
+        finishPublish = pending.resolve;
+        publishContent.mockReturnValueOnce(pending.promise);
+        saveDraft = mockSaveContentDraft();
+        ({ unmount } = await publishDraft({ saveDraft }));
+        const titleInput = screen.getByRole('textbox', TITLE_NAME);
+        await user.type(titleInput, MOCK_EDIT);
+      });
+
+      it('saves it at the revision the publish returns', async () => {
+        await user.tab();
+        const savesWhilePublishing = saveDraft.mock.calls.length;
+
+        await publishReturns();
+
+        expect(savesWhilePublishing).toBe(0);
+        expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+          document: EDITED_DOCUMENT,
           revision: MOCK_NEXT_CONTENT_REVISION,
         });
       });
 
-      expect(savesWhilePublishing).toBe(0);
-      expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-        document: EDITED_DOCUMENT,
-        revision: MOCK_NEXT_CONTENT_REVISION,
+      it('still saves it when the editor closes before the publish returns', async () => {
+        act(unmount);
+
+        await publishReturns();
+
+        expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+          document: EDITED_DOCUMENT,
+          revision: MOCK_NEXT_CONTENT_REVISION,
+        });
       });
     });
 
