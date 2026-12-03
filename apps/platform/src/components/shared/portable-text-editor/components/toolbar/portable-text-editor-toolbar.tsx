@@ -26,7 +26,6 @@ import { useToolbarFormatToggles } from './use-toolbar-format-toggles';
 export type TPortableTextEditorToolbarProps = {
   schema: SchemaDefinition;
   size?: TPortableTextEditorSize;
-  isArticle?: boolean;
   linkControl?: ReactNode;
   endControls?: ReactNode;
 };
@@ -35,7 +34,6 @@ export type TPortableTextEditorToolbarProps = {
 export const PortableTextEditorToolbar = ({
   schema,
   size = SIZE.MD,
-  isArticle = false,
   linkControl,
   endControls,
 }: TPortableTextEditorToolbarProps) => {
@@ -55,7 +53,7 @@ export const PortableTextEditorToolbar = ({
   });
   const { root, bar, divider } = portableTextEditorToolbarVariants({
     size,
-    isArticle,
+    isLongForm: hasStyleMenu,
   });
 
   const closeLinkControl = () => {

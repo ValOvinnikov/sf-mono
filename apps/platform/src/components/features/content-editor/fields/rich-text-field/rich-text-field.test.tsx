@@ -2,7 +2,13 @@ import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import messages from '@platform/i18n/messages/en.json';
-import { customRender, screen, waitFor } from '@platform/testing/custom-render';
+import {
+  customRender,
+  fireEvent,
+  screen,
+  waitFor,
+} from '@platform/testing/custom-render';
+import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
   mockLinkedTextBlock,
@@ -48,9 +54,12 @@ const fieldShape = (typeName: string, fieldName: string): TRichTextShape => {
   return shape;
 };
 
-const CONTROL_ALT_3 = '{Control>}{Alt>}3{/Alt}{/Control}';
-const CONTROL_SHIFT_X = '{Control>}{Shift>}X{/Shift}{/Control}';
-const SELECT_ALL = '{Control>}a{/Control}';
+const ALT_GR_DIGIT_0 = {
+  code: 'Digit0',
+  key: '@',
+  ctrlKey: true,
+  altKey: true,
+};
 const MOCK_PARAGRAPH = faker.lorem.words(4);
 
 const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
@@ -62,6 +71,9 @@ const SECTION_SHAPE = fieldShape(
   PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
   'body',
 );
+
+const ARTICLE_KIND = 'an article';
+const SECTION_KIND = 'an expandable section';
 
 const mockLinkRef = () => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
@@ -222,7 +234,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
     it.each([
       {
-        kind: 'an article',
+        kind: ARTICLE_KIND,
         shape: ARTICLE_SHAPE,
         expected: [
           toolbarCopy.paragraph,
@@ -233,7 +245,7 @@ describe(`<${RichTextField.name}/>`, () => {
         ],
       },
       {
-        kind: 'an expandable section',
+        kind: SECTION_KIND,
         shape: SECTION_SHAPE,
         expected: [
           toolbarCopy.paragraph,
@@ -252,87 +264,151 @@ describe(`<${RichTextField.name}/>`, () => {
       },
     );
 
-    describe.each([
-      { kind: 'article', shape: ARTICLE_SHAPE, levelThreeHeadings: 1 },
+    const placeCaretIn = async (text: string) => {
+      const block = await screen.findByText(text);
+      await userEvent.click(block);
+    };
+
+    describe('with the caret in a paragraph', () => {
+      const onChange = vi.fn();
+
+      beforeEach(async () => {
+        onChange.mockClear();
+        setup({
+          shape: ARTICLE_SHAPE,
+          value: [mockTextBlock({ text: MOCK_PARAGRAPH })],
+          onChange,
+        });
+        await placeCaretIn(MOCK_PARAGRAPH);
+      });
+
+      it('checks the paragraph style in the style menu', async () => {
+        const [paragraph, heading] = await openStyleMenu();
+
+        expect(paragraph).toBeChecked();
+        expect(heading).not.toBeChecked();
+      });
+
+      it('makes the block a level 4 heading from the style menu', async () => {
+        await openStyleMenu();
+        const headingFour = screen.getByRole('menuitemradio', {
+          name: toolbarCopy.heading4,
+        });
+
+        await userEvent.click(headingFour);
+        const heading = await screen.findByRole('heading', {
+          level: 4,
+          name: MOCK_PARAGRAPH,
+        });
+        const trigger = screen.getByRole('button', {
+          name: toolbarCopy.heading4,
+        });
+
+        expect(heading).toBeVisible();
+        expect(trigger).toBeVisible();
+        await waitFor(() => {
+          expect(onChange).toHaveBeenLastCalledWith([
+            expect.objectContaining({ style: RICH_TEXT_STYLE.H4 }),
+          ]);
+        });
+      });
+
+      it('strikes through the selected text with its shortcut', async () => {
+        await userEvent.keyboard(USER_EVENT_KEY.CONTROL_A);
+        await userEvent.keyboard(USER_EVENT_KEY.CONTROL_SHIFT_X);
+
+        await waitFor(() => {
+          expect(onChange).toHaveBeenLastCalledWith([
+            expect.objectContaining({
+              children: [
+                expect.objectContaining({
+                  marks: [RICH_TEXT_DECORATOR.STRIKE_THROUGH],
+                }),
+              ],
+            }),
+          ]);
+        });
+      });
+    });
+
+    it.each([
+      { kind: ARTICLE_KIND, shape: ARTICLE_SHAPE, style: RICH_TEXT_STYLE.H3 },
       {
-        kind: 'expandable section',
+        kind: SECTION_KIND,
         shape: SECTION_SHAPE,
-        levelThreeHeadings: 0,
+        style: RICH_TEXT_STYLE.NORMAL,
       },
     ])(
-      'with the caret in a paragraph of an $kind',
-      ({ kind, shape, levelThreeHeadings }) => {
+      'gives the level 3 heading shortcut the style $style in $kind',
+      async ({ shape, style }) => {
         const onChange = vi.fn();
-
-        beforeEach(async () => {
-          onChange.mockClear();
-          setup({
-            shape,
-            value: [mockTextBlock({ text: MOCK_PARAGRAPH })],
-            onChange,
-          });
-          const paragraph = await screen.findByText(MOCK_PARAGRAPH);
-          await userEvent.click(paragraph);
+        setup({
+          shape,
+          value: [mockTextBlock({ text: MOCK_PARAGRAPH })],
+          onChange,
         });
+        await placeCaretIn(MOCK_PARAGRAPH);
 
-        it('checks the paragraph style in the style menu', async () => {
-          const [paragraph, heading] = await openStyleMenu();
+        await userEvent.keyboard(USER_EVENT_KEY.CONTROL_A);
+        await userEvent.keyboard(USER_EVENT_KEY.CONTROL_ALT_3);
+        await userEvent.keyboard(USER_EVENT_KEY.CONTROL_SHIFT_X);
 
-          expect(paragraph).toBeChecked();
-          expect(heading).not.toBeChecked();
-        });
-
-        it('makes the block a level 4 heading from the style menu', async () => {
-          await openStyleMenu();
-          const headingFour = screen.getByRole('menuitemradio', {
-            name: toolbarCopy.heading4,
-          });
-
-          await userEvent.click(headingFour);
-          const heading = await screen.findByRole('heading', {
-            level: 4,
-            name: MOCK_PARAGRAPH,
-          });
-          const trigger = screen.getByRole('button', {
-            name: toolbarCopy.heading4,
-          });
-
-          expect(heading).toBeVisible();
-          expect(trigger).toBeVisible();
-          await waitFor(() => {
-            expect(onChange).toHaveBeenLastCalledWith([
-              expect.objectContaining({ style: RICH_TEXT_STYLE.H4 }),
-            ]);
-          });
-        });
-
-        it('strikes through the selected text with its shortcut', async () => {
-          await userEvent.keyboard(SELECT_ALL);
-          await userEvent.keyboard(CONTROL_SHIFT_X);
-
-          await waitFor(() => {
-            expect(onChange).toHaveBeenLastCalledWith([
-              expect.objectContaining({
-                children: [
-                  expect.objectContaining({
-                    marks: [RICH_TEXT_DECORATOR.STRIKE_THROUGH],
-                  }),
-                ],
-              }),
-            ]);
-          });
-        });
-
-        it(`applies the level 3 heading shortcut only where the ${kind} allows it`, async () => {
-          await userEvent.keyboard(CONTROL_ALT_3);
-
-          await waitFor(() => {
-            const headings = screen.queryAllByRole('heading', { level: 3 });
-            expect(headings).toHaveLength(levelThreeHeadings);
-          });
+        await waitFor(() => {
+          expect(onChange).toHaveBeenLastCalledWith([
+            expect.objectContaining({
+              style,
+              children: [
+                expect.objectContaining({
+                  marks: [RICH_TEXT_DECORATOR.STRIKE_THROUGH],
+                }),
+              ],
+            }),
+          ]);
         });
       },
     );
+
+    it('lets an AltGr character through and keeps the block style', async () => {
+      setup({
+        shape: ARTICLE_SHAPE,
+        value: [
+          mockTextBlock({ text: MOCK_PARAGRAPH, style: RICH_TEXT_STYLE.H2 }),
+        ],
+      });
+      await placeCaretIn(MOCK_PARAGRAPH);
+      const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+
+      const isTyped = fireEvent.keyDown(text, ALT_GR_DIGIT_0);
+      const heading = screen.getByRole('heading', {
+        level: 2,
+        name: MOCK_PARAGRAPH,
+      });
+
+      expect(isTyped).toBe(true);
+      expect(heading).toBeVisible();
+    });
+
+    it('names no style and checks none when the selection spans two styles', async () => {
+      setup({
+        shape: ARTICLE_SHAPE,
+        value: [
+          mockTextBlock({ text: MOCK_PARAGRAPH, style: RICH_TEXT_STYLE.H2 }),
+          mockTextBlock({ style: RICH_TEXT_STYLE.H3 }),
+        ],
+      });
+      await placeCaretIn(MOCK_PARAGRAPH);
+      await userEvent.keyboard(USER_EVENT_KEY.CONTROL_A);
+
+      const trigger = await screen.findByRole('button', {
+        name: toolbarCopy.textStyle,
+      });
+      await userEvent.click(trigger);
+      const items = await screen.findAllByRole('menuitemradio');
+
+      expect(items.filter((item) => item.ariaChecked === String(true))).toEqual(
+        [],
+      );
+    });
   });
 
   it('offers a heading the highlight alone, on a single line', () => {

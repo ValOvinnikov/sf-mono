@@ -9,7 +9,6 @@ import { CONTROL_MODE } from '@platform/constants/control-mode';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { AnnotationRender, BlockObjectRender } from '@portabletext/editor';
 import { SIZE } from '@shinefold/config';
-import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import type { TRichTextShape } from '@shinefold/config/content-model';
 import { useId, useMemo } from 'react';
 
@@ -64,9 +63,6 @@ export const RichTextField = ({
         schema={schema}
         mode={isReadOnly ? CONTROL_MODE.READ_ONLY : CONTROL_MODE.EDITABLE}
         size={shape.isOneLine ? SIZE.SM : SIZE.MD}
-        isArticle={shape.styles.some(
-          (style) => style !== RICH_TEXT_STYLE.NORMAL,
-        )}
         extensions={{
           linkControl: <RichTextLinkControl />,
           toolbarEnd: <RichTextInsertControl />,

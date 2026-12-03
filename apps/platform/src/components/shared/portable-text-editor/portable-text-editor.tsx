@@ -19,6 +19,7 @@ import { hasArrayGotItems, hasLength } from '@shinefold/utils/primitives';
 import { useMemo } from 'react';
 
 import { PortableTextEditorTokenDecorations } from './components/token-decorations/portable-text-editor-token-decorations';
+import { hasStyleMenu } from './components/toolbar/get-schema-formats';
 import { PortableTextEditorToolbar } from './components/toolbar/portable-text-editor-toolbar';
 import { FORMAT_SHORTCUT_BEHAVIORS } from './format-shortcut-behaviors';
 import type { TPortableTextEditorProps } from './portable-text-editor-types';
@@ -33,7 +34,6 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   schema = EMAIL_PORTABLE_TEXT_SCHEMA,
   mode = CONTROL_MODE.EDITABLE,
   size = SIZE.MD,
-  isArticle = false,
   extensions = {},
 }: TPortableTextEditorProps<TBlock>) => {
   const {
@@ -53,6 +53,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     behaviors,
   } = extensions;
   const isEditable = mode === CONTROL_MODE.EDITABLE;
+  const isLongForm = hasStyleMenu(schema);
   const appliedSize = isEditable ? size : SIZE.MD;
   const {
     root,
@@ -63,7 +64,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     mode,
     size: appliedSize,
     isOneLine,
-    isArticle,
+    isLongForm,
   });
   const nodes = useMemo(
     () => toEditorNodes(schema, { renderAnnotation, renderBlockObject }),
@@ -71,8 +72,11 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   );
 
   const allBehaviors = useMemo(
-    () => [...FORMAT_SHORTCUT_BEHAVIORS, ...(behaviors ?? [])],
-    [behaviors],
+    () => [
+      ...(hasStyleMenu(schema) ? FORMAT_SHORTCUT_BEHAVIORS : []),
+      ...(behaviors ?? []),
+    ],
+    [schema, behaviors],
   );
 
   const nonEditableFieldProps = toNonEditableFieldProps(mode);
@@ -89,7 +93,9 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
         }}
       >
         {isOneLine && <OneLinePlugin />}
-        <BehaviorPlugin behaviors={allBehaviors} />
+        {hasArrayGotItems(allBehaviors) && (
+          <BehaviorPlugin behaviors={allBehaviors} />
+        )}
         <NodePlugin nodes={nodes} />
         <EventListenerPlugin
           on={(event) => {
@@ -108,7 +114,6 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
           <PortableTextEditorToolbar
             schema={schemaDefinition}
             size={appliedSize}
-            isArticle={isArticle}
             linkControl={linkControl}
             endControls={toolbarEnd}
           />

@@ -29,7 +29,7 @@ const MOCK_ITEM_THREE = faker.lorem.words(3);
 const MOCK_ITEM_FOUR = faker.lorem.words(3);
 const MOCK_ITEM_FIVE = faker.lorem.words(3);
 
-const ARTICLE_SCHEMA = {
+const MOCK_ARTICLE_SCHEMA = {
   styles: Object.values(RICH_TEXT_STYLE).map((name) => ({ name })),
 };
 
@@ -73,10 +73,12 @@ describe(`<${PortableTextEditor.name}/>`, () => {
     );
 
     it('keeps the single heading toggle and offers no style menu', () => {
+      const headingToggle = screen.getByRole('button', { name: t('heading') });
       const styleMenu = screen.queryByRole('button', {
         name: t('paragraph'),
       });
 
+      expect(headingToggle).toBeVisible();
       expect(styleMenu).not.toBeInTheDocument();
     });
   });
@@ -206,7 +208,7 @@ describe(`<${PortableTextEditor.name}/>`, () => {
 
   it('renders a fourth-level heading and a quote as real elements', async () => {
     setup({
-      schema: ARTICLE_SCHEMA,
+      schema: MOCK_ARTICLE_SCHEMA,
       initialValue: [
         mockTextBlock({ text: MOCK_ITEM_ONE, style: RICH_TEXT_STYLE.H4 }),
         mockTextBlock({

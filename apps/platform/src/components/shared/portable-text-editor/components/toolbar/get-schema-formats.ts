@@ -12,10 +12,12 @@ const SINGLE_TOGGLE_STYLES: readonly string[] = [
   RICH_TEXT_STYLE.H2,
 ];
 
+export const hasStyleMenu = (schema: SchemaDefinition): boolean =>
+  schema.styles?.some(({ name }) => !SINGLE_TOGGLE_STYLES.includes(name)) ??
+  false;
+
 export const getSchemaFormats = (schema: SchemaDefinition) => {
-  const hasStyleMenu =
-    schema.styles?.some(({ name }) => !SINGLE_TOGGLE_STYLES.includes(name)) ??
-    false;
+  const isStyleMenuShown = hasStyleMenu(schema);
 
   return {
     decorators: TOOLBAR_DECORATORS.filter(({ decorator }) =>
@@ -27,9 +29,9 @@ export const getSchemaFormats = (schema: SchemaDefinition) => {
     lists: TOOLBAR_LISTS.filter(({ listItem }) =>
       hasNamedEntry(schema.lists, listItem),
     ),
-    hasStyleMenu,
+    hasStyleMenu: isStyleMenuShown,
     hasHeading:
-      !hasStyleMenu && hasNamedEntry(schema.styles, RICH_TEXT_STYLE.H2),
+      !isStyleMenuShown && hasNamedEntry(schema.styles, RICH_TEXT_STYLE.H2),
     hasLink: hasNamedEntry(schema.annotations, WEB_ADDRESS_LINK_ANNOTATION),
   };
 };

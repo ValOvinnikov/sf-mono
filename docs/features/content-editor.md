@@ -288,7 +288,9 @@ publishes a document together with others can pass its own.
   and moves Underline, Code and the lists into More formatting. The editor's
   own shortcuts (Bold, Italic, Underline, Code), the shared editor's
   `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
-  `⌘⇧X` for strike-through; `Ctrl` off a Mac) and paste conversion run
+  `⌘⇧X` for strike-through; `Ctrl` off a Mac, matched on the typed digit so
+  an AltGr character is still typed; mounted only where the style menu shows)
+  and paste conversion run
   against the same schema, so a mark or style the type does not allow cannot
   be written. Article and expandable-section text set at reading width
   (`max-w-prose`), body `text-platform-16` with relaxed leading, H2/H3/H4 at

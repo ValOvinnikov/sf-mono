@@ -66,7 +66,7 @@ export const portableTextEditorVariants = tv({
       true: { editable: ['min-h-0 md:min-h-0'] },
       false: {},
     },
-    isArticle: {
+    isLongForm: {
       true: {
         editable: [
           'text-platform-16 leading-relaxed md:text-platform-16 *:max-w-prose',
@@ -93,7 +93,7 @@ export const portableTextEditorVariants = tv({
     size: SIZE.MD,
     mode: CONTROL_MODE.EDITABLE,
     isOneLine: false,
-    isArticle: false,
+    isLongForm: false,
   },
 });
 

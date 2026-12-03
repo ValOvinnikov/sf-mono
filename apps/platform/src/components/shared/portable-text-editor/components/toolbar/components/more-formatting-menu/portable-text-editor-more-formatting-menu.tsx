@@ -3,7 +3,10 @@
 import { Menu } from '@base-ui/react/menu';
 import { Toolbar } from '@base-ui/react/toolbar';
 import { Icon } from '@platform/components/shared/icon';
-import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
+import {
+  MENU_SIDE_OFFSET,
+  menuSurfaceVariants,
+} from '@platform/components/shared/menu-surface';
 import { PortableTextEditorToolbarGlyph } from '@platform/components/shared/portable-text-editor/components/toolbar/components/glyph/portable-text-editor-toolbar-glyph';
 import { portableTextEditorToggleButtonVariants } from '@platform/components/shared/portable-text-editor/components/toolbar/components/toggle-button/portable-text-editor-toggle-button-variants';
 import { portableTextEditorToolbarVariants } from '@platform/components/shared/portable-text-editor/components/toolbar/portable-text-editor-toolbar-variants';
@@ -53,7 +56,7 @@ export const PortableTextEditorMoreFormattingMenu = ({
         <Menu.Positioner
           side="bottom"
           align="start"
-          sideOffset={6}
+          sideOffset={MENU_SIDE_OFFSET}
           className={positioner()}
         >
           <Menu.Popup aria-label={label} className={popup()}>

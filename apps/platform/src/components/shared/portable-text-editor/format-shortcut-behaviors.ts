@@ -5,10 +5,7 @@ import {
   type SyntheticBehaviorEvent,
 } from '@portabletext/editor/behaviors';
 import {
-  h2,
-  h3,
-  h4,
-  normal,
+  createKeyboardShortcut,
   strikeThrough,
   type KeyboardShortcut,
 } from '@portabletext/keyboard-shortcuts';
@@ -19,12 +16,26 @@ import {
 
 import { hasNamedEntry } from './has-named-entry';
 
-const STYLE_SHORTCUTS = [
-  { shortcut: normal, style: RICH_TEXT_STYLE.NORMAL },
-  { shortcut: h2, style: RICH_TEXT_STYLE.H2 },
-  { shortcut: h3, style: RICH_TEXT_STYLE.H3 },
-  { shortcut: h4, style: RICH_TEXT_STYLE.H4 },
+const STYLE_SHORTCUT_DIGITS = [
+  { digit: '0', style: RICH_TEXT_STYLE.NORMAL },
+  { digit: '2', style: RICH_TEXT_STYLE.H2 },
+  { digit: '3', style: RICH_TEXT_STYLE.H3 },
+  { digit: '4', style: RICH_TEXT_STYLE.H4 },
 ] as const;
+
+// Off a Mac, AltGr arrives as Ctrl+Alt, so matching the key's position would take keystrokes such as AZERTY's AltGr+à (@).
+const styleShortcut = (digit: string) =>
+  createKeyboardShortcut({
+    default: [{ key: digit, ctrl: true, alt: true, meta: false, shift: false }],
+    apple: ['Digit', 'Numpad'].map((position) => ({
+      key: digit,
+      code: `${position}${digit}`,
+      ctrl: false,
+      alt: true,
+      meta: true,
+      shift: false,
+    })),
+  });
 
 const shortcutBehavior = (
   shortcut: KeyboardShortcut,
@@ -39,11 +50,12 @@ const shortcutBehavior = (
   });
 
 export const FORMAT_SHORTCUT_BEHAVIORS = [
-  ...STYLE_SHORTCUTS.map(({ shortcut, style }) =>
-    shortcutBehavior(shortcut, ({ styles }) => hasNamedEntry(styles, style), {
-      type: 'style.add',
-      style,
-    }),
+  ...STYLE_SHORTCUT_DIGITS.map(({ digit, style }) =>
+    shortcutBehavior(
+      styleShortcut(digit),
+      ({ styles }) => hasNamedEntry(styles, style),
+      { type: 'style.add', style },
+    ),
   ),
   shortcutBehavior(
     strikeThrough,

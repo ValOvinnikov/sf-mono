@@ -38,6 +38,5 @@ export type TPortableTextEditorProps<TBlock = TEmailTemplateBlock> = {
   schema?: TPortableTextEditorSchema;
   mode?: TControlMode;
   size?: TPortableTextEditorSize;
-  isArticle?: boolean;
   extensions?: TPortableTextEditorExtensions;
 };

@@ -5,8 +5,9 @@ import {
   type EditorSelector,
 } from '@portabletext/editor';
 import * as selectors from '@portabletext/editor/selectors';
+import type { TMaybeUndefined } from '@shinefold/config';
 import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
-import { isString } from '@shinefold/utils/primitives';
+import { isNull, isString } from '@shinefold/utils/primitives';
 
 const selectActiveLinkHref: EditorSelector<string> = (snapshot) => {
   const link = selectors
@@ -14,6 +15,13 @@ const selectActiveLinkHref: EditorSelector<string> = (snapshot) => {
     .find((annotation) => annotation._type === WEB_ADDRESS_LINK_ANNOTATION);
   return isString(link?.href) ? link.href : '';
 };
+
+const selectActiveStyle: EditorSelector<TMaybeUndefined<string>> = (
+  snapshot,
+) =>
+  isNull(snapshot.context.selection)
+    ? RICH_TEXT_STYLE.NORMAL
+    : selectors.getActiveStyle(snapshot);
 
 export const useToolbarActiveFormats = () => {
   const editor = useEditor();
@@ -23,7 +31,7 @@ export const useToolbarActiveFormats = () => {
       editor,
       selectors.isActiveStyle(RICH_TEXT_STYLE.H2),
     ),
-    activeStyle: useEditorSelector(editor, selectors.getActiveStyle),
+    activeStyle: useEditorSelector(editor, selectActiveStyle),
     isLinkActive: useEditorSelector(
       editor,
       selectors.isActiveAnnotation(WEB_ADDRESS_LINK_ANNOTATION),

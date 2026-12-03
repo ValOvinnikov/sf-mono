@@ -24,13 +24,13 @@ export const portableTextEditorToolbarVariants = tv({
         bar: ['gap-1'],
       },
     },
-    isArticle: {
+    isLongForm: {
       true: { root: ['sticky top-platform-topbar z-3'] },
       false: {},
     },
   },
   defaultVariants: {
     size: SIZE.MD,
-    isArticle: false,
+    isLongForm: false,
   },
 });
