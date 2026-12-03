@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { useDocumentCrumb } from '@platform/context/document-crumb-provider';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import { customRender, screen } from '@platform/testing/custom-render';
@@ -9,6 +10,13 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 import { DashboardBreadcrumb } from './dashboard-breadcrumb';
 
 vi.mock('@platform/i18n/navigation');
+vi.mock(
+  '@platform/context/document-crumb-provider',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useDocumentCrumb: vi.fn(),
+  }),
+);
 
 faker.seed(2406);
 
@@ -16,6 +24,11 @@ const MOCK_UNLISTED_PATHNAME = `${adminRoutes.dashboard()}/${faker.lorem.slug()}
 const MOCK_STUDIO_SUB_PATHNAME = mockDashboardStudioInnerPath();
 const MOCK_PAGES_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.PAGES);
 const MOCK_PAGES_NAME = messages.contentEditor.sections.pages.name;
+const MOCK_LINKS_NAME = messages.contentEditor.sections.links.name;
+const MOCK_DOCUMENT_ID = faker.string.uuid();
+const MOCK_DOCUMENT_TITLE = faker.lorem.words(3);
+const MOCK_LINKS_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.LINKS);
+const MOCK_LEFT_LIST_HREF = `${MOCK_LINKS_PATHNAME}?${faker.lorem.slug()}`;
 
 const {
   dashboardLabel,
@@ -152,5 +165,51 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
 
     expect(postsItem).toBeVisible();
     expect(moreItem).not.toBeInTheDocument();
+  });
+
+  describe('in a document’s editor', () => {
+    it('links More and the list it was opened from, then names the document', () => {
+      vi.mocked(usePathname).mockReturnValueOnce(
+        adminRoutes.dashboardContentDocument(
+          CONTENT_SECTION.LINKS,
+          MOCK_DOCUMENT_ID,
+        ),
+      );
+      vi.mocked(useDocumentCrumb).mockReturnValueOnce({
+        title: MOCK_DOCUMENT_TITLE,
+        listHref: MOCK_LEFT_LIST_HREF,
+      });
+      setup();
+
+      const moreLink = screen.getByRole('link', { name: more });
+      const linksLink = screen.getByRole('link', { name: MOCK_LINKS_NAME });
+      const documentItem = screen.getByText(MOCK_DOCUMENT_TITLE);
+
+      expect(moreLink).toBeVisible();
+      expect(linksLink).toHaveAttribute('href', MOCK_LEFT_LIST_HREF);
+      expect(documentItem).toBeVisible();
+    });
+
+    it('links Pages to its tree without More', () => {
+      vi.mocked(usePathname).mockReturnValueOnce(
+        adminRoutes.dashboardContentDocument(
+          CONTENT_SECTION.PAGES,
+          MOCK_DOCUMENT_ID,
+        ),
+      );
+      vi.mocked(useDocumentCrumb).mockReturnValueOnce({
+        title: MOCK_DOCUMENT_TITLE,
+        listHref: MOCK_PAGES_PATHNAME,
+      });
+      setup();
+
+      const pagesLink = screen.getByRole('link', { name: MOCK_PAGES_NAME });
+      const documentItem = screen.getByText(MOCK_DOCUMENT_TITLE);
+      const moreItem = screen.queryByText(more);
+
+      expect(pagesLink).toHaveAttribute('href', MOCK_PAGES_PATHNAME);
+      expect(documentItem).toBeVisible();
+      expect(moreItem).not.toBeInTheDocument();
+    });
   });
 });

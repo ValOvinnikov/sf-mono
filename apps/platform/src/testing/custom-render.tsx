@@ -1,3 +1,4 @@
+import { DocumentCrumbProvider } from '@platform/context/document-crumb-provider';
 import { ToastProvider } from '@platform/context/toast-provider';
 import { UnsavedChangesProvider } from '@platform/context/unsaved-changes-provider';
 import messages from '@platform/i18n/messages/en.json';
@@ -20,7 +21,9 @@ type TRenderOpts = Omit<RenderOptions, 'wrapper'>;
 export const AppProviders = ({ children }: { children: ReactNode }) => (
   <NextIntlClientProvider locale={LOCALE_ISO_CODES.EN} messages={messages}>
     <ToastProvider>
-      <UnsavedChangesProvider>{children}</UnsavedChangesProvider>
+      <UnsavedChangesProvider>
+        <DocumentCrumbProvider>{children}</DocumentCrumbProvider>
+      </UnsavedChangesProvider>
     </ToastProvider>
   </NextIntlClientProvider>
 );

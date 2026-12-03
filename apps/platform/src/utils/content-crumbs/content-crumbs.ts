@@ -4,6 +4,7 @@ import {
   CONTENT_SEGMENT,
 } from '@platform/constants/content-editor';
 import { CONTENT_NAV_SECTIONS } from '@platform/constants/content-nav';
+import type { TDocumentCrumb } from '@platform/context/document-crumb-provider';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type { TMaybeUndefined } from '@shinefold/config';
@@ -26,9 +27,21 @@ export const contentNavSectionAt = (base: string, pathname: string) => {
   );
 };
 
+const sectionTrail = (
+  label: string,
+  document: TMaybeUndefined<TDocumentCrumb>,
+): TBreadcrumbItem[] =>
+  document
+    ? [
+        { label, href: document.listHref },
+        { label: document.title, isShrinkable: true },
+      ]
+    : [{ label }];
+
 type TContentCrumbsInput = {
   pathname: string;
   moreHref: string;
+  document: TMaybeUndefined<TDocumentCrumb>;
   tNavSections: TLooseTranslator;
   tContentEditor: TLooseTranslator;
 };
@@ -36,6 +49,7 @@ type TContentCrumbsInput = {
 export const contentCrumbs = ({
   pathname,
   moreHref,
+  document,
   tNavSections,
   tContentEditor,
 }: TContentCrumbsInput): TMaybeUndefined<TBreadcrumbItem[]> => {
@@ -45,7 +59,7 @@ export const contentCrumbs = ({
     return undefined;
   }
 
-  const [section] = pathname.slice(base.length).split('/');
+  const [section, documentId] = pathname.slice(base.length).split('/');
   const moreLabel = tNavSections('contentMore');
 
   if (section === CONTENT_SECTION.MORE) {
@@ -53,15 +67,15 @@ export const contentCrumbs = ({
   }
 
   const navSection = contentNavSectionAt(base, pathname);
+  const isKnownSection = isOneOf(Object.values(CONTENT_SECTION), section);
+  const sectionCrumbs: TBreadcrumbItem[] = isKnownSection
+    ? sectionTrail(
+        contentSectionName(tContentEditor, section),
+        documentId ? document : undefined,
+      )
+    : [];
 
-  if (navSection) {
-    return [{ label: contentSectionName(tContentEditor, navSection.section) }];
-  }
-
-  return [
-    { label: moreLabel, href: moreHref },
-    ...(isOneOf(Object.values(CONTENT_SECTION), section)
-      ? [{ label: contentSectionName(tContentEditor, section) }]
-      : []),
-  ];
+  return navSection
+    ? sectionCrumbs
+    : [{ label: moreLabel, href: moreHref }, ...sectionCrumbs];
 };

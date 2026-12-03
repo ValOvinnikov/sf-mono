@@ -5,6 +5,7 @@ import {
   type TBreadcrumbItem,
 } from '@platform/components/shared/breadcrumbs';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { useDocumentCrumb } from '@platform/context/document-crumb-provider';
 import { usePathname } from '@platform/i18n/navigation';
 import { contentCrumbs } from '@platform/utils/content-crumbs/content-crumbs';
 import { dashboardNavSections } from '@platform/utils/dashboard-nav-sections/dashboard-nav-sections';
@@ -19,6 +20,7 @@ export const DashboardBreadcrumb = () => {
   const t = useTranslations('navSections');
   const tTopbar = useTranslations('topbar');
   const tContent = useTranslations('contentEditor');
+  const document = useDocumentCrumb();
 
   const homeHref = adminRoutes.dashboard();
   const home: TBreadcrumbItem = { label: t('dashboardLabel') };
@@ -36,6 +38,7 @@ export const DashboardBreadcrumb = () => {
   const trail = contentCrumbs({
     pathname,
     moreHref: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    document,
     tNavSections: t,
     tContentEditor: tContent,
   });

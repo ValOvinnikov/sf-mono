@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { useDocumentCrumb } from '@platform/context/document-crumb-provider';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import { customRender, screen } from '@platform/testing/custom-render';
@@ -12,12 +13,25 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 import { TenantBreadcrumb } from './tenant-breadcrumb';
 
 vi.mock('@platform/i18n/navigation');
+vi.mock(
+  '@platform/context/document-crumb-provider',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useDocumentCrumb: vi.fn(),
+  }),
+);
 
 faker.seed(2407);
 
 const TENANT_OVERVIEW_PATH = adminRoutes.tenantOverview(MOCK_TENANT_ID);
 const MOCK_STUDIO_SUB_PATHNAME = `${adminRoutes.tenantStudio(MOCK_TENANT_ID)}/${faker.lorem.slug()}`;
 const MOCK_UNLISTED_PATHNAME = `${TENANT_OVERVIEW_PATH}/${faker.lorem.slug()}`;
+const MOCK_DOCUMENT_TITLE = faker.lorem.words(3);
+const MOCK_TOPICS_PATHNAME = adminRoutes.tenantContent(
+  MOCK_TENANT_ID,
+  CONTENT_SECTION.TOPICS,
+);
+const MOCK_LEFT_LIST_HREF = `${MOCK_TOPICS_PATHNAME}?${faker.lorem.slug()}`;
 
 const {
   platformLabel,
@@ -156,5 +170,28 @@ describe(`<${TenantBreadcrumb.name}/>`, () => {
       adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
     );
     expect(trashItem).toBeVisible();
+  });
+
+  it('links the list a document was opened from, then names the document', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(
+      adminRoutes.tenantContentDocument(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.TOPICS,
+        faker.string.uuid(),
+      ),
+    );
+    vi.mocked(useDocumentCrumb).mockReturnValueOnce({
+      title: MOCK_DOCUMENT_TITLE,
+      listHref: MOCK_LEFT_LIST_HREF,
+    });
+    setup();
+
+    const topicsLink = screen.getByRole('link', {
+      name: messages.contentEditor.sections.topics.name,
+    });
+    const documentItem = screen.getByText(MOCK_DOCUMENT_TITLE);
+
+    expect(topicsLink).toHaveAttribute('href', MOCK_LEFT_LIST_HREF);
+    expect(documentItem).toBeVisible();
   });
 });
