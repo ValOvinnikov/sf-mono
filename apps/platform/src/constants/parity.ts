@@ -4,6 +4,8 @@ export const PARITY_NAME_ATTRIBUTE = 'data-parity';
 
 export const PARITY_ROOT_ATTRIBUTE = 'data-parity-root';
 
+export const PARITY_ANCHOR_ATTRIBUTE = 'data-parity-anchor';
+
 export const PARITY_LENGTH_TOLERANCE_PX = 1;
 
 export const PARITY_BOARD = {

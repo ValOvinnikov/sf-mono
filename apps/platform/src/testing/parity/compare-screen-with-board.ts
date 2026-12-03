@@ -1,4 +1,5 @@
 import {
+  PARITY_ANCHOR_ATTRIBUTE,
   PARITY_NAME_ATTRIBUTE,
   PARITY_ROOT_ATTRIBUTE,
 } from '@platform/constants/parity';
@@ -6,15 +7,24 @@ import {
   PREVIEW_DEVICE_WIDTH,
   type TPreviewDevice,
 } from '@platform/constants/preview';
+import type { TMaybeNull } from '@shinefold/config';
 import type { Locator } from 'vitest/browser';
 
 import { diffParityMeasures } from './diff-parity-measures';
 import { loadBoardFrame } from './load-board-frame';
 import { measureParityElement } from './measure-parity-element';
+import type { TParityProperty } from './parity-types';
+
+export type TParityAnchor = {
+  name: string;
+  locator: Locator;
+};
 
 export type TParityElement = {
   name: string;
   locator: Locator;
+  anchor?: TParityAnchor;
+  skipped?: readonly TParityProperty[];
 };
 
 export type TCompareScreenWithBoardOptions = {
@@ -24,6 +34,22 @@ export type TCompareScreenWithBoardOptions = {
 };
 
 const ROOT_SELECTOR = `[${PARITY_ROOT_ATTRIBUTE}]`;
+
+const nameSelector = (attribute: string, name: string) =>
+  `[${attribute}="${CSS.escape(name)}"]`;
+
+const requireAnchor = (
+  element: TMaybeNull<Element>,
+  side: string,
+  name: string,
+) => {
+  if (!element) {
+    throw new Error(
+      `The ${side} has no ${PARITY_ANCHOR_ATTRIBUTE}="${name}" element.`,
+    );
+  }
+  return element;
+};
 
 export const compareScreenWithBoard = async ({
   boardHtml,
@@ -43,16 +69,29 @@ export const compareScreenWithBoard = async ({
     throw new Error(`The board has no ${PARITY_ROOT_ATTRIBUTE} element.`);
   }
   screenRoot.style.width = `${boardRoot.getBoundingClientRect().width}px`;
-  const failures = elements.flatMap(({ name, locator }) =>
+  const boardOrigin = (anchor?: TParityAnchor) =>
+    anchor
+      ? requireAnchor(
+          boardRoot.querySelector(
+            nameSelector(PARITY_ANCHOR_ATTRIBUTE, anchor.name),
+          ),
+          'board',
+          anchor.name,
+        )
+      : boardRoot;
+  const screenOrigin = (anchor?: TParityAnchor) =>
+    anchor
+      ? requireAnchor(anchor.locator.query(), 'screen', anchor.name)
+      : screenRoot;
+  const failures = elements.flatMap(({ name, locator, anchor, skipped }) =>
     diffParityMeasures(
       name,
       measureParityElement(
-        boardRoot.querySelector(
-          `[${PARITY_NAME_ATTRIBUTE}="${CSS.escape(name)}"]`,
-        ),
-        boardRoot,
+        boardRoot.querySelector(nameSelector(PARITY_NAME_ATTRIBUTE, name)),
+        boardOrigin(anchor),
       ),
-      measureParityElement(locator.query(), screenRoot),
+      measureParityElement(locator.query(), screenOrigin(anchor)),
+      skipped,
     ),
   );
   return { failures, frame, screenRoot };

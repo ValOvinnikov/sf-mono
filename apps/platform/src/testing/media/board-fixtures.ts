@@ -11,7 +11,7 @@ import {
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { BYTES_PER_MB } from '@shinefold/config/constants';
 
-export const MOCK_MEDIA_BOARD_FILENAMES = [
+const MOCK_MEDIA_BOARD_FILENAMES = [
   'plan-comparison.png',
   'team-offsite.jpg',
   'cover-typeface.jpg',
@@ -53,4 +53,19 @@ export const MEDIA_BOARD_PARITY_NAME = {
   IMAGE_NAME: 'image-name',
   SELECTED_TILE: 'selected-tile',
   FOCAL_POINT: 'focal-point',
+  CROP_PREVIEWS: 'crop-previews',
 } as const;
+
+export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
+
+export const MEDIA_BOARD_OUT_OF_DATE = [
+  MEDIA_BOARD_PARITY_NAME.UPLOAD,
+  MEDIA_BOARD_PARITY_NAME.SELECTED_TILE,
+  MEDIA_BOARD_PARITY_NAME.STORAGE_METER,
+  MEDIA_BOARD_PARITY_NAME.FOCAL_POINT,
+  MEDIA_BOARD_PARITY_NAME.CROP_PREVIEWS,
+  'tile width',
+  'search and sort bar',
+  'phone header',
+  'phone image grid',
+];

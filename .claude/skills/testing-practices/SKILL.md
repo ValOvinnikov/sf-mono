@@ -717,6 +717,10 @@ sample content, then calls `expectScreenMatchesBoard({ board, device, elements }
 with the board's `PARITY_BOARD_PATH[PARITY_BOARD.<X>]` (`@platform/constants/parity`)
 and one `{ name, locator }` per element the change builds: `name` is the
 board's `data-parity="<name>"`, `locator` a role-and-name or test-id query.
+An element whose group sits elsewhere on the page for a reason the board does
+not draw takes an `anchor`, and a property the owner ruled out of the
+comparison goes in `skipped`; a part the owner ruled out of date on the board
+goes in `outdatedOnBoard`, never quietly unnamed.
 The comparison reads computed position, size, type, colour, border, radius
 and padding from both sides, so the class ban above does not apply to it — the
 expected value comes from the board, not the file under test — and it still
