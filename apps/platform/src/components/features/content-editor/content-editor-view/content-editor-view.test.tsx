@@ -622,14 +622,11 @@ describe(`<${ContentEditorView.name}/>`, () => {
       expect(publishContent).not.toHaveBeenCalled();
     });
 
-    it('keeps Publish from publishing on an archived site', async () => {
-      await publishDraft({ archivedAt: new Date(0) });
-
-      expect(publishContent).not.toHaveBeenCalled();
-    });
-
-    it('keeps Publish from publishing an automatic redirect', async () => {
-      await publishDraft({ document: mockAutomaticRedirectDocument() });
+    it.each([
+      ['on an archived site', { archivedAt: new Date(0) }],
+      ['an automatic redirect', { document: mockAutomaticRedirectDocument() }],
+    ])('keeps Publish from publishing %s', async (_label, props) => {
+      await publishDraft(props);
 
       expect(publishContent).not.toHaveBeenCalled();
     });

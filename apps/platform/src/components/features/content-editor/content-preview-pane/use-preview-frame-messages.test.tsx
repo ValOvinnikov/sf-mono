@@ -24,7 +24,7 @@ const MOCK_SITE_ORIGIN = new URL(MOCK_TENANT_URL).origin;
 const MOCK_OTHER_ORIGIN = `https://${messagesFaker.internet.domainName()}`;
 const MOCK_MODULE_ID = messagesFaker.string.uuid();
 const MOCK_HIGHLIGHT = messagesFaker.color.rgb();
-const LOADED_MESSAGE = { type: PREVIEW_FRAME_MESSAGE_TYPE.LOADED };
+const MOCK_LOADED_MESSAGE = { type: PREVIEW_FRAME_MESSAGE_TYPE.LOADED };
 
 type THookProps = {
   colorMode: TColorMode;
@@ -32,7 +32,7 @@ type THookProps = {
   savedAt: TMaybeUndefined<Date>;
 };
 
-const IDLE_PROPS: THookProps = {
+const MOCK_IDLE_PROPS: THookProps = {
   colorMode: COLOR_MODE.LIGHT,
   focusedModuleId: undefined,
   savedAt: undefined,
@@ -56,14 +56,18 @@ const setup = () =>
         ...props,
       }),
     {
-      initialProps: IDLE_PROPS,
+      initialProps: MOCK_IDLE_PROPS,
     },
   );
 
 const sendFromFrame = (origin: string, source: Window = frameWindow()) =>
   act(() => {
     window.dispatchEvent(
-      new MessageEvent('message', { origin, source, data: LOADED_MESSAGE }),
+      new MessageEvent('message', {
+        origin,
+        source,
+        data: MOCK_LOADED_MESSAGE,
+      }),
     );
   });
 
@@ -98,7 +102,7 @@ describe(usePreviewFrameMessages, () => {
 
     it('tells the frame its colour mode and focus once the site says it has loaded', () => {
       rerender({
-        ...IDLE_PROPS,
+        ...MOCK_IDLE_PROPS,
         colorMode: COLOR_MODE.DARK,
         focusedModuleId: MOCK_MODULE_ID,
       });
@@ -137,8 +141,8 @@ describe(usePreviewFrameMessages, () => {
     });
 
     it('outlines a section when it opens and clears the outline when it closes', () => {
-      rerender({ ...IDLE_PROPS, focusedModuleId: MOCK_MODULE_ID });
-      rerender(IDLE_PROPS);
+      rerender({ ...MOCK_IDLE_PROPS, focusedModuleId: MOCK_MODULE_ID });
+      rerender(MOCK_IDLE_PROPS);
       const focusedIds = messagesOfType(PREVIEW_FRAME_MESSAGE_TYPE.FOCUS).map(
         ([{ moduleIds }]) => moduleIds,
       );
@@ -147,7 +151,7 @@ describe(usePreviewFrameMessages, () => {
     });
 
     it('tells the frame a newly chosen colour mode', () => {
-      rerender({ ...IDLE_PROPS, colorMode: COLOR_MODE.DARK });
+      rerender({ ...MOCK_IDLE_PROPS, colorMode: COLOR_MODE.DARK });
 
       expect(postMessage).toHaveBeenCalledWith(
         {
@@ -164,7 +168,7 @@ describe(usePreviewFrameMessages, () => {
   });
 
   describe('after saves', () => {
-    const save = () => rerender({ ...IDLE_PROPS, savedAt: new Date() });
+    const save = () => rerender({ ...MOCK_IDLE_PROPS, savedAt: new Date() });
 
     beforeEach(() => {
       vi.useFakeTimers();

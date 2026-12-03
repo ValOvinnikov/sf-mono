@@ -26,3 +26,5 @@ export const useViewTabs = ({ isTabbed }: { isTabbed?: boolean } = {}) => {
     panelProps,
   };
 };
+
+export type TViewTabsState = ReturnType<typeof useViewTabs>;

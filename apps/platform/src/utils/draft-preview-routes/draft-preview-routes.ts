@@ -11,3 +11,11 @@ export const DRAFT_PREVIEW_ROUTE_SOURCES = [
     `/tenants/:tenantId/${route}/:documentId`,
   ]),
 ];
+
+const DRAFT_PREVIEW_ROUTE_PATTERNS = DRAFT_PREVIEW_ROUTE_SOURCES.map(
+  (source) => new RegExp(`^${source.replaceAll(/:\w+/g, '[^/]+')}(?:[?#]|$)`),
+);
+
+// A route's framing policy comes from a response header, so a client-side navigation into one keeps the previous page's policy.
+export const isFramingRoute = (href: string) =>
+  DRAFT_PREVIEW_ROUTE_PATTERNS.some((pattern) => pattern.test(href));

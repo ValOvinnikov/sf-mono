@@ -3,7 +3,10 @@ import { resolveContentPreviewAction } from '@platform/server/content/resolve-co
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
-import { mockReadyDraftPreview } from '@platform/testing/draft-preview/fixtures';
+import {
+  MOCK_STAGE_SIZE,
+  mockReadyDraftPreview,
+} from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubLgUpWindow } from '@platform/testing/match-media';
 import { createMockFaker } from '@platform/testing/mock-faker';
@@ -20,7 +23,6 @@ vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
 const tTabs = makeEnTranslator('viewTabs');
 const tPageEditor = makeEnTranslator('pageEditor');
 const tPreview = makeEnTranslator('contentPreview');
-const MOCK_STAGE_SIZE = { width: 564, height: 300 };
 const MOCK_PAGE_TITLE = createMockFaker(84843).lorem.words(3);
 const FRAME_NAME = tPreview('frameTitle', { title: MOCK_PAGE_TITLE });
 

@@ -1,2 +1,2 @@
 export { ViewTabs } from './view-tabs';
-export { useViewTabs } from './use-view-tabs';
+export { type TViewTabsState, useViewTabs } from './use-view-tabs';

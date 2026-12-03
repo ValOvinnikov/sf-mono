@@ -5,10 +5,7 @@ import { DeviceFrame } from '@platform/components/shared/device-frame';
 import { DraftPreviewIframe } from '@platform/components/shared/draft-preview-iframe';
 import { DraftPreviewRefusal } from '@platform/components/shared/draft-preview-refusal';
 import { Heading } from '@platform/components/shared/heading';
-import { IconToolbar } from '@platform/components/shared/icon-toolbar';
-import { usePreviewDeviceGroup } from '@platform/components/shared/preview-device-group';
 import { PreviewFrame } from '@platform/components/shared/preview-frame';
-import { usePreviewModeGroup } from '@platform/components/shared/preview-mode-group';
 import { DEVICE_FRAME_FIT } from '@platform/constants/device-frame';
 import {
   LOCKED_PREVIEW_MODE,
@@ -41,20 +38,14 @@ export const ContentPreviewPane = ({
   focusedModuleId,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
-  const tDevice = useTranslations('devicePreview');
   const {
     references: { tenantId },
     draftSave: { savedAt },
   } = useContentDocumentForm();
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
   const [device, setDevice] = useState<TPreviewDevice>(PREVIEW_DEVICE.DESKTOP);
-  const { mode, modes, setMode, isDark } = usePreviewColorScheme(
-    LOCKED_PREVIEW_MODE[siteColorMode],
-  );
-  const groups = [
-    usePreviewDeviceGroup(device, setDevice, CONTENT_PREVIEW_DEVICES),
-    usePreviewModeGroup(mode, setMode, modes),
-  ];
+  const colorScheme = usePreviewColorScheme(LOCKED_PREVIEW_MODE[siteColorMode]);
+  const { mode, isDark } = colorScheme;
   const frameRef = useRef<HTMLIFrameElement>(null);
   usePreviewFrameMessages({
     frameRef,
@@ -74,7 +65,12 @@ export const ContentPreviewPane = ({
         </Heading>
       }
       actions={
-        <IconToolbar ariaLabel={tDevice('toolbarAriaLabel')} groups={groups} />
+        <PreviewFrame.Toolbar
+          device={device}
+          onDeviceChange={setDevice}
+          devices={CONTENT_PREVIEW_DEVICES}
+          colorScheme={colorScheme}
+        />
       }
       status={
         preview &&

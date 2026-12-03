@@ -23,3 +23,5 @@ export const mockReadyDraftPreview = (
     path,
   };
 };
+
+export const MOCK_STAGE_SIZE = { width: 564, height: 300 };

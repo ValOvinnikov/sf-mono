@@ -62,16 +62,20 @@ export const ContentEditorView = ({
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
-  const { moveToTrash } = form.actions;
+  const {
+    actions: { moveToTrash },
+    loaded: { document },
+  } = form;
+  const { href: listHref, label: backLabel } = back;
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
-  const isAutomatic = isAutomaticRedirectDocument(form.loaded.document);
+  const isAutomatic = isAutomaticRedirectDocument(document);
   const readOnlyNoticeId = [
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
   const canMoveToTrash =
-    !readOnlyNoticeId && !isPermanentContentType(form.loaded.document._type);
+    !readOnlyNoticeId && !isPermanentContentType(document._type);
   const { root, desktopOnly, tabletOnly } = contentEditorViewVariants({
     hasPreview: Boolean(previewHref),
   });
@@ -79,15 +83,15 @@ export const ContentEditorView = ({
   return (
     <ContentDocumentFormProvider {...form} readOnlyNoticeId={readOnlyNoticeId}>
       <PageStack className={root()}>
-        <BackLink href={back.href}>{back.label}</BackLink>
+        <BackLink href={listHref}>{backLabel}</BackLink>
         <PageHeader
-          title={<DocumentTitle listHref={back.href} />}
+          title={<DocumentTitle listHref={listHref} />}
           badges={<DocumentStatusBadge />}
           actions={
             <>
               <SaveStatus />
               {moveToTrash && canMoveToTrash && (
-                <MoreActions moveToTrash={moveToTrash} listHref={back.href} />
+                <MoreActions moveToTrash={moveToTrash} listHref={listHref} />
               )}
               {previewHref && (
                 <div className={tabletOnly()}>

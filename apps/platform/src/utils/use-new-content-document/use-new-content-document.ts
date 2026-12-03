@@ -6,6 +6,8 @@ import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import { isFramingRoute } from '@platform/utils/draft-preview-routes/draft-preview-routes';
+import { loadDocument } from '@platform/utils/load-document/load-document';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
@@ -31,7 +33,12 @@ export const useNewContentDocument = (listPath: string) => {
       const result = await request();
 
       if (isOutcomeSuccess(result)) {
-        router.push(contentDocumentHref(listPath, result.id));
+        const href = contentDocumentHref(listPath, result.id);
+        if (isFramingRoute(href)) {
+          loadDocument(href);
+          return;
+        }
+        router.push(href);
         return;
       }
 

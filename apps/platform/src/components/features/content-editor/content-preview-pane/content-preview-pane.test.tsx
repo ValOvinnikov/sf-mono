@@ -8,7 +8,10 @@ import { resolveContentPreviewAction } from '@platform/server/content/resolve-co
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
-import { mockReadyDraftPreview } from '@platform/testing/draft-preview/fixtures';
+import {
+  MOCK_STAGE_SIZE,
+  mockReadyDraftPreview,
+} from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
@@ -30,7 +33,6 @@ const tMode = makeEnTranslator('previewModeControl');
 const tRefusal = makeEnTranslator('draftPreview');
 const MOCK_PAGE_TITLE = paneFaker.lorem.words(3);
 const MOCK_PREVIEW = mockReadyDraftPreview();
-const MOCK_STAGE_SIZE = { width: 564, height: 300 };
 const FRAME_NAME = t('frameTitle', { title: MOCK_PAGE_TITLE });
 
 let restoreResizeObserver: () => void;

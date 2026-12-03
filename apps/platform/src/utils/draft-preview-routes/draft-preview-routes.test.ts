@@ -1,16 +1,14 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { mockContentListQuery } from '@platform/testing/content-editor/list-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
+import { contentListHref } from '@platform/utils/content-list-query/content-list-query';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
-import { DRAFT_PREVIEW_ROUTE_SOURCES } from './draft-preview-routes';
+import { isFramingRoute } from './draft-preview-routes';
 
-const isFramingRoute = (path: string) =>
-  DRAFT_PREVIEW_ROUTE_SOURCES.some((source) =>
-    new RegExp(`^${source.replaceAll(/:\w+/g, '[^/]+')}$`).test(path),
-  );
-
-describe('DRAFT_PREVIEW_ROUTE_SOURCES', () => {
+describe(isFramingRoute.name, () => {
   it.each([
     adminRoutes.dashboardDraftPreview(MOCK_CONTENT_DOCUMENT_ID),
     adminRoutes.tenantDraftPreview(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID),
@@ -22,6 +20,13 @@ describe('DRAFT_PREVIEW_ROUTE_SOURCES', () => {
       MOCK_TENANT_ID,
       CONTENT_SECTION.PAGES,
       MOCK_CONTENT_DOCUMENT_ID,
+    ),
+    contentListHref(
+      adminRoutes.dashboardContentDocument(
+        CONTENT_SECTION.PAGES,
+        MOCK_CONTENT_DOCUMENT_ID,
+      ),
+      mockContentListQuery({ status: CONTENT_LIST_STATUS.DRAFT }),
     ),
   ])('lets %s frame the site', (path) => {
     expect(isFramingRoute(path)).toBe(true);

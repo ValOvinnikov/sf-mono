@@ -10,17 +10,17 @@ import {
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
-import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { loadDocument } from '@platform/utils/load-document/load-document';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
-import type { Mock } from 'vitest';
 
 import { PageTreeView } from './page-tree-view';
 
 vi.mock('@platform/i18n/navigation');
+vi.mock('@platform/utils/load-document/load-document');
 vi.mock('@platform/server/content/create-content-document-action', () => ({
   createContentDocumentAction: vi.fn(),
 }));
@@ -87,11 +87,9 @@ const pickUp = async (user: UserEvent, title: string) => {
 
 describe(`<${PageTreeView.name}/>`, () => {
   let user: UserEvent;
-  let push: Mock;
 
   beforeEach(() => {
     user = userEvent.setup();
-    push = mockLocaleRouter().push;
     vi.mocked(movePageAction).mockResolvedValue(MOCK_SUCCESS);
     vi.mocked(reorderSectionPagesAction).mockResolvedValue(MOCK_SUCCESS);
     vi.mocked(createSubPageAction).mockResolvedValue({
@@ -207,7 +205,9 @@ describe(`<${PageTreeView.name}/>`, () => {
         MOCK_TENANT_ID,
         MOCK_ABOUT.id,
       );
-      expect(push).toHaveBeenCalledWith(mockPageHref(MOCK_NEW_DOCUMENT_ID));
+      expect(loadDocument).toHaveBeenCalledWith(
+        mockPageHref(MOCK_NEW_DOCUMENT_ID),
+      );
     });
   });
 

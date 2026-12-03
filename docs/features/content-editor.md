@@ -276,7 +276,9 @@ announced; a refused save puts it back and shows a toast.
   (`utils/landing-page-addresses/`).
 - Beside the form from `lg`, sticky as the form scrolls, sits the preview
   (`content-preview-pane/`): the real site reading the draft, framed. Below
-  `lg`, `ViewTabs` "Edit" and "Preview" show one at a time. The pane, titled
+  `lg`, `ViewTabs` "Edit" and "Preview" show one at a time; the shared
+  `ViewSplit` (`components/shared/view-split/`), which the email settings
+  use too, lays out both. The pane, titled
   "Preview · draft", takes the id of the page to show, so another editor can
   pass one. It asks `resolveContentPreviewAction`
   (`server/content/`, `requireContentEditor`) for a freshly signed frame
@@ -297,14 +299,18 @@ announced; a refused save puts it back and shows a toast.
   jumping to the top and outlives the five-minute token. On loaded it posts
   the colour mode and the focus. A focused module is outlined in
   `platform-highlight`, read from the platform's theme; no focus posts an
-  empty one. The pane's `focusedModuleId` is what a section opened in place
-  sets.
+  empty one. The pane takes a `focusedModuleId`; nothing sets it yet, so the
+  page editor posts an empty focus.
 - "Open preview" opens the preview page in a new tab: in the header between
   `md` and `lg`, and in the phone publish bar beside Publish.
 - The page editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
-  site-wide one. Each refresh signs a token and makes one uncached draft
+  site-wide one. That policy comes from a response header, so it applies only
+  to a full page load: every way into a page editor loads the whole
+  document — `TextLink` renders a plain anchor for a route
+  `isFramingRoute` matches, and a new or duplicated page opens through
+  `loadDocument`, never `router.push`. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 
