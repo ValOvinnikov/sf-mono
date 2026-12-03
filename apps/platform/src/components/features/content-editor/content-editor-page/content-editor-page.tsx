@@ -9,10 +9,12 @@ import {
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { discardContentChangesAction } from '@platform/server/content/discard-content-changes-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { unpublishContentAction } from '@platform/server/content/unpublish-content-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
@@ -70,6 +72,13 @@ export const ContentEditorPage = async ({
       loadDraft: loadContentDraftAction.bind(null, id, section, documentId),
       createContent: createContentDocumentAction.bind(null, id, section),
       moveToTrash: moveContentDocumentToTrashAction.bind(
+        null,
+        id,
+        section,
+        documentId,
+      ),
+      unpublish: unpublishContentAction.bind(null, id, section, documentId),
+      discardChanges: discardContentChangesAction.bind(
         null,
         id,
         section,

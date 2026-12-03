@@ -152,8 +152,8 @@ rest of epic #8390.
   "More actions" menu, asks to confirm and then moves the document to the
   trash ("Moved to Trash."); from the editor it returns to the list, keeping
   its filters. A permanent type (`isPermanentContentType`: Site details, the
-  Home page and other one-per-language pages) has no editor menu, and a
-  read-only editor shows none.
+  Home page and other one-per-language pages) offers no Delete, and a
+  read-only editor shows no menu.
 - Moving a published document to the trash revalidates the site as a
   `delete`; restoring one revalidates it as a `create`. A draft touches no
   reader.
@@ -249,8 +249,8 @@ announced; a refused save puts it back and shows a toast.
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then a
-  More actions slot that renders nothing yet, then Publish. Below `md`
+  copy) or Changed (both). Its actions row holds the save status, then
+  More actions (Unpublishing and discarding, Trash), then Publish. Below `md`
   Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
@@ -455,6 +455,41 @@ publishes a document together with others can pass its own.
   (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
   container (a rich-text block) adds the same hook. The field then takes
   focus (`useRevealFocus`).
+
+### Unpublishing and discarding
+
+The editor's More actions menu (`content-editor/more-actions/`) offers
+"Unpublish" when the document has a published copy (Published, Changed or
+Scheduled) and "Discard changes" when it is Changed. A permanent type
+(`isPermanentContentType`) never offers Unpublish; Discard changes works on it
+as on any document. A Draft permanent document shows no menu, and a read-only
+editor (an archived site, an automatic redirect) shows none.
+
+- Both confirm through one `ConfirmDialog`: "Unpublish “{title}”?" / "Readers
+  stop seeing it now. It stays here as a draft.", and "Discard your changes to
+  “{title}”?" / "It goes back to what readers see now. This can't be undone."
+  Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
+  pending automatic save, waits for one in flight, and calls the action at the
+  revision the editor read.
+- `unpublishContentAction` and `discardContentChangesAction`
+  (`server/content/`) share `runContentRevert`: they re-check the editor,
+  refuse an archived site, a document outside the section (`NOT_FOUND`) and,
+  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
+  `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
+  Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
+  `CHANGED_ELSEWHERE` carries the last save and opens the "changed elsewhere"
+  dialog. A thrown write is logged as `content_editor.unpublish_failed` or
+  `content_editor.discard_draft_failed`.
+- Unpublish calls `revalidateContent` with `operation` `delete` and the copy it
+  removed. The badge turns Draft, the form keeps its content, and an edit
+  whose save was cancelled saves at the revision unpublishing returned.
+  `toast.success` "Unpublished."
+- Discard reloads the document (`loadContentDraftAction`, through the editor
+  provider's `useReloadEditorDocument`), so the form shows the published
+  content under the Published badge. `toast.success` "Changes discarded."
+- Any other failure closes the dialog with `toast.error` "Couldn't unpublish.
+  Try again." or "Couldn't discard your changes. Try again."
 
 ### Changed elsewhere
 

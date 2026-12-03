@@ -3374,6 +3374,24 @@
       "moved": "Déplacé dans la Corbeille.",
       "deleteFailed": "Impossible de supprimer. Réessayez."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Dépublier",
+        "pending": "Dépublication…",
+        "title": "Dépublier « {title} » ?",
+        "description": "Les lecteurs ne le voient plus dès maintenant. Il reste ici en brouillon.",
+        "done": "Dépublié.",
+        "failed": "Impossible de dépublier. Réessayez."
+      },
+      "DISCARD": {
+        "action": "Annuler les modifications",
+        "pending": "Annulation…",
+        "title": "Annuler vos modifications de « {title} » ?",
+        "description": "Il revient à ce que les lecteurs voient maintenant. Cette action est irréversible.",
+        "done": "Modifications annulées.",
+        "failed": "Impossible d’annuler vos modifications. Réessayez."
+      }
+    },
     "openPreview": "Ouvrir l’aperçu"
   },
   "contentList": {

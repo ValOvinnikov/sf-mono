@@ -3374,6 +3374,24 @@
       "moved": "Movido a la Papelera.",
       "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Despublicar",
+        "pending": "Despublicando…",
+        "title": "¿Despublicar «{title}»?",
+        "description": "Los lectores dejan de verlo ahora. Se queda aquí como borrador.",
+        "done": "Despublicado.",
+        "failed": "No se pudo despublicar. Inténtalo de nuevo."
+      },
+      "DISCARD": {
+        "action": "Descartar cambios",
+        "pending": "Descartando…",
+        "title": "¿Descartar tus cambios en «{title}»?",
+        "description": "Vuelve a lo que los lectores ven ahora. Esto no se puede deshacer.",
+        "done": "Cambios descartados.",
+        "failed": "No se pudieron descartar tus cambios. Inténtalo de nuevo."
+      }
+    },
     "openPreview": "Abrir vista previa"
   },
   "contentList": {

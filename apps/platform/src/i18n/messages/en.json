@@ -3374,6 +3374,24 @@
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Unpublish",
+        "pending": "Unpublishing…",
+        "title": "Unpublish “{title}”?",
+        "description": "Readers stop seeing it now. It stays here as a draft.",
+        "done": "Unpublished.",
+        "failed": "Couldn’t unpublish. Try again."
+      },
+      "DISCARD": {
+        "action": "Discard changes",
+        "pending": "Discarding…",
+        "title": "Discard your changes to “{title}”?",
+        "description": "It goes back to what readers see now. This can’t be undone.",
+        "done": "Changes discarded.",
+        "failed": "Couldn’t discard your changes. Try again."
+      }
+    },
     "openPreview": "Open preview"
   },
   "contentList": {

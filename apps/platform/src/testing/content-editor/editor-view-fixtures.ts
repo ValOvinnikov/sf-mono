@@ -24,6 +24,7 @@ import {
   MOCK_LINK_TITLE,
   mockLinkDocument,
   mockPublishContent,
+  mockRevertContent,
   mockSaveContentDraft,
 } from './fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from './list-fixtures';
@@ -86,6 +87,8 @@ export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
     publishContent: mockPublishContent(),
     loadDraft: mockLoadContentDraft(),
     createContent: mockCreateContentDocument(),
+    unpublish: mockRevertContent(),
+    discardChanges: mockRevertContent(),
   },
   setup: {
     context: MOCK_CONTENT_MODEL_CONTEXT,
