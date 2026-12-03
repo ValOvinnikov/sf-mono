@@ -77,7 +77,7 @@ const fetchMock = vi.fn();
 const MOCK_BITMAP_SIGNATURE = 'BM';
 const MOCK_SCRIPT_TAG = '<script';
 const MOCK_QUARTER_TURN_ORIENTATION = 6;
-const STORAGE_LIMIT_EXCEEDED = errorResult(
+const MOCK_STORAGE_LIMIT_EXCEEDED = errorResult(
   ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED,
 );
 const UPLOAD_NOT_OURS_FAILURE = {
@@ -154,7 +154,7 @@ describe(recordMediaUploadAction, () => {
     });
 
     it('refuses it and deletes it when a racing upload filled the storage first', async () => {
-      recordContentAssetMock.mockResolvedValueOnce(STORAGE_LIMIT_EXCEEDED);
+      recordContentAssetMock.mockResolvedValueOnce(MOCK_STORAGE_LIMIT_EXCEEDED);
 
       const result = await recordUpload(url);
 
@@ -244,7 +244,7 @@ describe(recordMediaUploadAction, () => {
     });
 
     it('deletes both copies, and nothing else, when the storage is full', async () => {
-      recordContentAssetMock.mockResolvedValueOnce(STORAGE_LIMIT_EXCEEDED);
+      recordContentAssetMock.mockResolvedValueOnce(MOCK_STORAGE_LIMIT_EXCEEDED);
 
       await recordUpload(url);
 
