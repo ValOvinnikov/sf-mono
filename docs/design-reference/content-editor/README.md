@@ -40,7 +40,8 @@ To re-export one:
 3. Replace the Google Fonts link with the `@font-face` rule at the top of the
    style in any board here, and point links to `<Board>.dc.html` at
    `<Board>.html`.
-4. Save it as `<Board>.html` and update its row above.
+4. Save it as `<Board>.html`, run `pnpm exec prettier --write` on it (CI
+   checks formatting), and update its row above.
 
 [#8390]: https://github.com/ValOvinnikov/sf-mono/issues/8390
 [#8391]: https://github.com/ValOvinnikov/sf-mono/issues/8391
