@@ -63,15 +63,17 @@ describe(dashboardNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links More in the Content section of a Postgres site the viewer may edit', () => {
+  it('links Media then More in a Postgres site’s Content section', () => {
     const [, content] = dashboardNavSections(
       t,
       EVERY_PLAN_PAGE,
       WITH_CONTENT_EDITOR,
     );
-    const [more, ...rest] = content!.items;
+    const [media, more, ...rest] = content!.items;
 
     expect(content!.label).toBe(t('contentSectionLabel'));
+    expect(media?.label).toBe(t('contentMedia'));
+    expect(media?.href).toBe(adminRoutes.dashboardMedia());
     expect(more?.label).toBe(t('contentMore'));
     expect(more?.href).toBe(adminRoutes.dashboardContent(CONTENT_SECTION.MORE));
     expect(rest).toEqual([]);

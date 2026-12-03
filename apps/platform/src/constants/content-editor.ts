@@ -6,6 +6,7 @@ import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
+  MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',
   TAGS: 'tags',

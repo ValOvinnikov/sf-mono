@@ -21,6 +21,14 @@ export const MEDIA_FILENAME_MAX_LENGTH = 200;
 // Fits the blur placeholder well under 1 KB as a WebP `data:` URL.
 export const MEDIA_BLUR_PLACEHOLDER_PX = 16;
 
+export const MEDIA_PAGE_SIZE = 60;
+
+export const MEDIA_GRID_SKELETON_TILES = 12;
+
+export const MEDIA_SEARCH_MAX_LENGTH = 100;
+
+export const MEDIA_UPLOAD_INPUT_TEST_ID = 'media-upload-input';
+
 export const MEDIA_UPLOAD_PHASE = {
   UPLOADING: 'UPLOADING',
   PROCESSING: 'PROCESSING',

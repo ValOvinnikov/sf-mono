@@ -1,9 +1,10 @@
+import { firstSearchParam } from '@platform/utils/first-search-param/first-search-param';
 import { parsePage } from '@platform/utils/pagination/pagination';
 import {
   SORT_DIRECTION,
   TENANT_SORT_COLUMN,
 } from '@shinefold/config/constants';
-import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
+import type { TSearchParam } from '@shinefold/config/types';
 import type { TTenantSort } from '@shinefold/db/queries/tenants/list-tenants';
 import { z } from 'zod';
 
@@ -44,9 +45,6 @@ const searchSchema = z
   .transform((search) => search.slice(0, MAX_TENANT_SEARCH_LENGTH))
   .catch('');
 
-const firstValue = (param: TSearchParam): TMaybeUndefined<string> =>
-  Array.isArray(param) ? param[0] : param;
-
 export const parseTenantsListQuery = ({
   archived,
   sort,
@@ -54,11 +52,11 @@ export const parseTenantsListQuery = ({
   q,
   page,
 }: TTenantsListSearchParams): TTenantsListQuery => ({
-  shouldShowArchived: firstValue(archived) === ARCHIVED_PARAM_ON,
+  shouldShowArchived: firstSearchParam(archived) === ARCHIVED_PARAM_ON,
   sort: sortSchema.parse({
-    column: firstValue(sort),
-    direction: firstValue(direction),
+    column: firstSearchParam(sort),
+    direction: firstSearchParam(direction),
   }),
-  search: searchSchema.parse(firstValue(q)),
-  page: parsePage(firstValue(page)),
+  search: searchSchema.parse(firstSearchParam(q)),
+  page: parsePage(firstSearchParam(page)),
 });

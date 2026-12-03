@@ -38,7 +38,8 @@
     "subscribers": "Abonnés",
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
-    "contentSiteDetails": "Détails du site"
+    "contentSiteDetails": "Détails du site",
+    "contentMedia": "Médias"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -275,6 +276,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Assistance",
     "help": "Aide",
+    "contentMedia": "Médias",
     "contentMore": "Plus"
   },
   "navItemContent": {
@@ -3104,6 +3106,10 @@
   "contentEditor": {
     "moreTitle": "Plus de contenu",
     "sections": {
+      "media": {
+        "name": "Médias",
+        "description": "Des images à utiliser partout sur votre site."
+      },
       "topics": {
         "name": "Thèmes",
         "description": "Regroupez les articles par thème."
@@ -3145,6 +3151,39 @@
       "SAVED": "Brouillon enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
+    },
+    "media": {
+      "title": "Médias",
+      "description": "Des images à utiliser partout sur votre site.",
+      "upload": "Importer",
+      "search": "Rechercher",
+      "sort": "Trier",
+      "sorts": {
+        "NEWEST": "Plus récentes d’abord",
+        "OLDEST": "Plus anciennes d’abord",
+        "NAME": "Nom",
+        "LARGEST": "Plus lourdes d’abord"
+      },
+      "dropTitle": "Déposez les images ici",
+      "dropLimit": "Jusqu’à {size} chacune",
+      "dropToUpload": "Déposez pour importer",
+      "uploading": "Importation… {percent} %",
+      "processingUpload": "Traitement…",
+      "dismiss": "Ignorer",
+      "uploaded": "{filename} importée.",
+      "uploadFailed": "Impossible d’importer {filename}. Réessayez.",
+      "showing": "Affichage de {from, number} à {to, number} sur {count, number}",
+      "emptyTitle": "Aucune image pour l’instant.",
+      "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
+      "noMatches": "Aucune image ne correspond à « {search} ».",
+      "updating": "Mise à jour des images…",
+      "detailsLabel": "Détails de l’image",
+      "size": "Taille",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Importée",
+      "uploadedBy": "{date}, par {name}",
+      "backToMedia": "Retour aux médias"
     }
   },
   "contentDocumentForm": {

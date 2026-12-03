@@ -38,7 +38,8 @@
     "subscribers": "Subscribers",
     "contentMore": "More content",
     "contentEditor": "Edit content",
-    "contentSiteDetails": "Site details"
+    "contentSiteDetails": "Site details",
+    "contentMedia": "Media"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -275,6 +276,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Help",
+    "contentMedia": "Media",
     "contentMore": "More"
   },
   "navItemContent": {
@@ -3104,6 +3106,10 @@
   "contentEditor": {
     "moreTitle": "More content",
     "sections": {
+      "media": {
+        "name": "Media",
+        "description": "Images you can use anywhere on your site."
+      },
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject."
@@ -3145,6 +3151,39 @@
       "SAVED": "Draft saved {time}",
       "FAILED": "Couldn’t save",
       "retry": "Retry"
+    },
+    "media": {
+      "title": "Media",
+      "description": "Images you can use anywhere on your site.",
+      "upload": "Upload",
+      "search": "Search",
+      "sort": "Sort",
+      "sorts": {
+        "NEWEST": "Newest first",
+        "OLDEST": "Oldest first",
+        "NAME": "Name",
+        "LARGEST": "Largest first"
+      },
+      "dropTitle": "Drop images here",
+      "dropLimit": "Up to {size} each",
+      "dropToUpload": "Drop to upload",
+      "uploading": "Uploading… {percent}%",
+      "processingUpload": "Processing…",
+      "dismiss": "Dismiss",
+      "uploaded": "{filename} uploaded.",
+      "uploadFailed": "Couldn't upload {filename}. Try again.",
+      "showing": "Showing {from, number}–{to, number} of {count, number}",
+      "emptyTitle": "No images yet.",
+      "emptyDescription": "Upload one to use it anywhere on your site.",
+      "noMatches": "No images match \"{search}\".",
+      "updating": "Updating images…",
+      "detailsLabel": "Image details",
+      "size": "Size",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Uploaded",
+      "uploadedBy": "{date}, by {name}",
+      "backToMedia": "Back to Media"
     }
   },
   "contentDocumentForm": {

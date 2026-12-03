@@ -10318,6 +10318,14 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       }
     ],
+    "media": [
+      {
+        "ref": "CONTENT_SECTION.MEDIA",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "more": [
       {
         "ref": "CONTENT_SECTION.MORE",

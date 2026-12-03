@@ -38,7 +38,8 @@
     "subscribers": "Suscriptores",
     "contentMore": "Más contenido",
     "contentEditor": "Editar contenido",
-    "contentSiteDetails": "Detalles del sitio"
+    "contentSiteDetails": "Detalles del sitio",
+    "contentMedia": "Multimedia"
   },
   "signInPage": {
     "heading": "Iniciar sesión",
@@ -275,6 +276,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Soporte",
     "help": "Ayuda",
+    "contentMedia": "Multimedia",
     "contentMore": "Más"
   },
   "navItemContent": {
@@ -3104,6 +3106,10 @@
   "contentEditor": {
     "moreTitle": "Más contenido",
     "sections": {
+      "media": {
+        "name": "Multimedia",
+        "description": "Imágenes que puedes usar en cualquier parte de tu sitio."
+      },
       "topics": {
         "name": "Temas",
         "description": "Agrupa las entradas por tema."
@@ -3145,6 +3151,39 @@
       "SAVED": "Borrador guardado {time}",
       "FAILED": "No se pudo guardar",
       "retry": "Reintentar"
+    },
+    "media": {
+      "title": "Multimedia",
+      "description": "Imágenes que puedes usar en cualquier parte de tu sitio.",
+      "upload": "Subir",
+      "search": "Buscar",
+      "sort": "Ordenar",
+      "sorts": {
+        "NEWEST": "Más recientes primero",
+        "OLDEST": "Más antiguas primero",
+        "NAME": "Nombre",
+        "LARGEST": "Más grandes primero"
+      },
+      "dropTitle": "Suelta las imágenes aquí",
+      "dropLimit": "Hasta {size} cada una",
+      "dropToUpload": "Suelta para subir",
+      "uploading": "Subiendo… {percent} %",
+      "processingUpload": "Procesando…",
+      "dismiss": "Descartar",
+      "uploaded": "{filename} subida.",
+      "uploadFailed": "No se pudo subir {filename}. Inténtalo de nuevo.",
+      "showing": "Mostrando {from, number}–{to, number} de {count, number}",
+      "emptyTitle": "Aún no hay imágenes.",
+      "emptyDescription": "Sube una para usarla en cualquier parte de tu sitio.",
+      "noMatches": "Ninguna imagen coincide con «{search}».",
+      "updating": "Actualizando imágenes…",
+      "detailsLabel": "Detalles de la imagen",
+      "size": "Tamaño",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Subida",
+      "uploadedBy": "{date}, por {name}",
+      "backToMedia": "Volver a Multimedia"
     }
   },
   "contentDocumentForm": {
