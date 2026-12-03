@@ -1,30 +1,19 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
-import { service, type TTenantContentContext } from '@shinefold/service';
-import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
+import type { TTenantContentContext } from '@shinefold/service';
 import { RETRY_AFTER_HEADER } from '@web/constants/http';
 import { MS_PER_SECOND } from '@web/constants/time';
 import type { TGoLiveRequest } from '@web/server/skim/go-live-request/go-live-request';
+import { readPostPublishedAt } from '@web/server/skim/read-post-published-at/read-post-published-at';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
-import { logger } from '@web/utils/logger/logger';
 import type { NextResponse } from 'next/server';
 
 export const refuseUnlessGoingLive = async (
   { tenantId, postId, publishedAt }: TGoLiveRequest,
   readTenant: TTenantContentContext,
 ): Promise<TMaybeUndefined<NextResponse>> => {
-  const result = await service.entities.posts.v1.getPostPublishedAt(
-    postId,
-    readTenant,
-  );
-  if (!result.ok) {
-    logger.error(GENERATE_SKIM_LOG.PUBLISHED_AT_LOOKUP_FAILED, {
-      tenantId,
-      postId,
-      error: result.error,
-    });
-    return respondEmpty(HTTP_STATUS.INTERNAL_SERVER_ERROR);
-  }
-  const { data: currentPublishedAt } = result;
+  const read = await readPostPublishedAt({ tenantId, postId }, readTenant);
+  if ('refusal' in read) return read.refusal;
+  const { publishedAt: currentPublishedAt } = read;
   const goLiveMs = Date.parse(publishedAt);
   if (!currentPublishedAt || Date.parse(currentPublishedAt) !== goLiveMs) {
     return respondEmpty(HTTP_STATUS.NO_CONTENT);

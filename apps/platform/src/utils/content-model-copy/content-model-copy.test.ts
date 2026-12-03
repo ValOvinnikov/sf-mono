@@ -5,6 +5,7 @@ import es from '@platform/i18n/messages/es.json';
 import fr from '@platform/i18n/messages/fr.json';
 import nl from '@platform/i18n/messages/nl.json';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import { referenceTargetTypes } from '@platform/utils/reference-targets/reference-targets';
 import {
   CONTENT_RULE,
   CONTENT_TYPE_KIND,
@@ -102,6 +103,9 @@ const REQUIRED_KEYS = unique([
   ),
   ...entries(REPEATER_LISTS).flatMap(([moduleType, listName]) =>
     repeaterKeys(moduleType, listName),
+  ),
+  ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
+    types.flatMap(referenceTargetTypes).map(contentModelCopy.typeTitle),
   ),
   ...values(CONTENT_RULE).map(contentModelCopy.rule),
 ]);

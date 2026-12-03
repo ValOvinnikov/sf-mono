@@ -29,7 +29,7 @@ describe(getFirstPostListPageSizes, () => {
         [
           [{ _ref: MOCK_HERO_ID }, { _ref: MOCK_LIST_A_ID }],
           [{ _ref: MOCK_HERO_ID }],
-          null,
+          [],
           [{ _ref: MOCK_LIST_B_ID }, { _ref: MOCK_LIST_A_ID }],
         ],
         MOCK_TENANT,
@@ -56,9 +56,9 @@ describe(getFirstPostListPageSizes, () => {
   });
 
   it('makes no request when no page has modules', async () => {
-    const sizes = await getFirstPostListPageSizes([null, []], MOCK_TENANT);
+    const sizes = await getFirstPostListPageSizes([[]], MOCK_TENANT);
 
-    expect(sizes).toEqual([null, null]);
+    expect(sizes).toEqual([null]);
     expect(mockRun).not.toHaveBeenCalled();
   });
 });

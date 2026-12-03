@@ -68,6 +68,22 @@ run_hook "{\"stop_hook_active\":false,\"cwd\":\"$worktree\"}"
 expect "a worktree session checks its own tree, not the primary checkout" 2 "bare console.*"
 rm "$worktree/DIRTY"
 
+outside=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$project" "$outside"' EXIT
+mkdir -p "$outside/scripts" "$outside/node_modules"
+git -C "$outside" init -q
+cp scripts/check-diff-hygiene.mjs "$outside/scripts/"
+touch "$outside/DIRTY"
+run_hook "{\"stop_hook_active\":false,\"cwd\":\"$outside\"}"
+expect "a checkout outside the project never runs its own check" 0 ""
+
+unset CLAUDE_PROJECT_DIR
+touch DIRTY
+run_hook '{"stop_hook_active":false}'
+expect "no project directory to trust skips the check" 0 ""
+rm DIRTY
+export CLAUDE_PROJECT_DIR="$project"
+
 rmdir node_modules
 touch DIRTY
 run_hook '{"stop_hook_active":false}'

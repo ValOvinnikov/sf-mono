@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
+  type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
@@ -31,6 +32,7 @@ export type TContentEditorViewProps = {
   saveDraft: TSaveContentDraft;
   status: TContentDocumentStatus;
   context: TContentModelContext;
+  references: TContentReferences;
   siteAddress: string;
   siteCurrency: TMaybeUndefined<TCurrency>;
   archivedAt: TMaybeUndefined<Date>;
@@ -42,6 +44,7 @@ export const ContentEditorView = ({
   saveDraft,
   status,
   context,
+  references,
   siteAddress,
   siteCurrency,
   archivedAt,
@@ -55,6 +58,7 @@ export const ContentEditorView = ({
       revision={revision}
       saveDraft={saveDraft}
       context={context}
+      references={references}
       siteAddress={siteAddress}
       siteCurrency={siteCurrency}
       archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
