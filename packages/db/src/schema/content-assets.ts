@@ -10,6 +10,7 @@ import {
   real,
   text,
   timestamp,
+  unique,
   uuid,
 } from 'drizzle-orm/pg-core';
 
@@ -45,6 +46,7 @@ export const contentAssets = pgTable(
   },
   (asset) => [
     primaryKey({ columns: [asset.tenantId, asset.id] }),
+    unique('content_assets_tenant_url_unique').on(asset.tenantId, asset.url),
     index('content_assets_tenant_deleted_idx').on(
       asset.tenantId,
       asset.deletedAt,

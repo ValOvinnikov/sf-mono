@@ -1,3 +1,4 @@
+import { ERROR_CODE } from '@shinefold/config/constants';
 import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import { listContentAssetsByIds } from '@shinefold/db/queries/content-assets/list-content-assets-by-ids';
 import { listContentAssetsPage } from '@shinefold/db/queries/content-assets/list-content-assets-page';
@@ -9,12 +10,12 @@ import {
   MOCK_STORAGE_LIMIT_BYTES,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
-import { firstRowOrThrow } from '@shinefold/db/testing/first-row-or-throw';
 import {
   insertTestTenant,
   insertTestUser,
 } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
+import { unwrapOk } from '@shinefold/db/testing/tenants/fixtures';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import { recordContentAsset } from './record-content-asset';
@@ -33,13 +34,9 @@ async function recordWithinLimit(
   tenantId: string,
   upload: TContentAssetUpload,
 ) {
-  const recorded = await recordContentAsset(
-    tenantId,
-    upload,
-    MOCK_STORAGE_LIMIT_BYTES,
+  return unwrapOk(
+    await recordContentAsset(tenantId, upload, MOCK_STORAGE_LIMIT_BYTES),
   );
-
-  return firstRowOrThrow(recorded ? [recorded] : [], recordContentAsset.name);
 }
 
 describe(recordContentAsset, () => {
@@ -69,6 +66,55 @@ describe(recordContentAsset, () => {
     expect(second.id).not.toBe(first.id);
   });
 
+  describe('for a URL the tenant already recorded', () => {
+    let stored: TContentAssetUpload;
+
+    beforeEach(async () => {
+      stored = buildTestContentAssetUpload();
+      await recordWithinLimit(tenant().id, stored);
+    });
+
+    it('writes nothing and says it is already recorded', async () => {
+      const recorded = await recordContentAsset(
+        tenant().id,
+        buildTestContentAssetUpload({ url: stored.url }),
+        MOCK_STORAGE_LIMIT_BYTES,
+      );
+
+      expect(recorded).toEqual({
+        ok: false,
+        error: ERROR_CODE.DB_URL_ALREADY_RECORDED,
+      });
+      await expect(
+        readTestContentAssets(db(), tenant().id),
+      ).resolves.toMatchObject([stored]);
+    });
+
+    it('keeps one row when two record it at once', async () => {
+      const upload = buildTestContentAssetUpload();
+
+      await Promise.all([
+        recordContentAsset(tenant().id, upload, MOCK_STORAGE_LIMIT_BYTES),
+        recordContentAsset(tenant().id, upload, MOCK_STORAGE_LIMIT_BYTES),
+      ]);
+
+      const rows = await readTestContentAssets(db(), tenant().id);
+      expect(rows.filter(({ url }) => url === upload.url)).toHaveLength(1);
+    });
+
+    it('records the same URL for another tenant', async () => {
+      const { id: otherTenantId } = await insertTestTenant(db());
+
+      const recorded = await recordContentAsset(
+        otherTenantId,
+        stored,
+        MOCK_STORAGE_LIMIT_BYTES,
+      );
+
+      expect(unwrapOk(recorded)).toMatchObject(stored);
+    });
+  });
+
   describe('against the storage limit', () => {
     let stored: TContentAssetUpload;
     let upload: TContentAssetUpload;
@@ -86,17 +132,20 @@ describe(recordContentAsset, () => {
         stored.sizeBytes + upload.sizeBytes,
       );
 
-      expect(recorded).toMatchObject(upload);
+      expect(unwrapOk(recorded)).toMatchObject(upload);
     });
 
-    it('takes back an upload that would exceed it and returns nothing', async () => {
+    it('takes back an upload that would exceed it and says the storage is full', async () => {
       const recorded = await recordContentAsset(
         tenant().id,
         upload,
         stored.sizeBytes + upload.sizeBytes - 1,
       );
 
-      expect(recorded).toBeUndefined();
+      expect(recorded).toEqual({
+        ok: false,
+        error: ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED,
+      });
       await expect(
         readTestContentAssets(db(), tenant().id),
       ).resolves.toMatchObject([stored]);
@@ -111,7 +160,7 @@ describe(recordContentAsset, () => {
         upload.sizeBytes,
       );
 
-      expect(recorded).toMatchObject(upload);
+      expect(unwrapOk(recorded)).toMatchObject(upload);
     });
   });
 

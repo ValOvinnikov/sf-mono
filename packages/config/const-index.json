@@ -3968,6 +3968,22 @@
         "file": "packages/config/src/constants/error.ts"
       }
     ],
+    "DB_URL_ALREADY_RECORDED": [
+      {
+        "ref": "ERROR_CODE.DB_URL_ALREADY_RECORDED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/error.ts"
+      }
+    ],
+    "DB_STORAGE_LIMIT_EXCEEDED": [
+      {
+        "ref": "ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/error.ts"
+      }
+    ],
     "DOCUMENT_VALIDATION": [
       {
         "ref": "FINDING_SOURCE.DOCUMENT_VALIDATION",
