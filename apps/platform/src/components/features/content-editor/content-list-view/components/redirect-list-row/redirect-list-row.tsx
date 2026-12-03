@@ -20,7 +20,15 @@ export type TRedirectListRowProps = {
 export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
-  const { id, type, title, createdAt, updatedByName, href } = row;
+  const {
+    id,
+    type,
+    title,
+    createdAt,
+    updatedByName,
+    href,
+    status: documentStatus,
+  } = row;
   const { to, isPrefix, status, isAutomatic } = toRedirectListEntry(row);
   const from = title ?? untitled(type);
   const { address } = redirectListRowVariants();
@@ -56,7 +64,12 @@ export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
             {t('readOnly')}
           </Text>
         ) : (
-          <ContentRowMenu target={target} documentId={id} title={from} />
+          <ContentRowMenu
+            target={target}
+            documentId={id}
+            title={from}
+            status={documentStatus}
+          />
         )}
       </DataTableShell.Cell>
     </DataTableShell.Row>

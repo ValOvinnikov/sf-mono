@@ -5,9 +5,10 @@ import type { ReactNode } from 'react';
 
 export type TDataTableShellTitleProps = {
   id: string;
-  count: ReactNode;
+  count?: ReactNode;
   supportingText?: ReactNode;
   headingLevel?: THeadingLevel;
+  actions?: ReactNode;
   children: ReactNode;
 };
 
@@ -16,6 +17,7 @@ export const DataTableShellTitle = ({
   count,
   supportingText,
   headingLevel,
+  actions,
   children,
 }: TDataTableShellTitleProps) => (
   <Card.Header
@@ -25,9 +27,16 @@ export const DataTableShellTitle = ({
     supportingText={supportingText}
     headingLevel={headingLevel}
     actions={
-      <Text as="span" variant="meta">
-        {count}
-      </Text>
+      (count || actions) && (
+        <>
+          {count && (
+            <Text as="span" variant="meta">
+              {count}
+            </Text>
+          )}
+          {actions}
+        </>
+      )
     }
   />
 );
