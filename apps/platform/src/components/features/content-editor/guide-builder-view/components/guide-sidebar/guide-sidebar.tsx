@@ -1,4 +1,4 @@
-import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar-row/guide-sidebar-row';
+import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
 import { Card } from '@platform/components/shared/card';
 import { GUIDE_ROW_KIND } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';

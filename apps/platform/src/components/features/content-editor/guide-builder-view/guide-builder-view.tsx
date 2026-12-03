@@ -1,13 +1,13 @@
 'use client';
 
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
-import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { guideStatus } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TColorMode } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';

@@ -158,7 +158,10 @@ from `useSettingsFormState()`:
         </time>
       </DataTableShell.Cell>
       <DataTableShell.Cell>
-        <LinkButton href={manageHref} variant="secondary" size={SIZE.SM}>
+        <LinkButton
+          href={manageHref}
+          buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
+        >
           {t('manage')}
         </LinkButton>
       </DataTableShell.Cell>

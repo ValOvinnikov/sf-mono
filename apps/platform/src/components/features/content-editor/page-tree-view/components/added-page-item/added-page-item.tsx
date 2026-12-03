@@ -6,7 +6,6 @@ import { ContentRowMenu } from '@platform/components/features/content-editor/con
 import { useAddedPagesContext } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages-context';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
-import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { LinkButton } from '@platform/components/shared/link-button';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import {
@@ -19,6 +18,7 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { asGuideRow, guidePages } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { SIZE } from '@shinefold/config';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -111,8 +111,11 @@ export const AddedPageItem = ({
                 {isGuide && (
                   <LinkButton
                     href={href}
-                    variant={BUTTON_VARIANT.SECONDARY}
-                    size={SIZE.SM}
+                    buttonStyle={{
+                      variant: BUTTON_VARIANT.SECONDARY,
+                      size: SIZE.SM,
+                    }}
+                    ariaLabel={tGuide('openGuideAriaLabel', { title })}
                   >
                     {tGuide('openGuide')}
                   </LinkButton>

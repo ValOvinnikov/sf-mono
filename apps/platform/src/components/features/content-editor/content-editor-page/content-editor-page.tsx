@@ -132,7 +132,7 @@ export const ContentEditorPage = async ({
             <GuideCard
               guide={guide}
               isTop={guide.id === documentId}
-              href={guideHref(listPath, guide.id)}
+              href={guideHref(listPath, guide.id, documentId)}
             />
           )
         }

@@ -29,7 +29,10 @@ export const HomeDeadEnd = async ({
       title={title}
       description={description}
       action={
-        <LinkButton href={homeHref} variant={BUTTON_VARIANT.SECONDARY}>
+        <LinkButton
+          href={homeHref}
+          buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY }}
+        >
           {t('backHome')}
         </LinkButton>
       }

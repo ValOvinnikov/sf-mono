@@ -56,8 +56,8 @@ export const ProvisioningBanner = ({
   const viewStepsButton = (
     <LinkButton
       href={adminRoutes.tenantProvisioning(tenantId)}
-      variant={BUTTON_VARIANT.SECONDARY}
-      size={SIZE.SM}
+      buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
+
       hasArrow={true}
     >
       {t('viewStepsButton')}

@@ -1,10 +1,13 @@
 'use client';
 
 import { useRouter } from '@platform/i18n/base-navigation';
+import { isFramingRoute } from '@platform/utils/draft-preview-routes/draft-preview-routes';
 import {
   formatLanguageChanges,
   type TLanguageChangeCount,
 } from '@platform/utils/format-language-changes/format-language-changes';
+import { loadDocument } from '@platform/utils/load-document/load-document';
+import { navigateTo } from '@platform/utils/navigate-to/navigate-to';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { isNull } from '@shinefold/utils/primitives';
@@ -48,7 +51,7 @@ export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
   const leave = (href: string) => {
     guardRef.current = null;
     setBlocked(null);
-    routerRef.current.push(href);
+    navigateTo(routerRef.current, href);
   };
 
   const [context] = useState<TUnsavedChangesContext>(() => ({
@@ -57,8 +60,12 @@ export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
     },
     interceptNavigation: (href, event) => {
       const guard = guardRef.current;
-      if (!guard) return;
+      if (!guard && !isFramingRoute(href)) return;
       event.preventDefault();
+      if (!guard) {
+        loadDocument(href);
+        return;
+      }
       if (!guard.saveBeforeLeaving) {
         setBlocked({ href, guard });
         return;

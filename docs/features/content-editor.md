@@ -254,8 +254,8 @@ page's own language).
 - Beside it a card titled with the chosen page holds the page editor's
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
-- The guide routes are framing routes like the page editor, and `LinkButton`,
-  like `TextLink`, loads one as a whole document.
+- The guide routes are framing routes like the page editor, so every link
+  loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
   card first in its editor: "This page is the top of {title}." or "This page
   is part of {title}.", with "Open guide".
@@ -399,9 +399,10 @@ and Publish as the standard view, laid out in two columns.
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
   to a full page load: every way into a page editor loads the whole
-  document — `TextLink` and `LinkButton` render a plain anchor for a route
-  `isFramingRoute` matches, and a new or duplicated page opens through
-  `loadDocument`, never `router.push`. Each refresh signs a token and makes one uncached draft
+  document — the app's `Link` (`GuardedLink`) and every navigation the
+  unsaved-changes guard or a new or duplicated page makes go through
+  `navigateTo`, which loads a route `isFramingRoute` matches with
+  `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 

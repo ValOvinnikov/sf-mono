@@ -43,8 +43,7 @@ export const Pagination = ({
       return (
         <LinkButton
           href={pageHref(target)}
-          size={SIZE.SM}
-          focusGround={focusGround}
+          buttonStyle={{ size: SIZE.SM, focusGround }}
         >
           {label}
         </LinkButton>
@@ -81,7 +80,10 @@ export const Pagination = ({
     >
       {renderStep(page - 1, t('previous'))}
       {hasStatus && (
-        <Text variant="meta">{t('status', { page, totalPages })}</Text>
+        <Text variant="meta">
+          {/* eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not ARIA_ROLE.STATUS */}
+          {t('status', { page, totalPages })}
+        </Text>
       )}
       {renderStep(page + 1, t('next'))}
     </Root>

@@ -1,9 +1,9 @@
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
-import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TGuideRowKind } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 
 import { guideSidebarRowVariants } from './guide-sidebar-row-variants';
 
