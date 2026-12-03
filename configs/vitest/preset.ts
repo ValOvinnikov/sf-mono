@@ -47,7 +47,7 @@ const preset = defineConfig({
   test: {
     ...SHARED_TEST_OPTIONS,
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
-    css: false,
+    css: { include: [/\?raw/] },
     reporters: ['default', ['json', { outputFile: '.vitest/timings.json' }]],
     ...(isTurboTask && { maxWorkers: turboShareOfCores() }),
     // next-auth's root entry imports the extensionless `next/server`, which Vitest's externalized resolver can't load.
