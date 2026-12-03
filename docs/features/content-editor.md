@@ -82,7 +82,8 @@ rest of epic #8390.
   Kind (Reusable blocks only), Topic (Posts only), Languages, Updated and a row
   menu. Newest update first.
 - A starter document (its id starts with `STARTER_DOCUMENT_ID_PREFIX`) carries
-  a `brand` "Sample" badge after its title in every list, by id alone, so it
+  a `brand` "Sample" badge after its title in every list and in the Pages
+  tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
 - Status is Draft, Published or Changed; a post with only a published copy

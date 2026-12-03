@@ -21,7 +21,6 @@ const contentEditorFaker = createMockFaker(8412);
 
 export const MOCK_CONTENT_DOCUMENT_ID = contentEditorFaker.string.uuid();
 export const MOCK_LINK_TITLE = contentEditorFaker.lorem.words(2);
-export const MOCK_UNTITLED_LINK_TITLE = 'Untitled Link';
 export const MOCK_SCHEDULED_AT = new Date('2026-12-04T09:00:00.000Z');
 export const MOCK_BEFORE_SCHEDULED_AT = new Date('2026-12-03T12:00:00.000Z');
 export const MOCK_TOPIC_ID = contentEditorFaker.string.uuid();

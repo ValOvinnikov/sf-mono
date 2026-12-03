@@ -2,16 +2,14 @@ import { ContentLanguages } from '@platform/components/features/content-editor/c
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
-import { StatusBadge } from '@platform/components/shared/status-badge';
 import { TextLink } from '@platform/components/shared/text-link';
-import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
-import { STARTER_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
@@ -39,7 +37,6 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = target.section === CONTENT_SECTION.POSTS;
-  const isSample = id.startsWith(STARTER_DOCUMENT_ID_PREFIX);
   const { title: titleClass, muted } = contentListRowVariants();
 
   return (
@@ -49,9 +46,7 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
           <TextLink href={href}>
             {title ?? <span className={muted()}>{shownTitle}</span>}
           </TextLink>
-          {isSample && (
-            <StatusBadge tone={BADGE_TONE.BRAND}>{t('sample')}</StatusBadge>
-          )}
+          <SampleBadge documentId={id} />
         </span>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>

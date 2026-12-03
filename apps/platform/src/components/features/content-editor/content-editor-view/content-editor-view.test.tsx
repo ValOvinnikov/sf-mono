@@ -20,7 +20,7 @@ import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
-  MOCK_UNTITLED_LINK_TITLE,
+  MOCK_LINK_TYPE_NAME,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
@@ -35,6 +35,7 @@ import {
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
+import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
   act,
   customRender,
@@ -144,7 +145,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     setup({ document: mockLinkDocument({ title: undefined }) });
     const title = screen.getByRole('heading', {
       level: 1,
-      name: MOCK_UNTITLED_LINK_TITLE,
+      name: mockUntitledTitle(MOCK_LINK_TYPE_NAME),
     });
 
     expect(title).toBeInTheDocument();

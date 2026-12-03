@@ -11,7 +11,6 @@ import { duplicateContentDocumentAction } from '@platform/server/content/duplica
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
-  MOCK_UNTITLED_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
   MOCK_SCHEDULED_AT,
   MOCK_TOPIC_TITLE,
@@ -25,10 +24,12 @@ import {
   mockContentListPage,
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { DAY_MONTH_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
@@ -48,6 +49,12 @@ vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
 const t = makeEnTranslator('contentList');
 const tEditor = makeEnTranslator('contentEditor');
 const tLanguage = makeEnTranslator('languageNames');
+const SCHEDULED_ON = tEditor('scheduledOn', {
+  date: new Intl.DateTimeFormat(LOCALE_ISO_CODES.EN, {
+    ...DAY_MONTH_SHORT_UTC,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  }).format(MOCK_SCHEDULED_AT),
+});
 const MOCK_SEARCH = 'menu';
 const MOCK_TESTIMONIAL_TYPE = 'block_testimonial';
 const MOCK_LINKS_NAME = tEditor('sections.links.name');
@@ -160,7 +167,7 @@ describe(`<${ContentListView.name}/>`, () => {
       }),
     });
     const title = screen.getByRole('link', {
-      name: MOCK_UNTITLED_LINK_TITLE,
+      name: mockUntitledTitle(MOCK_LINK_TYPE_NAME),
     });
 
     expect(title).toBeInTheDocument();
@@ -289,13 +296,15 @@ describe(`<${ContentListView.name}/>`, () => {
     });
 
     it('dates a scheduled post in its status', () => {
-      const scheduled = screen.getByText('Scheduled · Dec 4');
+      const scheduled = screen.getByText(SCHEDULED_ON);
 
       expect(scheduled).toBeInTheDocument();
     });
 
     it('marks starter content as a sample and names an untitled post', () => {
-      const untitled = screen.getByRole('link', { name: 'Untitled post' });
+      const untitled = screen.getByRole('link', {
+        name: mockUntitledTitle(POST_PAGE_TYPE),
+      });
       const sample = screen.getByText(t('sample'));
 
       expect(untitled).toBeInTheDocument();
