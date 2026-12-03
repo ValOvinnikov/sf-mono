@@ -10,13 +10,15 @@ import {
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { toRuleMessageValues } from '@platform/utils/content-model-copy/content-model-copy';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import type { TActionResult } from '@shinefold/config/types';
+import type { TActionResult, TReasonedFailure } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import { okResult } from '@shinefold/utils';
 import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
@@ -36,6 +38,13 @@ export type TLinkAuthorResult = TActionResult<
   TAuthorLinkFieldError,
   TContentDocumentRefusal
 >;
+
+const invalidName = (
+  name: TReasonedFailure<TAuthorLinkFieldError>,
+): TLinkAuthorResult => ({
+  outcome: ACTION_OUTCOME.INVALID,
+  fieldErrors: { name },
+});
 
 export const linkAuthorAction = async (
   tenantId: string,
@@ -59,20 +68,21 @@ export const linkAuthorAction = async (
 
   const { data } = parsed;
   if ('name' in data && !hasLength(data.name)) {
-    return {
-      outcome: ACTION_OUTCOME.INVALID,
-      fieldErrors: {
-        name: { reason: AUTHOR_LINK_FIELD_ERROR.NAME_REQUIRED },
-      },
-    };
+    return invalidName({ reason: AUTHOR_LINK_FIELD_ERROR.NAME_REQUIRED });
   }
 
   try {
-    const personId =
+    const person =
       'personId' in data
-        ? data.personId
+        ? okResult(data.personId)
         : await publishNewPerson(tenant, membership.userId, data.name);
-    if (!personId) {
+    if (!person.ok) {
+      if (person.error) {
+        return invalidName({
+          reason: person.error.code,
+          values: toRuleMessageValues(person.error.params),
+        });
+      }
       logger.error(AUTHOR_LINK_LOG.LINK_FAILED, { tenantId: tenant.id });
       return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
     }
@@ -80,7 +90,7 @@ export const linkAuthorAction = async (
     const linked = await queries.memberships.setMemberAuthorPersonId(
       tenant.id,
       membership.userId,
-      personId,
+      person.data,
     );
 
     return linked.ok

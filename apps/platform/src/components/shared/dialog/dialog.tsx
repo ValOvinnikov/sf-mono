@@ -6,8 +6,7 @@ type TDialogProps = {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   isPending?: boolean;
-  title: ReactNode;
-  description?: ReactNode;
+  heading: { title: ReactNode; description?: ReactNode };
   isWide?: boolean;
   footer: ReactNode;
   children: ReactNode;
@@ -17,8 +16,7 @@ export const Dialog = ({
   isOpen,
   onOpenChange,
   isPending = false,
-  title,
-  description,
+  heading: { title, description },
   isWide = false,
   footer,
   children,

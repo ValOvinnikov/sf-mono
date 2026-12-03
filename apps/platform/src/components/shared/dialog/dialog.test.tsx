@@ -17,7 +17,7 @@ const onOpenChangeMock = vi.fn();
 const setup = customRender(Dialog, {
   isOpen: true,
   onOpenChange: onOpenChangeMock,
-  title: MOCK_TITLE,
+  heading: { title: MOCK_TITLE },
   footer: <button type="button">{MOCK_FOOTER_LABEL}</button>,
   children: <p>{MOCK_BODY}</p>,
 });
@@ -45,7 +45,7 @@ describe(`<${Dialog.name}/>`, () => {
   });
 
   it('is described by its description', () => {
-    setup({ description: MOCK_BODY });
+    setup({ heading: { title: MOCK_TITLE, description: MOCK_BODY } });
     const dialog = screen.getByRole('dialog', { name: MOCK_TITLE });
 
     expect(dialog).toHaveAccessibleDescription(MOCK_BODY);

@@ -62,17 +62,22 @@ export const loadAuthorPrompt = async (
   const { tenant, membership, viewer } = context;
   if (
     viewer.isOperator ||
+    tenant.isArchived ||
     !CONTENT_SECTION_EDITORS[section].types.some(hasAuthorField)
   ) {
     return undefined;
   }
 
-  const [personId, people, session] = await Promise.all([
-    queries.memberships.getMemberAuthorPersonId(tenant.id, membership.userId),
+  const personId = await queries.memberships.getMemberAuthorPersonId(
+    tenant.id,
+    membership.userId,
+  );
+  if (personId) return undefined;
+
+  const [people, session] = await Promise.all([
     listPeople(context),
     getSession(),
   ]);
-  if (personId) return undefined;
 
   return { people, accountName: session?.user?.name ?? undefined };
 };

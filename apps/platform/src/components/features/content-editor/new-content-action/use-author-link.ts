@@ -1,29 +1,27 @@
 import type { TAuthorLinkFieldError } from '@platform/constants/author-link';
-import { useToast } from '@platform/context/toast-provider';
+import { useRouter } from '@platform/i18n/navigation';
 import {
   linkAuthorAction,
   type TAuthorLinkChoice,
 } from '@platform/server/content/link-author-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
-import { REFUSAL_KEYS } from '@platform/utils/use-new-content-document/use-new-content-document';
-import {
-  isOutcomeInvalid,
-  isOutcomeRefused,
-  isOutcomeSuccess,
-} from '@shinefold/config';
-import type { TMaybeUndefined } from '@shinefold/config/types';
-import { useTranslations } from 'next-intl';
+import { useNewContentFailureToast } from '@platform/utils/use-new-content-document/use-new-content-document';
+import { isOutcomeInvalid, isOutcomeSuccess } from '@shinefold/config';
+import type {
+  TMaybeUndefined,
+  TReasonedFailure,
+} from '@shinefold/config/types';
 import { useState, useTransition } from 'react';
 
 export const useAuthorLink = (
   tenantId: string,
   create: (type: string) => void,
 ) => {
-  const t = useTranslations('contentList');
-  const toast = useToast();
+  const router = useRouter();
+  const showFailure = useNewContentFailureToast();
   const [askingFor, setAskingFor] = useState<TMaybeUndefined<string>>();
   const [nameError, setNameError] =
-    useState<TMaybeUndefined<TAuthorLinkFieldError>>();
+    useState<TMaybeUndefined<TReasonedFailure<TAuthorLinkFieldError>>>();
   const [isPending, startTransition] = useTransition();
 
   const ask = (type: string) => {
@@ -47,18 +45,15 @@ export const useAuthorLink = (
     startTransition(async () => {
       const result = await settleAction(linkAuthorAction(tenantId, choice));
       if (isOutcomeSuccess(result)) {
+        router.refresh();
         createAsked(type);
         return;
       }
       if (isOutcomeInvalid(result)) {
-        setNameError(result.fieldErrors.name?.reason);
+        setNameError(result.fieldErrors.name);
         return;
       }
-      toast.error({
-        message: isOutcomeRefused(result)
-          ? t(REFUSAL_KEYS[result.reason])
-          : t('createFailed'),
-      });
+      showFailure(result, 'createFailed');
     });
   };
 

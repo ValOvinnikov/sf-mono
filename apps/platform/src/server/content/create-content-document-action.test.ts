@@ -4,8 +4,8 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import {
-  MOCK_AUTHOR_PERSON_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';

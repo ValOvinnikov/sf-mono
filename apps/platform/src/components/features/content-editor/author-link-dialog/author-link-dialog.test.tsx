@@ -3,22 +3,26 @@ import { KEY } from '@platform/constants/keyboard';
 import {
   MOCK_ACCOUNT_NAME,
   MOCK_AUTHOR_PERSON_ID,
-  MOCK_PERSON_NAME,
   MOCK_PERSON_ROLE,
-} from '@platform/testing/content-editor/fixtures';
+  mockAuthorPrompt,
+} from '@platform/testing/content-editor/author-fixtures';
+import { MOCK_PERSON_NAME } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
+import { CONTENT_RULE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { AuthorLinkDialog } from './author-link-dialog';
 
-const TITLE = 'Who are you on this site?';
-const DESCRIPTION =
-  'Posts you start are credited to this person. You can change the author on any post.';
-const ADD_ME = 'Add me as';
-const YOUR_NAME = 'Your name';
-const CONTINUE = 'Continue';
-const NOT_NOW = 'Not now';
+const t = makeEnTranslator('contentList.authorLink');
+const tModel = makeEnTranslator('contentModel');
+const TITLE = t('title');
+const ADD_ME = t('addMe');
+const YOUR_NAME = t('nameLabel');
+const CONTINUE = t('continue');
+const NOT_NOW = t('notNow');
+const MOCK_NAME_LIMIT = MOCK_PERSON_NAME.length;
 const MOCK_TYPED_NAME = MOCK_ACCOUNT_NAME.toUpperCase();
 
 const onContinueMock = vi.fn();
@@ -28,16 +32,7 @@ const onNameChangeMock = vi.fn();
 const setup = customRender(AuthorLinkDialog, {
   isOpen: true,
   isPending: false,
-  prompt: {
-    people: [
-      {
-        id: MOCK_AUTHOR_PERSON_ID,
-        name: MOCK_PERSON_NAME,
-        role: MOCK_PERSON_ROLE,
-      },
-    ],
-    accountName: MOCK_ACCOUNT_NAME,
-  },
+  prompt: mockAuthorPrompt(),
   nameError: undefined,
   onContinue: onContinueMock,
   onNameChange: onNameChangeMock,
@@ -62,7 +57,7 @@ describe(`<${AuthorLinkDialog.name}/>`, () => {
     it('is named by its heading and described by what the choice does', () => {
       const dialog = screen.getByRole('dialog', { name: TITLE });
 
-      expect(dialog).toHaveAccessibleDescription(DESCRIPTION);
+      expect(dialog).toHaveAccessibleDescription(t('description'));
     });
 
     it('offers the site’s people and Add me as one radio group', () => {
@@ -136,7 +131,7 @@ describe(`<${AuthorLinkDialog.name}/>`, () => {
   });
 
   it('starts on Add me as when the site has no people', () => {
-    setup({ prompt: { people: [], accountName: undefined } });
+    setup({ prompt: mockAuthorPrompt({ people: [], accountName: undefined }) });
     const addMe = screen.getByRole('radio', { name: ADD_ME });
     const name = screen.getByRole('textbox', { name: YOUR_NAME });
 
@@ -145,8 +140,24 @@ describe(`<${AuthorLinkDialog.name}/>`, () => {
   });
 
   it('shows why the name was refused', () => {
-    setup({ nameError: AUTHOR_LINK_FIELD_ERROR.NAME_REQUIRED });
-    const error = screen.getByText('Enter the name to show on your posts.');
+    setup({
+      nameError: { reason: AUTHOR_LINK_FIELD_ERROR.NAME_REQUIRED },
+    });
+    const error = screen.getByText(t('fieldError.NAME_REQUIRED'));
+
+    expect(error).toBeVisible();
+  });
+
+  it('shows the content model’s message for a name it refuses', () => {
+    setup({
+      nameError: {
+        reason: CONTENT_RULE.MAX,
+        values: { limit: MOCK_NAME_LIMIT },
+      },
+    });
+    const error = screen.getByText(
+      tModel('person.fields.name.problems.MAX', { limit: MOCK_NAME_LIMIT }),
+    );
 
     expect(error).toBeVisible();
   });

@@ -1,8 +1,8 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import {
-  MOCK_AUTHOR_PERSON_ID,
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
   mockPersonDocument,

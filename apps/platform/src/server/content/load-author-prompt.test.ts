@@ -4,9 +4,11 @@ import { MOCK_SESSION_EXPIRES } from '@platform/testing/auth/fixtures';
 import {
   MOCK_ACCOUNT_NAME,
   MOCK_AUTHOR_PERSON_ID,
+  MOCK_PERSON_ROLE,
+} from '@platform/testing/content-editor/author-fixtures';
+import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_PERSON_NAME,
-  MOCK_PERSON_ROLE,
   mockLocalizedString,
 } from '@platform/testing/content-editor/fixtures';
 import {
@@ -17,7 +19,10 @@ import {
   mockEditorMembershipContext,
   mockOperatorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
-import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
+  mockReadyTenant,
+} from '@platform/testing/tenants/fixtures';
 import { PERSON_TYPE } from '@shinefold/config/constants';
 import { PERSON_ROLE_FIELD } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
@@ -85,9 +90,22 @@ describe(loadAuthorPrompt, () => {
   it('asks nothing of a member already linked to a person', async () => {
     getAuthorPersonId.mockResolvedValueOnce(MOCK_AUTHOR_PERSON_ID);
 
-    await expect(
-      loadAuthorPrompt(CONTEXT, POSTS_TARGET),
-    ).resolves.toBeUndefined();
+    const prompt = await loadAuthorPrompt(CONTEXT, POSTS_TARGET);
+
+    expect(prompt).toBeUndefined();
+    expect(listRows).not.toHaveBeenCalled();
+  });
+
+  it('asks nothing on an archived site', async () => {
+    const prompt = await loadAuthorPrompt(
+      mockEditorMembershipContext(
+        mockReadyTenant({ deprovisionedAt: MOCK_ARCHIVED_AT }),
+      ),
+      POSTS_TARGET,
+    );
+
+    expect(prompt).toBeUndefined();
+    expect(getAuthorPersonId).not.toHaveBeenCalled();
   });
 
   it('asks nothing of an operator', async () => {

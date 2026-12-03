@@ -8,7 +8,11 @@ import {
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
-import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
+import { contentPreviewTitlePath } from '@platform/utils/content-document-title/content-document-title';
+import {
+  PERSON_TYPE,
+  SANITY_WEBHOOK_OPERATION,
+} from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
@@ -29,6 +33,8 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
+const MOCK_TOO_LONG_NAME_LENGTH = 101;
+const MOCK_NAME_FIELD = contentPreviewTitlePath(PERSON_TYPE);
 const {
   tenant: MOCK_TENANT,
   membership: { userId: MOCK_USER_ID },
@@ -57,7 +63,7 @@ describe(publishNewPerson, () => {
   });
 
   it('saves a person with the name and publishes that revision', async () => {
-    const id = await publishPerson();
+    const result = await publishPerson();
     const [[tenantId, document, revision, userId] = []] = saveDraft.mock.calls;
 
     expect(tenantId).toBe(MOCK_TENANT.id);
@@ -71,7 +77,21 @@ describe(publishNewPerson, () => {
       MOCK_CONTENT_REVISION,
       MOCK_USER_ID,
     );
-    expect(id).toBe(MOCK_NEW_DOCUMENT_ID);
+    expect(result).toEqual(okResult(MOCK_NEW_DOCUMENT_ID));
+  });
+
+  it('refuses a name longer than the model allows, and saves nothing', async () => {
+    const result = await publishNewPerson(
+      MOCK_TENANT,
+      MOCK_USER_ID,
+      MOCK_PERSON_NAME.padEnd(MOCK_TOO_LONG_NAME_LENGTH, MOCK_PERSON_NAME),
+    );
+
+    expect(result.ok).toBe(false);
+    expect(result.ok ? undefined : result.error?.path).toEqual([
+      MOCK_NAME_FIELD,
+    ]);
+    expect(saveDraft).not.toHaveBeenCalled();
   });
 
   it('revalidates the site for the newly published person', async () => {
@@ -88,18 +108,18 @@ describe(publishNewPerson, () => {
   it('publishes nothing when the save fails', async () => {
     saveDraft.mockResolvedValueOnce(errorResult(undefined));
 
-    const id = await publishPerson();
+    const result = await publishPerson();
 
-    expect(id).toBeUndefined();
+    expect(result).toEqual(errorResult(undefined));
     expect(publish).not.toHaveBeenCalled();
   });
 
   it('reports no person when the publish fails', async () => {
     publish.mockResolvedValueOnce(errorResult(undefined));
 
-    const id = await publishPerson();
+    const result = await publishPerson();
 
-    expect(id).toBeUndefined();
+    expect(result).toEqual(errorResult(undefined));
     expect(revalidateContent).not.toHaveBeenCalled();
   });
 });

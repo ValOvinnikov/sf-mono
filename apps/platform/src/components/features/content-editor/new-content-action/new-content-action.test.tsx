@@ -2,10 +2,9 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { linkAuthorAction } from '@platform/server/content/link-author-action';
 import {
-  MOCK_ACCOUNT_NAME,
   MOCK_AUTHOR_PERSON_ID,
-  MOCK_PERSON_NAME,
-} from '@platform/testing/content-editor/fixtures';
+  mockAuthorPrompt,
+} from '@platform/testing/content-editor/author-fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
@@ -42,20 +41,16 @@ const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
 
 const setup = customRender(NewContentAction, {
   target: mockContentListTarget({ section: CONTENT_SECTION.POSTS }),
-  authorPrompt: {
-    people: [
-      { id: MOCK_AUTHOR_PERSON_ID, name: MOCK_PERSON_NAME, role: undefined },
-    ],
-    accountName: MOCK_ACCOUNT_NAME,
-  },
+  authorPrompt: mockAuthorPrompt(),
 });
 
 describe(`<${NewContentAction.name}/>`, () => {
   let user: UserEvent;
   let push: Mock;
+  let refresh: Mock;
 
   beforeEach(() => {
-    push = mockLocaleRouter().push;
+    ({ push, refresh } = mockLocaleRouter());
     user = userEvent.setup();
   });
 
@@ -90,7 +85,7 @@ describe(`<${NewContentAction.name}/>`, () => {
       expect(createContentDocumentAction).not.toHaveBeenCalled();
     });
 
-    it('links the chosen person, then opens the new post', async () => {
+    it('links the chosen person, refreshes the list, then opens the new post', async () => {
       const continueButton = await screen.findByRole('button', {
         name: tAuthor('continue'),
       });
@@ -100,6 +95,7 @@ describe(`<${NewContentAction.name}/>`, () => {
       expect(linkAuthorAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
         personId: MOCK_AUTHOR_PERSON_ID,
       });
+      expect(refresh).toHaveBeenCalledOnce();
       expect(createContentDocumentAction).toHaveBeenCalledOnce();
       expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
     });
@@ -112,6 +108,7 @@ describe(`<${NewContentAction.name}/>`, () => {
       await user.click(notNow);
 
       expect(linkAuthorAction).not.toHaveBeenCalled();
+      expect(refresh).not.toHaveBeenCalled();
       expect(createContentDocumentAction).toHaveBeenCalledOnce();
       expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
     });

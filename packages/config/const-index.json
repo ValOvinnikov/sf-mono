@@ -9706,20 +9706,6 @@
         "file": "apps/platform/src/constants/asset-upload.ts"
       }
     ],
-    "NAME_REQUIRED": [
-      {
-        "ref": "AUTHOR_LINK_FIELD_ERROR.NAME_REQUIRED",
-        "scope": "app:platform",
-        "from": "@platform/constants/author-link",
-        "file": "apps/platform/src/constants/author-link.ts"
-      },
-      {
-        "ref": "TENANT_FIELD_ERROR.NAME_REQUIRED",
-        "scope": "app:platform",
-        "from": "@platform/constants/tenant",
-        "file": "apps/platform/src/constants/tenant.ts"
-      }
-    ],
     "content.author_link_failed": [
       {
         "ref": "AUTHOR_LINK_LOG.LINK_FAILED",
@@ -14941,6 +14927,14 @@
     "NAME_MISMATCH": [
       {
         "ref": "TENANT_FIELD_ERROR.NAME_MISMATCH",
+        "scope": "app:platform",
+        "from": "@platform/constants/tenant",
+        "file": "apps/platform/src/constants/tenant.ts"
+      }
+    ],
+    "NAME_REQUIRED": [
+      {
+        "ref": "TENANT_FIELD_ERROR.NAME_REQUIRED",
         "scope": "app:platform",
         "from": "@platform/constants/tenant",
         "file": "apps/platform/src/constants/tenant.ts"

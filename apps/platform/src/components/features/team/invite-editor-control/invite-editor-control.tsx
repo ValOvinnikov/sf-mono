@@ -58,7 +58,7 @@ export const InviteEditorControl = ({
         isOpen={isOpen}
         onOpenChange={changeOpen}
         isPending={isPending}
-        title={t('title')}
+        heading={{ title: t('title') }}
         footer={
           <>
             <Button

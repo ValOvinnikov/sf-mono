@@ -8,6 +8,7 @@ export type TAuthorOptionProps = {
   value: string;
   label: string;
   detail?: TMaybeUndefined<string>;
+  describedBy?: string;
   isSelected: boolean;
 };
 
@@ -15,6 +16,7 @@ export const AuthorOption = ({
   value,
   label,
   detail,
+  describedBy,
   isSelected,
 }: TAuthorOptionProps) => {
   const labelId = useId();
@@ -32,7 +34,7 @@ export const AuthorOption = ({
     <Radio.Root
       value={value}
       aria-labelledby={labelId}
-      aria-describedby={detail ? detailId : undefined}
+      aria-describedby={detail ? detailId : describedBy}
       className={root()}
     >
       <span aria-hidden={true} className={dot()}>
