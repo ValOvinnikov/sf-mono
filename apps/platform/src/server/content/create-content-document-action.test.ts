@@ -20,7 +20,8 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import { LINK_TYPE } from '@shinefold/config/constants';
+import { LINK_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import { LANGUAGE_FIELD } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
@@ -31,6 +32,7 @@ vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
   buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
 }));
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./kind-template');
 vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
 }));
@@ -70,6 +72,21 @@ describe(createContentDocumentAction, () => {
       outcome: ACTION_OUTCOME.SUCCESS,
       id: MOCK_NEW_DOCUMENT_ID,
     });
+  });
+
+  it('starts a post in the site’s default language with Send to subscribers on', async () => {
+    await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
+
+    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      expect.objectContaining({
+        _type: POST_PAGE_TYPE,
+        [LANGUAGE_FIELD]: MOCK_CONTENT_MODEL_CONTEXT.defaultLanguage,
+        sendToSubscribers: true,
+      }),
+      undefined,
+      CONTEXT.membership.userId,
+    );
   });
 
   it('404s whoever the content gate turns away, before writing', async () => {

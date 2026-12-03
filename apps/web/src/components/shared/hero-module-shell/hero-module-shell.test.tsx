@@ -69,6 +69,17 @@ describe(`<${HeroModuleShell.name}/>`, () => {
     });
   });
 
+  it('renders the title at the given heading level', () => {
+    setup({ headingLevel: 2 });
+
+    const heading = screen.getByRole('heading', {
+      level: 2,
+      name: MOCK_TITLE,
+    });
+
+    expect(heading).toBeVisible();
+  });
+
   it('labels the section with the plain words around the highlight', () => {
     const highlightedTitle = toHeadingWords(MOCK_ONE_HIGHLIGHT_PIECES);
     setup({

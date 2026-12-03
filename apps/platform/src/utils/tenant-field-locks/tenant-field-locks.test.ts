@@ -7,8 +7,10 @@ import {
   mockInvitedOwner,
   mockJoinedOwner,
   mockMapDomainFailedProvisioningSteps,
+  mockPostgresDoneProvisioningSteps,
 } from '@platform/testing/tenants/fixtures';
 import {
+  CONTENT_SOURCE,
   TENANT_PROVISIONING_STATUS,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
@@ -67,6 +69,7 @@ describe(computeTenantFieldLocks, () => {
     ['there is no provisioning state at all', false],
   ])('locks nothing when %s', (_, hasSteps) => {
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       hasSteps ? mockIdleProvisioningSteps() : null,
       hasSteps ? TENANT_PROVISIONING_STATUS.PENDING : null,
       undefined,
@@ -78,6 +81,7 @@ describe(computeTenantFieldLocks, () => {
 
   it('leaves primaryDomain editable when MAP_DOMAIN itself failed', () => {
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       mockMapDomainFailedProvisioningSteps(MOCK_ERROR),
       TENANT_PROVISIONING_STATUS.FAILED,
       undefined,
@@ -97,6 +101,7 @@ describe(computeTenantFieldLocks, () => {
     };
 
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       steps,
       TENANT_PROVISIONING_STATUS.FAILED,
       undefined,
@@ -124,6 +129,7 @@ describe(computeTenantFieldLocks, () => {
     ],
   ])('locks every field as running when %s', (_, steps, status) => {
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       steps,
       status,
       mockInvitedOwner(),
@@ -135,6 +141,7 @@ describe(computeTenantFieldLocks, () => {
 
   it('locks every field but the plan as succeeded once the owner has signed in', () => {
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       mockDoneProvisioningSteps(),
       TENANT_PROVISIONING_STATUS.READY,
       mockJoinedOwner(),
@@ -144,8 +151,56 @@ describe(computeTenantFieldLocks, () => {
     expect(locks).toEqual(everyFieldButPlanLockedBy(SUCCEEDED));
   });
 
+  it('locks every field but the plan as succeeded once a Postgres run has finished', () => {
+    const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.POSTGRES,
+      mockPostgresDoneProvisioningSteps(),
+      TENANT_PROVISIONING_STATUS.READY,
+      mockJoinedOwner(),
+      NO_FLAGS,
+    );
+
+    expect(locks).toEqual(everyFieldButPlanLockedBy(SUCCEEDED));
+  });
+
+  it('locks only primaryDomain once a Postgres run failed after MAP_DOMAIN', () => {
+    const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.POSTGRES,
+      {
+        ...mockPostgresDoneProvisioningSteps(),
+        [TENANT_PROVISIONING_STEP.SEED_CONTENT]: {
+          status: TENANT_PROVISIONING_STEP_STATUS.FAILED,
+          error: MOCK_ERROR,
+        },
+      },
+      TENANT_PROVISIONING_STATUS.FAILED,
+      mockJoinedOwner(),
+      NO_FLAGS,
+    );
+
+    expect(locks).toEqual({
+      primaryDomain: {
+        kind: TENANT_FIELD_LOCK_KIND.STEP,
+        step: TENANT_PROVISIONING_STEP.MAP_DOMAIN,
+      },
+    });
+  });
+
+  it('locks every field as running while a Postgres run is in progress', () => {
+    const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.POSTGRES,
+      mockIdleProvisioningSteps(),
+      TENANT_PROVISIONING_STATUS.PROVISIONING,
+      mockJoinedOwner(),
+      NO_FLAGS,
+    );
+
+    expect(locks).toEqual(everyFieldLockedBy(RUNNING));
+  });
+
   it('leaves the owner email editable until the owner signs in', () => {
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       mockDoneProvisioningSteps(),
       TENANT_PROVISIONING_STATUS.READY,
       mockInvitedOwner(),
@@ -162,10 +217,16 @@ describe(computeTenantFieldLocks, () => {
   it.each(BEFORE_AND_AFTER_PROVISIONING)(
     'locks primaryDomain for a custom main address when %s',
     (_, steps, status) => {
-      const locks = computeTenantFieldLocks(steps, status, mockInvitedOwner(), {
-        ...NO_FLAGS,
-        isPrimaryCustom: true,
-      });
+      const locks = computeTenantFieldLocks(
+        CONTENT_SOURCE.SANITY,
+        steps,
+        status,
+        mockInvitedOwner(),
+        {
+          ...NO_FLAGS,
+          isPrimaryCustom: true,
+        },
+      );
 
       expect(locks.primaryDomain).toEqual({
         kind: TENANT_FIELD_LOCK_KIND.CUSTOM_MAIN_DOMAIN,
@@ -176,10 +237,16 @@ describe(computeTenantFieldLocks, () => {
   it.each(BEFORE_AND_AFTER_PROVISIONING)(
     'locks the plan for a live subscription when %s',
     (_, steps, status) => {
-      const locks = computeTenantFieldLocks(steps, status, mockJoinedOwner(), {
-        ...NO_FLAGS,
-        isSubscribed: true,
-      });
+      const locks = computeTenantFieldLocks(
+        CONTENT_SOURCE.SANITY,
+        steps,
+        status,
+        mockJoinedOwner(),
+        {
+          ...NO_FLAGS,
+          isSubscribed: true,
+        },
+      );
 
       expect(locks.plan).toEqual({ kind: TENANT_FIELD_LOCK_KIND.SUBSCRIBED });
     },
@@ -187,6 +254,7 @@ describe(computeTenantFieldLocks, () => {
 
   it('ignores a failed OWNER_ELEVATION step', () => {
     const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.SANITY,
       {
         ...mockDoneProvisioningSteps(),
         [TENANT_PROVISIONING_STEP.OWNER_ELEVATION]: {

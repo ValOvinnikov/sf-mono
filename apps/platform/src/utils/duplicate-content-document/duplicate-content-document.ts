@@ -1,3 +1,4 @@
+import { DUPLICATE_CLEARED_FIELDS_BY_TYPE } from '@platform/constants/content-type-values';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import { findContentType } from '@shinefold/config/content-model/registry';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -17,6 +18,9 @@ export const duplicateContentDocument = (
   document: TContentDocument,
   id: string,
 ): TContentDocument => ({
-  ...omit(document, addressFieldNames(document._type)),
+  ...omit(document, [
+    ...addressFieldNames(document._type),
+    ...(DUPLICATE_CLEARED_FIELDS_BY_TYPE[document._type] ?? []),
+  ]),
   _id: id,
 });

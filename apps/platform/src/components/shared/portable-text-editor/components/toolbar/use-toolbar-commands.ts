@@ -16,6 +16,11 @@ export const useToolbarCommands = () => {
     focusEditor();
   };
 
+  const setStyle = (style: string) => {
+    editor.send({ type: 'style.add', style });
+    focusEditor();
+  };
+
   const toggleListItem = (listItem: string) => {
     editor.send({ type: 'list item.toggle', listItem });
     focusEditor();
@@ -37,6 +42,7 @@ export const useToolbarCommands = () => {
     focusEditor,
     toggleDecorator,
     toggleStyle,
+    setStyle,
     toggleListItem,
     addLink,
     removeLink,

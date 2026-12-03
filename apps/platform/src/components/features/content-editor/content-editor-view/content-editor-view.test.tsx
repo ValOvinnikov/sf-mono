@@ -20,6 +20,7 @@ import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
+  MOCK_LINK_TYPE_NAME,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
@@ -34,6 +35,7 @@ import {
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
+import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
   act,
   customRender,
@@ -51,11 +53,6 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
 
 import { ContentEditorView } from './content-editor-view';
-
-const UNTITLED_LINK = messages.contentEditor.untitled.replace(
-  '{type}',
-  messages.contentModel.link.title,
-);
 
 const {
   saveStatus: SAVE_STATUS,
@@ -148,7 +145,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     setup({ document: mockLinkDocument({ title: undefined }) });
     const title = screen.getByRole('heading', {
       level: 1,
-      name: UNTITLED_LINK,
+      name: mockUntitledTitle(MOCK_LINK_TYPE_NAME),
     });
 
     expect(title).toBeInTheDocument();

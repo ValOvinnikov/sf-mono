@@ -44,7 +44,7 @@ Editors build a page out of modules: reusable Sanity documents (a hero, a post l
 
 ## Surfaces and routes
 
-- **Studio** — the **Modules** desk section groups every module type: a hardcoded Heroes group in `modules-section.ts`, then Explainers, Proof, Conversion and Posts from `moduleKinds`. A template's Modules field offers its allowed kinds in an insert menu grouped the same way. Templates (`template_home`, `template_landing`, `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`) hold `hero` + `modules[]`; `page_post` holds `modules[]` directly and has no hero.
+- **Studio** — the **Modules** desk section groups every module type: a hardcoded Heroes group in `modules-section.ts`, then Explainers, Proof, Conversion and Posts from `moduleKinds`. A template's Modules field offers its allowed kinds in an insert menu grouped the same way. Templates (`template_home`, `template_landing`, `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`) hold `hero` + `modules[]`; `page_post` holds `modules[]` directly; its optional `template_post` adds a hero and modules.
 - **Public site** — every page type that renders modules: `/`, landing pages (`/[...slug]`), `/blog` (+ `/blog/page/[page]`), `/topics`, `/topics/[slug]`, `/tags`, `/tags/[slug]` (+ their `/page/[page]`) and `/blog/[slug]`.
 - No platform surface.
 

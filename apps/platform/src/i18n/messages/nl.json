@@ -278,9 +278,12 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Ondersteuning",
     "help": "Help",
-    "contentMore": "Meer",
-    "contentPages": "Pagina’s",
-    "contentMedia": "Media"
+    "contentSections": {
+      "pages": "Pagina’s",
+      "posts": "Berichten",
+      "media": "Media"
+    },
+    "contentMore": "Meer"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -469,7 +472,7 @@
   },
   "getStartedCard": {
     "title": "Aan de slag",
-    "supportingText": "Vier stappen naar een site die helemaal van jou is",
+    "supportingText": "{total, plural, =2 {Twee stappen naar een site die helemaal van jou is} =4 {Vier stappen naar een site die helemaal van jou is} other {# stappen naar een site die helemaal van jou is}}",
     "doneCount": "{done} van {total} klaar",
     "liveTitle": "Je site is live",
     "copyAddress": "Adres kopiëren",
@@ -1415,6 +1418,12 @@
     "bold": "Vet",
     "italic": "Cursief",
     "heading": "Kop",
+    "paragraph": "Alinea",
+    "heading2": "Kop 2",
+    "heading3": "Kop 3",
+    "heading4": "Kop 4",
+    "quote": "Citaat",
+    "textStyle": "Tekststijl",
     "bulletList": "Opsommingslijst",
     "numberedList": "Genummerde lijst",
     "link": "Link",
@@ -3122,6 +3131,14 @@
   "contentEditor": {
     "moreTitle": "Meer content",
     "sections": {
+      "posts": {
+        "name": "Berichten",
+        "description": "Alles op je blog, het nieuwste eerst.",
+        "newAction": "Nieuw bericht",
+        "empty": "Nog geen berichten.",
+        "noMatches": "Geen berichten komen overeen met ‘{search}’.",
+        "noFilterMatches": "Geen berichten komen overeen met dit filter."
+      },
       "pages": {
         "name": "Pagina’s",
         "description": "De vaste pagina’s van je site, en de pagina’s die je toevoegt.",
@@ -3188,12 +3205,14 @@
         "description": "Verwijderde items, 30 dagen bewaard."
       }
     },
-    "untitled": "{type} zonder titel",
+    "untitled": "{typeName, select, page_post {Bericht zonder titel} other {{type} zonder titel}}",
     "status": {
       "DRAFT": "Concept",
       "PUBLISHED": "Gepubliceerd",
-      "CHANGED": "Gewijzigd"
+      "CHANGED": "Gewijzigd",
+      "SCHEDULED": "Ingepland"
     },
+    "scheduledOn": "Ingepland · {date}",
     "saveStatus": {
       "UNSAVED": "Niet-opgeslagen wijzigingen",
       "SAVING": "Opslaan…",
@@ -3252,11 +3271,15 @@
       "ALL": "Alle {count}",
       "PUBLISHED": "Gepubliceerd {count}",
       "DRAFT": "Concepten {count}",
-      "CHANGED": "Gewijzigd {count}"
+      "CHANGED": "Gewijzigd {count}",
+      "SCHEDULED": "Ingepland {count}"
     },
     "columnTitle": "Titel",
     "columnStatus": "Status",
     "columnKind": "Soort",
+    "columnTopic": "Onderwerp",
+    "noTopic": "Nog geen",
+    "sample": "Voorbeeld",
     "columnLanguages": "Talen",
     "columnUpdated": "Bijgewerkt",
     "columnActions": "Acties",
@@ -3702,43 +3725,556 @@
       "title": "Tabel"
     },
     "page_home": {
-      "title": "Startpagina"
+      "title": "Startpagina",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_landing": {
-      "title": "Landingspagina"
+      "title": "Landingspagina",
+      "fields": {
+        "orderRank": {
+          "label": "Positie"
+        },
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "parent": {
+          "label": "Bovenliggende pagina"
+        },
+        "slug": {
+          "label": "Adres"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "sectionNavigation": {
+          "label": "Sectienavigatie"
+        },
+        "sectionNavigationTitle": {
+          "label": "Titel van de sectiezijbalk"
+        },
+        "showPreviousNextLinks": {
+          "label": "Links naar vorige en volgende pagina tonen"
+        },
+        "showSubPagesInNavigation": {
+          "label": "Subpagina’s tonen in de zijnavigatie"
+        },
+        "showSectionNavigation": {
+          "label": "Sectienavigatie op deze pagina tonen"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_post": {
-      "title": "Bericht"
+      "title": "Bericht",
+      "fields": {
+        "language": {
+          "label": "Taal",
+          "options": {
+            "EN": "Engels",
+            "NL": "Nederlands",
+            "FR": "Frans",
+            "DE": "Duits",
+            "ES": "Spaans"
+          }
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "slug": {
+          "label": "Adres",
+          "help": "Waar het bericht op je site staat, gemaakt van de titel."
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "heroImage": {
+          "label": "Omslagafbeelding",
+          "help": "Staat boven aan het bericht en wordt getoond als het wordt gedeeld."
+        },
+        "content": {
+          "label": "Inhoud",
+          "help": "De tekst van het bericht."
+        },
+        "featured": {
+          "label": "Uitgelicht",
+          "help": "Toont dit bericht waar je blog berichten uitlicht."
+        },
+        "author": {
+          "label": "Auteur",
+          "help": "De persoon die dit bericht heeft geschreven."
+        },
+        "topic": {
+          "label": "Onderwerp",
+          "help": "Het hoofdonderwerp waaronder dit bericht valt."
+        },
+        "tags": {
+          "label": "Tags",
+          "help": "Helpen lezers verwante berichten te vinden."
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties na dit bericht"
+        },
+        "publishedAt": {
+          "label": "Publicatiedatum",
+          "help": "Bepaalt de volgorde van je berichten en is de datum die lezers zien."
+        },
+        "sendToSubscribers": {
+          "label": "Naar abonnees sturen bij publicatie",
+          "help": "Mailt dit bericht naar je bevestigde abonnees als het voor het eerst wordt gepubliceerd. Latere wijzigingen sturen het nooit opnieuw."
+        },
+        "postTakeaways": {
+          "label": "Samenvatting",
+          "help": "De korte samenvatting die lezers openen vanaf de berichtpagina."
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_postIndex": {
-      "title": "Berichtenoverzicht"
+      "title": "Berichtenoverzicht",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_topic": {
-      "title": "Onderwerppagina"
+      "title": "Onderwerppagina",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "slug": {
+          "label": "Adres"
+        },
+        "topic": {
+          "label": "Onderwerp"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_topicIndex": {
-      "title": "Onderwerpenoverzicht"
+      "title": "Onderwerpenoverzicht",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        },
+        "taxonomyList": {
+          "label": "Taxonomielijst"
+        }
+      }
     },
     "page_tag": {
-      "title": "Tagpagina"
+      "title": "Tagpagina",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "slug": {
+          "label": "Adres"
+        },
+        "tag": {
+          "label": "Tag"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_tagIndex": {
-      "title": "Tagoverzicht"
+      "title": "Tagoverzicht",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        },
+        "taxonomyList": {
+          "label": "Taxonomielijst"
+        }
+      }
     },
     "page_privacyIndex": {
-      "title": "Privacyoverzicht"
+      "title": "Privacyoverzicht",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_privacyDocument": {
-      "title": "Privacypagina"
+      "title": "Privacypagina",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "slug": {
+          "label": "Adres"
+        },
+        "kind": {
+          "label": "Soort",
+          "options": {
+            "PRIVACY_POLICY": "Privacybeleid",
+            "OTHER": "Overig"
+          }
+        },
+        "content": {
+          "label": "Inhoud"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_legalIndex": {
-      "title": "Juridisch overzicht"
+      "title": "Juridisch overzicht",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_legalDocument": {
-      "title": "Juridische pagina"
+      "title": "Juridische pagina",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "slug": {
+          "label": "Adres"
+        },
+        "kind": {
+          "label": "Soort",
+          "options": {
+            "TERMS": "Algemene voorwaarden",
+            "IMPRINT": "Colofon",
+            "OTHER": "Overig"
+          }
+        },
+        "content": {
+          "label": "Inhoud"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
     },
     "page_cookieStatement": {
-      "title": "Cookieverklaring"
+      "title": "Cookieverklaring",
+      "fields": {
+        "language": {
+          "label": "Taal"
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "content": {
+          "label": "Inhoud"
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
+    },
+    "pageHeadingBlock": {
+      "title": "Kopblok",
+      "fields": {
+        "heading": {
+          "label": "Kop",
+          "help": "De hoofdkop die lezers zien."
+        },
+        "supportingText": {
+          "label": "Ondersteunende tekst",
+          "help": "Een optionele regel onder de kop."
+        }
+      }
+    },
+    "postTakeaways": {
+      "title": "Samenvatting",
+      "fields": {
+        "summary": {
+          "label": "Inhoud",
+          "help": "Lezers zien precies dit. Schrijf het als lopende tekst en gebruik alleen een lijst waar het bericht iets opsomt."
+        },
+        "generatedAt": {
+          "label": "Gemaakt op"
+        },
+        "model": {
+          "label": "Model"
+        }
+      }
+    },
+    "seo": {
+      "title": "Zoeken en delen",
+      "fields": {
+        "metaTitle": {
+          "label": "Zoektitel",
+          "help": "De titel in zoekresultaten en browsertabbladen."
+        },
+        "metaDescription": {
+          "label": "Zoekomschrijving",
+          "help": "De samenvatting onder de titel in zoekresultaten. Mik op een of twee zinnen."
+        },
+        "openGraph": {
+          "label": "Voorbeeld bij delen"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Voorbeeld bij delen",
+      "fields": {
+        "ogTitle": {
+          "label": "Titel bij delen",
+          "help": "De titel als de pagina op sociale media wordt gedeeld."
+        },
+        "ogDescription": {
+          "label": "Omschrijving bij delen",
+          "help": "De omschrijving als de pagina op sociale media wordt gedeeld."
+        },
+        "ogImage": {
+          "label": "Afbeelding bij delen",
+          "help": "De afbeelding als de pagina wordt gedeeld. 1200×630 px werkt het best."
+        }
+      }
     },
     "groups": {
       "CONTENT": "Inhoud",
@@ -3972,6 +4508,87 @@
           "label": "Logo’s"
         }
       }
+    },
+    "template_post": {
+      "title": "Berichtsjabloon"
+    },
+    "module_cta": {
+      "title": "Oproep tot actie"
+    },
+    "module_newsletter": {
+      "title": "Aanmelding voor de nieuwsbrief"
+    },
+    "module_postRelated": {
+      "title": "Verder lezen"
+    },
+    "module_postLatest": {
+      "title": "Nieuwste berichten"
+    },
+    "module_taxonomyList": {
+      "title": "Onderwerpen en tags"
+    },
+    "template_home": {
+      "title": "Sjabloon voor de startpagina"
+    },
+    "module_content": {
+      "title": "Inhoud"
+    },
+    "module_postFeatured": {
+      "title": "Uitgelichte berichten"
+    },
+    "module_featureList": {
+      "title": "Functies"
+    },
+    "module_featureHighlights": {
+      "title": "Uitgelichte functies"
+    },
+    "module_testimonial": {
+      "title": "Getuigenis"
+    },
+    "module_team": {
+      "title": "Team"
+    },
+    "module_faq": {
+      "title": "Veelgestelde vragen"
+    },
+    "module_embed": {
+      "title": "Insluiting"
+    },
+    "module_contactForm": {
+      "title": "Contactformulier"
+    },
+    "module_cookieSettings": {
+      "title": "Cookie-instellingen"
+    },
+    "template_landing": {
+      "title": "Sjabloon voor landingspagina’s"
+    },
+    "module_sectionPages": {
+      "title": "Sectiepagina’s"
+    },
+    "template_postIndex": {
+      "title": "Sjabloon voor het berichtenoverzicht"
+    },
+    "module_postList": {
+      "title": "Berichtenlijst"
+    },
+    "template_topic": {
+      "title": "Sjabloon voor onderwerpen"
+    },
+    "template_topicIndex": {
+      "title": "Sjabloon voor het onderwerpenoverzicht"
+    },
+    "template_tag": {
+      "title": "Sjabloon voor tags"
+    },
+    "template_tagIndex": {
+      "title": "Sjabloon voor het tagoverzicht"
+    },
+    "template_privacyIndex": {
+      "title": "Sjabloon voor het privacyoverzicht"
+    },
+    "template_legalIndex": {
+      "title": "Sjabloon voor het juridische overzicht"
     }
   },
   "sortableListField": {

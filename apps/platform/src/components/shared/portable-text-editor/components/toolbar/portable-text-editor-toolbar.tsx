@@ -3,20 +3,25 @@
 import { Toolbar } from '@base-ui/react/toolbar';
 import type { TPortableTextEditorSize } from '@platform/components/shared/portable-text-editor/portable-text-editor-variants';
 import { Tooltip } from '@platform/components/shared/tooltip';
+import { MEDIA_QUERY } from '@platform/constants/media-query';
+import { useMediaQuery } from '@platform/utils/use-media-query/use-media-query';
 import type { SchemaDefinition } from '@portabletext/editor';
 import { ICONS, SIZE } from '@shinefold/config';
-import { RICH_TEXT_LIST, RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useId, useState, type ReactNode } from 'react';
 
-import { PortableTextEditorDecoratorToggles } from './components/decorator-toggles/portable-text-editor-decorator-toggles';
+import { PortableTextEditorFormatToggles } from './components/format-toggles/portable-text-editor-format-toggles';
+import { PortableTextEditorHeadingToggle } from './components/heading-toggle/portable-text-editor-heading-toggle';
 import { PortableTextEditorLinkControl } from './components/link-control/portable-text-editor-link-control';
+import { PortableTextEditorMoreFormattingMenu } from './components/more-formatting-menu/portable-text-editor-more-formatting-menu';
+import { PortableTextEditorStyleMenu } from './components/style-menu/portable-text-editor-style-menu';
 import { PortableTextEditorToggleButton } from './components/toggle-button/portable-text-editor-toggle-button';
 import { getSchemaFormats } from './get-schema-formats';
 import { portableTextEditorToolbarVariants } from './portable-text-editor-toolbar-variants';
 import { useToolbarActiveFormats } from './use-toolbar-active-formats';
 import { useToolbarCommands } from './use-toolbar-commands';
+import { useToolbarFormatToggles } from './use-toolbar-format-toggles';
 
 export type TPortableTextEditorToolbarProps = {
   schema: SchemaDefinition;
@@ -33,23 +38,23 @@ export const PortableTextEditorToolbar = ({
   endControls,
 }: TPortableTextEditorToolbarProps) => {
   const t = useTranslations('portableTextEditorToolbar');
-  const { focusEditor, toggleStyle, toggleListItem, addLink, removeLink } =
-    useToolbarCommands();
+  const { focusEditor, setStyle, addLink, removeLink } = useToolbarCommands();
   const linkControlId = useId();
   const [isLinkControlOpen, setIsLinkControlOpen] = useState(false);
-
-  const {
-    isHeadingActive,
-    isBulletListActive,
-    isNumberedListActive,
-    isLinkActive,
-    activeLinkHref,
-  } = useToolbarActiveFormats();
-
-  const { root, bar, divider } = portableTextEditorToolbarVariants({ size });
-  const { decorators, hasHeading, hasBulletList, hasNumberedList, hasLink } =
+  const isMdUp = useMediaQuery(MEDIA_QUERY.MD_UP);
+  const { isHeadingActive, activeStyle, isLinkActive, activeLinkHref } =
+    useToolbarActiveFormats();
+  const { decorators, styles, lists, hasStyleMenu, hasHeading, hasLink } =
     getSchemaFormats(schema);
-  const hasLists = hasBulletList || hasNumberedList;
+  const { rowMarks, rowLists, moreItems } = useToolbarFormatToggles({
+    decorators,
+    lists,
+    isPhoneLayout: hasStyleMenu && !isMdUp,
+  });
+  const { root, bar, divider } = portableTextEditorToolbarVariants({
+    size,
+    isLongForm: hasStyleMenu,
+  });
 
   const closeLinkControl = () => {
     setIsLinkControlOpen(false);
@@ -60,46 +65,35 @@ export const PortableTextEditorToolbar = ({
     <Tooltip.Provider>
       <div className={root()}>
         <Toolbar.Root aria-label={t('formatting')} className={bar()}>
-          {hasLength(decorators) && (
-            <PortableTextEditorDecoratorToggles
-              decorators={decorators}
+          {hasStyleMenu && (
+            <>
+              <PortableTextEditorStyleMenu
+                styles={styles}
+                activeStyle={activeStyle}
+                onStyleChange={setStyle}
+                size={size}
+              />
+              <Toolbar.Separator className={divider()} />
+            </>
+          )}
+          <PortableTextEditorFormatToggles toggles={rowMarks} size={size} />
+          {hasLength(moreItems) && (
+            <PortableTextEditorMoreFormattingMenu
+              items={moreItems}
               size={size}
             />
           )}
           {hasHeading && (
             <>
               <Toolbar.Separator className={divider()} />
-              <PortableTextEditorToggleButton
-                size={size}
-                label={t('heading')}
+              <PortableTextEditorHeadingToggle
                 isActive={isHeadingActive}
-                onToggle={() =>
-                  toggleStyle(
-                    isHeadingActive
-                      ? RICH_TEXT_STYLE.NORMAL
-                      : RICH_TEXT_STYLE.H2,
-                  )
-                }
+                size={size}
               />
             </>
           )}
-          {hasLists && <Toolbar.Separator className={divider()} />}
-          {hasBulletList && (
-            <PortableTextEditorToggleButton
-              size={size}
-              label={t('bulletList')}
-              isActive={isBulletListActive}
-              onToggle={() => toggleListItem(RICH_TEXT_LIST.BULLET)}
-            />
-          )}
-          {hasNumberedList && (
-            <PortableTextEditorToggleButton
-              size={size}
-              label={t('numberedList')}
-              isActive={isNumberedListActive}
-              onToggle={() => toggleListItem(RICH_TEXT_LIST.NUMBER)}
-            />
-          )}
+          {hasLength(rowLists) && <Toolbar.Separator className={divider()} />}
+          <PortableTextEditorFormatToggles toggles={rowLists} size={size} />
           {hasLink && (
             <>
               <Toolbar.Separator className={divider()} />

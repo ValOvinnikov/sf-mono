@@ -2,6 +2,7 @@ import { ContentLanguages } from '@platform/components/features/content-editor/c
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
@@ -12,6 +13,8 @@ import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-ti
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
+import { contentListRowVariants } from './content-list-row-variants';
+
 export type TContentListRowProps = {
   row: TContentListRow;
   target: TContentListTarget;
@@ -20,21 +23,43 @@ export type TContentListRowProps = {
 export const ContentListRow = ({ row, target }: TContentListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
-  const { id, type, title, status, languages, updatedAt, href } = row;
+  const {
+    id,
+    type,
+    title,
+    status,
+    languages,
+    updatedAt,
+    href,
+    publishedAt,
+    topicTitle,
+  } = row;
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
+  const hasTopic = target.section === CONTENT_SECTION.POSTS;
+  const { title: titleClass, muted } = contentListRowVariants();
 
   return (
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
-        <TextLink href={href}>{shownTitle}</TextLink>
+        <span className={titleClass()}>
+          <TextLink href={href}>
+            {title ?? <span className={muted()}>{shownTitle}</span>}
+          </TextLink>
+          <SampleBadge documentId={id} />
+        </span>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>
-        <ContentStatusBadge status={status} />
+        <ContentStatusBadge status={status} publishedAt={publishedAt} />
       </DataTableShell.Cell>
       {hasKind && (
         <DataTableShell.Cell column={CONTENT_LIST_COLUMN.KIND}>
           {t(`kinds.${type}`)}
+        </DataTableShell.Cell>
+      )}
+      {hasTopic && (
+        <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TOPIC}>
+          {topicTitle ?? <span className={muted()}>{t('noTopic')}</span>}
         </DataTableShell.Cell>
       )}
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.LANGUAGES}>

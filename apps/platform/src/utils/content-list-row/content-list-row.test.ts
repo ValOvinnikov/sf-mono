@@ -1,7 +1,12 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
+  MOCK_BEFORE_SCHEDULED_AT,
+  MOCK_SCHEDULED_AT,
+  MOCK_TOPIC_ID,
+  MOCK_TOPIC_TITLE,
   mockLocalizedString,
 } from '@platform/testing/content-editor/fixtures';
 import {
@@ -26,6 +31,10 @@ const toRows = (rows: ReturnType<typeof mockContentListRow>[]) =>
   toContentListRows(rows, MOCK_LANGUAGES, mockContentDocumentHref);
 
 describe(toContentListRows, () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('lists each document with its title, status and editor link', () => {
     const [row] = toRows([
       mockContentListRow({ hasDraft: true, hasPublished: true }),
@@ -45,6 +54,32 @@ describe(toContentListRows, () => {
     ]);
 
     expect(row?.title).toBe(MOCK_LINK_TITLE);
+  });
+
+  it('reads a post dated ahead as scheduled, with its topic’s title', () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: MOCK_BEFORE_SCHEDULED_AT });
+
+    const [row] = toContentListRows(
+      [
+        mockContentListRow({
+          hasDraft: false,
+          hasPublished: true,
+          values: {
+            [CONTENT_LIST_VALUE.PUBLISHED_AT]: MOCK_SCHEDULED_AT.toISOString(),
+            [CONTENT_LIST_VALUE.TOPIC_ID]: MOCK_TOPIC_ID,
+          },
+        }),
+      ],
+      MOCK_LANGUAGES,
+      mockContentDocumentHref,
+      { [MOCK_TOPIC_ID]: MOCK_TOPIC_TITLE },
+    );
+
+    expect(row).toMatchObject({
+      status: CONTENT_DOCUMENT_STATUS.SCHEDULED,
+      publishedAt: MOCK_SCHEDULED_AT,
+      topicTitle: MOCK_TOPIC_TITLE,
+    });
   });
 
   it('leaves a blank title for the untitled wording', () => {

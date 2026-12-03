@@ -5,7 +5,7 @@ import { createRouterStub } from './router-stub';
 
 type TRouter = ReturnType<typeof useRouter>;
 
-export const mockRouter = (overrides: Partial<TRouter> = {}): TRouter => {
+const mockRouter = (overrides: Partial<TRouter> = {}): TRouter => {
   const router = { ...createRouterStub(), ...overrides } as unknown as TRouter;
 
   vi.mocked(useRouter).mockReturnValue(router);
@@ -19,4 +19,12 @@ export const mockRouterRefresh = (
   mockRouter({ refresh });
 
   return refresh;
+};
+
+export const mockRouterPush = (
+  push: Mock<TRouter['push']> = vi.fn(),
+): Mock<TRouter['push']> => {
+  mockRouter({ push });
+
+  return push;
 };

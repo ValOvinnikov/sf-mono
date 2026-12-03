@@ -15,9 +15,7 @@ import { EmbedModule } from '@web/modules/embed/embed-module';
 import { FaqModule } from '@web/modules/faq/faq-module';
 import { FeatureHighlightsModule } from '@web/modules/feature-highlights/feature-highlights-module';
 import { FeatureListModule } from '@web/modules/feature-list/feature-list-module';
-import { HeroBlogModule } from '@web/modules/hero-blog/hero-blog-module';
-import { HeroProfileModule } from '@web/modules/hero-profile/hero-profile-module';
-import { HeroStatementModule } from '@web/modules/hero-statement/hero-statement-module';
+import { HERO_MODULE_MAP } from '@web/modules/hero-module-map';
 import { LogoWallModule } from '@web/modules/logo-wall/logo-wall-module';
 import {
   renderHeroModule,
@@ -42,9 +40,7 @@ import {
 } from './landing-page-layout';
 
 const LANDING_MAP: Partial<Record<TPageLandingType, TModuleComponent>> = {
-  module_heroBlog: HeroBlogModule,
-  module_heroProfile: HeroProfileModule,
-  module_heroStatement: HeroStatementModule,
+  ...HERO_MODULE_MAP,
   module_content: ContentModule,
   module_cta: CtaModule,
   module_newsletter: NewsletterModule,

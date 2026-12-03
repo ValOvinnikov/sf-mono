@@ -1,5 +1,6 @@
 import type { TTaxonomyKind } from '@shinefold/config';
 import type { TModule } from '@shinefold/service';
+import type { THeadingLevel } from '@shinefold/ui/lib/react';
 import {
   MODULE_RENDERER_LOG,
   MODULE_SLOT_TEST_ID,
@@ -93,14 +94,28 @@ export const renderModules = ({
   );
 };
 
+export interface IHeroModuleComponentProps {
+  id: string;
+  headingLevel?: THeadingLevel;
+}
+
+type THeroModuleMap = Partial<
+  Record<
+    string,
+    (props: IHeroModuleComponentProps) => ReactNode | Promise<ReactNode>
+  >
+>;
+
 export interface IRenderHeroModuleProps {
   hero: TModule;
-  map: TModuleMap;
+  map: THeroModuleMap;
+  headingLevel?: THeadingLevel;
 }
 
 export const renderHeroModule = async ({
   hero,
   map,
+  headingLevel,
 }: IRenderHeroModuleProps): Promise<ReactNode> => {
   const Component = map[hero.type];
 
@@ -111,7 +126,7 @@ export const renderHeroModule = async ({
 
   if (!(await isModuleEntitled(hero.type))) return null;
 
-  const heroNode = await Component({ id: hero.id });
+  const heroNode = await Component({ id: hero.id, headingLevel });
   if (isNullish(heroNode)) return heroNode;
 
   return <PreviewModuleFrame moduleId={hero.id}>{heroNode}</PreviewModuleFrame>;

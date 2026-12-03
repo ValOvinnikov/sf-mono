@@ -1,7 +1,7 @@
 ---
 title: Posts
 status: built
-layers: [studio, service, ui, web, db]
+layers: [studio, service, ui, web, db, platform-app]
 code:
   - packages/studio/src/schema-types/documents/pages/post/**
   - packages/service/src/features/pages/post/**
@@ -25,18 +25,18 @@ epics: [2682, 1880]
 
 ## What it does
 
-A post is an article written in the Studio: a heading and lead, an optional hero image, a rich-text body, an author, one topic, up to six tags and a publish date. Each post renders at `/blog/{slug}` with a byline, reading time, share and bookmark actions, a table of contents for longer pieces, tag chips, and any modules the editor adds below the article. Posts with a future publish date stay hidden everywhere until that date passes.
+A post is an article written in the Studio: a heading and lead, an optional hero image, a rich-text body, an author, one topic, up to six tags and a publish date. Each post renders at `/blog/{slug}` with a byline, reading time, share and bookmark actions, a table of contents for longer pieces, tag chips, its template's hero above the article, and its template's and its own modules below it. Posts with a future publish date stay hidden everywhere until that date passes.
 
 ## Surfaces and routes
 
 - **Public** — `/blog/{slug}` (`BlogPostPage`). Posts also feed the listing modules on every other page, the site and tag RSS feeds, the sitemap, and the [bookmarks](./bookmarks.md) page.
 - **Studio** — Pages → Blog → Post Page, listed by language. Each post is a translated document; translations of one post are linked through `translation.metadata`.
-- No platform surface.
+- **Platform** — for a site whose content is in Postgres, Content → Posts lists every post with its status (Scheduled for one dated ahead), topic, languages and last update, starts a new post in the site's default language and duplicates one without its address, publish date or summary ([content-editor](./content-editor.md#the-list)).
 
 ## Data
 
 - `page_post` fields: `language`, `title` (internal), `slug`, `headingBlock` (the public title is `heading`, the lead/excerpt is `supportingText`), `contentAlignment`, `heroImage` (`imageWithAlt`, optional), `content` (`articleText`, required), `featured` (boolean), `author` (→ `person`, required), `topic` (→ `blog_topic`, required), `tags` (→ `blog_tag`, at most 6, unique), `modules` (references), `publishedAt` (required datetime), `postTakeaways` (optional) and `seo`.
-- A post has no template. Its `modules[]` accepts `module_postRelated` (at most one), `module_postLatest`, `module_taxonomyList`, `module_cta` and `module_newsletter`.
+- A post may use an optional `template_post`: its hero renders above the article as an `<h2>` (the post title keeps the `<h1>`), its modules after the article, then the post's own. Its `modules[]` accepts `module_postRelated` (at most one), `module_postLatest`, `module_taxonomyList`, `module_cta` and `module_newsletter`.
 - Derived in GROQ or the transformer: reading time from a word count of the body's text blocks, and `translations` for the language switcher.
 - `postTakeaways.summary` is the post's short rich-text summary; one with no text is treated as none (see [skim-pipeline](./skim-pipeline.md)).
 - Neon: `bookmarks` rows reference posts by Sanity id; deleting or unpublishing a post removes them through the revalidation webhook.

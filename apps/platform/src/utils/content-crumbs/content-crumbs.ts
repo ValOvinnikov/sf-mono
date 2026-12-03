@@ -3,6 +3,7 @@ import {
   CONTENT_SECTION,
   CONTENT_SEGMENT,
 } from '@platform/constants/content-editor';
+import { CONTENT_NAV_SECTIONS } from '@platform/constants/content-nav';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type { TMaybeUndefined } from '@shinefold/config';
@@ -16,6 +17,14 @@ export const contentSectionsBase = (
   moreHref.endsWith(MORE_SUFFIX)
     ? moreHref.slice(0, -CONTENT_SECTION.MORE.length)
     : undefined;
+
+export const contentNavSectionAt = (base: string, pathname: string) => {
+  const [section] = pathname.slice(base.length).split('/');
+
+  return CONTENT_NAV_SECTIONS.find(
+    (candidate) => candidate.section === section,
+  );
+};
 
 type TContentCrumbsInput = {
   pathname: string;
@@ -43,8 +52,10 @@ export const contentCrumbs = ({
     return [{ label: moreLabel }];
   }
 
-  if (section === CONTENT_SECTION.PAGES || section === CONTENT_SECTION.MEDIA) {
-    return [{ label: contentSectionName(tContentEditor, section) }];
+  const navSection = contentNavSectionAt(base, pathname);
+
+  if (navSection) {
+    return [{ label: contentSectionName(tContentEditor, navSection.section) }];
   }
 
   return [

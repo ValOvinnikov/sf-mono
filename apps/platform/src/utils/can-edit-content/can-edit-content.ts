@@ -1,4 +1,4 @@
-import { CONTENT_EDITOR_ROLES } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_ROLES } from '@platform/constants/content-editor-roles';
 import type { TContentSource, TMembershipRole } from '@shinefold/db/constants';
 import { isPostgresContentSource } from '@shinefold/db/utils/content-source/content-source';
 

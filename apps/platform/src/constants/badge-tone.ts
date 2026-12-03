@@ -6,4 +6,5 @@ export const BADGE_TONE = {
   NEUTRAL: 'neutral',
   BRAND: 'brand',
   PLAN: 'plan',
+  SCHEDULED: 'scheduled',
 } as const;

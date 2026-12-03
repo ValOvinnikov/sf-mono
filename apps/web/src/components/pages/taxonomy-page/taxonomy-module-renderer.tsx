@@ -10,7 +10,7 @@ import { PageHeading } from '@web/components/shared/page-heading';
 import { ContentModule } from '@web/modules/content/content-module';
 import { CtaModule } from '@web/modules/cta/cta-module';
 import { FaqModule } from '@web/modules/faq/faq-module';
-import { HeroBlogModule } from '@web/modules/hero-blog/hero-blog-module';
+import { HERO_MODULE_MAP } from '@web/modules/hero-module-map';
 import {
   renderHeroModule,
   renderModules,
@@ -26,7 +26,7 @@ import type { ReactNode } from 'react';
 type TTaxonomyModuleType = TPageTagType | TPageTopicType;
 
 const TAXONOMY_MAP: Partial<Record<TTaxonomyModuleType, TModuleComponent>> = {
-  module_heroBlog: HeroBlogModule,
+  ...HERO_MODULE_MAP,
   module_postList: PostListModule,
   module_postLatest: PostLatestModule,
   module_taxonomyList: TaxonomyListModule,

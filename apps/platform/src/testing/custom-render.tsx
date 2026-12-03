@@ -2,7 +2,6 @@ import { ToastProvider } from '@platform/context/toast-provider';
 import { UnsavedChangesProvider } from '@platform/context/unsaved-changes-provider';
 import messages from '@platform/i18n/messages/en.json';
 import { LOCALE_ISO_CODES } from '@shinefold/config';
-import type { IWithChildren } from '@shinefold/config/react';
 import {
   act,
   render as rtlRender,
@@ -12,26 +11,21 @@ import {
   type RenderOptions,
   type RenderResult,
 } from '@testing-library/react';
-import { NextIntlClientProvider } from 'next-intl';
-import {
-  createElement,
-  type ComponentProps,
-  type ComponentType,
-  type ReactNode,
-} from 'react';
+import { type IntlError, NextIntlClientProvider } from 'next-intl';
+import { createElement, type ComponentType, type ReactNode } from 'react';
 
 type TRenderOpts = Omit<RenderOptions, 'wrapper'>;
 
-type TAppProvidersProps = IWithChildren & {
-  onIntlError?: ComponentProps<typeof NextIntlClientProvider>['onError'];
+const throwIntlError = (error: IntlError) => {
+  throw error;
 };
 
 // Client renders need the real intl provider, as every page gets from `[locale]/layout.tsx`.
-export const AppProviders = ({ children, onIntlError }: TAppProvidersProps) => (
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <NextIntlClientProvider
     locale={LOCALE_ISO_CODES.EN}
     messages={messages}
-    onError={onIntlError}
+    onError={throwIntlError}
   >
     <ToastProvider>
       <UnsavedChangesProvider>{children}</UnsavedChangesProvider>

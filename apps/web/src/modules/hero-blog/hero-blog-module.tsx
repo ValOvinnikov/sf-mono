@@ -1,15 +1,15 @@
 import { service } from '@shinefold/service';
 import { HERO_BLOG_LOG } from '@web/constants/hero-blog';
+import type { IHeroModuleComponentProps } from '@web/modules/module-renderer';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { logger } from '@web/utils/logger/logger';
 
 import { HeroBlogModuleView } from './hero-blog-module-view';
 
-export interface IHeroBlogModuleProps {
-  id: string;
-}
-
-export const HeroBlogModule = async ({ id }: IHeroBlogModuleProps) => {
+export const HeroBlogModule = async ({
+  id,
+  headingLevel,
+}: IHeroModuleComponentProps) => {
   const { sanityContext } = await getRequestContext();
   const result = await service.modules.heroBlog.v1.getHeroBlog(
     id,
@@ -33,5 +33,7 @@ export const HeroBlogModule = async ({ id }: IHeroBlogModuleProps) => {
     return null;
   }
 
-  return <HeroBlogModuleView id={id} module={data} />;
+  return (
+    <HeroBlogModuleView id={id} headingLevel={headingLevel} module={data} />
+  );
 };

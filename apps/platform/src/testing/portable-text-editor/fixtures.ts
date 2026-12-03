@@ -8,6 +8,7 @@ type TMockTextBlockOverrides = {
   listItem?: string;
   level?: number;
   marks?: string[];
+  style?: string;
 };
 
 export const mockTextBlock = ({
@@ -15,10 +16,11 @@ export const mockTextBlock = ({
   listItem,
   level = 1,
   marks = [],
+  style = RICH_TEXT_STYLE.NORMAL,
 }: TMockTextBlockOverrides = {}): TEmailTemplateBlock => ({
   _type: 'block',
   _key: faker.string.uuid(),
-  style: RICH_TEXT_STYLE.NORMAL,
+  style,
   ...(isUndefined(listItem) ? {} : { listItem, level }),
   children: [{ _type: 'span', _key: faker.string.uuid(), text, marks }],
 });

@@ -2,7 +2,10 @@
 
 import { Menu } from '@base-ui/react/menu';
 import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
-import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
+import {
+  MENU_SIDE_OFFSET,
+  menuSurfaceVariants,
+} from '@platform/components/shared/menu-surface';
 import { Spinner } from '@platform/components/shared/spinner';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
@@ -45,7 +48,11 @@ export const ContentRowMenu = ({
           control={<Menu.Trigger />}
         />
         <Menu.Portal>
-          <Menu.Positioner align="end" sideOffset={6} className={positioner()}>
+          <Menu.Positioner
+            align="end"
+            sideOffset={MENU_SIDE_OFFSET}
+            className={positioner()}
+          >
             <Menu.Popup aria-label={label} className={popup()}>
               <Menu.Item
                 className={item()}
