@@ -1,7 +1,7 @@
 import { SEED_QA_USERS_TOOL } from './qa-users';
 import { resetSitelessQaSession } from './reset-siteless-qa-user';
 
-const SITELESS_ONLY_FLAG = '--siteless-only';
+export const SITELESS_ONLY_FLAG = '--siteless-only';
 
 export async function runSitelessOnly(argv: string[]): Promise<boolean> {
   if (!argv.includes(SITELESS_ONLY_FLAG)) {

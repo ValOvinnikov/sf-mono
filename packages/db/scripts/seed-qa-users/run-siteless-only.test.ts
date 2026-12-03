@@ -1,9 +1,8 @@
 import { resetSitelessQaSession } from './reset-siteless-qa-user';
-import { runSitelessOnly } from './run-siteless-only';
+import { runSitelessOnly, SITELESS_ONLY_FLAG } from './run-siteless-only';
 
 vi.mock('./reset-siteless-qa-user');
 
-const MOCK_SITELESS_ONLY_FLAG = '--siteless-only';
 const MOCK_TENANT_FLAG = '--tenant=a.test';
 
 describe(runSitelessOnly, () => {
@@ -16,7 +15,7 @@ describe(runSitelessOnly, () => {
   it('resets the siteless user alone when the flag is present', async () => {
     vi.spyOn(console, 'table').mockImplementation(() => undefined);
 
-    expect(await runSitelessOnly([MOCK_SITELESS_ONLY_FLAG])).toBe(true);
+    expect(await runSitelessOnly([SITELESS_ONLY_FLAG])).toBe(true);
 
     expect(resetSitelessQaSession).toHaveBeenCalledOnce();
   });
@@ -30,7 +29,7 @@ describe(runSitelessOnly, () => {
     'refuses to combine the flag with %s and resets nothing',
     async (otherFlag) => {
       await expect(
-        runSitelessOnly([MOCK_SITELESS_ONLY_FLAG, otherFlag]),
+        runSitelessOnly([SITELESS_ONLY_FLAG, otherFlag]),
       ).rejects.toThrow('nothing was written');
 
       expect(resetSitelessQaSession).not.toHaveBeenCalled();
