@@ -14,6 +14,7 @@ import {
   isOutcomeSuccess,
   type TOutcome,
 } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
@@ -40,7 +41,7 @@ export const useNewContentFailureToast = () => {
     });
 };
 
-export const useNewContentDocument = (listPath: string) => {
+export const useNewContentDocument = (listPath: TMaybeUndefined<string>) => {
   const showFailure = useNewContentFailureToast();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -53,6 +54,7 @@ export const useNewContentDocument = (listPath: string) => {
       const result = await request();
 
       if (isOutcomeSuccess(result)) {
+        if (!listPath) return;
         const href = contentDocumentHref(listPath, result.id);
         if (isFramingRoute(href)) {
           loadDocument(href);

@@ -9,6 +9,7 @@ import {
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { loadPostSummary } from '@platform/server/content/load-post-summary';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
@@ -131,6 +132,10 @@ export const ContentEditorPage = async ({
       <PageEditorView
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
+        inPlaceActions={{
+          loadDocument: loadContentDocumentAction.bind(null, id, section),
+          saveDraft: saveContentDraftAction.bind(null, id, section),
+        }}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

@@ -17,7 +17,6 @@ export type TPaginationProps = {
   totalPages: number;
   focusGround?: TButtonVariants['focusGround'];
   hasStatus?: boolean;
-  isUnavailableStepHidden?: boolean;
 } & TPaginationTarget;
 
 export const Pagination = ({
@@ -27,7 +26,6 @@ export const Pagination = ({
   onPageChange,
   focusGround,
   hasStatus = true,
-  isUnavailableStepHidden = false,
 }: TPaginationProps) => {
   const t = useTranslations('pagination');
   const { root } = paginationVariants();
@@ -36,8 +34,6 @@ export const Pagination = ({
 
   const renderStep = (target: number, label: string) => {
     const isAvailable = target >= 1 && target <= totalPages;
-
-    if (!isAvailable && isUnavailableStepHidden) return null;
 
     if (isAvailable && pageHref) {
       return (
@@ -81,7 +77,10 @@ export const Pagination = ({
     >
       {renderStep(page - 1, t('previous'))}
       {hasStatus && (
-        <Text variant="meta">{t('status', { page, totalPages })}</Text>
+        <Text variant="meta">
+          {/* eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a catalogue key, not ARIA_ROLE.STATUS */}
+          {t('status', { page, totalPages })}
+        </Text>
       )}
       {renderStep(page + 1, t('next'))}
     </Root>

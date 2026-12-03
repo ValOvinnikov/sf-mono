@@ -1,8 +1,6 @@
+import { FOCUSABLE_SELECTOR } from '@platform/constants/focusable';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { useEffect, useRef } from 'react';
-
-const FOCUSABLE_SELECTOR =
-  'input, textarea, select, button, [tabindex]:not([tabindex="-1"])';
 
 export const useListRowFocus = (isOpen: boolean) => {
   const panelRef = useRef<TMaybeNull<HTMLDivElement>>(null);

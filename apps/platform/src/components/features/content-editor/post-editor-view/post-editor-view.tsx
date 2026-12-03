@@ -32,13 +32,16 @@ export const PostEditorView = ({
 }: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
   const postSummary = usePostSummary(summary, loaded.document._id);
+  const { publishContent } = actions;
   const postActions: typeof actions = {
     ...actions,
-    publishContent: async (input) => {
-      const result = await actions.publishContent(input);
-      if (isOutcomeSuccess(result)) void postSummary.reloadAfterPublish();
-      return result;
-    },
+    publishContent:
+      publishContent &&
+      (async (input) => {
+        const result = await publishContent(input);
+        if (isOutcomeSuccess(result)) void postSummary.reloadAfterPublish();
+        return result;
+      }),
     loadDraft: async () => {
       const result = await actions.loadDraft();
       if (isOutcomeSuccess(result)) void postSummary.reload();

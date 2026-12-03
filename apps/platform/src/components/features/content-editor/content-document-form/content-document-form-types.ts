@@ -8,7 +8,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 
 export type TContentDocumentActions = {
   saveDraft: TSaveContentDraft;
-  publishContent: TPublishContent;
+  publishContent?: TPublishContent;
   moveToTrash?: () => Promise<TContentTrashResult>;
 };
 
