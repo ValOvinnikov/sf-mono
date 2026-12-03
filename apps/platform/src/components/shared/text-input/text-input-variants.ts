@@ -18,7 +18,11 @@ export const textInputVariants = tv({
   variants: {
     appearance: {
       [FIELD_APPEARANCE.DEFAULT]: '',
-      [FIELD_APPEARANCE.WIZARD]: 'md:h-10 md:px-3 md:py-0 md:text-platform-14',
+      [FIELD_APPEARANCE.WIZARD]: 'md:px-3 md:py-0 md:text-platform-14',
+    },
+    isMultiline: {
+      true: '',
+      false: 'h-platform-control leading-6 md:leading-5',
     },
     isDisabled: {
       true: `${DISABLED_READONLY_SURFACE_CLASSES} text-platform-muted cursor-not-allowed`,
@@ -26,6 +30,9 @@ export const textInputVariants = tv({
     isReadOnly: {
       true: `${DISABLED_READONLY_SURFACE_CLASSES} text-platform-muted`,
     },
+  },
+  defaultVariants: {
+    isMultiline: false,
   },
 });
 

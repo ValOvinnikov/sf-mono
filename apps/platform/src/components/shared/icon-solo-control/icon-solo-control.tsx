@@ -41,7 +41,10 @@ export const IconSoloControl = ({
         <Trigger
           render={control}
           aria-label={ariaLabel}
-          className={iconSoloControlVariants({ class: className })}
+          className={iconSoloControlVariants({
+            isInToolbar: Boolean(stop),
+            class: className,
+          })}
           {...stop}
         >
           <Icon

@@ -37,6 +37,7 @@ export const Textarea = ({
       aria-describedby={describedBy}
       className={({ disabled }) =>
         textInputVariants({
+          isMultiline: true,
           isDisabled: disabled,
           isReadOnly,
           class: className,

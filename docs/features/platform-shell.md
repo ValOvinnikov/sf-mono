@@ -681,16 +681,34 @@ save still settles as the form's generic server error.
   disc. It is a `status` named by its label, which it can also show beside
   it.
 
+- Controls that share a row share a height, from two tokens in
+  `platform-theme.css`: the standard control height (`--platform-control`,
+  40px from `md`, 44px below) and the compact one
+  (`--platform-control-compact`, 36px from `md`, 44px below), read as
+  `h-platform-control` and `h-platform-control-compact`. A single-line text
+  field (`TextInput`, so every search field), a select, an `xl` button and a
+  list filter's strip take the standard height; a bar above a preview or a
+  list of sections takes the compact one — a compact select, an `lg` button,
+  the `COMPACT_STRIP` layout, Voice's section chips and text fields, and an
+  icon button inside a preview toolbar beside its 36px toggle groups. Text
+  fields set a whole line height (24px, 20px from `md`), so a field is a
+  whole 44 or 40px, and the list table's headers set 16px. Below `md` every
+  control in these rows is at least 44px; a strip's options stay 44px each,
+  so the strip is taller there. A control whose content is taller by design —
+  the language strip's two-line options, Look's glyph settings — keeps its
+  height, and the controls beside it are centred on it (Email's "Editing"
+  select beside the language strip).
 - A list filter or a view switch (a content list's status filter, the
-  Tenants Active / All toggle, the email preview's width and a content
-  document form's group tabs) is a `SegmentedControl` in its `STRIP` layout:
+  Tenants Active / All toggle and a content document form's group tabs) is a
+  `SegmentedControl` in its `STRIP` layout, and the email preview's width is
+  one in `COMPACT_STRIP`:
   one bordered strip at every width, never the two-column tiles a setting
   becomes below `lg`. When its options do not fit it scrolls sideways with a
   fade on each cut-off side and keeps the chosen option in view (the shared
   `useTrackScroll`, as `SegmentedRadioGroup`'s track does). Each option is at
-  least 44px tall below `lg`; from `lg` the strip is 40px, as tall as a
-  search field (whose 20px line height makes it a whole 40px), so the two sit
-  level in a toolbar. Settings — Look fields, the tenant plan and default
+  least 44px tall below `lg`; from `lg` the strip is the standard control
+  height (the compact one in `COMPACT_STRIP`), as tall as a search field, so
+  the two sit level in a toolbar. Settings — Look fields, the tenant plan and default
   language, the analytics tool and the upgrade choices — keep their layouts
   and their 36px strip from `lg`.
 

@@ -18,7 +18,9 @@ export const referenceComboboxVariants = tv({
       ),
       'has-[[data-invalid]]:border-platform-bad-line',
     ],
-    input: ['min-w-0 flex-1 bg-transparent py-[9px] outline-hidden'],
+    input: [
+      'min-w-0 flex-1 bg-transparent py-[9px] leading-6 outline-hidden md:leading-5',
+    ],
     kind: ['min-w-0 max-w-1/2 truncate text-platform-12 text-platform-muted'],
     trigger: [
       'flex size-8 shrink-0 items-center justify-center text-platform-muted',
