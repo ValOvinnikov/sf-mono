@@ -3318,7 +3318,8 @@
       "usedOn": "Se usa en",
       "notUsedYet": "Aún no se usa.",
       "deleteTitle": "¿Eliminar «{filename}»?",
-      "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar."
+      "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
+      "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },
     "focalPoint": {
       "label": "Punto focal",
