@@ -16,5 +16,5 @@ export async function insertTestQaTenant(
   );
   await mockMembership(db, { userId: owner.id, tenantId: tenant.id });
 
-  return { tenant, owner, ownerEmail };
+  return { tenant, owner };
 }

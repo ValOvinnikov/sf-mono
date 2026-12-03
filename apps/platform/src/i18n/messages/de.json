@@ -39,7 +39,8 @@
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
     "contentList": "Inhalte",
-    "contentSiteDetails": "Website-Details"
+    "contentSiteDetails": "Website-Details",
+    "contentMedia": "Medien"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -276,6 +277,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Hilfe",
+    "contentMedia": "Medien",
     "contentMore": "Mehr"
   },
   "navItemContent": {
@@ -3107,6 +3109,10 @@
   "contentEditor": {
     "moreTitle": "Weitere Inhalte",
     "sections": {
+      "media": {
+        "name": "Medien",
+        "description": "Bilder, die du überall auf deiner Website verwenden kannst."
+      },
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
@@ -3178,6 +3184,39 @@
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
+    },
+    "media": {
+      "title": "Medien",
+      "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
+      "upload": "Hochladen",
+      "searchLabel": "Suchen",
+      "sortLabel": "Sortieren",
+      "sorts": {
+        "NEWEST": "Neueste zuerst",
+        "OLDEST": "Älteste zuerst",
+        "NAME": "Name",
+        "LARGEST": "Größte zuerst"
+      },
+      "dropTitle": "Bilder hier ablegen",
+      "dropLimit": "Bis zu {size} pro Bild",
+      "dropToUpload": "Zum Hochladen ablegen",
+      "uploading": "Wird hochgeladen… {percent} %",
+      "processingUpload": "Wird verarbeitet…",
+      "dismiss": "Schließen",
+      "uploaded": "{filename} hochgeladen.",
+      "uploadFailed": "{filename} konnte nicht hochgeladen werden. Versuche es erneut.",
+      "showing": "{from, number}–{to, number} von {count, number}",
+      "emptyTitle": "Noch keine Bilder.",
+      "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
+      "noMatches": "Keine Bilder passen zu „{search}“.",
+      "updating": "Bilder werden aktualisiert…",
+      "detailsLabel": "Bilddetails",
+      "size": "Größe",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Hochgeladen",
+      "uploadedBy": "{date}, von {name}",
+      "backToMedia": "Zurück zu Medien"
     }
   },
   "contentList": {

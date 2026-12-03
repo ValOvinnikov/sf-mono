@@ -1,0 +1,120 @@
+'use client';
+
+import { MediaGrid } from '@platform/components/features/content-editor/media/media-grid';
+import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
+import { BackLink } from '@platform/components/shared/back-link';
+import { Button } from '@platform/components/shared/button';
+import { Card } from '@platform/components/shared/card';
+import { Icon } from '@platform/components/shared/icon';
+import { PageHeader } from '@platform/components/shared/page-header';
+import { PageStack } from '@platform/components/shared/page-stack';
+import { BUTTON_VARIANT } from '@platform/constants/button';
+import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
+import { ICON_SIZE } from '@platform/constants/icon';
+import {
+  ACCEPTED_MEDIA_TYPES,
+  MEDIA_PANEL_WIDTH_PX,
+  MEDIA_UPLOAD_INPUT_TEST_ID,
+} from '@platform/constants/media';
+import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
+import {
+  mediaListHref,
+  type TMediaListQuery,
+} from '@platform/utils/media-list-query/media-list-query';
+import { ICONS } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { useTranslations } from 'next-intl';
+import type { CSSProperties, ReactNode } from 'react';
+
+import { StorageCard } from './components/storage-card';
+import { mediaViewVariants } from './media-view-variants';
+import { useMediaViewUpload } from './use-media-view-upload';
+
+export type TMediaViewProps = {
+  library: Omit<TMediaLibrary, 'openImage'>;
+  listQuery: TMediaListQuery;
+  basePath: string;
+  archivedAt: TMaybeUndefined<Date>;
+  panel?: ReactNode;
+};
+
+export const MediaView = ({
+  library,
+  listQuery,
+  basePath,
+  archivedAt,
+  panel,
+}: TMediaViewProps) => {
+  const t = useTranslations('contentEditor.media');
+  const { tiles, total, totalPages, uploadLimits } = library;
+  const { gridUpload, chooseFiles, inputRef, handleChosen } =
+    useMediaViewUpload(uploadLimits);
+  const hasPanel = Boolean(panel);
+  const { columns, gridColumn, panelColumn, backLink } = mediaViewVariants({
+    hasPanel,
+  });
+  const columnsStyle = {
+    '--media-panel-width': `${MEDIA_PANEL_WIDTH_PX}px`,
+  } as CSSProperties;
+
+  return (
+    <PageStack>
+      <PageHeader
+        title={t('title')}
+        description={t('description')}
+        actions={
+          gridUpload && (
+            <Button
+              variant={BUTTON_VARIANT.PRIMARY}
+              focusGround={FOCUS_RING_GROUND.BG}
+              onClick={chooseFiles}
+            >
+              <Icon name={ICONS.UPLOAD} size={ICON_SIZE.XL} />
+              {t('upload')}
+            </Button>
+          )
+        }
+      />
+      {archivedAt && <ArchivedTenantNotice archivedAt={archivedAt} />}
+      <StorageCard />
+      <div className={columns()} style={columnsStyle}>
+        <div className={gridColumn()}>
+          <Card>
+            <Card.Body>
+              <MediaGrid
+                tiles={tiles}
+                total={total}
+                totalPages={totalPages}
+                listQuery={listQuery}
+                basePath={basePath}
+                upload={gridUpload}
+              />
+            </Card.Body>
+          </Card>
+        </div>
+        {hasPanel && (
+          <div className={panelColumn()}>
+            <BackLink
+              href={mediaListHref(basePath, { ...listQuery, image: undefined })}
+              className={backLink()}
+            >
+              {t('backToMedia')}
+            </BackLink>
+            {panel}
+          </div>
+        )}
+      </div>
+      {gridUpload && (
+        <input
+          ref={inputRef}
+          type="file"
+          multiple={true}
+          accept={ACCEPTED_MEDIA_TYPES.join(',')}
+          hidden={true}
+          onChange={handleChosen}
+          data-testid={MEDIA_UPLOAD_INPUT_TEST_ID}
+        />
+      )}
+    </PageStack>
+  );
+};

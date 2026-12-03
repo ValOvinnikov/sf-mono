@@ -1,4 +1,5 @@
 import {
+  CONTENT_SECTION,
   CONTENT_SEGMENT,
   type TContentSection,
 } from '@platform/constants/content-editor';
@@ -22,4 +23,7 @@ export const contentEditorRoutes = {
     section: TContentSection,
     documentId: string,
   ) => contentDocumentHref(tenantContent(tenantId, section), documentId),
+  dashboardMedia: () => dashboardContent(CONTENT_SECTION.MEDIA),
+  tenantMedia: (tenantId: string) =>
+    tenantContent(tenantId, CONTENT_SECTION.MEDIA),
 };

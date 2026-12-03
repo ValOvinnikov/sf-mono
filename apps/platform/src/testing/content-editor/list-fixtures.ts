@@ -90,6 +90,8 @@ export const mockContentListRow = (
   hasDraft: true,
   hasPublished: false,
   updatedAt: contentListFaker.date.past(),
+  createdAt: contentListFaker.date.past(),
+  updatedByName: undefined,
   translationGroupId: undefined,
   values: undefined,
   missingLanguages: undefined,

@@ -1,3 +1,5 @@
+import { CONTENT_LIST_SEARCH_PARAM } from '@platform/constants/content-list';
+import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
 import type { TValueOf } from '@shinefold/config/utils';
 
@@ -20,6 +22,23 @@ export const MEDIA_FILENAME_MAX_LENGTH = 200;
 
 // Fits the blur placeholder well under 1 KB as a WebP `data:` URL.
 export const MEDIA_BLUR_PLACEHOLDER_PX = 16;
+
+export const MEDIA_PAGE_SIZE = 60;
+
+export const MEDIA_GRID_SKELETON_TILES = 12;
+
+export const MEDIA_PANEL_WIDTH_PX = 380;
+
+export const MEDIA_SEARCH_INPUT_ID = 'media-search-input';
+
+export const MEDIA_LIST_SEARCH_PARAM = {
+  SEARCH: TEXT_INPUT_TYPE.SEARCH,
+  SORT: 'sort',
+  PAGE: CONTENT_LIST_SEARCH_PARAM.PAGE,
+  IMAGE: 'image',
+} as const;
+
+export const MEDIA_UPLOAD_INPUT_TEST_ID = 'media-upload-input';
 
 export const MEDIA_UPLOAD_PHASE = {
   UPLOADING: 'UPLOADING',

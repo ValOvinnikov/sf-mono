@@ -8,10 +8,7 @@ import { sha256Hex } from '@shinefold/utils/hash';
 // Matches Auth.js's default session maxAge.
 const QA_SESSION_LIFETIME_MS = 30 * DAY_MS;
 
-export async function createQaSession(
-  userId: string,
-  app: TAuthApp,
-): Promise<string> {
+async function createQaSession(userId: string, app: TAuthApp): Promise<string> {
   const sessionToken = crypto.randomUUID();
 
   await getDb()
