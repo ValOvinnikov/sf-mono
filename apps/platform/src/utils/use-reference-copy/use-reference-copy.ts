@@ -1,0 +1,26 @@
+'use client';
+
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
+import { useTranslations } from 'next-intl';
+
+type TReferenceCopy = {
+  kindOf: (type: string) => string;
+  titleOf: (candidate: TReferenceCandidate) => string;
+  targetName: (types: readonly string[], label: string) => string;
+};
+
+export const useReferenceCopy = (): TReferenceCopy => {
+  const tModel = useTranslations('contentModel');
+  const tEditor = useTranslations('contentEditor');
+  const kindOf = (type: string) => tModel(contentModelCopy.typeTitle(type));
+
+  return {
+    kindOf,
+    titleOf: ({ title, type }) =>
+      title ?? tEditor('untitled', { type: kindOf(type) }),
+    targetName: (types, label) =>
+      !hasArrayGotMultipleItems(types) && types[0] ? kindOf(types[0]) : label,
+  };
+};

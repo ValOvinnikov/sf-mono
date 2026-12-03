@@ -1,5 +1,6 @@
 import type { TPageTagIndexType } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
+import { PAGE_MODULES_EXPRESSION } from '@shinefold/service/shared/expressions/module/page-modules';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleFragment } from '@shinefold/service/shared/fragments/module/module';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
@@ -28,14 +29,7 @@ export const tagIndexPageQuery = q
       .project(moduleFragment)
       .as<TRawModule<TPageTagIndexType>>()
       .nullable(),
-    modules: sub
-      .field('template')
-      .deref()
-      .field('modules[]')
-      .deref()
-      .project(moduleFragment)
-      .as<TRawModule<TPageTagIndexType>[]>()
-      .nullable(),
+    modules: sub.raw<TRawModule<TPageTagIndexType>[]>(PAGE_MODULES_EXPRESSION),
     seo: sub.field('seo').project(seoFragment).notNull(),
     translations: pageLanguagesQuery('page_tagIndex'),
   }))

@@ -2,14 +2,16 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
-  MOCK_TEMPLATE_REFERENCE,
   mockIndexPageDocument,
   mockRawBlogPage,
   mockRawHeroRef,
   mockRawPostLatestRef,
+} from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
   mockTemplatedPageDocument,
   mockTemplateLayoutDocuments,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { evaluateGroqInLocale } from '@shinefold/service/testing/shared/groq';
 
 import { blogPageQuery } from './query';
@@ -18,7 +20,7 @@ faker.seed(6023);
 
 describe('blogPageQuery', () => {
   it.each([
-    ['with no modules set', mockRawBlogPage({ modules: null })],
+    ['with no modules set', mockRawBlogPage({ modules: [] })],
     ['with its hero slot set', mockRawBlogPage({ hero: mockRawHeroRef() })],
   ])('parses a blog page %s', (_, raw) => {
     expect(() => blogPageQuery.parse(raw)).not.toThrow();
@@ -61,7 +63,7 @@ describe('blogPageQuery', () => {
       ]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

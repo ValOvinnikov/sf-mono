@@ -3,16 +3,18 @@ import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
   MOCK_TAG_INDEX_HEADING,
-  MOCK_TEMPLATE_REFERENCE,
   mockIndexPageDocument,
   mockRawCtaRef,
   mockRawHeroRef,
   mockRawPostLatestRef,
   mockRawTagIndexPage,
   mockRawTaxonomyListRef,
+} from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
   mockTemplatedPageDocument,
   mockTemplateLayoutDocuments,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { mockRawHeadingBlock } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqInLocale } from '@shinefold/service/testing/shared/groq';
 
@@ -28,7 +30,7 @@ describe('tagIndexPageQuery', () => {
   it.each([
     [
       'with no hero or modules',
-      mockRawTagIndexPage({ hero: null, modules: null }),
+      mockRawTagIndexPage({ hero: null, modules: [] }),
     ],
     [
       'with a taxonomy list module alongside other modules',
@@ -85,7 +87,7 @@ describe('tagIndexPageQuery', () => {
       ]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

@@ -1,7 +1,6 @@
 import { faker } from '@faker-js/faker';
-import { HTTP_METHOD, HTTP_STATUS } from '@shinefold/config/constants';
+import { HTTP_STATUS } from '@shinefold/config/constants';
 import { errorResult, okResult } from '@shinefold/utils';
-import { isUndefined } from '@shinefold/utils/primitives';
 import {
   FETCH_FAILED_REASON,
   REVALIDATE_LOG,
@@ -11,6 +10,10 @@ import {
 import { REVALIDATE_SITE_CONFIG_LOG } from '@web/constants/revalidate-site-config';
 import { resolveTenantSitePaths } from '@web/server/revalidate/resolve-tenant-site-paths/resolve-tenant-site-paths';
 import { expireProxyTenantCache } from '@web/server/tenant/proxy-tenant-cache/proxy-tenant-cache';
+import {
+  mockBearerRequest,
+  toBearerAuthorization,
+} from '@web/testing/server/bearer-secret/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_OTHER_TENANT_ID,
@@ -59,11 +62,10 @@ vi.mock(
   () => ({ resolveTenantSitePaths: vi.fn() }),
 );
 
-const AUTHORIZATION_HEADER = 'authorization';
 const MOCK_REVALIDATE_URL = faker.internet.url();
 const MOCK_REVALIDATE_SECRET = faker.string.alphanumeric(32);
 const MOCK_WRONG_SECRET = faker.string.alphanumeric(32);
-const BEARER_SECRET = `Bearer ${MOCK_REVALIDATE_SECRET}`;
+const BEARER_SECRET = toBearerAuthorization(MOCK_REVALIDATE_SECRET);
 const MALFORMED_JSON_BODY = faker.lorem.word();
 const MOCK_TENANT_PATHS = [
   faker.system.directoryPath(),
@@ -79,17 +81,8 @@ const tagsForTenant = (tenantId: string): string[] => [
 const purgedTags = (): unknown[] =>
   revalidateTagMock.mock.calls.map(([tag]) => tag);
 
-const makeRequest = (authorization?: string, body?: string): Request => {
-  const headers = new Headers();
-  if (!isUndefined(authorization)) {
-    headers.set(AUTHORIZATION_HEADER, authorization);
-  }
-  return new Request(MOCK_REVALIDATE_URL, {
-    method: HTTP_METHOD.POST,
-    headers,
-    body,
-  });
-};
+const makeRequest = (authorization?: string, body?: string): Request =>
+  mockBearerRequest({ url: MOCK_REVALIDATE_URL, authorization, body });
 
 describe(POST, () => {
   beforeEach(() => {
@@ -230,7 +223,7 @@ describe(POST, () => {
   it.each([
     {
       case: 'the secret is wrong',
-      authorization: `Bearer ${MOCK_WRONG_SECRET}`,
+      authorization: toBearerAuthorization(MOCK_WRONG_SECRET),
     },
     { case: 'the authorization header is missing', authorization: undefined },
     {

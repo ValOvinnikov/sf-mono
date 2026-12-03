@@ -2,11 +2,18 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
-  MOCK_HERO_MODULE_ID,
-  MOCK_POST_LATEST_MODULE_ID,
+  mockRawCtaRef,
+  mockRawFaqRef,
+  mockRawHeroRef,
   mockRawHomePage,
+  mockRawPostLatestRef,
 } from '@shinefold/service/testing/pages/fixtures';
-import { mockReference } from '@shinefold/service/testing/shared/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockModuleReferences,
+  mockTemplatedPageDocument,
+  mockTemplateLayoutDocuments,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { evaluateGroqExpression } from '@shinefold/service/testing/shared/groq';
 
 import { homePageQuery } from './query';
@@ -18,7 +25,6 @@ const MOCK_EN_HOME_ID = faker.string.uuid();
 const MOCK_NL_HOME_ID = faker.string.uuid();
 const MOCK_EN_HEADING = faker.lorem.words(2);
 const MOCK_NL_HEADING = faker.lorem.words(3);
-const MOCK_TEMPLATE_ID = faker.string.uuid();
 const MOCK_META_TITLE = faker.lorem.words(2);
 
 function run(dataset: unknown[], locale: string): Promise<unknown> {
@@ -104,28 +110,24 @@ describe('homePageQuery', () => {
   });
 
   describe('template layout', () => {
-    function mockHomeDocument(id: string, language: string, template?: string) {
-      return {
+    function mockHomeDocument(
+      id: string,
+      language: string,
+      fields: Record<string, unknown> = {},
+    ) {
+      return mockTemplatedPageDocument({
         _id: id,
         _type: 'page_home',
         language,
         headingBlock: { heading: id },
-        ...(template ? { template: mockReference(template) } : {}),
-      };
+        ...fields,
+      });
     }
 
-    const dataset = [
-      mockHomeDocument(MOCK_EN_HOME_ID, EN, MOCK_TEMPLATE_ID),
-      mockHomeDocument(MOCK_NL_HOME_ID, NL, MOCK_TEMPLATE_ID),
-      {
-        _id: MOCK_TEMPLATE_ID,
-        _type: 'template_home',
-        hero: mockReference(MOCK_HERO_MODULE_ID),
-        modules: [mockReference(MOCK_POST_LATEST_MODULE_ID, { _key: 'a' })],
-      },
-      { _id: MOCK_HERO_MODULE_ID, _type: 'module_heroBlog' },
-      { _id: MOCK_POST_LATEST_MODULE_ID, _type: 'module_postLatest' },
-    ];
+    const templated = { template: MOCK_TEMPLATE_REFERENCE };
+    const templateDocuments = mockTemplateLayoutDocuments({
+      _type: 'template_home',
+    });
 
     it.each([
       [EN, MOCK_EN_HOME_ID],
@@ -133,26 +135,49 @@ describe('homePageQuery', () => {
     ])(
       'resolves the %s Home with its id and its template hero and modules',
       async (locale, id) => {
-        const result = await run(dataset, locale);
+        const result = await run(
+          [
+            mockHomeDocument(MOCK_EN_HOME_ID, EN, templated),
+            mockHomeDocument(MOCK_NL_HOME_ID, NL, templated),
+            ...templateDocuments,
+          ],
+          locale,
+        );
 
         expect(result).toHaveProperty('_id', id);
-        expect(result).toHaveProperty('hero', {
-          _id: MOCK_HERO_MODULE_ID,
-          _type: 'module_heroBlog',
-        });
-        expect(result).toHaveProperty('modules', [
-          { _id: MOCK_POST_LATEST_MODULE_ID, _type: 'module_postLatest' },
-        ]);
+        expect(result).toHaveProperty('hero', mockRawHeroRef());
+        expect(result).toHaveProperty('modules', [mockRawPostLatestRef()]);
       },
     );
 
-    it('resolves no hero and no modules for a Home without a template', async () => {
-      const dataset = [mockHomeDocument(MOCK_EN_HOME_ID, EN)];
+    it('resolves the template hero and modules, then the Home own modules', async () => {
+      const result = await run(
+        [
+          mockHomeDocument(MOCK_EN_HOME_ID, EN, {
+            ...templated,
+            modules: mockModuleReferences([mockRawFaqRef()]),
+          }),
+          ...mockTemplateLayoutDocuments({
+            _type: 'template_home',
+            modules: [mockRawCtaRef()],
+          }),
+          mockRawFaqRef(),
+        ],
+        EN,
+      );
 
-      const result = await run(dataset, EN);
+      expect(result).toHaveProperty('hero', mockRawHeroRef());
+      expect(result).toHaveProperty('modules', [
+        mockRawCtaRef(),
+        mockRawFaqRef(),
+      ]);
+    });
+
+    it('resolves no hero and no modules for a Home without a template', async () => {
+      const result = await run([mockHomeDocument(MOCK_EN_HOME_ID, EN)], EN);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 });

@@ -3231,6 +3231,19 @@
     "lock": {
       "NOT_ON_PLAN": "Je abonnement bevat dit niet.",
       "FEATURE_OFF": "Zet dit aan bij Functies om het te gebruiken."
+    },
+    "reference": {
+      "choose": "{type} kiezen",
+      "add": "{type} toevoegen",
+      "remove": "{title} verwijderen",
+      "removeDeleted": "Verwijderd item weghalen",
+      "clear": "Wissen",
+      "noMatch": "Geen {type} gevonden voor ‘{search}’.",
+      "noCandidates": "Nog niets om te kiezen ({type}).",
+      "loading": "Laden…",
+      "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",
+      "deleted": "Het gekoppelde item ({type}) is verwijderd",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3551,6 +3564,45 @@
           "help": "Een optionele regel onder de kop."
         }
       }
+    },
+    "page_home": {
+      "title": "Startpagina"
+    },
+    "page_landing": {
+      "title": "Landingspagina"
+    },
+    "page_post": {
+      "title": "Bericht"
+    },
+    "page_postIndex": {
+      "title": "Berichtenoverzicht"
+    },
+    "page_topic": {
+      "title": "Onderwerppagina"
+    },
+    "page_topicIndex": {
+      "title": "Onderwerpenoverzicht"
+    },
+    "page_tag": {
+      "title": "Tagpagina"
+    },
+    "page_tagIndex": {
+      "title": "Tagoverzicht"
+    },
+    "page_privacyIndex": {
+      "title": "Privacyoverzicht"
+    },
+    "page_privacyDocument": {
+      "title": "Privacypagina"
+    },
+    "page_legalIndex": {
+      "title": "Juridisch overzicht"
+    },
+    "page_legalDocument": {
+      "title": "Juridische pagina"
+    },
+    "page_cookieStatement": {
+      "title": "Cookieverklaring"
     },
     "groups": {
       "CONTENT": "Inhoud",
