@@ -23,6 +23,7 @@ export type TContentEditorPageProps = {
   section: TEditableContentSection;
   documentId: string;
   listHref: string;
+  previewHref?: string;
 };
 
 export const ContentEditorPage = async ({
@@ -30,6 +31,7 @@ export const ContentEditorPage = async ({
   section,
   documentId,
   listHref,
+  previewHref,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
   const [
@@ -51,7 +53,7 @@ export const ContentEditorPage = async ({
     getTranslations('navSections'),
     getTranslations('contentEditor'),
   ]);
-  const viewProps = {
+  const form = {
     loaded,
     actions: {
       saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
@@ -60,6 +62,9 @@ export const ContentEditorPage = async ({
     context,
     references: { tenantId: id, documents: referencedDocuments },
     site: { address: primaryDomain, currency: siteCurrency },
+  };
+  const viewProps = {
+    form,
     archivedAt,
     back: {
       href: listHref,
@@ -74,19 +79,23 @@ export const ContentEditorPage = async ({
     return <ContentEditorView {...viewProps} />;
   }
 
-  const [{ moduleUses, pageAddresses, hasTemplate, templateSections }, t] =
-    await Promise.all([
-      loadPageEditor(tenant, loaded.document),
-      getTranslations('pageEditor'),
-    ]);
+  const [
+    { moduleUses, pageAddresses, hasTemplate, templateSections, siteColorMode },
+    t,
+  ] = await Promise.all([
+    loadPageEditor(tenant, loaded.document),
+    getTranslations('pageEditor'),
+  ]);
 
   return (
     <ContentEditorView
       {...viewProps}
-      site={{ ...viewProps.site, pageAddresses }}
+      form={{ ...form, site: { ...form.site, pageAddresses } }}
+      previewHref={previewHref}
     >
       <PageEditorView
         moduleUses={moduleUses}
+        siteColorMode={siteColorMode}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

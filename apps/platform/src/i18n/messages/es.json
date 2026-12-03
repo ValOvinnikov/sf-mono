@@ -3279,7 +3279,8 @@
         "seePlans": "Ver planes"
       }
     },
-    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar."
+    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "openPreview": "Abrir vista previa"
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3376,6 +3377,11 @@
     "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
     "details": "Detalles de la página",
     "searchAndSharing": "Búsqueda y compartir"
+  },
+  "contentPreview": {
+    "heading": "Vista previa · borrador",
+    "frameTitle": "Vista previa de {title}",
+    "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },
   "templateSectionsCard": {
     "title": "De la plantilla",

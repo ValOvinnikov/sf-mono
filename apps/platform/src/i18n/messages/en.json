@@ -3279,7 +3279,8 @@
         "seePlans": "See plans"
       }
     },
-    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited."
+    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "openPreview": "Open preview"
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3376,6 +3377,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Page details",
     "searchAndSharing": "Search and sharing"
+  },
+  "contentPreview": {
+    "heading": "Preview · draft",
+    "frameTitle": "Preview of {title}",
+    "note": "The real site, reading your draft. Readers see it after you publish."
   },
   "templateSectionsCard": {
     "title": "From the template",

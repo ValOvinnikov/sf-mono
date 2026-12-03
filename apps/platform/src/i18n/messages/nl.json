@@ -3279,7 +3279,8 @@
         "seePlans": "Abonnementen bekijken"
       }
     },
-    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken."
+    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
+    "openPreview": "Voorbeeld openen"
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3376,6 +3377,11 @@
     "sectionCount": "{count, plural, one {# sectie} other {# secties}}",
     "details": "Paginagegevens",
     "searchAndSharing": "Zoeken en delen"
+  },
+  "contentPreview": {
+    "heading": "Voorbeeld · concept",
+    "frameTitle": "Voorbeeld van {title}",
+    "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",

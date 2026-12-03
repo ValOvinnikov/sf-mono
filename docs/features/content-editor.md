@@ -246,6 +246,39 @@ announced; a refused save puts it back and shows a toast.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
+- Beside the form from `lg`, sticky as the form scrolls, sits the preview
+  (`content-preview-pane/`): the real site reading the draft, framed. Below
+  `lg`, `ViewTabs` "Edit" and "Preview" show one at a time. The pane, titled
+  "Preview · draft", takes the id of the page to show, so another editor can
+  pass one. It asks `resolveContentPreviewAction`
+  (`server/content/`, `requireContentEditor`) for a freshly signed frame
+  address through `resolveDraftPreview`; a refusal shows the draft-preview
+  refusal (`components/shared/draft-preview-refusal/`, shared with the
+  preview page) in place of the frame. Its toolbar offers Desktop and Phone,
+  and Light and Dark, or only the mode the site's Look fixes
+  (`LOCKED_PREVIEW_MODE`, from the site config `load-page-editor.ts` reads).
+  The note under it reads "The real site, reading your draft. Readers see it
+  after you publish." A page in another live language previews at its own
+  language's address; one in a language that is off shows the refusal.
+- The pane talks to the frame with `postMessage` through
+  `use-preview-frame-messages.ts`, posting only to the site's origin and
+  accepting only the frame's loaded message from it, in the preview frame
+  vocabulary of `@shinefold/config`. After a save succeeds, at most once
+  every 2 seconds (`PREVIEW_REFRESH_INTERVAL_MS`), it asks for a fresh
+  address and posts refresh, so the frame moves to the latest draft without
+  jumping to the top and outlives the five-minute token. On loaded it posts
+  the colour mode and the focus. A focused module is outlined in
+  `platform-highlight`, read from the platform's theme; no focus posts an
+  empty one. The pane's `focusedModuleId` is what a section opened in place
+  sets.
+- "Open preview" opens the preview page in a new tab: in the header between
+  `md` and `lg`, and in the phone publish bar beside Publish.
+- The page editor routes, dashboard and operator, are in
+  `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
+  that frames any secure site; every other content route keeps the
+  site-wide one. Each refresh signs a token and makes one uncached draft
+  render on the site: at most one every 2 seconds per open editor while
+  someone types, none while idle.
 
 ### Saving
 
@@ -668,6 +701,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
+- `apps/platform/src/components/features/content-editor/content-preview-pane/`
+- `apps/platform/src/server/content/resolve-content-preview-action.ts`
 - `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
@@ -684,7 +719,7 @@ Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
-cards, template card and their loaders, the form
+cards, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
 candidate action and filters, the catalogue's completeness, the media upload's
 token route, record action and client hook, and the Media pages, grid, view,

@@ -3279,7 +3279,8 @@
         "seePlans": "Tarife ansehen"
       }
     },
-    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
+    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "openPreview": "Vorschau öffnen"
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3376,6 +3377,11 @@
     "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
     "details": "Seitendetails",
     "searchAndSharing": "Suche und Teilen"
+  },
+  "contentPreview": {
+    "heading": "Vorschau · Entwurf",
+    "frameTitle": "Vorschau von {title}",
+    "note": "Die echte Website mit Ihrem Entwurf. Leser sehen ihn, sobald Sie veröffentlichen."
   },
   "templateSectionsCard": {
     "title": "Aus der Vorlage",

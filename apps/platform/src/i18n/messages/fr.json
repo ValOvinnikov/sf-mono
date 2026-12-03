@@ -3279,7 +3279,8 @@
         "seePlans": "Voir les offres"
       }
     },
-    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
+    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
+    "openPreview": "Ouvrir l’aperçu"
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3376,6 +3377,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Détails de la page",
     "searchAndSharing": "Recherche et partage"
+  },
+  "contentPreview": {
+    "heading": "Aperçu · brouillon",
+    "frameTitle": "Aperçu de {title}",
+    "note": "Le vrai site, avec votre brouillon. Les lecteurs le verront une fois publié."
   },
   "templateSectionsCard": {
     "title": "Issu du modèle",

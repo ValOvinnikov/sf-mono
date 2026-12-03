@@ -10,6 +10,7 @@ import {
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
 import { MoreActions } from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
+import { OpenPreviewButton } from '@platform/components/features/content-editor/content-editor-view/components/open-preview-button/open-preview-button';
 import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
 import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
@@ -37,45 +38,42 @@ type TContentEditorBack = {
   label: string;
 };
 
-export type TContentEditorViewProps = Partial<IWithChildren> & {
+export type TContentEditorForm = {
   loaded: TContentEditorDocument;
   actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
   site: TContentEditorSite;
+};
+
+export type TContentEditorViewProps = Partial<IWithChildren> & {
+  form: TContentEditorForm;
   archivedAt: TMaybeUndefined<Date>;
   back: TContentEditorBack;
+  previewHref?: string;
 };
 
 export const ContentEditorView = ({
-  loaded,
-  actions,
-  context,
-  references,
-  site,
+  form,
   archivedAt,
   back,
+  previewHref,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
-  const isAutomatic = isAutomaticRedirectDocument(loaded.document);
+  const isAutomatic = isAutomaticRedirectDocument(form.loaded.document);
   const readOnlyNoticeId = [
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
-  const { root, desktopOnly } = contentEditorViewVariants();
+  const { root, desktopOnly, tabletOnly } = contentEditorViewVariants({
+    hasPreview: Boolean(previewHref),
+  });
 
   return (
-    <ContentDocumentFormProvider
-      loaded={loaded}
-      actions={actions}
-      context={context}
-      references={references}
-      site={site}
-      readOnlyNoticeId={readOnlyNoticeId}
-    >
+    <ContentDocumentFormProvider {...form} readOnlyNoticeId={readOnlyNoticeId}>
       <PageStack className={root()}>
         <BackLink href={back.href}>{back.label}</BackLink>
         <PageHeader
@@ -85,6 +83,11 @@ export const ContentEditorView = ({
             <>
               <SaveStatus />
               <MoreActions />
+              {previewHref && (
+                <div className={tabletOnly()}>
+                  <OpenPreviewButton href={previewHref} />
+                </div>
+              )}
               <div className={desktopOnly()}>
                 <PublishAction />
               </div>
@@ -102,7 +105,7 @@ export const ContentEditorView = ({
           />
         )}
         {children}
-        <PublishBar />
+        <PublishBar previewHref={previewHref} />
       </PageStack>
     </ContentDocumentFormProvider>
   );
