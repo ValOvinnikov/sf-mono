@@ -13,6 +13,7 @@ import type { THeadingText } from '@shinefold/ui/components/atoms/heading';
 import { HERO_TEST_ID } from '@shinefold/ui/constants/hero';
 import {
   mapCompoundSlots,
+  type THeadingLevel,
   type TCompoundChildren,
   type TCompoundComponent,
 } from '@shinefold/ui/lib/react';
@@ -46,6 +47,7 @@ export type THeroProps = IWithClassName &
   IWithDataTestId & {
     title: THeadingText;
     titleId: string;
+    headingLevel?: THeadingLevel;
     eyebrow?: string;
     excerpt?: string;
     variant?: THeroVariant;
@@ -57,6 +59,7 @@ export type THeroProps = IWithClassName &
 const HeroRoot = ({
   title,
   titleId,
+  headingLevel = 1,
   eyebrow,
   excerpt,
   variant,
@@ -99,6 +102,7 @@ const HeroRoot = ({
             <HeroHeadline
               title={title}
               titleId={titleId}
+              headingLevel={headingLevel}
               excerpt={excerpt}
               heroStyles={heroStyles}
             />

@@ -6,14 +6,17 @@ import {
 import { Text } from '@shinefold/ui/components/atoms/text';
 import type { THeroProps } from '@shinefold/ui/components/organisms/hero/hero';
 import type { THeroStyles } from '@shinefold/ui/components/organisms/hero/hero-styles';
+import type { THeadingLevel } from '@shinefold/ui/lib/react';
 
 type THeroHeadlineProps = Pick<THeroProps, 'title' | 'titleId' | 'excerpt'> & {
+  headingLevel: THeadingLevel;
   heroStyles: THeroStyles;
 };
 
 export const HeroHeadline = ({
   title,
   titleId,
+  headingLevel,
   excerpt,
   heroStyles: { styles, banner },
 }: THeroHeadlineProps) => (
@@ -21,7 +24,7 @@ export const HeroHeadline = ({
     <div className={styles.title()}>
       <Heading
         id={titleId}
-        level={1}
+        level={headingLevel}
         visual={TEXT_ROLE.HERO_TITLE}
         className={styles.heading({ class: banner?.title() })}
         pieces={resolveHeadingPieces(title)}
