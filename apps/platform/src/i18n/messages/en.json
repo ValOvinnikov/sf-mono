@@ -3238,6 +3238,26 @@
       "publishedToast": "Published.",
       "failed": "Couldn’t publish. Try again."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} saved {thing} {time}",
+      "savedBySomeone": "Someone saved {thing} {time}",
+      "description": "Your edits are still here. Load their version to carry on from it, or keep yours as a copy.",
+      "descriptionWithoutCopy": "Your edits are still here. Load their version to carry on from it.",
+      "loadTheirs": "Load their version",
+      "keepMine": "Keep mine as a copy",
+      "loadFailed": "Couldn’t load their version. Try again.",
+      "things": {
+        "pages": "this page",
+        "posts": "this post",
+        "topics": "this topic",
+        "tags": "this tag",
+        "people": "this person",
+        "reusable-blocks": "this block",
+        "links": "this link",
+        "redirects": "this redirect",
+        "site-details": "these site details"
+      }
+    },
     "media": {
       "title": "Media",
       "description": "Images you can use anywhere on your site.",

@@ -7,6 +7,9 @@ import { requireContentEditor } from '@platform/server/auth/require-content-edit
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_LINK_TYPE_NAME,
+  MOCK_POST_SLUG,
+  mockLinkDocument,
+  mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
@@ -21,7 +24,8 @@ import {
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { LINK_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { LANGUAGE_FIELD } from '@shinefold/config/content-model';
+import { LANGUAGE_FIELD, SLUG_FIELD } from '@shinefold/config/content-model';
+import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
@@ -44,7 +48,8 @@ const saveDraft = vi.mocked(queries.contentDocuments.saveContentDocumentDraft);
 const create = (
   section: string = CONTENT_SECTION.LINKS,
   type = MOCK_LINK_TYPE_NAME,
-) => createContentDocumentAction(MOCK_TENANT_ID, section, type);
+  edits?: TContentDocument,
+) => createContentDocumentAction(MOCK_TENANT_ID, section, type, edits);
 
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
@@ -87,6 +92,31 @@ describe(createContentDocumentAction, () => {
       undefined,
       CONTEXT.membership.userId,
     );
+  });
+
+  it('saves the given edits as a new draft with a new id and no address', async () => {
+    const post = mockPostDocument();
+
+    await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE, {
+      ...post,
+      [SLUG_FIELD]: { current: MOCK_POST_SLUG },
+    });
+
+    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      { ...post, _id: MOCK_NEW_DOCUMENT_ID },
+      undefined,
+      CONTEXT.membership.userId,
+    );
+  });
+
+  it('refuses edits of another type', async () => {
+    const edits = mockLinkDocument({ _type: TOPIC_TYPE_NAME });
+
+    await expect(
+      create(CONTENT_SECTION.LINKS, MOCK_LINK_TYPE_NAME, edits),
+    ).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
   });
 
   it('404s whoever the content gate turns away, before writing', async () => {

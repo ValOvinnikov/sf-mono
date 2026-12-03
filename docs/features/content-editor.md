@@ -272,8 +272,8 @@ Drafts save themselves; Publish is the only explicit act.
   `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
   The refusals live in `constants/content-draft-save.ts`.
 - A save refused as `CHANGED_ELSEWHERE` (someone saved a later revision)
-  stops saving; the refusal carries the saver's name, time and revision, and
-  is held on the form for the "changed elsewhere" dialog.
+  stops saving and is never retried; the refusal carries the saver's name,
+  time and revision, and opens the "changed elsewhere" dialog (below).
 - Leaving: an in-app link first finishes the pending save through the
   unsaved-changes guard's `saveBeforeLeaving`, and opens `LeavePageDialog`
   only if that save fails, or straight away once a save has failed or the
@@ -309,8 +309,9 @@ publishes a document together with others can pass its own.
   no published copy before, else `update`. A failed revalidation is logged
   and never changes the result.
 - Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
-  `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
-  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  `CHANGED_ELSEWHERE` carries the last save as the save action's does and
+  opens the "changed elsewhere" dialog, as does a flush refused that way, with
+  no "Couldn't publish" toast; `NOTHING_TO_PUBLISH`
   shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
   "Couldn't publish. Try again." `NOT_FOUND`
   and `ARCHIVED` are logged as `content_editor.publish_refused`.
@@ -329,6 +330,35 @@ publishes a document together with others can pass its own.
   (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
   container (a rich-text block) adds the same hook. The field then takes
   focus (`useRevealFocus`).
+
+### Changed elsewhere
+
+`ChangedElsewhereDialog` (`content-editor/changed-elsewhere-dialog/`) is an
+`AlertDialogShell` that `ContentEditorView` renders, open while the form holds
+a `CHANGED_ELSEWHERE` refusal from a save or a publish.
+
+- The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
+  {time}" when the refusal carries no name; `{thing}` is the section's noun
+  phrase (`contentEditor.changedElsewhere.things`, "this topic", "these site
+  details") so each language can inflect it, and `{time}` is relative. Under
+  it: "Your edits are still here. Load their version to carry on from it, or
+  keep yours as a copy."
+- "Load their version" (primary) calls `loadContentDraftAction`
+  (`server/content/load-content-draft-action.ts`), which reads the stored
+  draft, its revision and status through `findContentEditorDocument`.
+  `ContentEditorView` keeps the loaded document in state and keys the form
+  provider by its revision, so the form remounts on their version, the
+  unsaved edits are dropped and saving resumes at the new revision. A failed
+  load shows "Couldn't load their version. Try again."
+- "Keep mine as a copy" (secondary) calls `createContentDocumentAction` with
+  the type and the person's edits: it saves them as a new draft through
+  `duplicateContentDocument`, so the address (and a post's publish date and
+  takeaways) is cleared, then opens the copy's editor. The original keeps the
+  other person's content.
+- A singleton or one-per-language type (`isPermanentContentType`) offers only
+  "Load their version", with the description's last clause dropped.
+- The first action takes focus. Escape does not close the dialog, so the
+  edits are never discarded without a choice.
 
 ### The form engine
 
@@ -672,6 +702,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
+- `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
@@ -685,7 +717,8 @@ view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, template card and their loaders, the form
-engine's behaviour, autosave and the save action, the reference pickers, their
+engine's behaviour, autosave and the save action, the "changed elsewhere"
+dialog and the load action, the reference pickers, their
 candidate action and filters, the catalogue's completeness, the media upload's
 token route, record action and client hook, and the Media pages, grid, view,
 detail panel and list query. `apps/platform` has no Storybook, so the pickers

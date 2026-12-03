@@ -3238,6 +3238,26 @@
       "publishedToast": "Veröffentlicht.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} hat {thing} {time} gespeichert",
+      "savedBySomeone": "Jemand hat {thing} {time} gespeichert",
+      "description": "Deine Änderungen sind noch da. Lade die andere Version, um damit weiterzumachen, oder behalte deine als Kopie.",
+      "descriptionWithoutCopy": "Deine Änderungen sind noch da. Lade die andere Version, um damit weiterzumachen.",
+      "loadTheirs": "Andere Version laden",
+      "keepMine": "Meine als Kopie behalten",
+      "loadFailed": "Die andere Version konnte nicht geladen werden. Versuche es erneut.",
+      "things": {
+        "pages": "diese Seite",
+        "posts": "diesen Beitrag",
+        "topics": "dieses Thema",
+        "tags": "dieses Schlagwort",
+        "people": "diese Person",
+        "reusable-blocks": "diesen Baustein",
+        "links": "diesen Link",
+        "redirects": "diese Weiterleitung",
+        "site-details": "diese Website-Details"
+      }
+    },
     "media": {
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",

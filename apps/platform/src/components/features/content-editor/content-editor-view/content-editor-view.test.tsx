@@ -19,7 +19,11 @@ import type {
 } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
-  MOCK_CONTENT_MODEL_CONTEXT,
+  mockContentEditorViewProps,
+  mockCreateContentDocument,
+  mockLoadContentDraft,
+} from '@platform/testing/content-editor/editor-view-fixtures';
+import {
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
@@ -36,7 +40,6 @@ import {
   MOCK_REDIRECT_SOURCE,
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
-import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
   act,
@@ -46,7 +49,6 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
-import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -102,19 +104,7 @@ type TSetupOptions = {
 };
 
 const renderView = customRender(ContentEditorView, {
-  loaded: {
-    document: mockLinkDocument(),
-    revision: MOCK_CONTENT_REVISION,
-    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
-  },
-  actions: {
-    saveDraft: mockSaveContentDraft(),
-    publishContent: mockPublishContent(),
-  },
-  context: MOCK_CONTENT_MODEL_CONTEXT,
-  references: mockContentReferences(),
-  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
-  archivedAt: undefined,
+  ...mockContentEditorViewProps(),
   back: MOCK_BACK,
 });
 
@@ -127,7 +117,12 @@ const setup = ({
 }: TSetupOptions = {}) =>
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
-    actions: { saveDraft, publishContent },
+    actions: {
+      saveDraft,
+      publishContent,
+      loadDraft: mockLoadContentDraft(),
+      createContent: mockCreateContentDocument(),
+    },
     archivedAt,
   });
 
@@ -457,15 +452,14 @@ describe(`<${ContentEditorView.name}/>`, () => {
       expect(saveDraft).toHaveBeenCalledTimes(callsWhileOffline + 1);
     });
 
-    it('stops saving once the draft has changed elsewhere', async () => {
+    it('never retries a save refused because the draft changed elsewhere', async () => {
       saveDraft.mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.REFUSED,
         reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
       });
       await saveAnEdit();
 
-      await typeInTitle();
-      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+      for (const delay of CONTENT_DRAFT_RETRY_DELAYS_MS) await waitFor(delay);
 
       expect(saveDraft).toHaveBeenCalledTimes(1);
     });

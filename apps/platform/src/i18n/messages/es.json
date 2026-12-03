@@ -3238,6 +3238,26 @@
       "publishedToast": "Publicado.",
       "failed": "No se pudo publicar. Inténtalo de nuevo."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} guardó {thing} {time}",
+      "savedBySomeone": "Alguien guardó {thing} {time}",
+      "description": "Tus cambios siguen aquí. Carga la otra versión para continuar desde ella o conserva la tuya como copia.",
+      "descriptionWithoutCopy": "Tus cambios siguen aquí. Carga la otra versión para continuar desde ella.",
+      "loadTheirs": "Cargar la otra versión",
+      "keepMine": "Conservar la mía como copia",
+      "loadFailed": "No se pudo cargar la otra versión. Inténtalo de nuevo.",
+      "things": {
+        "pages": "esta página",
+        "posts": "esta entrada",
+        "topics": "este tema",
+        "tags": "esta etiqueta",
+        "people": "esta persona",
+        "reusable-blocks": "este bloque",
+        "links": "este enlace",
+        "redirects": "esta redirección",
+        "site-details": "estos detalles del sitio"
+      }
+    },
     "media": {
       "title": "Multimedia",
       "description": "Imágenes que puedes usar en cualquier parte de tu sitio.",

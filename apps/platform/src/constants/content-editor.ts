@@ -74,6 +74,7 @@ export const CONTENT_EDITOR_LOG = {
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
   REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
+  LOAD_DRAFT_FAILED: 'content_editor.load_draft_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
   PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
