@@ -12,7 +12,7 @@ export type TRichTextInsertMember = {
 
 type TInsertTranslate = ReturnType<typeof useTranslations>;
 
-export type TRichTextInsertFormProps = {
+type TRichTextInsertFormProps = {
   member: TRichTextInsertMember;
   path: TContentPath;
   firstFieldId: string;
