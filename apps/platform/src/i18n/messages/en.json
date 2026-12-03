@@ -3591,5 +3591,23 @@
       "REDIRECT_SITE_PATH": "Enter an address on this site, starting with /.",
       "REDIRECT_DESTINATION_DIFFERS": "Send visitors somewhere other than where they started."
     }
+  },
+  "sortableListField": {
+    "reorder": "Reorder {title}",
+    "edit": "Edit",
+    "close": "Close",
+    "remove": "Remove",
+    "add": "Add {item}",
+    "addUnder": "Add an item under {title}",
+    "moveUp": "Move {title} up",
+    "moveDown": "Move {title} down",
+    "fix": "Fix",
+    "addLimit": "You can add up to {max}."
+  },
+  "sortableRows": {
+    "pickedUp": "Picked up {title}, position {position} of {total}.",
+    "moved": "{title} moved to position {position} of {total}.",
+    "dropped": "{title} dropped at position {position} of {total}.",
+    "cancelled": "Reordering cancelled."
   }
 }

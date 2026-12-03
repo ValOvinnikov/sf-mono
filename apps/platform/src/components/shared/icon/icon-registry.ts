@@ -1,3 +1,4 @@
+import ArrowDown from '@platform/assets/icons/arrow-down.svg';
 import ArrowUp from '@platform/assets/icons/arrow-up.svg';
 import Arrow from '@platform/assets/icons/arrow.svg';
 import Bold from '@platform/assets/icons/bold.svg';
@@ -20,6 +21,7 @@ import GitHub from '@platform/assets/icons/github.svg';
 import Globe from '@platform/assets/icons/globe.svg';
 import Google from '@platform/assets/icons/google.svg';
 import Grid from '@platform/assets/icons/grid.svg';
+import Grip from '@platform/assets/icons/grip.svg';
 import House from '@platform/assets/icons/house.svg';
 import Info from '@platform/assets/icons/info.svg';
 import Italic from '@platform/assets/icons/italic.svg';
@@ -65,6 +67,7 @@ export type TGlyph = FC<SVGProps<SVGSVGElement>>;
 
 export const ICON_REGISTRY = {
   [ICONS.ARROW]: Arrow,
+  [ICONS.ARROW_DOWN]: ArrowDown,
   [ICONS.ARROW_UP]: ArrowUp,
   [ICONS.BOLD]: Bold,
   [ICONS.BOOK]: Book,
@@ -88,6 +91,7 @@ export const ICON_REGISTRY = {
   [ICONS.GLOBE]: Globe,
   [ICONS.GOOGLE]: Google,
   [ICONS.GRID]: Grid,
+  [ICONS.GRIP]: Grip,
   [ICONS.HOUSE]: House,
   [ICONS.INFO]: Info,
   [ICONS.ITALIC]: Italic,

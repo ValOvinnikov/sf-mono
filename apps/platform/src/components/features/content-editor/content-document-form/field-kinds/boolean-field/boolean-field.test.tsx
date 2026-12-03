@@ -12,11 +12,13 @@ const MOCK_LABEL = faker.lorem.words(2);
 const MOCK_DEPENDENT = faker.lorem.words(3);
 const MOCK_LOCK_REASON = faker.lorem.sentence();
 const SWITCH_NAME = { name: MOCK_LABEL };
+const MOCK_FIELD_NAME = 'isShown';
 
 const onChange = vi.fn();
 
 const setup = customRender(BooleanField, {
-  field: field.boolean('isShown'),
+  path: [MOCK_FIELD_NAME],
+  field: field.boolean(MOCK_FIELD_NAME),
   value: true,
   onChange,
   copy: {

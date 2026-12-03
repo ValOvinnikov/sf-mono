@@ -26,7 +26,7 @@ export const segmentedControlVariants = tv({
       true: {
         option: [
           'min-h-[60px] flex-col justify-center gap-1 px-1.5 text-center leading-platform-14',
-          'lg:h-auto lg:min-h-[52px] lg:min-w-14 lg:gap-[3px] lg:px-2.5 lg:py-1.5',
+          'lg:h-auto lg:min-h-platform-row lg:min-w-14 lg:gap-[3px] lg:px-2.5 lg:py-1.5',
         ],
       },
       false: {},

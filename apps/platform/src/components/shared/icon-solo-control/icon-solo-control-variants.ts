@@ -10,6 +10,7 @@ export const iconSoloControlVariants = tv({
     'hover:bg-platform-hover-tint',
     'data-[pressed]:border-platform-selected-edge data-[pressed]:bg-platform-selected-tint data-[pressed]:text-platform-text',
     'data-[pressed]:hover:bg-platform-selected-tint',
+    'data-[disabled]:cursor-not-allowed data-[disabled]:text-platform-faint data-[disabled]:hover:bg-platform-theme-track',
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
 });

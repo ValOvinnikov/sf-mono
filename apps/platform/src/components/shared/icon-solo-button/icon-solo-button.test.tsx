@@ -13,7 +13,7 @@ const MOCK_TOOLTIP = faker.lorem.words(3);
 
 const setup = customRender(IconSoloButton, {
   ariaLabel: MOCK_LABEL,
-  tooltip: MOCK_TOOLTIP,
+  tooltip: { label: MOCK_TOOLTIP },
   icon: ICONS.SUN,
   onClick: vi.fn(),
 });
