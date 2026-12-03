@@ -150,7 +150,7 @@ export const buttonVariants = tv({
       variant: STYLED_VARIANTS,
       size: SIZE.LG,
       class: {
-        root: [PHONE_TAP_FACE, 'md:h-9'],
+        root: [PHONE_TAP_FACE, 'h-platform-control-compact'],
       },
     },
     {
@@ -158,7 +158,7 @@ export const buttonVariants = tv({
       size: SIZE.XL,
       class: {
         root: [
-          'h-11 justify-center px-5 text-platform-14 font-semibold shadow-none md:h-10',
+          'h-platform-control justify-center px-5 text-platform-14 font-semibold shadow-none',
         ],
       },
     },

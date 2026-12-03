@@ -2,6 +2,7 @@ import { CONTROL_MODE } from '@platform/constants/control-mode';
 import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import {
   EDITABLE_SHELL_FOCUS_CLASSES,
+  FIELD_INPUT_LINE_HEIGHT_CLASSES,
   FIELD_INPUT_PADDING_CLASSES,
   FIELD_SURFACE_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
@@ -37,7 +38,8 @@ export const portableTextEditorVariants = tv({
         ],
         editable: [
           'min-h-18 px-2.5 py-2 outline-hidden',
-          'text-platform-16 leading-6 md:min-h-14 md:text-platform-13-5 md:leading-5 text-platform-text',
+          'text-platform-16 md:min-h-14 md:text-platform-13-5 text-platform-text',
+          FIELD_INPUT_LINE_HEIGHT_CLASSES,
         ],
       },
       [SIZE.MD]: {

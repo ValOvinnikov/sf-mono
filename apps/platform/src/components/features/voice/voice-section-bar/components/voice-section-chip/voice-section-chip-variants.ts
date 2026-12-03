@@ -7,7 +7,7 @@ export const voiceSectionChipVariants = tv({
   slots: {
     item: ['flex shrink-0'],
     link: [
-      'flex h-11 items-center gap-2 rounded-full border px-3.5 whitespace-nowrap no-underline md:h-8 md:px-3',
+      'flex h-platform-control-compact items-center gap-2 rounded-full border px-3.5 whitespace-nowrap no-underline md:px-3',
       'text-platform-13-5 leading-4 font-semibold md:text-platform-13',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],

@@ -5,6 +5,7 @@ import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { DecorativeGlyph } from '@platform/components/shared/decorative-glyph';
 import {
   SEGMENTED_LAYOUT,
+  SEGMENTED_STRIP_LAYOUTS,
   type TSegmentedLayout,
 } from '@platform/constants/segmented-control';
 import { singleSelectToggleGroupProps } from '@platform/utils/single-select-toggle-group/single-select-toggle-group';
@@ -57,7 +58,7 @@ export const SegmentedControl = <TValue extends string>({
       ),
       fadeWidth: SEGMENTED_FADE_WIDTH_PX,
     });
-  const isStrip = layout === SEGMENTED_LAYOUT.STRIP;
+  const isStrip = SEGMENTED_STRIP_LAYOUTS.includes(layout);
   const hasDescriptions = options.some(({ description }) => description);
   const hasGlyphs = options.some(({ glyph }) => glyph);
   const { descriptionId, description, groupDescribedBy } =

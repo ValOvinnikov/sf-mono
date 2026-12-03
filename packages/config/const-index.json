@@ -14286,6 +14286,14 @@
         "file": "apps/platform/src/constants/segmented-control.ts"
       }
     ],
+    "COMPACT_STRIP": [
+      {
+        "ref": "SEGMENTED_LAYOUT.COMPACT_STRIP",
+        "scope": "app:platform",
+        "from": "@platform/constants/segmented-control",
+        "file": "apps/platform/src/constants/segmented-control.ts"
+      }
+    ],
     "TRACK": [
       {
         "ref": "SEGMENTED_RADIO_LAYOUT.TRACK",

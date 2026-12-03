@@ -12,6 +12,10 @@ import {
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import {
+  MIN_PHONE_CONTROL_HEIGHT_PX,
+  STANDARD_CONTROL_HEIGHT_PX,
+} from '@platform/testing/parity/control-heights';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { page } from 'vitest/browser';
 
@@ -32,8 +36,6 @@ const MOCK_LONG_OPTIONS = Array.from({ length: 6 }, (_, index) => ({
 const MOCK_GLYPH_OPTIONS = faker.helpers
   .uniqueArray(faker.lorem.word, 3)
   .map((label) => ({ value: label, label, glyph: <span>{label}</span> }));
-const MIN_PHONE_OPTION_HEIGHT_PX = 44;
-const TOOLBAR_CONTROL_HEIGHT_PX = 40;
 const PHONE_GLYPH_TILE_HEIGHT_PX = 60;
 
 const tContentList = makeEnTranslator('contentList');
@@ -101,7 +103,7 @@ describe(`<${SegmentedControl.name}/> in a browser`, () => {
 
       for (const option of optionRects()) {
         expect(option.height).toBeGreaterThanOrEqual(
-          MIN_PHONE_OPTION_HEIGHT_PX,
+          MIN_PHONE_CONTROL_HEIGHT_PX,
         );
       }
     });
@@ -150,8 +152,8 @@ describe(`<${SegmentedControl.name}/> in a browser`, () => {
           .element(),
       );
 
-      expect(strip.height).toBe(TOOLBAR_CONTROL_HEIGHT_PX);
-      expect(search.height).toBe(TOOLBAR_CONTROL_HEIGHT_PX);
+      expect(strip.height).toBe(STANDARD_CONTROL_HEIGHT_PX);
+      expect(search.height).toBe(STANDARD_CONTROL_HEIGHT_PX);
       expect(strip.top).toBe(search.top);
       expect(strip.bottom).toBe(search.bottom);
     });
