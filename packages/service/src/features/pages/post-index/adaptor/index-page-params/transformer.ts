@@ -1,17 +1,18 @@
-import { toTotalPages } from '@shinefold/utils';
+import type { TMaybeUndefined } from '@shinefold/config';
+import { toPagesAfterFirst } from '@shinefold/utils';
 
 export type TRawIndexPageParams = {
   blogPosts: { total: number };
-  pageSize: number | null;
+  pageSize: TMaybeUndefined<number>;
 };
 
-export function toIndexPageParams(
-  raw: TRawIndexPageParams,
-): { page: string }[] {
-  const totalPages = raw.pageSize
-    ? toTotalPages(raw.blogPosts.total, raw.pageSize)
-    : 1;
-  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
-    page: String(i + 2),
+export function toIndexPageParams({
+  blogPosts,
+  pageSize,
+}: TRawIndexPageParams): { page: string }[] {
+  if (!pageSize) return [];
+
+  return toPagesAfterFirst(blogPosts.total, pageSize).map((page) => ({
+    page: String(page),
   }));
 }

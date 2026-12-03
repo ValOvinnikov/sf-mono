@@ -7,10 +7,7 @@ export async function getIndexPageParams(
   tenant: TTenantContentContext,
 ): Promise<{ page: string }[]> {
   const { blogPosts, moduleRefs } = await getIndexPagePagination(tenant);
-  const [pageSize = null] = await getFirstPostListPageSizes(
-    [moduleRefs],
-    tenant,
-  );
+  const [pageSize] = await getFirstPostListPageSizes([moduleRefs], tenant);
 
   return toIndexPageParams({ blogPosts, pageSize });
 }

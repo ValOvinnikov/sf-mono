@@ -1,3 +1,5 @@
+import type { TMaybeUndefined } from '@shinefold/config';
+import { isUndefined } from '@shinefold/utils/primitives';
 import type { InferResultType } from 'groqd';
 
 import type { postListPageSizeQuery } from './query';
@@ -9,9 +11,9 @@ export type TRawPostListPageSize = InferResultType<
 export function toFirstPostListPageSize(
   moduleIds: string[],
   raw: TRawPostListPageSize[],
-): number | null {
+): TMaybeUndefined<number> {
   const byId = new Map(raw.map((module) => [module._id, module.pageSize]));
   const firstId = moduleIds.find((id) => byId.has(id));
 
-  return firstId === undefined ? null : (byId.get(firstId) ?? null);
+  return isUndefined(firstId) ? undefined : (byId.get(firstId) ?? undefined);
 }

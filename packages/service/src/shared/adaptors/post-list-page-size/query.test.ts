@@ -57,9 +57,9 @@ describe('postListPageSizeQuery', () => {
     {
       when: 'no module is a post list',
       moduleIds: [MOCK_HERO_ID],
-      expected: null,
+      expected: undefined,
     },
-    { when: 'the modules list is empty', moduleIds: [], expected: null },
+    { when: 'the modules list is empty', moduleIds: [], expected: undefined },
   ])(
     "returns the first post list's page size when $when",
     async ({ moduleIds, expected }) => {

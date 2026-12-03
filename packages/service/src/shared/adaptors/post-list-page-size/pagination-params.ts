@@ -29,7 +29,7 @@ export async function getPaginationParamsWithPageSizes(
       slug,
       language,
       postCount,
-      pageSize: pageSizes[index] ?? null,
+      pageSize: pageSizes[index],
     })),
   );
 }

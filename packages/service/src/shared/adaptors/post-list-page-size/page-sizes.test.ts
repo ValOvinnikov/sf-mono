@@ -39,8 +39,8 @@ describe(getFirstPostListPageSizes, () => {
     it("maps each page to its first post list's page size", () => {
       expect(sizes).toEqual([
         MOCK_LIST_A_PAGE_SIZE,
-        null,
-        null,
+        undefined,
+        undefined,
         MOCK_LIST_B_PAGE_SIZE,
       ]);
     });
@@ -58,7 +58,7 @@ describe(getFirstPostListPageSizes, () => {
   it('makes no request when no page has modules', async () => {
     const sizes = await getFirstPostListPageSizes([[]], MOCK_TENANT);
 
-    expect(sizes).toEqual([null]);
+    expect(sizes).toEqual([undefined]);
     expect(mockRun).not.toHaveBeenCalled();
   });
 });
