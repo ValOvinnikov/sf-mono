@@ -11,6 +11,7 @@ export const ARIA_ATTRIBUTE = {
   HASPOPUP: 'aria-haspopup',
   HIDDEN: 'aria-hidden',
   INVALID: 'aria-invalid',
+  KEYSHORTCUTS: 'aria-keyshortcuts',
   LABEL: 'aria-label',
   LABELLEDBY: 'aria-labelledby',
   LIVE: 'aria-live',

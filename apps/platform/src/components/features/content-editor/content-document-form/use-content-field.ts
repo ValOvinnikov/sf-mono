@@ -22,15 +22,12 @@ import {
   type TContentPath,
   type TContentProblem,
   type TField,
+  toLocalizedSuffix,
+  toLocalizedValueTypeValue,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { useContentDocumentForm } from './content-document-form-provider';
-
-const LOCALIZED_ENTRY_TYPE: Partial<Record<TField['kind'], string>> = {
-  [FIELD_KIND.STRING]: 'internationalizedArrayStringValue',
-  [FIELD_KIND.TEXT]: 'internationalizedArrayTextValue',
-};
 
 const CONTAINER_KINDS: readonly TContentFieldKind[] = [
   CONTENT_FIELD_KIND.GROUP,
@@ -70,7 +67,6 @@ export const useContentField = (
   const kind = toContentFieldKind(field);
   const isLocalized = field.kind === FIELD_KIND.LOCALIZED;
   const valueField = isLocalized ? field.of : field;
-  const entryType = LOCALIZED_ENTRY_TYPE[valueField.kind] ?? '';
 
   return {
     at,
@@ -83,7 +79,12 @@ export const useContentField = (
       form.setFieldValue(
         steps,
         isLocalized
-          ? writeLocalizedFieldValue(storedValue, language, entryType, value)
+          ? writeLocalizedFieldValue(
+              storedValue,
+              language,
+              toLocalizedValueTypeValue(toLocalizedSuffix(field.of)),
+              value,
+            )
           : value,
       ),
     isHidden: isFieldHidden(field, scope),
