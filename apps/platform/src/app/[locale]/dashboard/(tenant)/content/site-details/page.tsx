@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-editor';
 import { requireDashboardContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,5 +19,6 @@ export default async function DashboardSiteDetailsPage() {
     tenant,
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
+    listHref: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
   });
 }

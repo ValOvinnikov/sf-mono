@@ -2,7 +2,12 @@ import { faker } from '@faker-js/faker';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
-import { customRender, screen } from '@platform/testing/custom-render';
+import {
+  customRender,
+  renderWithIntl,
+  screen,
+} from '@platform/testing/custom-render';
+import { DocumentCrumbSupplier } from '@platform/testing/document-crumb/document-crumb-harness';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_NAME,
@@ -18,6 +23,13 @@ faker.seed(2407);
 const TENANT_OVERVIEW_PATH = adminRoutes.tenantOverview(MOCK_TENANT_ID);
 const MOCK_STUDIO_SUB_PATHNAME = `${adminRoutes.tenantStudio(MOCK_TENANT_ID)}/${faker.lorem.slug()}`;
 const MOCK_UNLISTED_PATHNAME = `${TENANT_OVERVIEW_PATH}/${faker.lorem.slug()}`;
+const MOCK_DOCUMENT_ID = faker.string.uuid();
+const MOCK_DOCUMENT_TITLE = faker.lorem.words(3);
+const MOCK_TOPICS_PATHNAME = adminRoutes.tenantContent(
+  MOCK_TENANT_ID,
+  CONTENT_SECTION.TOPICS,
+);
+const MOCK_LEFT_LIST_HREF = `${MOCK_TOPICS_PATHNAME}?${faker.lorem.slug()}`;
 
 const {
   platformLabel,
@@ -156,5 +168,36 @@ describe(`<${TenantBreadcrumb.name}/>`, () => {
       adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
     );
     expect(trashItem).toBeVisible();
+  });
+
+  it('links the list a document was opened from, then names the document', () => {
+    vi.mocked(usePathname).mockReturnValue(
+      adminRoutes.tenantContentDocument(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.TOPICS,
+        MOCK_DOCUMENT_ID,
+      ),
+    );
+    renderWithIntl(
+      <>
+        <DocumentCrumbSupplier
+          documentId={MOCK_DOCUMENT_ID}
+          title={MOCK_DOCUMENT_TITLE}
+          listHref={MOCK_LEFT_LIST_HREF}
+        />
+        <TenantBreadcrumb
+          tenantId={MOCK_TENANT_ID}
+          tenantName={MOCK_TENANT_NAME}
+        />
+      </>,
+    );
+
+    const topicsLink = screen.getByRole('link', {
+      name: messages.contentEditor.sections.topics.name,
+    });
+    const documentItem = screen.getByText(MOCK_DOCUMENT_TITLE);
+
+    expect(topicsLink).toHaveAttribute('href', MOCK_LEFT_LIST_HREF);
+    expect(documentItem).toBeVisible();
   });
 });
