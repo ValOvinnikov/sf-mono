@@ -8,6 +8,9 @@ import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-f
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_LINK_TYPE_NAME,
+  MOCK_POST_SLUG,
+  mockLinkDocument,
+  mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
@@ -27,7 +30,7 @@ import { findAuthorField } from '@platform/utils/author-field/author-field';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { LINK_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { LANGUAGE_FIELD } from '@shinefold/config/content-model';
+import { LANGUAGE_FIELD, SLUG_FIELD } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -70,7 +73,8 @@ const savedAuthor = () =>
 const create = (
   section: string = CONTENT_SECTION.LINKS,
   type = MOCK_LINK_TYPE_NAME,
-) => createContentDocumentAction(MOCK_TENANT_ID, section, type);
+  edits?: TContentDocument,
+) => createContentDocumentAction(MOCK_TENANT_ID, section, type, edits);
 
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
@@ -146,6 +150,22 @@ describe(createContentDocumentAction, () => {
     expect(getAuthorPersonId).not.toHaveBeenCalled();
   });
 
+  it('saves the given edits as a new draft with a new id and no address', async () => {
+    const post = mockPostDocument();
+
+    await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE, {
+      ...post,
+      [SLUG_FIELD]: { current: MOCK_POST_SLUG },
+    });
+
+    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      { ...post, _id: MOCK_NEW_DOCUMENT_ID },
+      undefined,
+      CONTEXT.membership.userId,
+    );
+  });
+
   it('404s whoever the content gate turns away, before writing', async () => {
     vi.mocked(requireContentEditor).mockRejectedValueOnce(
       new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
@@ -173,8 +193,14 @@ describe(createContentDocumentAction, () => {
       section: CONTENT_SECTION.TRASH,
       type: MOCK_LINK_TYPE_NAME,
     },
-  ])('refuses $case', async ({ section, type }) => {
-    await expect(create(section, type)).resolves.toEqual(
+    {
+      case: 'edits of another type',
+      section: CONTENT_SECTION.LINKS,
+      type: MOCK_LINK_TYPE_NAME,
+      edits: mockLinkDocument({ _type: TOPIC_TYPE_NAME }),
+    },
+  ])('refuses $case', async ({ section, type, edits }) => {
+    await expect(create(section, type, edits)).resolves.toEqual(
       MOCK_CONTENT_NOT_FOUND_RESULT,
     );
     expect(saveDraft).not.toHaveBeenCalled();

@@ -3,6 +3,7 @@ import type { TPublishContent } from '@platform/server/content/publish-content-r
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
 import type { TCurrency } from '@shinefold/config/constants';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 export type TContentDocumentActions = {
@@ -20,4 +21,10 @@ export type TContentEditorSite = {
   address: string;
   currency: TMaybeUndefined<TCurrency>;
   pageAddresses?: Record<string, string>;
+};
+
+export type TContentDocumentSetup = {
+  context: TContentModelContext;
+  references: TContentReferences;
+  site: TContentEditorSite;
 };

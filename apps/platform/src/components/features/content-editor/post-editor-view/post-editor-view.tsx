@@ -1,7 +1,7 @@
 'use client';
 
-import { ContentDocumentFormProvider } from '@platform/components/features/content-editor/content-document-form';
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
+import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
@@ -15,22 +15,19 @@ import { postEditorViewVariants } from './post-editor-view-variants';
 export const PostEditorView = ({
   loaded,
   actions,
-  context,
-  references,
-  site,
+  setup,
   archivedAt,
   links,
 }: TContentEditorViewProps) => {
   const archivedNoticeId = useId();
 
   return (
-    <ContentDocumentFormProvider
+    <EditorDocumentProvider
       loaded={loaded}
       actions={actions}
-      context={context}
-      references={references}
-      site={site}
+      setup={setup}
       readOnlyNoticeId={archivedAt && archivedNoticeId}
+      listHref={links.back.href}
     >
       <PageStack className={postEditorViewVariants()}>
         <BackLink href={links.back.href}>{links.back.label}</BackLink>
@@ -41,6 +38,6 @@ export const PostEditorView = ({
         <PostEditorColumns />
         <PublishBar />
       </PageStack>
-    </ContentDocumentFormProvider>
+    </EditorDocumentProvider>
   );
 };

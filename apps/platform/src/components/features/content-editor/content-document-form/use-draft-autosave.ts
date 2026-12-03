@@ -110,5 +110,6 @@ export const useDraftAutosave = ({
         adoptRevision: outcome.adoptRevision,
       }),
     noteChangedElsewhere: outcome.noteChangedElsewhere,
+    hasChangedElsewhere: outcome.hasChangedElsewhere,
   };
 };

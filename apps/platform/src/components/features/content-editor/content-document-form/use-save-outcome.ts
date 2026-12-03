@@ -5,7 +5,8 @@ import type {
   TMaybeUndefined,
   TReasonValues,
 } from '@shinefold/config/types';
-import { useState } from 'react';
+import { isUndefined } from '@shinefold/utils/primitives';
+import { useRef, useState } from 'react';
 
 import { changedElsewhereOf } from './changed-elsewhere-of';
 
@@ -19,6 +20,12 @@ export const useSaveOutcome = (
   const [failures, setFailures] = useState(0);
   const [changedElsewhere, setChangedElsewhere] = useState<TReasonValues>();
   const [isRefused, setIsRefused] = useState(false);
+  const latestChangedElsewhereRef = useRef<TReasonValues>(undefined);
+
+  const noteChangedElsewhere = (values: TReasonValues) => {
+    latestChangedElsewhereRef.current = values;
+    setChangedElsewhere(values);
+  };
 
   return {
     revision,
@@ -40,7 +47,7 @@ export const useSaveOutcome = (
       }
 
       const refusal = changedElsewhereOf(result);
-      if (refusal) setChangedElsewhere(refusal);
+      if (refusal) noteChangedElsewhere(refusal);
       else if (result && isOutcomeRefused(result)) setIsRefused(true);
       setFailures((current) => current + 1);
       return undefined;
@@ -53,6 +60,7 @@ export const useSaveOutcome = (
       setRevision(publishedRevision);
       setSavedAt(undefined);
     },
-    noteChangedElsewhere: setChangedElsewhere,
+    noteChangedElsewhere,
+    hasChangedElsewhere: () => !isUndefined(latestChangedElsewhereRef.current),
   };
 };

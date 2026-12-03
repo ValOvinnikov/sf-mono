@@ -2,13 +2,14 @@
 
 import {
   ContentDocumentForm,
-  ContentDocumentFormProvider,
-  type TContentEditorSite,
-  type TContentDocumentActions,
-  type TContentReferences,
+  type TContentDocumentSetup,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
+import {
+  EditorDocumentProvider,
+  type TEditorDocumentActions,
+} from '@platform/components/features/content-editor/editor-document-provider';
 import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
 import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
@@ -19,10 +20,7 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { ALERT_TYPE } from '@shinefold/config/constants';
-import {
-  isAutomaticRedirectDocument,
-  type TContentModelContext,
-} from '@shinefold/config/content-model';
+import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
@@ -38,10 +36,8 @@ type TContentEditorLinks = {
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
   loaded: TContentEditorDocument;
-  actions: TContentDocumentActions;
-  context: TContentModelContext;
-  references: TContentReferences;
-  site: TContentEditorSite;
+  actions: TEditorDocumentActions;
+  setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
@@ -50,9 +46,7 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
 export const ContentEditorView = ({
   loaded,
   actions,
-  context,
-  references,
-  site,
+  setup,
   archivedAt,
   links: {
     back: { href: listHref, label: backLabel },
@@ -73,13 +67,12 @@ export const ContentEditorView = ({
   ].find(isString);
 
   return (
-    <ContentDocumentFormProvider
+    <EditorDocumentProvider
       loaded={loaded}
       actions={actions}
-      context={context}
-      references={references}
-      site={site}
+      setup={setup}
       readOnlyNoticeId={readOnlyNoticeId}
+      listHref={listHref}
     >
       <PageStack className={root()}>
         <BackLink href={listHref}>{backLabel}</BackLink>
@@ -115,6 +108,6 @@ export const ContentEditorView = ({
         {children}
         <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
       </PageStack>
-    </ContentDocumentFormProvider>
+    </EditorDocumentProvider>
   );
 };

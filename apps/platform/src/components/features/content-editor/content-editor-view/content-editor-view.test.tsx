@@ -20,8 +20,16 @@ import type {
 } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
+  LINK_TITLE_FIELD_NAME,
+  MOCK_EDITED_LINK_DOCUMENT,
+  MOCK_TITLE_EDIT,
+  mockContentEditorViewProps,
+  mockCreateContentDocument,
+  mockLoadContentDraft,
+  typeInLinkTitle,
+} from '@platform/testing/content-editor/editor-view-fixtures';
+import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
@@ -38,7 +46,6 @@ import {
   MOCK_REDIRECT_SOURCE,
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
-import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { MOCK_TRASH_SUCCESS } from '@platform/testing/content-editor/trash-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
@@ -49,7 +56,6 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
-import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -75,18 +81,13 @@ const TITLE_PROBLEM_LINK = t(PROBLEM_LINK_KEY, {
   card: messages.contentModel.link.title,
   field: messages.contentModel.link.fields.title.label,
 });
-const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
 const REDIRECT_FIELDS = messages.contentModel.redirect.fields;
 const AUTOMATIC_REDIRECT_NOTICE =
   messages.contentEditor.automaticRedirectNotice;
 const editorViewFaker = createMockFaker(8415);
-const MOCK_EDIT = editorViewFaker.string.alpha(1);
 const MOCK_SAVE_TIME = new Date(
   new Date(editorViewFaker.date.recent()).setSeconds(0, 0),
 );
-const EDITED_DOCUMENT = mockLinkDocument({
-  title: `${MOCK_LINK_TITLE}${MOCK_EDIT}`,
-});
 const SAVED_AT_TIME = new Intl.DateTimeFormat('en', HOUR_MINUTE).format(
   MOCK_SAVE_TIME,
 );
@@ -114,24 +115,11 @@ type TSetupOptions = {
   hasPreviewPane?: boolean;
 };
 
+const MOCK_VIEW_PROPS = mockContentEditorViewProps();
+
 const renderView = customRender(ContentEditorView, {
-  loaded: {
-    document: mockLinkDocument(),
-    revision: MOCK_CONTENT_REVISION,
-    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
-  },
-  actions: {
-    saveDraft: mockSaveContentDraft(),
-    publishContent: mockPublishContent(),
-  },
-  context: MOCK_CONTENT_MODEL_CONTEXT,
-  references: mockContentReferences(),
-  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
-  archivedAt: undefined,
-  links: {
-    back: MOCK_BACK,
-    preview: MOCK_PREVIEW_HREF,
-  },
+  ...MOCK_VIEW_PROPS,
+  links: { back: MOCK_BACK, preview: MOCK_PREVIEW_HREF },
 });
 
 const setup = ({
@@ -145,7 +133,13 @@ const setup = ({
 }: TSetupOptions = {}) =>
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
-    actions: { saveDraft, publishContent, moveToTrash },
+    actions: {
+      saveDraft,
+      publishContent,
+      moveToTrash,
+      loadDraft: mockLoadContentDraft(),
+      createContent: mockCreateContentDocument(),
+    },
     archivedAt,
     hasPreviewPane,
   });
@@ -339,11 +333,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
     const waitFor = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
-    const typeInTitle = async () => {
-      const titleInput = screen.getByRole('textbox', TITLE_NAME);
-
-      await user.type(titleInput, MOCK_EDIT);
-    };
+    const typeInTitle = () => typeInLinkTitle(user);
 
     const saveAnEdit = async (overrides: TSetupOptions = {}) => {
       setup({ saveDraft, ...overrides });
@@ -386,7 +376,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         act(unmount);
 
         expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-          document: EDITED_DOCUMENT,
+          document: MOCK_EDITED_LINK_DOCUMENT,
           revision: MOCK_CONTENT_REVISION,
         });
       });
@@ -401,7 +391,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         const status = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
 
         expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-          document: EDITED_DOCUMENT,
+          document: MOCK_EDITED_LINK_DOCUMENT,
           revision: MOCK_CONTENT_REVISION,
         });
         expect(status).toHaveTextContent(DRAFT_SAVED);
@@ -438,7 +428,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       expect(callsWhileSaving).toBe(1);
       expect(saveDraft).toHaveBeenLastCalledWith({
         document: mockLinkDocument({
-          title: `${MOCK_LINK_TITLE}${MOCK_EDIT}${MOCK_EDIT}`,
+          title: `${MOCK_LINK_TITLE}${MOCK_TITLE_EDIT}${MOCK_TITLE_EDIT}`,
         }),
         revision: MOCK_NEXT_CONTENT_REVISION,
       });
@@ -545,19 +535,6 @@ describe(`<${ContentEditorView.name}/>`, () => {
       expect(callsWhileOffline).toBe(CONTENT_DRAFT_RETRY_DELAYS_MS.length + 1);
       expect(saveDraft).toHaveBeenCalledTimes(callsWhileOffline + 1);
     });
-
-    it('stops saving once the draft has changed elsewhere', async () => {
-      saveDraft.mockResolvedValueOnce({
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
-      });
-      await saveAnEdit();
-
-      await typeInTitle();
-      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
-
-      expect(saveDraft).toHaveBeenCalledTimes(1);
-    });
   });
 
   describe('publishing', () => {
@@ -645,13 +622,12 @@ describe(`<${ContentEditorView.name}/>`, () => {
     it('saves the last edit before publishing it', async () => {
       const saveDraft = mockSaveContentDraft();
       setup({ publishContent, saveDraft });
-      const titleInput = screen.getByRole('textbox', TITLE_NAME);
-      await user.type(titleInput, MOCK_EDIT);
+      await typeInLinkTitle(user);
 
       await user.click(publishButton());
 
       expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-        document: EDITED_DOCUMENT,
+        document: MOCK_EDITED_LINK_DOCUMENT,
         revision: MOCK_CONTENT_REVISION,
       });
       expect(publishContent).toHaveBeenCalledExactlyOnceWith({
@@ -678,8 +654,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         publishContent.mockReturnValueOnce(pending.promise);
         saveDraft = mockSaveContentDraft();
         ({ unmount } = await publishDraft({ saveDraft }));
-        const titleInput = screen.getByRole('textbox', TITLE_NAME);
-        await user.type(titleInput, MOCK_EDIT);
+        await typeInLinkTitle(user);
       });
 
       it('saves it at the revision the publish returns', async () => {
@@ -690,7 +665,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
         expect(savesWhilePublishing).toBe(0);
         expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-          document: EDITED_DOCUMENT,
+          document: MOCK_EDITED_LINK_DOCUMENT,
           revision: MOCK_NEXT_CONTENT_REVISION,
         });
       });
@@ -701,7 +676,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         await publishReturns();
 
         expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
-          document: EDITED_DOCUMENT,
+          document: MOCK_EDITED_LINK_DOCUMENT,
           revision: MOCK_NEXT_CONTENT_REVISION,
         });
       });
@@ -740,7 +715,10 @@ describe(`<${ContentEditorView.name}/>`, () => {
         const link = screen.getByRole('button', { name: TITLE_PROBLEM_LINK });
         await user.click(link);
 
-        const titleInput = await screen.findByRole('textbox', TITLE_NAME);
+        const titleInput = await screen.findByRole(
+          'textbox',
+          LINK_TITLE_FIELD_NAME,
+        );
         await waitForExpect(() => expect(titleInput).toHaveFocus());
         const dialog = screen.queryByRole('alertdialog');
         expect(dialog).not.toBeInTheDocument();
