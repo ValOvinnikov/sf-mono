@@ -4780,6 +4780,8 @@
       "ADDED": "Pagina’s die je hebt toegevoegd",
       "LEGAL": "Juridisch"
     },
+    "columnPage": "Pagina",
+    "columnAddress": "Adres",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",

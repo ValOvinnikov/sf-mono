@@ -4780,6 +4780,8 @@
       "ADDED": "Pages you added",
       "LEGAL": "Legal"
     },
+    "columnPage": "Page",
+    "columnAddress": "Address",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",

@@ -1,8 +1,11 @@
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
+import { MOCK_TOPIC_TITLE } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import {
+  MOCK_ADDED_PAGE_TITLE,
+  MOCK_SECOND_ADDED_PAGE_TITLE,
   mockPageHref,
   mockPageTreeRow,
   mockPageTreeTarget,
@@ -23,22 +26,16 @@ vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/utils/load-document/load-document');
 vi.mock('@platform/server/content/create-content-document-action');
 vi.mock('@platform/server/content/duplicate-content-document-action');
-vi.mock('@platform/server/content/create-sub-page-action', () => ({
-  createSubPageAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/move-page-action', () => ({
-  movePageAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/reorder-section-pages-action', () => ({
-  reorderSectionPagesAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/create-sub-page-action');
+vi.mock('@platform/server/content/move-content-document-to-trash-action');
+vi.mock('@platform/server/content/move-page-action');
+vi.mock('@platform/server/content/reorder-section-pages-action');
 
 const t = makeEnTranslator('pageTree');
 const tRows = makeEnTranslator('sortableRows');
 const tEditor = makeEnTranslator('contentEditor');
 const tList = makeEnTranslator('contentList');
 const MOCK_SUCCESS = { outcome: ACTION_OUTCOME.SUCCESS };
-const MOCK_TOPIC_TITLE = 'Gardening';
 const MOCK_TOPIC = mockPageTreeRow({
   type: 'page_topic',
   title: MOCK_TOPIC_TITLE,
@@ -48,10 +45,11 @@ const MOCK_TOPIC_INDEX = mockPageTreeRow({
   children: [MOCK_TOPIC],
 });
 const MOCK_COOKIES = mockPageTreeRow({ type: 'page_cookieStatement' });
-const MOCK_ABOUT_TITLE = 'About';
-const MOCK_CONTACT_TITLE = 'Contact';
-const MOCK_ABOUT = mockPageTreeRow({ title: MOCK_ABOUT_TITLE, isGuide: true });
-const MOCK_CONTACT = mockPageTreeRow({ title: MOCK_CONTACT_TITLE });
+const MOCK_ABOUT = mockPageTreeRow({
+  title: MOCK_ADDED_PAGE_TITLE,
+  isGuide: true,
+});
+const MOCK_CONTACT = mockPageTreeRow({ title: MOCK_SECOND_ADDED_PAGE_TITLE });
 const MOCK_TOPICS_TITLE = t('fixedTitles.page_topicIndex');
 const MOCK_NEW_PAGE = tEditor('sections.pages.newAction');
 
@@ -64,7 +62,7 @@ const setup = customRender(PageTreeView, {
   },
 });
 
-const MOCK_ADDED_TITLES = [MOCK_ABOUT_TITLE, MOCK_CONTACT_TITLE];
+const MOCK_ADDED_TITLES = [MOCK_ADDED_PAGE_TITLE, MOCK_SECOND_ADDED_PAGE_TITLE];
 
 const button = (name: string) => screen.getByRole('button', { name });
 
@@ -125,7 +123,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('saves the new order after a keyboard reorder', async () => {
-      await pickUp(user, MOCK_ABOUT_TITLE);
+      await pickUp(user, MOCK_ADDED_PAGE_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_DOWN);
       await user.keyboard(USER_EVENT_KEY.ENTER);
 
@@ -140,7 +138,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('moves a page under the one above with the right arrow', async () => {
-      await pickUp(user, MOCK_CONTACT_TITLE);
+      await pickUp(user, MOCK_SECOND_ADDED_PAGE_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
 
       const subPageCount = screen.getByText(
@@ -155,15 +153,19 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('disables the move buttons at the ends of a group', () => {
-      const firstUp = button(tRows('moveUp', { title: MOCK_ABOUT_TITLE }));
-      const lastDown = button(tRows('moveDown', { title: MOCK_CONTACT_TITLE }));
+      const firstUp = button(tRows('moveUp', { title: MOCK_ADDED_PAGE_TITLE }));
+      const lastDown = button(
+        tRows('moveDown', { title: MOCK_SECOND_ADDED_PAGE_TITLE }),
+      );
 
       expect(firstUp).toBeDisabled();
       expect(lastDown).toBeDisabled();
     });
 
     it('saves the order when a page is moved down with its button', async () => {
-      const moveDown = button(tRows('moveDown', { title: MOCK_ABOUT_TITLE }));
+      const moveDown = button(
+        tRows('moveDown', { title: MOCK_ADDED_PAGE_TITLE }),
+      );
 
       await user.click(moveDown);
 
@@ -177,7 +179,9 @@ describe(`<${PageTreeView.name}/>`, () => {
       vi.mocked(reorderSectionPagesAction).mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.SERVER_ERROR,
       });
-      const moveDown = button(tRows('moveDown', { title: MOCK_ABOUT_TITLE }));
+      const moveDown = button(
+        tRows('moveDown', { title: MOCK_ADDED_PAGE_TITLE }),
+      );
 
       await user.click(moveDown);
 
@@ -188,7 +192,7 @@ describe(`<${PageTreeView.name}/>`, () => {
 
     it('opens a new sub-page from the row menu', async () => {
       const rowMenu = button(
-        tList('rowActionsLabel', { title: MOCK_ABOUT_TITLE }),
+        tList('rowActionsLabel', { title: MOCK_ADDED_PAGE_TITLE }),
       );
 
       await user.click(rowMenu);
@@ -211,7 +215,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     setup({ target: mockPageTreeTarget({ isArchived: true }) });
 
     const grip = screen.queryByRole('button', {
-      name: tRows('reorder', { title: MOCK_ABOUT_TITLE }),
+      name: tRows('reorder', { title: MOCK_ADDED_PAGE_TITLE }),
     });
     const newPage = screen.queryByRole('button', { name: MOCK_NEW_PAGE });
 

@@ -7,7 +7,6 @@ import { PageTreeLine } from '@platform/components/features/content-editor/page-
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
 import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
 import type {
   TPageTreeRow,
   TPageTreeTarget,
@@ -20,9 +19,10 @@ import { useState } from 'react';
 export type TFixedPageItemProps = {
   row: TPageTreeRow;
   target: TPageTreeTarget;
+  depth: number;
 };
 
-export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
+export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
   const [isOpen, setIsOpen] = useState(false);
@@ -37,13 +37,12 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
       <Collapsible.Root open={isOpen} onOpenChange={setIsOpen}>
         <PageTreeLine
           row={row}
-          title={title}
+          depth={depth}
           detail={
             t.has(countKey)
               ? t(countKey, { count: children.length })
               : undefined
           }
-          isLocked={type === LOCKED_PAGE_TYPE}
           leading={
             <PageTreeToggle
               title={title}
@@ -51,7 +50,7 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
               hasChildren={hasArrayGotItems(children)}
             />
           }
-          trailing={
+          actions={
             hasMenu && (
               <ContentRowMenu
                 target={{ tenantId, section: CONTENT_SECTION.PAGES, listPath }}
@@ -65,7 +64,12 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
         <Collapsible.Panel>
           <ul className={pageTreeListVariants({ isNested: true })}>
             {children.map((child) => (
-              <FixedPageItem key={child.id} row={child} target={target} />
+              <FixedPageItem
+                key={child.id}
+                row={child}
+                target={target}
+                depth={depth + 1}
+              />
             ))}
           </ul>
         </Collapsible.Panel>
