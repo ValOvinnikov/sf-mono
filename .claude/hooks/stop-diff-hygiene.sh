@@ -26,8 +26,9 @@ cwd=$(printf '%s\n' "$fields" | sed -n 2p)
 # worktree, so the payload's cwd decides which branch is checked.
 tree=
 [ -n "$cwd" ] && tree=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null)
-[ -n "$tree" ] || tree=${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}
-[ -n "$tree" ] || exit 0
+[ -n "$tree" ] || tree=${CLAUDE_PROJECT_DIR:-}
+. "$(dirname "$0")/lib/trusted-tree.sh"
+tree=$(trusted_tree "$tree") || exit 0
 
 check="$tree/scripts/check-diff-hygiene.mjs"
 [ -f "$check" ] || exit 0

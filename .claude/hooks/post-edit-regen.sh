@@ -31,7 +31,8 @@ esac
 # A layer agent edits in its own worktree while CLAUDE_PROJECT_DIR still names
 # the primary checkout, so the tree is taken from the edited file first.
 tree=$(git -C "$(dirname "$file_path")" rev-parse --show-toplevel 2>/dev/null) || tree=${CLAUDE_PROJECT_DIR:-}
-[ -n "$tree" ] || exit 0
+. "$(dirname "$0")/lib/trusted-tree.sh"
+tree=$(trusted_tree "$tree") || exit 0
 
 relative=${file_path#"$tree"/}
 
