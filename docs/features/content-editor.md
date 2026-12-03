@@ -604,10 +604,28 @@ grid or the panel.
   its size (`formatByteSize`, in the locale's units) and when and by whom it
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
-  the search, sort and page. Its focal point, alt text, Used on, Replace,
-  Delete and save status are empty slots for later tickets.
-- **Archived**: the notice shows, with no Upload, no drop tile and nothing
-  editable in the panel.
+  the search, sort and page. Its focal point, alt text, Replace and save
+  status are empty slots for later tickets.
+- **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
+  `listAssetUsersAction` beside the image. It lists every live document whose
+  draft or published copy refers to the image — a trashed one is left out —
+  by its preview title ("Untitled {type}" when it has none), linked to its
+  editor where its type has a section in `CONTENT_SECTION_EDITORS` (Site
+  details links to the section itself) and as plain text otherwise, joined
+  with the locale's list format. "Not used yet." when there are none; the row
+  is left out when the uses could not be read.
+- **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
+  button sharing the actions row with Replace. For an image in use it is
+  `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
+  under the actions as its description. Otherwise `ConfirmDialog` asks
+  "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
+  `moveAssetToTrashAction` (the content gate; refuses an archived site;
+  `REFUSED` with the count when the image came into use meanwhile) moves it
+  to the trash. Success returns to the grid with "Moved to Trash."; anything
+  else is a `toast.error` and a refresh. The trash copy lives in
+  `contentEditor.trash` for the document trash to reuse.
+- **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
+  nothing editable in the panel.
 
 ### Media upload
 

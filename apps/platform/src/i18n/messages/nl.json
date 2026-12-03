@@ -3278,7 +3278,11 @@
         "nearlyFull": "Bijna vol.",
         "full": "Opslag vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
         "seePlans": "Abonnementen bekijken"
-      }
+      },
+      "usedOn": "Gebruikt op",
+      "notUsedYet": "Nog niet gebruikt.",
+      "deleteTitle": "\"{filename}\" verwijderen?",
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd."
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
     "trash": {
