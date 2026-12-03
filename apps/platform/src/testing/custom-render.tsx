@@ -11,14 +11,22 @@ import {
   type RenderOptions,
   type RenderResult,
 } from '@testing-library/react';
-import { NextIntlClientProvider } from 'next-intl';
+import { type IntlError, NextIntlClientProvider } from 'next-intl';
 import { createElement, type ComponentType, type ReactNode } from 'react';
 
 type TRenderOpts = Omit<RenderOptions, 'wrapper'>;
 
+const throwIntlError = (error: IntlError) => {
+  throw error;
+};
+
 // Client renders need the real intl provider, as every page gets from `[locale]/layout.tsx`.
 export const AppProviders = ({ children }: { children: ReactNode }) => (
-  <NextIntlClientProvider locale={LOCALE_ISO_CODES.EN} messages={messages}>
+  <NextIntlClientProvider
+    locale={LOCALE_ISO_CODES.EN}
+    messages={messages}
+    onError={throwIntlError}
+  >
     <ToastProvider>
       <UnsavedChangesProvider>{children}</UnsavedChangesProvider>
     </ToastProvider>

@@ -27,7 +27,7 @@ export const MediaDropTile = ({
 
   return (
     <Button
-      variant={BUTTON_VARIANT.GHOST}
+      variant={BUTTON_VARIANT.UNSTYLED}
       className={root()}
       onClick={onChoose}
     >
