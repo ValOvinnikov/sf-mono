@@ -10830,6 +10830,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.post_send_status_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SEND_STATUS_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.post_send_now_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SEND_NOW_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -14287,6 +14303,14 @@
     "STRIP": [
       {
         "ref": "SEGMENTED_LAYOUT.STRIP",
+        "scope": "app:platform",
+        "from": "@platform/constants/segmented-control",
+        "file": "apps/platform/src/constants/segmented-control.ts"
+      }
+    ],
+    "COMPACT_STRIP": [
+      {
+        "ref": "SEGMENTED_LAYOUT.COMPACT_STRIP",
         "scope": "app:platform",
         "from": "@platform/constants/segmented-control",
         "file": "apps/platform/src/constants/segmented-control.ts"

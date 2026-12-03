@@ -1,23 +1,20 @@
 import { hasLength } from '@shinefold/utils/primitives';
 
-import { loadDeprovisionEnv } from '../deprovision-tenant/lib/env';
 import { parseFlagValue } from '../lib/cli-flags';
 import { assertDevelopmentDatabase } from '../lib/development-database';
 import { requireEnv } from '../lib/require-env';
 import { runIfEntrypoint } from '../lib/run-if-entrypoint';
 
-import { removeQaSite } from './remove-qa-site';
+import { POSTGRES_TENANT_FLAG, TENANT_FLAG } from './flags';
+import { SEED_QA_USERS_TOOL as TOOL } from './qa-users';
+import { resetSitelessQaSession } from './reset-siteless-qa-user';
 import {
   resolvePostgresEditorQaTenant,
   resolveQaTenant,
 } from './resolve-qa-tenant';
 import { runContentCeilingFill } from './run-content-ceiling-fill';
+import { runSitelessOnly } from './run-siteless-only';
 import { seedQaUsers } from './seed-qa-users';
-import { seedSitelessQaUser } from './seed-siteless-qa-user';
-
-const TOOL = 'seed-qa-users';
-const TENANT_FLAG = '--tenant=';
-const POSTGRES_TENANT_FLAG = '--postgres-tenant=';
 
 function readTenantDomains(argv: string[]): string[] {
   const domains = argv
@@ -43,9 +40,7 @@ async function seedSessions(argv: string[]): Promise<void> {
     ? await resolvePostgresEditorQaTenant(postgresDomain)
     : undefined;
 
-  const siteless = await seedSitelessQaUser((tenant) =>
-    removeQaSite(tenant, loadDeprovisionEnv(false)),
-  );
+  const siteless = await resetSitelessQaSession();
 
   console.table([
     ...(await seedQaUsers(qaTenants, postgresQaTenant)),
@@ -61,7 +56,7 @@ async function main(): Promise<void> {
   );
 
   const argv = process.argv.slice(2);
-  if (!(await runContentCeilingFill(argv))) {
+  if (!(await runSitelessOnly(argv)) && !(await runContentCeilingFill(argv))) {
     await seedSessions(argv);
   }
 }

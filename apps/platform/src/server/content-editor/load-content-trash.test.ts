@@ -2,8 +2,8 @@ import { CONTENT_TRASH_ITEM_KIND } from '@platform/constants/content-trash';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { MOCK_MEDIA_FILENAME } from '@platform/testing/media/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 

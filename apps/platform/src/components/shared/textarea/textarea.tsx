@@ -6,14 +6,14 @@ import {
   textInputVariants,
   type TTextInputVariants,
 } from '@platform/components/shared/text-input/text-input-variants';
+import type { IWithClassName } from '@shinefold/config/types';
 
-export type TTextareaProps = {
+export type TTextareaProps = IWithClassName & {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   rows?: number;
   isReadOnly?: TTextInputVariants['isReadOnly'];
-  className?: string;
 };
 
 export const Textarea = ({
@@ -37,6 +37,7 @@ export const Textarea = ({
       aria-describedby={describedBy}
       className={({ disabled }) =>
         textInputVariants({
+          isMultiline: true,
           isDisabled: disabled,
           isReadOnly,
           class: className,

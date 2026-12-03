@@ -2,6 +2,7 @@
 
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
 import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
+import type { TPostNewsletterActions } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
@@ -12,13 +13,21 @@ import { useId } from 'react';
 
 import { postEditorViewVariants } from './post-editor-view-variants';
 
+type TPostEditorViewProps = Omit<
+  TContentEditorViewProps,
+  'children' | 'hasPreviewPane'
+> & {
+  newsletter: TPostNewsletterActions;
+};
+
 export const PostEditorView = ({
   loaded,
   actions,
   setup,
   archivedAt,
   links,
-}: TContentEditorViewProps) => {
+  newsletter,
+}: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
 
   return (
@@ -35,7 +44,7 @@ export const PostEditorView = ({
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}
-        <PostEditorColumns />
+        <PostEditorColumns newsletter={newsletter} />
         <PublishBar />
       </PageStack>
     </EditorDocumentProvider>

@@ -1,7 +1,7 @@
 import { SAMPLE_HEADER_TEST_ID } from '@platform/constants/sample-header';
 import messages from '@platform/i18n/messages/en.json';
 import { screen } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { UserEvent } from '@testing-library/user-event';
 
 const mockFaker = createMockFaker(6759);

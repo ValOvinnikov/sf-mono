@@ -3,7 +3,7 @@ import { tv } from '@platform/utils/tv/tv';
 export const readOnlyCredentialBoxVariants = tv({
   variants: {
     isMono: {
-      true: ['font-mono text-platform-12'],
+      true: ['h-auto font-mono text-platform-12 leading-platform-18'],
     },
   },
 });

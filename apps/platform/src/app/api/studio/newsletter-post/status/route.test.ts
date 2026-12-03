@@ -22,7 +22,7 @@ import { GET } from './route';
 
 vi.mock('@platform/utils/env/env');
 vi.mock('@platform/server/auth/auth');
-vi.mock('@shinefold/db', () => ({ queries: {} }));
+vi.mock('@shinefold/db');
 vi.mock('@platform/server/auth/resolve-studio-caller');
 vi.mock('@platform/server/newsletter-post-send/read-newsletter-post-send');
 
@@ -36,7 +36,7 @@ const statusRequest = (query: Record<string, string>) =>
 const MOCK_STATUS_QUERY = {
   projectId: MOCK_STUDIO_PROJECT_ID,
   postId: MOCK_POST_ID,
-  isPublished: 'true',
+  isPublished: String(true),
 };
 
 describe(GET, () => {

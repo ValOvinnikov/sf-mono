@@ -3,7 +3,10 @@ import {
   FOCUS_RING_TRIGGER,
 } from '@platform/constants/focus-ring';
 import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
-import { FIELD_SURFACE_CLASSES } from '@platform/utils/field-surface-classes/field-surface-classes';
+import {
+  FIELD_INPUT_LINE_HEIGHT_CLASSES,
+  FIELD_SURFACE_CLASSES,
+} from '@platform/utils/field-surface-classes/field-surface-classes';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 
@@ -18,7 +21,10 @@ export const referenceComboboxVariants = tv({
       ),
       'has-[[data-invalid]]:border-platform-bad-line',
     ],
-    input: ['min-w-0 flex-1 bg-transparent py-[9px] outline-hidden'],
+    input: [
+      'min-w-0 flex-1 bg-transparent py-[9px] outline-hidden',
+      FIELD_INPUT_LINE_HEIGHT_CLASSES,
+    ],
     kind: ['min-w-0 max-w-1/2 truncate text-platform-12 text-platform-muted'],
     trigger: [
       'flex size-8 shrink-0 items-center justify-center text-platform-muted',

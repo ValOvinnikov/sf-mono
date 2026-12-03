@@ -1,5 +1,5 @@
 import { BILLING_GRACE } from '@platform/constants/billing-grace';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { graceBillingFields } from './grace-billing-fields';
 

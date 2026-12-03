@@ -13,4 +13,9 @@ export const iconSoloControlVariants = tv({
     'data-[disabled]:cursor-not-allowed data-[disabled]:text-platform-faint data-[disabled]:hover:bg-platform-theme-track',
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
+  variants: {
+    isInBar: {
+      true: 'md:size-platform-control-compact lg:size-platform-control-compact',
+    },
+  },
 });

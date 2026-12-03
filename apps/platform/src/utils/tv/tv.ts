@@ -21,6 +21,7 @@ const FONT_SIZE_TOKENS = [
   'card-copy',
   'meta',
   'label',
+  // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a Tailwind font-size token name
   'code',
   ...platformTokens(
     '10-5',
@@ -70,6 +71,9 @@ const SPACING_TOKENS = [
   ...platformTokens('card', 'cell-inset'),
 ];
 
+const SIZE_TOKENS = platformTokens('control', 'control-compact');
+
+// eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a Tailwind border-width token name
 const BORDER_WIDTH_TOKENS = platformTokens('strong');
 
 const RADIUS_TOKENS = [
@@ -116,6 +120,9 @@ export const tv = createTV({
         pr: [{ pr: SPACING_TOKENS }],
         pb: [{ pb: SPACING_TOKENS }],
         pl: [{ pl: SPACING_TOKENS }],
+        h: [{ h: SIZE_TOKENS }],
+        'min-h': [{ 'min-h': SIZE_TOKENS }],
+        size: [{ size: SIZE_TOKENS }],
       },
     },
   },

@@ -6,7 +6,7 @@ import {
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { TemplateSectionsCard } from './template-sections-card';
 

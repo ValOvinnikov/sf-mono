@@ -18,7 +18,7 @@ import { POST } from './route';
 
 vi.mock('@platform/utils/env/env');
 vi.mock('@platform/server/auth/auth');
-vi.mock('@shinefold/db', () => ({ queries: {} }));
+vi.mock('@shinefold/db');
 vi.mock('@platform/server/auth/resolve-studio-caller');
 vi.mock('@platform/server/newsletter-post-send/start-newsletter-post-send-now');
 

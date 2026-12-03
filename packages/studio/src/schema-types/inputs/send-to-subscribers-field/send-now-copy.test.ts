@@ -1,9 +1,12 @@
 import { faker } from '@faker-js/faker';
-import { NEWSLETTER_SEND_NOW_REFUSAL } from '@shinefold/config';
+import {
+  NEWSLETTER_SEND_NOW_REFUSAL,
+  TYPESCRIPT_TYPE,
+} from '@shinefold/config';
 import {
   MOCK_BAND_CEILING,
   MOCK_EMAILS_LEFT,
-} from '@shinefold/studio/testing/newsletter-post-send-status';
+} from '@shinefold/config/testing/newsletter-post-send-status';
 
 import { sendNowDisabledReason } from './send-now-copy';
 import { formatSendCount } from './send-status-format';
@@ -26,7 +29,7 @@ describe(sendNowDisabledReason, () => {
     NEWSLETTER_SEND_NOW_REFUSAL.SENDING_OFF,
   ] as const)('gives a reason while %s', (disabledBy) => {
     expect(sendNowDisabledReason({ isOffered: true, disabledBy })).toBeTypeOf(
-      'string',
+      TYPESCRIPT_TYPE.STRING,
     );
   });
 

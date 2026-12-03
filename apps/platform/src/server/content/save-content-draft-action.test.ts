@@ -17,7 +17,6 @@ import {
 import { mockCtaModuleDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -26,6 +25,7 @@ import {
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { REDIRECT_IS_AUTOMATIC_FIELD } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 

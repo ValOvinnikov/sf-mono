@@ -10,11 +10,11 @@ import type { TLoadContentDraft } from '@platform/server/content/load-content-dr
 import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { screen } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TReasonValues } from '@shinefold/config/types';
 import type { UserEvent } from '@testing-library/user-event';
 

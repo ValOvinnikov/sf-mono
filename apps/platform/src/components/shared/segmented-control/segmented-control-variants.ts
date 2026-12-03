@@ -1,5 +1,8 @@
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
-import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
+import {
+  SEGMENTED_LAYOUT,
+  SEGMENTED_STRIP_LAYOUTS,
+} from '@platform/constants/segmented-control';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 
@@ -45,17 +48,9 @@ export const segmentedControlVariants = tv({
           'max-lg:auto-cols-fr max-lg:grid-flow-col max-lg:grid-cols-none',
         ],
       },
-      [SEGMENTED_LAYOUT.STRIP]: {
-        strip: ['relative flex max-w-full min-w-0 self-start'],
-        root: [
-          'flex w-auto max-w-full min-w-0 flex-nowrap gap-[2px] overflow-x-auto',
-          'rounded-platform-control border bg-platform-bg p-[2px] lg:flex lg:flex-nowrap',
-          '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-        ],
-        option: [
-          'shrink-0 justify-center rounded-platform-3 border-0 bg-transparent text-center whitespace-nowrap',
-          'lg:h-[34px]',
-        ],
+      [SEGMENTED_LAYOUT.STRIP]: { root: ['lg:h-platform-control'] },
+      [SEGMENTED_LAYOUT.COMPACT_STRIP]: {
+        root: ['lg:h-platform-control-compact'],
       },
     },
     isInactive: {
@@ -86,7 +81,22 @@ export const segmentedControlVariants = tv({
   },
   compoundVariants: [
     {
-      layout: SEGMENTED_LAYOUT.STRIP,
+      layout: SEGMENTED_STRIP_LAYOUTS,
+      class: {
+        strip: ['relative flex max-w-full min-w-0 self-start'],
+        root: [
+          'flex w-auto max-w-full min-w-0 flex-nowrap gap-[2px] overflow-x-auto',
+          'rounded-platform-control border bg-platform-bg p-[2px] lg:flex lg:flex-nowrap',
+          '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        ],
+        option: [
+          'shrink-0 justify-center rounded-platform-3 border-0 bg-transparent text-center whitespace-nowrap',
+          'lg:h-full',
+        ],
+      },
+    },
+    {
+      layout: SEGMENTED_STRIP_LAYOUTS,
       isInactive: false,
       class: {
         root: ['border-platform-control-line'],
@@ -97,7 +107,7 @@ export const segmentedControlVariants = tv({
       },
     },
     {
-      layout: SEGMENTED_LAYOUT.STRIP,
+      layout: SEGMENTED_STRIP_LAYOUTS,
       isInactive: true,
       class: {
         root: ['border-platform-control-line-locked'],

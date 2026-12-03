@@ -2,9 +2,9 @@ import type { TContentFieldCopy } from '@platform/components/features/content-ed
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { DISPLAY_MODE, type TDisplayMode } from '@shinefold/config/constants';
 import { displayModeField } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 

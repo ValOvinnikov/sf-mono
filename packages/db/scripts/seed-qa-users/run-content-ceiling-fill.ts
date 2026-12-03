@@ -6,11 +6,9 @@ import {
   fillToContentCeiling,
   removeContentCeilingFill,
 } from './content-ceiling-fill';
+import { FILL_FLAG, REMOVE_FILL_FLAG } from './flags';
+import { SEED_QA_USERS_TOOL as TOOL } from './qa-users';
 import { resolveQaTenantOnPostgres } from './resolve-qa-tenant';
-
-const TOOL = 'seed-qa-users';
-const FILL_FLAG = '--fill-ceiling=';
-const REMOVE_FILL_FLAG = '--remove-ceiling-fill=';
 
 // Fills or empties one site instead of seeding sessions, so the QA users' tokens stay valid.
 export async function runContentCeilingFill(argv: string[]): Promise<boolean> {
