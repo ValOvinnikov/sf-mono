@@ -3277,9 +3277,20 @@
         "nearlyFull": "Presque plein.",
         "full": "Stockage plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
         "seePlans": "Voir les offres"
-      }
+      },
+      "usedOn": "Utilisée sur",
+      "notUsedYet": "Pas encore utilisée.",
+      "deleteTitle": "Supprimer « {filename} » ?",
+      "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée."
     },
-    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
+    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
+    "trash": {
+      "deleteButton": "Supprimer",
+      "deleting": "Suppression…",
+      "restorable": "Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
+      "moved": "Déplacé dans la Corbeille.",
+      "deleteFailed": "Impossible de supprimer. Réessayez."
+    }
   },
   "contentList": {
     "searchLabel": "Rechercher",
