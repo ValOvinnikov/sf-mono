@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Confirmé",
       "columnActions": "Actions",
       "showing": "{from, number}–{to, number} sur {count, number}",
-      "showingShort": "{from, number}–{to, number} sur {count, number}",
-      "confirmedOn": "Confirmé le {date}",
+      "confirmedOn": "<label>Confirmé le</label> {date}",
       "emailUnavailable": "E-mail indisponible"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "Aucune adresse e-mail enregistrée",
       "joined": "A rejoint le <time>{date}</time>",
       "joinedToday": "A rejoint <time>aujourd'hui</time>",
-      "joinedWithRole": "A rejoint le <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "A rejoint <time>aujourd'hui</time> · {role}",
       "noEditorsNoFreeSeats": "Aucun éditeur pour l'instant. Chaque place libre est réservée par une invitation en attente.",
       "noEditors": "Aucun éditeur pour l'instant. Invitez jusqu'à {free, plural, one {# personne} other {# personnes}} à rédiger et publier avec vous dans Studio."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# invitation} other {# invitations}}",
       "invited": "Invité le <time>{date}</time> · n'a pas encore rejoint",
       "invitedToday": "Invité <time>aujourd'hui</time> · n'a pas encore rejoint",
-      "invitedWithRole": "Invité le <time>{date}</time> · n'a pas encore rejoint · {role}",
-      "invitedTodayWithRole": "Invité <time>aujourd'hui</time> · n'a pas encore rejoint · {role}",
       "studioAccess": "Commence dès qu'il rejoint le site"
     },
     "studioAccess": {
@@ -3260,7 +3255,8 @@
         "links": "ce lien",
         "redirects": "cette redirection",
         "site-details": "ces détails du site",
-        "other": "cet élément"
+        "other": "cet élément",
+        "section": "cette section"
       },
       "trashed": {
         "pages": "Cette page a été placée dans la corbeille.",
@@ -3272,7 +3268,8 @@
         "links": "Ce lien a été placé dans la corbeille.",
         "redirects": "Cette redirection a été placée dans la corbeille.",
         "site-details": "Ces détails du site ont été placés dans la corbeille.",
-        "other": "Cet élément a été placé dans la corbeille."
+        "other": "Cet élément a été placé dans la corbeille.",
+        "section": "Cette section a été placée dans la corbeille."
       }
     },
     "media": {
@@ -3318,7 +3315,8 @@
       "usedOn": "Utilisée sur",
       "notUsedYet": "Pas encore utilisée.",
       "deleteTitle": "Supprimer « {filename} » ?",
-      "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée."
+      "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
+      "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },
     "focalPoint": {
       "label": "Point focal",
@@ -4660,7 +4658,71 @@
       "fields": {
         "tiers": {
           "label": "Formules"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "footnote": {
+          "label": "Note de bas de page"
+        },
+        "showPlanComparison": {
+          "label": "Afficher la comparaison des formules"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
         }
+      },
+      "fieldsets": {
+        "cards": "Cartes"
       }
     },
     "module_timeline": {
@@ -4668,6 +4730,55 @@
       "fields": {
         "items": {
           "label": "Étapes"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "markerStyle": {
+          "label": "Style du repère",
+          "options": {
+            "NUMBERED": "Numéroté",
+            "LABELLED": "Libellé"
+          }
+        },
+        "orientation": {
+          "label": "Orientation",
+          "options": {
+            "VERTICAL": "Vertical",
+            "HORIZONTAL": "Horizontal"
+          }
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "itemAlignment": {
+          "label": "Alignement des éléments",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
         }
       }
     },
@@ -4676,6 +4787,37 @@
       "fields": {
         "stats": {
           "label": "Chiffres"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "footnote": {
+          "label": "Note de bas de page"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
         }
       }
     },
@@ -4684,6 +4826,41 @@
       "fields": {
         "logos": {
           "label": "Logos"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
         }
       }
     },
@@ -4691,64 +4868,1126 @@
       "title": "Modèle d’article"
     },
     "module_cta": {
-      "title": "Appel à l’action"
+      "title": "Appel à l’action",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "eyebrow": {
+          "label": "Surtitre"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "content": {
+          "label": "Contenu"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "footnote": {
+          "label": "Note de bas de page"
+        },
+        "variant": {
+          "label": "Forme",
+          "options": {
+            "BANNER": "Bannière",
+            "SPLIT": "Partagé",
+            "CALLOUT": "Encadré"
+          }
+        },
+        "brandVariant": {
+          "label": "Fond de la carte",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "bandTone": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "mobileMediaOrder": {
+          "label": "Ordre de l’image sur mobile",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_newsletter": {
-      "title": "Inscription à la newsletter"
+      "title": "Inscription à la newsletter",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "variant": {
+          "label": "Forme",
+          "options": {
+            "FULL": "Pleine largeur",
+            "COMPACT": "Compacte"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "content": {
+          "label": "Contenu"
+        },
+        "trustCues": {
+          "label": "Gages de confiance"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_postRelated": {
-      "title": "À lire aussi"
+      "title": "À lire aussi",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "limit": {
+          "label": "Nombre"
+        },
+        "showImages": {
+          "label": "Afficher les images"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_postLatest": {
-      "title": "Derniers articles"
+      "title": "Derniers articles",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "limit": {
+          "label": "Nombre"
+        },
+        "showImages": {
+          "label": "Afficher les images"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_taxonomyList": {
-      "title": "Thèmes et mots-clés"
+      "title": "Thèmes et mots-clés",
+      "fieldsets": {
+        "terms": "Sujets ou étiquettes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "taxonomy": {
+          "label": "Afficher",
+          "options": {
+            "TOPICS": "Sujets",
+            "TAGS": "Étiquettes"
+          }
+        },
+        "sortOrder": {
+          "label": "Ordre",
+          "options": {
+            "ALPHABETICAL": "Alphabétique",
+            "MOST_POSTS": "Le plus d’articles"
+          }
+        },
+        "limit": {
+          "label": "Nombre"
+        },
+        "showLatestPosts": {
+          "label": "Afficher les derniers articles"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "template_home": {
       "title": "Modèle d’accueil"
     },
     "module_content": {
-      "title": "Contenu"
+      "title": "Contenu",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "body": {
+          "label": "Texte"
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_postFeatured": {
-      "title": "Articles à la une"
+      "title": "Articles à la une",
+      "fieldsets": {
+        "posts": "Articles",
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "postSource": {
+          "label": "Source",
+          "options": {
+            "PINNED": "Épinglés",
+            "NEWEST_FEATURED": "Derniers mis en avant"
+          }
+        },
+        "posts": {
+          "label": "Articles épinglés"
+        },
+        "limit": {
+          "label": "Nombre"
+        },
+        "showImages": {
+          "label": "Afficher les images"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_featureList": {
-      "title": "Fonctionnalités"
+      "title": "Fonctionnalités",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "features": {
+          "label": "Cartes de fonctionnalités"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "imageShape": {
+          "label": "Forme de l’image",
+          "options": {
+            "WIDE": "Large",
+            "SQUARE": "Carré",
+            "CIRCLE": "Cercle",
+            "ICON": "Icône"
+          }
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardAlignment": {
+          "label": "Alignement des cartes",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_featureHighlights": {
-      "title": "Fonctionnalités phares"
+      "title": "Fonctionnalités phares",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "highlights": {
+          "label": "Points forts"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "mediaOrder": {
+          "label": "Ordre de l’image",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_testimonial": {
-      "title": "Témoignage"
+      "title": "Témoignage",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "testimonials": {
+          "label": "Témoignages"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "cardAlignment": {
+          "label": "Alignement des cartes",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_team": {
-      "title": "Équipe"
+      "title": "Équipe",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "members": {
+          "label": "Membres"
+        },
+        "showBios": {
+          "label": "Afficher les biographies"
+        },
+        "showSocialLinks": {
+          "label": "Afficher les liens sociaux"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "imageShape": {
+          "label": "Forme de l’image",
+          "options": {
+            "CIRCLE": "Cercle",
+            "SQUARE": "Carré"
+          }
+        },
+        "displayMode": {
+          "label": "Affichage",
+          "options": {
+            "GRID": "Grille",
+            "CAROUSEL": "Carrousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardAlignment": {
+          "label": "Alignement des cartes",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_faq": {
-      "title": "FAQ"
+      "title": "FAQ",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "questions": {
+          "label": "Questions"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_embed": {
-      "title": "Intégration"
+      "title": "Intégration",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "embed": {
+          "label": "Intégration"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_contactForm": {
-      "title": "Formulaire de contact"
+      "title": "Formulaire de contact",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "successMessage": {
+          "label": "Message de confirmation"
+        },
+        "privacyNote": {
+          "label": "Note de confidentialité"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_cookieSettings": {
-      "title": "Paramètres des cookies"
+      "title": "Paramètres des cookies",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "template_landing": {
       "title": "Modèle d’atterrissage"
     },
     "module_sectionPages": {
-      "title": "Pages de la section"
+      "title": "Pages de la section",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "template_postIndex": {
       "title": "Modèle d’index des articles"
     },
     "module_postList": {
-      "title": "Liste d’articles"
+      "title": "Liste d’articles",
+      "fieldsets": {
+        "cards": "Cartes"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "pageSize": {
+          "label": "Articles par page"
+        },
+        "showImages": {
+          "label": "Afficher les images"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "cardStyle": {
+          "label": "Style de carte",
+          "options": {
+            "ACCENT_BAR": "Barre d'accent",
+            "OUTLINED": "À contour",
+            "FILLED": "Rempli",
+            "RAISED": "Surélevé",
+            "PLAIN": "Simple"
+          }
+        },
+        "radiusScale": {
+          "label": "Coins",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "density": {
+          "label": "Densité",
+          "options": {
+            "DEFAULT": "Confortable",
+            "COMPACT": "Compacte"
+          }
+        },
+        "columns": {
+          "label": "Colonnes",
+          "options": {
+            "TWO": "Deux",
+            "THREE": "Trois",
+            "FOUR": "Quatre"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "template_topic": {
       "title": "Modèle de thème"
@@ -4769,22 +6008,491 @@
       "title": "Modèle d’index juridique"
     },
     "module_heroBlog": {
-      "title": "Bandeau de blog"
+      "title": "Bandeau de blog",
+      "fieldsets": {
+        "post": "Article",
+        "primaryAction": "Action principale",
+        "contentPosition": "Position du contenu"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "variant": {
+          "label": "Forme",
+          "options": {
+            "SPLIT": "Partagé",
+            "STACKED": "Empilé",
+            "BANNER": "Bannière"
+          }
+        },
+        "postSource": {
+          "label": "Source",
+          "options": {
+            "PINNED": "Épinglé",
+            "NEWEST_FEATURED": "Derniers mis en avant"
+          }
+        },
+        "post": {
+          "label": "Article"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "eyebrow": {
+          "label": "Surtitre"
+        },
+        "primaryActionLabel": {
+          "label": "Libellé"
+        },
+        "primaryActionAppearance": {
+          "label": "Apparence",
+          "options": {
+            "CONTAINED": "Bouton",
+            "INLINE": "Lien texte"
+          }
+        },
+        "secondaryAction": {
+          "label": "Seconde action"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Ordre de l’image sur mobile",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "mediaOrderStacked": {
+          "label": "Ordre de l’image",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_heroStatement": {
-      "title": "Bandeau d’accroche"
+      "title": "Bandeau d’accroche",
+      "fieldsets": {
+        "contentPosition": "Position du contenu"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "variant": {
+          "label": "Forme",
+          "options": {
+            "SPLIT": "Partagé",
+            "STACKED": "Empilé",
+            "BANNER": "Bannière"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "eyebrow": {
+          "label": "Surtitre"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "footnote": {
+          "label": "Note de bas de page"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Ordre de l’image sur mobile",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "mediaOrderStacked": {
+          "label": "Ordre de l’image",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
     },
     "module_heroProfile": {
-      "title": "Bandeau de profil"
+      "title": "Bandeau de profil",
+      "fieldsets": {
+        "contentPosition": "Position du contenu"
+      },
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "brandVariant": {
+          "label": "Arrière-plan",
+          "options": {
+            "PRIMARY": "Simple",
+            "SECONDARY": "Ombré",
+            "BRAND_PRIMARY": "Teinte de marque",
+            "INK": "Encre"
+          }
+        },
+        "variant": {
+          "label": "Forme",
+          "options": {
+            "SPLIT": "Partagé",
+            "STACKED": "Empilé",
+            "BANNER": "Bannière"
+          }
+        },
+        "headingBlock": {
+          "label": "Bloc de titre"
+        },
+        "author": {
+          "label": "Auteur"
+        },
+        "showRole": {
+          "label": "Afficher le rôle"
+        },
+        "eyebrow": {
+          "label": "Surtitre"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "showSocialLinks": {
+          "label": "Afficher les liens sociaux"
+        },
+        "showBio": {
+          "label": "Afficher la biographie"
+        },
+        "contentAlignment": {
+          "label": "Alignement du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "RIGHT": "Droite"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Position du contenu",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré",
+            "RIGHT": "Droite"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Ordre de l’image sur mobile",
+          "options": {
+            "LAST": "En dernier",
+            "FIRST": "En premier"
+          }
+        },
+        "layout": {
+          "label": "Disposition"
+        }
+      }
+    },
+    "ctaSecondaryButton": {
+      "title": "Action",
+      "fields": {
+        "variant": {
+          "label": "Style",
+          "options": {
+            "PRIMARY": "Principal",
+            "SECONDARY": "Secondaire"
+          }
+        },
+        "appearance": {
+          "label": "Apparence",
+          "options": {
+            "CONTAINED": "Bouton",
+            "INLINE": "Lien texte"
+          }
+        },
+        "link": {
+          "label": "Lien"
+        }
+      }
+    },
+    "heroLayout": {
+      "title": "Espacements et séparateurs",
+      "fields": {
+        "spacingTop": {
+          "label": "Espace au-dessus",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "spacingBottom": {
+          "label": "Espace en dessous",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "dividerTop": {
+          "label": "Séparateur au-dessus"
+        },
+        "dividerBottom": {
+          "label": "Séparateur en dessous"
+        }
+      }
+    },
+    "layout": {
+      "title": "Espacements, séparateurs et largeur",
+      "fields": {
+        "spacingTop": {
+          "label": "Espace au-dessus",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "spacingBottom": {
+          "label": "Espace en dessous",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "containerWidth": {
+          "label": "Largeur",
+          "options": {
+            "NARROW": "Étroit",
+            "WIDE": "Large",
+            "FULL": "Pleine largeur"
+          }
+        },
+        "dividerTop": {
+          "label": "Séparateur au-dessus"
+        },
+        "dividerBottom": {
+          "label": "Séparateur en dessous"
+        }
+      }
+    },
+    "wideLayout": {
+      "title": "Espacements, séparateurs et largeur",
+      "fields": {
+        "spacingTop": {
+          "label": "Espace au-dessus",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "spacingBottom": {
+          "label": "Espace en dessous",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "containerWidth": {
+          "label": "Largeur",
+          "options": {
+            "WIDE": "Large",
+            "FULL": "Pleine largeur"
+          }
+        },
+        "dividerTop": {
+          "label": "Séparateur au-dessus"
+        },
+        "dividerBottom": {
+          "label": "Séparateur en dessous"
+        }
+      }
+    },
+    "featureHighlight": {
+      "title": "Point fort",
+      "fields": {
+        "heading": {
+          "label": "Titre"
+        },
+        "body": {
+          "label": "Texte"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "action": {
+          "label": "Action"
+        }
+      }
+    },
+    "embed": {
+      "title": "Intégration",
+      "fields": {
+        "url": {
+          "label": "Adresse web"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "caption": {
+          "label": "Légende"
+        }
+      }
+    },
+    "ctaLayout": {
+      "title": "Espacements, séparateurs et largeur",
+      "fields": {
+        "spacingTop": {
+          "label": "Espace au-dessus",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "spacingBottom": {
+          "label": "Espace en dessous",
+          "options": {
+            "NONE": "Aucun",
+            "SM": "Petit",
+            "MD": "Moyen",
+            "LG": "Grand",
+            "XL": "Très grand"
+          }
+        },
+        "containerWidth": {
+          "label": "Largeur",
+          "options": {
+            "NARROW": "Étroit",
+            "WIDE": "Large",
+            "FULL": "Pleine largeur"
+          }
+        },
+        "dividerTop": {
+          "label": "Séparateur au-dessus"
+        },
+        "dividerBottom": {
+          "label": "Séparateur en dessous"
+        }
+      }
+    },
+    "newsletterTrustCue": {
+      "title": "Gage de confiance",
+      "fields": {
+        "text": {
+          "label": "Texte"
+        }
+      }
     }
   },
   "sortableListField": {
     "edit": "Modifier",
+    "editItem": "Modifier {title}",
     "close": "Fermer",
+    "closeItem": "Fermer {title}",
     "remove": "Retirer",
     "add": "Ajouter {item}",
     "addUnder": "Ajouter un élément sous {title}",
     "fix": "Corriger",
+    "fixItem": "Corriger {title}",
     "addLimit": "Vous pouvez en ajouter jusqu’à {max}.",
     "addTier": "Ajouter une formule",
     "addPrice": "Ajouter un prix",
@@ -4915,5 +6623,10 @@
     "confirmBody": "Cela utilise {count, number} des {left, number} e-mails restants ce mois-ci. Il est envoyé une seule fois et ne peut pas être renvoyé.",
     "startedToast": "Envoi à {count, plural, one {# abonné} other {# abonnés}}.",
     "refusedToast": "Cet article ne peut pas être envoyé pour le moment."
+  },
+  "inPlaceDocument": {
+    "loading": "Ouverture…",
+    "loadFailed": "Impossible de l’ouvrir.",
+    "retry": "Réessayer"
   }
 }

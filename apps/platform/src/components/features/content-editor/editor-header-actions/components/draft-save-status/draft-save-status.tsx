@@ -1,12 +1,12 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { useEditorDraftSave } from '@platform/components/features/content-editor/content-document-form';
 import { SaveStatus } from '@platform/components/features/content-editor/save-status';
 
 export const DraftSaveStatus = () => {
   const {
-    draftSave: { state, savedAt, saveNow },
-  } = useContentDocumentForm();
+    combined: { state, savedAt, saveNow },
+  } = useEditorDraftSave();
 
   return (
     <SaveStatus

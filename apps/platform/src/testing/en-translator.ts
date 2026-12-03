@@ -3,20 +3,20 @@ import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-tr
 import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { createTranslator } from 'next-intl';
 
-type TMarkupValues = Record<
-  string,
-  string | number | ((chunks: string) => string)
->;
+type TEnTranslator = TLooseTranslator & {
+  markup: (
+    key: string,
+    values: Record<string, string | number | ((chunks: string) => string)>,
+  ) => string;
+};
 
 const createLooseTranslator = createTranslator as unknown as (config: {
   locale: string;
   messages: typeof messages;
   namespace?: string;
-}) => TLooseTranslator & {
-  markup: (key: string, values: TMarkupValues) => string;
-};
+}) => TEnTranslator;
 
-export const makeEnTranslator = (namespace?: string) =>
+export const makeEnTranslator = (namespace?: string): TEnTranslator =>
   createLooseTranslator({ locale: LOCALE_ISO_CODES.EN, messages, namespace });
 
 export const makeEnMarkupLine = (namespace: keyof typeof messages) => {

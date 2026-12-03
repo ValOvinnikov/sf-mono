@@ -357,6 +357,18 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       expect(dialog).not.toBeInTheDocument();
     });
 
+    it('cannot be pressed while the uses could not be loaded, and says to reload', async () => {
+      setup({ uses: undefined });
+
+      const deleteButton = screen.getByRole('button', { name: DELETE });
+      await user.click(deleteButton);
+      const dialog = screen.queryByRole('alertdialog');
+
+      expect(deleteButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+      expect(deleteButton).toHaveAccessibleDescription(t('usesUnavailable'));
+      expect(dialog).not.toBeInTheDocument();
+    });
+
     it('is not offered on an archived site', () => {
       setup({ isArchived: true });
 

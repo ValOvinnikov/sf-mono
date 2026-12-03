@@ -1,6 +1,9 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
-import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  mockInPlaceActions,
+  mockLandingPageDocument,
+} from '@platform/testing/content-editor/page-editor-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
 import {
@@ -34,6 +37,7 @@ const setup = async () => {
       templateSections={undefined}
       moduleUses={{}}
       siteColorMode={COLOR_MODE.READER}
+      inPlaceActions={mockInPlaceActions()}
     />,
     { document: mockLandingPageDocument({ title: MOCK_PAGE_TITLE }) },
   );

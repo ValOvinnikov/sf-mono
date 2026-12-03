@@ -13,9 +13,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { RemoveSubscriberControl } from './remove-subscriber-control';
 
-vi.mock('@platform/server/subscribers/remove-subscriber-action', () => ({
-  removeSubscriberAction: vi.fn(),
-}));
+vi.mock('@platform/server/subscribers/remove-subscriber-action');
 
 const t = makeEnTranslator('subscribersPage.remove');
 const CONFIRM_BUTTON = { name: t('confirm') };
