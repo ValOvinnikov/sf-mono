@@ -8,6 +8,7 @@ import {
 } from '@shinefold/config';
 import type { TCtaButton, THeroPresentation } from '@shinefold/service';
 import { Hero, type THeroProps } from '@shinefold/ui/components/organisms/hero';
+import type { THeadingLevel } from '@shinefold/ui/lib/react';
 import { hasLength } from '@shinefold/utils/primitives';
 import { ActionGroup } from '@web/components/shared/action-group';
 import { SanityImage } from '@web/components/shared/sanity-image';
@@ -22,6 +23,7 @@ export interface IHeroModuleShellProps extends IWithDataTestId {
   presentation: THeroPresentation;
   eyebrow: TMaybeUndefined<string>;
   title: THeroProps['title'];
+  headingLevel?: THeadingLevel;
   excerpt: TMaybeUndefined<string>;
   layout: TMaybeUndefined<TLayout>;
   ctaButtons: TCtaButton[];
@@ -34,6 +36,7 @@ export const HeroModuleShell = ({
   presentation,
   eyebrow,
   title,
+  headingLevel,
   excerpt,
   layout,
   dataTestId,
@@ -86,6 +89,7 @@ export const HeroModuleShell = ({
         eyebrow={eyebrow}
         title={title}
         titleId={titleId}
+        headingLevel={headingLevel}
         excerpt={excerpt}
         layout={{
           contentPosition,

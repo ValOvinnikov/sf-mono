@@ -23,35 +23,51 @@ vi.mock('@web/server/request-context/request-context');
 
 const isModuleEntitledMock = vi.mocked(isModuleEntitled);
 
-const { STUB_TEST_ID, STUB_PAGE_TEST_ID, StubModule, StubHeroModule } =
-  vi.hoisted(() => {
-    const stubTestId = 'stub-module';
-    const stubPageTestId = 'stub-page';
+const {
+  STUB_TEST_ID,
+  STUB_PAGE_TEST_ID,
+  STUB_HEADING_LEVEL_TEST_ID,
+  StubModule,
+  StubHeroModule,
+} = vi.hoisted(() => {
+  const stubTestId = 'stub-module';
+  const stubPageTestId = 'stub-page';
+  const stubHeadingLevelTestId = 'stub-heading-level';
 
-    return {
-      STUB_TEST_ID: stubTestId,
-      STUB_PAGE_TEST_ID: stubPageTestId,
-      StubModule: ({
-        id,
-        context,
-        children,
-      }: PropsWithChildren<{
-        id: string;
-        context?: { page?: number };
-      }>) => (
-        <>
-          <div data-testid={stubTestId}>
-            {id}
-            {children}
-          </div>
-          <output data-testid={stubPageTestId}>{context?.page}</output>
-        </>
-      ),
-      StubHeroModule: async ({ id }: { id: string }) => (
+  return {
+    STUB_TEST_ID: stubTestId,
+    STUB_PAGE_TEST_ID: stubPageTestId,
+    STUB_HEADING_LEVEL_TEST_ID: stubHeadingLevelTestId,
+    StubModule: ({
+      id,
+      context,
+      children,
+    }: PropsWithChildren<{
+      id: string;
+      context?: { page?: number };
+    }>) => (
+      <>
+        <div data-testid={stubTestId}>
+          {id}
+          {children}
+        </div>
+        <output data-testid={stubPageTestId}>{context?.page}</output>
+      </>
+    ),
+    StubHeroModule: async ({
+      id,
+      headingLevel,
+    }: {
+      id: string;
+      headingLevel?: number;
+    }) => (
+      <>
         <div data-testid={stubTestId}>{id}</div>
-      ),
-    };
-  });
+        <output data-testid={stubHeadingLevelTestId}>{headingLevel}</output>
+      </>
+    ),
+  };
+});
 
 const moduleMap = {
   module_cta: StubModule,
@@ -67,6 +83,7 @@ const MOCK_CTA_ID = faker.string.uuid();
 const MOCK_POST_LIST_ID = faker.string.uuid();
 const MOCK_STATS_ID = faker.string.uuid();
 const MOCK_HERO_ID = faker.string.uuid();
+const MOCK_HEADING_LEVEL = 2;
 const MOCK_PAGE = faker.number.int({ min: 2, max: 9 });
 const MOCK_UNKNOWN_MODULE_TYPE = 'module_unknown';
 const MOCK_UNKNOWN_HERO_TYPE = 'module_heroUnknown';
@@ -201,6 +218,14 @@ describe(renderHeroModule, () => {
     const stub = screen.getByTestId(STUB_TEST_ID);
 
     expect(stub).toHaveTextContent(MOCK_HERO_ID);
+  });
+
+  it('forwards the heading level to the hero component', async () => {
+    await setupHero({ headingLevel: MOCK_HEADING_LEVEL });
+
+    const headingLevel = screen.getByTestId(STUB_HEADING_LEVEL_TEST_ID);
+
+    expect(headingLevel).toHaveTextContent(String(MOCK_HEADING_LEVEL));
   });
 
   it('renders nothing for a hero type the map does not know and warns once', async () => {

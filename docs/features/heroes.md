@@ -20,13 +20,13 @@ epics: [5016, 5028, 2813, 3430, 3600, 3527]
 
 ## What it does
 
-A hero is the optional opening band of a page. It replaces the page's own heading and owns the page's `<h1>`. Editors pick one of three kinds: a **Blog Hero** built around one post (pinned, or the newest marked Featured), a **Statement Hero** with a headline, a supporting line, up to two actions and an image they write themselves, and a **Profile Hero** that introduces a person from the People list. Each lays out as Split (image beside the copy), Stacked (image above or below) or Banner (image as a full-bleed background, with the copy held to the page column).
+A hero is the optional opening band of a page. It replaces the page's own heading and owns the page's `<h1>`; on a post it sits above the article as an `<h2>`, since the post title keeps the `<h1>`. Editors pick one of three kinds: a **Blog Hero** built around one post (pinned, or the newest marked Featured), a **Statement Hero** with a headline, a supporting line, up to two actions and an image they write themselves, and a **Profile Hero** that introduces a person from the People list. Each lays out as Split (image beside the copy), Stacked (image above or below) or Banner (image as a full-bleed background, with the copy held to the page column).
 
 ## Surfaces and routes
 
 - **Studio** — Modules → Heroes lists Blog Hero (`module_heroBlog`), Statement Hero (`module_heroStatement`) and Profile Hero (`module_heroProfile`). A template's **Hero** field is a single reference.
-- **Which pages accept which hero** — `template_home` and `template_landing`: Blog, Statement, Profile. `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`: Blog only. Posts have no hero.
-- **Public site** — the top of `/`, landing pages, `/blog`, `/topics`, `/topics/[slug]`, `/tags`, `/tags/[slug]` and their paginated pages. On a landing page the hero is the layout's top block, above the section navigation.
+- **Which pages accept which hero** — `template_home`, `template_landing` and `template_post`: Blog, Statement, Profile. `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`: Blog only. A post shows its `template_post`'s hero, so every post using that template shows it.
+- **Public site** — the top of `/`, landing pages, `/blog`, `/topics`, `/topics/[slug]`, `/tags`, `/tags/[slug]` and their paginated pages, and above the article on `/blog/{slug}`. On a landing page the hero is the layout's top block, above the section navigation.
 
 ## Data
 
@@ -44,7 +44,7 @@ A hero is the optional opening band of a page. It replaces the page's own headin
 ## Constraints and invariants
 
 - Hero membership is the `module_hero*` name prefix: `THeroModuleType` and `isHeroModuleType` derive from it, and `toHeroSlot` throws if a template's hero is any other type.
-- A page renders exactly one `<h1>`. `renderHeroModule` calls the hero component directly; when it returns nothing (no post resolved, a failed fetch, an unknown type) the page renders its `PageHeading` instead.
+- A page renders exactly one `<h1>`. `renderHeroModule` calls the hero component directly, passing an optional `headingLevel` (`Hero` defaults to 1; the post page passes 2); when it returns nothing (no post resolved, a failed fetch, an unknown type) the page renders its `PageHeading` instead.
 - Blog Hero: the pinned post resolves to its translation in the request language; an untranslated pin renders nothing quietly, any other missing post renders nothing and logs `hero_blog_module.post_unresolved`. The Studio blocks publishing Newest featured when no published post is Featured, and warns when a pinned post lacks a translation. The primary action always links to the resolved post.
 - Profile Hero image precedence is per variant: Stacked and Split use the module image, else the author's photo; Banner uses the module image or none. Without a photo, Stacked shows initials, Split renders no media and keeps the author's name for assistive technology, Banner shows its scrim band alone. Nothing renders the author's name as copy.
 - Banner: the outer `Section` is forced to Plain with no spacing or dividers (`BANNER_SECTION_LAYOUT`); the hero's own spacing sets the Banner height, `brandVariant` tints the image, the image is decorative (`alt=""`), and actions and social links follow the photo Banner's re-pointed text, border and link roles. Divider fields hide on Banner.

@@ -2,8 +2,10 @@ import { faker } from '@faker-js/faker';
 import { SITE_MESSAGES } from '@shinefold/config';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config/constants';
 import { service } from '@shinefold/service';
+import { headingTags } from '@shinefold/ui/lib/react';
 import { errorResult, okResult } from '@shinefold/utils';
 import { POST_LOG } from '@web/constants/post';
+import type { IHeroModuleComponentProps } from '@web/modules/module-renderer';
 import { isCapabilityEnabled } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { isReaderAccountFeatureEnabled } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import {
@@ -16,6 +18,10 @@ import {
   MOCK_POST_DETAIL_BODY_TEXT,
 } from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
+import {
+  MOCK_HERO_STUB_TEST_ID,
+  mockModule,
+} from '@web/testing/shared/module-renderer-contract/fixtures';
 import {
   MOCK_TENANT_NAME,
   MOCK_TENANT_SANITY_CONTEXT,
@@ -59,9 +65,21 @@ vi.mock('@web/server/bookmarks/bookmark-actions/bookmark-actions', () => ({
   setBookmarkStatus: vi.fn(),
 }));
 
+vi.mock('@web/server/settings-features/is-module-entitled/is-module-entitled');
+
+vi.mock('@web/modules/hero-blog/hero-blog-module', () => ({
+  HeroBlogModule: vi.fn(
+    async ({ id, headingLevel = 1 }: IHeroModuleComponentProps) => {
+      const HeadingTag = headingTags[headingLevel];
+      return <HeadingTag data-testid={MOCK_HERO_STUB_TEST_ID}>{id}</HeadingTag>;
+    },
+  ),
+}));
+
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
 const MOCK_MISSING_SLUG = faker.lorem.slug();
+const MOCK_TEMPLATE_HERO = mockModule('module_heroBlog');
 const setup = customRenderServerAsync(BlogPostPage, {
   slug: MOCK_POST_DETAIL.slug,
 });
@@ -125,6 +143,50 @@ describe(`<${BlogPostPage.name}/>`, () => {
 
       expect(h1Headings).toHaveLength(1);
       expect(titleHeading).toBeVisible();
+    });
+
+    it('renders no hero when the post template has none', () => {
+      const hero = screen.queryByTestId(MOCK_HERO_STUB_TEST_ID);
+
+      expect(hero).not.toBeInTheDocument();
+    });
+  });
+
+  describe('with a template hero', () => {
+    beforeEach(async () => {
+      getPostMock.mockResolvedValue(
+        okResult({
+          ...MOCK_POST_DETAIL,
+          hero: MOCK_TEMPLATE_HERO,
+          modules: [],
+        }),
+      );
+      await setup();
+    });
+
+    it('renders the hero inside main, above the post article', () => {
+      const main = screen.getByRole('main');
+      const hero = within(main).getByTestId(MOCK_HERO_STUB_TEST_ID);
+      const titleHeading = within(main).getByRole('heading', {
+        level: 1,
+        name: MOCK_POST_DETAIL.title,
+      });
+
+      expect(hero).toHaveTextContent(MOCK_TEMPLATE_HERO.id);
+      expect(hero.compareDocumentPosition(titleHeading)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+
+    it('keeps the post title as the only h1 and renders the hero heading as an h2', () => {
+      const h1Headings = screen.getAllByRole('heading', { level: 1 });
+      const heroHeading = screen.getByRole('heading', {
+        level: 2,
+        name: MOCK_TEMPLATE_HERO.id,
+      });
+
+      expect(h1Headings).toHaveLength(1);
+      expect(heroHeading).toBeVisible();
     });
   });
 
