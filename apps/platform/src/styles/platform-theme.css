@@ -434,6 +434,7 @@
   --spacing-platform-view-tabs: var(--platform-view-tabs);
   --spacing-platform-look-index: var(--platform-look-index);
   --spacing-platform-form-gap: 18px;
+  --spacing-platform-split: 24px;
   --spacing-platform-row: 52px;
   --spacing-platform-row-y: 7px;
   --spacing-platform-content: 26px;

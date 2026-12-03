@@ -1,24 +1,21 @@
-import { faker } from '@faker-js/faker';
 import { DEVICE_FRAME_TEST_ID } from '@platform/constants/device-frame';
 import {
   PREVIEW_DEVICE,
   PREVIEW_DEVICE_WIDTH,
 } from '@platform/constants/preview';
 import { customRender, screen } from '@platform/testing/custom-render';
+import { mockReadyDraftPreview } from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
-import { MOCK_TENANT_URL } from '@platform/testing/tenants/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { DraftPreviewFrame } from './draft-preview-frame';
 
-faker.seed(71801);
-
 const t = makeEnTranslator('draftPreview');
 const tDevice = makeEnTranslator('devicePreview');
-const MOCK_PUBLISHED_URL = `${MOCK_TENANT_URL}/${faker.lorem.slug()}`;
-const MOCK_FRAME_URL = `${MOCK_PUBLISHED_URL}?preview=${faker.string.alphanumeric(40)}`;
+const { frameUrl: MOCK_FRAME_URL, publishedUrl: MOCK_PUBLISHED_URL } =
+  mockReadyDraftPreview();
 
 const setup = customRender(DraftPreviewFrame, {
   frameUrl: MOCK_FRAME_URL,

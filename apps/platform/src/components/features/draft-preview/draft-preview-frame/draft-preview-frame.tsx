@@ -2,6 +2,7 @@
 
 import { Button } from '@platform/components/shared/button';
 import { DeviceFrame } from '@platform/components/shared/device-frame';
+import { DraftPreviewIframe } from '@platform/components/shared/draft-preview-iframe';
 import { ExternalLinkButton } from '@platform/components/shared/external-link-button';
 import { IconToolbar } from '@platform/components/shared/icon-toolbar';
 import { usePreviewDeviceGroup } from '@platform/components/shared/preview-device-group';
@@ -10,15 +11,12 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { DEVICE_FRAME_FIT } from '@platform/constants/device-frame';
 import {
   PREVIEW_DEVICE,
-  PREVIEW_DEVICE_HEIGHT,
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { SIZE } from '@shinefold/config';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
-
-import { draftPreviewFrameVariants } from './draft-preview-frame-variants';
 
 const PAGE_FIT = { mode: DEVICE_FRAME_FIT.PAGE };
 
@@ -36,7 +34,6 @@ export const DraftPreviewFrame = ({
   const [device, setDevice] = useState<TPreviewDevice>(PREVIEW_DEVICE.DESKTOP);
   const [isReloading, startReload] = useTransition();
   const deviceGroup = usePreviewDeviceGroup(device, setDevice);
-  const { frame } = draftPreviewFrameVariants();
   const { host } = new URL(publishedUrl);
 
   const handleReload = () => {
@@ -77,12 +74,11 @@ export const DraftPreviewFrame = ({
           fit={PAGE_FIT}
           isInteractive={true}
         >
-          <iframe
+          <DraftPreviewIframe
             key={frameUrl}
-            title={t('frameTitle')}
             src={frameUrl}
-            className={frame()}
-            style={{ height: PREVIEW_DEVICE_HEIGHT[device] }}
+            title={t('frameTitle')}
+            device={device}
           />
         </DeviceFrame>
       </PreviewFrame.Stage>

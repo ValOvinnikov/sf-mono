@@ -3340,7 +3340,8 @@
       "restorable": "Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
       "moved": "Déplacé dans la Corbeille.",
       "deleteFailed": "Impossible de supprimer. Réessayez."
-    }
+    },
+    "openPreview": "Ouvrir l’aperçu"
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3470,6 +3471,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Détails de la page",
     "searchAndSharing": "Recherche et partage"
+  },
+  "contentPreview": {
+    "paneHeading": "Aperçu · brouillon",
+    "frameTitle": "Aperçu de {title}",
+    "note": "Le vrai site, avec votre brouillon. Les lecteurs le verront une fois publié."
   },
   "templateSectionsCard": {
     "title": "Issu du modèle",

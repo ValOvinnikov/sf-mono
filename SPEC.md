@@ -2333,8 +2333,12 @@ platform to frame exactly as returned; a draft in a language the tenant has
 not switched on answers 409. The platform's preview page
 (`/dashboard/preview/{documentId}`, `/tenants/{id}/preview/{documentId}`)
 asks for that path on every load, signs a five-minute token behind its own
-membership gate, and frames the tenant's main address with it; only those two
-routes may frame other sites (`frame-src https:`). Detail:
+membership gate, and frames the tenant's main address with it. The page
+editor (`/dashboard/content/pages/{documentId}`,
+`/tenants/{id}/content/pages/{documentId}`) frames the same address beside its
+form; only those four routes may frame other sites (`frame-src https:`), and
+each is entered with a full page load, because that policy is a response
+header. Detail:
 `docs/features/rendering-and-caching.md` and
 `docs/features/embedded-studio.md`.
 

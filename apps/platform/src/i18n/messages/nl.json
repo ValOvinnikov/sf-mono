@@ -3340,7 +3340,8 @@
       "restorable": "Je kunt het 30 dagen lang terugzetten vanuit de Prullenbak.",
       "moved": "Naar de Prullenbak verplaatst.",
       "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
-    }
+    },
+    "openPreview": "Voorbeeld openen"
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3470,6 +3471,11 @@
     "sectionCount": "{count, plural, one {# sectie} other {# secties}}",
     "details": "Paginagegevens",
     "searchAndSharing": "Zoeken en delen"
+  },
+  "contentPreview": {
+    "paneHeading": "Voorbeeld · concept",
+    "frameTitle": "Voorbeeld van {title}",
+    "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",
