@@ -469,7 +469,7 @@
   },
   "getStartedCard": {
     "title": "Erste Schritte",
-    "supportingText": "Vier Schritte zu einer Website, die ganz Ihnen gehört",
+    "supportingText": "{total, plural, =2 {Zwei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
     "doneCount": "{done} von {total} erledigt",
     "liveTitle": "Ihre Website ist online",
     "copyAddress": "Adresse kopieren",

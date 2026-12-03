@@ -1,5 +1,7 @@
 import {
+  CONTENT_SOURCE,
   DEPROVISIONING_STEP,
+  PROVISIONING_STEPS_BY_CONTENT_SOURCE,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
 } from '@shinefold/db/constants';
@@ -9,6 +11,7 @@ import type {
   TTenantDeprovisioningState,
   TTenantProvisioningState,
 } from '@shinefold/db/schema/tenants';
+import { fromKeys } from 'remeda';
 
 export const CREATE_WORKSPACE_STEP_TITLE = 'Create workspace';
 export const SEED_CONTENT_STEP_TITLE = 'Seed content';
@@ -80,6 +83,15 @@ export const mockDoneProvisioningSteps = (): TTenantProvisioningState => {
     [TENANT_PROVISIONING_STEP.VERIFY_CONTENT]: done,
   };
 };
+
+export const mockPostgresDoneProvisioningSteps =
+  (): TTenantProvisioningState => ({
+    ...mockIdleProvisioningSteps(),
+    ...fromKeys(
+      PROVISIONING_STEPS_BY_CONTENT_SOURCE[CONTENT_SOURCE.POSTGRES],
+      () => ({ status: TENANT_PROVISIONING_STEP_STATUS.DONE }),
+    ),
+  });
 
 export const mockFirstStepRunningProvisioningSteps =
   (): TTenantProvisioningState => ({

@@ -111,12 +111,14 @@ describe(`<${GetStartedCard.name}/>`, () => {
 
     const items = within(screen.getByRole('list')).getAllByRole('listitem');
     const count = screen.getByText('1 of 2 done');
+    const heading = screen.getByText("Two steps to a site that's yours");
 
     expect(items.map((item) => item.textContent)).toEqual([
       expect.stringContaining('Pick a look'),
       expect.stringContaining(VOICE_NOT_DONE),
     ]);
     expect(count).toBeVisible();
+    expect(heading).toBeVisible();
   });
 
   it.each([

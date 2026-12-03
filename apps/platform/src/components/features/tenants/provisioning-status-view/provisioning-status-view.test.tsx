@@ -9,6 +9,7 @@ import {
   waitFor,
   within,
 } from '@platform/testing/custom-render';
+import { mockRouterRefresh } from '@platform/testing/mock-router';
 import {
   ARCHIVED_NOTICE_DESCRIPTION,
   ARCHIVED_NOTICE_TEXT,
@@ -670,6 +671,21 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
       );
       expect(completeStatus).toBeVisible();
       expect(removedRunningStatus).not.toBeInTheDocument();
+    });
+
+    it('refreshes the page once the polled run completes', async () => {
+      const refresh = mockRouterRefresh();
+      getTenantProvisioningStatusActionMock.mockResolvedValue({
+        provisioningStatus: TENANT_PROVISIONING_STATUS.READY,
+        provisioningSteps: mockDoneProvisioningSteps(),
+      });
+      setup({ tenant: MOCK_FIRST_STEP_RUNNING_TENANT });
+
+      expect(refresh).not.toHaveBeenCalled();
+
+      await advance(STEP_POLL_INTERVAL_MS);
+
+      expect(refresh).toHaveBeenCalledTimes(1);
     });
 
     it('collapses the steps once the polled run completes', async () => {

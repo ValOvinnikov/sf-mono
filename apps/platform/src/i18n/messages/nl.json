@@ -469,7 +469,7 @@
   },
   "getStartedCard": {
     "title": "Aan de slag",
-    "supportingText": "Vier stappen naar een site die helemaal van jou is",
+    "supportingText": "{total, plural, =2 {Twee stappen naar een site die helemaal van jou is} =4 {Vier stappen naar een site die helemaal van jou is} other {# stappen naar een site die helemaal van jou is}}",
     "doneCount": "{done} van {total} klaar",
     "liveTitle": "Je site is live",
     "copyAddress": "Adres kopiëren",

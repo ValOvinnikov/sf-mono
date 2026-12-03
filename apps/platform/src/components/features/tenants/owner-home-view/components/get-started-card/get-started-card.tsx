@@ -91,7 +91,7 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
     <Card>
       <Card.Header
         title={t('title')}
-        supportingText={t('supportingText')}
+        supportingText={t('supportingText', { total: stepTotal })}
         actions={
           <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
             {t('doneCount', { done: doneCount, total: stepTotal })}
