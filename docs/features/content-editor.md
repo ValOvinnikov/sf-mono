@@ -451,8 +451,9 @@ publishes a document together with others can pass its own.
   with the problem's full path. It trims the path to the deepest field the
   form renders (`utils/content-field-reveal/`), so a member of a list
   (`['content', { _key }, 'kind']`) or a field inside a rich-text member
-  (`contentFieldAt` walks a member of a rich text through its own type)
-  lands on its field. Each container opens itself when the revealed field
+  whose insert has a form (`contentFieldAt` walks it through its own type)
+  lands on its field; a problem inside any other rich-text member lands on
+  the rich-text field. Each container opens itself when the revealed field
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
@@ -580,10 +581,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
   insert…". Typing `/` at the start of an empty paragraph opens the same
-  items at the caret with focus kept in the text (`aria-activedescendant` on
-  the highlighted one): typing filters by name and closes it when nothing
-  matches, Up/Down/Home/End move, Enter inserts, Escape closes and leaves the
-  `/`, Backspace past the `/` closes it. Inserting puts the member after the
+  items at the caret as a listbox with focus kept in the text, which carries
+  `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls` and
+  `aria-activedescendant` on the selected option (`aria-selected`); the
+  match count is announced ("1 block matches"). Typing filters by name and
+  closes it when nothing matches, Up/Down move (Home and End stay with the
+  text), Enter inserts, Escape closes and leaves the `/`, Backspace past the
+  `/` closes it. Inserting puts the member after the
   current paragraph (replacing it when empty, `/` alone, or the `/` command)
   with a new `_key`, selects it, opens its form and announces "{kind}
   inserted." in the form's polite live region.
@@ -591,11 +595,14 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-line`, `rounded-platform-control`, a head with its kind and
   summary, a group named by both, selected (a `platform-selected-edge` ring)
   by click or by the text cursor. Its `XS` actions are Edit (Close when
-  open; only for an insert with a form), Move up, Move down and Remove, in a
-  More actions menu below `md`; Move up is disabled on the first member and
+  open; only for an insert with a form, with `aria-expanded` and
+  `aria-controls` on its form), Move up, Move down and Remove, in a
+  `MoreActionsMenu` (`components/shared/more-actions-menu/`, shared with the
+  document's actions) below `md`; Move up is disabled on the first member and
   Move down on the last. Moves and removals go through the editor, so Undo
   restores them, and are announced ("{kind} moved up.", "… moved down.",
-  "… removed."). Enter on a selected card opens its form in place under the
+  "… removed."); Remove moves focus to the end of the block before, or to
+  the text. Enter on a selected card opens its form in place under the
   head, focus moving to its first field; Close returns focus to Edit; one
   form is open at a time. A member with a validator error, or one its insert
   reports it cannot show, carries `platform-bad-weak` and

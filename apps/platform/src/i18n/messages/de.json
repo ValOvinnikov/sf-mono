@@ -3376,6 +3376,7 @@
         "remove": "Entfernen",
         "fix": "Beheben",
         "moreActions": "Weitere Aktionen",
+        "matches": "{count, plural, =0 {Keine Blöcke gefunden} one {# Block gefunden} other {# Blöcke gefunden}}",
         "inserted": "{kind} eingefügt.",
         "movedUp": "{kind} nach oben verschoben.",
         "movedDown": "{kind} nach unten verschoben.",

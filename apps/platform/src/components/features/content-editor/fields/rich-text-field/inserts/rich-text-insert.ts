@@ -1,19 +1,14 @@
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
+import type { PortableTextObject } from '@portabletext/editor';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { useTranslations } from 'next-intl';
 import type { ComponentType } from 'react';
 
-export type TRichTextInsertMember = {
-  _type: string;
-  _key: string;
-  [field: string]: unknown;
-};
-
 type TInsertTranslate = ReturnType<typeof useTranslations>;
 
 type TRichTextInsertFormProps = {
-  member: TRichTextInsertMember;
+  member: PortableTextObject;
   path: TContentPath;
   firstFieldId: string;
   onChange: (props: Record<string, unknown>) => void;
@@ -23,9 +18,9 @@ export type TRichTextInsert = {
   type: string;
   icon: TRegisteredIconName;
   build: () => { _type: string };
-  summary: (member: TRichTextInsertMember, t: TInsertTranslate) => string;
+  summary: (member: PortableTextObject, t: TInsertTranslate) => string;
   failureOf?: (
-    member: TRichTextInsertMember,
+    member: PortableTextObject,
     t: TInsertTranslate,
   ) => TMaybeUndefined<string>;
   Form?: ComponentType<TRichTextInsertFormProps>;

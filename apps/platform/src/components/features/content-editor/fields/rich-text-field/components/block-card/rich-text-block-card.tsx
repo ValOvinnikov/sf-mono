@@ -27,7 +27,8 @@ export const RichTextBlockCard = ({
   const summaryId = useId();
   const { isReadOnly } = useRichTextInsertsContext();
   const card = useBlockCard({ member: node, path, insert });
-  const { kind, summary, message, isOpen, firstFieldId, memberPath } = card;
+  const { kind, summary, message, isOpen, firstFieldId, formId, memberPath } =
+    card;
   const { Form } = insert;
   const slots = richTextBlockCardVariants({
     isSelected: selected,
@@ -57,7 +58,12 @@ export const RichTextBlockCard = ({
         </div>
         {message && <p className={slots.message()}>{message}</p>}
         {isOpen && Form && (
-          <div role="group" aria-labelledby={kindId} className={slots.form()}>
+          <div
+            id={formId}
+            role="group"
+            aria-labelledby={kindId}
+            className={slots.form()}
+          >
             <Form
               member={node}
               path={memberPath}

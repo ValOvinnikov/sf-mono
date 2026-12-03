@@ -1,4 +1,5 @@
 import { richTextInsertCopyKey } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import { useRichTextInsertName } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/use-rich-text-insert-name';
 import {
   Icon,
   type TRegisteredIconName,
@@ -19,6 +20,7 @@ export const RichTextInsertMenuItem = ({
   icon,
 }: TRichTextInsertMenuItemProps) => {
   const t = useTranslations('contentEditor.richText.insert');
+  const nameOf = useRichTextInsertName();
   const { tile, label } = richTextInsertMenuItemVariants();
 
   return (
@@ -27,7 +29,7 @@ export const RichTextInsertMenuItem = ({
         <Icon name={icon} size={ICON_SIZE.XS} />
       </span>
       <span className={label()}>
-        {t(richTextInsertCopyKey.name(type))}
+        {nameOf(type)}
         <Text as="span" variant="meta">
           {t(richTextInsertCopyKey.hint(type))}
         </Text>

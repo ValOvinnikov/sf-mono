@@ -10,12 +10,18 @@ import type { ReactNode } from 'react';
 
 import type { TPortableTextEditorSize } from './portable-text-editor-variants';
 
+type TPortableTextEditorListbox = {
+  id: string;
+  isOpen: boolean;
+  activeDescendant?: string;
+};
+
 type TPortableTextEditorField = {
   label: string;
   id?: string;
   isInvalid?: boolean;
   describedBy?: string;
-  activeDescendant?: string;
+  listbox?: TPortableTextEditorListbox;
   tokens?: readonly string[];
   placeholder?: string;
 };

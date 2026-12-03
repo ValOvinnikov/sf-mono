@@ -3376,6 +3376,7 @@
         "remove": "Quitar",
         "fix": "Corregir",
         "moreActions": "Más acciones",
+        "matches": "{count, plural, =0 {Ningún bloque coincide} one {# bloque coincide} other {# bloques coinciden}}",
         "inserted": "{kind} insertado.",
         "movedUp": "{kind} subido.",
         "movedDown": "{kind} bajado.",

@@ -31,13 +31,15 @@ export const RichTextBlockCardActions = ({
 
   return (
     <div className={richTextBlockCardActionsVariants()}>
-      {actions.map(({ id, label, onSelect, isDisabled, ref }) => (
+      {actions.map(({ id, label, onSelect, isDisabled, ref, controls }) => (
         <Button
           key={id}
           ref={ref}
           size={SIZE.XS}
           variant={BUTTON_VARIANT.SECONDARY}
           isDisabled={isDisabled}
+          aria-expanded={controls?.isExpanded}
+          aria-controls={controls?.id}
           onClick={onSelect}
         >
           {label}

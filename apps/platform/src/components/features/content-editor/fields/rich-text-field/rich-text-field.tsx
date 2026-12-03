@@ -65,6 +65,7 @@ export const RichTextField = ({
     isReadOnly,
   });
   const { slashMenu, slashMenuId } = inserts;
+  const hasInserts = hasLength(inserts.inserts);
   const schema = useMemo(() => toEditorSchema(shape), [shape]);
   const { label, hint, error, control } = formField;
   const { annotations } = shape;
@@ -91,12 +92,16 @@ export const RichTextField = ({
                 hint ? hintId : undefined,
                 control?.describedBy,
               ),
-              placeholder: hasLength(inserts.inserts)
-                ? t('placeholder')
+              placeholder: hasInserts ? t('placeholder') : undefined,
+              listbox: hasInserts
+                ? {
+                    id: slashMenuId,
+                    isOpen: Boolean(slashMenu),
+                    activeDescendant:
+                      slashMenu &&
+                      slashMenuItemId(slashMenuId, slashMenu.highlighted),
+                  }
                 : undefined,
-              activeDescendant:
-                slashMenu &&
-                slashMenuItemId(slashMenuId, slashMenu.highlighted),
             }}
             schema={schema}
             mode={isReadOnly ? CONTROL_MODE.READ_ONLY : CONTROL_MODE.EDITABLE}

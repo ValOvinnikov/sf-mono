@@ -8,6 +8,7 @@ export type TBlockCardAction = {
   onSelect: () => void;
   isDisabled: boolean;
   ref?: Ref<HTMLButtonElement>;
+  controls?: { id: string; isExpanded: boolean };
 };
 
 export const blockCardActionList = (
@@ -15,7 +16,7 @@ export const blockCardActionList = (
   hasForm: boolean,
   t: ReturnType<typeof useTranslations<'contentEditor.richText.insert'>>,
 ): readonly TBlockCardAction[] => {
-  const { message, isOpen, isFirst, isLast, editRef } = card;
+  const { message, isOpen, isFirst, isLast, editRef, formId } = card;
   const formActions: readonly TBlockCardAction[] = hasForm
     ? [
         ...(message
@@ -34,6 +35,7 @@ export const blockCardActionList = (
           onSelect: card.toggle,
           isDisabled: false,
           ref: editRef,
+          controls: { id: formId, isExpanded: isOpen },
         },
       ]
     : [];

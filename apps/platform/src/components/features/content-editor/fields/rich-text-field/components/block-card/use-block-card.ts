@@ -2,23 +2,27 @@
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
-import {
-  richTextInsertCopyKey,
-  type TRichTextInsert,
-  type TRichTextInsertMember,
-} from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import { useRichTextInsertName } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/use-rich-text-insert-name';
 import { useAnnounce } from '@platform/components/shared/live-region';
 import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import {
   contentModelCopy,
   toRuleMessageValues,
 } from '@platform/utils/content-model-copy/content-model-copy';
-import { useEditor, useEditorSelector, type Path } from '@portabletext/editor';
+import {
+  useEditor,
+  useEditorSelector,
+  type Path,
+  type PortableTextObject,
+} from '@portabletext/editor';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef } from 'react';
 
+import { endOfBlockBefore } from './end-of-block-before';
+
 type TBlockCardScope = {
-  member: TRichTextInsertMember;
+  member: PortableTextObject;
   path: Path;
   insert: TRichTextInsert;
 };
@@ -32,8 +36,9 @@ export const useBlockCard = ({ member, path, insert }: TBlockCardScope) => {
   const { problems, revealField } = useContentDocumentForm();
   const editRef = useRef<HTMLButtonElement>(null);
   const firstFieldId = useId();
+  const formId = useId();
   const { _key: key } = member;
-  const kind = t(richTextInsertCopyKey.name(insert.type));
+  const kind = useRichTextInsertName()(insert.type);
   const isOpen = openKey === key && Boolean(insert.Form);
   const isFirst = useEditorSelector(
     editor,
@@ -66,6 +71,7 @@ export const useBlockCard = ({ member, path, insert }: TBlockCardScope) => {
     isLast,
     editRef,
     firstFieldId,
+    formId,
     memberPath,
     toggle: () => {
       setOpenKey(isOpen ? undefined : key);
@@ -80,7 +86,11 @@ export const useBlockCard = ({ member, path, insert }: TBlockCardScope) => {
       announce(t('movedDown', { kind }));
     },
     remove: () => {
+      const before = endOfBlockBefore(editor.getSnapshot(), key);
+
+      if (before) editor.send({ type: 'select', at: before });
       editor.send({ type: 'delete.block', at: path });
+      editor.send({ type: 'focus' });
       if (isOpen) setOpenKey(undefined);
       announce(t('removed', { kind }));
     },

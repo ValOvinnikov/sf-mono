@@ -1,3 +1,5 @@
+import { cookieListInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/cookie-list/cookie-list-insert';
+import { findRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/registry';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import {
   MOCK_MEMBER_KEY,
@@ -6,10 +8,15 @@ import {
 import {
   PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
+  POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import { findContentType } from '@shinefold/config/content-model';
 
 import { contentFieldAt } from './content-field-at';
+
+vi.mock(
+  '@platform/components/features/content-editor/fields/rich-text-field/inserts/registry',
+);
 
 const MOCK_DOCUMENT = {
   [MOCK_SOCIAL_LINKS]: [{ _key: MOCK_MEMBER_KEY, _type: 'socialProfile' }],
@@ -17,12 +24,12 @@ const MOCK_DOCUMENT = {
 const PERSON = findContentType(PERSON_TYPE);
 const PERSON_FIELDS = PERSON && 'fields' in PERSON ? PERSON.fields : [];
 const ROOT = { name: PERSON_TYPE, fields: PERSON_FIELDS };
-const POST_TYPE = 'page_post';
-const POST = findContentType(POST_TYPE);
+const POST = findContentType(POST_PAGE_TYPE);
 const POST_ROOT = {
-  name: POST_TYPE,
+  name: POST_PAGE_TYPE,
   fields: POST && 'fields' in POST ? POST.fields : [],
 };
+const MOCK_ASIDE_PATH = [POST_FIELD.CONTENT, { _key: MOCK_MEMBER_KEY }, 'kind'];
 const MOCK_POST = {
   [POST_FIELD.CONTENT]: [
     { _key: MOCK_MEMBER_KEY, _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE },
@@ -55,12 +62,22 @@ describe(contentFieldAt, () => {
     ).toBeUndefined();
   });
 
-  it('finds a field inside a member of a rich text through its type', () => {
-    const at = contentFieldAt(
-      POST_ROOT,
-      [POST_FIELD.CONTENT, { _key: MOCK_MEMBER_KEY }, 'kind'],
-      MOCK_POST,
-    );
+  it('stops at the rich text for a member with no form', () => {
+    const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
+
+    expect(at?.field.name).toBe(POST_FIELD.CONTENT);
+    expect(at?.steps).toEqual([
+      { name: POST_FIELD.CONTENT, containerType: undefined },
+    ]);
+  });
+
+  it('finds a field inside a rich text member whose insert has a form', () => {
+    vi.mocked(findRichTextInsert).mockReturnValue({
+      ...cookieListInsert,
+      Form: () => null,
+    });
+
+    const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
 
     expect(at?.copyKey).toBe('aside.fields.kind');
     expect(at?.steps).toEqual([

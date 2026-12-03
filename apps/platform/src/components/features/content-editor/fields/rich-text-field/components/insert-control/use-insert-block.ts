@@ -1,10 +1,8 @@
 'use client';
 
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
-import {
-  richTextInsertCopyKey,
-  type TRichTextInsert,
-} from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import { useRichTextInsertName } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/use-rich-text-insert-name';
 import { useAnnounce } from '@platform/components/shared/live-region';
 import { keyGenerator, useEditor } from '@portabletext/editor';
 import * as selectors from '@portabletext/editor/selectors';
@@ -20,6 +18,7 @@ export const useInsertBlock = () => {
   const editor = useEditor();
   const t = useTranslations('contentEditor.richText.insert');
   const announce = useAnnounce();
+  const nameOf = useRichTextInsertName();
   const { setOpenKey, setSlashMenu } = useRichTextInsertsContext();
 
   return (insert: TRichTextInsert, { isSlashCommand }: TInsertFrom) => {
@@ -43,8 +42,6 @@ export const useInsertBlock = () => {
     if (insert.Form) {
       setOpenKey(key);
     }
-    announce(
-      t('inserted', { kind: t(richTextInsertCopyKey.name(insert.type)) }),
-    );
+    announce(t('inserted', { kind: nameOf(insert.type) }));
   };
 };

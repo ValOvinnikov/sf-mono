@@ -38,7 +38,7 @@ export const RichTextSlashMenu = () => {
     >
       <div
         id={slashMenuId}
-        role="menu"
+        role="listbox"
         aria-label={t('insert')}
         className={popup()}
       >
@@ -46,8 +46,8 @@ export const RichTextSlashMenu = () => {
           <div
             key={insert.type}
             id={slashMenuItemId(slashMenuId, index)}
-            role="menuitem"
-            tabIndex={-1}
+            role="option"
+            aria-selected={index === highlighted}
             data-highlighted={index === highlighted ? '' : undefined}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => insertBlock(insert, { isSlashCommand: true })}
