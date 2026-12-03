@@ -1,8 +1,12 @@
-import { MEDIA_SEARCH_MAX_LENGTH } from '@platform/constants/media';
-import { firstSearchParam } from '@platform/utils/first-search-param/first-search-param';
+import { MEDIA_LIST_SEARCH_PARAM } from '@platform/constants/media';
+import {
+  firstSearchParam,
+  parseListSearch,
+} from '@platform/utils/list-search-param/list-search-param';
 import { parsePage } from '@platform/utils/pagination/pagination';
 import { MEDIA_SORT, type TMediaSort } from '@shinefold/config/constants';
 import type { TSearchParam } from '@shinefold/config/types';
+import type { TValueOf } from '@shinefold/config/utils';
 import { z } from 'zod';
 
 export type TMediaListQuery = {
@@ -12,18 +16,9 @@ export type TMediaListQuery = {
   image?: string;
 };
 
-export type TMediaListSearchParams = {
-  search?: TSearchParam;
-  sort?: TSearchParam;
-  page?: TSearchParam;
-  image?: TSearchParam;
-};
-
-const searchSchema = z
-  .string()
-  .trim()
-  .transform((search) => search.slice(0, MEDIA_SEARCH_MAX_LENGTH))
-  .catch('');
+export type TMediaListSearchParams = Partial<
+  Record<TValueOf<typeof MEDIA_LIST_SEARCH_PARAM>, TSearchParam>
+>;
 
 const sortSchema = z.enum(MEDIA_SORT).catch(MEDIA_SORT.NEWEST);
 
@@ -35,7 +30,7 @@ export const parseMediaListQuery = ({
   page,
   image,
 }: TMediaListSearchParams): TMediaListQuery => ({
-  search: searchSchema.parse(firstSearchParam(search)),
+  search: parseListSearch(search),
   sort: sortSchema.parse(firstSearchParam(sort)),
   page: parsePage(firstSearchParam(page)),
   image: imageSchema.parse(firstSearchParam(image)),
@@ -51,10 +46,11 @@ export const mediaListHref = (
   }: Partial<TMediaListQuery> = {},
 ): string => {
   const params = new URLSearchParams();
-  if (search) params.set('search', search);
-  if (sort !== MEDIA_SORT.NEWEST) params.set('sort', sort);
-  if (page > 1) params.set('page', String(page));
-  if (image) params.set('image', image);
+  if (search) params.set(MEDIA_LIST_SEARCH_PARAM.SEARCH, search);
+  if (sort !== MEDIA_SORT.NEWEST)
+    params.set(MEDIA_LIST_SEARCH_PARAM.SORT, sort);
+  if (page > 1) params.set(MEDIA_LIST_SEARCH_PARAM.PAGE, String(page));
+  if (image) params.set(MEDIA_LIST_SEARCH_PARAM.IMAGE, image);
   const query = params.toString();
 
   return query ? `${basePath}?${query}` : basePath;

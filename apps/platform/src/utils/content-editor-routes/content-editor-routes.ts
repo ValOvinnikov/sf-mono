@@ -14,16 +14,19 @@ const dashboardContent = (section: TContentSection) =>
 const tenantContent = (tenantId: string, section: TContentSection) =>
   `/tenants/${tenantId}/${CONTENT_SEGMENT}/${section}`;
 
+export const contentDocumentHref = (listPath: string, documentId: string) =>
+  `${listPath}/${encodeURIComponent(documentId)}`;
+
 export const contentEditorRoutes = {
   dashboardContent,
   dashboardContentDocument: (section: TContentSection, documentId: string) =>
-    `${dashboardContent(section)}/${encodeURIComponent(documentId)}`,
+    contentDocumentHref(dashboardContent(section), documentId),
   tenantContent,
   tenantContentDocument: (
     tenantId: string,
     section: TContentSection,
     documentId: string,
-  ) => `${tenantContent(tenantId, section)}/${encodeURIComponent(documentId)}`,
+  ) => contentDocumentHref(tenantContent(tenantId, section), documentId),
   dashboardMedia: (query?: Partial<TMediaListQuery>) =>
     mediaListHref(dashboardContent(CONTENT_SECTION.MEDIA), query),
   tenantMedia: (tenantId: string, query?: Partial<TMediaListQuery>) =>

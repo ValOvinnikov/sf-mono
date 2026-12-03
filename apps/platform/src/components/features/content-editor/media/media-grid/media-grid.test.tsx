@@ -127,7 +127,9 @@ describe(`<${MediaGrid.name}/>`, () => {
     });
 
     it('searches from the first page', async () => {
-      const searchBox = screen.getByRole('searchbox', { name: t('search') });
+      const searchBox = screen.getByRole('searchbox', {
+        name: t('searchLabel'),
+      });
 
       await user.type(searchBox, `${SEARCH}{Enter}`);
 
@@ -137,7 +139,7 @@ describe(`<${MediaGrid.name}/>`, () => {
     });
 
     it('sorts by the chosen order', async () => {
-      const sortSelect = screen.getByRole('combobox', { name: t('sort') });
+      const sortSelect = screen.getByRole('combobox', { name: t('sortLabel') });
 
       await user.click(sortSelect);
       const largestOption = screen.getByRole('option', {

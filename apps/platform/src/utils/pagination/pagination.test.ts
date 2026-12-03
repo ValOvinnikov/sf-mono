@@ -1,4 +1,6 @@
-import { countPages, parsePage, toPageRange } from './pagination';
+import { range } from 'remeda';
+
+import { countPages, parsePage, slicePage, toPageRange } from './pagination';
 
 const MOCK_PAGE_SIZE = 10;
 const MOCK_SHORT_PAGE_ROWS = 5;
@@ -66,5 +68,24 @@ describe(toPageRange, () => {
     });
 
     expect(pageRange).toEqual({ from, to, count: MOCK_TOTAL });
+  });
+});
+
+describe(slicePage, () => {
+  const rows = range(0, MOCK_TOTAL);
+
+  it('returns the requested page’s rows', () => {
+    expect(slicePage(rows, 2, MOCK_PAGE_SIZE)).toEqual({
+      rows: rows.slice(MOCK_PAGE_SIZE, MOCK_PAGE_SIZE * 2),
+      page: 2,
+      totalPages: 3,
+    });
+  });
+
+  it('falls back to the last page for a page past the end', () => {
+    const slice = slicePage(rows, MOCK_TOTAL, MOCK_PAGE_SIZE);
+
+    expect(slice.page).toBe(3);
+    expect(slice.rows).toHaveLength(MOCK_SHORT_PAGE_ROWS);
   });
 });

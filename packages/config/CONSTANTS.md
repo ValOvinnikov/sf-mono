@@ -636,6 +636,12 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
 
+### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
+
+- **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
+- **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`
+- **CONTENT_LIST_COLUMN**: `TITLE`, `STATUS`, `KIND`, `LANGUAGES`, `UPDATED`
+
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`
 
 - **CONTRAST_RESULT_LOG**: `RECORD_FAILED`=`"contrast_result.record_failed"`, `SECRET_MISSING`=`"contrast_result.secret_missing"`
@@ -818,6 +824,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
 
+- **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
 
@@ -1048,7 +1055,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/text-input` — `apps/platform/src/constants/text-input.ts`
 
-- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`, `DATE`=`"date"`, `TIME`=`"time"`
+- **TEXT_INPUT_TYPE**: `NUMBER`=`"number"`, `URL`=`"url"`, `DATE`=`"date"`, `TIME`=`"time"`, `SEARCH`=`"search"`
 
 ### `@platform/constants/theme` — `apps/platform/src/constants/theme.ts`
 

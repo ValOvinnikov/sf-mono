@@ -1,0 +1,1 @@
+export const LIST_SEARCH_DEBOUNCE_MS = 300;

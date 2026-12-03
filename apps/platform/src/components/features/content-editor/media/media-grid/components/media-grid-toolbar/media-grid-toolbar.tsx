@@ -1,12 +1,12 @@
 'use client';
 
 import { FormField } from '@platform/components/shared/form-field';
+import { ListSearch } from '@platform/components/shared/list-search';
 import { OptionSelect } from '@platform/components/shared/option-select';
 import { Spinner } from '@platform/components/shared/spinner';
-import { TextInput } from '@platform/components/shared/text-input';
+import { MEDIA_SEARCH_INPUT_ID } from '@platform/constants/media';
 import { MEDIA_SORT, type TMediaSort } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
-import { useState, type FormEvent } from 'react';
 
 import { mediaGridToolbarVariants } from './media-grid-toolbar-variants';
 
@@ -26,7 +26,6 @@ export const MediaGridToolbar = ({
   onSort,
 }: TMediaGridToolbarProps) => {
   const t = useTranslations('contentEditor.media');
-  const [value, setValue] = useState(search);
   const {
     root,
     search: searchClass,
@@ -34,20 +33,18 @@ export const MediaGridToolbar = ({
     spinner,
   } = mediaGridToolbarVariants();
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    onSearch(value.trim());
-  };
-
   return (
     <div className={root()}>
-      <form role="search" className={searchClass()} onSubmit={handleSubmit}>
-        <FormField label={t('search')}>
-          <TextInput type="search" value={value} onChange={setValue} />
-        </FormField>
-      </form>
+      <div className={searchClass()}>
+        <ListSearch
+          inputId={MEDIA_SEARCH_INPUT_ID}
+          label={t('searchLabel')}
+          search={search}
+          onSearch={onSearch}
+        />
+      </div>
       <div className={sortClass()}>
-        <FormField label={t('sort')}>
+        <FormField label={t('sortLabel')}>
           <OptionSelect
             options={Object.values(MEDIA_SORT).map((option) => ({
               value: option,

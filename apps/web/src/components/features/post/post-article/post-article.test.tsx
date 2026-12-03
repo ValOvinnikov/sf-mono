@@ -2,12 +2,14 @@ import { faker } from '@faker-js/faker';
 import { ASIDE_KIND, routes, SITE_MESSAGES } from '@shinefold/config';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config/constants';
 import { service, type TPortableTextBody } from '@shinefold/service';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { POST_LOG } from '@web/constants/post';
 import { SESSION_STATUS } from '@web/constants/session';
 import { ToastProvider } from '@web/context/toast-provider';
 import { getBookmarkStatus } from '@web/server/bookmarks/bookmark-actions/bookmark-actions';
+import { getRequestContext } from '@web/server/request-context/request-context';
 import { isCapabilityEnabled } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { isReaderAccountFeatureEnabled } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import {
@@ -31,9 +33,12 @@ import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { mockAsideBlock } from '@web/testing/shared/portable-text/aside-fixtures';
 import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixtures';
 import { MOCK_TAG_SLUG, mockTag } from '@web/testing/shared/tag/fixtures';
-import { MOCK_TENANT_SANITY_CONTEXT } from '@web/testing/shared/tenant/fixtures';
+import {
+  MOCK_REQUEST_CONTEXT,
+  MOCK_TENANT_SANITY_CONTEXT,
+} from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
-import { toAuthorImageUrl } from '@web/utils/to-author-image-url';
+import { toAuthorImage } from '@web/utils/to-author-image';
 import { notFound } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 
@@ -283,6 +288,30 @@ describe(`<${PostArticle.name}/>`, () => {
     expect(otherTagText).not.toBeInTheDocument();
   });
 
+  it("keeps a store tenant's author image focal point in view", async () => {
+    vi.mocked(getRequestContext).mockResolvedValue({
+      ...MOCK_REQUEST_CONTEXT,
+      sanityContext: mockStoreTenant(),
+    });
+    getPostMock.mockResolvedValueOnce(
+      okResult({
+        ...MOCK_POST,
+        author: {
+          ...author,
+          image: mockSanityImage({
+            hotspot: { x: 0.5, y: 0.15, width: 1, height: 1 },
+          }),
+        },
+      }),
+    );
+
+    await setup();
+
+    const avatarImage = screen.getByRole('presentation');
+
+    expect(avatarImage.style.objectPosition).toBe('50% 15%');
+  });
+
   describe('with the default post', () => {
     beforeEach(async () => {
       await setup();
@@ -331,16 +360,15 @@ describe(`<${PostArticle.name}/>`, () => {
       expect(authorLink).toHaveAttribute('href', author.profileUrl);
     });
 
-    it('shows the author avatar built for the tenant', () => {
+    it('shows the author avatar cropped by the CDN for the tenant', () => {
       const avatarImage = screen.getByRole('presentation');
-
-      expect(avatarImage).toHaveAttribute(
-        'src',
-        toAuthorImageUrl(
-          MOCK_POST_DETAIL_AUTHOR_IMAGE,
-          MOCK_TENANT_SANITY_CONTEXT,
-        ),
+      const { imageUrl } = toAuthorImage(
+        MOCK_POST_DETAIL_AUTHOR_IMAGE,
+        MOCK_TENANT_SANITY_CONTEXT,
       );
+
+      expect(avatarImage).toHaveAttribute('src', imageUrl);
+      expect(avatarImage.style.objectPosition).toBe('');
     });
 
     it('renders no Summary button without a summary', () => {

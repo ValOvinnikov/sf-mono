@@ -38,6 +38,7 @@
     "subscribers": "Abonnenten",
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
+    "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentMedia": "Medien"
   },
@@ -336,7 +337,9 @@
   },
   "tenantsSearch": {
     "label": "Mandanten suchen",
-    "hint": "Name oder Domain.",
+    "hint": "Name oder Domain."
+  },
+  "listSearch": {
     "clearLabel": "Suche löschen"
   },
   "findingsView": {
@@ -3112,23 +3115,43 @@
       },
       "topics": {
         "name": "Themen",
-        "description": "Beiträge nach Thema gruppieren."
+        "description": "Beiträge nach Thema gruppieren.",
+        "newAction": "Neues Thema",
+        "empty": "Noch keine Themen.",
+        "noMatches": "Keine Themen passen zu „{search}“.",
+        "noFilterMatches": "Keine Themen passen zu diesem Filter."
       },
       "tags": {
         "name": "Schlagwörter",
-        "description": "Beiträge mit Schlagwörtern versehen."
+        "description": "Beiträge mit Schlagwörtern versehen.",
+        "newAction": "Neues Schlagwort",
+        "empty": "Noch keine Schlagwörter.",
+        "noMatches": "Keine Schlagwörter passen zu „{search}“.",
+        "noFilterMatches": "Keine Schlagwörter passen zu diesem Filter."
       },
       "people": {
         "name": "Personen",
-        "description": "Autorinnen, Autoren und Teammitglieder."
+        "description": "Autorinnen, Autoren und Teammitglieder.",
+        "newAction": "Neue Person",
+        "empty": "Noch keine Personen.",
+        "noMatches": "Keine Personen passen zu „{search}“.",
+        "noFilterMatches": "Keine Personen passen zu diesem Filter."
       },
       "reusable-blocks": {
         "name": "Wiederverwendbare Blöcke",
-        "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden."
+        "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden.",
+        "newAction": "Neuer Baustein",
+        "empty": "Noch keine wiederverwendbaren Bausteine.",
+        "noMatches": "Keine Bausteine passen zu „{search}“.",
+        "noFilterMatches": "Keine Bausteine passen zu diesem Filter."
       },
       "links": {
         "name": "Links",
-        "description": "Gespeicherte Links für Menüs und Schaltflächen."
+        "description": "Gespeicherte Links für Menüs und Schaltflächen.",
+        "newAction": "Neuer Link",
+        "empty": "Noch keine Links.",
+        "noMatches": "Keine Links passen zu „{search}“.",
+        "noFilterMatches": "Keine Links passen zu diesem Filter."
       },
       "site-details": {
         "name": "Website-Details",
@@ -3156,8 +3179,8 @@
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
       "upload": "Hochladen",
-      "search": "Suchen",
-      "sort": "Sortieren",
+      "searchLabel": "Suchen",
+      "sortLabel": "Sortieren",
       "sorts": {
         "NEWEST": "Neueste zuerst",
         "OLDEST": "Älteste zuerst",
@@ -3184,6 +3207,40 @@
       "uploadedOn": "Hochgeladen",
       "uploadedBy": "{date}, von {name}",
       "backToMedia": "Zurück zu Medien"
+    }
+  },
+  "contentList": {
+    "searchLabel": "Suchen",
+    "status": {
+      "ALL": "Alle {count}",
+      "PUBLISHED": "Veröffentlicht {count}",
+      "DRAFT": "Entwürfe {count}",
+      "CHANGED": "Geändert {count}"
+    },
+    "columnTitle": "Titel",
+    "columnStatus": "Status",
+    "columnKind": "Art",
+    "columnLanguages": "Sprachen",
+    "columnUpdated": "Aktualisiert",
+    "columnActions": "Aktionen",
+    "updatedToday": "Heute, {time}",
+    "duplicateAction": "Duplizieren",
+    "rowActionsLabel": "Aktionen für {title}",
+    "showing": "{from, number}–{to, number} von {count, number}",
+    "loading": "Liste wird aktualisiert",
+    "creating": "Wird erstellt",
+    "duplicating": "Wird dupliziert",
+    "newKindLabel": "Auswählen, was erstellt wird",
+    "createFailed": "Das konnte nicht erstellt werden. Versuche es erneut.",
+    "duplicateFailed": "Das konnte nicht dupliziert werden. Versuche es erneut.",
+    "refusal": {
+      "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
+      "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden."
+    },
+    "kinds": {
+      "block_faq": "FAQ-Eintrag",
+      "block_testimonial": "Kundenstimme",
+      "block_feature": "Funktion"
     }
   },
   "contentDocumentForm": {

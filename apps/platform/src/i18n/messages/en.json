@@ -38,6 +38,7 @@
     "subscribers": "Subscribers",
     "contentMore": "More content",
     "contentEditor": "Edit content",
+    "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentMedia": "Media"
   },
@@ -336,7 +337,9 @@
   },
   "tenantsSearch": {
     "label": "Search tenants",
-    "hint": "Name or domain.",
+    "hint": "Name or domain."
+  },
+  "listSearch": {
     "clearLabel": "Clear search"
   },
   "findingsView": {
@@ -3112,23 +3115,43 @@
       },
       "topics": {
         "name": "Topics",
-        "description": "Group posts by subject."
+        "description": "Group posts by subject.",
+        "newAction": "New topic",
+        "empty": "No topics yet.",
+        "noMatches": "No topics match “{search}”.",
+        "noFilterMatches": "No topics match this filter."
       },
       "tags": {
         "name": "Tags",
-        "description": "Label posts with keywords."
+        "description": "Label posts with keywords.",
+        "newAction": "New tag",
+        "empty": "No tags yet.",
+        "noMatches": "No tags match “{search}”.",
+        "noFilterMatches": "No tags match this filter."
       },
       "people": {
         "name": "People",
-        "description": "Authors and team members."
+        "description": "Authors and team members.",
+        "newAction": "New person",
+        "empty": "No people yet.",
+        "noMatches": "No people match “{search}”.",
+        "noFilterMatches": "No people match this filter."
       },
       "reusable-blocks": {
         "name": "Reusable blocks",
-        "description": "FAQ entries, testimonials and features used by modules."
+        "description": "FAQ entries, testimonials and features used by modules.",
+        "newAction": "New block",
+        "empty": "No reusable blocks yet.",
+        "noMatches": "No reusable blocks match “{search}”.",
+        "noFilterMatches": "No reusable blocks match this filter."
       },
       "links": {
         "name": "Links",
-        "description": "Saved links used in menus and buttons."
+        "description": "Saved links used in menus and buttons.",
+        "newAction": "New link",
+        "empty": "No links yet.",
+        "noMatches": "No links match “{search}”.",
+        "noFilterMatches": "No links match this filter."
       },
       "site-details": {
         "name": "Site details",
@@ -3156,8 +3179,8 @@
       "title": "Media",
       "description": "Images you can use anywhere on your site.",
       "upload": "Upload",
-      "search": "Search",
-      "sort": "Sort",
+      "searchLabel": "Search",
+      "sortLabel": "Sort",
       "sorts": {
         "NEWEST": "Newest first",
         "OLDEST": "Oldest first",
@@ -3184,6 +3207,40 @@
       "uploadedOn": "Uploaded",
       "uploadedBy": "{date}, by {name}",
       "backToMedia": "Back to Media"
+    }
+  },
+  "contentList": {
+    "searchLabel": "Search",
+    "status": {
+      "ALL": "All {count}",
+      "PUBLISHED": "Published {count}",
+      "DRAFT": "Drafts {count}",
+      "CHANGED": "Changed {count}"
+    },
+    "columnTitle": "Title",
+    "columnStatus": "Status",
+    "columnKind": "Kind",
+    "columnLanguages": "Languages",
+    "columnUpdated": "Updated",
+    "columnActions": "Actions",
+    "updatedToday": "Today, {time}",
+    "duplicateAction": "Duplicate",
+    "rowActionsLabel": "Actions for {title}",
+    "showing": "Showing {from, number}–{to, number} of {count, number}",
+    "loading": "Updating the list",
+    "creating": "Creating",
+    "duplicating": "Duplicating",
+    "newKindLabel": "Choose what to create",
+    "createFailed": "It couldn’t be created. Try again.",
+    "duplicateFailed": "It couldn’t be duplicated. Try again.",
+    "refusal": {
+      "NOT_FOUND": "It’s no longer here. Reload the page.",
+      "ARCHIVED": "This site is archived, so nothing can be added."
+    },
+    "kinds": {
+      "block_faq": "FAQ entry",
+      "block_testimonial": "Testimonial",
+      "block_feature": "Feature"
     }
   },
   "contentDocumentForm": {

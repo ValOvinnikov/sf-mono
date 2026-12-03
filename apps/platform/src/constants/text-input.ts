@@ -3,4 +3,5 @@ export const TEXT_INPUT_TYPE = {
   URL: 'url',
   DATE: 'date',
   TIME: 'time',
+  SEARCH: 'search',
 } as const;

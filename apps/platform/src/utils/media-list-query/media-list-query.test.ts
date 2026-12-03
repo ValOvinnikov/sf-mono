@@ -1,5 +1,5 @@
-import { MEDIA_SEARCH_MAX_LENGTH } from '@platform/constants/media';
 import { mockMediaTile } from '@platform/testing/media/fixtures';
+import { MAX_LIST_SEARCH_LENGTH } from '@platform/utils/list-search-param/list-search-param';
 import { MEDIA_SORT } from '@shinefold/config/constants';
 import { fromEntries } from 'remeda';
 
@@ -40,10 +40,10 @@ describe(parseMediaListQuery, () => {
 
   it('cuts a long search down to the longest one it keeps', () => {
     const { search } = parseMediaListQuery({
-      search: SEARCH.repeat(MEDIA_SEARCH_MAX_LENGTH),
+      search: SEARCH.repeat(MAX_LIST_SEARCH_LENGTH),
     });
 
-    expect(search).toHaveLength(MEDIA_SEARCH_MAX_LENGTH);
+    expect(search).toHaveLength(MAX_LIST_SEARCH_LENGTH);
   });
 });
 

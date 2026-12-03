@@ -1,4 +1,7 @@
-import { firstSearchParam } from '@platform/utils/first-search-param/first-search-param';
+import {
+  firstSearchParam,
+  parseListSearch,
+} from '@platform/utils/list-search-param/list-search-param';
 import { parsePage } from '@platform/utils/pagination/pagination';
 import {
   SORT_DIRECTION,
@@ -37,14 +40,6 @@ const sortSchema = z
   })
   .catch(DEFAULT_TENANTS_SORT);
 
-export const MAX_TENANT_SEARCH_LENGTH = 100;
-
-const searchSchema = z
-  .string()
-  .trim()
-  .transform((search) => search.slice(0, MAX_TENANT_SEARCH_LENGTH))
-  .catch('');
-
 export const parseTenantsListQuery = ({
   archived,
   sort,
@@ -57,6 +52,6 @@ export const parseTenantsListQuery = ({
     column: firstSearchParam(sort),
     direction: firstSearchParam(direction),
   }),
-  search: searchSchema.parse(firstSearchParam(q)),
+  search: parseListSearch(q),
   page: parsePage(firstSearchParam(page)),
 });
