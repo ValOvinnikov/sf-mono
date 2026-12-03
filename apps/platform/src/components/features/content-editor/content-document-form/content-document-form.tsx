@@ -1,6 +1,6 @@
 'use client';
 
-import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
+import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-card';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import {
   contentCardTitleKey,

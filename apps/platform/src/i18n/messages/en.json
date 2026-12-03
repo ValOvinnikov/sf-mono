@@ -1961,7 +1961,9 @@
   "viewTabs": {
     "ariaLabel": "Edit or preview",
     "editTab": "Edit",
-    "previewTab": "Preview"
+    "previewTab": "Preview",
+    "postTab": "Post",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "English",
@@ -4665,5 +4667,19 @@
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
     "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
+  },
+  "postEditor": {
+    "editPost": "Edit post",
+    "tabsLabel": "Post or details",
+    "titleLabel": "Title",
+    "introduction": "Introduction",
+    "introductionPlaceholder": "Add an introduction",
+    "readingTime": "{count, plural, one {# min read} other {# min read}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Preview",
+    "publishing": "Publishing",
+    "organise": "Organise",
+    "searchAndSharing": "Search and sharing",
+    "layout": "Layout"
   }
 }

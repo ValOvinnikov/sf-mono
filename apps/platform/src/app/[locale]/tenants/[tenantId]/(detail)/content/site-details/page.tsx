@@ -25,5 +25,9 @@ export default async function TenantSiteDetailsPage({ params }: TProps) {
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
     listHref: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
+    previewHref: adminRoutes.tenantDraftPreview(
+      tenantId,
+      SITE_DETAILS_DOCUMENT_ID,
+    ),
   });
 }

@@ -8,6 +8,7 @@ import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
+  POST: 'POST',
 } as const;
 
 type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
@@ -25,7 +26,7 @@ export const CONTENT_SECTION_EDITORS = {
   },
   [CONTENT_SECTION.POSTS]: {
     types: [POST_PAGE_TYPE],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
+    view: CONTENT_EDITOR_VIEW.POST,
   },
   [CONTENT_SECTION.TOPICS]: {
     types: ['blog_topic'],

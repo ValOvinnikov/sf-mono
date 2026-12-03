@@ -7,12 +7,12 @@ import {
   type TContentDocumentActions,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
-import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
-import { MoreActions } from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
-import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
-import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
-import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
+import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
+import { MoreActions } from '@platform/components/features/content-editor/more-actions';
+import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
+import { SaveStatus } from '@platform/components/features/content-editor/save-status';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
@@ -44,6 +44,7 @@ export type TContentEditorViewProps = {
   site: TContentEditorSite;
   archivedAt: TMaybeUndefined<Date>;
   back: TContentEditorBack;
+  previewHref: string;
 };
 
 export const ContentEditorView = ({

@@ -6,6 +6,7 @@ code:
   - apps/platform/src/server/auth/require-content-editor.ts
   - apps/platform/src/constants/content-editor.ts
   - apps/platform/src/constants/content-section-editors.ts
+  - apps/platform/src/constants/post-editor.ts
   - apps/platform/src/utils/can-edit-content/**
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
@@ -180,8 +181,9 @@ announced; a refused save puts it back and shows a toast.
 
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
   (`apps/platform/src/constants/content-section-editors.ts`), which also lists each
-  section's document types. Every section so far opens the standard view,
-  `ContentEditorView`; a later section adds its own view by naming it there.
+  section's document types. Posts open the post editor, `PostEditorView`
+  (below); every other section opens the standard view, `ContentEditorView`.
+  A later section adds its own view by naming it there.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -205,6 +207,35 @@ announced; a refused save puts it back and shows a toast.
   which is not built yet.
 - A language field's options read as language names.
 
+### The post editor
+
+A post opens writing-first (`post-editor-view/`): the same form state, autosave
+and Publish as the standard view, laid out in two columns.
+
+- The header reads "Edit post" with the status badge and the Sample badge of a
+  starter post, then the save status, "Preview" (a secondary link opening the
+  platform's draft preview page for the post in a new tab), More actions and
+  Publish. The topbar crumb still reads the post's title.
+- The writing column is one card: a borderless "Title" input at the
+  page-title size bound to `headingBlock.heading`, which also keeps the
+  internal `title` equal to it on every change; a borderless auto-growing
+  "Introduction" (`headingBlock.supportingText`, placeholder "Add an
+  introduction"); a meta line with the post's full web address in mono and
+  "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
+  the body through `ContentField`. An empty `sections-card/` sits under it.
+- From `lg` a side panel of cards sits beside it, each placing fields with
+  `ContentDocumentCard`: Publishing (publish date, address, featured),
+  Organise (author, topic, tags, cover image), the Summary and Newsletter
+  cards (empty for now), then Search and sharing (`seo`) and Layout
+  (`contentAlignment`), both folded until Show. `template` and `modules` are
+  not shown yet.
+- Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
+  sticky under the topbar, with the publish bar at the foot of both. Choosing
+  a publish problem switches to the tab that holds its field, unfolds its
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`).
+- `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
+  Email keep the default Edit and Preview.
+
 ### Saving
 
 Drafts save themselves; Publish is the only explicit act.
@@ -218,6 +249,10 @@ Drafts save themselves; Publish is the only explicit act.
   which checks the draft's `_id` is the route's and its `_type` belongs to the
   section, refuses an archived site, and writes only at that revision. The
   content rules are not checked on save: an invalid draft is a fine draft.
+- Fields another writer owns are kept: `KEPT_DRAFT_FIELDS`
+  (`constants/content-editor.ts`) names them per type, and the save keeps the
+  stored value of each over the one sent. A post keeps `postTakeaways`, so
+  saving a post never overwrites a summary written into its draft meanwhile.
 - The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
   "Couldn't save" with Retry, in a polite live region. After the first save a
   Published document shows Changed; a Draft stays Draft.

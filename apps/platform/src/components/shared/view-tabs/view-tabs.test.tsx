@@ -1,6 +1,11 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import { VIEW_TABS_VARIANT } from '@platform/constants/view-tabs';
+import {
+  EDIT_PREVIEW_VIEWS,
+  POST_DETAILS_VIEWS,
+  VIEW_TABS_VARIANT,
+  VIEWS,
+} from '@platform/constants/view-tabs';
 import {
   customRender,
   renderHookWithIntl,
@@ -9,6 +14,7 @@ import {
 } from '@platform/testing/custom-render';
 import { stubLgUpWindow } from '@platform/testing/match-media';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
+import { fromKeys } from 'remeda';
 
 import { useViewTabs } from './use-view-tabs';
 import { ViewTabs } from './view-tabs';
@@ -19,15 +25,18 @@ const DEFAULT_NAME = 'Edit or preview';
 const EDIT_TAB = 'Edit';
 const PREVIEW_TAB = 'Preview';
 const MOCK_NAME = faker.lorem.words(2);
-const MOCK_IDS = {
-  edit: { tab: faker.string.alpha(8), panel: faker.string.alpha(8) },
-  preview: { tab: faker.string.alpha(8), panel: faker.string.alpha(8) },
-};
+const POST_TAB = 'Post';
+const DETAILS_TAB = 'Details';
+const MOCK_IDS = fromKeys(VIEWS, () => ({
+  tab: faker.string.alpha(8),
+  panel: faker.string.alpha(8),
+}));
 
 const setup = customRender(ViewTabs, {
   value: 'edit',
   onChange: vi.fn(),
   ids: MOCK_IDS,
+  views: EDIT_PREVIEW_VIEWS,
 });
 
 afterEach(() => {
@@ -68,8 +77,8 @@ describe(`<${ViewTabs.name}/>`, () => {
       });
       const editTab = within(tabList).getByRole('tab', { name: EDIT_TAB });
 
-      expect(previewTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, 'true');
-      expect(editTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, 'false');
+      expect(previewTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
+      expect(editTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(false));
     },
   );
 
@@ -84,6 +93,16 @@ describe(`<${ViewTabs.name}/>`, () => {
     expect(onChange).toHaveBeenCalledWith('preview');
   });
 
+  it('shows the views the caller names', () => {
+    setup({ views: POST_DETAILS_VIEWS, value: 'details' });
+
+    const [firstTab, secondTab] = screen.getAllByRole('tab');
+
+    expect(firstTab).toHaveAccessibleName(POST_TAB);
+    expect(secondTab).toHaveAccessibleName(DETAILS_TAB);
+    expect(secondTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
+  });
+
   it('shows no tabs when the caller says the layout is not tabbed', () => {
     setup({ isTabbed: false });
 
@@ -94,6 +113,14 @@ describe(`<${ViewTabs.name}/>`, () => {
 });
 
 describe(useViewTabs.name, () => {
+  it('opens on the first of the views the caller names', () => {
+    const { result } = renderHookWithIntl(() =>
+      useViewTabs({ views: POST_DETAILS_VIEWS }),
+    );
+
+    expect(result.current.view).toBe('post');
+  });
+
   it('gives the panels tabpanel roles below lg when the caller does not decide', () => {
     const { result } = renderHookWithIntl(() => useViewTabs());
 

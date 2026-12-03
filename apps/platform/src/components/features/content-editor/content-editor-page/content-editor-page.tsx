@@ -1,4 +1,5 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
+import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
@@ -17,6 +18,7 @@ import { getTranslations } from 'next-intl/server';
 
 const EDITOR_VIEWS = {
   [CONTENT_EDITOR_VIEW.STANDARD]: ContentEditorView,
+  [CONTENT_EDITOR_VIEW.POST]: PostEditorView,
 };
 
 export type TContentEditorPageProps = {
@@ -24,6 +26,7 @@ export type TContentEditorPageProps = {
   section: TEditableContentSection;
   documentId: string;
   listHref: string;
+  previewHref: string;
 };
 
 export const ContentEditorPage = async ({
@@ -31,6 +34,7 @@ export const ContentEditorPage = async ({
   section,
   documentId,
   listHref,
+  previewHref,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
   const [
@@ -70,6 +74,7 @@ export const ContentEditorPage = async ({
       references={{ tenantId: id, documents: referencedDocuments }}
       site={{ address: primaryDomain, currency: siteCurrency }}
       archivedAt={archivedAt}
+      previewHref={previewHref}
       back={{
         href: listHref,
         label:

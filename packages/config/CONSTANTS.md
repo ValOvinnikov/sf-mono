@@ -653,7 +653,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `POST`
 
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
@@ -901,6 +901,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
 
 - **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
+
+### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
+
+- **POST_FIELD**: `HEADING_BLOCK`=`"headingBlock"`, `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `SLUG`=`"slug"`, `CONTENT`=`"content"`, `PUBLISHED_AT`=`"publishedAt"`, `FEATURED`=`"featured"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `HERO_IMAGE`=`"heroImage"`, `SUMMARY`=`"postTakeaways"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
