@@ -1,8 +1,10 @@
 import { ContentDocumentFormProvider } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
+  mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { AppProviders, renderHook } from '@platform/testing/custom-render';
@@ -24,6 +26,8 @@ const LandingPageForm = ({ children }: IWithChildren) => (
       initialDocument={{ _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' }}
       revision={MOCK_CONTENT_REVISION}
       saveDraft={mockSaveContentDraft()}
+      publishContent={mockPublishContent()}
+      status={CONTENT_DOCUMENT_STATUS.DRAFT}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       siteAddress={MOCK_TENANT_DOMAIN}
     >

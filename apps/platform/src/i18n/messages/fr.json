@@ -3168,6 +3168,16 @@
       "SAVED": "Brouillon enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
+    },
+    "publish": {
+      "publishAction": "Publier",
+      "publishing": "Publication…",
+      "nothingToPublish": "Rien à publier",
+      "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Retour à l’édition",
+      "publishedToast": "Publié.",
+      "failed": "Impossible de publier. Réessayez."
     }
   },
   "contentList": {

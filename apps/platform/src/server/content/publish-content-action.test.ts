@@ -1,0 +1,234 @@
+import {
+  CONTENT_EDITOR_LOG,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
+import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_CONTENT_REVISION,
+  MOCK_PERSON_NAME,
+  mockLinkDocument,
+} from '@platform/testing/content-editor/fixtures';
+import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import { createMockFaker } from '@platform/testing/mock-faker';
+import {
+  MOCK_ARCHIVED_AT,
+  MOCK_TENANT_ID,
+  mockReadyTenant,
+} from '@platform/testing/tenants/fixtures';
+import { logger } from '@platform/utils/logger/logger';
+import { ACTION_OUTCOME } from '@shinefold/config';
+import {
+  RULE_LEVEL,
+  SANITY_WEBHOOK_OPERATION,
+} from '@shinefold/config/constants';
+import { validateContentDocument } from '@shinefold/config/content-model';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
+import { queries } from '@shinefold/db';
+import { errorResult, okResult } from '@shinefold/utils';
+
+import { publishContentAction } from './publish-content-action';
+import { revalidateContent } from './revalidate-content';
+
+vi.mock('@platform/server/auth/require-content-editor');
+vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
+  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
+}));
+vi.mock('./revalidate-content', () => ({ revalidateContent: vi.fn() }));
+vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
+  ...(await importOriginal()),
+  validateContentDocument: vi.fn(),
+}));
+vi.mock('@shinefold/db', () => ({
+  queries: {
+    contentDocuments: {
+      getContentDocument: vi.fn(),
+      publishContentDocument: vi.fn(),
+    },
+  },
+}));
+
+const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
+const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
+const MOCK_DRAFT = mockLinkDocument();
+const MOCK_PUBLISHED_BEFORE = mockLinkDocument({ title: MOCK_PERSON_NAME });
+const publishFaker = createMockFaker(8416);
+const MOCK_SAVED_AT = publishFaker.date.past();
+const NEXT_REVISION = MOCK_CONTENT_REVISION + 1;
+const MISSING_TITLE = mockContentProblem(['title']);
+
+const { getContentDocument, publishContentDocument } = vi.mocked(
+  queries.contentDocuments,
+);
+
+const publish = () =>
+  publishContentAction(
+    MOCK_TENANT_ID,
+    CONTENT_SECTION.LINKS,
+    MOCK_CONTENT_DOCUMENT_ID,
+    { revision: MOCK_CONTENT_REVISION },
+  );
+
+const publishedDocument = (before: TMaybeUndefined<TContentDocument>) =>
+  okResult({
+    id: MOCK_CONTENT_DOCUMENT_ID,
+    revision: NEXT_REVISION,
+    before,
+    after: MOCK_DRAFT,
+  });
+
+describe(publishContentAction, () => {
+  beforeEach(() => {
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(validateContentDocument).mockReturnValue([]);
+    getContentDocument.mockResolvedValue({
+      document: MOCK_DRAFT,
+      revision: MOCK_CONTENT_REVISION,
+      createdAt: MOCK_SAVED_AT,
+      updatedAt: MOCK_SAVED_AT,
+    });
+    publishContentDocument.mockResolvedValue(
+      publishedDocument(MOCK_PUBLISHED_BEFORE),
+    );
+  });
+
+  it('publishes the draft as the editor at the revision it read', async () => {
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: NEXT_REVISION,
+    });
+    expect(publishContentDocument).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      MOCK_CONTENT_DOCUMENT_ID,
+      MOCK_CONTENT_REVISION,
+      MOCK_CONTEXT.membership.userId,
+    );
+  });
+
+  it('tells the site the published copy changed', async () => {
+    await publish();
+
+    expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
+      tenantId: MOCK_TENANT_ID,
+      operation: SANITY_WEBHOOK_OPERATION.UPDATE,
+      before: MOCK_PUBLISHED_BEFORE,
+      after: MOCK_DRAFT,
+    });
+  });
+
+  it('tells the site a document was published for the first time', async () => {
+    publishContentDocument.mockResolvedValueOnce(publishedDocument(undefined));
+
+    await publish();
+
+    expect(revalidateContent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: SANITY_WEBHOOK_OPERATION.CREATE,
+        before: null,
+      }),
+    );
+  });
+
+  it('lists the errors and publishes nothing when the draft is invalid', async () => {
+    vi.mocked(validateContentDocument).mockReturnValueOnce([MISSING_TITLE]);
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.INVALID,
+      problems: [MISSING_TITLE],
+    });
+    expect(publishContentDocument).not.toHaveBeenCalled();
+  });
+
+  it('publishes a draft whose only problem is a warning', async () => {
+    vi.mocked(validateContentDocument).mockReturnValueOnce([
+      mockContentProblem(['title'], RULE_LEVEL.WARNING),
+    ]);
+
+    await expect(publish()).resolves.toEqual(
+      expect.objectContaining({ outcome: ACTION_OUTCOME.SUCCESS }),
+    );
+  });
+
+  it('refuses, and logs, a publish on an archived site', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(
+        mockReadyTenant({
+          id: MOCK_TENANT_ID,
+          deprovisionedAt: MOCK_ARCHIVED_AT,
+        }),
+      ),
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.ARCHIVED,
+    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.ARCHIVED }),
+    );
+    expect(publishContentDocument).not.toHaveBeenCalled();
+  });
+
+  it('refuses a document outside the section', async () => {
+    getContentDocument.mockResolvedValueOnce({
+      document: mockLinkDocument({ _type: publishFaker.lorem.word() }),
+      revision: MOCK_CONTENT_REVISION,
+      createdAt: MOCK_SAVED_AT,
+      updatedAt: MOCK_SAVED_AT,
+    });
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
+    });
+  });
+
+  it('says who saved last when the revision has moved', async () => {
+    publishContentDocument.mockResolvedValueOnce(
+      errorResult({
+        revision: NEXT_REVISION,
+        updatedAt: MOCK_SAVED_AT,
+        updatedByName: MOCK_PERSON_NAME,
+      }),
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
+      values: {
+        revision: NEXT_REVISION,
+        savedAt: MOCK_SAVED_AT.getTime(),
+        savedBy: MOCK_PERSON_NAME,
+      },
+    });
+  });
+
+  it('refuses when there is no draft to publish', async () => {
+    publishContentDocument.mockResolvedValueOnce(errorResult(undefined));
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH,
+    });
+    expect(revalidateContent).not.toHaveBeenCalled();
+  });
+
+  it('logs a failed write and reports a server error', async () => {
+    publishContentDocument.mockRejectedValueOnce(new Error());
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SERVER_ERROR,
+    });
+    expect(logger.error).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_FAILED,
+      expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
+    );
+  });
+});

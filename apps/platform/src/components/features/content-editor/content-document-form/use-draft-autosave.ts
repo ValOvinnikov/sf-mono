@@ -1,7 +1,4 @@
-import {
-  CONTENT_DRAFT_SAVE_DELAY_MS,
-  CONTENT_DRAFT_SAVE_STATE,
-} from '@platform/constants/content-draft-save';
+import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
 import type {
   TSaveContentDraft,
   TSaveContentDraftResult,
@@ -17,6 +14,7 @@ import { isUndefined } from '@shinefold/utils/primitives';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { changedElsewhereOf } from './changed-elsewhere-of';
+import { draftSaveState } from './draft-save-state';
 import { useDraftRetry } from './use-draft-retry';
 
 type TDraftAutosaveOptions = {
@@ -69,15 +67,15 @@ export const useDraftAutosave = ({
   const save = async (
     toSave: TContentDocument,
     atRevision = revision,
-  ): Promise<boolean> => {
+  ): Promise<TMaybeUndefined<number>> => {
     const running = inFlightRef.current;
     if (running) {
       const previous = await running;
-      if (previous.document === toSave) return !isUndefined(previous.revision);
+      if (previous.document === toSave) return previous.revision;
       return save(toSave, previous.revision ?? atRevision);
     }
-    if (changedElsewhere) return false;
-    if (toSave === savedDocument) return true;
+    if (changedElsewhere) return undefined;
+    if (toSave === savedDocument) return atRevision;
 
     setIsSaving(true);
     const attempt = saveDraft({ document: toSave, revision: atRevision })
@@ -87,7 +85,7 @@ export const useDraftAutosave = ({
         return finish(toSave, result);
       });
     inFlightRef.current = attempt;
-    return !isUndefined((await attempt).revision);
+    return (await attempt).revision;
   };
 
   const timer = useDebouncedCallback(
@@ -105,17 +103,13 @@ export const useDraftAutosave = ({
 
   useEffect(() => () => saveLatest(), []);
 
-  const stateOf = () => {
-    if (isSaving) return CONTENT_DRAFT_SAVE_STATE.SAVING;
-    if (changedElsewhere) return CONTENT_DRAFT_SAVE_STATE.UNSAVED;
-    if (failures > 0) return CONTENT_DRAFT_SAVE_STATE.FAILED;
-    return document === savedDocument
-      ? CONTENT_DRAFT_SAVE_STATE.SAVED
-      : CONTENT_DRAFT_SAVE_STATE.UNSAVED;
-  };
-
   return {
-    state: stateOf(),
+    state: draftSaveState({
+      isSaving,
+      changedElsewhere,
+      failures,
+      isSaved: document === savedDocument,
+    }),
     savedAt,
     savedDocument,
     changedElsewhere,
@@ -124,10 +118,16 @@ export const useDraftAutosave = ({
       setFailures(0);
       timer.schedule();
     },
-    saveNow: () => {
+    saveNow: async () => {
       setFailures(0);
       setIsRefused(false);
-      return save(document);
+      return !isUndefined(await save(document));
     },
+    flush: () => save(document),
+    markPublished: (publishedRevision: number) => {
+      setRevision(publishedRevision);
+      setSavedAt(undefined);
+    },
+    markChangedElsewhere: setChangedElsewhere,
   };
 };

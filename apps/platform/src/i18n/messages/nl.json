@@ -3168,6 +3168,16 @@
       "SAVED": "Concept opgeslagen {time}",
       "FAILED": "Opslaan mislukt",
       "retry": "Opnieuw proberen"
+    },
+    "publish": {
+      "publishAction": "Publiceren",
+      "publishing": "Bezig met publiceren…",
+      "nothingToPublish": "Niets te publiceren",
+      "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Terug naar bewerken",
+      "publishedToast": "Gepubliceerd.",
+      "failed": "Publiceren is mislukt. Probeer het opnieuw."
     }
   },
   "contentList": {

@@ -2,11 +2,15 @@
 
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
+import { useRevealOpen } from '@platform/components/features/content-editor/content-document-form/use-reveal-open';
 import { ListAdd } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-add/list-add';
 import { ListRow } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-row/list-row';
 import { ListRowOverlay } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-row-overlay/list-row-overlay';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
-import { countMemberSegments } from '@platform/utils/content-path/content-path';
+import {
+  countMemberSegments,
+  startsWithContentPath,
+} from '@platform/utils/content-path/content-path';
 import {
   listMemberTypes,
   readMaxMembers,
@@ -53,6 +57,12 @@ export const SortableListField = ({
     label,
   });
   const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
+  useRevealOpen((fieldPath) => {
+    const revealed = members.find((member) =>
+      startsWithContentPath(fieldPath, member.path),
+    );
+    if (revealed) setOpenKey(revealed.key);
+  });
   const isNested = countMemberSegments(path) > 0;
   const max = readMaxMembers(field);
   const options = types.map((memberType) => ({

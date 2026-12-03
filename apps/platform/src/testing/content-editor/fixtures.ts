@@ -1,3 +1,4 @@
+import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
@@ -36,6 +37,12 @@ export const MOCK_CONTENT_REVISION = contentEditorFaker.number.int({
 
 export const mockSaveContentDraft = () =>
   vi.fn<TSaveContentDraft>(async ({ revision }) => ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    revision: revision + 1,
+  }));
+
+export const mockPublishContent = () =>
+  vi.fn<TPublishContent>(async ({ revision }) => ({
     outcome: ACTION_OUTCOME.SUCCESS,
     revision: revision + 1,
   }));

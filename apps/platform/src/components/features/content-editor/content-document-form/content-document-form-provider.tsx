@@ -1,6 +1,8 @@
 'use client';
 
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
+import type { TContentDocumentStatus } from '@platform/constants/content-editor';
+import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import {
@@ -23,8 +25,10 @@ import type {
 } from '@shinefold/config/types';
 import { createContext, useContext, useMemo, useState } from 'react';
 
+import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftLeaveProtection } from './use-draft-leave-protection';
+import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
 
 type TContentDocumentFormContext = {
   document: TContentDocument;
@@ -37,7 +41,13 @@ type TContentDocumentFormContext = {
   isFieldLeft: (path: TContentPath) => boolean;
   markFieldLeft: (path: TContentPath) => void;
   revealProblemsUnder: (path: TContentPath) => void;
+  revealTarget: TMaybeUndefined<TRevealTarget>;
+  revealField: (path: TContentPath) => void;
+  endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
+  status: TContentDocumentStatus;
+  publishContent: TPublishContent;
+  markPublished: (revision: number) => void;
 };
 
 const ContentDocumentFormContext =
@@ -47,6 +57,8 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   initialDocument: TContentDocument;
   revision: number;
   saveDraft: TSaveContentDraft;
+  publishContent: TPublishContent;
+  status: TContentDocumentStatus;
   context: TContentModelContext;
   siteAddress: string;
   archivedNoticeId?: string;
@@ -56,6 +68,8 @@ export const ContentDocumentFormProvider = ({
   initialDocument,
   revision,
   saveDraft,
+  publishContent,
+  status: loadedStatus,
   context,
   siteAddress,
   archivedNoticeId,
@@ -78,6 +92,8 @@ export const ContentDocumentFormProvider = ({
   const [revealedPaths, setRevealedPaths] = useState<readonly TContentPath[]>(
     [],
   );
+  const reveal = useRevealTarget(document);
+  const documentStatus = useDocumentStatus(loadedStatus, draftSave);
   const problems = useMemo(
     () => validateContentDocument(document, context),
     [document, context],
@@ -110,7 +126,10 @@ export const ContentDocumentFormProvider = ({
     },
     revealProblemsUnder: (path) =>
       setRevealedPaths((current) => [...current, path]),
+    ...reveal,
     draftSave,
+    ...documentStatus,
+    publishContent,
   };
 
   return (

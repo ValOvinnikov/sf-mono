@@ -1,3 +1,4 @@
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import type { TFieldGroup } from '@shinefold/config/constants';
 import type { TDocumentType, TFieldset } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -35,3 +36,11 @@ export const contentDocumentCards = (
             },
           ];
     }, []);
+
+export const contentCardTitleKey = (
+  typeName: string,
+  { fieldset }: TContentDocumentCard,
+): string =>
+  fieldset
+    ? contentModelCopy.fieldset(typeName, fieldset.name)
+    : contentModelCopy.typeTitle(typeName);
