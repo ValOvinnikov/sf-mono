@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Premiers pas",
-    "supportingText": "{total, plural, =2 {Deux étapes vers un site qui vous ressemble} =3 {Trois étapes vers un site qui vous ressemble} =4 {Quatre étapes vers un site qui vous ressemble} other {# étapes vers un site qui vous ressemble}}",
+    "supportingText": "{total, plural, =3 {Trois étapes vers un site qui vous ressemble} =4 {Quatre étapes vers un site qui vous ressemble} other {# étapes vers un site qui vous ressemble}}",
     "doneCount": "{done} sur {total} terminées",
     "liveTitle": "Votre site est en ligne",
     "copyAddress": "Copier l’adresse",

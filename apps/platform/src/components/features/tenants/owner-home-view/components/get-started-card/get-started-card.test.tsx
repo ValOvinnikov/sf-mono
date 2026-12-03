@@ -1,5 +1,6 @@
 import { GET_STARTED_STEP } from '@platform/constants/get-started';
 import type { TGetStarted } from '@platform/server/onboarding/get-started-for';
+import { MOCK_POSTS_LIST_TARGET } from '@platform/testing/content-editor/list-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import {
   MOCK_TENANT_DOMAIN,
@@ -9,6 +10,7 @@ import {
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { STUDIO_ACCESS } from '@shinefold/config/constants';
 
+import type { TFirstPostStart } from './components/write-post-button/write-post-button';
 import { GetStartedCard } from './get-started-card';
 
 vi.mock('@platform/server/owner-access/check-owner-access-action', () => ({
@@ -41,8 +43,14 @@ const renderCard = customRender(GetStartedCard, {
   getStarted: MOCK_GET_STARTED,
 });
 
-const setup = (overrides: Partial<TGetStarted> = {}) =>
-  renderCard({ getStarted: { ...MOCK_GET_STARTED, ...overrides } });
+const setup = (
+  overrides: Partial<TGetStarted> = {},
+  firstPostStart?: TFirstPostStart,
+) =>
+  renderCard({
+    getStarted: { ...MOCK_GET_STARTED, ...overrides },
+    firstPostStart,
+  });
 
 const OPEN_STUDIO = { name: 'Open Studio' };
 const LOOK_NOT_DONE = 'Pick a look: not done';
@@ -104,26 +112,6 @@ describe(`<${GetStartedCard.name}/>`, () => {
       expect(openStudio).not.toBeInTheDocument();
       expect(locked).toBeVisible();
     });
-  });
-
-  it('lists only the steps it is given and counts out of them', () => {
-    setup({
-      doneSteps: {
-        [GET_STARTED_STEP.LOOK]: true,
-        [GET_STARTED_STEP.VOICE]: false,
-      },
-    });
-
-    const items = within(screen.getByRole('list')).getAllByRole('listitem');
-    const count = screen.getByText('1 of 2 done');
-    const heading = screen.getByText("Two steps to a site that's yours");
-
-    expect(items.map((item) => item.textContent)).toEqual([
-      expect.stringContaining('Pick a look'),
-      expect.stringContaining(VOICE_NOT_DONE),
-    ]);
-    expect(count).toBeVisible();
-    expect(heading).toBeVisible();
   });
 
   it.each([
@@ -189,14 +177,17 @@ describe(`<${GetStartedCard.name}/>`, () => {
 
   describe('on a Postgres site', () => {
     beforeEach(() => {
-      setup({
-        doneSteps: {
-          [GET_STARTED_STEP.LOOK]: false,
-          [GET_STARTED_STEP.VOICE]: false,
-          [GET_STARTED_STEP.FIRST_POST]: false,
+      setup(
+        {
+          doneSteps: {
+            [GET_STARTED_STEP.LOOK]: false,
+            [GET_STARTED_STEP.VOICE]: false,
+            [GET_STARTED_STEP.FIRST_POST]: false,
+          },
+          isPostgresContent: true,
         },
-        isPostgresContent: true,
-      });
+        { target: MOCK_POSTS_LIST_TARGET },
+      );
     });
 
     it('lists Look, Voice and the first post, counted out of three', () => {

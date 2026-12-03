@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Get started",
-    "supportingText": "{total, plural, =2 {Two steps to a site that's yours} =3 {Three steps to a site that's yours} =4 {Four steps to a site that's yours} other {# steps to a site that's yours}}",
+    "supportingText": "{total, plural, =3 {Three steps to a site that's yours} =4 {Four steps to a site that's yours} other {# steps to a site that's yours}}",
     "doneCount": "{done} of {total} done",
     "liveTitle": "Your site is live",
     "copyAddress": "Copy address",

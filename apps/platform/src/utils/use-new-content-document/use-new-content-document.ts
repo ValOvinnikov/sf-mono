@@ -22,7 +22,8 @@ export const REFUSAL_KEYS = {
   [CONTENT_DOCUMENT_REFUSAL.ARCHIVED]: 'refusal.ARCHIVED',
 } as const satisfies Record<TContentDocumentRefusal, string>;
 
-type TFailureKey = 'createFailed' | 'duplicateFailed' | 'startPostFailed';
+export type TNewContentFailureKey =
+  'createFailed' | 'duplicateFailed' | 'startPostFailed';
 
 type TNewContentFailure =
   | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TContentDocumentRefusal }
@@ -32,7 +33,7 @@ export const useNewContentFailureToast = () => {
   const t = useTranslations('contentList');
   const toast = useToast();
 
-  return (result: TNewContentFailure, failureKey: TFailureKey) =>
+  return (result: TNewContentFailure, failureKey: TNewContentFailureKey) =>
     toast.error({
       message: isOutcomeRefused(result)
         ? t(REFUSAL_KEYS[result.reason])
@@ -47,7 +48,7 @@ export const useNewContentDocument = (listPath: string) => {
 
   const open = (
     request: () => Promise<TNewContentDocumentResult>,
-    failureKey: TFailureKey,
+    failureKey: TNewContentFailureKey,
   ) => {
     startTransition(async () => {
       const result = await request();

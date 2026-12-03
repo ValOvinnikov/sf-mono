@@ -1,4 +1,3 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { getSession } from '@platform/server/auth/auth';
 import { MOCK_SESSION_EXPIRES } from '@platform/testing/auth/fixtures';
 import {
@@ -12,6 +11,7 @@ import {
   mockLocalizedString,
 } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_POSTS_LIST_TARGET,
   mockContentListRow,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
@@ -38,7 +38,6 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const CONTEXT = mockEditorMembershipContext(mockReadyTenant());
-const POSTS_TARGET = mockContentListTarget({ section: CONTENT_SECTION.POSTS });
 const { listContentDocumentRows: listRows } = vi.mocked(
   queries.contentDocuments,
 );
@@ -69,7 +68,7 @@ describe(loadAuthorPrompt, () => {
   });
 
   it('offers a member with no linked person the site’s named people', async () => {
-    const prompt = await loadAuthorPrompt(CONTEXT, POSTS_TARGET);
+    const prompt = await loadAuthorPrompt(CONTEXT, MOCK_POSTS_LIST_TARGET);
 
     expect(getAuthorPersonId).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
@@ -90,7 +89,7 @@ describe(loadAuthorPrompt, () => {
   it('asks nothing of a member already linked to a person', async () => {
     getAuthorPersonId.mockResolvedValueOnce(MOCK_AUTHOR_PERSON_ID);
 
-    const prompt = await loadAuthorPrompt(CONTEXT, POSTS_TARGET);
+    const prompt = await loadAuthorPrompt(CONTEXT, MOCK_POSTS_LIST_TARGET);
 
     expect(prompt).toBeUndefined();
     expect(listRows).not.toHaveBeenCalled();
@@ -101,7 +100,7 @@ describe(loadAuthorPrompt, () => {
       mockEditorMembershipContext(
         mockReadyTenant({ deprovisionedAt: MOCK_ARCHIVED_AT }),
       ),
-      POSTS_TARGET,
+      MOCK_POSTS_LIST_TARGET,
     );
 
     expect(prompt).toBeUndefined();
@@ -111,7 +110,7 @@ describe(loadAuthorPrompt, () => {
   it('asks nothing of an operator', async () => {
     const prompt = await loadAuthorPrompt(
       mockOperatorMembershipContext(mockReadyTenant()),
-      POSTS_TARGET,
+      MOCK_POSTS_LIST_TARGET,
     );
 
     expect(prompt).toBeUndefined();

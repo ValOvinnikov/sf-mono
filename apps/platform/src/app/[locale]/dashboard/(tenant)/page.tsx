@@ -1,6 +1,8 @@
 import { OwnerHomeView } from '@platform/components/features/tenants/owner-home-view';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { resolveDashboardTenant } from '@platform/server/auth/resolve-dashboard-tenant';
 import { canOfferUpgrade } from '@platform/server/billing/can-offer-upgrade';
+import { loadAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import { getStartedFor } from '@platform/server/onboarding/get-started-for';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import { getDomainVerificationStatus } from '@platform/server/provisioning/get-domain-verification-status';
@@ -28,6 +30,17 @@ export default async function DashboardOverviewPage() {
     getStartedFor(tenant, viewer),
     canManageSubscribers(context),
   ]);
+  const postsTarget = {
+    tenantId: tenant.id,
+    section: CONTENT_SECTION.POSTS,
+    listPath: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+  };
+  const firstPostStart = getStarted?.isPostgresContent
+    ? {
+        target: postsTarget,
+        authorPrompt: await loadAuthorPrompt(context, postsTarget),
+      }
+    : undefined;
 
   return (
     <OwnerHomeView
@@ -37,6 +50,7 @@ export default async function DashboardOverviewPage() {
       firstRun={{
         siteSetup: siteSetupFor(tenant, viewer),
         getStarted,
+        firstPostStart,
         sampleContent: sampleContentFor(tenant, viewer),
       }}
       canUpgrade={canOfferUpgrade(tenant, viewer)}

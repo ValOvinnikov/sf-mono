@@ -19,13 +19,14 @@ import {
 import {
   MOCK_CONTENT_LIST_PATH,
   MOCK_NEW_DOCUMENT_ID,
+  MOCK_POSTS_LIST_TARGET,
   MOCK_TRASH_COUNT,
   mockContentDocumentHref,
-  mockContentListTarget,
   mockContentListEntry,
   mockContentListPage,
-  mockContentTrashLink,
   mockContentListQuery,
+  mockContentListTarget,
+  mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_TRASH_SERVER_ERROR,
@@ -356,7 +357,7 @@ describe(`<${ContentListView.name}/>`, () => {
   describe('for posts', () => {
     beforeEach(() => {
       setup({
-        target: mockContentListTarget({ section: CONTENT_SECTION.POSTS }),
+        target: MOCK_POSTS_LIST_TARGET,
         list: mockContentListPage({
           rows: [
             mockContentListEntry({

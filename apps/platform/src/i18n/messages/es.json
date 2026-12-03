@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Primeros pasos",
-    "supportingText": "{total, plural, =2 {Dos pasos para un sitio que sea tuyo} =3 {Tres pasos para un sitio que sea tuyo} =4 {Cuatro pasos para un sitio que sea tuyo} other {# pasos para un sitio que sea tuyo}}",
+    "supportingText": "{total, plural, =3 {Tres pasos para un sitio que sea tuyo} =4 {Cuatro pasos para un sitio que sea tuyo} other {# pasos para un sitio que sea tuyo}}",
     "doneCount": "{done} de {total} hechos",
     "liveTitle": "Tu sitio está en línea",
     "copyAddress": "Copiar dirección",
