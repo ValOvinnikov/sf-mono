@@ -4,6 +4,7 @@ import { openLookRow, saveLook } from './helpers/look';
 import { messages } from './helpers/messages';
 import { qaScratchOwner, qaSiteUrl } from './helpers/qa-env';
 import { openSidebarPage, test } from './helpers/test';
+import { startsWith } from './helpers/text-match';
 
 const { lookForm: LOOK_FORM } = messages;
 
@@ -20,7 +21,7 @@ test('a saved brand name reaches the site header', async ({
   await openSidebarPage(page, messages.navSections.look);
   await openLookRow(page, LOOK_FORM.brandHeading);
   const brandNameInput = page.getByRole('textbox', {
-    name: new RegExp(`^${LOOK_FORM.brandNameLabel}`),
+    name: startsWith(LOOK_FORM.brandNameLabel),
   });
   const savedBrandName = await brandNameInput.inputValue();
 

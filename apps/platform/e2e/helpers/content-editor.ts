@@ -3,6 +3,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Page } from '@playwright/test';
 
 import { openSidebarPage } from './test';
+import { startsWith } from './text-match';
 
 const tEditor = makeEnTranslator('contentEditor');
 const tList = makeEnTranslator('contentList');
@@ -13,6 +14,10 @@ const tHeadingBlockFields = makeEnTranslator(
   'contentModel.pageHeadingBlock.fields',
 );
 const tPageTree = makeEnTranslator('pageTree');
+const SHOW_PAGE_DETAILS_LABEL = makeEnTranslator('contentDocumentForm')(
+  'showSection',
+  { title: makeEnTranslator('pageEditor')('details') },
+);
 const PAGES_LABEL = makeEnTranslator('navSections')('contentSections.pages');
 const DELETE_LABEL = tEditor('trash.deleteButton');
 const DRAFT_SAVED = tEditor('saveStatus.SAVED', { time: '' }).trim();
@@ -21,9 +26,6 @@ export type TQaTopic = {
   title: string;
   description: string;
 };
-
-const startsWith = (text: string) =>
-  new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
 
 export const topicTitleField = (page: Page) =>
   page.getByRole('textbox', { name: startsWith(tTopicFields('title.label')) });
@@ -102,6 +104,9 @@ export const openHomePage = async (page: Page) => {
       name: tPageTree('fixedTitles.page_home'),
       exact: true,
     })
+    .click();
+  await page
+    .getByRole('button', { name: SHOW_PAGE_DETAILS_LABEL, exact: true })
     .click();
 };
 

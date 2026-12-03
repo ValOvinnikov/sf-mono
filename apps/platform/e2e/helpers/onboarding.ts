@@ -1,10 +1,14 @@
 import { expect, type Page } from '@playwright/test';
 
 import { messages } from './messages';
+import { startsWith } from './text-match';
 
 const { onboardingForm: ONBOARDING, termsAcceptance: TERMS } = messages;
-const [ACCEPT_TERMS_LEAD] = TERMS.acceptTerms.split('<');
-const [ADDRESS_AVAILABLE_LEAD] = ONBOARDING.siteAddressAvailable.split('<');
+const ACCEPT_TERMS_LEAD = TERMS.acceptTerms.replace(/<.*/, '');
+const ADDRESS_AVAILABLE_LEAD = ONBOARDING.siteAddressAvailable.replace(
+  /<.*/,
+  '',
+);
 const ADDRESS_CHECK_TIMEOUT_MS = 15_000;
 
 export type TQaSite = {
@@ -40,7 +44,7 @@ export const createSiteThroughWizard = async (
   await clickContinue(page);
 
   await page
-    .getByRole('checkbox', { name: new RegExp(`^${ACCEPT_TERMS_LEAD}`) })
+    .getByRole('checkbox', { name: startsWith(ACCEPT_TERMS_LEAD) })
     .check();
   await page
     .getByRole('button', { name: ONBOARDING.createSite, exact: true })
