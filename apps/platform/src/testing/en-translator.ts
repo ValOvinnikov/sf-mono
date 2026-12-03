@@ -3,11 +3,18 @@ import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-tr
 import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { createTranslator } from 'next-intl';
 
+type TEnTranslator = TLooseTranslator & {
+  markup: (
+    key: string,
+    values: Record<string, string | number | ((chunks: string) => string)>,
+  ) => string;
+};
+
 const createLooseTranslator = createTranslator as unknown as (config: {
   locale: string;
   messages: typeof messages;
   namespace?: string;
-}) => TLooseTranslator;
+}) => TEnTranslator;
 
-export const makeEnTranslator = (namespace?: string): TLooseTranslator =>
+export const makeEnTranslator = (namespace?: string): TEnTranslator =>
   createLooseTranslator({ locale: LOCALE_ISO_CODES.EN, messages, namespace });
