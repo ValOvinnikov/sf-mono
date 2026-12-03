@@ -21,10 +21,10 @@ const t = createTranslator({
   messages,
   namespace: 'subscribersPage',
 });
-const MOCK_CONFIRMED_LABEL = t
+const CONFIRMED_LABEL = t
   .markup('list.confirmedOn', { date: '', label: (chunks) => chunks })
   .trim();
-const MOCK_REMOVE = t('remove.trigger', { email: MOCK_SUBSCRIBER_EMAIL });
+const REMOVE_LABEL = t('remove.trigger', { email: MOCK_SUBSCRIBER_EMAIL });
 
 const renderList = (device: TPreviewDevice) =>
   renderScreen(
@@ -39,16 +39,14 @@ const subscriberRow = () =>
   page.getByRole('row').filter({ hasText: MOCK_SUBSCRIBER_EMAIL });
 
 const confirmedLabel = () =>
-  subscriberRow()
-    .getByRole('time')
-    .getByText(MOCK_CONFIRMED_LABEL, { exact: true });
+  subscriberRow().getByRole('time').getByText(CONFIRMED_LABEL, { exact: true });
 
 const boxesOfRow = () => {
   const row = subscriberRow();
   return {
     email: boxOf(row.getByText(MOCK_SUBSCRIBER_EMAIL, { exact: true })),
     confirmed: boxOf(row.getByRole('time')),
-    remove: boxOf(page.getByRole('button', { name: MOCK_REMOVE })),
+    remove: boxOf(page.getByRole('button', { name: REMOVE_LABEL })),
   };
 };
 

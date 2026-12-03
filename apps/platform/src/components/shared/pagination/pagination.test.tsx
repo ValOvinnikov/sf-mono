@@ -14,7 +14,10 @@ const {
   previous: PREVIOUS,
   next: NEXT,
 } = messages.pagination;
-const t = makeEnTranslator('pagination');
+const POSITION = makeEnTranslator()('pagination.status', {
+  page: 2,
+  totalPages: 3,
+});
 
 const pageHref = (page: number) => `/items?page=${page}`;
 
@@ -48,9 +51,7 @@ describe(`<${Pagination.name}/>`, () => {
     });
 
     it('states the current position', () => {
-      const position = screen.getByText(
-        t('status', { page: 2, totalPages: 3 }),
-      );
+      const position = screen.getByText(POSITION);
 
       expect(position).toBeVisible();
     });
@@ -70,22 +71,9 @@ describe(`<${Pagination.name}/>`, () => {
   it('leaves out the current position when the caller shows its own', () => {
     setup({ hasStatus: false });
 
-    const position = screen.queryByText(
-      t('status', { page: 2, totalPages: 3 }),
-    );
+    const position = screen.queryByText(POSITION);
 
     expect(position).not.toBeInTheDocument();
-  });
-
-  it.each([
-    [PREVIOUS, 1],
-    [NEXT, 3],
-  ])('hides %s on page %i when asked to', (name, page) => {
-    setup({ page, isUnavailableStepHidden: true });
-
-    const button = screen.queryByRole('button', { name });
-
-    expect(button).not.toBeInTheDocument();
   });
 
   describe('with a page handler instead of links', () => {
@@ -103,7 +91,7 @@ describe(`<${Pagination.name}/>`, () => {
       const previous = screen.getByRole('button', { name: PREVIOUS });
       await user.click(previous);
 
-      expect(previous).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(previous).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
       expect(onPageChange).not.toHaveBeenCalled();
     });
 

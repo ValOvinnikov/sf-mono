@@ -21,10 +21,10 @@ import { page } from 'vitest/browser';
 import { TeamView } from './team-view';
 
 const t = makeEnTranslator('teamPage');
-const MOCK_EDITOR_ROLE = makeEnTranslator('roleLabel')(MEMBERSHIP_ROLE.EDITOR);
-const MOCK_INVITE_NOTE = t('invites.studioAccess');
-const MOCK_REMOVE = t('remove.triggerAriaLabel', { email: MOCK_MEMBER_EMAIL });
-const MOCK_CANCEL = t('cancelInvite.triggerAriaLabel', {
+const EDITOR_ROLE = makeEnTranslator('roleLabel')(MEMBERSHIP_ROLE.EDITOR);
+const INVITE_NOTE = t('invites.studioAccess');
+const REMOVE_LABEL = t('remove.triggerAriaLabel', { email: MOCK_MEMBER_EMAIL });
+const CANCEL_LABEL = t('cancelInvite.triggerAriaLabel', {
   email: MOCK_INVITEE_EMAIL,
 });
 
@@ -62,8 +62,8 @@ describe(`<${TeamView.name}/> in a browser`, () => {
 
     it('puts Remove beside a member and their role below', async () => {
       const email = boxOfText(MOCK_MEMBER_EMAIL, MOCK_MEMBER_EMAIL);
-      const remove = boxOfButton(MOCK_REMOVE);
-      const role = cellOf(MOCK_MEMBER_EMAIL, MOCK_EDITOR_ROLE);
+      const remove = boxOfButton(REMOVE_LABEL);
+      const role = cellOf(MOCK_MEMBER_EMAIL, EDITOR_ROLE);
 
       expect(isOnOneLine(email, remove)).toBe(true);
       expect(remove.left).toBeGreaterThan(email.right);
@@ -73,9 +73,9 @@ describe(`<${TeamView.name}/> in a browser`, () => {
 
     it('puts Cancel beside an invitee and the role and note below', async () => {
       const email = boxOfText(MOCK_INVITEE_EMAIL, MOCK_INVITEE_EMAIL);
-      const cancel = boxOfButton(MOCK_CANCEL);
-      const role = cellOf(MOCK_INVITEE_EMAIL, MOCK_EDITOR_ROLE);
-      const note = boxOfText(MOCK_INVITEE_EMAIL, MOCK_INVITE_NOTE);
+      const cancel = boxOfButton(CANCEL_LABEL);
+      const role = cellOf(MOCK_INVITEE_EMAIL, EDITOR_ROLE);
+      const note = boxOfText(MOCK_INVITEE_EMAIL, INVITE_NOTE);
 
       expect(isOnOneLine(email, cancel)).toBe(true);
       expect(cancel.left).toBeGreaterThan(email.right);
@@ -91,14 +91,14 @@ describe(`<${TeamView.name}/> in a browser`, () => {
     const member = boxOfText(MOCK_MEMBER_EMAIL, MOCK_MEMBER_EMAIL);
     const invite = boxOfText(MOCK_INVITEE_EMAIL, MOCK_INVITEE_EMAIL);
 
+    expect(isOnOneLine(member, cellOf(MOCK_MEMBER_EMAIL, EDITOR_ROLE))).toBe(
+      true,
+    );
+    expect(isOnOneLine(member, boxOfButton(REMOVE_LABEL))).toBe(true);
     expect(
-      isOnOneLine(member, cellOf(MOCK_MEMBER_EMAIL, MOCK_EDITOR_ROLE)),
+      isOnOneLine(invite, boxOfText(MOCK_INVITEE_EMAIL, INVITE_NOTE)),
     ).toBe(true);
-    expect(isOnOneLine(member, boxOfButton(MOCK_REMOVE))).toBe(true);
-    expect(
-      isOnOneLine(invite, boxOfText(MOCK_INVITEE_EMAIL, MOCK_INVITE_NOTE)),
-    ).toBe(true);
-    expect(isOnOneLine(invite, boxOfButton(MOCK_CANCEL))).toBe(true);
+    expect(isOnOneLine(invite, boxOfButton(CANCEL_LABEL))).toBe(true);
     await page.screenshot();
   });
 });

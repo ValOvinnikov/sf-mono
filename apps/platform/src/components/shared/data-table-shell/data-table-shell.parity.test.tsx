@@ -176,15 +176,8 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
     async (device) => {
       await renderTable(device);
 
-      const search = page
-        .getByRole('searchbox', { name: MOCK_SEARCH })
-        .element()
-        .getBoundingClientRect();
-
-      const card = page
-        .getByRole('region', { name: MOCK_CARD_TITLE })
-        .element()
-        .getBoundingClientRect();
+      const search = boxOf(page.getByRole('searchbox', { name: MOCK_SEARCH }));
+      const card = boxOf(page.getByRole('region', { name: MOCK_CARD_TITLE }));
 
       expect(search.bottom).toBeLessThanOrEqual(card.top);
       await page.screenshot();

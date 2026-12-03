@@ -130,7 +130,7 @@ describe(`<${SubscribersPageContent.name}/>`, () => {
     });
 
     it('lists confirmed subscribers with a remove button for each', () => {
-      const removeButtons = screen.getAllByRole('button', {
+      const removeButton = screen.getByRole('button', {
         name: t('remove.trigger', { email: MOCK_SUBSCRIBER_EMAIL }),
       });
       const showing = screen.getByText(
@@ -138,7 +138,7 @@ describe(`<${SubscribersPageContent.name}/>`, () => {
       );
       const next = screen.queryByRole('link', { name: tPagination('next') });
 
-      expect(removeButtons).not.toHaveLength(0);
+      expect(removeButton).toBeVisible();
       expect(showing).toBeVisible();
       expect(next).not.toBeInTheDocument();
     });
@@ -229,11 +229,9 @@ describe(`<${SubscribersPageContent.name}/>`, () => {
     loadWith({ page: 2, totalPages: 3 });
     await setup({ page: 2 });
 
-    const nextLinks = screen.getAllByRole('link', {
-      name: tPagination('next'),
-    });
+    const nextLink = screen.getByRole('link', { name: tPagination('next') });
 
-    expect(nextLinks[0]).toHaveAttribute(
+    expect(nextLink).toHaveAttribute(
       'href',
       adminRoutes.dashboardSubscribers(3),
     );
