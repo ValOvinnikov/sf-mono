@@ -5,6 +5,7 @@ import {
   type TBreadcrumbItem,
 } from '@platform/components/shared/breadcrumbs';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { useDocumentCrumb } from '@platform/context/document-crumb-provider';
 import { usePathname } from '@platform/i18n/navigation';
 import { contentCrumbs } from '@platform/utils/content-crumbs/content-crumbs';
 import {
@@ -28,11 +29,13 @@ export const TenantBreadcrumb = ({
   const t = useTranslations('navSections');
   const tTopbar = useTranslations('topbar');
   const tContent = useTranslations('contentEditor');
+  const document = useDocumentCrumb();
 
   const isOverview = pathname === adminRoutes.tenantOverview(tenantId);
   const trail = contentCrumbs({
     pathname,
     moreHref: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
+    document,
     tNavSections: t,
     tContentEditor: tContent,
   });

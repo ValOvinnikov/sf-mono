@@ -1,10 +1,18 @@
-import { MOCK_LINK_TYPE_NAME } from '@platform/testing/content-editor/fixtures';
+import {
+  CONTENT_LIST_SEARCH_PARAM,
+  CONTENT_LIST_STATUS,
+} from '@platform/constants/content-list';
+import {
+  MOCK_LINK_TITLE,
+  MOCK_LINK_TYPE_NAME,
+} from '@platform/testing/content-editor/fixtures';
 import {
   mockContentDocumentHref,
   mockContentListQuery,
   mockContentListRow,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { TITLE_FIELD } from '@shinefold/config/content-model';
@@ -21,6 +29,8 @@ vi.mock('@shinefold/db', () => ({
 
 const TENANT = mockReadyTenant();
 const MOCK_LIVE_LANGUAGES = [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL];
+const loadListFaker = createMockFaker(8738);
+const MOCK_PAGE = loadListFaker.number.int({ min: 2, max: 9 });
 
 describe(loadContentList, () => {
   beforeEach(() => {
@@ -51,6 +61,29 @@ describe(loadContentList, () => {
       expect.objectContaining({
         languages: MOCK_LIVE_LANGUAGES,
         href: mockContentDocumentHref(),
+      }),
+    ]);
+  });
+
+  it('opens each editor with the list’s search, status and page', async () => {
+    const list = await loadContentList(
+      TENANT,
+      mockContentListTarget(),
+      mockContentListQuery({
+        status: CONTENT_LIST_STATUS.DRAFT,
+        search: MOCK_LINK_TITLE,
+        page: MOCK_PAGE,
+      }),
+    );
+    const listState = new URLSearchParams({
+      [CONTENT_LIST_SEARCH_PARAM.STATUS]: CONTENT_LIST_STATUS.DRAFT,
+      [CONTENT_LIST_SEARCH_PARAM.SEARCH]: MOCK_LINK_TITLE,
+      [CONTENT_LIST_SEARCH_PARAM.PAGE]: String(MOCK_PAGE),
+    });
+
+    expect(list.rows).toEqual([
+      expect.objectContaining({
+        href: `${mockContentDocumentHref()}?${listState}`,
       }),
     ]);
   });

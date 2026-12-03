@@ -15,6 +15,7 @@ import { PublishBar } from '@platform/components/features/content-editor/content
 import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
+import { BackLink } from '@platform/components/shared/back-link';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -30,6 +31,11 @@ import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
+type TContentEditorBack = {
+  href: string;
+  label: string;
+};
+
 export type TContentEditorViewProps = {
   loaded: TContentEditorDocument;
   actions: TContentDocumentActions;
@@ -37,6 +43,7 @@ export type TContentEditorViewProps = {
   references: TContentReferences;
   site: TContentEditorSite;
   archivedAt: TMaybeUndefined<Date>;
+  back: TContentEditorBack;
 };
 
 export const ContentEditorView = ({
@@ -46,6 +53,7 @@ export const ContentEditorView = ({
   references,
   site,
   archivedAt,
+  back,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
@@ -67,8 +75,9 @@ export const ContentEditorView = ({
       readOnlyNoticeId={readOnlyNoticeId}
     >
       <PageStack className={root()}>
+        <BackLink href={back.href}>{back.label}</BackLink>
         <PageHeader
-          title={<DocumentTitle />}
+          title={<DocumentTitle listHref={back.href} />}
           badges={<DocumentStatusBadge />}
           actions={
             <>

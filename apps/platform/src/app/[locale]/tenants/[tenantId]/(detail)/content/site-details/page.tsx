@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 
 type TProps = {
@@ -23,5 +24,6 @@ export default async function TenantSiteDetailsPage({ params }: TProps) {
     tenant,
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
+    listHref: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
   });
 }

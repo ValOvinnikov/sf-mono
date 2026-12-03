@@ -9,6 +9,7 @@ code:
   - apps/platform/src/utils/can-edit-content/**
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
+  - apps/platform/src/context/document-crumb-provider/**
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
@@ -71,8 +72,13 @@ rest of epic #8390.
   Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   Dashboard / More / Topics on a section, with More linked, and Dashboard /
-  Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row, and its editors. The operator
-  breadcrumb ends the same way after the tenant's name.
+  Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row. In a document's editor the
+  section is linked and the document's title follows it (Dashboard / More /
+  Links / "Instagram", Dashboard / Pages / "About"), the title tracking the
+  title field as it is typed; the editor hands it to the topbar through
+  `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
+  trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
+  same way after the tenant's name.
 
 ## The list
 
@@ -179,6 +185,14 @@ announced; a refused save puts it back and shows a toast.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
+- A back link above the header, "← {list}", returns to the list the document
+  was opened from — the same address as the list's crumb. A list row's link
+  carries the list's `?status=`, `?search=` and `?page=`, and the editor route
+  rebuilds the list's address from them, so going back lands on the same page
+  and filter; an editor opened from a bare address goes back to the list's
+  first page. Pages returns to the tree, and Site details to More. Both go
+  through the shared leave guard, so a draft that cannot save asks before
+  leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
   copy) or Changed (both). Its actions row holds the save status, then a
