@@ -614,7 +614,11 @@ refused (with its catalogue line) or failed.
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
   when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
-  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  uploads never exceed the allowance (`STORAGE_FULL`). A tenant's `url` is
+  unique in `content_assets`, so of two records of one file racing past the
+  first check, one writes the row and the other is refused as
+  `UPLOAD_NOT_OURS` and keeps the file. A URL is unique per tenant, not
+  globally, because every tenant's starter placeholder images share theirs. The filename is trimmed
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
