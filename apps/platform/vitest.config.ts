@@ -29,7 +29,15 @@ export default mergeConfig(createVitestConfig({ resolve: { alias } }), {
   test: {
     projects: [
       createParityProject({
-        alias,
+        alias: [
+          ...alias,
+          {
+            find: /^next\/image$/,
+            replacement: fileURLToPath(
+              new URL('./src/testing/parity/next-image.ts', import.meta.url),
+            ),
+          },
+        ],
         setupFiles: ['./src/testing/parity/parity-setup.ts'],
         globalSetup: ['./src/testing/parity/parity-global-setup.ts'],
         browser: {

@@ -1861,11 +1861,15 @@
         <main class="content" data-parity-root>
           <div class="ph">
             <div class="ph-title">
-              <div class="ph-row"><h1>Media</h1></div>
+              <div class="ph-row"><h1 data-parity="page-title">Media</h1></div>
               <p class="ph-desc">Images you can use anywhere on your site.</p>
             </div>
             <div class="ph-actions">
-              <button class="btn btn-lg btn-primary" type="button">
+              <button
+                class="btn btn-lg btn-primary"
+                type="button"
+                data-parity="upload"
+              >
                 <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 16V4M6 10l6-6 6 6" />
                   <path d="M4 20h16" /></svg
@@ -1889,6 +1893,7 @@
                 class="meter"
                 role="img"
                 aria-label="82 percent of storage used"
+                data-parity="storage-meter"
               >
                 <span style="width: 82%"></span>
               </div>
@@ -1901,7 +1906,9 @@
             <section class="card">
               <div class="card-h">
                 <div class="card-tg"><h2 class="card-t">Images</h2></div>
-                <div class="card-a"><span class="meta">7 images</span></div>
+                <div class="card-a">
+                  <span class="meta" data-parity="image-count">7 images</span>
+                </div>
               </div>
               <div class="card-b">
                 <div class="mgrid">
@@ -1910,28 +1917,45 @@
                     role="button"
                     tabindex="0"
                     aria-label="Upload images"
+                    data-parity="drop-tile"
                   >
-                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg
+                      class="i"
+                      data-parity="drop-tile-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
                       <path d="M12 16V4M6 10l6-6 6 6" />
                       <path d="M4 20h16" /></svg
-                    ><span class="text" style="font-weight: 500"
+                    ><span
+                      class="text"
+                      style="font-weight: 500"
+                      data-parity="drop-tile-title"
                       >Drop images here</span
-                    ><span class="meta">Up to 5 MB each</span>
+                    ><span class="meta" data-parity="drop-tile-limit"
+                      >Up to 5 MB each</span
+                    >
                   </div>
-                  <a class="mtile" href="#" aria-current="true"
+                  <a
+                    class="mtile"
+                    href="#"
+                    aria-current="true"
+                    data-parity="selected-tile"
                     ><span class="mthumb"
                       ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                         <circle cx="9" cy="9" r="2" />
                         <path d="m21 15-5-5L5 21" /></svg></span
                     ><span class="mname">plan-comparison.png</span></a
-                  ><a class="mtile" href="#"
+                  ><a class="mtile" href="#" data-parity="image-tile"
                     ><span class="mthumb"
                       ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="2" />
                         <circle cx="9" cy="9" r="2" />
                         <path d="m21 15-5-5L5 21" /></svg></span
-                    ><span class="mname">team-offsite.jpg</span></a
+                    ><span class="mname" data-parity="image-name"
+                      >team-offsite.jpg</span
+                    ></a
                   ><a class="mtile" href="#"
                     ><span class="mthumb"
                       ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
@@ -1996,6 +2020,7 @@
                   >
                   <div
                     class="focal"
+                    data-parity="focal-point"
                     role="img"
                     aria-label="The image with its focal point marker, upper left of centre"
                   >
@@ -2004,7 +2029,7 @@
                 </div>
                 <div class="ff">
                   <span class="ff-label">How it crops</span>
-                  <div class="crops">
+                  <div class="crops" data-parity="crop-previews">
                     <div class="crop">
                       <span style="width: 96px; height: 54px"></span
                       ><span class="meta">Wide</span>
@@ -2026,6 +2051,7 @@
                   ><input
                     class="inp"
                     id="md-alt"
+                    data-parity="alt-text"
                     value="Three plans compared side by side"
                   />
                 </div>

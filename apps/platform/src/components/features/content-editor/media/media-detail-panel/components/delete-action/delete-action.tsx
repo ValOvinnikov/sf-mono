@@ -11,7 +11,7 @@ import {
   isOutcomeSuccess,
   type TMaybeUndefined,
 } from '@shinefold/config';
-import { okResult } from '@shinefold/utils';
+import { okResult } from '@shinefold/utils/result';
 import { useTranslations } from 'next-intl';
 import { useRef } from 'react';
 
