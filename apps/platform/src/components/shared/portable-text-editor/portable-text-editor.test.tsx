@@ -92,15 +92,6 @@ describe(`<${PortableTextEditor.name}/>`, () => {
       setup({ schema: VOICE_PORTABLE_TEXT_SCHEMA });
     });
 
-    it('offers only the controls the schema allows', () => {
-      const controls = screen.getAllByRole('button');
-      const allowedControls = [t('bold'), t('italic'), t('link')].map((name) =>
-        screen.getByRole('button', { name }),
-      );
-
-      expect(controls).toEqual(allowedControls);
-    });
-
     it('moves focus between toolbar controls with the arrow keys', async () => {
       const boldButton = screen.getByRole('button', { name: t('bold') });
       const italicButton = screen.getByRole('button', { name: t('italic') });
@@ -123,17 +114,20 @@ describe(`<${PortableTextEditor.name}/>`, () => {
     );
   });
 
-  describe('in the compact size with the Voice schema', () => {
-    it('offers Bold, Italic and Link by name', () => {
-      setup({ schema: VOICE_PORTABLE_TEXT_SCHEMA, size: SIZE.SM });
+  describe('with the Voice schema at either size', () => {
+    it.each([SIZE.MD, SIZE.SM])(
+      'offers only Bold, Italic and Link, by name, at size %s',
+      (size) => {
+        setup({ schema: VOICE_PORTABLE_TEXT_SCHEMA, size });
 
-      const controls = screen.getAllByRole('button');
-      const allowedControls = [t('bold'), t('italic'), t('link')].map((name) =>
-        screen.getByRole('button', { name }),
-      );
+        const controls = screen.getAllByRole('button');
+        const allowedControls = [t('bold'), t('italic'), t('link')].map(
+          (name) => screen.getByRole('button', { name }),
+        );
 
-      expect(controls).toEqual(allowedControls);
-    });
+        expect(controls).toEqual(allowedControls);
+      },
+    );
 
     it.each([CONTROL_MODE.READ_ONLY, CONTROL_MODE.DISABLED])(
       'shows no toolbar when %s',
