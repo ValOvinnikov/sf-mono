@@ -16,6 +16,12 @@ export const SELECTED_MARK_FILL_CLASSES =
 
 export const UNSELECTED_CHOICE_CLASSES = ['m-[0.5px] border'];
 
+export const RADIO_CARD_DOT_CLASSES =
+  'flex size-[18px] shrink-0 items-center justify-center rounded-full border-platform-strong';
+
+export const RADIO_CARD_NAME_CLASSES =
+  'text-platform-14 font-semibold text-platform-text';
+
 export const SELECTED_TICK_CLASSES =
   'flex size-4 items-center justify-center rounded-full bg-platform-selected text-platform-on-selected';
 

@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 import { DRAFT_PREVIEW_REFUSAL } from '@platform/constants/draft-preview';
 import { resolveDraftPreview } from '@platform/server/draft-preview/resolve-draft-preview';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
+import { mockReadyDraftPreview } from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MOCK_TENANT_URL,
@@ -19,8 +20,8 @@ const resolveDraftPreviewMock = vi.mocked(resolveDraftPreview);
 const t = makeEnTranslator('draftPreview');
 const MOCK_TENANT = mockTenant();
 const MOCK_DOCUMENT_ID = faker.string.alphanumeric(12);
-const MOCK_PATH = `/${faker.lorem.slug()}`;
-const MOCK_PUBLISHED_URL = `${MOCK_TENANT_URL}${MOCK_PATH}`;
+const MOCK_PREVIEW = mockReadyDraftPreview();
+const { path: MOCK_PATH } = MOCK_PREVIEW;
 
 const setup = customRenderAsync(DraftPreviewPageContent, {
   tenant: MOCK_TENANT,
@@ -30,13 +31,7 @@ const setup = customRenderAsync(DraftPreviewPageContent, {
 describe(`<${DraftPreviewPageContent.name}/>`, () => {
   describe('with a resolved draft', () => {
     beforeEach(async () => {
-      resolveDraftPreviewMock.mockResolvedValue({
-        isReady: true,
-        frameUrl: `${MOCK_PUBLISHED_URL}?preview=${faker.string.alphanumeric(40)}`,
-        publishedUrl: MOCK_PUBLISHED_URL,
-        siteUrl: MOCK_TENANT_URL,
-        path: MOCK_PATH,
-      });
+      resolveDraftPreviewMock.mockResolvedValue(MOCK_PREVIEW);
       await setup();
     });
 

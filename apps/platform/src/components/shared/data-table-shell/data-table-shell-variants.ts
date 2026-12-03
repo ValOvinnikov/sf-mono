@@ -4,7 +4,8 @@ import { tv } from '@platform/utils/tv/tv';
 
 export const dataTableShellVariants = tv({
   slots: {
-    card: ['overflow-hidden'],
+    root: ['flex flex-col gap-4'],
+    card: ['@container/data-table overflow-hidden'],
     visuallyHidden: ['sr-only'],
     scrollRegion: [
       'overflow-x-auto',
@@ -16,29 +17,26 @@ export const dataTableShellVariants = tv({
     head: [
       'border-b border-platform-line-2 px-platform-cell-inset py-2.5',
       'text-left text-platform-11 font-bold text-platform-muted uppercase tracking-platform-caps',
-      'md:group-data-has-widths/table:px-2 md:group-data-has-widths/table:first:pl-platform-cell-inset md:group-data-has-widths/table:last:pr-platform-cell-inset',
+      '@3xl/data-table:group-data-has-widths/table:px-2 @3xl/data-table:group-data-has-widths/table:first:pl-platform-cell-inset @3xl/data-table:group-data-has-widths/table:last:pr-platform-cell-inset',
     ],
     sortButton: [
       'flex w-full cursor-pointer items-center gap-1 px-platform-cell-inset py-2.5 uppercase',
       insetFocusRingClasses(FOCUS_RING_GROUND.SURFACE),
       'hover:text-platform-text',
-      'md:group-data-has-widths/table:px-2 md:group-data-has-widths/table:[th:first-child>&]:pl-platform-cell-inset md:group-data-has-widths/table:[th:last-child>&]:pr-platform-cell-inset',
+      '@3xl/data-table:group-data-has-widths/table:px-2 @3xl/data-table:group-data-has-widths/table:[th:first-child>&]:pl-platform-cell-inset @3xl/data-table:group-data-has-widths/table:[th:last-child>&]:pr-platform-cell-inset',
     ],
     sortIcon: [],
-    toolbar: [
-      'flex flex-wrap items-end gap-4',
-      'border-b border-platform-line-2 px-platform-cell-inset py-3',
-    ],
+    toolbar: ['flex flex-wrap items-end gap-4'],
     row: [
       'border-b border-platform-line-2 last:border-b-0 hover:bg-platform-surface-2',
-      'max-md:group-data-stacked/table:flex max-md:group-data-stacked/table:flex-col max-md:group-data-stacked/table:gap-2 max-md:group-data-stacked/table:p-platform-cell-inset',
+      '@max-3xl/data-table:group-data-stacked/table:flex @max-3xl/data-table:group-data-stacked/table:flex-wrap @max-3xl/data-table:group-data-stacked/table:items-center @max-3xl/data-table:group-data-stacked/table:gap-x-3 @max-3xl/data-table:group-data-stacked/table:gap-y-2 @max-3xl/data-table:group-data-stacked/table:p-platform-cell-inset',
     ],
     cell: [
       'px-platform-cell-inset py-3 align-middle text-platform-13-5 text-platform-text break-words',
-      'max-md:group-data-stacked/table:block max-md:group-data-stacked/table:p-0 max-md:group-data-stacked/table:empty:hidden',
-      'md:group-data-has-widths/table:px-2 md:group-data-has-widths/table:first:pl-platform-cell-inset md:group-data-has-widths/table:last:pr-platform-cell-inset',
+      '@max-3xl/data-table:group-data-stacked/table:block @max-3xl/data-table:group-data-stacked/table:min-w-0 @max-3xl/data-table:group-data-stacked/table:p-0 @max-3xl/data-table:group-data-stacked/table:empty:hidden',
+      '@3xl/data-table:group-data-has-widths/table:px-2 @3xl/data-table:group-data-has-widths/table:first:pl-platform-cell-inset @3xl/data-table:group-data-has-widths/table:last:pr-platform-cell-inset',
     ],
-    stackedCellLabel: ['sr-only md:hidden'],
+    stackedCellLabel: ['sr-only @3xl/data-table:hidden'],
     empty: ['p-[50px] text-center text-platform-13-5 text-platform-muted'],
     note: [
       'border-t border-platform-line-2 px-platform-cell-inset py-4',
@@ -46,7 +44,7 @@ export const dataTableShellVariants = tv({
     ],
     footer: [
       'flex flex-wrap items-center justify-between gap-2',
-      'max-md:flex-col max-md:items-stretch',
+      '@max-3xl/data-table:flex-col @max-3xl/data-table:items-stretch',
       'border-t border-platform-line-2 px-platform-cell-inset py-3',
       'text-platform-13 text-platform-muted',
     ],
@@ -59,22 +57,53 @@ export const dataTableShellVariants = tv({
       true: {
         head: [
           'p-0',
-          'md:group-data-has-widths/table:px-0 md:group-data-has-widths/table:first:pl-0 md:group-data-has-widths/table:last:pr-0',
+          '@3xl/data-table:group-data-has-widths/table:px-0 @3xl/data-table:group-data-has-widths/table:first:pl-0 @3xl/data-table:group-data-has-widths/table:last:pr-0',
         ],
       },
     },
     isStacked: {
       true: {
-        table: ['max-md:block'],
-        thead: ['max-md:hidden'],
-        tbody: ['max-md:block'],
+        table: ['@max-3xl/data-table:block'],
+        thead: ['@max-3xl/data-table:hidden'],
+        tbody: ['@max-3xl/data-table:block'],
       },
     },
     hasWidths: {
-      true: { table: ['md:table-fixed'] },
+      true: { table: ['@3xl/data-table:table-fixed'] },
     },
-    isHiddenWhenStacked: {
-      true: { cell: ['max-md:group-data-stacked/table:hidden'] },
+    hasPhoneTitle: {
+      true: {
+        row: [
+          '@max-3xl/data-table:group-data-stacked/table:gap-y-1',
+          "@max-3xl/data-table:group-data-stacked/table:after:order-2 @max-3xl/data-table:group-data-stacked/table:after:basis-full @max-3xl/data-table:group-data-stacked/table:after:content-['']",
+        ],
+      },
+    },
+    hasPhoneRole: {
+      false: {
+        cell: [
+          '@max-3xl/data-table:group-data-stacked/table:order-3 @max-3xl/data-table:group-data-stacked/table:basis-full',
+        ],
+      },
+    },
+    phoneRole: {
+      TITLE: {
+        cell: [
+          '@max-3xl/data-table:group-data-stacked/table:order-1 @max-3xl/data-table:group-data-stacked/table:flex-1',
+        ],
+      },
+      ACTION: {
+        cell: [
+          '@max-3xl/data-table:group-data-stacked/table:order-1 @max-3xl/data-table:group-data-stacked/table:shrink-0',
+          '@max-3xl/data-table:group-data-stacked/table:has-[:is(a,button)~:is(a,button)]:order-4 @max-3xl/data-table:group-data-stacked/table:has-[:is(a,button)~:is(a,button)]:basis-full',
+        ],
+      },
+      DETAIL: {
+        cell: ['@max-3xl/data-table:group-data-stacked/table:order-3'],
+      },
+      HIDDEN: {
+        cell: ['@max-3xl/data-table:group-data-stacked/table:hidden'],
+      },
     },
   },
 });

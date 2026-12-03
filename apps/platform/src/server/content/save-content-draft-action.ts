@@ -4,7 +4,10 @@ import {
   CONTENT_DRAFT_SAVE_REFUSAL,
   type TContentDraftSaveRefusal,
 } from '@platform/constants/content-draft-save';
-import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import {
+  CONTENT_EDITOR_LOG,
+  KEPT_DRAFT_FIELDS,
+} from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
@@ -95,6 +98,7 @@ export const saveContentDraftAction = async (
       document,
       revision,
       membership.userId,
+      KEPT_DRAFT_FIELDS[document._type] ?? [],
     );
     if (saved.ok) {
       return { outcome: ACTION_OUTCOME.SUCCESS, revision: saved.data.revision };

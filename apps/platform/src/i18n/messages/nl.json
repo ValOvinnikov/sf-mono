@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Bewerken of voorbeeld",
     "editTab": "Bewerken",
-    "previewTab": "Voorbeeld"
+    "previewTab": "Voorbeeld",
+    "postTab": "Bericht",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "Engels",
@@ -3240,6 +3242,39 @@
       "publishedToast": "Gepubliceerd.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} heeft {thing} {time} opgeslagen",
+      "savedBySomeone": "Iemand heeft {thing} {time} opgeslagen",
+      "description": "Je wijzigingen zijn er nog. Laad de andere versie om daarmee verder te gaan, of bewaar de jouwe als kopie.",
+      "descriptionWithoutCopy": "Je wijzigingen zijn er nog. Laad de andere versie om daarmee verder te gaan.",
+      "loadTheirs": "Andere versie laden",
+      "keepMine": "Mijn versie als kopie bewaren",
+      "loadFailed": "De andere versie kon niet worden geladen. Probeer het opnieuw.",
+      "things": {
+        "pages": "deze pagina",
+        "posts": "dit bericht",
+        "topics": "dit onderwerp",
+        "tags": "deze tag",
+        "people": "deze persoon",
+        "reusable-blocks": "dit blok",
+        "links": "deze link",
+        "redirects": "deze doorverwijzing",
+        "site-details": "deze websitegegevens",
+        "other": "dit item"
+      },
+      "trashed": {
+        "pages": "Deze pagina is naar de prullenbak verplaatst.",
+        "posts": "Dit bericht is naar de prullenbak verplaatst.",
+        "topics": "Dit onderwerp is naar de prullenbak verplaatst.",
+        "tags": "Deze tag is naar de prullenbak verplaatst.",
+        "people": "Deze persoon is naar de prullenbak verplaatst.",
+        "reusable-blocks": "Dit blok is naar de prullenbak verplaatst.",
+        "links": "Deze link is naar de prullenbak verplaatst.",
+        "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
+        "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
+        "other": "Dit item is naar de prullenbak verplaatst."
+      }
+    },
     "media": {
       "title": "Media",
       "description": "Afbeeldingen die je overal op je site kunt gebruiken.",
@@ -3338,7 +3373,8 @@
       "restorable": "Je kunt het 30 dagen lang terugzetten vanuit de Prullenbak.",
       "moved": "Naar de Prullenbak verplaatst.",
       "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
-    }
+    },
+    "openPreview": "Voorbeeld openen"
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3394,7 +3430,18 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Tijdelijk"
     },
-    "trashLink": "Prullenbak ({count})"
+    "trashLink": "Prullenbak ({count})",
+    "authorLink": {
+      "title": "Wie ben je op deze site?",
+      "description": "Berichten die je begint, worden aan deze persoon toegeschreven. Je kunt de auteur van elk bericht wijzigen.",
+      "addMe": "Voeg mij toe als",
+      "nameLabel": "Je naam",
+      "continue": "Doorgaan",
+      "notNow": "Niet nu",
+      "fieldError": {
+        "NAME_REQUIRED": "Vul de naam in die bij je berichten moet staan."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Meer acties",
@@ -3429,6 +3476,8 @@
   "contentDocumentForm": {
     "show": "Tonen",
     "hide": "Verbergen",
+    "showSection": "{title} tonen",
+    "hideSection": "{title} verbergen",
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
@@ -3466,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# sectie} other {# secties}}",
     "details": "Paginagegevens",
     "searchAndSharing": "Zoeken en delen"
+  },
+  "contentPreview": {
+    "paneHeading": "Voorbeeld · concept",
+    "frameTitle": "Voorbeeld van {title}",
+    "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",
@@ -4770,6 +4824,8 @@
       "ADDED": "Pagina’s die je hebt toegevoegd",
       "LEGAL": "Juridisch"
     },
+    "columnPage": "Pagina",
+    "columnAddress": "Adres",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",
@@ -4798,5 +4854,19 @@
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
     "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
+  },
+  "postEditor": {
+    "editPost": "Bericht bewerken",
+    "tabsLabel": "Bericht of details",
+    "titleLabel": "Titel",
+    "introduction": "Inleiding",
+    "introductionPlaceholder": "Voeg een inleiding toe",
+    "readingTime": "{count, plural, one {# min leestijd} other {# min leestijd}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Voorbeeld",
+    "publishing": "Publiceren",
+    "organise": "Ordenen",
+    "searchAndSharing": "Zoeken en delen",
+    "layout": "Opmaak"
   }
 }

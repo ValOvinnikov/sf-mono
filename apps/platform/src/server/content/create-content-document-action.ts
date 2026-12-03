@@ -4,8 +4,11 @@ import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
+import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
+import { duplicateContentDocument } from '@platform/utils/duplicate-content-document/duplicate-content-document';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import { findContentType } from '@shinefold/config/content-model';
+import type { TContentDocument } from '@shinefold/config/types';
 
 import { buildNewKindDocument } from './build-new-kind-document';
 import {
@@ -14,21 +17,31 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { memberAuthorFields } from './member-author-fields';
 import { saveNewContentDocument } from './save-new-content-document';
+
+export type TCreateContentDocument = (
+  typeName: string,
+  edits?: TContentDocument,
+) => Promise<TNewContentDocumentResult>;
 
 export const createContentDocumentAction = async (
   tenantId: string,
   section: string,
   typeName: string,
+  edits?: TContentDocument,
 ): Promise<TNewContentDocumentResult> => {
   const access = await admitContentDocumentAction(tenantId, section);
   if (!access.isAdmitted) return access.refusal;
 
   const { context, types } = access;
   const type = findContentType(typeName);
+  const parsedEdits = edits && contentDocumentSchema.safeParse(edits);
   if (
     !isNewDocumentType(types, typeName) ||
-    type?.kind !== CONTENT_TYPE_KIND.DOCUMENT
+    type?.kind !== CONTENT_TYPE_KIND.DOCUMENT ||
+    (parsedEdits &&
+      (!parsedEdits.success || parsedEdits.data._type !== typeName))
   ) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
   }
@@ -37,6 +50,14 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: (id) => buildNewKindDocument(context.tenant, type, id),
+    buildDocument: async (id) =>
+      parsedEdits?.success
+        ? duplicateContentDocument(parsedEdits.data, id)
+        : buildNewKindDocument(
+            context.tenant,
+            type,
+            id,
+            await memberAuthorFields(context, type.name),
+          ),
   });
 };

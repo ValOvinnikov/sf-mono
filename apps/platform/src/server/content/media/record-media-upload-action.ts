@@ -9,7 +9,7 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { toMediaFilename } from '@platform/utils/media-blob-path/media-blob-path';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, ERROR_CODE } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 import { toOutcome } from '@shinefold/utils/to-outcome';
@@ -67,8 +67,8 @@ export const recordMediaUploadAction = async (
           ),
         ),
     );
-  const refuse = async (failure: TUploadFailure) => {
-    await deleteStored();
+  const refuse = async (failure: TUploadFailure, keptUrl?: string) => {
+    await deleteStored(keptUrl);
     logger.warn(MEDIA_LOG.UPLOAD_REFUSED, { ...logContext, ...failure });
     return failure;
   };
@@ -91,7 +91,7 @@ export const recordMediaUploadAction = async (
     }
     storedUrls.add(stored.data.url);
 
-    const asset = await queries.contentAssets.recordContentAsset(
+    const recorded = await queries.contentAssets.recordContentAsset(
       allowance.tenantId,
       {
         ...stored.data,
@@ -102,9 +102,12 @@ export const recordMediaUploadAction = async (
       },
       allowance.storageLimitBytes,
     );
-    if (!asset) {
-      return await refuse(refusedOutcome(UPLOAD_REFUSAL.STORAGE_FULL));
+    if (!recorded.ok) {
+      return recorded.error === ERROR_CODE.DB_URL_ALREADY_RECORDED
+        ? await refuse(notOursFailure, stored.data.url)
+        : await refuse(refusedOutcome(UPLOAD_REFUSAL.STORAGE_FULL));
     }
+    const { data: asset } = recorded;
     await deleteStored(asset.url);
     logger.info(MEDIA_LOG.UPLOAD_RECORDED, {
       ...logContext,

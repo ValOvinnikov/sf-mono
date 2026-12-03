@@ -2,6 +2,7 @@ import type { TIconToggleGroupProps } from '@platform/components/shared/icon-tog
 import {
   PREVIEW_DEVICE,
   PREVIEW_DEVICE_WIDTH,
+  PREVIEW_DEVICES,
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { ICONS } from '@shinefold/config';
@@ -10,6 +11,7 @@ import { useTranslations } from 'next-intl';
 export const usePreviewDeviceGroup = (
   value: TPreviewDevice,
   onChange: (device: TPreviewDevice) => void,
+  devices: readonly TPreviewDevice[] = PREVIEW_DEVICES,
 ): TIconToggleGroupProps<TPreviewDevice> => {
   const t = useTranslations('devicePreview');
   const widthOf = (target: TPreviewDevice) => ({
@@ -39,6 +41,6 @@ export const usePreviewDeviceGroup = (
         ariaLabel: t('devicePhone'),
         tooltip: t('tooltipPhone', widthOf(PREVIEW_DEVICE.PHONE)),
       },
-    ],
+    ].filter((option) => devices.includes(option.value)),
   };
 };

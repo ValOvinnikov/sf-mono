@@ -6,6 +6,7 @@ code:
   - apps/platform/src/server/auth/require-content-editor.ts
   - apps/platform/src/constants/content-editor.ts
   - apps/platform/src/constants/content-section-editors.ts
+  - apps/platform/src/constants/post-editor.ts
   - apps/platform/src/utils/can-edit-content/**
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
@@ -134,10 +135,15 @@ rest of epic #8390.
   row reads "Read-only" where the row menu would be. A section opts into
   reading its type's field values for its rows with `hasListValues` in
   `CONTENT_SECTION_EDITORS`.
-- More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
-  rows stack, each value named by its column.
+- More than 20 rows page, with "Showing {from}–{to} of {count}". When the
+  list's card is narrower than 768px each row is two lines, each value named
+  by its column for screen readers: the title (or a redirect's From) with the
+  row menu at its right, then status, languages and updated date side by side
+  (a reusable block's kind joins them; a post's topic is left out), or a
+  redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
-  too.
+  too. It and the status filter sit above the list's card, search first, the
+  filter beside it when there is room and under it when there is not.
 - Every list's footer links "Trash ({count})".
 
 ## Trash
@@ -156,7 +162,7 @@ rest of epic #8390.
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
 - `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked below `md`. Each row offers Restore and, for a viewer who can
+  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
 - An editor may move to the trash and restore; deleting for good and emptying
@@ -169,8 +175,9 @@ rest of epic #8390.
 ## Pages
 
 `PageTreeView` (`components/features/content-editor/page-tree-view/`) shows the
-site's pages in the default language as three cards, then a note on what can't
-be added or deleted:
+site's pages in the default language in one card, then a note on what can't
+be added or deleted. The card holds three groups, each opening with its heading
+as a row across the card (an `h2` that names the group for screen readers):
 
 - **Your site** — Home, Blog, Topics (its topic pages beneath) and Tags (its tag
   pages beneath).
@@ -182,8 +189,21 @@ be added or deleted:
   statement, which reads Locked and "kept up to date for you".
 
 Each row links to the page's editor and shows its address, its child count,
-a Guide badge when it has section navigation, its languages and its status. A
-row with children has a show/hide toggle. The row menu offers Duplicate, and on
+a Guide badge when it has section navigation, its languages and its status;
+each value carries its column's name for screen readers. A row with children
+has a show/hide toggle, and a row without keeps the toggle's empty slot, so
+titles at one depth line up; a sub-page is indented 32px per level at every
+width.
+
+The layout follows the tree's own width, not the window's. Once the tree is
+at least 46rem wide, the column headings Page, Address, Languages and Status
+sit above the first group and each value sits under its heading; the title
+column takes the indent, so a deep title wraps rather than reach Address.
+Narrower, the headings are hidden and a row is two lines: the title, with the
+row's actions (Move up, Move down and the menu) at its right, then the address,
+child count, languages and status, wrapping, starting at the title's left
+edge. When a deep title leaves too little room, the actions drop to their own
+line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
 Added pages reorder within their sibling group with the shared
@@ -211,11 +231,11 @@ announced; a refused save puts it back and shows a toast.
 
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
   (`apps/platform/src/constants/content-section-editors.ts`), which also lists each
-  section's document types. Pages opens `PageEditorView`
-  (`page-editor-view/`); every other section opens the standard view,
-  `ContentEditorView`, and a later section adds its own view by naming it
-  there. `ContentEditorPage` renders `ContentEditorView` either way and, for
-  a page, passes `PageEditorView` in as its children.
+  section's document types. Posts open the post editor, `PostEditorView`
+  (below); Pages opens `PageEditorView` (`page-editor-view/`); every other
+  section opens the standard view, `ContentEditorView`, and a later section
+  adds its own view by naming it there. For a page, `ContentEditorPage`
+  renders `ContentEditorView` and passes `PageEditorView` in as its children.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -238,6 +258,35 @@ announced; a refused save puts it back and shows a toast.
   never saves a draft. Keeping Delete for it is part of the Delete action,
   which is not built yet.
 - A language field's options read as language names.
+
+### The post editor
+
+A post opens writing-first (`post-editor-view/`): the same form state, autosave
+and Publish as the standard view, laid out in two columns.
+
+- The header reads "Edit post" with the status badge and the Sample badge of a
+  starter post, then the save status, "Preview" (a secondary link opening the
+  platform's draft preview page for the post in a new tab), More actions and
+  Publish. The topbar crumb still reads the post's title.
+- The writing column is one card: a borderless "Title" input at the
+  page-title size bound to `headingBlock.heading`, which also keeps the
+  internal `title` equal to it on every change; a borderless auto-growing
+  "Introduction" (`headingBlock.supportingText`, placeholder "Add an
+  introduction"); a meta line with the post's full web address in mono and
+  "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
+  the body through `ContentField`. An empty `sections-card/` sits under it.
+- From `lg` a side panel of cards sits beside it, each placing fields with
+  `ContentDocumentCard`: Publishing (publish date, address, featured),
+  Organise (author, topic, tags, cover image), the Summary and Newsletter
+  cards (empty for now), then Search and sharing (`seo`) and Layout
+  (`contentAlignment`), both folded until Show. `template` and `modules` are
+  not shown yet.
+- Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
+  sticky under the topbar, with the publish bar at the foot of both. Choosing
+  a publish problem switches to the tab that holds its field, unfolds its
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`).
+- `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
+  Email keep the default Edit and Preview.
 
 ### The page editor
 
@@ -277,6 +326,47 @@ announced; a refused save puts it back and shows a toast.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
+- Beside the form from `lg`, sticky as the form scrolls, sits the preview
+  (`content-preview-pane/`): the real site reading the draft, framed. Below
+  `lg`, `ViewTabs` "Edit" and "Preview" show one at a time; the shared
+  `ViewSplit` (`components/shared/view-split/`), which the email settings
+  use too, lays out both. The pane, titled
+  "Preview · draft", takes the id of the page to show, so another editor can
+  pass one. It asks `resolveContentPreviewAction`
+  (`server/content/`, `requireContentEditor`) for a freshly signed frame
+  address through `resolveDraftPreview`; a refusal shows the draft-preview
+  refusal (`components/shared/draft-preview-refusal/`, shared with the
+  preview page) in place of the frame. Its toolbar offers Desktop and Phone,
+  and Light and Dark, or only the mode the site's Look fixes
+  (`LOCKED_PREVIEW_MODE`, from the site config `load-page-editor.ts` reads).
+  The note under it reads "The real site, reading your draft. Readers see it
+  after you publish." A page in another live language previews at its own
+  language's address; one in a language that is off shows the refusal.
+- The pane talks to the frame with `postMessage` through
+  `use-preview-frame-messages.ts`, posting only to the site's origin and
+  accepting only the frame's loaded message from it, in the preview frame
+  vocabulary of `@shinefold/config`. After a save succeeds, at most once
+  every 2 seconds (`PREVIEW_REFRESH_INTERVAL_MS`), it asks for a fresh
+  address and posts refresh, so the frame moves to the latest draft without
+  jumping to the top and outlives the five-minute token. On loaded it posts
+  the colour mode and the focus. A focused module is outlined in
+  `platform-highlight`, read from the platform's theme; no focus posts an
+  empty one. The pane takes a `focusedModuleId`; nothing sets it yet, so the
+  page editor posts an empty focus.
+- "Open preview" opens the preview page in a new tab: in the header between
+  `md` and `lg`, and in the phone publish bar beside Publish
+  (`ContentEditorView`'s `hasPreviewPane`). Its button,
+  `content-editor/open-preview-button/`, is the post editor's Preview too.
+- The page editor routes, dashboard and operator, are in
+  `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
+  that frames any secure site; every other content route keeps the
+  site-wide one. That policy comes from a response header, so it applies only
+  to a full page load: every way into a page editor loads the whole
+  document — `TextLink` renders a plain anchor for a route
+  `isFramingRoute` matches, and a new or duplicated page opens through
+  `loadDocument`, never `router.push`. Each refresh signs a token and makes one uncached draft
+  render on the site: at most one every 2 seconds per open editor while
+  someone types, none while idle.
 
 ### Saving
 
@@ -291,6 +381,10 @@ Drafts save themselves; Publish is the only explicit act.
   which checks the draft's `_id` is the route's and its `_type` belongs to the
   section, refuses an archived site, and writes only at that revision. The
   content rules are not checked on save: an invalid draft is a fine draft.
+- Fields another writer owns are kept: `KEPT_DRAFT_FIELDS`
+  (`constants/content-editor.ts`) names them per type, and the save keeps the
+  stored value of each over the one sent. A post keeps `postTakeaways`, so
+  saving a post never overwrites a summary written into its draft meanwhile.
 - The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
   "Couldn't save" with Retry, in a polite live region. After the first save a
   Published document shows Changed; a Draft stays Draft.
@@ -303,8 +397,8 @@ Drafts save themselves; Publish is the only explicit act.
   `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
   The refusals live in `constants/content-draft-save.ts`.
 - A save refused as `CHANGED_ELSEWHERE` (someone saved a later revision)
-  stops saving; the refusal carries the saver's name, time and revision, and
-  is held on the form for the "changed elsewhere" dialog.
+  stops saving and is never retried; the refusal carries the saver's name,
+  time and revision, and opens the "changed elsewhere" dialog (below).
 - Leaving: an in-app link first finishes the pending save through the
   unsaved-changes guard's `saveBeforeLeaving`, and opens `LeavePageDialog`
   only if that save fails, or straight away once a save has failed or the
@@ -316,7 +410,7 @@ Drafts save themselves; Publish is the only explicit act.
 ### Publishing
 
 Publish is the only explicit act. `PublishAction`
-(`content-editor-view/components/publish-action/`) is a primary `LG` button,
+(`content-editor/publish-action/`) is a primary `LG` button,
 in the header and in the phone publish bar alike; it takes the Server Action
 it calls, defaulting to the form's `publishContent`, so an editor that
 publishes a document together with others can pass its own.
@@ -340,8 +434,9 @@ publishes a document together with others can pass its own.
   no published copy before, else `update`. A failed revalidation is logged
   and never changes the result.
 - Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
-  `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
-  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  `CHANGED_ELSEWHERE` carries the last save as the save action's does and
+  opens the "changed elsewhere" dialog, as does a flush refused that way, with
+  no "Couldn't publish" toast; `NOTHING_TO_PUBLISH`
   shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
   "Couldn't publish. Try again." `NOT_FOUND`
   and `ARCHIVED` are logged as `content_editor.publish_refused`.
@@ -360,6 +455,47 @@ publishes a document together with others can pass its own.
   (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
   container (a rich-text block) adds the same hook. The field then takes
   focus (`useRevealFocus`).
+
+### Changed elsewhere
+
+`ChangedElsewhereDialog` (`content-editor/changed-elsewhere-dialog/`) is an
+`AlertDialogShell` that `EditorDocumentProvider` renders, open while the form holds
+a `CHANGED_ELSEWHERE` refusal from a save or a publish.
+
+- The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
+  {time}" when the refusal carries no name; `{thing}` is the noun phrase of
+  the document's section (`contentSectionOfType`,
+  `contentEditor.changedElsewhere.things`: "this topic", "these site
+  details", "this item" for any other) so each language can inflect it, and
+  `{time}` is relative to when the dialog opened (`ChangedElsewhereTitle`
+  mounts with the popup). Under it: "Your edits are still here. Load their
+  version to carry on from it, or keep yours as a copy."
+- "Load their version" (primary) calls `loadContentDraftAction`
+  (`server/content/load-content-draft-action.ts`), which reads the stored
+  draft, its revision and status through `findContentEditorDocument`, and the
+  documents it points to through `loadReferencedDocuments`.
+  `EditorDocumentProvider` (`content-editor/editor-document-provider/`, the
+  form provider both `ContentEditorView` and `PostEditorView` wrap their
+  page in) keeps the reloaded document and references in state and
+  keys the form provider by the revision, so the form remounts on their
+  version, the unsaved edits are dropped and saving resumes at the new
+  revision; the route then refreshes so a page editor's modules, addresses and
+  template sections follow. A failed load shows "Couldn't load their version.
+  Try again."
+- When the load is refused as not found, someone moved the document to the
+  trash (a document leaves the editor no other way), so the editor returns to
+  its list (`back.href`) with an info toast from
+  `contentEditor.changedElsewhere.trashed`: "This {type} was moved to the
+  trash.", one sentence per section so each language can inflect it.
+- "Keep mine as a copy" (secondary) calls `createContentDocumentAction` with
+  the type and the person's edits: it saves them as a new draft through
+  `duplicateContentDocument`, so the address (and a post's publish date and
+  takeaways) is cleared, then opens the copy's editor under the list's path. The original keeps the
+  other person's content.
+- A singleton or one-per-language type (`isPermanentContentType`) offers only
+  "Load their version", with the description's last clause dropped.
+- The first action takes focus. Escape does not close the dialog, so the
+  edits are never discarded without a choice.
 
 ### The form engine
 
@@ -723,7 +859,11 @@ refused (with its catalogue line) or failed.
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
   when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
-  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  uploads never exceed the allowance (`STORAGE_FULL`). A tenant's `url` is
+  unique in `content_assets`, so of two records of one file racing past the
+  first check, one writes the row and the other is refused as
+  `UPLOAD_NOT_OURS` and keeps the file. A URL is unique per tenant, not
+  globally, because every tenant's starter placeholder images share theirs. The filename is trimmed
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
@@ -781,6 +921,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
+- `apps/platform/src/components/features/content-editor/content-preview-pane/`
+- `apps/platform/src/server/content/resolve-content-preview-action.ts`
 - `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
@@ -788,6 +930,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/resolve-rich-text-links-action.ts`
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
+- `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
+- `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
@@ -804,8 +949,9 @@ Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
-cards, template card and their loaders, the form
-engine's behaviour, autosave and the save action, the reference pickers, their
+cards, layout, preview pane, frame messages and preview action, template card and their loaders, the form
+engine's behaviour, autosave and the save action, the "changed elsewhere"
+dialog and the load action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
@@ -814,6 +960,16 @@ control, action and site refresh. `apps/platform` has no Storybook, so the
 pickers and the focal-point control have no stories; the Chromium parity
 project cannot load `next/image` yet, so the control has no parity test
 either.
+
+The flow spec `apps/platform/e2e/content-editor.spec.ts`, run by hand against
+dev on the Postgres QA site, takes a topic through the whole cycle as the
+owner: New, typing a title and description until "Draft saved", a reload that
+still shows them, Publish ("Published." and Published in the list), Delete to
+the trash, Restore, Delete again and Delete forever. Signed in as the editor, a
+topic moved to the trash shows Restore but neither Delete forever nor Empty
+trash. Each test deletes its topic for good as the owner when it ends, so runs
+repeat. Its shared steps are `e2e/helpers/content-editor.ts` and
+`e2e/helpers/content-trash.ts`.
 
 ## Related
 

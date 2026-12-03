@@ -2,17 +2,17 @@
 
 import {
   ContentDocumentForm,
-  ContentDocumentFormProvider,
-  type TContentEditorSite,
-  type TContentDocumentActions,
-  type TContentReferences,
+  type TContentDocumentSetup,
 } from '@platform/components/features/content-editor/content-document-form';
-import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
-import { DraftSaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/draft-save-status/draft-save-status';
-import { MoreActions } from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
-import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
-import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
+import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
+import {
+  EditorDocumentProvider,
+  type TEditorDocumentActions,
+} from '@platform/components/features/content-editor/editor-document-provider';
+import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
+import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
@@ -20,11 +20,7 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { ALERT_TYPE } from '@shinefold/config/constants';
-import {
-  isAutomaticRedirectDocument,
-  isPermanentContentType,
-  type TContentModelContext,
-} from '@shinefold/config/content-model';
+import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
@@ -33,68 +29,70 @@ import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
-type TContentEditorBack = {
-  href: string;
-  label: string;
+type TContentEditorLinks = {
+  back: { href: string; label: string };
+  preview: string;
 };
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
   loaded: TContentEditorDocument;
-  actions: TContentDocumentActions;
-  context: TContentModelContext;
-  references: TContentReferences;
-  site: TContentEditorSite;
+  actions: TEditorDocumentActions;
+  setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
-  back: TContentEditorBack;
+  links: TContentEditorLinks;
+  hasPreviewPane?: boolean;
 };
 
 export const ContentEditorView = ({
   loaded,
   actions,
-  context,
-  references,
-  site,
+  setup,
   archivedAt,
-  back,
+  links: {
+    back: { href: listHref, label: backLabel },
+    preview,
+  },
+  hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
-  const { moveToTrash } = actions;
+  const { document } = loaded;
+  const { root, tabletOnly } = contentEditorViewVariants({ hasPreviewPane });
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
-  const isAutomatic = isAutomaticRedirectDocument(loaded.document);
+  const isAutomatic = isAutomaticRedirectDocument(document);
   const readOnlyNoticeId = [
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
-  const canMoveToTrash =
-    !readOnlyNoticeId && !isPermanentContentType(loaded.document._type);
-  const { root, desktopOnly } = contentEditorViewVariants();
 
   return (
-    <ContentDocumentFormProvider
+    <EditorDocumentProvider
       loaded={loaded}
       actions={actions}
-      context={context}
-      references={references}
-      site={site}
+      setup={setup}
       readOnlyNoticeId={readOnlyNoticeId}
+      listHref={listHref}
     >
       <PageStack className={root()}>
-        <BackLink href={back.href}>{back.label}</BackLink>
+        <BackLink href={listHref}>{backLabel}</BackLink>
         <PageHeader
-          title={<DocumentTitle listHref={back.href} />}
+          title={<DocumentTitle listHref={listHref} />}
           badges={<DocumentStatusBadge />}
           actions={
-            <>
-              <DraftSaveStatus />
-              {moveToTrash && canMoveToTrash && (
-                <MoreActions moveToTrash={moveToTrash} listHref={back.href} />
-              )}
-              <div className={desktopOnly()}>
-                <PublishAction />
-              </div>
-            </>
+            <EditorHeaderActions
+              moveToTrash={actions.moveToTrash}
+              listHref={listHref}
+              preview={
+                hasPreviewPane && (
+                  <div className={tabletOnly()}>
+                    <OpenPreviewButton href={preview}>
+                      {t('openPreview')}
+                    </OpenPreviewButton>
+                  </div>
+                )
+              }
+            />
           }
         />
         {archivedAt && (
@@ -108,8 +106,8 @@ export const ContentEditorView = ({
           />
         )}
         {children}
-        <PublishBar />
+        <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
       </PageStack>
-    </ContentDocumentFormProvider>
+    </EditorDocumentProvider>
   );
 };

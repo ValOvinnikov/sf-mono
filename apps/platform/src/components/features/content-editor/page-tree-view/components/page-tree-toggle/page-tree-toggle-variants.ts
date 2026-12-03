@@ -9,6 +9,6 @@ export const pageTreeToggleVariants = tv({
       'hover:bg-platform-hover-tint max-md:size-11',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],
-    spacer: ['inline-block size-8 shrink-0 max-md:hidden'],
+    spacer: ['inline-block w-8 shrink-0 max-md:w-11'],
   },
 });

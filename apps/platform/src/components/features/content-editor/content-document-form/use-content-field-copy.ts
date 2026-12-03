@@ -1,10 +1,11 @@
-import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import {
+  contentModelCopy,
+  toRuleMessageValues,
+} from '@platform/utils/content-model-copy/content-model-copy';
 import { RULE_LEVEL } from '@shinefold/config/constants';
 import type { TContentProblem } from '@shinefold/config/content-model';
-import type { TMaybeUndefined } from '@shinefold/config/types';
-import { isString } from '@shinefold/utils/primitives';
+import type { TMaybeUndefined, TReasonValues } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { isNumber, pickBy } from 'remeda';
 
 import type { TContentFieldState } from './use-content-field';
 
@@ -17,24 +18,25 @@ export type TContentFieldCopy = {
   optionName: (value: string) => string;
 };
 
-export const toMessageValues = ({ params }: TContentProblem) =>
-  pickBy(
-    params,
-    (value): value is string | number => isString(value) || isNumber(value),
+export const contentRuleMessage = (
+  t: ReturnType<typeof useTranslations<'contentModel'>>,
+  copyKey: string,
+  code: string,
+  values: TReasonValues,
+): string => {
+  const problemKey = contentModelCopy.problem(copyKey, code);
+
+  return t(
+    t.has(problemKey) ? problemKey : contentModelCopy.rule(code),
+    values,
   );
+};
 
 export const contentProblemMessage = (
   t: ReturnType<typeof useTranslations<'contentModel'>>,
   copyKey: string,
-  problem: TContentProblem,
-): string => {
-  const problemKey = contentModelCopy.problem(copyKey, problem.code);
-
-  return t(
-    t.has(problemKey) ? problemKey : contentModelCopy.rule(problem.code),
-    toMessageValues(problem),
-  );
-};
+  { code, params }: TContentProblem,
+): string => contentRuleMessage(t, copyKey, code, toRuleMessageValues(params));
 
 export const useContentFieldCopy = (
   state: TMaybeUndefined<TContentFieldState>,

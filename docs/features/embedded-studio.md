@@ -271,8 +271,9 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   platform cannot prepare. Only the last is logged (`DRAFT_PREVIEW_LOG`): a
   missing `PREVIEW_LINK_SECRET`, `WEB_APP_URL` or `INTERNAL_PAGES_SECRET`, or
   a failed path request.
-- Framing: `next.config.ts` gives only the two preview routes a static CSP
-  whose `frame-src` is `https:` (`buildContentSecurityPolicy`'s
+- Framing: `next.config.ts` gives the routes in `DRAFT_PREVIEW_ROUTE_SOURCES`
+  — the two preview routes and the page editor's, dashboard and operator —
+  a static CSP whose `frame-src` is `https:` (`buildContentSecurityPolicy`'s
   `canFrameAnySecureSite`); every other platform page keeps its Stripe-only
   `frame-src`, and every page keeps `frame-ancestors 'none'`. The site itself
   allows framing only for a valid token, by the platform's origin
@@ -288,8 +289,9 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
 - The preview CSP comes from `next.config` `headers()`, so it applies only to a
   full page load: a client-side navigation into a preview route keeps the
   Stripe-only `frame-src` and the frame is blocked. Anything that opens the
-  preview (the Studio's preview action included) uses a full navigation, never
-  `Link` or `router.push`.
+  preview or a page editor (the Studio's preview action included) uses a full
+  navigation, never `Link` or `router.push`; `TextLink` does so by itself for
+  any route `isFramingRoute` matches.
 - The preview frame: a draft render can be steered by the editor framing it.
   The draft routes' layout (`~preview/layout.tsx`) wraps the page in
   `apps/web`'s `DraftPreviewFrame`, which listens for `postMessage` only from

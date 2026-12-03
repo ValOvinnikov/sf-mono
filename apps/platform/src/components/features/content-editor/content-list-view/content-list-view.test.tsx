@@ -46,18 +46,9 @@ import type { Mock } from 'vitest';
 import { ContentListView } from './content-list-view';
 
 vi.mock('@platform/i18n/navigation');
-vi.mock('@platform/server/content/create-content-document-action', () => ({
-  createContentDocumentAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
-  duplicateContentDocumentAction: vi.fn(),
-}));
-vi.mock(
-  '@platform/server/content/move-content-document-to-trash-action',
-  () => ({
-    moveContentDocumentToTrashAction: vi.fn(),
-  }),
-);
+vi.mock('@platform/server/content/create-content-document-action');
+vi.mock('@platform/server/content/duplicate-content-document-action');
+vi.mock('@platform/server/content/move-content-document-to-trash-action');
 
 const t = makeEnTranslator('contentList');
 const tTrash = makeEnTranslator('contentTrash');

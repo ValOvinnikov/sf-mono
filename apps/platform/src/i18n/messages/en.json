@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Edit or preview",
     "editTab": "Edit",
-    "previewTab": "Preview"
+    "previewTab": "Preview",
+    "postTab": "Post",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "English",
@@ -3240,6 +3242,39 @@
       "publishedToast": "Published.",
       "failed": "Couldn’t publish. Try again."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} saved {thing} {time}",
+      "savedBySomeone": "Someone saved {thing} {time}",
+      "description": "Your edits are still here. Load their version to carry on from it, or keep yours as a copy.",
+      "descriptionWithoutCopy": "Your edits are still here. Load their version to carry on from it.",
+      "loadTheirs": "Load their version",
+      "keepMine": "Keep mine as a copy",
+      "loadFailed": "Couldn’t load their version. Try again.",
+      "things": {
+        "pages": "this page",
+        "posts": "this post",
+        "topics": "this topic",
+        "tags": "this tag",
+        "people": "this person",
+        "reusable-blocks": "this block",
+        "links": "this link",
+        "redirects": "this redirect",
+        "site-details": "these site details",
+        "other": "this item"
+      },
+      "trashed": {
+        "pages": "This page was moved to the trash.",
+        "posts": "This post was moved to the trash.",
+        "topics": "This topic was moved to the trash.",
+        "tags": "This tag was moved to the trash.",
+        "people": "This person was moved to the trash.",
+        "reusable-blocks": "This block was moved to the trash.",
+        "links": "This link was moved to the trash.",
+        "redirects": "This redirect was moved to the trash.",
+        "site-details": "These site details were moved to the trash.",
+        "other": "This item was moved to the trash."
+      }
+    },
     "media": {
       "title": "Media",
       "description": "Images you can use anywhere on your site.",
@@ -3338,7 +3373,8 @@
       "restorable": "You can restore it from Trash for 30 days.",
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
-    }
+    },
+    "openPreview": "Open preview"
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3394,7 +3430,18 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Temporary"
     },
-    "trashLink": "Trash ({count})"
+    "trashLink": "Trash ({count})",
+    "authorLink": {
+      "title": "Who are you on this site?",
+      "description": "Posts you start are credited to this person. You can change the author on any post.",
+      "addMe": "Add me as",
+      "nameLabel": "Your name",
+      "continue": "Continue",
+      "notNow": "Not now",
+      "fieldError": {
+        "NAME_REQUIRED": "Enter the name to show on your posts."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "More actions",
@@ -3429,6 +3476,8 @@
   "contentDocumentForm": {
     "show": "Show",
     "hide": "Hide",
+    "showSection": "Show {title}",
+    "hideSection": "Hide {title}",
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
@@ -3466,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Page details",
     "searchAndSharing": "Search and sharing"
+  },
+  "contentPreview": {
+    "paneHeading": "Preview · draft",
+    "frameTitle": "Preview of {title}",
+    "note": "The real site, reading your draft. Readers see it after you publish."
   },
   "templateSectionsCard": {
     "title": "From the template",
@@ -4770,6 +4824,8 @@
       "ADDED": "Pages you added",
       "LEGAL": "Legal"
     },
+    "columnPage": "Page",
+    "columnAddress": "Address",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",
@@ -4798,5 +4854,19 @@
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
     "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
+  },
+  "postEditor": {
+    "editPost": "Edit post",
+    "tabsLabel": "Post or details",
+    "titleLabel": "Title",
+    "introduction": "Introduction",
+    "introductionPlaceholder": "Add an introduction",
+    "readingTime": "{count, plural, one {# min read} other {# min read}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Preview",
+    "publishing": "Publishing",
+    "organise": "Organise",
+    "searchAndSharing": "Search and sharing",
+    "layout": "Layout"
   }
 }

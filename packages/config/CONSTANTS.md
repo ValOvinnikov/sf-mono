@@ -140,7 +140,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/error.ts`
 
-- **ERROR_CODE**: `DB_NOT_FOUND`, `DB_DUPLICATE_DOMAIN`, `DB_LAST_LINKED_METHOD`, `DB_HOLDS_PLATFORM_ROLE`, `DB_ALREADY_PROVISIONING`, `DB_INVALID_DOMAIN`, `DB_INVALID_EMAIL`, `DB_LOCALE_LIMIT_EXCEEDED`, `DB_DEFAULT_LOCALE_REPEATED`, `DB_ALREADY_OWNS_FREE_TENANT`, `DB_DOMAIN_CLAIM_EXISTS`, `DB_ENTITLEMENT_ALREADY_GRANTED`, `DB_ENTITLEMENT_EXPIRY_SHORTENED`
+- **ERROR_CODE**: `DB_NOT_FOUND`, `DB_DUPLICATE_DOMAIN`, `DB_LAST_LINKED_METHOD`, `DB_HOLDS_PLATFORM_ROLE`, `DB_ALREADY_PROVISIONING`, `DB_INVALID_DOMAIN`, `DB_INVALID_EMAIL`, `DB_LOCALE_LIMIT_EXCEEDED`, `DB_DEFAULT_LOCALE_REPEATED`, `DB_ALREADY_OWNS_FREE_TENANT`, `DB_DOMAIN_CLAIM_EXISTS`, `DB_ENTITLEMENT_ALREADY_GRANTED`, `DB_ENTITLEMENT_EXPIRY_SHORTENED`, `DB_URL_ALREADY_RECORDED`, `DB_STORAGE_LIMIT_EXCEEDED`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/finding.ts`
 
@@ -581,6 +581,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ASSET_UPLOAD_LAYOUT**: `FRAMED`, `BARE`
 
+### `@platform/constants/author-link` — `apps/platform/src/constants/author-link.ts`
+
+- **AUTHOR_LINK_LOG**: `LINK_FAILED`=`"content.author_link_failed"`
+
 ### `@platform/constants/avatar` — `apps/platform/src/constants/avatar.ts`
 
 - **AVATAR_VARIANT**: `TABLE`, `ACCOUNT`, `SWITCHER`, `MEMBER`, `PENDING`
@@ -633,7 +637,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -653,7 +657,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
@@ -701,6 +705,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/data-table` — `apps/platform/src/constants/data-table.ts`
 
 - **DATA_TABLE_COLUMN**: `ACTIONS`
+- **DATA_TABLE_PHONE_ROLE**: `TITLE`, `DETAIL`, `ACTION`, `HIDDEN`
 
 ### `@platform/constants/device-frame` — `apps/platform/src/constants/device-frame.ts`
 
@@ -921,6 +926,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
 
+### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
+
+- **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
+
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
 - **PRESET_LIST_LAYOUT**: `GRID`, `ROWS`
@@ -976,7 +985,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/segmented-control` — `apps/platform/src/constants/segmented-control.ts`
 
-- **SEGMENTED_LAYOUT**: `FIT`, `WIDE`, `SINGLE_ROW`
+- **SEGMENTED_LAYOUT**: `FIT`, `WIDE`, `SINGLE_ROW`, `STRIP`
 - **SEGMENTED_RADIO_LAYOUT**: `TRACK`, `TILES`
 
 ### `@platform/constants/select-appearance` — `apps/platform/src/constants/select-appearance.ts`

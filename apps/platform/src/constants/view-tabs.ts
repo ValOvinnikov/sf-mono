@@ -6,3 +6,21 @@ export const VIEW_TABS_VARIANT = {
 } as const;
 
 export type TViewTabsVariant = TValueOf<typeof VIEW_TABS_VARIANT>;
+
+export const VIEWS = ['edit', 'preview', 'post', 'details'] as const;
+
+export type TView = (typeof VIEWS)[number];
+
+export type TViewPair<TPanel extends TView = TView> = readonly [TPanel, TPanel];
+
+export type TViewTab<TPanel extends TView = TView> = {
+  view: TPanel;
+  tab: string;
+  panel: string;
+};
+
+export const EDIT_PREVIEW_VIEWS = ['edit', 'preview'] as const;
+
+export type TEditPreviewView = (typeof EDIT_PREVIEW_VIEWS)[number];
+
+export const POST_DETAILS_VIEWS = ['post', 'details'] as const;

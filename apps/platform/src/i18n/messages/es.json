@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Editar o previsualizar",
     "editTab": "Editar",
-    "previewTab": "Vista previa"
+    "previewTab": "Vista previa",
+    "postTab": "Entrada",
+    "detailsTab": "Detalles"
   },
   "languageNames": {
     "EN": "Inglés",
@@ -3240,6 +3242,39 @@
       "publishedToast": "Publicado.",
       "failed": "No se pudo publicar. Inténtalo de nuevo."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} guardó {thing} {time}",
+      "savedBySomeone": "Alguien guardó {thing} {time}",
+      "description": "Tus cambios siguen aquí. Carga la otra versión para continuar desde ella o conserva la tuya como copia.",
+      "descriptionWithoutCopy": "Tus cambios siguen aquí. Carga la otra versión para continuar desde ella.",
+      "loadTheirs": "Cargar la otra versión",
+      "keepMine": "Conservar la mía como copia",
+      "loadFailed": "No se pudo cargar la otra versión. Inténtalo de nuevo.",
+      "things": {
+        "pages": "esta página",
+        "posts": "esta entrada",
+        "topics": "este tema",
+        "tags": "esta etiqueta",
+        "people": "esta persona",
+        "reusable-blocks": "este bloque",
+        "links": "este enlace",
+        "redirects": "esta redirección",
+        "site-details": "estos detalles del sitio",
+        "other": "este elemento"
+      },
+      "trashed": {
+        "pages": "Esta página se movió a la papelera.",
+        "posts": "Esta entrada se movió a la papelera.",
+        "topics": "Este tema se movió a la papelera.",
+        "tags": "Esta etiqueta se movió a la papelera.",
+        "people": "Esta persona se movió a la papelera.",
+        "reusable-blocks": "Este bloque se movió a la papelera.",
+        "links": "Este enlace se movió a la papelera.",
+        "redirects": "Esta redirección se movió a la papelera.",
+        "site-details": "Estos detalles del sitio se movieron a la papelera.",
+        "other": "Este elemento se movió a la papelera."
+      }
+    },
     "media": {
       "title": "Multimedia",
       "description": "Imágenes que puedes usar en cualquier parte de tu sitio.",
@@ -3338,7 +3373,8 @@
       "restorable": "Puedes restaurarlo desde la Papelera durante 30 días.",
       "moved": "Movido a la Papelera.",
       "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
-    }
+    },
+    "openPreview": "Abrir vista previa"
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3394,7 +3430,18 @@
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporal"
     },
-    "trashLink": "Papelera ({count})"
+    "trashLink": "Papelera ({count})",
+    "authorLink": {
+      "title": "¿Quién eres en este sitio?",
+      "description": "Las publicaciones que empieces se atribuyen a esta persona. Puedes cambiar el autor de cualquier publicación.",
+      "addMe": "Añadirme como",
+      "nameLabel": "Tu nombre",
+      "continue": "Continuar",
+      "notNow": "Ahora no",
+      "fieldError": {
+        "NAME_REQUIRED": "Escribe el nombre que se mostrará en tus publicaciones."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Más acciones",
@@ -3429,6 +3476,8 @@
   "contentDocumentForm": {
     "show": "Mostrar",
     "hide": "Ocultar",
+    "showSection": "Mostrar {title}",
+    "hideSection": "Ocultar {title}",
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
@@ -3466,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
     "details": "Detalles de la página",
     "searchAndSharing": "Búsqueda y compartir"
+  },
+  "contentPreview": {
+    "paneHeading": "Vista previa · borrador",
+    "frameTitle": "Vista previa de {title}",
+    "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },
   "templateSectionsCard": {
     "title": "De la plantilla",
@@ -4770,6 +4824,8 @@
       "ADDED": "Páginas que has añadido",
       "LEGAL": "Legal"
     },
+    "columnPage": "Página",
+    "columnAddress": "Dirección",
     "fixedTitles": {
       "page_home": "Inicio",
       "page_postIndex": "Blog",
@@ -4798,5 +4854,19 @@
     "movedToTopLevel": "{title} movida al nivel superior.",
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
     "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
+  },
+  "postEditor": {
+    "editPost": "Editar entrada",
+    "tabsLabel": "Entrada o detalles",
+    "titleLabel": "Título",
+    "introduction": "Introducción",
+    "introductionPlaceholder": "Añade una introducción",
+    "readingTime": "{count, plural, one {# min de lectura} other {# min de lectura}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Vista previa",
+    "publishing": "Publicación",
+    "organise": "Organizar",
+    "searchAndSharing": "Búsqueda y compartir",
+    "layout": "Diseño"
   }
 }

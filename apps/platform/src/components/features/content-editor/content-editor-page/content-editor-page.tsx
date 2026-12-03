@@ -1,5 +1,6 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
+import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
@@ -7,6 +8,8 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
+import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
@@ -24,6 +27,7 @@ export type TContentEditorPageProps = {
   section: TEditableContentSection;
   documentId: string;
   listHref: string;
+  previewHref: string;
 };
 
 export const ContentEditorPage = async ({
@@ -31,6 +35,7 @@ export const ContentEditorPage = async ({
   section,
   documentId,
   listHref,
+  previewHref,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
   const [
@@ -52,11 +57,18 @@ export const ContentEditorPage = async ({
     getTranslations('navSections'),
     getTranslations('contentEditor'),
   ]);
+  const setup = {
+    context,
+    references: { tenantId: id, documents: referencedDocuments },
+    site: { address: primaryDomain, currency: siteCurrency },
+  };
   const viewProps = {
     loaded,
     actions: {
       saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
       publishContent: publishContentAction.bind(null, id, section, documentId),
+      loadDraft: loadContentDraftAction.bind(null, id, section, documentId),
+      createContent: createContentDocumentAction.bind(null, id, section),
       moveToTrash: moveContentDocumentToTrashAction.bind(
         null,
         id,
@@ -64,36 +76,46 @@ export const ContentEditorPage = async ({
         documentId,
       ),
     },
-    context,
-    references: { tenantId: id, documents: referencedDocuments },
-    site: { address: primaryDomain, currency: siteCurrency },
+    setup,
     archivedAt,
-    back: {
-      href: listHref,
-      label:
-        section === CONTENT_SECTION.SITE_DETAILS
-          ? tNavSections('contentMore')
-          : contentSectionName(tContentEditor, section),
+    links: {
+      back: {
+        href: listHref,
+        label:
+          section === CONTENT_SECTION.SITE_DETAILS
+            ? tNavSections('contentMore')
+            : contentSectionName(tContentEditor, section),
+      },
+      preview: previewHref,
     },
   };
+  const { view } = CONTENT_SECTION_EDITORS[section];
 
-  if (CONTENT_SECTION_EDITORS[section].view !== CONTENT_EDITOR_VIEW.PAGE) {
+  if (view === CONTENT_EDITOR_VIEW.POST) {
+    return <PostEditorView {...viewProps} />;
+  }
+
+  if (view === CONTENT_EDITOR_VIEW.STANDARD) {
     return <ContentEditorView {...viewProps} />;
   }
 
-  const [{ moduleUses, pageAddresses, hasTemplate, templateSections }, t] =
-    await Promise.all([
-      loadPageEditor(tenant, loaded.document),
-      getTranslations('pageEditor'),
-    ]);
+  const [
+    { moduleUses, pageAddresses, hasTemplate, templateSections, siteColorMode },
+    t,
+  ] = await Promise.all([
+    loadPageEditor(tenant, loaded.document),
+    getTranslations('pageEditor'),
+  ]);
 
   return (
     <ContentEditorView
       {...viewProps}
-      site={{ ...viewProps.site, pageAddresses }}
+      setup={{ ...setup, site: { ...setup.site, pageAddresses } }}
+      hasPreviewPane={true}
     >
       <PageEditorView
         moduleUses={moduleUses}
+        siteColorMode={siteColorMode}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

@@ -6,7 +6,14 @@ import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
+import { isFramingRoute } from '@platform/utils/draft-preview-routes/draft-preview-routes';
+import { loadDocument } from '@platform/utils/load-document/load-document';
+import {
+  type ACTION_OUTCOME,
+  isOutcomeRefused,
+  isOutcomeSuccess,
+  type TOutcome,
+} from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
@@ -17,9 +24,24 @@ export const REFUSAL_KEYS = {
 
 type TFailureKey = 'createFailed' | 'duplicateFailed';
 
-export const useNewContentDocument = (listPath: string) => {
+type TNewContentFailure =
+  | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TContentDocumentRefusal }
+  | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
+
+export const useNewContentFailureToast = () => {
   const t = useTranslations('contentList');
   const toast = useToast();
+
+  return (result: TNewContentFailure, failureKey: TFailureKey) =>
+    toast.error({
+      message: isOutcomeRefused(result)
+        ? t(REFUSAL_KEYS[result.reason])
+        : t(failureKey),
+    });
+};
+
+export const useNewContentDocument = (listPath: string) => {
+  const showFailure = useNewContentFailureToast();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -31,15 +53,16 @@ export const useNewContentDocument = (listPath: string) => {
       const result = await request();
 
       if (isOutcomeSuccess(result)) {
-        router.push(contentDocumentHref(listPath, result.id));
+        const href = contentDocumentHref(listPath, result.id);
+        if (isFramingRoute(href)) {
+          loadDocument(href);
+          return;
+        }
+        router.push(href);
         return;
       }
 
-      toast.error({
-        message: isOutcomeRefused(result)
-          ? t(REFUSAL_KEYS[result.reason])
-          : t(failureKey),
-      });
+      showFailure(result, failureKey);
     });
   };
 

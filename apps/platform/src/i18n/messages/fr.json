@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Modifier ou prévisualiser",
     "editTab": "Modifier",
-    "previewTab": "Aperçu"
+    "previewTab": "Aperçu",
+    "postTab": "Article",
+    "detailsTab": "Détails"
   },
   "languageNames": {
     "EN": "Anglais",
@@ -3240,6 +3242,39 @@
       "publishedToast": "Publié.",
       "failed": "Impossible de publier. Réessayez."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} a enregistré {thing} {time}",
+      "savedBySomeone": "Quelqu’un a enregistré {thing} {time}",
+      "description": "Vos modifications sont toujours là. Chargez l’autre version pour repartir de celle-ci, ou gardez la vôtre comme copie.",
+      "descriptionWithoutCopy": "Vos modifications sont toujours là. Chargez l’autre version pour repartir de celle-ci.",
+      "loadTheirs": "Charger l’autre version",
+      "keepMine": "Garder la mienne comme copie",
+      "loadFailed": "Impossible de charger l’autre version. Réessayez.",
+      "things": {
+        "pages": "cette page",
+        "posts": "cet article",
+        "topics": "ce sujet",
+        "tags": "ce mot-clé",
+        "people": "cette personne",
+        "reusable-blocks": "ce bloc",
+        "links": "ce lien",
+        "redirects": "cette redirection",
+        "site-details": "ces détails du site",
+        "other": "cet élément"
+      },
+      "trashed": {
+        "pages": "Cette page a été placée dans la corbeille.",
+        "posts": "Cet article a été placé dans la corbeille.",
+        "topics": "Ce sujet a été placé dans la corbeille.",
+        "tags": "Ce mot-clé a été placé dans la corbeille.",
+        "people": "Cette personne a été placée dans la corbeille.",
+        "reusable-blocks": "Ce bloc a été placé dans la corbeille.",
+        "links": "Ce lien a été placé dans la corbeille.",
+        "redirects": "Cette redirection a été placée dans la corbeille.",
+        "site-details": "Ces détails du site ont été placés dans la corbeille.",
+        "other": "Cet élément a été placé dans la corbeille."
+      }
+    },
     "media": {
       "title": "Médias",
       "description": "Des images à utiliser partout sur votre site.",
@@ -3338,7 +3373,8 @@
       "restorable": "Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
       "moved": "Déplacé dans la Corbeille.",
       "deleteFailed": "Impossible de supprimer. Réessayez."
-    }
+    },
+    "openPreview": "Ouvrir l’aperçu"
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3394,7 +3430,18 @@
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporaire"
     },
-    "trashLink": "Corbeille ({count})"
+    "trashLink": "Corbeille ({count})",
+    "authorLink": {
+      "title": "Qui êtes-vous sur ce site ?",
+      "description": "Les articles que vous commencez sont attribués à cette personne. Vous pouvez changer l’auteur de n’importe quel article.",
+      "addMe": "M’ajouter en tant que",
+      "nameLabel": "Votre nom",
+      "continue": "Continuer",
+      "notNow": "Pas maintenant",
+      "fieldError": {
+        "NAME_REQUIRED": "Saisissez le nom à afficher sur vos articles."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Plus d’actions",
@@ -3429,6 +3476,8 @@
   "contentDocumentForm": {
     "show": "Afficher",
     "hide": "Masquer",
+    "showSection": "Afficher {title}",
+    "hideSection": "Masquer {title}",
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
@@ -3466,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Détails de la page",
     "searchAndSharing": "Recherche et partage"
+  },
+  "contentPreview": {
+    "paneHeading": "Aperçu · brouillon",
+    "frameTitle": "Aperçu de {title}",
+    "note": "Le vrai site, avec votre brouillon. Les lecteurs le verront une fois publié."
   },
   "templateSectionsCard": {
     "title": "Issu du modèle",
@@ -4770,6 +4824,8 @@
       "ADDED": "Pages que vous avez ajoutées",
       "LEGAL": "Mentions légales"
     },
+    "columnPage": "Page",
+    "columnAddress": "Adresse",
     "fixedTitles": {
       "page_home": "Accueil",
       "page_postIndex": "Blog",
@@ -4798,5 +4854,19 @@
     "movedToTopLevel": "{title} déplacée au premier niveau.",
     "moveFailed": "Le déplacement a échoué. Réessayez.",
     "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version."
+  },
+  "postEditor": {
+    "editPost": "Modifier l’article",
+    "tabsLabel": "Article ou détails",
+    "titleLabel": "Titre",
+    "introduction": "Introduction",
+    "introductionPlaceholder": "Ajoutez une introduction",
+    "readingTime": "{count, plural, one {# min de lecture} other {# min de lecture}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Aperçu",
+    "publishing": "Publication",
+    "organise": "Organiser",
+    "searchAndSharing": "Recherche et partage",
+    "layout": "Mise en page"
   }
 }

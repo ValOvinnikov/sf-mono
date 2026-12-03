@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Bearbeiten oder Vorschau",
     "editTab": "Bearbeiten",
-    "previewTab": "Vorschau"
+    "previewTab": "Vorschau",
+    "postTab": "Beitrag",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "Englisch",
@@ -3240,6 +3242,39 @@
       "publishedToast": "Veröffentlicht.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} hat {thing} {time} gespeichert",
+      "savedBySomeone": "Jemand hat {thing} {time} gespeichert",
+      "description": "Deine Änderungen sind noch da. Lade die andere Version, um damit weiterzumachen, oder behalte deine als Kopie.",
+      "descriptionWithoutCopy": "Deine Änderungen sind noch da. Lade die andere Version, um damit weiterzumachen.",
+      "loadTheirs": "Andere Version laden",
+      "keepMine": "Meine als Kopie behalten",
+      "loadFailed": "Die andere Version konnte nicht geladen werden. Versuche es erneut.",
+      "things": {
+        "pages": "diese Seite",
+        "posts": "diesen Beitrag",
+        "topics": "dieses Thema",
+        "tags": "dieses Schlagwort",
+        "people": "diese Person",
+        "reusable-blocks": "diesen Baustein",
+        "links": "diesen Link",
+        "redirects": "diese Weiterleitung",
+        "site-details": "diese Website-Details",
+        "other": "diesen Eintrag"
+      },
+      "trashed": {
+        "pages": "Diese Seite wurde in den Papierkorb verschoben.",
+        "posts": "Dieser Beitrag wurde in den Papierkorb verschoben.",
+        "topics": "Dieses Thema wurde in den Papierkorb verschoben.",
+        "tags": "Dieses Schlagwort wurde in den Papierkorb verschoben.",
+        "people": "Diese Person wurde in den Papierkorb verschoben.",
+        "reusable-blocks": "Dieser Baustein wurde in den Papierkorb verschoben.",
+        "links": "Dieser Link wurde in den Papierkorb verschoben.",
+        "redirects": "Diese Weiterleitung wurde in den Papierkorb verschoben.",
+        "site-details": "Diese Website-Details wurden in den Papierkorb verschoben.",
+        "other": "Dieser Eintrag wurde in den Papierkorb verschoben."
+      }
+    },
     "media": {
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
@@ -3338,7 +3373,8 @@
       "restorable": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
       "moved": "In den Papierkorb verschoben.",
       "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
-    }
+    },
+    "openPreview": "Vorschau öffnen"
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3394,7 +3430,18 @@
       "PERMANENT": "Dauerhaft",
       "TEMPORARY": "Vorübergehend"
     },
-    "trashLink": "Papierkorb ({count})"
+    "trashLink": "Papierkorb ({count})",
+    "authorLink": {
+      "title": "Wer sind Sie auf dieser Website?",
+      "description": "Beiträge, die Sie beginnen, werden dieser Person zugeschrieben. Den Autor können Sie bei jedem Beitrag ändern.",
+      "addMe": "Mich hinzufügen als",
+      "nameLabel": "Ihr Name",
+      "continue": "Weiter",
+      "notNow": "Nicht jetzt",
+      "fieldError": {
+        "NAME_REQUIRED": "Geben Sie den Namen ein, der bei Ihren Beiträgen erscheinen soll."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Weitere Aktionen",
@@ -3429,6 +3476,8 @@
   "contentDocumentForm": {
     "show": "Anzeigen",
     "hide": "Ausblenden",
+    "showSection": "{title} anzeigen",
+    "hideSection": "{title} ausblenden",
     "switchOn": "An",
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
@@ -3466,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
     "details": "Seitendetails",
     "searchAndSharing": "Suche und Teilen"
+  },
+  "contentPreview": {
+    "paneHeading": "Vorschau · Entwurf",
+    "frameTitle": "Vorschau von {title}",
+    "note": "Die echte Website mit Ihrem Entwurf. Leser sehen ihn, sobald Sie veröffentlichen."
   },
   "templateSectionsCard": {
     "title": "Aus der Vorlage",
@@ -4770,6 +4824,8 @@
       "ADDED": "Von dir hinzugefügte Seiten",
       "LEGAL": "Rechtliches"
     },
+    "columnPage": "Seite",
+    "columnAddress": "Adresse",
     "fixedTitles": {
       "page_home": "Startseite",
       "page_postIndex": "Blog",
@@ -4798,5 +4854,19 @@
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
     "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
+  },
+  "postEditor": {
+    "editPost": "Beitrag bearbeiten",
+    "tabsLabel": "Beitrag oder Details",
+    "titleLabel": "Titel",
+    "introduction": "Einleitung",
+    "introductionPlaceholder": "Einleitung hinzufügen",
+    "readingTime": "{count, plural, one {# Min. Lesezeit} other {# Min. Lesezeit}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Vorschau",
+    "publishing": "Veröffentlichung",
+    "organise": "Einordnen",
+    "searchAndSharing": "Suche und Teilen",
+    "layout": "Layout"
   }
 }
