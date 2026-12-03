@@ -224,17 +224,6 @@ describe(recordMediaUploadAction, () => {
       ]);
     });
 
-    it('deletes the unsanitised original before recording the sanitised copy', async () => {
-      await recordUpload(url);
-
-      const [deleteOrder] = vi.mocked(del).mock.invocationCallOrder;
-      const [recordOrder] = recordContentAssetMock.mock.invocationCallOrder;
-      expect(deleteOrder).toBeLessThan(recordOrder ?? 0);
-      expect(vi.mocked(del).mock.calls.map(([deleted]) => deleted)).toEqual([
-        url,
-      ]);
-    });
-
     it('deletes both copies, and nothing else, when the storage is full', async () => {
       recordContentAssetMock.mockResolvedValueOnce(undefined);
 
@@ -246,25 +235,38 @@ describe(recordMediaUploadAction, () => {
       ]);
     });
 
-    it('records the sanitised copy, sized from its viewBox, with no blur', async () => {
-      await recordUpload(url);
-
-      const [written] = vi
-        .mocked(put)
-        .mock.calls.map(([, body]) => String(body));
-      const [[, upload] = []] = recordContentAssetMock.mock.calls;
-      expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
-      expect(upload).toEqual({
-        url: MOCK_REWRITTEN_URL,
-        mediaType: IMAGE_CONTENT_TYPE.SVG,
-        sizeBytes: Buffer.byteLength(written ?? ''),
-        width: MOCK_SVG_VIEWBOX_WIDTH,
-        height: MOCK_SVG_VIEWBOX_HEIGHT,
-        blurPlaceholder: null,
-        originalFilename: MOCK_MEDIA_FILENAME,
-        createdBy: userId,
+    describe('once recorded', () => {
+      beforeEach(async () => {
+        await recordUpload(url);
       });
-      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+
+      it('deletes the unsanitised original before recording the sanitised copy', async () => {
+        const [deleteOrder] = vi.mocked(del).mock.invocationCallOrder;
+        const [recordOrder] = recordContentAssetMock.mock.invocationCallOrder;
+        expect(deleteOrder).toBeLessThan(recordOrder ?? 0);
+        expect(vi.mocked(del).mock.calls.map(([deleted]) => deleted)).toEqual([
+          url,
+        ]);
+      });
+
+      it('records the sanitised copy, sized from its viewBox, with no blur', async () => {
+        const [written] = vi
+          .mocked(put)
+          .mock.calls.map(([, body]) => String(body));
+        const [[, upload] = []] = recordContentAssetMock.mock.calls;
+        expect(written?.includes(MOCK_SCRIPT_TAG)).toBe(false);
+        expect(upload).toEqual({
+          url: MOCK_REWRITTEN_URL,
+          mediaType: IMAGE_CONTENT_TYPE.SVG,
+          sizeBytes: Buffer.byteLength(written ?? ''),
+          width: MOCK_SVG_VIEWBOX_WIDTH,
+          height: MOCK_SVG_VIEWBOX_HEIGHT,
+          blurPlaceholder: null,
+          originalFilename: MOCK_MEDIA_FILENAME,
+          createdBy: userId,
+        });
+        expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+      });
     });
   });
 
