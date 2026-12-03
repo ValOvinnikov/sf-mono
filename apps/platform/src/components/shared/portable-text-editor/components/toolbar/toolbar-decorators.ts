@@ -8,6 +8,7 @@ export const TOOLBAR_DECORATORS = [
     icon: ICONS.BOLD,
     shortcutKey: 'B',
     isInMoreMenu: false,
+    isInPhoneMoreMenu: false,
   },
   {
     decorator: RICH_TEXT_DECORATOR.EM,
@@ -15,6 +16,7 @@ export const TOOLBAR_DECORATORS = [
     icon: ICONS.ITALIC,
     shortcutKey: 'I',
     isInMoreMenu: false,
+    isInPhoneMoreMenu: false,
   },
   {
     decorator: RICH_TEXT_DECORATOR.UNDERLINE,
@@ -22,6 +24,7 @@ export const TOOLBAR_DECORATORS = [
     icon: ICONS.UNDERLINE,
     shortcutKey: 'U',
     isInMoreMenu: false,
+    isInPhoneMoreMenu: true,
   },
   {
     decorator: RICH_TEXT_DECORATOR.CODE,
@@ -29,30 +32,35 @@ export const TOOLBAR_DECORATORS = [
     icon: ICONS.CODE,
     shortcutKey: "'",
     isInMoreMenu: false,
+    isInPhoneMoreMenu: true,
   },
   {
     decorator: RICH_TEXT_DECORATOR.HIGHLIGHT,
     labelKey: 'highlight',
     icon: ICONS.HIGHLIGHT,
     isInMoreMenu: false,
+    isInPhoneMoreMenu: false,
   },
   {
     decorator: RICH_TEXT_DECORATOR.SUB,
     labelKey: 'subscript',
     icon: ICONS.SUBSCRIPT,
     isInMoreMenu: true,
+    isInPhoneMoreMenu: true,
   },
   {
     decorator: RICH_TEXT_DECORATOR.SUP,
     labelKey: 'superscript',
     icon: ICONS.SUPERSCRIPT,
     isInMoreMenu: true,
+    isInPhoneMoreMenu: true,
   },
   {
     decorator: RICH_TEXT_DECORATOR.STRIKE_THROUGH,
     labelKey: 'strikeThrough',
     icon: ICONS.STRIKE_THROUGH,
     isInMoreMenu: true,
+    isInPhoneMoreMenu: true,
   },
 ] as const;
 

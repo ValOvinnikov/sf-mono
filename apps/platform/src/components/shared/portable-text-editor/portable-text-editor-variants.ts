@@ -16,7 +16,10 @@ export const portableTextEditorVariants = tv({
     root: ['flex', 'flex-col'],
     editable: [
       'w-full',
-      '[&_p]:relative [&_h2]:relative [&_p]:m-0 [&_h2]:m-0 [&_h2]:text-platform-16 [&_h2]:font-semibold [&_h2]:font-platform [&_h2]:tracking-normal',
+      '[&_p]:relative [&_p]:m-0',
+      '[&_:is(h2,h3,h4)]:relative [&_:is(h2,h3,h4)]:m-0 [&_:is(h2,h3,h4)]:font-semibold [&_:is(h2,h3,h4)]:font-platform [&_:is(h2,h3,h4)]:tracking-normal',
+      '[&_h2]:text-platform-16 [&_h3]:text-platform-15 [&_h4]:text-platform-14',
+      '[&_blockquote]:relative [&_blockquote]:m-0 [&_blockquote]:border-l-2 [&_blockquote]:border-platform-line [&_blockquote]:pl-3',
       '[&_ul]:m-0 [&_ul]:pl-5 [&_ol]:m-0 [&_ol]:pl-5',
     ],
     placeholder: ['text-platform-muted'],
@@ -63,6 +66,16 @@ export const portableTextEditorVariants = tv({
       true: { editable: ['min-h-0 md:min-h-0'] },
       false: {},
     },
+    isLongForm: {
+      true: {
+        editable: [
+          'text-platform-16 leading-relaxed md:text-platform-16 *:max-w-prose',
+          '[&_h2]:text-platform-20 [&_h3]:text-platform-16 [&_h4]:text-platform-15',
+          '[&_blockquote]:pl-4',
+        ],
+      },
+      false: {},
+    },
   },
   compoundVariants: [
     {
@@ -80,6 +93,7 @@ export const portableTextEditorVariants = tv({
     size: SIZE.MD,
     mode: CONTROL_MODE.EDITABLE,
     isOneLine: false,
+    isLongForm: false,
   },
 });
 

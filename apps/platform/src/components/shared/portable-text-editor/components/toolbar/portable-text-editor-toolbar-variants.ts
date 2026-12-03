@@ -6,6 +6,9 @@ export const portableTextEditorToolbarVariants = tv({
     root: ['flex flex-col gap-2'],
     bar: ['flex', 'flex-wrap', 'items-center'],
     divider: ['mx-1', 'h-4', 'w-px', 'bg-platform-line'],
+    checkedMenuItem: [
+      'data-[checked]:bg-platform-selected-tint data-[checked]:font-semibold',
+    ],
   },
   variants: {
     size: {
@@ -21,8 +24,13 @@ export const portableTextEditorToolbarVariants = tv({
         bar: ['gap-1'],
       },
     },
+    isLongForm: {
+      true: { root: ['sticky top-platform-topbar z-3'] },
+      false: {},
+    },
   },
   defaultVariants: {
     size: SIZE.MD,
+    isLongForm: false,
   },
 });

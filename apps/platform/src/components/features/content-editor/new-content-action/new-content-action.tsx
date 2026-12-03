@@ -3,7 +3,10 @@
 import { Menu } from '@base-ui/react/menu';
 import { Button } from '@platform/components/shared/button';
 import { Icon } from '@platform/components/shared/icon';
-import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
+import {
+  MENU_SIDE_OFFSET,
+  menuSurfaceVariants,
+} from '@platform/components/shared/menu-surface';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
@@ -76,7 +79,11 @@ export const NewContentAction = ({ target }: TNewContentActionProps) => {
         {content}
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Positioner align="end" sideOffset={6} className={positioner()}>
+        <Menu.Positioner
+          align="end"
+          sideOffset={MENU_SIDE_OFFSET}
+          className={positioner()}
+        >
           <Menu.Popup aria-label={t('newKindLabel')} className={popup()}>
             {newTypes.map((type) => (
               <Menu.Item

@@ -12,4 +12,7 @@ export const USER_EVENT_KEY = {
   TAB: `{${KEY.TAB}}`,
   ESCAPE: `{${KEY.ESCAPE}}`,
   CONTROL_S: '{Control>}s{/Control}',
+  CONTROL_A: '{Control>}a{/Control}',
+  CONTROL_ALT_3: '{Control>}{Alt>}3{/Alt}{/Control}',
+  CONTROL_SHIFT_X: '{Control>}{Shift>}X{/Shift}{/Control}',
 } as const;

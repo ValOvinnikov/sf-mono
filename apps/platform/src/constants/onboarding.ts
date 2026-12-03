@@ -1,3 +1,4 @@
+import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { SITE_TYPE } from '@shinefold/config';
 import type { TValueOf } from '@shinefold/config/utils';
 
@@ -45,7 +46,7 @@ export const ONBOARDING_LOG = {
 } as const;
 
 export const ONBOARDING_TIER_QUERY = {
-  RAIL: '(width >= 48rem)',
+  RAIL: MEDIA_QUERY.MD_UP,
   FULL: '(width >= 69rem)',
 } as const;
 

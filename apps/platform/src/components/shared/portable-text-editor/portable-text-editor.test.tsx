@@ -9,7 +9,7 @@ import {
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
 import { SIZE, VOICE_PORTABLE_TEXT_SCHEMA } from '@shinefold/config';
-import { RICH_TEXT_LIST } from '@shinefold/config/constants';
+import { RICH_TEXT_LIST, RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PortableTextEditor } from './portable-text-editor';
@@ -28,6 +28,10 @@ const MOCK_ITEM_TWO = faker.lorem.words(3);
 const MOCK_ITEM_THREE = faker.lorem.words(3);
 const MOCK_ITEM_FOUR = faker.lorem.words(3);
 const MOCK_ITEM_FIVE = faker.lorem.words(3);
+
+const MOCK_ARTICLE_SCHEMA = {
+  styles: Object.values(RICH_TEXT_STYLE).map((name) => ({ name })),
+};
 
 const mockLinkBody = (href: string) => [
   mockLinkedTextBlock(MOCK_LINK_TEXT, { _type: 'link', href }),
@@ -67,6 +71,16 @@ describe(`<${PortableTextEditor.name}/>`, () => {
         expect(control).toBeVisible();
       },
     );
+
+    it('keeps the single heading toggle and offers no style menu', () => {
+      const headingToggle = screen.getByRole('button', { name: t('heading') });
+      const styleMenu = screen.queryByRole('button', {
+        name: t('paragraph'),
+      });
+
+      expect(headingToggle).toBeVisible();
+      expect(styleMenu).not.toBeInTheDocument();
+    });
   });
 
   describe('with the Voice schema', () => {
@@ -190,6 +204,28 @@ describe(`<${PortableTextEditor.name}/>`, () => {
 
     expect(linkText).toBeVisible();
     expect(link).not.toBeInTheDocument();
+  });
+
+  it('renders a fourth-level heading and a quote as real elements', async () => {
+    setup({
+      schema: MOCK_ARTICLE_SCHEMA,
+      initialValue: [
+        mockTextBlock({ text: MOCK_ITEM_ONE, style: RICH_TEXT_STYLE.H4 }),
+        mockTextBlock({
+          text: MOCK_ITEM_TWO,
+          style: RICH_TEXT_STYLE.BLOCKQUOTE,
+        }),
+      ],
+    });
+
+    const heading = await screen.findByRole('heading', {
+      level: 4,
+      name: MOCK_ITEM_ONE,
+    });
+    const quote = screen.getByRole('blockquote');
+
+    expect(heading).toBeVisible();
+    expect(quote).toHaveTextContent(MOCK_ITEM_TWO);
   });
 
   it('renders bulleted and numbered list items inside real list containers', async () => {

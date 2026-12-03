@@ -8,6 +8,8 @@ export const MENU_GROUP_LABEL_TYPE =
 export const MENU_POPUP_FIT_WIDTH =
   'w-max min-w-[var(--anchor-width)] max-w-[min(300px,calc(100vw-16px))]';
 
+export const MENU_SIDE_OFFSET = 6;
+
 export const menuSurfaceVariants = tv({
   slots: {
     // Above dialogs (z-40), so a Select inside one opens over it; below toasts and tooltips (z-50).
