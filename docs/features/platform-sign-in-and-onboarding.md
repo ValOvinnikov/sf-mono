@@ -491,14 +491,14 @@ site as a 14-day Growth trial, with no card.
   `server/rate-limit/` store tests.
 - `apps/platform/e2e/sign-up-and-edit-home.spec.ts`, a flow spec run from a
   local session against dev with `NEW_TENANT_CONTENT_SOURCE` set to
-  `POSTGRES`: signed in as the siteless QA user
-  (`PLATFORM_E2E_SITELESS_TOKEN`), it creates a site through the wizard, waits
-  on `/dashboard` until the setup card gives way to "Your site is live",
-  changes the home page's heading in the content editor, publishes, and finds
-  the new heading on the public site — one sign-in, no email. Each run uses a
-  new address; the next `db:seed-qa-users` run deprovisions the site it
-  created, and the run counts against the Create site gate's per-IP daily
-  limit.
+  `POSTGRES`: signed in as the siteless QA user, whose session a per-test
+  fixture resets with `resetSitelessQaUser()` before each run, it creates a
+  site through the wizard, waits on `/dashboard` until the setup card gives way
+  to "Your site is live", changes the home page's heading in the content
+  editor, publishes, and finds the new heading on the public site — one
+  sign-in, no email. Each run uses a new address; the fixture's teardown
+  deletes the site through the operator Danger page whether the run passed or
+  not, and the run counts against the Create site gate's per-IP daily limit.
 - No Storybook in `apps/platform`.
 
 ## Related
