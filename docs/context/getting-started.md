@@ -183,12 +183,13 @@ checks.
 the sessions `db:seed-qa-users` prints. They run from a local session against
 dev; no CI job runs them.
 
-| Spec                          | Signed in as      | Checks                                        |
-| ----------------------------- | ----------------- | --------------------------------------------- |
-| `operator-tenants.spec.ts`    | the QA admin      | the Free QA tenant shows in the tenants list  |
-| `owner-dashboard.spec.ts`     | the Growth owner  | the owner's dashboard opens on their own site |
-| `look-save.spec.ts`           | the Scratch owner | a saved brand name reaches the site header    |
-| `free-locked-setting.spec.ts` | the Free owner    | the heading font is locked to Growth on Look  |
+| Spec                          | Signed in as                  | Checks                                                                                              |
+| ----------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| `operator-tenants.spec.ts`    | the QA admin                  | the Free QA tenant shows in the tenants list                                                        |
+| `owner-dashboard.spec.ts`     | the Growth owner              | the owner's dashboard opens on their own site                                                       |
+| `look-save.spec.ts`           | the Scratch owner             | a saved brand name reaches the site header                                                          |
+| `free-locked-setting.spec.ts` | the Free owner                | the heading font is locked to Growth on Look                                                        |
+| `content-editor.spec.ts`      | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good |
 
 A spec that signs up uses the siteless QA user, whose token goes in
 `PLATFORM_E2E_SITELESS_TOKEN`; the next seed run removes the site it created.

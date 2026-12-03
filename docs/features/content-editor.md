@@ -915,6 +915,16 @@ pickers and the focal-point control have no stories; the Chromium parity
 project cannot load `next/image` yet, so the control has no parity test
 either.
 
+The flow spec `apps/platform/e2e/content-editor.spec.ts`, run by hand against
+dev on the Postgres QA site, takes a topic through the whole cycle as the
+owner: New, typing a title and description until "Draft saved", a reload that
+still shows them, Publish ("Published." and Published in the list), Delete to
+the trash, Restore, Delete again and Delete forever. Signed in as the editor, a
+topic moved to the trash shows Restore but neither Delete forever nor Empty
+trash. Each test deletes its topic for good as the owner when it ends, so runs
+repeat. Its shared steps are `e2e/helpers/content-editor.ts` and
+`e2e/helpers/content-trash.ts`.
+
 ## Related
 
 - [Embedded Studio](embedded-studio.md) — what a Sanity site has instead.
