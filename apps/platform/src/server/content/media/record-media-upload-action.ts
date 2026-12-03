@@ -49,14 +49,12 @@ export const recordMediaUploadAction = async (
     input.data.url,
     token,
   );
+  const notOursFailure = refusedOutcome(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
   if (!blob) {
-    logger.warn(MEDIA_LOG.UPLOAD_REFUSED, {
-      ...logContext,
-      reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
-    });
-    return refusedOutcome(UPLOAD_REFUSAL.UPLOAD_NOT_OURS);
+    logger.warn(MEDIA_LOG.UPLOAD_REFUSED, { ...logContext, ...notOursFailure });
+    return notOursFailure;
   }
-  const storedUrls = new Set([blob.url]);
+  const storedUrls = new Set<string>();
   const deleteStored = (keptUrl?: string) =>
     Promise.all(
       [...storedUrls]
@@ -76,8 +74,21 @@ export const recordMediaUploadAction = async (
   };
 
   try {
+    const [unrecordedUrl] =
+      await queries.contentAssets.listUnrecordedContentAssetUrls([blob.url]);
+    if (!unrecordedUrl) return await refuse(notOursFailure);
+    storedUrls.add(blob.url);
+
     const stored = await storeMediaUpload(blob, allowance, token);
     if (!stored.ok) return await refuse(stored.error);
+    if (stored.data.url !== blob.url) {
+      storedUrls.delete(blob.url);
+      await deleteBlobBestEffort(
+        blob.url,
+        MEDIA_LOG.UPLOAD_DELETE_FAILED,
+        logContext,
+      );
+    }
     storedUrls.add(stored.data.url);
 
     const asset = await queries.contentAssets.recordContentAsset(

@@ -18,8 +18,10 @@ import { variantImageField } from './variant-image-field';
 
 const VARIANTS_NEEDING_IMAGE = [HERO_VARIANT.SPLIT, HERO_VARIANT.BANNER];
 
+export const HERO_FIELD = 'hero';
+
 export const heroField = ({ allow }: { allow: readonly string[] }) =>
-  field.reference('hero', { to: allow });
+  field.reference(HERO_FIELD, { to: allow });
 
 export const heroImageField = () =>
   variantImageField({

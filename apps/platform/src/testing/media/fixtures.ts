@@ -4,6 +4,7 @@ import type {
   TMediaImageDetails,
   TMediaTile,
 } from '@platform/server/content/media/media-library-shapes';
+import { mockMediaStorage } from '@platform/testing/media/storage';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
@@ -124,6 +125,7 @@ export const mockMediaLibrary = (
   total: 1,
   totalPages: 1,
   openImage: undefined,
+  storage: mockMediaStorage(),
   uploadLimits: undefined,
   ...overrides,
 });

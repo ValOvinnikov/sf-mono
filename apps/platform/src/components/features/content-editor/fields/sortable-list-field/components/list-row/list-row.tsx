@@ -40,15 +40,8 @@ export const ListRow = ({
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');
-  const {
-    rowRef,
-    rowStyle,
-    isPlaceholder,
-    isHeld,
-    gripRef,
-    gripListeners,
-    onGripKeyDown,
-  } = useSortableRow(key);
+  const sortable = useSortableRow(key);
+  const { rowRef, rowStyle, isPlaceholder, isHeld } = sortable;
   const { panelRef, editRef } = useListRowFocus(isOpen);
   const titleId = useId();
   const panelId = useId();
@@ -66,15 +59,7 @@ export const ListRow = ({
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
       <Collapsible.Root open={isOpen} onOpenChange={onOpenChange}>
         <div className={classes.head()}>
-          {!isReadOnly && (
-            <SortableRowGrip
-              title={title}
-              isHeld={isHeld}
-              gripRef={gripRef}
-              gripListeners={gripListeners}
-              onGripKeyDown={onGripKeyDown}
-            />
-          )}
+          {!isReadOnly && <SortableRowGrip title={title} {...sortable} />}
           <span id={titleId} className={classes.title()}>
             {title}
           </span>

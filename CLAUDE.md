@@ -471,7 +471,8 @@ except the Gate 0 `board-keeper` dispatch and the board write after
   is entity-shaped — while asserting a const's own value stays banned
   ("Never assert the source back at itself"). Exempt: generated Sanity types,
   Sanity migrations, a Sanity `_type` value and a literal type (the
-  generated types already check both), Tailwind class strings, import paths, directives,
+  generated types already check both), a Sanity schema field's `type` inside
+  `defineField`, `defineType` or `defineArrayMember`, Tailwind class strings, import paths, directives,
   the method name a `spyOn` call names,
   public-site copy (it belongs in the Voice catalog), `0`, `1`, `-1`, the
   single space `' '` (a separator or a JSX space, never `KEY.SPACE`), and

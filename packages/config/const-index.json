@@ -5338,6 +5338,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "PARITY_BOARD.MORE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "UNDERLINE": [
@@ -10546,6 +10552,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "ARRAY_OF_MODULES": [
+      {
+        "ref": "CONTENT_FIELD_KIND.ARRAY_OF_MODULES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "ARRAY_OF_OBJECTS": [
       {
         "ref": "CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS",
@@ -10794,6 +10808,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-export",
         "file": "apps/platform/src/constants/content-export.ts"
+      },
+      {
+        "ref": "INPUT_TYPE.FILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/input-type",
+        "file": "apps/platform/src/constants/input-type.ts"
       }
     ],
     "data.ndjson": [
@@ -10942,6 +10962,26 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-section-editors",
         "file": "apps/platform/src/constants/content-section-editors.ts"
+      }
+    ],
+    "PAGE": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
+      },
+      {
+        "ref": "DEVICE_FRAME_FIT.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/device-frame",
+        "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
       }
     ],
     "PUBLISHED_AT": [
@@ -11458,20 +11498,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"
-      }
-    ],
-    "PAGE": [
-      {
-        "ref": "DEVICE_FRAME_FIT.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/device-frame",
-        "file": "apps/platform/src/constants/device-frame.ts"
-      },
-      {
-        "ref": "SAMPLE_KIND.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
       }
     ],
     "STAGE": [
@@ -12906,6 +12932,86 @@
         "scope": "app:platform",
         "from": "@platform/constants/page-tree",
         "file": "apps/platform/src/constants/page-tree.ts"
+      }
+    ],
+    "MAIN": [
+      {
+        "ref": "PARITY_BOARD.MAIN",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "MEDIA": [
+      {
+        "ref": "PARITY_BOARD.MEDIA",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "MODULES": [
+      {
+        "ref": "PARITY_BOARD.MODULES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGE_EDITOR": [
+      {
+        "ref": "PARITY_BOARD.PAGE_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGE_PHONE": [
+      {
+        "ref": "PARITY_BOARD.PAGE_PHONE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGES": [
+      {
+        "ref": "PARITY_BOARD.PAGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "POST_EDITOR": [
+      {
+        "ref": "PARITY_BOARD.POST_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "TEMPLATES": [
+      {
+        "ref": "PARITY_BOARD.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PRESENT": [
+      {
+        "ref": "PARITY_PRESENCE.PRESENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "ABSENT": [
+      {
+        "ref": "PARITY_PRESENCE.ABSENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "NOW": [
@@ -15618,6 +15724,14 @@
         "file": "apps/web/src/constants/pricing.ts"
       }
     ],
+    "STORAGE": [
+      {
+        "ref": "USAGE_METER.STORAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/usage",
+        "file": "apps/platform/src/constants/usage.ts"
+      }
+    ],
     "usage.meter_read_failed": [
       {
         "ref": "USAGE_LOG.METER_READ_FAILED",
@@ -18013,6 +18127,14 @@
     "SMOKE_FREE_URL": [
       {
         "ref": "SMOKE_ENV.SMOKE_FREE_URL",
+        "scope": "app:web",
+        "from": "@web/constants/smoke-env",
+        "file": "apps/web/src/constants/smoke-env.ts"
+      }
+    ],
+    "SMOKE_POSTGRES_URL": [
+      {
+        "ref": "SMOKE_ENV.SMOKE_POSTGRES_URL",
         "scope": "app:web",
         "from": "@web/constants/smoke-env",
         "file": "apps/web/src/constants/smoke-env.ts"

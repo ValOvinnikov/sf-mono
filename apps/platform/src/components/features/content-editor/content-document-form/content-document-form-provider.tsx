@@ -2,16 +2,12 @@
 
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
-import type {
-  TReferenceCandidate,
-  TReferencedDocuments,
-} from '@platform/utils/reference-candidate/reference-candidate';
+import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
-import type { TCurrency, TLocaleIsoCode } from '@shinefold/config/constants';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   type TContentModelContext,
   type TContentPath,
@@ -26,26 +22,16 @@ import type {
 import { createContext, useContext, useMemo, useState } from 'react';
 import { indexBy } from 'remeda';
 
+import type {
+  TContentDocumentActions,
+  TContentEditorSite,
+  TContentReferences,
+} from './content-document-form-types';
 import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftLeaveProtection } from './use-draft-leave-protection';
 import { useLeftFields } from './use-left-fields';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
-
-export type TContentDocumentActions = {
-  saveDraft: TSaveContentDraft;
-  publishContent: TPublishContent;
-};
-
-export type TContentReferences = {
-  tenantId: string;
-  documents: TReferencedDocuments;
-};
-
-export type TContentEditorSite = {
-  address: string;
-  currency: TMaybeUndefined<TCurrency>;
-};
 
 type TContentDocumentFormContext = {
   document: TContentDocument;
