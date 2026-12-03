@@ -97,6 +97,7 @@
       "project": ["**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}!", "!src/testing/**!"]
     },
     "apps/platform": {
+      "entry": ["src/testing/parity/expect-screen-matches-board.ts"],
       "project": [
         "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,css}!",
         "!src/testing/**!",

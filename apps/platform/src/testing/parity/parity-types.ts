@@ -5,7 +5,7 @@ import type {
 } from '@platform/constants/parity';
 import type { TPreviewDevice } from '@platform/constants/preview';
 
-export type TParityProperty =
+type TParityProperty =
   | (typeof PARITY_GEOMETRY_PROPERTIES)[number]
   | (typeof PARITY_STYLE_PROPERTIES)[number];
 
