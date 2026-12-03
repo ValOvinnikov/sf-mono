@@ -32,11 +32,15 @@ type TNullableRowFields = {
 
 const PATH_SEPARATOR = '.';
 
-function pathSegments(path: string): SQL {
+function segmentList(segments: string[]): SQL {
   return sql.join(
-    path.split(PATH_SEPARATOR).map((segment) => sql`${segment}`),
+    segments.map((segment) => sql`${segment}`),
     sql`, `,
   );
+}
+
+function pathSegments(path: string): SQL {
+  return segmentList(path.split(PATH_SEPARATOR));
 }
 
 export function jsonAt(document: SQL, path: string): SQL {
@@ -47,10 +51,12 @@ export function currentCopyJsonAt(path: string): SQL {
   return sql`${jsonAt(currentCopy(), path)}::text`;
 }
 
-export function currentCopyTextAt(path: string): SQL<TMaybeNull<string>> {
+export function currentCopyTextAt(
+  ...segments: string[]
+): SQL<TMaybeNull<string>> {
   return sql<
     TMaybeNull<string>
-  >`jsonb_extract_path_text(${currentCopy()}, ${pathSegments(path)})`;
+  >`jsonb_extract_path_text(${currentCopy()}, ${segmentList(segments)})`;
 }
 
 export function parseJsonText(value: TMaybeNull<string>): unknown {
@@ -62,7 +68,7 @@ export function caseByType(whens: SQL[]): SQL {
 }
 
 export function titleByType(titlePathByType: Record<string, string>): SQL {
-  if (isEmpty(titlePathByType)) return sql`null`;
+  if (isEmpty(titlePathByType)) return sql`null::text`;
 
   const titleCases = entries(titlePathByType).map(
     ([type, titlePath]) =>

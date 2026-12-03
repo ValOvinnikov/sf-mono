@@ -1,4 +1,14 @@
 import { POST_PAGE_TYPE, TRANSLATED_PAGES } from '@shinefold/config/constants';
+import {
+  LANDING_PARENT_FIELD,
+  ORDER_RANK_FIELD,
+  SECTION_NAVIGATION_FIELD,
+  SLUG_FIELD,
+  TAG_FIELD,
+  TEMPLATE_FIELD,
+  TITLE_FIELD,
+  TOPIC_FIELD,
+} from '@shinefold/config/content-model/fields';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -11,7 +21,7 @@ import {
   toContentDocumentListRow,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { and, asc, inArray, sql } from 'drizzle-orm';
+import { and, asc, inArray, type SQL, sql } from 'drizzle-orm';
 
 export type TPageListRow = TContentDocumentListRow & {
   revision: number;
@@ -27,25 +37,27 @@ const LISTED_PAGE_TYPES = TRANSLATED_PAGES.filter(
   ({ type }) => type !== POST_PAGE_TYPE,
 ).map(({ type }) => type);
 
-const PAGE_TITLE_PATH = 'title';
+const REFERENCE_ID_KEY = '_ref';
+const SLUG_VALUE_KEY = 'current';
+
+function referenceIdAt(field: string): SQL<TMaybeNull<string>> {
+  return currentCopyTextAt(field, REFERENCE_ID_KEY);
+}
 
 export async function listPageRows(tenantId: string): Promise<TPageListRow[]> {
   const rows = await getDb()
     .select({
-      ...contentDocumentRowColumns(
-        tenantId,
-        currentCopyJsonAt(PAGE_TITLE_PATH),
-      ),
+      ...contentDocumentRowColumns(tenantId, currentCopyJsonAt(TITLE_FIELD)),
       revision: contentDocuments.revision,
-      parentId: currentCopyTextAt('parent._ref'),
-      slug: currentCopyTextAt('slug.current'),
-      orderRank: currentCopyTextAt('orderRank'),
-      templateId: currentCopyTextAt('template._ref'),
+      parentId: referenceIdAt(LANDING_PARENT_FIELD),
+      slug: currentCopyTextAt(SLUG_FIELD, SLUG_VALUE_KEY),
+      orderRank: currentCopyTextAt(ORDER_RANK_FIELD),
+      templateId: referenceIdAt(TEMPLATE_FIELD),
       taxonomyId: sql<
         TMaybeNull<string>
-      >`coalesce(${currentCopyTextAt('topic._ref')}, ${currentCopyTextAt('tag._ref')})`,
+      >`coalesce(${referenceIdAt(TOPIC_FIELD)}, ${referenceIdAt(TAG_FIELD)})`,
       hasSectionNavigation:
-        sql`coalesce((${currentCopyTextAt('sectionNavigation')})::boolean, false)`.mapWith(
+        sql`coalesce((${currentCopyTextAt(SECTION_NAVIGATION_FIELD)})::boolean, false)`.mapWith(
           Boolean,
         ),
     })

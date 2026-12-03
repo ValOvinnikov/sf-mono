@@ -1,4 +1,8 @@
 import type { TMaybeNull } from '@shinefold/config';
+import {
+  LANDING_PARENT_FIELD,
+  LANGUAGE_FIELD,
+} from '@shinefold/config/content-model/fields';
 import type { TDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
@@ -14,7 +18,7 @@ export function isInSection(
   parentId: TMaybeNull<string>,
   language: string,
 ): SQL {
-  return sql`(${copy}->>'language' = ${language} and ${copy}->'parent'->>'_ref' is not distinct from ${parentId}::text)`;
+  return sql`(${copy}->>${LANGUAGE_FIELD}::text = ${language} and ${copy}->${LANDING_PARENT_FIELD}::text->>'_ref' is not distinct from ${parentId}::text)`;
 }
 
 export function wantedOrderCte(db: TDb, pageIds: string[]) {
