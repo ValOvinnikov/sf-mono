@@ -1,8 +1,8 @@
 import { faker } from '@faker-js/faker';
+import { CONTENT_TRASH_KEPT_DAYS } from '@shinefold/config/constants';
 import { expireTrashedContentAssets } from '@shinefold/db/queries/content-assets';
 import { daysBefore } from '@shinefold/db/utils/day-offset/day-offset';
 import {
-  CONTENT_TRASH_KEPT_DAYS,
   CONTENT_TRASH_LOG,
   UNRECORDED_UPLOAD_KEPT_DAYS,
 } from '@worker/constants/content-trash';

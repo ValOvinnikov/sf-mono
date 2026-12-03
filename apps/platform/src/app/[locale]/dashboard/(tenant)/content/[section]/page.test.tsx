@@ -11,11 +11,13 @@ import DashboardContentListPage from './page';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-list');
+vi.mock('@platform/server/content-editor/load-content-trash');
 
 describe(`<${DashboardContentListPage.name}/>`, () => {
   contentListPageCases({
     gate: vi.mocked(requireDashboardContentEditor),
     listPath: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
+    trashPath: adminRoutes.dashboardContent(CONTENT_SECTION.TRASH),
     setup: (section = CONTENT_SECTION.LINKS) =>
       customRenderAsync(DashboardContentListPage, {
         params: Promise.resolve({ section }),

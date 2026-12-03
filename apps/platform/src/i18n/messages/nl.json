@@ -41,7 +41,8 @@
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
-    "contentMedia": "Media"
+    "contentMedia": "Media",
+    "contentTrash": "Prullenbak"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -3347,7 +3348,38 @@
     "redirectKinds": {
       "PERMANENT": "Permanent",
       "TEMPORARY": "Tijdelijk"
-    }
+    },
+    "trashLink": "Prullenbak ({count})"
+  },
+  "contentTrash": {
+    "moreActions": "Meer acties",
+    "deleteTitle": "‘{title}’ verwijderen?",
+    "deleteDescription": "Lezers zien het vanaf nu niet meer. Je kunt het 30 dagen lang terugzetten vanuit de prullenbak.",
+    "title": "Prullenbak",
+    "columnItem": "Item",
+    "columnKind": "Soort",
+    "columnDeleted": "Verwijderd",
+    "columnKeptFor": "Bewaard",
+    "columnActions": "Acties",
+    "deletedBy": "Door {name}, {time}",
+    "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
+    "restore": "Terugzetten",
+    "restoreItem": "{title} terugzetten",
+    "restoring": "Terugzetten…",
+    "deleteForever": "Definitief verwijderen",
+    "emptyTrash": "Prullenbak legen",
+    "emptying": "Legen…",
+    "keptNote": "Items worden na 30 dagen definitief verwijderd.",
+    "ownerOnlyNote": "Alleen de eigenaar kan items definitief verwijderen.",
+    "empty": "De prullenbak is leeg.",
+    "deleteForeverItem": "{title} definitief verwijderen",
+    "deleteForeverTitle": "‘{title}’ definitief verwijderen?",
+    "emptyTitle": "{count, plural, one {# item} other {# items}} definitief verwijderen?",
+    "cannotUndo": "Dit kan niet ongedaan worden gemaakt.",
+    "restoredToast": "Teruggezet.",
+    "deletedForeverToast": "Definitief verwijderd.",
+    "emptiedToast": "Prullenbak geleegd.",
+    "restoreFailed": "Terugzetten mislukt. Probeer het opnieuw."
   },
   "contentDocumentForm": {
     "show": "Tonen",

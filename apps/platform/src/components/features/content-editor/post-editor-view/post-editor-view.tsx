@@ -34,7 +34,7 @@ export const PostEditorView = ({
     >
       <PageStack className={postEditorViewVariants()}>
         <BackLink href={links.back.href}>{links.back.label}</BackLink>
-        <PostEditorHeader links={links} />
+        <PostEditorHeader links={links} moveToTrash={actions.moveToTrash} />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}

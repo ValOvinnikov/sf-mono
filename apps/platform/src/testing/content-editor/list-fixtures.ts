@@ -6,6 +6,7 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
@@ -19,6 +20,7 @@ import type {
   TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';
@@ -28,6 +30,12 @@ const contentListFaker = createMockFaker(8414);
 export const MOCK_CONTENT_LIST_PATH = '/dashboard/content/links';
 export const MOCK_NEW_DOCUMENT_ID = contentListFaker.string.uuid();
 export const MOCK_COPY_DOCUMENT_ID = contentListFaker.string.uuid();
+export const MOCK_TRASH_COUNT = contentListFaker.number.int({ min: 2, max: 9 });
+
+export const mockContentTrashLink = (): TContentTrashLink => ({
+  count: MOCK_TRASH_COUNT,
+  href: adminRoutes.dashboardContent(CONTENT_SECTION.TRASH),
+});
 
 export const mockContentDocumentHref = (id = MOCK_CONTENT_DOCUMENT_ID) =>
   `${MOCK_CONTENT_LIST_PATH}/${id}`;

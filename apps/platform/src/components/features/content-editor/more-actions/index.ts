@@ -1,1 +1,1 @@
-export { MoreActions } from './more-actions';
+export { MoreActions, type TMoreActionsProps } from './more-actions';

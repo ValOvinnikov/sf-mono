@@ -78,7 +78,12 @@ export const ContentEditorView = ({
         <PageHeader
           title={<DocumentTitle listHref={back.href} />}
           badges={<DocumentStatusBadge />}
-          actions={<EditorHeaderActions />}
+          actions={
+            <EditorHeaderActions
+              moveToTrash={actions.moveToTrash}
+              listHref={back.href}
+            />
+          }
         />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
