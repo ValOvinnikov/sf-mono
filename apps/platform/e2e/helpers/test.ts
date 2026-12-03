@@ -1,6 +1,12 @@
 import { E2E_ENV } from '@platform/constants/e2e-env';
-import { test as base, expect, type Page } from '@playwright/test';
+import {
+  test as base,
+  expect,
+  type BrowserContext,
+  type Page,
+} from '@playwright/test';
 import { buildAppCookies } from '@shinefold/auth/sessions/app-cookies';
+import type { TMaybeUndefined } from '@shinefold/config';
 import {
   AUTH_APP,
   REQUEST_HEADER,
@@ -30,36 +36,61 @@ const chooseTenant = async (page: Page, domain: string) => {
   await expect(page.getByText(OWNER_HOME.description)).toBeVisible();
 };
 
+export const requireBaseUrl = (baseURL: TMaybeUndefined<string>) => {
+  if (!baseURL) {
+    throw new Error('PLATFORM_E2E_URL is not set.');
+  }
+  return baseURL;
+};
+
+// Vercel answers the header with a bypass cookie, so later requests need no header and third-party fetches never carry one.
+export const passVercelProtection = async (
+  context: BrowserContext,
+  baseURL: TMaybeUndefined<string>,
+) => {
+  const secret = process.env[E2E_ENV.VERCEL_AUTOMATION_BYPASS_SECRET];
+  if (secret && baseURL) {
+    await context.request.get(baseURL, {
+      headers: {
+        [REQUEST_HEADER.VERCEL_PROTECTION_BYPASS]: secret,
+        [REQUEST_HEADER.VERCEL_SET_BYPASS_COOKIE]:
+          VERCEL_BYPASS_COOKIE.SAME_SITE_LAX,
+      },
+    });
+  }
+};
+
+export const addSessionCookie = async (
+  context: BrowserContext,
+  baseURL: string,
+  sessionToken: string,
+) => {
+  const isSecure = new URL(baseURL).protocol === SECURE_PROTOCOL;
+  const { name } = buildAppCookies(AUTH_APP.PLATFORM, isSecure).sessionToken;
+  await context.addCookies([
+    {
+      name,
+      value: sessionToken,
+      url: baseURL,
+      secure: isSecure,
+      httpOnly: true,
+    },
+  ]);
+};
+
 export const test = base.extend<TQaFixtures>({
-  // Vercel answers the header with a bypass cookie, so later requests need no header and third-party fetches never carry one.
   passVercelProtection: [
     async ({ context, baseURL }, provide) => {
-      const secret = process.env[E2E_ENV.VERCEL_AUTOMATION_BYPASS_SECRET];
-      if (secret && baseURL) {
-        await context.request.get(baseURL, {
-          headers: {
-            [REQUEST_HEADER.VERCEL_PROTECTION_BYPASS]: secret,
-            [REQUEST_HEADER.VERCEL_SET_BYPASS_COOKIE]:
-              VERCEL_BYPASS_COOKIE.SAME_SITE_LAX,
-          },
-        });
-      }
+      await passVercelProtection(context, baseURL);
       await provide();
     },
     { auto: true },
   ],
   signIn: async ({ context, baseURL }, provide) => {
-    if (!baseURL) {
-      throw new Error('PLATFORM_E2E_URL is not set.');
-    }
-    const isSecure = new URL(baseURL).protocol === SECURE_PROTOCOL;
-    const { name } = buildAppCookies(AUTH_APP.PLATFORM, isSecure).sessionToken;
-
-    await provide(async (value) => {
-      await context.addCookies([
-        { name, value, url: baseURL, secure: isSecure, httpOnly: true },
-      ]);
-    });
+    const url = requireBaseUrl(baseURL);
+    await provide((sessionToken) =>
+      addSessionCookie(context, url, sessionToken),
+    );
   },
   openOwnerDashboard: async ({ page, signIn }, provide) => {
     await provide(async ({ domain, sessionToken }) => {
