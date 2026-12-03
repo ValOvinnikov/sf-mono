@@ -233,9 +233,9 @@ test files found" and exits 0. **A test that reads a file from disk must
 import it or have its path in `test-full`**: `readFileSync` is invisible to
 the import graph, so a PR changing only that file would run none of the
 tests that check it. Import CSS or source as text with `?raw` (the shared
-preset passes `?raw` CSS through), or read a package's sources through
-`import.meta.glob` with `query: '?raw'`, as `@shinefold/email`'s client-safe
-entry-point guard does. `--changed` reaches every affected workspace's `test`
+preset passes `?raw` CSS through), or import the modules whose sources it
+reads, as `@shinefold/email`'s client-safe entry-point guard imports each
+entry point it walks. `--changed` reaches every affected workspace's `test`
 script, and `@shinefold/eslint-config`'s `node --test` rejects it; that is
 safe only because nothing makes that package affected except a `configs/**`
 change, which sets `test-full`. Vitest's own `forceRerunTriggers`

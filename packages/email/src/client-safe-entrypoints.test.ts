@@ -1,41 +1,32 @@
-import { readFileSync } from 'node:fs';
-import { dirname, relative, resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { TMaybeNull } from '@shinefold/config/types';
 import { hasLength, isNull, isUndefined } from '@shinefold/utils/primitives';
 
+import * as html from './html';
+import * as tenantTemplates from './templates/tenant';
+import * as validation from './validation';
+
 const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SRC_ROOT = resolve(PACKAGE_ROOT, 'src');
 
-const SOURCES = import.meta.glob<string>(['./**/*.ts', '!./**/*.test.ts'], {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-
-function sourceKey(file: string): string {
-  return `./${relative(SRC_ROOT, file)}`;
-}
-
-function sourceOf(file: string): string {
-  const source = SOURCES[sourceKey(file)];
-  if (isUndefined(source)) {
-    throw new Error(`${file} is not a source file of @shinefold/email`);
-  }
-  return source;
-}
+const IMPORTED_ENTRYPOINTS = {
+  './html': html,
+  './templates/tenant': tenantTemplates,
+  './validation': validation,
+};
 
 const FORBIDDEN_SPECIFIERS = ['server-only', 'resend'];
 
-function readClientSafeEntrypoints(): string[] {
+function readClientSafeExports(): [string, string][] {
   const manifest = JSON.parse(
     readFileSync(resolve(PACKAGE_ROOT, 'package.json'), 'utf8'),
   ) as { exports: Record<string, string> };
 
-  return Object.entries(manifest.exports)
-    .filter(([specifier]) => specifier !== '.')
-    .map(([, entryPath]) => resolve(PACKAGE_ROOT, entryPath));
+  return Object.entries(manifest.exports).filter(
+    ([specifier]) => specifier !== '.',
+  );
 }
 
 function extractSpecifiers(source: string): string[] {
@@ -76,7 +67,7 @@ function toFilePath(modulePath: string): string {
     return modulePath;
   }
   const asFile = `${modulePath}.ts`;
-  if (sourceKey(asFile) in SOURCES) {
+  if (existsSync(asFile)) {
     return asFile;
   }
   return resolve(modulePath, 'index.ts');
@@ -97,7 +88,7 @@ function collectModuleGraph(entryFile: string): {
     }
     internal.add(current);
 
-    const source = sourceOf(current);
+    const source = readFileSync(current, 'utf8');
     for (const specifier of extractSpecifiers(source)) {
       const modulePath = toModulePath(specifier, current);
       if (isNull(modulePath)) {
@@ -112,10 +103,19 @@ function collectModuleGraph(entryFile: string): {
 }
 
 describe('every client-safe entrypoint declared in package.json', () => {
-  const entrypoints = readClientSafeEntrypoints();
+  const clientSafeExports = readClientSafeExports();
+  const entrypoints = clientSafeExports.map(([, entryPath]) =>
+    resolve(PACKAGE_ROOT, entryPath),
+  );
 
   it('declares at least one client-safe entrypoint to check', () => {
     expect(entrypoints.length).toBeGreaterThan(0);
+  });
+
+  it('imports every one, so a change anywhere in their graph selects this guard', () => {
+    expect(Object.keys(IMPORTED_ENTRYPOINTS)).toEqual(
+      clientSafeExports.map(([specifier]) => specifier),
+    );
   });
 
   it.each(entrypoints)(
