@@ -69,7 +69,12 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
         <ContentUpdatedAt updatedAt={updatedAt} />
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
-        <ContentRowMenu target={target} documentId={id} title={shownTitle} />
+        <ContentRowMenu
+          target={target}
+          documentId={id}
+          title={shownTitle}
+          status={status}
+        />
       </DataTableShell.Cell>
     </DataTableShell.Row>
   );

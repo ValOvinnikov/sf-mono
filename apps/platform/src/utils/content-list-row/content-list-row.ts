@@ -2,9 +2,9 @@ import type { TContentDocumentStatus } from '@platform/constants/content-editor'
 import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
+import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
 import { storedMoment } from '@platform/utils/local-date-time/local-date-time';
 import {
-  isLocaleIsoCode,
   LOCALE_ISO_CODES,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
@@ -69,10 +69,10 @@ export const toContentListRows = (
 
   return sortBy(
     rows.map((row) => {
-      const language =
-        row.language && isLocaleIsoCode(row.language)
-          ? row.language
-          : contentLanguages.defaultLanguage;
+      const language = contentRowLanguage(
+        row.language,
+        contentLanguages.defaultLanguage,
+      );
       const publishedAt = storedMoment(
         row.values?.[CONTENT_LIST_VALUE.PUBLISHED_AT],
       );

@@ -1,5 +1,6 @@
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
 import { loadContentList } from '@platform/server/content-editor/load-content-list';
+import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
 import type {
   TContentListQuery,
   TContentListTarget,
@@ -10,20 +11,26 @@ export type TContentListPageProps = {
   tenant: TPlatformTenant;
   target: TContentListTarget;
   query: TContentListQuery;
+  trashPath: string;
 };
 
 export const ContentListPage = async ({
   tenant,
   target,
   query,
+  trashPath,
 }: TContentListPageProps) => {
-  const list = await loadContentList(tenant, target, query);
+  const [list, trashCount] = await Promise.all([
+    loadContentList(tenant, target, query),
+    loadContentTrashCount(tenant.id),
+  ]);
 
   return (
     <ContentListView
       target={target}
       query={{ ...query, page: list.page }}
       list={list}
+      trash={{ count: trashCount, href: trashPath }}
     />
   );
 };

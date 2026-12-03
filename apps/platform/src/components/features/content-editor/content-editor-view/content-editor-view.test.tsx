@@ -13,6 +13,7 @@ import {
 } from '@platform/constants/content-editor';
 import { useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
+import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import type {
   TPublishContent,
   TPublishContentResult,
@@ -24,6 +25,7 @@ import {
   mockLoadContentDraft,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
+  MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
@@ -40,6 +42,7 @@ import {
   MOCK_REDIRECT_SOURCE,
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
+import { MOCK_TRASH_SUCCESS } from '@platform/testing/content-editor/trash-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
   act,
@@ -56,6 +59,7 @@ import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
+import type { Mock } from 'vitest';
 
 import { ContentEditorView } from './content-editor-view';
 
@@ -93,6 +97,8 @@ const MOCK_BACK = {
   label: messages.contentEditor.sections.links.name,
 };
 const LEAVE_DIALOG_NAME = { name: messages.leavePageDialog.title };
+const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
+const DELETE_NAME = { name: messages.contentEditor.trash.deleteButton };
 const { push } = vi.mocked(useRouter)();
 
 type TSetupOptions = {
@@ -100,6 +106,7 @@ type TSetupOptions = {
   status?: TContentDocumentStatus;
   saveDraft?: TSaveContentDraft;
   publishContent?: TPublishContent;
+  moveToTrash?: () => Promise<TContentTrashResult>;
   archivedAt?: Date;
 };
 
@@ -113,6 +120,7 @@ const setup = ({
   status = CONTENT_DOCUMENT_STATUS.PUBLISHED,
   saveDraft = mockSaveContentDraft(),
   publishContent = mockPublishContent(),
+  moveToTrash,
   archivedAt,
 }: TSetupOptions = {}) =>
   renderView({
@@ -120,6 +128,7 @@ const setup = ({
     actions: {
       saveDraft,
       publishContent,
+      moveToTrash,
       loadDraft: mockLoadContentDraft(),
       createContent: mockCreateContentDocument(),
     },
@@ -180,6 +189,53 @@ describe(`<${ContentEditorView.name}/>`, () => {
     const notice = screen.getByText(messages.archivedTenantNotice.title);
 
     expect(notice).toBeInTheDocument();
+  });
+
+  describe('with its more actions', () => {
+    let user: UserEvent;
+    let moveToTrash: Mock<() => Promise<TContentTrashResult>>;
+
+    beforeEach(() => {
+      user = userEvent.setup();
+      moveToTrash = vi.fn().mockResolvedValue(MOCK_TRASH_SUCCESS);
+    });
+
+    it('moves the document to the trash and returns to the list', async () => {
+      setup({ moveToTrash });
+      const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
+
+      await user.click(moreActions);
+      const deleteItem = await screen.findByRole('menuitem', DELETE_NAME);
+      await user.click(deleteItem);
+      const dialog = await screen.findByRole('alertdialog');
+      const confirm = within(dialog).getByRole('button', DELETE_NAME);
+      await user.click(confirm);
+
+      expect(moveToTrash).toHaveBeenCalledOnce();
+      await waitForExpect(() => {
+        expect(push).toHaveBeenCalledWith(MOCK_BACK.href);
+      });
+    });
+
+    it('offers none on an archived site', () => {
+      setup({ moveToTrash, archivedAt: new Date(0) });
+      const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
+
+      expect(moreActions).not.toBeInTheDocument();
+    });
+
+    it.each(['settings_site', 'page_home'])(
+      'offers none for %s, which cannot be deleted',
+      (type) => {
+        setup({
+          moveToTrash,
+          document: { _id: MOCK_CONTENT_DOCUMENT_ID, _type: type },
+        });
+        const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
+
+        expect(moreActions).not.toBeInTheDocument();
+      },
+    );
   });
 
   describe('for an automatic redirect', () => {

@@ -9,6 +9,7 @@ import {
 } from '@platform/constants/content-section-editors';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
+import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
@@ -61,6 +62,12 @@ export const ContentEditorPage = async ({
       publishContent: publishContentAction.bind(null, id, section, documentId),
       loadDraft: loadContentDraftAction.bind(null, id, section, documentId),
       createContent: createContentDocumentAction.bind(null, id, section),
+      moveToTrash: moveContentDocumentToTrashAction.bind(
+        null,
+        id,
+        section,
+        documentId,
+      ),
     },
     context,
     references: { tenantId: id, documents: referencedDocuments },
