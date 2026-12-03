@@ -89,7 +89,7 @@ const REQUIRED_KEYS = unique([
   ...flatMap(values(FORM_SECTION_EDITORS), ({ types }) =>
     types.flatMap(typeKeys),
   ),
-  ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
+  ...flatMap(values(FORM_SECTION_EDITORS), ({ types }) =>
     types.flatMap(referenceTargetTypes).map(contentModelCopy.typeTitle),
   ),
   ...values(CONTENT_RULE).map(contentModelCopy.rule),
