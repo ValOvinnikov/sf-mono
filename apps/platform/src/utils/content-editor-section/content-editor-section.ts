@@ -1,8 +1,8 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
-  CONTENT_SECTION,
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
-} from '@platform/constants/content-editor';
+} from '@platform/constants/content-section-editors';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { keys } from 'remeda';
 

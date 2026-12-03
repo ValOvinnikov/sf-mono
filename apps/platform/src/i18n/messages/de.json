@@ -3182,6 +3182,14 @@
         "noMatches": "Keine Links passen zu „{search}“.",
         "noFilterMatches": "Keine Links passen zu diesem Filter."
       },
+      "redirects": {
+        "name": "Weiterleitungen",
+        "description": "Alte Adressen und wohin sie Leser schicken.",
+        "newAction": "Neue Weiterleitung",
+        "empty": "Noch keine Weiterleitungen.",
+        "noMatches": "Keine Weiterleitungen passen zu „{search}“.",
+        "noFilterMatches": "Keine Weiterleitungen passen zu diesem Filter."
+      },
       "site-details": {
         "name": "Website-Details",
         "description": "Name, Währung und Preisformulierung deiner Website."
@@ -3248,7 +3256,8 @@
       "uploadedOn": "Hochgeladen",
       "uploadedBy": "{date}, von {name}",
       "backToMedia": "Zurück zu Medien"
-    }
+    },
+    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3291,6 +3300,18 @@
       "page_tag": "Schlagwortseite",
       "page_privacyDocument": "Datenschutzdokument",
       "page_legalDocument": "Rechtliches Dokument"
+    },
+    "columnFrom": "Von",
+    "columnTo": "Nach",
+    "columnAdded": "Hinzugefügt",
+    "prefixAddress": "{address}/…",
+    "automatic": "Automatisch",
+    "addedAutomatically": "als die Seite umzog, {date}",
+    "addedBy": "Von {name}, {date}",
+    "readOnly": "Schreibgeschützt",
+    "redirectKinds": {
+      "PERMANENT": "Dauerhaft",
+      "TEMPORARY": "Vorübergehend"
     }
   },
   "contentDocumentForm": {
@@ -3553,6 +3574,43 @@
         "openInNewTab": {
           "label": "In neuem Tab öffnen",
           "help": "Öffnet den Link in einem neuen Browser-Tab, statt die Seite zu verlassen."
+        }
+      }
+    },
+    "redirect": {
+      "title": "Weiterleitung",
+      "fields": {
+        "language": {
+          "label": "Sprache",
+          "help": "Die Sprache, deren Adressen diese Weiterleitung abdeckt."
+        },
+        "source": {
+          "label": "Von",
+          "help": "Die alte Adresse, beginnend mit /."
+        },
+        "destination": {
+          "label": "Nach",
+          "help": "Wohin Leser geschickt werden, beginnend mit /."
+        },
+        "isPrefix": {
+          "label": "Unterseiten einschließen",
+          "help": "Leitet auch jede Adresse unter der alten weiter und behält den Rest des Pfads."
+        },
+        "status": {
+          "label": "Art",
+          "help": "Dauerhaft sagt Suchmaschinen, dass die Seite endgültig umgezogen ist.",
+          "options": {
+            "PERMANENT": "Dauerhaft",
+            "TEMPORARY": "Vorübergehend"
+          }
+        },
+        "description": {
+          "label": "Notizen",
+          "help": "Warum es diese Weiterleitung gibt. Nur du siehst das."
+        },
+        "isAutomatic": {
+          "label": "Automatisch",
+          "help": "Entstanden, als eine veröffentlichte Seite umgezogen ist."
         }
       }
     },

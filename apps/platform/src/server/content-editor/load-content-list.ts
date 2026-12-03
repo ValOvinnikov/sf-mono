@@ -1,11 +1,10 @@
 import 'server-only';
 
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
-  CONTENT_SECTION,
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
-} from '@platform/constants/content-editor';
-import { CONTENT_LIST_VALUES_BY_TYPE } from '@platform/constants/content-type-values';
+} from '@platform/constants/content-section-editors';
 import { contentTitlePathsByType } from '@platform/utils/content-document-title/content-document-title';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import {
@@ -17,6 +16,7 @@ import type {
   TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
 import { toContentListRows } from '@platform/utils/content-list-row/content-list-row';
+import { contentListValuesByType } from '@platform/utils/content-list-values/content-list-values';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { queries } from '@shinefold/db';
@@ -57,7 +57,7 @@ export const loadContentList = async (
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
       contentTitlePathsByType(CONTENT_SECTION_EDITORS[section].types),
-      CONTENT_LIST_VALUES_BY_TYPE,
+      contentListValuesByType(section),
       contentLanguages,
     ),
     loadTopicTitles(tenant.id, section),

@@ -1,5 +1,6 @@
 import { ContentListRow } from '@platform/components/features/content-editor/content-list-view/components/content-list-row/content-list-row';
 import { ContentListToolbar } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
+import { RedirectListRow } from '@platform/components/features/content-editor/content-list-view/components/redirect-list-row/redirect-list-row';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
@@ -38,6 +39,25 @@ export const ContentListTable = ({
   const { section, listPath } = target;
   const hasKind = section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = section === CONTENT_SECTION.POSTS;
+  const isRedirects = section === CONTENT_SECTION.REDIRECTS;
+  const kindColumn = { key: CONTENT_LIST_COLUMN.KIND, label: t('columnKind') };
+  const sectionColumns = isRedirects
+    ? [
+        { key: CONTENT_LIST_COLUMN.FROM, label: t('columnFrom') },
+        { key: CONTENT_LIST_COLUMN.TO, label: t('columnTo') },
+        kindColumn,
+        { key: CONTENT_LIST_COLUMN.ADDED, label: t('columnAdded') },
+      ]
+    : [
+        { key: CONTENT_LIST_COLUMN.TITLE, label: t('columnTitle') },
+        { key: CONTENT_LIST_COLUMN.STATUS, label: t('columnStatus') },
+        ...(hasKind ? [kindColumn] : []),
+        ...(hasTopic
+          ? [{ key: CONTENT_LIST_COLUMN.TOPIC, label: t('columnTopic') }]
+          : []),
+        { key: CONTENT_LIST_COLUMN.LANGUAGES, label: t('columnLanguages') },
+        { key: CONTENT_LIST_COLUMN.UPDATED, label: t('columnUpdated') },
+      ];
   const range = toPageRange({
     page,
     pageSize: CONTENT_LIST_PAGE_SIZE,
@@ -56,25 +76,20 @@ export const ContentListTable = ({
       })}
       isStacked={true}
       columns={[
-        { key: CONTENT_LIST_COLUMN.TITLE, label: t('columnTitle') },
-        { key: CONTENT_LIST_COLUMN.STATUS, label: t('columnStatus') },
-        ...(hasKind
-          ? [{ key: CONTENT_LIST_COLUMN.KIND, label: t('columnKind') }]
-          : []),
-        ...(hasTopic
-          ? [{ key: CONTENT_LIST_COLUMN.TOPIC, label: t('columnTopic') }]
-          : []),
-        { key: CONTENT_LIST_COLUMN.LANGUAGES, label: t('columnLanguages') },
-        { key: CONTENT_LIST_COLUMN.UPDATED, label: t('columnUpdated') },
+        ...sectionColumns,
         {
           key: CONTENT_LIST_COLUMN.ACTIONS,
           label: t('columnActions'),
           isLabelHidden: true,
         },
       ]}
-      renderRow={(row) => (
-        <ContentListRow key={row.id} row={row} target={target} />
-      )}
+      renderRow={(row) =>
+        isRedirects ? (
+          <RedirectListRow key={row.id} row={row} target={target} />
+        ) : (
+          <ContentListRow key={row.id} row={row} target={target} />
+        )
+      }
     >
       <DataTableShell.Toolbar>
         <ContentListToolbar

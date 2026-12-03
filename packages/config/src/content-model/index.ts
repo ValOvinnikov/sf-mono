@@ -1,4 +1,5 @@
 export * from './built-in';
+export * from './documents/redirect/automatic-redirect';
 export * from './fields';
 export * from './format';
 export * from './landing-redirects';

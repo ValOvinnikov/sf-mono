@@ -1,10 +1,9 @@
-import {
-  REDIRECT_IS_AUTOMATIC_FIELD,
-  REDIRECT_SOURCE_FIELD,
-} from '@shinefold/config/content-model/fields';
+import { REDIRECT_SOURCE_FIELD } from '@shinefold/config/content-model/fields';
 import type { TFieldScope } from '@shinefold/config/content-model/format';
 import { routes } from '@shinefold/config/routes';
 import { isString } from '@shinefold/utils/primitives';
+
+import { isAutomaticRedirectDocument } from './automatic-redirect';
 
 const SITE_PATH = /^\/(?:[^\s/?#]+(?:\/[^\s/?#]+)*)?$/;
 
@@ -20,4 +19,4 @@ export const isDestinationOtherThanSource = ({
 }: TFieldScope): boolean => !value || value !== document[REDIRECT_SOURCE_FIELD];
 
 export const isAutomaticRedirect = ({ document }: TFieldScope): boolean =>
-  document[REDIRECT_IS_AUTOMATIC_FIELD] === true;
+  isAutomaticRedirectDocument(document);

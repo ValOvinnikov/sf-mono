@@ -1,14 +1,14 @@
 'use server';
 
-import {
-  CONTENT_EDITOR_LOG,
-  CONTENT_SECTION_EDITORS,
-  type TEditableContentSection,
-} from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import {
   CONTENT_PUBLISH_REFUSAL,
   type TContentPublishRefusal,
 } from '@platform/constants/content-publish';
+import {
+  CONTENT_SECTION_EDITORS,
+  type TEditableContentSection,
+} from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';

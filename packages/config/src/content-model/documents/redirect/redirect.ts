@@ -5,6 +5,7 @@ import {
   REDIRECT_IS_AUTOMATIC_FIELD,
   REDIRECT_IS_PREFIX_FIELD,
   REDIRECT_SOURCE_FIELD,
+  REDIRECT_STATUS_FIELD,
 } from '@shinefold/config/content-model/fields';
 import {
   contentType,
@@ -75,7 +76,7 @@ export const redirectType = contentType({
       ],
     }),
     field.boolean(REDIRECT_IS_PREFIX_FIELD, { default: false }),
-    field.string('status', {
+    field.string(REDIRECT_STATUS_FIELD, {
       options: REDIRECT_STATUS,
       display: FIELD_DISPLAY.RADIO,
       default: REDIRECT_STATUS.PERMANENT,

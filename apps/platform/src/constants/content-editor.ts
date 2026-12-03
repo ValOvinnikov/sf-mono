@@ -1,9 +1,4 @@
-import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
-import {
-  FIELD_KIND,
-  PERSON_TYPE,
-  POST_PAGE_TYPE,
-} from '@shinefold/config/constants';
+import { FIELD_KIND } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 
@@ -19,17 +14,12 @@ export const CONTENT_SECTION = {
   PEOPLE: 'people',
   REUSABLE_BLOCKS: 'reusable-blocks',
   LINKS: 'links',
+  REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',
   TRASH: 'trash',
 } as const;
 
 export type TContentSection = TValueOf<typeof CONTENT_SECTION>;
-
-export const CONTENT_EDITOR_VIEW = {
-  STANDARD: 'STANDARD',
-} as const;
-
-type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
 
 export const CONTENT_DOCUMENT_STATUS = {
   DRAFT: 'DRAFT',
@@ -62,48 +52,6 @@ export const CONTENT_FIELD_KIND = {
 } as const;
 
 export type TContentFieldKind = TValueOf<typeof CONTENT_FIELD_KIND>;
-
-type TContentSectionEditor = {
-  types: readonly string[];
-  view: TContentEditorView;
-};
-
-export const CONTENT_SECTION_EDITORS = {
-  [CONTENT_SECTION.PAGES]: {
-    types: PAGE_TREE_TYPES,
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.POSTS]: {
-    types: [POST_PAGE_TYPE],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.TOPICS]: {
-    types: ['blog_topic'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.TAGS]: {
-    types: ['blog_tag'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.PEOPLE]: {
-    types: [PERSON_TYPE],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.REUSABLE_BLOCKS]: {
-    types: ['block_faq', 'block_testimonial', 'block_feature'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.LINKS]: {
-    types: ['link'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.SITE_DETAILS]: {
-    types: ['settings_site'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-} as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
-
-export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
 
 export const CONTENT_FIELD_LOCK = {
   NOT_ON_PLAN: 'NOT_ON_PLAN',

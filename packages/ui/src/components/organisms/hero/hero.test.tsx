@@ -94,8 +94,11 @@ describe(`<${Hero.name}/>`, () => {
       setup();
     });
 
-    it('renders the title as a heading carrying the title id', () => {
-      const heading = screen.getByRole('heading', { name: MOCK_POST_TITLE });
+    it('renders the title as a level-1 heading carrying the title id', () => {
+      const heading = screen.getByRole('heading', {
+        level: 1,
+        name: MOCK_POST_TITLE,
+      });
 
       expect(heading).toBeVisible();
       expect(heading).toHaveAttribute('id', MOCK_TITLE_ID);
@@ -125,6 +128,17 @@ describe(`<${Hero.name}/>`, () => {
 
       expect(slot).not.toBeInTheDocument();
     });
+  });
+
+  it('renders the title at the given heading level', () => {
+    setup({ headingLevel: 2 });
+
+    const heading = screen.getByRole('heading', {
+      level: 2,
+      name: MOCK_POST_TITLE,
+    });
+
+    expect(heading).toBeVisible();
   });
 
   it('draws the title pieces as one heading with the highlight inside it', () => {
@@ -248,7 +262,7 @@ describe(`<${Hero.name}/>`, () => {
 
     const overlay = screen.getByTestId(HERO_TEST_ID.OVERLAY);
 
-    expect(overlay).toHaveAttribute('aria-hidden', 'true');
+    expect(overlay).toHaveAttribute('aria-hidden', String(true));
   });
 
   it.each([HERO_VARIANT.SPLIT, HERO_VARIANT.STACKED])(

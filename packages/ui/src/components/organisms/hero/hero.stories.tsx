@@ -13,6 +13,7 @@ import { Avatar } from '@shinefold/ui/components/atoms/avatar';
 import { Icon } from '@shinefold/ui/components/atoms/icon';
 import { TextLink } from '@shinefold/ui/components/atoms/text-link';
 import { ShareLink } from '@shinefold/ui/components/molecules/share-link';
+import { HEADING_LEVELS } from '@shinefold/ui/lib/react';
 import { EveryBrandBand } from '@shinefold/ui/testing/brand-bands';
 import { MOCK_BRIGHT_PHOTO_URL } from '@shinefold/ui/testing/fixtures';
 import {
@@ -121,6 +122,10 @@ const meta = {
     tone: {
       control: 'select',
       options: keys(BRAND_VARIANT),
+    },
+    headingLevel: {
+      control: 'select',
+      options: HEADING_LEVELS,
     },
   },
   args: {

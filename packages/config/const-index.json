@@ -10470,6 +10470,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "redirects": [
+      {
+        "ref": "CONTENT_SECTION.REDIRECTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "site-details": [
       {
         "ref": "CONTENT_SECTION.SITE_DETAILS",
@@ -10481,14 +10489,6 @@
     "trash": [
       {
         "ref": "CONTENT_SECTION.TRASH",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
-      }
-    ],
-    "STANDARD": [
-      {
-        "ref": "CONTENT_EDITOR_VIEW.STANDARD",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -10832,6 +10832,36 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "FROM": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.FROM",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "TO": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.TO",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "ADDED": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.ADDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "PAGE_TREE_GROUP.ADDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-tree",
+        "file": "apps/platform/src/constants/page-tree.ts"
+      }
+    ],
     "KIND": [
       {
         "ref": "CONTENT_LIST_COLUMN.KIND",
@@ -10892,6 +10922,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-publish",
         "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "STANDARD": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.STANDARD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
       }
     ],
     "PUBLISHED_AT": [
@@ -12816,14 +12854,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/owner-access",
         "file": "apps/platform/src/constants/owner-access.ts"
-      }
-    ],
-    "ADDED": [
-      {
-        "ref": "PAGE_TREE_GROUP.ADDED",
-        "scope": "app:platform",
-        "from": "@platform/constants/page-tree",
-        "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
     "LEGAL": [

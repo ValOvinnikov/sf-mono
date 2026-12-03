@@ -12,7 +12,9 @@ export const CONTENT_LIST_VALUE = {
   TOPIC_ID: 'TOPIC_ID',
 } as const;
 
-export const CONTENT_LIST_VALUES_BY_TYPE = {
+export const CONTENT_LIST_VALUES_BY_TYPE: Readonly<
+  Record<string, Record<string, TContentListValue>>
+> = {
   [POST_PAGE_TYPE]: {
     [CONTENT_LIST_VALUE.PUBLISHED_AT]: {
       path: POST_PUBLISHED_AT_FIELD,
@@ -23,7 +25,7 @@ export const CONTENT_LIST_VALUES_BY_TYPE = {
       copy: CONTENT_COPY.DRAFT,
     },
   },
-} as const satisfies Record<string, Record<string, TContentListValue>>;
+};
 
 export const DUPLICATE_CLEARED_FIELDS_BY_TYPE: Readonly<
   Record<string, readonly string[]>

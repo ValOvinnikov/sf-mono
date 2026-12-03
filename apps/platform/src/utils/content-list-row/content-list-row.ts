@@ -14,6 +14,11 @@ import type { TContentListRowWithValues } from '@shinefold/db/queries/content-do
 import { isString } from '@shinefold/utils/primitives';
 import { groupByProp, isDefined, sortBy } from 'remeda';
 
+type TListDetails = Pick<
+  TContentListRowWithValues,
+  'createdAt' | 'updatedByName' | 'values'
+>;
+
 export type TContentListRow = {
   id: string;
   type: string;
@@ -24,7 +29,7 @@ export type TContentListRow = {
   href: string;
   publishedAt?: Date;
   topicTitle?: string;
-};
+} & Partial<TListDetails>;
 
 export type TContentListLanguages = {
   defaultLanguage: TLocaleIsoCode;
@@ -33,7 +38,7 @@ export type TContentListLanguages = {
 
 type TListableRow = TContentDocumentListRow &
   Pick<TContentListRowWithValues, 'missingLanguages'> &
-  Partial<Pick<TContentListRowWithValues, 'values'>>;
+  Partial<TListDetails>;
 
 const rowLanguages = (
   row: TListableRow,
@@ -89,6 +94,9 @@ export const toContentListRows = (
           contentLanguages,
         ),
         updatedAt: row.updatedAt,
+        createdAt: row.createdAt,
+        updatedByName: row.updatedByName,
+        values: row.values,
         href: documentHref(row.id),
         ...(publishedAt && { publishedAt }),
         ...(topicTitle && { topicTitle }),

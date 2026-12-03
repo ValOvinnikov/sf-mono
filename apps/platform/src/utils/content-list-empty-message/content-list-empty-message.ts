@@ -1,4 +1,4 @@
-import type { TEditableContentSection } from '@platform/constants/content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 
 type TContentListEmptiness = {

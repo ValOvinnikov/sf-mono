@@ -26,7 +26,7 @@ export const ContentField = ({
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
   const copy = useContentFieldCopy(state);
   const t = useTranslations('contentDocumentForm');
-  const { archivedNoticeId } = useContentDocumentForm();
+  const { readOnlyNoticeId } = useContentDocumentForm();
   const revealId = useRevealFocus(path);
 
   if (
@@ -64,7 +64,7 @@ export const ContentField = ({
         value={value}
         onChange={setValue}
         copy={copy}
-        access={{ isReadOnly, lockReason, describedBy: archivedNoticeId }}
+        access={{ isReadOnly, lockReason, describedBy: readOnlyNoticeId }}
         dependentFields={
           hasLength(dependents)
             ? dependents.map((name) => (

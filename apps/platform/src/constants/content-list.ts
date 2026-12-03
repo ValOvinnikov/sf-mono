@@ -1,8 +1,8 @@
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
-  type TEditableContentSection,
 } from '@platform/constants/content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
 import { TENANT_REFUSAL, TENANT_VISIBILITY } from '@platform/constants/tenant';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
@@ -55,6 +55,9 @@ export const CONTENT_DOCUMENT_LOG = {
 
 export const CONTENT_LIST_COLUMN = {
   TITLE: 'TITLE',
+  FROM: 'FROM',
+  TO: 'TO',
+  ADDED: 'ADDED',
   STATUS: 'STATUS',
   KIND: 'KIND',
   TOPIC: 'TOPIC',

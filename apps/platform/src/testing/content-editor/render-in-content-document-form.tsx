@@ -22,13 +22,13 @@ export const renderInContentDocumentForm = (
   ui: ReactNode,
   {
     document = mockLinkDocument(),
-    archivedNoticeId,
+    readOnlyNoticeId,
     references = mockContentReferences(),
     saveDraft = mockSaveContentDraft(),
     siteCurrency,
   }: {
     document?: TContentDocument;
-    archivedNoticeId?: string;
+    readOnlyNoticeId?: string;
     references?: TContentReferences;
     saveDraft?: TSaveContentDraft;
     siteCurrency?: TCurrency;
@@ -45,7 +45,7 @@ export const renderInContentDocumentForm = (
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={references}
       site={{ address: MOCK_TENANT_DOMAIN, currency: siteCurrency }}
-      archivedNoticeId={archivedNoticeId}
+      readOnlyNoticeId={readOnlyNoticeId}
     >
       {ui}
     </ContentDocumentFormProvider>,
