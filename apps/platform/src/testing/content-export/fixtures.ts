@@ -7,6 +7,10 @@ import {
   SANITY_EXPORT_FILE,
 } from '@platform/constants/content-export';
 import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
+import {
+  toExportAssetFolder,
+  toExportAssetId,
+} from '@platform/server/content-export/export-asset-id';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_JPEG_HEIGHT,
@@ -24,10 +28,13 @@ const MOCK_IMAGE_HASH = exportFaker.string.hexadecimal({
   casing: 'lower',
   prefix: '',
 });
-const IMAGE_FOLDER = `${SANITY_EXPORT_ASSET_KIND.IMAGE}s`;
+const IMAGE_FOLDER = toExportAssetFolder(SANITY_EXPORT_ASSET_KIND.IMAGE);
 
 const MOCK_EXPORT_IMAGE_FILENAME = `${MOCK_IMAGE_HASH}-${MOCK_JPEG_WIDTH}x${MOCK_JPEG_HEIGHT}.${DETECTED_IMAGE_TYPE.JPG}`;
-export const MOCK_EXPORT_IMAGE_ID = `${SANITY_EXPORT_ASSET_KIND.IMAGE}-${MOCK_IMAGE_HASH}-${MOCK_JPEG_WIDTH}x${MOCK_JPEG_HEIGHT}-${DETECTED_IMAGE_TYPE.JPG}`;
+export const MOCK_EXPORT_IMAGE_ID = toExportAssetId(
+  SANITY_EXPORT_ASSET_KIND.IMAGE,
+  MOCK_EXPORT_IMAGE_FILENAME,
+);
 const MOCK_EXPORT_IMAGE_URL = `${SANITY_EXPORT_ASSET_KIND.IMAGE}@file://./${IMAGE_FOLDER}/${MOCK_EXPORT_IMAGE_FILENAME}`;
 export const MOCK_EXPORT_ORIGINAL_FILENAME = exportFaker.system.commonFileName(
   DETECTED_IMAGE_TYPE.JPG,

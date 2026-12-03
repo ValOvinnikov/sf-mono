@@ -1,5 +1,3 @@
-import { pathToFileURL } from 'node:url';
-
 import { CONTENT_EXPORT_LOG } from '@platform/constants/content-export';
 import {
   planContentExport,
@@ -9,9 +7,13 @@ import {
   openContentExport,
   type TOpenContentExport,
 } from '@platform/server/content-export/open-content-export';
-import { readImportArguments } from '@platform/server/content-export/read-import-arguments';
+import {
+  readImportArguments,
+  type TImportArguments,
+} from '@platform/server/content-export/read-import-arguments';
 import { getPlatformTenant } from '@platform/server/tenants/get-platform-tenant';
 import { env } from '@platform/utils/env/env';
+import { isDirectRun } from '@platform/utils/is-direct-run/is-direct-run';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -56,48 +58,65 @@ const runImport = async (
   });
 };
 
+const resolveImportTenant = async ({
+  tenantId,
+  userId,
+}: TImportArguments): Promise<TMaybeUndefined<TPlatformTenant>> => {
+  const tenant = await getPlatformTenant(tenantId);
+  if (!tenant) {
+    refuse(CONTENT_EXPORT_LOG.TENANT_NOT_FOUND, { tenantId });
+    return undefined;
+  }
+  if (tenant.contentSource !== CONTENT_SOURCE.POSTGRES) {
+    refuse(CONTENT_EXPORT_LOG.TENANT_NOT_ON_POSTGRES, { tenantId });
+    return undefined;
+  }
+  if (userId && !(await queries.admins.getAdminByUserId(userId))) {
+    refuse(CONTENT_EXPORT_LOG.OPERATOR_NOT_FOUND, { userId });
+    return undefined;
+  }
+  return tenant;
+};
+
+const importFromArguments = async (parsed: TImportArguments): Promise<void> => {
+  const { tenantId, file, userId, isDryRun } = parsed;
+  const tenant = await resolveImportTenant(parsed);
+  if (!tenant) return;
+
+  let opened: TOpenContentExport;
+  try {
+    opened = await openContentExport(file);
+  } catch (error) {
+    refuse(CONTENT_EXPORT_LOG.FILE_UNREADABLE, {
+      tenantId,
+      ...toLoggableError(error),
+    });
+    return;
+  }
+  try {
+    await runImport(tenant, opened, isDryRun ? undefined : userId);
+  } finally {
+    await opened.close();
+  }
+};
+
 export const runContentExportImport = async (args: string[]): Promise<void> => {
   const parsed = readImportArguments(args);
   if (!parsed) {
     refuse(CONTENT_EXPORT_LOG.ARGUMENTS_INVALID);
     return;
   }
-  const { tenantId, file, userId, isDryRun } = parsed;
 
-  const tenant = await getPlatformTenant(tenantId);
-  if (!tenant) {
-    refuse(CONTENT_EXPORT_LOG.TENANT_NOT_FOUND, { tenantId });
-    return;
-  }
-  if (tenant.contentSource !== CONTENT_SOURCE.POSTGRES) {
-    refuse(CONTENT_EXPORT_LOG.TENANT_NOT_ON_POSTGRES, { tenantId });
-    return;
-  }
-  if (userId && !(await queries.admins.getAdminByUserId(userId))) {
-    refuse(CONTENT_EXPORT_LOG.OPERATOR_NOT_FOUND, { userId });
-    return;
-  }
-
-  const opened = await openContentExport(file).catch(() => undefined);
-  if (!opened) {
-    refuse(CONTENT_EXPORT_LOG.FILE_UNREADABLE, { tenantId });
-    return;
-  }
   try {
-    await runImport(tenant, opened, isDryRun ? undefined : userId);
+    await importFromArguments(parsed);
   } catch (error) {
     refuse(CONTENT_EXPORT_LOG.IMPORT_FAILED, {
-      tenantId,
+      tenantId: parsed.tenantId,
       ...toLoggableError(error),
     });
-  } finally {
-    await opened.close();
   }
 };
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+if (isDirectRun(import.meta.url)) {
   void runContentExportImport(process.argv.slice(2));
 }

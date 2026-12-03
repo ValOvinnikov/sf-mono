@@ -27,6 +27,7 @@ import {
 } from '@platform/testing/upload/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { okResult } from '@shinefold/utils';
+import { noop } from '@shinefold/utils/primitives';
 import { toDraftId } from '@shinefold/utils/sanity-document-id';
 import { put } from '@vercel/blob';
 
@@ -69,7 +70,6 @@ vi.mock('@platform/server/tenants/get-platform-tenant', () => ({
 vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
   buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
 }));
-vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/env/env');
 vi.mock(import('@vercel/blob'), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -94,6 +94,7 @@ const writeFlags = (file: string) => [
   `--user-id=${MOCK_USER_ID}`,
 ];
 const DRY_RUN_FLAG = '--dry-run';
+const MOCK_MISTYPED_DRY_RUN_FLAG = '--dryrun';
 
 const expectNothingWritten = () => {
   expect(put).not.toHaveBeenCalled();
@@ -237,50 +238,89 @@ describe(runContentExportImport, () => {
     expect(queryMocks.replaceContentDocument).toHaveBeenCalledTimes(2);
   });
 
-  it.each([
-    [
-      'an unknown tenant',
-      CONTENT_EXPORT_LOG.TENANT_NOT_FOUND,
-      () => vi.mocked(getPlatformTenant).mockResolvedValueOnce(undefined),
-    ],
-    [
-      'a tenant on Sanity',
-      CONTENT_EXPORT_LOG.TENANT_NOT_ON_POSTGRES,
-      () => vi.mocked(getPlatformTenant).mockResolvedValueOnce(mockTenant()),
-    ],
-    [
-      'a user who is not an operator',
-      CONTENT_EXPORT_LOG.OPERATOR_NOT_FOUND,
-      () => queryMocks.getAdminByUserId.mockResolvedValueOnce(undefined),
-    ],
-  ])('refuses %s and writes nothing', async (_scenario, event, arrange) => {
-    arrange();
+  it('logs a failure that happens before any write', async () => {
+    vi.mocked(getPlatformTenant).mockRejectedValueOnce(new Error());
 
     await runContentExportImport(writeFlags(written.file));
 
-    expect(logger.error).toHaveBeenCalledWith(event, expect.any(Object));
+    expect(
+      vi.mocked(logger.error).mock.calls.map(([logged]) => logged),
+    ).toEqual([CONTENT_EXPORT_LOG.IMPORT_FAILED]);
     expect(process.exitCode).toBe(1);
-    expectNothingWritten();
   });
 
-  it('refuses an unreadable file and writes nothing', async () => {
-    await runContentExportImport(writeFlags(`${written.file}.missing`));
+  it('still raises the content version when a write fails part-way', async () => {
+    queryMocks.replaceContentDocument.mockRejectedValueOnce(new Error());
 
-    expect(logger.error).toHaveBeenCalledWith(
-      CONTENT_EXPORT_LOG.FILE_UNREADABLE,
-      { tenantId: MOCK_TENANT.id },
+    await runContentExportImport(writeFlags(written.file));
+
+    expect(queryMocks.raiseTenantContentVersion).toHaveBeenCalledWith(
+      MOCK_TENANT.id,
     );
     expect(process.exitCode).toBe(1);
-    expectNothingWritten();
   });
 
-  it('refuses a real run with no operator to attribute it to', async () => {
-    await runContentExportImport(writeFlags(written.file).slice(0, 2));
+  it.each([
+    {
+      scenario: 'an unknown tenant',
+      event: CONTENT_EXPORT_LOG.TENANT_NOT_FOUND,
+      arrange: () =>
+        vi.mocked(getPlatformTenant).mockResolvedValueOnce(undefined),
+      flags: writeFlags,
+    },
+    {
+      scenario: 'a tenant on Sanity',
+      event: CONTENT_EXPORT_LOG.TENANT_NOT_ON_POSTGRES,
+      arrange: () =>
+        vi.mocked(getPlatformTenant).mockResolvedValueOnce(mockTenant()),
+      flags: writeFlags,
+    },
+    {
+      scenario: 'a user who is not an operator',
+      event: CONTENT_EXPORT_LOG.OPERATOR_NOT_FOUND,
+      arrange: () =>
+        queryMocks.getAdminByUserId.mockResolvedValueOnce(undefined),
+      flags: writeFlags,
+    },
+    {
+      scenario: 'an unreadable file',
+      event: CONTENT_EXPORT_LOG.FILE_UNREADABLE,
+      arrange: noop,
+      flags: (file: string) => writeFlags(`${file}.missing`),
+    },
+    {
+      scenario: 'a real run with no operator to attribute it to',
+      event: CONTENT_EXPORT_LOG.ARGUMENTS_INVALID,
+      arrange: noop,
+      flags: (file: string) => writeFlags(file).slice(0, 2),
+    },
+    {
+      scenario: 'a mistyped dry-run flag',
+      event: CONTENT_EXPORT_LOG.ARGUMENTS_INVALID,
+      arrange: noop,
+      flags: (file: string) => [
+        ...writeFlags(file),
+        MOCK_MISTYPED_DRY_RUN_FLAG,
+      ],
+    },
+    {
+      scenario: 'a dry-run flag given a value',
+      event: CONTENT_EXPORT_LOG.ARGUMENTS_INVALID,
+      arrange: noop,
+      flags: (file: string) => [...writeFlags(file), `${DRY_RUN_FLAG}=1`],
+    },
+  ])(
+    'refuses $scenario and writes nothing',
+    async ({ event, arrange, flags }) => {
+      arrange();
 
-    expect(logger.error).toHaveBeenCalledWith(
-      CONTENT_EXPORT_LOG.ARGUMENTS_INVALID,
-      undefined,
-    );
-    expectNothingWritten();
-  });
+      await runContentExportImport(flags(written.file));
+
+      expect(
+        vi.mocked(logger.error).mock.calls.map(([logged]) => logged),
+      ).toEqual([event]);
+      expect(process.exitCode).toBe(1);
+      expectNothingWritten();
+    },
+  );
 });

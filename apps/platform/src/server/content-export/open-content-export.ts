@@ -13,7 +13,7 @@ import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
 import { type ReadEntry, x as extractTar } from 'tar';
 
-import { toExportAssetId } from './export-asset-id';
+import { toExportAssetFolder, toExportAssetId } from './export-asset-id';
 
 export type TExportAssetFile = {
   id: string;
@@ -57,7 +57,7 @@ const listAssetFiles = async (root: string): Promise<TExportAssetFile[]> => {
   const assetMap = await readAssetMap(root);
   const kinds = await Promise.all(
     values(SANITY_EXPORT_ASSET_KIND).map(async (kind) => {
-      const folder = `${kind}s`;
+      const folder = toExportAssetFolder(kind);
       const filenames = await readDirectory(path.join(root, folder));
       return filenames.map((filename) => {
         const id = toExportAssetId(kind, filename);

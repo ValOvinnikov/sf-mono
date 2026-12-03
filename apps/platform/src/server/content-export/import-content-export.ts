@@ -65,17 +65,19 @@ export const writeContentExport = async (
   { assetFiles }: Pick<TOpenContentExport, 'assetFiles'>,
   { userId, token }: { userId: string; token: string },
 ): Promise<TExportAssetsImport> => {
-  const assets = await importExportAssets(
-    assetFiles,
-    await loadMediaUploadAllowance(tenant, userId),
-    token,
-  );
-  for (const { id, failure } of assets.refused) {
-    logger.warn(CONTENT_EXPORT_LOG.ASSET_REFUSED, { assetId: id, ...failure });
+  const allowance = await loadMediaUploadAllowance(tenant, userId);
+  // A write that fails part-way leaves the earlier ones in place, so the site must still reload what was written.
+  try {
+    const assets = await importExportAssets(assetFiles, allowance, token);
+    for (const { id, failure } of assets.refused) {
+      logger.warn(CONTENT_EXPORT_LOG.ASSET_REFUSED, {
+        assetId: id,
+        ...failure,
+      });
+    }
+    await importExportDocuments(tenant.id, plan, userId);
+    return assets;
+  } finally {
+    await queries.tenants.raiseTenantContentVersion(tenant.id);
   }
-
-  await importExportDocuments(tenant.id, plan, userId);
-  await queries.tenants.raiseTenantContentVersion(tenant.id);
-
-  return assets;
 };

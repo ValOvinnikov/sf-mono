@@ -17,6 +17,7 @@ import {
 import { buildMockJpegBuffer } from '@platform/testing/upload/fixtures';
 import { c as createTar } from 'tar';
 
+import { toExportAssetFolder } from './export-asset-id';
 import { openContentExport } from './open-content-export';
 
 faker.seed(8538);
@@ -26,7 +27,7 @@ const MOCK_OUTSIDE_FILENAME = faker.system.commonFileName(
   DETECTED_IMAGE_TYPE.JPG,
 );
 const MOCK_LINKED_EXPORT_FOLDER = faker.lorem.slug();
-const MOCK_IMAGE_FOLDER = `${SANITY_EXPORT_ASSET_KIND.IMAGE}s`;
+const MOCK_IMAGE_FOLDER = toExportAssetFolder(SANITY_EXPORT_ASSET_KIND.IMAGE);
 
 describe(openContentExport, () => {
   let image: Buffer;

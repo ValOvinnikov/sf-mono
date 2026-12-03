@@ -4,6 +4,13 @@ import { TYPESCRIPT_TYPE } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { z } from 'zod';
 
+const IMPORT_OPTIONS = {
+  'tenant-id': { type: TYPESCRIPT_TYPE.STRING },
+  file: { type: TYPESCRIPT_TYPE.STRING },
+  'user-id': { type: TYPESCRIPT_TYPE.STRING },
+  'dry-run': { type: TYPESCRIPT_TYPE.BOOLEAN, default: false },
+} as const;
+
 const importArgumentsSchema = z
   .object({
     'tenant-id': z.uuid(),
@@ -20,20 +27,18 @@ export type TImportArguments = {
   isDryRun: boolean;
 };
 
+const parseImportFlags = (args: string[]): unknown => {
+  try {
+    return parseArgs({ args, options: IMPORT_OPTIONS, strict: true }).values;
+  } catch {
+    return undefined;
+  }
+};
+
 export const readImportArguments = (
   args: string[],
 ): TMaybeUndefined<TImportArguments> => {
-  const { values } = parseArgs({
-    args,
-    options: {
-      'tenant-id': { type: TYPESCRIPT_TYPE.STRING },
-      file: { type: TYPESCRIPT_TYPE.STRING },
-      'user-id': { type: TYPESCRIPT_TYPE.STRING },
-      'dry-run': { type: TYPESCRIPT_TYPE.BOOLEAN, default: false },
-    },
-    strict: false,
-  });
-  const parsed = importArgumentsSchema.safeParse(values);
+  const parsed = importArgumentsSchema.safeParse(parseImportFlags(args));
   if (!parsed.success) return undefined;
 
   const { data } = parsed;

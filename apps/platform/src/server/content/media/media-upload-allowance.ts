@@ -1,14 +1,12 @@
 import 'server-only';
 
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import { notFound } from 'next/navigation';
 
 export type TMediaUploadAllowance = {
   tenantId: string;
@@ -32,15 +30,6 @@ export const loadMediaUploadAllowance = async (
     storageLimitBytes: mediaStorageBytes,
     remainingBytes: Math.max(0, mediaStorageBytes - usedBytes),
   };
-};
-
-export const resolveMediaUploadAllowance = async (
-  tenantId: string,
-): Promise<TMediaUploadAllowance> => {
-  const { tenant, membership } = await requireContentEditor(tenantId);
-  if (tenant.isArchived) notFound();
-
-  return loadMediaUploadAllowance(tenant, membership.userId);
 };
 
 export const refuseMediaUploadSize = (

@@ -6,7 +6,10 @@ import {
   mockExportImageReference,
 } from '@platform/testing/content-export/fixtures';
 import { SANITY_SYSTEM_FIELD } from '@shinefold/config/constants';
-import { toDraftId } from '@shinefold/utils/sanity-document-id';
+import {
+  toDraftId,
+  VERSION_ID_PREFIX,
+} from '@shinefold/utils/sanity-document-id';
 
 import { sortExportEntries } from './sort-export-entries';
 
@@ -42,7 +45,9 @@ describe(sortExportEntries, () => {
   it.each([
     [
       'a release version',
-      { _id: `versions.${faker.string.alphanumeric(8)}.${MOCK_DOCUMENT._id}` },
+      {
+        _id: `${VERSION_ID_PREFIX}${faker.string.alphanumeric(8)}.${MOCK_DOCUMENT._id}`,
+      },
     ],
     ['a system document', { _id: `_.${faker.string.alphanumeric(8)}` }],
     [

@@ -1,10 +1,8 @@
 import { BLOB_UPLOAD_EVENT } from '@platform/constants/blob';
 import { ACCEPTED_MEDIA_TYPES, MEDIA_LOG } from '@platform/constants/media';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
-import {
-  refuseMediaUploadSize,
-  resolveMediaUploadAllowance,
-} from '@platform/server/content/media/media-upload-allowance';
+import { refuseMediaUploadSize } from '@platform/server/content/media/media-upload-allowance';
+import { resolveMediaUploadAllowance } from '@platform/server/content/media/resolve-media-upload-allowance';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { env } from '@platform/utils/env/env';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';

@@ -1,7 +1,10 @@
 import { SANITY_SYSTEM_FIELD } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
-import { toPublishedId } from '@shinefold/utils/sanity-document-id';
+import {
+  isVersionId,
+  toPublishedId,
+} from '@shinefold/utils/sanity-document-id';
 import { mapValues, omit, values } from 'remeda';
 
 import { exportAssetIdOfUrl } from './export-asset-id';
@@ -12,7 +15,7 @@ export type TExportDocuments = {
   skipped: number;
 };
 
-const SKIPPED_ID_PREFIXES = ['versions.', '_.'];
+const SYSTEM_ID_PREFIX = '_.';
 const SKIPPED_TYPE_PREFIXES = ['sanity.', 'system.'];
 const EXPORT_ASSET_FIELD = '_sanityAsset';
 
@@ -20,7 +23,8 @@ const isExportDocument = (entry: unknown): entry is TContentDocument =>
   isPlainObject(entry) && isString(entry['_id']) && isString(entry['_type']);
 
 const isSkipped = ({ _id, _type }: TContentDocument): boolean =>
-  SKIPPED_ID_PREFIXES.some((prefix) => _id.startsWith(prefix)) ||
+  isVersionId(_id) ||
+  _id.startsWith(SYSTEM_ID_PREFIX) ||
   SKIPPED_TYPE_PREFIXES.some((prefix) => _type.startsWith(prefix));
 
 // An export replaces each asset reference with the file's path in the archive; the reference is rebuilt from it so the document points at the asset row.
