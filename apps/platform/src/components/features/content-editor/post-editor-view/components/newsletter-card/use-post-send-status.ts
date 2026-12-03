@@ -15,7 +15,7 @@ type TStatusRead = {
   hasFailed: boolean;
 };
 
-export type TPostSendStatusState = {
+type TPostSendStatusState = {
   isLoading: boolean;
   hasReadFailed: boolean;
   isAwaitingClaim: boolean;

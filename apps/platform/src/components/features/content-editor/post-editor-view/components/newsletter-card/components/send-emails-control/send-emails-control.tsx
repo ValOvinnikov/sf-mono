@@ -14,7 +14,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { okResult } from '@shinefold/utils/result';
 import { useFormatter, useTranslations } from 'next-intl';
 
-export type TOfferedSendNow = Extract<
+type TOfferedSendNow = Extract<
   TNewsletterSendNowEligibility,
   { isOffered: true }
 >;
