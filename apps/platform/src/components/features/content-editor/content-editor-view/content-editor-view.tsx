@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   type TContentDocumentSetup,
+  type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
@@ -36,7 +37,7 @@ type TContentEditorLinks = {
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
   loaded: TContentEditorDocument;
-  actions: TEditorDocumentActions;
+  actions: TEditorDocumentActions & { revert: TDocumentRevertActions };
   setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
@@ -81,7 +82,9 @@ export const ContentEditorView = ({
           badges={<DocumentStatusBadge />}
           actions={
             <EditorHeaderActions
-              moveToTrash={archivedAt ? undefined : actions.moveToTrash}
+              actions={
+                archivedAt ? { ...actions, moveToTrash: undefined } : actions
+              }
               listHref={listHref}
               preview={
                 hasPreviewPane && (

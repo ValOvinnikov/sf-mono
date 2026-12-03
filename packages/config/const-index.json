@@ -1320,6 +1320,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_ITEM_KIND.DOCUMENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "OBJECT": [
@@ -1460,6 +1466,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_ITEM_KIND.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "CODE": [
@@ -10706,6 +10718,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.unpublish_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.UNPUBLISH_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.discard_draft_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.DISCARD_DRAFT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.revalidate_error": [
       {
         "ref": "CONTENT_EDITOR_LOG.REVALIDATE_ERROR",
@@ -11078,6 +11106,30 @@
         "file": "apps/platform/src/constants/content-publish.ts"
       }
     ],
+    "ALWAYS_PUBLISHED": [
+      {
+        "ref": "CONTENT_REVERT_REFUSAL.ALWAYS_PUBLISHED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
+      }
+    ],
+    "UNPUBLISH": [
+      {
+        "ref": "CONTENT_REVERT.UNPUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
+      }
+    ],
+    "DISCARD": [
+      {
+        "ref": "CONTENT_REVERT.DISCARD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
+      }
+    ],
     "STANDARD": [
       {
         "ref": "CONTENT_EDITOR_VIEW.STANDARD",
@@ -11142,6 +11194,20 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-trash",
         "file": "apps/platform/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.file_delete_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
+        "scope": "app:worker",
+        "from": "@worker/constants/content-trash",
+        "file": "apps/worker/src/constants/content-trash.ts"
       }
     ],
     "ITEM": [
@@ -18863,14 +18929,6 @@
     "content_trash.unrecorded_files_deleted": [
       {
         "ref": "CONTENT_TRASH_LOG.UNRECORDED_FILES_DELETED",
-        "scope": "app:worker",
-        "from": "@worker/constants/content-trash",
-        "file": "apps/worker/src/constants/content-trash.ts"
-      }
-    ],
-    "content_trash.file_delete_failed": [
-      {
-        "ref": "CONTENT_TRASH_LOG.FILE_DELETE_FAILED",
         "scope": "app:worker",
         "from": "@worker/constants/content-trash",
         "file": "apps/worker/src/constants/content-trash.ts"

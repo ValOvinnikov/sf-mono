@@ -11,6 +11,7 @@ import {
   CONTENT_SAVE_STATUS_TEST_ID,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
+import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
@@ -134,6 +135,7 @@ const setup = ({
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
     actions: {
+      ...MOCK_VIEW_PROPS.actions,
       saveDraft,
       publishContent,
       moveToTrash,
@@ -255,8 +257,12 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
       await user.click(moreActions);
       const deleteItem = await screen.findByRole('menuitem', DELETE_NAME);
+      const unpublish = screen.queryByRole('menuitem', {
+        name: messages.contentEditor.revert[CONTENT_REVERT.UNPUBLISH].action,
+      });
 
       expect(deleteItem).toBeInTheDocument();
+      expect(unpublish).not.toBeInTheDocument();
     });
 
     it.each([

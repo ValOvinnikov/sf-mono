@@ -6,39 +6,33 @@ import {
   type TContentPublishRefusal,
 } from '@platform/constants/content-publish';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
-import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { z } from 'zod';
 
+import {
+  admitContentRevisionAction,
+  findSectionDocument,
+  type TContentRevisionInput,
+} from './admit-content-revision-action';
 import { changedElsewhereValues } from './changed-elsewhere-values';
-import type {
-  TPublishContentInput,
-  TPublishContentResult,
-} from './publish-content-result';
-import { loadPublishableDraft } from './publishable-draft';
+import type { TPublishContentResult } from './publish-content-result';
 import { revalidateContent } from './revalidate-content';
-
-const publishInputSchema = z.object({
-  revision: z.number().int().nonnegative(),
-});
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 export const publishContentAction = async (
   tenantId: string,
   section: TEditableContentSection,
   documentId: string,
-  input: TPublishContentInput,
+  input: TContentRevisionInput,
 ): Promise<TPublishContentResult> => {
   const refuse = (reason: TContentPublishRefusal) => {
     logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REFUSED, {
@@ -49,28 +43,26 @@ export const publishContentAction = async (
     return refusedOutcome(reason);
   };
 
-  const parsed = publishInputSchema.safeParse(input);
-  if (
-    !tenantIdSchema.safeParse(tenantId).success ||
-    !isEditableContentSection(section) ||
-    !parsed.success
-  ) {
-    return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
-  }
+  const access = await admitContentRevisionAction(tenantId, section, input);
+  if (!access.isAdmitted) return refuse(access.reason);
 
-  const { tenant, membership } = await requireContentEditor(tenantId);
-  if (tenant.isArchived) return refuse(CONTENT_PUBLISH_REFUSAL.ARCHIVED);
-
-  const { revision } = parsed.data;
+  const {
+    context: { tenant, membership },
+    section: admittedSection,
+    revision,
+  } = access;
 
   try {
-    const [draft, context] = await Promise.all([
-      loadPublishableDraft(tenant.id, section, documentId),
+    const [entry, context] = await Promise.all([
+      findSectionDocument(tenant.id, admittedSection, documentId),
       buildContentModelContext(tenant),
     ]);
-    if (!draft.isPublishable) return refuse(draft.refusal);
-
-    const { entry } = draft;
+    if (!entry) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
+    if (
+      await isStoredAutomaticRedirect(tenant.id, admittedSection, documentId)
+    ) {
+      return refuse(CONTENT_PUBLISH_REFUSAL.READ_ONLY);
+    }
 
     const problems =
       entry.revision === revision

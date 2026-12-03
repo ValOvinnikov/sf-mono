@@ -55,6 +55,7 @@ type TContentDocumentFormContext = {
   status: TContentEditorDocument['status'];
   publishContent: TMaybeUndefined<TPublishContent>;
   markPublished: () => void;
+  markUnpublished: () => void;
 };
 
 const ContentDocumentFormContext =
