@@ -4791,6 +4791,8 @@
       "ADDED": "Von dir hinzugefügte Seiten",
       "LEGAL": "Rechtliches"
     },
+    "columnPage": "Seite",
+    "columnAddress": "Adresse",
     "fixedTitles": {
       "page_home": "Startseite",
       "page_postIndex": "Blog",

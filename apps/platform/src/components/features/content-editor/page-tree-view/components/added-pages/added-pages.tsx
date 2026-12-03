@@ -19,7 +19,7 @@ export const AddedPages = ({ forest, target }: TAddedPagesProps) => {
 
   return (
     <AddedPagesContext value={context}>
-      <AddedPageGroup parentId={null} rows={context.forest} />
+      <AddedPageGroup parentId={null} rows={context.forest} depth={0} />
     </AddedPagesContext>
   );
 };

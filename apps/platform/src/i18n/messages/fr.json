@@ -4791,6 +4791,8 @@
       "ADDED": "Pages que vous avez ajoutées",
       "LEGAL": "Mentions légales"
     },
+    "columnPage": "Page",
+    "columnAddress": "Adresse",
     "fixedTitles": {
       "page_home": "Accueil",
       "page_postIndex": "Blog",
