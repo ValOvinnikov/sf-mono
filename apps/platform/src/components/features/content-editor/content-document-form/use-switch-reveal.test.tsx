@@ -26,6 +26,7 @@ const LandingPageForm = ({ children }: IWithChildren) => (
       saveDraft={mockSaveContentDraft()}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       siteAddress={MOCK_TENANT_DOMAIN}
+      siteCurrency={undefined}
     >
       {children}
     </ContentDocumentFormProvider>

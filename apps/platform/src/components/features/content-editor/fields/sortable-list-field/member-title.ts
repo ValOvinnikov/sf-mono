@@ -15,6 +15,8 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength, isString } from '@shinefold/utils/primitives';
 
+import type { TRowSummaryCopy } from './row-summaries/row-summary';
+
 type TTranslate = ((key: string) => string) & { has: (key: string) => boolean };
 
 type TMemberTitleScope = {
@@ -22,8 +24,6 @@ type TMemberTitleScope = {
   language: TLocaleIsoCode;
   listCopyKey: string;
 };
-
-export type TMemberCopy = { title: string; kind: TMaybeUndefined<string> };
 
 const isTextField = (field: TNamedField) =>
   field.kind === FIELD_KIND.STRING ||
@@ -71,7 +71,7 @@ export const memberCopy = (
   memberType: TListMemberType,
   scope: TMemberTitleScope,
   fallback: TContentFieldCopy['label'],
-): TMemberCopy => {
+): TRowSummaryCopy => {
   const fields = getGroupFields(memberType.field)?.fields ?? [];
   const previewTitle =
     memberType.typeName && contentPreviewTitlePath(memberType.typeName);
@@ -89,6 +89,6 @@ export const memberCopy = (
   const kind = memberKindName(memberType, scope);
 
   return hasLength(text)
-    ? { title: text, kind }
-    : { title: kind ?? fallback, kind: undefined };
+    ? { title: text, detail: kind, badge: undefined }
+    : { title: kind ?? fallback, detail: undefined, badge: undefined };
 };

@@ -16,7 +16,7 @@ import {
   type TNamedField,
 } from '@shinefold/config/content-model';
 import { isString } from '@shinefold/utils/primitives';
-import { flatMap, unique, values } from 'remeda';
+import { entries, flatMap, unique, values } from 'remeda';
 
 import { contentFieldCopyKey, contentModelCopy } from './content-model-copy';
 
@@ -76,9 +76,30 @@ const typeKeys = (typeName: string): string[] => {
   ];
 };
 
+const REPEATER_LISTS = {
+  module_pricing: 'tiers',
+  module_timeline: 'items',
+  module_stats: 'stats',
+  module_logoWall: 'logos',
+};
+
+const repeaterKeys = (moduleType: string, listName: string): string[] => {
+  const list = findContentType(moduleType)?.fields.find(
+    ({ name }) => name === listName,
+  );
+
+  return [
+    contentModelCopy.typeTitle(moduleType),
+    ...(list ? fieldKeys([list], moduleType) : []),
+  ];
+};
+
 const REQUIRED_KEYS = unique([
   ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
     types.flatMap(typeKeys),
+  ),
+  ...entries(REPEATER_LISTS).flatMap(([moduleType, listName]) =>
+    repeaterKeys(moduleType, listName),
   ),
   ...values(CONTENT_RULE).map(contentModelCopy.rule),
 ]);

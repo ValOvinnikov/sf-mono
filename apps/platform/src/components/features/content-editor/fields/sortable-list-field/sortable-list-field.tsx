@@ -17,6 +17,7 @@ import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useContext, useState } from 'react';
 
+import { listAddLabel } from './list-add-label';
 import { memberKindName } from './member-title';
 import { ParentMemberTitleContext } from './member-title-context';
 import { sortableListFieldVariants } from './sortable-list-field-variants';
@@ -59,7 +60,12 @@ export const SortableListField = ({
     type: memberType.type,
     name: memberKindName(memberType, { t: tModel, listCopyKey }) ?? label,
   }));
-  const [onlyOption] = options;
+  const addLabel = listAddLabel({
+    t,
+    onlyOption: options.length === 1 ? options[0] : undefined,
+    label,
+    parentTitle: isNested ? parentTitle : undefined,
+  });
   const ids = members.map(({ key }) => key);
   const titleOf = (id: string) =>
     members.find(({ key }) => key === id)?.title ?? '';
@@ -108,16 +114,7 @@ export const SortableListField = ({
       )}
       {!isReadOnly && (
         <ListAdd
-          label={
-            isNested && parentTitle
-              ? t('addUnder', { title: parentTitle })
-              : t('add', {
-                  item:
-                    options.length === 1 && onlyOption
-                      ? onlyOption.name
-                      : label,
-                })
-          }
+          label={addLabel}
           options={options}
           onAdd={handleAdd}
           lockReason={

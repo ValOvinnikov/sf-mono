@@ -16,11 +16,13 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 
-import { memberCopy, type TMemberCopy } from './member-title';
+import { memberCopy } from './member-title';
+import type { TRowSummaryCopy } from './row-summaries/row-summary';
+import { findRowSummary } from './row-summaries/row-summary-registry';
 
-export type TListMember = TMemberCopy & {
+export type TListMember = TRowSummaryCopy & {
   key: string;
   path: TContentPath;
   fieldNames: readonly string[];
@@ -45,10 +47,22 @@ export const useListMembers = ({
   label,
 }: TListMembersScope) => {
   const t = useTranslations('contentModel');
-  const { context, language, problems, revealProblemsUnder } =
+  const tSummary = useTranslations('sortableListField.rowSummary');
+  const format = useFormatter();
+  const { context, language, siteCurrency, problems, revealProblemsUnder } =
     useContentDocumentForm();
   const stored = readMembers(value).map(readObject);
   const scope = { t, language, listCopyKey };
+  const summaryScope = {
+    language,
+    t: tSummary,
+    formatPrice: (amount: number) =>
+      format.number(amount, {
+        style: siteCurrency ? 'currency' : 'decimal',
+        currency: siteCurrency,
+        trailingZeroDisplay: 'stripIfInteger',
+      }),
+  };
 
   const members = stored.flatMap((member): readonly TListMember[] => {
     const { _key: key } = member;
@@ -64,6 +78,7 @@ export const useListMembers = ({
 
     const memberPath = [...path, { _key: key }];
     const problem = findMemberProblem(problems, memberPath);
+    const rowSummary = findRowSummary(memberType.typeName);
 
     return [
       {
@@ -75,7 +90,9 @@ export const useListMembers = ({
         problem:
           problem &&
           t(contentModelCopy.rule(problem.code), toMessageValues(problem)),
-        ...memberCopy(member, memberType, scope, label),
+        ...(rowSummary
+          ? rowSummary(member, summaryScope)
+          : memberCopy(member, memberType, scope, label)),
       },
     ];
   });

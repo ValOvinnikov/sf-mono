@@ -51,6 +51,7 @@ const setup = customRender(ContentEditorView, {
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   context: MOCK_CONTENT_MODEL_CONTEXT,
   siteAddress: MOCK_TENANT_DOMAIN,
+  siteCurrency: undefined,
   archivedAt: undefined,
 });
 

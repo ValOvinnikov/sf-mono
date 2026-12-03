@@ -9,7 +9,7 @@ import {
 } from '@platform/utils/content-path/content-path';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type { TCurrency, TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   type TContentModelContext,
   type TContentPath,
@@ -31,6 +31,7 @@ type TContentDocumentFormContext = {
   context: TContentModelContext;
   language: TLocaleIsoCode;
   siteAddress: string;
+  siteCurrency: TMaybeUndefined<TCurrency>;
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
@@ -49,6 +50,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   saveDraft: TSaveContentDraft;
   context: TContentModelContext;
   siteAddress: string;
+  siteCurrency: TMaybeUndefined<TCurrency>;
   archivedNoticeId?: string;
 };
 
@@ -58,6 +60,7 @@ export const ContentDocumentFormProvider = ({
   saveDraft,
   context,
   siteAddress,
+  siteCurrency,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
@@ -88,6 +91,7 @@ export const ContentDocumentFormProvider = ({
     context,
     language,
     siteAddress,
+    siteCurrency,
     problems,
     archivedNoticeId,
     setFieldValue: (steps, fieldValue) => {

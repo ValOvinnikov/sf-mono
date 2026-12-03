@@ -15,6 +15,7 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type { TCurrency } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
@@ -31,6 +32,7 @@ export type TContentEditorViewProps = {
   status: TContentDocumentStatus;
   context: TContentModelContext;
   siteAddress: string;
+  siteCurrency: TMaybeUndefined<TCurrency>;
   archivedAt: TMaybeUndefined<Date>;
 };
 
@@ -41,6 +43,7 @@ export const ContentEditorView = ({
   status,
   context,
   siteAddress,
+  siteCurrency,
   archivedAt,
 }: TContentEditorViewProps) => {
   const archivedNoticeId = useId();
@@ -53,6 +56,7 @@ export const ContentEditorView = ({
       saveDraft={saveDraft}
       context={context}
       siteAddress={siteAddress}
+      siteCurrency={siteCurrency}
       archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
     >
       <PageStack className={root()}>
