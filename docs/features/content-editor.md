@@ -588,9 +588,27 @@ grid or the panel.
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
   another one starts fresh and a pending change is saved on the way out. Alt
-  text, Used on, Replace and Delete are empty slots for later tickets.
-- **Archived**: the notice shows, with no Upload, no drop tile and nothing
-  editable in the panel.
+  text and Replace are empty slots for later tickets.
+- **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
+  `listAssetUsersAction` beside the image. It lists every live document whose
+  draft or published copy refers to the image — a trashed one is left out —
+  by its preview title ("Untitled {type}" when it has none), linked to its
+  editor where its type has a section in `CONTENT_SECTION_EDITORS` (Site
+  details links to the section itself) and as plain text otherwise, joined
+  with the locale's list format. "Not used yet." when there are none; the row
+  is left out when the uses could not be read.
+- **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
+  button sharing the actions row with Replace. For an image in use it is
+  `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
+  under the actions as its description. Otherwise `ConfirmDialog` asks
+  "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
+  `moveAssetToTrashAction` (the content gate; refuses an archived site;
+  `REFUSED` with the count when the image came into use meanwhile) moves it
+  to the trash. Success returns to the grid with "Moved to Trash."; anything
+  else is a `toast.error` and a refresh. The trash copy lives in
+  `contentEditor.trash` for the document trash to reuse.
+- **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
+  nothing editable in the panel.
 
 ### Focal point
 

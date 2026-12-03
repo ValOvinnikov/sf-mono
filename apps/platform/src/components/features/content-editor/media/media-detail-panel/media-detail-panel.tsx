@@ -1,8 +1,12 @@
 import { Card } from '@platform/components/shared/card';
 import { DetailList } from '@platform/components/shared/detail-list';
-import type { TMediaImageDetails } from '@platform/server/content/media/media-library-shapes';
+import type {
+  TMediaImageDetails,
+  TMediaImageUse,
+} from '@platform/server/content/media/media-library-shapes';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { formatDate } from '@platform/utils/format-date/format-date';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { AssetAutosaveProvider } from './asset-autosave-provider';
@@ -15,19 +19,23 @@ import { UsedOnRow } from './components/used-on-row';
 import { mediaDetailPanelVariants } from './media-detail-panel-variants';
 
 export type TMediaDetailPanelProps = {
-  image: TMediaImageDetails;
   tenantId: string;
-  isReadOnly: boolean;
+  image: TMediaImageDetails;
+  uses: TMaybeUndefined<TMediaImageUse[]>;
+  isArchived: boolean;
+  gridHref: string;
 };
 
 export const MediaDetailPanel = ({
-  image,
   tenantId,
-  isReadOnly,
+  image,
+  uses,
+  isArchived,
+  gridHref,
 }: TMediaDetailPanelProps) => {
   const t = useTranslations('contentEditor.media');
   const locale = useLocale();
-  const { root, title, body } = mediaDetailPanelVariants();
+  const { root, title, body, actions } = mediaDetailPanelVariants();
   const {
     id,
     filename,
@@ -56,7 +64,7 @@ export const MediaDetailPanel = ({
           />
           <Card.Body>
             <div className={body()}>
-              <FocalPointSection image={image} isReadOnly={isReadOnly} />
+              <FocalPointSection image={image} isReadOnly={isArchived} />
               <AltTextSection />
               <DetailList>
                 <DetailList.Row label={t('size')}>{sizeText}</DetailList.Row>
@@ -65,10 +73,20 @@ export const MediaDetailPanel = ({
                     ? t('uploadedBy', { date, name: createdByName })
                     : date}
                 </DetailList.Row>
-                <UsedOnRow />
+                {uses && <UsedOnRow uses={uses} />}
               </DetailList>
-              <ReplaceAction />
-              <DeleteAction />
+              {!isArchived && (
+                <div className={actions()}>
+                  <ReplaceAction />
+                  <DeleteAction
+                    tenantId={tenantId}
+                    assetId={id}
+                    filename={filename}
+                    useCount={uses?.length ?? 0}
+                    gridHref={gridHref}
+                  />
+                </div>
+              )}
             </div>
           </Card.Body>
         </Card>

@@ -8,8 +8,11 @@ import { queries } from '@shinefold/db';
 const isDocumentType = (typeName: string) =>
   findContentType(typeName)?.kind === CONTENT_TYPE_KIND.DOCUMENT;
 
+export const documentTitlePathsByType = (types: readonly string[]) =>
+  contentTitlePathsByType(types.filter(isDocumentType));
+
 export const listContentRows = (tenantId: string, types: readonly string[]) =>
   queries.contentDocuments.listContentDocumentRows(
     tenantId,
-    contentTitlePathsByType(types.filter(isDocumentType)),
+    documentTitlePathsByType(types),
   );

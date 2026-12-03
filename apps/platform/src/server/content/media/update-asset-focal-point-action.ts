@@ -16,6 +16,7 @@ import { toOutcome } from '@shinefold/utils/to-outcome';
 import { after } from 'next/server';
 import { z } from 'zod';
 
+import { mediaAssetIdSchema } from './media-asset-id-schema';
 import { revalidateAssetUsers } from './revalidate-asset-users';
 
 export type TUpdateAssetFocalPointResult = TActionResult<
@@ -28,7 +29,7 @@ export type TUpdateAssetFocalPointResult = TActionResult<
 const fractionSchema = z.number().min(0).max(1);
 
 const focalPointInputSchema = z.object({
-  assetId: z.string().min(1),
+  assetId: mediaAssetIdSchema,
   focalPoint: z.object({ x: fractionSchema, y: fractionSchema }),
 });
 

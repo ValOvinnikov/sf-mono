@@ -3278,7 +3278,11 @@
         "nearlyFull": "Casi lleno.",
         "full": "Almacenamiento lleno. Elimina las imágenes que no uses o cámbiate a un plan mayor.",
         "seePlans": "Ver planes"
-      }
+      },
+      "usedOn": "Se usa en",
+      "notUsedYet": "Aún no se usa.",
+      "deleteTitle": "¿Eliminar «{filename}»?",
+      "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar."
     },
     "focalPoint": {
       "label": "Punto focal",
@@ -3292,7 +3296,14 @@
       "roleDescription": "punto focal",
       "valueText": "{x} % desde la izquierda, {y} % desde arriba"
     },
-    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar."
+    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "trash": {
+      "deleteButton": "Eliminar",
+      "deleting": "Eliminando…",
+      "restorable": "Puedes restaurarlo desde la Papelera durante 30 días.",
+      "moved": "Movido a la Papelera.",
+      "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",

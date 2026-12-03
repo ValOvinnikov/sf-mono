@@ -3278,7 +3278,11 @@
         "nearlyFull": "Nearly full.",
         "full": "Storage full. Delete images you don't use, or move to a bigger plan.",
         "seePlans": "See plans"
-      }
+      },
+      "usedOn": "Used on",
+      "notUsedYet": "Not used yet.",
+      "deleteTitle": "Delete \"{filename}\"?",
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted."
     },
     "focalPoint": {
       "label": "Focal point",
@@ -3292,7 +3296,14 @@
       "roleDescription": "focal point",
       "valueText": "{x}% from the left, {y}% from the top"
     },
-    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited."
+    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "trash": {
+      "deleteButton": "Delete",
+      "deleting": "Deleting…",
+      "restorable": "You can restore it from Trash for 30 days.",
+      "moved": "Moved to Trash.",
+      "deleteFailed": "Couldn’t delete. Try again."
+    }
   },
   "contentList": {
     "searchLabel": "Search",
