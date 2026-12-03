@@ -13,6 +13,11 @@ import {
 } from '@shinefold/service/testing/pages/fixtures';
 import { mockRawLandingPage } from '@shinefold/service/testing/pages/landing-page/fixtures';
 import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockModuleReferences,
+  mockTemplateLayoutDocuments,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
+import {
   mockRawHeadingBlock,
   mockReference,
   mockSlug,
@@ -57,7 +62,7 @@ function runAtPath(dataset: unknown[], segments: string[]): Promise<unknown> {
 
 describe('landingPageQuery', () => {
   it.each([
-    ['with no modules', mockRawLandingPage({ modules: null })],
+    ['with no modules', mockRawLandingPage({ modules: [] })],
     [
       'with its hero slot set',
       mockRawLandingPage({
@@ -225,13 +230,33 @@ describe('landingPageQuery', () => {
       },
     );
 
+    it('resolves only its own modules when its template has none', async () => {
+      const result = await run(
+        [
+          {
+            ...mockLandingDocument(MOCK_ABOUT_EN_PAGE_ID, EN),
+            template: MOCK_TEMPLATE_REFERENCE,
+            modules: mockModuleReferences([mockRawCtaRef()]),
+          },
+          ...mockTemplateLayoutDocuments({
+            _type: 'template_landing',
+            modules: [],
+          }),
+          mockRawCtaRef(),
+        ],
+        EN,
+      );
+
+      expect(result).toHaveProperty('modules', [mockRawCtaRef()]);
+    });
+
     it('resolves no hero and no modules for a page without a template', async () => {
       const withoutTemplate = [mockLandingDocument(MOCK_ABOUT_EN_PAGE_ID, EN)];
 
       const result = await run(withoutTemplate, EN);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

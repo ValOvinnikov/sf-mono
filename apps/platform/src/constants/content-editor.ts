@@ -1,5 +1,5 @@
 import { FIELD_KIND, PERSON_TYPE } from '@shinefold/config/constants';
-import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content';
+import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 
@@ -121,6 +121,7 @@ export const CONTENT_EDITOR_LOG = {
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
+  REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
 } as const;

@@ -33,7 +33,7 @@ describe(getIndexPagePagination, () => {
   it('queries for the tenant and scopes its tags to it', async () => {
     mockRun.mockResolvedValueOnce({
       blogPosts: { total: 0 },
-      moduleRefs: null,
+      moduleRefs: [],
     });
 
     await getIndexPagePagination(tenant);

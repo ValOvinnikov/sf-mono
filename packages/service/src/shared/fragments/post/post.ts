@@ -1,12 +1,19 @@
-import type { TPagePostType } from '@shinefold/config';
+import type {
+  THeroModuleType,
+  TMaybeNull,
+  TPagePostType,
+} from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
+import {
+  PAGE_MODULES_EXPRESSION,
+  TEMPLATE_HERO_EXPRESSION,
+} from '@shinefold/service/shared/expressions/module/page-modules';
 import {
   WORD_COUNT_EXPRESSION,
   wordCountParser,
 } from '@shinefold/service/shared/expressions/post/word-count';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { sanityImageOptionalFragment } from '@shinefold/service/shared/fragments/image/image';
-import { moduleFragment } from '@shinefold/service/shared/fragments/module/module';
 import {
   personCardFragment,
   personDetailFragment,
@@ -60,10 +67,8 @@ export const postDetailFragment = q
       .nullable(true),
     seo: sub.field('seo').project(seoFragment).notNull(),
     tags: sub.field('tags[]').deref().project(tagFragment).nullable(true),
-    modules: sub
-      .field('modules[]')
-      .deref()
-      .project(moduleFragment)
-      .as<TRawModule<TPagePostType>[]>()
-      .nullable(),
+    hero: sub.raw<TMaybeNull<TRawModule<THeroModuleType>>>(
+      TEMPLATE_HERO_EXPRESSION,
+    ),
+    modules: sub.raw<TRawModule<TPagePostType>[]>(PAGE_MODULES_EXPRESSION),
   }));
