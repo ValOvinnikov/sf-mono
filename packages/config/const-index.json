@@ -7740,6 +7740,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/tenant-sort.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_COLUMN.STATUS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
     "UNRESOLVED": [
@@ -9108,6 +9114,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/tenant.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_COLUMN.UPDATED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
       },
       {
         "ref": "REVALIDATE_WEBHOOK_CHANGE.UPDATED",
@@ -10522,6 +10534,86 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "status": [
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.STATUS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "page": [
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "content.create_failed": [
+      {
+        "ref": "CONTENT_DOCUMENT_LOG.CREATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "content.duplicate_failed": [
+      {
+        "ref": "CONTENT_DOCUMENT_LOG.DUPLICATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "TITLE": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "KIND": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "DATA_REQUEST_MATCH_COLUMN.KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-request",
+        "file": "apps/platform/src/constants/data-request.ts"
+      },
+      {
+        "ref": "BLOCKED_SIGNUPS_COLUMN.KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/signup-block",
+        "file": "apps/platform/src/constants/signup-block.ts"
+      }
+    ],
+    "LANGUAGES": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.LANGUAGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "USAGE_METER.LANGUAGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/usage",
+        "file": "apps/platform/src/constants/usage.ts"
+      },
+      {
+        "ref": "PLAN_COMPARISON_ROW.LANGUAGES",
+        "scope": "app:web",
+        "from": "@web/constants/pricing",
+        "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
     "contrast_result.record_failed": [
       {
         "ref": "CONTRAST_RESULT_LOG.RECORD_FAILED",
@@ -10966,20 +11058,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/data-request",
         "file": "apps/platform/src/constants/data-request.ts"
-      }
-    ],
-    "KIND": [
-      {
-        "ref": "DATA_REQUEST_MATCH_COLUMN.KIND",
-        "scope": "app:platform",
-        "from": "@platform/constants/data-request",
-        "file": "apps/platform/src/constants/data-request.ts"
-      },
-      {
-        "ref": "BLOCKED_SIGNUPS_COLUMN.KIND",
-        "scope": "app:platform",
-        "from": "@platform/constants/signup-block",
-        "file": "apps/platform/src/constants/signup-block.ts"
       }
     ],
     "EMAIL": [
@@ -14854,6 +14932,14 @@
         "file": "apps/platform/src/constants/text-input.ts"
       }
     ],
+    "search": [
+      {
+        "ref": "TEXT_INPUT_TYPE.SEARCH",
+        "scope": "app:platform",
+        "from": "@platform/constants/text-input",
+        "file": "apps/platform/src/constants/text-input.ts"
+      }
+    ],
     "SYSTEM": [
       {
         "ref": "THEME_PREFERENCE.SYSTEM",
@@ -15125,20 +15211,6 @@
       },
       {
         "ref": "PLAN_COMPARISON_ROW.SEATS",
-        "scope": "app:web",
-        "from": "@web/constants/pricing",
-        "file": "apps/web/src/constants/pricing.ts"
-      }
-    ],
-    "LANGUAGES": [
-      {
-        "ref": "USAGE_METER.LANGUAGES",
-        "scope": "app:platform",
-        "from": "@platform/constants/usage",
-        "file": "apps/platform/src/constants/usage.ts"
-      },
-      {
-        "ref": "PLAN_COMPARISON_ROW.LANGUAGES",
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"

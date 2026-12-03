@@ -9,9 +9,7 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
 import DashboardContentMorePage from './page';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireDashboardContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 
 const setup = customRenderAsync(DashboardContentMorePage, {});
 

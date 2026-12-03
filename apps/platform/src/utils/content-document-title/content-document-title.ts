@@ -7,12 +7,18 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength, isString } from '@shinefold/utils/primitives';
+import { mapToObj } from 'remeda';
 
 export const contentPreviewTitlePath = (typeName: string): string => {
   const type = findContentType(typeName);
 
   return (type && 'preview' in type && type.preview?.title) || TITLE_FIELD;
 };
+
+export const contentTitlePathsByType = (
+  types: readonly string[],
+): Record<string, string> =>
+  mapToObj(types, (type) => [type, contentPreviewTitlePath(type)]);
 
 export const contentTitleText = (
   value: unknown,

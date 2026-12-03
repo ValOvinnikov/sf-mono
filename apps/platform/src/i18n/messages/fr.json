@@ -38,6 +38,7 @@
     "subscribers": "Abonnés",
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
+    "contentList": "Contenu",
     "contentSiteDetails": "Détails du site"
   },
   "signInPage": {
@@ -334,7 +335,9 @@
   },
   "tenantsSearch": {
     "label": "Rechercher des locataires",
-    "hint": "Nom ou domaine.",
+    "hint": "Nom ou domaine."
+  },
+  "listSearch": {
     "clearLabel": "Effacer la recherche"
   },
   "findingsView": {
@@ -3106,23 +3109,43 @@
     "sections": {
       "topics": {
         "name": "Thèmes",
-        "description": "Regroupez les articles par thème."
+        "description": "Regroupez les articles par thème.",
+        "newAction": "Nouveau sujet",
+        "empty": "Aucun sujet pour l’instant.",
+        "noMatches": "Aucun sujet ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun sujet ne correspond à ce filtre."
       },
       "tags": {
         "name": "Étiquettes",
-        "description": "Étiquetez les articles avec des mots-clés."
+        "description": "Étiquetez les articles avec des mots-clés.",
+        "newAction": "Nouveau mot-clé",
+        "empty": "Aucun mot-clé pour l’instant.",
+        "noMatches": "Aucun mot-clé ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun mot-clé ne correspond à ce filtre."
       },
       "people": {
         "name": "Personnes",
-        "description": "Auteurs et membres de l’équipe."
+        "description": "Auteurs et membres de l’équipe.",
+        "newAction": "Nouvelle personne",
+        "empty": "Aucune personne pour l’instant.",
+        "noMatches": "Aucune personne ne correspond à « {search} ».",
+        "noFilterMatches": "Aucune personne ne correspond à ce filtre."
       },
       "reusable-blocks": {
         "name": "Blocs réutilisables",
-        "description": "Questions fréquentes, témoignages et fonctionnalités utilisés par les modules."
+        "description": "Questions fréquentes, témoignages et fonctionnalités utilisés par les modules.",
+        "newAction": "Nouveau bloc",
+        "empty": "Aucun bloc réutilisable pour l’instant.",
+        "noMatches": "Aucun bloc ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun bloc ne correspond à ce filtre."
       },
       "links": {
         "name": "Liens",
-        "description": "Liens enregistrés utilisés dans les menus et les boutons."
+        "description": "Liens enregistrés utilisés dans les menus et les boutons.",
+        "newAction": "Nouveau lien",
+        "empty": "Aucun lien pour l’instant.",
+        "noMatches": "Aucun lien ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun lien ne correspond à ce filtre."
       },
       "site-details": {
         "name": "Détails du site",
@@ -3145,6 +3168,40 @@
       "SAVED": "Brouillon enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
+    }
+  },
+  "contentList": {
+    "searchLabel": "Rechercher",
+    "status": {
+      "ALL": "Tous {count}",
+      "PUBLISHED": "Publiés {count}",
+      "DRAFT": "Brouillons {count}",
+      "CHANGED": "Modifiés {count}"
+    },
+    "columnTitle": "Titre",
+    "columnStatus": "Statut",
+    "columnKind": "Type",
+    "columnLanguages": "Langues",
+    "columnUpdated": "Mis à jour",
+    "columnActions": "Actions",
+    "updatedToday": "Aujourd’hui, {time}",
+    "duplicateAction": "Dupliquer",
+    "rowActionsLabel": "Actions pour {title}",
+    "showing": "{from, number}–{to, number} sur {count, number}",
+    "loading": "Mise à jour de la liste",
+    "creating": "Création",
+    "duplicating": "Duplication",
+    "newKindLabel": "Choisir quoi créer",
+    "createFailed": "La création a échoué. Réessayez.",
+    "duplicateFailed": "La duplication a échoué. Réessayez.",
+    "refusal": {
+      "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
+      "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté."
+    },
+    "kinds": {
+      "block_faq": "Question fréquente",
+      "block_testimonial": "Témoignage",
+      "block_feature": "Fonctionnalité"
     }
   },
   "contentDocumentForm": {

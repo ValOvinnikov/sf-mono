@@ -1,0 +1,255 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import {
+  CONTENT_LIST_PAGE_SIZE,
+  CONTENT_LIST_STATUS,
+} from '@platform/constants/content-list';
+import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_LINK_TITLE,
+  MOCK_LINK_TYPE_NAME,
+} from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_LIST_PATH,
+  MOCK_NEW_DOCUMENT_ID,
+  mockContentDocumentHref,
+  mockContentListTarget,
+  mockContentListEntry,
+  mockContentListPage,
+  mockContentListQuery,
+} from '@platform/testing/content-editor/list-fixtures';
+import { customRender, screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { ACTION_OUTCOME } from '@shinefold/config';
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
+import type { Mock } from 'vitest';
+
+import { ContentListView } from './content-list-view';
+
+vi.mock('@platform/i18n/navigation');
+vi.mock('@platform/server/content/create-content-document-action', () => ({
+  createContentDocumentAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
+  duplicateContentDocumentAction: vi.fn(),
+}));
+
+const t = makeEnTranslator('contentList');
+const tEditor = makeEnTranslator('contentEditor');
+const tLanguage = makeEnTranslator('languageNames');
+const MOCK_SEARCH = 'menu';
+const MOCK_TESTIMONIAL_TYPE = 'block_testimonial';
+const MOCK_LINKS_NAME = tEditor('sections.links.name');
+const MOCK_NEW_LINK = tEditor('sections.links.newAction');
+const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
+
+const setup = customRender(ContentListView, {
+  target: mockContentListTarget(),
+  query: mockContentListQuery(),
+  list: mockContentListPage(),
+});
+
+describe(`<${ContentListView.name}/>`, () => {
+  let user: UserEvent;
+  let push: Mock;
+
+  beforeEach(() => {
+    user = userEvent.setup();
+    push = mockLocaleRouter().push;
+    vi.mocked(createContentDocumentAction).mockResolvedValue({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      id: MOCK_NEW_DOCUMENT_ID,
+    });
+    vi.mocked(duplicateContentDocumentAction).mockResolvedValue({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      id: MOCK_NEW_DOCUMENT_ID,
+    });
+  });
+
+  describe('with a row', () => {
+    beforeEach(() => {
+      setup();
+    });
+
+    it('heads the page with the section and lists each document with its editor link', () => {
+      const heading = screen.getByRole('heading', {
+        level: 1,
+        name: MOCK_LINKS_NAME,
+      });
+      const title = screen.getByRole('link', { name: MOCK_LINK_TITLE });
+      const languages = screen.getByText(tLanguage(LOCALE_ISO_CODES.EN));
+
+      expect(heading).toBeInTheDocument();
+      expect(title).toHaveAttribute('href', mockContentDocumentHref());
+      expect(languages).toBeInTheDocument();
+    });
+
+    it('opens the editor of the new draft', async () => {
+      const newLink = screen.getByRole('button', { name: MOCK_NEW_LINK });
+
+      await user.click(newLink);
+
+      expect(createContentDocumentAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.LINKS,
+        MOCK_LINK_TYPE_NAME,
+      );
+      expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
+    });
+
+    it('tells the person when the draft cannot be created', async () => {
+      vi.mocked(createContentDocumentAction).mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+      });
+      const newLink = screen.getByRole('button', { name: MOCK_NEW_LINK });
+
+      await user.click(newLink);
+      const toast = await screen.findByText(t('createFailed'));
+
+      expect(toast).toBeVisible();
+      expect(push).not.toHaveBeenCalled();
+    });
+
+    it('duplicates a row and opens the copy', async () => {
+      const menu = screen.getByRole('button', {
+        name: t('rowActionsLabel', { title: MOCK_LINK_TITLE }),
+      });
+
+      await user.click(menu);
+      const duplicate = await screen.findByRole('menuitem', {
+        name: t('duplicateAction'),
+      });
+      await user.click(duplicate);
+
+      expect(duplicateContentDocumentAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.LINKS,
+        MOCK_CONTENT_DOCUMENT_ID,
+      );
+      expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
+    });
+
+    it('filters by status through the address', async () => {
+      const published = screen.getByRole('button', {
+        name: t(`status.${CONTENT_LIST_STATUS.PUBLISHED}`, { count: 0 }),
+      });
+
+      await user.click(published);
+
+      expect(push).toHaveBeenCalledExactlyOnceWith(
+        `${MOCK_CONTENT_LIST_PATH}?status=${CONTENT_LIST_STATUS.PUBLISHED}`,
+      );
+    });
+  });
+
+  it('names an untitled document by its type', () => {
+    setup({
+      list: mockContentListPage({
+        rows: [mockContentListEntry({ title: undefined })],
+      }),
+    });
+    const title = screen.getByRole('link', {
+      name: tEditor('untitled', {
+        type: makeEnTranslator('contentModel')(`${MOCK_LINK_TYPE_NAME}.title`),
+      }),
+    });
+
+    expect(title).toBeInTheDocument();
+  });
+
+  it('says the section is empty and still offers New', () => {
+    setup({
+      list: mockContentListPage({ rows: [], total: 0, sectionTotal: 0 }),
+    });
+    const empty = screen.getByText(tEditor('sections.links.empty'));
+    const newLink = screen.getByRole('button', { name: MOCK_NEW_LINK });
+
+    expect(empty).toBeInTheDocument();
+    expect(newLink).toBeInTheDocument();
+  });
+
+  it('says no document matches the status filter', () => {
+    setup({
+      query: mockContentListQuery({ status: CONTENT_LIST_STATUS.PUBLISHED }),
+      list: mockContentListPage({ rows: [], total: 0 }),
+    });
+    const empty = screen.getByText(tEditor('sections.links.noFilterMatches'));
+
+    expect(empty).toBeInTheDocument();
+  });
+
+  it('says no document matches the search', () => {
+    setup({
+      query: mockContentListQuery({ search: MOCK_SEARCH }),
+      list: mockContentListPage({ rows: [], total: 0 }),
+    });
+    const empty = screen.getByText(
+      tEditor('sections.links.noMatches', { search: MOCK_SEARCH }),
+    );
+
+    expect(empty).toBeInTheDocument();
+  });
+
+  it('shows the range and pagination for more than one page', () => {
+    const total = CONTENT_LIST_PAGE_SIZE + 1;
+    setup({
+      list: mockContentListPage({
+        total,
+        totalPages: 2,
+        rows: Array.from({ length: CONTENT_LIST_PAGE_SIZE }, (_, index) =>
+          mockContentListEntry({ id: String(index) }),
+        ),
+      }),
+    });
+    const range = screen.getByText(
+      t('showing', { from: 1, to: CONTENT_LIST_PAGE_SIZE, count: total }),
+    );
+    const next = screen.getByRole('link', {
+      name: makeEnTranslator('pagination')('next'),
+    });
+
+    expect(range).toBeInTheDocument();
+    expect(next).toHaveAttribute('href', `${MOCK_CONTENT_LIST_PATH}?page=2`);
+  });
+
+  describe('for reusable blocks', () => {
+    beforeEach(() => {
+      setup({
+        target: mockContentListTarget({
+          section: CONTENT_SECTION.REUSABLE_BLOCKS,
+        }),
+        list: mockContentListPage({
+          rows: [mockContentListEntry({ type: MOCK_TESTIMONIAL_TYPE })],
+        }),
+      });
+    });
+
+    it('shows each row’s kind', () => {
+      const kind = screen.getByText(t(`kinds.${MOCK_TESTIMONIAL_TYPE}`));
+
+      expect(kind).toBeInTheDocument();
+    });
+
+    it('creates the kind chosen from New', async () => {
+      const newBlock = screen.getByRole('button', {
+        name: tEditor('sections.reusable-blocks.newAction'),
+      });
+
+      await user.click(newBlock);
+      const testimonial = await screen.findByRole('menuitem', {
+        name: t(`kinds.${MOCK_TESTIMONIAL_TYPE}`),
+      });
+      await user.click(testimonial);
+
+      expect(createContentDocumentAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.REUSABLE_BLOCKS,
+        MOCK_TESTIMONIAL_TYPE,
+      );
+    });
+  });
+});

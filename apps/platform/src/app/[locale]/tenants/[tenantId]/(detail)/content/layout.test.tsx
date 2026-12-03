@@ -9,9 +9,7 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
 import TenantContentLayout from './layout';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 
 const params = Promise.resolve({ tenantId: MOCK_OTHER_TENANT_ID });
 

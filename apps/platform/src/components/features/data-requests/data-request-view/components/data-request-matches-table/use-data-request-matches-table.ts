@@ -10,7 +10,7 @@ import {
   type TDataRequestMatchColumn,
 } from '@platform/constants/data-request';
 import type { TDataRequestMatch } from '@platform/server/data-requests/to-data-request-matches';
-import { countPages } from '@platform/utils/pagination/pagination';
+import { slicePage } from '@platform/utils/pagination/pagination';
 import { SORT_DIRECTION } from '@shinefold/config/constants';
 import type { TColumnSort } from '@shinefold/config/types';
 import { useLocale } from 'next-intl';
@@ -68,9 +68,7 @@ export const useDataRequestMatchesTable = (
       return sort.direction === SORT_DIRECTION.ASCENDING ? order : -order;
     });
 
-  const totalPages = countPages(rows.length, DATA_REQUEST_MATCHES_PAGE_SIZE);
-  const currentPage = Math.min(page, totalPages);
-  const pageStart = (currentPage - 1) * DATA_REQUEST_MATCHES_PAGE_SIZE;
+  const shown = slicePage(rows, page, DATA_REQUEST_MATCHES_PAGE_SIZE);
 
   const kindOptions = Object.values(DATA_REQUEST_MATCH_KIND).filter((kind) =>
     matches.some((match) => match.kind === kind),
@@ -99,9 +97,9 @@ export const useDataRequestMatchesTable = (
     kindOptions,
     sort,
     sortBy,
-    pageRows: rows.slice(pageStart, pageStart + DATA_REQUEST_MATCHES_PAGE_SIZE),
-    page: currentPage,
-    totalPages,
+    pageRows: shown.rows,
+    page: shown.page,
+    totalPages: shown.totalPages,
     setPage,
   };
 };
