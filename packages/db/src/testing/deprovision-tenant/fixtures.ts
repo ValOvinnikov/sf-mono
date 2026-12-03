@@ -18,6 +18,13 @@ export const MOCK_DEPROVISION_ENV = {
   siteConfigRevalidateSecret: faker.string.alphanumeric(32),
 };
 
+export const MOCK_DEPROVISION_REQUIRED_ENV_VARS = {
+  SANITY_MANAGEMENT_TOKEN: MOCK_DEPROVISION_ENV.sanityManagementToken,
+  VERCEL_TOKEN: MOCK_DEPROVISION_ENV.vercelToken,
+  VERCEL_PROJECT_ID_WEB: MOCK_DEPROVISION_ENV.vercelWebProjectId,
+  TENANT_ROOT_DOMAIN: MOCK_DEPROVISION_ENV.tenantRootDomain,
+};
+
 export const MOCK_PURGED_READER_DATA_COUNTS = {
   subscribers: 3,
   bookmarks: 5,

@@ -7,7 +7,7 @@ import {
 } from '@platform/components/features/content-editor/fields/rich-text-field';
 
 export const RichTextKindField = (props: TFieldKindProps) => {
-  const { field, value, onChange, copy, access } = props;
+  const { path, field, value, onChange, copy, access } = props;
   const shape = readRichTextShape(field);
 
   if (!shape) {
@@ -18,6 +18,7 @@ export const RichTextKindField = (props: TFieldKindProps) => {
     <RichTextField
       formField={toFormFieldProps(copy, access)}
       shape={shape}
+      path={path}
       value={Array.isArray(value) ? value : []}
       onChange={onChange}
       isReadOnly={access.isReadOnly || Boolean(access.lockReason)}

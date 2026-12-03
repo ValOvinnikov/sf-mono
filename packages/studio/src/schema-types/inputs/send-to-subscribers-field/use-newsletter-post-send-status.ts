@@ -1,5 +1,7 @@
 import {
+  CLAIM_CHECKS_AFTER_PUBLISH,
   NEWSLETTER_SEND_STATUS,
+  SEND_STATUS_REFRESH_MS,
   type TNewsletterPostSendStatus,
 } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -8,11 +10,6 @@ import {
   type TNewsletterPostRef,
 } from '@shinefold/studio/platform-routes/newsletter-post-send/newsletter-post-send';
 import { useCallback, useEffect, useState } from 'react';
-
-export const SEND_STATUS_REFRESH_MS = 10_000;
-
-// Six reads, a minute in all, cover the publish webhook taking the post's claim.
-export const CLAIM_CHECKS_AFTER_PUBLISH = 6;
 
 type TStatusRead = {
   status: TMaybeUndefined<TNewsletterPostSendStatus>;

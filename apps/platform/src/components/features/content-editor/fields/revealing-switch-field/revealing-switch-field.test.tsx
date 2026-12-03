@@ -1,7 +1,7 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { REVEALED_FIELDS_TEST_ID } from '@platform/constants/content-editor';
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { useState } from 'react';
 

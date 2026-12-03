@@ -264,8 +264,8 @@ site as a 14-day Growth trial, with no card.
   Overview shows a "Get started" card after the site setup card and before
   "Your site" (`getStartedFor`, `GetStartedCard`). It is for the tenant's
   real OWNER only — never another member, an operator viewing the tenant or
-  an archived tenant — and is gone once all four steps are done; it has no
-  dismiss. Its header counts "N of 4 done" (the steps only). The body leads
+  an archived tenant — and is gone once all its steps are done; it has no
+  dismiss. Its header counts its steps, "N of 4 done" or "N of 3 done". The body leads
   with "Your site is live": the main address in mono, Copy address (the
   shared `CopyButton`, icon-only at every width with its accessible name) and
   a primary Open site, which drop under the text on a phone with Open site
@@ -289,8 +289,14 @@ site as a 14-day Growth trial, with no card.
     READY — then links to the Studio.
 
   A site whose content is in Postgres (`isPostgresContentSource`) has no
-  Studio, so its card lists Pick a look and Set your voice only, counts
-  "N of 2 done", and is gone once both are done.
+  Studio, so its card lists Pick a look, Set your voice and Write your first
+  post, with no editor invite, and counts "N of 3 done". Its first-post step
+  is never locked: Write a post (`WritePostButton`) starts a post the way the
+  posts list's New post does (`useStartNewDocument`), asking an owner with no
+  linked person who they are first, showing the button's spinner while it
+  runs, and opening the new draft in the post editor; a failure says "Couldn't start a post. Try
+  again." Publishing a post from the editor reaches the same stamp through
+  `apps/web`'s content revalidate route.
 
   The Look and Voice saves stamp after revalidating, best-effort
   (`stampSavedAt`): a failed stamp is logged as

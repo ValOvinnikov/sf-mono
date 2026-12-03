@@ -9,9 +9,9 @@ import {
   mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 
 import { loadTemplateSections } from './load-template-sections';

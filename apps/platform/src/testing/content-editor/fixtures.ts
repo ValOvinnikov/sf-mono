@@ -1,7 +1,6 @@
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TRevertContent } from '@platform/server/content/revert-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
@@ -15,6 +14,7 @@ import type {
   TContentModelContext,
   TContentValue,
 } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
 

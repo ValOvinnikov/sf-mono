@@ -5,3 +5,5 @@ export const PORTABLE_TEXT_FIELD_TYPE = {
   OBJECT: 'object',
   ARRAY: 'array',
 } as const;
+
+export const EDITABLE_ROOT_SELECTOR = '[contenteditable="true"]';

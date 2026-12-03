@@ -1,5 +1,5 @@
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { ContentFieldGroup } from './content-field-group';
 

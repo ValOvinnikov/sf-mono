@@ -1,0 +1,55 @@
+'use client';
+
+import { useRevealOpen } from '@platform/components/features/content-editor/content-document-form';
+import { offeredRichTextInserts } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/registry';
+import {
+  isMemberSegment,
+  startsWithContentPath,
+} from '@platform/utils/content-path/content-path';
+import type { TContentPath } from '@shinefold/config/content-model';
+import { useId, useMemo, useState } from 'react';
+
+import type {
+  TRichTextInsertsContext,
+  TSlashMenu,
+} from './rich-text-inserts-context';
+
+type TRichTextInsertsScope = {
+  embeds: readonly string[];
+  fieldPath: TContentPath;
+  isReadOnly: boolean;
+};
+
+export const useRichTextInserts = ({
+  embeds,
+  fieldPath,
+  isReadOnly,
+}: TRichTextInsertsScope): TRichTextInsertsContext => {
+  const slashMenuId = useId();
+  const [openKey, setOpenKey] = useState<string>();
+  const [slashMenu, setSlashMenu] = useState<TSlashMenu>();
+  const inserts = useMemo(() => offeredRichTextInserts(embeds), [embeds]);
+
+  useRevealOpen((revealed) => {
+    const segment = revealed[fieldPath.length];
+
+    if (
+      segment &&
+      isMemberSegment(segment) &&
+      startsWithContentPath(revealed, fieldPath)
+    ) {
+      setOpenKey(segment._key);
+    }
+  });
+
+  return {
+    inserts: isReadOnly ? [] : inserts,
+    fieldPath,
+    isReadOnly,
+    openKey,
+    setOpenKey,
+    slashMenu,
+    setSlashMenu,
+    slashMenuId,
+  };
+};

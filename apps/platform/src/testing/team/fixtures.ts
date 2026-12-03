@@ -1,9 +1,9 @@
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import {
   MEMBERSHIP_INVITE_OUTCOME,
   MEMBERSHIP_REMOVAL_OUTCOME,

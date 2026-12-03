@@ -8,8 +8,8 @@ import {
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
+  MOCK_POSTS_LIST_TARGET,
   mockContentDocumentHref,
-  mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -40,7 +40,7 @@ const NEW_POST = tEditor('sections.posts.newAction');
 const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
 
 const setup = customRender(NewContentAction, {
-  target: mockContentListTarget({ section: CONTENT_SECTION.POSTS }),
+  target: MOCK_POSTS_LIST_TARGET,
   authorPrompt: mockAuthorPrompt(),
 });
 

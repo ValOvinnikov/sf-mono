@@ -20,6 +20,7 @@ export type TGetStarted = {
   siteUrl: string;
   doneSteps: Partial<Record<TGetStartedStep, boolean>>;
   studioAccess: TStudioAccess;
+  isPostgresContent: boolean;
 };
 
 const isFirstRunViewer = (
@@ -41,14 +42,15 @@ export const getStartedFor = async (
   const siteConfig = await queries.siteConfig.getSiteConfig(tenant.id);
   const studioAccess = ownerStudioAccessFor(tenant, viewer);
   const isEditorUninvited = isUndefined(studioAccess);
+  const isPostgresContent = isPostgresContentSource(tenant.contentSource);
   const doneSteps = {
     [GET_STARTED_STEP.LOOK]: !!siteConfig?.lookSavedAt,
     [GET_STARTED_STEP.VOICE]: !!siteConfig?.voiceSavedAt,
-    ...(!isPostgresContentSource(tenant.contentSource) && {
+    ...(!isPostgresContent && {
       [GET_STARTED_STEP.EDITOR_INVITE]:
         isEditorUninvited || !!tenant.ownerInviteAcceptedAt,
-      [GET_STARTED_STEP.FIRST_POST]: !!tenant.firstPostPublishedAt,
     }),
+    [GET_STARTED_STEP.FIRST_POST]: !!tenant.firstPostPublishedAt,
   };
 
   if (Object.values(doneSteps).every(Boolean)) {
@@ -61,5 +63,6 @@ export const getStartedFor = async (
     siteUrl: tenant.siteUrl,
     doneSteps,
     studioAccess: studioAccess ?? STUDIO_ACCESS.READY,
+    isPostgresContent,
   };
 };

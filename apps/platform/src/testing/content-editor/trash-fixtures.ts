@@ -10,9 +10,9 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
 } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { CONTENT_TRASH_KEPT_DAYS } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 const trashFaker = createMockFaker(8418);
 

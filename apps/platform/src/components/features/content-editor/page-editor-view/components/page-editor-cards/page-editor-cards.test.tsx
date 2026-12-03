@@ -36,9 +36,9 @@ import { renderInContentDocumentForm } from '@platform/testing/content-editor/re
 import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { MODULE_PACK } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorCards } from './page-editor-cards';
