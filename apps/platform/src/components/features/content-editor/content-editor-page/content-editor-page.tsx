@@ -74,13 +74,15 @@ export const ContentEditorPage = async ({
       references={{ tenantId: id, documents: referencedDocuments }}
       site={{ address: primaryDomain, currency: siteCurrency }}
       archivedAt={archivedAt}
-      previewHref={previewHref}
-      back={{
-        href: listHref,
-        label:
-          section === CONTENT_SECTION.SITE_DETAILS
-            ? tNavSections('contentMore')
-            : contentSectionName(tContentEditor, section),
+      links={{
+        back: {
+          href: listHref,
+          label:
+            section === CONTENT_SECTION.SITE_DETAILS
+              ? tNavSections('contentMore')
+              : contentSectionName(tContentEditor, section),
+        },
+        preview: previewHref,
       }}
     />
   );

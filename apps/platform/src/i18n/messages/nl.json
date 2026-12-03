@@ -3325,6 +3325,8 @@
   "contentDocumentForm": {
     "show": "Tonen",
     "hide": "Verbergen",
+    "showSection": "{title} tonen",
+    "hideSection": "{title} verbergen",
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",

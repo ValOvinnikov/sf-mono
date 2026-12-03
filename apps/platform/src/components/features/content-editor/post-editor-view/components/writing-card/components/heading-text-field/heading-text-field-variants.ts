@@ -1,3 +1,4 @@
+import { headingVariants } from '@platform/components/shared/heading/heading-variants';
 import { tv } from '@platform/utils/tv/tv';
 
 export const headingTextFieldVariants = tv({
@@ -13,10 +14,7 @@ export const headingTextFieldVariants = tv({
   variants: {
     isTitle: {
       true: {
-        control: [
-          'text-platform-22 leading-7 font-semibold tracking-[-0.01em]',
-          'md:text-platform-24 md:leading-8',
-        ],
+        control: headingVariants({ size: 'pageTitle' }),
       },
       false: {
         control: [

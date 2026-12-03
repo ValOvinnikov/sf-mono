@@ -116,8 +116,10 @@ const renderView = customRender(ContentEditorView, {
   references: mockContentReferences(),
   site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
   archivedAt: undefined,
-  back: MOCK_BACK,
-  previewHref: adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE),
+  links: {
+    back: MOCK_BACK,
+    preview: adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE),
+  },
 });
 
 const setup = ({

@@ -3,7 +3,7 @@
 import { Tabs } from '@base-ui/react/tabs';
 import type {
   TView,
-  TViewPair,
+  TViewTab,
   TViewTabsVariant,
 } from '@platform/constants/view-tabs';
 import { isUndefined } from '@shinefold/utils/primitives';
@@ -14,8 +14,7 @@ import { viewTabsVariants } from './view-tabs-variants';
 export type TViewTabsProps<TPanel extends TView> = {
   value: TPanel;
   onChange: (view: TPanel) => void;
-  ids: Record<TView, { tab: string; panel: string }>;
-  views: TViewPair<TPanel>;
+  tabs: readonly TViewTab<TPanel>[];
   isTabbed?: boolean;
   variant?: TViewTabsVariant;
   isSticky?: boolean;
@@ -27,8 +26,7 @@ export type TViewTabsProps<TPanel extends TView> = {
 export const ViewTabs = <TPanel extends TView>({
   value,
   onChange,
-  ids,
-  views,
+  tabs,
   isTabbed,
   variant,
   isSticky = false,
@@ -50,12 +48,12 @@ export const ViewTabs = <TPanel extends TView>({
       className={root()}
     >
       <Tabs.List aria-label={ariaLabel ?? t('ariaLabel')} className={list()}>
-        {views.map((view: TView) => (
+        {tabs.map(({ view, tab: tabId, panel }: TViewTab) => (
           <Tabs.Tab
             key={view}
             value={view}
-            id={ids[view].tab}
-            aria-controls={ids[view].panel}
+            id={tabId}
+            aria-controls={panel}
             className={tab()}
           >
             {t(`${view}Tab`)}

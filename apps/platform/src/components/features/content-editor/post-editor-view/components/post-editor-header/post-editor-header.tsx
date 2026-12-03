@@ -4,32 +4,24 @@ import {
   useContentDocumentForm,
   useDocumentCrumb,
 } from '@platform/components/features/content-editor/content-document-form';
+import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
-import { MoreActions } from '@platform/components/features/content-editor/more-actions';
-import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
-import { SaveStatus } from '@platform/components/features/content-editor/save-status';
-import { LinkButton } from '@platform/components/shared/link-button';
+import { ExternalLinkButton } from '@platform/components/shared/external-link-button';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
-import { postEditorHeaderVariants } from './post-editor-header-variants';
-
-type TPostEditorHeaderProps = {
-  listHref: string;
-  previewHref: string;
-};
+type TPostEditorHeaderProps = Pick<TContentEditorViewProps, 'links'>;
 
 export const PostEditorHeader = ({
-  listHref,
-  previewHref,
+  links: { back, preview },
 }: TPostEditorHeaderProps) => {
   const t = useTranslations('postEditor');
   const { document } = useContentDocumentForm();
-  const { desktopOnly } = postEditorHeaderVariants();
-  useDocumentCrumb(listHref);
+  useDocumentCrumb(back.href);
 
   return (
     <PageHeader
@@ -41,21 +33,17 @@ export const PostEditorHeader = ({
         </>
       }
       actions={
-        <>
-          <SaveStatus />
-          <LinkButton
-            href={previewHref}
-            variant={BUTTON_VARIANT.SECONDARY}
-            size={SIZE.LG}
-            isNewTab={true}
-          >
-            {t('preview')}
-          </LinkButton>
-          <MoreActions />
-          <div className={desktopOnly()}>
-            <PublishAction />
-          </div>
-        </>
+        <EditorHeaderActions
+          preview={
+            <ExternalLinkButton
+              href={preview}
+              variant={BUTTON_VARIANT.SECONDARY}
+              size={SIZE.LG}
+            >
+              {t('preview')}
+            </ExternalLinkButton>
+          }
+        />
       }
     />
   );

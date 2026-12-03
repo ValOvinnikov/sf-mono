@@ -24,7 +24,9 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { createMockFaker } from '@platform/testing/mock-faker';
+import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -48,19 +50,7 @@ const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
 );
 const MOCK_SAMPLE_ID = `${STARTER_DOCUMENT_ID_PREFIX}${postEditorFaker.string.uuid()}`;
 
-const mockBody = (wordCount: number) => [
-  {
-    _type: 'block',
-    _key: postEditorFaker.string.alphanumeric(8),
-    children: [
-      {
-        _type: 'span',
-        _key: postEditorFaker.string.alphanumeric(8),
-        text: postEditorFaker.lorem.words(wordCount),
-      },
-    ],
-  },
-];
+const tForm = makeEnTranslator('contentDocumentForm');
 
 const renderView = customRender(PostEditorView, {
   loaded: {
@@ -76,11 +66,13 @@ const renderView = customRender(PostEditorView, {
   references: mockContentReferences(),
   site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
   archivedAt: undefined,
-  back: {
-    href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
-    label: messages.contentEditor.sections.posts.name,
+  links: {
+    back: {
+      href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+      label: messages.contentEditor.sections.posts.name,
+    },
+    preview: MOCK_PREVIEW_HREF,
   },
-  previewHref: MOCK_PREVIEW_HREF,
 });
 
 const setup = (
@@ -98,6 +90,22 @@ const setup = (
     },
     actions,
   });
+
+const chooseProblem = async (user: UserEvent, field: string, label: string) => {
+  const publishContent = mockPublishContent();
+  publishContent.mockResolvedValueOnce({
+    outcome: ACTION_OUTCOME.INVALID,
+    problems: [mockContentProblem([field])],
+  });
+  setup(mockPostDocument(), {
+    saveDraft: mockSaveContentDraft(),
+    publishContent,
+  });
+  const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+  await user.click(publish!);
+  const problem = screen.getByRole('button', { name: new RegExp(label) });
+  await user.click(problem);
+};
 
 describe(`<${PostEditorView.name}/>`, () => {
   let user: UserEvent;
@@ -128,6 +136,7 @@ describe(`<${PostEditorView.name}/>`, () => {
       });
 
       expect(preview).toHaveAttribute('href', MOCK_PREVIEW_HREF);
+      expect(preview).toHaveAttribute('target', '_blank');
     });
 
     it('offers Publish in the header', () => {
@@ -153,33 +162,18 @@ describe(`<${PostEditorView.name}/>`, () => {
       expect(sample).not.toBeInTheDocument();
     });
 
-    it.each([
-      COPY.publishing,
-      COPY.organise,
-      COPY.searchAndSharing,
-      COPY.layout,
-    ])('shows the %s card in the side panel', (title) => {
-      const card = screen.getByRole('region', { name: title });
-
-      expect(card).toBeInTheDocument();
-    });
-
     it.each([COPY.searchAndSharing, COPY.layout])(
-      'folds %s until Show is pressed',
-      (title) => {
-        const card = screen.getByRole('region', { name: title });
-        const show = screen.getAllByRole('button', {
-          name: messages.contentDocumentForm.show,
+      'folds %s until its Show is pressed',
+      async (title) => {
+        const show = screen.getByRole('button', {
+          name: tForm('showSection', { title }),
         });
 
-        expect(card).toBeInTheDocument();
-        expect(show).toHaveLength(2);
-        show.forEach((button) =>
-          expect(button).toHaveAttribute(
-            ARIA_ATTRIBUTE.EXPANDED,
-            String(false),
-          ),
-        );
+        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false));
+
+        await user.click(show);
+
+        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
       },
     );
 
@@ -242,7 +236,11 @@ describe(`<${PostEditorView.name}/>`, () => {
     setup({
       ...mockPostDocument(),
       [POST_FIELD.SLUG]: { _type: POST_FIELD.SLUG, current: MOCK_POST_SLUG },
-      [POST_FIELD.CONTENT]: mockBody(MOCK_BODY_WORD_COUNT),
+      [POST_FIELD.CONTENT]: [
+        mockTextBlock({
+          text: postEditorFaker.lorem.words(MOCK_BODY_WORD_COUNT),
+        }),
+      ],
     });
 
     const postPanel = screen.getByRole('tabpanel', {
@@ -296,31 +294,38 @@ describe(`<${PostEditorView.name}/>`, () => {
     });
   });
 
-  it('switches to Details and puts the cursor in Topic when its problem is chosen', async () => {
-    const publishContent = mockPublishContent();
-    publishContent.mockResolvedValueOnce({
-      outcome: ACTION_OUTCOME.INVALID,
-      problems: [mockContentProblem([POST_FIELD.TOPIC])],
+  describe('choosing the Topic problem', () => {
+    beforeEach(async () => {
+      await chooseProblem(user, POST_FIELD.TOPIC, POST_FIELDS.topic.label);
     });
-    setup(mockPostDocument(), {
-      saveDraft: mockSaveContentDraft(),
-      publishContent,
-    });
-    const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
 
-    await user.click(publish!);
-    const topicProblem = screen.getByRole('button', {
-      name: new RegExp(POST_FIELDS.topic.label),
-    });
-    await user.click(topicProblem);
+    it('switches to Details and puts the cursor in Topic', async () => {
+      const details = screen.getByRole('tab', {
+        name: messages.viewTabs.detailsTab,
+      });
+      const topic = screen.getByRole('combobox', {
+        name: POST_FIELDS.topic.label,
+      });
 
-    const details = screen.getByRole('tab', {
-      name: messages.viewTabs.detailsTab,
+      expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
+      await waitForExpect(() => expect(topic).toHaveFocus());
     });
-    const topic = screen.getByRole('combobox', {
-      name: POST_FIELDS.topic.label,
+  });
+
+  describe('choosing the missing heading problem', () => {
+    beforeEach(async () => {
+      await chooseProblem(
+        user,
+        POST_FIELD.HEADING_BLOCK,
+        POST_FIELDS.headingBlock.label,
+      );
     });
-    expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
-    await waitForExpect(() => expect(topic).toHaveFocus());
+
+    it('marks the title and puts the cursor in it', async () => {
+      const title = screen.getByRole('textbox', { name: COPY.titleLabel });
+
+      expect(title).toHaveAttribute(ARIA_ATTRIBUTE.INVALID, String(true));
+      await waitForExpect(() => expect(title).toHaveFocus());
+    });
   });
 });

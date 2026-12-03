@@ -4,6 +4,7 @@ import {
   type TEditPreviewView,
   type TView,
   type TViewPair,
+  type TViewTab,
   VIEWS,
 } from '@platform/constants/view-tabs';
 import { useMediaQuery } from '@platform/utils/use-media-query/use-media-query';
@@ -19,8 +20,7 @@ type TViewTabs<TPanel extends TView> = {
   tabsProps: {
     value: TPanel;
     onChange: (view: TPanel) => void;
-    ids: Record<TView, { tab: string; panel: string }>;
-    views: TViewPair<TPanel>;
+    tabs: readonly TViewTab<TPanel>[];
     isTabbed: TViewTabsOptions['isTabbed'];
   };
   panelProps: (panel: TPanel) => {
@@ -53,7 +53,12 @@ export function useViewTabs({
   return {
     view,
     hasTabPanels,
-    tabsProps: { value: view, onChange: setView, ids, views, isTabbed },
+    tabsProps: {
+      value: view,
+      onChange: setView,
+      tabs: views.map((tabView) => ({ view: tabView, ...ids[tabView] })),
+      isTabbed,
+    },
     panelProps: (panel: TView) => ({
       id: ids[panel].panel,
       role: hasTabPanels ? 'tabpanel' : undefined,

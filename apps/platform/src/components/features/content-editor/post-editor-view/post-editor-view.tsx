@@ -19,8 +19,7 @@ export const PostEditorView = ({
   references,
   site,
   archivedAt,
-  back,
-  previewHref,
+  links,
 }: TContentEditorViewProps) => {
   const archivedNoticeId = useId();
 
@@ -34,8 +33,8 @@ export const PostEditorView = ({
       readOnlyNoticeId={archivedAt && archivedNoticeId}
     >
       <PageStack className={postEditorViewVariants()}>
-        <BackLink href={back.href}>{back.label}</BackLink>
-        <PostEditorHeader listHref={back.href} previewHref={previewHref} />
+        <BackLink href={links.back.href}>{links.back.label}</BackLink>
+        <PostEditorHeader links={links} />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}

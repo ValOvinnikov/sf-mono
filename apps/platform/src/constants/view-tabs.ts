@@ -13,6 +13,12 @@ export type TView = (typeof VIEWS)[number];
 
 export type TViewPair<TPanel extends TView = TView> = readonly [TPanel, TPanel];
 
+export type TViewTab<TPanel extends TView = TView> = {
+  view: TPanel;
+  tab: string;
+  panel: string;
+};
+
 export const EDIT_PREVIEW_VIEWS = ['edit', 'preview'] as const;
 
 export type TEditPreviewView = (typeof EDIT_PREVIEW_VIEWS)[number];

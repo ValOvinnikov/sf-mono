@@ -3325,6 +3325,8 @@
   "contentDocumentForm": {
     "show": "Mostrar",
     "hide": "Ocultar",
+    "showSection": "Mostrar {title}",
+    "hideSection": "Ocultar {title}",
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",

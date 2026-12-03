@@ -9,10 +9,8 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
-import { MoreActions } from '@platform/components/features/content-editor/more-actions';
-import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
-import { SaveStatus } from '@platform/components/features/content-editor/save-status';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
@@ -31,9 +29,9 @@ import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
-type TContentEditorBack = {
-  href: string;
-  label: string;
+type TContentEditorLinks = {
+  back: { href: string; label: string };
+  preview: string;
 };
 
 export type TContentEditorViewProps = {
@@ -43,8 +41,7 @@ export type TContentEditorViewProps = {
   references: TContentReferences;
   site: TContentEditorSite;
   archivedAt: TMaybeUndefined<Date>;
-  back: TContentEditorBack;
-  previewHref: string;
+  links: TContentEditorLinks;
 };
 
 export const ContentEditorView = ({
@@ -54,7 +51,7 @@ export const ContentEditorView = ({
   references,
   site,
   archivedAt,
-  back,
+  links: { back },
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
@@ -64,7 +61,6 @@ export const ContentEditorView = ({
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
-  const { root, desktopOnly } = contentEditorViewVariants();
 
   return (
     <ContentDocumentFormProvider
@@ -75,20 +71,12 @@ export const ContentEditorView = ({
       site={site}
       readOnlyNoticeId={readOnlyNoticeId}
     >
-      <PageStack className={root()}>
+      <PageStack className={contentEditorViewVariants()}>
         <BackLink href={back.href}>{back.label}</BackLink>
         <PageHeader
           title={<DocumentTitle listHref={back.href} />}
           badges={<DocumentStatusBadge />}
-          actions={
-            <>
-              <SaveStatus />
-              <MoreActions />
-              <div className={desktopOnly()}>
-                <PublishAction />
-              </div>
-            </>
-          }
+          actions={<EditorHeaderActions />}
         />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />

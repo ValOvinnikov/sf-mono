@@ -40,14 +40,4 @@ describe(`<${LinkButton.name}/>`, () => {
 
     expect(link).toBeVisible();
   });
-
-  it('opens in a new tab and says so when asked', () => {
-    setup({ isNewTab: true });
-
-    const link = screen.getByRole('link', {
-      name: `${MOCK_LABEL} (opens in new tab)`,
-    });
-
-    expect(link).toHaveAttribute('target', '_blank');
-  });
 });

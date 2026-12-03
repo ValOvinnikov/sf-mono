@@ -13066,14 +13066,6 @@
         "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
-    "headingBlock": [
-      {
-        "ref": "POST_FIELD.HEADING_BLOCK",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
     "heading": [
       {
         "ref": "POST_FIELD.HEADING",
@@ -13090,14 +13082,6 @@
         "file": "apps/platform/src/constants/post-editor.ts"
       }
     ],
-    "slug": [
-      {
-        "ref": "POST_FIELD.SLUG",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
     "content": [
       {
         "ref": "POST_FIELD.CONTENT",
@@ -13106,41 +13090,9 @@
         "file": "apps/platform/src/constants/post-editor.ts"
       }
     ],
-    "publishedAt": [
-      {
-        "ref": "POST_FIELD.PUBLISHED_AT",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
-    "featured": [
-      {
-        "ref": "POST_FIELD.FEATURED",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
     "author": [
       {
         "ref": "POST_FIELD.AUTHOR",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
-    "heroImage": [
-      {
-        "ref": "POST_FIELD.HERO_IMAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
-    "postTakeaways": [
-      {
-        "ref": "POST_FIELD.SUMMARY",
         "scope": "app:platform",
         "from": "@platform/constants/post-editor",
         "file": "apps/platform/src/constants/post-editor.ts"

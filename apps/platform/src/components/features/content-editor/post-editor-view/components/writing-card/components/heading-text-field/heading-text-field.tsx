@@ -33,9 +33,12 @@ export const HeadingTextField = ({
   const path = [POST_FIELD.HEADING_BLOCK, name];
   const state = useContentField(path);
   const titleState = useContentField([POST_FIELD.TITLE]);
+  const blockState = useContentField([POST_FIELD.HEADING_BLOCK]);
   const copy = useContentFieldCopy(state);
+  const blockCopy = useContentFieldCopy(blockState);
   const revealId = useRevealFocus(path);
   const titleRevealId = useRevealFocus([POST_FIELD.TITLE]);
+  const blockRevealId = useRevealFocus([POST_FIELD.HEADING_BLOCK]);
   const { readOnlyNoticeId } = useContentDocumentForm();
   const {
     root,
@@ -49,7 +52,7 @@ export const HeadingTextField = ({
   }
 
   const { value, setValue, isReadOnly, leave } = state;
-  const problem = copy?.error;
+  const problem = copy?.error ?? (isTitle ? blockCopy?.error : undefined);
   const changeText = (text: string) => {
     setValue(toStoredText(text));
     if (isTitle) titleState?.setValue(toStoredText(text));
@@ -58,33 +61,35 @@ export const HeadingTextField = ({
   return (
     <div id={revealId} onBlur={leave}>
       <div id={isTitle ? titleRevealId : undefined}>
-        <Field.Root className={root()} invalid={Boolean(problem)}>
-          <FieldLabel className={labelSlot()}>{label}</FieldLabel>
-          <FormFieldControlProvider describedBy={readOnlyNoticeId}>
-            {isTitle ? (
-              <TextInput
-                value={readText(value)}
-                onChange={changeText}
-                isReadOnly={isReadOnly}
-                className={control()}
-              />
-            ) : (
-              <Textarea
-                value={readText(value)}
-                onChange={changeText}
-                placeholder={placeholder}
-                rows={1}
-                isReadOnly={isReadOnly}
-                className={control()}
-              />
+        <div id={isTitle ? blockRevealId : undefined}>
+          <Field.Root className={root()} invalid={Boolean(problem)}>
+            <FieldLabel className={labelSlot()}>{label}</FieldLabel>
+            <FormFieldControlProvider describedBy={readOnlyNoticeId}>
+              {isTitle ? (
+                <TextInput
+                  value={readText(value)}
+                  onChange={changeText}
+                  isReadOnly={isReadOnly}
+                  className={control()}
+                />
+              ) : (
+                <Textarea
+                  value={readText(value)}
+                  onChange={changeText}
+                  placeholder={placeholder}
+                  rows={1}
+                  isReadOnly={isReadOnly}
+                  className={control()}
+                />
+              )}
+            </FormFieldControlProvider>
+            {problem && (
+              <Field.Error match={true} className={problemSlot()}>
+                {problem}
+              </Field.Error>
             )}
-          </FormFieldControlProvider>
-          {problem && (
-            <Field.Error match={true} className={problemSlot()}>
-              {problem}
-            </Field.Error>
-          )}
-        </Field.Root>
+          </Field.Root>
+        </div>
       </div>
     </div>
   );

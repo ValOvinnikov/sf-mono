@@ -1,7 +1,10 @@
 import {
   articleContentField,
+  HERO_IMAGE_FIELD,
   languageField,
   pageHeadingBlockField,
+  POST_FEATURED_FIELD,
+  POST_PUBLISHED_AT_FIELD,
   seoField,
   slugField,
   templateField,
@@ -26,8 +29,6 @@ import { getTranslatedPageKind } from './translated-page-kind';
 
 const POST_TAGS_MAX = 6;
 
-const HERO_IMAGE_FIELD = 'heroImage';
-
 const POST_TEMPLATE_TYPE = 'template_post';
 
 export const postPage = contentType({
@@ -45,7 +46,7 @@ export const postPage = contentType({
     ...pageHeadingBlockField(),
     field.named('imageWithAlt', { name: HERO_IMAGE_FIELD }),
     articleContentField(),
-    field.boolean('featured'),
+    field.boolean(POST_FEATURED_FIELD),
     field.reference('author', { to: ['person'], rules: [rule.required()] }),
     field.reference(TOPIC_FIELD, {
       to: ['blog_topic'],
@@ -57,7 +58,7 @@ export const postPage = contentType({
     }),
     templateField({ type: POST_TEMPLATE_TYPE, isRequired: false }),
     templateModulesField(POST_TEMPLATE_TYPE),
-    field.datetime('publishedAt', { rules: [rule.required()] }),
+    field.datetime(POST_PUBLISHED_AT_FIELD, { rules: [rule.required()] }),
     field.boolean('sendToSubscribers', { default: true }),
     field.named('postTakeaways'),
     seoField(),
