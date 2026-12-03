@@ -54,15 +54,13 @@ import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-opt
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { TITLE_FIELD } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
 import type { Mock } from 'vitest';
 
-import {
-  ContentEditorView,
-  type TContentEditorForm,
-} from './content-editor-view';
+import { ContentEditorView } from './content-editor-view';
 
 vi.mock('@platform/i18n/base-navigation');
 
@@ -98,13 +96,13 @@ const MOCK_BACK = {
   label: messages.contentEditor.sections.links.name,
 };
 const LEAVE_DIALOG_NAME = { name: messages.leavePageDialog.title };
-const OPEN_PREVIEW_NAME = new RegExp(messages.contentEditor.openPreview);
-const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
-  editorViewFaker.string.uuid(),
-);
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const DELETE_NAME = { name: messages.contentEditor.trash.deleteButton };
 const { push } = vi.mocked(useRouter)();
+const OPEN_PREVIEW_NAME = {
+  name: new RegExp(messages.contentEditor.openPreview),
+};
+const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE);
 
 type TSetupOptions = {
   document?: TContentDocument;
@@ -113,31 +111,44 @@ type TSetupOptions = {
   publishContent?: TPublishContent;
   moveToTrash?: () => Promise<TContentTrashResult>;
   archivedAt?: Date;
-  previewHref?: string;
+  hasPreviewPane?: boolean;
 };
 
-const mockForm = ({
+const renderView = customRender(ContentEditorView, {
+  loaded: {
+    document: mockLinkDocument(),
+    revision: MOCK_CONTENT_REVISION,
+    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  },
+  actions: {
+    saveDraft: mockSaveContentDraft(),
+    publishContent: mockPublishContent(),
+  },
+  context: MOCK_CONTENT_MODEL_CONTEXT,
+  references: mockContentReferences(),
+  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
+  archivedAt: undefined,
+  links: {
+    back: MOCK_BACK,
+    preview: MOCK_PREVIEW_HREF,
+  },
+});
+
+const setup = ({
   document = mockLinkDocument(),
   status = CONTENT_DOCUMENT_STATUS.PUBLISHED,
   saveDraft = mockSaveContentDraft(),
   publishContent = mockPublishContent(),
   moveToTrash,
-}: TSetupOptions = {}): TContentEditorForm => ({
-  loaded: { document, revision: MOCK_CONTENT_REVISION, status },
-  actions: { saveDraft, publishContent, moveToTrash },
-  context: MOCK_CONTENT_MODEL_CONTEXT,
-  references: mockContentReferences(),
-  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
-});
-
-const renderView = customRender(ContentEditorView, {
-  form: mockForm(),
-  archivedAt: undefined,
-  back: MOCK_BACK,
-});
-
-const setup = ({ archivedAt, previewHref, ...form }: TSetupOptions = {}) =>
-  renderView({ form: mockForm(form), archivedAt, previewHref });
+  archivedAt,
+  hasPreviewPane,
+}: TSetupOptions = {}) =>
+  renderView({
+    loaded: { document, revision: MOCK_CONTENT_REVISION, status },
+    actions: { saveDraft, publishContent, moveToTrash },
+    archivedAt,
+    hasPreviewPane,
+  });
 
 describe(`<${ContentEditorView.name}/>`, () => {
   describe('with a titled document', () => {
@@ -167,13 +178,13 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
   });
 
-  describe('with a preview', () => {
+  describe('beside a preview pane', () => {
     beforeEach(() => {
-      setup({ previewHref: MOCK_PREVIEW_HREF });
+      setup({ hasPreviewPane: true });
     });
 
-    it('opens the draft preview in a new tab from the header and the phone publish bar', () => {
-      const links = screen.getAllByRole('link', { name: OPEN_PREVIEW_NAME });
+    it('opens the draft preview in a new tab from the header and the phone bar', () => {
+      const links = screen.getAllByRole('link', OPEN_PREVIEW_NAME);
 
       expect(links).toHaveLength(2);
       for (const link of links) {
@@ -183,9 +194,9 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
   });
 
-  it('offers no preview link without a preview', () => {
+  it('offers no preview link without a preview pane', () => {
     setup();
-    const link = screen.queryByRole('link', { name: OPEN_PREVIEW_NAME });
+    const link = screen.queryByRole('link', OPEN_PREVIEW_NAME);
 
     expect(link).not.toBeInTheDocument();
   });
@@ -558,7 +569,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       return button!;
     };
 
-    const failWith = (problems = [mockContentProblem(['title'])]) =>
+    const failWith = (problems = [mockContentProblem([TITLE_FIELD])]) =>
       publishContent.mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.INVALID,
         problems,

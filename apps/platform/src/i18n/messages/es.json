@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Editar o previsualizar",
     "editTab": "Editar",
-    "previewTab": "Vista previa"
+    "previewTab": "Vista previa",
+    "postTab": "Entrada",
+    "detailsTab": "Detalles"
   },
   "languageNames": {
     "EN": "Inglés",
@@ -3226,6 +3228,7 @@
       "UNSAVED": "Cambios sin guardar",
       "SAVING": "Guardando…",
       "SAVED": "Borrador guardado {time}",
+      "savedChanges": "Guardado {time}",
       "FAILED": "No se pudo guardar",
       "retry": "Reintentar"
     },
@@ -3284,7 +3287,53 @@
       "deleteTitle": "¿Eliminar «{filename}»?",
       "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar."
     },
+    "focalPoint": {
+      "label": "Punto focal",
+      "hint": "Arrastra el punto, o usa las teclas de flecha, hasta lo que debe seguir visible cuando se recorte la imagen. Mantén Mayús para moverlo más; Inicio lo centra.",
+      "howItCrops": "Cómo se recorta",
+      "previews": {
+        "WIDE": "Ancho",
+        "SQUARE": "Cuadrado",
+        "TALL": "Alto"
+      },
+      "roleDescription": "punto focal",
+      "valueText": "{x} % desde la izquierda, {y} % desde arriba"
+    },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "richText": {
+      "link": {
+        "link": "Enlace",
+        "selectText": "Selecciona el texto que quieres enlazar",
+        "addTitle": "Añadir un enlace",
+        "editTitle": "Editar enlace",
+        "linkTo": "Enlazar a",
+        "targets": {
+          "PAGE": "Página o entrada",
+          "SAVED": "Enlace guardado",
+          "ADDRESS": "Dirección web"
+        },
+        "findPage": "Buscar una página o entrada",
+        "findSavedLink": "Buscar un enlace guardado",
+        "noPageMatch": "Ninguna página ni entrada coincide con «{search}».",
+        "noSavedLinkMatch": "Ningún enlace guardado coincide con «{search}».",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Incluye https://",
+        "openInNewTab": "Abrir en una pestaña nueva",
+        "cookieInstead": "Enlazar a la configuración de cookies",
+        "opensCookieSettings": "Abre la configuración de cookies",
+        "pageOrAddressInstead": "Enlazar a una página o dirección",
+        "remove": "Quitar enlace",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando…",
+        "saveFailed": "No se pudo guardar el enlace. Inténtalo de nuevo.",
+        "broken": {
+          "LINK_DELETED": "Se eliminó el enlace al que apuntaba.",
+          "PAGE_DELETED": "Se eliminó la página a la que lleva este enlace."
+        },
+        "destinationDeleted": "Destino del enlace eliminado"
+      }
+    },
     "trash": {
       "deleteButton": "Eliminar",
       "deleting": "Eliminando…",
@@ -3383,6 +3432,8 @@
   "contentDocumentForm": {
     "show": "Mostrar",
     "hide": "Ocultar",
+    "showSection": "Mostrar {title}",
+    "hideSection": "Ocultar {title}",
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
@@ -4757,5 +4808,19 @@
     "movedToTopLevel": "{title} movida al nivel superior.",
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
     "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
+  },
+  "postEditor": {
+    "editPost": "Editar entrada",
+    "tabsLabel": "Entrada o detalles",
+    "titleLabel": "Título",
+    "introduction": "Introducción",
+    "introductionPlaceholder": "Añade una introducción",
+    "readingTime": "{count, plural, one {# min de lectura} other {# min de lectura}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Vista previa",
+    "publishing": "Publicación",
+    "organise": "Organizar",
+    "searchAndSharing": "Búsqueda y compartir",
+    "layout": "Diseño"
   }
 }

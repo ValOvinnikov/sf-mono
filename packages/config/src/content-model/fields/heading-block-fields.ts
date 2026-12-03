@@ -9,7 +9,7 @@ import { CONTENT_ALIGNMENT, CONTENT_RULE } from '@shinefold/config/constants';
 
 import { alignmentFields } from './alignment-fields';
 
-const HEADING_BLOCK_FIELD = 'headingBlock';
+export const HEADING_BLOCK_FIELD = 'headingBlock';
 
 export const isHeadingBlockPresent = ({ value }: TFieldScope): boolean =>
   !isUndefined(value);

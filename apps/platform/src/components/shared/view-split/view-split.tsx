@@ -1,13 +1,14 @@
 import {
-  type TViewTabsState,
+  type TViewTabs,
   ViewTabs,
 } from '@platform/components/shared/view-tabs';
+import type { TEditPreviewView } from '@platform/constants/view-tabs';
 import type { ReactNode } from 'react';
 
 import { viewSplitVariants } from './view-split-variants';
 
 type TViewSplitProps = {
-  tabs: TViewTabsState;
+  tabs: TViewTabs<TEditPreviewView>;
   edit: ReactNode;
   preview: ReactNode;
   isPreviewSticky?: boolean;

@@ -7,13 +7,11 @@ import {
   type TContentDocumentActions,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
-import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
-import { MoreActions } from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
-import { OpenPreviewButton } from '@platform/components/features/content-editor/content-editor-view/components/open-preview-button/open-preview-button';
-import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
-import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
-import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
+import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
+import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
+import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
@@ -23,7 +21,6 @@ import type { TContentEditorDocument } from '@platform/server/content-editor/loa
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import {
   isAutomaticRedirectDocument,
-  isPermanentContentType,
   type TContentModelContext,
 } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
@@ -34,39 +31,39 @@ import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
-type TContentEditorBack = {
-  href: string;
-  label: string;
+type TContentEditorLinks = {
+  back: { href: string; label: string };
+  preview: string;
 };
 
-export type TContentEditorForm = {
+export type TContentEditorViewProps = Partial<IWithChildren> & {
   loaded: TContentEditorDocument;
   actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
   site: TContentEditorSite;
-};
-
-export type TContentEditorViewProps = Partial<IWithChildren> & {
-  form: TContentEditorForm;
   archivedAt: TMaybeUndefined<Date>;
-  back: TContentEditorBack;
-  previewHref?: string;
+  links: TContentEditorLinks;
+  hasPreviewPane?: boolean;
 };
 
 export const ContentEditorView = ({
-  form,
+  loaded,
+  actions,
+  context,
+  references,
+  site,
   archivedAt,
-  back,
-  previewHref,
+  links: {
+    back: { href: listHref, label: backLabel },
+    preview,
+  },
+  hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
-  const {
-    actions: { moveToTrash },
-    loaded: { document },
-  } = form;
-  const { href: listHref, label: backLabel } = back;
+  const { document } = loaded;
+  const { root, tabletOnly } = contentEditorViewVariants({ hasPreviewPane });
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
   const isAutomatic = isAutomaticRedirectDocument(document);
@@ -74,34 +71,35 @@ export const ContentEditorView = ({
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
-  const canMoveToTrash =
-    !readOnlyNoticeId && !isPermanentContentType(document._type);
-  const { root, desktopOnly, tabletOnly } = contentEditorViewVariants({
-    hasPreview: Boolean(previewHref),
-  });
 
   return (
-    <ContentDocumentFormProvider {...form} readOnlyNoticeId={readOnlyNoticeId}>
+    <ContentDocumentFormProvider
+      loaded={loaded}
+      actions={actions}
+      context={context}
+      references={references}
+      site={site}
+      readOnlyNoticeId={readOnlyNoticeId}
+    >
       <PageStack className={root()}>
         <BackLink href={listHref}>{backLabel}</BackLink>
         <PageHeader
           title={<DocumentTitle listHref={listHref} />}
           badges={<DocumentStatusBadge />}
           actions={
-            <>
-              <SaveStatus />
-              {moveToTrash && canMoveToTrash && (
-                <MoreActions moveToTrash={moveToTrash} listHref={listHref} />
-              )}
-              {previewHref && (
-                <div className={tabletOnly()}>
-                  <OpenPreviewButton href={previewHref} />
-                </div>
-              )}
-              <div className={desktopOnly()}>
-                <PublishAction />
-              </div>
-            </>
+            <EditorHeaderActions
+              moveToTrash={actions.moveToTrash}
+              listHref={listHref}
+              preview={
+                hasPreviewPane && (
+                  <div className={tabletOnly()}>
+                    <OpenPreviewButton href={preview}>
+                      {t('openPreview')}
+                    </OpenPreviewButton>
+                  </div>
+                )
+              }
+            />
           }
         />
         {archivedAt && (
@@ -115,7 +113,7 @@ export const ContentEditorView = ({
           />
         )}
         {children}
-        <PublishBar previewHref={previewHref} />
+        <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
       </PageStack>
     </ContentDocumentFormProvider>
   );

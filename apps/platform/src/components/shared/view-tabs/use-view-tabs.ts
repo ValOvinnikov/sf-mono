@@ -1,30 +1,68 @@
 import { MEDIA_QUERY } from '@platform/constants/media-query';
+import {
+  EDIT_PREVIEW_VIEWS,
+  type TEditPreviewView,
+  type TView,
+  type TViewPair,
+  type TViewTab,
+  VIEWS,
+} from '@platform/constants/view-tabs';
 import { useMediaQuery } from '@platform/utils/use-media-query/use-media-query';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useId, useState } from 'react';
+import { fromKeys } from 'remeda';
 
-import type { TView } from './view-tabs';
+type TViewTabsOptions = { isTabbed?: boolean };
 
-export const useViewTabs = ({ isTabbed }: { isTabbed?: boolean } = {}) => {
-  const ids = {
-    edit: { tab: useId(), panel: useId() },
-    preview: { tab: useId(), panel: useId() },
+export type TViewTabs<TPanel extends TView> = {
+  view: TPanel;
+  hasTabPanels: boolean;
+  tabsProps: {
+    value: TPanel;
+    onChange: (view: TPanel) => void;
+    tabs: readonly TViewTab<TPanel>[];
+    isTabbed: TViewTabsOptions['isTabbed'];
   };
-  const [view, setView] = useState<TView>('edit');
+  panelProps: (panel: TPanel) => {
+    id: string;
+    role: TMaybeUndefined<string>;
+    'aria-labelledby': TMaybeUndefined<string>;
+  };
+};
+
+export function useViewTabs(
+  options?: TViewTabsOptions,
+): TViewTabs<TEditPreviewView>;
+export function useViewTabs<TPanel extends TView>(
+  options: TViewTabsOptions & { views: TViewPair<TPanel> },
+): TViewTabs<TPanel>;
+export function useViewTabs({
+  isTabbed,
+  views = EDIT_PREVIEW_VIEWS,
+}: TViewTabsOptions & { views?: TViewPair } = {}):
+  TViewTabs<TEditPreviewView> | TViewTabs<TView> {
+  const idBase = useId();
+  const ids = fromKeys(VIEWS, (view) => ({
+    tab: `${idBase}-${view}-tab`,
+    panel: `${idBase}-${view}-panel`,
+  }));
+  const [view, setView] = useState<TView>(views[0]);
   const isBelowLg = !useMediaQuery(MEDIA_QUERY.LG_UP);
   const hasTabPanels = isTabbed ?? isBelowLg;
-
-  const panelProps = (panel: TView) => ({
-    id: ids[panel].panel,
-    role: hasTabPanels ? 'tabpanel' : undefined,
-    'aria-labelledby': hasTabPanels ? ids[panel].tab : undefined,
-  });
 
   return {
     view,
     hasTabPanels,
-    tabsProps: { value: view, onChange: setView, ids, isTabbed },
-    panelProps,
+    tabsProps: {
+      value: view,
+      onChange: setView,
+      tabs: views.map((tabView) => ({ view: tabView, ...ids[tabView] })),
+      isTabbed,
+    },
+    panelProps: (panel: TView) => ({
+      id: ids[panel].panel,
+      role: hasTabPanels ? 'tabpanel' : undefined,
+      'aria-labelledby': hasTabPanels ? ids[panel].tab : undefined,
+    }),
   };
-};
-
-export type TViewTabsState = ReturnType<typeof useViewTabs>;
+}

@@ -11,7 +11,6 @@ import { requireDashboardContentEditor } from '@platform/server/auth/require-con
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   mockLinkDocument,
@@ -28,9 +27,7 @@ import DashboardContentDocumentPage from './page';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-editor-document');
 vi.mock('@platform/server/content-editor/load-site-currency');
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 
 const documentPageFaker = createMockFaker(8737);
 const MOCK_TENANT = mockReadyTenant();

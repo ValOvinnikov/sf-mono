@@ -1,5 +1,6 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
+import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
@@ -24,7 +25,7 @@ export type TContentEditorPageProps = {
   section: TEditableContentSection;
   documentId: string;
   listHref: string;
-  previewHref?: string;
+  previewHref: string;
 };
 
 export const ContentEditorPage = async ({
@@ -54,7 +55,7 @@ export const ContentEditorPage = async ({
     getTranslations('navSections'),
     getTranslations('contentEditor'),
   ]);
-  const form = {
+  const viewProps = {
     loaded,
     actions: {
       saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
@@ -69,20 +70,25 @@ export const ContentEditorPage = async ({
     context,
     references: { tenantId: id, documents: referencedDocuments },
     site: { address: primaryDomain, currency: siteCurrency },
-  };
-  const viewProps = {
-    form,
     archivedAt,
-    back: {
-      href: listHref,
-      label:
-        section === CONTENT_SECTION.SITE_DETAILS
-          ? tNavSections('contentMore')
-          : contentSectionName(tContentEditor, section),
+    links: {
+      back: {
+        href: listHref,
+        label:
+          section === CONTENT_SECTION.SITE_DETAILS
+            ? tNavSections('contentMore')
+            : contentSectionName(tContentEditor, section),
+      },
+      preview: previewHref,
     },
   };
+  const { view } = CONTENT_SECTION_EDITORS[section];
 
-  if (CONTENT_SECTION_EDITORS[section].view !== CONTENT_EDITOR_VIEW.PAGE) {
+  if (view === CONTENT_EDITOR_VIEW.POST) {
+    return <PostEditorView {...viewProps} />;
+  }
+
+  if (view === CONTENT_EDITOR_VIEW.STANDARD) {
     return <ContentEditorView {...viewProps} />;
   }
 
@@ -97,8 +103,8 @@ export const ContentEditorPage = async ({
   return (
     <ContentEditorView
       {...viewProps}
-      form={{ ...form, site: { ...form.site, pageAddresses } }}
-      previewHref={previewHref}
+      site={{ ...viewProps.site, pageAddresses }}
+      hasPreviewPane={true}
     >
       <PageEditorView
         moduleUses={moduleUses}
