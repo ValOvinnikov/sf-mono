@@ -7,6 +7,7 @@ import {
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import type { TContentDocumentListRow } from '@shinefold/db/queries/content-documents/content-document-rows';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows';
 import { groupByProp, isDefined, sortBy } from 'remeda';
 
@@ -25,9 +26,12 @@ export type TContentListLanguages = {
   languages: readonly TLocaleIsoCode[];
 };
 
+type TListableRow = TContentDocumentListRow &
+  Pick<TContentListRowWithValues, 'missingLanguages'>;
+
 const rowLanguages = (
-  row: TContentListRowWithValues,
-  groupRows: readonly TContentListRowWithValues[],
+  row: TListableRow,
+  groupRows: readonly TListableRow[],
   { languages }: TContentListLanguages,
 ): TLocaleIsoCode[] => {
   if (!row.language) {
@@ -42,7 +46,7 @@ const rowLanguages = (
 };
 
 export const toContentListRows = (
-  rows: readonly TContentListRowWithValues[],
+  rows: readonly TListableRow[],
   contentLanguages: TContentListLanguages,
   documentHref: (id: string) => string,
 ): TContentListRow[] => {
