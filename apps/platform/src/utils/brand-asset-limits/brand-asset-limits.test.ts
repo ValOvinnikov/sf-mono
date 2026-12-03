@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
 
 import {
   ACCEPTED_IMAGE_MIME_TYPES,
@@ -13,7 +14,7 @@ const { logo, favicon } = brandAssetKindSchema.enum;
 
 const MOCK_FILE_NAME = faker.system.fileName();
 const MOCK_SMALL_BYTES = 1024;
-const MOCK_UNSUPPORTED_MIME_TYPE = 'image/gif';
+const MOCK_UNSUPPORTED_MIME_TYPE = IMAGE_CONTENT_TYPE.GIF;
 
 const mockFile = (type: string, sizeBytes: number): File =>
   new File([new Uint8Array(sizeBytes)], MOCK_FILE_NAME, { type });
@@ -37,8 +38,8 @@ describe(quickClientImageCheck, () => {
   });
 
   it.each([
-    [logo, '4.0 MB'],
-    [favicon, '1.0 MB'],
+    [logo, '4 MB'],
+    [favicon, '1 MB'],
   ] as const)('rejects a %s file over its own size limit', (kind, limit) => {
     const file = mockFile(
       ACCEPTED_IMAGE_MIME_TYPES[0],

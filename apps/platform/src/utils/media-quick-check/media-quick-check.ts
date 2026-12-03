@@ -1,6 +1,6 @@
 import { ACCEPTED_MEDIA_TYPES } from '@platform/constants/media';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import type { TUploadRefusalState } from '@platform/utils/use-upload-error-text/use-upload-error-text';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -23,7 +23,7 @@ export const quickCheckMediaFile = (
   if (size > uploadLimitBytes) {
     return {
       reason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
-      values: { limit: formatMegabytes(uploadLimitBytes) },
+      values: { limit: formatByteSize(uploadLimitBytes) },
     };
   }
   if (size > remainingBytes) {

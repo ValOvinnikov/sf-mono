@@ -4,6 +4,7 @@ import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
   type TContentEditorSite,
+  type TContentDocumentActions,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
@@ -15,22 +16,16 @@ import { SaveStatus } from '@platform/components/features/content-editor/content
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
-import type { TContentDocumentStatus } from '@platform/constants/content-editor';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import type { TContentModelContext } from '@shinefold/config/content-model';
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
 export type TContentEditorViewProps = {
-  document: TContentDocument;
-  revision: number;
-  saveDraft: TSaveContentDraft;
-  status: TContentDocumentStatus;
+  loaded: TContentEditorDocument;
+  actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
   site: TContentEditorSite;
@@ -38,10 +33,8 @@ export type TContentEditorViewProps = {
 };
 
 export const ContentEditorView = ({
-  document,
-  revision,
-  saveDraft,
-  status,
+  loaded,
+  actions,
   context,
   references,
   site,
@@ -52,9 +45,8 @@ export const ContentEditorView = ({
 
   return (
     <ContentDocumentFormProvider
-      initialDocument={document}
-      revision={revision}
-      saveDraft={saveDraft}
+      loaded={loaded}
+      actions={actions}
       context={context}
       references={references}
       site={site}
@@ -63,7 +55,7 @@ export const ContentEditorView = ({
       <PageStack className={root()}>
         <PageHeader
           title={<DocumentTitle />}
-          badges={<DocumentStatusBadge loadedStatus={status} />}
+          badges={<DocumentStatusBadge />}
           actions={
             <>
               <SaveStatus />

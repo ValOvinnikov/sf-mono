@@ -39,7 +39,8 @@
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
     "contentList": "Contenu",
-    "contentSiteDetails": "Détails du site"
+    "contentSiteDetails": "Détails du site",
+    "contentMedia": "Médias"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -276,6 +277,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Assistance",
     "help": "Aide",
+    "contentMedia": "Médias",
     "contentMore": "Plus"
   },
   "navItemContent": {
@@ -1418,7 +1420,18 @@
     "linkUrlLabel": "URL du lien",
     "linkApply": "Appliquer",
     "linkCancel": "Annuler",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Mise en forme",
+    "underlined": "Souligné",
+    "inlineCode": "Code",
+    "highlight": "Surligner",
+    "subscript": "Indice",
+    "superscript": "Exposant",
+    "strikeThrough": "Barré",
+    "moreFormatting": "Plus de mise en forme",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Voix",
@@ -3107,6 +3120,10 @@
   "contentEditor": {
     "moreTitle": "Plus de contenu",
     "sections": {
+      "media": {
+        "name": "Médias",
+        "description": "Des images à utiliser partout sur votre site."
+      },
       "topics": {
         "name": "Thèmes",
         "description": "Regroupez les articles par thème.",
@@ -3168,6 +3185,49 @@
       "SAVED": "Brouillon enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
+    },
+    "publish": {
+      "publishAction": "Publier",
+      "publishing": "Publication…",
+      "nothingToPublish": "Rien à publier",
+      "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Retour à l’édition",
+      "publishedToast": "Publié.",
+      "failed": "Impossible de publier. Réessayez."
+    },
+    "media": {
+      "title": "Médias",
+      "description": "Des images à utiliser partout sur votre site.",
+      "upload": "Importer",
+      "searchLabel": "Rechercher",
+      "sortLabel": "Trier",
+      "sorts": {
+        "NEWEST": "Plus récentes d’abord",
+        "OLDEST": "Plus anciennes d’abord",
+        "NAME": "Nom",
+        "LARGEST": "Plus lourdes d’abord"
+      },
+      "dropTitle": "Déposez les images ici",
+      "dropLimit": "Jusqu’à {size} chacune",
+      "dropToUpload": "Déposez pour importer",
+      "uploading": "Importation… {percent} %",
+      "processingUpload": "Traitement…",
+      "dismiss": "Ignorer",
+      "uploaded": "{filename} importée.",
+      "uploadFailed": "Impossible d’importer {filename}. Réessayez.",
+      "showing": "Affichage de {from, number} à {to, number} sur {count, number}",
+      "emptyTitle": "Aucune image pour l’instant.",
+      "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
+      "noMatches": "Aucune image ne correspond à « {search} ».",
+      "updating": "Mise à jour des images…",
+      "detailsLabel": "Détails de l’image",
+      "size": "Taille",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Importée",
+      "uploadedBy": "{date}, par {name}",
+      "backToMedia": "Retour aux médias"
     }
   },
   "contentList": {
@@ -3552,6 +3612,24 @@
           "help": "Une ligne facultative sous le titre."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Image"
+    },
+    "code": {
+      "title": "Bloc de code"
+    },
+    "aside": {
+      "title": "Encadré"
+    },
+    "cookieList": {
+      "title": "Liste des cookies"
+    },
+    "expandableSection": {
+      "title": "Section dépliable"
+    },
+    "table": {
+      "title": "Tableau"
     },
     "page_home": {
       "title": "Page d’accueil"

@@ -5,9 +5,10 @@ import {
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
-  mockContentListRow,
   mockLinkDocument,
+  mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { queries } from '@shinefold/db';
@@ -26,12 +27,9 @@ vi.mock('@shinefold/db', () => ({
 const MOCK_DOCUMENT = mockLinkDocument();
 
 const arrange = (rows: ReturnType<typeof mockContentListRow>[]) => {
-  vi.mocked(queries.contentDocuments.getContentDocument).mockResolvedValueOnce({
-    document: MOCK_DOCUMENT,
-    revision: MOCK_CONTENT_REVISION,
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-  });
+  vi.mocked(queries.contentDocuments.getContentDocument).mockResolvedValueOnce(
+    mockStoredContentDocument({ document: MOCK_DOCUMENT }),
+  );
   vi.mocked(
     queries.contentDocuments.listContentDocumentRows,
   ).mockResolvedValueOnce(rows);

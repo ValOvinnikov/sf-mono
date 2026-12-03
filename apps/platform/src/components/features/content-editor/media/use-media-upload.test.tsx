@@ -16,7 +16,7 @@ import {
   mockMediaHeadResult,
 } from '@platform/testing/media/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { serializeMediaUploadPayload } from '@platform/utils/media-upload-payload/media-upload-payload';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -43,12 +43,15 @@ const mockImage = (sizeBytes = 1, type: string = IMAGE_CONTENT_TYPE.JPEG) =>
 const holdUploads = () =>
   vi.mocked(upload).mockReturnValue(new Promise(() => {}));
 
+const onUploaded = vi.fn();
+
 const renderUpload = () =>
   renderHookWithIntl(() =>
     useMediaUpload({
       tenantId: MOCK_TENANT_ID,
       uploadLimitBytes: MOCK_UPLOAD_LIMIT_BYTES,
       remainingBytes: MOCK_REMAINING_BYTES,
+      onUploaded,
     }),
   );
 
@@ -117,6 +120,16 @@ describe(useMediaUpload, () => {
       MOCK_MEDIA_FILENAME,
     );
     expect(result.current.uploads[0]?.progress).toBe(MOCK_PROGRESS_PERCENT);
+    expect(onUploaded).toHaveBeenCalledOnce();
+  });
+
+  it('drops a dismissed file from the list', () => {
+    uploadFiles([mockImage(1, MOCK_MEDIA_FILENAME)]);
+    const [refused] = result.current.uploads;
+
+    act(() => result.current.dismiss(refused!.id));
+
+    expect(result.current.uploads).toEqual([]);
   });
 
   it.each([
@@ -129,7 +142,7 @@ describe(useMediaUpload, () => {
       scenario: 'a file over the per-upload limit',
       file: () => mockImage(MOCK_UPLOAD_LIMIT_BYTES + 1),
       refusal: () =>
-        t('fileTooLarge', { limit: formatMegabytes(MOCK_UPLOAD_LIMIT_BYTES) }),
+        t('fileTooLarge', { limit: formatByteSize(MOCK_UPLOAD_LIMIT_BYTES) }),
     },
   ])('refuses $scenario without uploading it', async ({ file, refusal }) => {
     uploadFiles([file()]);

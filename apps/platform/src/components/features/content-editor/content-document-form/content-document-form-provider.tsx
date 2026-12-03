@@ -1,12 +1,10 @@
 'use client';
 
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
+import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
-import {
-  startsWithContentPath,
-  toContentPathKey,
-} from '@platform/utils/content-path/content-path';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import type {
   TReferenceCandidate,
@@ -28,8 +26,16 @@ import type {
 import { createContext, useContext, useMemo, useState } from 'react';
 import { indexBy } from 'remeda';
 
+import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftLeaveProtection } from './use-draft-leave-protection';
+import { useLeftFields } from './use-left-fields';
+import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
+
+export type TContentDocumentActions = {
+  saveDraft: TSaveContentDraft;
+  publishContent: TPublishContent;
+};
 
 export type TContentReferences = {
   tenantId: string;
@@ -54,16 +60,21 @@ type TContentDocumentFormContext = {
   isFieldLeft: (path: TContentPath) => boolean;
   markFieldLeft: (path: TContentPath) => void;
   revealProblemsUnder: (path: TContentPath) => void;
+  revealTarget: TMaybeUndefined<TRevealTarget>;
+  revealField: (path: TContentPath) => void;
+  endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
+  status: TContentEditorDocument['status'];
+  publishContent: TPublishContent;
+  markPublished: () => void;
 };
 
 const ContentDocumentFormContext =
   createContext<TMaybeUndefined<TContentDocumentFormContext>>(undefined);
 
 type TContentDocumentFormProviderProps = IWithChildren & {
-  initialDocument: TContentDocument;
-  revision: number;
-  saveDraft: TSaveContentDraft;
+  loaded: TContentEditorDocument;
+  actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
   site: TContentEditorSite;
@@ -71,9 +82,8 @@ type TContentDocumentFormProviderProps = IWithChildren & {
 };
 
 export const ContentDocumentFormProvider = ({
-  initialDocument,
-  revision,
-  saveDraft,
+  loaded: { document: initialDocument, revision, status: loadedStatus },
+  actions: { saveDraft, publishContent },
   context,
   references: { tenantId, documents: initialReferences },
   site,
@@ -95,10 +105,9 @@ export const ContentDocumentFormProvider = ({
     document,
     pageTitle: useContentDocumentTitle(document, language),
   });
-  const [leftPaths, setLeftPaths] = useState<ReadonlySet<string>>(new Set());
-  const [revealedPaths, setRevealedPaths] = useState<readonly TContentPath[]>(
-    [],
-  );
+  const leftFields = useLeftFields(draftSave.saveNow);
+  const reveal = useRevealTarget(document);
+  const documentStatus = useDocumentStatus(loadedStatus, draftSave.savedAt);
   const problems = useMemo(
     () => validateContentDocument(document, context),
     [document, context],
@@ -128,16 +137,11 @@ export const ContentDocumentFormProvider = ({
       );
       draftSave.noteChange();
     },
-    isFieldLeft: (path) =>
-      leftPaths.has(toContentPathKey(path)) ||
-      revealedPaths.some((prefix) => startsWithContentPath(path, prefix)),
-    markFieldLeft: (path) => {
-      setLeftPaths((current) => new Set(current).add(toContentPathKey(path)));
-      void draftSave.saveNow();
-    },
-    revealProblemsUnder: (path) =>
-      setRevealedPaths((current) => [...current, path]),
+    ...leftFields,
+    ...reveal,
     draftSave,
+    ...documentStatus,
+    publishContent,
   };
 
   return (

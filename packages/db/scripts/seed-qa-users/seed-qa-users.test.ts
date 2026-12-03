@@ -1,7 +1,9 @@
 import { faker } from '@faker-js/faker';
 import { AUTH_APP, type TAuthApp } from '@shinefold/config/constants';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import { findUserByEmail } from '@shinefold/db/queries/users';
 import * as schema from '@shinefold/db/schema';
+import type { TTenant } from '@shinefold/db/schema/tenants';
 import { firstRowOrThrow } from '@shinefold/db/testing/first-row-or-throw';
 import {
   insertTestMember,
@@ -11,9 +13,9 @@ import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { insertTestSession } from '@shinefold/db/testing/sessions/fixtures';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 import { sha256Hex } from '@shinefold/utils/hash';
-import { eq, ne } from 'drizzle-orm';
+import { and, eq, ne } from 'drizzle-orm';
 
-import { listQaUsers } from './qa-users';
+import { listQaUsers, type TQaUser } from './qa-users';
 import type { TQaTenant } from './resolve-qa-tenant';
 import { seedQaUsers, type TSeededSession } from './seed-qa-users';
 import { insertTestQaTenant } from './testing/qa-tenant';
@@ -30,6 +32,7 @@ type TSessionRow = { sessionToken: string; app: TAuthApp };
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
 const otherTenant = useTestTenant(db);
+const nonQaTenant = useTestTenant(db);
 const postgresTenant = useTestTenant(db);
 
 afterEach(async () => {
@@ -51,6 +54,27 @@ function storedRows(seeded: TSeededSession[]): TSessionRow[] {
   ];
 }
 
+function qaOwnersOf(tenants: TTenant[], postgres?: TTenant): TQaUser[] {
+  return listQaUsers(tenants, postgres).filter(
+    ({ grant }) =>
+      'membershipRole' in grant &&
+      grant.membershipRole === MEMBERSHIP_ROLE.OWNER,
+  );
+}
+
+async function ownerIdsOf(tenantId: string): Promise<string[]> {
+  const rows = await db()
+    .select({ userId: schema.memberships.userId })
+    .from(schema.memberships)
+    .where(
+      and(
+        eq(schema.memberships.tenantId, tenantId),
+        eq(schema.memberships.role, MEMBERSHIP_ROLE.OWNER),
+      ),
+    );
+  return rows.map(({ userId }) => userId);
+}
+
 describe(seedQaUsers, () => {
   let qaTenants: TQaTenant[];
   let ownerId: string;
@@ -62,7 +86,9 @@ describe(seedQaUsers, () => {
       tenant().id,
       MOCK_OWNER_EMAIL,
     ));
-    await mockMembership(db(), { userId: ownerId, tenantId: otherTenant().id });
+    for (const { id: tenantId } of [otherTenant(), nonQaTenant()]) {
+      await mockMembership(db(), { userId: ownerId, tenantId });
+    }
     const owner = firstRowOrThrow(
       await db()
         .select()
@@ -73,7 +99,6 @@ describe(seedQaUsers, () => {
     qaTenants = [tenant(), otherTenant()].map((qaTenant) => ({
       tenant: qaTenant,
       owner,
-      ownerEmail: MOCK_OWNER_EMAIL,
     }));
     const { sessionToken, app } = await insertTestSession(db(), ownerId);
     ownerSession = { sessionToken, app };
@@ -99,23 +124,48 @@ describe(seedQaUsers, () => {
       );
     });
 
-    it('prints one platform token for a shared owner against each tenant', () => {
-      const ownerRows = seeded.filter(
-        ({ email }) => email === MOCK_OWNER_EMAIL,
-      );
-      const [first] = ownerRows;
+    it('makes each QA tenant owned by its own QA owner alone', async () => {
+      const qaTenantsInOrder = [tenant(), otherTenant()];
 
-      expect(ownerRows).toEqual(
-        [tenant(), otherTenant()].map(({ primaryDomain }) => ({
-          email: MOCK_OWNER_EMAIL,
-          app: AUTH_APP.PLATFORM,
-          tenant: primaryDomain,
-          sessionToken: first?.sessionToken,
-        })),
+      const ownerIds = await Promise.all(
+        qaTenantsInOrder.map(({ id }) => ownerIdsOf(id)),
       );
+
+      const qaOwnerIds = await Promise.all(
+        qaOwnersOf(qaTenantsInOrder).map(async ({ email }) => [
+          (await findUserByEmail(email))?.id,
+        ]),
+      );
+      expect(ownerIds).toEqual(qaOwnerIds);
     });
 
-    it("keeps the owner's other sessions", async () => {
+    it('prints one platform token per QA owner, against its tenant', () => {
+      const ownerEmails = qaOwnersOf([tenant(), otherTenant()]).map(
+        ({ email }) => email,
+      );
+      const ownerRows = seeded.filter(({ email }) =>
+        ownerEmails.includes(email),
+      );
+
+      expect(
+        ownerRows.map(({ email, app, tenant: domain }) => ({
+          email,
+          app,
+          domain,
+        })),
+      ).toEqual(
+        [tenant(), otherTenant()].map(({ primaryDomain }, index) => ({
+          email: ownerEmails[index],
+          app: AUTH_APP.PLATFORM,
+          domain: primaryDomain,
+        })),
+      );
+      expect(
+        new Set(ownerRows.map(({ sessionToken }) => sessionToken)).size,
+      ).toBe(ownerRows.length);
+    });
+
+    it("leaves the previous owner's sessions and other sites alone", async () => {
       const rows = await db()
         .select({
           sessionToken: schema.sessions.sessionToken,
@@ -124,23 +174,8 @@ describe(seedQaUsers, () => {
         .from(schema.sessions)
         .where(eq(schema.sessions.userId, ownerId));
 
-      expect(byToken(rows)).toEqual(
-        byToken([
-          ownerSession,
-          ...storedRows(
-            seeded.filter(({ email }) => email === MOCK_OWNER_EMAIL),
-          ),
-        ]),
-      );
-    });
-
-    it('creates no owner membership', async () => {
-      const owners = await db()
-        .select()
-        .from(schema.memberships)
-        .where(eq(schema.memberships.role, MEMBERSHIP_ROLE.OWNER));
-
-      expect(owners).toHaveLength(qaTenants.length);
+      expect(rows).toEqual([ownerSession]);
+      expect(await ownerIdsOf(nonQaTenant().id)).toEqual([ownerId]);
     });
   });
 
@@ -164,11 +199,7 @@ describe(seedQaUsers, () => {
         .from(schema.sessions)
         .where(ne(schema.sessions.userId, ownerId));
       expect(users).toHaveLength(qaEmails.length + 1);
-      expect(byToken(rows)).toEqual(
-        byToken(
-          storedRows(second.filter(({ email }) => qaEmails.includes(email))),
-        ),
-      );
+      expect(byToken(rows)).toEqual(byToken(storedRows(second)));
     });
 
     it('grants each operator role and each tenant role once', async () => {
@@ -177,7 +208,7 @@ describe(seedQaUsers, () => {
       const admins = await db().select().from(schema.admins);
       const memberships = await db().select().from(schema.memberships);
       expect(admins.length + memberships.length).toBe(
-        listQaUsers([tenant(), otherTenant()]).length + qaTenants.length,
+        listQaUsers([tenant(), otherTenant()]).length + 1,
       );
     });
   });
@@ -193,10 +224,10 @@ describe(seedQaUsers, () => {
       );
     });
 
-    it('signs in its owner and an editor on the platform', async () => {
+    it('signs in its editor and its QA owner on the platform', async () => {
       const seeded = await seedQaUsers(qaTenants, postgresQaTenant);
 
-      const [editor] = listQaUsers([], postgresTenant()).filter(
+      const postgresUsers = listQaUsers([], postgresTenant()).filter(
         ({ grant }) => 'tenantId' in grant,
       );
       expect(
@@ -205,10 +236,9 @@ describe(seedQaUsers, () => {
             ({ tenant: domain }) => domain === postgresTenant().primaryDomain,
           )
           .map(({ email, app }) => ({ email, app })),
-      ).toEqual([
-        { email: editor?.email, app: AUTH_APP.PLATFORM },
-        { email: MOCK_POSTGRES_OWNER_EMAIL, app: AUTH_APP.PLATFORM },
-      ]);
+      ).toEqual(
+        postgresUsers.map(({ email }) => ({ email, app: AUTH_APP.PLATFORM })),
+      );
     });
 
     it('leaves one owner and one editor on it when run twice', async () => {

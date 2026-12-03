@@ -1,8 +1,10 @@
 import { ContentDocumentFormProvider } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
+  mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
@@ -22,9 +24,15 @@ import { useSwitchReveal } from './use-switch-reveal';
 const LandingPageForm = ({ children }: IWithChildren) => (
   <AppProviders>
     <ContentDocumentFormProvider
-      initialDocument={{ _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' }}
-      revision={MOCK_CONTENT_REVISION}
-      saveDraft={mockSaveContentDraft()}
+      loaded={{
+        document: { _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' },
+        revision: MOCK_CONTENT_REVISION,
+        status: CONTENT_DOCUMENT_STATUS.DRAFT,
+      }}
+      actions={{
+        saveDraft: mockSaveContentDraft(),
+        publishContent: mockPublishContent(),
+      }}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={mockContentReferences()}
       site={{ address: MOCK_TENANT_DOMAIN, currency: undefined }}

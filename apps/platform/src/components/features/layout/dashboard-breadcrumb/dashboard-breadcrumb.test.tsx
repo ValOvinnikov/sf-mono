@@ -123,4 +123,17 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
     );
     expect(topicsItem).toBeVisible();
   });
+
+  it('names Media on its own, not under More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(adminRoutes.dashboardMedia());
+    setup();
+
+    const mediaItem = screen.getByText(
+      messages.contentEditor.sections.media.name,
+    );
+    const moreItem = screen.queryByText(more);
+
+    expect(mediaItem).toBeVisible();
+    expect(moreItem).not.toBeInTheDocument();
+  });
 });

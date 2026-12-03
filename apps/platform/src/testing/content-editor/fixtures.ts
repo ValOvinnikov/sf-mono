@@ -1,3 +1,4 @@
+import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
@@ -14,7 +15,7 @@ import type {
   TContentValue,
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
-import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';
+import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
 
 const contentEditorFaker = createMockFaker(8412);
 
@@ -33,9 +34,17 @@ export const MOCK_CONTENT_REVISION = contentEditorFaker.number.int({
   min: 1,
   max: 99,
 });
+export const MOCK_NEXT_CONTENT_REVISION = MOCK_CONTENT_REVISION + 1;
+export const MOCK_STORED_AT = contentEditorFaker.date.past();
 
 export const mockSaveContentDraft = () =>
   vi.fn<TSaveContentDraft>(async ({ revision }) => ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    revision: revision + 1,
+  }));
+
+export const mockPublishContent = () =>
+  vi.fn<TPublishContent>(async ({ revision }) => ({
     outcome: ACTION_OUTCOME.SUCCESS,
     revision: revision + 1,
   }));
@@ -104,18 +113,12 @@ export const mockSocialProfile = (
   ...overrides,
 });
 
-export const mockContentListRow = (
-  overrides: Partial<TContentListRowWithValues> = {},
-): TContentListRowWithValues => ({
-  id: MOCK_CONTENT_DOCUMENT_ID,
-  type: MOCK_LINK_TYPE_NAME,
-  language: undefined,
-  title: MOCK_LINK_TITLE,
-  hasDraft: true,
-  hasPublished: false,
-  updatedAt: contentEditorFaker.date.past(),
-  translationGroupId: undefined,
-  values: undefined,
-  missingLanguages: undefined,
+export const mockStoredContentDocument = (
+  overrides: Partial<TContentDocumentEntry> = {},
+): TContentDocumentEntry => ({
+  document: mockLinkDocument(),
+  revision: MOCK_CONTENT_REVISION,
+  createdAt: MOCK_STORED_AT,
+  updatedAt: MOCK_STORED_AT,
   ...overrides,
 });

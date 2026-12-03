@@ -26,6 +26,7 @@ code:
   - apps/platform/src/server/blob/put-public-blob.ts
   - apps/platform/src/utils/refused-outcome/**
   - apps/platform/src/utils/media-*/**
+  - apps/platform/src/utils/format-byte-size/**
 epics: [8390, 8392]
 ---
 
@@ -43,20 +44,23 @@ rest of epic #8390.
 
 | Route                                       | Shows                                                   |
 | ------------------------------------------- | ------------------------------------------------------- |
+| `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
-- The sidebar's Content section on a Postgres site holds More, in the
-  expanded sidebar, the collapsed rail and the phone drawer alike. A Sanity
-  site keeps its Studio item there instead, and has no More.
-- More stays the current sidebar item on every content page.
+- The sidebar's Content section on a Postgres site holds Media (`ICONS.CAMERA`)
+  then More, in the expanded sidebar, the collapsed rail and the phone drawer
+  alike; Media keeps its place after Templates and before Navigation as those
+  arrive. A Sanity site keeps its Studio item there instead, and has neither.
+- More stays the current sidebar item on every content page but Media.
 - The More page lists Topics, Tags, People, Reusable blocks, Links, Site
   details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
-  and Dashboard / More / Topics on a section, with More linked. The operator
+  Dashboard / More / Topics on a section, with More linked, and Dashboard /
+  Media on Media. The operator
   breadcrumb ends the same way after the tenant's name.
 
 ## The list
@@ -100,9 +104,9 @@ rest of epic #8390.
   is a document path under Site details or Trash.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then two
-  slots that render nothing yet: More actions and Publish. Below `md` the
-  Publish slot moves into a sticky bar at the foot of the screen.
+  copy) or Changed (both). Its actions row holds the save status, then a
+  More actions slot that renders nothing yet, then Publish. Below `md`
+  Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 
 ### Saving
@@ -140,6 +144,53 @@ Drafts save themselves; Publish is the only explicit act.
   shows the browser's leave prompt.
 - An archived site never saves.
 
+### Publishing
+
+Publish is the only explicit act. `PublishAction`
+(`content-editor-view/components/publish-action/`) is a primary `LG` button,
+in the header and in the phone publish bar alike; it takes the Server Action
+it calls, defaulting to the form's `publishContent`, so an editor that
+publishes a document together with others can pass its own.
+
+- With nothing to publish (a Published document with nothing unsaved) it
+  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site it
+  is `isAriaDisabled` and described by the archived notice.
+- Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
+  holds autosave, flushes the pending save, shows "Publishing…", then calls
+  `publishContentAction` (`server/content/publish-content-action.ts`) at the
+  revision that save wrote. Edits typed while the publish is pending are not
+  saved until it returns; `publishHeld` then saves the latest document at the
+  revision the publish returned, even if the editor has closed meanwhile.
+  `saveNow` during a publish waits for that save.
+- The action re-checks the editor (`requireContentEditor`), refuses an
+  archived site, reads the stored draft and runs `validateContentDocument`
+  with the tenant's context. Errors return `INVALID` with the problems;
+  warnings never block. Otherwise it publishes at the revision the editor
+  read and calls `revalidateContent` with `operation` `create` when there was
+  no published copy before, else `update`. A failed revalidation is logged
+  and never changes the result.
+- Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
+  `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
+  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
+  "Couldn't publish. Try again." `NOT_FOUND`
+  and `ARCHIVED` are logged as `content_editor.publish_refused`.
+- Success shows `toast.success` "Published.", the badge turns Published and
+  the save status clears; the next save shows Changed.
+- With errors, every field's problem shows, and `PublishProblemsDialog`
+  (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
+  {field}" over its message on `platform-bad-weak`, with "Back to editing".
+  The link is a `LINK` button, since it reveals a field rather than
+  navigating.
+- Choosing a problem closes the dialog and calls the form's `revealField`
+  with the problem's full path. It trims the path to the deepest field the
+  form renders (`utils/content-field-reveal/`), so a member of a list
+  (`['content', { _key }, 'kind']`) or a value inside rich text lands on its
+  field. Each container opens itself when the revealed field lies under it
+  (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
+  container (a rich-text block) adds the same hook. The field then takes
+  focus (`useRevealFocus`).
+
 ### The form engine
 
 - `ContentDocumentForm` renders a document from its content-model description
@@ -171,9 +222,28 @@ Drafts save themselves; Publish is the only explicit act.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
-  sortable list for an array of objects, the address field for a slug, and the
-  reference pickers. Image, rich text and code show locked with "You can edit
-  this here soon." until their own tickets.
+  sortable list for an array of objects, the address field for a slug, the
+  reference pickers and rich text. Image and code show locked with "You can
+  edit this here soon." until their own tickets.
+- A rich-text field (`content-editor/fields/rich-text-field/`) builds its
+  editor schema from the field's rich-text description, named
+  (`paragraphText`, `listedText`, `headingText`, …) or inline on an object (a
+  post summary, a table cell), with `to-editor-schema.ts`, and renders the
+  shared `PortableTextEditor`. Its toolbar offers only what the description
+  allows: Bold, Italic, Underline, Code and Highlight as toggles; subscript,
+  superscript and strike-through in a More formatting menu; the lists. The
+  editor's own shortcuts and paste conversion run against the same schema, so
+  a mark the type does not allow cannot be written. Heading text is one line
+  (`@portabletext/plugin-one-line`) in the compact shell at a text input's
+  height, its highlight on `platform-brand-weak`; the others use the full
+  shell. Emptying a text stores an empty list. A link in the value shows
+  underlined and any embedded block as a locked card naming its kind (the
+  type's `contentModel.<type>.title`) with "You can edit this here soon.";
+  both are kept as they are through editing and saving. The link control and
+  the insert control are empty slots until the link dialog and insert menu
+  land. On an archived site the text is read-only with no toolbar. A
+  `LOCALIZED` rich-text field writes its default-language entry as
+  `internationalizedArray<Type>Value`.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
@@ -300,6 +370,39 @@ A test walks every type reachable from `CONTENT_SECTION_EDITORS`, and every
 type a reference among them points to (for its title, the option's kind), and
 fails when one of its keys is missing from any catalogue.
 
+### The Media page
+
+`MediaPageContent` loads one page of `MEDIA_PAGE_SIZE` images, the open image
+with its uploader's name and the upload allowance in one `Promise.all`
+(`server/content/media/load-media-library.ts`). The address carries the list:
+`?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
+default), `?page=` and `?image=`; `mediaListHref` builds it and
+`parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
+end redirects to the last one. A starter placeholder's relative URL, which
+only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
+grid or the panel.
+
+- **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
+  `ListSearch` box and the sort `Select` navigate through `useListNavigation`
+  with the `Spinner`, the tiles
+  showing the twelve-tile skeleton meanwhile. The drop tile comes first and
+  opens the file chooser; files dropped anywhere on the grid upload, and the
+  rest of the page swallows stray drops. Files in flight show their own tiles
+  first; a refused or failed one stays until dismissed. A polite live region
+  announces each uploaded or refused file, and the page refreshes once a file
+  is recorded. "No images yet." keeps the drop tile; a search with no match
+  says so.
+- **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
+  grid from `lg`, titled by the filename, with the image at its natural ratio,
+  its size (`formatByteSize`, in the locale's units) and when and by whom it
+  was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
+  `lg` the open image replaces the grid, under a Back to Media link that keeps
+  the search, sort and page. Its focal point, alt text, Used on, Replace,
+  Delete and save status are empty slots for later tickets, as is the storage
+  card under the page header.
+- **Archived**: the notice shows, with no Upload, no drop tile and nothing
+  editable in the panel.
+
 ### Media upload
 
 An image goes from the browser straight to the Blob store, because a function
@@ -334,7 +437,7 @@ refused (with its catalogue line) or failed.
   is removed by the daily sweep.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
-  `refusedOutcome` and `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
+  `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
   stay brand-only.
 
 ## Data
@@ -383,6 +486,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
+- `apps/platform/src/components/features/content-editor/media/media-page-content/`
+- `apps/platform/src/server/content/media/load-media-library.ts`
 
 ## Tests and stories
 
@@ -390,9 +495,10 @@ Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the editor routes and view, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
-candidate action and filters, the catalogue's completeness, and the media
-upload's token route, record action and client hook. `apps/platform` has no
-Storybook, so the pickers have no stories.
+candidate action and filters, the catalogue's completeness, the media upload's
+token route, record action and client hook, and the Media pages, grid, view,
+detail panel and list query. `apps/platform` has no Storybook, so the pickers
+have no stories.
 
 ## Related
 
