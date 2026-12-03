@@ -30,3 +30,25 @@ export const toPageRange = ({
   const from = (page - 1) * pageSize + 1;
   return { from, to: from + rowCount - 1, count: total };
 };
+
+export type TPageSlice<TRow> = {
+  rows: TRow[];
+  page: number;
+  totalPages: number;
+};
+
+export const slicePage = <TRow>(
+  rows: readonly TRow[],
+  page: number,
+  pageSize: number,
+): TPageSlice<TRow> => {
+  const totalPages = countPages(rows.length, pageSize);
+  const shownPage = Math.min(page, totalPages);
+  const start = (shownPage - 1) * pageSize;
+
+  return {
+    rows: rows.slice(start, start + pageSize),
+    page: shownPage,
+    totalPages,
+  };
+};

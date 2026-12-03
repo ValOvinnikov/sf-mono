@@ -13,7 +13,7 @@ import { PostSummaryProvider } from '@web/context/post-summary-provider';
 import { getPostPage } from '@web/server/post/get-post-page/get-post-page';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { guardPageLoaderResult } from '@web/utils/guard-page-loader-result';
-import { toAuthorImageUrl } from '@web/utils/to-author-image-url';
+import { toAuthorImage } from '@web/utils/to-author-image';
 import { getFormatter, getTranslations } from 'next-intl/server';
 
 import { ArticleBodyFocusTarget } from './components/article-body-focus-target/article-body-focus-target';
@@ -51,8 +51,8 @@ export const PostArticle = async ({ slug }: TPostArticleProps) => {
     getTranslations('blogPostPage'),
     getRequestContext(),
   ]);
-  const authorImageUrl = author.image
-    ? toAuthorImageUrl(author.image, sanityContext)
+  const authorImage = author.image
+    ? toAuthorImage(author.image, sanityContext)
     : undefined;
 
   const readingTime = blogPostT('readingTime', { count: readingTimeMinutes });
@@ -81,7 +81,7 @@ export const PostArticle = async ({ slug }: TPostArticleProps) => {
           meta={{
             author: {
               name: author.name,
-              imageUrl: authorImageUrl,
+              ...authorImage,
               href: author.profileUrl,
             },
             publishedAt,

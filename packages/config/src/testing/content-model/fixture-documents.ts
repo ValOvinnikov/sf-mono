@@ -17,38 +17,42 @@ import {
   type TLocaleIsoCode,
   type TSiteType,
 } from '@shinefold/config/constants';
-import type {
-  TContentModelContext,
-  TContentValue,
-} from '@shinefold/config/content-model';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
+import type { TContentDocument } from '@shinefold/config/types';
 
 import { mockContentModelContext } from './content-model-context';
 
-type TFixtureDocument = TContentValue & { _type: string };
-
 export type TFixtureDocumentCase = {
   case: string;
-  documents: readonly TFixtureDocument[];
+  documents: readonly TContentDocument[];
   context: TContentModelContext;
 };
 
 const MOCK_SITE_NAME = 'Fixture Site';
 const HOME_TEMPLATE_TYPE = 'template_home';
 
-const toEntitledContext = (defaultLanguage: TLocaleIsoCode) =>
-  mockContentModelContext({
+const toEntitledCase = (
+  title: string,
+  documents: readonly TContentDocument[],
+  defaultLanguage: TLocaleIsoCode,
+): TFixtureDocumentCase => ({
+  case: title,
+  documents,
+  context: mockContentModelContext({
     defaultLanguage,
     liveLanguages: [defaultLanguage],
     entitledModulePacks: values(MODULE_PACK),
     enabledCapabilities: values(CAPABILITY),
     canLinkPlatformPlans: true,
-  });
+    documents,
+  }),
+});
 
 const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
   isString(value) && isLocaleIsoCode(value);
 
-const toDocumentLanguage = (documents: readonly TFixtureDocument[]) =>
+const toDocumentLanguage = (documents: readonly TContentDocument[]) =>
   documents.map(({ language }) => language).find(isLocaleValue);
 
 export const mockStarterSiteDocuments = (
@@ -65,11 +69,12 @@ export const mockStarterSiteDocuments = (
 const buildStarterCase = (
   siteType: TSiteType,
   locale: TLocaleIsoCode,
-): TFixtureDocumentCase => ({
-  case: `${siteType} in ${locale} without its Growth layer`,
-  documents: mockStarterSiteDocuments(siteType, locale),
-  context: toEntitledContext(locale),
-});
+): TFixtureDocumentCase =>
+  toEntitledCase(
+    `${siteType} in ${locale} without its Growth layer`,
+    mockStarterSiteDocuments(siteType, locale),
+    locale,
+  );
 
 const buildGrowthCases = (
   siteType: TSiteType,
@@ -94,11 +99,11 @@ const buildGrowthCases = (
   );
 
   return [
-    {
-      case: `${siteType} in ${locale} with its Growth layer`,
-      documents: [...starterDocuments, ...growth.documents],
-      context: toEntitledContext(locale),
-    },
+    toEntitledCase(
+      `${siteType} in ${locale} with its Growth layer`,
+      [...starterDocuments, ...growth.documents],
+      locale,
+    ),
   ];
 };
 
@@ -112,19 +117,17 @@ const starterCases = (): TFixtureDocumentCase[] =>
 
 const qaCases = (): TFixtureDocumentCase[] =>
   values(QA_FIXTURE).map((fixture) => {
-    const documents: readonly TFixtureDocument[] = buildQaFixtureDocuments({
+    const documents: readonly TContentDocument[] = buildQaFixtureDocuments({
       fixture,
       publishedAt: MOCK_PUBLISHED_AT,
       placeholderImages: MOCK_PLACEHOLDER_IMAGES,
     });
 
-    return {
-      case: `the ${fixture} QA fixture`,
+    return toEntitledCase(
+      `the ${fixture} QA fixture`,
       documents,
-      context: toEntitledContext(
-        toDocumentLanguage(documents) ?? LOCALE_ISO_CODES.EN,
-      ),
-    };
+      toDocumentLanguage(documents) ?? LOCALE_ISO_CODES.EN,
+    );
   });
 
 export const mockFixtureDocumentCases = (): TFixtureDocumentCase[] => [

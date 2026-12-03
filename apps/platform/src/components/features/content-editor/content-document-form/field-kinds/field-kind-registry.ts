@@ -1,4 +1,5 @@
 import { ArrayOfObjectsField } from '@platform/components/features/content-editor/content-document-form/field-kinds/array-of-objects-field/array-of-objects-field';
+import { ArrayOfReferencesKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/array-of-references-kind/array-of-references-kind';
 import { BooleanField } from '@platform/components/features/content-editor/content-document-form/field-kinds/boolean-field/boolean-field';
 import { ChoiceDropdownField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-dropdown-field/choice-dropdown-field';
 import { ChoiceRadioField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-radio-field/choice-radio-field';
@@ -8,6 +9,7 @@ import { ComingSoonField } from '@platform/components/features/content-editor/co
 import { DateTimeField } from '@platform/components/features/content-editor/content-document-form/field-kinds/date-time-field/date-time-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
+import { ReferenceKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-kind/reference-kind';
 import { RichTextKindField } from '@platform/components/features/content-editor/content-document-form/field-kinds/rich-text-kind-field/rich-text-kind-field';
 import { SlugField } from '@platform/components/features/content-editor/content-document-form/field-kinds/slug-field/slug-field';
 import { StringField } from '@platform/components/features/content-editor/content-document-form/field-kinds/string-field/string-field';
@@ -31,8 +33,8 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.CHOICE_TILES]: ChoiceTilesField,
   [CONTENT_FIELD_KIND.SLUG]: SlugField,
   [CONTENT_FIELD_KIND.DATETIME]: DateTimeField,
-  [CONTENT_FIELD_KIND.REFERENCE]: ComingSoonField,
-  [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ComingSoonField,
+  [CONTENT_FIELD_KIND.REFERENCE]: ReferenceKind,
+  [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ArrayOfReferencesKind,
   [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ArrayOfObjectsField,
   [CONTENT_FIELD_KIND.IMAGE]: ComingSoonField,
   [CONTENT_FIELD_KIND.RICH_TEXT]: RichTextKindField,

@@ -38,6 +38,7 @@
     "subscribers": "Suscriptores",
     "contentMore": "Más contenido",
     "contentEditor": "Editar contenido",
+    "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio"
   },
   "signInPage": {
@@ -334,7 +335,9 @@
   },
   "tenantsSearch": {
     "label": "Buscar clientes",
-    "hint": "Nombre o dominio.",
+    "hint": "Nombre o dominio."
+  },
+  "listSearch": {
     "clearLabel": "Borrar búsqueda"
   },
   "findingsView": {
@@ -3117,23 +3120,43 @@
     "sections": {
       "topics": {
         "name": "Temas",
-        "description": "Agrupa las entradas por tema."
+        "description": "Agrupa las entradas por tema.",
+        "newAction": "Nuevo tema",
+        "empty": "Aún no hay temas.",
+        "noMatches": "Ningún tema coincide con «{search}».",
+        "noFilterMatches": "Ningún tema coincide con este filtro."
       },
       "tags": {
         "name": "Etiquetas",
-        "description": "Etiqueta las entradas con palabras clave."
+        "description": "Etiqueta las entradas con palabras clave.",
+        "newAction": "Nueva etiqueta",
+        "empty": "Aún no hay etiquetas.",
+        "noMatches": "Ninguna etiqueta coincide con «{search}».",
+        "noFilterMatches": "Ninguna etiqueta coincide con este filtro."
       },
       "people": {
         "name": "Personas",
-        "description": "Autores y miembros del equipo."
+        "description": "Autores y miembros del equipo.",
+        "newAction": "Nueva persona",
+        "empty": "Aún no hay personas.",
+        "noMatches": "Ninguna persona coincide con «{search}».",
+        "noFilterMatches": "Ninguna persona coincide con este filtro."
       },
       "reusable-blocks": {
         "name": "Bloques reutilizables",
-        "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos."
+        "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos.",
+        "newAction": "Nuevo bloque",
+        "empty": "Aún no hay bloques reutilizables.",
+        "noMatches": "Ningún bloque coincide con «{search}».",
+        "noFilterMatches": "Ningún bloque coincide con este filtro."
       },
       "links": {
         "name": "Enlaces",
-        "description": "Enlaces guardados que se usan en menús y botones."
+        "description": "Enlaces guardados que se usan en menús y botones.",
+        "newAction": "Nuevo enlace",
+        "empty": "Aún no hay enlaces.",
+        "noMatches": "Ningún enlace coincide con «{search}».",
+        "noFilterMatches": "Ningún enlace coincide con este filtro."
       },
       "site-details": {
         "name": "Detalles del sitio",
@@ -3158,6 +3181,40 @@
       "retry": "Reintentar"
     }
   },
+  "contentList": {
+    "searchLabel": "Buscar",
+    "status": {
+      "ALL": "Todos {count}",
+      "PUBLISHED": "Publicados {count}",
+      "DRAFT": "Borradores {count}",
+      "CHANGED": "Modificados {count}"
+    },
+    "columnTitle": "Título",
+    "columnStatus": "Estado",
+    "columnKind": "Tipo",
+    "columnLanguages": "Idiomas",
+    "columnUpdated": "Actualizado",
+    "columnActions": "Acciones",
+    "updatedToday": "Hoy, {time}",
+    "duplicateAction": "Duplicar",
+    "rowActionsLabel": "Acciones de {title}",
+    "showing": "Mostrando {from, number}–{to, number} de {count, number}",
+    "loading": "Actualizando la lista",
+    "creating": "Creando",
+    "duplicating": "Duplicando",
+    "newKindLabel": "Elige qué crear",
+    "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
+    "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "refusal": {
+      "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
+      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada."
+    },
+    "kinds": {
+      "block_faq": "Pregunta frecuente",
+      "block_testimonial": "Testimonio",
+      "block_feature": "Característica"
+    }
+  },
   "contentDocumentForm": {
     "show": "Mostrar",
     "hide": "Ocultar",
@@ -3173,6 +3230,19 @@
     "lock": {
       "NOT_ON_PLAN": "Tu plan no incluye esto.",
       "FEATURE_OFF": "Actívalo en Funciones para usarlo."
+    },
+    "reference": {
+      "choose": "Elegir: {type}",
+      "add": "Añadir: {type}",
+      "remove": "Quitar {title}",
+      "removeDeleted": "Quitar el elemento eliminado",
+      "clear": "Borrar",
+      "noMatch": "Ningún resultado de {type} coincide con «{search}».",
+      "noCandidates": "Todavía no hay nada para elegir ({type}).",
+      "loading": "Cargando…",
+      "loadFailed": "No se pudo cargar la lista. Ciérrala e inténtalo de nuevo.",
+      "deleted": "El elemento enlazado ({type}) se eliminó",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3511,6 +3581,45 @@
     },
     "table": {
       "title": "Tabla"
+    },
+    "page_home": {
+      "title": "Página de inicio"
+    },
+    "page_landing": {
+      "title": "Página de destino"
+    },
+    "page_post": {
+      "title": "Entrada"
+    },
+    "page_postIndex": {
+      "title": "Índice de entradas"
+    },
+    "page_topic": {
+      "title": "Página de tema"
+    },
+    "page_topicIndex": {
+      "title": "Índice de temas"
+    },
+    "page_tag": {
+      "title": "Página de etiqueta"
+    },
+    "page_tagIndex": {
+      "title": "Índice de etiquetas"
+    },
+    "page_privacyIndex": {
+      "title": "Índice de privacidad"
+    },
+    "page_privacyDocument": {
+      "title": "Página de privacidad"
+    },
+    "page_legalIndex": {
+      "title": "Índice legal"
+    },
+    "page_legalDocument": {
+      "title": "Página legal"
+    },
+    "page_cookieStatement": {
+      "title": "Declaración de cookies"
     },
     "groups": {
       "CONTENT": "Contenido",

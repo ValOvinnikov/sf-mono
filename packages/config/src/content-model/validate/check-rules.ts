@@ -15,6 +15,7 @@ import { isOneOf } from '@shinefold/utils/primitives';
 import { isNullish } from 'remeda';
 
 import { builtInRuleChecks } from './built-in-rules';
+import { checkReferenceType } from './reference-type';
 
 type TLocalContentRule = Exclude<TContentRuleDescription, TLookupRule>;
 
@@ -69,12 +70,14 @@ export const checkRules = (
   field: TField,
   scope: TFieldScope,
   path: TContentPath,
-): TContentProblem[] =>
-  (field.rules ?? []).flatMap((rule) =>
+): TContentProblem[] => [
+  ...(field.rules ?? []).flatMap((rule) =>
     'lookup' in rule
       ? []
       : toProblems(rule, findRuleProblems(rule, field, scope), path),
-  );
+  ),
+  ...checkReferenceType(field, scope.value, scope.context, path),
+];
 
 export const checkTypeRules = (
   rules: readonly TTypeRule[],

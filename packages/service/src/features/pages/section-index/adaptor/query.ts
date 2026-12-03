@@ -1,5 +1,6 @@
 import type { TPageLandingType } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
+import { PAGE_MODULES_EXPRESSION } from '@shinefold/service/shared/expressions/module/page-modules';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleFragment } from '@shinefold/service/shared/fragments/module/module';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
@@ -31,14 +32,7 @@ export function sectionIndexPageQuery(type: TSectionIndexType) {
         .project(moduleFragment)
         .as<TRawModule<TPageLandingType>>()
         .nullable(),
-      modules: sub
-        .field('template')
-        .deref()
-        .field('modules[]')
-        .deref()
-        .project(moduleFragment)
-        .as<TRawModule<TPageLandingType>[]>()
-        .nullable(),
+      modules: sub.raw<TRawModule<TPageLandingType>[]>(PAGE_MODULES_EXPRESSION),
       seo: sub.field('seo').project(seoFragment).notNull(),
       translations: pageLanguagesQuery(type),
     }))

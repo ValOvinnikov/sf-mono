@@ -35,7 +35,7 @@ export function toSectionIndexPage(
     headingBlock: toHeadingBlock(headingBlock),
     headingAlignment: toHeadingAlignment(contentAlignment),
     hero: toHeroSlot(hero),
-    modules: (modules ?? []).map(toModule),
+    modules: modules.map(toModule),
     seo: resolveSeo(seo),
     translations: toPageLanguages(translations, defaultLocale),
   };

@@ -3,6 +3,7 @@ import type {
   TLocaleIsoCode,
   TModulePack,
 } from '@shinefold/config/constants';
+import type { TContentDocument } from '@shinefold/config/types';
 
 export type TContentModelContext = {
   defaultLanguage: TLocaleIsoCode;
@@ -10,6 +11,7 @@ export type TContentModelContext = {
   entitledModulePacks: readonly TModulePack[];
   enabledCapabilities: readonly TCapability[];
   canLinkPlatformPlans: boolean;
+  documents?: readonly TContentDocument[];
 };
 
 export type TContentValue = Readonly<Record<string, unknown>>;

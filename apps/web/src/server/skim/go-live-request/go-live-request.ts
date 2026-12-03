@@ -1,8 +1,13 @@
 import { z } from 'zod';
 
-export const goLiveRequestSchema = z.object({
+export const skimPostRequestSchema = z.object({
   tenantId: z.uuid(),
   postId: z.string().min(1),
+});
+
+export type TSkimPostRequest = z.infer<typeof skimPostRequestSchema>;
+
+export const goLiveRequestSchema = skimPostRequestSchema.extend({
   publishedAt: z.string().min(1),
 });
 

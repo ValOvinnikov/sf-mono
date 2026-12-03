@@ -6,9 +6,7 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
 import DashboardContentLayout from './layout';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireDashboardContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 
 describe(DashboardContentLayout, () => {
   it('404s whoever the content gate turns away', async () => {

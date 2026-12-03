@@ -1,0 +1,67 @@
+'use client';
+
+import { ListSearch } from '@platform/components/shared/list-search';
+import { SegmentedControl } from '@platform/components/shared/segmented-control';
+import { Spinner } from '@platform/components/shared/spinner';
+import {
+  CONTENT_LIST_FILTER_STATUSES,
+  CONTENT_LIST_SEARCH_INPUT_ID,
+  type TContentListStatus,
+} from '@platform/constants/content-list';
+import {
+  contentListHref,
+  type TContentListQuery,
+} from '@platform/utils/content-list-query/content-list-query';
+import { useListNavigation } from '@platform/utils/use-list-navigation/use-list-navigation';
+import { SIZE } from '@shinefold/config';
+import { useTranslations } from 'next-intl';
+import { useOptimistic } from 'react';
+
+import { contentListToolbarVariants } from './content-list-toolbar-variants';
+
+export type TContentListToolbarProps = {
+  query: TContentListQuery;
+  counts: Record<TContentListStatus, number>;
+  listPath: string;
+};
+
+export const ContentListToolbar = ({
+  query,
+  counts,
+  listPath,
+}: TContentListToolbarProps) => {
+  const t = useTranslations('contentList');
+  const { isPending, navigate, navigateInPlace } = useListNavigation(
+    query,
+    (next) => contentListHref(listPath, next),
+  );
+  const [status, setOptimisticStatus] = useOptimistic(query.status);
+  const { filter } = contentListToolbarVariants();
+
+  const handleStatusChange = (next: TContentListStatus) => {
+    navigate({ status: next }, () => setOptimisticStatus(next));
+  };
+
+  return (
+    <>
+      <div className={filter()}>
+        {isPending && <Spinner label={t('loading')} size={SIZE.SM} />}
+        <SegmentedControl<TContentListStatus>
+          aria={{ label: t('columnStatus') }}
+          options={CONTENT_LIST_FILTER_STATUSES.map((value) => ({
+            value,
+            label: t(`status.${value}`, { count: counts[value] }),
+          }))}
+          value={status}
+          onChange={handleStatusChange}
+        />
+      </div>
+      <ListSearch
+        inputId={CONTENT_LIST_SEARCH_INPUT_ID}
+        label={t('searchLabel')}
+        search={query.search}
+        onSearch={(search) => navigateInPlace({ search })}
+      />
+    </>
+  );
+};

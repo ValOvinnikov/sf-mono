@@ -2,14 +2,16 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
-  MOCK_TEMPLATE_REFERENCE,
   mockIndexPageDocument,
   mockRawHeroRef,
   mockRawPostLatestRef,
   mockRawSectionIndexPage,
+} from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
   mockTemplatedPageDocument,
   mockTemplateLayoutDocuments,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { evaluateGroqInLocale } from '@shinefold/service/testing/shared/groq';
 
 import { sectionIndexPageQuery } from './query';
@@ -24,7 +26,7 @@ const MOCK_OTHER_HUB_HEADING = faker.lorem.words(4);
 
 describe(sectionIndexPageQuery, () => {
   it('parses a hub with no hero or modules', () => {
-    const raw = mockRawSectionIndexPage({ hero: null, modules: null });
+    const raw = mockRawSectionIndexPage({ hero: null, modules: [] });
 
     expect(() =>
       sectionIndexPageQuery('page_privacyIndex').parse(raw),
