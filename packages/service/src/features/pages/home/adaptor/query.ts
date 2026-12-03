@@ -1,8 +1,10 @@
-import type { TPageHomeType } from '@shinefold/config';
+import type { TPageHomeType, TMaybeNull } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
-import { PAGE_MODULES_EXPRESSION } from '@shinefold/service/shared/expressions/module/page-modules';
+import {
+  PAGE_MODULES_EXPRESSION,
+  TEMPLATE_HERO_EXPRESSION,
+} from '@shinefold/service/shared/expressions/module/page-modules';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
-import { moduleFragment } from '@shinefold/service/shared/fragments/module/module';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
 import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import type { TLocaleQueryParams } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
@@ -22,14 +24,9 @@ export const homePageQuery = q
       .project(pageHeadingBlockFragment)
       .notNull(),
     ...moduleContentAlignmentLeftCenterFragment,
-    hero: sub
-      .field('template')
-      .deref()
-      .field('hero')
-      .deref()
-      .project(moduleFragment)
-      .as<TRawModule<TPageHomeType>>()
-      .nullable(),
+    hero: sub.raw<TMaybeNull<TRawModule<TPageHomeType>>>(
+      TEMPLATE_HERO_EXPRESSION,
+    ),
     modules: sub.raw<TRawModule<TPageHomeType>[]>(PAGE_MODULES_EXPRESSION),
     seo: sub.field('seo').project(seoFragment).notNull(),
     translations: pageLanguagesQuery('page_home'),

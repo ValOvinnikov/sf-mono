@@ -1,8 +1,10 @@
-import type { TPageTagType } from '@shinefold/config';
+import type { TPageTagType, TMaybeNull } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
-import { PAGE_MODULES_EXPRESSION } from '@shinefold/service/shared/expressions/module/page-modules';
+import {
+  PAGE_MODULES_EXPRESSION,
+  TEMPLATE_HERO_EXPRESSION,
+} from '@shinefold/service/shared/expressions/module/page-modules';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
-import { moduleFragment } from '@shinefold/service/shared/fragments/module/module';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
 import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { tagFragment } from '@shinefold/service/shared/fragments/tag/tag';
@@ -31,14 +33,9 @@ export const tagPageQuery = q
       .project(pageHeadingBlockFragment)
       .notNull(),
     ...moduleContentAlignmentLeftCenterFragment,
-    hero: sub
-      .field('template')
-      .deref()
-      .field('hero')
-      .deref()
-      .project(moduleFragment)
-      .as<TRawModule<TPageTagType>>()
-      .nullable(),
+    hero: sub.raw<TMaybeNull<TRawModule<TPageTagType>>>(
+      TEMPLATE_HERO_EXPRESSION,
+    ),
     modules: sub.raw<TRawModule<TPageTagType>[]>(PAGE_MODULES_EXPRESSION),
     seo: sub.field('seo').project(seoFragment).notNull(),
     translations: translationsQuery,
