@@ -92,19 +92,23 @@ export const ContentEditorPage = async ({
     return <ContentEditorView {...viewProps} />;
   }
 
-  const [{ moduleUses, pageAddresses, hasTemplate, templateSections }, t] =
-    await Promise.all([
-      loadPageEditor(tenant, loaded.document),
-      getTranslations('pageEditor'),
-    ]);
+  const [
+    { moduleUses, pageAddresses, hasTemplate, templateSections, siteColorMode },
+    t,
+  ] = await Promise.all([
+    loadPageEditor(tenant, loaded.document),
+    getTranslations('pageEditor'),
+  ]);
 
   return (
     <ContentEditorView
       {...viewProps}
       site={{ ...viewProps.site, pageAddresses }}
+      hasPreviewPane={true}
     >
       <PageEditorView
         moduleUses={moduleUses}
+        siteColorMode={siteColorMode}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

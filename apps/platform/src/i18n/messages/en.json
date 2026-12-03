@@ -3340,7 +3340,8 @@
       "restorable": "You can restore it from Trash for 30 days.",
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
-    }
+    },
+    "openPreview": "Open preview"
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3481,6 +3482,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Page details",
     "searchAndSharing": "Search and sharing"
+  },
+  "contentPreview": {
+    "paneHeading": "Preview · draft",
+    "frameTitle": "Preview of {title}",
+    "note": "The real site, reading your draft. Readers see it after you publish."
   },
   "templateSectionsCard": {
     "title": "From the template",

@@ -16,6 +16,16 @@ export const LOCKED_PREVIEW_MODE: Partial<Record<TColorMode, TPreviewMode>> = {
   [COLOR_MODE.DARK]: PREVIEW_MODE.DARK,
 };
 
+export const PREVIEW_MODE_COLOR_MODE = {
+  [PREVIEW_MODE.LIGHT]: COLOR_MODE.LIGHT,
+  [PREVIEW_MODE.DARK]: COLOR_MODE.DARK,
+} as const satisfies Record<TPreviewMode, TColorMode>;
+
+export const PREVIEW_HIGHLIGHT_PROPERTY = '--platform-highlight';
+
+// Each refresh signs a token and renders the draft uncached on the site, so typing bursts share one.
+export const PREVIEW_REFRESH_INTERVAL_MS = 2_000;
+
 export const PREVIEW_WIDTH = {
   DESKTOP: 'DESKTOP',
   MOBILE: 'MOBILE',
@@ -37,6 +47,9 @@ export const PREVIEW_DEVICE = {
 } as const;
 
 export type TPreviewDevice = TValueOf<typeof PREVIEW_DEVICE>;
+
+export const PREVIEW_DEVICES: readonly TPreviewDevice[] =
+  Object.values(PREVIEW_DEVICE);
 
 export const PREVIEW_DEVICE_WIDTH = {
   [PREVIEW_DEVICE.DESKTOP]: 1280,

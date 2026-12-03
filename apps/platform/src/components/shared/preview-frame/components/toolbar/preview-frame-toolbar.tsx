@@ -12,6 +12,7 @@ import type { PropsWithChildren } from 'react';
 export type TPreviewFrameToolbarProps = PropsWithChildren<{
   device: TPreviewDevice;
   onDeviceChange(device: TPreviewDevice): void;
+  devices?: readonly TPreviewDevice[];
   colorScheme: TPreviewColorScheme;
   extraGroups?: TIconToggleGroupProps<string>[];
   isEndOnOwnLine?: boolean;
@@ -20,13 +21,14 @@ export type TPreviewFrameToolbarProps = PropsWithChildren<{
 export const PreviewFrameToolbar = ({
   device,
   onDeviceChange,
+  devices,
   colorScheme: { mode, modes, setMode },
   extraGroups = [],
   isEndOnOwnLine,
   children,
 }: TPreviewFrameToolbarProps) => {
   const t = useTranslations('devicePreview');
-  const deviceGroup = usePreviewDeviceGroup(device, onDeviceChange);
+  const deviceGroup = usePreviewDeviceGroup(device, onDeviceChange, devices);
   const modeGroup = usePreviewModeGroup(mode, setMode, modes);
 
   return (

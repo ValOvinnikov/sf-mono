@@ -8,11 +8,9 @@ import {
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
 import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
-import { ExternalLinkButton } from '@platform/components/shared/external-link-button';
 import { PageHeader } from '@platform/components/shared/page-header';
-import { BUTTON_VARIANT } from '@platform/constants/button';
-import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 type TPostEditorHeaderProps = Pick<TContentEditorViewProps, 'links'> &
@@ -40,13 +38,7 @@ export const PostEditorHeader = ({
           moveToTrash={moveToTrash}
           listHref={back.href}
           preview={
-            <ExternalLinkButton
-              href={preview}
-              variant={BUTTON_VARIANT.SECONDARY}
-              size={SIZE.LG}
-            >
-              {t('preview')}
-            </ExternalLinkButton>
+            <OpenPreviewButton href={preview}>{t('preview')}</OpenPreviewButton>
           }
         />
       }

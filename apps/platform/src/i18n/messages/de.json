@@ -3340,7 +3340,8 @@
       "restorable": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
       "moved": "In den Papierkorb verschoben.",
       "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
-    }
+    },
+    "openPreview": "Vorschau öffnen"
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3481,6 +3482,11 @@
     "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
     "details": "Seitendetails",
     "searchAndSharing": "Suche und Teilen"
+  },
+  "contentPreview": {
+    "paneHeading": "Vorschau · Entwurf",
+    "frameTitle": "Vorschau von {title}",
+    "note": "Die echte Website mit Ihrem Entwurf. Leser sehen ihn, sobald Sie veröffentlichen."
   },
   "templateSectionsCard": {
     "title": "Aus der Vorlage",

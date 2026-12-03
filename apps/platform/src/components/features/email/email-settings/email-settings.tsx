@@ -5,7 +5,8 @@ import { EmailPreviewPane } from '@platform/components/features/email/email-sett
 import { ItemSelect } from '@platform/components/features/email/email-settings/components/item-select';
 import { LanguagePicker } from '@platform/components/shared/language-picker';
 import { SettingsFormShell } from '@platform/components/shared/settings-form-shell';
-import { useViewTabs, ViewTabs } from '@platform/components/shared/view-tabs';
+import { ViewSplit } from '@platform/components/shared/view-split';
+import { useViewTabs } from '@platform/components/shared/view-tabs';
 import {
   EMAIL_SENDER_ITEM,
   type TEmailDraft,
@@ -27,7 +28,6 @@ import {
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { emailSettingsVariants } from './email-settings-variants';
 import { useEmailItems } from './use-email-items';
 import { useEmailSettingsDraft } from './use-email-settings-draft';
 
@@ -56,11 +56,11 @@ export const EmailSettings = ({
   const [previewTemplate, setPreviewTemplate] = useState<TEmailTemplateType>(
     EMAIL_TEMPLATE_TYPE.MAGIC_LINK,
   );
-  const { view, tabsProps, panelProps } = useViewTabs();
+  const tabs = useViewTabs();
 
   const revealSenderName = () => {
     setSelectedItem(EMAIL_SENDER_ITEM);
-    tabsProps.onChange('edit');
+    tabs.tabsProps.onChange('edit');
   };
 
   const {
@@ -80,10 +80,6 @@ export const EmailSettings = ({
     savedAt,
     archivedAt,
     revealSenderName,
-  });
-
-  const { root, editPane, previewPane } = emailSettingsVariants({
-    view,
   });
 
   const selectItem = (item: TEmailPageItem) => {
@@ -127,9 +123,9 @@ export const EmailSettings = ({
         </>
       }
     >
-      <div className={root()}>
-        <ViewTabs {...tabsProps} />
-        <div {...panelProps('edit')} className={editPane()}>
+      <ViewSplit
+        tabs={tabs}
+        edit={
           <EmailEditPane
             selection={{ item: selectedItem, locale: selectedLocale }}
             defaultLocale={defaultLocale}
@@ -141,8 +137,8 @@ export const EmailSettings = ({
             }}
             onDraftChange={setDraft}
           />
-        </div>
-        <div {...panelProps('preview')} className={previewPane()}>
+        }
+        preview={
           <EmailPreviewPane
             tenantId={tenantId}
             draft={draft}
@@ -152,8 +148,8 @@ export const EmailSettings = ({
             brand={brand}
             brandName={brandName}
           />
-        </div>
-      </div>
+        }
+      />
     </SettingsFormShell>
   );
 };

@@ -3340,7 +3340,8 @@
       "restorable": "Puedes restaurarlo desde la Papelera durante 30 días.",
       "moved": "Movido a la Papelera.",
       "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
-    }
+    },
+    "openPreview": "Abrir vista previa"
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3481,6 +3482,11 @@
     "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
     "details": "Detalles de la página",
     "searchAndSharing": "Búsqueda y compartir"
+  },
+  "contentPreview": {
+    "paneHeading": "Vista previa · borrador",
+    "frameTitle": "Vista previa de {title}",
+    "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },
   "templateSectionsCard": {
     "title": "De la plantilla",
