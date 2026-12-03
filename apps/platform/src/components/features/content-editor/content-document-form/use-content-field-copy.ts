@@ -22,6 +22,19 @@ export const toMessageValues = ({ params }: TContentProblem) =>
     (value): value is string | number => isString(value) || isNumber(value),
   );
 
+export const contentProblemMessage = (
+  t: ReturnType<typeof useTranslations<'contentModel'>>,
+  copyKey: string,
+  problem: TContentProblem,
+): string => {
+  const problemKey = contentModelCopy.problem(copyKey, problem.code);
+
+  return t(
+    t.has(problemKey) ? problemKey : contentModelCopy.rule(problem.code),
+    toMessageValues(problem),
+  );
+};
+
 export const useContentFieldCopy = (
   state: TMaybeUndefined<TContentFieldState>,
 ): TMaybeUndefined<TContentFieldCopy> => {
@@ -36,15 +49,7 @@ export const useContentFieldCopy = (
     problem,
   } = state;
   const helpKey = contentModelCopy.help(copyKey);
-  const problemKey = problem && contentModelCopy.problem(copyKey, problem.code);
-  const message =
-    problem &&
-    t(
-      problemKey && t.has(problemKey)
-        ? problemKey
-        : contentModelCopy.rule(problem.code),
-      toMessageValues(problem),
-    );
+  const message = problem && contentProblemMessage(t, copyKey, problem);
   const isWarning = problem?.level === RULE_LEVEL.WARNING;
 
   return {

@@ -6,5 +6,7 @@ export const ARIA_ROLE = {
   ROWGROUP: 'rowgroup',
   ROW: 'row',
   CELL: 'cell',
+  STATUS: 'status',
+  LIST: 'list',
   SEARCH: TEXT_INPUT_TYPE.SEARCH,
 } as const;

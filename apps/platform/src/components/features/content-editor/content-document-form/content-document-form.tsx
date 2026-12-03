@@ -2,7 +2,11 @@
 
 import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
-import { contentDocumentCards } from '@platform/utils/content-document-cards/content-document-cards';
+import {
+  contentCardTitleKey,
+  contentDocumentCards,
+} from '@platform/utils/content-document-cards/content-document-cards';
+import { fieldGroupOf } from '@platform/utils/content-field-reveal/content-field-reveal';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
@@ -15,6 +19,7 @@ import { useState } from 'react';
 
 import { useContentDocumentForm } from './content-document-form-provider';
 import { contentDocumentFormVariants } from './content-document-form-variants';
+import { useRevealOpen } from './use-reveal-open';
 
 export const ContentDocumentForm = () => {
   const { document, context } = useContentDocumentForm();
@@ -23,6 +28,10 @@ export const ContentDocumentForm = () => {
   const isDocument = type?.kind === CONTENT_TYPE_KIND.DOCUMENT;
   const groups = (isDocument && type.groups) || [];
   const [group, setGroup] = useState(groups[0]);
+  useRevealOpen(([name]) => {
+    const revealedGroup = isDocument && fieldGroupOf(type, name);
+    if (revealedGroup) setGroup(revealedGroup);
+  });
 
   if (!isDocument) {
     return null;
@@ -46,16 +55,12 @@ export const ContentDocumentForm = () => {
           aria={{ label: t('groupsLabel') }}
         />
       )}
-      {cards.map(({ key, fieldset, fieldNames }) => (
+      {cards.map((card) => (
         <ContentDocumentCard
-          key={`${group}-${key}`}
-          title={t(
-            fieldset
-              ? contentModelCopy.fieldset(type.name, fieldset.name)
-              : contentModelCopy.typeTitle(type.name),
-          )}
-          fieldNames={fieldNames}
-          isCollapsible={fieldset?.isCollapsed}
+          key={`${group}-${card.key}`}
+          title={t(contentCardTitleKey(type.name, card))}
+          fieldNames={card.fieldNames}
+          isCollapsible={card.fieldset?.isCollapsed}
         />
       ))}
     </div>
