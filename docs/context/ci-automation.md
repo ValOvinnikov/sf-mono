@@ -560,8 +560,11 @@ on `https`, `authjs.session-token` on `http://localhost`.
 
 - The `GROWTH_EN` tenant needs Dutch live and the newsletter and reader
   accounts switched on; the seed sets none of these.
-- The Postgres tenant needs the same switches. A reader session is not tied
-  to a tenant, so its bookmark spec runs with the same
+- The language spec also needs a published Dutch home page, since `/nl`
+  without one redirects to `/`, and the language switcher shown in the
+  header only: a second switcher in the footer makes its locator ambiguous.
+- The Postgres tenant needs the same switches and content. A reader session
+  is not tied to a tenant, so its bookmark spec runs with the same
   `SMOKE_READER_SESSION_TOKEN`.
 - The newsletter spec subscribes `delivered@resend.dev`, Resend's test
   inbox, so a run sends nothing to a real address and never bounces. Its row
