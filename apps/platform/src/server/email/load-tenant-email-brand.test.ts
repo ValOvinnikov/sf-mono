@@ -10,7 +10,7 @@ import { MOCK_YELLOW_HEX } from '@shinefold/config/testing/button-colors';
 
 import { toTenantEmailBrand } from './load-tenant-email-brand';
 
-vi.mock('@shinefold/db', () => ({ queries: {} }));
+vi.mock('@shinefold/db');
 
 const { preset, accentHue } = MOCK_THEME_FIELDS;
 

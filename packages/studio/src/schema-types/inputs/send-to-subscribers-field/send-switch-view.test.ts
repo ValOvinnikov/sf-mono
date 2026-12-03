@@ -5,7 +5,7 @@ import {
 import {
   MOCK_CONFIRMED_COUNT,
   mockNewsletterPostSendStatus,
-} from '@shinefold/studio/testing/newsletter-post-send-status';
+} from '@shinefold/config/testing/newsletter-post-send-status';
 
 import { formatSendCount } from './send-status-format';
 import { isSendFieldHidden, toSendSwitchView } from './send-switch-view';

@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Get started",
-    "supportingText": "{total, plural, =2 {Two steps to a site that's yours} =4 {Four steps to a site that's yours} other {# steps to a site that's yours}}",
+    "supportingText": "{total, plural, =3 {Three steps to a site that's yours} =4 {Four steps to a site that's yours} other {# steps to a site that's yours}}",
     "doneCount": "{done} of {total} done",
     "liveTitle": "Your site is live",
     "copyAddress": "Copy address",
@@ -494,7 +494,8 @@
     "firstPostReady": "Your editor is ready",
     "openLook": "Open Look",
     "openVoice": "Open Voice",
-    "openStudio": "Open Studio"
+    "openStudio": "Open Studio",
+    "writePost": "Write a post"
   },
   "provisioningBanner": {
     "readyTitle": "Provisioned",
@@ -3363,6 +3364,29 @@
           "PAGE_DELETED": "The page this link goes to was deleted."
         },
         "destinationDeleted": "Link destination deleted"
+      },
+      "insert": {
+        "insert": "Insert",
+        "placeholder": "Write, or press / to insert…",
+        "edit": "Edit",
+        "close": "Close",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "remove": "Remove",
+        "fix": "Fix",
+        "moreActions": "More actions",
+        "matches": "{count, plural, =0 {No blocks match} one {# block matches} other {# blocks match}}",
+        "inserted": "{kind} inserted.",
+        "movedUp": "{kind} moved up.",
+        "movedDown": "{kind} moved down.",
+        "removed": "{kind} removed.",
+        "kinds": {
+          "cookieList": {
+            "name": "Cookie list",
+            "hint": "The cookies your site sets",
+            "summary": "The cookies your site sets, filled in automatically."
+          }
+        }
       }
     },
     "trash": {
@@ -3421,6 +3445,7 @@
     "newKindLabel": "Choose what to create",
     "createFailed": "It couldn’t be created. Try again.",
     "duplicateFailed": "It couldn’t be duplicated. Try again.",
+    "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added."
@@ -6610,6 +6635,53 @@
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
     "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+  },
+  "postNewsletter": {
+    "title": "Newsletter",
+    "switchDescription": "Emails this post to your {count, plural, =0 {confirmed subscribers} one {# confirmed subscriber} other {# confirmed subscribers}} when it’s first published. Later edits never send it again.",
+    "lock": {
+      "NOT_IN_PLAN": "Emailing posts to subscribers comes with Growth.",
+      "SITE_INACTIVE": "This site is suspended, so posts aren’t emailed.",
+      "NEWSLETTER_OFF": "The newsletter is off for this site. Turn it on in Features.",
+      "SENDING_OFF": "Emailing posts is off for this site. Turn it on in Subscribers."
+    },
+    "seePlans": "See plans",
+    "status": {
+      "checking": "Checking whether this post will be emailed…",
+      "readFailed": "Couldn’t check whether this post was emailed.",
+      "sent": "<strong>Emailed</strong> to {count, plural, one {# subscriber} other {# subscribers}} on {date}.",
+      "scheduled": "<strong>Scheduled</strong> — emailed on {date}.",
+      "sending": "Sending… {sent, number} of {recipients, number} so far.",
+      "failedBeforeAny": "<strong>Not emailed</strong> — sending failed before any email went out.",
+      "failedPartWay": "Sending failed after {sent, number} of {recipients, number} — the rest were not emailed.",
+      "skipped": {
+        "OVER_SUBSCRIBER_BAND": "<strong>Not emailed.</strong> Sending was paused — your site passed its {bandCeiling, number}-subscriber band. Once you’re within your band, you can send it with Send emails.",
+        "OVER_MONTHLY_ALLOWANCE": "<strong>Not emailed.</strong> Sending was paused — this month’s emails were used. Once the allowance covers it, you can send it with Send emails.",
+        "SITE_PAUSED": "<strong>Not emailed.</strong> Sending is paused for this site.",
+        "REPUTATION_STOP": "<strong>Not emailed.</strong> Sending was paused because too many emails bounced or were marked as spam.",
+        "SITE_INACTIVE": "<strong>Not emailed.</strong> This site is suspended, so posts aren’t emailed.",
+        "NEWSLETTER_OFF": "<strong>Not emailed</strong> — the newsletter is off in Features.",
+        "SENDING_OFF": "<strong>Not emailed</strong> — sending was off when this was published.",
+        "NOT_IN_PLAN": "<strong>Not emailed</strong> — Newsletter wasn’t on your plan when this was published."
+      }
+    },
+    "link": {
+      "openSubscribers": "Open Subscribers",
+      "openFeatures": "Open Features",
+      "turnOnInSubscribers": "Turn it on in Subscribers"
+    },
+    "sendEmails": "Send emails",
+    "sendingEmails": "Sending emails…",
+    "disabled": {
+      "NEWSLETTER_OFF": "Turn on Newsletter in Features to send this.",
+      "SENDING_OFF": "Turn on emailing posts in Subscribers to send this.",
+      "OVER_BAND": "Your site is over its {bandCeiling, number}-subscriber band.",
+      "OVER_MONTH": "This needs {emailsNeeded, number} emails and {emailsLeft, number} are left until {date}."
+    },
+    "confirmTitle": "Email this post to {count, plural, one {# subscriber} other {# subscribers}}?",
+    "confirmBody": "This uses {count, number} of the {left, number} emails left this month. It sends once and can’t be sent again.",
+    "startedToast": "Sending to {count, plural, one {# subscriber} other {# subscribers}}.",
+    "refusedToast": "This post can’t be sent right now."
   },
   "inPlaceDocument": {
     "loading": "Opening…",

@@ -21,7 +21,7 @@ import {
   MOCK_RECIPIENTS,
   MOCK_SEND_DATE,
   mockNewsletterPostSendStatus,
-} from '@shinefold/studio/testing/newsletter-post-send-status';
+} from '@shinefold/config/testing/newsletter-post-send-status';
 import { stubMatchMedia } from '@shinefold/studio/testing/stub-match-media';
 import {
   fireEvent,

@@ -1,5 +1,5 @@
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import {
   ADMIN_INVITE_OUTCOME,
   ADMIN_REMOVAL_OUTCOME,

@@ -11,8 +11,10 @@ import {
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
+import { readPostSendStatusAction } from '@platform/server/content/read-post-send-status-action';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { sendPostNowAction } from '@platform/server/content/send-post-now-action';
 import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -99,7 +101,15 @@ export const ContentEditorPage = async ({
   );
 
   if (view === CONTENT_EDITOR_VIEW.POST) {
-    return inLanguage(<PostEditorView {...viewProps} />);
+    return inLanguage(
+      <PostEditorView
+        {...viewProps}
+        newsletter={{
+          readStatus: readPostSendStatusAction.bind(null, id, documentId),
+          sendNow: sendPostNowAction.bind(null, id, documentId),
+        }}
+      />,
+    );
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {

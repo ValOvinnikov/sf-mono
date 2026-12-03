@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Primeros pasos",
-    "supportingText": "{total, plural, =2 {Dos pasos para un sitio que sea tuyo} =4 {Cuatro pasos para un sitio que sea tuyo} other {# pasos para un sitio que sea tuyo}}",
+    "supportingText": "{total, plural, =3 {Tres pasos para un sitio que sea tuyo} =4 {Cuatro pasos para un sitio que sea tuyo} other {# pasos para un sitio que sea tuyo}}",
     "doneCount": "{done} de {total} hechos",
     "liveTitle": "Tu sitio está en línea",
     "copyAddress": "Copiar dirección",
@@ -494,7 +494,8 @@
     "firstPostReady": "Tu editor está listo",
     "openLook": "Abrir Aspecto",
     "openVoice": "Abrir Voz",
-    "openStudio": "Abrir Studio"
+    "openStudio": "Abrir Studio",
+    "writePost": "Escribir una entrada"
   },
   "provisioningBanner": {
     "readyTitle": "Aprovisionado",
@@ -3363,6 +3364,29 @@
           "PAGE_DELETED": "Se eliminó la página a la que lleva este enlace."
         },
         "destinationDeleted": "Destino del enlace eliminado"
+      },
+      "insert": {
+        "insert": "Insertar",
+        "placeholder": "Escribe, o pulsa / para insertar…",
+        "edit": "Editar",
+        "close": "Cerrar",
+        "moveUp": "Subir",
+        "moveDown": "Bajar",
+        "remove": "Quitar",
+        "fix": "Corregir",
+        "moreActions": "Más acciones",
+        "matches": "{count, plural, =0 {Ningún bloque coincide} one {# bloque coincide} other {# bloques coinciden}}",
+        "inserted": "{kind} insertado.",
+        "movedUp": "{kind} subido.",
+        "movedDown": "{kind} bajado.",
+        "removed": "{kind} quitado.",
+        "kinds": {
+          "cookieList": {
+            "name": "Lista de cookies",
+            "hint": "Las cookies que usa tu sitio",
+            "summary": "Las cookies que usa tu sitio, rellenadas automáticamente."
+          }
+        }
       }
     },
     "trash": {
@@ -3421,6 +3445,7 @@
     "newKindLabel": "Elige qué crear",
     "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
     "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada."
@@ -6610,6 +6635,53 @@
     "defaultLanguage": "Idioma predeterminado",
     "keptTitle": "{language} no está publicado en su plan",
     "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya."
+  },
+  "postNewsletter": {
+    "title": "Newsletter",
+    "switchDescription": "Envía esta entrada a {count, plural, =0 {tus suscriptores confirmados} one {tu # suscriptor confirmado} other {tus # suscriptores confirmados}} cuando se publica por primera vez. Las ediciones posteriores no la vuelven a enviar.",
+    "lock": {
+      "NOT_IN_PLAN": "Enviar entradas a los suscriptores forma parte del plan Growth.",
+      "SITE_INACTIVE": "Este sitio está suspendido, así que las entradas no se envían.",
+      "NEWSLETTER_OFF": "La newsletter está desactivada en este sitio. Actívala en Funciones.",
+      "SENDING_OFF": "El envío de entradas está desactivado en este sitio. Actívalo en Suscriptores."
+    },
+    "seePlans": "Ver planes",
+    "status": {
+      "checking": "Comprobando si esta entrada se enviará…",
+      "readFailed": "No se pudo comprobar si esta entrada se envió.",
+      "sent": "<strong>Enviada</strong> a {count, plural, one {# suscriptor} other {# suscriptores}} el {date}.",
+      "scheduled": "<strong>Programada</strong> — se enviará el {date}.",
+      "sending": "Enviando… {sent, number} de {recipients, number} hasta ahora.",
+      "failedBeforeAny": "<strong>No enviada</strong> — el envío falló antes de que saliera ningún correo.",
+      "failedPartWay": "El envío falló tras {sent, number} de {recipients, number} — al resto no se le envió.",
+      "skipped": {
+        "OVER_SUBSCRIBER_BAND": "<strong>No enviada.</strong> El envío se pausó — tu sitio superó su tramo de {bandCeiling, number} suscriptores. Cuando vuelvas a estar dentro de tu tramo, podrás enviarla con Enviar correos.",
+        "OVER_MONTHLY_ALLOWANCE": "<strong>No enviada.</strong> El envío se pausó — se usaron los correos de este mes. Cuando la cuota lo cubra, podrás enviarla con Enviar correos.",
+        "SITE_PAUSED": "<strong>No enviada.</strong> El envío está pausado en este sitio.",
+        "REPUTATION_STOP": "<strong>No enviada.</strong> El envío se pausó porque demasiados correos rebotaron o se marcaron como spam.",
+        "SITE_INACTIVE": "<strong>No enviada.</strong> Este sitio está suspendido, así que las entradas no se envían.",
+        "NEWSLETTER_OFF": "<strong>No enviada</strong> — la newsletter está desactivada en Funciones.",
+        "SENDING_OFF": "<strong>No enviada</strong> — el envío estaba desactivado cuando se publicó.",
+        "NOT_IN_PLAN": "<strong>No enviada</strong> — la newsletter no estaba en tu plan cuando se publicó."
+      }
+    },
+    "link": {
+      "openSubscribers": "Abrir Suscriptores",
+      "openFeatures": "Abrir Funciones",
+      "turnOnInSubscribers": "Actívalo en Suscriptores"
+    },
+    "sendEmails": "Enviar correos",
+    "sendingEmails": "Enviando correos…",
+    "disabled": {
+      "NEWSLETTER_OFF": "Activa la newsletter en Funciones para enviarla.",
+      "SENDING_OFF": "Activa el envío de entradas en Suscriptores para enviarla.",
+      "OVER_BAND": "Tu sitio supera su tramo de {bandCeiling, number} suscriptores.",
+      "OVER_MONTH": "Hacen falta {emailsNeeded, number} correos y quedan {emailsLeft, number} hasta el {date}."
+    },
+    "confirmTitle": "¿Enviar esta entrada a {count, plural, one {# suscriptor} other {# suscriptores}}?",
+    "confirmBody": "Esto usa {count, number} de los {left, number} correos que quedan este mes. Se envía una vez y no se puede volver a enviar.",
+    "startedToast": "Enviando a {count, plural, one {# suscriptor} other {# suscriptores}}.",
+    "refusedToast": "Esta entrada no se puede enviar ahora."
   },
   "inPlaceDocument": {
     "loading": "Abriendo…",
