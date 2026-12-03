@@ -122,7 +122,7 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
   it('shows a person’s bio read-only with no toolbar on an archived site', () => {
     renderInContentDocumentForm(<ContentDocumentForm />, {
       document: mockPersonDocument(),
-      archivedNoticeId: MOCK_ARCHIVED_NOTICE_ID,
+      readOnlyNoticeId: MOCK_ARCHIVED_NOTICE_ID,
     });
     const bio = screen.getByRole('textbox', {
       name: messages.contentModel.person.fields.bio.label,

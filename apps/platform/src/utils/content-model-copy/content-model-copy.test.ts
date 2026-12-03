@@ -17,7 +17,7 @@ import {
   findContentType,
   type TNamedField,
 } from '@shinefold/config/content-model';
-import { isString } from '@shinefold/utils/primitives';
+import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import { flatMap, unique, values } from 'remeda';
 
 import { contentFieldCopyKey, contentModelCopy } from './content-model-copy';
@@ -93,10 +93,7 @@ const readKey = (catalogue: unknown, key: string): unknown =>
   key
     .split('.')
     .reduce<unknown>(
-      (node, segment) =>
-        node && typeof node === 'object'
-          ? (node as Record<string, unknown>)[segment]
-          : undefined,
+      (node, segment) => (isPlainObject(node) ? node[segment] : undefined),
       catalogue,
     );
 
