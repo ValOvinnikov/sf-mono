@@ -3448,6 +3448,7 @@
     "title": "Prullenbak",
     "columnItem": "Item",
     "columnKind": "Soort",
+    "kindImage": "Afbeelding",
     "columnDeleted": "Verwijderd",
     "columnKeptFor": "Bewaard",
     "columnActions": "Acties",
