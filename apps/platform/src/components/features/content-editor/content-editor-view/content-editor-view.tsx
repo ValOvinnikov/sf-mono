@@ -22,6 +22,7 @@ import type { TContentEditorDocument } from '@platform/server/content-editor/loa
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import {
   isAutomaticRedirectDocument,
+  isPermanentContentType,
   type TContentModelContext,
 } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
@@ -58,6 +59,7 @@ export const ContentEditorView = ({
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
+  const { moveToTrash } = actions;
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
   const isAutomatic = isAutomaticRedirectDocument(loaded.document);
@@ -65,6 +67,8 @@ export const ContentEditorView = ({
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
+  const canMoveToTrash =
+    !readOnlyNoticeId && !isPermanentContentType(loaded.document._type);
   const { root, desktopOnly } = contentEditorViewVariants();
 
   return (
@@ -84,7 +88,9 @@ export const ContentEditorView = ({
           actions={
             <>
               <DraftSaveStatus />
-              <MoreActions />
+              {moveToTrash && canMoveToTrash && (
+                <MoreActions moveToTrash={moveToTrash} listHref={back.href} />
+              )}
               <div className={desktopOnly()}>
                 <PublishAction />
               </div>

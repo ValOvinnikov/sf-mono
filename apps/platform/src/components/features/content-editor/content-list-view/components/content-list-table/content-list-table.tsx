@@ -3,6 +3,7 @@ import { ContentListToolbar } from '@platform/components/features/content-editor
 import { RedirectListRow } from '@platform/components/features/content-editor/content-list-view/components/redirect-list-row/redirect-list-row';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
+import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_COLUMN,
@@ -10,6 +11,7 @@ import {
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_SECTION_FILTER_STATUSES,
 } from '@platform/constants/content-list';
+import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import {
@@ -25,12 +27,14 @@ export type TContentListTableProps = {
   target: TContentListTarget;
   query: TContentListQuery;
   list: TContentListPage;
+  trash: TContentTrashLink;
 };
 
 export const ContentListTable = ({
   target,
   query,
   list,
+  trash,
 }: TContentListTableProps) => {
   const t = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
@@ -102,18 +106,23 @@ export const ContentListTable = ({
           listPath={listPath}
         />
       </DataTableShell.Toolbar>
-      {totalPages > 1 && (
-        <DataTableShell.Footer>
-          <span>{t('showing', range)}</span>
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            pageHref={(target) =>
-              contentListHref(listPath, { ...query, page: target })
-            }
-          />
-        </DataTableShell.Footer>
-      )}
+      <DataTableShell.Footer>
+        <TextLink href={trash.href}>
+          {t('trashLink', { count: trash.count })}
+        </TextLink>
+        {totalPages > 1 && (
+          <>
+            <span>{t('showing', range)}</span>
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              pageHref={(target) =>
+                contentListHref(listPath, { ...query, page: target })
+              }
+            />
+          </>
+        )}
+      </DataTableShell.Footer>
     </DataTableShell>
   );
 };

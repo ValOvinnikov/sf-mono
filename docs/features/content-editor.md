@@ -60,6 +60,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
+| `/dashboard/content/trash`                  | Trash: deleted documents, kept for 30 days              |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
@@ -137,6 +138,33 @@ rest of epic #8390.
   rows stack, each value named by its column.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too.
+- Every list's footer links "Trash ({count})".
+
+## Trash
+
+- Delete, in a list row's menu, the page tree's row menu and the editor's
+  "More actions" menu, asks to confirm and then moves the document to the
+  trash ("Moved to Trash."); from the editor it returns to the list, keeping
+  its filters. A permanent type (`isPermanentContentType`: Site details, the
+  Home page and other one-per-language pages) has no editor menu, and a
+  read-only editor shows none.
+- Moving a published document to the trash revalidates the site as a
+  `delete`; restoring one revalidates it as a `create`. A draft touches no
+  reader.
+- The delete strings shared with the editor (Delete, Deleting…, the
+  restorable note, "Moved to Trash." and the failure) are
+  `contentEditor.trash`; the trash page's own copy is `contentTrash`.
+- `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
+  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
+  stacked below `md`. Each row offers Restore and, for a viewer who can
+  manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
+  actions confirm first and say they cannot be undone.
+- An editor may move to the trash and restore; deleting for good and emptying
+  the trash are refused unless `viewer.canManage`, and the note says "Only
+  the owner can delete items for good." An archived site shows no trash
+  actions, and the four actions in `server/content/` refuse it.
+- The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
+  with the worker's sweep below.
 
 ## Pages
 
@@ -720,6 +748,10 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
+- `apps/platform/src/server/content/content-trash-access.ts` and the four
+  trash actions beside it
+- `apps/platform/src/components/features/content-editor/content-trash-view/`
+- `apps/platform/src/components/features/content-editor/content-actions-menu/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
@@ -741,7 +773,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
-filtering and New/Duplicate actions, the page tree's build, placement rules,
+filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
