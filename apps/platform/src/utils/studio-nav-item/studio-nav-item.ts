@@ -49,7 +49,10 @@ export const studioNavItem = (
 
 const contentNavItems = (
   t: TLooseTranslator,
-  hrefs: Pick<TTenantNavHrefs, 'studio' | 'contentMedia' | 'contentMore'>,
+  hrefs: Pick<
+    TTenantNavHrefs,
+    'studio' | 'contentPages' | 'contentMedia' | 'contentMore'
+  >,
   { hasStudio, canEditContent = false, studioAccess }: TStudioNav,
 ): TSidebarNavItem[] => {
   if (hasStudio) {
@@ -58,6 +61,11 @@ const contentNavItems = (
 
   return canEditContent
     ? [
+        {
+          label: t('contentPages'),
+          icon: ICONS.BOOK,
+          href: hrefs.contentPages,
+        },
         {
           label: t('contentMedia'),
           icon: ICONS.CAMERA,
@@ -74,7 +82,10 @@ const contentNavItems = (
 
 export const contentNavSections = (
   t: TLooseTranslator,
-  hrefs: Pick<TTenantNavHrefs, 'studio' | 'contentMedia' | 'contentMore'>,
+  hrefs: Pick<
+    TTenantNavHrefs,
+    'studio' | 'contentPages' | 'contentMedia' | 'contentMore'
+  >,
   nav: TStudioNav,
 ): TSidebarNavSection[] => {
   const items = contentNavItems(t, hrefs, nav);

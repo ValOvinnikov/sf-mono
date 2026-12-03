@@ -1,3 +1,4 @@
+import { arrayMove } from '@dnd-kit/sortable';
 import { useAnnounce } from '@platform/components/shared/live-region';
 import { KEY } from '@platform/constants/keyboard';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -6,10 +7,19 @@ import { useState, type KeyboardEvent } from 'react';
 
 import type { TGripFocus, TSortableRowsContext } from './sortable-rows-context';
 
+export type TSortableRowsNesting = {
+  canNestUnder: (id: string, parentId: string) => boolean;
+  canMoveOut: (id: string) => boolean;
+  onNestUnder: (id: string, parentId: string) => void;
+  onMoveOut: (id: string) => void;
+};
+
 export type TSortableRowsOrder = {
   ids: readonly string[];
   titleOf: (id: string) => string;
   onMove: (from: number, to: number) => void;
+  onSettle?: (ids: readonly string[]) => void;
+  nesting?: TSortableRowsNesting;
 };
 
 type THeld = { id: string; startIndex: number };
@@ -25,6 +35,8 @@ export const useKeyboardReorder = ({
   ids,
   titleOf,
   onMove,
+  onSettle,
+  nesting,
 }: TSortableRowsOrder): TSortableRowsContext => {
   const t = useTranslations('sortableRows');
   const announce = useAnnounce();
@@ -49,6 +61,28 @@ export const useKeyboardReorder = ({
 
     onMove(from, to);
     announce(t('moved', toValues(id, to)));
+
+    if (!held) onSettle?.(arrayMove([...ids], from, to));
+  };
+
+  const nest = (id: string, key: string): boolean => {
+    const parentId = ids[ids.indexOf(id) - 1];
+
+    if (
+      key === KEY.ARROW_RIGHT &&
+      parentId &&
+      nesting?.canNestUnder(id, parentId)
+    ) {
+      nesting.onNestUnder(id, parentId);
+      return true;
+    }
+
+    if (key === KEY.ARROW_LEFT && nesting?.canMoveOut(id)) {
+      nesting.onMoveOut(id);
+      return true;
+    }
+
+    return false;
   };
 
   const onGripKeyDown = (id: string, event: KeyboardEvent<HTMLElement>) => {
@@ -64,10 +98,18 @@ export const useKeyboardReorder = ({
           ? t('dropped', toValues(held.id, ids.indexOf(held.id)))
           : t('pickedUp', toValues(id, index)),
       );
+
+      if (held && held.startIndex !== ids.indexOf(held.id)) onSettle?.(ids);
       return;
     }
 
     if (held?.id !== id) {
+      return;
+    }
+
+    if (nest(id, event.key)) {
+      event.preventDefault();
+      setHeld(undefined);
       return;
     }
 

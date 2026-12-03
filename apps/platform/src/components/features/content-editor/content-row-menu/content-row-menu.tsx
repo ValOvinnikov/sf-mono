@@ -1,14 +1,15 @@
 'use client';
 
 import { Menu } from '@base-ui/react/menu';
-import { useNewContentDocument } from '@platform/components/features/content-editor/content-list-view/use-new-content-document';
 import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { Spinner } from '@platform/components/shared/spinner';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
+import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { ICONS, SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { contentRowMenuVariants } from './content-row-menu-variants';
 
@@ -16,12 +17,14 @@ export type TContentRowMenuProps = {
   target: TContentListTarget;
   documentId: string;
   title: string;
+  children?: ReactNode;
 };
 
 export const ContentRowMenu = ({
   target,
   documentId,
   title,
+  children,
 }: TContentRowMenuProps) => {
   const { tenantId, section, listPath } = target;
   const t = useTranslations('contentList');
@@ -61,6 +64,7 @@ export const ContentRowMenu = ({
               >
                 {t('duplicateAction')}
               </Menu.Item>
+              {children}
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>

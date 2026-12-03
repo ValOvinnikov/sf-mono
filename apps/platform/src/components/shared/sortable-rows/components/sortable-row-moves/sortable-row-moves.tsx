@@ -1,15 +1,15 @@
 'use client';
 
 import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
-import { useSortableRows } from '@platform/components/shared/sortable-rows';
+import { useSortableRows } from '@platform/components/shared/sortable-rows/sortable-rows-context';
 import { ICONS } from '@shinefold/config';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
-import { listRowMovesVariants } from './list-row-moves-variants';
+import { sortableRowMovesVariants } from './sortable-row-moves-variants';
 
-type TListRowMovesProps = {
+type TSortableRowMovesProps = {
   id: string;
   title: string;
   position: { index: number; total: number };
@@ -17,12 +17,12 @@ type TListRowMovesProps = {
 
 type TMoveFocus = { isUp: boolean };
 
-export const ListRowMoves = ({
+export const SortableRowMoves = ({
   id,
   title,
   position: { index, total },
-}: TListRowMovesProps) => {
-  const t = useTranslations('sortableListField');
+}: TSortableRowMovesProps) => {
+  const t = useTranslations('sortableRows');
   const { move } = useSortableRows();
   const upRef = useRef<TMaybeNull<HTMLButtonElement>>(null);
   const downRef = useRef<TMaybeNull<HTMLButtonElement>>(null);
@@ -46,7 +46,7 @@ export const ListRowMoves = ({
   };
 
   return (
-    <div className={listRowMovesVariants()}>
+    <div className={sortableRowMovesVariants()}>
       <IconSoloButton
         ref={upRef}
         ariaLabel={moveUp}

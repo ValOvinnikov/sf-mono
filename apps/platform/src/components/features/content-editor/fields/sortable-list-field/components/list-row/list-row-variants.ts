@@ -1,5 +1,3 @@
-import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
-import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { SELECTED_STRIPE_CLASSES } from '@platform/utils/selected-choice-classes/selected-choice-classes';
 import { tv } from '@platform/utils/tv/tv';
 
@@ -11,11 +9,6 @@ export const listRowVariants = tv({
     ],
     head: [
       'flex min-h-11 items-center gap-2.5 rounded-[inherit] px-3 py-platform-row-y max-md:min-h-platform-row',
-    ],
-    grip: [
-      'inline-flex size-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-platform-control text-platform-faint max-md:hidden',
-      'hover:bg-platform-hover-tint aria-pressed:bg-platform-selected-tint aria-pressed:text-platform-text',
-      focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],
     title: ['min-w-0 flex-1 truncate font-medium'],
     summary: [
