@@ -190,9 +190,28 @@ Drafts save themselves; Publish is the only explicit act.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
-  sortable list for an array of objects, the address field for a slug, and the
-  reference pickers. Image, rich text and code show locked with "You can edit
-  this here soon." until their own tickets.
+  sortable list for an array of objects, the address field for a slug, the
+  reference pickers and rich text. Image and code show locked with "You can
+  edit this here soon." until their own tickets.
+- A rich-text field (`content-editor/fields/rich-text-field/`) builds its
+  editor schema from the field's rich-text description, named
+  (`paragraphText`, `listedText`, `headingText`, …) or inline on an object (a
+  post summary, a table cell), with `to-editor-schema.ts`, and renders the
+  shared `PortableTextEditor`. Its toolbar offers only what the description
+  allows: Bold, Italic, Underline, Code and Highlight as toggles; subscript,
+  superscript and strike-through in a More formatting menu; the lists. The
+  editor's own shortcuts and paste conversion run against the same schema, so
+  a mark the type does not allow cannot be written. Heading text is one line
+  (`@portabletext/plugin-one-line`) in the compact shell at a text input's
+  height, its highlight on `platform-brand-weak`; the others use the full
+  shell. Emptying a text stores an empty list. A link in the value shows
+  underlined and any embedded block as a locked card naming its kind (the
+  type's `contentModel.<type>.title`) with "You can edit this here soon.";
+  both are kept as they are through editing and saving. The link control and
+  the insert control are empty slots until the link dialog and insert menu
+  land. On an archived site the text is read-only with no toolbar. A
+  `LOCALIZED` rich-text field writes its default-language entry as
+  `internationalizedArray<Type>Value`.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,

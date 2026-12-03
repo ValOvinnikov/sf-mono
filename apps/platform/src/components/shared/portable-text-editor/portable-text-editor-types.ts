@@ -1,0 +1,42 @@
+import type { TControlMode } from '@platform/constants/control-mode';
+import type {
+  AnnotationRender,
+  BlockObjectRender,
+  SchemaDefinition,
+} from '@portabletext/editor';
+import type { Behavior } from '@portabletext/editor/behaviors';
+import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
+import type { ReactNode } from 'react';
+
+import type { TPortableTextEditorSize } from './portable-text-editor-variants';
+
+type TPortableTextEditorField = {
+  label: string;
+  id?: string;
+  isInvalid?: boolean;
+  describedBy?: string;
+  tokens?: readonly string[];
+  placeholder?: string;
+};
+
+export type TPortableTextEditorSchema = SchemaDefinition & {
+  isOneLine?: boolean;
+};
+
+type TPortableTextEditorExtensions = {
+  linkControl?: ReactNode;
+  toolbarEnd?: ReactNode;
+  renderAnnotation?: AnnotationRender;
+  renderBlockObject?: BlockObjectRender;
+  behaviors?: Behavior[];
+};
+
+export type TPortableTextEditorProps<TBlock = TEmailTemplateBlock> = {
+  initialValue: TBlock[];
+  onChange: (value: TBlock[]) => void;
+  field: TPortableTextEditorField;
+  schema?: TPortableTextEditorSchema;
+  mode?: TControlMode;
+  size?: TPortableTextEditorSize;
+  extensions?: TPortableTextEditorExtensions;
+};

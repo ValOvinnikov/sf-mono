@@ -1,3 +1,4 @@
+import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import messages from '@platform/i18n/messages/en.json';
 import {
   MOCK_ARCHIVED_NOTICE_ID,
@@ -90,15 +91,46 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
     });
   });
 
-  it('locks the fields it cannot edit yet', () => {
+  describe('with a person', () => {
+    beforeEach(() => {
+      renderInContentDocumentForm(<ContentDocumentForm />, {
+        document: mockPersonDocument(),
+      });
+    });
+
+    it('locks the fields it cannot edit yet', () => {
+      const lockedNotes = screen.getAllByText(
+        messages.contentDocumentForm.comingSoon,
+      );
+
+      expect(lockedNotes).toHaveLength(1);
+    });
+
+    it('edits a person’s bio as rich text', () => {
+      const bio = screen.getByRole('textbox', {
+        name: messages.contentModel.person.fields.bio.label,
+      });
+      const toolbar = screen.getByRole('toolbar', {
+        name: messages.portableTextEditorToolbar.formatting,
+      });
+
+      expect(bio).toBeVisible();
+      expect(toolbar).toBeVisible();
+    });
+  });
+
+  it('shows a person’s bio read-only with no toolbar on an archived site', () => {
     renderInContentDocumentForm(<ContentDocumentForm />, {
       document: mockPersonDocument(),
+      archivedNoticeId: MOCK_ARCHIVED_NOTICE_ID,
     });
-    const lockedNotes = screen.getAllByText(
-      messages.contentDocumentForm.comingSoon,
-    );
+    const bio = screen.getByRole('textbox', {
+      name: messages.contentModel.person.fields.bio.label,
+    });
+    const toolbar = screen.queryByRole('toolbar');
 
-    expect(lockedNotes).toHaveLength(2);
+    expect(bio).toHaveAttribute(ARIA_ATTRIBUTE.READONLY, String(true));
+    expect(toolbar).not.toBeInTheDocument();
   });
 
   it('shows a nested object’s own problem once one of its fields is left', async () => {
