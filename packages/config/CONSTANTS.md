@@ -631,7 +631,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
-- **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
+- **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`
 
@@ -653,7 +653,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `POST`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`
 
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
@@ -798,6 +798,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
 - **ICON_STROKE_WIDTH**: `CONTROL`=`1.8`, `STATUS_LINE`=`2.2`, `CHIP_TICK`=`2.4`, `CHIP_ERROR`=`2.5`, `RAIL_BADGE`=`2.6`, `RADIO_TICK`=`3`
 
+### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
+
+- **INPUT_TYPE**: `FILE`=`"file"`
+
 ### `@platform/constants/keyboard` — `apps/platform/src/constants/keyboard.ts`
 
 - **KEY**: `ARROW_LEFT`=`"ArrowLeft"`, `ARROW_RIGHT`=`"ArrowRight"`, `ARROW_UP`=`"ArrowUp"`, `ARROW_DOWN`=`"ArrowDown"`, `HOME`=`"Home"`, `END`=`"End"`, `ENTER`=`"Enter"`, `SPACE`=`" "`, `TAB`=`"Tab"`, `ESCAPE`=`"Escape"`
@@ -843,7 +847,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
-- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
@@ -887,6 +891,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/page-tree` — `apps/platform/src/constants/page-tree.ts`
 
 - **PAGE_TREE_GROUP**: `SITE`, `ADDED`, `LEGAL`
+
+### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
+
+- **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`
 
@@ -1103,7 +1112,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/usage` — `apps/platform/src/constants/usage.ts`
 
-- **USAGE_METER**: `TAKEAWAYS`, `EMAILS`, `SEATS`, `LANGUAGES`
+- **USAGE_METER**: `TAKEAWAYS`, `EMAILS`, `SEATS`, `LANGUAGES`, `STORAGE`
 - **USAGE_LEVEL**: `UNDER`, `NEAR`, `FULL`
 - **USAGE_LOG**: `METER_READ_FAILED`=`"usage.meter_read_failed"`
 

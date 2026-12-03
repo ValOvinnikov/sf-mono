@@ -26,10 +26,21 @@ export type TMediaImageDetails = Omit<TMediaTile, 'blurPlaceholder'> & {
   createdByName: TMaybeUndefined<string>;
 };
 
+export type TMediaImageUse = {
+  id: string;
+  title: string;
+  href: TMaybeUndefined<string>;
+};
+
 export type TMediaUploadLimits = {
   tenantId: string;
   uploadLimitBytes: number;
   remainingBytes: number;
+};
+
+export type TMediaStorage = {
+  usedBytes: number;
+  allowanceBytes: number;
 };
 
 export const toMediaTile = ({

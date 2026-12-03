@@ -182,8 +182,10 @@ announced; a refused save puts it back and shows a toast.
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
   (`apps/platform/src/constants/content-section-editors.ts`), which also lists each
   section's document types. Posts open the post editor, `PostEditorView`
-  (below); every other section opens the standard view, `ContentEditorView`.
-  A later section adds its own view by naming it there.
+  (below); Pages opens `PageEditorView` (`page-editor-view/`); every other
+  section opens the standard view, `ContentEditorView`, and a later section
+  adds its own view by naming it there. For a page, `ContentEditorPage`
+  renders `ContentEditorView` and passes `PageEditorView` in as its children.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -235,6 +237,45 @@ and Publish as the standard view, laid out in two columns.
   card and focuses it (`POST_SIDE_PANEL_FIELDS`).
 - `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
   Email keep the default Edit and Preview.
+
+### The page editor
+
+- `PageEditorView` keeps the standard header and, for a page type with
+  sections (`modules`), arranges four cards; a legal or cookie page has none
+  and keeps the standard form.
+- "From the template" (`template-sections-card/`, a server component taking
+  the template's sections and a placement line, so the post editor can show
+  the same card; the link to edit the template arrives with the Templates
+  section): a fixed row for the hero ("Hero · {type}") and one per
+  template section, on `platform-surface-2` in `platform-muted` with a
+  neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
+  module has a draft, then the placement line ("Shared by every page that
+  uses this template."). A template with neither reads "This page's template
+  adds nothing yet." It is read on the server with `getContentDocument` and
+  the section rows (`server/content-editor/load-template-sections.ts`),
+  alongside the page's other loads (`load-page-editor.ts`). The
+  page's `template` is never a field here; a new page gets its template when
+  it is created.
+- "Sections on this page" with "{count} sections" in its header: the
+  `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
+  (an array whose members are `ENTITLED_MODULE` references) through
+  `fields/module-sections-field/`, on the sortable list. Each row shows the
+  module's title and, on the right, its type name, or "Used on {count}
+  pages" in `brand` when other pages use it, draft-or-published, through
+  templates too, leaving out this page and its translations
+  (`load-module-section-uses.ts`). A section with a problem — one outside
+  the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
+  rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
+  Move up and Move down below `md`, and "Remove from page" drops the
+  reference and leaves the module in the library. No add row or in-place
+  form yet.
+- "Page details" and "Search and sharing" start folded behind Show. Details
+  holds every other field (title, address, parent, heading, alignment);
+  Search and sharing holds `seo`. A landing page's five section settings are
+  in neither — the Guide builder edits them.
+- A landing page's address field shows its parents' addresses before its
+  own, from the page rows in the document's own language
+  (`utils/landing-page-addresses/`).
 
 ### Saving
 
@@ -531,8 +572,9 @@ fails when one of its keys is missing from any catalogue.
 ### The Media page
 
 `MediaPageContent` loads one page of `MEDIA_PAGE_SIZE` images, the open image
-with its uploader's name and the upload allowance in one `Promise.all`
-(`server/content/media/load-media-library.ts`). The address carries the list:
+with its uploader's name, and the storage used with the upload allowance in one
+`Promise.all` (`server/content/media/load-media-library.ts`); the storage used
+is one `sumContentAssetStorageBytes` read, also on an archived site. The address carries the list:
 `?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
 default), `?page=` and `?image=`; `mediaListHref` builds it and
 `parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
@@ -540,6 +582,19 @@ end redirects to the last one. A starter placeholder's relative URL, which
 only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
 grid or the panel.
 
+- **Storage card** (`media/media-view/components/storage-card/`): a `Card`
+  under the header, "Storage" with "{used} of {allowance}"
+  (`formatByteSize`, capped at the allowance by `toUsageSummary`) and the
+  shared `UsageMeter` in `usageMeterTone`'s colour. From `USAGE_NEAR_PERCENT`
+  it says "Nearly full." in `platform-warn`; at the allowance "Storage full.
+  Delete images you don't use, or move to a bigger plan." in `platform-bad`.
+  Near or at the limit the real owner gets "See plans" (`UpgradeLinkButton`,
+  shown when `canOfferUpgrade`); an editor and an operator do not. Below `md`
+  the text stacks above the bar. At the allowance, Upload and the drop tile
+  (which reads "Storage full") stay focusable with `isAriaDisabled`, described
+  by that note; a dropped file is still taken and refused on its own tile
+  (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
+  current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
   with the `Spinner`, the tiles
@@ -555,11 +610,28 @@ grid or the panel.
   its size (`formatByteSize`, in the locale's units) and when and by whom it
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
-  the search, sort and page. Its focal point, alt text, Used on, Replace,
-  Delete and save status are empty slots for later tickets, as is the storage
-  card under the page header.
-- **Archived**: the notice shows, with no Upload, no drop tile and nothing
-  editable in the panel.
+  the search, sort and page. Its focal point, alt text, Replace and save
+  status are empty slots for later tickets.
+- **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
+  `listAssetUsersAction` beside the image. It lists every live document whose
+  draft or published copy refers to the image — a trashed one is left out —
+  by its preview title ("Untitled {type}" when it has none), linked to its
+  editor where its type has a section in `CONTENT_SECTION_EDITORS` (Site
+  details links to the section itself) and as plain text otherwise, joined
+  with the locale's list format. "Not used yet." when there are none; the row
+  is left out when the uses could not be read.
+- **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
+  button sharing the actions row with Replace. For an image in use it is
+  `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
+  under the actions as its description. Otherwise `ConfirmDialog` asks
+  "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
+  `moveAssetToTrashAction` (the content gate; refuses an archived site;
+  `REFUSED` with the count when the image came into use meanwhile) moves it
+  to the trash. Success returns to the grid with "Moved to Trash."; anything
+  else is a `toast.error` and a refresh. The trash copy lives in
+  `contentEditor.trash` for the document trash to reuse.
+- **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
+  nothing editable in the panel.
 
 ### Media upload
 
@@ -647,6 +719,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/components/features/content-editor/page-editor-view/`
+- `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
@@ -661,7 +735,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, the template on create, the editor routes and view, the form
+view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
+cards, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
 candidate action and filters, the catalogue's completeness, the media upload's
 token route, record action and client hook, and the Media pages, grid, view,

@@ -34,6 +34,7 @@ vi.mock('@shinefold/db', () => ({
     contentAssets: {
       listContentAssetsPage: vi.fn(),
       getContentAsset: vi.fn(),
+      sumContentAssetStorageBytes: vi.fn(),
     },
   },
 }));
@@ -51,8 +52,10 @@ const MOCK_ALLOWANCE = {
   userId: MOCK_SIGN_IN_USER_ID,
   uploadLimitBytes: 1000,
   storageLimitBytes: 5000,
+  usedBytes: 1000,
   remainingBytes: 4000,
 };
+const MOCK_ARCHIVED_USED_BYTES = 7000;
 const MOCK_ASSET = mockContentAssetRow(MOCK_TENANT_ID, {
   url: mockBlobUrl(MOCK_MEDIA_FILENAME),
   mediaType: MEDIA_TYPE.SVG,
@@ -135,6 +138,10 @@ describe(loadMediaLibrary, () => {
         createdAt: MOCK_ASSET.createdAt,
         createdByName: MOCK_MEDIA_UPLOADER_NAME,
       },
+      storage: {
+        usedBytes: MOCK_ALLOWANCE.usedBytes,
+        allowanceBytes: MOCK_ALLOWANCE.storageLimitBytes,
+      },
       uploadLimits: {
         tenantId: MOCK_TENANT_ID,
         uploadLimitBytes: MOCK_ALLOWANCE.uploadLimitBytes,
@@ -189,16 +196,23 @@ describe(loadMediaLibrary, () => {
     expect(openImage).toBeUndefined();
   });
 
-  it('offers no upload on an archived site', async () => {
+  it('offers no upload on an archived site but still shows its storage', async () => {
     const { tenant: archivedTenant } = mockContentEditorContext(
       MEMBERSHIP_ROLE.EDITOR,
       { deprovisionedAt: MOCK_ARCHIVED_AT },
     );
+    vi.mocked(
+      queries.contentAssets.sumContentAssetStorageBytes,
+    ).mockResolvedValue(MOCK_ARCHIVED_USED_BYTES);
 
-    const { uploadLimits } = await load({ tenant: archivedTenant });
+    const { uploadLimits, storage } = await load({ tenant: archivedTenant });
 
     expect(uploadLimits).toBeUndefined();
     expect(resolveMediaUploadAllowance).not.toHaveBeenCalled();
+    expect(storage).toEqual({
+      usedBytes: MOCK_ARCHIVED_USED_BYTES,
+      allowanceBytes: archivedTenant.entitlements.mediaStorageBytes,
+    });
   });
 
   it('sends a page past the end to the last page', async () => {

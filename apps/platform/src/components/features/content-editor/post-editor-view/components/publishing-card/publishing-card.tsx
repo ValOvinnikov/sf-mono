@@ -1,4 +1,4 @@
-import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-card';
+import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form';
 import { POST_PUBLISHING_FIELDS } from '@platform/constants/post-editor';
 import { useTranslations } from 'next-intl';
 

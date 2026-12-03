@@ -1,7 +1,9 @@
 'use client';
 
-import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-card';
-import { useRevealOpen } from '@platform/components/features/content-editor/content-document-form';
+import {
+  ContentDocumentCard,
+  useRevealOpen,
+} from '@platform/components/features/content-editor/content-document-form';
 import { NewsletterCard } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { OrganiseCard } from '@platform/components/features/content-editor/post-editor-view/components/organise-card/organise-card';
 import { PublishingCard } from '@platform/components/features/content-editor/post-editor-view/components/publishing-card/publishing-card';

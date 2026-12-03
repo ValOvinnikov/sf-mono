@@ -1,3 +1,6 @@
 import { field, rule } from '@shinefold/config/content-model/format';
 
-export const seoField = () => field.named('seo', { rules: [rule.required()] });
+export const SEO_FIELD = 'seo';
+
+export const seoField = () =>
+  field.named(SEO_FIELD, { rules: [rule.required()] });

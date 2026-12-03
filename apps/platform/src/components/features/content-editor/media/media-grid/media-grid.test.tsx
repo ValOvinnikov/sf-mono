@@ -1,6 +1,7 @@
 import type { TMediaUploadItem } from '@platform/components/features/content-editor/media/use-media-upload-items';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { MEDIA_PAGE_SIZE, MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
+import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import {
   customRender,
   fireEvent,
@@ -14,12 +15,14 @@ import {
   mockMediaListQuery,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
+import { MOCK_STORAGE_NOTE_ID } from '@platform/testing/media/storage';
 import { mockLocaleRouterPush } from '@platform/testing/mock-locale-router';
 import { mediaListHref } from '@platform/utils/media-list-query/media-list-query';
 import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { MediaGrid, type TMediaGridUpload } from './media-grid';
+import { MediaGrid } from './media-grid';
+import type { TMediaGridUpload } from './media-grid-upload';
 
 vi.mock('@platform/i18n/navigation');
 
@@ -30,6 +33,7 @@ const MOCK_REFUSAL = makeEnTranslator('uploadErrors')('storageFull');
 const DROP_TILE_NAME = new RegExp(t('dropTitle'));
 const MOCK_LIST_QUERY = mockMediaListQuery();
 const MOCK_TILES = [mockMediaTile(), mockMediaTile()];
+const SEE_PLANS = t('storage.seePlans');
 const [MOCK_OPEN_TILE, MOCK_CLOSED_TILE] = MOCK_TILES;
 
 const mockUploadItem = (
@@ -50,6 +54,9 @@ const mockUpload = (
   onFiles: vi.fn(),
   onChoose: vi.fn(),
   onDismiss: vi.fn(),
+  isStorageFull: false,
+  storageNoteId: MOCK_STORAGE_NOTE_ID,
+  canUpgrade: false,
   ...overrides,
 });
 
@@ -212,6 +219,74 @@ describe(`<${MediaGrid.name}/>`, () => {
 
     expect(reason).toBeVisible();
     expect(upload.onDismiss).toHaveBeenCalledWith(MOCK_MEDIA_FILENAME);
+  });
+
+  describe('when storage is full', () => {
+    let upload: TMediaGridUpload;
+
+    beforeEach(() => {
+      upload = mockUpload({ isStorageFull: true });
+      setup({ upload });
+    });
+
+    it('says so on the drop tile, which stays focusable but opens nothing', async () => {
+      const dropTile = screen.getByRole('button', {
+        name: new RegExp(t('storageFullTitle')),
+      });
+
+      await user.click(dropTile);
+
+      expect(dropTile).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(dropTile).toHaveAttribute(
+        ARIA_ATTRIBUTE.DESCRIBEDBY,
+        MOCK_STORAGE_NOTE_ID,
+      );
+      expect(upload.onChoose).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('a file refused for storage', () => {
+    const storageRefused = mockUploadItem({
+      phase: MEDIA_UPLOAD_PHASE.REFUSED,
+      refusal: MOCK_REFUSAL,
+      refusalReason: UPLOAD_REFUSAL.STORAGE_FULL,
+    });
+
+    it('offers the owner the plans', () => {
+      setup({
+        upload: mockUpload({ uploads: [storageRefused], canUpgrade: true }),
+      });
+
+      const seePlans = screen.getByRole('link', { name: SEE_PLANS });
+
+      expect(seePlans).toBeVisible();
+    });
+
+    it.each([
+      {
+        scenario: 'to whoever cannot upgrade',
+        upload: () => mockUpload({ uploads: [storageRefused] }),
+      },
+      {
+        scenario: 'for a file refused for another reason',
+        upload: () =>
+          mockUpload({
+            uploads: [
+              {
+                ...storageRefused,
+                refusalReason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
+              },
+            ],
+            canUpgrade: true,
+          }),
+      },
+    ])('offers no plans $scenario', ({ upload }) => {
+      setup({ upload: upload() });
+
+      const seePlans = screen.queryByRole('link', { name: SEE_PLANS });
+
+      expect(seePlans).not.toBeInTheDocument();
+    });
   });
 
   it('announces an uploaded file', () => {

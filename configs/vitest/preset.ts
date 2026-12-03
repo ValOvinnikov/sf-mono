@@ -160,6 +160,7 @@ export function createVitestConfig(overrides: TNextAppVitestOverrides) {
 type TParityProjectOptions = {
   alias: TAliasEntry[];
   setupFiles: string[];
+  globalSetup: string[];
   browser: BrowserConfigOptions;
 };
 
@@ -167,6 +168,7 @@ type TParityProjectOptions = {
 export function createParityProject({
   alias,
   setupFiles,
+  globalSetup,
   browser,
 }: TParityProjectOptions): TestProjectInlineConfiguration {
   return {
@@ -180,6 +182,7 @@ export function createParityProject({
       ...SHARED_TEST_OPTIONS,
       include: [PARITY_TEST_GLOB],
       setupFiles,
+      globalSetup,
       css: true,
       browser: { enabled: true, headless: true, ...browser },
     },

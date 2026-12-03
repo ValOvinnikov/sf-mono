@@ -1,10 +1,8 @@
 import { Card } from '@platform/components/shared/card';
 import { CardFooterNote } from '@platform/components/shared/card-footer-note';
 import { TextLink } from '@platform/components/shared/text-link';
-import {
-  loadUsageMeters,
-  type TUsageLinks,
-} from '@platform/server/usage/load-usage-meters';
+import { loadUsageMeters } from '@platform/server/usage/load-usage-meters';
+import type { TUsageLinks } from '@platform/server/usage/usage-meter-sources';
 import { DAY_MONTH_LONG_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { env } from '@platform/utils/env/env';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';

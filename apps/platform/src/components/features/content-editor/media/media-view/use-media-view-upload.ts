@@ -1,4 +1,7 @@
-import type { TMediaGridUpload } from '@platform/components/features/content-editor/media/media-grid';
+import type {
+  TMediaGridStorage,
+  TMediaGridUpload,
+} from '@platform/components/features/content-editor/media/media-grid';
 import { useMediaUpload } from '@platform/components/features/content-editor/media/use-media-upload';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TMediaUploadLimits } from '@platform/server/content/media/media-library-shapes';
@@ -13,6 +16,7 @@ const NO_UPLOAD_LIMITS: TMediaUploadLimits = {
 
 export const useMediaViewUpload = (
   uploadLimits: TMaybeUndefined<TMediaUploadLimits>,
+  storage: TMediaGridStorage,
 ) => {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -35,6 +39,7 @@ export const useMediaViewUpload = (
     onFiles: uploadFiles,
     onChoose: chooseFiles,
     onDismiss: dismiss,
+    ...storage,
   };
 
   return { gridUpload, chooseFiles, inputRef, handleChosen };

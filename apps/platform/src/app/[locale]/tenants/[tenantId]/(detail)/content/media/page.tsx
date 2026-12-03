@@ -22,11 +22,12 @@ export default async function TenantMediaPage({
   searchParams,
 }: TProps) {
   const [{ tenantId }, query] = await Promise.all([params, searchParams]);
-  const { tenant } = await requireContentEditor(tenantId);
+  const { tenant, viewer } = await requireContentEditor(tenantId);
 
   return MediaPageContent({
     tenant,
+    viewer,
     listQuery: parseMediaListQuery(query),
-    basePath: adminRoutes.tenantMedia(tenantId),
+    sectionPath: (section) => adminRoutes.tenantContent(tenantId, section),
   });
 }

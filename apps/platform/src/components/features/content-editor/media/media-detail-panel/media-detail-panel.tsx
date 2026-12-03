@@ -1,8 +1,12 @@
 import { Card } from '@platform/components/shared/card';
 import { DetailList } from '@platform/components/shared/detail-list';
-import type { TMediaImageDetails } from '@platform/server/content/media/media-library-shapes';
+import type {
+  TMediaImageDetails,
+  TMediaImageUse,
+} from '@platform/server/content/media/media-library-shapes';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { formatDate } from '@platform/utils/format-date/format-date';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { AltTextSection } from './components/alt-text-section';
@@ -14,14 +18,25 @@ import { UsedOnRow } from './components/used-on-row';
 import { mediaDetailPanelVariants } from './media-detail-panel-variants';
 
 export type TMediaDetailPanelProps = {
+  tenantId: string;
   image: TMediaImageDetails;
+  uses: TMaybeUndefined<TMediaImageUse[]>;
+  isArchived: boolean;
+  gridHref: string;
 };
 
-export const MediaDetailPanel = ({ image }: TMediaDetailPanelProps) => {
+export const MediaDetailPanel = ({
+  tenantId,
+  image,
+  uses,
+  isArchived,
+  gridHref,
+}: TMediaDetailPanelProps) => {
   const t = useTranslations('contentEditor.media');
   const locale = useLocale();
-  const { root, title, body } = mediaDetailPanelVariants();
+  const { root, title, body, actions } = mediaDetailPanelVariants();
   const {
+    id,
     url,
     filename,
     isSvg,
@@ -55,10 +70,20 @@ export const MediaDetailPanel = ({ image }: TMediaDetailPanelProps) => {
                   ? t('uploadedBy', { date, name: createdByName })
                   : date}
               </DetailList.Row>
-              <UsedOnRow />
+              {uses && <UsedOnRow uses={uses} />}
             </DetailList>
-            <ReplaceAction />
-            <DeleteAction />
+            {!isArchived && (
+              <div className={actions()}>
+                <ReplaceAction />
+                <DeleteAction
+                  tenantId={tenantId}
+                  assetId={id}
+                  filename={filename}
+                  useCount={uses?.length ?? 0}
+                  gridHref={gridHref}
+                />
+              </div>
+            )}
           </div>
         </Card.Body>
       </Card>

@@ -13,6 +13,10 @@ import {
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
 import {
+  MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+  mockMediaStorage,
+} from '@platform/testing/media/storage';
+import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
@@ -52,6 +56,7 @@ const setup = customRender(MediaView, {
   listQuery: MOCK_LIST_QUERY,
   basePath: MOCK_MEDIA_BASE_PATH,
   archivedAt: undefined,
+  canUpgrade: false,
 });
 
 describe(`<${MediaView.name}/>`, () => {
@@ -100,6 +105,25 @@ describe(`<${MediaView.name}/>`, () => {
 
       expect(backLink).not.toBeInTheDocument();
     });
+  });
+
+  it('keeps Upload focusable but blocked when storage is full, saying why', async () => {
+    setup({
+      library: {
+        ...MOCK_LIBRARY,
+        storage: mockMediaStorage({
+          usedBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+        }),
+      },
+    });
+    const uploadButton = screen.getByRole('button', { name: t('upload') });
+    const fileInput = screen.getByTestId(MEDIA_UPLOAD_INPUT_TEST_ID);
+    const click = vi.spyOn(fileInput, 'click');
+
+    await user.click(uploadButton);
+
+    expect(uploadButton).toHaveAccessibleDescription(t('storage.full'));
+    expect(click).not.toHaveBeenCalled();
   });
 
   it('shows the archived notice and offers no upload on an archived site', () => {

@@ -1,5 +1,7 @@
 import { USAGE_LOG, USAGE_METER } from '@platform/constants/usage';
 import { mockQueryError } from '@platform/testing/loggable-error/fixtures';
+import { MOCK_MEDIA_STORAGE_USED_BYTES } from '@platform/testing/media/storage';
+import { MOCK_POSTGRES_CONTENT_SOURCE } from '@platform/testing/tenants/content-source';
 import { mockEntitlementGrantRow } from '@platform/testing/tenants/entitlement-grants';
 import { mockTenant } from '@platform/testing/tenants/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
@@ -25,6 +27,7 @@ vi.mock('@shinefold/db', async () => ({
     takeawayGenerations: { countTakeawayGenerationsThisMonth: vi.fn() },
     emailUsage: { getNewsletterLimits: vi.fn() },
     membershipInvites: { countSeatsInUse: vi.fn() },
+    contentAssets: { sumContentAssetStorageBytes: vi.fn() },
     tenants: {
       selectLiveLocalesWithin: (
         await import('@shinefold/db/queries/tenants/get-tenant-live-locales/get-tenant-live-locales')
@@ -63,9 +66,34 @@ describe(loadUsageMeters.name, () => {
     vi.mocked(queries.membershipInvites.countSeatsInUse).mockResolvedValue(
       MOCK_SEATS_USED,
     );
+    vi.mocked(
+      queries.contentAssets.sumContentAssetStorageBytes,
+    ).mockResolvedValue(MOCK_MEDIA_STORAGE_USED_BYTES);
   });
 
-  it('shows only the takeaways row on a plan with no other allowance', async () => {
+  it('shows a Postgres site’s image storage against its allowance, linked to Media', async () => {
+    const media = adminRoutes.dashboardMedia();
+    const tenant = mockTenant(MOCK_POSTGRES_CONTENT_SOURCE);
+
+    const meters = await loadUsageMeters(tenant, { ...LINKS, media });
+
+    expect(meters).toContainEqual({
+      meter: USAGE_METER.STORAGE,
+      reading: {
+        used: MOCK_MEDIA_STORAGE_USED_BYTES,
+        allowance: tenant.entitlements.mediaStorageBytes,
+      },
+      pausedPostNeeds: undefined,
+      isMonthly: false,
+      href: media,
+      grant: undefined,
+    });
+    expect(
+      queries.contentAssets.sumContentAssetStorageBytes,
+    ).toHaveBeenCalledWith(tenant.id);
+  });
+
+  it('shows only the takeaways row on a Sanity site with no other allowance', async () => {
     const meters = await loadUsageMeters(mockTenant(), LINKS);
 
     expect(meters).toEqual([
@@ -81,6 +109,9 @@ describe(loadUsageMeters.name, () => {
         grant: undefined,
       },
     ]);
+    expect(
+      queries.contentAssets.sumContentAssetStorageBytes,
+    ).not.toHaveBeenCalled();
   });
 
   it('reads every meter the plan includes, in the card order', async () => {
