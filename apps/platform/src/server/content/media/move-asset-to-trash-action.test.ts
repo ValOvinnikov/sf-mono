@@ -1,14 +1,14 @@
 import { MEDIA_LOG, MEDIA_TRASH_REFUSAL } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
-  mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { queries } from '@shinefold/db';
+import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 
@@ -20,9 +20,7 @@ vi.mock('@shinefold/db', () => ({
   queries: { contentAssets: { moveContentAssetToTrash: vi.fn() } },
 }));
 
-const CONTEXT = mockEditorMembershipContext(
-  mockReadyTenant({ id: MOCK_TENANT_ID }),
-);
+const CONTEXT = mockContentEditorContext();
 const MOCK_USE_COUNT = 3;
 
 const { moveContentAssetToTrash } = vi.mocked(queries.contentAssets);
@@ -76,12 +74,9 @@ describe(moveAssetToTrashAction, () => {
 
   it('refuses on an archived site without touching the image', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockEditorMembershipContext(
-        mockReadyTenant({
-          id: MOCK_TENANT_ID,
-          deprovisionedAt: MOCK_ARCHIVED_AT,
-        }),
-      ),
+      mockContentEditorContext(MEMBERSHIP_ROLE.EDITOR, {
+        deprovisionedAt: MOCK_ARCHIVED_AT,
+      }),
     );
 
     await expect(moveToTrash()).resolves.toEqual({

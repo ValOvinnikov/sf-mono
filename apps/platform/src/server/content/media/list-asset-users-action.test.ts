@@ -2,11 +2,9 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_TENANT_ID,
-  mockReadyTenant,
-} from '@platform/testing/tenants/fixtures';
+import { mockContentAssetUse } from '@platform/testing/media/use-fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
@@ -20,13 +18,14 @@ vi.mock('@shinefold/db', () => ({
   queries: { contentAssets: { listContentAssetUses: vi.fn() } },
 }));
 
-const CONTEXT = mockEditorMembershipContext(
-  mockReadyTenant({ id: MOCK_TENANT_ID }),
-);
-const MOCK_POST_ID = 'post-1';
-const MOCK_MODULE_ID = 'module-1';
-const MOCK_POST_TITLE = 'Spring sale';
+const CONTEXT = mockContentEditorContext();
 const MOCK_MODULE_TYPE = 'module_cta';
+const MOCK_POST_USE = mockContentAssetUse();
+const MOCK_MODULE_USE = mockContentAssetUse({
+  type: MOCK_MODULE_TYPE,
+  title: null,
+  isUsedByPublishedCopy: false,
+});
 
 const { listContentAssetUses } = vi.mocked(queries.contentAssets);
 
@@ -36,33 +35,18 @@ const listUsers = () =>
 describe(listAssetUsersAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    listContentAssetUses.mockResolvedValue([
-      {
-        id: MOCK_POST_ID,
-        type: POST_PAGE_TYPE,
-        language: undefined,
-        title: MOCK_POST_TITLE,
-        isUsedByPublishedCopy: true,
-      },
-      {
-        id: MOCK_MODULE_ID,
-        type: MOCK_MODULE_TYPE,
-        language: undefined,
-        title: null,
-        isUsedByPublishedCopy: false,
-      },
-    ]);
+    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_MODULE_USE]);
   });
 
   it('lists each document using the image, with its section where it has one', async () => {
     await expect(listUsers()).resolves.toEqual([
       {
-        id: MOCK_POST_ID,
-        title: MOCK_POST_TITLE,
+        id: MOCK_POST_USE.id,
+        title: MOCK_POST_USE.title,
         section: CONTENT_SECTION.POSTS,
       },
       {
-        id: MOCK_MODULE_ID,
+        id: MOCK_MODULE_USE.id,
         title: mockUntitledTitle(MOCK_MODULE_TYPE),
         section: undefined,
       },
