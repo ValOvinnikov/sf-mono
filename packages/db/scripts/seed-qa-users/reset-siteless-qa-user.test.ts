@@ -17,23 +17,33 @@ import {
 vi.mock('@shinefold/db/client');
 vi.mock('./remove-qa-site');
 
-const DEVELOPMENT_HOST = 'ep-dev-123.eu-central-1.aws.neon.tech';
-const PRODUCTION_HOST = 'ep-prod-456.eu-central-1.aws.neon.tech';
+const MOCK_DEVELOPMENT_DB_HOST = 'ep-dev-123.eu-central-1.aws.neon.tech';
+const MOCK_PRODUCTION_DB_HOST = 'ep-prod-456.eu-central-1.aws.neon.tech';
 
 const db = useQueryTestDb();
 const ownedTenant = useTestTenant(db);
 
 function stubDatabaseEnv(databaseHost: string): void {
   vi.stubEnv('DATABASE_URL', `postgres://user:pass@${databaseHost}/db`);
-  vi.stubEnv('DEVELOPMENT_DB_HOST', DEVELOPMENT_HOST);
+  vi.stubEnv('DEVELOPMENT_DB_HOST', MOCK_DEVELOPMENT_DB_HOST);
+}
+
+const DEPROVISION_ENV = {
+  SANITY_MANAGEMENT_TOKEN: 'sanity-token',
+  VERCEL_TOKEN: 'vercel-token',
+  VERCEL_PROJECT_ID_WEB: 'web-project',
+  TENANT_ROOT_DOMAIN: 'example.test',
+};
+
+function stubDeprovisionEnv(isSet: boolean): void {
+  for (const [name, value] of Object.entries(DEPROVISION_ENV)) {
+    vi.stubEnv(name, isSet ? value : undefined);
+  }
 }
 
 beforeEach(() => {
-  stubDatabaseEnv(DEVELOPMENT_HOST);
-  vi.stubEnv('SANITY_MANAGEMENT_TOKEN', 'sanity-token');
-  vi.stubEnv('VERCEL_TOKEN', 'vercel-token');
-  vi.stubEnv('VERCEL_PROJECT_ID_WEB', 'web-project');
-  vi.stubEnv('TENANT_ROOT_DOMAIN', 'example.test');
+  stubDatabaseEnv(MOCK_DEVELOPMENT_DB_HOST);
+  stubDeprovisionEnv(true);
 });
 
 afterEach(async () => {
@@ -42,9 +52,11 @@ afterEach(async () => {
 
 describe(resetSitelessQaSession, () => {
   it('writes nothing when DATABASE_URL is not the development database', async () => {
-    stubDatabaseEnv(PRODUCTION_HOST);
+    stubDatabaseEnv(MOCK_PRODUCTION_DB_HOST);
 
-    await expect(resetSitelessQaSession()).rejects.toThrow(PRODUCTION_HOST);
+    await expect(resetSitelessQaSession()).rejects.toThrow(
+      MOCK_PRODUCTION_DB_HOST,
+    );
 
     expect(await db().select().from(schema.users)).toEqual([]);
   });
@@ -62,6 +74,12 @@ describe(resetSitelessQaSession, () => {
 });
 
 describe(resetSitelessQaUser, () => {
+  it('needs no deprovision env when the user owns no site', async () => {
+    stubDeprovisionEnv(false);
+
+    await expect(resetSitelessQaUser()).resolves.toEqual(expect.any(String));
+  });
+
   it('returns the platform token of the only session the siteless user holds', async () => {
     const token = await resetSitelessQaUser();
 
@@ -76,7 +94,8 @@ describe(resetSitelessQaUser, () => {
     ]);
   });
 
-  it('seeds no other QA user', async () => {
+  it('reuses the siteless user an earlier reset created', async () => {
+    await resetSitelessQaUser();
     await resetSitelessQaUser();
 
     expect(await db().select().from(schema.users)).toHaveLength(1);
