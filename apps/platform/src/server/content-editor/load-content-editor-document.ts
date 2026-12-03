@@ -45,7 +45,7 @@ export const findContentDocumentOfTypes = async (
     : undefined;
 };
 
-export const findContentEditorDocument = (
+const findContentEditorDocument = (
   tenantId: string,
   section: TEditableContentSection,
   documentId: string,

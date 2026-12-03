@@ -16,26 +16,34 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
-import { useId } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { listRowVariants } from './list-row-variants';
 import { useListRowFocus } from './use-list-row-focus';
 
+export type TListRowMember = Pick<
+  TListMember,
+  'key' | 'title' | 'detail' | 'badge' | 'problem'
+> & {
+  status?: ReactNode;
+  isProblemWarning?: boolean;
+};
+
 type TListRowProps = IWithChildren & {
-  member: TListMember;
+  member: TListRowMember;
   position: { index: number; total: number };
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onRemove: () => void;
+  remove: { label: string; onRemove: () => void };
   isReadOnly: boolean;
 };
 
 export const ListRow = ({
-  member: { key, title, detail, badge, problem },
+  member: { key, title, detail, badge, problem, status, isProblemWarning },
   position,
   isOpen,
   onOpenChange,
-  onRemove,
+  remove: { label: removeLabel, onRemove },
   isReadOnly,
   children,
 }: TListRowProps) => {
@@ -49,11 +57,14 @@ export const ListRow = ({
   const classes = listRowVariants({
     isOpen,
     hasProblem,
+    isProblemWarning: hasProblem && isProblemWarning,
     isPlaceholder,
     isHeld,
   });
   const editLabel =
-    (isOpen && t('close')) || (hasProblem && t('fix')) || t('edit');
+    (isOpen && t('close')) ||
+    (hasProblem && !isProblemWarning && t('fix')) ||
+    t('edit');
 
   return (
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
@@ -63,6 +74,7 @@ export const ListRow = ({
           <span id={titleId} className={classes.title()}>
             {title}
           </span>
+          {status}
           {badge && <StatusBadge tone={BADGE_TONE.BRAND}>{badge}</StatusBadge>}
           {(hasProblem ? problem : detail) && (
             <span className={classes.summary()}>
@@ -112,7 +124,7 @@ export const ListRow = ({
                   variant={BUTTON_VARIANT.SECONDARY}
                   onClick={onRemove}
                 >
-                  {t('remove')}
+                  {removeLabel}
                 </Button>
               </div>
             )}

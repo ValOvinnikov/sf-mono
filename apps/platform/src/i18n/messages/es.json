@@ -3260,7 +3260,8 @@
         "links": "este enlace",
         "redirects": "esta redirección",
         "site-details": "estos detalles del sitio",
-        "other": "este elemento"
+        "other": "este elemento",
+        "section": "esta sección"
       },
       "trashed": {
         "pages": "Esta página se movió a la papelera.",
@@ -3272,7 +3273,8 @@
         "links": "Este enlace se movió a la papelera.",
         "redirects": "Esta redirección se movió a la papelera.",
         "site-details": "Estos detalles del sitio se movieron a la papelera.",
-        "other": "Este elemento se movió a la papelera."
+        "other": "Este elemento se movió a la papelera.",
+        "section": "Esta sección se movió a la papelera."
       }
     },
     "media": {
@@ -6575,5 +6577,10 @@
     "organise": "Organizar",
     "searchAndSharing": "Búsqueda y compartir",
     "layout": "Diseño"
+  },
+  "inPlaceDocument": {
+    "loading": "Abriendo…",
+    "loadFailed": "No se pudo abrir.",
+    "retry": "Reintentar"
   }
 }

@@ -3260,7 +3260,8 @@
         "links": "this link",
         "redirects": "this redirect",
         "site-details": "these site details",
-        "other": "this item"
+        "other": "this item",
+        "section": "this section"
       },
       "trashed": {
         "pages": "This page was moved to the trash.",
@@ -3272,7 +3273,8 @@
         "links": "This link was moved to the trash.",
         "redirects": "This redirect was moved to the trash.",
         "site-details": "These site details were moved to the trash.",
-        "other": "This item was moved to the trash."
+        "other": "This item was moved to the trash.",
+        "section": "This section was moved to the trash."
       }
     },
     "media": {
@@ -6575,5 +6577,10 @@
     "organise": "Organise",
     "searchAndSharing": "Search and sharing",
     "layout": "Layout"
+  },
+  "inPlaceDocument": {
+    "loading": "Opening…",
+    "loadFailed": "Couldn’t open it.",
+    "retry": "Try again"
   }
 }

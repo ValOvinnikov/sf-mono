@@ -112,7 +112,10 @@ export const SortableListField = ({
                   }
                   setOpenKey(isOpen ? member.key : undefined);
                 }}
-                onRemove={() => remove(member.key)}
+                remove={{
+                  label: t('remove'),
+                  onRemove: () => remove(member.key),
+                }}
                 isReadOnly={isReadOnly}
               >
                 {member.fieldNames.map((name) => (

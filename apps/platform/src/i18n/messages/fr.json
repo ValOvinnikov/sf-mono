@@ -3260,7 +3260,8 @@
         "links": "ce lien",
         "redirects": "cette redirection",
         "site-details": "ces détails du site",
-        "other": "cet élément"
+        "other": "cet élément",
+        "section": "cette section"
       },
       "trashed": {
         "pages": "Cette page a été placée dans la corbeille.",
@@ -3272,7 +3273,8 @@
         "links": "Ce lien a été placé dans la corbeille.",
         "redirects": "Cette redirection a été placée dans la corbeille.",
         "site-details": "Ces détails du site ont été placés dans la corbeille.",
-        "other": "Cet élément a été placé dans la corbeille."
+        "other": "Cet élément a été placé dans la corbeille.",
+        "section": "Cette section a été placée dans la corbeille."
       }
     },
     "media": {
@@ -6575,5 +6577,10 @@
     "organise": "Organiser",
     "searchAndSharing": "Recherche et partage",
     "layout": "Mise en page"
+  },
+  "inPlaceDocument": {
+    "loading": "Ouverture…",
+    "loadFailed": "Impossible de l’ouvrir.",
+    "retry": "Réessayer"
   }
 }

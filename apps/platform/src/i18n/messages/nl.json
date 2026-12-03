@@ -3260,7 +3260,8 @@
         "links": "deze link",
         "redirects": "deze doorverwijzing",
         "site-details": "deze websitegegevens",
-        "other": "dit item"
+        "other": "dit item",
+        "section": "deze sectie"
       },
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
@@ -3272,7 +3273,8 @@
         "links": "Deze link is naar de prullenbak verplaatst.",
         "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
         "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
-        "other": "Dit item is naar de prullenbak verplaatst."
+        "other": "Dit item is naar de prullenbak verplaatst.",
+        "section": "Deze sectie is naar de prullenbak verplaatst."
       }
     },
     "media": {
@@ -6575,5 +6577,10 @@
     "organise": "Ordenen",
     "searchAndSharing": "Zoeken en delen",
     "layout": "Opmaak"
+  },
+  "inPlaceDocument": {
+    "loading": "Wordt geopend…",
+    "loadFailed": "Kon niet worden geopend.",
+    "retry": "Opnieuw proberen"
   }
 }

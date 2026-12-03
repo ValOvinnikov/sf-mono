@@ -3260,7 +3260,8 @@
         "links": "diesen Link",
         "redirects": "diese Weiterleitung",
         "site-details": "diese Website-Details",
-        "other": "diesen Eintrag"
+        "other": "diesen Eintrag",
+        "section": "diesen Abschnitt"
       },
       "trashed": {
         "pages": "Diese Seite wurde in den Papierkorb verschoben.",
@@ -3272,7 +3273,8 @@
         "links": "Dieser Link wurde in den Papierkorb verschoben.",
         "redirects": "Diese Weiterleitung wurde in den Papierkorb verschoben.",
         "site-details": "Diese Website-Details wurden in den Papierkorb verschoben.",
-        "other": "Dieser Eintrag wurde in den Papierkorb verschoben."
+        "other": "Dieser Eintrag wurde in den Papierkorb verschoben.",
+        "section": "Dieser Abschnitt wurde in den Papierkorb verschoben."
       }
     },
     "media": {
@@ -6575,5 +6577,10 @@
     "organise": "Einordnen",
     "searchAndSharing": "Suche und Teilen",
     "layout": "Layout"
+  },
+  "inPlaceDocument": {
+    "loading": "Wird geöffnet…",
+    "loadFailed": "Konnte nicht geöffnet werden.",
+    "retry": "Erneut versuchen"
   }
 }

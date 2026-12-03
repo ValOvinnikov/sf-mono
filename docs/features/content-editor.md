@@ -38,6 +38,8 @@ code:
   - apps/platform/src/constants/focal-point.ts
   - apps/platform/src/utils/draft-save-state/**
   - apps/platform/src/utils/use-draft-retry/**
+  - apps/platform/src/utils/module-content-type/**
+  - apps/platform/src/constants/focusable.ts
 epics: [8390, 8392]
 ---
 
@@ -316,9 +318,24 @@ and Publish as the standard view, laid out in two columns.
   (`load-module-section-uses.ts`). A section with a problem — one outside
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
-  Move up and Move down below `md`, and "Remove from page" drops the
-  reference and leaves the module in the library. No add row or in-place
-  form yet.
+  Move up and Move down below `md`. A row with a draft shows Draft or
+  Changed beside its title. No add row yet.
+- Edit opens a section in place, pushing the rows below down; Close (or ×
+  below `md`) folds it, and one section is open at a time. The row asks
+  `loadContentDocumentAction` (`server/content/`) for the module — its draft
+  if there is one, else the published copy — with its revision and the
+  documents it points to, through `reloadContentDocument`, which the
+  changed-elsewhere load shares. The section's form is the standard
+  `ContentDocumentForm` inside an `EditorDocumentProvider` of its own
+  (`fields/in-place-document/`, which any list of references can render
+  given an `InPlaceDocumentsContext`), so it autosaves against the module's
+  own id and revision through `saveContentDraftAction`, which accepts a
+  section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`: every module type for
+  Pages). "Opening…" shows while it loads, and "Couldn't open it." with Try
+  again if that fails. Its foot holds "Remove from page", which drops the
+  reference from this page only and leaves the module in the library. A
+  module is shared, so an edit shows on every page that uses it, in the
+  preview at once and on the site after it is published.
 - "Page details" and "Search and sharing" start folded behind Show. Details
   holds every other field (title, address, parent, heading, alignment);
   Search and sharing holds `seo`. A landing page's five section settings are
@@ -351,8 +368,9 @@ and Publish as the standard view, laid out in two columns.
   jumping to the top and outlives the five-minute token. On loaded it posts
   the colour mode and the focus. A focused module is outlined in
   `platform-highlight`, read from the platform's theme; no focus posts an
-  empty one. The pane takes a `focusedModuleId`; nothing sets it yet, so the
-  page editor posts an empty focus.
+  empty one. The pane takes a `focusedModuleId`: opening a section sets it,
+  so the frame outlines that section and scrolls it into view, and closing
+  it clears it.
 - "Open preview" opens the preview page in a new tab: in the header between
   `md` and `lg`, and in the phone publish bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
@@ -406,6 +424,14 @@ Drafts save themselves; Publish is the only explicit act.
   the pending save as the editor closes. Closing the tab with anything unsaved
   shows the browser's leave prompt.
 - An archived site never saves.
+- A form opened inside another (a page section) joins the outer form's save
+  group (`draft-save-group.ts`, `use-draft-save-group.ts`): the header
+  status, the leave protection and the preview's refresh read every
+  document's save together. It reads "Saving…" while any saves, "Couldn't
+  save" with Retry (which retries every one) while any failed, and "Draft
+  saved {time}" with the latest time once all are saved. Only the outer form
+  registers the unsaved-changes guard, so leaving flushes every pending
+  save.
 
 ### Publishing
 
@@ -493,7 +519,10 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   takeaways) is cleared, then opens the copy's editor under the list's path. The original keeps the
   other person's content.
 - A singleton or one-per-language type (`isPermanentContentType`) offers only
-  "Load their version", with the description's last clause dropped.
+  "Load their version", with the description's last clause dropped, and so
+  does a section opened in place: the title names it "this section"
+  (`isModuleContentType`), and their version reloads only that section's
+  form.
 - The first action takes focus. Escape does not close the dialog, so the
   edits are never discarded without a choice.
 
@@ -724,7 +753,8 @@ Every label, help line, option name and problem message comes from the
   browser's currency names;
 - `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
 
-A test walks every type reachable from `CONTENT_SECTION_EDITORS`, and every
+A test walks every type reachable from `CONTENT_SECTION_EDITORS`, its
+`inPlaceTypes` included, and every
 type a reference among them points to (for its title, the option's kind), and
 fails when one of its keys is missing from any catalogue.
 
@@ -931,6 +961,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/server/content/load-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
@@ -949,7 +980,7 @@ Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
-cards, layout, preview pane, frame messages and preview action, template card and their loaders, the form
+cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve

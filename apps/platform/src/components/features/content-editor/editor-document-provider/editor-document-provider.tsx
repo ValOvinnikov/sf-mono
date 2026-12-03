@@ -21,7 +21,7 @@ type TEditorDocumentProviderProps = IWithChildren & {
   actions: TEditorDocumentActions;
   setup: TContentDocumentSetup;
   readOnlyNoticeId: TMaybeUndefined<string>;
-  listHref: string;
+  listHref?: string;
 };
 
 export const EditorDocumentProvider = ({

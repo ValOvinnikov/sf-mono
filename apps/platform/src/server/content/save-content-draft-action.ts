@@ -47,7 +47,10 @@ export type TSaveContentDraftResult =
   | { outcome: typeof ACTION_OUTCOME.SUCCESS; revision: number }
   | TSaveContentDraftFailure;
 
-type TSaveContentDraftInput = { document: TContentDocument; revision: number };
+export type TSaveContentDraftInput = {
+  document: TContentDocument;
+  revision: number;
+};
 
 export type TSaveContentDraft = (
   input: TSaveContentDraftInput,
