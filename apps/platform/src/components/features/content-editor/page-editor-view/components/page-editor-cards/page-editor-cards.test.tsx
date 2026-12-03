@@ -1,4 +1,5 @@
 import { ModuleSectionUsesContext } from '@platform/components/features/content-editor/fields/module-sections-field';
+import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import messages from '@platform/i18n/messages/en.json';
 import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
@@ -132,11 +133,20 @@ describe(`<${PageEditorCards.name}/>`, () => {
     let showButtons: HTMLElement[];
 
     beforeEach(() => {
-      showButtons = screen.getAllByRole('button', { name: formCopy('show') });
+      showButtons = [
+        pageEditorCopy('details'),
+        pageEditorCopy('searchAndSharing'),
+      ].map((title) =>
+        screen.getByRole('button', {
+          name: formCopy('showSection', { title }),
+        }),
+      );
     });
 
     it('starts both folded', () => {
-      expect(showButtons).toHaveLength(2);
+      showButtons.forEach((show) =>
+        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false)),
+      );
     });
 
     it('shows no section navigation setting once opened', async () => {

@@ -14,6 +14,8 @@ type TImageShapeFieldOptions = {
   default: TCardImageShape;
 };
 
+export const HERO_IMAGE_FIELD = 'heroImage';
+
 export const imageAltField = () =>
   field.string('alt', { rules: [rule.required()] });
 

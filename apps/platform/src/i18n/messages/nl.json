@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Bewerken of voorbeeld",
     "editTab": "Bewerken",
-    "previewTab": "Voorbeeld"
+    "previewTab": "Voorbeeld",
+    "postTab": "Bericht",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "Engels",
@@ -3429,6 +3431,8 @@
   "contentDocumentForm": {
     "show": "Tonen",
     "hide": "Verbergen",
+    "showSection": "{title} tonen",
+    "hideSection": "{title} verbergen",
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
@@ -4798,5 +4802,19 @@
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
     "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
+  },
+  "postEditor": {
+    "editPost": "Bericht bewerken",
+    "tabsLabel": "Bericht of details",
+    "titleLabel": "Titel",
+    "introduction": "Inleiding",
+    "introductionPlaceholder": "Voeg een inleiding toe",
+    "readingTime": "{count, plural, one {# min leestijd} other {# min leestijd}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Voorbeeld",
+    "publishing": "Publiceren",
+    "organise": "Ordenen",
+    "searchAndSharing": "Zoeken en delen",
+    "layout": "Opmaak"
   }
 }

@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Modifier ou prévisualiser",
     "editTab": "Modifier",
-    "previewTab": "Aperçu"
+    "previewTab": "Aperçu",
+    "postTab": "Article",
+    "detailsTab": "Détails"
   },
   "languageNames": {
     "EN": "Anglais",
@@ -3429,6 +3431,8 @@
   "contentDocumentForm": {
     "show": "Afficher",
     "hide": "Masquer",
+    "showSection": "Afficher {title}",
+    "hideSection": "Masquer {title}",
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
@@ -4798,5 +4802,19 @@
     "movedToTopLevel": "{title} déplacée au premier niveau.",
     "moveFailed": "Le déplacement a échoué. Réessayez.",
     "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version."
+  },
+  "postEditor": {
+    "editPost": "Modifier l’article",
+    "tabsLabel": "Article ou détails",
+    "titleLabel": "Titre",
+    "introduction": "Introduction",
+    "introductionPlaceholder": "Ajoutez une introduction",
+    "readingTime": "{count, plural, one {# min de lecture} other {# min de lecture}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Aperçu",
+    "publishing": "Publication",
+    "organise": "Organiser",
+    "searchAndSharing": "Recherche et partage",
+    "layout": "Mise en page"
   }
 }
