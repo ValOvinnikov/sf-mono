@@ -43,7 +43,7 @@ export const contentCrumbs = ({
     return [{ label: moreLabel }];
   }
 
-  if (section === CONTENT_SECTION.MEDIA) {
+  if (section === CONTENT_SECTION.PAGES || section === CONTENT_SECTION.MEDIA) {
     return [{ label: contentSectionName(tContentEditor, section) }];
   }
 

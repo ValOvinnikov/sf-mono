@@ -14,6 +14,8 @@ faker.seed(2406);
 
 const MOCK_UNLISTED_PATHNAME = `${adminRoutes.dashboard()}/${faker.lorem.slug()}`;
 const MOCK_STUDIO_SUB_PATHNAME = mockDashboardStudioInnerPath();
+const MOCK_PAGES_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.PAGES);
+const MOCK_PAGES_NAME = messages.contentEditor.sections.pages.name;
 
 const {
   dashboardLabel,
@@ -122,6 +124,19 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
       adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
     );
     expect(topicsItem).toBeVisible();
+  });
+
+  it('ends the Pages route with an unlinked Pages and no More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(MOCK_PAGES_PATHNAME);
+    setup();
+
+    const pagesItem = screen.getByText(MOCK_PAGES_NAME);
+    const pagesLink = screen.queryByRole('link', { name: MOCK_PAGES_NAME });
+    const moreItem = screen.queryByText(more);
+
+    expect(pagesItem).toBeVisible();
+    expect(pagesLink).not.toBeInTheDocument();
+    expect(moreItem).not.toBeInTheDocument();
   });
 
   it('names Media on its own, not under More', () => {

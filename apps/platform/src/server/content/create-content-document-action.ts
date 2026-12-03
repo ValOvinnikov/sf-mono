@@ -4,13 +4,10 @@ import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
-import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
-import {
-  buildNewDocument,
-  findContentType,
-} from '@shinefold/config/content-model';
+import { findContentType } from '@shinefold/config/content-model';
 
+import { buildNewKindDocument } from './build-new-kind-document';
 import {
   admitContentDocumentAction,
   isNewDocumentType,
@@ -40,14 +37,6 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: async (id) => ({
-      ...buildNewDocument(
-        type,
-        await buildContentModelContext(context.tenant),
-        findContentType,
-      ),
-      _type: type.name,
-      _id: id,
-    }),
+    buildDocument: (id) => buildNewKindDocument(context.tenant, type, id),
   });
 };

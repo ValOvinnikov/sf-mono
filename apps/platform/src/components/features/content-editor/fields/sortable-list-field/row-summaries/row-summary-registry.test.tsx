@@ -248,7 +248,7 @@ describe('row summaries', () => {
 
     it('reorders its features', async () => {
       const moveDown = buttonNamed(
-        t('sortableListField.moveDown', { title: MOCK_FEATURE_TEXT }),
+        t('sortableRows.moveDown', { title: MOCK_FEATURE_TEXT }),
       );
 
       await user.click(moveDown);

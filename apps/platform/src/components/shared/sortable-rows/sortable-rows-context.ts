@@ -6,6 +6,7 @@ export type TGripFocus = { id: string };
 export type TSortableRowsContext = {
   heldId: TMaybeUndefined<string>;
   gripFocus: TMaybeUndefined<TGripFocus>;
+  nestTargetId?: TMaybeUndefined<string>;
   onGripKeyDown: (id: string, event: KeyboardEvent<HTMLElement>) => void;
   move: (id: string, offset: number) => void;
 };

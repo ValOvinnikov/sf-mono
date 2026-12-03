@@ -40,6 +40,7 @@
     "contentEditor": "Edit content",
     "contentList": "Content",
     "contentSiteDetails": "Site details",
+    "contentPages": "Pages",
     "contentMedia": "Media"
   },
   "signInPage": {
@@ -277,8 +278,9 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Help",
-    "contentMedia": "Media",
-    "contentMore": "More"
+    "contentMore": "More",
+    "contentPages": "Pages",
+    "contentMedia": "Media"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3120,6 +3122,11 @@
   "contentEditor": {
     "moreTitle": "More content",
     "sections": {
+      "pages": {
+        "name": "Pages",
+        "description": "Your site’s fixed pages, and the pages you add.",
+        "newAction": "New page"
+      },
       "media": {
         "name": "Media",
         "description": "Images you can use anywhere on your site."
@@ -3261,7 +3268,12 @@
     "kinds": {
       "block_faq": "FAQ entry",
       "block_testimonial": "Testimonial",
-      "block_feature": "Feature"
+      "block_feature": "Feature",
+      "page_landing": "Page",
+      "page_topic": "Topic page",
+      "page_tag": "Tag page",
+      "page_privacyDocument": "Privacy document",
+      "page_legalDocument": "Legal document"
     }
   },
   "contentDocumentForm": {
@@ -3905,14 +3917,11 @@
     }
   },
   "sortableListField": {
-    "reorder": "Reorder {title}",
     "edit": "Edit",
     "close": "Close",
     "remove": "Remove",
     "add": "Add {item}",
     "addUnder": "Add an item under {title}",
-    "moveUp": "Move {title} up",
-    "moveDown": "Move {title} down",
     "fix": "Fix",
     "addLimit": "You can add up to {max}.",
     "addTier": "Add a tier",
@@ -3942,6 +3951,44 @@
     "pickedUp": "Picked up {title}, position {position} of {total}.",
     "moved": "{title} moved to position {position} of {total}.",
     "dropped": "{title} dropped at position {position} of {total}.",
-    "cancelled": "Reordering cancelled."
+    "cancelled": "Reordering cancelled.",
+    "reorder": "Reorder {title}",
+    "moveUp": "Move {title} up",
+    "moveDown": "Move {title} down"
+  },
+  "pageTree": {
+    "groups": {
+      "SITE": "Your site",
+      "ADDED": "Pages you added",
+      "LEGAL": "Legal"
+    },
+    "fixedTitles": {
+      "page_home": "Home",
+      "page_postIndex": "Blog",
+      "page_topicIndex": "Topics",
+      "page_tagIndex": "Tags",
+      "page_privacyIndex": "Privacy",
+      "page_legalIndex": "Legal",
+      "page_cookieStatement": "Cookie statement"
+    },
+    "childCounts": {
+      "page_topicIndex": "{count, plural, one {# topic page} other {# topic pages}}",
+      "page_tagIndex": "{count, plural, one {# tag page} other {# tag pages}}",
+      "page_privacyIndex": "{count, plural, one {# document} other {# documents}}",
+      "page_legalIndex": "{count, plural, one {# document} other {# documents}}",
+      "page_landing": "{count, plural, one {# sub-page} other {# sub-pages}}"
+    },
+    "keptUpToDate": "kept up to date for you",
+    "locked": "Locked",
+    "guide": "Guide",
+    "addSubPage": "Add a sub-page",
+    "movingHere": "Moving here",
+    "showChildren": "Show sub-pages of {title}",
+    "hideChildren": "Hide sub-pages of {title}",
+    "note": "Home, Blog, Topics, Tags and the legal pages exist once per language and can’t be added or deleted. Drag a page you added to reorder it or move it under another.",
+    "movedUnder": "{title} moved under {parent}.",
+    "movedToTopLevel": "{title} moved to the top level.",
+    "moveFailed": "It couldn’t be moved. Try again.",
+    "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
   }
 }

@@ -44,9 +44,9 @@ const renderList = (
     document: mockPersonDocument({ socialLinks }),
   });
 
-const MOVE_DOWN_KEY = 'sortableListField.moveDown';
-const REORDER_KEY = 'sortableListField.reorder';
-const MOVE_UP_KEY = 'sortableListField.moveUp';
+const MOVE_DOWN_KEY = 'sortableRows.moveDown';
+const REORDER_KEY = 'sortableRows.reorder';
+const MOVE_UP_KEY = 'sortableRows.moveUp';
 
 beforeEach(() => {
   user = userEvent.setup();
