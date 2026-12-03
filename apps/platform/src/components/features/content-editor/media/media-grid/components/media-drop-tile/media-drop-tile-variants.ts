@@ -6,12 +6,13 @@ import { tv } from '@platform/utils/tv/tv';
 export const mediaDropTileVariants = tv({
   slots: {
     root: [
-      'flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-1.5 p-3',
+      'flex h-full min-h-35 w-full cursor-pointer flex-col items-center justify-center gap-1 p-3',
       'rounded-platform-control border border-dashed border-platform-control-line',
       'bg-transparent text-center text-platform-text hover:bg-platform-hover-tint',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],
-    title: ['font-semibold text-platform-text text-platform-12-5'],
+    icon: ['text-platform-muted'],
+    title: ['font-medium leading-normal text-platform-text text-platform-13-5'],
   },
   variants: {
     isDragging: {

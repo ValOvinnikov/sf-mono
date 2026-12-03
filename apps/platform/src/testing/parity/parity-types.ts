@@ -24,6 +24,7 @@ export type TParityResult = {
   board: string;
   device: TPreviewDevice;
   elements: string[];
+  outdated: string[];
   failures: TParityFailure[];
   boardShot: string;
   screenShot: string;

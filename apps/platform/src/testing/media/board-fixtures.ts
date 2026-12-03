@@ -40,3 +40,17 @@ export const mockMediaBoardLibrary = (
     },
     ...overrides,
   });
+
+export const MEDIA_BOARD_PARITY_NAME = {
+  PAGE_TITLE: 'page-title',
+  UPLOAD: 'upload',
+  STORAGE_METER: 'storage-meter',
+  DROP_TILE: 'drop-tile',
+  DROP_TILE_ICON: 'drop-tile-icon',
+  DROP_TILE_TITLE: 'drop-tile-title',
+  DROP_TILE_LIMIT: 'drop-tile-limit',
+  IMAGE_TILE: 'image-tile',
+  IMAGE_NAME: 'image-name',
+  SELECTED_TILE: 'selected-tile',
+  FOCAL_POINT: 'focal-point',
+} as const;

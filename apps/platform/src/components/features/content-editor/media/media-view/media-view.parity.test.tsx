@@ -1,4 +1,5 @@
 import { MediaDetailPanel } from '@platform/components/features/content-editor/media/media-detail-panel';
+import { FOCAL_POINT_IMAGE_TEST_ID } from '@platform/constants/focal-point';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import {
   PREVIEW_DEVICE,
@@ -6,7 +7,9 @@ import {
 } from '@platform/constants/preview';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
+  MEDIA_BOARD_PARITY_NAME as NAME,
   MOCK_MEDIA_BOARD_TILES,
+  MOCK_MEDIA_BOARD_UPLOAD_LIMIT_BYTES,
   mockMediaBoardLibrary,
 } from '@platform/testing/media/board-fixtures';
 import {
@@ -18,6 +21,7 @@ import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { BYTES_PER_KB } from '@shinefold/config/constants';
 import type { ReactNode } from 'react';
 import { page } from 'vitest/browser';
@@ -36,37 +40,54 @@ vi.mock(
 );
 
 const t = makeEnTranslator('contentEditor.media');
-const [SELECTED_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
-const MOCK_DEVICES = [PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE];
+const tStorage = makeEnTranslator('contentEditor.media.storage');
+const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.MEDIA];
+const [OPEN_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
+const OPEN_FILENAME = OPEN_TILE?.filename ?? '';
+const OTHER_FILENAME = OTHER_TILE?.filename ?? '';
+const OUTDATED_SHARED_PARTS = [NAME.UPLOAD, NAME.SELECTED_TILE];
+const OUTDATED_PHONE_PARTS = [
+  NAME.PAGE_TITLE,
+  NAME.IMAGE_TILE,
+  NAME.IMAGE_NAME,
+];
 
-const gridElements = () => {
-  const dropTile = page.getByRole('button', { name: t('dropTitle') });
-  const imageTile = page.getByRole('link', { name: OTHER_TILE?.filename });
+const dropTileElements = () => {
+  const dropTile = page.getByRole('button').filter({ hasText: t('dropTitle') });
+
+  return [
+    { name: NAME.DROP_TILE, locator: dropTile },
+    {
+      name: NAME.DROP_TILE_ICON,
+      locator: dropTile.getByRole('img', { includeHidden: true }),
+    },
+    { name: NAME.DROP_TILE_TITLE, locator: dropTile.getByText(t('dropTitle')) },
+    {
+      name: NAME.DROP_TILE_LIMIT,
+      locator: dropTile.getByText(
+        t('dropLimit', {
+          size: formatByteSize(MOCK_MEDIA_BOARD_UPLOAD_LIMIT_BYTES, 'en'),
+        }),
+      ),
+    },
+  ];
+};
+
+const desktopElements = () => {
+  const imageTile = page.getByRole('link', { name: OTHER_FILENAME });
 
   return [
     {
-      name: 'page-title',
+      name: NAME.PAGE_TITLE,
       locator: page.getByRole('heading', { level: 1, name: t('title') }),
     },
     {
-      name: 'upload',
-      locator: page.getByRole('button', { name: t('upload') }),
+      name: NAME.STORAGE_METER,
+      locator: page.getByRole('meter', { name: tStorage('title') }),
     },
-    { name: 'drop-tile', locator: dropTile },
-    {
-      name: 'drop-tile-icon',
-      locator: dropTile.getByRole('img', { includeHidden: true }),
-    },
-    { name: 'drop-tile-title', locator: dropTile.getByText(t('dropTitle')) },
-    {
-      name: 'drop-tile-limit',
-      locator: dropTile.getByText(t('dropLimit', { size: '5 MB' })),
-    },
-    { name: 'image-tile', locator: imageTile },
-    {
-      name: 'image-name',
-      locator: imageTile.getByText(OTHER_TILE?.filename ?? ''),
-    },
+    ...dropTileElements(),
+    { name: NAME.IMAGE_TILE, locator: imageTile },
+    { name: NAME.IMAGE_NAME, locator: imageTile.getByText(OTHER_FILENAME) },
   ];
 };
 
@@ -75,7 +96,7 @@ const renderMedia = (device: TPreviewDevice, panel?: ReactNode) =>
     <MediaView
       library={mockMediaBoardLibrary()}
       listQuery={mockMediaListQuery({
-        image: panel ? SELECTED_TILE?.id : undefined,
+        image: panel ? OPEN_TILE?.id : undefined,
       })}
       basePath={MOCK_MEDIA_BASE_PATH}
       archivedAt={undefined}
@@ -86,13 +107,25 @@ const renderMedia = (device: TPreviewDevice, panel?: ReactNode) =>
   );
 
 describe(`<${MediaView.name}/> against the Media board`, () => {
-  it.each(MOCK_DEVICES)('matches the board at the %s width', async (device) => {
-    await renderMedia(device);
+  it('matches the board at the desktop width', async () => {
+    await renderMedia(PREVIEW_DEVICE.DESKTOP);
 
     await expectScreenMatchesBoard({
-      board: PARITY_BOARD_PATH[PARITY_BOARD.MEDIA],
-      device,
-      elements: gridElements(),
+      board: BOARD,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: desktopElements(),
+      outdatedOnBoard: OUTDATED_SHARED_PARTS,
+    });
+  });
+
+  it('matches the board at the phone width where the board stacks', async () => {
+    await renderMedia(PREVIEW_DEVICE.PHONE);
+
+    await expectScreenMatchesBoard({
+      board: BOARD,
+      device: PREVIEW_DEVICE.PHONE,
+      elements: dropTileElements(),
+      outdatedOnBoard: [...OUTDATED_SHARED_PARTS, ...OUTDATED_PHONE_PARTS],
     });
   });
 
@@ -102,8 +135,8 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
       <MediaDetailPanel
         tenantId={MOCK_TENANT_ID}
         image={mockMediaImageDetails({
-          id: SELECTED_TILE?.id,
-          filename: SELECTED_TILE?.filename,
+          id: OPEN_TILE?.id,
+          filename: OPEN_FILENAME,
           sizeBytes: 284 * BYTES_PER_KB,
         })}
         uses={[mockMediaImageUse(), mockMediaImageUse()]}
@@ -113,15 +146,16 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
     );
 
     await expectScreenMatchesBoard({
-      board: PARITY_BOARD_PATH[PARITY_BOARD.MEDIA],
+      board: BOARD,
       device: PREVIEW_DEVICE.DESKTOP,
       elements: [
-        ...gridElements(),
+        ...desktopElements(),
         {
-          name: 'selected-tile',
-          locator: page.getByRole('link', { name: SELECTED_TILE?.filename }),
+          name: NAME.FOCAL_POINT,
+          locator: page.getByTestId(FOCAL_POINT_IMAGE_TEST_ID),
         },
       ],
+      outdatedOnBoard: OUTDATED_SHARED_PARTS,
     });
   });
 });

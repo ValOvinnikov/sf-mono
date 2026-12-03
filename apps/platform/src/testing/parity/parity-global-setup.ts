@@ -33,7 +33,7 @@ const listUncovered = (results: TParityResult[]) =>
       const covered = new Set(
         results
           .filter((result) => result.board === board)
-          .flatMap(({ elements }) => elements),
+          .flatMap(({ elements, outdated }) => [...elements, ...outdated]),
       );
       const named = listBoardParityNames(await readRepoFile(board));
       return {

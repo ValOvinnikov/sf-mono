@@ -5,6 +5,7 @@ import { buildParityReport, listBoardParityNames } from './build-parity-report';
 
 const MOCK_TILE = 'drop-tile';
 const MOCK_HEADING = 'heading';
+const MOCK_SCREEN = 'Media library';
 const MOCK_BOARD = PARITY_BOARD_PATH[PARITY_BOARD.MEDIA];
 
 describe(buildParityReport.name, () => {
@@ -27,10 +28,11 @@ describe(buildParityReport.name, () => {
     const report = buildParityReport(
       [
         {
-          screen: 'Media library',
+          screen: MOCK_SCREEN,
           board: MOCK_BOARD,
           device: PREVIEW_DEVICE.DESKTOP,
           elements: [MOCK_TILE],
+          outdated: [],
           failures: [
             { element: MOCK_TILE, property: 'height', board: 160, screen: 40 },
           ],
@@ -43,6 +45,28 @@ describe(buildParityReport.name, () => {
 
     expect(report).toContain(
       `<td>${MOCK_TILE}</td><td>height</td><td>160</td><td>40</td>`,
+    );
+  });
+
+  it('lists the elements the board draws out of date apart from the compared ones', () => {
+    const report = buildParityReport(
+      [
+        {
+          screen: MOCK_SCREEN,
+          board: MOCK_BOARD,
+          device: PREVIEW_DEVICE.PHONE,
+          elements: [MOCK_TILE],
+          outdated: [MOCK_HEADING],
+          failures: [],
+          boardShot: '',
+          screenShot: '',
+        },
+      ],
+      [],
+    );
+
+    expect(report).toContain(
+      `Board out of date, not compared: ${MOCK_HEADING}`,
     );
   });
 });
