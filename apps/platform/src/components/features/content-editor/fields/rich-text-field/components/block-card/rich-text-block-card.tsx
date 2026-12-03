@@ -1,0 +1,81 @@
+'use client';
+
+import { RichTextBlockCardActions } from '@platform/components/features/content-editor/fields/rich-text-field/components/block-card-actions/rich-text-block-card-actions';
+import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
+import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import { joinIds } from '@platform/utils/join-ids/join-ids';
+import type { BlockObjectRenderProps } from '@portabletext/editor';
+import { useId, useRef } from 'react';
+
+import { richTextBlockCardVariants } from './rich-text-block-card-variants';
+import { useBlockCard } from './use-block-card';
+
+type TRichTextBlockCardProps = Pick<
+  BlockObjectRenderProps,
+  'attributes' | 'children' | 'node' | 'path' | 'selected'
+> & { insert: TRichTextInsert };
+
+export const RichTextBlockCard = ({
+  attributes,
+  children,
+  node,
+  path,
+  selected,
+  insert,
+}: TRichTextBlockCardProps) => {
+  const kindId = useId();
+  const summaryId = useId();
+  const { isReadOnly } = useRichTextInsertsContext();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const card = useBlockCard({ member: node, path, insert, cardRef });
+  const { kind, summary, message, isOpen, firstFieldId, formId, memberPath } =
+    card;
+  const { Form } = insert;
+  const slots = richTextBlockCardVariants({
+    isSelected: selected,
+    hasProblem: Boolean(message),
+  });
+
+  return (
+    <div {...attributes}>
+      <div
+        ref={cardRef}
+        contentEditable={false}
+        role="group"
+        aria-labelledby={joinIds(kindId, summaryId)}
+        className={slots.card()}
+      >
+        <div className={slots.head()}>
+          <div className={slots.heading()}>
+            <span id={kindId} className={slots.kind()}>
+              {kind}
+            </span>
+            <span id={summaryId} className={slots.note()}>
+              {summary}
+            </span>
+          </div>
+          {!isReadOnly && (
+            <RichTextBlockCardActions card={card} hasForm={Boolean(Form)} />
+          )}
+        </div>
+        {message && <p className={slots.message()}>{message}</p>}
+        {isOpen && Form && (
+          <div
+            id={formId}
+            role="group"
+            aria-labelledby={kindId}
+            className={slots.form()}
+          >
+            <Form
+              member={node}
+              path={memberPath}
+              firstFieldId={firstFieldId}
+              onChange={card.update}
+            />
+          </div>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+};

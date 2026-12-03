@@ -3364,6 +3364,29 @@
           "PAGE_DELETED": "La page vers laquelle mène ce lien a été supprimée."
         },
         "destinationDeleted": "Destination du lien supprimée"
+      },
+      "insert": {
+        "insert": "Insérer",
+        "placeholder": "Écrivez, ou tapez / pour insérer…",
+        "edit": "Modifier",
+        "close": "Fermer",
+        "moveUp": "Monter",
+        "moveDown": "Descendre",
+        "remove": "Retirer",
+        "fix": "Corriger",
+        "moreActions": "Plus d’actions",
+        "matches": "{count, plural, =0 {Aucun bloc ne correspond} one {# bloc correspond} other {# blocs correspondent}}",
+        "inserted": "{kind} inséré.",
+        "movedUp": "{kind} monté.",
+        "movedDown": "{kind} descendu.",
+        "removed": "{kind} retiré.",
+        "kinds": {
+          "cookieList": {
+            "name": "Liste des cookies",
+            "hint": "Les cookies que votre site dépose",
+            "summary": "Les cookies que votre site dépose, remplis automatiquement."
+          }
+        }
       }
     },
     "trash": {
