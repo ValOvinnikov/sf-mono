@@ -27,7 +27,7 @@ const MOCK_NL_HEADING = faker.lorem.words(2);
 
 describe('topicPageQuery', () => {
   it.each([
-    ['with no modules', mockRawTopicPage({ modules: null })],
+    ['with no modules', mockRawTopicPage({ modules: [] })],
     [
       'with a list module alongside other modules, and SEO',
       mockRawTopicPage({
@@ -91,7 +91,7 @@ describe('topicPageQuery', () => {
       const result = await run([page, ...dataset]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

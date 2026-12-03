@@ -60,8 +60,8 @@ describe('tagPaginationParamsQuery', () => {
     );
 
     expect(result).toEqual([
-      { slug: MOCK_EN_SLUG, language: EN, postCount: 3, moduleRefs: null },
-      { slug: MOCK_NL_SLUG, language: NL, postCount: 1, moduleRefs: null },
+      { slug: MOCK_EN_SLUG, language: EN, postCount: 3, moduleRefs: [] },
+      { slug: MOCK_NL_SLUG, language: NL, postCount: 1, moduleRefs: [] },
     ]);
   });
 });

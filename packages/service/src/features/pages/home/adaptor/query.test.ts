@@ -1,6 +1,10 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
+  MOCK_CTA_MODULE_ID,
+  MOCK_FAQ_MODULE_ID,
+} from '@shinefold/service/testing/modules/fixtures';
+import {
   HEADING_TEXT_PATH,
   MOCK_HERO_MODULE_ID,
   MOCK_POST_LATEST_MODULE_ID,
@@ -146,13 +150,43 @@ describe('homePageQuery', () => {
       },
     );
 
+    it('resolves the template hero and modules, then the Home own modules', async () => {
+      const result = await run(
+        [
+          {
+            ...mockHomeDocument(MOCK_EN_HOME_ID, EN, MOCK_TEMPLATE_ID),
+            modules: [mockReference(MOCK_FAQ_MODULE_ID, { _key: 'a' })],
+          },
+          {
+            _id: MOCK_TEMPLATE_ID,
+            _type: 'template_home',
+            hero: mockReference(MOCK_HERO_MODULE_ID),
+            modules: [mockReference(MOCK_CTA_MODULE_ID, { _key: 'a' })],
+          },
+          { _id: MOCK_HERO_MODULE_ID, _type: 'module_heroBlog' },
+          { _id: MOCK_CTA_MODULE_ID, _type: 'module_cta' },
+          { _id: MOCK_FAQ_MODULE_ID, _type: 'module_faq' },
+        ],
+        EN,
+      );
+
+      expect(result).toHaveProperty('hero', {
+        _id: MOCK_HERO_MODULE_ID,
+        _type: 'module_heroBlog',
+      });
+      expect(result).toHaveProperty('modules', [
+        { _id: MOCK_CTA_MODULE_ID, _type: 'module_cta' },
+        { _id: MOCK_FAQ_MODULE_ID, _type: 'module_faq' },
+      ]);
+    });
+
     it('resolves no hero and no modules for a Home without a template', async () => {
       const dataset = [mockHomeDocument(MOCK_EN_HOME_ID, EN)];
 
       const result = await run(dataset, EN);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 });

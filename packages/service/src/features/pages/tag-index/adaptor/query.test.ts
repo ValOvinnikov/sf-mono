@@ -28,7 +28,7 @@ describe('tagIndexPageQuery', () => {
   it.each([
     [
       'with no hero or modules',
-      mockRawTagIndexPage({ hero: null, modules: null }),
+      mockRawTagIndexPage({ hero: null, modules: [] }),
     ],
     [
       'with a taxonomy list module alongside other modules',
@@ -85,7 +85,7 @@ describe('tagIndexPageQuery', () => {
       ]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

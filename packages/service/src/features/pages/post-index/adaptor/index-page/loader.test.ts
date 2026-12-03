@@ -69,7 +69,7 @@ describe(getIndexPage, () => {
       [{ _id: MOCK_NEWSLETTER_MODULE_ID, _type: 'module_newsletter' } as const],
       [{ id: MOCK_NEWSLETTER_MODULE_ID, type: 'module_newsletter' }],
     ],
-    ['defaults modules to an empty array when the page has none', null, []],
+    ['defaults modules to an empty array when the page has none', [], []],
   ])('%s', async (_, modules, expected) => {
     const result = await loadIndexPage({ modules });
 

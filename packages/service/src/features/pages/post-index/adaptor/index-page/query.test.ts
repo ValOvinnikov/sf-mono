@@ -18,7 +18,7 @@ faker.seed(6023);
 
 describe('blogPageQuery', () => {
   it.each([
-    ['with no modules set', mockRawBlogPage({ modules: null })],
+    ['with no modules set', mockRawBlogPage({ modules: [] })],
     ['with its hero slot set', mockRawBlogPage({ hero: mockRawHeroRef() })],
   ])('parses a blog page %s', (_, raw) => {
     expect(() => blogPageQuery.parse(raw)).not.toThrow();
@@ -61,7 +61,7 @@ describe('blogPageQuery', () => {
       ]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

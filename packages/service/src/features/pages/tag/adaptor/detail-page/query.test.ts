@@ -27,7 +27,7 @@ const MOCK_NL_HEADING = faker.lorem.words(2);
 
 describe('tagPageQuery', () => {
   it.each([
-    ['with no modules', mockRawTagPage({ modules: null })],
+    ['with no modules', mockRawTagPage({ modules: [] })],
     [
       'with a list module alongside other modules, and SEO',
       mockRawTagPage({
@@ -91,7 +91,7 @@ describe('tagPageQuery', () => {
       const result = await run([page, ...dataset]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

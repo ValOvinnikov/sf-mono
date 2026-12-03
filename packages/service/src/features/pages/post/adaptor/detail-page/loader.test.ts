@@ -18,12 +18,13 @@ import {
 } from '@shinefold/service/testing/entities/fixtures';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import { MOCK_NEWSLETTER_MODULE_ID } from '@shinefold/service/testing/modules/fixtures';
-import { mockRawPostDetail } from '@shinefold/service/testing/pages/fixtures';
+import { mockRawPostDetail } from '@shinefold/service/testing/pages/post-detail/fixtures';
 import {
   MOCK_AUTHOR_CACHE_TAG,
   MOCK_LINK_TARGET_CACHE_TAGS,
   MOCK_PAGE_POST_CACHE_TAG,
   MOCK_TAG_CACHE_TAG,
+  MOCK_TEMPLATE_POST_CACHE_TAG,
   MOCK_TOPIC_CACHE_TAG,
 } from '@shinefold/service/testing/sanity/query/cache-tags';
 import {
@@ -155,7 +156,7 @@ describe(getPost, () => {
         { id: MOCK_NEWSLETTER_MODULE_ID, type: 'module_newsletter' },
       ],
     ],
-    ['defaults modules to an empty array when the post has none', null, []],
+    ['defaults modules to an empty array when the post has none', [], []],
   ])('%s', async (_, modules, expected) => {
     const result = await loadPost({ modules });
 
@@ -236,6 +237,7 @@ describe(getPost, () => {
           revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
           tags: [
             MOCK_PAGE_POST_CACHE_TAG,
+            MOCK_TEMPLATE_POST_CACHE_TAG,
             MOCK_AUTHOR_CACHE_TAG,
             MOCK_TOPIC_CACHE_TAG,
             MOCK_TAG_CACHE_TAG,

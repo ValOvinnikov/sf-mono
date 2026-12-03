@@ -24,7 +24,7 @@ const MOCK_OTHER_HUB_HEADING = faker.lorem.words(4);
 
 describe(sectionIndexPageQuery, () => {
   it('parses a hub with no hero or modules', () => {
-    const raw = mockRawSectionIndexPage({ hero: null, modules: null });
+    const raw = mockRawSectionIndexPage({ hero: null, modules: [] });
 
     expect(() =>
       sectionIndexPageQuery('page_privacyIndex').parse(raw),

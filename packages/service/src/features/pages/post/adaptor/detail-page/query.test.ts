@@ -3,16 +3,23 @@ import {
   ASIDE_KIND,
   LOCALE_ISO_CODES,
   PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_DECORATOR,
+  RICH_TEXT_LIST,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
 import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import { mockRawTopic } from '@shinefold/service/testing/entities/fixtures';
+import { MOCK_CTA_MODULE_ID } from '@shinefold/service/testing/modules/fixtures';
+import { MOCK_POST_RELATED_MODULE_ID } from '@shinefold/service/testing/modules/post-related/fixtures';
 import {
-  mockRawPostDetail,
+  MOCK_HERO_MODULE_ID,
   mockSlugPageDocument,
 } from '@shinefold/service/testing/pages/fixtures';
+import { mockRawPostDetail } from '@shinefold/service/testing/pages/post-detail/fixtures';
 import {
   MOCK_POST_TITLE,
+  mockReference,
   mockRawBodyImageBlock,
   mockRawExternalLinkDocument,
   mockRawHeadingBlock,
@@ -33,6 +40,7 @@ const MOCK_NL_ID = faker.string.uuid();
 const MOCK_SCHEDULED_ID = faker.string.uuid();
 const MOCK_UNDATED_ID = faker.string.uuid();
 const MOCK_METADATA_ID = faker.string.uuid();
+const MOCK_TEMPLATE_ID = faker.string.uuid();
 const MOCK_RICH_BLOCK_KEY = faker.string.uuid();
 const MOCK_LINK_MARK_KEY = faker.string.uuid();
 const MOCK_SPAN_KEY = faker.string.uuid();
@@ -104,7 +112,7 @@ describe('postPageQuery', () => {
   });
 
   it.each([
-    ['no page-builder modules', null],
+    ['no page-builder modules', []],
     ['page-builder modules set', MODULE_REFS],
   ])('parses a post with %s', (_, modules) => {
     const raw = mockRawPostDetail({ modules });
@@ -127,7 +135,7 @@ describe('postPageQuery', () => {
       _type: 'block',
       _key: MOCK_RICH_BLOCK_KEY,
       style: 'h2',
-      listItem: 'bullet',
+      listItem: RICH_TEXT_LIST.BULLET,
       level: 1,
       markDefs: [
         {
@@ -141,7 +149,7 @@ describe('postPageQuery', () => {
           _type: 'span',
           _key: MOCK_SPAN_KEY,
           text: MOCK_SPAN_TEXT,
-          marks: ['strong'],
+          marks: [RICH_TEXT_DECORATOR.STRONG],
         },
       ],
     };
@@ -158,7 +166,7 @@ describe('postPageQuery', () => {
         {
           _type: 'block',
           _key: MOCK_ASIDE_BLOCK_KEY,
-          style: 'normal',
+          style: RICH_TEXT_STYLE.NORMAL,
           children: [
             { _type: 'span', _key: MOCK_ASIDE_SPAN_KEY, text: MOCK_ASIDE_TEXT },
           ],
@@ -252,6 +260,61 @@ describe('postPageQuery', () => {
         { language: EN, slug: MOCK_EN_SLUG },
         { language: NL, slug: MOCK_NL_SLUG },
       ]);
+    });
+  });
+
+  describe('template layout', () => {
+    const { EN } = LOCALE_ISO_CODES;
+    const MOCK_HERO = { _id: MOCK_HERO_MODULE_ID, _type: 'module_heroBlog' };
+    const MOCK_CTA = { _id: MOCK_CTA_MODULE_ID, _type: 'module_cta' };
+    const MOCK_OWN = {
+      _id: MOCK_POST_RELATED_MODULE_ID,
+      _type: 'module_postRelated',
+    };
+
+    function mockPost(template?: string) {
+      return {
+        ...mockSlugPageDocument({
+          _id: MOCK_EN_ID,
+          _type: 'page_post',
+          slug: MOCK_EN_SLUG,
+          language: EN,
+          publishedAt: MOCK_PUBLISHED_AT,
+        }),
+        ...(template ? { template: mockReference(template) } : {}),
+        modules: [mockReference(MOCK_OWN._id, { _key: 'a' })],
+      };
+    }
+
+    function run(dataset: unknown[]): Promise<unknown> {
+      return evaluateGroqExpression(
+        postPageQuery.query,
+        [...dataset, MOCK_HERO, MOCK_CTA, MOCK_OWN],
+        null,
+        { slug: MOCK_EN_SLUG, locale: EN, isDraftPreview: false },
+      );
+    }
+
+    it('resolves the template hero, its modules, then the post own modules', async () => {
+      const result = await run([
+        mockPost(MOCK_TEMPLATE_ID),
+        {
+          _id: MOCK_TEMPLATE_ID,
+          _type: 'template_post',
+          hero: mockReference(MOCK_HERO._id),
+          modules: [mockReference(MOCK_CTA._id, { _key: 'a' })],
+        },
+      ]);
+
+      expect(result).toHaveProperty('hero', MOCK_HERO);
+      expect(result).toHaveProperty('modules', [MOCK_CTA, MOCK_OWN]);
+    });
+
+    it('resolves no hero and only its own modules without a template', async () => {
+      const result = await run([mockPost()]);
+
+      expect(result).toHaveProperty('hero', null);
+      expect(result).toHaveProperty('modules', [MOCK_OWN]);
     });
   });
 });

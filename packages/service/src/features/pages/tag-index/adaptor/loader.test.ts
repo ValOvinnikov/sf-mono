@@ -76,7 +76,7 @@ describe(getIndexPage, () => {
       [mockRawTaxonomyListRef()],
       [mockTaxonomyListSlotView()],
     ],
-    ['defaults modules to an empty array when the page has none', null, []],
+    ['defaults modules to an empty array when the page has none', [], []],
   ])('%s', async (_, modules, expected) => {
     const result = await loadIndexPage({ modules });
 

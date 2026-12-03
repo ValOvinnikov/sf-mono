@@ -52,7 +52,7 @@ describe(getTagPageDocument, () => {
   });
 
   it('maps a page with no modules to an empty module list', async () => {
-    const { modules } = await loadPage({ modules: null });
+    const { modules } = await loadPage({ modules: [] });
 
     expect(modules).toEqual([]);
   });

@@ -2,7 +2,6 @@ import { faker } from '@faker-js/faker';
 import { LEGAL_PAGE_KIND, LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TRawCookieStatementPage } from '@shinefold/service/features/pages/cookie-statement/adaptor/transformer';
 import type { TRawHomePage } from '@shinefold/service/features/pages/home/adaptor/transformer';
-import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
 import type { TRawBlogPage } from '@shinefold/service/features/pages/post-index/adaptor/index-page/transformer';
 import type { TRawSectionDocumentDetail } from '@shinefold/service/features/pages/section-document/adaptor/detail-page/transformer';
 import type { TRawSectionIndexPage } from '@shinefold/service/features/pages/section-index/adaptor/transformer';
@@ -203,7 +202,7 @@ export function mockTemplateLayoutDocuments({ _type }: { _type: string }) {
   ];
 }
 
-function mockRawPostSummary() {
+export function mockRawPostSummary() {
   return {
     _id: MOCK_POST_ID,
     headingBlock: mockRawHeadingBlock(MOCK_POST_TITLE, {
@@ -224,22 +223,6 @@ export function mockRawPostCard(
   return {
     ...mockRawPostSummary(),
     author: mockRawPersonCard({ image: mockRawAuthor().image }),
-    ...overrides,
-  };
-}
-
-export function mockRawPostDetail(
-  overrides: Partial<TRawPostDetail> = {},
-): TRawPostDetail {
-  return {
-    ...mockRawPostSummary(),
-    body: [],
-    postTakeaways: null,
-    seo: mockRawSeo(),
-    author: mockRawAuthor(),
-    tags: [mockRawTag()],
-    modules: [],
-    translations: [{ language: LOCALE_ISO_CODES.EN, slug: MOCK_POST_SLUG }],
     ...overrides,
   };
 }
