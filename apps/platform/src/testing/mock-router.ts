@@ -20,3 +20,11 @@ export const mockRouterRefresh = (
 
   return refresh;
 };
+
+export const mockRouterPush = (
+  push: Mock<TRouter['push']> = vi.fn(),
+): Mock<TRouter['push']> => {
+  mockRouter({ push });
+
+  return push;
+};

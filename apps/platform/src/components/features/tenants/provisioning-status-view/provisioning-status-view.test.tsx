@@ -134,8 +134,6 @@ describe(`<${ProvisioningStatusView.name}/>`, () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     user = userEvent.setup();
-    retryProvisioningStepActionMock.mockReset();
-    getTenantProvisioningStatusActionMock.mockReset();
   });
 
   afterEach(() => {

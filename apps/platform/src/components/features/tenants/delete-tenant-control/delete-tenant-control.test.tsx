@@ -1,7 +1,7 @@
 import { TENANT_FIELD_ERROR } from '@platform/constants/tenant';
 import { deleteTenantAction } from '@platform/server/provisioning/delete-tenant-action';
 import { customRender, screen, within } from '@platform/testing/custom-render';
-import { mockRouter } from '@platform/testing/mock-router';
+import { mockRouterPush } from '@platform/testing/mock-router';
 import {
   CONFIRM_TENANT_NAME_LABEL,
   mockClientTenant,
@@ -28,16 +28,14 @@ const setup = customRender(DeleteTenantControl, { tenant: MOCK_CLIENT_TENANT });
 
 describe(`<${DeleteTenantControl.name}/>`, () => {
   let user: UserEvent;
-  const pushMock = vi.fn();
+  let pushMock: ReturnType<typeof mockRouterPush>;
 
   beforeEach(() => {
     user = userEvent.setup();
-    deleteTenantActionMock.mockReset();
     deleteTenantActionMock.mockResolvedValue({
       outcome: ACTION_OUTCOME.SUCCESS,
     });
-    pushMock.mockReset();
-    mockRouter({ push: pushMock });
+    pushMock = mockRouterPush();
     setup();
   });
 

@@ -163,6 +163,41 @@ describe(computeTenantFieldLocks, () => {
     expect(locks).toEqual(everyFieldButPlanLockedBy(SUCCEEDED));
   });
 
+  it('locks only primaryDomain once a Postgres run failed after MAP_DOMAIN', () => {
+    const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.POSTGRES,
+      {
+        ...mockPostgresDoneProvisioningSteps(),
+        [TENANT_PROVISIONING_STEP.SEED_CONTENT]: {
+          status: TENANT_PROVISIONING_STEP_STATUS.FAILED,
+          error: MOCK_ERROR,
+        },
+      },
+      TENANT_PROVISIONING_STATUS.FAILED,
+      mockJoinedOwner(),
+      NO_FLAGS,
+    );
+
+    expect(locks).toEqual({
+      primaryDomain: {
+        kind: TENANT_FIELD_LOCK_KIND.STEP,
+        step: TENANT_PROVISIONING_STEP.MAP_DOMAIN,
+      },
+    });
+  });
+
+  it('locks every field as running while a Postgres run is in progress', () => {
+    const locks = computeTenantFieldLocks(
+      CONTENT_SOURCE.POSTGRES,
+      mockIdleProvisioningSteps(),
+      TENANT_PROVISIONING_STATUS.PROVISIONING,
+      mockJoinedOwner(),
+      NO_FLAGS,
+    );
+
+    expect(locks).toEqual(everyFieldLockedBy(RUNNING));
+  });
+
   it('leaves the owner email editable until the owner signs in', () => {
     const locks = computeTenantFieldLocks(
       CONTENT_SOURCE.SANITY,

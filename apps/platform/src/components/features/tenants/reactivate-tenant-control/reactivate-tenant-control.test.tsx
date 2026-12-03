@@ -1,7 +1,7 @@
 import { TENANT_REFUSAL } from '@platform/constants/tenant';
 import { reactivateTenantAction } from '@platform/server/provisioning/reactivate-tenant-action';
 import { customRender, screen, waitFor } from '@platform/testing/custom-render';
-import { mockRouter } from '@platform/testing/mock-router';
+import { mockRouterPush } from '@platform/testing/mock-router';
 import {
   CONFIRM_TENANT_NAME_LABEL,
   mockClientTenant,
@@ -32,7 +32,7 @@ const setup = customRender(ReactivateTenantControl, {
 
 describe(`<${ReactivateTenantControl.name}/>`, () => {
   let user: UserEvent;
-  const pushMock = vi.fn();
+  let pushMock: ReturnType<typeof mockRouterPush>;
 
   const typeTenantNameToConfirm = async () => {
     const openButton = screen.getByRole('button', {
@@ -48,12 +48,10 @@ describe(`<${ReactivateTenantControl.name}/>`, () => {
 
   beforeEach(() => {
     user = userEvent.setup();
-    reactivateTenantActionMock.mockReset();
     reactivateTenantActionMock.mockResolvedValue({
       outcome: ACTION_OUTCOME.SUCCESS,
     });
-    pushMock.mockReset();
-    mockRouter({ push: pushMock });
+    pushMock = mockRouterPush();
     setup();
   });
 
