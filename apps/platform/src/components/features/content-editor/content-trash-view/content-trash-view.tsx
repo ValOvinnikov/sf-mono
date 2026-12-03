@@ -45,11 +45,15 @@ export const ContentTrashView = ({
           { key: CONTENT_TRASH_COLUMN.KIND, label: t('columnKind') },
           { key: CONTENT_TRASH_COLUMN.DELETED, label: t('columnDeleted') },
           { key: CONTENT_TRASH_COLUMN.KEPT_FOR, label: t('columnKeptFor') },
-          {
-            key: CONTENT_TRASH_COLUMN.ACTIONS,
-            label: t('columnActions'),
-            isLabelHidden: true,
-          },
+          ...(isArchived
+            ? []
+            : [
+                {
+                  key: CONTENT_TRASH_COLUMN.ACTIONS,
+                  label: t('columnActions'),
+                  isLabelHidden: true,
+                },
+              ]),
         ]}
         renderRow={(row) => (
           <ContentTrashRow

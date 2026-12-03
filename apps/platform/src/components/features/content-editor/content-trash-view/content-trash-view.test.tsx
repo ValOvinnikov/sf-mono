@@ -33,16 +33,17 @@ vi.mock('@platform/server/content/empty-content-trash-action', () => ({
 }));
 
 const t = makeEnTranslator('contentTrash');
-const RESTORE = t('restore');
+const RESTORE = t('restoreItem', { title: MOCK_LINK_TITLE });
 const DELETE_FOREVER = t('deleteForever');
+const DELETE_ITEM_FOREVER = t('deleteForeverItem', { title: MOCK_LINK_TITLE });
 const EMPTY_TRASH = t('emptyTrash');
-const OWNER_ACCESS = { canManage: true, isArchived: false };
-const EDITOR_ACCESS = { canManage: false, isArchived: false };
+const MOCK_OWNER_ACCESS = { canManage: true, isArchived: false };
+const MOCK_EDITOR_ACCESS = { canManage: false, isArchived: false };
 
 const setup = customRender(ContentTrashView, {
   tenantId: MOCK_TENANT_ID,
   rows: [mockContentTrashRow()],
-  access: OWNER_ACCESS,
+  access: MOCK_OWNER_ACCESS,
 });
 
 describe(`<${ContentTrashView.name}/>`, () => {
@@ -104,7 +105,9 @@ describe(`<${ContentTrashView.name}/>`, () => {
     });
 
     it('deletes an item for good once confirmed', async () => {
-      const trigger = screen.getByRole('button', { name: DELETE_FOREVER });
+      const trigger = screen.getByRole('button', {
+        name: DELETE_ITEM_FOREVER,
+      });
 
       await user.click(trigger);
       const dialog = await screen.findByRole('alertdialog', {
@@ -146,10 +149,10 @@ describe(`<${ContentTrashView.name}/>`, () => {
   });
 
   it('offers an editor restore only and says who can delete for good', () => {
-    setup({ access: EDITOR_ACCESS });
+    setup({ access: MOCK_EDITOR_ACCESS });
     const restore = screen.getByRole('button', { name: RESTORE });
     const deleteForever = screen.queryByRole('button', {
-      name: DELETE_FOREVER,
+      name: DELETE_ITEM_FOREVER,
     });
     const emptyTrash = screen.queryByRole('button', { name: EMPTY_TRASH });
     const note = screen.getByText(t('ownerOnlyNote'), { exact: false });
@@ -163,8 +166,12 @@ describe(`<${ContentTrashView.name}/>`, () => {
   it('offers no actions on an archived site', () => {
     setup({ access: { canManage: true, isArchived: true } });
     const restore = screen.queryByRole('button', { name: RESTORE });
+    const actionsColumn = screen.queryByRole('columnheader', {
+      name: t('columnActions'),
+    });
 
     expect(restore).not.toBeInTheDocument();
+    expect(actionsColumn).not.toBeInTheDocument();
   });
 
   it('says when the trash is empty', () => {

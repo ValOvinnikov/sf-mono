@@ -6,21 +6,23 @@ import { requireContentEditor } from '@platform/server/auth/require-content-edit
 import {
   MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
-  mockArchivedContentContext,
   mockTrashRefusal,
 } from '@platform/testing/content-editor/trash-fixtures';
 import {
+  mockContentEditorContext,
   mockEditorMembershipContext,
   mockMembershipContext,
   mockOperatorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
 import {
+  MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
+import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 
 import {
   admitContentTrashAction,
@@ -31,16 +33,16 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
-const OWNER_CONTEXT = mockMembershipContext(MOCK_TENANT);
-const MANAGER_ONLY = { isManagerOnly: true };
+const MOCK_OWNER_CONTEXT = mockMembershipContext(MOCK_TENANT);
+const MOCK_MANAGER_ONLY = { isManagerOnly: true };
 
 describe(admitContentTrashAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(OWNER_CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_OWNER_CONTEXT);
   });
 
   it('refuses a malformed site id without asking the gate', async () => {
-    const access = await admitContentTrashAction('', MANAGER_ONLY);
+    const access = await admitContentTrashAction('', MOCK_MANAGER_ONLY);
 
     expect(access).toEqual({
       isAdmitted: false,
@@ -55,13 +57,15 @@ describe(admitContentTrashAction, () => {
     );
 
     await expect(
-      admitContentTrashAction(MOCK_TENANT_ID, MANAGER_ONLY),
+      admitContentTrashAction(MOCK_TENANT_ID, MOCK_MANAGER_ONLY),
     ).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
   });
 
   it('refuses every action on an archived site', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockArchivedContentContext(),
+      mockContentEditorContext(MEMBERSHIP_ROLE.EDITOR, {
+        deprovisionedAt: MOCK_ARCHIVED_AT,
+      }),
     );
 
     const access = await admitContentTrashAction(MOCK_TENANT_ID, {
@@ -79,7 +83,10 @@ describe(admitContentTrashAction, () => {
       mockEditorMembershipContext(MOCK_TENANT),
     );
 
-    const access = await admitContentTrashAction(MOCK_TENANT_ID, MANAGER_ONLY);
+    const access = await admitContentTrashAction(
+      MOCK_TENANT_ID,
+      MOCK_MANAGER_ONLY,
+    );
 
     expect(access).toEqual({
       isAdmitted: false,
@@ -99,16 +106,22 @@ describe(admitContentTrashAction, () => {
   });
 
   it('admits the owner to what only the owner may do', async () => {
-    const access = await admitContentTrashAction(MOCK_TENANT_ID, MANAGER_ONLY);
+    const access = await admitContentTrashAction(
+      MOCK_TENANT_ID,
+      MOCK_MANAGER_ONLY,
+    );
 
-    expect(access).toEqual({ isAdmitted: true, context: OWNER_CONTEXT });
+    expect(access).toEqual({ isAdmitted: true, context: MOCK_OWNER_CONTEXT });
   });
 
   it('admits an operator to what only the owner may do', async () => {
     const context = mockOperatorMembershipContext(MOCK_TENANT);
     vi.mocked(requireContentEditor).mockResolvedValueOnce(context);
 
-    const access = await admitContentTrashAction(MOCK_TENANT_ID, MANAGER_ONLY);
+    const access = await admitContentTrashAction(
+      MOCK_TENANT_ID,
+      MOCK_MANAGER_ONLY,
+    );
 
     expect(access).toEqual({ isAdmitted: true, context });
   });

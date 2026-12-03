@@ -39,6 +39,7 @@ export const ContentActionsMenu = ({
   children,
 }: TContentActionsMenuProps) => {
   const t = useTranslations('contentTrash');
+  const tTrash = useTranslations('contentEditor.trash');
   const toast = useToast();
   const { title, status, moveToTrash, onDeleted } = deletion;
   const { positioner, popup } = menuSurfaceVariants();
@@ -46,13 +47,13 @@ export const ContentActionsMenu = ({
   const remove = async () =>
     isOutcomeSuccess(await settleAction(moveToTrash()))
       ? okResult()
-      : errorResult(t('deleteFailed'));
+      : errorResult(tTrash('deleteFailed'));
 
   return (
     <ConfirmDialog
       onConfirm={remove}
       onConfirmed={() => {
-        toast.success({ message: t('movedToast') });
+        toast.success({ message: tTrash('moved') });
         onDeleted();
       }}
     >
@@ -81,11 +82,11 @@ export const ContentActionsMenu = ({
         title={t('deleteTitle', { title })}
         description={
           status === CONTENT_DOCUMENT_STATUS.DRAFT
-            ? t('deleteDraftDescription')
+            ? tTrash('restorable')
             : t('deleteDescription')
         }
-        confirmButtonLabel={t('deleteAction')}
-        confirmingButtonLabel={t('deleting')}
+        confirmButtonLabel={tTrash('deleteButton')}
+        confirmingButtonLabel={tTrash('deleting')}
       />
     </ConfirmDialog>
   );

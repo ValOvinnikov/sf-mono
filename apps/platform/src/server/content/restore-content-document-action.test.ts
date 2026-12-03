@@ -7,11 +7,14 @@ import {
 import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SUCCESS,
-  mockArchivedContentContext,
   mockTrashRefusal,
 } from '@platform/testing/content-editor/trash-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
+  mockContentEditorContext,
+  mockEditorMembershipContext,
+} from '@platform/testing/memberships/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -20,6 +23,7 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
+import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { restoreContentDocumentAction } from './restore-content-document-action';
@@ -27,7 +31,8 @@ import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
-vi.mock('./revalidate-content', () => ({ revalidateContent: vi.fn() }));
+vi.mock('@platform/utils/env/env');
+vi.mock('./revalidate-content');
 vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { restoreContentDocument: vi.fn() } },
 }));
@@ -82,7 +87,9 @@ describe(restoreContentDocumentAction, () => {
 
   it('refuses on an archived site without restoring', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockArchivedContentContext(),
+      mockContentEditorContext(MEMBERSHIP_ROLE.EDITOR, {
+        deprovisionedAt: MOCK_ARCHIVED_AT,
+      }),
     );
 
     await expect(restore()).resolves.toEqual(

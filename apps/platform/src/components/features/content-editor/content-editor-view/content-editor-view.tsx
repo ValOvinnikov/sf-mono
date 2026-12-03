@@ -22,6 +22,7 @@ import type { TContentEditorDocument } from '@platform/server/content-editor/loa
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import {
   isAutomaticRedirectDocument,
+  isPermanentContentType,
   type TContentModelContext,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -64,6 +65,8 @@ export const ContentEditorView = ({
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
+  const canMoveToTrash =
+    !readOnlyNoticeId && !isPermanentContentType(loaded.document._type);
   const { root, desktopOnly } = contentEditorViewVariants();
 
   return (
@@ -83,7 +86,7 @@ export const ContentEditorView = ({
           actions={
             <>
               <SaveStatus />
-              {moveToTrash && !readOnlyNoticeId && (
+              {moveToTrash && canMoveToTrash && (
                 <MoreActions moveToTrash={moveToTrash} listHref={back.href} />
               )}
               <div className={desktopOnly()}>

@@ -66,15 +66,12 @@ export const ContentEditorPage = async ({
           section,
           documentId,
         ),
-        moveToTrash:
-          section === CONTENT_SECTION.SITE_DETAILS
-            ? undefined
-            : moveContentDocumentToTrashAction.bind(
-                null,
-                id,
-                section,
-                documentId,
-              ),
+        moveToTrash: moveContentDocumentToTrashAction.bind(
+          null,
+          id,
+          section,
+          documentId,
+        ),
       }}
       context={context}
       references={{ tenantId: id, documents: referencedDocuments }}

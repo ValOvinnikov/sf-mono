@@ -3264,7 +3264,14 @@
       "uploadedBy": "{date}, por {name}",
       "backToMedia": "Volver a Multimedia"
     },
-    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar."
+    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "trash": {
+      "deleteButton": "Eliminar",
+      "deleting": "Eliminando…",
+      "restorable": "Puedes restaurarlo desde la Papelera durante 30 días.",
+      "moved": "Movido a la Papelera.",
+      "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3323,12 +3330,9 @@
     "trashLink": "Papelera ({count})"
   },
   "contentTrash": {
-    "deleteAction": "Eliminar",
-    "deleting": "Eliminando…",
     "moreActions": "Más acciones",
     "deleteTitle": "¿Eliminar «{title}»?",
     "deleteDescription": "Los lectores dejan de verlo ahora. Puedes restaurarlo desde la Papelera durante 30 días.",
-    "deleteDraftDescription": "Puedes restaurarlo desde la Papelera durante 30 días.",
     "title": "Papelera",
     "columnItem": "Elemento",
     "columnKind": "Tipo",
@@ -3338,6 +3342,7 @@
     "deletedBy": "Por {name}, {time}",
     "keptFor": "{days, plural, one {# día más} other {# días más}}",
     "restore": "Restaurar",
+    "restoreItem": "Restaurar {title}",
     "restoring": "Restaurando…",
     "deleteForever": "Eliminar definitivamente",
     "emptyTrash": "Vaciar papelera",
@@ -3345,14 +3350,13 @@
     "keptNote": "Los elementos se eliminan definitivamente a los 30 días.",
     "ownerOnlyNote": "Solo el propietario puede eliminar elementos definitivamente.",
     "empty": "La papelera está vacía.",
+    "deleteForeverItem": "Eliminar {title} definitivamente",
     "deleteForeverTitle": "¿Eliminar «{title}» definitivamente?",
     "emptyTitle": "¿Eliminar {count, plural, one {# elemento} other {# elementos}} definitivamente?",
     "cannotUndo": "Esto no se puede deshacer.",
-    "movedToast": "Movido a la Papelera.",
     "restoredToast": "Restaurado.",
     "deletedForeverToast": "Eliminado definitivamente.",
     "emptiedToast": "Papelera vaciada.",
-    "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo.",
     "restoreFailed": "No se pudo restaurar. Inténtalo de nuevo."
   },
   "contentDocumentForm": {

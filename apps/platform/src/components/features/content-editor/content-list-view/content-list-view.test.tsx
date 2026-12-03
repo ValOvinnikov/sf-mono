@@ -27,6 +27,10 @@ import {
   mockContentTrashLink,
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
+import {
+  MOCK_TRASH_SERVER_ERROR,
+  MOCK_TRASH_SUCCESS,
+} from '@platform/testing/content-editor/trash-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -58,6 +62,7 @@ vi.mock(
 
 const t = makeEnTranslator('contentList');
 const tTrash = makeEnTranslator('contentTrash');
+const tSharedTrash = makeEnTranslator('contentEditor.trash');
 const tEditor = makeEnTranslator('contentEditor');
 const tLanguage = makeEnTranslator('languageNames');
 const SCHEDULED_ON = tEditor('scheduledOn', {
@@ -73,7 +78,7 @@ const MOCK_NEW_LINK = tEditor('sections.links.newAction');
 const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
 const MOCK_ROW_ACTIONS = t('rowActionsLabel', { title: MOCK_LINK_TITLE });
 const MOCK_DELETE_TITLE = tTrash('deleteTitle', { title: MOCK_LINK_TITLE });
-const MOCK_DELETE = tTrash('deleteAction');
+const MOCK_DELETE = tSharedTrash('deleteButton');
 
 const openRowDelete = async (user: UserEvent) => {
   const rowActions = screen.getByRole('button', { name: MOCK_ROW_ACTIONS });
@@ -98,9 +103,9 @@ describe(`<${ContentListView.name}/>`, () => {
     user = userEvent.setup();
     push = mockLocaleRouter().push;
     refresh = mockRouterRefresh();
-    vi.mocked(moveContentDocumentToTrashAction).mockResolvedValue({
-      outcome: ACTION_OUTCOME.SUCCESS,
-    });
+    vi.mocked(moveContentDocumentToTrashAction).mockResolvedValue(
+      MOCK_TRASH_SUCCESS,
+    );
     vi.mocked(createContentDocumentAction).mockResolvedValue({
       outcome: ACTION_OUTCOME.SUCCESS,
       id: MOCK_NEW_DOCUMENT_ID,
@@ -190,7 +195,7 @@ describe(`<${ContentListView.name}/>`, () => {
           name: MOCK_DELETE_TITLE,
         });
         const description = within(dialog).getByText(
-          tTrash('deleteDraftDescription'),
+          tSharedTrash('restorable'),
         );
 
         expect(description).toBeVisible();
@@ -200,7 +205,7 @@ describe(`<${ContentListView.name}/>`, () => {
       it('moves it to the trash once confirmed and refreshes the list', async () => {
         const confirm = screen.getByRole('button', { name: MOCK_DELETE });
         await user.click(confirm);
-        const toast = await screen.findByText(tTrash('movedToast'));
+        const toast = await screen.findByText(tSharedTrash('moved'));
 
         expect(
           moveContentDocumentToTrashAction,
@@ -214,13 +219,13 @@ describe(`<${ContentListView.name}/>`, () => {
       });
 
       it('keeps the row and says so when the delete fails', async () => {
-        vi.mocked(moveContentDocumentToTrashAction).mockResolvedValueOnce({
-          outcome: ACTION_OUTCOME.SERVER_ERROR,
-        });
+        vi.mocked(moveContentDocumentToTrashAction).mockResolvedValueOnce(
+          MOCK_TRASH_SERVER_ERROR,
+        );
 
         const confirm = screen.getByRole('button', { name: MOCK_DELETE });
         await user.click(confirm);
-        const failure = await screen.findByText(tTrash('deleteFailed'));
+        const failure = await screen.findByText(tSharedTrash('deleteFailed'));
 
         expect(failure).toBeVisible();
         expect(refresh).not.toHaveBeenCalled();
@@ -279,24 +284,23 @@ describe(`<${ContentListView.name}/>`, () => {
     expect(newLink).toBeInTheDocument();
   });
 
-  it('says no document matches the status filter', () => {
+  it.each([
+    {
+      what: 'status filter',
+      query: { status: CONTENT_LIST_STATUS.PUBLISHED },
+      message: tEditor('sections.links.noFilterMatches'),
+    },
+    {
+      what: 'search text',
+      query: { search: MOCK_SEARCH },
+      message: tEditor('sections.links.noMatches', { search: MOCK_SEARCH }),
+    },
+  ])('says no document matches the $what', ({ query, message }) => {
     setup({
-      query: mockContentListQuery({ status: CONTENT_LIST_STATUS.PUBLISHED }),
+      query: mockContentListQuery(query),
       list: mockContentListPage({ rows: [], total: 0 }),
     });
-    const empty = screen.getByText(tEditor('sections.links.noFilterMatches'));
-
-    expect(empty).toBeInTheDocument();
-  });
-
-  it('says no document matches the search', () => {
-    setup({
-      query: mockContentListQuery({ search: MOCK_SEARCH }),
-      list: mockContentListPage({ rows: [], total: 0 }),
-    });
-    const empty = screen.getByText(
-      tEditor('sections.links.noMatches', { search: MOCK_SEARCH }),
-    );
+    const empty = screen.getByText(message);
 
     expect(empty).toBeInTheDocument();
   });

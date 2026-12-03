@@ -14,11 +14,14 @@ import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
-  mockArchivedContentContext,
   mockTrashRefusal,
 } from '@platform/testing/content-editor/trash-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
+  mockContentEditorContext,
+  mockEditorMembershipContext,
+} from '@platform/testing/memberships/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -28,7 +31,7 @@ import {
   ERROR_CODE,
 } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
-import { CONTENT_COPY } from '@shinefold/db/constants';
+import { MEMBERSHIP_ROLE, CONTENT_COPY } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { moveContentDocumentToTrashAction } from './move-content-document-to-trash-action';
@@ -36,7 +39,8 @@ import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
-vi.mock('./revalidate-content', () => ({ revalidateContent: vi.fn() }));
+vi.mock('@platform/utils/env/env');
+vi.mock('./revalidate-content');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -46,7 +50,7 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const CONTEXT = mockEditorMembershipContext(
+const MOCK_EDITOR_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
 const { getContentDocument, moveContentDocumentToTrash } = vi.mocked(
@@ -64,7 +68,7 @@ const moveToTrash = (section: string = CONTENT_SECTION.LINKS) =>
 
 describe(moveContentDocumentToTrashAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_EDITOR_CONTEXT);
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: MOCK_LINK }),
     );
@@ -84,7 +88,7 @@ describe(moveContentDocumentToTrashAction, () => {
     expect(moveContentDocumentToTrash).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       MOCK_CONTENT_DOCUMENT_ID,
-      CONTEXT.membership.userId,
+      MOCK_EDITOR_CONTEXT.membership.userId,
     );
     expect(revalidateContent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
@@ -139,7 +143,9 @@ describe(moveContentDocumentToTrashAction, () => {
 
   it('refuses on an archived site without reading', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockArchivedContentContext(),
+      mockContentEditorContext(MEMBERSHIP_ROLE.EDITOR, {
+        deprovisionedAt: MOCK_ARCHIVED_AT,
+      }),
     );
 
     await expect(moveToTrash()).resolves.toEqual(

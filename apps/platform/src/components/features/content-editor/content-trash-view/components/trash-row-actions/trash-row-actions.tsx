@@ -30,6 +30,7 @@ export const TrashRowActions = ({
   canManage,
 }: TTrashRowActionsProps) => {
   const t = useTranslations('contentTrash');
+  const tTrash = useTranslations('contentEditor.trash');
   const toast = useToast();
   const router = useRouter();
   const [isRestoring, startRestoring] = useTransition();
@@ -54,7 +55,7 @@ export const TrashRowActions = ({
       ),
     )
       ? okResult()
-      : errorResult(t('deleteFailed'));
+      : errorResult(tTrash('deleteFailed'));
 
   return (
     <span className={trashRowActionsVariants()}>
@@ -64,6 +65,7 @@ export const TrashRowActions = ({
         size={SIZE.XS}
         isPending={isRestoring}
         pendingLabel={t('restoring')}
+        aria-label={t('restoreItem', { title })}
         onClick={restore}
       >
         {t('restore')}
@@ -77,14 +79,17 @@ export const TrashRowActions = ({
           }}
           returnFocusId={CONTENT_TRASH_HEADING_ID}
         >
-          <ConfirmDialog.Trigger size={SIZE.XS}>
+          <ConfirmDialog.Trigger
+            size={SIZE.XS}
+            ariaLabel={t('deleteForeverItem', { title })}
+          >
             {t('deleteForever')}
           </ConfirmDialog.Trigger>
           <ConfirmDialog.Content
             title={t('deleteForeverTitle', { title })}
             description={t('cannotUndo')}
             confirmButtonLabel={t('deleteForever')}
-            confirmingButtonLabel={t('deleting')}
+            confirmingButtonLabel={tTrash('deleting')}
           />
         </ConfirmDialog>
       )}

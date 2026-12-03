@@ -3264,7 +3264,14 @@
       "uploadedBy": "{date}, par {name}",
       "backToMedia": "Retour aux médias"
     },
-    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
+    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
+    "trash": {
+      "deleteButton": "Supprimer",
+      "deleting": "Suppression…",
+      "restorable": "Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
+      "moved": "Déplacé dans la Corbeille.",
+      "deleteFailed": "Impossible de supprimer. Réessayez."
+    }
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3323,12 +3330,9 @@
     "trashLink": "Corbeille ({count})"
   },
   "contentTrash": {
-    "deleteAction": "Supprimer",
-    "deleting": "Suppression…",
     "moreActions": "Plus d’actions",
     "deleteTitle": "Supprimer « {title} » ?",
     "deleteDescription": "Les lecteurs ne le voient plus dès maintenant. Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
-    "deleteDraftDescription": "Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
     "title": "Corbeille",
     "columnItem": "Élément",
     "columnKind": "Type",
@@ -3338,6 +3342,7 @@
     "deletedBy": "Par {name}, {time}",
     "keptFor": "{days, plural, one {encore # jour} other {encore # jours}}",
     "restore": "Restaurer",
+    "restoreItem": "Restaurer {title}",
     "restoring": "Restauration…",
     "deleteForever": "Supprimer définitivement",
     "emptyTrash": "Vider la corbeille",
@@ -3345,14 +3350,13 @@
     "keptNote": "Les éléments sont supprimés définitivement après 30 jours.",
     "ownerOnlyNote": "Seul le propriétaire peut supprimer des éléments définitivement.",
     "empty": "La corbeille est vide.",
+    "deleteForeverItem": "Supprimer {title} définitivement",
     "deleteForeverTitle": "Supprimer « {title} » définitivement ?",
     "emptyTitle": "Supprimer {count, plural, one {# élément} other {# éléments}} définitivement ?",
     "cannotUndo": "Cette action est irréversible.",
-    "movedToast": "Placé dans la Corbeille.",
     "restoredToast": "Restauré.",
     "deletedForeverToast": "Supprimé définitivement.",
     "emptiedToast": "Corbeille vidée.",
-    "deleteFailed": "Impossible de supprimer. Réessayez.",
     "restoreFailed": "Impossible de restaurer. Réessayez."
   },
   "contentDocumentForm": {

@@ -3264,7 +3264,14 @@
       "uploadedBy": "{date}, von {name}",
       "backToMedia": "Zurück zu Medien"
     },
-    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
+    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "trash": {
+      "deleteButton": "Löschen",
+      "deleting": "Wird gelöscht…",
+      "restorable": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
+      "moved": "In den Papierkorb verschoben.",
+      "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
+    }
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3323,12 +3330,9 @@
     "trashLink": "Papierkorb ({count})"
   },
   "contentTrash": {
-    "deleteAction": "Löschen",
-    "deleting": "Wird gelöscht…",
     "moreActions": "Weitere Aktionen",
     "deleteTitle": "„{title}“ löschen?",
     "deleteDescription": "Leser sehen es ab sofort nicht mehr. Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
-    "deleteDraftDescription": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
     "title": "Papierkorb",
     "columnItem": "Eintrag",
     "columnKind": "Art",
@@ -3338,6 +3342,7 @@
     "deletedBy": "Von {name}, {time}",
     "keptFor": "{days, plural, one {noch # Tag} other {noch # Tage}}",
     "restore": "Wiederherstellen",
+    "restoreItem": "{title} wiederherstellen",
     "restoring": "Wird wiederhergestellt…",
     "deleteForever": "Endgültig löschen",
     "emptyTrash": "Papierkorb leeren",
@@ -3345,14 +3350,13 @@
     "keptNote": "Einträge werden nach 30 Tagen endgültig gelöscht.",
     "ownerOnlyNote": "Nur der Inhaber kann Einträge endgültig löschen.",
     "empty": "Der Papierkorb ist leer.",
+    "deleteForeverItem": "{title} endgültig löschen",
     "deleteForeverTitle": "„{title}“ endgültig löschen?",
     "emptyTitle": "{count, plural, one {# Eintrag} other {# Einträge}} endgültig löschen?",
     "cannotUndo": "Das lässt sich nicht rückgängig machen.",
-    "movedToast": "In den Papierkorb verschoben.",
     "restoredToast": "Wiederhergestellt.",
     "deletedForeverToast": "Endgültig gelöscht.",
     "emptiedToast": "Papierkorb geleert.",
-    "deleteFailed": "Löschen fehlgeschlagen. Versuch es noch einmal.",
     "restoreFailed": "Wiederherstellen fehlgeschlagen. Versuch es noch einmal."
   },
   "contentDocumentForm": {

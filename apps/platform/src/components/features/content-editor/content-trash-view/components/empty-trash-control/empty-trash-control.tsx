@@ -20,13 +20,14 @@ export const EmptyTrashControl = ({
   count,
 }: TEmptyTrashControlProps) => {
   const t = useTranslations('contentTrash');
+  const tTrash = useTranslations('contentEditor.trash');
   const toast = useToast();
   const router = useRouter();
 
   const empty = async () =>
     isOutcomeSuccess(await settleAction(emptyContentTrashAction(tenantId)))
       ? okResult()
-      : errorResult(t('deleteFailed'));
+      : errorResult(tTrash('deleteFailed'));
 
   return (
     <ConfirmDialog

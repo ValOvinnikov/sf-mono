@@ -6,7 +6,7 @@ import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { useTranslations } from 'next-intl';
 
 export const DeleteMenuItem = () => {
-  const t = useTranslations('contentTrash');
+  const t = useTranslations('contentEditor.trash');
   const { requestOpenChange } = useConfirmDialogContext();
 
   return (
@@ -14,7 +14,7 @@ export const DeleteMenuItem = () => {
       className={menuSurfaceVariants().item()}
       onClick={() => requestOpenChange(true)}
     >
-      {t('deleteAction')}
+      {t('deleteButton')}
     </Menu.Item>
   );
 };
