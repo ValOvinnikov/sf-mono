@@ -22,14 +22,16 @@ import type {
 import { createContext, useContext, useMemo, useState } from 'react';
 import { indexBy } from 'remeda';
 
+import { DraftLeaveProtection } from './components/draft-leave-protection/draft-leave-protection';
 import type {
   TContentDocumentActions,
   TContentEditorSite,
   TContentReferences,
 } from './content-document-form-types';
+import { DraftSaveGroupContext } from './draft-save-group';
 import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
-import { useDraftLeaveProtection } from './use-draft-leave-protection';
+import { useDraftSaveGroup } from './use-draft-save-group';
 import { useLeftFields } from './use-left-fields';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
 
@@ -51,8 +53,9 @@ type TContentDocumentFormContext = {
   endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
   status: TContentEditorDocument['status'];
-  publishContent: TPublishContent;
+  publishContent: TMaybeUndefined<TPublishContent>;
   markPublished: () => void;
+  markUnpublished: () => void;
 };
 
 const ContentDocumentFormContext =
@@ -86,14 +89,15 @@ export const ContentDocumentFormProvider = ({
     saveDraft,
     isEnabled: !readOnlyNoticeId,
   });
-  useDraftLeaveProtection({
-    autosave: draftSave,
-    document,
-    pageTitle: useContentDocumentTitle(document, language),
-  });
+  const pageTitle = useContentDocumentTitle(document, language);
   const leftFields = useLeftFields(draftSave.saveNow);
   const reveal = useRevealTarget(document);
   const documentStatus = useDocumentStatus(loadedStatus, draftSave.savedAt);
+  const { group, isRoot } = useDraftSaveGroup({
+    draftSave,
+    document,
+    status: documentStatus.status,
+  });
   const problems = useMemo(
     () => validateContentDocument(document, context),
     [document, context],
@@ -132,7 +136,12 @@ export const ContentDocumentFormProvider = ({
 
   return (
     <ContentDocumentFormContext value={value}>
-      <LiveRegionProvider>{children}</LiveRegionProvider>
+      <DraftSaveGroupContext value={group}>
+        {isRoot && (
+          <DraftLeaveProtection save={group.combined} pageTitle={pageTitle} />
+        )}
+        <LiveRegionProvider>{children}</LiveRegionProvider>
+      </DraftSaveGroupContext>
     </ContentDocumentFormContext>
   );
 };

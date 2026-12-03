@@ -1,6 +1,7 @@
-import { deleteContentDocumentForeverAction } from '@platform/server/content/delete-content-document-forever-action';
+import { CONTENT_TRASH_ITEM_KIND } from '@platform/constants/content-trash';
+import { deleteContentTrashItemForeverAction } from '@platform/server/content/delete-content-trash-item-forever-action';
 import { emptyContentTrashAction } from '@platform/server/content/empty-content-trash-action';
-import { restoreContentDocumentAction } from '@platform/server/content/restore-content-document-action';
+import { restoreContentTrashItemAction } from '@platform/server/content/restore-content-trash-item-action';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
@@ -15,18 +16,19 @@ import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
 import { ContentTrashView } from './content-trash-view';
 
 vi.mock('@platform/i18n/navigation');
-vi.mock('@platform/server/content/restore-content-document-action', () => ({
-  restoreContentDocumentAction: vi.fn(),
+vi.mock('@platform/server/content/restore-content-trash-item-action', () => ({
+  restoreContentTrashItemAction: vi.fn(),
 }));
 vi.mock(
-  '@platform/server/content/delete-content-document-forever-action',
-  () => ({ deleteContentDocumentForeverAction: vi.fn() }),
+  '@platform/server/content/delete-content-trash-item-forever-action',
+  () => ({ deleteContentTrashItemForeverAction: vi.fn() }),
 );
 vi.mock('@platform/server/content/empty-content-trash-action', () => ({
   emptyContentTrashAction: vi.fn(),
@@ -53,10 +55,10 @@ describe(`<${ContentTrashView.name}/>`, () => {
   beforeEach(() => {
     user = userEvent.setup();
     refresh = mockRouterRefresh();
-    vi.mocked(restoreContentDocumentAction).mockResolvedValue(
+    vi.mocked(restoreContentTrashItemAction).mockResolvedValue(
       MOCK_TRASH_SUCCESS,
     );
-    vi.mocked(deleteContentDocumentForeverAction).mockResolvedValue(
+    vi.mocked(deleteContentTrashItemForeverAction).mockResolvedValue(
       MOCK_TRASH_SUCCESS,
     );
     vi.mocked(emptyContentTrashAction).mockResolvedValue(MOCK_TRASH_SUCCESS);
@@ -83,8 +85,9 @@ describe(`<${ContentTrashView.name}/>`, () => {
       await user.click(restore);
       const toast = await screen.findByText(t('restoredToast'));
 
-      expect(restoreContentDocumentAction).toHaveBeenCalledExactlyOnceWith(
+      expect(restoreContentTrashItemAction).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT_ID,
+        CONTENT_TRASH_ITEM_KIND.DOCUMENT,
         MOCK_CONTENT_DOCUMENT_ID,
       );
       expect(toast).toBeInTheDocument();
@@ -92,7 +95,7 @@ describe(`<${ContentTrashView.name}/>`, () => {
     });
 
     it('says when a restore fails', async () => {
-      vi.mocked(restoreContentDocumentAction).mockResolvedValueOnce(
+      vi.mocked(restoreContentTrashItemAction).mockResolvedValueOnce(
         MOCK_TRASH_SERVER_ERROR,
       );
       const restore = screen.getByRole('button', { name: RESTORE });
@@ -120,9 +123,10 @@ describe(`<${ContentTrashView.name}/>`, () => {
       const toast = await screen.findByText(t('deletedForeverToast'));
 
       expect(
-        deleteContentDocumentForeverAction,
+        deleteContentTrashItemForeverAction,
       ).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT_ID,
+        CONTENT_TRASH_ITEM_KIND.DOCUMENT,
         MOCK_CONTENT_DOCUMENT_ID,
       );
       expect(toast).toBeInTheDocument();
@@ -146,6 +150,27 @@ describe(`<${ContentTrashView.name}/>`, () => {
       );
       expect(toast).toBeInTheDocument();
     });
+  });
+
+  it('restores an image by its kind', async () => {
+    setup({
+      rows: [
+        mockContentTrashRow({
+          id: MOCK_CONTENT_ASSET_ID,
+          itemKind: CONTENT_TRASH_ITEM_KIND.IMAGE,
+        }),
+      ],
+    });
+    const restore = screen.getByRole('button', { name: RESTORE });
+
+    await user.click(restore);
+    await screen.findByText(t('restoredToast'));
+
+    expect(restoreContentTrashItemAction).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      CONTENT_TRASH_ITEM_KIND.IMAGE,
+      MOCK_CONTENT_ASSET_ID,
+    );
   });
 
   it('offers an editor restore only and says who can delete for good', () => {

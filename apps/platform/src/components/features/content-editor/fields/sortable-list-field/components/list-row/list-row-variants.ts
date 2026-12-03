@@ -36,6 +36,12 @@ export const listRowVariants = tv({
         summary: ['text-platform-bad'],
       },
     },
+    isProblemWarning: {
+      true: {
+        row: ['border-platform-warn/30 bg-platform-warn-weak'],
+        summary: ['text-platform-warn'],
+      },
+    },
     isPlaceholder: {
       true: {
         row: [

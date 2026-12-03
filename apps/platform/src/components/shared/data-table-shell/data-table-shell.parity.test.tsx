@@ -5,6 +5,7 @@ import {
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
+import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { page } from 'vitest/browser';
 
@@ -109,25 +110,21 @@ const renderTable = (
     device,
   );
 
-const boxOf = (text: string) =>
-  page.getByText(text, { exact: true }).element().getBoundingClientRect();
+const boxOfText = (text: string) =>
+  boxOf(page.getByText(text, { exact: true }));
 
-const boxOfButton = (name: string) =>
-  page.getByRole('button', { name }).element().getBoundingClientRect();
-
-const isOneLine = (first: DOMRect, second: DOMRect) =>
-  first.top < second.bottom && second.top < first.bottom;
+const boxOfButton = (name: string) => boxOf(page.getByRole('button', { name }));
 
 const expectPhoneRow = () => {
-  const title = boxOf(MOCK_TITLE);
-  const firstDetail = boxOf(MOCK_FIRST_DETAIL);
-  const secondDetail = boxOf(MOCK_SECOND_DETAIL);
+  const title = boxOfText(MOCK_TITLE);
+  const firstDetail = boxOfText(MOCK_FIRST_DETAIL);
+  const secondDetail = boxOfText(MOCK_SECOND_DETAIL);
   const open = boxOfButton(MOCK_OPEN);
 
-  expect(isOneLine(title, open)).toBe(true);
+  expect(isOnOneLine(title, open)).toBe(true);
   expect(open.left).toBeGreaterThan(title.right);
   expect(firstDetail.top).toBeGreaterThanOrEqual(open.bottom);
-  expect(isOneLine(firstDetail, secondDetail)).toBe(true);
+  expect(isOnOneLine(firstDetail, secondDetail)).toBe(true);
   expect(secondDetail.left).toBeGreaterThan(firstDetail.right);
 };
 
@@ -144,14 +141,14 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
   it('gives a cell of two actions its own line under the details on a phone', async () => {
     await renderTable(PREVIEW_DEVICE.PHONE, { hasTwoActions: true });
 
-    const title = boxOf(MOCK_TITLE);
-    const detail = boxOf(MOCK_FIRST_DETAIL);
+    const title = boxOfText(MOCK_TITLE);
+    const detail = boxOfText(MOCK_FIRST_DETAIL);
     const pin = boxOfButton(MOCK_PIN);
     const open = boxOfButton(MOCK_OPEN);
 
     expect(detail.top).toBeGreaterThanOrEqual(title.bottom);
     expect(pin.top).toBeGreaterThanOrEqual(detail.bottom);
-    expect(isOneLine(pin, open)).toBe(true);
+    expect(isOnOneLine(pin, open)).toBe(true);
   });
 
   it('takes the phone row when its card is narrow in a wide window', async () => {
@@ -165,13 +162,13 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
   it('keeps every cell of a row on one line in a wide card', async () => {
     await renderTable(PREVIEW_DEVICE.DESKTOP);
 
-    const title = boxOf(MOCK_TITLE);
+    const title = boxOfText(MOCK_TITLE);
     const cells = [MOCK_FIRST_DETAIL, MOCK_HIDDEN, MOCK_SECOND_DETAIL].map(
-      boxOf,
+      boxOfText,
     );
 
-    expect(cells.every((cell) => isOneLine(title, cell))).toBe(true);
-    expect(isOneLine(title, boxOfButton(MOCK_OPEN))).toBe(true);
+    expect(cells.every((cell) => isOnOneLine(title, cell))).toBe(true);
+    expect(isOnOneLine(title, boxOfButton(MOCK_OPEN))).toBe(true);
   });
 
   it.each([PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE])(
@@ -179,15 +176,8 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
     async (device) => {
       await renderTable(device);
 
-      const search = page
-        .getByRole('searchbox', { name: MOCK_SEARCH })
-        .element()
-        .getBoundingClientRect();
-
-      const card = page
-        .getByRole('region', { name: MOCK_CARD_TITLE })
-        .element()
-        .getBoundingClientRect();
+      const search = boxOf(page.getByRole('searchbox', { name: MOCK_SEARCH }));
+      const card = boxOf(page.getByRole('region', { name: MOCK_CARD_TITLE }));
 
       expect(search.bottom).toBeLessThanOrEqual(card.top);
       await page.screenshot();

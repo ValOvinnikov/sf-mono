@@ -3,6 +3,7 @@ import {
   TEAM_REFUSAL,
   type TTeamRefusal,
 } from '@platform/constants/team-access';
+import { removeTeamMemberAction } from '@platform/server/team/remove-team-member-action';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import {
@@ -15,13 +16,9 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { RemoveMemberControl } from './remove-member-control';
 
-const { removeTeamMemberActionMock } = vi.hoisted(() => ({
-  removeTeamMemberActionMock: vi.fn(),
-}));
+vi.mock('@platform/server/team/remove-team-member-action');
 
-vi.mock('@platform/server/team/remove-team-member-action', () => ({
-  removeTeamMemberAction: removeTeamMemberActionMock,
-}));
+const removeTeamMemberActionMock = vi.mocked(removeTeamMemberAction);
 
 const REMOVE_MEMBER = 'Remove member';
 const REMOVE_TRIGGER = `Remove ${MOCK_MEMBER_EMAIL}`;

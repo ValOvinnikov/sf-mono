@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Confirmed",
       "columnActions": "Actions",
       "showing": "Showing {from, number}–{to, number} of {count, number}",
-      "showingShort": "{from, number}–{to, number} of {count, number}",
-      "confirmedOn": "Confirmed {date}",
+      "confirmedOn": "<label>Confirmed</label> {date}",
       "emailUnavailable": "Email unavailable"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "No email on file",
       "joined": "Joined <time>{date}</time>",
       "joinedToday": "Joined <time>today</time>",
-      "joinedWithRole": "Joined <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "Joined <time>today</time> · {role}",
       "noEditorsNoFreeSeats": "No editors yet. Every free seat is held by a pending invite.",
       "noEditors": "No editors yet. Invite up to {free, plural, one {# person} other {# people}} to write and publish in Studio with you."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# invite} other {# invites}}",
       "invited": "Invited <time>{date}</time> · hasn't joined yet",
       "invitedToday": "Invited <time>today</time> · hasn't joined yet",
-      "invitedWithRole": "Invited <time>{date}</time> · hasn't joined yet · {role}",
-      "invitedTodayWithRole": "Invited <time>today</time> · hasn't joined yet · {role}",
       "studioAccess": "Starts once they join"
     },
     "studioAccess": {
@@ -3260,7 +3255,8 @@
         "links": "this link",
         "redirects": "this redirect",
         "site-details": "these site details",
-        "other": "this item"
+        "other": "this item",
+        "section": "this section"
       },
       "trashed": {
         "pages": "This page was moved to the trash.",
@@ -3272,7 +3268,8 @@
         "links": "This link was moved to the trash.",
         "redirects": "This redirect was moved to the trash.",
         "site-details": "These site details were moved to the trash.",
-        "other": "This item was moved to the trash."
+        "other": "This item was moved to the trash.",
+        "section": "This section was moved to the trash."
       }
     },
     "media": {
@@ -3318,7 +3315,8 @@
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
       "deleteTitle": "Delete \"{filename}\"?",
-      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted."
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
+      "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
     "focalPoint": {
       "label": "Focal point",
@@ -3397,6 +3395,25 @@
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Unpublish",
+        "pending": "Unpublishing…",
+        "title": "Unpublish “{title}”?",
+        "description": "Readers stop seeing it now. It stays here as a draft.",
+        "done": "Unpublished.",
+        "failed": "Couldn’t unpublish. Try again."
+      },
+      "DISCARD": {
+        "action": "Discard changes",
+        "pending": "Discarding…",
+        "title": "Discard your changes to “{title}”?",
+        "description": "It goes back to what readers see now. This can’t be undone.",
+        "done": "Changes discarded.",
+        "failed": "Couldn’t discard your changes. Try again.",
+        "reloadFailed": "Changes discarded, but the page couldn’t reload. Refresh to see what readers see."
+      }
+    },
     "openPreview": "Open preview"
   },
   "contentList": {
@@ -3464,6 +3481,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Enter the name to show on your posts."
       }
+    },
+    "personLink": {
+      "you": "You",
+      "isMe": "This is me",
+      "notMe": "This is not me",
+      "linked": "New posts you start will be credited to {name}.",
+      "unlinked": "New posts you start will ask who you are.",
+      "changeFailed": "Who you are couldn’t be changed. Try again."
     }
   },
   "contentTrash": {
@@ -3473,6 +3498,7 @@
     "title": "Trash",
     "columnItem": "Item",
     "columnKind": "Kind",
+    "kindImage": "Image",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",
@@ -4683,7 +4709,71 @@
       "fields": {
         "tiers": {
           "label": "Tiers"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "footnote": {
+          "label": "Footnote"
+        },
+        "showPlanComparison": {
+          "label": "Show the plan comparison"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Layout"
         }
+      },
+      "fieldsets": {
+        "cards": "Cards"
       }
     },
     "module_timeline": {
@@ -4691,6 +4781,55 @@
       "fields": {
         "items": {
           "label": "Steps"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "markerStyle": {
+          "label": "Marker style",
+          "options": {
+            "NUMBERED": "Numbered",
+            "LABELLED": "Labelled"
+          }
+        },
+        "orientation": {
+          "label": "Orientation",
+          "options": {
+            "VERTICAL": "Vertical",
+            "HORIZONTAL": "Horizontal"
+          }
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "itemAlignment": {
+          "label": "Item alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
         }
       }
     },
@@ -4699,6 +4838,37 @@
       "fields": {
         "stats": {
           "label": "Stats"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "footnote": {
+          "label": "Footnote"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
         }
       }
     },
@@ -4707,6 +4877,41 @@
       "fields": {
         "logos": {
           "label": "Logos"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
         }
       }
     },
@@ -4714,64 +4919,1126 @@
       "title": "Post template"
     },
     "module_cta": {
-      "title": "Call to action"
+      "title": "Call to action",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "content": {
+          "label": "Content"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "footnote": {
+          "label": "Footnote"
+        },
+        "variant": {
+          "label": "Shape",
+          "options": {
+            "BANNER": "Banner",
+            "SPLIT": "Split",
+            "CALLOUT": "Callout"
+          }
+        },
+        "brandVariant": {
+          "label": "Card background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "bandTone": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "mobileMediaOrder": {
+          "label": "Image order on phones",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_newsletter": {
-      "title": "Newsletter sign-up"
+      "title": "Newsletter sign-up",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "variant": {
+          "label": "Shape",
+          "options": {
+            "FULL": "Full",
+            "COMPACT": "Compact"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "content": {
+          "label": "Content"
+        },
+        "trustCues": {
+          "label": "Trust cues"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_postRelated": {
-      "title": "Related reading"
+      "title": "Related reading",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "limit": {
+          "label": "How many"
+        },
+        "showImages": {
+          "label": "Show images"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_postLatest": {
-      "title": "Latest posts"
+      "title": "Latest posts",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "limit": {
+          "label": "How many"
+        },
+        "showImages": {
+          "label": "Show images"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_taxonomyList": {
-      "title": "Topics and tags"
+      "title": "Topics and tags",
+      "fieldsets": {
+        "terms": "Topics or tags"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "taxonomy": {
+          "label": "Show",
+          "options": {
+            "TOPICS": "Topics",
+            "TAGS": "Tags"
+          }
+        },
+        "sortOrder": {
+          "label": "Order",
+          "options": {
+            "ALPHABETICAL": "Alphabetical",
+            "MOST_POSTS": "Most posts"
+          }
+        },
+        "limit": {
+          "label": "How many"
+        },
+        "showLatestPosts": {
+          "label": "Show the latest posts"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "template_home": {
       "title": "Home template"
     },
     "module_content": {
-      "title": "Content"
+      "title": "Content",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "body": {
+          "label": "Body"
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_postFeatured": {
-      "title": "Featured posts"
+      "title": "Featured posts",
+      "fieldsets": {
+        "posts": "Posts",
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "postSource": {
+          "label": "Source",
+          "options": {
+            "PINNED": "Pinned",
+            "NEWEST_FEATURED": "Newest featured"
+          }
+        },
+        "posts": {
+          "label": "Pinned posts"
+        },
+        "limit": {
+          "label": "How many"
+        },
+        "showImages": {
+          "label": "Show images"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_featureList": {
-      "title": "Features"
+      "title": "Features",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "features": {
+          "label": "Feature cards"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "imageShape": {
+          "label": "Image shape",
+          "options": {
+            "WIDE": "Wide",
+            "SQUARE": "Square",
+            "CIRCLE": "Circle",
+            "ICON": "Icon"
+          }
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardAlignment": {
+          "label": "Card alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_featureHighlights": {
-      "title": "Feature highlights"
+      "title": "Feature highlights",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "highlights": {
+          "label": "Highlights"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "mediaOrder": {
+          "label": "Image order",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_testimonial": {
-      "title": "Testimonial"
+      "title": "Testimonial",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "testimonials": {
+          "label": "Testimonials"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "cardAlignment": {
+          "label": "Card alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_team": {
-      "title": "Team"
+      "title": "Team",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "members": {
+          "label": "Members"
+        },
+        "showBios": {
+          "label": "Show bios"
+        },
+        "showSocialLinks": {
+          "label": "Show social links"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "imageShape": {
+          "label": "Image shape",
+          "options": {
+            "CIRCLE": "Circle",
+            "SQUARE": "Square"
+          }
+        },
+        "displayMode": {
+          "label": "Display",
+          "options": {
+            "GRID": "Grid",
+            "CAROUSEL": "Carousel"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardAlignment": {
+          "label": "Card alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_faq": {
-      "title": "FAQ"
+      "title": "FAQ",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "questions": {
+          "label": "Questions"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_embed": {
-      "title": "Embed"
+      "title": "Embed",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "embed": {
+          "label": "Embed"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_contactForm": {
-      "title": "Contact form"
+      "title": "Contact form",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "successMessage": {
+          "label": "Success message"
+        },
+        "privacyNote": {
+          "label": "Privacy note"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_cookieSettings": {
-      "title": "Cookie settings"
+      "title": "Cookie settings",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "template_landing": {
       "title": "Landing template"
     },
     "module_sectionPages": {
-      "title": "Section pages"
+      "title": "Section pages",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "template_postIndex": {
       "title": "Post index template"
     },
     "module_postList": {
-      "title": "Post list"
+      "title": "Post list",
+      "fieldsets": {
+        "cards": "Cards"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "pageSize": {
+          "label": "Posts per page"
+        },
+        "showImages": {
+          "label": "Show images"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "cardStyle": {
+          "label": "Card style",
+          "options": {
+            "ACCENT_BAR": "Accent bar",
+            "OUTLINED": "Outlined",
+            "FILLED": "Filled",
+            "RAISED": "Raised",
+            "PLAIN": "Plain"
+          }
+        },
+        "radiusScale": {
+          "label": "Corners",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "density": {
+          "label": "Density",
+          "options": {
+            "DEFAULT": "Comfortable",
+            "COMPACT": "Compact"
+          }
+        },
+        "columns": {
+          "label": "Columns",
+          "options": {
+            "TWO": "Two",
+            "THREE": "Three",
+            "FOUR": "Four"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "template_topic": {
       "title": "Topic template"
@@ -4792,22 +6059,491 @@
       "title": "Legal index template"
     },
     "module_heroBlog": {
-      "title": "Blog hero"
+      "title": "Blog hero",
+      "fieldsets": {
+        "post": "Post",
+        "primaryAction": "Main action",
+        "contentPosition": "Content position"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "variant": {
+          "label": "Shape",
+          "options": {
+            "SPLIT": "Split",
+            "STACKED": "Stacked",
+            "BANNER": "Banner"
+          }
+        },
+        "postSource": {
+          "label": "Source",
+          "options": {
+            "PINNED": "Pinned",
+            "NEWEST_FEATURED": "Newest featured"
+          }
+        },
+        "post": {
+          "label": "Post"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "primaryActionLabel": {
+          "label": "Label"
+        },
+        "primaryActionAppearance": {
+          "label": "Appearance",
+          "options": {
+            "CONTAINED": "Button",
+            "INLINE": "Text link"
+          }
+        },
+        "secondaryAction": {
+          "label": "Second action"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Image order on phones",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "mediaOrderStacked": {
+          "label": "Image order",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_heroStatement": {
-      "title": "Statement hero"
+      "title": "Statement hero",
+      "fieldsets": {
+        "contentPosition": "Content position"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "variant": {
+          "label": "Shape",
+          "options": {
+            "SPLIT": "Split",
+            "STACKED": "Stacked",
+            "BANNER": "Banner"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "footnote": {
+          "label": "Footnote"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Image order on phones",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "mediaOrderStacked": {
+          "label": "Image order",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
     },
     "module_heroProfile": {
-      "title": "Profile hero"
+      "title": "Profile hero",
+      "fieldsets": {
+        "contentPosition": "Content position"
+      },
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "brandVariant": {
+          "label": "Background",
+          "options": {
+            "PRIMARY": "Plain",
+            "SECONDARY": "Shaded",
+            "BRAND_PRIMARY": "Brand tint",
+            "INK": "Ink"
+          }
+        },
+        "variant": {
+          "label": "Shape",
+          "options": {
+            "SPLIT": "Split",
+            "STACKED": "Stacked",
+            "BANNER": "Banner"
+          }
+        },
+        "headingBlock": {
+          "label": "Heading block"
+        },
+        "author": {
+          "label": "Author"
+        },
+        "showRole": {
+          "label": "Show the role"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "ctaButtons": {
+          "label": "Actions"
+        },
+        "showSocialLinks": {
+          "label": "Show social links"
+        },
+        "showBio": {
+          "label": "Show the bio"
+        },
+        "contentAlignment": {
+          "label": "Content alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionSplit": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "RIGHT": "Right"
+          }
+        },
+        "contentPositionBanner": {
+          "label": "Content position",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre",
+            "RIGHT": "Right"
+          }
+        },
+        "mediaOrderSplit": {
+          "label": "Image order on phones",
+          "options": {
+            "LAST": "Last",
+            "FIRST": "First"
+          }
+        },
+        "layout": {
+          "label": "Layout"
+        }
+      }
+    },
+    "ctaSecondaryButton": {
+      "title": "Action",
+      "fields": {
+        "variant": {
+          "label": "Style",
+          "options": {
+            "PRIMARY": "Primary",
+            "SECONDARY": "Secondary"
+          }
+        },
+        "appearance": {
+          "label": "Appearance",
+          "options": {
+            "CONTAINED": "Button",
+            "INLINE": "Text link"
+          }
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "heroLayout": {
+      "title": "Spacing and dividers",
+      "fields": {
+        "spacingTop": {
+          "label": "Space above",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "spacingBottom": {
+          "label": "Space below",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "dividerTop": {
+          "label": "Divider above"
+        },
+        "dividerBottom": {
+          "label": "Divider below"
+        }
+      }
+    },
+    "layout": {
+      "title": "Spacing, dividers and width",
+      "fields": {
+        "spacingTop": {
+          "label": "Space above",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "spacingBottom": {
+          "label": "Space below",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "containerWidth": {
+          "label": "Width",
+          "options": {
+            "NARROW": "Narrow",
+            "WIDE": "Wide",
+            "FULL": "Full"
+          }
+        },
+        "dividerTop": {
+          "label": "Divider above"
+        },
+        "dividerBottom": {
+          "label": "Divider below"
+        }
+      }
+    },
+    "wideLayout": {
+      "title": "Spacing, dividers and width",
+      "fields": {
+        "spacingTop": {
+          "label": "Space above",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "spacingBottom": {
+          "label": "Space below",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "containerWidth": {
+          "label": "Width",
+          "options": {
+            "WIDE": "Wide",
+            "FULL": "Full"
+          }
+        },
+        "dividerTop": {
+          "label": "Divider above"
+        },
+        "dividerBottom": {
+          "label": "Divider below"
+        }
+      }
+    },
+    "featureHighlight": {
+      "title": "Highlight",
+      "fields": {
+        "heading": {
+          "label": "Heading"
+        },
+        "body": {
+          "label": "Body"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "action": {
+          "label": "Action"
+        }
+      }
+    },
+    "embed": {
+      "title": "Embed",
+      "fields": {
+        "url": {
+          "label": "Web address"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "caption": {
+          "label": "Caption"
+        }
+      }
+    },
+    "ctaLayout": {
+      "title": "Spacing, dividers and width",
+      "fields": {
+        "spacingTop": {
+          "label": "Space above",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "spacingBottom": {
+          "label": "Space below",
+          "options": {
+            "NONE": "None",
+            "SM": "Small",
+            "MD": "Medium",
+            "LG": "Large",
+            "XL": "Extra large"
+          }
+        },
+        "containerWidth": {
+          "label": "Width",
+          "options": {
+            "NARROW": "Narrow",
+            "WIDE": "Wide",
+            "FULL": "Full"
+          }
+        },
+        "dividerTop": {
+          "label": "Divider above"
+        },
+        "dividerBottom": {
+          "label": "Divider below"
+        }
+      }
+    },
+    "newsletterTrustCue": {
+      "title": "Trust cue",
+      "fields": {
+        "text": {
+          "label": "Text"
+        }
+      }
     }
   },
   "sortableListField": {
     "edit": "Edit",
+    "editItem": "Edit {title}",
     "close": "Close",
+    "closeItem": "Close {title}",
     "remove": "Remove",
     "add": "Add {item}",
     "addUnder": "Add an item under {title}",
     "fix": "Fix",
+    "fixItem": "Fix {title}",
     "addLimit": "You can add up to {max}.",
     "addTier": "Add a tier",
     "addPrice": "Add a price",
@@ -4891,5 +6627,10 @@
     "organise": "Organise",
     "searchAndSharing": "Search and sharing",
     "layout": "Layout"
+  },
+  "inPlaceDocument": {
+    "loading": "Opening…",
+    "loadFailed": "Couldn’t open it.",
+    "retry": "Try again"
   }
 }

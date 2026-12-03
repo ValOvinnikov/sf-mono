@@ -11,13 +11,9 @@ import { STUDIO_ACCESS } from '@shinefold/config/constants';
 
 import { GetStartedCard } from './get-started-card';
 
-vi.mock('@platform/server/owner-access/check-owner-access-action', () => ({
-  checkOwnerAccessAction: vi.fn(),
-}));
+vi.mock('@platform/server/owner-access/check-owner-access-action');
 
-vi.mock('@platform/server/owner-access/resend-owner-invite-action', () => ({
-  resendOwnerInviteAction: vi.fn(),
-}));
+vi.mock('@platform/server/owner-access/resend-owner-invite-action');
 
 const MOCK_NONE_DONE = {
   [GET_STARTED_STEP.LOOK]: false,

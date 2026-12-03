@@ -17,5 +17,6 @@ export const useDocumentStatus = (
         ? CONTENT_DOCUMENT_STATUS.CHANGED
         : status,
     markPublished: () => setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED),
+    markUnpublished: () => setStatus(CONTENT_DOCUMENT_STATUS.DRAFT),
   };
 };

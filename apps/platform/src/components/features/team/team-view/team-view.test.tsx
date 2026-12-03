@@ -3,6 +3,7 @@ import {
   TEAM_ROW_ACCESS,
   TEAM_SEAT_NOTICE_ID,
 } from '@platform/constants/team-access';
+import { checkMemberAccessAction } from '@platform/server/team/check-member-access-action';
 import { MOCK_GRACE_ENDS_AT } from '@platform/testing/billing/grace';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import {
@@ -26,19 +27,15 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { TeamView } from './team-view';
 
-const { checkMemberAccessActionMock } = vi.hoisted(() => ({
-  checkMemberAccessActionMock: vi.fn(),
-}));
-
-vi.mock('@platform/server/team/check-member-access-action', () => ({
-  checkMemberAccessAction: checkMemberAccessActionMock,
-}));
+vi.mock('@platform/server/team/check-member-access-action');
 vi.mock('@platform/server/team/resend-member-invite-action');
 vi.mock('@platform/server/team/invite-team-member-action');
 vi.mock('@platform/server/team/remove-team-member-action');
 vi.mock('@platform/server/team/cancel-team-invite-action');
 vi.mock('@platform/server/owner-access/check-owner-access-action');
 vi.mock('@platform/server/owner-access/resend-owner-invite-action');
+
+const checkMemberAccessActionMock = vi.mocked(checkMemberAccessAction);
 
 const INVITE_EDITOR = 'Invite editor';
 const PENDING_INVITES = 'Pending invites';

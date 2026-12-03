@@ -9,10 +9,13 @@ import {
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { discardContentChangesAction } from '@platform/server/content/discard-content-changes-action';
+import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { unpublishContentAction } from '@platform/server/content/unpublish-content-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
@@ -75,6 +78,15 @@ export const ContentEditorPage = async ({
         section,
         documentId,
       ),
+      revert: {
+        unpublish: unpublishContentAction.bind(null, id, section, documentId),
+        discardChanges: discardContentChangesAction.bind(
+          null,
+          id,
+          section,
+          documentId,
+        ),
+      },
     },
     setup,
     archivedAt,
@@ -116,6 +128,10 @@ export const ContentEditorPage = async ({
       <PageEditorView
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
+        inPlaceActions={{
+          loadDocument: loadContentDocumentAction.bind(null, id, section),
+          saveDraft: saveContentDraftAction.bind(null, id, section),
+        }}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

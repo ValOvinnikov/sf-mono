@@ -1,1 +1,4 @@
-export { EditorHeaderActions } from './editor-header-actions';
+export {
+  EditorHeaderActions,
+  type TEditorHeaderActionsProps,
+} from './editor-header-actions';

@@ -1,5 +1,6 @@
 export { ContentDocumentCard } from './components/content-document-card/content-document-card';
 export { ContentDocumentForm } from './content-document-form';
+export { useEditorDraftSave } from './draft-save-group';
 export {
   ContentDocumentFormProvider,
   useContentDocumentForm,
@@ -8,6 +9,7 @@ export type {
   TContentDocumentActions,
   TContentDocumentSetup,
   TContentReferences,
+  TDocumentRevertActions,
 } from './content-document-form-types';
 export { ContentField } from './content-field/content-field';
 export { useDocumentCrumb } from './use-document-crumb';

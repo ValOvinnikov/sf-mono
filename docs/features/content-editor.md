@@ -38,6 +38,7 @@ code:
   - apps/platform/src/constants/focal-point.ts
   - apps/platform/src/utils/draft-save-state/**
   - apps/platform/src/utils/use-draft-retry/**
+  - apps/platform/src/constants/focusable.ts
 epics: [8390, 8392]
 ---
 
@@ -61,7 +62,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
-| `/dashboard/content/trash`                  | Trash: deleted documents, kept for 30 days              |
+| `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
@@ -97,6 +98,9 @@ rest of epic #8390.
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+- In People, the member's linked person carries a `neutral` "You" badge after
+  its title, and the row menu adds "This is me" or "This is not me"
+  ([posts](./posts.md)).
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
@@ -144,7 +148,7 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})".
+- Every list's footer links "Trash ({count})", counting deleted documents and images.
 
 ## Trash
 
@@ -152,19 +156,31 @@ rest of epic #8390.
   "More actions" menu, asks to confirm and then moves the document to the
   trash ("Moved to Trash."); from the editor it returns to the list, keeping
   its filters. A permanent type (`isPermanentContentType`: Site details, the
-  Home page and other one-per-language pages) has no editor menu, and a
-  read-only editor shows none.
+  Home page and other one-per-language pages) offers no Delete, and a
+  read-only editor shows no menu.
 - Moving a published document to the trash revalidates the site as a
   `delete`; restoring one revalidates it as a `create`. A draft touches no
   reader.
 - The delete strings shared with the editor (Delete, Deleting…, the
   restorable note, "Moved to Trash." and the failure) are
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
-- `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
+- `ContentTrashView` lists deleted documents and images in one table, most
+  recently deleted first (`loadContentTrash`; each row carries its
+  `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
+  `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
+  ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
   stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
+- `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
+  take the item's kind and id; an unknown kind is a not-found refusal.
+  Restoring an image puts it back in Media with its alt text and focal point.
+  Deleting an image for good, and Empty trash (which empties documents and
+  images together), then deletes each returned Blob file with
+  `deleteBlobBestEffort`, one Blob delete per image; a failure is logged
+  (`content_trash.file_delete_failed`) and the action still succeeds. A
+  starter placeholder's shared static path returns no file to delete.
 - An editor may move to the trash and restore; deleting for good and emptying
   the trash are refused unless `viewer.canManage`, and the note says "Only
   the owner can delete items for good." An archived site shows no trash
@@ -249,8 +265,8 @@ announced; a refused save puts it back and shows a toast.
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then a
-  More actions slot that renders nothing yet, then Publish. Below `md`
+  copy) or Changed (both). Its actions row holds the save status, then
+  More actions (Unpublishing and discarding, Trash), then Publish. Below `md`
   Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
@@ -316,9 +332,31 @@ and Publish as the standard view, laid out in two columns.
   (`load-module-section-uses.ts`). A section with a problem — one outside
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
-  Move up and Move down below `md`, and "Remove from page" drops the
-  reference and leaves the module in the library. No add row or in-place
-  form yet.
+  Move up and Move down below `md`. A row with a draft shows Draft or
+  Changed beside its title, from the module's stored status until its
+  section saves. No add row yet.
+- Edit opens a section in place, pushing the rows below down; Close (or ×
+  below `md`) folds it, and one section is open at a time. Each toggle is
+  named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the
+  × carries the same expanded state. A section's form stays mounted once
+  opened, so folding it never drops a pending save, and "Remove from page"
+  saves anything pending first and keeps the row when that save fails. The row asks
+  `loadContentDocumentAction` (`server/content/`) for the module — its draft
+  if there is one, else the published copy — with its revision and the
+  documents it points to, through `reloadContentDocument`, which the
+  changed-elsewhere load shares. The section's form is the standard
+  `ContentDocumentForm` inside an `EditorDocumentProvider` of its own
+  (`fields/in-place-document/`, which any list of references can render
+  given an `InPlaceDocumentsContext`), so it autosaves against the module's
+  own id and revision through `saveContentDraftAction`, which accepts a
+  section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`: every type in
+  `MODULE_PACK_BY_TYPE` for Pages). The action refuses, as not found, a save
+  whose `_type` is not the stored document's, so a module can never be
+  written over a page, link or person. "Opening…" shows while it loads, and "Couldn't open it." with Try
+  again if that fails. Its foot holds "Remove from page", which drops the
+  reference from this page only and leaves the module in the library. A
+  module is shared, so an edit shows on every page that uses it, in the
+  preview at once and on the site after it is published.
 - "Page details" and "Search and sharing" start folded behind Show. Details
   holds every other field (title, address, parent, heading, alignment);
   Search and sharing holds `seo`. A landing page's five section settings are
@@ -351,8 +389,9 @@ and Publish as the standard view, laid out in two columns.
   jumping to the top and outlives the five-minute token. On loaded it posts
   the colour mode and the focus. A focused module is outlined in
   `platform-highlight`, read from the platform's theme; no focus posts an
-  empty one. The pane takes a `focusedModuleId`; nothing sets it yet, so the
-  page editor posts an empty focus.
+  empty one. The pane takes a `focusedModuleId`: opening a section sets it,
+  so the frame outlines that section and scrolls it into view, and closing
+  it clears it.
 - "Open preview" opens the preview page in a new tab: in the header between
   `md` and `lg`, and in the phone publish bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
@@ -406,6 +445,14 @@ Drafts save themselves; Publish is the only explicit act.
   the pending save as the editor closes. Closing the tab with anything unsaved
   shows the browser's leave prompt.
 - An archived site never saves.
+- A form opened inside another (a page section) joins the outer form's save
+  group (`draft-save-group.ts`, `use-draft-save-group.ts`): the header
+  status, the leave protection and the preview's refresh read every
+  document's save together. It reads "Saving…" while any saves, "Couldn't
+  save" with Retry (which retries every one) while any failed, and "Draft
+  saved {time}" with the latest time once all are saved. Only the outer form
+  registers the unsaved-changes guard, so leaving flushes every pending
+  save.
 
 ### Publishing
 
@@ -458,6 +505,46 @@ publishes a document together with others can pass its own.
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
 
+### Unpublishing and discarding
+
+The editor's More actions menu (`content-editor/more-actions/`) offers
+"Unpublish" when the document has a published copy (Published, Changed or
+Scheduled) and "Discard changes" when it is Changed. A permanent type
+(`isPermanentContentType`) never offers Unpublish; Discard changes works on it
+as on any document. A Draft permanent document shows no menu, and a read-only
+editor (an archived site, an automatic redirect) shows none.
+
+- Both confirm through one `ConfirmDialog`: "Unpublish “{title}”?" / "Readers
+  stop seeing it now. It stays here as a draft.", and "Discard your changes to
+  “{title}”?" / "It goes back to what readers see now. This can't be undone."
+  Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
+  pending automatic save, waits for one in flight, and calls the action at the
+  revision the editor read.
+- `unpublishContentAction` and `discardContentChangesAction`
+  (`server/content/`) share `runContentRevert`. Like `publishContentAction`,
+  it admits through `admitContentRevisionAction` and `findSectionDocument`
+  (`admit-content-revision-action.ts`): they re-check the editor, refuse an
+  archived site and a document outside the section (`NOT_FOUND`); it also refuses,
+  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
+  `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
+  Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
+  `CHANGED_ELSEWHERE` carries the last save and opens the "changed elsewhere"
+  dialog. A thrown write is logged as `content_editor.unpublish_failed` or
+  `content_editor.discard_draft_failed`.
+- Unpublish calls `revalidateContent` with `operation` `delete` and the copy it
+  removed. The badge turns Draft, the form keeps its content, and an edit
+  whose save was cancelled saves at the revision unpublishing returned.
+  `toast.success` "Unpublished."
+- Discard reloads the document (`loadContentDraftAction`, through the editor
+  provider's `useReloadEditorDocument`), so the form shows the published
+  content under the Published badge. `toast.success` "Changes discarded."; if
+  the reload fails, `toast.error` says the changes were discarded and asks for a
+  refresh.
+- A revert that does not succeed resumes the cancelled save. Any other failure
+  closes the dialog with `toast.error` "Couldn't unpublish.
+  Try again." or "Couldn't discard your changes. Try again."
+
 ### Changed elsewhere
 
 `ChangedElsewhereDialog` (`content-editor/changed-elsewhere-dialog/`) is an
@@ -495,7 +582,10 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   takeaways) is cleared, then opens the copy's editor under the list's path. The original keeps the
   other person's content.
 - A singleton or one-per-language type (`isPermanentContentType`) offers only
-  "Load their version", with the description's last clause dropped.
+  "Load their version", with the description's last clause dropped, and so
+  does a section opened in place: the title names it "this section"
+  (`getModulePack`), and their version reloads only that section's
+  form.
 - The first action takes focus. Escape does not close the dialog, so the
   edits are never discarded without a choice.
 
@@ -765,7 +855,8 @@ Every label, help line, option name and problem message comes from the
   browser's currency names;
 - `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
 
-A test walks every type reachable from `CONTENT_SECTION_EDITORS`, and every
+A test walks every type reachable from `CONTENT_SECTION_EDITORS`, its
+`inPlaceTypes` included, and every
 type a reference among them points to (for its title, the option's kind), and
 fails when one of its keys is missing from any catalogue.
 
@@ -831,7 +922,9 @@ grid or the panel.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
   `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
-  under the actions as its description. Otherwise `ConfirmDialog` asks
+  under the actions as its description; while the uses could not be read it
+  is disabled the same way, described "Couldn't check where this image is
+  used. Reload to try again." Otherwise `ConfirmDialog` asks
   "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
   `moveAssetToTrashAction` (the content gate; refuses an archived site;
   `REFUSED` with the count when the image came into use meanwhile) moves it
@@ -955,8 +1048,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
-- `apps/platform/src/server/content/content-trash-access.ts` and the four
-  trash actions beside it
+- `apps/platform/src/server/content/content-trash-access.ts`, the four
+  trash actions beside it and `delete-trashed-files.ts`
 - `apps/platform/src/components/features/content-editor/content-trash-view/`
 - `apps/platform/src/components/features/content-editor/content-actions-menu/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
@@ -972,6 +1065,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/server/content/load-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
@@ -990,7 +1084,7 @@ Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
-cards, layout, preview pane, frame messages and preview action, template card and their loaders, the form
+cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
