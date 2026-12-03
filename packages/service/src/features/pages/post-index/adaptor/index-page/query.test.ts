@@ -2,14 +2,16 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
-  MOCK_TEMPLATE_REFERENCE,
   mockIndexPageDocument,
   mockRawBlogPage,
   mockRawHeroRef,
   mockRawPostLatestRef,
+} from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
   mockTemplatedPageDocument,
   mockTemplateLayoutDocuments,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { evaluateGroqInLocale } from '@shinefold/service/testing/shared/groq';
 
 import { blogPageQuery } from './query';

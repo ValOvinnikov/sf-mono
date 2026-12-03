@@ -10,16 +10,21 @@ import {
 import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
 import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import { mockRawTopic } from '@shinefold/service/testing/entities/fixtures';
-import { MOCK_CTA_MODULE_ID } from '@shinefold/service/testing/modules/fixtures';
-import { MOCK_POST_RELATED_MODULE_ID } from '@shinefold/service/testing/modules/post-related/fixtures';
 import {
-  MOCK_HERO_MODULE_ID,
+  mockRawCtaRef,
+  mockRawHeroRef,
+  mockRawPostLatestRef,
   mockSlugPageDocument,
 } from '@shinefold/service/testing/pages/fixtures';
 import { mockRawPostDetail } from '@shinefold/service/testing/pages/post-detail/fixtures';
 import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockModuleReferences,
+  mockTemplatedPageDocument,
+  mockTemplateLayoutDocuments,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
+import {
   MOCK_POST_TITLE,
-  mockReference,
   mockRawBodyImageBlock,
   mockRawExternalLinkDocument,
   mockRawHeadingBlock,
@@ -40,7 +45,6 @@ const MOCK_NL_ID = faker.string.uuid();
 const MOCK_SCHEDULED_ID = faker.string.uuid();
 const MOCK_UNDATED_ID = faker.string.uuid();
 const MOCK_METADATA_ID = faker.string.uuid();
-const MOCK_TEMPLATE_ID = faker.string.uuid();
 const MOCK_RICH_BLOCK_KEY = faker.string.uuid();
 const MOCK_LINK_MARK_KEY = faker.string.uuid();
 const MOCK_SPAN_KEY = faker.string.uuid();
@@ -265,15 +269,9 @@ describe('postPageQuery', () => {
 
   describe('template layout', () => {
     const { EN } = LOCALE_ISO_CODES;
-    const MOCK_HERO = { _id: MOCK_HERO_MODULE_ID, _type: 'module_heroBlog' };
-    const MOCK_CTA = { _id: MOCK_CTA_MODULE_ID, _type: 'module_cta' };
-    const MOCK_OWN = {
-      _id: MOCK_POST_RELATED_MODULE_ID,
-      _type: 'module_postRelated',
-    };
 
-    function mockPost(template?: string) {
-      return {
+    function run(fields: Record<string, unknown> = {}): Promise<unknown> {
+      const post = mockTemplatedPageDocument({
         ...mockSlugPageDocument({
           _id: MOCK_EN_ID,
           _type: 'page_post',
@@ -281,40 +279,40 @@ describe('postPageQuery', () => {
           language: EN,
           publishedAt: MOCK_PUBLISHED_AT,
         }),
-        ...(template ? { template: mockReference(template) } : {}),
-        modules: [mockReference(MOCK_OWN._id, { _key: 'a' })],
-      };
-    }
+        modules: mockModuleReferences([mockRawPostLatestRef()]),
+        ...fields,
+      });
 
-    function run(dataset: unknown[]): Promise<unknown> {
       return evaluateGroqExpression(
         postPageQuery.query,
-        [...dataset, MOCK_HERO, MOCK_CTA, MOCK_OWN],
+        [
+          post,
+          ...mockTemplateLayoutDocuments({
+            _type: 'template_post',
+            modules: [mockRawCtaRef()],
+          }),
+          mockRawPostLatestRef(),
+        ],
         null,
         { slug: MOCK_EN_SLUG, locale: EN, isDraftPreview: false },
       );
     }
 
     it('resolves the template hero, its modules, then the post own modules', async () => {
-      const result = await run([
-        mockPost(MOCK_TEMPLATE_ID),
-        {
-          _id: MOCK_TEMPLATE_ID,
-          _type: 'template_post',
-          hero: mockReference(MOCK_HERO._id),
-          modules: [mockReference(MOCK_CTA._id, { _key: 'a' })],
-        },
-      ]);
+      const result = await run({ template: MOCK_TEMPLATE_REFERENCE });
 
-      expect(result).toHaveProperty('hero', MOCK_HERO);
-      expect(result).toHaveProperty('modules', [MOCK_CTA, MOCK_OWN]);
+      expect(result).toHaveProperty('hero', mockRawHeroRef());
+      expect(result).toHaveProperty('modules', [
+        mockRawCtaRef(),
+        mockRawPostLatestRef(),
+      ]);
     });
 
     it('resolves no hero and only its own modules without a template', async () => {
-      const result = await run([mockPost()]);
+      const result = await run();
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', [MOCK_OWN]);
+      expect(result).toHaveProperty('modules', [mockRawPostLatestRef()]);
     });
   });
 });

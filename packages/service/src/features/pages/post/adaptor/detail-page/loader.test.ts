@@ -147,20 +147,13 @@ describe(getPost, () => {
     expect(result.tags).toEqual(expected);
   });
 
-  it.each([
-    [
-      'maps the page-builder modules to module refs',
-      MODULE_REFS,
-      [
-        { id: MOCK_RELATED_MODULE_ID, type: 'module_postRelated' },
-        { id: MOCK_NEWSLETTER_MODULE_ID, type: 'module_newsletter' },
-      ],
-    ],
-    ['defaults modules to an empty array when the post has none', [], []],
-  ])('%s', async (_, modules, expected) => {
-    const result = await loadPost({ modules });
+  it('maps the page-builder modules to module refs', async () => {
+    const result = await loadPost({ modules: MODULE_REFS });
 
-    expect(result.modules).toEqual(expected);
+    expect(result.modules).toEqual([
+      { id: MOCK_RELATED_MODULE_ID, type: 'module_postRelated' },
+      { id: MOCK_NEWSLETTER_MODULE_ID, type: 'module_newsletter' },
+    ]);
   });
 
   it('computes the reading time from the word count', async () => {

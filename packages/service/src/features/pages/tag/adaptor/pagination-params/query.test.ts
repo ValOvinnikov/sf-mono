@@ -29,7 +29,7 @@ describe('tagPaginationParamsQuery', () => {
     ],
     [
       'with no modules and zero posts',
-      [{ slug: MOCK_EMPTY_SLUG, moduleRefs: null, postCount: 0 }],
+      [{ slug: MOCK_EMPTY_SLUG, moduleRefs: [], postCount: 0 }],
     ],
   ])('parses a tag page %s', (_, raw) => {
     expect(() => tagPaginationParamsQuery.parse(raw)).not.toThrow();

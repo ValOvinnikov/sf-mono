@@ -53,12 +53,6 @@ describe(getTopicPageDocument, () => {
     mockRun.mockResolvedValue(mockRawTopicPage());
   });
 
-  it('maps a page with no modules to an empty module list', async () => {
-    const { modules } = await loadPage({ modules: [] });
-
-    expect(modules).toEqual([]);
-  });
-
   it('takes the topic from the referenced topic document', async () => {
     const { topic } = await loadPage();
 

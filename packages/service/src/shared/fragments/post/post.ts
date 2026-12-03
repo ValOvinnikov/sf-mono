@@ -4,7 +4,10 @@ import type {
   TPagePostType,
 } from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
-import { PAGE_MODULES_EXPRESSION } from '@shinefold/service/shared/expressions/module/page-modules';
+import {
+  PAGE_MODULES_EXPRESSION,
+  TEMPLATE_HERO_EXPRESSION,
+} from '@shinefold/service/shared/expressions/module/page-modules';
 import {
   WORD_COUNT_EXPRESSION,
   wordCountParser,
@@ -65,7 +68,7 @@ export const postDetailFragment = q
     seo: sub.field('seo').project(seoFragment).notNull(),
     tags: sub.field('tags[]').deref().project(tagFragment).nullable(true),
     hero: sub.raw<TMaybeNull<TRawModule<THeroModuleType>>>(
-      'template->hero->{_id, _type}',
+      TEMPLATE_HERO_EXPRESSION,
     ),
     modules: sub.raw<TRawModule<TPagePostType>[]>(PAGE_MODULES_EXPRESSION),
   }));

@@ -51,7 +51,7 @@ describe(getPaginationParamsWithPageSizes, () => {
           slug: MOCK_SLUG_D,
           language: EN,
           postCount: MOCK_UNPAGINATED_POST_COUNT,
-          moduleRefs: null,
+          moduleRefs: [],
         },
       ],
       MOCK_TENANT,

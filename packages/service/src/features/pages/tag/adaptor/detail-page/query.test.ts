@@ -2,16 +2,18 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { MOCK_TAG_TITLE } from '@shinefold/service/testing/entities/fixtures';
 import {
-  MOCK_TEMPLATE_REFERENCE,
   mockRawCtaRef,
   mockRawHeroRef,
   mockRawPostLatestRef,
   mockRawTagPage,
   mockSlugPageDocument,
-  mockTemplateLayoutDocuments,
-  mockTemplatedPageDocument,
   mockTranslatedSlugPageDocuments,
 } from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockTemplateLayoutDocuments,
+  mockTemplatedPageDocument,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { mockRawHeadingBlock } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqExpression } from '@shinefold/service/testing/shared/groq';
 

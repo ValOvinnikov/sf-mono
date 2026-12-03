@@ -13,6 +13,11 @@ import {
 } from '@shinefold/service/testing/pages/fixtures';
 import { mockRawLandingPage } from '@shinefold/service/testing/pages/landing-page/fixtures';
 import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockModuleReferences,
+  mockTemplateLayoutDocuments,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
+import {
   mockRawHeadingBlock,
   mockReference,
   mockSlug,
@@ -229,10 +234,14 @@ describe('landingPageQuery', () => {
       const result = await run(
         [
           {
-            ...mockLandingDocument(MOCK_ABOUT_EN_PAGE_ID, EN, MOCK_TEMPLATE_ID),
-            modules: [mockReference(MOCK_CTA_MODULE_ID, { _key: 'a' })],
+            ...mockLandingDocument(MOCK_ABOUT_EN_PAGE_ID, EN),
+            template: MOCK_TEMPLATE_REFERENCE,
+            modules: mockModuleReferences([mockRawCtaRef()]),
           },
-          { _id: MOCK_TEMPLATE_ID, _type: 'template_landing' },
+          ...mockTemplateLayoutDocuments({
+            _type: 'template_landing',
+            modules: [],
+          }),
           mockRawCtaRef(),
         ],
         EN,

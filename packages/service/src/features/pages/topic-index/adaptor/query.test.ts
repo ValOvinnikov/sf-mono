@@ -2,7 +2,6 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
-  MOCK_TEMPLATE_REFERENCE,
   MOCK_TOPIC_INDEX_HEADING,
   mockIndexPageDocument,
   mockRawCtaRef,
@@ -10,9 +9,12 @@ import {
   mockRawPostLatestRef,
   mockRawTaxonomyListRef,
   mockRawTopicIndexPage,
+} from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
   mockTemplatedPageDocument,
   mockTemplateLayoutDocuments,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { mockRawHeadingBlock } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqInLocale } from '@shinefold/service/testing/shared/groq';
 

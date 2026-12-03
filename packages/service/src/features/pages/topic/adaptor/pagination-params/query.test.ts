@@ -35,7 +35,7 @@ describe('topicPaginationParamsQuery', () => {
     ],
     [
       'with no modules and zero posts',
-      [{ slug: MOCK_EMPTY_SLUG, moduleRefs: null, postCount: 0 }],
+      [{ slug: MOCK_EMPTY_SLUG, moduleRefs: [], postCount: 0 }],
     ],
   ])('parses a topic page %s', (_, raw) => {
     expect(() => topicPaginationParamsQuery.parse(raw)).not.toThrow();
