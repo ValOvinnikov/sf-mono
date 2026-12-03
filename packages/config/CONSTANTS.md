@@ -634,7 +634,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
+- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
