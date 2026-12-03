@@ -11,7 +11,7 @@ import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-
 
 const pageTreeFaker = createMockFaker(8479);
 
-export const MOCK_PAGE_TREE_PATH = '/dashboard/content/pages';
+const MOCK_PAGE_TREE_PATH = '/dashboard/content/pages';
 export const MOCK_PAGE_REVISION = 3;
 
 export const mockPageId = () => pageTreeFaker.string.uuid();

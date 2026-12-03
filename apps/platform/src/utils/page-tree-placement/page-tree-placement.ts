@@ -21,7 +21,7 @@ export const findPageRow = (
   id: string,
 ): TMaybeUndefined<TPageTreeRow> => findTrail(forest, id)?.at(-1);
 
-export const pageDepth = (forest: readonly TPageTreeRow[], id: string) =>
+const pageDepth = (forest: readonly TPageTreeRow[], id: string) =>
   findTrail(forest, id)?.length ?? 0;
 
 const subtreeHeight = ({ children }: TPageTreeRow): number =>
