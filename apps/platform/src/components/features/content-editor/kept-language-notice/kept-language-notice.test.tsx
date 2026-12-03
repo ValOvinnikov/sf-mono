@@ -1,6 +1,9 @@
-import type { TContentLanguageState } from '@platform/context/content-language-provider';
 import messages from '@platform/i18n/messages/en.json';
-import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';
+import {
+  keptLanguageTitle,
+  MOCK_KEPT_FRENCH,
+  mockContentLanguageState,
+} from '@platform/testing/content-editor/content-language-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import { screen } from '@platform/testing/custom-render';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -10,31 +13,22 @@ import { KeptLanguageNotice } from './kept-language-notice';
 
 vi.mock('@platform/i18n/navigation');
 
-const { EN, NL, FR } = LOCALE_ISO_CODES;
-const { contentLanguage, languageNames } = messages;
 const SEE_PLANS = messages.contentEditor.media.storage.seePlans;
-const KEPT_FRENCH: Partial<TContentLanguageState> = {
-  offered: [EN, NL, FR],
-  live: [EN, NL],
-  current: FR,
-};
 
-const setup = (canUpgrade = true, overrides = KEPT_FRENCH) =>
+const setup = (canUpgrade = true, overrides = MOCK_KEPT_FRENCH) =>
   renderInContentLanguage(
     <KeptLanguageNotice />,
     mockContentLanguageState({ ...overrides, canUpgrade }),
   );
 
 describe(`<${KeptLanguageNotice.name}/>`, () => {
-  it('warns that a kept language is not live, with the upgrade link for the Owner', () => {
+  it('announces that a kept language is not live, linking the Owner to plans', () => {
     setup();
 
-    const title = screen.getByText(
-      contentLanguage.keptTitle.replace('{language}', languageNames.FR),
-    );
+    const notice = screen.getByRole('status');
     const upgrade = screen.getByRole('link', { name: SEE_PLANS });
 
-    expect(title).toBeVisible();
+    expect(notice).toHaveTextContent(keptLanguageTitle(LOCALE_ISO_CODES.FR));
     expect(upgrade).toHaveAttribute('href', adminRoutes.dashboardUpgrade());
   });
 
@@ -47,9 +41,9 @@ describe(`<${KeptLanguageNotice.name}/>`, () => {
   });
 
   it('says nothing while a live language is chosen', () => {
-    setup(true, { ...KEPT_FRENCH, current: NL });
+    setup(true, { ...MOCK_KEPT_FRENCH, current: LOCALE_ISO_CODES.NL });
 
-    const notice = screen.queryByRole('note');
+    const notice = screen.queryByRole('status');
 
     expect(notice).not.toBeInTheDocument();
   });

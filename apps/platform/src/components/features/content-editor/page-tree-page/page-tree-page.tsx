@@ -1,6 +1,7 @@
-import { ContentLanguageScope } from '@platform/components/features/content-editor/content-language-scope';
 import { PageTreeView } from '@platform/components/features/content-editor/page-tree-view';
+import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
+import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { loadPageTree } from '@platform/server/content-editor/load-page-tree';
 import type { TSearchParam } from '@shinefold/config/types';
 
@@ -19,7 +20,9 @@ export const PageTreePage = async ({
   const tree = await loadPageTree(tenant, listPath);
 
   return (
-    <ContentLanguageScope context={context} language={language}>
+    <ContentLanguageProvider
+      value={resolveContentLanguageState(context, language)}
+    >
       <PageTreeView
         target={{
           tenantId: tenant.id,
@@ -28,6 +31,6 @@ export const PageTreePage = async ({
         }}
         tree={tree}
       />
-    </ContentLanguageScope>
+    </ContentLanguageProvider>
   );
 };

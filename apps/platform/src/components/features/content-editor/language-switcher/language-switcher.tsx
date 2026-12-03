@@ -57,6 +57,7 @@ export const LanguageSwitcher = ({ descriptions }: TLanguageSwitcherProps) => {
       <Menu.Root>
         <Menu.Trigger
           aria-label={label}
+          aria-busy={isPending}
           className={buttonVariants({
             variant: BUTTON_VARIANT.SECONDARY,
             size: SIZE.LG,

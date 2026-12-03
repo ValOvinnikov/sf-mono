@@ -1,15 +1,45 @@
+import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
+import {
+  CONTENT_LIST_SEARCH_PARAM,
+  CONTENT_LIST_STATUS,
+} from '@platform/constants/content-list';
 import type { TContentLanguageState } from '@platform/context/content-language-provider';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import {
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
 
-const ENGLISH_AND_DUTCH = [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL] as const;
+const { EN, NL, FR } = LOCALE_ISO_CODES;
+const MOCK_ENGLISH_AND_DUTCH = [EN, NL] as const;
+const tContentLanguage = makeEnTranslator('contentLanguage');
+const tLanguageNames = makeEnTranslator('languageNames');
+
+export const DUTCH_QUERY = `${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.NL}`;
+export const STATUS_QUERY = `${CONTENT_LIST_SEARCH_PARAM.STATUS}=${CONTENT_LIST_STATUS.DRAFT}`;
+
+export const MOCK_KEPT_FRENCH: Partial<TContentLanguageState> = {
+  offered: [EN, NL, FR],
+  live: [EN, NL],
+  current: FR,
+};
+
+export const languageSwitcherName = (language: TLocaleIsoCode) =>
+  tContentLanguage('switcherLabel', { language: tLanguageNames(language) });
+
+export const keptLanguageTitle = (language: TLocaleIsoCode) =>
+  tContentLanguage('keptTitle', { language: tLanguageNames(language) });
+
+export const ENGLISH_SWITCHER = languageSwitcherName(EN);
 
 export const mockContentLanguageState = (
   overrides: Partial<TContentLanguageState> = {},
 ): TContentLanguageState => ({
-  defaultLanguage: LOCALE_ISO_CODES.EN,
-  offered: ENGLISH_AND_DUTCH,
-  live: ENGLISH_AND_DUTCH,
-  current: LOCALE_ISO_CODES.EN,
+  defaultLanguage: EN,
+  offered: MOCK_ENGLISH_AND_DUTCH,
+  live: MOCK_ENGLISH_AND_DUTCH,
+  current: EN,
   canUpgrade: true,
   ...overrides,
 });

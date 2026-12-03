@@ -24,7 +24,7 @@ export const useLanguageSwitch = () => {
       router.replace(
         withContentLanguageParam(
           href,
-          contentLanguageTag(language, defaultLanguage),
+          contentLanguageTag({ current: language, defaultLanguage }),
         ),
       );
     });

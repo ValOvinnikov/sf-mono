@@ -21,7 +21,6 @@ export const KeptLanguageNotice = () => {
   return (
     <Alert
       type={ALERT_TYPE.WARNING}
-      role="note"
       title={t('keptTitle', { language })}
       description={t('keptDescription', { language })}
       action={

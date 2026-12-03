@@ -12,13 +12,11 @@ import type { ReactNode } from 'react';
 export type TContentListHeaderProps = {
   section: TContentSection;
   actions?: ReactNode;
-  hasLanguageSwitcher?: boolean;
 };
 
 export const ContentListHeader = ({
   section,
   actions,
-  hasLanguageSwitcher = true,
 }: TContentListHeaderProps) => {
   const t = useTranslations('contentEditor');
 
@@ -28,14 +26,10 @@ export const ContentListHeader = ({
         title={contentSectionName(t, section)}
         description={contentSectionDescription(t, section)}
         actions={
-          hasLanguageSwitcher ? (
-            <>
-              <LanguageSwitcher />
-              {actions}
-            </>
-          ) : (
-            actions
-          )
+          <>
+            <LanguageSwitcher />
+            {actions}
+          </>
         }
       />
       <KeptLanguageNotice />

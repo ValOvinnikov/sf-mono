@@ -103,15 +103,19 @@ rest of epic #8390.
 - The choice lives in the address as `?language=<tag>`, the BCP 47 tag
   (`?language=nl`); the default language is never written, and an unknown or
   not offered tag reads as the default. Choosing replaces the address without
-  a history entry and shows a spinner until the page has re-rendered. The page
-  reads the parameter on the server (`ContentLanguageScope`), so the first
-  render is already in that language, and hands the current, default, offered
-  and live languages to the screen through `ContentLanguageProvider`.
-- List row titles, the Pages tree's titles and the topbar's content crumbs
-  keep the parameter; sidebar items do not, so they open in the default
-  language.
-- While a kept language is chosen, a warning sits under the header: "{language}
-  isn't live on your plan", with See plans for the Owner.
+  a history entry, marks the trigger busy and shows a spinner until the page
+  has re-rendered. The page reads the parameter on the server
+  (`resolveContentLanguageState`), so the first render is already in that
+  language, and hands the current, default, offered and live languages to the
+  screen through `ContentLanguageProvider`.
+- Every link a content screen builds keeps the parameter: list row titles, the
+  list's status filter, search and paging, the Pages tree's titles, the More
+  hub's section links, an editor's Back link and the redirects after Move to
+  trash or a trashed changed-elsewhere draft, and the topbar's content crumbs.
+  Sidebar items do not, so they open in the default language.
+- While a kept language is chosen, a warning sits under the header, announced
+  as a status: "{language} isn't live on your plan", with See plans for the
+  Owner.
 - Which documents and values a screen shows for the chosen language is not
   built yet: every screen still shows the default language.
 

@@ -1,12 +1,13 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
-import {
-  CONTENT_LIST_SEARCH_PARAM,
-  CONTENT_LIST_STATUS,
-} from '@platform/constants/content-list';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
-import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';
+import {
+  DUTCH_QUERY,
+  ENGLISH_SWITCHER,
+  languageSwitcherName,
+  mockContentLanguageState,
+  STATUS_QUERY,
+} from '@platform/testing/content-editor/content-language-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import {
   renderWithIntl,
@@ -17,10 +18,7 @@ import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { mockSearchParams } from '@platform/testing/search-params';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import {
-  LOCALE_BCP47_TAGS,
-  LOCALE_ISO_CODES,
-} from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { LanguageSwitcher } from './language-switcher';
@@ -31,14 +29,9 @@ const { EN, NL, FR } = LOCALE_ISO_CODES;
 const { languageNames, languagesSettings, contentLanguage } = messages;
 const MENU_ITEM_RADIO = 'menuitemradio';
 const LIST_PATH = adminRoutes.dashboardContent(CONTENT_SECTION.POSTS);
-const STATUS_QUERY = `${CONTENT_LIST_SEARCH_PARAM.STATUS}=${CONTENT_LIST_STATUS.DRAFT}`;
-const DUTCH_QUERY = `${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.NL}`;
 const MOCK_EXTRA_DESCRIPTION = 'Not translated yet';
 
-const triggerName = (language: string) =>
-  contentLanguage.switcherLabel.replace('{language}', language);
-const ENGLISH_TRIGGER = triggerName(languageNames.EN);
-const DUTCH_TRIGGER = triggerName(languageNames.NL);
+const DUTCH_SWITCHER = languageSwitcherName(NL);
 
 const getItem = (name: string) => screen.getByRole(MENU_ITEM_RADIO, { name });
 
@@ -64,7 +57,7 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
       mockContentLanguageState({ current: NL }),
     );
 
-    const trigger = screen.getByRole('button', { name: DUTCH_TRIGGER });
+    const trigger = screen.getByRole('button', { name: DUTCH_SWITCHER });
 
     expect(trigger).toHaveTextContent(languageNames.NL);
   });
@@ -93,7 +86,7 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
       <LanguageSwitcher descriptions={{ NL: MOCK_EXTRA_DESCRIPTION }} />,
       mockContentLanguageState({ offered: [EN, NL, FR], live: [EN, NL] }),
     );
-    await openMenu(ENGLISH_TRIGGER);
+    await openMenu(ENGLISH_SWITCHER);
 
     const english = getItem(languageNames.EN);
     const dutch = getItem(languageNames.NL);
@@ -112,7 +105,7 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
       <LanguageSwitcher />,
       mockContentLanguageState({ current: NL }),
     );
-    await openMenu(DUTCH_TRIGGER);
+    await openMenu(DUTCH_SWITCHER);
 
     const english = getItem(languageNames.EN);
     await user.click(english);
@@ -126,7 +119,7 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     });
 
     it('lists the offered languages in order and checks the current one', async () => {
-      await openMenu(ENGLISH_TRIGGER);
+      await openMenu(ENGLISH_SWITCHER);
 
       const items = screen.getAllByRole(MENU_ITEM_RADIO);
       const [english, dutch] = items;
@@ -140,7 +133,7 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     });
 
     it('chooses with the keyboard alone', async () => {
-      const trigger = screen.getByRole('button', { name: ENGLISH_TRIGGER });
+      const trigger = screen.getByRole('button', { name: ENGLISH_SWITCHER });
       trigger.focus();
 
       await user.keyboard(USER_EVENT_KEY.ENTER);
@@ -157,8 +150,8 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     });
 
     it('returns focus to the trigger on Escape', async () => {
-      const menu = await openMenu(ENGLISH_TRIGGER);
-      const trigger = screen.getByRole('button', { name: ENGLISH_TRIGGER });
+      const menu = await openMenu(ENGLISH_SWITCHER);
+      const trigger = screen.getByRole('button', { name: ENGLISH_SWITCHER });
 
       await user.keyboard(USER_EVENT_KEY.ESCAPE);
 
@@ -174,7 +167,7 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     });
 
     it('replaces the address with the chosen language, keeping the filters', async () => {
-      await openMenu(ENGLISH_TRIGGER);
+      await openMenu(ENGLISH_SWITCHER);
 
       const dutch = getItem(languageNames.NL);
       await user.click(dutch);

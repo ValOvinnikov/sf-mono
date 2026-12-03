@@ -34,10 +34,7 @@ export const ContentTrashView = ({
 
   return (
     <PageStack>
-      <ContentListHeader
-        section={CONTENT_SECTION.TRASH}
-        hasLanguageSwitcher={false}
-      />
+      <ContentListHeader section={CONTENT_SECTION.TRASH} />
       <DataTableShell
         items={rows}
         ariaLabel={t('title')}

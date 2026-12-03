@@ -3,9 +3,9 @@ import {
   CONTENT_SECTION,
   type TContentSection,
 } from '@platform/constants/content-editor';
-import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
+import { DUTCH_QUERY } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   customRender,
   renderWithIntl,
@@ -15,7 +15,6 @@ import { DocumentCrumbSupplier } from '@platform/testing/document-crumb/document
 import { mockDashboardStudioInnerPath } from '@platform/testing/layout/fixtures';
 import { mockSearchParams } from '@platform/testing/search-params';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { LOCALE_BCP47_TAGS } from '@shinefold/config/constants';
 
 import { DashboardBreadcrumb } from './dashboard-breadcrumb';
 
@@ -33,7 +32,6 @@ const MOCK_OTHER_DOCUMENT_ID = faker.string.uuid();
 const MOCK_DOCUMENT_TITLE = faker.lorem.words(3);
 const MOCK_LINKS_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.LINKS);
 const MOCK_LEFT_LIST_HREF = `${MOCK_LINKS_PATHNAME}?${faker.lorem.slug()}`;
-const DUTCH_QUERY = `${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.NL}`;
 
 const {
   dashboardLabel,

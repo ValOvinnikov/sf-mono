@@ -36,9 +36,6 @@ export const useContentLanguageHref = (href: string): string => {
   const state = useContentLanguage();
 
   return state
-    ? withContentLanguageParam(
-        href,
-        contentLanguageTag(state.current, state.defaultLanguage),
-      )
+    ? withContentLanguageParam(href, contentLanguageTag(state))
     : href;
 };

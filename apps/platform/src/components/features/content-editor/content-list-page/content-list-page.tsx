@@ -1,9 +1,11 @@
-import { ContentLanguageScope } from '@platform/components/features/content-editor/content-language-scope';
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
+import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadAuthorPrompt } from '@platform/server/content/load-author-prompt';
+import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { loadContentList } from '@platform/server/content-editor/load-content-list';
 import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
+import { contentLanguageTag } from '@platform/utils/content-language-param/content-language-param';
 import type {
   TContentListQuery,
   TContentListTarget,
@@ -31,16 +33,21 @@ export const ContentListPage = async ({
     loadContentTrashCount(tenant.id),
     loadAuthorPrompt(context, target),
   ]);
+  const languageState = resolveContentLanguageState(context, language);
 
   return (
-    <ContentLanguageScope context={context} language={language}>
+    <ContentLanguageProvider value={languageState}>
       <ContentListView
         target={target}
-        query={{ ...query, page: list.page }}
+        query={{
+          ...query,
+          page: list.page,
+          language: contentLanguageTag(languageState),
+        }}
         list={list}
         trash={{ count: trashCount, href: trashPath }}
         authorPrompt={authorPrompt}
       />
-    </ContentLanguageScope>
+    </ContentLanguageProvider>
   );
 };
