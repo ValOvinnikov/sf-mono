@@ -1,3 +1,4 @@
+import { LANGUAGE_FIELD } from '@shinefold/config/content-model/fields';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -32,7 +33,7 @@ export async function discardContentDocumentDraft(
       .set({
         draft: null,
         type: sql`${contentDocuments.published}->>'_type'`,
-        language: sql`${contentDocuments.published}->>'language'`,
+        language: sql`${contentDocuments.published}->>${LANGUAGE_FIELD}::text`,
         updatedAt: new Date(),
         updatedBy: userId,
         revision: sql`${contentDocuments.revision} + 1`,
