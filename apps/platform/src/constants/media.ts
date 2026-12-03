@@ -43,6 +43,8 @@ export const MEDIA_LIST_SEARCH_PARAM = {
 } as const;
 
 export const MEDIA_UPLOAD_INPUT_TEST_ID = 'media-upload-input';
+export const MEDIA_REPLACE_INPUT_TEST_ID = 'media-replace-input';
+export const MEDIA_UPLOAD_PERCENT_MAX = 100;
 
 export const MEDIA_UPLOAD_PHASE = {
   UPLOADING: 'UPLOADING',
@@ -65,6 +67,7 @@ export type TMediaAssetRefusal = TValueOf<typeof MEDIA_ASSET_REFUSAL>;
 export const MEDIA_LOG = {
   UPLOAD_REFUSED: 'media.upload_refused',
   UPLOAD_RECORDED: 'media.upload_recorded',
+  FILE_REPLACED: 'media.file_replaced',
   UPLOAD_FAILED: 'media.upload_failed',
   UPLOAD_DELETE_FAILED: 'media.upload_delete_failed',
   FOCAL_POINT_REFUSED: 'media.focal_point_refused',

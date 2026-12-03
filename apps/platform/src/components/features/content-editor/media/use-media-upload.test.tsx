@@ -116,6 +116,7 @@ describe(useMediaUpload, () => {
       MOCK_TENANT_ID,
       MOCK_UPLOADED_URL,
       MOCK_MEDIA_FILENAME,
+      undefined,
     );
     expect(result.current.uploads[0]?.progress).toBe(MOCK_PROGRESS_PERCENT);
     expect(onUploaded).toHaveBeenCalledOnce();

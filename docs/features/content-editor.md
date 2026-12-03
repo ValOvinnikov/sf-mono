@@ -916,8 +916,7 @@ grid or the panel.
   online. The card header shows the shared `SaveStatus`
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
-  another one starts fresh and a pending change is saved on the way out. Alt
-  text and Replace are empty slots for later tickets.
+  another one starts fresh and a pending change is saved on the way out.
 - **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
   `listAssetUsersAction` beside the image. It lists every live document whose
   draft or published copy refers to the image — a trashed one is left out —
@@ -926,6 +925,18 @@ grid or the panel.
   details links to the section itself) and as plain text otherwise, joined
   with the locale's list format. "Not used yet." when there are none; the row
   is left out when the uses could not be read.
+- **Replace** (`media-detail-panel/components/replace-action/`): a secondary
+  button that opens the file chooser for one file and uploads it through
+  `uploadMediaFile`, the grid upload's own per-file step, with the image's id
+  as `replacedAssetId`. `MediaReplaceProvider` holds the state, so while it
+  runs `ReplaceStatus` shows "Uploading… {percent}%", then "Processing…", in
+  place of the focal-point control, and Replace and Delete are held. Success
+  is a `toast.success` "Image replaced." and a refresh: the panel shows the
+  new file, size and dimensions with the same alt text and focal point. A
+  refusal, from the quick check (counting the old file's size as free) or
+  the server, shows its catalogue line in an `Alert` above the image; any
+  other failure is a `toast.error` "Couldn't replace the image. Try again."
+  An archived site offers no Replace.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
   `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
@@ -1008,6 +1019,16 @@ refused (with its catalogue line) or failed.
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
+- **Replace** — the token route and the record action take an optional
+  `replacedAssetId`. `resolveMediaUploadAllowance` loads that image and counts
+  the storage as if its stored file were gone (a starter placeholder's static
+  path counts nothing), and an image no longer live is refused as
+  `UPLOAD_NOT_OURS`. The record action then writes the file through
+  `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
+  and focal point; deletes the old file with `deleteBlobBestEffort` unless it
+  is a placeholder's static path; and tells the site through
+  `revalidateAssetUsers` after the response. An image trashed meanwhile is
+  refused the same way and the new file deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
   `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
@@ -1077,6 +1098,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
+- `apps/platform/src/server/content/media/save-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/media-page-content/`
 - `apps/platform/src/server/content/media/load-media-library.ts`

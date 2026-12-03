@@ -1,3 +1,4 @@
+import { uploadMediaFile } from '@platform/components/features/content-editor/media/upload-media-file';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import {
   CONTENT_DRAFT_RETRY_DELAYS_MS,
@@ -8,8 +9,10 @@ import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor'
 import { FOCAL_POINT_CENTRE } from '@platform/constants/focal-point';
 import {
   MEDIA_ASSET_REFUSAL,
+  MEDIA_REPLACE_INPUT_TEST_ID,
   MEDIA_TRASH_REFUSAL,
 } from '@platform/constants/media';
+import { IMAGE_CONTENT_TYPE, UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { moveAssetToTrashAction } from '@platform/server/content/media/move-asset-to-trash-action';
 import { updateAssetFocalPointAction } from '@platform/server/content/media/update-asset-focal-point-action';
 import {
@@ -25,6 +28,7 @@ import {
   MOCK_MEDIA_UPLOADER_NAME,
   mockMediaImageDetails,
 } from '@platform/testing/media/fixtures';
+import { mockMediaUploadLimits } from '@platform/testing/media/storage';
 import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
@@ -38,6 +42,10 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { MediaDetailPanel } from './media-detail-panel';
 
 vi.mock('@platform/i18n/navigation');
+vi.mock(
+  '@platform/components/features/content-editor/media/upload-media-file',
+  () => ({ uploadMediaFile: vi.fn() }),
+);
 vi.mock('@platform/server/content/media/move-asset-to-trash-action', () => ({
   moveAssetToTrashAction: vi.fn(),
 }));
@@ -52,12 +60,15 @@ const t = makeEnTranslator('contentEditor.media');
 const tFocalPoint = makeEnTranslator('contentEditor.focalPoint');
 const tSaveStatus = makeEnTranslator('contentEditor.saveStatus');
 const tTrash = makeEnTranslator('contentEditor.trash');
+const tUploadErrors = makeEnTranslator('uploadErrors');
 const MOCK_IMAGE = mockMediaImageDetails({ focalX: 0.2, focalY: 0.4 });
 const MOCK_SIZE = formatByteSize(MOCK_IMAGE.sizeBytes, LOCALE_ISO_CODES.EN);
 const MOCK_DATE = formatDate(MOCK_IMAGE.createdAt, LOCALE_ISO_CODES.EN);
 const MOCK_LINKED_USE = mockMediaImageUse();
 const MOCK_UNLINKED_USE = mockMediaImageUse({ href: undefined });
 const DELETE = tTrash('deleteButton');
+const REPLACE = t('replace');
+const MOCK_REPLACE_PERCENT = 40;
 const MOCK_MOVED_POINT = { x: 0.21, y: 0.4 };
 const IMAGE_POINT_TEXT = tFocalPoint('valueText', { x: 20, y: 40 });
 const MOCK_SAVE_TIME = new Date(
@@ -73,6 +84,7 @@ const setup = customRender(MediaDetailPanel, {
   tenantId: MOCK_TENANT_ID,
   image: MOCK_IMAGE,
   uses: [],
+  uploadLimits: mockMediaUploadLimits(),
   isArchived: false,
   gridHref: MOCK_MEDIA_BASE_PATH,
 });
@@ -444,5 +456,127 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
         expect(push).not.toHaveBeenCalled();
       });
     });
+  });
+  describe('Replace', () => {
+    let user: UserEvent;
+    let refresh: ReturnType<typeof mockLocaleRouter>['refresh'];
+
+    const chooseFile = (type: string = IMAGE_CONTENT_TYPE.PNG) => {
+      const input = screen.getByTestId(MEDIA_REPLACE_INPUT_TEST_ID);
+      return user.upload(
+        input,
+        new File([new Uint8Array(1)], MOCK_IMAGE.filename, { type }),
+      );
+    };
+
+    beforeEach(() => {
+      user = userEvent.setup({ applyAccept: false });
+      refresh = mockLocaleRouter().refresh;
+      setup();
+    });
+
+    describe('while the file uploads', () => {
+      beforeEach(async () => {
+        vi.mocked(uploadMediaFile).mockImplementation(({ onProgress }) => {
+          onProgress(MOCK_REPLACE_PERCENT);
+          return new Promise(() => {});
+        });
+        await chooseFile();
+      });
+
+      it('shows its progress in place of the image', () => {
+        const progress = screen.getByText(
+          t('uploading', { percent: MOCK_REPLACE_PERCENT }),
+        );
+        const point = screen.queryByRole('slider');
+
+        expect(progress).toBeVisible();
+        expect(point).not.toBeInTheDocument();
+      });
+
+      it('holds Replace and Delete', () => {
+        const replaceButton = screen.getByRole('button', { name: REPLACE });
+        const deleteButton = screen.getByRole('button', { name: DELETE });
+
+        expect(replaceButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+        expect(deleteButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+      });
+
+      it('uploads it as the image’s new file', () => {
+        expect(uploadMediaFile).toHaveBeenCalledWith(
+          expect.objectContaining({
+            tenantId: MOCK_TENANT_ID,
+            replacedAssetId: MOCK_IMAGE.id,
+          }),
+        );
+      });
+    });
+
+    it('says it is processing once the file is up', async () => {
+      vi.mocked(uploadMediaFile).mockImplementation(({ onProcessing }) => {
+        onProcessing();
+        return new Promise(() => {});
+      });
+
+      await chooseFile();
+      const processing = screen.getByText(t('processingUpload'));
+
+      expect(processing).toBeVisible();
+    });
+
+    it('says the image was replaced and shows the new file', async () => {
+      vi.mocked(uploadMediaFile).mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        asset: { id: MOCK_IMAGE.id, url: MOCK_IMAGE.url },
+      });
+
+      await chooseFile();
+      const toast = await screen.findByText(t('replaced'));
+
+      expect(toast).toBeVisible();
+      expect(refresh).toHaveBeenCalledOnce();
+    });
+
+    it('shows a refusal in the panel and keeps the image', async () => {
+      vi.mocked(uploadMediaFile).mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.STORAGE_FULL,
+      });
+
+      await chooseFile();
+      const alert = await screen.findByRole('alert');
+
+      expect(alert).toHaveTextContent(tUploadErrors('storageFull'));
+      expect(thePoint()).toBeVisible();
+      expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it('refuses a file it cannot take before uploading it', async () => {
+      await chooseFile(MOCK_IMAGE.filename);
+      const alert = await screen.findByRole('alert');
+
+      expect(alert).toHaveTextContent(tUploadErrors('mediaTypeUnsupported'));
+      expect(uploadMediaFile).not.toHaveBeenCalled();
+    });
+
+    it('says the replace failed when the upload fails', async () => {
+      vi.mocked(uploadMediaFile).mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+      });
+
+      await chooseFile();
+      const toast = await screen.findByText(t('replaceFailed'));
+
+      expect(toast).toBeVisible();
+      expect(thePoint()).toBeVisible();
+    });
+  });
+
+  it('offers no Replace on an archived site', () => {
+    setup({ isArchived: true });
+
+    const replaceButton = screen.queryByRole('button', { name: REPLACE });
+
+    expect(replaceButton).not.toBeInTheDocument();
   });
 });

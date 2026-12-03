@@ -54,6 +54,7 @@ export const MediaPageContent = async ({
             tenantId={tenant.id}
             image={openImage}
             uses={uses}
+            uploadLimits={library.uploadLimits}
             isArchived={tenant.isArchived}
             gridHref={mediaGridHref(basePath, listQuery)}
           />

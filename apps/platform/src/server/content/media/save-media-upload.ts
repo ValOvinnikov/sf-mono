@@ -1,0 +1,95 @@
+import 'server-only';
+
+import { MEDIA_LOG } from '@platform/constants/media';
+import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import { deleteBlobBestEffort } from '@platform/server/blob/delete-blob-best-effort';
+import type { TUploadFailure } from '@platform/server/uploads/upload-error';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
+import { ERROR_CODE, type TErrorCode } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { queries } from '@shinefold/db';
+import type { TContentAssetUpload } from '@shinefold/db/queries/content-assets/record-content-asset';
+import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
+import type { TLogContext } from '@shinefold/insight';
+import { errorResult, okResult, type TResult } from '@shinefold/utils';
+import { isUndefined } from '@shinefold/utils/primitives';
+import { after } from 'next/server';
+import { omit } from 'remeda';
+
+import {
+  isStoredMediaFileUrl,
+  type TMediaUploadAllowance,
+} from './media-upload-allowance';
+import { revalidateAssetUsers } from './revalidate-asset-users';
+
+export type TSavedMediaUpload = {
+  asset: Pick<TContentAssetRow, 'id' | 'url'>;
+  replacedUrl: TMaybeUndefined<string>;
+};
+
+type TMediaSaveRefusal = {
+  failure: TUploadFailure;
+  isStoredFileTaken: boolean;
+};
+
+const toSaveRefusal = (error: TErrorCode): TMediaSaveRefusal => ({
+  failure: refusedOutcome(
+    error === ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED
+      ? UPLOAD_REFUSAL.STORAGE_FULL
+      : UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
+  ),
+  isStoredFileTaken: error === ERROR_CODE.DB_URL_ALREADY_RECORDED,
+});
+
+const replaceMediaFile = async (
+  tenantId: string,
+  assetId: string,
+  upload: TContentAssetUpload,
+): Promise<TResult<TSavedMediaUpload, TMediaSaveRefusal>> => {
+  const file = omit(upload, ['createdBy']);
+  const replacedUrl = await queries.contentAssets.replaceContentAssetFile(
+    tenantId,
+    assetId,
+    file,
+  );
+  if (isUndefined(replacedUrl)) {
+    return errorResult(toSaveRefusal(ERROR_CODE.DB_NOT_FOUND));
+  }
+
+  return okResult({ asset: { id: assetId, url: file.url }, replacedUrl });
+};
+
+export const saveMediaUpload = async (
+  { tenantId, storageLimitBytes, replacedAsset }: TMediaUploadAllowance,
+  upload: TContentAssetUpload,
+): Promise<TResult<TSavedMediaUpload, TMediaSaveRefusal>> => {
+  if (replacedAsset) {
+    return replaceMediaFile(tenantId, replacedAsset.id, upload);
+  }
+
+  const recorded = await queries.contentAssets.recordContentAsset(
+    tenantId,
+    upload,
+    storageLimitBytes,
+  );
+  if (!recorded.ok) return errorResult(toSaveRefusal(recorded.error));
+
+  const { id, url } = recorded.data;
+  return okResult({ asset: { id, url }, replacedUrl: undefined });
+};
+
+export const retireReplacedMediaFile = async (
+  tenantId: string,
+  { asset, replacedUrl }: TSavedMediaUpload,
+  logContext: TLogContext,
+): Promise<void> => {
+  if (!replacedUrl) return;
+
+  if (isStoredMediaFileUrl(replacedUrl)) {
+    await deleteBlobBestEffort(replacedUrl, MEDIA_LOG.UPLOAD_DELETE_FAILED, {
+      ...logContext,
+      url: replacedUrl,
+    });
+  }
+  after(() => revalidateAssetUsers(tenantId, asset.id));
+};

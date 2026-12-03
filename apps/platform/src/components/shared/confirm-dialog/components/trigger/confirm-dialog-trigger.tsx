@@ -13,6 +13,7 @@ export type TConfirmDialogTriggerProps = {
   children?: ReactNode;
   variant?: TButtonVariants['variant'];
   disabledReason?: string;
+  isDisabled?: boolean;
   size?: TButtonVariants['size'];
   focusGround?: TButtonVariants['focusGround'];
   ariaLabel?: string;
@@ -23,6 +24,7 @@ export const ConfirmDialogTrigger = ({
   children,
   variant,
   disabledReason,
+  isDisabled = false,
   size,
   focusGround,
   ariaLabel,
@@ -30,7 +32,7 @@ export const ConfirmDialogTrigger = ({
 }: TConfirmDialogTriggerProps) => {
   const { tone } = useConfirmDialogContext();
   const disabledReasonId = useId();
-  const isDisabled = Boolean(disabledReason);
+  const hasDisabledReason = Boolean(disabledReason);
 
   return (
     <>
@@ -43,14 +45,14 @@ export const ConfirmDialogTrigger = ({
             focusGround={focusGround}
             aria-label={ariaLabel}
             title={icon ? ariaLabel : undefined}
-            isAriaDisabled={isDisabled}
-            aria-describedby={isDisabled ? disabledReasonId : undefined}
+            isAriaDisabled={isDisabled || hasDisabledReason}
+            aria-describedby={hasDisabledReason ? disabledReasonId : undefined}
           />
         }
       >
         {icon ? <Icon name={icon} /> : children}
       </AlertDialog.Trigger>
-      {isDisabled && (
+      {hasDisabledReason && (
         <Text id={disabledReasonId} variant="meta">
           {disabledReason}
         </Text>

@@ -3316,6 +3316,9 @@
       "usedOn": "Gebruikt op",
       "notUsedYet": "Nog niet gebruikt.",
       "deleteTitle": "\"{filename}\" verwijderen?",
+      "replace": "Vervangen",
+      "replaced": "Afbeelding vervangen.",
+      "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
       "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },

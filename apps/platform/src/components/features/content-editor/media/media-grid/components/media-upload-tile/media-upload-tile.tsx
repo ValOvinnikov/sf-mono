@@ -5,7 +5,10 @@ import { Button } from '@platform/components/shared/button';
 import { UpgradeLinkButton } from '@platform/components/shared/upgrade-link-button';
 import { UsageMeter } from '@platform/components/shared/usage-meter';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
+import {
+  MEDIA_UPLOAD_PERCENT_MAX,
+  MEDIA_UPLOAD_PHASE,
+} from '@platform/constants/media';
 import { METER_TONE } from '@platform/constants/meter';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { SIZE } from '@shinefold/config';
@@ -14,7 +17,6 @@ import { useTranslations } from 'next-intl';
 
 import { mediaUploadTileVariants } from './media-upload-tile-variants';
 
-const PERCENT_MAX = 100;
 const PROBLEM_PHASES = [MEDIA_UPLOAD_PHASE.REFUSED, MEDIA_UPLOAD_PHASE.FAILED];
 
 export type TMediaUploadTileProps = {
@@ -54,7 +56,7 @@ export const MediaUploadTile = ({
             <span className={message()}>{t('uploading', { percent })}</span>
             <UsageMeter
               value={percent}
-              max={PERCENT_MAX}
+              max={MEDIA_UPLOAD_PERCENT_MAX}
               aria={{ label: filename }}
               tone={METER_TONE.BRAND}
             />

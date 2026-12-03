@@ -1,4 +1,8 @@
-import type { TMediaStorage } from '@platform/server/content/media/media-library-shapes';
+import type {
+  TMediaStorage,
+  TMediaUploadLimits,
+} from '@platform/server/content/media/media-library-shapes';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { BYTES_PER_MB } from '@shinefold/config/constants';
 
 export const MOCK_STORAGE_NOTE_ID = 'storage-note';
@@ -11,5 +15,15 @@ export const mockMediaStorage = (
 ): TMediaStorage => ({
   usedBytes: MOCK_MEDIA_STORAGE_USED_BYTES,
   allowanceBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+  ...overrides,
+});
+
+export const mockMediaUploadLimits = (
+  overrides: Partial<TMediaUploadLimits> = {},
+): TMediaUploadLimits => ({
+  tenantId: MOCK_TENANT_ID,
+  uploadLimitBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+  remainingBytes:
+    MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES - MOCK_MEDIA_STORAGE_USED_BYTES,
   ...overrides,
 });

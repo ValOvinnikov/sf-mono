@@ -1,5 +1,6 @@
 'use client';
 
+import { useMediaReplaceContext } from '@platform/components/features/content-editor/media/media-detail-panel/media-replace-provider';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { MEDIA_TRASH_REFUSAL } from '@platform/constants/media';
 import { useToast } from '@platform/context/toast-provider';
@@ -36,6 +37,7 @@ export const DeleteAction = ({
   const tTrash = useTranslations('contentEditor.trash');
   const toast = useToast();
   const router = useRouter();
+  const { isReplacing } = useMediaReplaceContext();
   const settle = useRef<TMaybeUndefined<() => void>>(undefined);
 
   const describeDisabled = () => {
@@ -67,7 +69,10 @@ export const DeleteAction = ({
 
   return (
     <ConfirmDialog onConfirm={onConfirm} onConfirmed={() => settle.current?.()}>
-      <ConfirmDialog.Trigger disabledReason={describeDisabled()}>
+      <ConfirmDialog.Trigger
+        disabledReason={describeDisabled()}
+        isDisabled={isReplacing}
+      >
         {tTrash('deleteButton')}
       </ConfirmDialog.Trigger>
       <ConfirmDialog.Content
