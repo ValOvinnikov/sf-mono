@@ -18,6 +18,11 @@ code:
   - apps/web/src/utils/build-blog-posting-schema/**
   - apps/web/src/utils/build-post-publish-paths/**
   - apps/web/src/server/revalidate/derive-revalidate-paths/**
+  - apps/platform/src/server/content/link-author-action.ts
+  - apps/platform/src/server/content/load-author-prompt.ts
+  - apps/platform/src/server/content/member-author-fields.ts
+  - apps/platform/src/server/content/publish-new-person.ts
+  - apps/platform/src/components/features/content-editor/author-link-dialog/**
 epics: [2682, 1880]
 ---
 
@@ -31,7 +36,7 @@ A post is an article written in the Studio: a heading and lead, an optional hero
 
 - **Public** — `/blog/{slug}` (`BlogPostPage`). Posts also feed the listing modules on every other page, the site and tag RSS feeds, the sitemap, and the [bookmarks](./bookmarks.md) page.
 - **Studio** — Pages → Blog → Post Page, listed by language. Each post is a translated document; translations of one post are linked through `translation.metadata`.
-- **Platform** — for a site whose content is in Postgres, Content → Posts lists every post with its status (Scheduled for one dated ahead), topic, languages and last update, starts a new post in the site's default language and duplicates one without its address, publish date or summary ([content-editor](./content-editor.md#the-list)). A post opens in the writing-first post editor: title, introduction, address and reading time, and body in one column, its details in a side panel, and the two as Post and Details tabs on phones ([content-editor](./content-editor.md#the-post-editor)). Saving a post keeps the stored summary.
+- **Platform** — for a site whose content is in Postgres, Content → Posts lists every post with its status (Scheduled for one dated ahead), topic, languages and last update, starts a new post in the site's default language and duplicates one without its address, publish date or summary ([content-editor](./content-editor.md#the-list)). A post opens in the writing-first post editor: title, introduction, address and reading time, and body in one column, its details in a side panel, and the two as Post and Details tabs on phones ([content-editor](./content-editor.md#the-post-editor)). Saving a post keeps the stored summary. A new post is credited to the member who starts it: with a linked person (below) "New post" sets the draft's `author` to that person, and the Author field stays editable. A member with no link is first asked "Who are you on this site?" (`AuthorLinkDialog`): one radio group of the site's people (name, and role where it has one) and a last "Add me as" option with a "Your name" input prefilled with the account's name. "Continue" calls `linkAuthorAction`, which stores the link to the chosen person, or creates a person with that name, publishes it at once (a post cannot be published while its author is only a draft) and links that one; an empty name is refused with "Enter the name to show on your posts." and creates nothing. "Not now" and Escape create the post with no author and store nothing, so the next "New post" asks again; the post's Publish is then refused by the required rule, and Fix moves focus to Author. An operator has no membership, so is never asked and starts posts with no author. Duplicate keeps the copied post's author.
 
 ## Data
 
@@ -77,11 +82,13 @@ A post is an article written in the Studio: a heading and lead, an optional hero
 - `apps/web/src/components/pages/blog-post-page/blog-post-page.tsx`
 - `apps/web/src/components/features/post/post-article/post-article.tsx`
 - `apps/web/src/server/revalidate/derive-revalidate-paths/derive-revalidate-paths.ts`, `apps/web/src/utils/build-post-publish-paths/build-post-publish-paths.ts`
+- `apps/platform/src/server/content/link-author-action.ts`, `load-author-prompt.ts`, `member-author-fields.ts`; `apps/platform/src/components/features/content-editor/author-link-dialog/author-link-dialog.tsx`
 
 ## Tests and stories
 
 - Service: `packages/service/src/features/pages/post/**/*.test.ts`, `features/entities/posts/**/*.test.ts`, `post-count.test.ts`, `word-count.test.ts`, `published-posts-in-locale.test.ts`, `post-link.test.ts`, `to-post-card.test.ts`.
 - Web: `blog-post-page.test.tsx`, `blog-post-module-renderer.test.tsx`, `post-article.test.tsx`, `post-breadcrumbs.test.tsx`, `blog-posting-schema.test.tsx`, `bookmark-button-gate.test.tsx`, `get-post-page.test.ts`, `build-post-metadata.test.ts`, `build-post-publish-paths.test.ts`, `derive-revalidate-paths.test.ts`.
+- Platform: `create-content-document-action.test.ts`, `duplicate-content-document-action.test.ts`, `link-author-action.test.ts`, `publish-new-person.test.ts`, `load-author-prompt.test.ts`, `author-link-dialog.test.tsx`, `new-content-action.test.tsx`.
 - Stories: `post-article.stories.tsx`.
 
 ## Related

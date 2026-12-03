@@ -3,6 +3,8 @@ import { PRESET_PICKER_LAYOUT } from '@platform/constants/preset-picker';
 import { DISABLED_AFFORDANCE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import {
+  RADIO_CARD_DOT_CLASSES,
+  RADIO_CARD_NAME_CLASSES,
   SELECTED_CHOICE_CLASSES,
   SELECTED_MARK_FILL_CLASSES,
   UNSELECTED_CHOICE_CLASSES,
@@ -19,13 +21,11 @@ export const presetPickerVariants = tv({
     ],
     footer: ['flex items-start gap-2 px-1 pb-1'],
     footerText: ['flex min-w-0 flex-1 flex-col gap-0.5'],
-    name: ['text-platform-14 font-semibold text-platform-text'],
+    name: [RADIO_CARD_NAME_CLASSES],
     description: [
       'text-platform-12-5 leading-platform-1-4 text-platform-muted',
     ],
-    dot: [
-      'flex size-[18px] shrink-0 items-center justify-center rounded-full border-platform-strong',
-    ],
+    dot: [RADIO_CARD_DOT_CLASSES],
   },
   variants: {
     layout: {

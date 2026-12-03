@@ -12,6 +12,7 @@ import TenantContentListPage from './page';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-list');
+vi.mock('@platform/server/content/load-author-prompt');
 vi.mock('@platform/server/content-editor/load-content-trash');
 
 describe(`<${TenantContentListPage.name}/>`, () => {

@@ -3397,7 +3397,18 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Temporary"
     },
-    "trashLink": "Trash ({count})"
+    "trashLink": "Trash ({count})",
+    "authorLink": {
+      "title": "Who are you on this site?",
+      "description": "Posts you start are credited to this person. You can change the author on any post.",
+      "addMe": "Add me as",
+      "nameLabel": "Your name",
+      "continue": "Continue",
+      "notNow": "Not now",
+      "fieldError": {
+        "NAME_REQUIRED": "Enter the name to show on your posts."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "More actions",

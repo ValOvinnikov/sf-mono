@@ -17,7 +17,7 @@ const onOpenChangeMock = vi.fn();
 const setup = customRender(Dialog, {
   isOpen: true,
   onOpenChange: onOpenChangeMock,
-  title: MOCK_TITLE,
+  heading: { title: MOCK_TITLE },
   footer: <button type="button">{MOCK_FOOTER_LABEL}</button>,
   children: <p>{MOCK_BODY}</p>,
 });
@@ -42,6 +42,13 @@ describe(`<${Dialog.name}/>`, () => {
     expect(dialog).toBeVisible();
     expect(body).toBeVisible();
     expect(footerButton).toBeVisible();
+  });
+
+  it('is described by its description', () => {
+    setup({ heading: { title: MOCK_TITLE, description: MOCK_BODY } });
+    const dialog = screen.getByRole('dialog', { name: MOCK_TITLE });
+
+    expect(dialog).toHaveAccessibleDescription(MOCK_BODY);
   });
 
   it('focuses the first control in its body on open', async () => {

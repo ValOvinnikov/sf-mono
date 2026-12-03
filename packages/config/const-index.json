@@ -9752,6 +9752,14 @@
         "file": "apps/platform/src/constants/asset-upload.ts"
       }
     ],
+    "content.author_link_failed": [
+      {
+        "ref": "AUTHOR_LINK_LOG.LINK_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/author-link",
+        "file": "apps/platform/src/constants/author-link.ts"
+      }
+    ],
     "ACCOUNT": [
       {
         "ref": "AVATAR_VARIANT.ACCOUNT",

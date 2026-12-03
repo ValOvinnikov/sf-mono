@@ -3397,7 +3397,18 @@
       "PERMANENT": "Dauerhaft",
       "TEMPORARY": "Vorübergehend"
     },
-    "trashLink": "Papierkorb ({count})"
+    "trashLink": "Papierkorb ({count})",
+    "authorLink": {
+      "title": "Wer sind Sie auf dieser Website?",
+      "description": "Beiträge, die Sie beginnen, werden dieser Person zugeschrieben. Den Autor können Sie bei jedem Beitrag ändern.",
+      "addMe": "Mich hinzufügen als",
+      "nameLabel": "Ihr Name",
+      "continue": "Weiter",
+      "notNow": "Nicht jetzt",
+      "fieldError": {
+        "NAME_REQUIRED": "Geben Sie den Namen ein, der bei Ihren Beiträgen erscheinen soll."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Weitere Aktionen",
