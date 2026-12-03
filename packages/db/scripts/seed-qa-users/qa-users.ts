@@ -8,6 +8,8 @@ import {
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isDefined } from 'remeda';
 
+export const SEED_QA_USERS_TOOL = 'seed-qa-users';
+
 const QA_EMAIL_DOMAIN = 'shinefold.test';
 
 export type TQaGrant =

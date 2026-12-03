@@ -6,9 +6,9 @@ import {
   fillToContentCeiling,
   removeContentCeilingFill,
 } from './content-ceiling-fill';
+import { SEED_QA_USERS_TOOL as TOOL } from './qa-users';
 import { resolveQaTenantOnPostgres } from './resolve-qa-tenant';
 
-const TOOL = 'seed-qa-users';
 const FILL_FLAG = '--fill-ceiling=';
 const REMOVE_FILL_FLAG = '--remove-ceiling-fill=';
 
