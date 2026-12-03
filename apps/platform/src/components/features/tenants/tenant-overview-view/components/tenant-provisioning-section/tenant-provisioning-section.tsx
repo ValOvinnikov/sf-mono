@@ -26,7 +26,7 @@ export const TenantProvisioningSection = ({
   lockFlags,
   isStudioReinviteUnsent,
 }: TTenantProvisioningSectionProps) => {
-  const { id, archivedAt } = tenant;
+  const { id, archivedAt, contentSource } = tenant;
   const archivedNoticeId = useId();
   const poll = useProvisioningPoll(tenant);
   const { provisioningSteps, provisioningStatus } = poll;
@@ -42,6 +42,7 @@ export const TenantProvisioningSection = ({
       <TenantDetailsPanel
         tenant={tenant}
         fieldLocks={computeTenantFieldLocks(
+          contentSource,
           provisioningSteps,
           provisioningStatus,
           owner,

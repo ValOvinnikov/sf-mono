@@ -5,6 +5,7 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 import {
   buildNewDocument,
   findContentType,
+  LANGUAGE_FIELD,
   type TDocumentType,
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -16,14 +17,15 @@ export const buildNewKindDocument = async (
   type: TDocumentType,
   id: string,
   extraFields: Record<string, unknown> = {},
-): Promise<TContentDocument> =>
-  withKindTemplate(tenant.id, {
-    ...buildNewDocument(
-      type,
-      await buildContentModelContext(tenant),
-      findContentType,
-    ),
+): Promise<TContentDocument> => {
+  const modelContext = await buildContentModelContext(tenant);
+  const hasLanguage = type.fields.some(({ name }) => name === LANGUAGE_FIELD);
+
+  return withKindTemplate(tenant.id, {
+    ...buildNewDocument(type, modelContext, findContentType),
+    ...(hasLanguage && { [LANGUAGE_FIELD]: modelContext.defaultLanguage }),
     ...extraFields,
     _type: type.name,
     _id: id,
   });
+};

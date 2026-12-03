@@ -1,12 +1,12 @@
 import { FIELD_KIND } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
-import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
   PAGES: 'pages',
+  POSTS: 'posts',
   MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',
@@ -21,26 +21,11 @@ export const CONTENT_SECTION = {
 
 export type TContentSection = TValueOf<typeof CONTENT_SECTION>;
 
-export const MORE_CONTENT_SECTIONS = [
-  CONTENT_SECTION.TOPICS,
-  CONTENT_SECTION.TAGS,
-  CONTENT_SECTION.PEOPLE,
-  CONTENT_SECTION.REUSABLE_BLOCKS,
-  CONTENT_SECTION.LINKS,
-  CONTENT_SECTION.REDIRECTS,
-  CONTENT_SECTION.SITE_DETAILS,
-  CONTENT_SECTION.TRASH,
-] as const satisfies readonly TContentSection[];
-
-export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
-  MEMBERSHIP_ROLE.OWNER,
-  MEMBERSHIP_ROLE.EDITOR,
-];
-
 export const CONTENT_DOCUMENT_STATUS = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',
   CHANGED: 'CHANGED',
+  SCHEDULED: 'SCHEDULED',
 } as const;
 
 export type TContentDocumentStatus = TValueOf<typeof CONTENT_DOCUMENT_STATUS>;

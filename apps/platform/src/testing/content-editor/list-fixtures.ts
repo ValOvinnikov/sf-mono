@@ -75,7 +75,7 @@ export const mockContentListPage = (
   overrides: Partial<TContentListPage> = {},
 ): TContentListPage => ({
   rows: [mockContentListEntry()],
-  counts: { ALL: 1, PUBLISHED: 0, DRAFT: 1, CHANGED: 0 },
+  counts: { ALL: 1, PUBLISHED: 0, DRAFT: 1, CHANGED: 0, SCHEDULED: 0 },
   total: 1,
   sectionTotal: 1,
   page: 1,

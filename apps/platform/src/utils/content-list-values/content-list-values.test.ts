@@ -1,6 +1,9 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import { MOCK_REDIRECT_TYPE_NAME } from '@platform/testing/content-editor/redirect-fixtures';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import {
+  POST_PUBLISHED_AT_FIELD,
   REDIRECT_DESTINATION_FIELD,
   REDIRECT_IS_AUTOMATIC_FIELD,
 } from '@shinefold/config/content-model';
@@ -22,6 +25,18 @@ describe(contentListValuesByType, () => {
         copy: CONTENT_COPY.DRAFT,
       },
     });
+  });
+
+  it('asks for a post’s published date from the live copy, and its topic', () => {
+    const values = contentListValuesByType(CONTENT_SECTION.POSTS);
+
+    expect(values[POST_PAGE_TYPE]).toMatchObject({
+      [CONTENT_LIST_VALUE.PUBLISHED_AT]: {
+        path: POST_PUBLISHED_AT_FIELD,
+        copy: CONTENT_COPY.PUBLISHED,
+      },
+    });
+    expect(values[POST_PAGE_TYPE]).toHaveProperty(CONTENT_LIST_VALUE.TOPIC_ID);
   });
 
   it('asks for no values for a section whose list shows none', () => {

@@ -34,11 +34,7 @@ vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./added-page-forest', () => ({ loadAddedPageForest: vi.fn() }));
 vi.mock('./rank-section-pages');
-vi.mock('./kind-template', () => ({
-  withKindTemplate: vi.fn(
-    async (_tenantId: string, document: unknown) => document,
-  ),
-}));
+vi.mock('./kind-template');
 vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
 }));

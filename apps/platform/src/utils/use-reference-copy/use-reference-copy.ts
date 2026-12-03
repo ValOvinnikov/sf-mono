@@ -2,6 +2,7 @@
 
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
@@ -19,7 +20,7 @@ export const useReferenceCopy = (): TReferenceCopy => {
   return {
     kindOf,
     titleOf: ({ title, type }) =>
-      title ?? tEditor('untitled', { type: kindOf(type) }),
+      title ?? untitledContentTitle(tEditor, tModel, type),
     targetName: (types, label) =>
       !hasArrayGotMultipleItems(types) && types[0] ? kindOf(types[0]) : label,
   };

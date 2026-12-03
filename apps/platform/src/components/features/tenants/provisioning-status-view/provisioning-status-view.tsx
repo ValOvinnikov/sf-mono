@@ -12,6 +12,7 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import type { TClientTenant } from '@platform/server/tenants/to-client-tenant';
 import { useProvisioningPoll } from '@platform/utils/use-provisioning-poll/use-provisioning-poll';
+import { useRefreshOnSettle } from '@platform/utils/use-refresh-on-settle/use-refresh-on-settle';
 import { useRelativeTimeTick } from '@platform/utils/use-relative-time-tick/use-relative-time-tick';
 import { useStagedStepStatuses } from '@platform/utils/use-staged-step-statuses/use-staged-step-statuses';
 import { SIZE, type TMaybeUndefined } from '@shinefold/config';
@@ -49,6 +50,7 @@ export const ProvisioningStatusView = ({
     failedStepError,
     errorKind,
   } = useProvisioningPoll(tenant);
+  useRefreshOnSettle(isProvisioningRunning);
   useRelativeTimeTick();
   const { stagedStatuses, isRevealing } =
     useStagedStepStatuses(displayStepStatuses);

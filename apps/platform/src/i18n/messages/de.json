@@ -278,9 +278,12 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Hilfe",
-    "contentMore": "Mehr",
-    "contentPages": "Seiten",
-    "contentMedia": "Medien"
+    "contentSections": {
+      "pages": "Seiten",
+      "posts": "Beiträge",
+      "media": "Medien"
+    },
+    "contentMore": "Mehr"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -469,7 +472,7 @@
   },
   "getStartedCard": {
     "title": "Erste Schritte",
-    "supportingText": "Vier Schritte zu einer Website, die ganz Ihnen gehört",
+    "supportingText": "{total, plural, =2 {Zwei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
     "doneCount": "{done} von {total} erledigt",
     "liveTitle": "Ihre Website ist online",
     "copyAddress": "Adresse kopieren",
@@ -3128,6 +3131,14 @@
   "contentEditor": {
     "moreTitle": "Weitere Inhalte",
     "sections": {
+      "posts": {
+        "name": "Beiträge",
+        "description": "Alles in deinem Blog, das Neueste zuerst.",
+        "newAction": "Neuer Beitrag",
+        "empty": "Noch keine Beiträge.",
+        "noMatches": "Keine Beiträge passen zu „{search}“.",
+        "noFilterMatches": "Keine Beiträge passen zu diesem Filter."
+      },
       "pages": {
         "name": "Seiten",
         "description": "Die festen Seiten deiner Website und die Seiten, die du hinzufügst.",
@@ -3194,12 +3205,14 @@
         "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt."
       }
     },
-    "untitled": "{type} ohne Titel",
+    "untitled": "{typeName, select, page_post {Beitrag ohne Titel} other {{type} ohne Titel}}",
     "status": {
       "DRAFT": "Entwurf",
       "PUBLISHED": "Veröffentlicht",
-      "CHANGED": "Geändert"
+      "CHANGED": "Geändert",
+      "SCHEDULED": "Geplant"
     },
+    "scheduledOn": "Geplant · {date}",
     "saveStatus": {
       "UNSAVED": "Ungespeicherte Änderungen",
       "SAVING": "Wird gespeichert…",
@@ -3258,11 +3271,15 @@
       "ALL": "Alle {count}",
       "PUBLISHED": "Veröffentlicht {count}",
       "DRAFT": "Entwürfe {count}",
-      "CHANGED": "Geändert {count}"
+      "CHANGED": "Geändert {count}",
+      "SCHEDULED": "Geplant {count}"
     },
     "columnTitle": "Titel",
     "columnStatus": "Status",
     "columnKind": "Art",
+    "columnTopic": "Thema",
+    "noTopic": "Noch keins",
+    "sample": "Beispiel",
     "columnLanguages": "Sprachen",
     "columnUpdated": "Aktualisiert",
     "columnActions": "Aktionen",
@@ -3717,23 +3734,23 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -3753,23 +3770,23 @@
           "label": "Übergeordnete Seite"
         },
         "slug": {
-          "label": "Slug"
+          "label": "Adresse"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "sectionNavigation": {
           "label": "Bereichsnavigation"
@@ -3787,18 +3804,84 @@
           "label": "Bereichsnavigation auf dieser Seite anzeigen"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
     "page_post": {
       "title": "Beitrag",
       "fields": {
+        "language": {
+          "label": "Sprache",
+          "options": {
+            "EN": "Englisch",
+            "NL": "Niederländisch",
+            "FR": "Französisch",
+            "DE": "Deutsch",
+            "ES": "Spanisch"
+          }
+        },
         "title": {
           "label": "Titel"
         },
         "slug": {
-          "label": "Slug"
+          "label": "Adresse",
+          "help": "Wo der Beitrag auf deiner Website liegt, aus seinem Titel erstellt."
+        },
+        "headingBlock": {
+          "label": "Überschrift"
+        },
+        "contentAlignment": {
+          "label": "Ausrichtung der Überschrift",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Mittig"
+          }
+        },
+        "heroImage": {
+          "label": "Titelbild",
+          "help": "Wird oben im Beitrag und beim Teilen gezeigt."
+        },
+        "content": {
+          "label": "Inhalt",
+          "help": "Der Text des Beitrags."
+        },
+        "featured": {
+          "label": "Hervorgehoben",
+          "help": "Zeigt diesen Beitrag dort, wo dein Blog Beiträge hervorhebt."
+        },
+        "author": {
+          "label": "Autor",
+          "help": "Die Person, die diesen Beitrag geschrieben hat."
+        },
+        "topic": {
+          "label": "Thema",
+          "help": "Das Hauptthema, unter dem der Beitrag steht."
+        },
+        "tags": {
+          "label": "Schlagwörter",
+          "help": "Helfen Lesern, ähnliche Beiträge zu finden."
+        },
+        "template": {
+          "label": "Vorlage"
+        },
+        "modules": {
+          "label": "Abschnitte nach diesem Beitrag"
+        },
+        "publishedAt": {
+          "label": "Veröffentlichungsdatum",
+          "help": "Bestimmt die Reihenfolge deiner Beiträge und ist das Datum, das Leser sehen."
+        },
+        "sendToSubscribers": {
+          "label": "Bei Veröffentlichung an Abonnenten senden",
+          "help": "Sendet diesen Beitrag bei der ersten Veröffentlichung an deine bestätigten Abonnenten. Spätere Änderungen senden ihn nie erneut."
+        },
+        "postTakeaways": {
+          "label": "Zusammenfassung",
+          "help": "Die kurze Zusammenfassung, die Leser auf der Beitragsseite öffnen."
+        },
+        "seo": {
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -3812,23 +3895,23 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -3842,29 +3925,29 @@
           "label": "Titel"
         },
         "slug": {
-          "label": "Slug"
+          "label": "Adresse"
         },
         "topic": {
           "label": "Thema"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -3878,23 +3961,23 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         },
         "taxonomyList": {
           "label": "Taxonomieliste"
@@ -3911,29 +3994,29 @@
           "label": "Titel"
         },
         "slug": {
-          "label": "Slug"
+          "label": "Adresse"
         },
         "tag": {
           "label": "Schlagwort"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -3947,23 +4030,23 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         },
         "taxonomyList": {
           "label": "Taxonomieliste"
@@ -3980,23 +4063,23 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -4010,17 +4093,17 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "slug": {
-          "label": "Slug"
+          "label": "Adresse"
         },
         "kind": {
           "label": "Art",
@@ -4033,7 +4116,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -4047,23 +4130,23 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "template": {
           "label": "Vorlage"
         },
         "modules": {
-          "label": "Module"
+          "label": "Abschnitte"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -4077,17 +4160,17 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "slug": {
-          "label": "Slug"
+          "label": "Adresse"
         },
         "kind": {
           "label": "Art",
@@ -4101,7 +4184,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
         }
       }
     },
@@ -4115,20 +4198,81 @@
           "label": "Titel"
         },
         "headingBlock": {
-          "label": "Überschriftenblock"
+          "label": "Überschrift"
         },
         "contentAlignment": {
-          "label": "Inhaltsausrichtung",
+          "label": "Ausrichtung der Überschrift",
           "options": {
             "LEFT": "Links",
-            "CENTER": "Zentriert"
+            "CENTER": "Mittig"
           }
         },
         "content": {
           "label": "Inhalt"
         },
         "seo": {
-          "label": "SEO"
+          "label": "Suche und Teilen"
+        }
+      }
+    },
+    "pageHeadingBlock": {
+      "title": "Überschriftenblock",
+      "fields": {
+        "heading": {
+          "label": "Überschrift",
+          "help": "Die Hauptüberschrift, die Leser sehen."
+        },
+        "supportingText": {
+          "label": "Begleittext",
+          "help": "Eine optionale Zeile unter der Überschrift."
+        }
+      }
+    },
+    "postTakeaways": {
+      "title": "Zusammenfassung",
+      "fields": {
+        "summary": {
+          "label": "Inhalt",
+          "help": "Leser sehen genau das. Schreibe Fließtext und nutze eine Liste nur, wo der Beitrag etwas aufzählt."
+        },
+        "generatedAt": {
+          "label": "Erstellt am"
+        },
+        "model": {
+          "label": "Modell"
+        }
+      }
+    },
+    "seo": {
+      "title": "Suche und Teilen",
+      "fields": {
+        "metaTitle": {
+          "label": "Suchtitel",
+          "help": "Der Titel in Suchergebnissen und Browser-Tabs."
+        },
+        "metaDescription": {
+          "label": "Suchbeschreibung",
+          "help": "Die Zusammenfassung unter dem Titel in Suchergebnissen. Ein oder zwei Sätze sind ideal."
+        },
+        "openGraph": {
+          "label": "Vorschau beim Teilen"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Vorschau beim Teilen",
+      "fields": {
+        "ogTitle": {
+          "label": "Titel beim Teilen",
+          "help": "Der Titel, wenn die Seite in sozialen Medien geteilt wird."
+        },
+        "ogDescription": {
+          "label": "Beschreibung beim Teilen",
+          "help": "Die Beschreibung, wenn die Seite in sozialen Medien geteilt wird."
+        },
+        "ogImage": {
+          "label": "Bild beim Teilen",
+          "help": "Das Bild beim Teilen der Seite. 1200×630 px eignet sich am besten."
         }
       }
     },
@@ -4365,47 +4509,8 @@
         }
       }
     },
-    "pageHeadingBlock": {
-      "title": "Überschriftenblock",
-      "fields": {
-        "heading": {
-          "label": "Überschrift"
-        },
-        "supportingText": {
-          "label": "Ergänzender Text"
-        }
-      }
-    },
-    "seo": {
-      "title": "SEO",
-      "fields": {
-        "metaTitle": {
-          "label": "Meta-Titel"
-        },
-        "metaDescription": {
-          "label": "Meta-Beschreibung"
-        },
-        "openGraph": {
-          "label": "Open Graph"
-        }
-      }
-    },
-    "openGraph": {
-      "title": "Open Graph",
-      "fields": {
-        "ogTitle": {
-          "label": "Open-Graph-Titel"
-        },
-        "ogDescription": {
-          "label": "Open-Graph-Beschreibung"
-        },
-        "ogImage": {
-          "label": "Open-Graph-Bild"
-        }
-      }
-    },
-    "template_home": {
-      "title": "Vorlage für die Startseite"
+    "template_post": {
+      "title": "Beitragsvorlage"
     },
     "module_cta": {
       "title": "Handlungsaufforderung"
@@ -4413,14 +4518,20 @@
     "module_newsletter": {
       "title": "Newsletter-Anmeldung"
     },
-    "module_content": {
-      "title": "Inhalt"
+    "module_postRelated": {
+      "title": "Weiterlesen"
     },
     "module_postLatest": {
       "title": "Neueste Beiträge"
     },
     "module_taxonomyList": {
-      "title": "Taxonomieliste"
+      "title": "Themen und Schlagwörter"
+    },
+    "template_home": {
+      "title": "Vorlage für die Startseite"
+    },
+    "module_content": {
+      "title": "Inhalt"
     },
     "module_postFeatured": {
       "title": "Hervorgehobene Beiträge"

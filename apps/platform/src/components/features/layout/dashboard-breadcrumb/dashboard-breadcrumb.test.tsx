@@ -139,16 +139,18 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
     expect(moreItem).not.toBeInTheDocument();
   });
 
-  it('names Media on its own, not under More', () => {
-    vi.mocked(usePathname).mockReturnValueOnce(adminRoutes.dashboardMedia());
+  it('names a sidebar content section on its own, without More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(
+      adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+    );
     setup();
 
-    const mediaItem = screen.getByText(
-      messages.contentEditor.sections.media.name,
+    const postsItem = screen.getByText(
+      messages.contentEditor.sections.posts.name,
     );
     const moreItem = screen.queryByText(more);
 
-    expect(mediaItem).toBeVisible();
+    expect(postsItem).toBeVisible();
     expect(moreItem).not.toBeInTheDocument();
   });
 });

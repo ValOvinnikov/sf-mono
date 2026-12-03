@@ -63,20 +63,24 @@ describe(dashboardNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links Pages, Media then More in a Postgres site’s Content section', () => {
+  it('links Pages, Posts, Media, More for a Postgres site editor', () => {
     const [, content] = dashboardNavSections(
       t,
       EVERY_PLAN_PAGE,
       WITH_CONTENT_EDITOR,
     );
-    const [pages, media, more, ...rest] = content!.items;
+    const [pages, posts, media, more, ...rest] = content!.items;
 
     expect(content!.label).toBe(t('contentSectionLabel'));
-    expect(pages?.label).toBe(t('contentPages'));
+    expect(pages?.label).toBe(t(`contentSections.${CONTENT_SECTION.PAGES}`));
     expect(pages?.href).toBe(
       adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
     );
-    expect(media?.label).toBe(t('contentMedia'));
+    expect(posts?.label).toBe(t(`contentSections.${CONTENT_SECTION.POSTS}`));
+    expect(posts?.href).toBe(
+      adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+    );
+    expect(media?.label).toBe(t(`contentSections.${CONTENT_SECTION.MEDIA}`));
     expect(media?.href).toBe(adminRoutes.dashboardMedia());
     expect(more?.label).toBe(t('contentMore'));
     expect(more?.href).toBe(adminRoutes.dashboardContent(CONTENT_SECTION.MORE));

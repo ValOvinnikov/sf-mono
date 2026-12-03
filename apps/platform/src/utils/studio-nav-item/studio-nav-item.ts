@@ -3,6 +3,8 @@ import type {
   TSidebarNavSection,
 } from '@platform/components/features/layout/sidebar';
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_NAV_SECTIONS } from '@platform/constants/content-nav';
 import type { TTenantNavHrefs } from '@platform/utils/configuration-nav-items/configuration-nav-items';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { isPendingStudioAccess } from '@platform/utils/pending-studio-access/pending-studio-access';
@@ -49,43 +51,34 @@ export const studioNavItem = (
 
 const contentNavItems = (
   t: TLooseTranslator,
-  hrefs: Pick<
-    TTenantNavHrefs,
-    'studio' | 'contentPages' | 'contentMedia' | 'contentMore'
-  >,
+  hrefs: Pick<TTenantNavHrefs, 'studio' | 'content'>,
   { hasStudio, canEditContent = false, studioAccess }: TStudioNav,
 ): TSidebarNavItem[] => {
   if (hasStudio) {
     return [studioNavItem(t, hrefs.studio, studioAccess)];
   }
 
-  return canEditContent
-    ? [
-        {
-          label: t('contentPages'),
-          icon: ICONS.BOOK,
-          href: hrefs.contentPages,
-        },
-        {
-          label: t('contentMedia'),
-          icon: ICONS.CAMERA,
-          href: hrefs.contentMedia,
-        },
-        {
-          label: t('contentMore'),
-          icon: ICONS.LAYERS,
-          href: hrefs.contentMore,
-        },
-      ]
-    : [];
+  if (!canEditContent) {
+    return [];
+  }
+
+  return [
+    ...CONTENT_NAV_SECTIONS.map(({ section, icon }) => ({
+      label: t(`contentSections.${section}`),
+      icon,
+      href: hrefs.content(section),
+    })),
+    {
+      label: t('contentMore'),
+      icon: ICONS.LAYERS,
+      href: hrefs.content(CONTENT_SECTION.MORE),
+    },
+  ];
 };
 
 export const contentNavSections = (
   t: TLooseTranslator,
-  hrefs: Pick<
-    TTenantNavHrefs,
-    'studio' | 'contentPages' | 'contentMedia' | 'contentMore'
-  >,
+  hrefs: Pick<TTenantNavHrefs, 'studio' | 'content'>,
   nav: TStudioNav,
 ): TSidebarNavSection[] => {
   const items = contentNavItems(t, hrefs, nav);

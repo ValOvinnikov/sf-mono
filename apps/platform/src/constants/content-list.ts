@@ -1,4 +1,8 @@
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import {
+  CONTENT_DOCUMENT_STATUS,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
 import { TENANT_REFUSAL, TENANT_VISIBILITY } from '@platform/constants/tenant';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
@@ -17,6 +21,15 @@ export const CONTENT_LIST_FILTER_STATUSES = [
   CONTENT_LIST_STATUS.DRAFT,
   CONTENT_LIST_STATUS.CHANGED,
 ] as const satisfies readonly TContentListStatus[];
+
+export const CONTENT_LIST_SECTION_FILTER_STATUSES: Partial<
+  Record<TEditableContentSection, readonly TContentListStatus[]>
+> = {
+  [CONTENT_SECTION.POSTS]: [
+    ...CONTENT_LIST_FILTER_STATUSES,
+    CONTENT_LIST_STATUS.SCHEDULED,
+  ],
+};
 
 export const CONTENT_LIST_SEARCH_PARAM = {
   STATUS: 'status',
@@ -47,6 +60,7 @@ export const CONTENT_LIST_COLUMN = {
   ADDED: 'ADDED',
   STATUS: 'STATUS',
   KIND: 'KIND',
+  TOPIC: 'TOPIC',
   LANGUAGES: 'LANGUAGES',
   UPDATED: 'UPDATED',
   ACTIONS: DATA_TABLE_COLUMN.ACTIONS,

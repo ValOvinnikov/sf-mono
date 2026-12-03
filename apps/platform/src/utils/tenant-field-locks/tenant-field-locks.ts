@@ -1,10 +1,10 @@
 import { TENANT_FIELD_LOCK_KIND } from '@platform/constants/tenant';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import {
-  CONTENT_SOURCE,
   PROVISIONING_STATE,
   TENANT_PROVISIONING_STEP,
   TENANT_PROVISIONING_STEP_STATUS,
+  type TContentSource,
   type TTenantProvisioningStatus,
   type TTenantProvisioningStep,
 } from '@shinefold/db/constants';
@@ -52,12 +52,13 @@ export const lockAllFields = (
 };
 
 const computeProvisioningFieldLocks = (
+  contentSource: TContentSource,
   steps: TMaybeNull<TTenantProvisioningState>,
   provisioningStatus: TMaybeNull<TTenantProvisioningStatus>,
   owner: TMaybeUndefined<TTenantOwnerMembership>,
 ): TTenantFieldLocks => {
   const state = deriveProvisioningState(
-    CONTENT_SOURCE.SANITY,
+    contentSource,
     provisioningStatus,
     steps,
   );
@@ -101,12 +102,18 @@ export type TTenantFieldLockFlags = {
 };
 
 export const computeTenantFieldLocks = (
+  contentSource: TContentSource,
   steps: TMaybeNull<TTenantProvisioningState>,
   provisioningStatus: TMaybeNull<TTenantProvisioningStatus>,
   owner: TMaybeUndefined<TTenantOwnerMembership>,
   { isPrimaryCustom, isSubscribed }: TTenantFieldLockFlags,
 ): TTenantFieldLocks => {
-  const locks = computeProvisioningFieldLocks(steps, provisioningStatus, owner);
+  const locks = computeProvisioningFieldLocks(
+    contentSource,
+    steps,
+    provisioningStatus,
+    owner,
+  );
 
   return {
     ...locks,

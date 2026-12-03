@@ -40,6 +40,7 @@ import Moon from '@platform/assets/icons/moon.svg';
 import More from '@platform/assets/icons/more.svg';
 import Palette from '@platform/assets/icons/palette.svg';
 import Pause from '@platform/assets/icons/pause.svg';
+import Pen from '@platform/assets/icons/pen.svg';
 import Phone from '@platform/assets/icons/phone.svg';
 import Pin from '@platform/assets/icons/pin.svg';
 import Plus from '@platform/assets/icons/plus.svg';
@@ -117,6 +118,7 @@ export const ICON_REGISTRY = {
   [ICONS.MORE]: More,
   [ICONS.PALETTE]: Palette,
   [ICONS.PAUSE]: Pause,
+  [ICONS.PEN]: Pen,
   [ICONS.PHONE]: Phone,
   [ICONS.PIN]: Pin,
   [ICONS.PLUS]: Plus,

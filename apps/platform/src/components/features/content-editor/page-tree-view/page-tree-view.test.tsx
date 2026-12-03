@@ -14,6 +14,7 @@ import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
@@ -220,5 +221,21 @@ describe(`<${PageTreeView.name}/>`, () => {
 
     expect(grip).not.toBeInTheDocument();
     expect(newPage).not.toBeInTheDocument();
+  });
+
+  it('marks starter pages, and only them, as samples', () => {
+    setup({
+      tree: {
+        site: [],
+        added: [
+          mockPageTreeRow({ id: STARTER_DOCUMENT_IDS.BLOG_ABOUT }),
+          MOCK_CONTACT,
+        ],
+        legal: [],
+      },
+    });
+    const samples = screen.getAllByText(tList('sample'));
+
+    expect(samples).toHaveLength(1);
   });
 });

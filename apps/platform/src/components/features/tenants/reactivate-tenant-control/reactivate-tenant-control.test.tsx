@@ -1,7 +1,7 @@
 import { TENANT_REFUSAL } from '@platform/constants/tenant';
 import { reactivateTenantAction } from '@platform/server/provisioning/reactivate-tenant-action';
 import { customRender, screen, waitFor } from '@platform/testing/custom-render';
-import { mockRouterRefresh } from '@platform/testing/mock-router';
+import { mockRouterPush } from '@platform/testing/mock-router';
 import {
   CONFIRM_TENANT_NAME_LABEL,
   mockClientTenant,
@@ -9,6 +9,7 @@ import {
   MOCK_TENANT_NAME,
   REACTIVATE_TENANT_LABEL,
 } from '@platform/testing/tenants/fixtures';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -31,7 +32,7 @@ const setup = customRender(ReactivateTenantControl, {
 
 describe(`<${ReactivateTenantControl.name}/>`, () => {
   let user: UserEvent;
-  let refresh: ReturnType<typeof mockRouterRefresh>;
+  let pushMock: ReturnType<typeof mockRouterPush>;
 
   const typeTenantNameToConfirm = async () => {
     const openButton = screen.getByRole('button', {
@@ -47,11 +48,10 @@ describe(`<${ReactivateTenantControl.name}/>`, () => {
 
   beforeEach(() => {
     user = userEvent.setup();
-    reactivateTenantActionMock.mockReset();
     reactivateTenantActionMock.mockResolvedValue({
       outcome: ACTION_OUTCOME.SUCCESS,
     });
-    refresh = mockRouterRefresh();
+    pushMock = mockRouterPush();
     setup();
   });
 
@@ -81,7 +81,7 @@ describe(`<${ReactivateTenantControl.name}/>`, () => {
     expect(confirmButton).toBeDisabled();
   });
 
-  it('reactivates with the typed name and refreshes on success', async () => {
+  it("reactivates with the typed name and opens the tenant's setup status on success", async () => {
     await typeTenantNameToConfirm();
 
     const confirmButton = screen.getByRole('button', {
@@ -96,11 +96,13 @@ describe(`<${ReactivateTenantControl.name}/>`, () => {
       { confirm: MOCK_ARCHIVED_TENANT.name },
     );
     await waitFor(() => {
-      expect(refresh).toHaveBeenCalledTimes(1);
+      expect(pushMock).toHaveBeenCalledWith(
+        adminRoutes.tenantProvisioning(MOCK_ARCHIVED_TENANT.id),
+      );
     });
   });
 
-  it('shows the refusal inline and does not refresh when the action fails', async () => {
+  it('shows the refusal inline and stays on the page when the action fails', async () => {
     reactivateTenantActionMock.mockResolvedValue({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: TENANT_REFUSAL.ALREADY_IN_PROGRESS,
@@ -114,6 +116,6 @@ describe(`<${ReactivateTenantControl.name}/>`, () => {
     const refusal = await screen.findByText('Provisioning is already running.');
 
     expect(refusal).toBeVisible();
-    expect(refresh).not.toHaveBeenCalled();
+    expect(pushMock).not.toHaveBeenCalled();
   });
 });

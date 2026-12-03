@@ -58,34 +58,52 @@ rest of epic #8390.
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
-- The sidebar's Content section on a Postgres site holds Pages, Media
-  (`ICONS.CAMERA`) then More, in the expanded sidebar, the collapsed rail and
-  the phone drawer alike; Media keeps its place after Templates and before
-  Navigation as those arrive. A Sanity site keeps its Studio item there
-  instead, and has none of them.
-- More stays the current sidebar item on every content page but Pages, its
-  pages' editors and Media.
+- The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
+  (`PEN`), Media (`CAMERA`) and then More, in the expanded sidebar, the
+  collapsed rail and the phone drawer alike; Media keeps its place after
+  Templates and before Navigation as those arrive. The sections with their own
+  sidebar row are `CONTENT_NAV_SECTIONS` (`constants/content-nav.ts`), in
+  sidebar order. A Sanity site keeps its Studio item there instead, and has
+  none of them.
+- More stays the current sidebar item on every content page except those
+  sections and their editors, where the section's own row is current.
 - The More page lists Topics, Tags, People, Reusable blocks, Links,
-  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
+  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   Dashboard / More / Topics on a section, with More linked, and Dashboard /
-  Pages on Pages and a page's editor, and Dashboard / Media on Media. The operator
+  Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row, and its editors. The operator
   breadcrumb ends the same way after the tenant's name.
 
 ## The list
 
-- Topics, Tags, People, Reusable blocks and Links each list their documents in
-  `ContentListView`: the section's title and description over a "New {type}"
-  action, then a table of Title (a link to the editor), Status, Kind (Reusable
-  blocks only), Languages, Updated and a row menu. Newest update first.
+- Posts, Topics, Tags, People, Reusable blocks and Links each list their
+  documents in `ContentListView`: the section's title and description over a
+  "New {type}" action, then a table of Title (a link to the editor), Status,
+  Kind (Reusable blocks only), Topic (Posts only), Languages, Updated and a row
+  menu. Newest update first.
+- A starter document (its id starts with `STARTER_DOCUMENT_ID_PREFIX`) carries
+  a `brand` "Sample" badge after its title in every list and in the Pages
+  tree, by id alone, so it
+  keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
+  reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+- Status is Draft, Published or Changed; a post with only a published copy
+  whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
+  reading "Scheduled · {day month}". A Changed post never shows Scheduled.
+- A post's Topic is its topic's title (from the draft, else the published
+  copy), read by one more `listContentDocumentRows` call over `blog_topic`;
+  "None yet" in `platform-muted` when it has none. The extra row values a
+  type's list asks for (`publishedAt` from the published copy, `topic._ref`
+  from the current copy) are `CONTENT_LIST_VALUES_BY_TYPE`.
 - New saves a draft with the type's defaults and a new id, then opens its
-  editor. Reusable blocks' New is a menu of FAQ entry, Testimonial and
+  editor. A type with a `language` field starts in the site's default
+  language, so a new post is in it, with Send to subscribers on. Reusable blocks' New is a menu of FAQ entry, Testimonial and
   Feature. Duplicate saves a draft copy of the current content (the draft if
   there is one) with a new id and every address (slug) field dropped, then
-  opens it. A type that exists once or once per language offers neither, and
+  opens it. A post's copy also drops `publishedAt` and `postTakeaways`
+  (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
   the actions refuse it, as they refuse on an archived site.
-- The toolbar's status filter (All, Published, Drafts, Changed, each with its
-  count) and the search over titles live in the address (`?status=`,
+- The toolbar's status filter (All, Published, Drafts, Changed, and
+  Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
   counts follow the search; the filter then narrows the rows.
 - An empty section says "No {type} yet."; a search with no match names the

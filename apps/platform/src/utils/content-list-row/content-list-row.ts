@@ -1,6 +1,8 @@
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
+import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
+import { storedMoment } from '@platform/utils/local-date-time/local-date-time';
 import {
   isLocaleIsoCode,
   LOCALE_ISO_CODES,
@@ -9,6 +11,7 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TContentDocumentListRow } from '@shinefold/db/queries/content-documents/content-document-rows';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows';
+import { isString } from '@shinefold/utils/primitives';
 import { groupByProp, isDefined, sortBy } from 'remeda';
 
 type TListDetails = Pick<
@@ -24,6 +27,8 @@ export type TContentListRow = {
   languages: TLocaleIsoCode[];
   updatedAt: Date;
   href: string;
+  publishedAt?: Date;
+  topicTitle?: string;
 } & Partial<TListDetails>;
 
 export type TContentListLanguages = {
@@ -55,6 +60,7 @@ export const toContentListRows = (
   rows: readonly TListableRow[],
   contentLanguages: TContentListLanguages,
   documentHref: (id: string) => string,
+  topicTitles: Readonly<Record<string, unknown>> = {},
 ): TContentListRow[] => {
   const rowsByGroup = groupByProp(
     rows.filter(({ translationGroupId }) => isDefined(translationGroupId)),
@@ -62,29 +68,40 @@ export const toContentListRows = (
   );
 
   return sortBy(
-    rows.map((row) => ({
-      id: row.id,
-      type: row.type,
-      title: contentTitleText(
-        row.title,
+    rows.map((row) => {
+      const language =
         row.language && isLocaleIsoCode(row.language)
           ? row.language
-          : contentLanguages.defaultLanguage,
-      ),
-      status: contentDocumentStatus(row),
-      languages: rowLanguages(
-        row,
-        row.translationGroupId
-          ? (rowsByGroup[row.translationGroupId] ?? [])
-          : [],
-        contentLanguages,
-      ),
-      updatedAt: row.updatedAt,
-      createdAt: row.createdAt,
-      updatedByName: row.updatedByName,
-      values: row.values,
-      href: documentHref(row.id),
-    })),
+          : contentLanguages.defaultLanguage;
+      const publishedAt = storedMoment(
+        row.values?.[CONTENT_LIST_VALUE.PUBLISHED_AT],
+      );
+      const topicId = row.values?.[CONTENT_LIST_VALUE.TOPIC_ID];
+      const topicTitle = isString(topicId)
+        ? contentTitleText(topicTitles[topicId], language)
+        : undefined;
+
+      return {
+        id: row.id,
+        type: row.type,
+        title: contentTitleText(row.title, language),
+        status: contentDocumentStatus({ ...row, publishedAt }),
+        languages: rowLanguages(
+          row,
+          row.translationGroupId
+            ? (rowsByGroup[row.translationGroupId] ?? [])
+            : [],
+          contentLanguages,
+        ),
+        updatedAt: row.updatedAt,
+        createdAt: row.createdAt,
+        updatedByName: row.updatedByName,
+        values: row.values,
+        href: documentHref(row.id),
+        ...(publishedAt && { publishedAt }),
+        ...(topicTitle && { topicTitle }),
+      };
+    }),
     [({ updatedAt }) => updatedAt.getTime(), 'desc'],
   );
 };

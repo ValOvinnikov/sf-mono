@@ -7,6 +7,7 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { reactivateTenantAction } from '@platform/server/provisioning/reactivate-tenant-action';
 import type { TClientTenant } from '@platform/server/tenants/to-client-tenant';
 import { cardBodyStackClasses } from '@platform/utils/card-body-stack-classes/card-body-stack-classes';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { useTenantLifecycleAction } from '@platform/utils/use-tenant-lifecycle-action/use-tenant-lifecycle-action';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -36,7 +37,7 @@ export const ReactivateTenantControl = ({
           tone={BUTTON_VARIANT.PRIMARY}
           expectedValue={name}
           onConfirm={(confirm) => reactivateTenant(id, { confirm })}
-          onConfirmed={() => router.refresh()}
+          onConfirmed={() => router.push(adminRoutes.tenantProvisioning(id))}
         >
           <ConfirmDialog.Trigger>{t('triggerButton')}</ConfirmDialog.Trigger>
           <ConfirmDialog.Content

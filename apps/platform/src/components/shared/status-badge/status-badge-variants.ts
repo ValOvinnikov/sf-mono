@@ -18,6 +18,9 @@ export const statusBadgeVariants = tv({
       neutral: { root: ['text-platform-muted bg-platform-pill-neutral'] },
       brand: { root: ['text-platform-brand bg-platform-brand-weak'] },
       plan: { root: ['text-platform-brand-strong bg-platform-brand-weak'] },
+      scheduled: {
+        root: ['text-platform-brand-strong bg-platform-surface-head'],
+      },
       growth: {
         root: [
           'h-5 shrink-0 rounded-platform-10 border border-platform-line px-[7px] py-0',
