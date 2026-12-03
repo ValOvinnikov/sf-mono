@@ -3171,6 +3171,14 @@
         "noMatches": "Ningún enlace coincide con «{search}».",
         "noFilterMatches": "Ningún enlace coincide con este filtro."
       },
+      "redirects": {
+        "name": "Redirecciones",
+        "description": "Direcciones antiguas y adónde envían a los lectores.",
+        "newAction": "Nueva redirección",
+        "empty": "Aún no hay redirecciones.",
+        "noMatches": "Ninguna redirección coincide con «{search}».",
+        "noFilterMatches": "Ninguna redirección coincide con este filtro."
+      },
       "site-details": {
         "name": "Detalles del sitio",
         "description": "El nombre, la moneda y la forma de expresar los precios de tu sitio."
@@ -3235,7 +3243,8 @@
       "uploadedOn": "Subida",
       "uploadedBy": "{date}, por {name}",
       "backToMedia": "Volver a Multimedia"
-    }
+    },
+    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar."
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3274,6 +3283,18 @@
       "page_tag": "Página de etiqueta",
       "page_privacyDocument": "Documento de privacidad",
       "page_legalDocument": "Documento legal"
+    },
+    "columnFrom": "Desde",
+    "columnTo": "Hacia",
+    "columnAdded": "Añadida",
+    "prefixAddress": "{address}/…",
+    "automatic": "Automática",
+    "addedAutomatically": "cuando la página cambió de dirección, {date}",
+    "addedBy": "Por {name}, {date}",
+    "readOnly": "Solo lectura",
+    "redirectKinds": {
+      "PERMANENT": "Permanente",
+      "TEMPORARY": "Temporal"
     }
   },
   "contentDocumentForm": {
@@ -3536,6 +3557,43 @@
         "openInNewTab": {
           "label": "Abrir en una pestaña nueva",
           "help": "Abre el enlace en una pestaña nueva en lugar de salir de la página."
+        }
+      }
+    },
+    "redirect": {
+      "title": "Redirección",
+      "fields": {
+        "language": {
+          "label": "Idioma",
+          "help": "El idioma cuyas direcciones cubre esta redirección."
+        },
+        "source": {
+          "label": "Desde",
+          "help": "La dirección antigua, empezando por /."
+        },
+        "destination": {
+          "label": "Hacia",
+          "help": "Adónde se envía a los lectores, empezando por /."
+        },
+        "isPrefix": {
+          "label": "Incluir subpáginas",
+          "help": "También redirige cada dirección bajo la antigua, conservando el resto de la ruta."
+        },
+        "status": {
+          "label": "Tipo",
+          "help": "Permanente indica a los buscadores que la página se ha movido para siempre.",
+          "options": {
+            "PERMANENT": "Permanente",
+            "TEMPORARY": "Temporal"
+          }
+        },
+        "description": {
+          "label": "Notas",
+          "help": "Por qué existe esta redirección. Solo tú lo ves."
+        },
+        "isAutomatic": {
+          "label": "Automática",
+          "help": "Se creó cuando una página publicada cambió de dirección."
         }
       }
     },

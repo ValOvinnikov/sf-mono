@@ -17,7 +17,7 @@ export type TPublishActionProps = {
 };
 
 export const PublishAction = ({ publish }: TPublishActionProps) => {
-  const { status, draftSave, archivedNoticeId, publishContent } =
+  const { status, draftSave, readOnlyNoticeId, publishContent } =
     useContentDocumentForm();
   const t = useTranslations('contentEditor.publish');
   const { isPending, problems, closeProblems, start } = usePublish(
@@ -32,8 +32,8 @@ export const PublishAction = ({ publish }: TPublishActionProps) => {
       <Button
         variant={BUTTON_VARIANT.PRIMARY}
         size={SIZE.LG}
-        isAriaDisabled={!hasDraft || Boolean(archivedNoticeId)}
-        aria-describedby={archivedNoticeId}
+        isAriaDisabled={!hasDraft || Boolean(readOnlyNoticeId)}
+        aria-describedby={readOnlyNoticeId}
         isPending={isPending}
         pendingLabel={t('publishing')}
         onClick={() => void start()}

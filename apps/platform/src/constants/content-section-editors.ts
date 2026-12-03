@@ -1,0 +1,57 @@
+import {
+  CONTENT_SECTION,
+  type TContentSection,
+} from '@platform/constants/content-editor';
+import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
+import { PERSON_TYPE } from '@shinefold/config/constants';
+import type { TValueOf } from '@shinefold/config/utils';
+
+export const CONTENT_EDITOR_VIEW = {
+  STANDARD: 'STANDARD',
+} as const;
+
+type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
+
+export type TContentSectionEditor = {
+  types: readonly string[];
+  view: TContentEditorView;
+  hasListValues?: boolean;
+};
+
+export const CONTENT_SECTION_EDITORS = {
+  [CONTENT_SECTION.PAGES]: {
+    types: PAGE_TREE_TYPES,
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.TOPICS]: {
+    types: ['blog_topic'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.TAGS]: {
+    types: ['blog_tag'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.PEOPLE]: {
+    types: [PERSON_TYPE],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.REUSABLE_BLOCKS]: {
+    types: ['block_faq', 'block_testimonial', 'block_feature'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.LINKS]: {
+    types: ['link'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.REDIRECTS]: {
+    types: ['redirect'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+    hasListValues: true,
+  },
+  [CONTENT_SECTION.SITE_DETAILS]: {
+    types: ['settings_site'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+} as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
+
+export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;

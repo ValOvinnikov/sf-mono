@@ -5,6 +5,7 @@ layers: [platform, db]
 code:
   - apps/platform/src/server/auth/require-content-editor.ts
   - apps/platform/src/constants/content-editor.ts
+  - apps/platform/src/constants/content-section-editors.ts
   - apps/platform/src/utils/can-edit-content/**
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
@@ -15,6 +16,7 @@ code:
   - apps/platform/src/server/content/**
   - apps/platform/src/constants/content-list.ts
   - apps/platform/src/utils/duplicate-content-document/**
+  - apps/platform/src/utils/redirect-list-entry/**
   - apps/platform/src/components/shared/list-search/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**
@@ -63,8 +65,8 @@ rest of epic #8390.
   instead, and has none of them.
 - More stays the current sidebar item on every content page but Pages, its
   pages' editors and Media.
-- The More page lists Topics, Tags, People, Reusable blocks, Links, Site
-  details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
+- The More page lists Topics, Tags, People, Reusable blocks, Links,
+  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   Dashboard / More / Topics on a section, with More linked, and Dashboard /
   Pages on Pages and a page's editor, and Dashboard / Media on Media. The operator
@@ -95,6 +97,15 @@ rest of epic #8390.
   its own language and its translations'.
 - Updated reads "Today, {time}" for today, else the short date, in the
   viewer's time zone once the page has hydrated.
+- Redirects lists its own columns instead of Title, Status and Languages:
+  From (a link to the editor) and To in the mono face, each ending "/…" when
+  the redirect includes sub-pages; Kind (Permanent or Temporary); and Added.
+  Added reads "By {name}, {date}" (the last person to save it and the day it
+  was created), or, for a redirect the site made when a published page
+  moved, an "Automatic" badge and "when the page moved, {date}". An automatic
+  row reads "Read-only" where the row menu would be. A section opts into
+  reading its type's field values for its rows with `hasListValues` in
+  `CONTENT_SECTION_EDITORS`.
 - More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
   rows stack, each value named by its column.
 - The search box is the shared `ListSearch` block, which the tenants list uses
@@ -144,7 +155,7 @@ announced; a refused save puts it back and shows a toast.
 ## The editor
 
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
-  (`apps/platform/src/constants/content-editor.ts`), which also lists each
+  (`apps/platform/src/constants/content-section-editors.ts`), which also lists each
   section's document types. Every section so far opens the standard view,
   `ContentEditorView`; a later section adds its own view by naming it there.
 - The page loads the draft copy where there is one, else the published one. A
@@ -156,6 +167,11 @@ announced; a refused save puts it back and shows a toast.
   More actions slot that renders nothing yet, then Publish. Below `md`
   Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
+- An automatic redirect opens the same way under an info notice, "Made when a
+  published page moved, so old links keep working. It can't be edited.", and
+  never saves a draft. Keeping Delete for it is part of the Delete action,
+  which is not built yet.
+- A language field's options read as language names.
 
 ### Saving
 
@@ -201,8 +217,9 @@ it calls, defaulting to the form's `publishContent`, so an editor that
 publishes a document together with others can pass its own.
 
 - With nothing to publish (a Published document with nothing unsaved) it
-  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site it
-  is `isAriaDisabled` and described by the archived notice.
+  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site or
+  an automatic redirect it is `isAriaDisabled` and described by that
+  read-only notice.
 - Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
   holds autosave, flushes the pending save, shows "Publishing…", then calls
   `publishContentAction` (`server/content/publish-content-action.ts`) at the

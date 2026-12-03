@@ -1,10 +1,10 @@
 import 'server-only';
 
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-editor';
 import {
   CONTENT_DOCUMENT_REFUSAL,
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';

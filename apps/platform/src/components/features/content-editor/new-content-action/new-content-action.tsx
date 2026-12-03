@@ -5,7 +5,7 @@ import { Button } from '@platform/components/shared/button';
 import { Icon } from '@platform/components/shared/icon';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-editor';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';

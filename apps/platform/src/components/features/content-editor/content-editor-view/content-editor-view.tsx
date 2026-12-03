@@ -13,12 +13,19 @@ import { MoreActions } from '@platform/components/features/content-editor/conten
 import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
 import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
+import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
-import type { TContentModelContext } from '@shinefold/config/content-model';
+import { ALERT_TYPE } from '@shinefold/config/constants';
+import {
+  isAutomaticRedirectDocument,
+  type TContentModelContext,
+} from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isString } from '@shinefold/utils/primitives';
+import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
@@ -40,7 +47,14 @@ export const ContentEditorView = ({
   site,
   archivedAt,
 }: TContentEditorViewProps) => {
+  const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
+  const automaticNoticeId = useId();
+  const isAutomatic = isAutomaticRedirectDocument(loaded.document);
+  const readOnlyNoticeId = [
+    archivedAt && archivedNoticeId,
+    isAutomatic && automaticNoticeId,
+  ].find(isString);
   const { root, desktopOnly } = contentEditorViewVariants();
 
   return (
@@ -50,7 +64,7 @@ export const ContentEditorView = ({
       context={context}
       references={references}
       site={site}
-      archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
+      readOnlyNoticeId={readOnlyNoticeId}
     >
       <PageStack className={root()}>
         <PageHeader
@@ -68,6 +82,13 @@ export const ContentEditorView = ({
         />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
+        )}
+        {isAutomatic && (
+          <Alert
+            id={automaticNoticeId}
+            type={ALERT_TYPE.INFO}
+            description={t('automaticRedirectNotice')}
+          />
         )}
         <ContentDocumentForm />
         <PublishBar />
