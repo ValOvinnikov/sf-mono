@@ -1,7 +1,5 @@
-import {
-  MORE_CONTENT_SECTIONS,
-  type TContentSection,
-} from '@platform/constants/content-editor';
+import type { TContentSection } from '@platform/constants/content-editor';
+import { MORE_CONTENT_SECTIONS } from '@platform/constants/content-nav';
 import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';

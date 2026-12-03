@@ -1,5 +1,6 @@
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { Icon } from '@platform/components/shared/icon';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { Text } from '@platform/components/shared/text';
@@ -33,7 +34,7 @@ export const PageTreeLine = ({
   trailing,
 }: TPageTreeLineProps) => {
   const t = useTranslations('pageTree');
-  const { href, address, languages, status, isGuide } = row;
+  const { id, href, address, languages, status, isGuide } = row;
   const classes = pageTreeLineVariants();
 
   return (
@@ -42,6 +43,7 @@ export const PageTreeLine = ({
       <span className={classes.main()}>
         <span className={classes.heading()}>
           <TextLink href={href}>{title}</TextLink>
+          <SampleBadge documentId={id} />
           {isGuide && (
             <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
               {t('guide')}

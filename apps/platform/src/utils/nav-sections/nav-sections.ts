@@ -1,5 +1,4 @@
 import type { TSidebarNavSection } from '@platform/components/features/layout/sidebar';
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { isSuperAdmin } from '@platform/server/auth/is-super-admin';
 import { billingNavItem } from '@platform/utils/billing-nav-item/billing-nav-item';
 import {
@@ -69,9 +68,7 @@ export const tenantNavSections = (
     signIn: adminRoutes.tenantSignIn(tenantId),
     email: adminRoutes.email(tenantId),
     studio: adminRoutes.tenantStudio(tenantId),
-    contentPages: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.PAGES),
-    contentMedia: adminRoutes.tenantMedia(tenantId),
-    contentMore: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
+    content: (section) => adminRoutes.tenantContent(tenantId, section),
     subscribers: adminRoutes.tenantSubscribers(tenantId),
   };
 

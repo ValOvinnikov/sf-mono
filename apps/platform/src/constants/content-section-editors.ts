@@ -3,7 +3,7 @@ import {
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
-import { PERSON_TYPE } from '@shinefold/config/constants';
+import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_EDITOR_VIEW = {
@@ -21,6 +21,10 @@ export type TContentSectionEditor = {
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
     types: PAGE_TREE_TYPES,
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.POSTS]: {
+    types: [POST_PAGE_TYPE],
     view: CONTENT_EDITOR_VIEW.STANDARD,
   },
   [CONTENT_SECTION.TOPICS]: {

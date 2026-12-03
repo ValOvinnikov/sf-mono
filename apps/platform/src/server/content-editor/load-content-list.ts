@@ -1,6 +1,10 @@
 import 'server-only';
 
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import {
+  CONTENT_SECTION_EDITORS,
+  type TEditableContentSection,
+} from '@platform/constants/content-section-editors';
 import { contentTitlePathsByType } from '@platform/utils/content-document-title/content-document-title';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import {
@@ -17,6 +21,25 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { queries } from '@shinefold/db';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { mapToObj } from 'remeda';
+
+const TOPIC_TYPES = CONTENT_SECTION_EDITORS[CONTENT_SECTION.TOPICS].types;
+
+const loadTopicTitles = async (
+  tenantId: string,
+  section: TEditableContentSection,
+): Promise<Record<string, unknown>> => {
+  if (section !== CONTENT_SECTION.POSTS) {
+    return {};
+  }
+
+  const topics = await queries.contentDocuments.listContentDocumentRows(
+    tenantId,
+    contentTitlePathsByType(TOPIC_TYPES),
+  );
+
+  return mapToObj(topics, ({ id, title }) => [id, title]);
+};
 
 export const loadContentList = async (
   tenant: TPlatformTenant,
@@ -30,21 +53,25 @@ export const loadContentList = async (
       tenant.entitlements,
     ),
   };
-  const [rows, locale, tEditor, tModel] = await Promise.all([
+  const [rows, topicTitles, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
       contentTitlePathsByType(CONTENT_SECTION_EDITORS[section].types),
       contentListValuesByType(section),
       contentLanguages,
     ),
+    loadTopicTitles(tenant.id, section),
     getLocale(),
     getTranslations('contentEditor'),
     getTranslations('contentModel'),
   ]);
 
   return toContentListPage(
-    toContentListRows(rows, contentLanguages, (id) =>
-      contentDocumentHref(listPath, id),
+    toContentListRows(
+      rows,
+      contentLanguages,
+      (id) => contentDocumentHref(listPath, id),
+      topicTitles,
     ),
     query,
     {

@@ -1,5 +1,4 @@
 import {
-  CONTENT_LIST_FILTER_STATUSES,
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_STATUS,
   type TContentListStatus,
@@ -11,7 +10,7 @@ import {
   type TPageSlice,
 } from '@platform/utils/pagination/pagination';
 import { LOCALE_BCP47_TAGS, type TLocaleIsoCode } from '@shinefold/config';
-import { mapToObj } from 'remeda';
+import { mapToObj, values } from 'remeda';
 
 export type TContentListPage = TPageSlice<TContentListRow> & {
   counts: Record<TContentListStatus, number>;
@@ -41,7 +40,7 @@ export const toContentListPage = (
 
   return {
     ...slicePage(filtered, page, CONTENT_LIST_PAGE_SIZE),
-    counts: mapToObj(CONTENT_LIST_FILTER_STATUSES, (filterStatus) => [
+    counts: mapToObj(values(CONTENT_LIST_STATUS), (filterStatus) => [
       filterStatus,
       searched.filter(hasStatus(filterStatus)).length,
     ]),

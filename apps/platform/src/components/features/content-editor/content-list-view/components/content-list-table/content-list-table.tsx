@@ -6,7 +6,9 @@ import { Pagination } from '@platform/components/shared/pagination';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_COLUMN,
+  CONTENT_LIST_FILTER_STATUSES,
   CONTENT_LIST_PAGE_SIZE,
+  CONTENT_LIST_SECTION_FILTER_STATUSES,
 } from '@platform/constants/content-list';
 import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
@@ -36,6 +38,7 @@ export const ContentListTable = ({
   const { search } = query;
   const { section, listPath } = target;
   const hasKind = section === CONTENT_SECTION.REUSABLE_BLOCKS;
+  const hasTopic = section === CONTENT_SECTION.POSTS;
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
   const kindColumn = { key: CONTENT_LIST_COLUMN.KIND, label: t('columnKind') };
   const sectionColumns = isRedirects
@@ -49,6 +52,9 @@ export const ContentListTable = ({
         { key: CONTENT_LIST_COLUMN.TITLE, label: t('columnTitle') },
         { key: CONTENT_LIST_COLUMN.STATUS, label: t('columnStatus') },
         ...(hasKind ? [kindColumn] : []),
+        ...(hasTopic
+          ? [{ key: CONTENT_LIST_COLUMN.TOPIC, label: t('columnTopic') }]
+          : []),
         { key: CONTENT_LIST_COLUMN.LANGUAGES, label: t('columnLanguages') },
         { key: CONTENT_LIST_COLUMN.UPDATED, label: t('columnUpdated') },
       ];
@@ -86,7 +92,15 @@ export const ContentListTable = ({
       }
     >
       <DataTableShell.Toolbar>
-        <ContentListToolbar query={query} counts={counts} listPath={listPath} />
+        <ContentListToolbar
+          query={query}
+          counts={counts}
+          statuses={
+            CONTENT_LIST_SECTION_FILTER_STATUSES[section] ??
+            CONTENT_LIST_FILTER_STATUSES
+          }
+          listPath={listPath}
+        />
       </DataTableShell.Toolbar>
       {totalPages > 1 && (
         <DataTableShell.Footer>

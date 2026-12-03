@@ -278,9 +278,12 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Assistance",
     "help": "Aide",
-    "contentMore": "Plus",
-    "contentPages": "Pages",
-    "contentMedia": "Médias"
+    "contentSections": {
+      "pages": "Pages",
+      "posts": "Articles",
+      "media": "Médias"
+    },
+    "contentMore": "Plus"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3128,6 +3131,14 @@
   "contentEditor": {
     "moreTitle": "Plus de contenu",
     "sections": {
+      "posts": {
+        "name": "Articles",
+        "description": "Tout votre blog, du plus récent au plus ancien.",
+        "newAction": "Nouvel article",
+        "empty": "Aucun article pour l’instant.",
+        "noMatches": "Aucun article ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun article ne correspond à ce filtre."
+      },
       "pages": {
         "name": "Pages",
         "description": "Les pages fixes de votre site, et les pages que vous ajoutez.",
@@ -3194,12 +3205,14 @@
         "description": "Éléments supprimés, conservés 30 jours."
       }
     },
-    "untitled": "{type} sans titre",
+    "untitled": "{typeName, select, page_post {Article sans titre} other {{type} sans titre}}",
     "status": {
       "DRAFT": "Brouillon",
       "PUBLISHED": "Publié",
-      "CHANGED": "Modifié"
+      "CHANGED": "Modifié",
+      "SCHEDULED": "Planifié"
     },
+    "scheduledOn": "Planifié · {date}",
     "saveStatus": {
       "UNSAVED": "Modifications non enregistrées",
       "SAVING": "Enregistrement…",
@@ -3258,11 +3271,15 @@
       "ALL": "Tous {count}",
       "PUBLISHED": "Publiés {count}",
       "DRAFT": "Brouillons {count}",
-      "CHANGED": "Modifiés {count}"
+      "CHANGED": "Modifiés {count}",
+      "SCHEDULED": "Planifiés {count}"
     },
     "columnTitle": "Titre",
     "columnStatus": "Statut",
     "columnKind": "Type",
+    "columnTopic": "Thème",
+    "noTopic": "Aucun pour l’instant",
+    "sample": "Exemple",
     "columnLanguages": "Langues",
     "columnUpdated": "Mis à jour",
     "columnActions": "Actions",
@@ -3714,7 +3731,81 @@
       "title": "Page d’atterrissage"
     },
     "page_post": {
-      "title": "Article"
+      "title": "Article",
+      "fields": {
+        "language": {
+          "label": "Langue",
+          "options": {
+            "EN": "Anglais",
+            "NL": "Néerlandais",
+            "FR": "Français",
+            "DE": "Allemand",
+            "ES": "Espagnol"
+          }
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "slug": {
+          "label": "Adresse",
+          "help": "L’endroit où l’article se trouve sur votre site, créé à partir de son titre."
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "heroImage": {
+          "label": "Image de couverture",
+          "help": "Affichée en haut de l’article et lorsqu’il est partagé."
+        },
+        "content": {
+          "label": "Contenu",
+          "help": "Le corps de l’article."
+        },
+        "featured": {
+          "label": "À la une",
+          "help": "Affiche cet article là où votre blog met des articles en avant."
+        },
+        "author": {
+          "label": "Auteur",
+          "help": "La personne qui a écrit cet article."
+        },
+        "topic": {
+          "label": "Thème",
+          "help": "Le thème principal sous lequel l’article est classé."
+        },
+        "tags": {
+          "label": "Mots-clés",
+          "help": "Aident les lecteurs à trouver des articles similaires."
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections après cet article"
+        },
+        "publishedAt": {
+          "label": "Date de publication",
+          "help": "Classe vos articles et c’est la date que voient les lecteurs."
+        },
+        "sendToSubscribers": {
+          "label": "Envoyer aux abonnés à la publication",
+          "help": "Envoie cet article à vos abonnés confirmés lors de sa première publication. Les modifications ultérieures ne le renvoient jamais."
+        },
+        "postTakeaways": {
+          "label": "Résumé",
+          "help": "Le court résumé que les lecteurs ouvrent depuis la page de l’article."
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_postIndex": {
       "title": "Index des articles"
@@ -3745,6 +3836,67 @@
     },
     "page_cookieStatement": {
       "title": "Déclaration relative aux cookies"
+    },
+    "pageHeadingBlock": {
+      "title": "Bloc de titre",
+      "fields": {
+        "heading": {
+          "label": "Titre",
+          "help": "Le titre principal que voient les lecteurs."
+        },
+        "supportingText": {
+          "label": "Texte d’accompagnement",
+          "help": "Une ligne facultative sous le titre."
+        }
+      }
+    },
+    "postTakeaways": {
+      "title": "Résumé",
+      "fields": {
+        "summary": {
+          "label": "Contenu",
+          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère."
+        },
+        "generatedAt": {
+          "label": "Généré le"
+        },
+        "model": {
+          "label": "Modèle"
+        }
+      }
+    },
+    "seo": {
+      "title": "Recherche et partage",
+      "fields": {
+        "metaTitle": {
+          "label": "Titre pour la recherche",
+          "help": "Le titre affiché dans les résultats de recherche et les onglets du navigateur."
+        },
+        "metaDescription": {
+          "label": "Description pour la recherche",
+          "help": "Le résumé affiché sous le titre dans les résultats de recherche. Visez une ou deux phrases."
+        },
+        "openGraph": {
+          "label": "Aperçu de partage"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Aperçu de partage",
+      "fields": {
+        "ogTitle": {
+          "label": "Titre de partage",
+          "help": "Le titre affiché quand la page est partagée sur les réseaux sociaux."
+        },
+        "ogDescription": {
+          "label": "Description de partage",
+          "help": "La description affichée quand la page est partagée sur les réseaux sociaux."
+        },
+        "ogImage": {
+          "label": "Image de partage",
+          "help": "L’image affichée quand la page est partagée. 1200×630 px conviennent le mieux."
+        }
+      }
     },
     "groups": {
       "CONTENT": "Contenu",
@@ -3978,6 +4130,24 @@
           "label": "Logos"
         }
       }
+    },
+    "template_post": {
+      "title": "Modèle d’article"
+    },
+    "module_cta": {
+      "title": "Appel à l’action"
+    },
+    "module_newsletter": {
+      "title": "Inscription à la newsletter"
+    },
+    "module_postRelated": {
+      "title": "À lire aussi"
+    },
+    "module_postLatest": {
+      "title": "Derniers articles"
+    },
+    "module_taxonomyList": {
+      "title": "Thèmes et mots-clés"
     }
   },
   "sortableListField": {

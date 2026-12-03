@@ -3,18 +3,25 @@ import {
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 
-export const contentDocumentStatus = ({
-  hasDraft,
-  hasPublished,
-}: {
+type TContentDocumentCopies = {
   hasDraft: boolean;
   hasPublished: boolean;
-}): TContentDocumentStatus => {
+  publishedAt?: Date;
+};
+
+export const contentDocumentStatus = (
+  { hasDraft, hasPublished, publishedAt }: TContentDocumentCopies,
+  now: Date = new Date(),
+): TContentDocumentStatus => {
   if (!hasPublished) {
     return CONTENT_DOCUMENT_STATUS.DRAFT;
   }
 
-  return hasDraft
-    ? CONTENT_DOCUMENT_STATUS.CHANGED
+  if (hasDraft) {
+    return CONTENT_DOCUMENT_STATUS.CHANGED;
+  }
+
+  return publishedAt && publishedAt > now
+    ? CONTENT_DOCUMENT_STATUS.SCHEDULED
     : CONTENT_DOCUMENT_STATUS.PUBLISHED;
 };

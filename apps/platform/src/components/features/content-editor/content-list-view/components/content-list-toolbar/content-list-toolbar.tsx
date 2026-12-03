@@ -4,7 +4,6 @@ import { ListSearch } from '@platform/components/shared/list-search';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import { Spinner } from '@platform/components/shared/spinner';
 import {
-  CONTENT_LIST_FILTER_STATUSES,
   CONTENT_LIST_SEARCH_INPUT_ID,
   type TContentListStatus,
 } from '@platform/constants/content-list';
@@ -22,12 +21,14 @@ import { contentListToolbarVariants } from './content-list-toolbar-variants';
 export type TContentListToolbarProps = {
   query: TContentListQuery;
   counts: Record<TContentListStatus, number>;
+  statuses: readonly TContentListStatus[];
   listPath: string;
 };
 
 export const ContentListToolbar = ({
   query,
   counts,
+  statuses,
   listPath,
 }: TContentListToolbarProps) => {
   const t = useTranslations('contentList');
@@ -48,7 +49,7 @@ export const ContentListToolbar = ({
         {isPending && <Spinner label={t('loading')} size={SIZE.SM} />}
         <SegmentedControl<TContentListStatus>
           aria={{ label: t('columnStatus') }}
-          options={CONTENT_LIST_FILTER_STATUSES.map((value) => ({
+          options={statuses.map((value) => ({
             value,
             label: t(`status.${value}`, { count: counts[value] }),
           }))}

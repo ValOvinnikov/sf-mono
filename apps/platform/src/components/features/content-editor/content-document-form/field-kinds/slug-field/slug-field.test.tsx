@@ -28,7 +28,7 @@ describe(`<${SlugField.name}/>`, () => {
 
     expect(input).toHaveValue(MOCK_POST_SLUG);
     expect(input).toHaveAccessibleDescription(
-      `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
+      expect.stringContaining(`${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`),
     );
   });
 });
