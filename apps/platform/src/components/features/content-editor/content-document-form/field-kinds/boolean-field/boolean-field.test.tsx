@@ -1,7 +1,7 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { customRender, screen } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { field } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent from '@testing-library/user-event';
 
 import { BooleanField } from './boolean-field';

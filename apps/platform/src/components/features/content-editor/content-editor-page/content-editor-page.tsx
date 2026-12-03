@@ -14,7 +14,9 @@ import { loadContentDocumentAction } from '@platform/server/content/load-content
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
+import { readPostSendStatusAction } from '@platform/server/content/read-post-send-status-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { sendPostNowAction } from '@platform/server/content/send-post-now-action';
 import { unpublishContentAction } from '@platform/server/content/unpublish-content-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -104,7 +106,15 @@ export const ContentEditorPage = async ({
   const { view } = CONTENT_SECTION_EDITORS[section];
 
   if (view === CONTENT_EDITOR_VIEW.POST) {
-    return <PostEditorView {...viewProps} />;
+    return (
+      <PostEditorView
+        {...viewProps}
+        newsletter={{
+          readStatus: readPostSendStatusAction.bind(null, id, documentId),
+          sendNow: sendPostNowAction.bind(null, id, documentId),
+        }}
+      />
+    );
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {

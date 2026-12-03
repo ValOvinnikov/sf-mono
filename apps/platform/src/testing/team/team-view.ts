@@ -2,7 +2,6 @@ import {
   mockMembership,
   mockViewer,
 } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_INVITE_ID,
   MOCK_JOINED_AT,
@@ -18,6 +17,7 @@ import type {
   TTeamViewModel,
 } from '@platform/utils/team-view-model/team-view-model';
 import { STUDIO_ACCESS, TENANT_PLAN } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 
 const teamViewFaker = createMockFaker(7169);

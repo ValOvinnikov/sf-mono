@@ -5,8 +5,8 @@ import {
   NEWSLETTER_SEND_STATUS_REFUSAL,
   routes,
 } from '@shinefold/config';
+import { mockNewsletterPostSendStatus } from '@shinefold/config/testing/newsletter-post-send-status';
 import { MOCK_FETCH_ERROR } from '@shinefold/studio/testing/mock-fetch-error';
-import { mockNewsletterPostSendStatus } from '@shinefold/studio/testing/newsletter-post-send-status';
 
 import {
   readNewsletterPostSendStatus,

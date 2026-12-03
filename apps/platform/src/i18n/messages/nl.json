@@ -6630,6 +6630,53 @@
     "searchAndSharing": "Zoeken en delen",
     "layout": "Opmaak"
   },
+  "postNewsletter": {
+    "title": "Nieuwsbrief",
+    "switchDescription": "Mailt dit bericht naar {count, plural, =0 {je bevestigde abonnees} one {je # bevestigde abonnee} other {je # bevestigde abonnees}} als het voor het eerst wordt gepubliceerd. Latere wijzigingen sturen het nooit opnieuw.",
+    "lock": {
+      "NOT_IN_PLAN": "Berichten naar abonnees mailen hoort bij Growth.",
+      "SITE_INACTIVE": "Deze site is opgeschort, dus berichten worden niet gemaild.",
+      "NEWSLETTER_OFF": "De nieuwsbrief staat uit voor deze site. Zet hem aan bij Functies.",
+      "SENDING_OFF": "Berichten mailen staat uit voor deze site. Zet het aan bij Abonnees."
+    },
+    "seePlans": "Abonnementen bekijken",
+    "status": {
+      "checking": "Controleren of dit bericht wordt gemaild…",
+      "readFailed": "Kon niet controleren of dit bericht is gemaild.",
+      "sent": "<strong>Gemaild</strong> naar {count, plural, one {# abonnee} other {# abonnees}} op {date}.",
+      "scheduled": "<strong>Ingepland</strong> — wordt gemaild op {date}.",
+      "sending": "Bezig met verzenden… tot nu toe {sent, number} van {recipients, number}.",
+      "failedBeforeAny": "<strong>Niet gemaild</strong> — het verzenden mislukte voordat er een e-mail uitging.",
+      "failedPartWay": "Het verzenden mislukte na {sent, number} van {recipients, number} — de rest is niet gemaild.",
+      "skipped": {
+        "OVER_SUBSCRIBER_BAND": "<strong>Niet gemaild.</strong> Het verzenden is gepauzeerd — je site is over de grens van {bandCeiling, number} abonnees gegaan. Zodra je weer binnen je grens zit, kun je het versturen met E-mails versturen.",
+        "OVER_MONTHLY_ALLOWANCE": "<strong>Niet gemaild.</strong> Het verzenden is gepauzeerd — de e-mails van deze maand zijn op. Zodra het tegoed het dekt, kun je het versturen met E-mails versturen.",
+        "SITE_PAUSED": "<strong>Niet gemaild.</strong> Het verzenden is gepauzeerd voor deze site.",
+        "REPUTATION_STOP": "<strong>Niet gemaild.</strong> Het verzenden is gepauzeerd omdat te veel e-mails onbestelbaar waren of als spam zijn gemarkeerd.",
+        "SITE_INACTIVE": "<strong>Niet gemaild.</strong> Deze site is opgeschort, dus berichten worden niet gemaild.",
+        "NEWSLETTER_OFF": "<strong>Niet gemaild</strong> — de nieuwsbrief staat uit bij Functies.",
+        "SENDING_OFF": "<strong>Niet gemaild</strong> — verzenden stond uit toen dit werd gepubliceerd.",
+        "NOT_IN_PLAN": "<strong>Niet gemaild</strong> — de nieuwsbrief zat niet in je abonnement toen dit werd gepubliceerd."
+      }
+    },
+    "link": {
+      "openSubscribers": "Abonnees openen",
+      "openFeatures": "Functies openen",
+      "turnOnInSubscribers": "Zet het aan bij Abonnees"
+    },
+    "sendEmails": "E-mails versturen",
+    "sendingEmails": "E-mails versturen…",
+    "disabled": {
+      "NEWSLETTER_OFF": "Zet de nieuwsbrief aan bij Functies om dit te versturen.",
+      "SENDING_OFF": "Zet berichten mailen aan bij Abonnees om dit te versturen.",
+      "OVER_BAND": "Je site zit boven de grens van {bandCeiling, number} abonnees.",
+      "OVER_MONTH": "Hiervoor zijn {emailsNeeded, number} e-mails nodig en er zijn er tot {date} nog {emailsLeft, number} over."
+    },
+    "confirmTitle": "Dit bericht mailen naar {count, plural, one {# abonnee} other {# abonnees}}?",
+    "confirmBody": "Dit gebruikt {count, number} van de {left, number} e-mails die deze maand over zijn. Het wordt één keer verstuurd en kan niet opnieuw worden verstuurd.",
+    "startedToast": "Versturen naar {count, plural, one {# abonnee} other {# abonnees}}.",
+    "refusedToast": "Dit bericht kan nu niet worden verstuurd."
+  },
   "inPlaceDocument": {
     "loading": "Wordt geopend…",
     "loadFailed": "Kon niet worden geopend.",

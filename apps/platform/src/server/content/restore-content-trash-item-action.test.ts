@@ -17,7 +17,6 @@ import {
   mockContentEditorContext,
   mockEditorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -27,6 +26,7 @@ import {
   ERROR_CODE,
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';

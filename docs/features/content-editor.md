@@ -293,8 +293,10 @@ and Publish as the standard view, laid out in two columns.
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured),
-  Organise (author, topic, tags, cover image), the Summary and Newsletter
-  cards (empty for now), then Search and sharing (`seo`) and Layout
+  Organise (author, topic, tags, cover image), the Summary card (empty for
+  now), the Newsletter card (the `sendToSubscribers` switch, the post's send
+  status and Send emails; `docs/features/newsletter.md`), then Search and
+  sharing (`seo`) and Layout
   (`contentAlignment`), both folded until Show. `template` and `modules` are
   not shown yet.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
@@ -610,7 +612,12 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   handler; `useContentDocumentForm` reads them. `ContentField` renders one
   field by its path, with its label, help, problem, hidden, read-only and lock
   rules, and the form renders every field through it, so a view that places
-  fields itself behaves the same.
+  fields itself behaves the same. A view that knows more than the content
+  model may pass `hint` and `lockReason`, which replace the model's help and
+  come before its lock (the post's Newsletter card does, with the subscriber
+  count and the reason sending is off). The provider also counts the
+  document's publishes in this session (`publishCount`) for a card that
+  re-reads what a publish starts.
 - `isHidden` and `isReadOnly` are evaluated on every change; a hidden field
   keeps its value.
 - A switch reveals the fields that depend on it: a sibling in the same card

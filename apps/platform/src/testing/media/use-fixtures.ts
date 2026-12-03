@@ -1,8 +1,8 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type { TMediaImageUse } from '@platform/server/content/media/media-library-shapes';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentAssetUse } from '@shinefold/db/queries/content-assets/list-content-asset-uses/list-content-asset-uses';
 
 const useFaker = createMockFaker(8453);

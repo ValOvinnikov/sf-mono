@@ -6630,6 +6630,53 @@
     "searchAndSharing": "Suche und Teilen",
     "layout": "Layout"
   },
+  "postNewsletter": {
+    "title": "Newsletter",
+    "switchDescription": "Sendet diesen Beitrag bei der ersten Veröffentlichung an {count, plural, =0 {deine bestätigten Abonnenten} one {deinen # bestätigten Abonnenten} other {deine # bestätigten Abonnenten}}. Spätere Änderungen senden ihn nie erneut.",
+    "lock": {
+      "NOT_IN_PLAN": "Beiträge an Abonnenten zu senden ist im Growth-Tarif enthalten.",
+      "SITE_INACTIVE": "Diese Website ist gesperrt, daher werden keine Beiträge versendet.",
+      "NEWSLETTER_OFF": "Der Newsletter ist für diese Website ausgeschaltet. Schalte ihn unter Funktionen ein.",
+      "SENDING_OFF": "Das Versenden von Beiträgen ist für diese Website ausgeschaltet. Schalte es unter Abonnenten ein."
+    },
+    "seePlans": "Tarife ansehen",
+    "status": {
+      "checking": "Es wird geprüft, ob dieser Beitrag versendet wird …",
+      "readFailed": "Es konnte nicht geprüft werden, ob dieser Beitrag versendet wurde.",
+      "sent": "<strong>Versendet</strong> an {count, plural, one {# Abonnenten} other {# Abonnenten}} am {date}.",
+      "scheduled": "<strong>Geplant</strong> — wird am {date} versendet.",
+      "sending": "Wird versendet … bisher {sent, number} von {recipients, number}.",
+      "failedBeforeAny": "<strong>Nicht versendet</strong> — der Versand ist fehlgeschlagen, bevor eine E-Mail verschickt wurde.",
+      "failedPartWay": "Der Versand ist nach {sent, number} von {recipients, number} fehlgeschlagen — die übrigen wurden nicht angeschrieben.",
+      "skipped": {
+        "OVER_SUBSCRIBER_BAND": "<strong>Nicht versendet.</strong> Der Versand wurde pausiert — deine Website hat ihre Stufe von {bandCeiling, number} Abonnenten überschritten. Sobald du wieder innerhalb deiner Stufe bist, kannst du ihn mit „E-Mails senden“ versenden.",
+        "OVER_MONTHLY_ALLOWANCE": "<strong>Nicht versendet.</strong> Der Versand wurde pausiert — die E-Mails dieses Monats sind aufgebraucht. Sobald das Kontingent reicht, kannst du ihn mit „E-Mails senden“ versenden.",
+        "SITE_PAUSED": "<strong>Nicht versendet.</strong> Der Versand ist für diese Website pausiert.",
+        "REPUTATION_STOP": "<strong>Nicht versendet.</strong> Der Versand wurde pausiert, weil zu viele E-Mails unzustellbar waren oder als Spam markiert wurden.",
+        "SITE_INACTIVE": "<strong>Nicht versendet.</strong> Diese Website ist gesperrt, daher werden keine Beiträge versendet.",
+        "NEWSLETTER_OFF": "<strong>Nicht versendet</strong> — der Newsletter ist unter Funktionen ausgeschaltet.",
+        "SENDING_OFF": "<strong>Nicht versendet</strong> — der Versand war bei der Veröffentlichung ausgeschaltet.",
+        "NOT_IN_PLAN": "<strong>Nicht versendet</strong> — der Newsletter war bei der Veröffentlichung nicht in deinem Tarif enthalten."
+      }
+    },
+    "link": {
+      "openSubscribers": "Abonnenten öffnen",
+      "openFeatures": "Funktionen öffnen",
+      "turnOnInSubscribers": "Unter Abonnenten einschalten"
+    },
+    "sendEmails": "E-Mails senden",
+    "sendingEmails": "E-Mails werden gesendet …",
+    "disabled": {
+      "NEWSLETTER_OFF": "Schalte den Newsletter unter Funktionen ein, um dies zu senden.",
+      "SENDING_OFF": "Schalte das Versenden von Beiträgen unter Abonnenten ein, um dies zu senden.",
+      "OVER_BAND": "Deine Website liegt über ihrer Stufe von {bandCeiling, number} Abonnenten.",
+      "OVER_MONTH": "Dafür werden {emailsNeeded, number} E-Mails benötigt, und bis zum {date} sind noch {emailsLeft, number} übrig."
+    },
+    "confirmTitle": "Diesen Beitrag an {count, plural, one {# Abonnenten} other {# Abonnenten}} senden?",
+    "confirmBody": "Das verbraucht {count, number} der {left, number} E-Mails, die diesen Monat noch übrig sind. Er wird einmal gesendet und kann nicht erneut gesendet werden.",
+    "startedToast": "Wird an {count, plural, one {# Abonnenten} other {# Abonnenten}} gesendet.",
+    "refusedToast": "Dieser Beitrag kann gerade nicht gesendet werden."
+  },
   "inPlaceDocument": {
     "loading": "Wird geöffnet…",
     "loadFailed": "Konnte nicht geöffnet werden.",

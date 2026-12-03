@@ -55,12 +55,12 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { TITLE_FIELD } from '@shinefold/config/content-model/fields';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';

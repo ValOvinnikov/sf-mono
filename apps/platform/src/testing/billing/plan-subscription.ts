@@ -1,6 +1,6 @@
 import { MILLISECONDS_PER_SECOND } from '@platform/constants/billing';
 import { toStripeTime } from '@platform/server/billing/stripe-time';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type Stripe from 'stripe';
 
 const planChangeFaker = createMockFaker(7333);

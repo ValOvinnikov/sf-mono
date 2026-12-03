@@ -4,7 +4,7 @@ import {
   MOCK_STRIPE_PROMOTION_CODE,
   MOCK_STRIPE_PROMOTION_CODE_ID,
 } from '@platform/testing/billing/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import {
   BILLING_CURRENCY,
   STRIPE_PRICE_LOOKUP_KEY,

@@ -5,28 +5,15 @@ import { LOOK_FOLLOW_TARGET } from '@platform/constants/look-follow';
 import { LOOK_ROW, type TLookRow } from '@platform/constants/look-row';
 import { PREVIEW_FRAME_STATUS_TEST_ID } from '@platform/constants/preview';
 import { SAMPLE_HEADER_BAR_TEST_ID } from '@platform/constants/sample-header';
-import messages from '@platform/i18n/messages/en.json';
 import { screen } from '@platform/testing/custom-render';
+import { makeEnMarkupLine } from '@platform/testing/en-translator';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import {
   type TLookFollowTarget,
   toLookFollowTarget,
 } from '@platform/utils/look-follow-target/look-follow-target';
-import { LOCALE_ISO_CODES } from '@shinefold/config';
-import { createTranslator } from 'next-intl';
 
-const tFollow = createTranslator({
-  locale: LOCALE_ISO_CODES.EN,
-  messages,
-  namespace: 'lookFollow',
-});
-
-type TFollowLineKey = Parameters<typeof tFollow.markup>[0];
-
-export const followLine = (
-  key: TFollowLineKey,
-  values: Record<string, string | number> = {},
-) => tFollow.markup(key, { ...values, strong: (chunks: string) => chunks });
+export const followLine = makeEnMarkupLine('lookFollow');
 
 const MOCK_MEASURED_EDGE = 40;
 const MOCK_MEASURED_SIZE = {
