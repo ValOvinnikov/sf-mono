@@ -628,7 +628,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-draft-save` — `apps/platform/src/constants/content-draft-save.ts`
 
-- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`
+- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`, `NESTED_GUIDE`
 - **CONTENT_DRAFT_SAVE_STATE**: `SAVED`, `UNSAVED`, `SAVING`, `FAILED`
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`

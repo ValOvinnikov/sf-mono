@@ -10458,6 +10458,14 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       }
     ],
+    "NESTED_GUIDE": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NESTED_GUIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
     "SAVED": [
       {
         "ref": "CONTENT_DRAFT_SAVE_STATE.SAVED",
