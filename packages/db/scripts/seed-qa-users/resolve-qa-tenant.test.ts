@@ -53,10 +53,9 @@ describe(resolveQaTenant, () => {
       MOCK_OWNER_EMAIL,
     );
 
-    const { owner, ownerEmail } = await resolveQaTenant(tenant().primaryDomain);
+    const { owner } = await resolveQaTenant(tenant().primaryDomain);
 
     expect(owner.id).toBe(userId);
-    expect(ownerEmail).toBe(MOCK_OWNER_EMAIL);
   });
 
   it('refuses a tenant with no owner, naming it', async () => {

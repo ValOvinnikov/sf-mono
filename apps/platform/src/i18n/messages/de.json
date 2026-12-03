@@ -39,7 +39,8 @@
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
     "contentList": "Inhalte",
-    "contentSiteDetails": "Website-Details"
+    "contentSiteDetails": "Website-Details",
+    "contentMedia": "Medien"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -277,7 +278,8 @@
     "supportSectionLabel": "Support",
     "help": "Hilfe",
     "contentSections": {
-      "posts": "Beiträge"
+      "posts": "Beiträge",
+      "media": "Medien"
     },
     "contentMore": "Mehr"
   },
@@ -3118,6 +3120,10 @@
         "noMatches": "Keine Beiträge passen zu „{search}“.",
         "noFilterMatches": "Keine Beiträge passen zu diesem Filter."
       },
+      "media": {
+        "name": "Medien",
+        "description": "Bilder, die du überall auf deiner Website verwenden kannst."
+      },
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
@@ -3181,6 +3187,39 @@
       "SAVED": "Entwurf gespeichert {time}",
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
+    },
+    "media": {
+      "title": "Medien",
+      "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
+      "upload": "Hochladen",
+      "searchLabel": "Suchen",
+      "sortLabel": "Sortieren",
+      "sorts": {
+        "NEWEST": "Neueste zuerst",
+        "OLDEST": "Älteste zuerst",
+        "NAME": "Name",
+        "LARGEST": "Größte zuerst"
+      },
+      "dropTitle": "Bilder hier ablegen",
+      "dropLimit": "Bis zu {size} pro Bild",
+      "dropToUpload": "Zum Hochladen ablegen",
+      "uploading": "Wird hochgeladen… {percent} %",
+      "processingUpload": "Wird verarbeitet…",
+      "dismiss": "Schließen",
+      "uploaded": "{filename} hochgeladen.",
+      "uploadFailed": "{filename} konnte nicht hochgeladen werden. Versuche es erneut.",
+      "showing": "{from, number}–{to, number} von {count, number}",
+      "emptyTitle": "Noch keine Bilder.",
+      "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
+      "noMatches": "Keine Bilder passen zu „{search}“.",
+      "updating": "Bilder werden aktualisiert…",
+      "detailsLabel": "Bilddetails",
+      "size": "Größe",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Hochgeladen",
+      "uploadedBy": "{date}, von {name}",
+      "backToMedia": "Zurück zu Medien"
     }
   },
   "contentList": {
@@ -3744,24 +3783,6 @@
         }
       }
     },
-    "template_post": {
-      "title": "Beitragsvorlage"
-    },
-    "module_cta": {
-      "title": "Handlungsaufforderung"
-    },
-    "module_newsletter": {
-      "title": "Newsletter-Anmeldung"
-    },
-    "module_postLatest": {
-      "title": "Neueste Beiträge"
-    },
-    "module_postRelated": {
-      "title": "Weiterlesen"
-    },
-    "module_taxonomyList": {
-      "title": "Themen und Schlagwörter"
-    },
     "groups": {
       "CONTENT": "Inhalt",
       "APPEARANCE": "Darstellung"
@@ -3812,6 +3833,24 @@
       "REDIRECT_SOURCE_NOT_HOME": "Die Startseite kann nicht umgeleitet werden.",
       "REDIRECT_SITE_PATH": "Gib eine Adresse auf dieser Website ein, beginnend mit /.",
       "REDIRECT_DESTINATION_DIFFERS": "Leite Besucher an eine andere Adresse als die Ausgangsadresse."
+    },
+    "template_post": {
+      "title": "Beitragsvorlage"
+    },
+    "module_cta": {
+      "title": "Handlungsaufforderung"
+    },
+    "module_newsletter": {
+      "title": "Newsletter-Anmeldung"
+    },
+    "module_postRelated": {
+      "title": "Weiterlesen"
+    },
+    "module_postLatest": {
+      "title": "Neueste Beiträge"
+    },
+    "module_taxonomyList": {
+      "title": "Themen und Schlagwörter"
     }
   },
   "sortableListField": {

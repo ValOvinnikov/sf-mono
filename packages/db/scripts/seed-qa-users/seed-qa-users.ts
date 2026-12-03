@@ -1,9 +1,9 @@
-import { AUTH_APP, type TAuthApp } from '@shinefold/config/constants';
+import type { TAuthApp } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isDefined } from 'remeda';
 
 import { grantQaUser } from './grant-qa-user';
-import { createQaSession, replaceQaSession } from './qa-session';
+import { replaceQaSession } from './qa-session';
 import { listQaUsers } from './qa-users';
 import type { TQaTenant } from './resolve-qa-tenant';
 import { upsertQaUser } from './upsert-qa-user';
@@ -15,7 +15,6 @@ export type TSeededSession = {
   sessionToken: string;
 };
 
-// An owner is a real account, so its other sessions are kept and it gets one new session however many tenants it owns.
 export async function seedQaUsers(
   qaTenants: TQaTenant[],
   postgresQaTenant?: TQaTenant,
@@ -37,20 +36,6 @@ export async function seedQaUsers(
       app,
       tenant: 'tenantId' in grant ? domainById.get(grant.tenantId) : undefined,
       sessionToken: await replaceQaSession(id, app),
-    });
-  }
-
-  const ownerTokens = new Map<string, string>();
-  for (const { tenant, owner, ownerEmail } of everyQaTenant) {
-    const sessionToken =
-      ownerTokens.get(owner.id) ??
-      (await createQaSession(owner.id, AUTH_APP.PLATFORM));
-    ownerTokens.set(owner.id, sessionToken);
-    seeded.push({
-      email: ownerEmail,
-      app: AUTH_APP.PLATFORM,
-      tenant: tenant.primaryDomain,
-      sessionToken,
     });
   }
 

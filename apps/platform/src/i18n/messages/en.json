@@ -39,7 +39,8 @@
     "contentMore": "More content",
     "contentEditor": "Edit content",
     "contentList": "Content",
-    "contentSiteDetails": "Site details"
+    "contentSiteDetails": "Site details",
+    "contentMedia": "Media"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -277,7 +278,8 @@
     "supportSectionLabel": "Support",
     "help": "Help",
     "contentSections": {
-      "posts": "Posts"
+      "posts": "Posts",
+      "media": "Media"
     },
     "contentMore": "More"
   },
@@ -3118,6 +3120,10 @@
         "noMatches": "No posts match “{search}”.",
         "noFilterMatches": "No posts match this filter."
       },
+      "media": {
+        "name": "Media",
+        "description": "Images you can use anywhere on your site."
+      },
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
@@ -3181,6 +3187,39 @@
       "SAVED": "Draft saved {time}",
       "FAILED": "Couldn’t save",
       "retry": "Retry"
+    },
+    "media": {
+      "title": "Media",
+      "description": "Images you can use anywhere on your site.",
+      "upload": "Upload",
+      "searchLabel": "Search",
+      "sortLabel": "Sort",
+      "sorts": {
+        "NEWEST": "Newest first",
+        "OLDEST": "Oldest first",
+        "NAME": "Name",
+        "LARGEST": "Largest first"
+      },
+      "dropTitle": "Drop images here",
+      "dropLimit": "Up to {size} each",
+      "dropToUpload": "Drop to upload",
+      "uploading": "Uploading… {percent}%",
+      "processingUpload": "Processing…",
+      "dismiss": "Dismiss",
+      "uploaded": "{filename} uploaded.",
+      "uploadFailed": "Couldn't upload {filename}. Try again.",
+      "showing": "Showing {from, number}–{to, number} of {count, number}",
+      "emptyTitle": "No images yet.",
+      "emptyDescription": "Upload one to use it anywhere on your site.",
+      "noMatches": "No images match \"{search}\".",
+      "updating": "Updating images…",
+      "detailsLabel": "Image details",
+      "size": "Size",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Uploaded",
+      "uploadedBy": "{date}, by {name}",
+      "backToMedia": "Back to Media"
     }
   },
   "contentList": {
@@ -3744,24 +3783,6 @@
         }
       }
     },
-    "template_post": {
-      "title": "Post template"
-    },
-    "module_cta": {
-      "title": "Call to action"
-    },
-    "module_newsletter": {
-      "title": "Newsletter sign-up"
-    },
-    "module_postLatest": {
-      "title": "Latest posts"
-    },
-    "module_postRelated": {
-      "title": "Related reading"
-    },
-    "module_taxonomyList": {
-      "title": "Topics and tags"
-    },
     "groups": {
       "CONTENT": "Content",
       "APPEARANCE": "Appearance"
@@ -3812,6 +3833,24 @@
       "REDIRECT_SOURCE_NOT_HOME": "The home page can’t be redirected.",
       "REDIRECT_SITE_PATH": "Enter an address on this site, starting with /.",
       "REDIRECT_DESTINATION_DIFFERS": "Send visitors somewhere other than where they started."
+    },
+    "template_post": {
+      "title": "Post template"
+    },
+    "module_cta": {
+      "title": "Call to action"
+    },
+    "module_newsletter": {
+      "title": "Newsletter sign-up"
+    },
+    "module_postRelated": {
+      "title": "Related reading"
+    },
+    "module_postLatest": {
+      "title": "Latest posts"
+    },
+    "module_taxonomyList": {
+      "title": "Topics and tags"
     }
   },
   "sortableListField": {

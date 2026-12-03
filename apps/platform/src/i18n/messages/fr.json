@@ -39,7 +39,8 @@
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
     "contentList": "Contenu",
-    "contentSiteDetails": "Détails du site"
+    "contentSiteDetails": "Détails du site",
+    "contentMedia": "Médias"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -277,7 +278,8 @@
     "supportSectionLabel": "Assistance",
     "help": "Aide",
     "contentSections": {
-      "posts": "Articles"
+      "posts": "Articles",
+      "media": "Médias"
     },
     "contentMore": "Plus"
   },
@@ -3118,6 +3120,10 @@
         "noMatches": "Aucun article ne correspond à « {search} ».",
         "noFilterMatches": "Aucun article ne correspond à ce filtre."
       },
+      "media": {
+        "name": "Médias",
+        "description": "Des images à utiliser partout sur votre site."
+      },
       "topics": {
         "name": "Thèmes",
         "description": "Regroupez les articles par thème.",
@@ -3181,6 +3187,39 @@
       "SAVED": "Brouillon enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
+    },
+    "media": {
+      "title": "Médias",
+      "description": "Des images à utiliser partout sur votre site.",
+      "upload": "Importer",
+      "searchLabel": "Rechercher",
+      "sortLabel": "Trier",
+      "sorts": {
+        "NEWEST": "Plus récentes d’abord",
+        "OLDEST": "Plus anciennes d’abord",
+        "NAME": "Nom",
+        "LARGEST": "Plus lourdes d’abord"
+      },
+      "dropTitle": "Déposez les images ici",
+      "dropLimit": "Jusqu’à {size} chacune",
+      "dropToUpload": "Déposez pour importer",
+      "uploading": "Importation… {percent} %",
+      "processingUpload": "Traitement…",
+      "dismiss": "Ignorer",
+      "uploaded": "{filename} importée.",
+      "uploadFailed": "Impossible d’importer {filename}. Réessayez.",
+      "showing": "Affichage de {from, number} à {to, number} sur {count, number}",
+      "emptyTitle": "Aucune image pour l’instant.",
+      "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
+      "noMatches": "Aucune image ne correspond à « {search} ».",
+      "updating": "Mise à jour des images…",
+      "detailsLabel": "Détails de l’image",
+      "size": "Taille",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Importée",
+      "uploadedBy": "{date}, par {name}",
+      "backToMedia": "Retour aux médias"
     }
   },
   "contentList": {
@@ -3744,24 +3783,6 @@
         }
       }
     },
-    "template_post": {
-      "title": "Modèle d’article"
-    },
-    "module_cta": {
-      "title": "Appel à l’action"
-    },
-    "module_newsletter": {
-      "title": "Inscription à la newsletter"
-    },
-    "module_postLatest": {
-      "title": "Derniers articles"
-    },
-    "module_postRelated": {
-      "title": "À lire aussi"
-    },
-    "module_taxonomyList": {
-      "title": "Thèmes et mots-clés"
-    },
     "groups": {
       "CONTENT": "Contenu",
       "APPEARANCE": "Apparence"
@@ -3812,6 +3833,24 @@
       "REDIRECT_SOURCE_NOT_HOME": "La page d’accueil ne peut pas être redirigée.",
       "REDIRECT_SITE_PATH": "Saisissez une adresse de ce site commençant par /.",
       "REDIRECT_DESTINATION_DIFFERS": "Envoyez les visiteurs ailleurs que leur point de départ."
+    },
+    "template_post": {
+      "title": "Modèle d’article"
+    },
+    "module_cta": {
+      "title": "Appel à l’action"
+    },
+    "module_newsletter": {
+      "title": "Inscription à la newsletter"
+    },
+    "module_postRelated": {
+      "title": "À lire aussi"
+    },
+    "module_postLatest": {
+      "title": "Derniers articles"
+    },
+    "module_taxonomyList": {
+      "title": "Thèmes et mots-clés"
     }
   },
   "sortableListField": {

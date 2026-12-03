@@ -144,20 +144,22 @@ describe(tenantNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('puts Posts then More in a Postgres site’s Content, linked to the tenant', () => {
+  it('puts Posts, Media, More in a Postgres site’s Content', () => {
     const [, postgresContent] = tenantNavSections(
       t,
       MOCK_TENANT_ID,
       MOCK_TENANT_NAME,
       { ...EVERY_PLAN_PAGE, ...WITH_CONTENT_EDITOR },
     );
-    const [posts, more, ...rest] = postgresContent!.items;
+    const [posts, media, more, ...rest] = postgresContent!.items;
 
     expect(postgresContent!.label).toBe(t('contentSectionLabel'));
     expect(posts?.label).toBe(t(`contentSections.${CONTENT_SECTION.POSTS}`));
     expect(posts?.href).toBe(
       adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.POSTS),
     );
+    expect(media?.label).toBe(t(`contentSections.${CONTENT_SECTION.MEDIA}`));
+    expect(media?.href).toBe(adminRoutes.tenantMedia(MOCK_TENANT_ID));
     expect(more?.label).toBe(t('contentMore'));
     expect(more?.href).toBe(
       adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),

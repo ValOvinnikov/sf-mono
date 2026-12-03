@@ -1,6 +1,7 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
 import { CONTENT_COPY } from '@shinefold/db/constants';
+import { userPersonalColumns } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import * as schema from '@shinefold/db/schema';
 import {
   buildTestContentDocument,
@@ -12,7 +13,12 @@ import {
   MOCK_OTHER_CONTENT_DOCUMENT_ID,
   MOCK_TITLE_PATH_BY_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
-import { insertTestTenant } from '@shinefold/db/testing/fixtures';
+import {
+  insertTestTenant,
+  insertTestUser,
+  MOCK_USER_EMAIL,
+  MOCK_USER_NAME,
+} from '@shinefold/db/testing/fixtures';
 import { createMockFaker } from '@shinefold/db/testing/mock-faker';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
@@ -83,9 +89,26 @@ describe(listContentDocumentRows, () => {
         hasDraft: true,
         hasPublished: true,
         updatedAt: expect.any(Date),
+        createdAt: expect.any(Date),
+        updatedByName: undefined,
         translationGroupId: undefined,
       },
     ]);
+  });
+
+  it('returns the name of whoever last saved a document', async () => {
+    const { id: userId } = await insertTestUser(
+      db(),
+      userPersonalColumns({ email: MOCK_USER_EMAIL, name: MOCK_USER_NAME }),
+    );
+    await insertTestContentDocument(db(), tenant().id, {
+      draft: buildTestContentDocument(),
+      updatedBy: userId,
+    });
+
+    const [row] = await listRows(MOCK_TITLE_PATH_BY_TYPE);
+
+    expect(row?.updatedByName).toBe(MOCK_USER_NAME);
   });
 
   it('lists a published-only document under its published title', async () => {
@@ -241,6 +264,8 @@ describe(listContentDocumentRows, () => {
           hasDraft: true,
           hasPublished: true,
           updatedAt: expect.any(Date),
+          createdAt: expect.any(Date),
+          updatedByName: undefined,
           translationGroupId: undefined,
           values: {
             publishedAt: MOCK_PUBLISHED_DATE,

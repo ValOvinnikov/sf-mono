@@ -136,7 +136,7 @@ describe(validateBrandAssetUpload, () => {
         MAX_UPLOAD_BYTES[brandAssetKindSchema.enum.favicon],
       ),
       kind: brandAssetKindSchema.enum.favicon,
-      expected: refused(UPLOAD_REFUSAL.FILE_TOO_LARGE, { limit: '1.0 MB' }),
+      expected: refused(UPLOAD_REFUSAL.FILE_TOO_LARGE, { limit: '1 MB' }),
     },
     {
       scenario: 'a readable format that is never let through',
