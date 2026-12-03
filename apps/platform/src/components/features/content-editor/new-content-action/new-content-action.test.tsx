@@ -1,5 +1,6 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { createGuideAction } from '@platform/server/content/create-guide-action';
 import { linkAuthorAction } from '@platform/server/content/link-author-action';
 import {
   MOCK_AUTHOR_PERSON_ID,
@@ -11,10 +12,13 @@ import {
   mockContentDocumentHref,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
+import { MOCK_PAGE_TREE_PATH } from '@platform/testing/content-editor/page-tree-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import { loadDocument } from '@platform/utils/load-document/load-document';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -29,6 +33,13 @@ vi.mock('@platform/server/content/create-content-document-action', () => ({
     id: MOCK_NEW_DOCUMENT_ID,
   })),
 }));
+vi.mock('@platform/server/content/create-guide-action', () => ({
+  createGuideAction: vi.fn(async () => ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    id: MOCK_NEW_DOCUMENT_ID,
+  })),
+}));
+vi.mock('@platform/utils/load-document/load-document');
 vi.mock('@platform/server/content/link-author-action', () => ({
   linkAuthorAction: vi.fn(async () => ({ outcome: ACTION_OUTCOME.SUCCESS })),
 }));
@@ -36,6 +47,7 @@ vi.mock('@platform/server/content/link-author-action', () => ({
 const t = makeEnTranslator('contentList');
 const tAuthor = makeEnTranslator('contentList.authorLink');
 const tEditor = makeEnTranslator('contentEditor');
+const tTree = makeEnTranslator('pageTree');
 const NEW_POST = tEditor('sections.posts.newAction');
 const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
 
@@ -66,6 +78,35 @@ describe(`<${NewContentAction.name}/>`, () => {
       MOCK_TENANT_ID,
       CONTENT_SECTION.POSTS,
       POST_PAGE_TYPE,
+    );
+  });
+
+  it('offers Guide after Page and opens the new guide', async () => {
+    setup({
+      target: mockContentListTarget({
+        section: CONTENT_SECTION.PAGES,
+        listPath: MOCK_PAGE_TREE_PATH,
+      }),
+      authorPrompt: undefined,
+    });
+
+    const newPage = screen.getByRole('button', {
+      name: tEditor('sections.pages.newAction'),
+    });
+    await user.click(newPage);
+    const kinds = await screen.findAllByRole('menuitem');
+    const guide = screen.getByRole('menuitem', { name: tTree('guide') });
+    await user.click(guide);
+    const kindNames = kinds.map(({ textContent }) => textContent);
+
+    expect(kindNames.slice(0, 2)).toEqual([
+      t('kinds.page_landing'),
+      tTree('guide'),
+    ]);
+    expect(createGuideAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID);
+    expect(createContentDocumentAction).not.toHaveBeenCalled();
+    expect(loadDocument).toHaveBeenCalledExactlyOnceWith(
+      guideHref(MOCK_PAGE_TREE_PATH, MOCK_NEW_DOCUMENT_ID),
     );
   });
 

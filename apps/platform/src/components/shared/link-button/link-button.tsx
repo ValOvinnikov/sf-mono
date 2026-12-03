@@ -4,6 +4,7 @@ import {
 } from '@platform/components/shared/button/button-variants';
 import { Icon } from '@platform/components/shared/icon';
 import { Link } from '@platform/i18n/navigation';
+import { isFramingRoute } from '@platform/utils/draft-preview-routes/draft-preview-routes';
 import { ICONS } from '@shinefold/config';
 import type { ReactNode } from 'react';
 
@@ -28,8 +29,10 @@ export const LinkButton = ({
   ariaLabel,
   hasArrow,
 }: TLinkButtonProps) => {
+  const Anchor = isFramingRoute(href) ? 'a' : Link;
+
   return (
-    <Link
+    <Anchor
       href={href}
       className={buttonVariants({ variant, size, focusGround }).root({
         class: className,
@@ -38,6 +41,6 @@ export const LinkButton = ({
     >
       {children}
       {hasArrow && <Icon name={ICONS.ARROW} />}
-    </Link>
+    </Anchor>
   );
 };

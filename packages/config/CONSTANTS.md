@@ -803,6 +803,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **GROWTH_LAYER_PATH**: `APPLY`=`"/api/growth-layer/apply"`
 - **GROWTH_LAYER_LOG**: `APPLY_ENQUEUE_REJECTED`=`"growth_layer.apply_enqueue_rejected"`
 
+### `@platform/constants/guide` — `apps/platform/src/constants/guide.ts`
+
+- **GUIDE_ROW_KIND**: `GUIDE`, `CHAPTER`, `PAGE`
+
 ### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
 
 - **HTML_TAG**: `BUTTON`=`"button"`

@@ -12,17 +12,24 @@ import type { ReactNode } from 'react';
 import { PageEditorCards } from './components/page-editor-cards/page-editor-cards';
 
 type TPageEditorViewProps = {
+  guideCard?: ReactNode;
   templateSections: ReactNode;
   moduleUses: Record<string, number>;
   siteColorMode: TColorMode;
 };
 
 export const PageEditorView = ({
+  guideCard,
   templateSections,
   moduleUses,
   siteColorMode,
 }: TPageEditorViewProps) => {
-  const { document, language } = useContentDocumentForm();
+  const {
+    document,
+    language,
+    references: { tenantId },
+    draftSave: { savedAt },
+  } = useContentDocumentForm();
   const pageTitle = useContentDocumentTitle(document, language);
   const tabs = useViewTabs();
 
@@ -30,12 +37,19 @@ export const PageEditorView = ({
     <ModuleSectionUsesContext value={moduleUses}>
       <ViewSplit
         tabs={tabs}
-        edit={<PageEditorCards templateSections={templateSections} />}
+        edit={
+          <PageEditorCards
+            guideCard={guideCard}
+            templateSections={templateSections}
+          />
+        }
         preview={
           <ContentPreviewPane
+            tenantId={tenantId}
             documentId={document._id}
             pageTitle={pageTitle}
             siteColorMode={siteColorMode}
+            savedAt={savedAt}
           />
         }
         isPreviewSticky={true}

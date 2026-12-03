@@ -48,12 +48,13 @@ export const useNewContentDocument = (listPath: string) => {
   const open = (
     request: () => Promise<TNewContentDocumentResult>,
     failureKey: TFailureKey,
+    hrefOf: (id: string) => string = (id) => contentDocumentHref(listPath, id),
   ) => {
     startTransition(async () => {
       const result = await request();
 
       if (isOutcomeSuccess(result)) {
-        const href = contentDocumentHref(listPath, result.id);
+        const href = hrefOf(result.id);
         if (isFramingRoute(href)) {
           loadDocument(href);
           return;

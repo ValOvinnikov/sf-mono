@@ -34,14 +34,14 @@ export default async function DashboardContentDocumentPage({
     notFound();
   }
 
+  const listPath = adminRoutes.dashboardContent(section);
+
   return ContentEditorPage({
     tenant,
     section,
     documentId,
-    listHref: contentListHref(
-      adminRoutes.dashboardContent(section),
-      parseContentListQuery(search),
-    ),
+    listPath,
+    listHref: contentListHref(listPath, parseContentListQuery(search)),
     previewHref: adminRoutes.dashboardDraftPreview(documentId),
   });
 }

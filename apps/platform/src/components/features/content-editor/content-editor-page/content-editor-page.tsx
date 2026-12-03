@@ -1,4 +1,5 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
+import { GuideCard } from '@platform/components/features/content-editor/guide-card';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
@@ -18,6 +19,7 @@ import { loadContentEditorDocument } from '@platform/server/content-editor/load-
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { getTranslations } from 'next-intl/server';
@@ -26,6 +28,7 @@ export type TContentEditorPageProps = {
   tenant: TPlatformTenant;
   section: TEditableContentSection;
   documentId: string;
+  listPath: string;
   listHref: string;
   previewHref: string;
 };
@@ -34,6 +37,7 @@ export const ContentEditorPage = async ({
   tenant,
   section,
   documentId,
+  listPath,
   listHref,
   previewHref,
 }: TContentEditorPageProps) => {
@@ -100,10 +104,17 @@ export const ContentEditorPage = async ({
   }
 
   const [
-    { moduleUses, pageAddresses, hasTemplate, templateSections, siteColorMode },
+    {
+      moduleUses,
+      pageAddresses,
+      guide,
+      hasTemplate,
+      templateSections,
+      siteColorMode,
+    },
     t,
   ] = await Promise.all([
-    loadPageEditor(tenant, loaded.document),
+    loadPageEditor(tenant, loaded.document, listPath),
     getTranslations('pageEditor'),
   ]);
 
@@ -116,6 +127,15 @@ export const ContentEditorPage = async ({
       <PageEditorView
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
+        guideCard={
+          guide && (
+            <GuideCard
+              guide={guide}
+              isTop={guide.id === documentId}
+              href={guideHref(listPath, guide.id)}
+            />
+          )
+        }
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

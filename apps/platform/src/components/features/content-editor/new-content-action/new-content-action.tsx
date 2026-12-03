@@ -12,15 +12,19 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
+import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { createGuideAction } from '@platform/server/content/create-guide-action';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import { hasAuthorField } from '@platform/utils/author-field/author-field';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { ICONS } from '@shinefold/config';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { Fragment } from 'react';
 
 import { useAuthorLink } from './use-author-link';
 
@@ -35,6 +39,7 @@ export const NewContentAction = ({
 }: TNewContentActionProps) => {
   const { tenantId, section, listPath } = target;
   const t = useTranslations('contentList');
+  const tTree = useTranslations('pageTree');
   const tEditor = useTranslations('contentEditor');
   const { isPending, open } = useNewContentDocument(listPath);
   const newTypes = CONTENT_SECTION_EDITORS[section].types.filter(
@@ -48,6 +53,12 @@ export const NewContentAction = ({
     open(
       () => createContentDocumentAction(tenantId, section, type),
       'createFailed',
+    );
+  const createGuide = () =>
+    open(
+      () => createGuideAction(tenantId),
+      'createFailed',
+      (id) => guideHref(listPath, id),
     );
   const authorLink = useAuthorLink(tenantId, create);
   const start = (type: string) =>
@@ -106,13 +117,16 @@ export const NewContentAction = ({
         >
           <Menu.Popup aria-label={t('newKindLabel')} className={popup()}>
             {newTypes.map((type) => (
-              <Menu.Item
-                key={type}
-                className={item()}
-                onClick={() => start(type)}
-              >
-                {t(`kinds.${type}`)}
-              </Menu.Item>
+              <Fragment key={type}>
+                <Menu.Item className={item()} onClick={() => start(type)}>
+                  {t(`kinds.${type}`)}
+                </Menu.Item>
+                {type === ADDED_PAGE_TYPE && (
+                  <Menu.Item className={item()} onClick={createGuide}>
+                    {tTree('guide')}
+                  </Menu.Item>
+                )}
+              </Fragment>
             ))}
           </Menu.Popup>
         </Menu.Positioner>

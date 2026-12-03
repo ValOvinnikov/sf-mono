@@ -38,6 +38,7 @@
     "subscribers": "Abonnenten",
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
+    "contentGuide": "Leitfaden",
     "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentPages": "Seiten",
@@ -4854,6 +4855,15 @@
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
     "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
+  },
+  "guide": {
+    "sidebar": "Seitenleiste",
+    "openGuide": "Leitfaden öffnen",
+    "editPage": "Seite bearbeiten",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",
+    "topOf": "Diese Seite ist die oberste Seite von {title}.",
+    "partOf": "Diese Seite gehört zu {title}."
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

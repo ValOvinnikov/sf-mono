@@ -7,6 +7,7 @@ import { useAddedPagesContext } from '@platform/components/features/content-edit
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
 import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
+import { LinkButton } from '@platform/components/shared/link-button';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import {
   SortableRowGrip,
@@ -14,8 +15,11 @@ import {
   useSortableRow,
   useSortableRows,
 } from '@platform/components/shared/sortable-rows';
+import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { asGuideRow, guidePages } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { SIZE } from '@shinefold/config';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -36,6 +40,7 @@ export const AddedPageItem = ({
   children,
 }: TAddedPageItemProps) => {
   const t = useTranslations('pageTree');
+  const tGuide = useTranslations('guide');
   const { target, canAddSubPage, isOpen, setIsOpen, addSubPage, isAdding } =
     useAddedPagesContext();
   const { nestTargetId } = useSortableRows();
@@ -49,9 +54,16 @@ export const AddedPageItem = ({
     onGripKeyDown,
   } = useSortableRow(row.id);
   const title = usePageTreeTitle()(row);
-  const { id, status, children: subPages } = row;
   const { tenantId, listPath, isArchived } = target;
+  const { id, isGuide } = row;
+  const shownRow = isGuide ? asGuideRow(row, listPath) : row;
+  const { status, href, children: subPages } = shownRow;
   const hasSubPages = hasArrayGotItems(subPages);
+  const detail = isGuide
+    ? tGuide('pageCount', { count: guidePages(row).length })
+    : hasSubPages
+      ? t('childCounts.page_landing', { count: subPages.length })
+      : undefined;
   const isMovingHere = nestTargetId === id;
   const isExpanded = isOpen(id);
   const classes = addedPageItemVariants({
@@ -67,13 +79,9 @@ export const AddedPageItem = ({
         onOpenChange={(next) => setIsOpen(id, next)}
       >
         <PageTreeLine
-          row={row}
+          row={shownRow}
           depth={depth}
-          detail={
-            hasSubPages
-              ? t('childCounts.page_landing', { count: subPages.length })
-              : undefined
-          }
+          detail={detail}
           leading={
             <>
               {!isArchived && (
@@ -100,6 +108,15 @@ export const AddedPageItem = ({
           actions={
             !isArchived && (
               <>
+                {isGuide && (
+                  <LinkButton
+                    href={href}
+                    variant={BUTTON_VARIANT.SECONDARY}
+                    size={SIZE.SM}
+                  >
+                    {tGuide('openGuide')}
+                  </LinkButton>
+                )}
                 <SortableRowMoves id={id} title={title} position={position} />
                 <ContentRowMenu
                   target={{
@@ -111,7 +128,7 @@ export const AddedPageItem = ({
                   title={title}
                   status={status}
                 >
-                  {!hasSubPages && canAddSubPage(id) && (
+                  {!isGuide && !hasSubPages && canAddSubPage(id) && (
                     <Menu.Item
                       className={menuSurfaceVariants().item()}
                       disabled={isAdding}

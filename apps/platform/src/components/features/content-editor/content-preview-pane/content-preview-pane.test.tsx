@@ -6,8 +6,7 @@ import {
 } from '@platform/constants/preview';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { screen } from '@platform/testing/custom-render';
+import { renderWithIntl, screen } from '@platform/testing/custom-render';
 import {
   MOCK_STAGE_SIZE,
   mockReadyDraftPreview,
@@ -38,8 +37,9 @@ const FRAME_NAME = t('frameTitle', { title: MOCK_PAGE_TITLE });
 let restoreResizeObserver: () => void;
 
 const setup = (siteColorMode: TColorMode = COLOR_MODE.READER) =>
-  renderInContentDocumentForm(
+  renderWithIntl(
     <ContentPreviewPane
+      tenantId={MOCK_TENANT_ID}
       documentId={MOCK_CONTENT_DOCUMENT_ID}
       pageTitle={MOCK_PAGE_TITLE}
       siteColorMode={siteColorMode}
