@@ -1,4 +1,4 @@
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import { ERROR_CODE, type TErrorCode } from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
 import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import { storedContentAssetBytes } from '@shinefold/db/queries/content-assets/sum-content-asset-storage-bytes';
@@ -7,6 +7,7 @@ import {
   type TContentAssetRow,
   type TNewContentAsset,
 } from '@shinefold/db/schema/content-assets';
+import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { and, eq, gt } from 'drizzle-orm';
 
 export type TContentAssetUpload = Pick<
@@ -26,7 +27,7 @@ export async function recordContentAsset(
   tenantId: string,
   upload: TContentAssetUpload,
   storageLimitBytes: number,
-): Promise<TMaybeUndefined<TContentAssetRow>> {
+): Promise<TResult<TContentAssetRow, TErrorCode>> {
   const db = getDb();
   const [asset] = await db
     .insert(contentAssets)
@@ -35,8 +36,11 @@ export async function recordContentAsset(
       tenantId,
       id: `${CONTENT_ASSET_ID_PREFIX}${crypto.randomUUID()}`,
     })
+    .onConflictDoNothing({
+      target: [contentAssets.tenantId, contentAssets.url],
+    })
     .returning();
-  if (!asset) throw new Error('recordContentAsset: insert returned no row.');
+  if (!asset) return errorResult(ERROR_CODE.DB_URL_ALREADY_RECORDED);
 
   const [overLimit] = await db
     .delete(contentAssets)
@@ -49,5 +53,7 @@ export async function recordContentAsset(
     )
     .returning({ id: contentAssets.id });
 
-  return overLimit ? undefined : asset;
+  return overLimit
+    ? errorResult(ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED)
+    : okResult(asset);
 }

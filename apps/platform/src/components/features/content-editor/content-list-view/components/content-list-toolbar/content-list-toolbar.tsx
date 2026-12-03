@@ -7,6 +7,7 @@ import {
   CONTENT_LIST_SEARCH_INPUT_ID,
   type TContentListStatus,
 } from '@platform/constants/content-list';
+import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   contentListHref,
   type TContentListQuery,
@@ -45,6 +46,12 @@ export const ContentListToolbar = ({
 
   return (
     <>
+      <ListSearch
+        inputId={CONTENT_LIST_SEARCH_INPUT_ID}
+        label={t('searchLabel')}
+        search={query.search}
+        onSearch={(search) => navigateInPlace({ search })}
+      />
       <div className={filter()}>
         {isPending && <Spinner label={t('loading')} size={SIZE.SM} />}
         <SegmentedControl<TContentListStatus>
@@ -55,14 +62,9 @@ export const ContentListToolbar = ({
           }))}
           value={status}
           onChange={handleStatusChange}
+          layout={SEGMENTED_LAYOUT.STRIP}
         />
       </div>
-      <ListSearch
-        inputId={CONTENT_LIST_SEARCH_INPUT_ID}
-        label={t('searchLabel')}
-        search={query.search}
-        onSearch={(search) => navigateInPlace({ search })}
-      />
     </>
   );
 };

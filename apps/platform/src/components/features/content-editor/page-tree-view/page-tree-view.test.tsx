@@ -21,12 +21,8 @@ import type { Mock } from 'vitest';
 import { PageTreeView } from './page-tree-view';
 
 vi.mock('@platform/i18n/navigation');
-vi.mock('@platform/server/content/create-content-document-action', () => ({
-  createContentDocumentAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
-  duplicateContentDocumentAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/create-content-document-action');
+vi.mock('@platform/server/content/duplicate-content-document-action');
 vi.mock('@platform/server/content/create-sub-page-action', () => ({
   createSubPageAction: vi.fn(),
 }));

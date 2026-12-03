@@ -79,13 +79,16 @@ URLs carry no locale prefix (next-intl `localePrefix: 'never'`).
   positive whole number shows page 1. A footer under the rows gives the range
   and total ("1–10 of 168 tenants") with Previous, "Page 1 of 17" and Next; a
   list that fits one page shows only the count, and an empty list has no
-  footer; on a phone the footer stacks, the count above the controls. Below `md` the table
+  footer; on a phone the footer stacks, the count above the controls. The search field
+  and the archived toggle sit above the table's card. When the card is
+  narrower than 768px (a phone, or a tablet with the sidebar rail) the table
   uses `DataTableShell`'s stacked layout (`isStacked`): no column headers and
-  no sideways scroll, each tenant one block of lines — avatar with the name
-  over its domain (and the matched domain, when there is one), then plan,
-  status, created date and a 44px-tall Manage. A long name or domain is cut
-  with an ellipsis. Sorting is offered from `md` up only, where the table
-  keeps its columns.
+  no sideways scroll, each tenant a compact row — avatar with the name over
+  its domain (and the matched domain, when there is one), then plan, status
+  and created date on one line, then Pin and a 44px-tall Manage on a line of
+  their own (Manage alone sits beside the name for an archived tenant). A
+  long name or domain is cut with an ellipsis. Sorting is offered only while
+  the table keeps its columns; a stacked table keeps the chosen order.
 - **Pinned tenants**, on `/tenants`: each operator keeps their own pins, and
   nobody else sees them. Every row of a tenant that is not archived has a pin
   toggle left of Manage ("Pin <name>" / "Unpin <name>", exposing its pressed
@@ -678,6 +681,19 @@ save still settles as the form's generic server error.
   disc. It is a `status` named by its label, which it can also show beside
   it.
 
+- A list filter or a view switch (a content list's status filter, the
+  Tenants Active / All toggle, the email preview's width and a content
+  document form's group tabs) is a `SegmentedControl` in its `STRIP` layout:
+  one bordered strip at every width, never the two-column tiles a setting
+  becomes below `lg`. When its options do not fit it scrolls sideways with a
+  fade on each cut-off side and keeps the chosen option in view (the shared
+  `useTrackScroll`, as `SegmentedRadioGroup`'s track does). Each option is at
+  least 44px tall below `lg`; from `lg` the strip is 40px, as tall as a
+  search field (whose 20px line height makes it a whole 40px), so the two sit
+  level in a toolbar. Settings — Look fields, the tenant plan and default
+  language, the analytics tool and the upgrade choices — keep their layouts
+  and their 36px strip from `lg`.
+
 ## Dependencies
 
 - `@shinefold/db` (`queries.admins`, `queries.memberships`, `queries.tenants`,
@@ -708,6 +724,10 @@ save still settles as the form's generic server error.
   `app/api/dashboard/select-tenant/route.test.ts`, `i18n/routing.test.ts` and
   `proxy.test.ts`, and the palette contrast guard
   `styles/platform-theme-contrast.test.ts`. `apps/platform` has no Storybook.
+- `segmented-control.parity.test.tsx` checks in Chromium that a `STRIP`
+  stays one row at phone, tablet and desktop widths, scrolls to its chosen
+  option, keeps 44px options on a phone and lines up with the content list's
+  search field at 40px, and that glyph options still wrap into tiles.
 
 ## Related
 

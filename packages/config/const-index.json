@@ -3968,6 +3968,22 @@
         "file": "packages/config/src/constants/error.ts"
       }
     ],
+    "DB_URL_ALREADY_RECORDED": [
+      {
+        "ref": "ERROR_CODE.DB_URL_ALREADY_RECORDED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/error.ts"
+      }
+    ],
+    "DB_STORAGE_LIMIT_EXCEEDED": [
+      {
+        "ref": "ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/error.ts"
+      }
+    ],
     "DOCUMENT_VALIDATION": [
       {
         "ref": "FINDING_SOURCE.DOCUMENT_VALIDATION",
@@ -4244,6 +4260,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/footer-layout.ts"
+      },
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.HIDDEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
       }
     ],
     "SHOWN": [
@@ -10916,6 +10938,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
       }
     ],
     "FROM": [
@@ -11612,6 +11640,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"
+      }
+    ],
+    "DETAIL": [
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.DETAIL",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
+      }
+    ],
+    "ACTION": [
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.ACTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
       }
     ],
     "STAGE": [
@@ -14047,6 +14091,14 @@
     "SINGLE_ROW": [
       {
         "ref": "SEGMENTED_LAYOUT.SINGLE_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/segmented-control",
+        "file": "apps/platform/src/constants/segmented-control.ts"
+      }
+    ],
+    "STRIP": [
+      {
+        "ref": "SEGMENTED_LAYOUT.STRIP",
         "scope": "app:platform",
         "from": "@platform/constants/segmented-control",
         "file": "apps/platform/src/constants/segmented-control.ts"

@@ -9,9 +9,6 @@ import {
 import { COLOUR_TRANSITION_CLASSES } from '@platform/utils/transition-classes/transition-classes';
 import { tv } from '@platform/utils/tv/tv';
 
-// Matches the fades' w-7, so a scrolled-to option clears the fade on its side.
-export const SEGMENTED_FADE_WIDTH_PX = 28;
-
 export const segmentedRadioGroupVariants = tv({
   slots: {
     root: ['w-full'],

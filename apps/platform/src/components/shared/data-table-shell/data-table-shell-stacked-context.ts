@@ -1,12 +1,28 @@
 'use client';
 
+import type { TDataTablePhoneRole } from '@platform/constants/data-table';
 import type { TMaybeUndefined } from '@shinefold/config';
 import { createContext, useContext, type ReactNode } from 'react';
 
-export type TDataTableShellStackedLabels = Record<string, ReactNode>;
+type TDataTableShellStackedColumns = Record<
+  string,
+  { label: ReactNode; phoneRole?: TDataTablePhoneRole }
+>;
+
+export type TDataTableShellStacked = {
+  columns: TMaybeUndefined<TDataTableShellStackedColumns>;
+  hasPhoneTitle: boolean;
+};
 
 export const DataTableShellStackedContext =
-  createContext<TMaybeUndefined<TDataTableShellStackedLabels>>(undefined);
+  createContext<TMaybeUndefined<TDataTableShellStacked>>(undefined);
 
-export const useDataTableShellStackedLabels = () =>
-  useContext(DataTableShellStackedContext);
+export const useDataTableShellStacked = () => {
+  const stacked = useContext(DataTableShellStackedContext);
+  if (!stacked) {
+    throw new Error(
+      'DataTableShell.Row and Cell render inside DataTableShell.',
+    );
+  }
+  return stacked;
+};

@@ -5,8 +5,10 @@ export const teamPersonVariants = tv({
     root: ['flex min-w-0 items-center gap-3'],
     lines: ['flex min-w-0 flex-col'],
     address: ['text-platform-13-5 font-medium break-words text-platform-text'],
-    detail: ['text-platform-12 text-platform-muted max-md:hidden'],
-    stackedDetail: ['text-platform-12 text-platform-muted md:hidden'],
+    detail: ['text-platform-12 text-platform-muted @max-3xl/data-table:hidden'],
+    stackedDetail: [
+      'text-platform-12 text-platform-muted @3xl/data-table:hidden',
+    ],
   },
   variants: {
     hasEmail: {

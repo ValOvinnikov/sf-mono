@@ -135,10 +135,15 @@ rest of epic #8390.
   row reads "Read-only" where the row menu would be. A section opts into
   reading its type's field values for its rows with `hasListValues` in
   `CONTENT_SECTION_EDITORS`.
-- More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
-  rows stack, each value named by its column.
+- More than 20 rows page, with "Showing {from}–{to} of {count}". When the
+  list's card is narrower than 768px each row is two lines, each value named
+  by its column for screen readers: the title (or a redirect's From) with the
+  row menu at its right, then status, languages and updated date side by side
+  (a reusable block's kind joins them; a post's topic is left out), or a
+  redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
-  too.
+  too. It and the status filter sit above the list's card, search first, the
+  filter beside it when there is room and under it when there is not.
 - Every list's footer links "Trash ({count})".
 
 ## Trash
@@ -157,7 +162,7 @@ rest of epic #8390.
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
 - `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked below `md`. Each row offers Restore and, for a viewer who can
+  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
 - An editor may move to the trash and restore; deleting for good and emptying
@@ -757,7 +762,11 @@ refused (with its catalogue line) or failed.
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
   when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
-  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  uploads never exceed the allowance (`STORAGE_FULL`). A tenant's `url` is
+  unique in `content_assets`, so of two records of one file racing past the
+  first check, one writes the row and the other is refused as
+  `UPLOAD_NOT_OURS` and keeps the file. A URL is unique per tenant, not
+  globally, because every tenant's starter placeholder images share theirs. The filename is trimmed
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
