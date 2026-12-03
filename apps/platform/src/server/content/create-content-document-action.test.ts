@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
+  MOCK_AUTHOR_PERSON_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
@@ -12,16 +13,25 @@ import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
+import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  mockEditorMembershipContext,
+  mockOperatorMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { findAuthorField } from '@platform/utils/author-field/author-field';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { LINK_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { LANGUAGE_FIELD } from '@shinefold/config/content-model';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
@@ -34,12 +44,30 @@ vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./kind-template');
 vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
+  queries: {
+    contentDocuments: { saveContentDocumentDraft: vi.fn() },
+    memberships: { getMemberAuthorPersonId: vi.fn() },
+  },
 }));
 
 const TOPIC_TYPE_NAME = 'blog_topic';
 const CONTEXT = mockEditorMembershipContext(mockReadyTenant());
+const MOCK_AUTHOR_FIELD = findAuthorField(POST_PAGE_TYPE);
 const saveDraft = vi.mocked(queries.contentDocuments.saveContentDocumentDraft);
+const getAuthorPersonId = vi.mocked(
+  queries.memberships.getMemberAuthorPersonId,
+);
+
+const savedDocument = (): TMaybeUndefined<TContentDocument> => {
+  const [[, document] = []] = saveDraft.mock.calls;
+
+  return document;
+};
+
+const savedAuthor = () =>
+  MOCK_AUTHOR_FIELD?.name
+    ? savedDocument()?.[MOCK_AUTHOR_FIELD.name]
+    : undefined;
 
 const create = (
   section: string = CONTENT_SECTION.LINKS,
@@ -57,17 +85,15 @@ describe(createContentDocumentAction, () => {
 
   it('saves a draft with the type’s defaults and a new id, and returns the id', async () => {
     const result = await create();
+    const [[tenantId, , revision, userId] = []] = saveDraft.mock.calls;
+    const document = savedDocument();
 
-    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
-      CONTEXT.tenant.id,
-      expect.objectContaining({
-        _id: MOCK_NEW_DOCUMENT_ID,
-        _type: MOCK_LINK_TYPE_NAME,
-        linkType: LINK_TYPE.INTERNAL,
-      }),
-      undefined,
-      CONTEXT.membership.userId,
-    );
+    expect(tenantId).toBe(CONTEXT.tenant.id);
+    expect(revision).toBeUndefined();
+    expect(userId).toBe(CONTEXT.membership.userId);
+    expect(document?._id).toBe(MOCK_NEW_DOCUMENT_ID);
+    expect(document?._type).toBe(MOCK_LINK_TYPE_NAME);
+    expect(document?.linkType).toBe(LINK_TYPE.INTERNAL);
     expect(result).toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       id: MOCK_NEW_DOCUMENT_ID,
@@ -76,17 +102,50 @@ describe(createContentDocumentAction, () => {
 
   it('starts a post in the site’s default language with Send to subscribers on', async () => {
     await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
+    const document = savedDocument();
 
-    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
+    expect(document?._type).toBe(POST_PAGE_TYPE);
+    expect(document?.[LANGUAGE_FIELD]).toBe(
+      MOCK_CONTENT_MODEL_CONTEXT.defaultLanguage,
+    );
+    expect(document?.sendToSubscribers).toBe(true);
+  });
+
+  it('credits a new post to the person the member is linked to', async () => {
+    getAuthorPersonId.mockResolvedValueOnce(MOCK_AUTHOR_PERSON_ID);
+
+    await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
+
+    expect(getAuthorPersonId).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
-      expect.objectContaining({
-        _type: POST_PAGE_TYPE,
-        [LANGUAGE_FIELD]: MOCK_CONTENT_MODEL_CONTEXT.defaultLanguage,
-        sendToSubscribers: true,
-      }),
-      undefined,
       CONTEXT.membership.userId,
     );
+    expect(savedAuthor()).toEqual(mockReference(MOCK_AUTHOR_PERSON_ID));
+  });
+
+  it('starts a post with no author for a member with no linked person', async () => {
+    getAuthorPersonId.mockResolvedValueOnce(undefined);
+
+    await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
+
+    expect(savedAuthor()).toBeUndefined();
+  });
+
+  it('starts an operator’s post with no author and no lookup', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockOperatorMembershipContext(mockReadyTenant()),
+    );
+
+    await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
+
+    expect(getAuthorPersonId).not.toHaveBeenCalled();
+    expect(savedAuthor()).toBeUndefined();
+  });
+
+  it('looks up no author for a type without one', async () => {
+    await create();
+
+    expect(getAuthorPersonId).not.toHaveBeenCalled();
   });
 
   it('404s whoever the content gate turns away, before writing', async () => {

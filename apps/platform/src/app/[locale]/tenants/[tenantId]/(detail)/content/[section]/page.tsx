@@ -27,14 +27,15 @@ export default async function TenantContentListPage({
     params,
     searchParams,
   ]);
-  const { tenant } = await requireContentEditor(tenantId);
+  const context = await requireContentEditor(tenantId);
+  const { tenant } = context;
 
   if (!isContentDocumentSection(section)) {
     notFound();
   }
 
   return ContentListPage({
-    tenant,
+    context,
     target: {
       tenantId: tenant.id,
       section,

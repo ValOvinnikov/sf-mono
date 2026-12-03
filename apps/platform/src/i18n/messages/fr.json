@@ -3334,6 +3334,17 @@
     "redirectKinds": {
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporaire"
+    },
+    "authorLink": {
+      "title": "Qui êtes-vous sur ce site ?",
+      "description": "Les articles que vous commencez sont attribués à cette personne. Vous pouvez changer l’auteur de n’importe quel article.",
+      "addMe": "M’ajouter en tant que",
+      "nameLabel": "Votre nom",
+      "continue": "Continuer",
+      "notNow": "Pas maintenant",
+      "fieldError": {
+        "NAME_REQUIRED": "Saisissez le nom à afficher sur vos articles."
+      }
     }
   },
   "contentDocumentForm": {

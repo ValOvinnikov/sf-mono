@@ -44,6 +44,13 @@ describe(`<${Dialog.name}/>`, () => {
     expect(footerButton).toBeVisible();
   });
 
+  it('is described by its description', () => {
+    setup({ description: MOCK_BODY });
+    const dialog = screen.getByRole('dialog', { name: MOCK_TITLE });
+
+    expect(dialog).toHaveAccessibleDescription(MOCK_BODY);
+  });
+
   it('focuses the first control in its body on open', async () => {
     setup({ children: <input aria-label={MOCK_BODY} /> });
 

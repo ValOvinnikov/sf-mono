@@ -14,6 +14,7 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { memberAuthorFields } from './member-author-fields';
 import { saveNewContentDocument } from './save-new-content-document';
 
 export const createContentDocumentAction = async (
@@ -37,6 +38,12 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: (id) => buildNewKindDocument(context.tenant, type, id),
+    buildDocument: async (id) =>
+      buildNewKindDocument(
+        context.tenant,
+        type,
+        id,
+        await memberAuthorFields(context, type.name),
+      ),
   });
 };

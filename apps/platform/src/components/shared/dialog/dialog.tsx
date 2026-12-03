@@ -7,6 +7,7 @@ type TDialogProps = {
   onOpenChange: (isOpen: boolean) => void;
   isPending?: boolean;
   title: ReactNode;
+  description?: ReactNode;
   isWide?: boolean;
   footer: ReactNode;
   children: ReactNode;
@@ -17,6 +18,7 @@ export const Dialog = ({
   onOpenChange,
   isPending = false,
   title,
+  description,
   isWide = false,
   footer,
   children,
@@ -28,7 +30,12 @@ export const Dialog = ({
 
   return (
     <BaseDialog.Root open={isOpen} onOpenChange={changeOpen}>
-      <AlertDialogShell title={title} isWide={isWide} actions={footer}>
+      <AlertDialogShell
+        title={title}
+        description={description}
+        isWide={isWide}
+        actions={footer}
+      >
         {children}
       </AlertDialogShell>
     </BaseDialog.Root>

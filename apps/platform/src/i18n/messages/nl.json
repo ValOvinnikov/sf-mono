@@ -3334,6 +3334,17 @@
     "redirectKinds": {
       "PERMANENT": "Permanent",
       "TEMPORARY": "Tijdelijk"
+    },
+    "authorLink": {
+      "title": "Wie ben je op deze site?",
+      "description": "Berichten die je begint, worden aan deze persoon toegeschreven. Je kunt de auteur van elk bericht wijzigen.",
+      "addMe": "Voeg mij toe als",
+      "nameLabel": "Je naam",
+      "continue": "Doorgaan",
+      "notNow": "Niet nu",
+      "fieldError": {
+        "NAME_REQUIRED": "Vul de naam in die bij je berichten moet staan."
+      }
     }
   },
   "contentDocumentForm": {

@@ -581,6 +581,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ASSET_UPLOAD_LAYOUT**: `FRAMED`, `BARE`
 
+### `@platform/constants/author-link` — `apps/platform/src/constants/author-link.ts`
+
+- **AUTHOR_LINK_FIELD_ERROR**: `NAME_REQUIRED`
+- **AUTHOR_LINK_LOG**: `LINK_FAILED`=`"content.author_link_failed"`
+
 ### `@platform/constants/avatar` — `apps/platform/src/constants/avatar.ts`
 
 - **AVATAR_VARIANT**: `TABLE`, `ACCOUNT`, `SWITCHER`, `MEMBER`, `PENDING`

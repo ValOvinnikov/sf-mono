@@ -3334,6 +3334,17 @@
     "redirectKinds": {
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporal"
+    },
+    "authorLink": {
+      "title": "¿Quién eres en este sitio?",
+      "description": "Las publicaciones que empieces se atribuyen a esta persona. Puedes cambiar el autor de cualquier publicación.",
+      "addMe": "Añadirme como",
+      "nameLabel": "Tu nombre",
+      "continue": "Continuar",
+      "notNow": "Ahora no",
+      "fieldError": {
+        "NAME_REQUIRED": "Escribe el nombre que se mostrará en tus publicaciones."
+      }
     }
   },
   "contentDocumentForm": {
