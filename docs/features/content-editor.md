@@ -11,6 +11,9 @@ code:
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
   - apps/platform/src/context/document-crumb-provider/**
+  - apps/platform/src/context/content-language-provider/**
+  - apps/platform/src/constants/content-language.ts
+  - apps/platform/src/utils/use-content-language-tag-param/**
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
@@ -39,7 +42,7 @@ code:
   - apps/platform/src/utils/draft-save-state/**
   - apps/platform/src/utils/use-draft-retry/**
   - apps/platform/src/constants/focusable.ts
-epics: [8390, 8392]
+epics: [8390, 8392, 8395]
 ---
 
 # Content editor
@@ -85,6 +88,37 @@ rest of epic #8390.
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
   same way after the tenant's name.
+
+## The content language
+
+- On a site with an additional language, every content list, the Pages tree
+  and every editor show a language switcher in their header: a secondary
+  button with the current language's name, before New on a list and after the
+  save status, before More actions and Publish, in an editor. Below `md` it
+  stays in the header. A site storing no additional language shows none and
+  ignores the parameter below.
+- The menu lists the offered languages — the default, then the stored
+  additional ones in their order — each a radio item checked when current,
+  described "Default language" or, past the plan's limit, "Kept, not live on
+  your plan". A screen can add a further description per language.
+- The choice lives in the address as `?language=<tag>`, the BCP 47 tag
+  (`?language=nl`); the default language is never written, and an unknown or
+  not offered tag reads as the default. Choosing replaces the address without
+  a history entry, marks the trigger busy and shows a spinner until the page
+  has re-rendered. The page reads the parameter on the server
+  (`resolveContentLanguageState`), so the first render is already in that
+  language, and hands the current, default, offered and live languages to the
+  screen through `ContentLanguageProvider`.
+- Every link a content screen builds keeps the parameter: list row titles, the
+  list's status filter, search and paging, the Pages tree's titles, the More
+  hub's section links, an editor's Back link and the redirects after Move to
+  trash or a trashed changed-elsewhere draft, and the topbar's content crumbs.
+  Sidebar items do not, so they open in the default language.
+- While a kept language is chosen, a warning sits under the header, announced
+  as a status: "{language} isn't live on your plan", with See plans for the
+  Owner.
+- Which documents and values a screen shows for the chosen language is not
+  built yet: every screen still shows the default language.
 
 ## The list
 
@@ -266,9 +300,10 @@ announced; a refused save puts it back and shows a toast.
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then
-  More actions (Unpublishing and discarding, Trash), then Publish. Below `md`
-  Publish moves into a sticky bar at the foot of the screen.
+  copy) or Changed (both). Its actions row holds the save status, then the
+  language switcher, then More actions (Unpublishing and discarding, Trash),
+  then Publish. Below `md` Publish moves into a sticky bar at the foot of the
+  screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and

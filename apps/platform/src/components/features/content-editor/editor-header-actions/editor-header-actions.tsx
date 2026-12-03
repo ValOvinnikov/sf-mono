@@ -1,6 +1,7 @@
 'use client';
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { LanguageSwitcher } from '@platform/components/features/content-editor/language-switcher';
 import {
   MoreActions,
   type TMoreActionsProps,
@@ -30,6 +31,7 @@ export const EditorHeaderActions = ({
     <>
       <DraftSaveStatus />
       {preview}
+      <LanguageSwitcher />
       {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
         <MoreActions
           moveToTrash={moveToTrash}
