@@ -3300,6 +3300,40 @@
       "valueText": "{x} % von links, {y} % von oben"
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "richText": {
+      "link": {
+        "link": "Link",
+        "selectText": "Markiere den Text, den du verlinken möchtest",
+        "addTitle": "Link hinzufügen",
+        "editTitle": "Link bearbeiten",
+        "linkTo": "Verlinken auf",
+        "targets": {
+          "PAGE": "Seite oder Beitrag",
+          "SAVED": "Gespeicherter Link",
+          "ADDRESS": "Webadresse"
+        },
+        "findPage": "Seite oder Beitrag suchen",
+        "findSavedLink": "Gespeicherten Link suchen",
+        "noPageMatch": "Keine Seite und kein Beitrag passt zu „{search}“.",
+        "noSavedLinkMatch": "Kein gespeicherter Link passt zu „{search}“.",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Mit https:// am Anfang",
+        "openInNewTab": "In neuem Tab öffnen",
+        "cookieInstead": "Stattdessen auf die Cookie-Einstellungen verlinken",
+        "opensCookieSettings": "Öffnet die Cookie-Einstellungen",
+        "pageOrAddressInstead": "Stattdessen auf eine Seite oder Adresse verlinken",
+        "remove": "Link entfernen",
+        "cancel": "Abbrechen",
+        "save": "Speichern",
+        "saving": "Wird gespeichert…",
+        "saveFailed": "Der Link konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "broken": {
+          "LINK_DELETED": "Der Link, auf den er verwies, wurde gelöscht.",
+          "PAGE_DELETED": "Die Seite, auf die dieser Link führt, wurde gelöscht."
+        },
+        "destinationDeleted": "Linkziel gelöscht"
+      }
+    },
     "trash": {
       "deleteButton": "Löschen",
       "deleting": "Wird gelöscht…",

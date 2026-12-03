@@ -3300,6 +3300,40 @@
       "valueText": "{x} % desde la izquierda, {y} % desde arriba"
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "richText": {
+      "link": {
+        "link": "Enlace",
+        "selectText": "Selecciona el texto que quieres enlazar",
+        "addTitle": "Añadir un enlace",
+        "editTitle": "Editar enlace",
+        "linkTo": "Enlazar a",
+        "targets": {
+          "PAGE": "Página o entrada",
+          "SAVED": "Enlace guardado",
+          "ADDRESS": "Dirección web"
+        },
+        "findPage": "Buscar una página o entrada",
+        "findSavedLink": "Buscar un enlace guardado",
+        "noPageMatch": "Ninguna página ni entrada coincide con «{search}».",
+        "noSavedLinkMatch": "Ningún enlace guardado coincide con «{search}».",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Incluye https://",
+        "openInNewTab": "Abrir en una pestaña nueva",
+        "cookieInstead": "Enlazar a la configuración de cookies",
+        "opensCookieSettings": "Abre la configuración de cookies",
+        "pageOrAddressInstead": "Enlazar a una página o dirección",
+        "remove": "Quitar enlace",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saving": "Guardando…",
+        "saveFailed": "No se pudo guardar el enlace. Inténtalo de nuevo.",
+        "broken": {
+          "LINK_DELETED": "Se eliminó el enlace al que apuntaba.",
+          "PAGE_DELETED": "Se eliminó la página a la que lleva este enlace."
+        },
+        "destinationDeleted": "Destino del enlace eliminado"
+      }
+    },
     "trash": {
       "deleteButton": "Eliminar",
       "deleting": "Eliminando…",

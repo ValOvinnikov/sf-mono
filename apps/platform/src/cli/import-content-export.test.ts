@@ -7,7 +7,6 @@ import {
   MOCK_BLOB_TOKEN,
   mockPutBlobResult,
 } from '@platform/testing/blob/fixtures';
-import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_EXPORT_IMAGE_ID,
   MOCK_EXPORT_ORIGINAL_FILENAME,
@@ -67,9 +66,7 @@ vi.mock('@shinefold/db', () => ({
 vi.mock('@platform/server/tenants/get-platform-tenant', () => ({
   getPlatformTenant: vi.fn(),
 }));
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock(import('@vercel/blob'), async (importOriginal) => ({
   ...(await importOriginal()),

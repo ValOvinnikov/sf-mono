@@ -102,9 +102,11 @@ export const PortableTextEditorToolbar = ({
                 label={t('link')}
                 icon={ICONS.LINK}
                 isActive={isLinkActive}
-                disclosure={{
-                  isExpanded: isLinkControlOpen,
-                  controls: linkControlId,
+                state={{
+                  disclosure: {
+                    isExpanded: isLinkControlOpen,
+                    controls: linkControlId,
+                  },
                 }}
                 onToggle={() => setIsLinkControlOpen((open) => !open)}
               />
