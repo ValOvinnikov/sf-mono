@@ -1,13 +1,21 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { MEDIA_QUERY } from '@platform/constants/media-query';
 import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen, waitFor } from '@platform/testing/custom-render';
-import { mockLinkedTextBlock } from '@platform/testing/portable-text-editor/fixtures';
+import { stubMatchingMediaQuery } from '@platform/testing/match-media';
+import {
+  mockLinkedTextBlock,
+  mockTextBlock,
+} from '@platform/testing/portable-text-editor/fixtures';
 import { pastePortableText } from '@platform/testing/portable-text-editor/paste-portable-text';
+import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
 import {
   FIELD_KIND,
   PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_DECORATOR,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   findContentType,
@@ -40,10 +48,20 @@ const fieldShape = (typeName: string, fieldName: string): TRichTextShape => {
   return shape;
 };
 
+const CONTROL_ALT_3 = '{Control>}{Alt>}3{/Alt}{/Control}';
+const CONTROL_SHIFT_X = '{Control>}{Shift>}X{/Shift}{/Control}';
+const SELECT_ALL = '{Control>}a{/Control}';
+const MOCK_PARAGRAPH = faker.lorem.words(4);
+
 const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
 const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
 const HEADING_SHAPE = fieldShape('moduleHeadingBlock', 'heading');
 const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
+const ARTICLE_SHAPE = fieldShape('module_content', 'body');
+const SECTION_SHAPE = fieldShape(
+  PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
+  'body',
+);
 
 const mockLinkRef = () => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
@@ -145,6 +163,177 @@ describe(`<${RichTextField.name}/>`, () => {
       expect(names).toEqual(expected);
     },
   );
+
+  describe('for an article', () => {
+    beforeEach(() => stubIsContentEditable());
+
+    const openStyleMenu = async () => {
+      const trigger = screen.getByRole('button', {
+        name: toolbarCopy.paragraph,
+      });
+      await userEvent.click(trigger);
+      return screen.findAllByRole('menuitemradio');
+    };
+
+    it('offers the style menu first and every mark toggle on a wide screen', () => {
+      stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+      setup({ shape: ARTICLE_SHAPE });
+
+      const names = toolbarButtonNames();
+
+      expect(names).toEqual([
+        toolbarCopy.paragraph,
+        toolbarCopy.bold,
+        toolbarCopy.italic,
+        toolbarCopy.underlined,
+        toolbarCopy.inlineCode,
+        toolbarCopy.moreFormatting,
+        toolbarCopy.bulletList,
+        toolbarCopy.numberedList,
+      ]);
+    });
+
+    it('moves all but style, bold and italic under more formatting on a phone', async () => {
+      setup({ shape: ARTICLE_SHAPE });
+      const names = toolbarButtonNames();
+      const moreFormatting = screen.getByRole('button', {
+        name: toolbarCopy.moreFormatting,
+      });
+
+      await userEvent.click(moreFormatting);
+      const items = await screen.findAllByRole('menuitemcheckbox');
+
+      expect(names).toEqual([
+        toolbarCopy.paragraph,
+        toolbarCopy.bold,
+        toolbarCopy.italic,
+        toolbarCopy.moreFormatting,
+      ]);
+      expect(items.map((item) => item.textContent)).toEqual([
+        toolbarCopy.underlined,
+        toolbarCopy.inlineCode,
+        toolbarCopy.subscript,
+        toolbarCopy.superscript,
+        toolbarCopy.strikeThrough,
+        toolbarCopy.bulletList,
+        toolbarCopy.numberedList,
+      ]);
+    });
+
+    it.each([
+      {
+        kind: 'an article',
+        shape: ARTICLE_SHAPE,
+        expected: [
+          toolbarCopy.paragraph,
+          toolbarCopy.heading2,
+          toolbarCopy.heading3,
+          toolbarCopy.heading4,
+          toolbarCopy.quote,
+        ],
+      },
+      {
+        kind: 'an expandable section',
+        shape: SECTION_SHAPE,
+        expected: [
+          toolbarCopy.paragraph,
+          toolbarCopy.heading4,
+          toolbarCopy.quote,
+        ],
+      },
+    ])(
+      'offers $kind only the styles its model allows',
+      async ({ shape, expected }) => {
+        setup({ shape });
+
+        const items = await openStyleMenu();
+
+        expect(items.map((item) => item.textContent)).toEqual(expected);
+      },
+    );
+
+    describe.each([
+      { kind: 'article', shape: ARTICLE_SHAPE, levelThreeHeadings: 1 },
+      {
+        kind: 'expandable section',
+        shape: SECTION_SHAPE,
+        levelThreeHeadings: 0,
+      },
+    ])(
+      'with the caret in a paragraph of an $kind',
+      ({ kind, shape, levelThreeHeadings }) => {
+        const onChange = vi.fn();
+
+        beforeEach(async () => {
+          onChange.mockClear();
+          setup({
+            shape,
+            value: [mockTextBlock({ text: MOCK_PARAGRAPH })],
+            onChange,
+          });
+          const paragraph = await screen.findByText(MOCK_PARAGRAPH);
+          await userEvent.click(paragraph);
+        });
+
+        it('checks the paragraph style in the style menu', async () => {
+          const [paragraph, heading] = await openStyleMenu();
+
+          expect(paragraph).toBeChecked();
+          expect(heading).not.toBeChecked();
+        });
+
+        it('makes the block a level 4 heading from the style menu', async () => {
+          await openStyleMenu();
+          const headingFour = screen.getByRole('menuitemradio', {
+            name: toolbarCopy.heading4,
+          });
+
+          await userEvent.click(headingFour);
+          const heading = await screen.findByRole('heading', {
+            level: 4,
+            name: MOCK_PARAGRAPH,
+          });
+          const trigger = screen.getByRole('button', {
+            name: toolbarCopy.heading4,
+          });
+
+          expect(heading).toBeVisible();
+          expect(trigger).toBeVisible();
+          await waitFor(() => {
+            expect(onChange).toHaveBeenLastCalledWith([
+              expect.objectContaining({ style: RICH_TEXT_STYLE.H4 }),
+            ]);
+          });
+        });
+
+        it('strikes through the selected text with its shortcut', async () => {
+          await userEvent.keyboard(SELECT_ALL);
+          await userEvent.keyboard(CONTROL_SHIFT_X);
+
+          await waitFor(() => {
+            expect(onChange).toHaveBeenLastCalledWith([
+              expect.objectContaining({
+                children: [
+                  expect.objectContaining({
+                    marks: [RICH_TEXT_DECORATOR.STRIKE_THROUGH],
+                  }),
+                ],
+              }),
+            ]);
+          });
+        });
+
+        it(`applies the level 3 heading shortcut only where the ${kind} allows it`, async () => {
+          await userEvent.keyboard(CONTROL_ALT_3);
+
+          await waitFor(() => {
+            const headings = screen.queryAllByRole('heading', { level: 3 });
+            expect(headings).toHaveLength(levelThreeHeadings);
+          });
+        });
+      },
+    );
+  });
 
   it('offers a heading the highlight alone, on a single line', () => {
     setup({ shape: HEADING_SHAPE });

@@ -3,8 +3,17 @@ import {
   useEditorSelector,
   type TextBlockRenderProps,
 } from '@portabletext/editor';
+import { RICH_TEXT_LIST, RICH_TEXT_STYLE } from '@shinefold/config/constants';
+import { isOneOf, isUndefined } from '@shinefold/utils/primitives';
 
 import { getListItemRun, isSameListItemRun } from './list-item-run';
+
+const STYLE_ELEMENTS = [
+  RICH_TEXT_STYLE.H2,
+  RICH_TEXT_STYLE.H3,
+  RICH_TEXT_STYLE.H4,
+  RICH_TEXT_STYLE.BLOCKQUOTE,
+] as const;
 
 export const PortableTextEditorTextBlock = ({
   attributes,
@@ -19,9 +28,10 @@ export const PortableTextEditorTextBlock = ({
     isSameListItemRun,
   );
 
-  const styled = node.style === 'h2' ? <h2>{children}</h2> : <p>{children}</p>;
+  const StyleElement = isOneOf(STYLE_ELEMENTS, node.style) ? node.style : 'p';
+  const styled = <StyleElement>{children}</StyleElement>;
 
-  if (node.listItem === undefined) {
+  if (isUndefined(node.listItem)) {
     return <div {...attributes}>{styled}</div>;
   }
 
@@ -34,7 +44,7 @@ export const PortableTextEditorTextBlock = ({
 
   return (
     <div {...attributes}>
-      {node.listItem === 'number' ? (
+      {node.listItem === RICH_TEXT_LIST.NUMBER ? (
         <ol start={position}>{listItem}</ol>
       ) : (
         <ul>{listItem}</ul>

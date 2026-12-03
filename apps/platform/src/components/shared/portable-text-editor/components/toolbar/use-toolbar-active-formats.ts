@@ -5,7 +5,7 @@ import {
   type EditorSelector,
 } from '@portabletext/editor';
 import * as selectors from '@portabletext/editor/selectors';
-import { RICH_TEXT_LIST, RICH_TEXT_STYLE } from '@shinefold/config/constants';
+import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import { isString } from '@shinefold/utils/primitives';
 
 const selectActiveLinkHref: EditorSelector<string> = (snapshot) => {
@@ -23,14 +23,7 @@ export const useToolbarActiveFormats = () => {
       editor,
       selectors.isActiveStyle(RICH_TEXT_STYLE.H2),
     ),
-    isBulletListActive: useEditorSelector(
-      editor,
-      selectors.isActiveListItem(RICH_TEXT_LIST.BULLET),
-    ),
-    isNumberedListActive: useEditorSelector(
-      editor,
-      selectors.isActiveListItem(RICH_TEXT_LIST.NUMBER),
-    ),
+    activeStyle: useEditorSelector(editor, selectors.getActiveStyle),
     isLinkActive: useEditorSelector(
       editor,
       selectors.isActiveAnnotation(WEB_ADDRESS_LINK_ANNOTATION),

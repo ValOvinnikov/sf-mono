@@ -279,9 +279,21 @@ publishes a document together with others can pass its own.
   post summary, a table cell), with `to-editor-schema.ts`, and renders the
   shared `PortableTextEditor`. Its toolbar offers only what the description
   allows: Bold, Italic, Underline, Code and Highlight as toggles; subscript,
-  superscript and strike-through in a More formatting menu; the lists. The
-  editor's own shortcuts and paste conversion run against the same schema, so
-  a mark the type does not allow cannot be written. Heading text is one line
+  superscript and strike-through in a More formatting menu; the lists. A
+  type with more styles than paragraph and H2 (`articleText`,
+  `expandableSectionText`) puts a style menu first, labelled with the current
+  block's style ("Paragraph ▾") and offering the paragraph, H2, H3, H4 and
+  Quote styles it allows; the email editor keeps its single Heading toggle.
+  Below `md` that toolbar keeps the style menu, Bold, Italic, Link and Insert
+  and moves Underline, Code and the lists into More formatting. The editor's
+  own shortcuts (Bold, Italic, Underline, Code), the shared editor's
+  `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
+  `⌘⇧X` for strike-through; `Ctrl` off a Mac) and paste conversion run
+  against the same schema, so a mark or style the type does not allow cannot
+  be written. Article and expandable-section text set at reading width
+  (`max-w-prose`), body `text-platform-16` with relaxed leading, H2/H3/H4 at
+  `text-platform-20`/`16`/`15` semibold, quotes indented behind a
+  `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
   height, its highlight on `platform-brand-weak`; the others use the full
   shell. Emptying a text stores an empty list. A link in the value shows

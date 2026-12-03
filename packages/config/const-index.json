@@ -12324,6 +12324,14 @@
         "file": "apps/platform/src/constants/look-sample.ts"
       }
     ],
+    "(width >= 48rem)": [
+      {
+        "ref": "MEDIA_QUERY.MD_UP",
+        "scope": "app:platform",
+        "from": "@platform/constants/media-query",
+        "file": "apps/platform/src/constants/media-query.ts"
+      }
+    ],
     "(width >= 64rem)": [
       {
         "ref": "MEDIA_QUERY.LG_UP",
@@ -12579,14 +12587,6 @@
     "onboarding.create_failed": [
       {
         "ref": "ONBOARDING_LOG.CREATE_FAILED",
-        "scope": "app:platform",
-        "from": "@platform/constants/onboarding",
-        "file": "apps/platform/src/constants/onboarding.ts"
-      }
-    ],
-    "(width >= 48rem)": [
-      {
-        "ref": "ONBOARDING_TIER_QUERY.RAIL",
         "scope": "app:platform",
         "from": "@platform/constants/onboarding",
         "file": "apps/platform/src/constants/onboarding.ts"

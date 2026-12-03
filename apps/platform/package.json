@@ -22,6 +22,7 @@
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "@portabletext/editor": "^8.2.15",
+    "@portabletext/keyboard-shortcuts": "^3.0.1",
     "@portabletext/plugin-one-line": "^8.0.28",
     "@shinefold/auth": "workspace:*",
     "@shinefold/config": "workspace:*",

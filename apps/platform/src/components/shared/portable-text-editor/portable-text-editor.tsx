@@ -20,6 +20,7 @@ import { useMemo } from 'react';
 
 import { PortableTextEditorTokenDecorations } from './components/token-decorations/portable-text-editor-token-decorations';
 import { PortableTextEditorToolbar } from './components/toolbar/portable-text-editor-toolbar';
+import { FORMAT_SHORTCUT_BEHAVIORS } from './format-shortcut-behaviors';
 import type { TPortableTextEditorProps } from './portable-text-editor-types';
 import { portableTextEditorVariants } from './portable-text-editor-variants';
 import { toEditorNodes } from './to-editor-nodes';
@@ -32,6 +33,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   schema = EMAIL_PORTABLE_TEXT_SCHEMA,
   mode = CONTROL_MODE.EDITABLE,
   size = SIZE.MD,
+  isArticle = false,
   extensions = {},
 }: TPortableTextEditorProps<TBlock>) => {
   const {
@@ -57,10 +59,20 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     editable,
     placeholder: placeholderSlot,
     token,
-  } = portableTextEditorVariants({ mode, size: appliedSize, isOneLine });
+  } = portableTextEditorVariants({
+    mode,
+    size: appliedSize,
+    isOneLine,
+    isArticle,
+  });
   const nodes = useMemo(
     () => toEditorNodes(schema, { renderAnnotation, renderBlockObject }),
     [schema, renderAnnotation, renderBlockObject],
+  );
+
+  const allBehaviors = useMemo(
+    () => [...FORMAT_SHORTCUT_BEHAVIORS, ...(behaviors ?? [])],
+    [behaviors],
   );
 
   const nonEditableFieldProps = toNonEditableFieldProps(mode);
@@ -77,9 +89,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
         }}
       >
         {isOneLine && <OneLinePlugin />}
-        {hasArrayGotItems(behaviors) && (
-          <BehaviorPlugin behaviors={behaviors} />
-        )}
+        <BehaviorPlugin behaviors={allBehaviors} />
         <NodePlugin nodes={nodes} />
         <EventListenerPlugin
           on={(event) => {
@@ -98,6 +108,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
           <PortableTextEditorToolbar
             schema={schemaDefinition}
             size={appliedSize}
+            isArticle={isArticle}
             linkControl={linkControl}
             endControls={toolbarEnd}
           />
