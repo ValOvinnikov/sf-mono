@@ -12,10 +12,10 @@ import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
-  mockContentReferences,
   mockLinkDocument,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { act, customRender, screen } from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';

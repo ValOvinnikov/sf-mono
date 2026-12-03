@@ -1,11 +1,11 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
 import messages from '@platform/i18n/messages/en.json';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
+import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
 import {
   mockContentReferences,
-  mockLinkDocument,
   mockReferenceCandidate,
-} from '@platform/testing/content-editor/fixtures';
+} from '@platform/testing/content-editor/reference-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, waitFor } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';

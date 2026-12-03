@@ -14,7 +14,7 @@ export const viewTabsVariants = tv({
       [VIEW_TABS_VARIANT.SEGMENTED]: {
         list: ['gap-[3px] rounded-platform-control bg-platform-line-2 p-[3px]'],
         tab: [
-          'min-h-11 rounded-platform-control px-[14px] py-[7px] md:min-h-0',
+          'min-h-11 rounded-platform-control px-[14px] py-platform-row-y md:min-h-0',
           'text-platform-13 font-medium text-platform-muted',
           'not-data-[active]:hover:bg-platform-hover-tint not-data-[active]:hover:text-platform-text',
           'data-[active]:bg-platform-selected-tint data-[active]:text-platform-text',

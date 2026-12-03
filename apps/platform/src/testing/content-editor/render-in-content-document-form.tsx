@@ -6,10 +6,10 @@ import type { TSaveContentDraft } from '@platform/server/content/save-content-dr
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
-  mockContentReferences,
   mockLinkDocument,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { renderWithIntl } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TContentDocument } from '@shinefold/config/types';

@@ -2,10 +2,10 @@ import { ContentDocumentFormProvider } from '@platform/components/features/conte
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
-  mockContentReferences,
   MOCK_CONTENT_REVISION,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { AppProviders, renderHook } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import {

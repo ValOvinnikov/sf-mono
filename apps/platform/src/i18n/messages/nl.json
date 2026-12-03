@@ -3586,5 +3586,23 @@
       "REDIRECT_SITE_PATH": "Vul een adres op deze site in dat met / begint.",
       "REDIRECT_DESTINATION_DIFFERS": "Stuur bezoekers naar een ander adres dan waar ze begonnen."
     }
+  },
+  "sortableListField": {
+    "reorder": "{title} verplaatsen",
+    "edit": "Bewerken",
+    "close": "Sluiten",
+    "remove": "Verwijderen",
+    "add": "{item} toevoegen",
+    "addUnder": "Item toevoegen onder {title}",
+    "moveUp": "{title} omhoog verplaatsen",
+    "moveDown": "{title} omlaag verplaatsen",
+    "fix": "Herstellen",
+    "addLimit": "Je kunt er maximaal {max} toevoegen."
+  },
+  "sortableRows": {
+    "pickedUp": "{title} opgepakt, positie {position} van {total}.",
+    "moved": "{title} verplaatst naar positie {position} van {total}.",
+    "dropped": "{title} neergezet op positie {position} van {total}.",
+    "cancelled": "Verplaatsen geannuleerd."
   }
 }

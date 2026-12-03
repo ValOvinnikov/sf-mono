@@ -3,7 +3,7 @@ import { listReferenceCandidatesAction } from '@platform/server/content/list-ref
 import {
   mockContentReferences,
   mockReferenceCandidate,
-} from '@platform/testing/content-editor/fixtures';
+} from '@platform/testing/content-editor/reference-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';

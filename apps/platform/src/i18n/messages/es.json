@@ -3586,5 +3586,23 @@
       "REDIRECT_SITE_PATH": "Escribe una dirección de este sitio que empiece por /.",
       "REDIRECT_DESTINATION_DIFFERS": "Envía a los visitantes a otro sitio distinto del de origen."
     }
+  },
+  "sortableListField": {
+    "reorder": "Reordenar {title}",
+    "edit": "Editar",
+    "close": "Cerrar",
+    "remove": "Quitar",
+    "add": "Añadir {item}",
+    "addUnder": "Añadir un elemento bajo {title}",
+    "moveUp": "Subir {title}",
+    "moveDown": "Bajar {title}",
+    "fix": "Corregir",
+    "addLimit": "Puedes añadir hasta {max}."
+  },
+  "sortableRows": {
+    "pickedUp": "{title} seleccionado, posición {position} de {total}.",
+    "moved": "{title} movido a la posición {position} de {total}.",
+    "dropped": "{title} soltado en la posición {position} de {total}.",
+    "cancelled": "Reordenación cancelada."
   }
 }

@@ -8,11 +8,12 @@ import { useContentFieldCopy } from '@platform/components/features/content-edito
 import { useSwitchReveal } from '@platform/components/features/content-editor/content-document-form/use-switch-reveal';
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import type { TContentPath } from '@shinefold/config/content-model';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 export type TContentFieldProps = {
-  path: readonly string[];
+  path: TContentPath;
   isUnderItsSwitch?: boolean;
 };
 
@@ -54,6 +55,7 @@ export const ContentField = ({
   return (
     <div onBlur={leave}>
       <KindComponent
+        path={path}
         field={valueField}
         value={value}
         onChange={setValue}

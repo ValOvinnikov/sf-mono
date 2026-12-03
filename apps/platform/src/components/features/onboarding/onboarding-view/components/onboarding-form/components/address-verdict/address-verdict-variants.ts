@@ -6,7 +6,7 @@ export const addressVerdictVariants = tv({
     root: ['@container flex min-w-0'],
     chip: [
       'inline-flex max-w-full items-start gap-2',
-      'rounded-platform border py-[7px] pr-3 pl-[9px]',
+      'rounded-platform border py-platform-row-y pr-3 pl-[9px]',
     ],
     glyph: ['flex h-[19px] shrink-0 items-center'],
     message: ['min-w-0 text-platform-13-5 leading-platform-19 font-semibold'],

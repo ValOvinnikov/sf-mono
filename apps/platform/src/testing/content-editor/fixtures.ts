@@ -1,18 +1,18 @@
-import type { TContentReferences } from '@platform/components/features/content-editor/content-document-form';
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { createMockFaker } from '@platform/testing/mock-faker';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
-import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
   PERSON_TYPE,
   POST_PAGE_TYPE,
+  SOCIAL_PLATFORMS,
 } from '@shinefold/config/constants';
-import type { TContentModelContext } from '@shinefold/config/content-model';
+import type {
+  TContentModelContext,
+  TContentValue,
+} from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';
 
@@ -25,6 +25,10 @@ export const MOCK_LINK_URL = contentEditorFaker.internet.url();
 export const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
 export const LINK_TYPE_NAME = 'link';
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
+export const MOCK_SOCIAL_LINKS = 'socialLinks';
+export const MOCK_SOCIAL_LINKS_PATH = [MOCK_SOCIAL_LINKS];
+export const MOCK_MEMBER_KEY = contentEditorFaker.string.alphanumeric(12);
+export const MOCK_OTHER_MEMBER_KEY = contentEditorFaker.string.alphanumeric(12);
 export const MOCK_CONTENT_REVISION = contentEditorFaker.number.int({
   min: 1,
   max: 99,
@@ -43,10 +47,6 @@ export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   enabledCapabilities: [],
   canLinkPlatformPlans: false,
 };
-
-export const mockContentReferences = (
-  documents: TContentReferences['documents'] = {},
-): TContentReferences => ({ tenantId: MOCK_TENANT_ID, documents });
 
 export const mockLocalizedString = (value: string) => [
   {
@@ -85,10 +85,23 @@ export const mockPostDocument = (): TContentDocument => ({
   title: MOCK_POST_TITLE,
 });
 
-export const mockPersonDocument = (): TContentDocument => ({
+export const mockPersonDocument = (
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: PERSON_TYPE,
   name: MOCK_PERSON_NAME,
+  ...overrides,
+});
+
+export const mockSocialProfile = (
+  overrides: Partial<TContentValue> = {},
+): TContentValue => ({
+  _key: contentEditorFaker.string.alphanumeric(12),
+  _type: 'socialProfile',
+  link: { _type: 'reference', _ref: contentEditorFaker.string.uuid() },
+  platform: SOCIAL_PLATFORMS.GITHUB,
+  ...overrides,
 });
 
 export const mockContentListRow = (
@@ -104,15 +117,5 @@ export const mockContentListRow = (
   translationGroupId: undefined,
   values: undefined,
   missingLanguages: undefined,
-  ...overrides,
-});
-
-export const mockReferenceCandidate = (
-  overrides: Partial<TReferenceCandidate> = {},
-): TReferenceCandidate => ({
-  id: contentEditorFaker.string.uuid(),
-  type: 'page_landing',
-  title: contentEditorFaker.lorem.words(2),
-  status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   ...overrides,
 });

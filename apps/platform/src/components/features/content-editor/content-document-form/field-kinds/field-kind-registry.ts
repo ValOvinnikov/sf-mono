@@ -1,3 +1,4 @@
+import { ArrayOfObjectsField } from '@platform/components/features/content-editor/content-document-form/field-kinds/array-of-objects-field/array-of-objects-field';
 import { ArrayOfReferencesKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/array-of-references-kind/array-of-references-kind';
 import { BooleanField } from '@platform/components/features/content-editor/content-document-form/field-kinds/boolean-field/boolean-field';
 import { ChoiceDropdownField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-dropdown-field/choice-dropdown-field';
@@ -33,7 +34,7 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.DATETIME]: DateTimeField,
   [CONTENT_FIELD_KIND.REFERENCE]: ReferenceKind,
   [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ArrayOfReferencesKind,
-  [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ComingSoonField,
+  [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ArrayOfObjectsField,
   [CONTENT_FIELD_KIND.IMAGE]: ComingSoonField,
   [CONTENT_FIELD_KIND.RICH_TEXT]: ComingSoonField,
   [CONTENT_FIELD_KIND.CODE]: ComingSoonField,

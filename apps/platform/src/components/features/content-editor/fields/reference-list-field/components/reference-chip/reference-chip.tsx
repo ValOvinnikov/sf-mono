@@ -30,7 +30,6 @@ export const ReferenceChip = ({
         <IconSoloButton
           icon={ICONS.X}
           ariaLabel={removeLabel}
-          tooltip={removeLabel}
           onClick={onRemove}
         />
       )}
