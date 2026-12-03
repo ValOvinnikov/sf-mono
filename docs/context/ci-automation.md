@@ -127,13 +127,21 @@ submit`'s default), so review-fix pushes cost no minutes and the owner marks
 the PR ready at final review, which runs the gate once.
 
 **Path outputs.** The `Changes` job checks out full history and diffs the PR
-head against its base (merge-base, triple-dot) with no install, setting five
+head against its base (merge-base, triple-dot) with no install, setting six
 `true`/`false` outputs:
 
 - `full` — anything in `turbo.json`'s `globalDependencies` (`configs/**`,
   `.github/actions/setup/**`, `.nvmrc`, `pnpm-lock.yaml`, `turbo.json`) or a
   root manifest (`package.json`, `pnpm-workspace.yaml`). Verify's Type-check,
-  Lint and Build steps and the Test job drop `--affected` when it is set (see "Affected-only runs" below).
+  Lint and Build steps drop `--affected` when it is set (see "Affected-only runs" below).
+- `test-full` — everything `full` covers, plus what Vitest's import graph
+  cannot see: a workspace `package.json`, any `tsconfig*.json`, a
+  `vitest.config.*`, a test setup file (`vitest-setup.ts`, `test-setup.ts`,
+  `src/testing/*setup.ts`, `src/testing/rtl-cleanup.ts`), a `__mocks__/`
+  file, or `docs/brand/**` (the logo SVGs `@shinefold/utils`' logo test reads
+  from disk). The Test job runs every suite in full when it is set, and otherwise
+  only the changed files' tests (see "PR tests run only what a change
+  reaches" below).
 - `studio` — `packages/studio/**`, `packages/config/**`, `packages/utils/**` or
   `pnpm-lock.yaml`: @shinefold/studio's turbo-affected set written out as paths. It
   is wider than `packages/studio/**` on purpose: schemas and migrations import
@@ -204,12 +212,41 @@ nothing). Three things keep that from running too little:
   which preset they read. `configs/**` excludes `configs/**/.turbo/**`: the
   glob matches ignored files too, so turbo's own task logs would otherwise
   change every hash depending on which tasks ran earlier in the job.
-- `full` from `Changes` drops `--affected` for the same paths independently,
-  so a root change runs the whole repo even if turbo's own detection misses
-  it, and a run with no PR base does the same.
+- `full` from `Changes` (`test-full` for the Test job) drops `--affected` for
+  the same paths independently, so a root change runs the whole repo even if
+  turbo's own detection misses it, and a run with no PR base does the same.
 - Verify and Test check out with `fetch-depth: 0`. Turbo needs every commit
   from base to head; on a shallow clone it treats every package as changed,
   which runs more, never less.
+
+**PR tests run only what a change reaches.** Turbo's affected set is
+package-grained, so a one-file change in `apps/platform` used to rerun all of
+its suite. On a pull request without `test-full`, the Test job runs
+`pnpm turbo run test --affected --concurrency=2 -- --changed <base sha>`:
+turbo still picks the affected workspaces, and in each one Vitest runs only
+the test files whose imports reach, directly or through other modules, a file
+changed since the merge-base (`git diff <base>...HEAD`). Every package's
+`exports` point at `src/`, and the vitest configs alias `@shinefold/*` to
+source, so a change in a shared package selects the tests in every workspace
+that imports it. A workspace with no reached test file prints "No affected
+test files found" and exits 0. **A test that reads a file from disk must
+import it or have its path in `test-full`**: `readFileSync` is invisible to
+the import graph, so a PR changing only that file would run none of the
+tests that check it. Import CSS or source as text with `?raw` (the shared
+preset passes `?raw` CSS through), or import the modules whose sources it
+reads, as `@shinefold/email`'s client-safe entry-point guard imports each
+entry point it walks. `--changed` reaches every affected workspace's `test`
+script, and `@shinefold/eslint-config`'s `node --test` rejects it; that is
+safe only because nothing makes that package affected except a `configs/**`
+change, which sets `test-full`. Vitest's own `forceRerunTriggers`
+(`**/package.json`, `**/{vitest,vite}.config.*`) also run a whole suite, but
+`test-full` covers them before Vitest is reached. The full suite still runs
+on `test-full`, in the Full gate (`full: true`, which Deploy Production
+calls before it deploys), with no pull-request base, and in Deploy
+Development's Verify, which runs `pnpm test` and never passes `--changed`. Turbo hashes the pass-through
+arguments, so a partial PR run never satisfies a full run from the remote
+cache: Deploy Development's Test step replays only suites a full run already
+passed, and reruns the rest.
 
 `futureFlags.affectedUsingTaskInputs` was trialled and reverted: a README-only
 change inside a package still selected `build` (the default inputs include
@@ -355,7 +392,8 @@ revisited that call and declared the type instead, since the job being
 advisory doesn't make an avoidable warning worth carrying indefinitely.
 
 **Every test run caps turbo at two suites at a time** (#3364):
-the Test job runs `pnpm turbo run test --affected --concurrency=2`, and the
+the Test job runs `pnpm turbo run test --affected --concurrency=2` (plus
+`-- --changed <base sha>`, which goes to Vitest), and the
 root `pnpm test` script — local runs, `pnpm verify` and
 `deploy-development.yml`'s Test step — runs `turbo run test --concurrency=2`,
 while `pnpm test:watch` and `turbo.json` keep turbo's default of 10. At the
@@ -414,7 +452,9 @@ budget in `scripts/test-budget-allowlist.json`, set about 20% above its CI
 time then. The allowlist may only shrink: the step compares it against the
 pull request's base (`TEST_BUDGET_BASE_REF`, `origin/main` by default) and
 fails on a new entry, a raised budget, or an entry whose file no longer
-exists. A slow file is fixed by making its tests cheaper, never by
+exists. On a partial PR run it judges only the files that ran: a file that
+did not run has no timing to be over budget, and an allowlist entry counts
+as stale only when its file no longer exists. A slow file is fixed by making its tests cheaper, never by
 allowlisting it. Without `--enforce` — `pnpm check:test-budget` in
 `pnpm verify` — the same findings print as `warning:` lines and the script
 exits 0, because local and cloud-session timings vary too much to gate on.
