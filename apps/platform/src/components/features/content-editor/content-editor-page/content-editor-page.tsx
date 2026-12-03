@@ -107,7 +107,7 @@ export const ContentEditorPage = async ({
   const [
     {
       moduleUses,
-      pageAddresses,
+      pageSite,
       guide,
       hasTemplate,
       templateSections,
@@ -122,7 +122,7 @@ export const ContentEditorPage = async ({
   return (
     <ContentEditorView
       {...viewProps}
-      setup={{ ...setup, site: { ...setup.site, pageAddresses } }}
+      setup={{ ...setup, site: { ...setup.site, ...pageSite } }}
       hasPreviewPane={true}
     >
       <PageEditorView

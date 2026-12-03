@@ -29,7 +29,7 @@ export const findGuideOf = (
   forest: readonly TPageTreeRow[],
   pageId: string,
 ): TMaybeUndefined<TPageTreeRow> =>
-  findPageTrail(forest, pageId)?.findLast(isGuideTop);
+  findPageTrail(forest, pageId)?.find(isGuideTop);
 
 export const asGuideRow = (
   guide: TPageTreeRow,
