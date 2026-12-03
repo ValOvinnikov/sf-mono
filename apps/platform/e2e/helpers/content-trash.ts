@@ -1,3 +1,4 @@
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import type { Page } from '@playwright/test';
 
 import {
@@ -8,36 +9,38 @@ import {
   openMoreSection,
   openTopics,
 } from './content-editor';
-import { fillMessage, messages } from './messages';
 
-const { contentTrash: CONTENT_TRASH } = messages;
+const tTrash = makeEnTranslator('contentTrash');
 
 export const openTrash = (page: Page) =>
-  openMoreSection(page, messages.contentEditor.sections.trash.name);
+  openMoreSection(
+    page,
+    makeEnTranslator('contentEditor')('sections.trash.name'),
+  );
 
 export const restoreButton = (page: Page, title: string) =>
   page.getByRole('button', {
-    name: fillMessage(CONTENT_TRASH.restoreItem, { title }),
+    name: tTrash('restoreItem', { title }),
   });
 
 const deleteForeverButton = (page: Page, title: string) =>
   page.getByRole('button', {
-    name: fillMessage(CONTENT_TRASH.deleteForeverItem, { title }),
+    name: tTrash('deleteForeverItem', { title }),
   });
 
 export const restoreFromTrash = async (page: Page, title: string) => {
   await restoreButton(page, title).click();
-  await expectToast(page, CONTENT_TRASH.restoredToast);
+  await expectToast(page, tTrash('restoredToast'));
 };
 
 export const deleteForever = async (page: Page, title: string) => {
   await deleteForeverButton(page, title).click();
   await confirmDialog(
     page,
-    fillMessage(CONTENT_TRASH.deleteForeverTitle, { title }),
-    CONTENT_TRASH.deleteForever,
+    tTrash('deleteForeverTitle', { title }),
+    tTrash('deleteForever'),
   );
-  await expectToast(page, CONTENT_TRASH.deletedForeverToast);
+  await expectToast(page, tTrash('deletedForeverToast'));
 };
 
 export const removeTopicForGood = async (page: Page, title: string) => {

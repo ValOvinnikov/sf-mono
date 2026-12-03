@@ -1,4 +1,4 @@
-import messages from '@platform/i18n/messages/en.json';
+import messages from '@platform/i18n/messages/en.json' with { type: 'json' };
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { createTranslator } from 'next-intl';
