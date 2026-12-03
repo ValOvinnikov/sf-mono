@@ -5,6 +5,7 @@ import {
 } from '@shinefold/config/content-model/fields';
 import type { TDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
+import { REFERENCE_ID_KEY } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { and, eq, isNull, type SQL, sql } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
@@ -18,7 +19,7 @@ export function isInSection(
   parentId: TMaybeNull<string>,
   language: string,
 ): SQL {
-  return sql`(${copy}->>${LANGUAGE_FIELD}::text = ${language} and ${copy}->${LANDING_PARENT_FIELD}::text->>'_ref' is not distinct from ${parentId}::text)`;
+  return sql`(${copy}->>${LANGUAGE_FIELD}::text = ${language} and ${copy}->${LANDING_PARENT_FIELD}::text->>${REFERENCE_ID_KEY}::text is not distinct from ${parentId}::text)`;
 }
 
 export function wantedOrderCte(db: TDb, pageIds: string[]) {

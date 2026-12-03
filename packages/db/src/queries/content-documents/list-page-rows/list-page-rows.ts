@@ -17,6 +17,7 @@ import {
   contentDocumentRowColumns,
   currentCopyJsonAt,
   currentCopyTextAt,
+  REFERENCE_ID_KEY,
   type TContentDocumentListRow,
   toContentDocumentListRow,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
@@ -37,7 +38,6 @@ const LISTED_PAGE_TYPES = TRANSLATED_PAGES.filter(
   ({ type }) => type !== POST_PAGE_TYPE,
 ).map(({ type }) => type);
 
-const REFERENCE_ID_KEY = '_ref';
 const SLUG_VALUE_KEY = 'current';
 
 function referenceIdAt(field: string): SQL<TMaybeNull<string>> {

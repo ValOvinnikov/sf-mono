@@ -32,6 +32,8 @@ type TNullableRowFields = {
 
 const PATH_SEPARATOR = '.';
 
+export const REFERENCE_ID_KEY = '_ref';
+
 function segmentList(segments: string[]): SQL {
   return sql.join(
     segments.map((segment) => sql`${segment}`),
