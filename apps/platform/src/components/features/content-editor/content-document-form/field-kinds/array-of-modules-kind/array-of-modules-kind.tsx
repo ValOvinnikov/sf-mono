@@ -49,10 +49,12 @@ export const ArrayOfModulesKind = ({
       return [
         {
           key,
+          id,
           title: documents[id]?.title ?? kindName,
           kindName,
           useCount: uses[id] ?? 0,
           problem: problem && contentProblemMessage(t, copyKey, problem),
+          status: documents[id]?.status,
         },
       ];
     },
