@@ -1,9 +1,11 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { MOCK_SCHEDULED_AT } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_BEFORE_SCHEDULED_AT,
+  MOCK_SCHEDULED_AT,
+} from '@platform/testing/content-editor/fixtures';
 
 import { contentDocumentStatus } from './content-document-status';
 
-const MOCK_NOW = new Date('2026-12-03T12:00:00.000Z');
 const MOCK_EARLIER = new Date('2026-12-01T09:00:00.000Z');
 
 describe(contentDocumentStatus, () => {
@@ -50,7 +52,10 @@ describe(contentDocumentStatus, () => {
     'reads a published copy dated $publishedAt with draft $hasDraft as $expected',
     ({ expected, ...copies }) => {
       expect(
-        contentDocumentStatus({ ...copies, hasPublished: true }, MOCK_NOW),
+        contentDocumentStatus(
+          { ...copies, hasPublished: true },
+          MOCK_BEFORE_SCHEDULED_AT,
+        ),
       ).toBe(expected);
     },
   );

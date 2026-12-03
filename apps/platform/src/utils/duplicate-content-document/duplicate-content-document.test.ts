@@ -1,4 +1,3 @@
-import { POST_PUBLISHED_AT_FIELD } from '@platform/constants/content-type-values';
 import {
   MOCK_LINK_TITLE,
   MOCK_SCHEDULED_AT,
@@ -8,6 +7,7 @@ import {
 import { MOCK_COPY_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import {
+  POST_PUBLISHED_AT_FIELD,
   POST_TAKEAWAYS_FIELD,
   SLUG_FIELD,
 } from '@shinefold/config/content-model';

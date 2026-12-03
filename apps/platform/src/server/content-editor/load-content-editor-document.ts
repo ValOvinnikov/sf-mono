@@ -5,8 +5,8 @@ import {
   type TContentDocumentStatus,
   type TEditableContentSection,
 } from '@platform/constants/content-editor';
+import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
-import { contentTitlePathsByType } from '@platform/utils/content-document-title/content-document-title';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -30,10 +30,7 @@ export const loadContentEditorDocument = async (
       documentId,
       CONTENT_COPY.DRAFT,
     ),
-    queries.contentDocuments.listContentDocumentRows(
-      tenantId,
-      contentTitlePathsByType(types),
-    ),
+    listContentRows(tenantId, types),
   ]);
   const row = rows.find(({ id }) => id === documentId);
 

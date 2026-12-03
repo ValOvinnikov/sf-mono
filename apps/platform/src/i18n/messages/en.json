@@ -3236,6 +3236,19 @@
     "lock": {
       "NOT_ON_PLAN": "Your plan doesn’t include this.",
       "FEATURE_OFF": "Turn this on in Features to use it."
+    },
+    "reference": {
+      "choose": "Choose {type}",
+      "add": "Add {type}",
+      "remove": "Remove {title}",
+      "removeDeleted": "Remove the deleted item",
+      "clear": "Clear",
+      "noMatch": "No {type} matches “{search}”.",
+      "noCandidates": "There’s no {type} to choose yet.",
+      "loading": "Loading…",
+      "loadFailed": "Couldn’t load the list. Close it and try again.",
+      "deleted": "The {type} it pointed to was deleted",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3557,6 +3570,12 @@
         }
       }
     },
+    "page_home": {
+      "title": "Home page"
+    },
+    "page_landing": {
+      "title": "Landing page"
+    },
     "page_post": {
       "title": "Post",
       "fields": {
@@ -3634,6 +3653,36 @@
         }
       }
     },
+    "page_postIndex": {
+      "title": "Post index page"
+    },
+    "page_topic": {
+      "title": "Topic page"
+    },
+    "page_topicIndex": {
+      "title": "Topic index page"
+    },
+    "page_tag": {
+      "title": "Tag page"
+    },
+    "page_tagIndex": {
+      "title": "Tag index page"
+    },
+    "page_privacyIndex": {
+      "title": "Privacy index page"
+    },
+    "page_privacyDocument": {
+      "title": "Privacy page"
+    },
+    "page_legalIndex": {
+      "title": "Legal index page"
+    },
+    "page_legalDocument": {
+      "title": "Legal page"
+    },
+    "page_cookieStatement": {
+      "title": "Cookie statement"
+    },
     "pageHeadingBlock": {
       "title": "Heading block",
       "fields": {
@@ -3694,6 +3743,24 @@
           "help": "The image shown when the page is shared. 1200×630 px works best."
         }
       }
+    },
+    "template_post": {
+      "title": "Post template"
+    },
+    "module_cta": {
+      "title": "Call to action"
+    },
+    "module_newsletter": {
+      "title": "Newsletter sign-up"
+    },
+    "module_postLatest": {
+      "title": "Latest posts"
+    },
+    "module_postRelated": {
+      "title": "Related reading"
+    },
+    "module_taxonomyList": {
+      "title": "Topics and tags"
     },
     "groups": {
       "CONTENT": "Content",

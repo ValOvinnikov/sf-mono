@@ -1,4 +1,4 @@
-import { type TContentDocumentStatus } from '@platform/constants/content-editor';
+import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';

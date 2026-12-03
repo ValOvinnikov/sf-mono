@@ -2,16 +2,18 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { MOCK_TOPIC_TITLE } from '@shinefold/service/testing/entities/fixtures';
 import {
-  MOCK_TEMPLATE_REFERENCE,
   mockRawCtaRef,
   mockRawHeroRef,
   mockRawPostLatestRef,
   mockRawTopicPage,
   mockSlugPageDocument,
-  mockTemplateLayoutDocuments,
-  mockTemplatedPageDocument,
   mockTranslatedSlugPageDocuments,
 } from '@shinefold/service/testing/pages/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockTemplateLayoutDocuments,
+  mockTemplatedPageDocument,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import { mockRawHeadingBlock } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqExpression } from '@shinefold/service/testing/shared/groq';
 
@@ -27,7 +29,7 @@ const MOCK_NL_HEADING = faker.lorem.words(2);
 
 describe('topicPageQuery', () => {
   it.each([
-    ['with no modules', mockRawTopicPage({ modules: null })],
+    ['with no modules', mockRawTopicPage({ modules: [] })],
     [
       'with a list module alongside other modules, and SEO',
       mockRawTopicPage({
@@ -91,7 +93,7 @@ describe('topicPageQuery', () => {
       const result = await run([page, ...dataset]);
 
       expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', null);
+      expect(result).toHaveProperty('modules', []);
     });
   });
 

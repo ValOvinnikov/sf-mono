@@ -3,10 +3,8 @@ import type {
   TSidebarNavSection,
 } from '@platform/components/features/layout/sidebar';
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
-import {
-  CONTENT_NAV_SECTIONS,
-  CONTENT_SECTION,
-} from '@platform/constants/content-editor';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_NAV_SECTIONS } from '@platform/constants/content-nav';
 import type { TTenantNavHrefs } from '@platform/utils/configuration-nav-items/configuration-nav-items';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { isPendingStudioAccess } from '@platform/utils/pending-studio-access/pending-studio-access';

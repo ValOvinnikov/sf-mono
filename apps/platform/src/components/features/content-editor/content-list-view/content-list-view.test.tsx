@@ -14,6 +14,7 @@ import {
   MOCK_UNTITLED_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
   MOCK_SCHEDULED_AT,
+  MOCK_TOPIC_TITLE,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_LIST_PATH,
@@ -52,7 +53,6 @@ const MOCK_TESTIMONIAL_TYPE = 'block_testimonial';
 const MOCK_LINKS_NAME = tEditor('sections.links.name');
 const MOCK_NEW_LINK = tEditor('sections.links.newAction');
 const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
-const MOCK_TOPIC_TITLE = 'Field notes';
 
 const setup = customRender(ContentListView, {
   target: mockContentListTarget(),

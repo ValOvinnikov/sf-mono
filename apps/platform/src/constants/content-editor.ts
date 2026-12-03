@@ -1,4 +1,3 @@
-import { ICONS } from '@shinefold/config';
 import {
   FIELD_KIND,
   PERSON_TYPE,
@@ -33,10 +32,6 @@ export const MORE_CONTENT_SECTIONS = [
   CONTENT_SECTION.SITE_DETAILS,
   CONTENT_SECTION.TRASH,
 ] as const satisfies readonly TContentSection[];
-
-export const CONTENT_NAV_SECTIONS = [
-  { section: CONTENT_SECTION.POSTS, icon: ICONS.PEN },
-] as const;
 
 export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
   MEMBERSHIP_ROLE.OWNER,
@@ -135,6 +130,7 @@ export const CONTENT_EDITOR_LOG = {
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
+  REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
 } as const;

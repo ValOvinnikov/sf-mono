@@ -22,7 +22,7 @@ export function toIndexPage(
     headingBlock: toHeadingBlock(rawPage.headingBlock),
     headingAlignment: toHeadingAlignment(rawPage.contentAlignment),
     hero: toHeroSlot(rawPage.hero),
-    modules: (rawPage.modules ?? []).map(toModule),
+    modules: rawPage.modules.map(toModule),
     seo: resolveSeo(rawPage.seo),
     translations: toPageLanguages(rawPage.translations, defaultLocale),
   };

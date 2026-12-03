@@ -3236,6 +3236,19 @@
     "lock": {
       "NOT_ON_PLAN": "Dein Tarif enthält das nicht.",
       "FEATURE_OFF": "Aktiviere das unter Funktionen, um es zu nutzen."
+    },
+    "reference": {
+      "choose": "{type} wählen",
+      "add": "{type} hinzufügen",
+      "remove": "{title} entfernen",
+      "removeDeleted": "Gelöschtes Element entfernen",
+      "clear": "Leeren",
+      "noMatch": "Kein Treffer für „{search}“ ({type}).",
+      "noCandidates": "Noch nichts zur Auswahl ({type}).",
+      "loading": "Wird geladen…",
+      "loadFailed": "Die Liste konnte nicht geladen werden. Schließen und erneut versuchen.",
+      "deleted": "Das verknüpfte Element ({type}) wurde gelöscht",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3557,6 +3570,12 @@
         }
       }
     },
+    "page_home": {
+      "title": "Startseite"
+    },
+    "page_landing": {
+      "title": "Landingpage"
+    },
     "page_post": {
       "title": "Beitrag",
       "fields": {
@@ -3634,6 +3653,36 @@
         }
       }
     },
+    "page_postIndex": {
+      "title": "Beitragsübersicht"
+    },
+    "page_topic": {
+      "title": "Themenseite"
+    },
+    "page_topicIndex": {
+      "title": "Themenübersicht"
+    },
+    "page_tag": {
+      "title": "Schlagwortseite"
+    },
+    "page_tagIndex": {
+      "title": "Schlagwortübersicht"
+    },
+    "page_privacyIndex": {
+      "title": "Datenschutzübersicht"
+    },
+    "page_privacyDocument": {
+      "title": "Datenschutzseite"
+    },
+    "page_legalIndex": {
+      "title": "Rechtliche Übersicht"
+    },
+    "page_legalDocument": {
+      "title": "Rechtliche Seite"
+    },
+    "page_cookieStatement": {
+      "title": "Cookie-Erklärung"
+    },
     "pageHeadingBlock": {
       "title": "Überschriftenblock",
       "fields": {
@@ -3694,6 +3743,24 @@
           "help": "Das Bild beim Teilen der Seite. 1200×630 px eignet sich am besten."
         }
       }
+    },
+    "template_post": {
+      "title": "Beitragsvorlage"
+    },
+    "module_cta": {
+      "title": "Handlungsaufforderung"
+    },
+    "module_newsletter": {
+      "title": "Newsletter-Anmeldung"
+    },
+    "module_postLatest": {
+      "title": "Neueste Beiträge"
+    },
+    "module_postRelated": {
+      "title": "Weiterlesen"
+    },
+    "module_taxonomyList": {
+      "title": "Themen und Schlagwörter"
     },
     "groups": {
       "CONTENT": "Inhalt",

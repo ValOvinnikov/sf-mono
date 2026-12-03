@@ -1,8 +1,9 @@
+import { CONTENT_SEGMENT } from '@platform/constants/content-editor';
+import { CONTENT_NAV_SECTIONS } from '@platform/constants/content-nav';
 import {
-  CONTENT_NAV_SECTIONS,
-  CONTENT_SEGMENT,
-} from '@platform/constants/content-editor';
-import { contentSectionsBase } from '@platform/utils/content-crumbs/content-crumbs';
+  contentNavSectionAt,
+  contentSectionsBase,
+} from '@platform/utils/content-crumbs/content-crumbs';
 import { adminRoutes, STUDIO_SEGMENT } from '@platform/utils/routes/routes';
 import { isUndefined } from '@shinefold/utils/primitives';
 
@@ -23,9 +24,7 @@ const isInsideContent = (href: string, pathname: string) => {
   return (
     !isUndefined(base) &&
     pathname.startsWith(base) &&
-    !CONTENT_NAV_SECTIONS.some(
-      ({ section }) => pathname.slice(base.length).split('/')[0] === section,
-    )
+    isUndefined(contentNavSectionAt(base, pathname))
   );
 };
 

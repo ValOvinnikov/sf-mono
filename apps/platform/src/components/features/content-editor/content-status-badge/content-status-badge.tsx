@@ -1,3 +1,4 @@
+import { ScheduledOn } from '@platform/components/features/content-editor/content-status-badge/components/scheduled-on/scheduled-on';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import type { TStatusBadgeVariants } from '@platform/components/shared/status-badge/status-badge-variants';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
@@ -5,8 +6,7 @@ import {
   CONTENT_DOCUMENT_STATUS,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
-import { DAY_MONTH_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 const STATUS_TONE = {
   [CONTENT_DOCUMENT_STATUS.DRAFT]: BADGE_TONE.NEUTRAL,
@@ -28,17 +28,16 @@ export const ContentStatusBadge = ({
   publishedAt,
 }: TContentStatusBadgeProps) => {
   const t = useTranslations('contentEditor');
-  const format = useFormatter();
   const isScheduled =
     status === CONTENT_DOCUMENT_STATUS.SCHEDULED && publishedAt;
 
   return (
     <StatusBadge tone={STATUS_TONE[status]}>
-      {isScheduled
-        ? t('scheduledOn', {
-            date: format.dateTime(publishedAt, DAY_MONTH_SHORT_UTC),
-          })
-        : t(`status.${status}`)}
+      {isScheduled ? (
+        <ScheduledOn publishedAt={publishedAt} />
+      ) : (
+        t(`status.${status}`)
+      )}
     </StatusBadge>
   );
 };

@@ -1,12 +1,11 @@
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import {
+  POST_PUBLISHED_AT_FIELD,
   POST_TAKEAWAYS_FIELD,
   TOPIC_FIELD,
 } from '@shinefold/config/content-model';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TContentListValue } from '@shinefold/db/queries/content-documents/list-content-document-rows';
-
-export const POST_PUBLISHED_AT_FIELD = 'publishedAt';
 
 export const CONTENT_LIST_VALUE = {
   PUBLISHED_AT: 'PUBLISHED_AT',

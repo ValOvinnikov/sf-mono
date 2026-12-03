@@ -2,7 +2,10 @@ import type { TMaybeUndefined } from '@shinefold/config';
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
 import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import { toSanityImage } from '@shinefold/service/shared/transformers/image/to-sanity-image';
-import { toModule } from '@shinefold/service/shared/transformers/module/to-module';
+import {
+  toHeroSlot,
+  toModule,
+} from '@shinefold/service/shared/transformers/module/to-module';
 import { toPersonProfile } from '@shinefold/service/shared/transformers/person/to-person-profile';
 import { toPortableTextBody } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-body';
 import { toPortableText } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-mark-def';
@@ -50,7 +53,8 @@ export function toPostDetail(raw: TRawPostDetail): TPostDetail {
     author: toPersonProfile(raw.author),
     topic: toTopic(raw.topic),
     tags: (raw.tags ?? []).map(toTag),
-    modules: (raw.modules ?? []).map(toModule),
+    hero: toHeroSlot(raw.hero),
+    modules: raw.modules.map(toModule),
     readingTimeMinutes: toReadingTimeMinutes(raw.wordCount),
     translations: toPageTranslations(raw.translations),
   };

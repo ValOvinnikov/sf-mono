@@ -51,6 +51,19 @@ describe(toContentListPage, () => {
     expect(page.rows).toEqual([PUBLISHED_ROW]);
   });
 
+  it('narrows the rows to scheduled posts and counts them', () => {
+    const scheduledRow = mockContentListEntry({
+      status: CONTENT_DOCUMENT_STATUS.SCHEDULED,
+    });
+    const page = toPage(
+      mockContentListQuery({ status: CONTENT_LIST_STATUS.SCHEDULED }),
+      [...MOCK_ROWS, scheduledRow],
+    );
+
+    expect(page.rows).toEqual([scheduledRow]);
+    expect(page.counts[CONTENT_LIST_STATUS.SCHEDULED]).toBe(1);
+  });
+
   it('narrows the rows and the counts to titles holding the search, in any case', () => {
     const page = toPage(
       mockContentListQuery({ search: MOCK_OTHER_TITLE.toUpperCase() }),
