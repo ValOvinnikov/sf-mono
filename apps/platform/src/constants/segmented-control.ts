@@ -4,6 +4,7 @@ export const SEGMENTED_LAYOUT = {
   FIT: 'FIT',
   WIDE: 'WIDE',
   SINGLE_ROW: 'SINGLE_ROW',
+  STRIP: 'STRIP',
 } as const;
 
 export type TSegmentedLayout = TValueOf<typeof SEGMENTED_LAYOUT>;

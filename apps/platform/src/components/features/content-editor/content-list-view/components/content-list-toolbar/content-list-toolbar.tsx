@@ -7,6 +7,7 @@ import {
   CONTENT_LIST_SEARCH_INPUT_ID,
   type TContentListStatus,
 } from '@platform/constants/content-list';
+import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   contentListHref,
   type TContentListQuery,
@@ -55,6 +56,7 @@ export const ContentListToolbar = ({
           }))}
           value={status}
           onChange={handleStatusChange}
+          layout={SEGMENTED_LAYOUT.STRIP}
         />
       </div>
       <ListSearch

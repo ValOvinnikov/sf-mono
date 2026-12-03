@@ -2,6 +2,7 @@
 
 import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
+import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   contentCardTitleKey,
   contentDocumentCards,
@@ -53,6 +54,7 @@ export const ContentDocumentForm = () => {
           value={group}
           onChange={setGroup}
           aria={{ label: t('groupsLabel') }}
+          layout={SEGMENTED_LAYOUT.STRIP}
         />
       )}
       {cards.map((card) => (
