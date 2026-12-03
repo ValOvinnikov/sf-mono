@@ -1,3 +1,4 @@
+import type { TMaybeUndefined } from '@shinefold/config';
 import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
 import type { TPageModuleRef } from '@shinefold/service/shared/expressions/module/page-modules';
 
@@ -7,7 +8,7 @@ import { toFirstPostListPageSize } from './transformer';
 export async function getFirstPostListPageSizes(
   moduleRefsByPage: TPageModuleRef[][],
   tenant: TTenantContentContext,
-): Promise<(number | null)[]> {
+): Promise<TMaybeUndefined<number>[]> {
   const idsByPage = moduleRefsByPage.map((refs) =>
     refs.map(({ _ref }) => _ref),
   );

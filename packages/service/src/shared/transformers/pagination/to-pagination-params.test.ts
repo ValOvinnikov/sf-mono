@@ -50,7 +50,7 @@ describe(toPaginationParams, () => {
   it.each([
     { scenario: 'has zero posts', pageSize: MOCK_PAGE_SIZE, postCount: 0 },
     { scenario: 'fits on one page', pageSize: MOCK_PAGE_SIZE, postCount: 5 },
-    { scenario: 'has no list module', pageSize: null, postCount: 20 },
+    { scenario: 'has no list module', pageSize: undefined, postCount: 20 },
   ])('contributes no entries for a page that $scenario', (page) => {
     const { pageSize, postCount } = page;
 
