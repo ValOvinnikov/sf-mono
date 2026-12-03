@@ -11,10 +11,7 @@ import { toContentFieldKind } from '@platform/utils/content-field-kind/content-f
 import { contentFieldLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { readContentValueAt } from '@platform/utils/content-value-at/content-value-at';
-import {
-  toLocalizedEntryType,
-  writeLocalizedFieldValue,
-} from '@platform/utils/localized-field-value/localized-field-value';
+import { writeLocalizedFieldValue } from '@platform/utils/localized-field-value/localized-field-value';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
   findContentType,
@@ -25,6 +22,8 @@ import {
   type TContentPath,
   type TContentProblem,
   type TField,
+  toLocalizedSuffix,
+  toLocalizedValueTypeValue,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -68,7 +67,6 @@ export const useContentField = (
   const kind = toContentFieldKind(field);
   const isLocalized = field.kind === FIELD_KIND.LOCALIZED;
   const valueField = isLocalized ? field.of : field;
-  const entryType = toLocalizedEntryType(valueField);
 
   return {
     at,
@@ -81,7 +79,12 @@ export const useContentField = (
       form.setFieldValue(
         steps,
         isLocalized
-          ? writeLocalizedFieldValue(storedValue, language, entryType, value)
+          ? writeLocalizedFieldValue(
+              storedValue,
+              language,
+              toLocalizedValueTypeValue(toLocalizedSuffix(field.of)),
+              value,
+            )
           : value,
       ),
     isHidden: isFieldHidden(field, scope),
