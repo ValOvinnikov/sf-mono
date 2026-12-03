@@ -40,6 +40,7 @@ export const ContentDocumentCard = ({
               size={SIZE.XS}
               aria-expanded={isOpen}
               aria-controls={bodyId}
+              aria-label={t(isOpen ? 'hideSection' : 'showSection', { title })}
               onClick={() => setIsOpen((current) => !current)}
             >
               {isOpen ? t('hide') : t('show')}

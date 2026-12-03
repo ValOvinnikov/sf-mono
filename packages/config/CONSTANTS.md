@@ -653,7 +653,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
@@ -919,6 +919,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
 
 - **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
+
+### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
+
+- **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 

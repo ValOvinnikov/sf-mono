@@ -60,6 +60,7 @@ import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-opt
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { TITLE_FIELD } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
@@ -109,9 +110,11 @@ type TSetupOptions = {
   archivedAt?: Date;
 };
 
+const MOCK_VIEW_PROPS = mockContentEditorViewProps();
+
 const renderView = customRender(ContentEditorView, {
-  ...mockContentEditorViewProps(),
-  back: MOCK_BACK,
+  ...MOCK_VIEW_PROPS,
+  links: { ...MOCK_VIEW_PROPS.links, back: MOCK_BACK },
 });
 
 const setup = ({
@@ -525,7 +528,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       return button!;
     };
 
-    const failWith = (problems = [mockContentProblem(['title'])]) =>
+    const failWith = (problems = [mockContentProblem([TITLE_FIELD])]) =>
       publishContent.mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.INVALID,
         problems,

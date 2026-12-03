@@ -1,19 +1,20 @@
 'use client';
 
 import { Tabs } from '@base-ui/react/tabs';
-import type { TViewTabsVariant } from '@platform/constants/view-tabs';
+import type {
+  TView,
+  TViewTab,
+  TViewTabsVariant,
+} from '@platform/constants/view-tabs';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 import { viewTabsVariants } from './view-tabs-variants';
 
-const VIEWS = ['edit', 'preview'] as const;
-
-export type TView = (typeof VIEWS)[number];
-
-export type TViewTabsProps = {
-  value: TView;
-  onChange: (view: TView) => void;
-  ids: Record<TView, { tab: string; panel: string }>;
+export type TViewTabsProps<TPanel extends TView> = {
+  value: TPanel;
+  onChange: (view: TPanel) => void;
+  tabs: readonly TViewTab<TPanel>[];
   isTabbed?: boolean;
   variant?: TViewTabsVariant;
   isSticky?: boolean;
@@ -22,20 +23,20 @@ export type TViewTabsProps = {
 
 // The panels are the page's two columns, rendered by the caller rather than
 // `Tabs.Panel`, whose `hidden` attribute would also hide them on desktop.
-export const ViewTabs = ({
+export const ViewTabs = <TPanel extends TView>({
   value,
   onChange,
-  ids,
+  tabs,
   isTabbed,
   variant,
   isSticky = false,
   ariaLabel,
-}: TViewTabsProps) => {
+}: TViewTabsProps<TPanel>) => {
   const t = useTranslations('viewTabs');
   const { root, list, tab } = viewTabsVariants({
     variant,
     isSticky,
-    isLgHidden: isTabbed === undefined,
+    isLgHidden: isUndefined(isTabbed),
   });
 
   if (isTabbed === false) return null;
@@ -43,16 +44,16 @@ export const ViewTabs = ({
   return (
     <Tabs.Root
       value={value}
-      onValueChange={(next: TView) => onChange(next)}
+      onValueChange={(next: TPanel) => onChange(next)}
       className={root()}
     >
       <Tabs.List aria-label={ariaLabel ?? t('ariaLabel')} className={list()}>
-        {VIEWS.map((view) => (
+        {tabs.map(({ view, tab: tabId, panel }: TViewTab) => (
           <Tabs.Tab
             key={view}
             value={view}
-            id={ids[view].tab}
-            aria-controls={ids[view].panel}
+            id={tabId}
+            aria-controls={panel}
             className={tab()}
           >
             {t(`${view}Tab`)}

@@ -1,5 +1,4 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
-import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
@@ -7,8 +6,8 @@ import {
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { usePathname, useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
-import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import {
+  mockChangedElsewhere,
   MOCK_DRAFT_NOT_FOUND,
   MOCK_EDITED_LINK_DOCUMENT,
   MOCK_TITLE_EDIT,
@@ -36,9 +35,8 @@ import {
 } from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
-import type { TContentDocument, TReasonValues } from '@shinefold/config/types';
+import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createFormatter, createTranslator } from 'next-intl';
 
@@ -80,14 +78,7 @@ const COPY_PATH = contentEditorRoutes.dashboardContentDocument(
 const LIST_PATH = contentEditorRoutes.dashboardContent(CONTENT_SECTION.LINKS);
 const { push } = vi.mocked(useRouter)();
 
-const changedElsewhere = (
-  values: TReasonValues = { savedAt: MOCK_SAVED_AT, savedBy: MOCK_SAVED_BY },
-) =>
-  ({
-    outcome: ACTION_OUTCOME.REFUSED,
-    reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
-    values,
-  }) satisfies TSaveContentDraftResult;
+const MOCK_LAST_SAVE = { savedAt: MOCK_SAVED_AT, savedBy: MOCK_SAVED_BY };
 
 const savedByTitle = (thing = LINK_THING) =>
   t('contentEditor.changedElsewhere.savedBy', {
@@ -139,9 +130,9 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
     vi.useFakeTimers({ toFake: ['Date'], now: MOCK_OPENED_AT });
     user = userEvent.setup();
     saveDraft = mockSaveContentDraft();
-    saveDraft.mockResolvedValueOnce(changedElsewhere());
+    saveDraft.mockResolvedValueOnce(mockChangedElsewhere(MOCK_LAST_SAVE));
     publishContent = mockPublishContent();
-    publishContent.mockResolvedValueOnce(changedElsewhere());
+    publishContent.mockResolvedValueOnce(mockChangedElsewhere(MOCK_LAST_SAVE));
     loadDraft = mockLoadContentDraft(
       mockContentEditorDocument({
         document: THEIR_DOCUMENT,
@@ -244,7 +235,7 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
   it('says someone saved it when no name is known', async () => {
     saveDraft.mockReset();
     saveDraft.mockResolvedValueOnce(
-      changedElsewhere({ savedAt: MOCK_SAVED_AT }),
+      mockChangedElsewhere({ savedAt: MOCK_SAVED_AT }),
     );
     await typeARefusedEdit();
 

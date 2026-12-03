@@ -7,6 +7,7 @@ import {
 import messages from '@platform/i18n/messages/en.json';
 import type { TCreateContentDocument } from '@platform/server/content/create-content-document-action';
 import type { TLoadContentDraft } from '@platform/server/content/load-content-draft-action';
+import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { screen } from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
@@ -14,6 +15,7 @@ import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import type { TReasonValues } from '@shinefold/config/types';
 import type { UserEvent } from '@testing-library/user-event';
 
 import {
@@ -51,6 +53,13 @@ export const MOCK_DRAFT_NOT_FOUND = {
   reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
 } as const;
 
+export const mockChangedElsewhere = (values: TReasonValues = {}) =>
+  ({
+    outcome: ACTION_OUTCOME.REFUSED,
+    reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
+    values,
+  }) satisfies TSaveContentDraftResult;
+
 export const MOCK_TITLE_EDIT = createMockFaker(8417).string.alpha(1);
 export const MOCK_EDITED_LINK_DOCUMENT = mockLinkDocument({
   title: `${MOCK_LINK_TITLE}${MOCK_TITLE_EDIT}`,
@@ -84,8 +93,11 @@ export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
     site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
   },
   archivedAt: undefined,
-  back: {
-    href: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
-    label: messages.contentEditor.sections.links.name,
+  links: {
+    back: {
+      href: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
+      label: messages.contentEditor.sections.links.name,
+    },
+    preview: adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE),
   },
 });

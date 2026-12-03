@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Bearbeiten oder Vorschau",
     "editTab": "Bearbeiten",
-    "previewTab": "Vorschau"
+    "previewTab": "Vorschau",
+    "postTab": "Beitrag",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "Englisch",
@@ -3462,6 +3464,8 @@
   "contentDocumentForm": {
     "show": "Anzeigen",
     "hide": "Ausblenden",
+    "showSection": "{title} anzeigen",
+    "hideSection": "{title} ausblenden",
     "switchOn": "An",
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
@@ -4831,5 +4835,19 @@
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
     "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
+  },
+  "postEditor": {
+    "editPost": "Beitrag bearbeiten",
+    "tabsLabel": "Beitrag oder Details",
+    "titleLabel": "Titel",
+    "introduction": "Einleitung",
+    "introductionPlaceholder": "Einleitung hinzufügen",
+    "readingTime": "{count, plural, one {# Min. Lesezeit} other {# Min. Lesezeit}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Vorschau",
+    "publishing": "Veröffentlichung",
+    "organise": "Einordnen",
+    "searchAndSharing": "Suche und Teilen",
+    "layout": "Layout"
   }
 }
