@@ -12704,6 +12704,22 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "media.uses_failed": [
+      {
+        "ref": "MEDIA_LOG.USES_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.trash_failed": [
+      {
+        "ref": "MEDIA_LOG.TRASH_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
     "DESKTOP": [
       {
         "ref": "MENU_RADIO_GROUP_SIZE.DESKTOP",

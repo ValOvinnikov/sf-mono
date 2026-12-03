@@ -55,3 +55,6 @@ export const mediaListHref = (
 
   return query ? `${basePath}?${query}` : basePath;
 };
+
+export const mediaGridHref = (basePath: string, listQuery: TMediaListQuery) =>
+  mediaListHref(basePath, { ...listQuery, image: undefined });
