@@ -34,6 +34,7 @@ export const dashboardNavSections = (
     signIn: adminRoutes.dashboardSignIn(),
     email: adminRoutes.dashboardEmail(),
     studio: adminRoutes.dashboardStudio(),
+    contentPages: adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
     contentMore: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
     subscribers: adminRoutes.dashboardSubscribers(),
   };

@@ -16,6 +16,7 @@ export type TTenantNavHrefs = {
   signIn: string;
   email: string;
   studio: string;
+  contentPages: string;
   contentMore: string;
   subscribers?: string;
 };

@@ -1,0 +1,76 @@
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
+import { createMockFaker } from '@platform/testing/mock-faker';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import type {
+  TPageTreeRow,
+  TPageTreeTarget,
+} from '@platform/utils/page-tree/page-tree';
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
+
+const pageTreeFaker = createMockFaker(8479);
+
+export const MOCK_PAGE_TREE_PATH = '/dashboard/content/pages';
+export const MOCK_PAGE_REVISION = 3;
+
+export const mockPageId = () => pageTreeFaker.string.uuid();
+
+export const mockPageHref = (id: string) => `${MOCK_PAGE_TREE_PATH}/${id}`;
+
+export const MOCK_CONTENT_LANGUAGES = {
+  defaultLanguage: LOCALE_ISO_CODES.EN,
+  languages: [LOCALE_ISO_CODES.EN],
+};
+
+export const mockPageTreeTarget = (
+  overrides: Partial<TPageTreeTarget> = {},
+): TPageTreeTarget => ({
+  tenantId: MOCK_TENANT_ID,
+  listPath: MOCK_PAGE_TREE_PATH,
+  isArchived: false,
+  ...overrides,
+});
+
+export const mockPageListRow = (
+  overrides: Partial<TPageListRow> = {},
+): TPageListRow => ({
+  id: mockPageId(),
+  type: ADDED_PAGE_TYPE,
+  language: LOCALE_ISO_CODES.EN,
+  title: pageTreeFaker.lorem.words(2),
+  hasDraft: false,
+  hasPublished: true,
+  updatedAt: pageTreeFaker.date.past(),
+  translationGroupId: undefined,
+  revision: MOCK_PAGE_REVISION,
+  parentId: undefined,
+  slug: pageTreeFaker.lorem.slug(1),
+  orderRank: undefined,
+  templateId: undefined,
+  taxonomyId: undefined,
+  hasSectionNavigation: false,
+  ...overrides,
+});
+
+export const mockPageTreeRow = (
+  overrides: Partial<TPageTreeRow> = {},
+): TPageTreeRow => {
+  const id = overrides.id ?? mockPageId();
+
+  return {
+    id,
+    type: ADDED_PAGE_TYPE,
+    title: pageTreeFaker.lorem.words(2),
+    href: mockPageHref(id),
+    address: undefined,
+    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+    languages: [LOCALE_ISO_CODES.EN],
+    language: LOCALE_ISO_CODES.EN,
+    revision: MOCK_PAGE_REVISION,
+    parentId: null,
+    isGuide: false,
+    children: [],
+    ...overrides,
+  };
+};

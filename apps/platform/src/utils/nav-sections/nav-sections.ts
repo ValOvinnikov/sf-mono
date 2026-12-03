@@ -69,6 +69,7 @@ export const tenantNavSections = (
     signIn: adminRoutes.tenantSignIn(tenantId),
     email: adminRoutes.email(tenantId),
     studio: adminRoutes.tenantStudio(tenantId),
+    contentPages: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.PAGES),
     contentMore: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
     subscribers: adminRoutes.tenantSubscribers(tenantId),
   };

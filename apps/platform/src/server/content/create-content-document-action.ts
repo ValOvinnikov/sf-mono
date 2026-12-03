@@ -17,6 +17,7 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { withKindTemplate } from './kind-template';
 import { saveNewContentDocument } from './save-new-content-document';
 
 export const createContentDocumentAction = async (
@@ -40,14 +41,15 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: async (id) => ({
-      ...buildNewDocument(
-        type,
-        await buildContentModelContext(context.tenant),
-        findContentType,
-      ),
-      _type: type.name,
-      _id: id,
-    }),
+    buildDocument: async (id) =>
+      withKindTemplate(context.tenant.id, {
+        ...buildNewDocument(
+          type,
+          await buildContentModelContext(context.tenant),
+          findContentType,
+        ),
+        _type: type.name,
+        _id: id,
+      }),
   });
 };

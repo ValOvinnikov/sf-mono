@@ -39,7 +39,8 @@
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
     "contentList": "Inhalte",
-    "contentSiteDetails": "Website-Details"
+    "contentSiteDetails": "Website-Details",
+    "contentPages": "Seiten"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -276,7 +277,8 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Hilfe",
-    "contentMore": "Mehr"
+    "contentMore": "Mehr",
+    "contentPages": "Seiten"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3107,6 +3109,11 @@
   "contentEditor": {
     "moreTitle": "Weitere Inhalte",
     "sections": {
+      "pages": {
+        "name": "Seiten",
+        "description": "Die festen Seiten deiner Website und die Seiten, die du hinzufügst.",
+        "newAction": "Neue Seite"
+      },
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
@@ -3201,7 +3208,12 @@
     "kinds": {
       "block_faq": "FAQ-Eintrag",
       "block_testimonial": "Kundenstimme",
-      "block_feature": "Funktion"
+      "block_feature": "Funktion",
+      "page_landing": "Seite",
+      "page_topic": "Themenseite",
+      "page_tag": "Schlagwortseite",
+      "page_privacyDocument": "Datenschutzdokument",
+      "page_legalDocument": "Rechtliches Dokument"
     }
   },
   "contentDocumentForm": {
@@ -3593,14 +3605,11 @@
     }
   },
   "sortableListField": {
-    "reorder": "{title} verschieben",
     "edit": "Bearbeiten",
     "close": "Schließen",
     "remove": "Entfernen",
     "add": "{item} hinzufügen",
     "addUnder": "Eintrag unter {title} hinzufügen",
-    "moveUp": "{title} nach oben verschieben",
-    "moveDown": "{title} nach unten verschieben",
     "fix": "Beheben",
     "addLimit": "Du kannst bis zu {max} hinzufügen."
   },
@@ -3608,6 +3617,44 @@
     "pickedUp": "{title} aufgenommen, Position {position} von {total}.",
     "moved": "{title} auf Position {position} von {total} verschoben.",
     "dropped": "{title} auf Position {position} von {total} abgelegt.",
-    "cancelled": "Verschieben abgebrochen."
+    "cancelled": "Verschieben abgebrochen.",
+    "reorder": "{title} verschieben",
+    "moveUp": "{title} nach oben verschieben",
+    "moveDown": "{title} nach unten verschieben"
+  },
+  "pageTree": {
+    "groups": {
+      "SITE": "Deine Website",
+      "ADDED": "Von dir hinzugefügte Seiten",
+      "LEGAL": "Rechtliches"
+    },
+    "fixedTitles": {
+      "page_home": "Startseite",
+      "page_postIndex": "Blog",
+      "page_topicIndex": "Themen",
+      "page_tagIndex": "Schlagwörter",
+      "page_privacyIndex": "Datenschutz",
+      "page_legalIndex": "Rechtliches",
+      "page_cookieStatement": "Cookie-Erklärung"
+    },
+    "childCounts": {
+      "page_topicIndex": "{count, plural, one {# Themenseite} other {# Themenseiten}}",
+      "page_tagIndex": "{count, plural, one {# Schlagwortseite} other {# Schlagwortseiten}}",
+      "page_privacyIndex": "{count, plural, one {# Dokument} other {# Dokumente}}",
+      "page_legalIndex": "{count, plural, one {# Dokument} other {# Dokumente}}",
+      "page_landing": "{count, plural, one {# Unterseite} other {# Unterseiten}}"
+    },
+    "keptUpToDate": "wird für dich aktuell gehalten",
+    "locked": "Gesperrt",
+    "guide": "Leitfaden",
+    "addSubPage": "Unterseite hinzufügen",
+    "movingHere": "Hierher verschieben",
+    "showChildren": "Unterseiten von {title} anzeigen",
+    "hideChildren": "Unterseiten von {title} ausblenden",
+    "note": "Startseite, Blog, Themen, Schlagwörter und die rechtlichen Seiten gibt es einmal pro Sprache; sie können nicht hinzugefügt oder gelöscht werden. Ziehe eine von dir hinzugefügte Seite, um sie neu anzuordnen oder unter eine andere zu verschieben.",
+    "movedUnder": "{title} unter {parent} verschoben.",
+    "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
+    "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
+    "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
   }
 }

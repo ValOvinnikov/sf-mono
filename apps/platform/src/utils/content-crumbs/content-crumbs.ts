@@ -43,6 +43,10 @@ export const contentCrumbs = ({
     return [{ label: moreLabel }];
   }
 
+  if (section === CONTENT_SECTION.PAGES) {
+    return [{ label: contentSectionName(tContentEditor, section) }];
+  }
+
   return [
     { label: moreLabel, href: moreHref },
     ...(isOneOf(Object.values(CONTENT_SECTION), section)

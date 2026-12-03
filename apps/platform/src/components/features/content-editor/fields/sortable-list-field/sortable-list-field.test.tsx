@@ -45,9 +45,9 @@ const rowTitles = () =>
     .getAllByRole('listitem')
     .map((row) => within(row).getAllByText(/./)[0]?.textContent);
 
-const MOVE_DOWN_KEY = 'sortableListField.moveDown';
-const REORDER_KEY = 'sortableListField.reorder';
-const MOVE_UP_KEY = 'sortableListField.moveUp';
+const MOVE_DOWN_KEY = 'sortableRows.moveDown';
+const REORDER_KEY = 'sortableRows.reorder';
+const MOVE_UP_KEY = 'sortableRows.moveUp';
 
 const button = (name: string) => screen.getByRole('button', { name });
 

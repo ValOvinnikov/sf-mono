@@ -26,6 +26,10 @@ code:
   - apps/platform/src/server/blob/put-public-blob.ts
   - apps/platform/src/utils/refused-outcome/**
   - apps/platform/src/utils/media-*/**
+  - apps/platform/src/constants/page-tree.ts
+  - apps/platform/src/utils/page-tree*/**
+  - apps/platform/src/utils/use-new-content-document/**
+  - apps/platform/src/components/shared/sortable-rows/**
 epics: [8390, 8392]
 ---
 
@@ -44,19 +48,22 @@ rest of epic #8390.
 | Route                                       | Shows                                                   |
 | ------------------------------------------- | ------------------------------------------------------- |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
+| `/dashboard/content/pages`                  | The site's pages as a tree                              |
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
-- The sidebar's Content section on a Postgres site holds More, in the
-  expanded sidebar, the collapsed rail and the phone drawer alike. A Sanity
+- The sidebar's Content section on a Postgres site holds Pages, then More, in
+  the expanded sidebar, the collapsed rail and the phone drawer alike. A Sanity
   site keeps its Studio item there instead, and has no More.
-- More stays the current sidebar item on every content page.
+- More stays the current sidebar item on every content page but Pages and
+  its documents.
 - The More page lists Topics, Tags, People, Reusable blocks, Links, Site
   details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
-  and Dashboard / More / Topics on a section, with More linked. The operator
+  Dashboard / More / Topics on a section, with More linked, and Dashboard /
+  Pages on Pages and a page's editor. The operator
   breadcrumb ends the same way after the tenant's name.
 
 ## The list
@@ -88,6 +95,46 @@ rest of epic #8390.
   rows stack, each value named by its column.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too.
+
+## Pages
+
+`PageTreeView` (`components/features/content-editor/page-tree-view/`) shows the
+site's pages in the default language as three cards, then a note on what can't
+be added or deleted:
+
+- **Your site** — Home, Blog, Topics (its topic pages beneath) and Tags (its tag
+  pages beneath).
+- **Pages you added** — every `page_landing`, nested by its `parent` up to
+  `LANDING_PAGE_MAX_DEPTH` levels and ordered by `orderRank` (unranked last,
+  then by title).
+- **Legal** — Privacy and Legal (their documents beneath) and the cookie
+  statement, which reads Locked and "kept up to date for you".
+
+Each row links to the page's editor and shows its address, its child count,
+a Guide badge when it has section navigation, its languages and its status. A
+row with children has a show/hide toggle. The row menu offers Duplicate, and on
+an added page with no sub-pages, below the depth limit, "Add a sub-page".
+
+Added pages reorder within their sibling group with the shared
+`SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
+and Move down buttons (no grip below `md`). A page moves under the sibling
+above it with the right arrow while held, or by dragging it 32px to the right
+over that sibling ("Moving here"), and out to its grandparent with the left
+arrow or a drag to the left. The tree updates at once and the change is
+announced; a refused save puts it back and shows a toast.
+
+- `reorderSectionPagesAction` ranks a sibling group through `@shinefold/db`'s
+  `reorderSectionPages`, which refuses a list that is not exactly the group's
+  pages, and revalidates each changed published page.
+- `movePageAction` checks the move with `canPlaceUnder` (same language, not
+  under itself or a descendant, within the depth limit), saves the draft's new
+  `parent` at the row's revision, then ranks the page last among its new
+  siblings. A stale revision answers "changed elsewhere".
+- `createSubPageAction` saves a new `page_landing` in the parent's language
+  under it, ranks it last and opens its editor.
+- New page, sub-page and post drafts get the template most of their kind's
+  published pages use (`server/content/kind-template.ts`).
+- An archived site shows the tree with no grip, moves, menu or New page.
 
 ## The editor
 
@@ -228,7 +275,9 @@ for an array whose every member type is an object.
 - Every reorder step is announced through the editor's one polite live region
   (`shared/live-region/`, mounted by `ContentDocumentFormProvider`).
   `shared/sortable-rows/` holds the drag and keyboard reordering apart from
-  any form, for a page tree to reuse.
+  any form, with `SortableRowMoves` for the phone buttons; Pages adds its
+  optional `nesting` (right and left arrows, sideways drags) and `onSettle`,
+  called once a reorder lands.
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`). Its optional
   `documents` are the ones validation can see: a reference to one of them whose
@@ -326,6 +375,10 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/auth/require-content-editor.ts`
 - `apps/platform/src/components/features/content-editor/content-more-view/`
 - `apps/platform/src/components/features/content-editor/content-list-view/`
+- `apps/platform/src/components/features/content-editor/page-tree-page/`
+- `apps/platform/src/server/content/reorder-section-pages-action.ts`
+- `apps/platform/src/server/content/move-page-action.ts`
+- `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
@@ -339,7 +392,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
-filtering and New/Duplicate actions, the editor routes and view, the form
+filtering and New/Duplicate actions, the page tree's build, placement rules,
+view and reorder, move and sub-page actions, the template on create, the editor routes and view, the form
 engine's behaviour, autosave and the save action, the catalogue's
 completeness, and the media upload's token route, record action and client
 hook.

@@ -1,3 +1,4 @@
+import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
 import { FIELD_KIND, PERSON_TYPE } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
@@ -6,6 +7,7 @@ import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
+  PAGES: 'pages',
   MORE: 'more',
   TOPICS: 'topics',
   TAGS: 'tags',
@@ -76,6 +78,10 @@ type TContentSectionEditor = {
 };
 
 export const CONTENT_SECTION_EDITORS = {
+  [CONTENT_SECTION.PAGES]: {
+    types: PAGE_TREE_TYPES,
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
   [CONTENT_SECTION.TOPICS]: {
     types: ['blog_topic'],
     view: CONTENT_EDITOR_VIEW.STANDARD,
@@ -122,4 +128,7 @@ export const CONTENT_EDITOR_LOG = {
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
+  PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
+  PAGE_MOVE_FAILED: 'content_editor.page_move_failed',
+  PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',
 } as const;

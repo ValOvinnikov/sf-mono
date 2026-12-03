@@ -1,4 +1,7 @@
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-editor';
+import {
+  CONTENT_SECTION,
+  CONTENT_SECTION_EDITORS,
+} from '@platform/constants/content-editor';
 import de from '@platform/i18n/messages/de.json';
 import en from '@platform/i18n/messages/en.json';
 import es from '@platform/i18n/messages/es.json';
@@ -16,7 +19,7 @@ import {
   type TNamedField,
 } from '@shinefold/config/content-model';
 import { isString } from '@shinefold/utils/primitives';
-import { flatMap, unique, values } from 'remeda';
+import { flatMap, omit, unique, values } from 'remeda';
 
 import { contentFieldCopyKey, contentModelCopy } from './content-model-copy';
 
@@ -76,8 +79,13 @@ const typeKeys = (typeName: string): string[] => {
   ];
 };
 
+// TODO: walk Pages too once the page editor brings the page types' copy (#8480).
+const FORM_SECTION_EDITORS = omit(CONTENT_SECTION_EDITORS, [
+  CONTENT_SECTION.PAGES,
+]);
+
 const REQUIRED_KEYS = unique([
-  ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
+  ...flatMap(values(FORM_SECTION_EDITORS), ({ types }) =>
     types.flatMap(typeKeys),
   ),
   ...values(CONTENT_RULE).map(contentModelCopy.rule),

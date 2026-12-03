@@ -96,4 +96,35 @@ describe(isCurrentNavHref, () => {
       ),
     ).toBe(false);
   });
+
+  it.each([
+    ['owner', adminRoutes.dashboardContent(CONTENT_SECTION.PAGES)],
+    [
+      'operator',
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.PAGES),
+    ],
+  ])(
+    'matches the %s Pages row, not More, on Pages and a page inside it',
+    (_, pagesHref) => {
+      const moreHref = pagesHref.replace(
+        CONTENT_SECTION.PAGES,
+        CONTENT_SECTION.MORE,
+      );
+      const pagePath = `${pagesHref}/${faker.string.uuid()}`;
+
+      expect(isCurrentNavHref(pagesHref, pagesHref)).toBe(true);
+      expect(isCurrentNavHref(pagesHref, pagePath)).toBe(true);
+      expect(isCurrentNavHref(moreHref, pagesHref)).toBe(false);
+      expect(isCurrentNavHref(moreHref, pagePath)).toBe(false);
+    },
+  );
+
+  it('does not match Pages on another content page', () => {
+    expect(
+      isCurrentNavHref(
+        adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
+        adminRoutes.dashboardContent(CONTENT_SECTION.TOPICS),
+      ),
+    ).toBe(false);
+  });
 });
