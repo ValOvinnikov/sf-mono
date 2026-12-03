@@ -16200,6 +16200,14 @@
         "file": "apps/web/src/constants/generate-skim.ts"
       }
     ],
+    "generate_skim.regenerate_secret_missing": [
+      {
+        "ref": "GENERATE_SKIM_LOG.REGENERATE_SECRET_MISSING",
+        "scope": "app:web",
+        "from": "@web/constants/generate-skim",
+        "file": "apps/web/src/constants/generate-skim.ts"
+      }
+    ],
     "PARAGRAPH": [
       {
         "ref": "SUMMARY_BLOCK_STYLE.PARAGRAPH",
