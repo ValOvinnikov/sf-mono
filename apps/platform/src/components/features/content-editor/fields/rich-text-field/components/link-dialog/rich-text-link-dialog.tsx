@@ -10,7 +10,7 @@ import {
   RICH_TEXT_LINK_HEALTH,
   RICH_TEXT_LINK_TARGET,
 } from '@platform/constants/rich-text-link';
-import { readReferenceId } from '@platform/utils/reference-id/reference-id';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { ALERT_TYPE } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';

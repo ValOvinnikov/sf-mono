@@ -2872,14 +2872,17 @@
       "TAKEAWAYS": "Resúmenes con IA este mes",
       "EMAILS": "Correos enviados este mes",
       "SEATS": "Plazas del equipo",
-      "LANGUAGES": "Idiomas adicionales"
+      "LANGUAGES": "Idiomas adicionales",
+      "STORAGE": "Almacenamiento de imágenes"
     },
     "links": {
       "SEATS": "Equipo",
       "LANGUAGES": "Idiomas",
-      "EMAILS": "Suscriptores"
+      "EMAILS": "Suscriptores",
+      "STORAGE": "Multimedia"
     },
     "value": "<count>{used, number}</count> de {allowance, number}",
+    "byteValue": "<count>{used}</count> de {allowance}",
     "failed": "No se pudo cargar este recuento. Recargue la página para intentarlo de nuevo.",
     "footer": {
       "limits": "Su plan fija estos límites.",
@@ -2905,6 +2908,11 @@
         "UNDER": "Su idioma predeterminado no cuenta.",
         "NEAR": "{left, plural, one {Queda # idioma.} other {Quedan # idiomas.}}",
         "FULL": "Todos en uso. Quite uno para añadir otro."
+      },
+      "STORAGE": {
+        "UNDER": "Las imágenes de la papelera cuentan hasta que se eliminan para siempre.",
+        "NEAR": "Casi lleno.",
+        "FULL": "Almacenamiento lleno. Elimina las imágenes que no uses o cámbiate a un plan mayor."
       },
       "paused": "Envío en pausa — la próxima entrada necesita {count, number}. Se reinicia el {date}."
     }
@@ -3261,7 +3269,15 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Subida",
       "uploadedBy": "{date}, por {name}",
-      "backToMedia": "Volver a Multimedia"
+      "backToMedia": "Volver a Multimedia",
+      "storageFullTitle": "Almacenamiento lleno",
+      "storage": {
+        "title": "Almacenamiento",
+        "value": "{used} de {allowance}",
+        "nearlyFull": "Casi lleno.",
+        "full": "Almacenamiento lleno. Elimina las imágenes que no uses o cámbiate a un plan mayor.",
+        "seePlans": "Ver planes"
+      }
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
     "richText": {
@@ -3383,6 +3399,24 @@
       "deleted": "El elemento enlazado ({type}) se eliminó",
       "kindAndStatus": "{kind} · {status}"
     }
+  },
+  "moduleSectionsField": {
+    "usedOn": "Usada en {count, plural, one {# página} other {# páginas}}",
+    "remove": "Quitar de la página"
+  },
+  "pageEditor": {
+    "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
+    "sections": "Secciones de esta página",
+    "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
+    "details": "Detalles de la página",
+    "searchAndSharing": "Búsqueda y compartir"
+  },
+  "templateSectionsCard": {
+    "title": "De la plantilla",
+    "hero": "Cabecera · {type}",
+    "fixed": "Fija",
+    "changed": "Cambiada en la plantilla",
+    "empty": "La plantilla de esta página aún no añade nada."
   },
   "contentModel": {
     "blog_topic": {
@@ -4623,6 +4657,15 @@
     },
     "template_legalIndex": {
       "title": "Plantilla del índice legal"
+    },
+    "module_heroBlog": {
+      "title": "Cabecera de blog"
+    },
+    "module_heroStatement": {
+      "title": "Cabecera de declaración"
+    },
+    "module_heroProfile": {
+      "title": "Cabecera de perfil"
     }
   },
   "sortableListField": {

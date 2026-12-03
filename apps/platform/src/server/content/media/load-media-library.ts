@@ -5,6 +5,7 @@ import {
   toMediaImageDetails,
   toMediaTile,
   type TMediaImageDetails,
+  type TMediaStorage,
   type TMediaTile,
   type TMediaUploadLimits,
 } from '@platform/server/content/media/media-library-shapes';
@@ -24,6 +25,7 @@ export type TMediaLibrary = {
   total: number;
   totalPages: number;
   openImage: TMaybeUndefined<TMediaImageDetails>;
+  storage: TMediaStorage;
   uploadLimits: TMaybeUndefined<TMediaUploadLimits>;
 };
 
@@ -42,15 +44,35 @@ const onWebOrigin = <TAsset extends { url: string }>(asset: TAsset): TAsset => {
     : asset;
 };
 
-const loadUploadLimits = async (
-  tenant: TPlatformTenant,
-): Promise<TMaybeUndefined<TMediaUploadLimits>> => {
-  if (tenant.isArchived) return undefined;
+type TMediaStorageState = Pick<TMediaLibrary, 'storage' | 'uploadLimits'>;
 
-  const { tenantId, uploadLimitBytes, remainingBytes } =
-    await resolveMediaUploadAllowance(tenant.id);
+const loadStorageState = async ({
+  id,
+  isArchived,
+  entitlements,
+}: TPlatformTenant): Promise<TMediaStorageState> => {
+  if (isArchived) {
+    const usedBytes =
+      await queries.contentAssets.sumContentAssetStorageBytes(id);
 
-  return { tenantId, uploadLimitBytes, remainingBytes };
+    return {
+      storage: { usedBytes, allowanceBytes: entitlements.mediaStorageBytes },
+      uploadLimits: undefined,
+    };
+  }
+
+  const {
+    tenantId,
+    uploadLimitBytes,
+    storageLimitBytes,
+    usedBytes,
+    remainingBytes,
+  } = await resolveMediaUploadAllowance(id);
+
+  return {
+    storage: { usedBytes, allowanceBytes: storageLimitBytes },
+    uploadLimits: { tenantId, uploadLimitBytes, remainingBytes },
+  };
 };
 
 export const loadMediaLibrary = async ({
@@ -59,7 +81,7 @@ export const loadMediaLibrary = async ({
   basePath,
 }: TLoadMediaLibraryInput): Promise<TMediaLibrary> => {
   const { search, sort, page, image } = listQuery;
-  const [{ rows, total }, openAsset, uploadLimits] = await Promise.all([
+  const [{ rows, total }, openAsset, storageState] = await Promise.all([
     queries.contentAssets.listContentAssetsPage(tenant.id, {
       search,
       sort,
@@ -67,7 +89,7 @@ export const loadMediaLibrary = async ({
       pageSize: MEDIA_PAGE_SIZE,
     }),
     image ? queries.contentAssets.getContentAsset(tenant.id, image) : undefined,
-    loadUploadLimits(tenant),
+    loadStorageState(tenant),
   ]);
   const totalPages = resolveTotalPages({
     page,
@@ -82,6 +104,6 @@ export const loadMediaLibrary = async ({
     total,
     totalPages,
     openImage: openAsset && toMediaImageDetails(onWebOrigin(openAsset)),
-    uploadLimits,
+    ...storageState,
   };
 };

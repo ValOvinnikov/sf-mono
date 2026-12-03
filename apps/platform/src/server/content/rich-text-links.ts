@@ -3,7 +3,7 @@ import 'server-only';
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { readReferenceId } from '@platform/utils/reference-id/reference-id';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { LINK_TYPE, type TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   readLocalizedString,

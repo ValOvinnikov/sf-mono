@@ -13,6 +13,7 @@ export type TMediaUploadAllowance = {
   userId: string;
   uploadLimitBytes: number;
   storageLimitBytes: number;
+  usedBytes: number;
   remainingBytes: number;
 };
 
@@ -28,6 +29,7 @@ export const loadMediaUploadAllowance = async (
     userId,
     uploadLimitBytes: mediaUploadBytes,
     storageLimitBytes: mediaStorageBytes,
+    usedBytes,
     remainingBytes: Math.max(0, mediaStorageBytes - usedBytes),
   };
 };

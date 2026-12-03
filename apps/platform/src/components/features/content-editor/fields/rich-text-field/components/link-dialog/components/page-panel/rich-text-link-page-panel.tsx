@@ -1,10 +1,10 @@
 'use client';
 
-import { toReferenceSource } from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-value';
 import { ReferenceCandidateOption } from '@platform/components/features/content-editor/fields/reference-candidate-option';
 import { useReferenceCandidates } from '@platform/components/features/content-editor/fields/reference-combobox';
 import { RichTextLinkSearch } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-dialog/components/link-search/rich-text-link-search';
 import { linkPageReferenceField } from '@platform/utils/link-document-type/link-document-type';
+import { toReferenceSource } from '@platform/utils/reference-value/reference-value';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';

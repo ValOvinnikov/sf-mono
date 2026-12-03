@@ -2,7 +2,7 @@
 
 import { useRichTextLinks } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/rich-text-links-provider';
 import { RICH_TEXT_LINK_HEALTH } from '@platform/constants/rich-text-link';
-import { readReferenceId } from '@platform/utils/reference-id/reference-id';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { type AnnotationRenderProps, useEditor } from '@portabletext/editor';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';

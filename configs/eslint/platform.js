@@ -31,7 +31,7 @@ const uiRestrictedGroup = {
 const platformTestingRestrictedGroup = {
   group: ['@platform/testing', '@platform/testing/*', '**/testing/**'],
   message:
-    'src/testing/ holds test-only helpers (custom renders, fixtures) that would drag @testing-library/react and its fixtures into the production bundle — import it only from *.test.{ts,tsx}, other src/testing files, __mocks__ fakes, or *.stories.{ts,tsx}.',
+    'src/testing/ holds test-only helpers (custom renders, fixtures) that would drag @testing-library/react and its fixtures into the production bundle — import it only from *.test.{ts,tsx}, other src/testing files, __mocks__ fakes, *.stories.{ts,tsx}, or vitest.config.ts.',
 };
 
 const TESTING_IMPORT_ALLOWED_FILES = [
@@ -39,6 +39,7 @@ const TESTING_IMPORT_ALLOWED_FILES = [
   'src/testing/**/*.{ts,tsx}',
   '**/__mocks__/**/*.{ts,tsx}',
   '**/*.stories.{ts,tsx}',
+  'vitest.config.ts',
 ];
 
 const SITE_PREVIEW_DIR = 'src/components/features/site-preview';

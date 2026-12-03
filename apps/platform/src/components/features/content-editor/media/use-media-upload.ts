@@ -65,6 +65,7 @@ export const useMediaUpload = ({
         update(id, {
           phase: MEDIA_UPLOAD_PHASE.REFUSED,
           refusal: refusalText(result),
+          refusalReason: result.reason,
         });
       } else {
         update(id, { phase: MEDIA_UPLOAD_PHASE.FAILED });
@@ -101,6 +102,7 @@ export const useMediaUpload = ({
           progress: 0,
           phase: MEDIA_UPLOAD_PHASE.REFUSED,
           refusal: refusalText(refusal),
+          refusalReason: refusal.reason,
         };
       }
       budgetBytes -= file.size;

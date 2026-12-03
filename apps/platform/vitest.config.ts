@@ -8,6 +8,8 @@ import {
 import { playwright } from '@vitest/browser-playwright';
 import { mergeConfig } from 'vitest/config';
 
+import { parityCommands } from './src/testing/parity/parity-commands';
+
 const alias = [
   {
     find: /^@platform\//,
@@ -29,7 +31,9 @@ export default mergeConfig(createVitestConfig({ resolve: { alias } }), {
       createParityProject({
         alias,
         setupFiles: ['./src/testing/parity/parity-setup.ts'],
+        globalSetup: ['./src/testing/parity/parity-global-setup.ts'],
         browser: {
+          commands: parityCommands,
           provider: playwright(),
           instances: [{ browser: 'chromium' }],
           screenshotDirectory: '.vitest/parity-screenshots',

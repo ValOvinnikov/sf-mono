@@ -2,10 +2,12 @@ import type { TChosenReference } from '@platform/components/features/content-edi
 import type { TReferenceSource } from '@platform/utils/reference-candidate/reference-candidate';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
+  readObject,
   type TContentValue,
   type TField,
   type TFieldOf,
 } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import { unique } from 'remeda';
 
@@ -15,6 +17,12 @@ const REFERENCE_TYPE = 'reference';
 
 export const isReferenceField = (field: TField): field is TReferenceField =>
   field.kind === FIELD_KIND.REFERENCE;
+
+export const readReferenceId = (value: unknown): TMaybeUndefined<string> => {
+  const { _ref: ref } = readObject(value);
+
+  return isString(ref) ? ref : undefined;
+};
 
 export const toReferenceValue = (
   id: string,

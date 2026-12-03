@@ -24,6 +24,7 @@ import {
   isAutomaticRedirectDocument,
   type TContentModelContext,
 } from '@shinefold/config/content-model';
+import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -36,7 +37,7 @@ type TContentEditorBack = {
   label: string;
 };
 
-export type TContentEditorViewProps = {
+export type TContentEditorViewProps = Partial<IWithChildren> & {
   loaded: TContentEditorDocument;
   actions: TContentDocumentActions;
   context: TContentModelContext;
@@ -54,6 +55,7 @@ export const ContentEditorView = ({
   site,
   archivedAt,
   back,
+  children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
@@ -99,7 +101,7 @@ export const ContentEditorView = ({
             description={t('automaticRedirectNotice')}
           />
         )}
-        <ContentDocumentForm />
+        {children}
         <PublishBar />
       </PageStack>
     </ContentDocumentFormProvider>

@@ -180,8 +180,11 @@ announced; a refused save puts it back and shows a toast.
 
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
   (`apps/platform/src/constants/content-section-editors.ts`), which also lists each
-  section's document types. Every section so far opens the standard view,
-  `ContentEditorView`; a later section adds its own view by naming it there.
+  section's document types. Pages opens `PageEditorView`
+  (`page-editor-view/`); every other section opens the standard view,
+  `ContentEditorView`, and a later section adds its own view by naming it
+  there. `ContentEditorPage` renders `ContentEditorView` either way and, for
+  a page, passes `PageEditorView` in as its children.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -204,6 +207,45 @@ announced; a refused save puts it back and shows a toast.
   never saves a draft. Keeping Delete for it is part of the Delete action,
   which is not built yet.
 - A language field's options read as language names.
+
+### The page editor
+
+- `PageEditorView` keeps the standard header and, for a page type with
+  sections (`modules`), arranges four cards; a legal or cookie page has none
+  and keeps the standard form.
+- "From the template" (`template-sections-card/`, a server component taking
+  the template's sections and a placement line, so the post editor can show
+  the same card; the link to edit the template arrives with the Templates
+  section): a fixed row for the hero ("Hero · {type}") and one per
+  template section, on `platform-surface-2` in `platform-muted` with a
+  neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
+  module has a draft, then the placement line ("Shared by every page that
+  uses this template."). A template with neither reads "This page's template
+  adds nothing yet." It is read on the server with `getContentDocument` and
+  the section rows (`server/content-editor/load-template-sections.ts`),
+  alongside the page's other loads (`load-page-editor.ts`). The
+  page's `template` is never a field here; a new page gets its template when
+  it is created.
+- "Sections on this page" with "{count} sections" in its header: the
+  `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
+  (an array whose members are `ENTITLED_MODULE` references) through
+  `fields/module-sections-field/`, on the sortable list. Each row shows the
+  module's title and, on the right, its type name, or "Used on {count}
+  pages" in `brand` when other pages use it, draft-or-published, through
+  templates too, leaving out this page and its translations
+  (`load-module-section-uses.ts`). A section with a problem — one outside
+  the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
+  rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
+  Move up and Move down below `md`, and "Remove from page" drops the
+  reference and leaves the module in the library. No add row or in-place
+  form yet.
+- "Page details" and "Search and sharing" start folded behind Show. Details
+  holds every other field (title, address, parent, heading, alignment);
+  Search and sharing holds `seo`. A landing page's five section settings are
+  in neither — the Guide builder edits them.
+- A landing page's address field shows its parents' addresses before its
+  own, from the page rows in the document's own language
+  (`utils/landing-page-addresses/`).
 
 ### Saving
 
@@ -295,7 +337,16 @@ publishes a document together with others can pass its own.
   fields with no fieldset, then a card per fieldset in the order their fields
   appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
   with groups shows a Content/Appearance switch above the cards. A nested
-  object is a group of fields under an `h3`.
+  object is a group of fields under an `h3`, its fields on the same left edge
+  as the card's others: a hairline in the card's line colour sits above it and
+  below it when a field follows, and two groups in a row share one. A group
+  inside a group (or inside a list item) has no hairline and a smaller `h4`.
+  Inside a group, a field drops its visible label when the label repeats the
+  group's heading or the field is the only one the group shows; the label
+  stays the control's accessible name, and its hint, problem and lock reason
+  stay visible. Only fields drawn as a `FormField` follow this rule: a switch and
+  a reference field keep their own label. A list of items keeps its own layout,
+  its heading an `h4` when it sits inside a group.
 - `ContentDocumentFormProvider` holds the document, its problems and the change
   handler; `useContentDocumentForm` reads them. `ContentField` renders one
   field by its path, with its label, help, problem, hidden, read-only and lock
@@ -513,8 +564,9 @@ fails when one of its keys is missing from any catalogue.
 ### The Media page
 
 `MediaPageContent` loads one page of `MEDIA_PAGE_SIZE` images, the open image
-with its uploader's name and the upload allowance in one `Promise.all`
-(`server/content/media/load-media-library.ts`). The address carries the list:
+with its uploader's name, and the storage used with the upload allowance in one
+`Promise.all` (`server/content/media/load-media-library.ts`); the storage used
+is one `sumContentAssetStorageBytes` read, also on an archived site. The address carries the list:
 `?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
 default), `?page=` and `?image=`; `mediaListHref` builds it and
 `parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
@@ -522,6 +574,19 @@ end redirects to the last one. A starter placeholder's relative URL, which
 only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
 grid or the panel.
 
+- **Storage card** (`media/media-view/components/storage-card/`): a `Card`
+  under the header, "Storage" with "{used} of {allowance}"
+  (`formatByteSize`, capped at the allowance by `toUsageSummary`) and the
+  shared `UsageMeter` in `usageMeterTone`'s colour. From `USAGE_NEAR_PERCENT`
+  it says "Nearly full." in `platform-warn`; at the allowance "Storage full.
+  Delete images you don't use, or move to a bigger plan." in `platform-bad`.
+  Near or at the limit the real owner gets "See plans" (`UpgradeLinkButton`,
+  shown when `canOfferUpgrade`); an editor and an operator do not. Below `md`
+  the text stacks above the bar. At the allowance, Upload and the drop tile
+  (which reads "Storage full") stay focusable with `isAriaDisabled`, described
+  by that note; a dropped file is still taken and refused on its own tile
+  (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
+  current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
   with the `Spinner`, the tiles
@@ -538,8 +603,7 @@ grid or the panel.
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. Its focal point, alt text, Used on, Replace,
-  Delete and save status are empty slots for later tickets, as is the storage
-  card under the page header.
+  Delete and save status are empty slots for later tickets.
 - **Archived**: the notice shows, with no Upload, no drop tile and nothing
   editable in the panel.
 
@@ -561,12 +625,17 @@ refused (with its catalogue line) or failed.
   upload-completed webhook is used.
 - **Record** — the action re-runs the gate, confirms with `head` that the URL
   is in our store under this tenant's media folder (else `UPLOAD_NOT_OURS`,
-  and the file is left alone), downloads it and decides from its bytes: the
+  and the file is left alone). A URL a `content_assets` row already uses is
+  refused the same way before anything is stored or deleted, so a repeated
+  submit never counts a file twice or deletes a file in use. It then downloads
+  the file and decides from its bytes: the
   type, the size against the per-upload limit and the storage left, each side
   at most `MEDIA_MAX_DIMENSION_PX`. Only the folder and a single segment are
   checked, since Blob adds a random suffix to the name. An SVG is always
   written again sanitised, and a raster file whose served type is wrong is
-  written again; the original is then deleted. A JPEG's EXIF orientation 5–8
+  written again; the original is deleted as soon as the new copy exists,
+  before the row is written, so an unsanitised SVG is served only between its
+  upload and its record. A JPEG's EXIF orientation 5–8
   swaps its recorded width and height. A raster image gets a 16 px WebP blur
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
@@ -624,6 +693,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/components/features/content-editor/page-editor-view/`
+- `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-rich-text-link-action.ts`
@@ -641,7 +712,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, the template on create, the editor routes and view, the form
+view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
+cards, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's

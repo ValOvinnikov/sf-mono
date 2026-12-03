@@ -1,4 +1,4 @@
-import { readReferenceId } from '@platform/utils/reference-id/reference-id';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { readObject } from '@shinefold/config/content-model';
 import { isPlainObject } from '@shinefold/utils/primitives';
