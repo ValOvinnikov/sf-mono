@@ -6,7 +6,7 @@ import {
   FOCAL_POINT_IMAGE_TEST_ID,
   FOCAL_POINT_MAX_PERCENT,
 } from '@platform/constants/focal-point';
-import { MEDIA_PANEL_WIDTH_PX } from '@platform/constants/media';
+import { MEDIA_PANEL_VIEWPORT_PERCENT } from '@platform/constants/media';
 import type { TMediaImageDetails } from '@platform/server/content/media/media-library-shapes';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
@@ -20,7 +20,7 @@ import { focalPointControlVariants } from './focal-point-control-variants';
 import { toWholePercent } from './focal-point-percent';
 import { useFocalPointInput } from './use-focal-point-input';
 
-const IMAGE_SIZES = `(min-width: ${LG_BREAKPOINT_PX}px) ${MEDIA_PANEL_WIDTH_PX}px, 100vw`;
+const IMAGE_SIZES = `(min-width: ${LG_BREAKPOINT_PX}px) ${MEDIA_PANEL_VIEWPORT_PERCENT}vw, 100vw`;
 
 type TFocalPointImage = Pick<
   TMediaImageDetails,

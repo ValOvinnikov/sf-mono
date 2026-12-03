@@ -13180,6 +13180,102 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
+    "page-title": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.PAGE_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "upload-button": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.UPLOAD_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "storage-meter": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.STORAGE_METER",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "drop-tile": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.DROP_TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "drop-tile-icon": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.DROP_TILE_ICON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "drop-tile-title": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.DROP_TILE_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "drop-tile-limit": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.DROP_TILE_LIMIT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "image-tile": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.IMAGE_TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "image-name": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.IMAGE_NAME",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "selected-tile": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.SELECTED_TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "focal-point": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.FOCAL_POINT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "crop-previews": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.CROP_PREVIEWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "PRESENT": [
       {
         "ref": "PARITY_PRESENCE.PRESENT",

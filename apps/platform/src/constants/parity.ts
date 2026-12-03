@@ -4,6 +4,8 @@ export const PARITY_NAME_ATTRIBUTE = 'data-parity';
 
 export const PARITY_ROOT_ATTRIBUTE = 'data-parity-root';
 
+export const PARITY_ANCHOR_ATTRIBUTE = 'data-parity-anchor';
+
 export const PARITY_LENGTH_TOLERANCE_PX = 1;
 
 export const PARITY_BOARD = {
@@ -19,6 +21,23 @@ export const PARITY_BOARD = {
 } as const;
 
 export type TParityBoard = TValueOf<typeof PARITY_BOARD>;
+
+export const MEDIA_BOARD_PARITY_NAME = {
+  PAGE_TITLE: 'page-title',
+  UPLOAD_BUTTON: 'upload-button',
+  STORAGE_METER: 'storage-meter',
+  DROP_TILE: 'drop-tile',
+  DROP_TILE_ICON: 'drop-tile-icon',
+  DROP_TILE_TITLE: 'drop-tile-title',
+  DROP_TILE_LIMIT: 'drop-tile-limit',
+  IMAGE_TILE: 'image-tile',
+  IMAGE_NAME: 'image-name',
+  SELECTED_TILE: 'selected-tile',
+  FOCAL_POINT: 'focal-point',
+  CROP_PREVIEWS: 'crop-previews',
+} as const;
+
+export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
 
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
 

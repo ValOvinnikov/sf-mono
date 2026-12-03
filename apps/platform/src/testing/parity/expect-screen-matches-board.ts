@@ -13,12 +13,14 @@ export type TExpectScreenMatchesBoardOptions = {
   board: string;
   device: TPreviewDevice;
   elements: TParityElement[];
+  outdatedOnBoard?: string[];
 };
 
 export const expectScreenMatchesBoard = async ({
   board,
   device,
   elements,
+  outdatedOnBoard = [],
 }: TExpectScreenMatchesBoardOptions) => {
   const { failures, frame, screenRoot } = await compareScreenWithBoard({
     boardHtml: await commands.readParityBoard(board),
@@ -35,6 +37,7 @@ export const expectScreenMatchesBoard = async ({
     board,
     device,
     elements: elements.map(({ name }) => name),
+    outdated: outdatedOnBoard,
     failures,
     boardShot: await page.screenshot({ element: frame, save: false }),
     screenShot: await page.screenshot({ element: screenRoot, save: false }),

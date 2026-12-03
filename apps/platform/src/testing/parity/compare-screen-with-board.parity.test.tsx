@@ -14,11 +14,20 @@ const MOCK_BOARD_PATH =
 const MOCK_TILE = 'tile';
 const MOCK_TILE_CLASS = 'parity-fixture-tile';
 const MOCK_STYLE_END = '</style>';
+const MOCK_GROUP = 'group';
+const MOCK_TILE_MARKUP =
+  '<div class="parity-fixture-tile" data-parity="tile">Tile</div>';
 
 const readBoard = () => commands.readParityBoard(MOCK_BOARD_PATH);
 
 const withBoardCss = (board: string, css: string) =>
   board.replace(MOCK_STYLE_END, `.${MOCK_TILE_CLASS}{${css}}${MOCK_STYLE_END}`);
+
+const inShiftedGroup = (board: string) =>
+  board.replace(
+    MOCK_TILE_MARKUP,
+    `<section data-parity-anchor="${MOCK_GROUP}" style="margin-top:40px">${MOCK_TILE_MARKUP}</section>`,
+  );
 
 const renderTile = async (board: string, hasTile = true) => {
   const boardStyle =
@@ -27,11 +36,13 @@ const renderTile = async (board: string, hasTile = true) => {
   await renderScreen(
     <>
       <style>{boardStyle}</style>
-      {hasTile && (
-        <div className={MOCK_TILE_CLASS} data-testid={MOCK_TILE}>
-          Tile
-        </div>
-      )}
+      <section data-testid={MOCK_GROUP}>
+        {hasTile && (
+          <div className={MOCK_TILE_CLASS} data-testid={MOCK_TILE}>
+            Tile
+          </div>
+        )}
+      </section>
     </>,
     PREVIEW_DEVICE.DESKTOP,
   );
@@ -77,6 +88,44 @@ describe(compareScreenWithBoard.name, () => {
       expect(failure?.board).not.toBe(failure?.screen);
     },
   );
+
+  it('measures an anchored element from its anchor on both sides', async () => {
+    const board = inShiftedGroup(await readBoard());
+    await renderTile(board);
+
+    const { failures } = await compareScreenWithBoard({
+      boardHtml: board,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: [
+        {
+          name: MOCK_TILE,
+          locator: page.getByTestId(MOCK_TILE),
+          anchor: { name: MOCK_GROUP, locator: page.getByTestId(MOCK_GROUP) },
+        },
+      ],
+    });
+
+    expect(failures).toStrictEqual([]);
+  });
+
+  it('leaves a skipped property out of the comparison', async () => {
+    const board = withBoardCss(await readBoard(), 'width:200px');
+    await renderTile(await readBoard());
+
+    const { failures } = await compareScreenWithBoard({
+      boardHtml: board,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: [
+        {
+          name: MOCK_TILE,
+          locator: page.getByTestId(MOCK_TILE),
+          skipped: ['width'],
+        },
+      ],
+    });
+
+    expect(failures).toStrictEqual([]);
+  });
 
   it('fails an element the board does not carry', async () => {
     const board = (await readBoard()).replace(`"${MOCK_TILE}"`, '"other"');

@@ -1,5 +1,8 @@
 import { Text } from '@platform/components/shared/text';
-import { FOCAL_POINT_PREVIEW } from '@platform/constants/focal-point';
+import {
+  FOCAL_POINT_PREVIEW,
+  FOCAL_POINT_PREVIEWS_TEST_ID,
+} from '@platform/constants/focal-point';
 import { useTranslations } from 'next-intl';
 import { values } from 'remeda';
 
@@ -25,7 +28,7 @@ export const FocalPointPreviews = ({
   return (
     <div className={root()} aria-hidden={true}>
       <Text variant="meta">{t('howItCrops')}</Text>
-      <div className={row()}>
+      <div className={row()} data-testid={FOCAL_POINT_PREVIEWS_TEST_ID}>
         {PREVIEWS.map((kind) => (
           <FocalPointPreview
             key={kind}

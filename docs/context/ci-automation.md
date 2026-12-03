@@ -684,7 +684,11 @@ board, the locator finds it on the screen.
   canvas, so a board's hex and a token's `oklch` compare equal, and must be
   equal; a radius clamps to half the short side, so `999px` and
   `rounded-full` agree; a border colour on a side with no width reads
-  `ABSENT`, so one colour change fails once. An element absent on either side fails. The sheet
+  `ABSENT`, so one colour change fails once. An element absent on either side fails.
+  An element given an `anchor` (`{ name, locator }`) is positioned from that
+  anchor instead of the root — the board marks it `data-parity-anchor="<name>"`
+  — for a group whose place on the page differs for a reason the board does
+  not draw; `skipped` names properties left out of its comparison. The sheet
   boards (`ArticleDialogs`, `ModulePicker`, `SectionBuilder`, `SectionNav`,
   `SiteParts`) carry several states and no content root, so they have no
   `PARITY_BOARD` key.
@@ -692,7 +696,10 @@ board, the locator finds it on the screen.
   project's global setup on every run (git-ignored). Per test it shows the
   board and the build side by side, a row per failed element, and under
   "Board elements no parity test covers" every `data-parity` name on a board
-  that no test named ("no named elements" when the board has none). The
+  that no test named ("no named elements" when the board has none). A test's
+  `outdatedOnBoard` lists what the board draws out of date — board names or a
+  short phrase — printed under its pair as "Board out of date, not compared";
+  a board name listed there counts as covered. The
   `src/testing/parity/fixtures/tile-board.html` fixture's own test runs
   through `expectScreenMatchesBoard`, so the report always holds one passing
   pair. The `Parity` job uploads it as the `parity-report`

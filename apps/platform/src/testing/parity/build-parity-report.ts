@@ -37,11 +37,17 @@ const renderFailures = (failures: TParityFailure[]) =>
     ? `<table><thead><tr><th>Element</th><th>Property</th><th>Board</th><th>Build</th></tr></thead><tbody>${failures.map(renderFailureRow).join('')}</tbody></table>`
     : '<p class="pass">Every element matches its board.</p>';
 
+const renderOutdated = (outdated: string[]) =>
+  hasLength(outdated)
+    ? `<p>Board out of date, not compared: ${outdated.map(escapeHtml).join(', ')}</p>`
+    : '';
+
 const renderResult = ({
   screen,
   board,
   device,
   elements,
+  outdated,
   failures,
   boardShot,
   screenShot,
@@ -50,6 +56,7 @@ const renderResult = ({
 <p>Board ${escapeHtml(board)} at ${escapeHtml(device)} · ${elements.length} elements · ${failures.length} failed</p>
 <div class="pair"><figure><figcaption>Board</figcaption><img alt="Board" src="data:image/png;base64,${boardShot}"></figure>
 <figure><figcaption>Build</figcaption><img alt="Build" src="data:image/png;base64,${screenShot}"></figure></div>
+${renderOutdated(outdated)}
 ${renderFailures(failures)}
 </section>`;
 

@@ -8,6 +8,7 @@ import { isNumber, keys } from 'remeda';
 
 import type {
   TParityFailure,
+  TParityProperty,
   TParityMeasure,
   TParityValue,
 } from './parity-types';
@@ -25,6 +26,7 @@ export const diffParityMeasures = (
   element: string,
   board: TMaybeNull<TParityMeasure>,
   screen: TMaybeNull<TParityMeasure>,
+  skipped: readonly TParityProperty[] = [],
 ): TParityFailure[] => {
   if (!board || !screen) {
     return [
@@ -37,6 +39,7 @@ export const diffParityMeasures = (
     ];
   }
   return keys(board)
+    .filter((property) => !skipped.includes(property))
     .filter((property) => !isWithinTolerance(board[property], screen[property]))
     .map((property) => ({
       element,

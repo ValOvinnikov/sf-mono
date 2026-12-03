@@ -27,7 +27,7 @@ export const MediaDropTile = ({
 }: TMediaDropTileProps) => {
   const t = useTranslations('contentEditor.media');
   const locale = useLocale();
-  const { root, title } = mediaDropTileVariants({ isDragging });
+  const { root, icon, title } = mediaDropTileVariants({ isDragging });
   const titleText = isStorageFull
     ? t('storageFullTitle')
     : isDragging
@@ -42,7 +42,7 @@ export const MediaDropTile = ({
       aria-describedby={isStorageFull ? storageNoteId : undefined}
       onClick={onChoose}
     >
-      <Icon name={ICONS.UPLOAD} />
+      <Icon name={ICONS.UPLOAD} className={icon()} />
       <span className={title()}>{titleText}</span>
       <Text variant="meta" as="span">
         {t('dropLimit', { size: formatByteSize(uploadLimitBytes, locale) })}

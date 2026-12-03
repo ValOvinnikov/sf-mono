@@ -9,16 +9,17 @@ import { tv } from '@platform/utils/tv/tv';
 export const mediaImageTileVariants = tv({
   slots: {
     root: [
-      'flex min-w-0 flex-col gap-1.5 p-1.5',
+      'flex h-full min-w-0 flex-col gap-1.5 p-1.5',
       'rounded-platform-control border-platform-line bg-platform-surface',
+      'text-platform-12 leading-platform-18 text-platform-text',
       'hover:bg-platform-hover-tint',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],
     frame: [
-      'relative aspect-square w-full overflow-hidden rounded-platform-5 bg-platform-surface-2',
+      'relative h-22 w-full shrink-0 overflow-hidden rounded-platform-5 bg-platform-surface-2',
     ],
     image: ['object-cover'],
-    name: ['block truncate text-platform-muted text-platform-12'],
+    name: ['block truncate'],
   },
   variants: {
     isSelected: {

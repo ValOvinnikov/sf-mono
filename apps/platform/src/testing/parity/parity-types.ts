@@ -4,7 +4,7 @@ import type {
 } from '@platform/constants/parity';
 import type { TPreviewDevice } from '@platform/constants/preview';
 
-type TParityProperty =
+export type TParityProperty =
   | (typeof PARITY_GEOMETRY_PROPERTIES)[number]
   | (typeof PARITY_STYLE_PROPERTIES)[number];
 
@@ -24,6 +24,7 @@ export type TParityResult = {
   board: string;
   device: TPreviewDevice;
   elements: string[];
+  outdated: string[];
   failures: TParityFailure[];
   boardShot: string;
   screenShot: string;
