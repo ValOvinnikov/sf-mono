@@ -10,7 +10,7 @@ import {
   isOutcomeRefused,
   isOutcomeSuccess,
 } from '@shinefold/config';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { useRouter } from 'next/navigation';
 import { useRef } from 'react';
 

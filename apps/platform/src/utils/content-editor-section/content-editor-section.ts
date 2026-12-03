@@ -1,6 +1,7 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
+  type TContentSectionEditor,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -26,3 +27,11 @@ export const contentSectionOfType = (
   keys(CONTENT_SECTION_EDITORS).find((section) =>
     isOneOf(CONTENT_SECTION_EDITORS[section].types, typeName),
   );
+
+export const inPlaceTypesOf = (
+  section: TEditableContentSection,
+): readonly string[] => {
+  const editor: TContentSectionEditor = CONTENT_SECTION_EDITORS[section];
+
+  return editor.inPlaceTypes ?? [];
+};

@@ -1,5 +1,6 @@
 export { ContentDocumentCard } from './components/content-document-card/content-document-card';
 export { ContentDocumentForm } from './content-document-form';
+export { useEditorDraftSave } from './draft-save-group';
 export {
   ContentDocumentFormProvider,
   useContentDocumentForm,

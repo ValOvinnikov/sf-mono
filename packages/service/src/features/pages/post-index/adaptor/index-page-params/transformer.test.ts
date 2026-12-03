@@ -23,7 +23,7 @@ describe(toIndexPageParams, () => {
   it('returns no pages without a page size, however large the corpus', () => {
     const params = toIndexPageParams({
       blogPosts: { total: 200 },
-      pageSize: null,
+      pageSize: undefined,
     });
 
     expect(params).toEqual([]);

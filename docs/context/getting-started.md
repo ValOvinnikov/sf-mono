@@ -183,16 +183,19 @@ checks.
 the sessions `db:seed-qa-users` prints. They run from a local session against
 dev; no CI job runs them.
 
-| Spec                          | Signed in as                  | Checks                                                                                              |
-| ----------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| `operator-tenants.spec.ts`    | the QA admin                  | the Free QA tenant shows in the tenants list                                                        |
-| `owner-dashboard.spec.ts`     | the Growth owner              | the owner's dashboard opens on their own site                                                       |
-| `look-save.spec.ts`           | the Scratch owner             | a saved brand name reaches the site header                                                          |
-| `free-locked-setting.spec.ts` | the Free owner                | the heading font is locked to Growth on Look                                                        |
-| `content-editor.spec.ts`      | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good |
+| Spec                            | Signed in as                  | Checks                                                                                              |
+| ------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| `operator-tenants.spec.ts`      | the QA admin                  | the Free QA tenant shows in the tenants list                                                        |
+| `owner-dashboard.spec.ts`       | the Growth owner              | the owner's dashboard opens on their own site                                                       |
+| `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                          |
+| `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                        |
+| `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good |
+| `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site |
 
 A spec that signs up uses the siteless QA user, whose token goes in
-`PLATFORM_E2E_SITELESS_TOKEN`; the next seed run removes the site it created.
+`PLATFORM_E2E_SITELESS_TOKEN`; the next seed run removes the site it created,
+so run the seed again before repeating `sign-up-and-edit-home.spec.ts`. That
+spec needs dev's platform on `NEW_TENANT_CONTENT_SOURCE=POSTGRES`.
 
 `look-save.spec.ts` saves a brand name on the Scratch tenant and restores the
 previous one afterwards. Set each value from the seed's output, then run:
