@@ -143,6 +143,15 @@ ruleTester.run('prefer-shared-constant', rule, {
       filename: WEB_SOURCE,
       languageOptions: typescript,
     },
+    {
+      code: "defineField({ name: 'x', type: 'INTERNAL' });",
+      filename: WEB_SOURCE,
+    },
+    { code: "defineType({ type: 'INTERNAL' });", filename: WEB_SOURCE },
+    {
+      code: "defineArrayMember({ 'type': 'INTERNAL' });",
+      filename: WEB_SOURCE,
+    },
   ],
   invalid: [
     { code: "vi.fn(db, 'INTERNAL');", filename: WEB_TEST, errors: [INTERNAL] },
@@ -180,6 +189,21 @@ ruleTester.run('prefer-shared-constant', rule, {
     {
       code: "render({ type: 'INTERNAL' });",
       filename: WEB_TEST,
+      errors: [INTERNAL],
+    },
+    {
+      code: "defineField({ name: 'INTERNAL', type: 'x' });",
+      filename: WEB_SOURCE,
+      errors: [INTERNAL],
+    },
+    {
+      code: "defineType({ fields: [{ type: 'INTERNAL' }] });",
+      filename: WEB_SOURCE,
+      errors: [INTERNAL],
+    },
+    {
+      code: "defineField({ [type]: 'INTERNAL' });",
+      filename: WEB_SOURCE,
       errors: [INTERNAL],
     },
     {
