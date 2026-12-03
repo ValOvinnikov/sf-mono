@@ -3441,6 +3441,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Geben Sie den Namen ein, der bei Ihren Beiträgen erscheinen soll."
       }
+    },
+    "personLink": {
+      "you": "Sie",
+      "isMe": "Das bin ich",
+      "notMe": "Das bin nicht ich",
+      "linked": "Neue Beiträge, die Sie beginnen, werden {name} zugeschrieben.",
+      "unlinked": "Bei neuen Beiträgen, die Sie beginnen, werden Sie gefragt, wer Sie sind.",
+      "changeFailed": "Das konnte nicht geändert werden. Versuchen Sie es erneut."
     }
   },
   "contentTrash": {

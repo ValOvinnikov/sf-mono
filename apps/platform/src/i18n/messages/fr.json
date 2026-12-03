@@ -3441,6 +3441,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Saisissez le nom à afficher sur vos articles."
       }
+    },
+    "personLink": {
+      "you": "Vous",
+      "isMe": "C’est moi",
+      "notMe": "Ce n’est pas moi",
+      "linked": "Les articles que vous commencerez seront attribués à {name}.",
+      "unlinked": "Les articles que vous commencerez vous demanderont qui vous êtes.",
+      "changeFailed": "La modification a échoué. Réessayez."
     }
   },
   "contentTrash": {
