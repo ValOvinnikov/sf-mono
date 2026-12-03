@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "type-check": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --passWithNoTests --project node --project jsdom",
+    "test:parity": "vitest run --project parity --reporter default",
     "test:e2e": "playwright test",
     "sync-stripe-catalogue": "tsx --conditions=react-server src/cli/sync-stripe-catalogue.ts",
     "import-content-export": "tsx --conditions=react-server src/cli/import-content-export.ts"
@@ -74,6 +75,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/browser-playwright": "catalog:",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "^0.8.1",
