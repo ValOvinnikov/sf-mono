@@ -15,6 +15,7 @@ import {
   type TGroupHeading,
 } from '@platform/utils/group-field-label/group-field-label';
 import type { TContentPath } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import {
   hasArrayGotMultipleItems,
   hasLength,
@@ -25,12 +26,16 @@ export type TContentFieldProps = {
   path: TContentPath;
   isUnderItsSwitch?: boolean;
   group?: TGroupHeading;
+  hint?: string;
+  lockReason?: TMaybeUndefined<string>;
 };
 
 export const ContentField = ({
   path,
   isUnderItsSwitch = false,
   group,
+  hint,
+  lockReason: callerLockReason,
 }: TContentFieldProps) => {
   const state = useContentField(path);
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
@@ -50,7 +55,7 @@ export const ContentField = ({
 
   const { at, kind, valueField, value, setValue, isReadOnly, lock, leave } =
     state;
-  const lockReason = lock && t(`lock.${lock}`);
+  const lockReason = callerLockReason ?? (lock && t(`lock.${lock}`));
 
   if (kind === CONTENT_FIELD_KIND.GROUP) {
     const fields = getGroupFields(at.field)?.fields ?? [];
@@ -86,7 +91,11 @@ export const ContentField = ({
         field={valueField}
         value={value}
         onChange={setValue}
-        copy={{ ...copy, isLabelHidden: isFieldLabelHidden(copy.label, group) }}
+        copy={{
+          ...copy,
+          hint: hint ?? copy.hint,
+          isLabelHidden: isFieldLabelHidden(copy.label, group),
+        }}
         access={{ isReadOnly, lockReason, describedBy: readOnlyNoticeId }}
         dependentFields={
           hasLength(dependents)

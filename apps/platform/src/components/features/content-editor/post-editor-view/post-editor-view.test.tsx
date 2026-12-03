@@ -19,6 +19,7 @@ import {
   mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   act,
@@ -68,11 +69,13 @@ const renderView = customRender(PostEditorView, {
     },
     preview: MOCK_PREVIEW_HREF,
   },
+  newsletter: mockUnsettledPostNewsletterActions(),
 });
 
 const setup = (
   document: TContentDocument = mockPostDocument(),
   actions: Partial<TEditorDocumentActions> = {},
+  newsletter = mockUnsettledPostNewsletterActions(),
 ) =>
   renderView({
     loaded: {
@@ -81,6 +84,7 @@ const setup = (
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
     },
     actions: { ...mockContentEditorViewProps().actions, ...actions },
+    newsletter,
   });
 
 const chooseProblem = async (user: UserEvent, field: string, label: string) => {
@@ -225,6 +229,18 @@ describe(`<${PostEditorView.name}/>`, () => {
     expect(dialog).toHaveTextContent(
       messages.contentEditor.changedElsewhere.description,
     );
+  });
+
+  it('reads the post’s send status again once it is published', async () => {
+    const newsletter = mockUnsettledPostNewsletterActions();
+    setup(mockPostDocument(), {}, newsletter);
+    const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+
+    await user.click(publish!);
+
+    await waitForExpect(() => {
+      expect(newsletter.readStatus).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('shows the Sample badge on a starter post', () => {

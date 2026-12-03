@@ -4868,5 +4868,52 @@
     "organise": "Organiser",
     "searchAndSharing": "Recherche et partage",
     "layout": "Mise en page"
+  },
+  "postNewsletter": {
+    "title": "Newsletter",
+    "switchDescription": "Envoie cet article à {count, plural, =0 {vos abonnés confirmés} one {votre # abonné confirmé} other {vos # abonnés confirmés}} lors de sa première publication. Les modifications ultérieures ne le renvoient jamais.",
+    "lock": {
+      "NOT_IN_PLAN": "L’envoi des articles aux abonnés fait partie de la formule Growth.",
+      "SITE_INACTIVE": "Ce site est suspendu, les articles ne sont donc pas envoyés.",
+      "NEWSLETTER_OFF": "La newsletter est désactivée pour ce site. Activez-la dans Fonctionnalités.",
+      "SENDING_OFF": "L’envoi des articles est désactivé pour ce site. Activez-le dans Abonnés."
+    },
+    "seePlans": "Voir les offres",
+    "status": {
+      "checking": "Vérification de l’envoi de cet article…",
+      "readFailed": "Impossible de vérifier si cet article a été envoyé.",
+      "sent": "<strong>Envoyé</strong> à {count, plural, one {# abonné} other {# abonnés}} le {date}.",
+      "scheduled": "<strong>Programmé</strong> — envoyé le {date}.",
+      "sending": "Envoi en cours… {sent, number} sur {recipients, number} pour l’instant.",
+      "failedBeforeAny": "<strong>Non envoyé</strong> — l’envoi a échoué avant le départ du moindre e-mail.",
+      "failedPartWay": "L’envoi a échoué après {sent, number} sur {recipients, number} — les autres n’ont pas reçu l’e-mail.",
+      "skipped": {
+        "OVER_SUBSCRIBER_BAND": "<strong>Non envoyé.</strong> L’envoi a été mis en pause — votre site a dépassé son palier de {bandCeiling, number} abonnés. Une fois revenu dans votre palier, vous pourrez l’envoyer avec Envoyer les e-mails.",
+        "OVER_MONTHLY_ALLOWANCE": "<strong>Non envoyé.</strong> L’envoi a été mis en pause — les e-mails de ce mois ont été utilisés. Dès que le quota le permet, vous pourrez l’envoyer avec Envoyer les e-mails.",
+        "SITE_PAUSED": "<strong>Non envoyé.</strong> L’envoi est en pause pour ce site.",
+        "REPUTATION_STOP": "<strong>Non envoyé.</strong> L’envoi a été mis en pause car trop d’e-mails ont été rejetés ou signalés comme spam.",
+        "SITE_INACTIVE": "<strong>Non envoyé.</strong> Ce site est suspendu, les articles ne sont donc pas envoyés.",
+        "NEWSLETTER_OFF": "<strong>Non envoyé</strong> — la newsletter est désactivée dans Fonctionnalités.",
+        "SENDING_OFF": "<strong>Non envoyé</strong> — l’envoi était désactivé lors de la publication.",
+        "NOT_IN_PLAN": "<strong>Non envoyé</strong> — la newsletter ne faisait pas partie de votre formule lors de la publication."
+      }
+    },
+    "link": {
+      "openSubscribers": "Ouvrir Abonnés",
+      "openFeatures": "Ouvrir Fonctionnalités",
+      "turnOnInSubscribers": "L’activer dans Abonnés"
+    },
+    "sendEmails": "Envoyer les e-mails",
+    "sendingEmails": "Envoi des e-mails…",
+    "disabled": {
+      "NEWSLETTER_OFF": "Activez la newsletter dans Fonctionnalités pour l’envoyer.",
+      "SENDING_OFF": "Activez l’envoi des articles dans Abonnés pour l’envoyer.",
+      "OVER_BAND": "Votre site dépasse son palier de {bandCeiling, number} abonnés.",
+      "OVER_MONTH": "Il faut {emailsNeeded, number} e-mails et il en reste {emailsLeft, number} jusqu’au {date}."
+    },
+    "confirmTitle": "Envoyer cet article à {count, plural, one {# abonné} other {# abonnés}} ?",
+    "confirmBody": "Cela utilise {count, number} des {left, number} e-mails restants ce mois-ci. Il est envoyé une seule fois et ne peut pas être renvoyé.",
+    "startedToast": "Envoi à {count, plural, one {# abonné} other {# abonnés}}.",
+    "refusedToast": "Cet article ne peut pas être envoyé pour le moment."
   }
 }

@@ -12,7 +12,7 @@ import {
   MOCK_RECIPIENTS,
   MOCK_SEND_DATE,
   mockNewsletterPostSendStatus,
-} from '@shinefold/studio/testing/newsletter-post-send-status';
+} from '@shinefold/config/testing/newsletter-post-send-status';
 
 import { formatSendCount, formatSendDay } from './send-status-format';
 import {

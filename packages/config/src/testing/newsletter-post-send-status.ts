@@ -1,10 +1,11 @@
 import { faker } from '@faker-js/faker';
+
 import {
   ACTION_OUTCOME,
   NEWSLETTER_SEND_STATUS,
   type TNewsletterPostSendState,
   type TNewsletterPostSendStatus,
-} from '@shinefold/config';
+} from '@shinefold/config/constants';
 
 faker.seed(7711);
 

@@ -10,12 +10,17 @@ export const useDocumentStatus = (
   savedAt: TMaybeUndefined<Date>,
 ) => {
   const [status, setStatus] = useState(loadedStatus);
+  const [publishCount, setPublishCount] = useState(0);
 
   return {
     status:
       savedAt && status === CONTENT_DOCUMENT_STATUS.PUBLISHED
         ? CONTENT_DOCUMENT_STATUS.CHANGED
         : status,
-    markPublished: () => setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED),
+    publishCount,
+    markPublished: () => {
+      setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+      setPublishCount((count) => count + 1);
+    },
   };
 };

@@ -4868,5 +4868,52 @@
     "organise": "Organizar",
     "searchAndSharing": "Búsqueda y compartir",
     "layout": "Diseño"
+  },
+  "postNewsletter": {
+    "title": "Newsletter",
+    "switchDescription": "Envía esta entrada a {count, plural, =0 {tus suscriptores confirmados} one {tu # suscriptor confirmado} other {tus # suscriptores confirmados}} cuando se publica por primera vez. Las ediciones posteriores no la vuelven a enviar.",
+    "lock": {
+      "NOT_IN_PLAN": "Enviar entradas a los suscriptores forma parte del plan Growth.",
+      "SITE_INACTIVE": "Este sitio está suspendido, así que las entradas no se envían.",
+      "NEWSLETTER_OFF": "La newsletter está desactivada en este sitio. Actívala en Funciones.",
+      "SENDING_OFF": "El envío de entradas está desactivado en este sitio. Actívalo en Suscriptores."
+    },
+    "seePlans": "Ver planes",
+    "status": {
+      "checking": "Comprobando si esta entrada se enviará…",
+      "readFailed": "No se pudo comprobar si esta entrada se envió.",
+      "sent": "<strong>Enviada</strong> a {count, plural, one {# suscriptor} other {# suscriptores}} el {date}.",
+      "scheduled": "<strong>Programada</strong> — se enviará el {date}.",
+      "sending": "Enviando… {sent, number} de {recipients, number} hasta ahora.",
+      "failedBeforeAny": "<strong>No enviada</strong> — el envío falló antes de que saliera ningún correo.",
+      "failedPartWay": "El envío falló tras {sent, number} de {recipients, number} — al resto no se le envió.",
+      "skipped": {
+        "OVER_SUBSCRIBER_BAND": "<strong>No enviada.</strong> El envío se pausó — tu sitio superó su tramo de {bandCeiling, number} suscriptores. Cuando vuelvas a estar dentro de tu tramo, podrás enviarla con Enviar correos.",
+        "OVER_MONTHLY_ALLOWANCE": "<strong>No enviada.</strong> El envío se pausó — se usaron los correos de este mes. Cuando la cuota lo cubra, podrás enviarla con Enviar correos.",
+        "SITE_PAUSED": "<strong>No enviada.</strong> El envío está pausado en este sitio.",
+        "REPUTATION_STOP": "<strong>No enviada.</strong> El envío se pausó porque demasiados correos rebotaron o se marcaron como spam.",
+        "SITE_INACTIVE": "<strong>No enviada.</strong> Este sitio está suspendido, así que las entradas no se envían.",
+        "NEWSLETTER_OFF": "<strong>No enviada</strong> — la newsletter está desactivada en Funciones.",
+        "SENDING_OFF": "<strong>No enviada</strong> — el envío estaba desactivado cuando se publicó.",
+        "NOT_IN_PLAN": "<strong>No enviada</strong> — la newsletter no estaba en tu plan cuando se publicó."
+      }
+    },
+    "link": {
+      "openSubscribers": "Abrir Suscriptores",
+      "openFeatures": "Abrir Funciones",
+      "turnOnInSubscribers": "Actívalo en Suscriptores"
+    },
+    "sendEmails": "Enviar correos",
+    "sendingEmails": "Enviando correos…",
+    "disabled": {
+      "NEWSLETTER_OFF": "Activa la newsletter en Funciones para enviarla.",
+      "SENDING_OFF": "Activa el envío de entradas en Suscriptores para enviarla.",
+      "OVER_BAND": "Tu sitio supera su tramo de {bandCeiling, number} suscriptores.",
+      "OVER_MONTH": "Hacen falta {emailsNeeded, number} correos y quedan {emailsLeft, number} hasta el {date}."
+    },
+    "confirmTitle": "¿Enviar esta entrada a {count, plural, one {# suscriptor} other {# suscriptores}}?",
+    "confirmBody": "Esto usa {count, number} de los {left, number} correos que quedan este mes. Se envía una vez y no se puede volver a enviar.",
+    "startedToast": "Enviando a {count, plural, one {# suscriptor} other {# suscriptores}}.",
+    "refusedToast": "Esta entrada no se puede enviar ahora."
   }
 }

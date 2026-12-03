@@ -4,7 +4,10 @@ import {
   ContentDocumentCard,
   useRevealOpen,
 } from '@platform/components/features/content-editor/content-document-form';
-import { NewsletterCard } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
+import {
+  NewsletterCard,
+  type TPostNewsletterActions,
+} from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { OrganiseCard } from '@platform/components/features/content-editor/post-editor-view/components/organise-card/organise-card';
 import { PublishingCard } from '@platform/components/features/content-editor/post-editor-view/components/publishing-card/publishing-card';
 import { SectionsCard } from '@platform/components/features/content-editor/post-editor-view/components/sections-card/sections-card';
@@ -26,7 +29,9 @@ import { postEditorColumnsVariants } from './post-editor-columns-variants';
 
 const [POST_VIEW, DETAILS_VIEW] = POST_DETAILS_VIEWS;
 
-export const PostEditorColumns = () => {
+type TPostEditorColumnsProps = { newsletter: TPostNewsletterActions };
+
+export const PostEditorColumns = ({ newsletter }: TPostEditorColumnsProps) => {
   const t = useTranslations('postEditor');
   const { view, tabsProps, panelProps } = useViewTabs({
     views: POST_DETAILS_VIEWS,
@@ -63,7 +68,7 @@ export const PostEditorColumns = () => {
           <PublishingCard />
           <OrganiseCard />
           <SummaryCard />
-          <NewsletterCard />
+          <NewsletterCard actions={newsletter} />
           <ContentDocumentCard
             title={t('searchAndSharing')}
             fieldNames={POST_SEARCH_AND_SHARING_FIELDS}

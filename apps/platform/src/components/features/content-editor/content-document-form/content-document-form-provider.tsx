@@ -51,6 +51,7 @@ type TContentDocumentFormContext = {
   endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
   status: TContentEditorDocument['status'];
+  publishCount: number;
   publishContent: TPublishContent;
   markPublished: () => void;
 };

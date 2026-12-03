@@ -13,6 +13,7 @@
     "./client/objects": "./src/client/objects.ts",
     "./sanity/generated/types": "./src/sanity/generated/types.ts",
     "./testing/button-colors": "./src/testing/button-colors.ts",
+    "./testing/newsletter-post-send-status": "./src/testing/newsletter-post-send-status.ts",
     "./testing/placeholder-images": "./src/testing/placeholder-images.ts",
     "./testing/theme-css": "./src/testing/theme-css.ts",
     "./testing/unique-slugs": "./src/testing/unique-slugs.ts",
