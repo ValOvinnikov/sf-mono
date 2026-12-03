@@ -10,7 +10,6 @@ import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
 } from '@platform/constants/preview';
-import messages from '@platform/i18n/messages/en.json';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MEDIA_BOARD_OUT_OF_DATE,
@@ -115,7 +114,7 @@ const pageElements = () => [
   {
     name: NAME.UPLOAD_BUTTON,
     locator: page.getByRole('button', {
-      name: messages.contentEditor.media.upload,
+      name: t('upload'),
     }),
     skipped: WIDTH_PROPERTIES,
   },

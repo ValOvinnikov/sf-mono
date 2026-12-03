@@ -22,7 +22,6 @@ export const PARITY_BOARD = {
 
 export type TParityBoard = TValueOf<typeof PARITY_BOARD>;
 
-// Values are the board export's own `data-parity` names.
 export const MEDIA_BOARD_PARITY_NAME = {
   PAGE_TITLE: 'page-title',
   UPLOAD_BUTTON: 'upload-button',

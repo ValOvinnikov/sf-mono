@@ -30,7 +30,8 @@ export const MEDIA_PAGE_SIZE = 60;
 
 export const MEDIA_GRID_SKELETON_TILES = 12;
 
-export const MEDIA_PANEL_WIDTH_PX = 380;
+// The panel's 1.5 : 1 share of the content, taken of the viewport so `sizes` errs larger.
+export const MEDIA_PANEL_VIEWPORT_PERCENT = 40;
 
 export const MEDIA_SEARCH_INPUT_ID = 'media-search-input';
 
