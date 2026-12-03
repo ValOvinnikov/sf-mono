@@ -4244,6 +4244,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/footer-layout.ts"
+      },
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.HIDDEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
       }
     ],
     "SHOWN": [
@@ -10908,6 +10914,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
       }
     ],
     "FROM": [
@@ -11604,6 +11616,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"
+      }
+    ],
+    "DETAIL": [
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.DETAIL",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
+      }
+    ],
+    "ACTION": [
+      {
+        "ref": "DATA_TABLE_PHONE_ROLE.ACTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
       }
     ],
     "STAGE": [

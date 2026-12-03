@@ -756,14 +756,11 @@
         flex-wrap: wrap;
         align-items: flex-end;
         gap: 16px;
-        padding: 12px 14px;
-        border-bottom: 1px solid var(--platform-line-2);
+        margin-bottom: -8px;
       }
       .t-search {
         flex: 1 1 224px;
         min-width: 0;
-        max-width: 320px;
-        margin-left: auto;
       }
       .t-foot {
         display: flex;
@@ -1746,26 +1743,25 @@
               >
             </div>
           </div>
-          <section class="card tcard" aria-label="Modules">
-            <div class="t-toolbar">
-              <div class="seg" role="group" aria-label="Status">
-                <button type="button" aria-pressed="true">All 14</button
-                ><button type="button" aria-pressed="false">
-                  On several pages 3</button
-                ><button type="button" aria-pressed="false">
-                  On one page 9</button
-                ><button type="button" aria-pressed="false">Not used 2</button>
-              </div>
-              <div class="ff t-search">
-                <label class="ff-label" for="list-search">Search</label
-                ><input
-                  class="inp"
-                  id="list-search"
-                  type="search"
-                  placeholder="Search by name"
-                />
-              </div>
+          <div class="t-toolbar">
+            <div class="ff t-search">
+              <label class="ff-label" for="list-search">Search</label
+              ><input
+                class="inp"
+                id="list-search"
+                type="search"
+                placeholder="Search by name"
+              />
             </div>
+            <div class="seg" role="group" aria-label="Status">
+              <button type="button" aria-pressed="true">All 14</button
+              ><button type="button" aria-pressed="false">
+                On several pages 3</button
+              ><button type="button" aria-pressed="false">On one page 9</button
+              ><button type="button" aria-pressed="false">Not used 2</button>
+            </div>
+          </div>
+          <section class="card tcard" aria-label="Modules">
             <div
               class="tscroll"
               role="region"

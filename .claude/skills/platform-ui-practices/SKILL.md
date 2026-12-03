@@ -175,7 +175,7 @@ from `useSettingsFormState()`:
 - A translated label on every column (`sr-only` for actions), `<time dateTime>`
   for dates, `emptyMessage` for the empty list. `ariaLabel`, the page's title,
   names the scroll region. A card title with its count
-  (`DataTableShell.Title`), a filter strip (`DataTableShell.Toolbar`) and a
+  (`DataTableShell.Title`), a filter strip above the card (`DataTableShell.Toolbar`) and a
   note under the rows (`DataTableShell.Note`) are the shell's own opt-in
   parts, kept in the empty state; a column's `width` (px or %) fixes the
   table's columns and narrows the gap between them to 16px. A mode the shell still lacks goes into it, never a
@@ -635,12 +635,22 @@ tools you have are `loading.tsx`, `<Suspense>`, `cache`, `use`,
 - Tables scroll sideways inside their card, and fact lists stack the term above
   the value below `md`. A table may opt into stacked rows instead
   (`DataTableShell`'s `isStacked`: head row hidden, each cell named by its
-  column for screen readers, empty cells not rendered). A stacked table
-  passes each `Cell` its `column` key and keeps a conditional cell at the
-  `Cell` level (`{x && <Cell>}`), since a cell holding a component that
-  renders `null` is not empty; a cell whose value moves elsewhere in the
-  stacked row takes `isHiddenWhenStacked`); one that sorts from its head row
-  never does.
+  column for screen readers, empty cells not rendered), taken when its own
+  card is narrower than 768px, whatever the window. A stacked table passes
+  each `Cell` its `column` key and keeps a conditional cell at the `Cell`
+  level (`{x && <Cell>}`), since a cell holding a component that renders
+  `null` is not empty. Each column declares its `phoneRole`
+  (`DATA_TABLE_PHONE_ROLE`): the `TITLE` is line one with the `ACTION` at its
+  right, `DETAIL`s share line two and wrap, an action cell holding two or
+  more controls takes its own line under the details, and `HIDDEN` drops a
+  value the stacked row shows elsewhere. A column with no role keeps a line
+  of its own. A class that must follow the stacked row rather than the
+  window uses the card's container, `@max-3xl/data-table:` /
+  `@3xl/data-table:`, never `max-md:`.
+- `DataTableShell.Toolbar` sits above the card on the page background at
+  every width, search first and the filter beside it when there is room,
+  under it when there is not; the card holds only rows, the empty message,
+  the note and paging.
   `DataTableShell` and `DetailList` own all of this; never add it per page.
 - A Desktop/Mobile preview toggle is offered only where it changes what renders;
   an email's Desktop preview is a real 600px frame.
