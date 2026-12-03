@@ -15,11 +15,11 @@ export const renderInContentDocumentForm = (
   ui: ReactNode,
   {
     document = mockLinkDocument(),
-    archivedNoticeId,
+    readOnlyNoticeId,
     saveDraft = mockSaveContentDraft(),
   }: {
     document?: TContentDocument;
-    archivedNoticeId?: string;
+    readOnlyNoticeId?: string;
     saveDraft?: TSaveContentDraft;
   } = {},
 ) =>
@@ -30,7 +30,7 @@ export const renderInContentDocumentForm = (
       saveDraft={saveDraft}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       siteAddress={MOCK_TENANT_DOMAIN}
-      archivedNoticeId={archivedNoticeId}
+      readOnlyNoticeId={readOnlyNoticeId}
     >
       {ui}
     </ContentDocumentFormProvider>,

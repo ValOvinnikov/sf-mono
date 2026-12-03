@@ -17,6 +17,9 @@ export type TContentListRow = {
   status: TContentDocumentStatus;
   languages: TLocaleIsoCode[];
   updatedAt: Date;
+  createdAt: Date;
+  updatedByName: TMaybeUndefined<string>;
+  values: TMaybeUndefined<Record<string, unknown>>;
   href: string;
 };
 
@@ -70,6 +73,9 @@ export const toContentListRows = (
         contentLanguages,
       ),
       updatedAt: row.updatedAt,
+      createdAt: row.createdAt,
+      updatedByName: row.updatedByName,
+      values: row.values,
       href: documentHref(row.id),
     })),
     [({ updatedAt }) => updatedAt.getTime(), 'desc'],

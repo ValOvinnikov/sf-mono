@@ -122,7 +122,7 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
 
   it('makes every field read-only on an archived site', () => {
     renderInContentDocumentForm(<ContentDocumentForm />, {
-      archivedNoticeId: MOCK_ARCHIVED_NOTICE_ID,
+      readOnlyNoticeId: MOCK_ARCHIVED_NOTICE_ID,
     });
     const inputs = screen.getAllByRole('textbox');
 

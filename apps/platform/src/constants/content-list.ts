@@ -42,6 +42,9 @@ export const CONTENT_DOCUMENT_LOG = {
 
 export const CONTENT_LIST_COLUMN = {
   TITLE: 'TITLE',
+  FROM: 'FROM',
+  TO: 'TO',
+  ADDED: 'ADDED',
   STATUS: 'STATUS',
   KIND: 'KIND',
   LANGUAGES: 'LANGUAGES',

@@ -10,6 +10,7 @@ import {
   CONTENT_TYPE_KIND,
   CURRENCY,
   FIELD_KIND,
+  LOCALE_ISO_CODES,
 } from '@shinefold/config/constants';
 import {
   findContentType,
@@ -34,7 +35,8 @@ const optionKeys = (field: TNamedField, copyKey: string): string[] => {
 
   return valueField.kind === FIELD_KIND.STRING &&
     valueField.options &&
-    valueField.options !== CURRENCY
+    valueField.options !== CURRENCY &&
+    valueField.options !== LOCALE_ISO_CODES
     ? values(valueField.options).map((value) =>
         contentModelCopy.option(copyKey, value),
       )

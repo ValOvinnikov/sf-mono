@@ -10378,6 +10378,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "redirects": [
+      {
+        "ref": "CONTENT_SECTION.REDIRECTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "site-details": [
       {
         "ref": "CONTENT_SECTION.SITE_DETAILS",
@@ -10561,6 +10569,30 @@
     "TITLE": [
       {
         "ref": "CONTENT_LIST_COLUMN.TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "FROM": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.FROM",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "TO": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.TO",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "ADDED": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.ADDED",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"

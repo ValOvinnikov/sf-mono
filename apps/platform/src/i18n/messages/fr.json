@@ -3147,6 +3147,14 @@
         "noMatches": "Aucun lien ne correspond à « {search} ».",
         "noFilterMatches": "Aucun lien ne correspond à ce filtre."
       },
+      "redirects": {
+        "name": "Redirections",
+        "description": "Les anciennes adresses et où elles envoient les lecteurs.",
+        "newAction": "Nouvelle redirection",
+        "empty": "Aucune redirection pour l’instant.",
+        "noMatches": "Aucune redirection ne correspond à « {search} ».",
+        "noFilterMatches": "Aucune redirection ne correspond à ce filtre."
+      },
       "site-details": {
         "name": "Détails du site",
         "description": "Le nom, la devise et la formulation des prix de votre site."
@@ -3168,7 +3176,8 @@
       "SAVED": "Brouillon enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
-    }
+    },
+    "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3202,6 +3211,18 @@
       "block_faq": "Question fréquente",
       "block_testimonial": "Témoignage",
       "block_feature": "Fonctionnalité"
+    },
+    "columnFrom": "De",
+    "columnTo": "Vers",
+    "columnAdded": "Ajoutée",
+    "prefixAddress": "{address}/…",
+    "automatic": "Automatique",
+    "addedAutomatically": "quand la page a changé d’adresse, {date}",
+    "addedBy": "Par {name}, {date}",
+    "readOnly": "Lecture seule",
+    "redirectKinds": {
+      "PERMANENT": "Permanente",
+      "TEMPORARY": "Temporaire"
     }
   },
   "contentDocumentForm": {
@@ -3451,6 +3472,43 @@
         "openInNewTab": {
           "label": "Ouvrir dans un nouvel onglet",
           "help": "Ouvre le lien dans un nouvel onglet au lieu de quitter la page."
+        }
+      }
+    },
+    "redirect": {
+      "title": "Redirection",
+      "fields": {
+        "language": {
+          "label": "Langue",
+          "help": "La langue dont cette redirection couvre les adresses."
+        },
+        "source": {
+          "label": "De",
+          "help": "L’ancienne adresse, commençant par /."
+        },
+        "destination": {
+          "label": "Vers",
+          "help": "Où les lecteurs sont envoyés, en commençant par /."
+        },
+        "isPrefix": {
+          "label": "Inclure les sous-pages",
+          "help": "Redirige aussi chaque adresse sous l’ancienne, en gardant le reste du chemin."
+        },
+        "status": {
+          "label": "Type",
+          "help": "Permanente indique aux moteurs de recherche que la page a définitivement changé d’adresse.",
+          "options": {
+            "PERMANENT": "Permanente",
+            "TEMPORARY": "Temporaire"
+          }
+        },
+        "description": {
+          "label": "Notes",
+          "help": "Pourquoi cette redirection existe. Vous seul la voyez."
+        },
+        "isAutomatic": {
+          "label": "Automatique",
+          "help": "Créée quand une page publiée a changé d’adresse."
         }
       }
     },

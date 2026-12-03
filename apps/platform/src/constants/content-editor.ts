@@ -12,6 +12,7 @@ export const CONTENT_SECTION = {
   PEOPLE: 'people',
   REUSABLE_BLOCKS: 'reusable-blocks',
   LINKS: 'links',
+  REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',
   TRASH: 'trash',
 } as const;
@@ -24,6 +25,7 @@ export const MORE_CONTENT_SECTIONS = [
   CONTENT_SECTION.PEOPLE,
   CONTENT_SECTION.REUSABLE_BLOCKS,
   CONTENT_SECTION.LINKS,
+  CONTENT_SECTION.REDIRECTS,
   CONTENT_SECTION.SITE_DETAILS,
   CONTENT_SECTION.TRASH,
 ] as const satisfies readonly TContentSection[];
@@ -70,9 +72,10 @@ export const CONTENT_FIELD_KIND = {
 
 export type TContentFieldKind = TValueOf<typeof CONTENT_FIELD_KIND>;
 
-type TContentSectionEditor = {
+export type TContentSectionEditor = {
   types: readonly string[];
   view: TContentEditorView;
+  hasListValues?: boolean;
 };
 
 export const CONTENT_SECTION_EDITORS = {
@@ -95,6 +98,11 @@ export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.LINKS]: {
     types: ['link'],
     view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
+  [CONTENT_SECTION.REDIRECTS]: {
+    types: ['redirect'],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+    hasListValues: true,
   },
   [CONTENT_SECTION.SITE_DETAILS]: {
     types: ['settings_site'],

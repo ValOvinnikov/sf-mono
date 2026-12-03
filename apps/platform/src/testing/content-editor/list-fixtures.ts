@@ -63,6 +63,9 @@ export const mockContentListEntry = (
   status: CONTENT_DOCUMENT_STATUS.DRAFT,
   languages: [LOCALE_ISO_CODES.EN],
   updatedAt: contentListFaker.date.past(),
+  createdAt: contentListFaker.date.past(),
+  updatedByName: undefined,
+  values: undefined,
   href: mockContentDocumentHref(),
   ...overrides,
 });

@@ -32,7 +32,7 @@ type TContentDocumentFormContext = {
   language: TLocaleIsoCode;
   siteAddress: string;
   problems: readonly TContentProblem[];
-  archivedNoticeId: TMaybeUndefined<string>;
+  readOnlyNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
   isFieldLeft: (path: TContentPath) => boolean;
   markFieldLeft: (path: TContentPath) => void;
@@ -49,7 +49,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   saveDraft: TSaveContentDraft;
   context: TContentModelContext;
   siteAddress: string;
-  archivedNoticeId?: string;
+  readOnlyNoticeId?: string;
 };
 
 export const ContentDocumentFormProvider = ({
@@ -58,7 +58,7 @@ export const ContentDocumentFormProvider = ({
   saveDraft,
   context,
   siteAddress,
-  archivedNoticeId,
+  readOnlyNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
@@ -67,7 +67,7 @@ export const ContentDocumentFormProvider = ({
     document,
     revision,
     saveDraft,
-    isEnabled: !archivedNoticeId,
+    isEnabled: !readOnlyNoticeId,
   });
   useDraftLeaveProtection({
     autosave: draftSave,
@@ -89,7 +89,7 @@ export const ContentDocumentFormProvider = ({
     language,
     siteAddress,
     problems,
-    archivedNoticeId,
+    readOnlyNoticeId,
     setFieldValue: (steps, fieldValue) => {
       setDocument(
         (current) =>

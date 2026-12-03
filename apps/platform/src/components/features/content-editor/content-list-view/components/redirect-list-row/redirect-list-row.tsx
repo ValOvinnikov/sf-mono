@@ -1,0 +1,62 @@
+import { ContentRowMenu } from '@platform/components/features/content-editor/content-list-view/components/content-row-menu/content-row-menu';
+import { RedirectAdded } from '@platform/components/features/content-editor/content-list-view/components/redirect-added/redirect-added';
+import { DataTableShell } from '@platform/components/shared/data-table-shell';
+import { Text } from '@platform/components/shared/text';
+import { TextLink } from '@platform/components/shared/text-link';
+import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
+import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
+import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
+import { toRedirectListEntry } from '@platform/utils/redirect-list-entry/redirect-list-entry';
+import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
+import { useTranslations } from 'next-intl';
+
+import { redirectListRowVariants } from './redirect-list-row-variants';
+
+export type TRedirectListRowProps = {
+  row: TContentListRow;
+  target: TContentListTarget;
+};
+
+export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
+  const t = useTranslations('contentList');
+  const untitled = useUntitledContentTitle();
+  const { id, type, title, createdAt, updatedByName, href } = row;
+  const { to, isPrefix, status, isAutomatic } = toRedirectListEntry(row);
+  const from = title ?? untitled(type);
+  const { address } = redirectListRowVariants();
+  const shownAddress = (path: string) => (
+    <Text as="span" className={address()}>
+      {isPrefix ? t('prefixAddress', { address: path }) : path}
+    </Text>
+  );
+
+  return (
+    <DataTableShell.Row>
+      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.FROM}>
+        <TextLink href={href}>{shownAddress(from)}</TextLink>
+      </DataTableShell.Cell>
+      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TO}>
+        {to && shownAddress(to)}
+      </DataTableShell.Cell>
+      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.KIND}>
+        {t(`redirectKinds.${status}`)}
+      </DataTableShell.Cell>
+      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ADDED}>
+        <RedirectAdded
+          createdAt={createdAt}
+          updatedByName={updatedByName}
+          isAutomatic={isAutomatic}
+        />
+      </DataTableShell.Cell>
+      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
+        {isAutomatic ? (
+          <Text as="span" variant="meta">
+            {t('readOnly')}
+          </Text>
+        ) : (
+          <ContentRowMenu target={target} documentId={id} title={from} />
+        )}
+      </DataTableShell.Cell>
+    </DataTableShell.Row>
+  );
+};

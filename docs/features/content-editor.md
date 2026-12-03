@@ -15,6 +15,8 @@ code:
   - apps/platform/src/server/content/**
   - apps/platform/src/constants/content-list.ts
   - apps/platform/src/utils/duplicate-content-document/**
+  - apps/platform/src/utils/redirect-list-entry/**
+  - apps/platform/src/utils/automatic-redirect/**
   - apps/platform/src/components/shared/list-search/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**
@@ -53,8 +55,8 @@ rest of epic #8390.
   expanded sidebar, the collapsed rail and the phone drawer alike. A Sanity
   site keeps its Studio item there instead, and has no More.
 - More stays the current sidebar item on every content page.
-- The More page lists Topics, Tags, People, Reusable blocks, Links, Site
-  details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
+- The More page lists Topics, Tags, People, Reusable blocks, Links,
+  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   and Dashboard / More / Topics on a section, with More linked. The operator
   breadcrumb ends the same way after the tenant's name.
@@ -84,6 +86,15 @@ rest of epic #8390.
   its own language and its translations'.
 - Updated reads "Today, {time}" for today, else the short date, in the
   viewer's time zone once the page has hydrated.
+- Redirects lists its own columns instead of Title, Status and Languages:
+  From (a link to the editor) and To in the mono face, each ending "/…" when
+  the redirect includes sub-pages; Kind (Permanent or Temporary); and Added.
+  Added reads "By {name}, {date}" (the last person to save it and the day it
+  was created), or, for a redirect the site made when a published page
+  moved, an "Automatic" badge and "when the page moved, {date}". An automatic
+  row reads "Read-only" where the row menu would be. A section opts into
+  reading its type's field values for its rows with `hasListValues` in
+  `CONTENT_SECTION_EDITORS`.
 - More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
   rows stack, each value named by its column.
 - The search box is the shared `ListSearch` block, which the tenants list uses
@@ -104,6 +115,11 @@ rest of epic #8390.
   slots that render nothing yet: More actions and Publish. Below `md` the
   Publish slot moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
+- An automatic redirect opens the same way under an info notice, "Made when a
+  published page moved, so old links keep working. It can't be edited.", and
+  never saves a draft. Hiding Publish and keeping Delete for it is part of
+  the Publish and Delete actions, which are not built yet.
+- A language field's options read as language names.
 
 ### Saving
 
