@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Aan de slag",
-    "supportingText": "{total, plural, =2 {Twee stappen naar een site die helemaal van jou is} =4 {Vier stappen naar een site die helemaal van jou is} other {# stappen naar een site die helemaal van jou is}}",
+    "supportingText": "{total, plural, =2 {Twee stappen naar een site die helemaal van jou is} =3 {Drie stappen naar een site die helemaal van jou is} =4 {Vier stappen naar een site die helemaal van jou is} other {# stappen naar een site die helemaal van jou is}}",
     "doneCount": "{done} van {total} klaar",
     "liveTitle": "Je site is live",
     "copyAddress": "Adres kopiëren",
@@ -494,7 +494,8 @@
     "firstPostReady": "Je editor is klaar",
     "openLook": "Uiterlijk openen",
     "openVoice": "Toon openen",
-    "openStudio": "Studio openen"
+    "openStudio": "Studio openen",
+    "writePost": "Bericht schrijven"
   },
   "provisioningBanner": {
     "readyTitle": "Ingericht",
@@ -3404,6 +3405,7 @@
     "newKindLabel": "Kies wat je wilt maken",
     "createFailed": "Dit kon niet worden gemaakt. Probeer het opnieuw.",
     "duplicateFailed": "Dit kon niet worden gedupliceerd. Probeer het opnieuw.",
+    "startPostFailed": "Er kon geen bericht worden gestart. Probeer het opnieuw.",
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd."

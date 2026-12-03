@@ -17,6 +17,7 @@ import type { ReactNode } from 'react';
 import { ChecklistRow } from './components/checklist-row/checklist-row';
 import { EditorInviteStatus } from './components/editor-invite-status/editor-invite-status';
 import { LiveSiteBlock } from './components/live-site-block/live-site-block';
+import { WritePostButton } from './components/write-post-button/write-post-button';
 import { getStartedCardVariants } from './get-started-card-variants';
 
 const STEP_LINK = { variant: BUTTON_VARIANT.LINK, hasArrow: true } as const;
@@ -33,11 +34,18 @@ export type TGetStartedCardProps = {
 };
 
 export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
-  const { tenantId, siteAddress, siteUrl, doneSteps, studioAccess } =
-    getStarted;
+  const {
+    tenantId,
+    siteAddress,
+    siteUrl,
+    doneSteps,
+    studioAccess,
+    isPostgresContent,
+  } = getStarted;
   const t = useTranslations('getStartedCard');
   const { body, list } = getStartedCardVariants();
-  const isEditorReady = studioAccess === STUDIO_ACCESS.READY;
+  const isEditorReady =
+    isPostgresContent || studioAccess === STUDIO_ACCESS.READY;
   const isInviteDone = doneSteps[GET_STARTED_STEP.EDITOR_INVITE];
   const firstPostDescriptionKey = isEditorReady
     ? 'firstPostReady'
@@ -77,10 +85,14 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
       step: GET_STARTED_STEP.FIRST_POST,
       description: t(firstPostDescriptionKey),
       isLocked: !isEditorReady,
-      actions: isEditorReady && (
-        <LinkButton {...STEP_LINK} href={adminRoutes.dashboardStudio()}>
-          {t('openStudio')}
-        </LinkButton>
+      actions: isPostgresContent ? (
+        <WritePostButton tenantId={tenantId} />
+      ) : (
+        isEditorReady && (
+          <LinkButton {...STEP_LINK} href={adminRoutes.dashboardStudio()}>
+            {t('openStudio')}
+          </LinkButton>
+        )
       ),
     },
   ];
@@ -91,6 +103,7 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
     <Card>
       <Card.Header
         title={t('title')}
+        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD
         supportingText={t('supportingText', { total: stepTotal })}
         actions={
           <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>

@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Erste Schritte",
-    "supportingText": "{total, plural, =2 {Zwei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
+    "supportingText": "{total, plural, =2 {Zwei Schritte zu einer Website, die ganz Ihnen gehört} =3 {Drei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
     "doneCount": "{done} von {total} erledigt",
     "liveTitle": "Ihre Website ist online",
     "copyAddress": "Adresse kopieren",
@@ -494,7 +494,8 @@
     "firstPostReady": "Ihr Editor ist bereit",
     "openLook": "Erscheinungsbild öffnen",
     "openVoice": "Tonalität öffnen",
-    "openStudio": "Studio öffnen"
+    "openStudio": "Studio öffnen",
+    "writePost": "Beitrag schreiben"
   },
   "provisioningBanner": {
     "readyTitle": "Bereitgestellt",
@@ -3404,6 +3405,7 @@
     "newKindLabel": "Auswählen, was erstellt wird",
     "createFailed": "Das konnte nicht erstellt werden. Versuche es erneut.",
     "duplicateFailed": "Das konnte nicht dupliziert werden. Versuche es erneut.",
+    "startPostFailed": "Der Beitrag konnte nicht angelegt werden. Versuche es erneut.",
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden."

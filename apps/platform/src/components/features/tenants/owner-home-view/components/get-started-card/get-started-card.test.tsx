@@ -19,6 +19,8 @@ vi.mock('@platform/server/owner-access/resend-owner-invite-action', () => ({
   resendOwnerInviteAction: vi.fn(),
 }));
 
+vi.mock('@platform/server/content/create-content-document-action');
+
 const MOCK_NONE_DONE = {
   [GET_STARTED_STEP.LOOK]: false,
   [GET_STARTED_STEP.VOICE]: false,
@@ -32,6 +34,7 @@ const MOCK_GET_STARTED: TGetStarted = {
   siteUrl: MOCK_TENANT_URL,
   doneSteps: MOCK_NONE_DONE,
   studioAccess: STUDIO_ACCESS.INVITE_SENT,
+  isPostgresContent: false,
 };
 
 const renderCard = customRender(GetStartedCard, {
@@ -42,7 +45,9 @@ const setup = (overrides: Partial<TGetStarted> = {}) =>
   renderCard({ getStarted: { ...MOCK_GET_STARTED, ...overrides } });
 
 const OPEN_STUDIO = { name: 'Open Studio' };
+const LOOK_NOT_DONE = 'Pick a look: not done';
 const VOICE_NOT_DONE = 'Set your voice: not done';
+const FIRST_POST_NOT_DONE = 'Write your first post: not done';
 const CHECK_NOW = { name: 'Check now' };
 
 describe(`<${GetStartedCard.name}/>`, () => {
@@ -71,10 +76,10 @@ describe(`<${GetStartedCard.name}/>`, () => {
       const items = within(screen.getByRole('list')).getAllByRole('listitem');
 
       expect(items.map((item) => item.textContent)).toEqual([
-        expect.stringContaining('Pick a look: not done'),
+        expect.stringContaining(LOOK_NOT_DONE),
         expect.stringContaining(VOICE_NOT_DONE),
         expect.stringContaining('Accept your editor invite: not done'),
-        expect.stringContaining('Write your first post: not done'),
+        expect.stringContaining(FIRST_POST_NOT_DONE),
       ]);
     });
 
@@ -180,5 +185,40 @@ describe(`<${GetStartedCard.name}/>`, () => {
     expect(count).toBeVisible();
     expect(lookDone).toBeInTheDocument();
     expect(openLook).not.toBeInTheDocument();
+  });
+
+  describe('on a Postgres site', () => {
+    beforeEach(() => {
+      setup({
+        doneSteps: {
+          [GET_STARTED_STEP.LOOK]: false,
+          [GET_STARTED_STEP.VOICE]: false,
+          [GET_STARTED_STEP.FIRST_POST]: false,
+        },
+        isPostgresContent: true,
+      });
+    });
+
+    it('lists Look, Voice and the first post, counted out of three', () => {
+      const items = within(screen.getByRole('list')).getAllByRole('listitem');
+      const count = screen.getByText('0 of 3 done');
+      const heading = screen.getByText("Three steps to a site that's yours");
+
+      expect(items.map((item) => item.textContent)).toEqual([
+        expect.stringContaining(LOOK_NOT_DONE),
+        expect.stringContaining(VOICE_NOT_DONE),
+        expect.stringContaining(FIRST_POST_NOT_DONE),
+      ]);
+      expect(count).toBeVisible();
+      expect(heading).toBeVisible();
+    });
+
+    it('offers Write a post in place of the Studio', () => {
+      const writePost = screen.getByRole('button', { name: 'Write a post' });
+      const openStudio = screen.queryByRole('link', OPEN_STUDIO);
+
+      expect(writePost).toBeVisible();
+      expect(openStudio).not.toBeInTheDocument();
+    });
   });
 });
