@@ -4,6 +4,7 @@ import {
 } from '@platform/constants/content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_REVISION,
   mockContentListRow,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
@@ -27,7 +28,7 @@ const MOCK_DOCUMENT = mockLinkDocument();
 const arrange = (rows: ReturnType<typeof mockContentListRow>[]) => {
   vi.mocked(queries.contentDocuments.getContentDocument).mockResolvedValueOnce({
     document: MOCK_DOCUMENT,
-    revision: 1,
+    revision: MOCK_CONTENT_REVISION,
     createdAt: new Date(0),
     updatedAt: new Date(0),
   });
@@ -44,11 +45,12 @@ const load = () =>
   );
 
 describe(loadContentEditorDocument, () => {
-  it('opens the document with its status', async () => {
+  it('opens the document with its revision and status', async () => {
     arrange([mockContentListRow({ hasDraft: true, hasPublished: true })]);
 
     await expect(load()).resolves.toEqual({
       document: MOCK_DOCUMENT,
+      revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.CHANGED,
     });
   });

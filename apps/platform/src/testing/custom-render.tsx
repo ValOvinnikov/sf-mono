@@ -17,7 +17,7 @@ import { createElement, type ComponentType, type ReactNode } from 'react';
 type TRenderOpts = Omit<RenderOptions, 'wrapper'>;
 
 // Client renders need the real intl provider, as every page gets from `[locale]/layout.tsx`.
-const AppProviders = ({ children }: { children: ReactNode }) => (
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <NextIntlClientProvider locale={LOCALE_ISO_CODES.EN} messages={messages}>
     <ToastProvider>
       <UnsavedChangesProvider>{children}</UnsavedChangesProvider>

@@ -3138,6 +3138,13 @@
       "DRAFT": "Concept",
       "PUBLISHED": "Gepubliceerd",
       "CHANGED": "Gewijzigd"
+    },
+    "saveStatus": {
+      "UNSAVED": "Niet-opgeslagen wijzigingen",
+      "SAVING": "Opslaan…",
+      "SAVED": "Concept opgeslagen {time}",
+      "FAILED": "Opslaan mislukt",
+      "retry": "Opnieuw proberen"
     }
   },
   "contentDocumentForm": {

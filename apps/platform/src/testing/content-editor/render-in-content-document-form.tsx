@@ -2,10 +2,13 @@ import {
   ContentDocumentFormProvider,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_CONTENT_REVISION,
   mockContentReferences,
   mockLinkDocument,
+  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { renderWithIntl } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
@@ -18,15 +21,19 @@ export const renderInContentDocumentForm = (
     document = mockLinkDocument(),
     archivedNoticeId,
     references = mockContentReferences(),
+    saveDraft = mockSaveContentDraft(),
   }: {
     document?: TContentDocument;
     archivedNoticeId?: string;
     references?: TContentReferences;
+    saveDraft?: TSaveContentDraft;
   } = {},
 ) =>
   renderWithIntl(
     <ContentDocumentFormProvider
       initialDocument={document}
+      revision={MOCK_CONTENT_REVISION}
+      saveDraft={saveDraft}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={references}
       siteAddress={MOCK_TENANT_DOMAIN}

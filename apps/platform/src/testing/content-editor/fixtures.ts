@@ -1,9 +1,11 @@
 import type { TContentReferences } from '@platform/components/features/content-editor/content-document-form';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
+import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   LINK_TYPE,
   LOCALE_ISO_CODES,
@@ -20,9 +22,19 @@ export const MOCK_CONTENT_DOCUMENT_ID = contentEditorFaker.string.uuid();
 export const MOCK_LINK_TITLE = contentEditorFaker.lorem.words(2);
 export const MOCK_LINK_LABEL = contentEditorFaker.lorem.words(3);
 export const MOCK_LINK_URL = contentEditorFaker.internet.url();
-const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
+export const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
 export const LINK_TYPE_NAME = 'link';
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
+export const MOCK_CONTENT_REVISION = contentEditorFaker.number.int({
+  min: 1,
+  max: 99,
+});
+
+export const mockSaveContentDraft = () =>
+  vi.fn<TSaveContentDraft>(async ({ revision }) => ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    revision: revision + 1,
+  }));
 
 export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   defaultLanguage: LOCALE_ISO_CODES.EN,

@@ -3,8 +3,10 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   mockContentReferences,
+  MOCK_CONTENT_REVISION,
+  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
-import { renderHook } from '@platform/testing/custom-render';
+import { AppProviders, renderHook } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import {
   SECTION_NAVIGATION_FIELD,
@@ -18,14 +20,18 @@ import type { IWithChildren } from '@shinefold/config/react';
 import { useSwitchReveal } from './use-switch-reveal';
 
 const LandingPageForm = ({ children }: IWithChildren) => (
-  <ContentDocumentFormProvider
-    initialDocument={{ _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' }}
-    context={MOCK_CONTENT_MODEL_CONTEXT}
-    references={mockContentReferences()}
-    siteAddress={MOCK_TENANT_DOMAIN}
-  >
-    {children}
-  </ContentDocumentFormProvider>
+  <AppProviders>
+    <ContentDocumentFormProvider
+      initialDocument={{ _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' }}
+      revision={MOCK_CONTENT_REVISION}
+      saveDraft={mockSaveContentDraft()}
+      context={MOCK_CONTENT_MODEL_CONTEXT}
+      references={mockContentReferences()}
+      siteAddress={MOCK_TENANT_DOMAIN}
+    >
+      {children}
+    </ContentDocumentFormProvider>
+  </AppProviders>
 );
 
 const revealAt = (name: string) =>

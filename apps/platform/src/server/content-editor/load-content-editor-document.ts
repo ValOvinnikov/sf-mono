@@ -14,6 +14,7 @@ import { notFound } from 'next/navigation';
 
 type TContentEditorDocument = {
   document: TContentDocument;
+  revision: number;
   status: TContentDocumentStatus;
 };
 
@@ -37,5 +38,9 @@ export const loadContentEditorDocument = async (
     notFound();
   }
 
-  return { document: entry.document, status: contentDocumentStatus(row) };
+  return {
+    document: entry.document,
+    revision: entry.revision,
+    status: contentDocumentStatus(row),
+  };
 };
