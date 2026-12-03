@@ -10,6 +10,7 @@ import type { TContentFieldState } from './use-content-field';
 
 export type TContentFieldCopy = {
   label: string;
+  isLabelHidden?: boolean;
   hint: TMaybeUndefined<string>;
   error: TMaybeUndefined<string>;
   warning: TMaybeUndefined<string>;

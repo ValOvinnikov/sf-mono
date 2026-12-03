@@ -1,4 +1,5 @@
 import type { TMediaUploadPhase } from '@platform/constants/media';
+import type { TUploadRefusal } from '@platform/constants/upload';
 import { useState } from 'react';
 
 export type TMediaUploadItem = {
@@ -7,6 +8,7 @@ export type TMediaUploadItem = {
   progress: number;
   phase: TMediaUploadPhase;
   refusal?: string;
+  refusalReason?: TUploadRefusal;
 };
 
 export const useMediaUploadItems = () => {

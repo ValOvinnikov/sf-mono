@@ -2873,14 +2873,17 @@
       "TAKEAWAYS": "AI takeaways this month",
       "EMAILS": "Emails sent this month",
       "SEATS": "Team seats",
-      "LANGUAGES": "Additional languages"
+      "LANGUAGES": "Additional languages",
+      "STORAGE": "Image storage"
     },
     "links": {
       "SEATS": "Team",
       "LANGUAGES": "Languages",
-      "EMAILS": "Subscribers"
+      "EMAILS": "Subscribers",
+      "STORAGE": "Media"
     },
     "value": "<count>{used, number}</count> of {allowance, number}",
+    "byteValue": "<count>{used}</count> of {allowance}",
     "failed": "Couldn't load this count. Reload the page to try again.",
     "footer": {
       "limits": "Your plan sets these limits.",
@@ -2906,6 +2909,11 @@
         "UNDER": "Your default language isn't counted.",
         "NEAR": "{left, plural, one {# language left.} other {# languages left.}}",
         "FULL": "All in use. Remove one to add another."
+      },
+      "STORAGE": {
+        "UNDER": "Images in the trash count until they're deleted for good.",
+        "NEAR": "Nearly full.",
+        "FULL": "Storage full. Delete images you don't use, or move to a bigger plan."
       },
       "paused": "Sending paused — next post needs {count, number}. Resets on {date}."
     }
@@ -3262,7 +3270,15 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Uploaded",
       "uploadedBy": "{date}, by {name}",
-      "backToMedia": "Back to Media"
+      "backToMedia": "Back to Media",
+      "storageFullTitle": "Storage full",
+      "storage": {
+        "title": "Storage",
+        "value": "{used} of {allowance}",
+        "nearlyFull": "Nearly full.",
+        "full": "Storage full. Delete images you don't use, or move to a bigger plan.",
+        "seePlans": "See plans"
+      }
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
     "trash": {
@@ -3388,6 +3404,24 @@
       "deleted": "The {type} it pointed to was deleted",
       "kindAndStatus": "{kind} · {status}"
     }
+  },
+  "moduleSectionsField": {
+    "usedOn": "Used on {count, plural, one {# page} other {# pages}}",
+    "remove": "Remove from page"
+  },
+  "pageEditor": {
+    "templatePlacement": "Shared by every page that uses this template.",
+    "sections": "Sections on this page",
+    "sectionCount": "{count, plural, one {# section} other {# sections}}",
+    "details": "Page details",
+    "searchAndSharing": "Search and sharing"
+  },
+  "templateSectionsCard": {
+    "title": "From the template",
+    "hero": "Hero · {type}",
+    "fixed": "Fixed",
+    "changed": "Changed in the template",
+    "empty": "This page’s template adds nothing yet."
   },
   "contentModel": {
     "blog_topic": {
@@ -4628,6 +4662,15 @@
     },
     "template_legalIndex": {
       "title": "Legal index template"
+    },
+    "module_heroBlog": {
+      "title": "Blog hero"
+    },
+    "module_heroStatement": {
+      "title": "Statement hero"
+    },
+    "module_heroProfile": {
+      "title": "Profile hero"
     }
   },
   "sortableListField": {

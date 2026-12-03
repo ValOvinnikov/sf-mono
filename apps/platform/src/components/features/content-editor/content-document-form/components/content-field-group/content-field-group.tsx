@@ -12,6 +12,7 @@ type TContentFieldGroupProps = IWithChildren & {
   lockReason: TMaybeUndefined<string>;
   onLeave?: () => void;
   isList?: boolean;
+  isNested?: boolean;
 };
 
 export const ContentFieldGroup = ({
@@ -19,6 +20,7 @@ export const ContentFieldGroup = ({
   lockReason,
   onLeave,
   isList = false,
+  isNested = false,
   children,
 }: TContentFieldGroupProps) => {
   const headingId = useId();
@@ -29,17 +31,22 @@ export const ContentFieldGroup = ({
     error: errorSlot,
     warning: warningSlot,
     fields,
-  } = contentFieldGroupVariants({ isList });
+  } = contentFieldGroupVariants();
 
   return (
     <section
       aria-labelledby={headingId}
       aria-describedby={error || warning ? problemId : undefined}
       onBlur={onLeave}
+      data-separated={(!isList && !isNested) || undefined}
       className={root()}
     >
       <div className={header()}>
-        <Heading id={headingId} level={3} size="cardTitle">
+        <Heading
+          id={headingId}
+          level={isNested ? 4 : 3}
+          size={isNested ? 'smallTitle' : 'cardTitle'}
+        >
           {label}
         </Heading>
         {error && (

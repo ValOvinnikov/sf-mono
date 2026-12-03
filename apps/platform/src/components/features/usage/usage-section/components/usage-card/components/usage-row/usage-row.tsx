@@ -1,11 +1,13 @@
 import { GrantedBadge } from '@platform/components/features/entitlement-grants/granted-badge';
 import { TextLink } from '@platform/components/shared/text-link';
 import { UsageMeter } from '@platform/components/shared/usage-meter';
-import type { TUsageMeterRow } from '@platform/server/usage/load-usage-meters';
+import { USAGE_METER } from '@platform/constants/usage';
+import type { TUsageMeterRow } from '@platform/server/usage/usage-meter-sources';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { usageMeterTone } from '@platform/utils/usage-meter-tone/usage-meter-tone';
 import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { UsageFailed } from './components/usage-failed/usage-failed';
@@ -19,10 +21,14 @@ export type TUsageRowProps = {
 
 export const UsageRow = ({ row, resetsOn }: TUsageRowProps) => {
   const t = useTranslations('usageCard');
+  const locale = useLocale();
   const labelId = useId();
   const { meter, reading, pausedPostNeeds, isMonthly, href, grant } = row;
   const summary = reading && toUsageSummary(reading);
   const isPaused = !isUndefined(pausedPostNeeds);
+  const isBytes = meter === USAGE_METER.STORAGE;
+  const formatAmount = (amount: number) =>
+    isBytes ? formatByteSize(amount, locale) : amount;
   const { root, top, label, link, value, count } = usageRowVariants({
     level: summary?.level,
     isMonthly,
@@ -45,9 +51,9 @@ export const UsageRow = ({ row, resetsOn }: TUsageRowProps) => {
       {reading && summary ? (
         <>
           <p className={value()}>
-            {t.rich('value', {
-              used: summary.shown,
-              allowance: reading.allowance,
+            {t.rich(isBytes ? 'byteValue' : 'value', {
+              used: formatAmount(summary.shown),
+              allowance: formatAmount(reading.allowance),
               count: (chunks) => <span className={count()}>{chunks}</span>,
             })}
           </p>

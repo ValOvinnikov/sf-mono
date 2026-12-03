@@ -7,6 +7,7 @@ import {
   FIELD_APPEARANCE,
   type TFieldAppearance,
 } from '@platform/constants/field-appearance';
+import { HIDDEN_FIELD_LABEL_TEST_ID } from '@platform/constants/form-field';
 import { tv } from '@platform/utils/tv/tv';
 import type { ReactNode } from 'react';
 
@@ -21,6 +22,12 @@ const formFieldVariants = tv({
     error: ['text-platform-bad'],
   },
   variants: {
+    isLabelHidden: {
+      true: { label: ['sr-only'] },
+    },
+    isHeaderHidden: {
+      true: { header: ['sr-only'] },
+    },
     appearance: {
       [FIELD_APPEARANCE.DEFAULT]: {
         root: ['gap-[5px]'],
@@ -46,6 +53,7 @@ type TFormFieldControl = {
   isLocked?: boolean;
   describedBy?: string;
   hasOwnAccessibleName?: boolean;
+  isLabelHidden?: boolean;
   appearance?: TFieldAppearance;
 };
 
@@ -74,6 +82,7 @@ export const FormField = ({
     isLocked,
     describedBy,
     hasOwnAccessibleName,
+    isLabelHidden = false,
     appearance = FIELD_APPEARANCE.DEFAULT,
   } = control;
   const {
@@ -82,7 +91,11 @@ export const FormField = ({
     label: labelSlot,
     hint: hintSlot,
     error: errorSlot,
-  } = formFieldVariants({ appearance });
+  } = formFieldVariants({
+    appearance,
+    isLabelHidden,
+    isHeaderHidden: isLabelHidden && !actions,
+  });
   const isHintBelow = appearance === FIELD_APPEARANCE.WIZARD;
   const hintNode = hint && (
     <Field.Description
@@ -98,7 +111,10 @@ export const FormField = ({
       invalid={Boolean(error)}
       disabled={isDisabled}
     >
-      <div className={header()}>
+      <div
+        className={header()}
+        data-testid={isLabelHidden ? HIDDEN_FIELD_LABEL_TEST_ID : undefined}
+      >
         {hasOwnAccessibleName ? (
           <span className={labelSlot()}>{label}</span>
         ) : (

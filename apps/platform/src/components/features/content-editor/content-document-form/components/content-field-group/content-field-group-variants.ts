@@ -8,9 +8,4 @@ export const contentFieldGroupVariants = tv({
     warning: ['text-platform-11-5 text-platform-warn'],
     fields: ['flex flex-col gap-4'],
   },
-  variants: {
-    isList: {
-      false: { fields: ['border-l-2 border-platform-line pl-4'] },
-    },
-  },
 });

@@ -109,6 +109,7 @@ export const TenantOverviewView = async ({
             links={{
               languages: adminRoutes.languages(id),
               team: adminRoutes.tenantTeam(id),
+              media: adminRoutes.tenantMedia(id),
             }}
           />
         )}

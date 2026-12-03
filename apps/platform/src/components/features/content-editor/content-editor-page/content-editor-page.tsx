@@ -1,4 +1,6 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
+import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
+import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
@@ -10,15 +12,12 @@ import { publishContentAction } from '@platform/server/content/publish-content-a
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
+import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { getTranslations } from 'next-intl/server';
-
-const EDITOR_VIEWS = {
-  [CONTENT_EDITOR_VIEW.STANDARD]: ContentEditorView,
-};
 
 export type TContentEditorPageProps = {
   tenant: TPlatformTenant;
@@ -53,37 +52,57 @@ export const ContentEditorPage = async ({
     getTranslations('navSections'),
     getTranslations('contentEditor'),
   ]);
-  const EditorView = EDITOR_VIEWS[CONTENT_SECTION_EDITORS[section].view];
+  const viewProps = {
+    loaded,
+    actions: {
+      saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
+      publishContent: publishContentAction.bind(null, id, section, documentId),
+      moveToTrash: moveContentDocumentToTrashAction.bind(
+        null,
+        id,
+        section,
+        documentId,
+      ),
+    },
+    context,
+    references: { tenantId: id, documents: referencedDocuments },
+    site: { address: primaryDomain, currency: siteCurrency },
+    archivedAt,
+    back: {
+      href: listHref,
+      label:
+        section === CONTENT_SECTION.SITE_DETAILS
+          ? tNavSections('contentMore')
+          : contentSectionName(tContentEditor, section),
+    },
+  };
+
+  if (CONTENT_SECTION_EDITORS[section].view !== CONTENT_EDITOR_VIEW.PAGE) {
+    return <ContentEditorView {...viewProps} />;
+  }
+
+  const [{ moduleUses, pageAddresses, hasTemplate, templateSections }, t] =
+    await Promise.all([
+      loadPageEditor(tenant, loaded.document),
+      getTranslations('pageEditor'),
+    ]);
 
   return (
-    <EditorView
-      loaded={loaded}
-      actions={{
-        saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
-        publishContent: publishContentAction.bind(
-          null,
-          id,
-          section,
-          documentId,
-        ),
-        moveToTrash: moveContentDocumentToTrashAction.bind(
-          null,
-          id,
-          section,
-          documentId,
-        ),
-      }}
-      context={context}
-      references={{ tenantId: id, documents: referencedDocuments }}
-      site={{ address: primaryDomain, currency: siteCurrency }}
-      archivedAt={archivedAt}
-      back={{
-        href: listHref,
-        label:
-          section === CONTENT_SECTION.SITE_DETAILS
-            ? tNavSections('contentMore')
-            : contentSectionName(tContentEditor, section),
-      }}
-    />
+    <ContentEditorView
+      {...viewProps}
+      site={{ ...viewProps.site, pageAddresses }}
+    >
+      <PageEditorView
+        moduleUses={moduleUses}
+        templateSections={
+          hasTemplate && (
+            <TemplateSectionsCard
+              sections={templateSections}
+              placement={t('templatePlacement')}
+            />
+          )
+        }
+      />
+    </ContentEditorView>
   );
 };
