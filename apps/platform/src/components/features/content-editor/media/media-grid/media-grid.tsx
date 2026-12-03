@@ -10,6 +10,7 @@ import {
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import { toPageRange } from '@platform/utils/pagination/pagination';
+import { useListNavigation } from '@platform/utils/use-list-navigation/use-list-navigation';
 import { useTranslations } from 'next-intl';
 import { useOptimistic } from 'react';
 
@@ -21,7 +22,6 @@ import { MediaUploadAnnouncer } from './components/media-upload-announcer';
 import { MediaUploadTile } from './components/media-upload-tile';
 import { mediaGridVariants } from './media-grid-variants';
 import { useMediaGridDrop } from './use-media-grid-drop';
-import { useMediaListNavigation } from './use-media-list-navigation';
 
 export type TMediaGridUpload = {
   uploads: TMediaUploadItem[];
@@ -49,7 +49,9 @@ export const MediaGrid = ({
   upload,
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
-  const { isPending, navigate } = useMediaListNavigation(basePath, listQuery);
+  const { isPending, navigate } = useListNavigation(listQuery, (next) =>
+    mediaListHref(basePath, next),
+  );
   const [sort, setOptimisticSort] = useOptimistic(listQuery.sort);
   const { isDragging, dropHandlers } = useMediaGridDrop(upload?.onFiles);
   const { search, page, image } = listQuery;

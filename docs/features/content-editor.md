@@ -261,10 +261,13 @@ with its uploader's name and the upload allowance in one `Promise.all`
 `?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
 default), `?page=` and `?image=`; `mediaListHref` builds it and
 `parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
-end redirects to the last one.
+end redirects to the last one. A starter placeholder's relative URL, which
+only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
+grid or the panel.
 
-- **Grid** (`media/media-grid/`, prop-driven for the picker): the search box
-  and sort `Select` navigate in a transition with the `Spinner`, the tiles
+- **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
+  `ListSearch` box and the sort `Select` navigate through `useListNavigation`
+  with the `Spinner`, the tiles
   showing the twelve-tile skeleton meanwhile. The drop tile comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
@@ -317,7 +320,7 @@ refused (with its catalogue line) or failed.
   is removed by the daily sweep.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
-  `refusedOutcome` and `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
+  `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
   stay brand-only.
 
 ## Data

@@ -1,4 +1,8 @@
-import { LOCALE_BCP47_TAGS, type TLocaleIsoCode } from '@shinefold/config';
+import {
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+  type TLocaleIsoCode,
+} from '@shinefold/config';
 import {
   BYTES_PER_GB,
   BYTES_PER_KB,
@@ -15,7 +19,7 @@ const BYTE_UNITS = [
 
 export const formatByteSize = (
   bytes: number,
-  locale: TLocaleIsoCode,
+  locale: TLocaleIsoCode = LOCALE_ISO_CODES.EN,
 ): string => {
   const { unit, perUnit } =
     BYTE_UNITS.find((candidate) => bytes >= candidate.perUnit) ?? KILOBYTES;

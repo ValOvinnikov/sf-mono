@@ -1,4 +1,5 @@
 import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
+import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import type {
   TMediaImageDetails,
   TMediaTile,
@@ -10,7 +11,9 @@ import {
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
-import { BYTES_PER_MB } from '@shinefold/config/constants';
+import type { TMediaListQuery } from '@platform/utils/media-list-query/media-list-query';
+import { adminRoutes } from '@platform/utils/routes/routes';
+import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { HeadBlobResult } from '@vercel/blob';
 
@@ -101,3 +104,26 @@ export const mockMediaImageDetails = (
     ...overrides,
   };
 };
+
+export const MOCK_MEDIA_BASE_PATH = adminRoutes.dashboardMedia();
+export const MOCK_MEDIA_SEARCH = mediaFaker.lorem.word();
+
+export const mockMediaListQuery = (
+  overrides: Partial<TMediaListQuery> = {},
+): TMediaListQuery => ({
+  search: '',
+  sort: MEDIA_SORT.NEWEST,
+  page: 1,
+  ...overrides,
+});
+
+export const mockMediaLibrary = (
+  overrides: Partial<TMediaLibrary> = {},
+): TMediaLibrary => ({
+  tiles: [mockMediaTile()],
+  total: 1,
+  totalPages: 1,
+  openImage: undefined,
+  uploadLimits: undefined,
+  ...overrides,
+});

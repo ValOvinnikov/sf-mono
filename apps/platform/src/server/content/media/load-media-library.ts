@@ -10,6 +10,7 @@ import {
 } from '@platform/server/content/media/media-library-shapes';
 import { resolveMediaUploadAllowance } from '@platform/server/content/media/media-upload-allowance';
 import { resolveTotalPages } from '@platform/server/pagination/resolve-total-pages';
+import { env } from '@platform/utils/env/env';
 import {
   mediaListHref,
   type TMediaListQuery,
@@ -30,6 +31,15 @@ type TLoadMediaLibraryInput = {
   tenant: TPlatformTenant;
   listQuery: TMediaListQuery;
   basePath: string;
+};
+
+// Starter placeholders are stored as paths only the web app serves.
+const onWebOrigin = <TAsset extends { url: string }>(asset: TAsset): TAsset => {
+  const { WEB_APP_URL: webAppUrl } = env;
+
+  return webAppUrl
+    ? { ...asset, url: new URL(asset.url, webAppUrl).toString() }
+    : asset;
 };
 
 const loadUploadLimits = async (
@@ -68,10 +78,10 @@ export const loadMediaLibrary = async ({
   });
 
   return {
-    tiles: rows.map(toMediaTile),
+    tiles: rows.map((row) => toMediaTile(onWebOrigin(row))),
     total,
     totalPages,
-    openImage: openAsset && toMediaImageDetails(openAsset),
+    openImage: openAsset && toMediaImageDetails(onWebOrigin(openAsset)),
     uploadLimits,
   };
 };

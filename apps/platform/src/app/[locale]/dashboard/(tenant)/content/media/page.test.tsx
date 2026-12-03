@@ -4,6 +4,8 @@ import { loadMediaLibrary } from '@platform/server/content/media/load-media-libr
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import {
   mockMediaImageDetails,
+  mockMediaLibrary,
+  mockMediaListQuery,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
@@ -22,25 +24,19 @@ vi.mock('@platform/server/content/media/load-media-library', () => ({
 }));
 
 const { title, detailsLabel } = messages.contentEditor.media;
-const CONTEXT = mockContentEditorContext();
-const TILE = mockMediaTile();
-const OPEN_IMAGE = mockMediaImageDetails({ id: TILE.id });
-const LIBRARY = {
-  tiles: [TILE],
-  total: 1,
-  totalPages: 1,
-  openImage: undefined,
-  uploadLimits: undefined,
-};
+const MOCK_CONTEXT = mockContentEditorContext();
+const MOCK_TILE = mockMediaTile();
+const MOCK_OPEN_IMAGE = mockMediaImageDetails({ id: MOCK_TILE.id });
+const MOCK_LIBRARY = mockMediaLibrary({ tiles: [MOCK_TILE] });
 
 const setup = customRenderAsync(DashboardMediaPage, {
-  searchParams: Promise.resolve({ sort: MEDIA_SORT.NAME, image: TILE.id }),
+  searchParams: Promise.resolve({ sort: MEDIA_SORT.NAME, image: MOCK_TILE.id }),
 });
 
 describe(`<${DashboardMediaPage.name}/>`, () => {
   beforeEach(() => {
-    vi.mocked(requireDashboardContentEditor).mockResolvedValue(CONTEXT);
-    vi.mocked(loadMediaLibrary).mockResolvedValue(LIBRARY);
+    vi.mocked(requireDashboardContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(loadMediaLibrary).mockResolvedValue(MOCK_LIBRARY);
   });
 
   it('404s whoever the content gate turns away', async () => {
@@ -60,20 +56,18 @@ describe(`<${DashboardMediaPage.name}/>`, () => {
       const heading = screen.getByRole('heading', { level: 1, name: title });
 
       expect(loadMediaLibrary).toHaveBeenCalledWith({
-        tenant: CONTEXT.tenant,
-        listQuery: {
-          search: '',
+        tenant: MOCK_CONTEXT.tenant,
+        listQuery: mockMediaListQuery({
           sort: MEDIA_SORT.NAME,
-          page: 1,
-          image: TILE.id,
-        },
+          image: MOCK_TILE.id,
+        }),
         basePath: adminRoutes.dashboardMedia(),
       });
       expect(heading).toBeVisible();
     });
 
     it('shows the grid without a panel', () => {
-      const tileLink = screen.getByRole('link', { name: TILE.filename });
+      const tileLink = screen.getByRole('link', { name: MOCK_TILE.filename });
       const panel = screen.queryByRole('complementary', {
         name: detailsLabel,
       });
@@ -85,8 +79,8 @@ describe(`<${DashboardMediaPage.name}/>`, () => {
 
   it('shows the open image’s details', async () => {
     vi.mocked(loadMediaLibrary).mockResolvedValueOnce({
-      ...LIBRARY,
-      openImage: OPEN_IMAGE,
+      ...MOCK_LIBRARY,
+      openImage: MOCK_OPEN_IMAGE,
     });
     await setup();
 

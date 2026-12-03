@@ -13,7 +13,9 @@ export const mediaViewVariants = tv({
   variants: {
     hasPanel: {
       true: {
-        columns: ['lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]'],
+        columns: [
+          'lg:grid-cols-[minmax(0,1fr)_minmax(320px,var(--media-panel-width))]',
+        ],
         gridColumn: ['hidden lg:block'],
       },
     },

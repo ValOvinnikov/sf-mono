@@ -13,6 +13,7 @@ import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
 import {
   ACCEPTED_MEDIA_TYPES,
+  MEDIA_PANEL_WIDTH_PX,
   MEDIA_UPLOAD_INPUT_TEST_ID,
 } from '@platform/constants/media';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
@@ -23,7 +24,7 @@ import {
 import { ICONS } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { StorageCard } from './components/storage-card';
 import { mediaViewVariants } from './media-view-variants';
@@ -52,6 +53,9 @@ export const MediaView = ({
   const { columns, gridColumn, panelColumn, backLink } = mediaViewVariants({
     hasPanel,
   });
+  const columnsStyle = {
+    '--media-panel-width': `${MEDIA_PANEL_WIDTH_PX}px`,
+  } as CSSProperties;
 
   return (
     <PageStack>
@@ -73,7 +77,7 @@ export const MediaView = ({
       />
       {archivedAt && <ArchivedTenantNotice archivedAt={archivedAt} />}
       <StorageCard />
-      <div className={columns()}>
+      <div className={columns()} style={columnsStyle}>
         <div className={gridColumn()}>
           <Card>
             <Card.Body>

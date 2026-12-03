@@ -1,5 +1,6 @@
 import { Link } from '@platform/i18n/navigation';
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
+import { toObjectPosition } from '@shinefold/utils/object-position';
 import { isNull } from '@shinefold/utils/primitives';
 import Image from 'next/image';
 
@@ -7,8 +8,6 @@ import { mediaImageTileVariants } from './media-image-tile-variants';
 
 const TILE_IMAGE_SIZES = '132px';
 const CENTRED_FOCUS = 0.5;
-
-const toPercent = (fraction: number) => `${fraction * 100}%`;
 
 export type TMediaImageTileProps = {
   tile: TMediaTile;
@@ -39,7 +38,10 @@ export const MediaImageTile = ({
           sizes={TILE_IMAGE_SIZES}
           className={image()}
           style={{
-            objectPosition: `${toPercent(focalX ?? CENTRED_FOCUS)} ${toPercent(focalY ?? CENTRED_FOCUS)}`,
+            objectPosition: toObjectPosition({
+              x: focalX ?? CENTRED_FOCUS,
+              y: focalY ?? CENTRED_FOCUS,
+            }),
           }}
           placeholder={isNull(blurPlaceholder) ? 'empty' : 'blur'}
           blurDataURL={blurPlaceholder ?? undefined}

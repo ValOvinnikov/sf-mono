@@ -1,5 +1,5 @@
 import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import type { TMaybeUndefined } from '@shinefold/config';
 import { BYTES_PER_MB } from '@shinefold/config/constants';
 import { z } from 'zod';
@@ -36,7 +36,7 @@ export const DIMENSION_BOUNDS_PX: Record<
 };
 
 export const maxUploadMbLabel = (kind: TBrandAssetKind): string =>
-  formatMegabytes(MAX_UPLOAD_BYTES[kind]);
+  formatByteSize(MAX_UPLOAD_BYTES[kind]);
 
 export type TBrandAssetQuickCheckError =
   { key: 'unsupportedType' } | { key: 'tooLarge'; limit: string };

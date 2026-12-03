@@ -5,7 +5,11 @@ import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
+  MOCK_MEDIA_BASE_PATH,
   MOCK_MEDIA_FILENAME,
+  MOCK_MEDIA_SEARCH,
+  mockMediaLibrary,
+  mockMediaListQuery,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
 import {
@@ -25,31 +29,28 @@ vi.mock(
 );
 
 const t = makeEnTranslator('contentEditor.media');
-const BASE_PATH = '/dashboard/content/media';
-const TILE = mockMediaTile();
-const LIST_QUERY = {
-  search: 'harbour',
+const MOCK_TILE = mockMediaTile();
+const MOCK_LIST_QUERY = mockMediaListQuery({
+  search: MOCK_MEDIA_SEARCH,
   sort: MEDIA_SORT.NAME,
   page: 2,
-  image: TILE.id,
-};
+  image: MOCK_TILE.id,
+});
 const uploadFiles = vi.fn();
 
-const LIBRARY = {
-  tiles: [TILE],
-  total: 1,
-  totalPages: 1,
+const MOCK_LIBRARY = mockMediaLibrary({
+  tiles: [MOCK_TILE],
   uploadLimits: {
     tenantId: MOCK_TENANT_ID,
     uploadLimitBytes: 1000,
     remainingBytes: 5000,
   },
-};
+});
 
 const setup = customRender(MediaView, {
-  library: LIBRARY,
-  listQuery: LIST_QUERY,
-  basePath: BASE_PATH,
+  library: MOCK_LIBRARY,
+  listQuery: MOCK_LIST_QUERY,
+  basePath: MOCK_MEDIA_BASE_PATH,
   archivedAt: undefined,
 });
 
@@ -104,7 +105,7 @@ describe(`<${MediaView.name}/>`, () => {
   it('shows the archived notice and offers no upload on an archived site', () => {
     setup({
       archivedAt: MOCK_ARCHIVED_AT,
-      library: { ...LIBRARY, uploadLimits: undefined },
+      library: { ...MOCK_LIBRARY, uploadLimits: undefined },
     });
 
     const notice = screen.getByText(messages.archivedTenantNotice.title);
@@ -117,13 +118,16 @@ describe(`<${MediaView.name}/>`, () => {
   });
 
   it('shows the open image’s panel with a way back to the same list', () => {
-    setup({ panel: <p>{TILE.filename}</p> });
+    setup({ panel: <p>{MOCK_TILE.filename}</p> });
 
     const backLink = screen.getByRole('link', { name: t('backToMedia') });
 
     expect(backLink).toHaveAttribute(
       'href',
-      mediaListHref(BASE_PATH, { ...LIST_QUERY, image: undefined }),
+      mediaListHref(MOCK_MEDIA_BASE_PATH, {
+        ...MOCK_LIST_QUERY,
+        image: undefined,
+      }),
     );
   });
 });

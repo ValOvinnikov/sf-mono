@@ -27,6 +27,8 @@ export const MEDIA_PAGE_SIZE = 60;
 
 export const MEDIA_GRID_SKELETON_TILES = 12;
 
+export const MEDIA_PANEL_WIDTH_PX = 380;
+
 export const MEDIA_SEARCH_INPUT_ID = 'media-search-input';
 
 export const MEDIA_LIST_SEARCH_PARAM = {

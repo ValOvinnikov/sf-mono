@@ -21,7 +21,7 @@ import {
   MOCK_JPEG_HEIGHT,
   MOCK_JPEG_WIDTH,
 } from '@platform/testing/upload/fixtures';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { logger } from '@platform/utils/logger/logger';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
@@ -263,7 +263,7 @@ describe(recordMediaUploadAction, () => {
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
-        values: { limit: formatMegabytes(mediaUploadBytes) },
+        values: { limit: formatByteSize(mediaUploadBytes) },
       },
     },
     {

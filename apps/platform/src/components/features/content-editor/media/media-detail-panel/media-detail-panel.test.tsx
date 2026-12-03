@@ -11,11 +11,11 @@ import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { MediaDetailPanel } from './media-detail-panel';
 
 const t = makeEnTranslator('contentEditor.media');
-const IMAGE = mockMediaImageDetails();
-const SIZE = formatByteSize(IMAGE.sizeBytes, LOCALE_ISO_CODES.EN);
-const DATE = formatDate(IMAGE.createdAt, LOCALE_ISO_CODES.EN);
+const MOCK_IMAGE = mockMediaImageDetails();
+const MOCK_SIZE = formatByteSize(MOCK_IMAGE.sizeBytes, LOCALE_ISO_CODES.EN);
+const MOCK_DATE = formatDate(MOCK_IMAGE.createdAt, LOCALE_ISO_CODES.EN);
 
-const setup = customRender(MediaDetailPanel, { image: IMAGE });
+const setup = customRender(MediaDetailPanel, { image: MOCK_IMAGE });
 
 describe(`<${MediaDetailPanel.name}/>`, () => {
   describe('for a raster image with a known uploader', () => {
@@ -27,15 +27,17 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       const panel = screen.getByRole('complementary', {
         name: t('detailsLabel'),
       });
-      const heading = screen.getByRole('heading', { name: IMAGE.filename });
+      const heading = screen.getByRole('heading', {
+        name: MOCK_IMAGE.filename,
+      });
 
-      expect(panel).toHaveTextContent(IMAGE.filename);
+      expect(panel).toHaveTextContent(MOCK_IMAGE.filename);
       expect(heading).toBeVisible();
     });
 
     it('gives the image’s dimensions with its size', () => {
       const dimensions = screen.getByText(
-        t('dimensions', { ...IMAGE.dimensions, size: SIZE }),
+        t('dimensions', { ...MOCK_IMAGE.dimensions, size: MOCK_SIZE }),
       );
 
       expect(dimensions).toBeVisible();
@@ -43,7 +45,7 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
 
     it('says when and by whom the image was uploaded', () => {
       const uploaded = screen.getByText(
-        t('uploadedBy', { date: DATE, name: MOCK_MEDIA_UPLOADER_NAME }),
+        t('uploadedBy', { date: MOCK_DATE, name: MOCK_MEDIA_UPLOADER_NAME }),
       );
 
       expect(uploaded).toBeVisible();
@@ -51,17 +53,17 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
   });
 
   it('gives an SVG’s size alone', () => {
-    setup({ image: { ...IMAGE, isSvg: true } });
+    setup({ image: { ...MOCK_IMAGE, isSvg: true } });
 
-    const size = screen.getByText(t('svgSize', { size: SIZE }));
+    const size = screen.getByText(t('svgSize', { size: MOCK_SIZE }));
 
     expect(size).toBeVisible();
   });
 
   it('gives the date alone when the uploader is unknown', () => {
-    setup({ image: { ...IMAGE, createdByName: undefined } });
+    setup({ image: { ...MOCK_IMAGE, createdByName: undefined } });
 
-    const date = screen.getByText(DATE);
+    const date = screen.getByText(MOCK_DATE);
 
     expect(date).toBeVisible();
   });

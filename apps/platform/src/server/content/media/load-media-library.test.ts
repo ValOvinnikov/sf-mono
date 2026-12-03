@@ -1,14 +1,30 @@
 import { MEDIA_PAGE_SIZE } from '@platform/constants/media';
 import { resolveMediaUploadAllowance } from '@platform/server/content/media/media-upload-allowance';
-import { MOCK_MEDIA_UPLOADER_NAME } from '@platform/testing/media/fixtures';
+import { MOCK_SIGN_IN_USER_ID } from '@platform/testing/auth/fixtures';
+import { MOCK_WEB_APP_URL } from '@platform/testing/env/fixtures';
+import { mockedEnv } from '@platform/testing/env/mocked-env';
+import {
+  MOCK_MEDIA_BASE_PATH,
+  MOCK_MEDIA_FILENAME,
+  MOCK_MEDIA_SEARCH,
+  MOCK_MEDIA_UPLOADER_NAME,
+  mockBlobUrl,
+  mockMediaListQuery,
+} from '@platform/testing/media/fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
-import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
+  MOCK_TENANT_ID,
+} from '@platform/testing/tenants/fixtures';
 import { mediaListHref } from '@platform/utils/media-list-query/media-list-query';
 import { MEDIA_SORT, MEDIA_TYPE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
-import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset/get-content-asset';
-import type { TMediaContentAsset } from '@shinefold/db/queries/content-assets/list-content-assets-page/list-content-assets-page';
+import {
+  MOCK_FOCAL_POINT,
+  MOCK_STARTER_IMAGE_URL,
+  mockContentAssetRow,
+} from '@shinefold/db/testing/content-assets/fixtures';
 import { redirect } from 'next/navigation';
 
 import { loadMediaLibrary } from './load-media-library';
@@ -24,123 +40,136 @@ vi.mock('@shinefold/db', () => ({
 vi.mock('@platform/server/content/media/media-upload-allowance', () => ({
   resolveMediaUploadAllowance: vi.fn(),
 }));
+vi.mock('@platform/utils/env/env');
 vi.mock('next/navigation', () => ({ redirect: vi.fn() }));
 
-const BASE_PATH = '/dashboard/content/media';
-const IMAGE_ID = 'image-harbour';
-const LIST_QUERY = {
-  search: 'harbour',
-  sort: MEDIA_SORT.NAME,
-  page: 1,
-  image: IMAGE_ID,
-};
-const ALLOWANCE = {
-  tenantId: 'tenant',
-  userId: 'user',
+const MOCK_ALLOWANCE = {
+  tenantId: MOCK_TENANT_ID,
+  userId: MOCK_SIGN_IN_USER_ID,
   uploadLimitBytes: 1000,
   storageLimitBytes: 5000,
   remainingBytes: 4000,
 };
-
-const ASSET: TMediaContentAsset = {
-  id: IMAGE_ID,
-  url: 'https://store.public.blob.vercel-storage.com/harbour.svg',
+const MOCK_ASSET = mockContentAssetRow(MOCK_TENANT_ID, {
+  url: mockBlobUrl(MOCK_MEDIA_FILENAME),
   mediaType: MEDIA_TYPE.SVG,
-  sizeBytes: 1200,
-  width: null,
-  height: null,
-  blurPlaceholder: null,
-  originalFilename: 'harbour.svg',
-  focalX: 0.25,
-  focalY: 0.75,
-  altText: null,
-};
-
-const { tenant } = mockContentEditorContext();
-const UPLOADED_AT = new Date('2026-11-30T10:00:00.000Z');
-
-const DETAILS: TContentAssetDetails = {
-  ...ASSET,
-  tenantId: tenant.id,
+  originalFilename: MOCK_MEDIA_FILENAME,
   width: 640,
   height: 480,
-  createdAt: UPLOADED_AT,
-  updatedAt: UPLOADED_AT,
-  createdBy: null,
-  deletedAt: null,
-  deletedBy: null,
+  focalX: MOCK_FOCAL_POINT.x,
+  focalY: MOCK_FOCAL_POINT.y,
   createdByName: MOCK_MEDIA_UPLOADER_NAME,
-};
+});
+const MOCK_LIST_QUERY = mockMediaListQuery({
+  search: MOCK_MEDIA_SEARCH,
+  sort: MEDIA_SORT.NAME,
+  image: MOCK_ASSET.id,
+});
+const { tenant } = mockContentEditorContext();
+
+const load = (
+  overrides: Partial<Parameters<typeof loadMediaLibrary>[0]> = {},
+) =>
+  loadMediaLibrary({
+    tenant,
+    listQuery: MOCK_LIST_QUERY,
+    basePath: MOCK_MEDIA_BASE_PATH,
+    ...overrides,
+  });
 
 describe(loadMediaLibrary, () => {
   beforeEach(() => {
     vi.mocked(queries.contentAssets.listContentAssetsPage).mockResolvedValue({
-      rows: [ASSET],
+      rows: [MOCK_ASSET],
       total: 1,
     });
-    vi.mocked(queries.contentAssets.getContentAsset).mockResolvedValue(DETAILS);
-    vi.mocked(resolveMediaUploadAllowance).mockResolvedValue(ALLOWANCE);
+    vi.mocked(queries.contentAssets.getContentAsset).mockResolvedValue(
+      MOCK_ASSET,
+    );
+    vi.mocked(resolveMediaUploadAllowance).mockResolvedValue(MOCK_ALLOWANCE);
+    mockedEnv.WEB_APP_URL = undefined;
   });
 
   it('loads one page of the site’s images with the open image and the upload limits', async () => {
-    const library = await loadMediaLibrary({
-      tenant,
-      listQuery: LIST_QUERY,
-      basePath: BASE_PATH,
-    });
+    const library = await load();
 
     expect(queries.contentAssets.listContentAssetsPage).toHaveBeenCalledWith(
       tenant.id,
       {
-        search: LIST_QUERY.search,
-        sort: LIST_QUERY.sort,
-        page: LIST_QUERY.page,
+        search: MOCK_MEDIA_SEARCH,
+        sort: MEDIA_SORT.NAME,
+        page: 1,
         pageSize: MEDIA_PAGE_SIZE,
       },
     );
     expect(queries.contentAssets.getContentAsset).toHaveBeenCalledWith(
       tenant.id,
-      IMAGE_ID,
+      MOCK_ASSET.id,
     );
     expect(library).toEqual({
       tiles: [
         {
-          id: IMAGE_ID,
-          url: ASSET.url,
-          filename: ASSET.originalFilename,
+          id: MOCK_ASSET.id,
+          url: MOCK_ASSET.url,
+          filename: MOCK_MEDIA_FILENAME,
           isSvg: true,
-          blurPlaceholder: null,
-          focalX: ASSET.focalX,
-          focalY: ASSET.focalY,
+          blurPlaceholder: MOCK_ASSET.blurPlaceholder,
+          focalX: MOCK_FOCAL_POINT.x,
+          focalY: MOCK_FOCAL_POINT.y,
         },
       ],
       total: 1,
       totalPages: 1,
       openImage: {
-        id: IMAGE_ID,
-        url: ASSET.url,
-        filename: ASSET.originalFilename,
+        id: MOCK_ASSET.id,
+        url: MOCK_ASSET.url,
+        filename: MOCK_MEDIA_FILENAME,
         isSvg: true,
-        focalX: ASSET.focalX,
-        focalY: ASSET.focalY,
-        dimensions: { width: DETAILS.width, height: DETAILS.height },
-        sizeBytes: ASSET.sizeBytes,
-        createdAt: DETAILS.createdAt,
-        createdByName: DETAILS.createdByName,
+        focalX: MOCK_FOCAL_POINT.x,
+        focalY: MOCK_FOCAL_POINT.y,
+        dimensions: { width: 640, height: 480 },
+        sizeBytes: MOCK_ASSET.sizeBytes,
+        createdAt: MOCK_ASSET.createdAt,
+        createdByName: MOCK_MEDIA_UPLOADER_NAME,
       },
       uploadLimits: {
-        tenantId: ALLOWANCE.tenantId,
-        uploadLimitBytes: ALLOWANCE.uploadLimitBytes,
-        remainingBytes: ALLOWANCE.remainingBytes,
+        tenantId: MOCK_TENANT_ID,
+        uploadLimitBytes: MOCK_ALLOWANCE.uploadLimitBytes,
+        remainingBytes: MOCK_ALLOWANCE.remainingBytes,
       },
     });
   });
 
+  it('serves a starter image from the web app’s origin', async () => {
+    const starter = { ...MOCK_ASSET, url: MOCK_STARTER_IMAGE_URL };
+    const starterUrl = new URL(
+      MOCK_STARTER_IMAGE_URL,
+      MOCK_WEB_APP_URL,
+    ).toString();
+    vi.mocked(queries.contentAssets.listContentAssetsPage).mockResolvedValue({
+      rows: [starter],
+      total: 1,
+    });
+    vi.mocked(queries.contentAssets.getContentAsset).mockResolvedValue(starter);
+    mockedEnv.WEB_APP_URL = MOCK_WEB_APP_URL;
+
+    const { tiles, openImage } = await load();
+
+    expect(tiles[0]?.url).toBe(starterUrl);
+    expect(openImage?.url).toBe(starterUrl);
+  });
+
+  it('keeps an uploaded image’s own address', async () => {
+    mockedEnv.WEB_APP_URL = MOCK_WEB_APP_URL;
+
+    const { tiles } = await load();
+
+    expect(tiles[0]?.url).toBe(MOCK_ASSET.url);
+  });
+
   it('looks up no image when none is open', async () => {
-    const { openImage } = await loadMediaLibrary({
-      tenant,
-      listQuery: { ...LIST_QUERY, image: undefined },
-      basePath: BASE_PATH,
+    const { openImage } = await load({
+      listQuery: { ...MOCK_LIST_QUERY, image: undefined },
     });
 
     expect(openImage).toBeUndefined();
@@ -152,11 +181,7 @@ describe(loadMediaLibrary, () => {
       undefined,
     );
 
-    const { openImage } = await loadMediaLibrary({
-      tenant,
-      listQuery: LIST_QUERY,
-      basePath: BASE_PATH,
-    });
+    const { openImage } = await load();
 
     expect(openImage).toBeUndefined();
   });
@@ -167,11 +192,7 @@ describe(loadMediaLibrary, () => {
       { deprovisionedAt: MOCK_ARCHIVED_AT },
     );
 
-    const { uploadLimits } = await loadMediaLibrary({
-      tenant: archivedTenant,
-      listQuery: LIST_QUERY,
-      basePath: BASE_PATH,
-    });
+    const { uploadLimits } = await load({ tenant: archivedTenant });
 
     expect(uploadLimits).toBeUndefined();
     expect(resolveMediaUploadAllowance).not.toHaveBeenCalled();
@@ -183,14 +204,10 @@ describe(loadMediaLibrary, () => {
       total: 1,
     });
 
-    await loadMediaLibrary({
-      tenant,
-      listQuery: { ...LIST_QUERY, page: 4 },
-      basePath: BASE_PATH,
-    });
+    await load({ listQuery: { ...MOCK_LIST_QUERY, page: 4 } });
 
     expect(redirect).toHaveBeenCalledWith(
-      mediaListHref(BASE_PATH, { ...LIST_QUERY, page: 1 }),
+      mediaListHref(MOCK_MEDIA_BASE_PATH, { ...MOCK_LIST_QUERY, page: 1 }),
     );
   });
 });

@@ -2,11 +2,14 @@ import messages from '@platform/i18n/messages/en.json';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadMediaLibrary } from '@platform/server/content/media/load-media-library';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
+import {
+  mockMediaLibrary,
+  mockMediaListQuery,
+} from '@platform/testing/media/fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import { MEDIA_SORT } from '@shinefold/config/constants';
 
 import TenantMediaPage from './page';
 
@@ -18,24 +21,20 @@ vi.mock('@platform/server/content/media/load-media-library', () => ({
   loadMediaLibrary: vi.fn(),
 }));
 
-const CONTEXT = mockContentEditorContext();
-const PAGE = 2;
+const MOCK_CONTEXT = mockContentEditorContext();
+const MOCK_PAGE = 2;
 
 const setup = customRenderAsync(TenantMediaPage, {
   params: Promise.resolve({ tenantId: MOCK_TENANT_ID }),
-  searchParams: Promise.resolve({ page: String(PAGE) }),
+  searchParams: Promise.resolve({ page: String(MOCK_PAGE) }),
 });
 
 describe(`<${TenantMediaPage.name}/>`, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    vi.mocked(loadMediaLibrary).mockResolvedValue({
-      tiles: [],
-      total: 0,
-      totalPages: 1,
-      openImage: undefined,
-      uploadLimits: undefined,
-    });
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(loadMediaLibrary).mockResolvedValue(
+      mockMediaLibrary({ tiles: [], total: 0 }),
+    );
   });
 
   it('404s whoever the content gate turns away from the routed site', async () => {
@@ -54,13 +53,8 @@ describe(`<${TenantMediaPage.name}/>`, () => {
     );
 
     expect(loadMediaLibrary).toHaveBeenCalledWith({
-      tenant: CONTEXT.tenant,
-      listQuery: {
-        search: '',
-        sort: MEDIA_SORT.NEWEST,
-        page: PAGE,
-        image: undefined,
-      },
+      tenant: MOCK_CONTEXT.tenant,
+      listQuery: mockMediaListQuery({ page: MOCK_PAGE, image: undefined }),
       basePath: adminRoutes.tenantMedia(MOCK_TENANT_ID),
     });
     expect(emptyTitle).toBeVisible();

@@ -11,7 +11,7 @@ import {
 } from '@platform/testing/media/fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { serializeMediaUploadPayload } from '@platform/utils/media-upload-payload/media-upload-payload';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -123,7 +123,7 @@ describe(POST, () => {
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
-        values: { limit: formatMegabytes(mediaUploadBytes) },
+        values: { limit: formatByteSize(mediaUploadBytes) },
       },
     },
     {

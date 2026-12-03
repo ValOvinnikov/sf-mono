@@ -16,7 +16,7 @@ import {
   mockMediaHeadResult,
 } from '@platform/testing/media/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { serializeMediaUploadPayload } from '@platform/utils/media-upload-payload/media-upload-payload';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -142,7 +142,7 @@ describe(useMediaUpload, () => {
       scenario: 'a file over the per-upload limit',
       file: () => mockImage(MOCK_UPLOAD_LIMIT_BYTES + 1),
       refusal: () =>
-        t('fileTooLarge', { limit: formatMegabytes(MOCK_UPLOAD_LIMIT_BYTES) }),
+        t('fileTooLarge', { limit: formatByteSize(MOCK_UPLOAD_LIMIT_BYTES) }),
     },
   ])('refuses $scenario without uploading it', async ({ file, refusal }) => {
     uploadFiles([file()]);
