@@ -1,0 +1,185 @@
+import { deleteContentDocumentForeverAction } from '@platform/server/content/delete-content-document-forever-action';
+import { emptyContentTrashAction } from '@platform/server/content/empty-content-trash-action';
+import { restoreContentDocumentAction } from '@platform/server/content/restore-content-document-action';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_LINK_TITLE,
+} from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_TRASH_DAYS_LEFT,
+  MOCK_TRASH_SERVER_ERROR,
+  MOCK_TRASH_SUCCESS,
+  mockContentTrashRow,
+} from '@platform/testing/content-editor/trash-fixtures';
+import { customRender, screen, within } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import { mockRouterRefresh } from '@platform/testing/mock-router';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
+import type { Mock } from 'vitest';
+
+import { ContentTrashView } from './content-trash-view';
+
+vi.mock('@platform/i18n/navigation');
+vi.mock('@platform/server/content/restore-content-document-action', () => ({
+  restoreContentDocumentAction: vi.fn(),
+}));
+vi.mock(
+  '@platform/server/content/delete-content-document-forever-action',
+  () => ({ deleteContentDocumentForeverAction: vi.fn() }),
+);
+vi.mock('@platform/server/content/empty-content-trash-action', () => ({
+  emptyContentTrashAction: vi.fn(),
+}));
+
+const t = makeEnTranslator('contentTrash');
+const RESTORE = t('restoreItem', { title: MOCK_LINK_TITLE });
+const DELETE_FOREVER = t('deleteForever');
+const DELETE_ITEM_FOREVER = t('deleteForeverItem', { title: MOCK_LINK_TITLE });
+const EMPTY_TRASH = t('emptyTrash');
+const MOCK_OWNER_ACCESS = { canManage: true, isArchived: false };
+const MOCK_EDITOR_ACCESS = { canManage: false, isArchived: false };
+
+const setup = customRender(ContentTrashView, {
+  tenantId: MOCK_TENANT_ID,
+  rows: [mockContentTrashRow()],
+  access: MOCK_OWNER_ACCESS,
+});
+
+describe(`<${ContentTrashView.name}/>`, () => {
+  let user: UserEvent;
+  let refresh: Mock;
+
+  beforeEach(() => {
+    user = userEvent.setup();
+    refresh = mockRouterRefresh();
+    vi.mocked(restoreContentDocumentAction).mockResolvedValue(
+      MOCK_TRASH_SUCCESS,
+    );
+    vi.mocked(deleteContentDocumentForeverAction).mockResolvedValue(
+      MOCK_TRASH_SUCCESS,
+    );
+    vi.mocked(emptyContentTrashAction).mockResolvedValue(MOCK_TRASH_SUCCESS);
+  });
+
+  describe('for the owner', () => {
+    beforeEach(() => {
+      setup();
+    });
+
+    it('lists each item with how long it is kept', () => {
+      const title = screen.getByText(MOCK_LINK_TITLE);
+      const keptFor = screen.getByText(
+        t('keptFor', { days: MOCK_TRASH_DAYS_LEFT }),
+      );
+
+      expect(title).toBeInTheDocument();
+      expect(keptFor).toBeInTheDocument();
+    });
+
+    it('restores an item and refreshes the list', async () => {
+      const restore = screen.getByRole('button', { name: RESTORE });
+
+      await user.click(restore);
+      const toast = await screen.findByText(t('restoredToast'));
+
+      expect(restoreContentDocumentAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        MOCK_CONTENT_DOCUMENT_ID,
+      );
+      expect(toast).toBeInTheDocument();
+      expect(refresh).toHaveBeenCalledOnce();
+    });
+
+    it('says when a restore fails', async () => {
+      vi.mocked(restoreContentDocumentAction).mockResolvedValueOnce(
+        MOCK_TRASH_SERVER_ERROR,
+      );
+      const restore = screen.getByRole('button', { name: RESTORE });
+
+      await user.click(restore);
+      const failure = await screen.findByText(t('restoreFailed'));
+
+      expect(failure).toBeInTheDocument();
+      expect(refresh).not.toHaveBeenCalled();
+    });
+
+    it('deletes an item for good once confirmed', async () => {
+      const trigger = screen.getByRole('button', {
+        name: DELETE_ITEM_FOREVER,
+      });
+
+      await user.click(trigger);
+      const dialog = await screen.findByRole('alertdialog', {
+        name: t('deleteForeverTitle', { title: MOCK_LINK_TITLE }),
+      });
+      const confirm = within(dialog).getByRole('button', {
+        name: DELETE_FOREVER,
+      });
+      await user.click(confirm);
+      const toast = await screen.findByText(t('deletedForeverToast'));
+
+      expect(
+        deleteContentDocumentForeverAction,
+      ).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        MOCK_CONTENT_DOCUMENT_ID,
+      );
+      expect(toast).toBeInTheDocument();
+    });
+
+    it('empties the trash once confirmed', async () => {
+      const trigger = screen.getByRole('button', { name: EMPTY_TRASH });
+
+      await user.click(trigger);
+      const dialog = await screen.findByRole('alertdialog', {
+        name: t('emptyTitle', { count: 1 }),
+      });
+      const confirm = within(dialog).getByRole('button', {
+        name: EMPTY_TRASH,
+      });
+      await user.click(confirm);
+      const toast = await screen.findByText(t('emptiedToast'));
+
+      expect(emptyContentTrashAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+      );
+      expect(toast).toBeInTheDocument();
+    });
+  });
+
+  it('offers an editor restore only and says who can delete for good', () => {
+    setup({ access: MOCK_EDITOR_ACCESS });
+    const restore = screen.getByRole('button', { name: RESTORE });
+    const deleteForever = screen.queryByRole('button', {
+      name: DELETE_ITEM_FOREVER,
+    });
+    const emptyTrash = screen.queryByRole('button', { name: EMPTY_TRASH });
+    const note = screen.getByText(t('ownerOnlyNote'), { exact: false });
+
+    expect(restore).toBeInTheDocument();
+    expect(deleteForever).not.toBeInTheDocument();
+    expect(emptyTrash).not.toBeInTheDocument();
+    expect(note).toBeInTheDocument();
+  });
+
+  it('offers no actions on an archived site', () => {
+    setup({ access: { canManage: true, isArchived: true } });
+    const restore = screen.queryByRole('button', { name: RESTORE });
+    const actionsColumn = screen.queryByRole('columnheader', {
+      name: t('columnActions'),
+    });
+
+    expect(restore).not.toBeInTheDocument();
+    expect(actionsColumn).not.toBeInTheDocument();
+  });
+
+  it('says when the trash is empty', () => {
+    setup({ rows: [] });
+    const empty = screen.getByText(t('empty'));
+    const emptyTrash = screen.queryByRole('button', { name: EMPTY_TRASH });
+
+    expect(empty).toBeInTheDocument();
+    expect(emptyTrash).not.toBeInTheDocument();
+  });
+});

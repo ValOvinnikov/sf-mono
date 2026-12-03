@@ -1,0 +1,1 @@
+export const CONTENT_TRASH_KEPT_DAYS = 30;

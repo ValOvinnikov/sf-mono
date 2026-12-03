@@ -2,8 +2,10 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadContentList } from '@platform/server/content-editor/load-content-list';
+import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_TRASH_COUNT,
   mockContentListPage,
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
@@ -21,16 +23,19 @@ type TContentListPageCases = {
   gate: Mock<(...args: never[]) => Promise<TTenantMembershipContext>>;
   setup: (section?: string) => Promise<unknown>;
   listPath: string;
+  trashPath: string;
 };
 
 export const contentListPageCases = ({
   gate,
   setup,
   listPath,
+  trashPath,
 }: TContentListPageCases) => {
   beforeEach(() => {
     gate.mockResolvedValue(mockMembershipContext(MOCK_LIST_TENANT));
     vi.mocked(loadContentList).mockResolvedValue(mockContentListPage());
+    vi.mocked(loadContentTrashCount).mockResolvedValue(MOCK_TRASH_COUNT);
   });
 
   it('404s whoever the content gate turns away', async () => {
@@ -62,5 +67,16 @@ export const contentListPageCases = ({
       mockContentListQuery({ status: CONTENT_LIST_STATUS.DRAFT }),
     );
     expect(row).toBeInTheDocument();
+  });
+
+  it('links to the trash with what it holds', async () => {
+    await setup();
+
+    expect(loadContentTrashCount).toHaveBeenCalledExactlyOnceWith(
+      MOCK_LIST_TENANT.id,
+    );
+    expect(
+      screen.getByRole('link', { name: new RegExp(String(MOCK_TRASH_COUNT)) }),
+    ).toHaveAttribute('href', trashPath);
   });
 };

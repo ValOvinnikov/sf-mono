@@ -41,7 +41,8 @@
     "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentPages": "Seiten",
-    "contentMedia": "Medien"
+    "contentMedia": "Medien",
+    "contentTrash": "Papierkorb"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -3346,7 +3347,38 @@
     "redirectKinds": {
       "PERMANENT": "Dauerhaft",
       "TEMPORARY": "Vorübergehend"
-    }
+    },
+    "trashLink": "Papierkorb ({count})"
+  },
+  "contentTrash": {
+    "moreActions": "Weitere Aktionen",
+    "deleteTitle": "„{title}“ löschen?",
+    "deleteDescription": "Leser sehen es ab sofort nicht mehr. Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
+    "title": "Papierkorb",
+    "columnItem": "Eintrag",
+    "columnKind": "Art",
+    "columnDeleted": "Gelöscht",
+    "columnKeptFor": "Aufbewahrt für",
+    "columnActions": "Aktionen",
+    "deletedBy": "Von {name}, {time}",
+    "keptFor": "{days, plural, one {noch # Tag} other {noch # Tage}}",
+    "restore": "Wiederherstellen",
+    "restoreItem": "{title} wiederherstellen",
+    "restoring": "Wird wiederhergestellt…",
+    "deleteForever": "Endgültig löschen",
+    "emptyTrash": "Papierkorb leeren",
+    "emptying": "Wird geleert…",
+    "keptNote": "Einträge werden nach 30 Tagen endgültig gelöscht.",
+    "ownerOnlyNote": "Nur der Inhaber kann Einträge endgültig löschen.",
+    "empty": "Der Papierkorb ist leer.",
+    "deleteForeverItem": "{title} endgültig löschen",
+    "deleteForeverTitle": "„{title}“ endgültig löschen?",
+    "emptyTitle": "{count, plural, one {# Eintrag} other {# Einträge}} endgültig löschen?",
+    "cannotUndo": "Das lässt sich nicht rückgängig machen.",
+    "restoredToast": "Wiederhergestellt.",
+    "deletedForeverToast": "Endgültig gelöscht.",
+    "emptiedToast": "Papierkorb geleert.",
+    "restoreFailed": "Wiederherstellen fehlgeschlagen. Versuch es noch einmal."
   },
   "contentDocumentForm": {
     "show": "Anzeigen",

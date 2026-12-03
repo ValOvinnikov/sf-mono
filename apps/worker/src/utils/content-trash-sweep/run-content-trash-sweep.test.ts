@@ -1,9 +1,7 @@
+import { CONTENT_TRASH_KEPT_DAYS } from '@shinefold/config/constants';
 import { expireTrashedContentDocuments } from '@shinefold/db/queries/content-documents';
 import { daysBefore } from '@shinefold/db/utils/day-offset/day-offset';
-import {
-  CONTENT_TRASH_KEPT_DAYS,
-  CONTENT_TRASH_LOG,
-} from '@worker/constants/content-trash';
+import { CONTENT_TRASH_LOG } from '@worker/constants/content-trash';
 import { MOCK_BLOB_TOKEN } from '@worker/testing/blob/fixtures';
 import { MOCK_NOW, freezeClock } from '@worker/testing/clock/frozen-clock';
 import { MOCK_DB_DOWN } from '@worker/testing/outage/fixtures';

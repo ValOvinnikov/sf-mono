@@ -7,6 +7,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
+import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
@@ -58,6 +59,12 @@ export const ContentEditorPage = async ({
     actions: {
       saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
       publishContent: publishContentAction.bind(null, id, section, documentId),
+      moveToTrash: moveContentDocumentToTrashAction.bind(
+        null,
+        id,
+        section,
+        documentId,
+      ),
     },
     context,
     references: { tenantId: id, documents: referencedDocuments },
