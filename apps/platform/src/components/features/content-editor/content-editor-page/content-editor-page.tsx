@@ -9,6 +9,7 @@ import { saveContentDraftAction } from '@platform/server/content/save-content-dr
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
+import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 
 const EDITOR_VIEWS = {
@@ -27,16 +28,20 @@ export const ContentEditorPage = async ({
   documentId,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
-  const [{ loaded, referencedDocuments }, context] = await Promise.all([
-    loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
-      loaded: entry,
-      referencedDocuments: await loadReferencedDocuments(
-        tenant,
-        entry.document,
+  const [{ loaded, referencedDocuments }, context, siteCurrency] =
+    await Promise.all([
+      loadContentEditorDocument(id, section, documentId).then(
+        async (entry) => ({
+          loaded: entry,
+          referencedDocuments: await loadReferencedDocuments(
+            tenant,
+            entry.document,
+          ),
+        }),
       ),
-    })),
-    buildContentModelContext(tenant),
-  ]);
+      buildContentModelContext(tenant),
+      loadSiteCurrency(id),
+    ]);
   const EditorView = EDITOR_VIEWS[CONTENT_SECTION_EDITORS[section].view];
 
   return (
@@ -53,7 +58,7 @@ export const ContentEditorPage = async ({
       }}
       context={context}
       references={{ tenantId: id, documents: referencedDocuments }}
-      siteAddress={primaryDomain}
+      site={{ address: primaryDomain, currency: siteCurrency }}
       archivedAt={archivedAt}
     />
   );

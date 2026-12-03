@@ -10,6 +10,8 @@ import {
   SortableRowMoves,
   useSortableRow,
 } from '@platform/components/shared/sortable-rows';
+import { StatusBadge } from '@platform/components/shared/status-badge';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
@@ -29,7 +31,7 @@ type TListRowProps = IWithChildren & {
 };
 
 export const ListRow = ({
-  member: { key, title, kind, problem },
+  member: { key, title, detail, badge, problem },
   position,
   isOpen,
   onOpenChange,
@@ -76,9 +78,10 @@ export const ListRow = ({
           <span id={titleId} className={classes.title()}>
             {title}
           </span>
-          {(hasProblem ? problem : kind) && (
+          {badge && <StatusBadge tone={BADGE_TONE.BRAND}>{badge}</StatusBadge>}
+          {(hasProblem ? problem : detail) && (
             <span className={classes.summary()}>
-              {hasProblem ? problem : kind}
+              {hasProblem ? problem : detail}
             </span>
           )}
           <div className={classes.actions()}>
