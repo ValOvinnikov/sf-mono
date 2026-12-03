@@ -3298,6 +3298,40 @@
       "valueText": "{x} % depuis la gauche, {y} % depuis le haut"
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
+    "richText": {
+      "link": {
+        "link": "Lien",
+        "selectText": "Sélectionnez le texte à lier",
+        "addTitle": "Ajouter un lien",
+        "editTitle": "Modifier le lien",
+        "linkTo": "Lier à",
+        "targets": {
+          "PAGE": "Page ou article",
+          "SAVED": "Lien enregistré",
+          "ADDRESS": "Adresse web"
+        },
+        "findPage": "Trouver une page ou un article",
+        "findSavedLink": "Trouver un lien enregistré",
+        "noPageMatch": "Aucune page ni aucun article ne correspond à « {search} ».",
+        "noSavedLinkMatch": "Aucun lien enregistré ne correspond à « {search} ».",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Incluez https://",
+        "openInNewTab": "Ouvrir dans un nouvel onglet",
+        "cookieInstead": "Lier plutôt aux réglages des cookies",
+        "opensCookieSettings": "Ouvre les réglages des cookies",
+        "pageOrAddressInstead": "Lier plutôt à une page ou une adresse",
+        "remove": "Retirer le lien",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "saving": "Enregistrement…",
+        "saveFailed": "Impossible d’enregistrer le lien. Réessayez.",
+        "broken": {
+          "LINK_DELETED": "Le lien vers lequel il pointait a été supprimé.",
+          "PAGE_DELETED": "La page vers laquelle mène ce lien a été supprimée."
+        },
+        "destinationDeleted": "Destination du lien supprimée"
+      }
+    },
     "trash": {
       "deleteButton": "Supprimer",
       "deleting": "Suppression…",

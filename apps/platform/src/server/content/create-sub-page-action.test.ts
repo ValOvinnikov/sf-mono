@@ -1,7 +1,6 @@
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
@@ -28,9 +27,7 @@ import { createSubPageAction } from './create-sub-page-action';
 import { rankAfterWrite } from './rank-section-pages';
 
 vi.mock('@platform/server/auth/require-content-editor');
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./added-page-forest', () => ({ loadAddedPageForest: vi.fn() }));
 vi.mock('./rank-section-pages');

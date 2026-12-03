@@ -8386,6 +8386,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/onboarding",
         "file": "apps/platform/src/constants/onboarding.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.ADDRESS",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "DOMAIN": [
@@ -10404,6 +10410,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-draft-save",
         "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.SAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "UNSAVED": [
@@ -10693,6 +10705,22 @@
     "content_editor.page_rank_skipped": [
       {
         "ref": "CONTENT_EDITOR_LOG.PAGE_RANK_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.rich_text_links_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.RICH_TEXT_LINKS_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.rich_text_link_save_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.RICH_TEXT_LINK_SAVE_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -10988,6 +11016,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       },
       {
         "ref": "SAMPLE_KIND.PAGE",
@@ -13766,6 +13800,30 @@
         "scope": "app:platform",
         "from": "@platform/constants/request",
         "file": "apps/platform/src/constants/request.ts"
+      }
+    ],
+    "LIVE": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "LINK_DELETED": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LINK_DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "PAGE_DELETED": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.PAGE_DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "/api/sample-content/remove": [
