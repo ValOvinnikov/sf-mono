@@ -3450,6 +3450,7 @@
     "title": "Trash",
     "columnItem": "Item",
     "columnKind": "Kind",
+    "kindImage": "Image",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",

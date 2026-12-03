@@ -3450,6 +3450,7 @@
     "title": "Corbeille",
     "columnItem": "Élément",
     "columnKind": "Type",
+    "kindImage": "Image",
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",

@@ -61,7 +61,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
-| `/dashboard/content/trash`                  | Trash: deleted documents, kept for 30 days              |
+| `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
@@ -144,7 +144,7 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})".
+- Every list's footer links "Trash ({count})", counting deleted documents and images.
 
 ## Trash
 
@@ -160,11 +160,23 @@ rest of epic #8390.
 - The delete strings shared with the editor (Delete, Deleting…, the
   restorable note, "Moved to Trash." and the failure) are
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
-- `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
+- `ContentTrashView` lists deleted documents and images in one table, most
+  recently deleted first (`loadContentTrash`; each row carries its
+  `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
+  `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
+  ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
   stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
+- `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
+  take the item's kind and id; an unknown kind is a not-found refusal.
+  Restoring an image puts it back in Media with its alt text and focal point.
+  Deleting an image for good, and Empty trash (which empties documents and
+  images together), then deletes each returned Blob file with
+  `deleteBlobBestEffort`, one Blob delete per image; a failure is logged
+  (`content_trash.file_delete_failed`) and the action still succeeds. A
+  starter placeholder's shared static path returns no file to delete.
 - An editor may move to the trash and restore; deleting for good and emptying
   the trash are refused unless `viewer.canManage`, and the note says "Only
   the owner can delete items for good." An archived site shows no trash
@@ -914,8 +926,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
-- `apps/platform/src/server/content/content-trash-access.ts` and the four
-  trash actions beside it
+- `apps/platform/src/server/content/content-trash-access.ts`, the four
+  trash actions beside it and `delete-trashed-files.ts`
 - `apps/platform/src/components/features/content-editor/content-trash-view/`
 - `apps/platform/src/components/features/content-editor/content-actions-menu/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
