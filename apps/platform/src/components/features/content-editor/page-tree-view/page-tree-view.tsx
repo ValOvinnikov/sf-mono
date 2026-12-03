@@ -2,6 +2,8 @@ import { ContentListHeader } from '@platform/components/features/content-editor/
 import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
 import { AddedPages } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages';
 import { FixedPages } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages';
+import { PageTreeColumns } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-columns/page-tree-columns';
+import { PageTreeGroup } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-group/page-tree-group';
 import { Card } from '@platform/components/shared/card';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { PageStack } from '@platform/components/shared/page-stack';
@@ -13,6 +15,8 @@ import type {
   TPageTreeTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { useTranslations } from 'next-intl';
+
+import { pageTreeViewVariants } from './page-tree-view-variants';
 
 export type TPageTreeViewProps = {
   target: TPageTreeTarget;
@@ -36,25 +40,19 @@ export const PageTreeView = ({ target, tree }: TPageTreeViewProps) => {
           )
         }
       />
-      <Card>
-        <Card.Header title={t(`groups.${PAGE_TREE_GROUP.SITE}`)} />
-        <Card.Body>
+      <Card className={pageTreeViewVariants()}>
+        <PageTreeColumns />
+        <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.SITE}`)}>
           <FixedPages rows={site} target={target} />
-        </Card.Body>
-      </Card>
-      <Card>
-        <Card.Header title={t(`groups.${PAGE_TREE_GROUP.ADDED}`)} />
-        <Card.Body>
+        </PageTreeGroup>
+        <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.ADDED}`)}>
           <LiveRegionProvider>
             <AddedPages forest={added} target={target} />
           </LiveRegionProvider>
-        </Card.Body>
-      </Card>
-      <Card>
-        <Card.Header title={t(`groups.${PAGE_TREE_GROUP.LEGAL}`)} />
-        <Card.Body>
+        </PageTreeGroup>
+        <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.LEGAL}`)}>
           <FixedPages rows={legal} target={target} />
-        </Card.Body>
+        </PageTreeGroup>
       </Card>
       <Text variant="hint">{t('note')}</Text>
     </PageStack>

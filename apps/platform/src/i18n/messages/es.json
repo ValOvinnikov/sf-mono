@@ -4680,6 +4680,8 @@
       "ADDED": "Páginas que has añadido",
       "LEGAL": "Legal"
     },
+    "columnPage": "Página",
+    "columnAddress": "Dirección",
     "fixedTitles": {
       "page_home": "Inicio",
       "page_postIndex": "Blog",

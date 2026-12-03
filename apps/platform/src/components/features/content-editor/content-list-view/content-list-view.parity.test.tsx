@@ -13,12 +13,8 @@ import { page } from 'vitest/browser';
 
 import { ContentListView } from './content-list-view';
 
-vi.mock('@platform/server/content/create-content-document-action', () => ({
-  createContentDocumentAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
-  duplicateContentDocumentAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/create-content-document-action');
+vi.mock('@platform/server/content/duplicate-content-document-action');
 
 const tEditor = makeEnTranslator('contentEditor');
 const [TOPIC_TYPE] = CONTENT_SECTION_EDITORS[CONTENT_SECTION.TOPICS].types;

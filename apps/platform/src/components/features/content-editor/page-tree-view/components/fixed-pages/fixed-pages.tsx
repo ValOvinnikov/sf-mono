@@ -14,7 +14,7 @@ export type TFixedPagesProps = {
 export const FixedPages = ({ rows, target }: TFixedPagesProps) => (
   <ul className={pageTreeListVariants()}>
     {rows.map((row) => (
-      <FixedPageItem key={row.id} row={row} target={target} />
+      <FixedPageItem key={row.id} row={row} target={target} depth={0} />
     ))}
   </ul>
 );

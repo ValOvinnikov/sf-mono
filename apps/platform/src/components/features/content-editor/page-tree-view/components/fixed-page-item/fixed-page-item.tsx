@@ -20,9 +20,10 @@ import { useState } from 'react';
 export type TFixedPageItemProps = {
   row: TPageTreeRow;
   target: TPageTreeTarget;
+  depth: number;
 };
 
-export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
+export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
   const [isOpen, setIsOpen] = useState(false);
@@ -38,6 +39,7 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
         <PageTreeLine
           row={row}
           title={title}
+          depth={depth}
           detail={
             t.has(countKey)
               ? t(countKey, { count: children.length })
@@ -51,7 +53,7 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
               hasChildren={hasArrayGotItems(children)}
             />
           }
-          trailing={
+          actions={
             hasMenu && (
               <ContentRowMenu
                 target={{ tenantId, section: CONTENT_SECTION.PAGES, listPath }}
@@ -64,7 +66,12 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
         <Collapsible.Panel>
           <ul className={pageTreeListVariants({ isNested: true })}>
             {children.map((child) => (
-              <FixedPageItem key={child.id} row={child} target={target} />
+              <FixedPageItem
+                key={child.id}
+                row={child}
+                target={target}
+                depth={depth + 1}
+              />
             ))}
           </ul>
         </Collapsible.Panel>
