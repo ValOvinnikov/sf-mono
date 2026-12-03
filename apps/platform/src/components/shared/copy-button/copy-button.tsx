@@ -35,10 +35,9 @@ export const CopyButton = ({
     <span className={root({ class: className })}>
       <IconSoloButton
         ariaLabel={ariaLabel}
-        tooltip={announcement || t('tooltip')}
+        tooltip={{ label: announcement || t('tooltip'), isEndAligned: true }}
         icon={status === COPY_STATUS.COPIED ? ICONS.TICK : ICONS.COPY}
         onClick={() => copy(value)}
-        isTooltipEndAligned={true}
       />
       <span role="status" aria-live="polite" className={liveRegion()}>
         {announcement}

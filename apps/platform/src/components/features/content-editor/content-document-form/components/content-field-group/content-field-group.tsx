@@ -10,13 +10,15 @@ import { contentFieldGroupVariants } from './content-field-group-variants';
 type TContentFieldGroupProps = IWithChildren & {
   copy: TContentFieldCopy;
   lockReason: TMaybeUndefined<string>;
-  onLeave: () => void;
+  onLeave?: () => void;
+  isList?: boolean;
 };
 
 export const ContentFieldGroup = ({
   copy: { label, error, warning },
   lockReason,
   onLeave,
+  isList = false,
   children,
 }: TContentFieldGroupProps) => {
   const headingId = useId();
@@ -27,7 +29,7 @@ export const ContentFieldGroup = ({
     error: errorSlot,
     warning: warningSlot,
     fields,
-  } = contentFieldGroupVariants();
+  } = contentFieldGroupVariants({ isList });
 
   return (
     <section

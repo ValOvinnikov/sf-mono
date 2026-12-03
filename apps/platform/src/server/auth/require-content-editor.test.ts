@@ -1,5 +1,8 @@
 import { buildVirtualAdminMembership } from '@platform/server/auth/build-virtual-admin-membership';
-import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
+import {
+  findTenantMembership,
+  requireTenantMembership,
+} from '@platform/server/auth/require-tenant-membership';
 import { resolveDashboardTenant } from '@platform/server/auth/resolve-dashboard-tenant';
 import { mockAdmin } from '@platform/testing/admins/fixtures';
 import {
@@ -15,6 +18,7 @@ import {
 } from '@shinefold/db/constants';
 
 import {
+  findContentEditor,
   requireContentEditor,
   requireDashboardContentEditor,
 } from './require-content-editor';
@@ -81,6 +85,30 @@ describe(requireContentEditor, () => {
 
     expect(viewer.isOperator).toBe(true);
   });
+});
+
+describe(findContentEditor, () => {
+  it('finds no editor where the viewer has no membership', async () => {
+    vi.mocked(findTenantMembership).mockResolvedValueOnce(undefined);
+
+    await expect(findContentEditor(MOCK_TENANT_ID)).resolves.toBeUndefined();
+  });
+
+  it.each([
+    [MEMBERSHIP_ROLE.READER, false],
+    [MEMBERSHIP_ROLE.EDITOR, true],
+  ])(
+    'finds the %s of a Postgres site an editor: %s',
+    async (role, isEditor) => {
+      vi.mocked(findTenantMembership).mockResolvedValueOnce(
+        mockContentEditorContext(role),
+      );
+
+      const editor = await findContentEditor(MOCK_TENANT_ID);
+
+      expect(Boolean(editor)).toBe(isEditor);
+    },
+  );
 });
 
 const dashboardContext = (role: TMembershipRole) => ({

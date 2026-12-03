@@ -36,7 +36,9 @@ const hiddenWhen = (
   const parent = readObject(
     readContentValueAt(
       probe,
-      parentSteps.map(({ name }) => name),
+      parentSteps.map((step) =>
+        'memberKey' in step ? { _key: step.memberKey } : step.name,
+      ),
     ),
   );
 

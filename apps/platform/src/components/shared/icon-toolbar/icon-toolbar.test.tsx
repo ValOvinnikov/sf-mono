@@ -70,10 +70,9 @@ const MOCK_SCHEME_GROUP = {
 const MOCK_END_SLOT = (
   <IconSoloButton
     ariaLabel={MOCK_END_LABEL}
-    tooltip={MOCK_END_TOOLTIP}
+    tooltip={{ label: MOCK_END_TOOLTIP, isEndAligned: true }}
     icon={ICONS.SETTINGS}
     onClick={vi.fn()}
-    isTooltipEndAligned={true}
   />
 );
 

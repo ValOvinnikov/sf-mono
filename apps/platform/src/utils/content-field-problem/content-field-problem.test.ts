@@ -1,3 +1,7 @@
+import {
+  MOCK_MEMBER_KEY,
+  MOCK_SOCIAL_LINKS_PATH,
+} from '@platform/testing/content-editor/fixtures';
 import { CONTENT_RULE, RULE_LEVEL } from '@shinefold/config/constants';
 import type { TContentProblem } from '@shinefold/config/content-model';
 
@@ -32,5 +36,18 @@ describe(findContentFieldProblem, () => {
     expect(
       findContentFieldProblem([nested], MOCK_GROUP_PATH, true),
     ).toBeUndefined();
+  });
+
+  it('gives a list its own problems but not its members’ ones', () => {
+    const own = mockProblem(MOCK_SOCIAL_LINKS_PATH);
+    const member = mockProblem([
+      ...MOCK_SOCIAL_LINKS_PATH,
+      { _key: MOCK_MEMBER_KEY },
+      'title',
+    ]);
+
+    expect(
+      findContentFieldProblem([member, own], MOCK_SOCIAL_LINKS_PATH, true),
+    ).toBe(own);
   });
 });
