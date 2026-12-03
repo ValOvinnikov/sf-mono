@@ -3439,6 +3439,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Vul de naam in die bij je berichten moet staan."
       }
+    },
+    "personLink": {
+      "you": "Jij",
+      "isMe": "Dit ben ik",
+      "notMe": "Dit ben ik niet",
+      "linked": "Nieuwe berichten die je begint, worden aan {name} toegeschreven.",
+      "unlinked": "Bij nieuwe berichten die je begint, wordt gevraagd wie je bent.",
+      "changeFailed": "Dit kon niet worden gewijzigd. Probeer het opnieuw."
     }
   },
   "contentTrash": {

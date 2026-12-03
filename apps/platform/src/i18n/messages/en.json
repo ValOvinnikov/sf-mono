@@ -3439,6 +3439,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Enter the name to show on your posts."
       }
+    },
+    "personLink": {
+      "you": "You",
+      "isMe": "This is me",
+      "notMe": "This is not me",
+      "linked": "New posts you start will be credited to {name}.",
+      "unlinked": "New posts you start will ask who you are.",
+      "changeFailed": "Who you are couldn’t be changed. Try again."
     }
   },
   "contentTrash": {

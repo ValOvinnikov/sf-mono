@@ -3439,6 +3439,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Escribe el nombre que se mostrará en tus publicaciones."
       }
+    },
+    "personLink": {
+      "you": "Tú",
+      "isMe": "Soy yo",
+      "notMe": "No soy yo",
+      "linked": "Las publicaciones que empieces se atribuirán a {name}.",
+      "unlinked": "Las publicaciones que empieces te preguntarán quién eres.",
+      "changeFailed": "No se ha podido cambiar. Inténtalo de nuevo."
     }
   },
   "contentTrash": {
