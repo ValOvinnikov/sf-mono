@@ -281,6 +281,9 @@ page's own language).
   `hiddenFieldNames`). Guide is offered only as a new top-level page, and
   `saveContentDraftAction` refuses with `NESTED_GUIDE` a draft that turns the
   switch on under a guide or moves a guide under one (`makesNestedGuide`).
+  In Pages, `canPlaceUnder` refuses moving a guide, or a page holding one,
+  under a guide, so the tree offers no such move and `movePageAction`
+  refuses it.
 - Not built yet: adding and reordering pages here, the "What readers get"
   switches, Publish for the whole guide, and the language switcher, which
   arrives with the content language switcher; until then a guide shows its

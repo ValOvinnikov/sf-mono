@@ -27,6 +27,17 @@ const pageDepth = (forest: readonly TPageTreeRow[], id: string) =>
 const subtreeHeight = ({ children }: TPageTreeRow): number =>
   1 + Math.max(0, ...children.map(subtreeHeight));
 
+const holdsGuide = (row: TPageTreeRow): boolean =>
+  row.isGuide || row.children.some(holdsGuide);
+
+const nestsGuide = (
+  forest: readonly TPageTreeRow[],
+  row: TPageTreeRow,
+  parentId: string,
+) =>
+  holdsGuide(row) &&
+  Boolean(findPageTrail(forest, parentId)?.some(({ isGuide }) => isGuide));
+
 export const siblingRows = (
   forest: readonly TPageTreeRow[],
   parentId: TMaybeNull<string>,
@@ -51,6 +62,8 @@ export const canPlaceUnder = (
     Boolean(parent) &&
     parent?.language === row.language &&
     !findPageRow([row], parentId) &&
-    pageDepth(forest, parentId) + subtreeHeight(row) <= LANDING_PAGE_MAX_DEPTH
+    pageDepth(forest, parentId) + subtreeHeight(row) <=
+      LANDING_PAGE_MAX_DEPTH &&
+    !nestsGuide(forest, row, parentId)
   );
 };
