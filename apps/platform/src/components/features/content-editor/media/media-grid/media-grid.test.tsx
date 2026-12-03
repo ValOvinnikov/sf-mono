@@ -262,26 +262,26 @@ describe(`<${MediaGrid.name}/>`, () => {
       expect(seePlans).toBeVisible();
     });
 
-    it('offers no plans to whoever cannot upgrade', () => {
-      setup({ upload: mockUpload({ uploads: [storageRefused] }) });
-
-      const seePlans = screen.queryByRole('link', { name: SEE_PLANS });
-
-      expect(seePlans).not.toBeInTheDocument();
-    });
-
-    it('offers no plans for a file refused for another reason', () => {
-      setup({
-        upload: mockUpload({
-          uploads: [
-            {
-              ...storageRefused,
-              refusalReason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
-            },
-          ],
-          canUpgrade: true,
-        }),
-      });
+    it.each([
+      {
+        scenario: 'to whoever cannot upgrade',
+        upload: () => mockUpload({ uploads: [storageRefused] }),
+      },
+      {
+        scenario: 'for a file refused for another reason',
+        upload: () =>
+          mockUpload({
+            uploads: [
+              {
+                ...storageRefused,
+                refusalReason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
+              },
+            ],
+            canUpgrade: true,
+          }),
+      },
+    ])('offers no plans $scenario', ({ upload }) => {
+      setup({ upload: upload() });
 
       const seePlans = screen.queryByRole('link', { name: SEE_PLANS });
 

@@ -2912,7 +2912,7 @@
       "STORAGE": {
         "UNDER": "Bilder im Papierkorb zählen, bis sie endgültig gelöscht sind.",
         "NEAR": "Fast voll.",
-        "FULL": "Speicher voll. Lösche Bilder, die du nicht nutzt, oder wechsle zu einem größeren Tarif."
+        "FULL": "Speicher voll. Löschen Sie Bilder, die Sie nicht nutzen, oder wechseln Sie zu einem größeren Tarif."
       },
       "paused": "Versand pausiert — der nächste Beitrag braucht {count, number}. Wird am {date} zurückgesetzt."
     }

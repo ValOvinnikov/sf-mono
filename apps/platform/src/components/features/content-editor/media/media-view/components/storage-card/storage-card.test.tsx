@@ -4,6 +4,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
   MOCK_MEDIA_STORAGE_NEAR_BYTES,
+  MOCK_MEDIA_STORAGE_USED_BYTES,
   MOCK_STORAGE_NOTE_ID,
   mockMediaStorage,
 } from '@platform/testing/media/storage';
@@ -30,41 +31,47 @@ const renderWithUsed = (usedBytes: number, canUpgrade = true) => {
 };
 
 describe(`<${StorageCard.name}/>`, () => {
-  describe('with room left', () => {
-    beforeEach(() => {
-      renderWithUsed(mockMediaStorage().usedBytes);
-    });
+  it('shows the storage used of the allowance on a meter named Storage', () => {
+    renderWithUsed(MOCK_MEDIA_STORAGE_USED_BYTES);
 
-    it('shows the storage used of the allowance on a meter named Storage', () => {
-      const { usedBytes } = mockMediaStorage();
-      const value = screen.getByText(
-        t('value', {
-          used: formatByteSize(usedBytes),
-          allowance: formatByteSize(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES),
-        }),
-      );
-      const meter = screen.getByRole('meter', { name: t('title') });
+    const value = screen.getByText(
+      t('value', {
+        used: formatByteSize(MOCK_MEDIA_STORAGE_USED_BYTES),
+        allowance: formatByteSize(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES),
+      }),
+    );
+    const meter = screen.getByRole('meter', { name: t('title') });
 
-      expect(value).toBeVisible();
-      expect(meter).toHaveAttribute(ARIA_ATTRIBUTE.VALUENOW, String(usedBytes));
-    });
-
-    it('offers no plans', () => {
-      const seePlans = screen.queryByRole('link', { name: SEE_PLANS });
-
-      expect(seePlans).not.toBeInTheDocument();
-    });
+    expect(value).toBeVisible();
+    expect(meter).toHaveAttribute(
+      ARIA_ATTRIBUTE.VALUENOW,
+      String(MOCK_MEDIA_STORAGE_USED_BYTES),
+    );
   });
 
-  it('warns near the allowance and offers the owner the plans', () => {
-    renderWithUsed(MOCK_MEDIA_STORAGE_NEAR_BYTES);
+  it.each([
+    {
+      scenario: 'near the allowance',
+      usedBytes: MOCK_MEDIA_STORAGE_NEAR_BYTES,
+      noteKey: 'nearlyFull',
+    },
+    {
+      scenario: 'at the allowance',
+      usedBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+      noteKey: 'full',
+    },
+  ] as const)(
+    'says so $scenario and offers the owner the plans',
+    ({ usedBytes, noteKey }) => {
+      renderWithUsed(usedBytes);
 
-    const note = screen.getByText(t('nearlyFull'));
-    const seePlans = screen.getByRole('link', { name: SEE_PLANS });
+      const note = screen.getByText(t(noteKey));
+      const seePlans = screen.getByRole('link', { name: SEE_PLANS });
 
-    expect(note).toBeVisible();
-    expect(seePlans).toBeVisible();
-  });
+      expect(note).toBeVisible();
+      expect(seePlans).toBeVisible();
+    },
+  );
 
   it('says storage is full at the allowance, under the id uploads point to', () => {
     renderWithUsed(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES);
@@ -74,8 +81,19 @@ describe(`<${StorageCard.name}/>`, () => {
     expect(note).toHaveAttribute('id', MOCK_STORAGE_NOTE_ID);
   });
 
-  it('offers no plans to whoever cannot upgrade', () => {
-    renderWithUsed(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES, false);
+  it.each([
+    {
+      scenario: 'with room left',
+      usedBytes: MOCK_MEDIA_STORAGE_USED_BYTES,
+      canUpgrade: true,
+    },
+    {
+      scenario: 'to whoever cannot upgrade',
+      usedBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+      canUpgrade: false,
+    },
+  ])('offers no plans $scenario', ({ usedBytes, canUpgrade }) => {
+    renderWithUsed(usedBytes, canUpgrade);
 
     const seePlans = screen.queryByRole('link', { name: SEE_PLANS });
 

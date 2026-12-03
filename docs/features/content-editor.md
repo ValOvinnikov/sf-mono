@@ -494,8 +494,8 @@ grid or the panel.
   the text stacks above the bar. At the allowance, Upload and the drop tile
   (which reads "Storage full") stay focusable with `isAriaDisabled`, described
   by that note; a dropped file is still taken and refused on its own tile
-  (`STORAGE_FULL`), with "See plans" for the owner. Deleting images for good
-  refreshes the page, which lowers the bar and lifts the block.
+  (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
+  current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
   with the `Spinner`, the tiles
