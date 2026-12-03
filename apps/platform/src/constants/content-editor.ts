@@ -1,5 +1,5 @@
 import { FIELD_KIND, PERSON_TYPE } from '@shinefold/config/constants';
-import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content';
+import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 
