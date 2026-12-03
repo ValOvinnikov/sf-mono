@@ -3242,6 +3242,39 @@
       "publishedToast": "Publicado.",
       "failed": "No se pudo publicar. Inténtalo de nuevo."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} guardó {thing} {time}",
+      "savedBySomeone": "Alguien guardó {thing} {time}",
+      "description": "Tus cambios siguen aquí. Carga la otra versión para continuar desde ella o conserva la tuya como copia.",
+      "descriptionWithoutCopy": "Tus cambios siguen aquí. Carga la otra versión para continuar desde ella.",
+      "loadTheirs": "Cargar la otra versión",
+      "keepMine": "Conservar la mía como copia",
+      "loadFailed": "No se pudo cargar la otra versión. Inténtalo de nuevo.",
+      "things": {
+        "pages": "esta página",
+        "posts": "esta entrada",
+        "topics": "este tema",
+        "tags": "esta etiqueta",
+        "people": "esta persona",
+        "reusable-blocks": "este bloque",
+        "links": "este enlace",
+        "redirects": "esta redirección",
+        "site-details": "estos detalles del sitio",
+        "other": "este elemento"
+      },
+      "trashed": {
+        "pages": "Esta página se movió a la papelera.",
+        "posts": "Esta entrada se movió a la papelera.",
+        "topics": "Este tema se movió a la papelera.",
+        "tags": "Esta etiqueta se movió a la papelera.",
+        "people": "Esta persona se movió a la papelera.",
+        "reusable-blocks": "Este bloque se movió a la papelera.",
+        "links": "Este enlace se movió a la papelera.",
+        "redirects": "Esta redirección se movió a la papelera.",
+        "site-details": "Estos detalles del sitio se movieron a la papelera.",
+        "other": "Este elemento se movió a la papelera."
+      }
+    },
     "media": {
       "title": "Multimedia",
       "description": "Imágenes que puedes usar en cualquier parte de tu sitio.",

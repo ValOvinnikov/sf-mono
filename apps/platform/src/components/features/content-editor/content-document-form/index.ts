@@ -6,7 +6,7 @@ export {
 } from './content-document-form-provider';
 export type {
   TContentDocumentActions,
-  TContentEditorSite,
+  TContentDocumentSetup,
   TContentReferences,
 } from './content-document-form-types';
 export { ContentField } from './content-field/content-field';
