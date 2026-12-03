@@ -9,6 +9,7 @@ import {
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
 } from '@shinefold/db';
+import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { reviveCachedTenant } from '@web/server/tenant/revive-cached-tenant/revive-cached-tenant';
 import { isPlatformFallbackHost } from '@web/utils/is-platform-fallback-host';
@@ -19,14 +20,18 @@ import { unstable_cache } from 'next/cache';
 export type TResolvedHost = { tenant: TTenant; isOwnHost: boolean };
 
 /** Only production requires READY: local/dev rows predate `provisioningStatus`. */
-export const isTenantServable = (tenant: TTenant): boolean => {
-  const hasCredentials =
-    tenant.status !== TENANT_STATUS.ARCHIVED &&
-    Boolean(tenant.sanityProjectId) &&
-    Boolean(tenant.sanityDataset) &&
-    Boolean(tenant.sanityReadTokenEncrypted);
+const hasContentSource = ({
+  contentSource,
+  sanityProjectId,
+  sanityDataset,
+  sanityReadTokenEncrypted,
+}: TTenant): boolean =>
+  contentSource === CONTENT_SOURCE.POSTGRES ||
+  Boolean(sanityProjectId && sanityDataset && sanityReadTokenEncrypted);
 
-  if (!hasCredentials) return false;
+export const isTenantServable = (tenant: TTenant): boolean => {
+  if (tenant.status === TENANT_STATUS.ARCHIVED) return false;
+  if (!hasContentSource(tenant)) return false;
 
   if (!isProductionEnvironment()) return true;
 
