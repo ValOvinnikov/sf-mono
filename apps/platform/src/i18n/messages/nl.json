@@ -41,7 +41,8 @@
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
-    "contentMedia": "Media"
+    "contentMedia": "Media",
+    "contentTrash": "Prullenbak"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -3277,9 +3278,20 @@
         "nearlyFull": "Bijna vol.",
         "full": "Opslag vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
         "seePlans": "Abonnementen bekijken"
-      }
+      },
+      "usedOn": "Gebruikt op",
+      "notUsedYet": "Nog niet gebruikt.",
+      "deleteTitle": "\"{filename}\" verwijderen?",
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd."
     },
-    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken."
+    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
+    "trash": {
+      "deleteButton": "Verwijderen",
+      "deleting": "Verwijderen…",
+      "restorable": "Je kunt het 30 dagen lang terugzetten vanuit de Prullenbak.",
+      "moved": "Naar de Prullenbak verplaatst.",
+      "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
+    }
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3335,6 +3347,7 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Tijdelijk"
     },
+    "trashLink": "Prullenbak ({count})",
     "authorLink": {
       "title": "Wie ben je op deze site?",
       "description": "Berichten die je begint, worden aan deze persoon toegeschreven. Je kunt de auteur van elk bericht wijzigen.",
@@ -3346,6 +3359,36 @@
         "NAME_REQUIRED": "Vul de naam in die bij je berichten moet staan."
       }
     }
+  },
+  "contentTrash": {
+    "moreActions": "Meer acties",
+    "deleteTitle": "‘{title}’ verwijderen?",
+    "deleteDescription": "Lezers zien het vanaf nu niet meer. Je kunt het 30 dagen lang terugzetten vanuit de prullenbak.",
+    "title": "Prullenbak",
+    "columnItem": "Item",
+    "columnKind": "Soort",
+    "columnDeleted": "Verwijderd",
+    "columnKeptFor": "Bewaard",
+    "columnActions": "Acties",
+    "deletedBy": "Door {name}, {time}",
+    "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
+    "restore": "Terugzetten",
+    "restoreItem": "{title} terugzetten",
+    "restoring": "Terugzetten…",
+    "deleteForever": "Definitief verwijderen",
+    "emptyTrash": "Prullenbak legen",
+    "emptying": "Legen…",
+    "keptNote": "Items worden na 30 dagen definitief verwijderd.",
+    "ownerOnlyNote": "Alleen de eigenaar kan items definitief verwijderen.",
+    "empty": "De prullenbak is leeg.",
+    "deleteForeverItem": "{title} definitief verwijderen",
+    "deleteForeverTitle": "‘{title}’ definitief verwijderen?",
+    "emptyTitle": "{count, plural, one {# item} other {# items}} definitief verwijderen?",
+    "cannotUndo": "Dit kan niet ongedaan worden gemaakt.",
+    "restoredToast": "Teruggezet.",
+    "deletedForeverToast": "Definitief verwijderd.",
+    "emptiedToast": "Prullenbak geleegd.",
+    "restoreFailed": "Terugzetten mislukt. Probeer het opnieuw."
   },
   "contentDocumentForm": {
     "show": "Tonen",

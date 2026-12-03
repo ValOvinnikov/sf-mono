@@ -41,7 +41,8 @@
     "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentPages": "Seiten",
-    "contentMedia": "Medien"
+    "contentMedia": "Medien",
+    "contentTrash": "Papierkorb"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -3277,9 +3278,20 @@
         "nearlyFull": "Fast voll.",
         "full": "Speicher voll. Lösche Bilder, die du nicht nutzt, oder wechsle zu einem größeren Tarif.",
         "seePlans": "Tarife ansehen"
-      }
+      },
+      "usedOn": "Verwendet auf",
+      "notUsedYet": "Noch nicht verwendet.",
+      "deleteTitle": "„{filename}“ löschen?",
+      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden."
     },
-    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
+    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "trash": {
+      "deleteButton": "Löschen",
+      "deleting": "Wird gelöscht…",
+      "restorable": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
+      "moved": "In den Papierkorb verschoben.",
+      "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
+    }
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3335,6 +3347,7 @@
       "PERMANENT": "Dauerhaft",
       "TEMPORARY": "Vorübergehend"
     },
+    "trashLink": "Papierkorb ({count})",
     "authorLink": {
       "title": "Wer sind Sie auf dieser Website?",
       "description": "Beiträge, die Sie beginnen, werden dieser Person zugeschrieben. Den Autor können Sie bei jedem Beitrag ändern.",
@@ -3346,6 +3359,36 @@
         "NAME_REQUIRED": "Geben Sie den Namen ein, der bei Ihren Beiträgen erscheinen soll."
       }
     }
+  },
+  "contentTrash": {
+    "moreActions": "Weitere Aktionen",
+    "deleteTitle": "„{title}“ löschen?",
+    "deleteDescription": "Leser sehen es ab sofort nicht mehr. Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
+    "title": "Papierkorb",
+    "columnItem": "Eintrag",
+    "columnKind": "Art",
+    "columnDeleted": "Gelöscht",
+    "columnKeptFor": "Aufbewahrt für",
+    "columnActions": "Aktionen",
+    "deletedBy": "Von {name}, {time}",
+    "keptFor": "{days, plural, one {noch # Tag} other {noch # Tage}}",
+    "restore": "Wiederherstellen",
+    "restoreItem": "{title} wiederherstellen",
+    "restoring": "Wird wiederhergestellt…",
+    "deleteForever": "Endgültig löschen",
+    "emptyTrash": "Papierkorb leeren",
+    "emptying": "Wird geleert…",
+    "keptNote": "Einträge werden nach 30 Tagen endgültig gelöscht.",
+    "ownerOnlyNote": "Nur der Inhaber kann Einträge endgültig löschen.",
+    "empty": "Der Papierkorb ist leer.",
+    "deleteForeverItem": "{title} endgültig löschen",
+    "deleteForeverTitle": "„{title}“ endgültig löschen?",
+    "emptyTitle": "{count, plural, one {# Eintrag} other {# Einträge}} endgültig löschen?",
+    "cannotUndo": "Das lässt sich nicht rückgängig machen.",
+    "restoredToast": "Wiederhergestellt.",
+    "deletedForeverToast": "Endgültig gelöscht.",
+    "emptiedToast": "Papierkorb geleert.",
+    "restoreFailed": "Wiederherstellen fehlgeschlagen. Versuch es noch einmal."
   },
   "contentDocumentForm": {
     "show": "Anzeigen",

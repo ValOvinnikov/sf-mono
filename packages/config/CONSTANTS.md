@@ -660,6 +660,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`
 
+### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
+
+- **CONTENT_TRASH_LOG**: `MOVE_FAILED`=`"content_trash.move_failed"`, `RESTORE_FAILED`=`"content_trash.restore_failed"`, `DELETE_FOREVER_FAILED`=`"content_trash.delete_forever_failed"`, `EMPTY_FAILED`=`"content_trash.empty_failed"`
+- **CONTENT_TRASH_COLUMN**: `ITEM`, `KIND`, `DELETED`, `KEPT_FOR`
+
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
 - **CONTENT_LIST_VALUE**: `PUBLISHED_AT`, `TOPIC_ID`
@@ -852,7 +857,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
-- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 

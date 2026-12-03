@@ -41,7 +41,8 @@
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
-    "contentMedia": "Media"
+    "contentMedia": "Media",
+    "contentTrash": "Trash"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -3277,9 +3278,20 @@
         "nearlyFull": "Nearly full.",
         "full": "Storage full. Delete images you don't use, or move to a bigger plan.",
         "seePlans": "See plans"
-      }
+      },
+      "usedOn": "Used on",
+      "notUsedYet": "Not used yet.",
+      "deleteTitle": "Delete \"{filename}\"?",
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted."
     },
-    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited."
+    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "trash": {
+      "deleteButton": "Delete",
+      "deleting": "Deleting…",
+      "restorable": "You can restore it from Trash for 30 days.",
+      "moved": "Moved to Trash.",
+      "deleteFailed": "Couldn’t delete. Try again."
+    }
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3335,6 +3347,7 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Temporary"
     },
+    "trashLink": "Trash ({count})",
     "authorLink": {
       "title": "Who are you on this site?",
       "description": "Posts you start are credited to this person. You can change the author on any post.",
@@ -3346,6 +3359,36 @@
         "NAME_REQUIRED": "Enter the name to show on your posts."
       }
     }
+  },
+  "contentTrash": {
+    "moreActions": "More actions",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteDescription": "Readers stop seeing it now. You can restore it from Trash for 30 days.",
+    "title": "Trash",
+    "columnItem": "Item",
+    "columnKind": "Kind",
+    "columnDeleted": "Deleted",
+    "columnKeptFor": "Kept for",
+    "columnActions": "Actions",
+    "deletedBy": "By {name}, {time}",
+    "keptFor": "{days, plural, one {# more day} other {# more days}}",
+    "restore": "Restore",
+    "restoreItem": "Restore {title}",
+    "restoring": "Restoring…",
+    "deleteForever": "Delete forever",
+    "emptyTrash": "Empty trash",
+    "emptying": "Emptying…",
+    "keptNote": "Items are deleted for good after 30 days.",
+    "ownerOnlyNote": "Only the owner can delete items for good.",
+    "empty": "Nothing in the trash.",
+    "deleteForeverItem": "Delete {title} forever",
+    "deleteForeverTitle": "Delete “{title}” for good?",
+    "emptyTitle": "Delete {count, plural, one {# item} other {# items}} for good?",
+    "cannotUndo": "This can’t be undone.",
+    "restoredToast": "Restored.",
+    "deletedForeverToast": "Deleted for good.",
+    "emptiedToast": "Trash emptied.",
+    "restoreFailed": "Couldn’t restore. Try again."
   },
   "contentDocumentForm": {
     "show": "Show",

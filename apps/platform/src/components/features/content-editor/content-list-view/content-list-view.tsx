@@ -3,6 +3,7 @@ import { ContentListTable } from '@platform/components/features/content-editor/c
 import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
+import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import type {
   TContentListQuery,
@@ -14,6 +15,7 @@ export type TContentListViewProps = {
   query: TContentListQuery;
   list: TContentListPage;
   authorPrompt?: TAuthorPrompt;
+  trash: TContentTrashLink;
 };
 
 export const ContentListView = ({
@@ -21,12 +23,13 @@ export const ContentListView = ({
   query,
   list,
   authorPrompt,
+  trash,
 }: TContentListViewProps) => (
   <PageStack>
     <ContentListHeader
       section={target.section}
       actions={<NewContentAction target={target} authorPrompt={authorPrompt} />}
     />
-    <ContentListTable target={target} query={query} list={list} />
+    <ContentListTable target={target} query={query} list={list} trash={trash} />
   </PageStack>
 );

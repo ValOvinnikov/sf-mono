@@ -13,6 +13,7 @@ import TenantContentListPage from './page';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-list');
 vi.mock('@platform/server/content/load-author-prompt');
+vi.mock('@platform/server/content-editor/load-content-trash');
 
 describe(`<${TenantContentListPage.name}/>`, () => {
   contentListPageCases({
@@ -20,6 +21,10 @@ describe(`<${TenantContentListPage.name}/>`, () => {
     listPath: adminRoutes.tenantContent(
       MOCK_LIST_TENANT.id,
       CONTENT_SECTION.LINKS,
+    ),
+    trashPath: adminRoutes.tenantContent(
+      MOCK_LIST_TENANT.id,
+      CONTENT_SECTION.TRASH,
     ),
     setup: (section = CONTENT_SECTION.LINKS) =>
       customRenderAsync(TenantContentListPage, {

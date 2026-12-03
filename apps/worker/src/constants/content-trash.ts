@@ -1,4 +1,3 @@
-export const CONTENT_TRASH_KEPT_DAYS = 30;
 export const UNRECORDED_UPLOAD_KEPT_DAYS = 1;
 export const CONTENT_MEDIA_BLOB_PREFIX = 'tenants/';
 // Brand and email logos share the tenants/ prefix but have no asset row, so only media/ files are swept.
