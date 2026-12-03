@@ -40,6 +40,7 @@
     "contentEditor": "Editar contenido",
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
+    "contentPages": "Páginas",
     "contentMedia": "Multimedia"
   },
   "signInPage": {
@@ -277,8 +278,9 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Soporte",
     "help": "Ayuda",
-    "contentMedia": "Multimedia",
-    "contentMore": "Más"
+    "contentMore": "Más",
+    "contentPages": "Páginas",
+    "contentMedia": "Multimedia"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3120,6 +3122,11 @@
   "contentEditor": {
     "moreTitle": "Más contenido",
     "sections": {
+      "pages": {
+        "name": "Páginas",
+        "description": "Las páginas fijas de tu sitio y las páginas que añades.",
+        "newAction": "Nueva página"
+      },
       "media": {
         "name": "Multimedia",
         "description": "Imágenes que puedes usar en cualquier parte de tu sitio."
@@ -3270,7 +3277,12 @@
     "kinds": {
       "block_faq": "Pregunta frecuente",
       "block_testimonial": "Testimonio",
-      "block_feature": "Característica"
+      "block_feature": "Característica",
+      "page_landing": "Página",
+      "page_topic": "Página de tema",
+      "page_tag": "Página de etiqueta",
+      "page_privacyDocument": "Documento de privacidad",
+      "page_legalDocument": "Documento legal"
     },
     "columnFrom": "Desde",
     "columnTo": "Hacia",
@@ -3781,14 +3793,11 @@
     }
   },
   "sortableListField": {
-    "reorder": "Reordenar {title}",
     "edit": "Editar",
     "close": "Cerrar",
     "remove": "Quitar",
     "add": "Añadir {item}",
     "addUnder": "Añadir un elemento bajo {title}",
-    "moveUp": "Subir {title}",
-    "moveDown": "Bajar {title}",
     "fix": "Corregir",
     "addLimit": "Puedes añadir hasta {max}."
   },
@@ -3796,6 +3805,44 @@
     "pickedUp": "{title} seleccionado, posición {position} de {total}.",
     "moved": "{title} movido a la posición {position} de {total}.",
     "dropped": "{title} soltado en la posición {position} de {total}.",
-    "cancelled": "Reordenación cancelada."
+    "cancelled": "Reordenación cancelada.",
+    "reorder": "Reordenar {title}",
+    "moveUp": "Subir {title}",
+    "moveDown": "Bajar {title}"
+  },
+  "pageTree": {
+    "groups": {
+      "SITE": "Tu sitio",
+      "ADDED": "Páginas que has añadido",
+      "LEGAL": "Legal"
+    },
+    "fixedTitles": {
+      "page_home": "Inicio",
+      "page_postIndex": "Blog",
+      "page_topicIndex": "Temas",
+      "page_tagIndex": "Etiquetas",
+      "page_privacyIndex": "Privacidad",
+      "page_legalIndex": "Legal",
+      "page_cookieStatement": "Declaración de cookies"
+    },
+    "childCounts": {
+      "page_topicIndex": "{count, plural, one {# página de tema} other {# páginas de tema}}",
+      "page_tagIndex": "{count, plural, one {# página de etiqueta} other {# páginas de etiqueta}}",
+      "page_privacyIndex": "{count, plural, one {# documento} other {# documentos}}",
+      "page_legalIndex": "{count, plural, one {# documento} other {# documentos}}",
+      "page_landing": "{count, plural, one {# subpágina} other {# subpáginas}}"
+    },
+    "keptUpToDate": "la mantenemos al día por ti",
+    "locked": "Bloqueada",
+    "guide": "Guía",
+    "addSubPage": "Añadir una subpágina",
+    "movingHere": "Mover aquí",
+    "showChildren": "Mostrar las subpáginas de {title}",
+    "hideChildren": "Ocultar las subpáginas de {title}",
+    "note": "Inicio, Blog, Temas, Etiquetas y las páginas legales existen una vez por idioma y no se pueden añadir ni eliminar. Arrastra una página que hayas añadido para reordenarla o moverla bajo otra.",
+    "movedUnder": "{title} movida bajo {parent}.",
+    "movedToTopLevel": "{title} movida al nivel superior.",
+    "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
+    "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
   }
 }

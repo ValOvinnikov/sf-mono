@@ -3,7 +3,7 @@ import {
   CONTENT_EDITOR_VIEW,
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
-} from '@platform/constants/content-editor';
+} from '@platform/constants/content-section-editors';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';

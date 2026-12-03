@@ -838,6 +838,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/onboarding",
         "file": "apps/platform/src/constants/onboarding.ts"
+      },
+      {
+        "ref": "PAGE_TREE_GROUP.SITE",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-tree",
+        "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
     "PLATFORM": [
@@ -10378,6 +10384,14 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       }
     ],
+    "pages": [
+      {
+        "ref": "CONTENT_SECTION.PAGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "media": [
       {
         "ref": "CONTENT_SECTION.MEDIA",
@@ -10453,14 +10467,6 @@
     "trash": [
       {
         "ref": "CONTENT_SECTION.TRASH",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
-      }
-    ],
-    "STANDARD": [
-      {
-        "ref": "CONTENT_EDITOR_VIEW.STANDARD",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -10614,6 +10620,30 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.page_reorder_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PAGE_REORDER_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.page_move_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PAGE_MOVE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.page_rank_skipped": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PAGE_RANK_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "page": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
@@ -10668,6 +10698,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "PAGE_TREE_GROUP.ADDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-tree",
+        "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
     "KIND": [
@@ -10716,6 +10752,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-publish",
         "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "STANDARD": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.STANDARD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
       }
     ],
     "contrast_result.record_failed": [
@@ -12632,6 +12676,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/owner-access",
         "file": "apps/platform/src/constants/owner-access.ts"
+      }
+    ],
+    "LEGAL": [
+      {
+        "ref": "PAGE_TREE_GROUP.LEGAL",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-tree",
+        "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
     "NOW": [

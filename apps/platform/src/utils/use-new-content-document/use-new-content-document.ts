@@ -10,7 +10,7 @@ import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
-const REFUSAL_KEYS = {
+export const REFUSAL_KEYS = {
   [CONTENT_DOCUMENT_REFUSAL.NOT_FOUND]: 'refusal.NOT_FOUND',
   [CONTENT_DOCUMENT_REFUSAL.ARCHIVED]: 'refusal.ARCHIVED',
 } as const satisfies Record<TContentDocumentRefusal, string>;

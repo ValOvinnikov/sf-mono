@@ -1,4 +1,4 @@
-import { FIELD_KIND, PERSON_TYPE } from '@shinefold/config/constants';
+import { FIELD_KIND } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
@@ -6,6 +6,7 @@ import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
+  PAGES: 'pages',
   MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',
@@ -35,12 +36,6 @@ export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
   MEMBERSHIP_ROLE.OWNER,
   MEMBERSHIP_ROLE.EDITOR,
 ];
-
-export const CONTENT_EDITOR_VIEW = {
-  STANDARD: 'STANDARD',
-} as const;
-
-type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
 
 export const CONTENT_DOCUMENT_STATUS = {
   DRAFT: 'DRAFT',
@@ -73,46 +68,6 @@ export const CONTENT_FIELD_KIND = {
 
 export type TContentFieldKind = TValueOf<typeof CONTENT_FIELD_KIND>;
 
-export type TContentSectionEditor = {
-  types: readonly string[];
-  view: TContentEditorView;
-  hasListValues?: boolean;
-};
-
-export const CONTENT_SECTION_EDITORS = {
-  [CONTENT_SECTION.TOPICS]: {
-    types: ['blog_topic'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.TAGS]: {
-    types: ['blog_tag'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.PEOPLE]: {
-    types: [PERSON_TYPE],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.REUSABLE_BLOCKS]: {
-    types: ['block_faq', 'block_testimonial', 'block_feature'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.LINKS]: {
-    types: ['link'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-  [CONTENT_SECTION.REDIRECTS]: {
-    types: ['redirect'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-    hasListValues: true,
-  },
-  [CONTENT_SECTION.SITE_DETAILS]: {
-    types: ['settings_site'],
-    view: CONTENT_EDITOR_VIEW.STANDARD,
-  },
-} as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
-
-export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
-
 export const CONTENT_FIELD_LOCK = {
   NOT_ON_PLAN: 'NOT_ON_PLAN',
   FEATURE_OFF: 'FEATURE_OFF',
@@ -135,4 +90,7 @@ export const CONTENT_EDITOR_LOG = {
   REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
+  PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
+  PAGE_MOVE_FAILED: 'content_editor.page_move_failed',
+  PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',
 } as const;

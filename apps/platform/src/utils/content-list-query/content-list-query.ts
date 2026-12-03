@@ -1,9 +1,9 @@
-import type { TEditableContentSection } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
   type TContentListStatus,
 } from '@platform/constants/content-list';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import {
   firstSearchParam,
   parseListSearch,

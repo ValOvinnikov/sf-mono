@@ -1,5 +1,5 @@
-import { ContentRowMenu } from '@platform/components/features/content-editor/content-list-view/components/content-row-menu/content-row-menu';
 import { RedirectAdded } from '@platform/components/features/content-editor/content-list-view/components/redirect-added/redirect-added';
+import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Text } from '@platform/components/shared/text';
 import { TextLink } from '@platform/components/shared/text-link';
@@ -42,11 +42,13 @@ export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
         {t(`redirectKinds.${status}`)}
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ADDED}>
-        <RedirectAdded
-          createdAt={createdAt}
-          updatedByName={updatedByName}
-          isAutomatic={isAutomatic}
-        />
+        {createdAt && (
+          <RedirectAdded
+            createdAt={createdAt}
+            updatedByName={updatedByName}
+            isAutomatic={isAutomatic}
+          />
+        )}
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
         {isAutomatic ? (

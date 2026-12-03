@@ -629,12 +629,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
-- **CONTENT_EDITOR_VIEW**: `STANDARD`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
@@ -645,6 +644,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
 - **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
+
+### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
+
+- **CONTENT_EDITOR_VIEW**: `STANDARD`
 
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`
 
@@ -870,6 +873,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/owner-access` — `apps/platform/src/constants/owner-access.ts`
 
 - **OWNER_ACCESS_LOG**: `REQUEST_FAILED`=`"owner_access.request_failed"`
+
+### `@platform/constants/page-tree` — `apps/platform/src/constants/page-tree.ts`
+
+- **PAGE_TREE_GROUP**: `SITE`, `ADDED`, `LEGAL`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`
 

@@ -2,7 +2,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TContentSectionEditor,
   type TEditableContentSection,
-} from '@platform/constants/content-editor';
+} from '@platform/constants/content-section-editors';
 import { findContentType } from '@shinefold/config/content-model';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TContentListValue } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';

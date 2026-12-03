@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-editor';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { contentTitlePathsByType } from '@platform/utils/content-document-title/content-document-title';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import {

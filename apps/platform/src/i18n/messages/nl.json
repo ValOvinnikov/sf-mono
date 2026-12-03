@@ -40,6 +40,7 @@
     "contentEditor": "Inhoud bewerken",
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
+    "contentPages": "Pagina’s",
     "contentMedia": "Media"
   },
   "signInPage": {
@@ -277,8 +278,9 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Ondersteuning",
     "help": "Help",
-    "contentMedia": "Media",
-    "contentMore": "Meer"
+    "contentMore": "Meer",
+    "contentPages": "Pagina’s",
+    "contentMedia": "Media"
   },
   "navItemContent": {
     "statusSeparator": ","
@@ -3120,6 +3122,11 @@
   "contentEditor": {
     "moreTitle": "Meer content",
     "sections": {
+      "pages": {
+        "name": "Pagina’s",
+        "description": "De vaste pagina’s van je site, en de pagina’s die je toevoegt.",
+        "newAction": "Nieuwe pagina"
+      },
       "media": {
         "name": "Media",
         "description": "Afbeeldingen die je overal op je site kunt gebruiken."
@@ -3270,7 +3277,12 @@
     "kinds": {
       "block_faq": "Veelgestelde vraag",
       "block_testimonial": "Getuigenis",
-      "block_feature": "Functie"
+      "block_feature": "Functie",
+      "page_landing": "Pagina",
+      "page_topic": "Onderwerppagina",
+      "page_tag": "Tagpagina",
+      "page_privacyDocument": "Privacydocument",
+      "page_legalDocument": "Juridisch document"
     },
     "columnFrom": "Van",
     "columnTo": "Naar",
@@ -3781,14 +3793,11 @@
     }
   },
   "sortableListField": {
-    "reorder": "{title} verplaatsen",
     "edit": "Bewerken",
     "close": "Sluiten",
     "remove": "Verwijderen",
     "add": "{item} toevoegen",
     "addUnder": "Item toevoegen onder {title}",
-    "moveUp": "{title} omhoog verplaatsen",
-    "moveDown": "{title} omlaag verplaatsen",
     "fix": "Herstellen",
     "addLimit": "Je kunt er maximaal {max} toevoegen."
   },
@@ -3796,6 +3805,44 @@
     "pickedUp": "{title} opgepakt, positie {position} van {total}.",
     "moved": "{title} verplaatst naar positie {position} van {total}.",
     "dropped": "{title} neergezet op positie {position} van {total}.",
-    "cancelled": "Verplaatsen geannuleerd."
+    "cancelled": "Verplaatsen geannuleerd.",
+    "reorder": "{title} verplaatsen",
+    "moveUp": "{title} omhoog verplaatsen",
+    "moveDown": "{title} omlaag verplaatsen"
+  },
+  "pageTree": {
+    "groups": {
+      "SITE": "Je site",
+      "ADDED": "Pagina’s die je hebt toegevoegd",
+      "LEGAL": "Juridisch"
+    },
+    "fixedTitles": {
+      "page_home": "Home",
+      "page_postIndex": "Blog",
+      "page_topicIndex": "Onderwerpen",
+      "page_tagIndex": "Tags",
+      "page_privacyIndex": "Privacy",
+      "page_legalIndex": "Juridisch",
+      "page_cookieStatement": "Cookieverklaring"
+    },
+    "childCounts": {
+      "page_topicIndex": "{count, plural, one {# onderwerppagina} other {# onderwerppagina’s}}",
+      "page_tagIndex": "{count, plural, one {# tagpagina} other {# tagpagina’s}}",
+      "page_privacyIndex": "{count, plural, one {# document} other {# documenten}}",
+      "page_legalIndex": "{count, plural, one {# document} other {# documenten}}",
+      "page_landing": "{count, plural, one {# subpagina} other {# subpagina’s}}"
+    },
+    "keptUpToDate": "wordt voor je bijgehouden",
+    "locked": "Vergrendeld",
+    "guide": "Gids",
+    "addSubPage": "Subpagina toevoegen",
+    "movingHere": "Hierheen verplaatsen",
+    "showChildren": "Subpagina’s van {title} tonen",
+    "hideChildren": "Subpagina’s van {title} verbergen",
+    "note": "Home, Blog, Onderwerpen, Tags en de juridische pagina’s bestaan één keer per taal en kunnen niet worden toegevoegd of verwijderd. Sleep een pagina die je hebt toegevoegd om de volgorde te wijzigen of haar onder een andere te plaatsen.",
+    "movedUnder": "{title} verplaatst onder {parent}.",
+    "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
+    "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
+    "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
   }
 }

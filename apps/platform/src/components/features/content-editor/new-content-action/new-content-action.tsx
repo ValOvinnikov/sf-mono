@@ -1,16 +1,16 @@
 'use client';
 
 import { Menu } from '@base-ui/react/menu';
-import { useNewContentDocument } from '@platform/components/features/content-editor/content-list-view/use-new-content-document';
 import { Button } from '@platform/components/shared/button';
 import { Icon } from '@platform/components/shared/icon';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-editor';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
+import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { ICONS } from '@shinefold/config';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
