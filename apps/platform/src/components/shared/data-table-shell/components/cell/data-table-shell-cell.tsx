@@ -1,6 +1,6 @@
 'use client';
 
-import { useDataTableShellStackedColumns } from '@platform/components/shared/data-table-shell/data-table-shell-stacked-context';
+import { useDataTableShellStacked } from '@platform/components/shared/data-table-shell/data-table-shell-stacked-context';
 import { dataTableShellVariants } from '@platform/components/shared/data-table-shell/data-table-shell-variants';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -15,7 +15,7 @@ export const DataTableShellCell = ({
   column,
   children,
 }: TDataTableShellCellProps) => {
-  const stackedColumns = useDataTableShellStackedColumns();
+  const { columns: stackedColumns } = useDataTableShellStacked();
   const stackedColumn = column ? stackedColumns?.[column] : undefined;
   const phoneRole = stackedColumn?.phoneRole;
   const { cell, stackedCellLabel } = dataTableShellVariants({

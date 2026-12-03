@@ -158,7 +158,7 @@ rest of epic #8390.
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
 - `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked below `md`. Each row offers Restore and, for a viewer who can
+  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
 - An editor may move to the trash and restore; deleting for good and emptying

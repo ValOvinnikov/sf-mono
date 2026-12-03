@@ -3,9 +3,12 @@ import {
   type TDataTableShellColumnSort,
 } from '@platform/components/shared/data-table-shell/components/head-cell/data-table-shell-head-cell';
 import { DataTableShellStackedProvider } from '@platform/components/shared/data-table-shell/components/stacked-provider/data-table-shell-stacked-provider';
-import type { TDataTablePhoneRole } from '@platform/components/shared/data-table-shell/data-table-shell-stacked-context';
 import { dataTableShellVariants } from '@platform/components/shared/data-table-shell/data-table-shell-variants';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  type TDataTablePhoneRole,
+} from '@platform/constants/data-table';
 import type { TValueOf } from '@shinefold/config/utils';
 import type { ReactNode } from 'react';
 import { fromEntries } from 'remeda';
@@ -47,6 +50,9 @@ export const DataTableShellTable = <TItem,>({
         ]),
       )
     : undefined;
+  const hasPhoneTitle = columns.some(
+    ({ phoneRole }) => isStacked && phoneRole === DATA_TABLE_PHONE_ROLE.TITLE,
+  );
   const stackedRole = (role: TValueOf<typeof ARIA_ROLE>) =>
     isStacked ? role : undefined;
 
@@ -83,7 +89,9 @@ export const DataTableShellTable = <TItem,>({
           </tr>
         </thead>
         <tbody className={tbody()} role={stackedRole(ARIA_ROLE.ROWGROUP)}>
-          <DataTableShellStackedProvider columns={stackedColumns}>
+          <DataTableShellStackedProvider
+            stacked={{ columns: stackedColumns, hasPhoneTitle }}
+          >
             {items.map(renderRow)}
           </DataTableShellStackedProvider>
         </tbody>

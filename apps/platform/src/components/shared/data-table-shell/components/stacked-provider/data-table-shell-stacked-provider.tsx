@@ -2,21 +2,20 @@
 
 import {
   DataTableShellStackedContext,
-  type TDataTableShellStackedColumns,
+  type TDataTableShellStacked,
 } from '@platform/components/shared/data-table-shell/data-table-shell-stacked-context';
-import type { TMaybeUndefined } from '@shinefold/config';
 import type { ReactNode } from 'react';
 
 export type TDataTableShellStackedProviderProps = {
-  columns: TMaybeUndefined<TDataTableShellStackedColumns>;
+  stacked: TDataTableShellStacked;
   children: ReactNode;
 };
 
 export const DataTableShellStackedProvider = ({
-  columns,
+  stacked,
   children,
 }: TDataTableShellStackedProviderProps) => (
-  <DataTableShellStackedContext.Provider value={columns}>
+  <DataTableShellStackedContext.Provider value={stacked}>
     {children}
   </DataTableShellStackedContext.Provider>
 );

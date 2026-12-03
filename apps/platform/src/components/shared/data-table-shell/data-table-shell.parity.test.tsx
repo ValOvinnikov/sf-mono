@@ -20,6 +20,8 @@ const MOCK_HIDDEN = faker.lorem.words(2);
 const MOCK_OPEN = faker.lorem.word();
 const MOCK_PIN = faker.lorem.word();
 const MOCK_SEARCH = faker.lorem.word();
+const MOCK_CARD_TITLE = faker.lorem.words(2);
+const MOCK_CARD_TITLE_ID = faker.lorem.slug();
 const MOCK_COLUMN = {
   TITLE: faker.string.alpha(8),
   FIRST_DETAIL: faker.string.alpha(8),
@@ -85,6 +87,9 @@ const PhoneRowTable = ({ hasTwoActions }: { hasTwoActions: boolean }) => (
       </DataTableShell.Row>
     )}
   >
+    <DataTableShell.Title id={MOCK_CARD_TITLE_ID} count={faker.lorem.word()}>
+      {MOCK_CARD_TITLE}
+    </DataTableShell.Title>
     <DataTableShell.Toolbar>
       <input type={TEXT_INPUT_TYPE.SEARCH} aria-label={MOCK_SEARCH} />
     </DataTableShell.Toolbar>
@@ -179,7 +184,12 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
         .element()
         .getBoundingClientRect();
 
-      expect(search.bottom).toBeLessThanOrEqual(boxOf(MOCK_TITLE).top);
+      const card = page
+        .getByRole('region', { name: MOCK_CARD_TITLE })
+        .element()
+        .getBoundingClientRect();
+
+      expect(search.bottom).toBeLessThanOrEqual(card.top);
       await page.screenshot();
     },
   );
