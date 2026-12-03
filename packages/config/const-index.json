@@ -1012,6 +1012,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/image-proportion.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.SQUARE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       }
     ],
     "ROUNDED": [
@@ -1128,6 +1134,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/layout.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.WIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       },
       {
         "ref": "SEGMENTED_LAYOUT.WIDE",
@@ -12026,6 +12038,14 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "TALL": [
+      {
+        "ref": "FOCAL_POINT_PREVIEW.TALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
+      }
+    ],
     "SIDE": [
       {
         "ref": "FOCUS_RING_GROUND.SIDE",
@@ -12725,6 +12745,30 @@
     "media.upload_delete_failed": [
       {
         "ref": "MEDIA_LOG.UPLOAD_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_refused": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_failed": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.users_revalidate_failed": [
+      {
+        "ref": "MEDIA_LOG.USERS_REVALIDATE_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"

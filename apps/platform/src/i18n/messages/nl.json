@@ -3226,6 +3226,7 @@
       "UNSAVED": "Niet-opgeslagen wijzigingen",
       "SAVING": "Opslaan…",
       "SAVED": "Concept opgeslagen {time}",
+      "savedChanges": "Opgeslagen {time}",
       "FAILED": "Opslaan mislukt",
       "retry": "Opnieuw proberen"
     },
@@ -3283,6 +3284,18 @@
       "notUsedYet": "Nog niet gebruikt.",
       "deleteTitle": "\"{filename}\" verwijderen?",
       "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd."
+    },
+    "focalPoint": {
+      "label": "Focuspunt",
+      "hint": "Sleep de punt, of gebruik de pijltjestoetsen, naar wat zichtbaar moet blijven als de afbeelding wordt bijgesneden. Houd Shift ingedrukt voor grotere stappen; Home zet hem in het midden.",
+      "howItCrops": "Zo wordt bijgesneden",
+      "previews": {
+        "WIDE": "Breed",
+        "SQUARE": "Vierkant",
+        "TALL": "Hoog"
+      },
+      "roleDescription": "focuspunt",
+      "valueText": "{x}% vanaf links, {y}% vanaf boven"
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
     "trash": {
