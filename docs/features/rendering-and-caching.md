@@ -122,6 +122,7 @@ A member can see an unpublished draft on the tenant's real site through a signed
 - Service: `packages/service/src/sanity/query/isr.test.ts`.
 - Utils: `packages/utils/src/preview-token/preview-token.test.ts`.
 - Scripts: `scripts/check-revalidate-tags-sync.test.mjs`.
+- Flow specs: the `growth-en-postgres` Playwright project runs the `growth-en` specs in `apps/web/e2e`, unchanged, against a `GROWTH_EN` QA tenant on `POSTGRES` at `SMOKE_POSTGRES_URL`, so a store tenant meets the same bar as a Sanity one. While the variable is unset the project is left out of the run; see `docs/context/ci-automation.md` § "The web flow specs".
 - No stories.
 
 ## Related

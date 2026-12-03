@@ -3,6 +3,8 @@ import { SMOKE_ENV } from '@web/constants/smoke-env';
 
 const FREE_FIXTURE_SPECS = /\.free\.spec\.ts$/;
 const SMOKE_SPECS = /\.smoke\.spec\.ts$/;
+const GROWTH_EN_IGNORED_SPECS = [FREE_FIXTURE_SPECS, SMOKE_SPECS];
+const SMOKE_POSTGRES_URL = process.env[SMOKE_ENV.SMOKE_POSTGRES_URL];
 
 export default defineConfig({
   testDir: './e2e',
@@ -18,9 +20,18 @@ export default defineConfig({
   projects: [
     {
       name: 'growth-en',
-      testIgnore: [FREE_FIXTURE_SPECS, SMOKE_SPECS],
+      testIgnore: GROWTH_EN_IGNORED_SPECS,
       use: { baseURL: process.env[SMOKE_ENV.SMOKE_URL] },
     },
+    ...(SMOKE_POSTGRES_URL
+      ? [
+          {
+            name: 'growth-en-postgres',
+            testIgnore: GROWTH_EN_IGNORED_SPECS,
+            use: { baseURL: SMOKE_POSTGRES_URL },
+          },
+        ]
+      : []),
     {
       name: 'free',
       testMatch: FREE_FIXTURE_SPECS,
