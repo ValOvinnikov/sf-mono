@@ -25,7 +25,7 @@ export const mockReadPostSendStatus = (
   status: TNewsletterPostSendStatus = mockNewsletterPostSendStatus(),
 ) => vi.fn<TReadPostSendStatus>().mockResolvedValue(status);
 
-export const mockSendPostNow = () =>
+const mockSendPostNow = () =>
   vi.fn<TSendPostNow>().mockResolvedValue({ outcome: ACTION_OUTCOME.SUCCESS });
 
 export const mockUnsettledPostNewsletterActions =
