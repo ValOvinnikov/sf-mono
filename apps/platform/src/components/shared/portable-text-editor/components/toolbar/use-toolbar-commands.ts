@@ -1,3 +1,4 @@
+import { WEB_ADDRESS_LINK_ANNOTATION } from '@platform/components/shared/portable-text-editor/to-editor-nodes';
 import { useEditor } from '@portabletext/editor';
 
 export const useToolbarCommands = () => {
@@ -23,13 +24,13 @@ export const useToolbarCommands = () => {
   const addLink = (href: string) =>
     editor.send({
       type: 'annotation.add',
-      annotation: { name: 'link', value: { href } },
+      annotation: { name: WEB_ADDRESS_LINK_ANNOTATION, value: { href } },
     });
 
   const removeLink = () =>
     editor.send({
       type: 'annotation.remove',
-      annotation: { name: 'link' },
+      annotation: { name: WEB_ADDRESS_LINK_ANNOTATION },
     });
 
   return {

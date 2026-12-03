@@ -571,11 +571,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/aria-attribute` — `apps/platform/src/constants/aria-attribute.ts`
 
-- **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
+- **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
 
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
-- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`
+- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`
 
 ### `@platform/constants/asset-upload` — `apps/platform/src/constants/asset-upload.ts`
 
@@ -634,13 +634,17 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
 - **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`
 - **CONTENT_LIST_COLUMN**: `TITLE`, `STATUS`, `KIND`, `TOPIC`, `LANGUAGES`, `UPDATED`
+
+### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
+
+- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
 
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
@@ -880,6 +884,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ADMIN_INVITE_FIELD_ERROR**: `ROLE_INVALID`
 - **PLATFORM_ADMIN_LOG**: `INVITE_FAILED`=`"platform_admin.invite_failed"`, `INVITE_EMAIL_FAILED`=`"platform_admin.invite_email_failed"`, `INVITE_AUDIT_FAILED`=`"platform_admin.invite_audit_failed"`, `RESEND_FAILED`=`"platform_admin.resend_failed"`, `RESEND_EMAIL_FAILED`=`"platform_admin.resend_email_failed"`, `CANCEL_FAILED`=`"platform_admin.cancel_failed"`, `CANCEL_AUDIT_FAILED`=`"platform_admin.cancel_audit_failed"`, `REMOVE_FAILED`=`"platform_admin.remove_failed"`, `REMOVE_AUDIT_FAILED`=`"platform_admin.remove_audit_failed"`, `REMOVE_SESSIONS_FAILED`=`"platform_admin.remove_sessions_failed"`
+
+### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
+
+- **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 

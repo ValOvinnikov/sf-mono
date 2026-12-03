@@ -7,10 +7,12 @@ import {
   MOCK_SCHEDULED_AT,
   MOCK_TOPIC_ID,
   MOCK_TOPIC_TITLE,
-  mockContentListRow,
   mockLocalizedString,
 } from '@platform/testing/content-editor/fixtures';
-import { mockContentDocumentHref } from '@platform/testing/content-editor/list-fixtures';
+import {
+  mockContentDocumentHref,
+  mockContentListRow,
+} from '@platform/testing/content-editor/list-fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 
 import { toContentListRows } from './content-list-row';

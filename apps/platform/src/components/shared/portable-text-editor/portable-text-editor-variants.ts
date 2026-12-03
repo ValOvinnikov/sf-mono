@@ -3,6 +3,7 @@ import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-stat
 import {
   EDITABLE_SHELL_FOCUS_CLASSES,
   FIELD_FOCUS_CLASSES,
+  FIELD_INPUT_PADDING_CLASSES,
   FIELD_SURFACE_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
 import { INVALID_SURFACE_CLASSES } from '@platform/utils/invalid-state-classes/invalid-state-classes';
@@ -58,8 +59,17 @@ export const portableTextEditorVariants = tv({
         ],
       },
     },
+    isOneLine: {
+      true: { editable: ['min-h-0 md:min-h-0'] },
+      false: {},
+    },
   },
   compoundVariants: [
+    {
+      size: SIZE.SM,
+      isOneLine: true,
+      class: { editable: [FIELD_INPUT_PADDING_CLASSES] },
+    },
     {
       size: SIZE.MD,
       mode: CONTROL_MODE.EDITABLE,
@@ -69,6 +79,7 @@ export const portableTextEditorVariants = tv({
   defaultVariants: {
     size: SIZE.MD,
     mode: CONTROL_MODE.EDITABLE,
+    isOneLine: false,
   },
 });
 

@@ -7,6 +7,9 @@ import type {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 
+export const isErrorProblem = ({ level }: TContentProblem): boolean =>
+  level === RULE_LEVEL.ERROR;
+
 const isAtField = (
   problemPath: TContentPath,
   fieldPath: TContentPath,
@@ -24,10 +27,7 @@ export const findContentFieldProblem = (
     isAtField(path, fieldPath, isContainer),
   );
 
-  return (
-    fieldProblems.find(({ level }) => level === RULE_LEVEL.ERROR) ??
-    fieldProblems[0]
-  );
+  return fieldProblems.find(isErrorProblem) ?? fieldProblems[0];
 };
 
 export const findMemberProblem = (
@@ -35,6 +35,7 @@ export const findMemberProblem = (
   memberPath: TContentPath,
 ): TMaybeUndefined<TContentProblem> =>
   problems.find(
-    ({ path, level }) =>
-      level === RULE_LEVEL.ERROR && startsWithContentPath(path, memberPath),
+    (problem) =>
+      isErrorProblem(problem) &&
+      startsWithContentPath(problem.path, memberPath),
   );

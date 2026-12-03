@@ -24,16 +24,6 @@ export const CONTENT_SECTION = {
 
 export type TContentSection = TValueOf<typeof CONTENT_SECTION>;
 
-export const MORE_CONTENT_SECTIONS = [
-  CONTENT_SECTION.TOPICS,
-  CONTENT_SECTION.TAGS,
-  CONTENT_SECTION.PEOPLE,
-  CONTENT_SECTION.REUSABLE_BLOCKS,
-  CONTENT_SECTION.LINKS,
-  CONTENT_SECTION.SITE_DETAILS,
-  CONTENT_SECTION.TRASH,
-] as const satisfies readonly TContentSection[];
-
 export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
   MEMBERSHIP_ROLE.OWNER,
   MEMBERSHIP_ROLE.EDITOR,
@@ -125,9 +115,12 @@ export type TContentFieldLock = TValueOf<typeof CONTENT_FIELD_LOCK>;
 export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
+export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 
 export const CONTENT_EDITOR_LOG = {
+  PUBLISH_FAILED: 'content_editor.publish_failed',
+  PUBLISH_REFUSED: 'content_editor.publish_refused',
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',

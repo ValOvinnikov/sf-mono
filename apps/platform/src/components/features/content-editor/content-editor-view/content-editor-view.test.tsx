@@ -6,27 +6,59 @@ import {
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_PUBLISH_BAR_TEST_ID,
+  CONTENT_SAVE_STATUS_TEST_ID,
+  type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
+import type {
+  TPublishContent,
+  TPublishContentResult,
+} from '@platform/server/content/publish-content-result';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_UNTITLED_LINK_TITLE,
+  MOCK_NEXT_CONTENT_REVISION,
+  MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
+  mockPersonDocument,
+  mockPublishContent,
   mockSaveContentDraft,
+  mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
-import { act, customRender, screen } from '@platform/testing/custom-render';
+import {
+  act,
+  customRender,
+  screen,
+  waitFor as waitForExpect,
+  within,
+} from '@platform/testing/custom-render';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
+import { createTranslator } from 'next-intl';
 
 import { ContentEditorView } from './content-editor-view';
 
-const { saveStatus: SAVE_STATUS, status: STATUS } = messages.contentEditor;
+const {
+  saveStatus: SAVE_STATUS,
+  status: STATUS,
+  publish: PUBLISH,
+} = messages.contentEditor;
+const t = createTranslator({ locale: LOCALE_ISO_CODES.EN, messages });
+const PROBLEM_LINK_KEY = 'contentEditor.publish.problemLink';
+const TITLE_PROBLEM_LINK = t(PROBLEM_LINK_KEY, {
+  card: messages.contentModel.link.title,
+  field: messages.contentModel.link.fields.title.label,
+});
 const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
 const editorViewFaker = createMockFaker(8415);
 const MOCK_EDIT = editorViewFaker.string.alpha(1);
@@ -41,16 +73,42 @@ const SAVED_AT_TIME = new Intl.DateTimeFormat('en', HOUR_MINUTE).format(
 );
 const DRAFT_SAVED = SAVE_STATUS.SAVED.replace('{time}', SAVED_AT_TIME);
 
-const setup = customRender(ContentEditorView, {
-  document: mockLinkDocument(),
-  revision: MOCK_CONTENT_REVISION,
-  saveDraft: mockSaveContentDraft(),
-  status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+type TSetupOptions = {
+  document?: TContentDocument;
+  status?: TContentDocumentStatus;
+  saveDraft?: TSaveContentDraft;
+  publishContent?: TPublishContent;
+  archivedAt?: Date;
+};
+
+const renderView = customRender(ContentEditorView, {
+  loaded: {
+    document: mockLinkDocument(),
+    revision: MOCK_CONTENT_REVISION,
+    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  },
+  actions: {
+    saveDraft: mockSaveContentDraft(),
+    publishContent: mockPublishContent(),
+  },
   context: MOCK_CONTENT_MODEL_CONTEXT,
   references: mockContentReferences(),
   siteAddress: MOCK_TENANT_DOMAIN,
   archivedAt: undefined,
 });
+
+const setup = ({
+  document = mockLinkDocument(),
+  status = CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  saveDraft = mockSaveContentDraft(),
+  publishContent = mockPublishContent(),
+  archivedAt,
+}: TSetupOptions = {}) =>
+  renderView({
+    loaded: { document, revision: MOCK_CONTENT_REVISION, status },
+    actions: { saveDraft, publishContent },
+    archivedAt,
+  });
 
 describe(`<${ContentEditorView.name}/>`, () => {
   describe('with a titled document', () => {
@@ -114,9 +172,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await user.type(titleInput, MOCK_EDIT);
     };
 
-    const saveAnEdit = async (
-      overrides: Partial<Parameters<typeof ContentEditorView>[0]> = {},
-    ) => {
+    const saveAnEdit = async (overrides: TSetupOptions = {}) => {
       setup({ saveDraft, ...overrides });
       await typeInTitle();
       await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
@@ -141,7 +197,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
 
       it('shows the edit as unsaved until the save runs', () => {
-        const status = screen.getByRole('status');
+        const status = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
 
         expect(status).toHaveTextContent(SAVE_STATUS.UNSAVED);
         expect(saveDraft).not.toHaveBeenCalled();
@@ -169,7 +225,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
 
       it('saves the whole draft at the revision it read', () => {
-        const status = screen.getByRole('status');
+        const status = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
 
         expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
           document: EDITED_DOCUMENT,
@@ -183,7 +239,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
 
         expect(saveDraft).toHaveBeenLastCalledWith(
-          expect.objectContaining({ revision: MOCK_CONTENT_REVISION + 1 }),
+          expect.objectContaining({ revision: MOCK_NEXT_CONTENT_REVISION }),
         );
       });
     });
@@ -202,7 +258,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await act(async () => {
         finishFirstSave({
           outcome: ACTION_OUTCOME.SUCCESS,
-          revision: MOCK_CONTENT_REVISION + 1,
+          revision: MOCK_NEXT_CONTENT_REVISION,
         });
       });
 
@@ -211,7 +267,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         document: mockLinkDocument({
           title: `${MOCK_LINK_TITLE}${MOCK_EDIT}${MOCK_EDIT}`,
         }),
-        revision: MOCK_CONTENT_REVISION + 1,
+        revision: MOCK_NEXT_CONTENT_REVISION,
       });
     });
 
@@ -235,7 +291,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
 
       it('says it couldn’t save and offers Retry', () => {
-        const status = screen.getByRole('status');
+        const status = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
         const retryButton = screen.getByRole('button', {
           name: SAVE_STATUS.retry,
         });
@@ -247,7 +303,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       it('retries by itself and saves', async () => {
         await waitFor(CONTENT_DRAFT_RETRY_DELAYS_MS[0]);
 
-        const status = screen.getByRole('status');
+        const status = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
         expect(saveDraft).toHaveBeenCalledTimes(2);
         expect(status).toHaveTextContent(DRAFT_SAVED);
       });
@@ -272,7 +328,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
       await waitFor(CONTENT_DRAFT_RETRY_DELAYS_MS[0]);
 
-      const status = screen.getByRole('status');
+      const status = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
       expect(saveDraft).toHaveBeenCalledTimes(1);
       expect(status).toHaveTextContent(SAVE_STATUS.FAILED);
     });
@@ -303,6 +359,218 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
 
       expect(saveDraft).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('publishing', () => {
+    let user: UserEvent;
+    let publishContent: ReturnType<typeof mockPublishContent>;
+
+    const publishButton = (name = PUBLISH.publishAction) => {
+      const [button] = screen.getAllByRole('button', { name });
+      return button!;
+    };
+
+    const failWith = (problems = [mockContentProblem(['title'])]) =>
+      publishContent.mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.INVALID,
+        problems,
+      });
+
+    const publishDraft = async (overrides: TSetupOptions = {}) => {
+      const view = setup({
+        publishContent,
+        status: CONTENT_DOCUMENT_STATUS.DRAFT,
+        ...overrides,
+      });
+      await user.click(publishButton());
+      return view;
+    };
+
+    beforeEach(() => {
+      user = userEvent.setup();
+      publishContent = mockPublishContent();
+    });
+
+    describe('a valid draft', () => {
+      beforeEach(async () => {
+        await publishDraft();
+      });
+
+      it('publishes at the revision the editor read', () => {
+        expect(publishContent).toHaveBeenCalledExactlyOnceWith({
+          revision: MOCK_CONTENT_REVISION,
+        });
+      });
+
+      it('says it is published and shows the Published badge', async () => {
+        const toast = await screen.findByText(PUBLISH.publishedToast);
+        const badge = screen.getByText(STATUS.PUBLISHED);
+
+        expect(toast).toBeVisible();
+        expect(badge).toBeInTheDocument();
+      });
+    });
+
+    it('publishes from the phone publish bar the same way', async () => {
+      setup({ publishContent, status: CONTENT_DOCUMENT_STATUS.DRAFT });
+      const publishBar = screen.getByTestId(CONTENT_PUBLISH_BAR_TEST_ID);
+
+      const barPublish = within(publishBar).getByRole('button', {
+        name: PUBLISH.publishAction,
+      });
+
+      await user.click(barPublish);
+
+      expect(publishContent).toHaveBeenCalledTimes(1);
+    });
+
+    it('offers nothing to publish when there is no draft', async () => {
+      setup({ publishContent });
+
+      const nothingToPublish = publishButton(PUBLISH.nothingToPublish);
+
+      await user.click(nothingToPublish);
+
+      expect(publishContent).not.toHaveBeenCalled();
+    });
+
+    it('keeps Publish from publishing on an archived site', async () => {
+      await publishDraft({ archivedAt: new Date(0) });
+
+      expect(publishContent).not.toHaveBeenCalled();
+    });
+
+    it('saves the last edit before publishing it', async () => {
+      const saveDraft = mockSaveContentDraft();
+      setup({ publishContent, saveDraft });
+      const titleInput = screen.getByRole('textbox', TITLE_NAME);
+      await user.type(titleInput, MOCK_EDIT);
+
+      await user.click(publishButton());
+
+      expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+        document: EDITED_DOCUMENT,
+        revision: MOCK_CONTENT_REVISION,
+      });
+      expect(publishContent).toHaveBeenCalledExactlyOnceWith({
+        revision: MOCK_NEXT_CONTENT_REVISION,
+      });
+    });
+
+    describe('with an edit typed while the publish is pending', () => {
+      let saveDraft: ReturnType<typeof mockSaveContentDraft>;
+      let unmount: () => void;
+      let finishPublish: (result: TPublishContentResult) => void;
+
+      const publishReturns = () =>
+        act(async () => {
+          finishPublish({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            revision: MOCK_NEXT_CONTENT_REVISION,
+          });
+        });
+
+      beforeEach(async () => {
+        const pending = Promise.withResolvers<TPublishContentResult>();
+        finishPublish = pending.resolve;
+        publishContent.mockReturnValueOnce(pending.promise);
+        saveDraft = mockSaveContentDraft();
+        ({ unmount } = await publishDraft({ saveDraft }));
+        const titleInput = screen.getByRole('textbox', TITLE_NAME);
+        await user.type(titleInput, MOCK_EDIT);
+      });
+
+      it('saves it at the revision the publish returns', async () => {
+        await user.tab();
+        const savesWhilePublishing = saveDraft.mock.calls.length;
+
+        await publishReturns();
+
+        expect(savesWhilePublishing).toBe(0);
+        expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+          document: EDITED_DOCUMENT,
+          revision: MOCK_NEXT_CONTENT_REVISION,
+        });
+      });
+
+      it('still saves it when the editor closes before the publish returns', async () => {
+        act(unmount);
+
+        await publishReturns();
+
+        expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+          document: EDITED_DOCUMENT,
+          revision: MOCK_NEXT_CONTENT_REVISION,
+        });
+      });
+    });
+
+    it('says it couldn’t publish when the publish fails', async () => {
+      publishContent.mockRejectedValueOnce(new Error());
+
+      await publishDraft();
+
+      const toast = await screen.findByText(PUBLISH.failed);
+      expect(toast).toBeVisible();
+    });
+
+    describe('a draft with a missing required value', () => {
+      beforeEach(async () => {
+        failWith();
+        await publishDraft({
+          document: mockLinkDocument({ title: undefined }),
+        });
+      });
+
+      it('lists the problem by its field', () => {
+        const dialog = screen.getByRole('alertdialog', {
+          name: t('contentEditor.publish.problemsTitle', { count: 1 }),
+        });
+        const link = within(dialog).getByRole('button', {
+          name: TITLE_PROBLEM_LINK,
+        });
+
+        expect(link).toBeInTheDocument();
+        expect(dialog).toHaveTextContent(messages.contentModel.rules.REQUIRED);
+      });
+
+      it('puts the cursor in the field when the problem is chosen', async () => {
+        const link = screen.getByRole('button', { name: TITLE_PROBLEM_LINK });
+        await user.click(link);
+
+        const titleInput = await screen.findByRole('textbox', TITLE_NAME);
+        await waitForExpect(() => expect(titleInput).toHaveFocus());
+        const dialog = screen.queryByRole('alertdialog');
+        expect(dialog).not.toBeInTheDocument();
+      });
+    });
+
+    it('opens a list member to put the cursor in its field', async () => {
+      const profile = mockSocialProfile();
+      failWith([
+        mockContentProblem([
+          ...MOCK_SOCIAL_LINKS_PATH,
+          { _key: String(profile._key) },
+          'platform',
+        ]),
+      ]);
+      await publishDraft({
+        document: mockPersonDocument({ socialLinks: [profile] }),
+      });
+
+      const { socialProfile } = messages.contentModel;
+      const link = screen.getByRole('button', {
+        name: t(PROBLEM_LINK_KEY, {
+          card: messages.contentModel.person.title,
+          field: socialProfile.fields.platform.label,
+        }),
+      });
+
+      await user.click(link);
+
+      const [firstPlatform] = screen.getAllByRole('radio');
+      await waitForExpect(() => expect(firstPlatform).toHaveFocus());
     });
   });
 });

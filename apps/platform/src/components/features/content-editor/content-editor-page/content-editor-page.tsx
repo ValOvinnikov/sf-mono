@@ -4,6 +4,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-editor';
+import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -26,31 +27,34 @@ export const ContentEditorPage = async ({
   documentId,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
-  const [{ document, revision, status, referencedDocuments }, context] =
-    await Promise.all([
-      loadContentEditorDocument(id, section, documentId).then(
-        async (entry) => ({
-          ...entry,
-          referencedDocuments: await loadReferencedDocuments(
-            tenant,
-            entry.document,
-          ),
-        }),
+  const [{ loaded, referencedDocuments }, context] = await Promise.all([
+    loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
+      loaded: entry,
+      referencedDocuments: await loadReferencedDocuments(
+        tenant,
+        entry.document,
       ),
-      buildContentModelContext(tenant),
-    ]);
+    })),
+    buildContentModelContext(tenant),
+  ]);
   const EditorView = EDITOR_VIEWS[CONTENT_SECTION_EDITORS[section].view];
 
   return (
     <EditorView
-      document={document}
-      revision={revision}
-      status={status}
+      loaded={loaded}
+      actions={{
+        saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
+        publishContent: publishContentAction.bind(
+          null,
+          id,
+          section,
+          documentId,
+        ),
+      }}
       context={context}
       references={{ tenantId: id, documents: referencedDocuments }}
       siteAddress={primaryDomain}
       archivedAt={archivedAt}
-      saveDraft={saveContentDraftAction.bind(null, id, section, documentId)}
     />
   );
 };
