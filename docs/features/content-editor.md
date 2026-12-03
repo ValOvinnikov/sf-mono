@@ -130,7 +130,11 @@ of epic #8390.
   page's ancestors, and the `/<lang>/` segment of a page in a non-default
   language. No editable section has a slug field yet.
 - The validation context comes from the tenant on the server
-  (`server/content-editor/build-content-model-context.ts`).
+  (`server/content-editor/build-content-model-context.ts`). Its optional
+  `documents` are the ones validation can see: a reference to one of them whose
+  type its field's `to` does not list is a `MEMBER_TYPE_DECLARED` problem on
+  that field, and a reference to a document outside the list is not checked.
+  The platform's context passes no documents today.
 
 ### Copy
 
