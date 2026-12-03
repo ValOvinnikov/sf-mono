@@ -22,12 +22,18 @@ import {
   isFieldReadOnly,
   readLocalizedValue,
   readObject,
+  type TContentPath,
   type TContentProblem,
   type TField,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { useContentDocumentForm } from './content-document-form-provider';
+
+const CONTAINER_KINDS: readonly TContentFieldKind[] = [
+  CONTENT_FIELD_KIND.GROUP,
+  CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS,
+];
 
 export type TContentFieldState = {
   at: TContentFieldAt;
@@ -43,12 +49,13 @@ export type TContentFieldState = {
 };
 
 export const useContentField = (
-  path: readonly string[],
+  path: TContentPath,
 ): TMaybeUndefined<TContentFieldState> => {
   const form = useContentDocumentForm();
   const { document, context, language, archivedNoticeId } = form;
   const type = findContentType(document._type);
-  const at = type && 'fields' in type ? contentFieldAt(type, path) : undefined;
+  const at =
+    type && 'fields' in type ? contentFieldAt(type, path, document) : undefined;
 
   if (!at) {
     return undefined;
@@ -84,7 +91,7 @@ export const useContentField = (
       ? findContentFieldProblem(
           form.problems,
           path,
-          kind === CONTENT_FIELD_KIND.GROUP,
+          CONTAINER_KINDS.includes(kind),
         )
       : undefined,
     leave: () => form.markFieldLeft(path),

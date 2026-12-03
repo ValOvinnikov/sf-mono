@@ -50,7 +50,7 @@ export const accordionVariants = tv({
         trigger: [
           'min-h-11 gap-3 rounded-platform-control px-2.5 py-3',
           'hover:bg-platform-surface-2',
-          'max-md:min-h-[52px] max-md:gap-2.5 max-md:rounded-none max-md:px-1 max-md:py-2',
+          'max-md:min-h-platform-row max-md:gap-2.5 max-md:rounded-none max-md:px-1 max-md:py-2',
           focusRingClasses(FOCUS_RING_GROUND.SURFACE),
         ],
         panel: ['bg-platform-surface-2'],
@@ -59,7 +59,7 @@ export const accordionVariants = tv({
       [ACCORDION_VARIANT.ROW]: {
         item: ['relative border-t border-platform-line-2'],
         trigger: [
-          'min-h-[52px] gap-3 px-4 font-normal focus-visible:rounded-platform-control max-lg:min-h-14',
+          'min-h-platform-row gap-3 px-4 font-normal focus-visible:rounded-platform-control max-lg:min-h-14',
           'hover:bg-platform-hover-tint',
           insetFocusRingClasses(FOCUS_RING_GROUND.SURFACE),
         ],

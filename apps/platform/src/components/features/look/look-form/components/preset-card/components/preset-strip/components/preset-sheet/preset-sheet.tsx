@@ -73,20 +73,19 @@ export const PresetSheet = <TId extends string>({
         <Drawer.Viewport className={viewport()}>
           <Drawer.Popup
             initialFocus={listRef}
-            aria-modal="true"
+            aria-modal={true}
             className={popup()}
           >
-            <div className={handle()} aria-hidden="true" />
+            <div className={handle()} aria-hidden={true} />
             <div className={header()}>
               <Drawer.Title id={titleId} className={title()}>
                 {t('choosePreset')}
               </Drawer.Title>
               <IconSoloButton
                 ariaLabel={t('close')}
-                tooltip={t('close')}
+                tooltip={{ isEndAligned: true }}
                 icon={ICONS.X}
                 onClick={() => setIsOpen(false)}
-                isTooltipEndAligned={true}
                 className={close()}
               />
             </div>

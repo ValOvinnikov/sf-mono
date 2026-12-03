@@ -6,11 +6,15 @@ import {
 import { isOneOf } from '@shinefold/utils/primitives';
 import { keys } from 'remeda';
 
+export const isEditableContentSection = (
+  section: string,
+): section is TEditableContentSection =>
+  isOneOf(keys(CONTENT_SECTION_EDITORS), section);
+
 export const isContentDocumentSection = (
   section: string,
 ): section is Exclude<
   TEditableContentSection,
   typeof CONTENT_SECTION.SITE_DETAILS
 > =>
-  section !== CONTENT_SECTION.SITE_DETAILS &&
-  isOneOf(keys(CONTENT_SECTION_EDITORS), section);
+  section !== CONTENT_SECTION.SITE_DETAILS && isEditableContentSection(section);

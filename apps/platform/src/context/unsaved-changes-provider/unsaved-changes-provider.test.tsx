@@ -74,6 +74,13 @@ describe(useInterceptNavigation, () => {
 describe(`<${UnsavedChangesProvider.name}/>`, () => {
   let user: UserEvent;
 
+  const leaveWith = async (guard: TUnsavedChangesGuard) => {
+    setup({ guard });
+    const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
+
+    await user.click(link);
+  };
+
   beforeEach(() => {
     user = userEvent.setup();
   });
@@ -94,9 +101,7 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
 
     beforeEach(async () => {
       guard = mockGuard();
-      setup({ guard });
-      const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
-      await user.click(link);
+      await leaveWith(guard);
     });
 
     it('asks before an in-app link navigates', () => {
@@ -146,9 +151,7 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
   });
 
   it('stays on the page when Save and leave fails to save', async () => {
-    setup({ guard: mockGuard({ save: vi.fn().mockResolvedValue(false) }) });
-    const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
-    await user.click(link);
+    await leaveWith(mockGuard({ save: vi.fn().mockResolvedValue(false) }));
     const dialog = screen.getByRole('alertdialog');
     const saveButton = screen.getByRole('button', { name: t('saveAndLeave') });
 
@@ -159,15 +162,12 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
   });
 
   it('names the changes per language when the page gives a breakdown', async () => {
-    setup({
-      guard: mockGuard({
+    await leaveWith(
+      mockGuard({
         changeCount: MOCK_CHANGE_COUNT,
         changesByLanguage: MOCK_LANGUAGES,
       }),
-    });
-    const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
-
-    await user.click(link);
+    );
 
     const dialog = screen.getByRole('alertdialog');
     expect(dialog).toHaveAccessibleDescription(
@@ -177,5 +177,29 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
         languages: MOCK_LANGUAGES_SUMMARY,
       }),
     );
+  });
+
+  describe('with a save to finish before leaving', () => {
+    it('saves, then navigates without asking', async () => {
+      const saveBeforeLeaving = vi.fn().mockResolvedValue(true);
+      await leaveWith(mockGuard({ saveBeforeLeaving }));
+
+      await waitFor(() => expect(push).toHaveBeenCalledWith(MOCK_HREF));
+      const dialog = screen.queryByRole('alertdialog');
+      expect(saveBeforeLeaving).toHaveBeenCalledTimes(1);
+      expect(dialog).not.toBeInTheDocument();
+    });
+
+    it('asks before leaving when that save fails', async () => {
+      await leaveWith(
+        mockGuard({ saveBeforeLeaving: vi.fn().mockResolvedValue(false) }),
+      );
+
+      const dialog = await screen.findByRole('alertdialog', {
+        name: t('title'),
+      });
+      expect(dialog).toBeInTheDocument();
+      expect(push).not.toHaveBeenCalled();
+    });
   });
 });

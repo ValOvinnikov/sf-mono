@@ -35,8 +35,11 @@ const MOCK_ACCESS = {
   describedBy: undefined,
 };
 
+const MOCK_FIELD = displayModeField();
+
 const setup = customRender(ChoiceTilesField, {
-  field: displayModeField(),
+  path: [MOCK_FIELD.name],
+  field: MOCK_FIELD,
   value: DISPLAY_MODE.GRID,
   onChange: vi.fn(),
   copy: MOCK_COPY,

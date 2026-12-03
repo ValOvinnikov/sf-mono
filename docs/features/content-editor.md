@@ -66,10 +66,45 @@ of epic #8390.
   is a document path under Site details or Trash.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds three slots that render
-  nothing yet: the save status, More actions and Publish. Below `md` the
+  copy) or Changed (both). Its actions row holds the save status, then two
+  slots that render nothing yet: More actions and Publish. Below `md` the
   Publish slot moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
+
+### Saving
+
+Drafts save themselves; Publish is the only explicit act.
+
+- `useDraftAutosave` (`content-document-form/use-draft-autosave.ts`) saves 1
+  second after the last change (`CONTENT_DRAFT_SAVE_DELAY_MS`), and at once
+  when a field is left. One save is in flight at a time; changes made during
+  it go in the next one.
+- Each save sends the whole draft and the revision the editor last read to
+  `saveContentDraftAction` (`server/content/save-content-draft-action.ts`),
+  which checks the draft's `_id` is the route's and its `_type` belongs to the
+  section, refuses an archived site, and writes only at that revision. The
+  content rules are not checked on save: an invalid draft is a fine draft.
+- The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
+  "Couldn't save" with Retry, in a polite live region. After the first save a
+  Published document shows Changed; a Draft stays Draft.
+- A failed save retries after 2, 5 and 15 seconds
+  (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
+  Retry, the next change, or the browser's `online` event.
+- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`
+  or `ARCHIVED` cannot succeed, so it is never retried and later changes do
+  not save until Retry; the action logs each one as
+  `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
+  The refusals live in `constants/content-draft-save.ts`.
+- A save refused as `CHANGED_ELSEWHERE` (someone saved a later revision)
+  stops saving; the refusal carries the saver's name, time and revision, and
+  is held on the form for the "changed elsewhere" dialog.
+- Leaving: an in-app link first finishes the pending save through the
+  unsaved-changes guard's `saveBeforeLeaving`, and opens `LeavePageDialog`
+  only if that save fails, or straight away once a save has failed or the
+  draft changed elsewhere. Leaving any other way (Back, a plain link) sends
+  the pending save as the editor closes. Closing the tab with anything unsaved
+  shows the browser's leave prompt.
+- An archived site never saves.
 
 ### The form engine
 
@@ -101,10 +136,10 @@ of epic #8390.
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
-  number, URL, switch, dropdown, radio, segmented and tile choices, date, and
-  the address field for a slug, and rich text. Reference, both kinds of list,
-  image and code show locked with "You can edit this here soon." until their
-  own tickets.
+  number, URL, switch, dropdown, radio, segmented and tile choices, date, the
+  sortable list for an array of objects, the address field for a slug, and
+  rich text. Reference, a list of references, image and code show locked with
+  "You can edit this here soon." until their own tickets.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
   (`paragraphText`, `listedText`, `headingText`, …) or inline on an object (a
@@ -139,6 +174,9 @@ of epic #8390.
   ISO string of the chosen local moment; a day chosen without a time is kept at
   00:00. The hint names the editor's time zone ("Times are in {zone}."), read
   from `Intl` on the client, and an optional filled field offers "Clear".
+- A field path may step into an array member by its `_key`
+  (`['socialLinks', { _key }, 'platform']`), so a member's fields render
+  through `ContentField` like any other.
 - The address field (`content-editor/fields/address-field/`) tidies what is
   typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
   when the slug names a `source` (the source field's default-language value),
@@ -148,6 +186,34 @@ of epic #8390.
   address shows the prefix alone. Not in the prefix yet: a nested landing
   page's ancestors, and the `/<lang>/` segment of a page in a non-default
   language. No editable section has a slug field yet.
+
+### The sortable list
+
+`fields/sortable-list-field/`, rendered by `field-kinds/array-of-objects-field/`
+for an array whose every member type is an object.
+
+- Each member is a row in a `ul`: a grip "Reorder {title}", its title (the
+  type's preview field, else its first text field, else the type's title), its
+  kind or problem on the right, and an `XS` Edit. Edit opens the member's form
+  in place, labelled by the row title, and reads Close; one row is open at a
+  time. Remove sits in the open form's foot and asks nothing.
+- "Add {item}" is a dashed row at the end that appends a member with a new
+  `_key` and opens it; a list with several member types offers them in a menu.
+  At the list's `max` rule Add is locked with "You can add up to {max}.";
+  below its `min` the list shows its problem.
+- A closed member with an error is marked in `platform-bad` and its Edit reads
+  Fix, which opens it with every problem inside shown at once.
+- A list inside a member is indented under a rule, with "Add an item under
+  {title}" as a link; a list nested deeper shows locked.
+- Reordering: drag the grip (a placeholder holds the drop position); or press
+  Space or Enter on the grip to pick the row up, Up and Down to move it, Space
+  or Enter to drop and Escape to put it back. Below `md` there is no grip and
+  each row has Move up and Move down, disabled at the ends; an open row closes
+  with ×.
+- Every reorder step is announced through the editor's one polite live region
+  (`shared/live-region/`, mounted by `ContentDocumentFormProvider`).
+  `shared/sortable-rows/` holds the drag and keyboard reordering apart from
+  any form, for a page tree to reuse.
 - The validation context comes from the tenant on the server
   (`server/content-editor/build-content-model-context.ts`).
 
@@ -242,6 +308,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-more-view/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
@@ -250,8 +317,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the editor routes and view, the form
-engine's behaviour and the catalogue's completeness, and the media upload's
-token route, record action and client hook.
+engine's behaviour, autosave and the save action, the catalogue's
+completeness, and the media upload's token route, record action and client
+hook.
 
 ## Related
 

@@ -103,7 +103,7 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
         messages.contentDocumentForm.comingSoon,
       );
 
-      expect(lockedNotes).toHaveLength(3);
+      expect(lockedNotes).toHaveLength(2);
     });
 
     it('edits a person’s bio as rich text', () => {
