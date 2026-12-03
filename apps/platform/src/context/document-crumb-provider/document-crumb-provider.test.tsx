@@ -1,37 +1,21 @@
 import { faker } from '@faker-js/faker';
+import type { TDocumentCrumb } from '@platform/context/document-crumb-provider';
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
-import { adminRoutes } from '@platform/utils/routes/routes';
-
 import {
-  type TDocumentCrumb,
-  useDocumentCrumb,
-  useSupplyDocumentCrumb,
-} from './document-crumb-provider';
+  DocumentCrumbReader,
+  DocumentCrumbSupplier,
+  MOCK_CRUMB_TEST_ID,
+} from '@platform/testing/document-crumb/document-crumb-harness';
+import { adminRoutes } from '@platform/utils/routes/routes';
 
 faker.seed(8737);
 
-const CRUMB_TEST_ID = 'document-crumb';
 const MOCK_CRUMB: TDocumentCrumb = {
+  documentId: faker.string.uuid(),
   title: faker.lorem.words(3),
   listHref: adminRoutes.dashboard(),
 };
 const MOCK_RETYPED_TITLE = faker.lorem.words(2);
-
-const Supplier = (crumb: TDocumentCrumb) => {
-  useSupplyDocumentCrumb(crumb);
-
-  return null;
-};
-
-const Reader = () => {
-  const crumb = useDocumentCrumb();
-
-  return (
-    <span data-testid={CRUMB_TEST_ID} data-href={crumb?.listHref}>
-      {crumb?.title}
-    </span>
-  );
-};
 
 const Harness = ({
   crumb,
@@ -41,8 +25,8 @@ const Harness = ({
   isEditing: boolean;
 }) => (
   <>
-    {isEditing && <Supplier {...crumb} />}
-    <Reader />
+    {isEditing && <DocumentCrumbSupplier {...crumb} />}
+    <DocumentCrumbReader />
   </>
 );
 
@@ -53,7 +37,7 @@ describe('DocumentCrumbProvider', () => {
   it('hands the breadcrumb the title and list address an editor supplies', () => {
     setup();
 
-    const crumb = screen.getByTestId(CRUMB_TEST_ID);
+    const crumb = screen.getByTestId(MOCK_CRUMB_TEST_ID);
 
     expect(crumb).toHaveTextContent(MOCK_CRUMB.title);
     expect(crumb).toHaveAttribute('data-href', MOCK_CRUMB.listHref);
@@ -74,14 +58,14 @@ describe('DocumentCrumbProvider', () => {
         />,
       );
 
-      const crumb = screen.getByTestId(CRUMB_TEST_ID);
+      const crumb = screen.getByTestId(MOCK_CRUMB_TEST_ID);
       expect(crumb).toHaveTextContent(MOCK_RETYPED_TITLE);
     });
 
     it('forgets the crumb once the editor closes', () => {
       rerender(<Harness crumb={MOCK_CRUMB} isEditing={false} />);
 
-      const crumb = screen.getByTestId(CRUMB_TEST_ID);
+      const crumb = screen.getByTestId(MOCK_CRUMB_TEST_ID);
       expect(crumb).toBeEmptyDOMElement();
     });
   });

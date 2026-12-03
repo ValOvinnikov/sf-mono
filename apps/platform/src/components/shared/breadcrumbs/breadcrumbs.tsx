@@ -44,9 +44,9 @@ export const Breadcrumbs = ({ items, ariaLabel }: TBreadcrumbsProps) => {
           });
 
           return (
-            <li key={label} className={item()}>
+            <li key={index} className={item()}>
               {index > 0 && (
-                <span aria-hidden="true" className={sep()}>
+                <span aria-hidden={true} className={sep()}>
                   ›
                 </span>
               )}

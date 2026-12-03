@@ -71,7 +71,9 @@ export const contentCrumbs = ({
   const sectionCrumbs: TBreadcrumbItem[] = isKnownSection
     ? sectionTrail(
         contentSectionName(tContentEditor, section),
-        documentId ? document : undefined,
+        document && documentId === encodeURIComponent(document.documentId)
+          ? document
+          : undefined,
       )
     : [];
 

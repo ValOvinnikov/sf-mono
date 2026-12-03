@@ -1,22 +1,22 @@
 import { faker } from '@faker-js/faker';
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { useDocumentCrumb } from '@platform/context/document-crumb-provider';
+import {
+  CONTENT_SECTION,
+  type TContentSection,
+} from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
-import { customRender, screen } from '@platform/testing/custom-render';
+import {
+  customRender,
+  renderWithIntl,
+  screen,
+} from '@platform/testing/custom-render';
+import { DocumentCrumbSupplier } from '@platform/testing/document-crumb/document-crumb-harness';
 import { mockDashboardStudioInnerPath } from '@platform/testing/layout/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
 import { DashboardBreadcrumb } from './dashboard-breadcrumb';
 
 vi.mock('@platform/i18n/navigation');
-vi.mock(
-  '@platform/context/document-crumb-provider',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    useDocumentCrumb: vi.fn(),
-  }),
-);
 
 faker.seed(2406);
 
@@ -26,6 +26,7 @@ const MOCK_PAGES_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.PAGES);
 const MOCK_PAGES_NAME = messages.contentEditor.sections.pages.name;
 const MOCK_LINKS_NAME = messages.contentEditor.sections.links.name;
 const MOCK_DOCUMENT_ID = faker.string.uuid();
+const MOCK_OTHER_DOCUMENT_ID = faker.string.uuid();
 const MOCK_DOCUMENT_TITLE = faker.lorem.words(3);
 const MOCK_LINKS_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.LINKS);
 const MOCK_LEFT_LIST_HREF = `${MOCK_LINKS_PATHNAME}?${faker.lorem.slug()}`;
@@ -168,18 +169,28 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
   });
 
   describe('in a document’s editor', () => {
-    it('links More and the list it was opened from, then names the document', () => {
-      vi.mocked(usePathname).mockReturnValueOnce(
-        adminRoutes.dashboardContentDocument(
-          CONTENT_SECTION.LINKS,
-          MOCK_DOCUMENT_ID,
-        ),
+    const setupEditor = (
+      section: TContentSection,
+      listHref: string,
+      openDocumentId = MOCK_DOCUMENT_ID,
+    ) => {
+      vi.mocked(usePathname).mockReturnValue(
+        adminRoutes.dashboardContentDocument(section, openDocumentId),
       );
-      vi.mocked(useDocumentCrumb).mockReturnValueOnce({
-        title: MOCK_DOCUMENT_TITLE,
-        listHref: MOCK_LEFT_LIST_HREF,
-      });
-      setup();
+      renderWithIntl(
+        <>
+          <DocumentCrumbSupplier
+            documentId={MOCK_DOCUMENT_ID}
+            title={MOCK_DOCUMENT_TITLE}
+            listHref={listHref}
+          />
+          <DashboardBreadcrumb />
+        </>,
+      );
+    };
+
+    it('links More and the list it was opened from, then names the document', () => {
+      setupEditor(CONTENT_SECTION.LINKS, MOCK_LEFT_LIST_HREF);
 
       const moreLink = screen.getByRole('link', { name: more });
       const linksLink = screen.getByRole('link', { name: MOCK_LINKS_NAME });
@@ -191,17 +202,7 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
     });
 
     it('links Pages to its tree without More', () => {
-      vi.mocked(usePathname).mockReturnValueOnce(
-        adminRoutes.dashboardContentDocument(
-          CONTENT_SECTION.PAGES,
-          MOCK_DOCUMENT_ID,
-        ),
-      );
-      vi.mocked(useDocumentCrumb).mockReturnValueOnce({
-        title: MOCK_DOCUMENT_TITLE,
-        listHref: MOCK_PAGES_PATHNAME,
-      });
-      setup();
+      setupEditor(CONTENT_SECTION.PAGES, MOCK_PAGES_PATHNAME);
 
       const pagesLink = screen.getByRole('link', { name: MOCK_PAGES_NAME });
       const documentItem = screen.getByText(MOCK_DOCUMENT_TITLE);
@@ -210,6 +211,18 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
       expect(pagesLink).toHaveAttribute('href', MOCK_PAGES_PATHNAME);
       expect(documentItem).toBeVisible();
       expect(moreItem).not.toBeInTheDocument();
+    });
+
+    it('ignores a crumb another document left behind', () => {
+      setupEditor(
+        CONTENT_SECTION.LINKS,
+        MOCK_LEFT_LIST_HREF,
+        MOCK_OTHER_DOCUMENT_ID,
+      );
+
+      const documentItem = screen.queryByText(MOCK_DOCUMENT_TITLE);
+
+      expect(documentItem).not.toBeInTheDocument();
     });
   });
 });

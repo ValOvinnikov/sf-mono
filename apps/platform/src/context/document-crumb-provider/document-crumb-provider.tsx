@@ -5,6 +5,7 @@ import type { IWithChildren } from '@shinefold/config/react';
 import { createContext, useContext, useEffect, useState } from 'react';
 
 export type TDocumentCrumb = {
+  documentId: string;
   title: string;
   listHref: string;
 };
@@ -32,12 +33,16 @@ export const DocumentCrumbProvider = ({ children }: IWithChildren) => {
 export const useDocumentCrumb = (): TMaybeUndefined<TDocumentCrumb> =>
   useContext(DocumentCrumbContext).crumb;
 
-export const useSupplyDocumentCrumb = ({ title, listHref }: TDocumentCrumb) => {
+export const useSupplyDocumentCrumb = ({
+  documentId,
+  title,
+  listHref,
+}: TDocumentCrumb) => {
   const { setCrumb } = useContext(DocumentCrumbContext);
 
   useEffect(() => {
-    setCrumb({ title, listHref });
-  }, [setCrumb, title, listHref]);
+    setCrumb({ documentId, title, listHref });
+  }, [setCrumb, documentId, title, listHref]);
 
   useEffect(() => () => setCrumb(undefined), [setCrumb]);
 };

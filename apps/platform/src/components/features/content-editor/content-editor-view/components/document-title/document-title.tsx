@@ -12,7 +12,7 @@ export const DocumentTitle = ({ listHref }: TDocumentTitleProps) => {
   const { document, language } = useContentDocumentForm();
   const title = useContentDocumentTitle(document, language);
 
-  useSupplyDocumentCrumb({ title, listHref });
+  useSupplyDocumentCrumb({ documentId: document._id, title, listHref });
 
   return title;
 };
