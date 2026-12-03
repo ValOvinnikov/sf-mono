@@ -1,22 +1,15 @@
 import {
   ASIDE_KIND,
+  ASIDE_SUMMARY_WORD_COUNT,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 import { SITE_MESSAGES } from '@shinefold/config/voice';
 import { paragraphTextSchema } from '@shinefold/studio/schema-types/portable-text/paragraph-text/paragraph-text';
 import { toPlainText } from '@shinefold/studio/schema-types/portable-text/to-plain-text/to-plain-text';
 import type { TTextBlock } from '@shinefold/utils/portable-text';
-import { isOneOf } from '@shinefold/utils/primitives';
+import { isOneOf, toExcerpt } from '@shinefold/utils/primitives';
 import { MessageSquareText } from 'lucide-react';
 import { defineField, defineType } from 'sanity';
-
-const excerpt = (text: string, wordCount = 12) => {
-  const words = text.split(/\s+/).filter(Boolean);
-
-  return words.length > wordCount
-    ? `${words.slice(0, wordCount).join(' ')}…`
-    : words.join(' ');
-};
 
 export const asideSchema = defineType({
   name: PORTABLE_TEXT_BLOCK_TYPE.ASIDE,
@@ -56,7 +49,9 @@ export const asideSchema = defineType({
         title: isOneOf(Object.values(ASIDE_KIND), kind)
           ? SITE_MESSAGES.blogPostPage.asideKind[kind]
           : 'Unknown',
-        subtitle: body ? excerpt(toPlainText(body)) : '',
+        subtitle: body
+          ? toExcerpt(toPlainText(body), ASIDE_SUMMARY_WORD_COUNT)
+          : '',
       };
     },
   },

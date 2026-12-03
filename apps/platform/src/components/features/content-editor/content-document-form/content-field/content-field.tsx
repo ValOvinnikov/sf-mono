@@ -28,6 +28,7 @@ export type TContentFieldProps = {
   group?: TGroupHeading;
   hint?: string;
   lockReason?: TMaybeUndefined<string>;
+  onChange?: (value: unknown) => void;
 };
 
 export const ContentField = ({
@@ -36,6 +37,7 @@ export const ContentField = ({
   group,
   hint,
   lockReason: callerLockReason,
+  onChange,
 }: TContentFieldProps) => {
   const state = useContentField(path);
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
@@ -90,7 +92,7 @@ export const ContentField = ({
         path={path}
         field={valueField}
         value={value}
-        onChange={setValue}
+        onChange={onChange ?? setValue}
         copy={{
           ...copy,
           hint: hint ?? copy.hint,

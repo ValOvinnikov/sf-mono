@@ -514,7 +514,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
 
-        expect(option).toHaveTextContent(cookieListCopy.name);
+        expect(option).toHaveTextContent(insertCopy.kinds.aside.name);
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -527,7 +527,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 1 }));
+        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
       });
 
       it('inserts the selected option in place of the / on Enter', async () => {
@@ -535,7 +535,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
         await waitFor(() => {
           expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: COOKIE_LIST }),
+            expect.objectContaining({ _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE }),
           ]);
         });
       });
