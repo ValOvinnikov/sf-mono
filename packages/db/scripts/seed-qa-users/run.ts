@@ -5,6 +5,7 @@ import { assertDevelopmentDatabase } from '../lib/development-database';
 import { requireEnv } from '../lib/require-env';
 import { runIfEntrypoint } from '../lib/run-if-entrypoint';
 
+import { POSTGRES_TENANT_FLAG, TENANT_FLAG } from './flags';
 import { SEED_QA_USERS_TOOL as TOOL } from './qa-users';
 import { resetSitelessQaSession } from './reset-siteless-qa-user';
 import {
@@ -14,9 +15,6 @@ import {
 import { runContentCeilingFill } from './run-content-ceiling-fill';
 import { runSitelessOnly } from './run-siteless-only';
 import { seedQaUsers } from './seed-qa-users';
-
-const TENANT_FLAG = '--tenant=';
-const POSTGRES_TENANT_FLAG = '--postgres-tenant=';
 
 function readTenantDomains(argv: string[]): string[] {
   const domains = argv

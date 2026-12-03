@@ -1,13 +1,20 @@
+import {
+  FILL_FLAG,
+  POSTGRES_TENANT_FLAG,
+  REMOVE_FILL_FLAG,
+  SITELESS_ONLY_FLAG,
+  TENANT_FLAG,
+} from './flags';
 import { resetSitelessQaSession } from './reset-siteless-qa-user';
-import { runSitelessOnly, SITELESS_ONLY_FLAG } from './run-siteless-only';
+import { runSitelessOnly } from './run-siteless-only';
 
 vi.mock('./reset-siteless-qa-user');
 
-const MOCK_TENANT_FLAG = '--tenant=a.test';
+const MOCK_DOMAIN = 'a.test';
 
 describe(runSitelessOnly, () => {
   it('leaves every other mode to run when the flag is absent', async () => {
-    expect(await runSitelessOnly([MOCK_TENANT_FLAG])).toBe(false);
+    expect(await runSitelessOnly([`${TENANT_FLAG}${MOCK_DOMAIN}`])).toBe(false);
 
     expect(resetSitelessQaSession).not.toHaveBeenCalled();
   });
@@ -20,12 +27,11 @@ describe(runSitelessOnly, () => {
     expect(resetSitelessQaSession).toHaveBeenCalledOnce();
   });
 
-  it.each([
-    MOCK_TENANT_FLAG,
-    '--postgres-tenant=a.test',
-    '--fill-ceiling=a.test',
-    '--remove-ceiling-fill=a.test',
-  ])(
+  it.each(
+    [TENANT_FLAG, POSTGRES_TENANT_FLAG, FILL_FLAG, REMOVE_FILL_FLAG].map(
+      (flag) => `${flag}${MOCK_DOMAIN}`,
+    ),
+  )(
     'refuses to combine the flag with %s and resets nothing',
     async (otherFlag) => {
       await expect(

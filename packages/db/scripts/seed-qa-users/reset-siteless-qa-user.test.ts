@@ -1,6 +1,7 @@
 import { AUTH_APP } from '@shinefold/config/constants';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
+import { MOCK_DEPROVISION_REQUIRED_ENV_VARS } from '@shinefold/db/testing/deprovision-tenant/fixtures';
 import { insertTestMember } from '@shinefold/db/testing/memberships/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
@@ -28,15 +29,10 @@ function stubDatabaseEnv(databaseHost: string): void {
   vi.stubEnv('DEVELOPMENT_DB_HOST', MOCK_DEVELOPMENT_DB_HOST);
 }
 
-const DEPROVISION_ENV = {
-  SANITY_MANAGEMENT_TOKEN: 'sanity-token',
-  VERCEL_TOKEN: 'vercel-token',
-  VERCEL_PROJECT_ID_WEB: 'web-project',
-  TENANT_ROOT_DOMAIN: 'example.test',
-};
-
 function stubDeprovisionEnv(isSet: boolean): void {
-  for (const [name, value] of Object.entries(DEPROVISION_ENV)) {
+  for (const [name, value] of Object.entries(
+    MOCK_DEPROVISION_REQUIRED_ENV_VARS,
+  )) {
     vi.stubEnv(name, isSet ? value : undefined);
   }
 }
