@@ -3318,7 +3318,8 @@
       "usedOn": "Verwendet auf",
       "notUsedYet": "Noch nicht verwendet.",
       "deleteTitle": "„{filename}“ löschen?",
-      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden."
+      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden.",
+      "usesUnavailable": "Wo dieses Bild verwendet wird, konnte nicht geprüft werden. Lade die Seite neu, um es noch einmal zu versuchen."
     },
     "focalPoint": {
       "label": "Fokuspunkt",

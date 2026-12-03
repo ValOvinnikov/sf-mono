@@ -790,7 +790,9 @@ grid or the panel.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
   `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
-  under the actions as its description. Otherwise `ConfirmDialog` asks
+  under the actions as its description; while the uses could not be read it
+  is disabled the same way, described "Couldn't check where this image is
+  used. Reload to try again." Otherwise `ConfirmDialog` asks
   "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
   `moveAssetToTrashAction` (the content gate; refuses an archived site;
   `REFUSED` with the count when the image came into use meanwhile) moves it

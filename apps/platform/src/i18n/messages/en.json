@@ -3318,7 +3318,8 @@
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
       "deleteTitle": "Delete \"{filename}\"?",
-      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted."
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
+      "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
     "focalPoint": {
       "label": "Focal point",
