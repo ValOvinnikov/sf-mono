@@ -5,6 +5,7 @@ export const USAGE_METER = {
   EMAILS: 'EMAILS',
   SEATS: 'SEATS',
   LANGUAGES: 'LANGUAGES',
+  STORAGE: 'STORAGE',
 } as const;
 
 export type TUsageMeter = TValueOf<typeof USAGE_METER>;
@@ -23,4 +24,4 @@ export const USAGE_LOG = {
 
 export const USAGE_NEAR_PERCENT = 80;
 
-export const USAGE_CARD_ROW_COUNT = 4;
+export const USAGE_CARD_ROW_COUNT = 5;

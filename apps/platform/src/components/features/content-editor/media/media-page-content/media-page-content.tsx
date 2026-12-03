@@ -1,6 +1,8 @@
 import { MediaDetailPanel } from '@platform/components/features/content-editor/media/media-detail-panel';
 import { MediaView } from '@platform/components/features/content-editor/media/media-view';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import type { TPlatformViewer } from '@platform/server/auth/platform-viewer';
+import { canOfferUpgrade } from '@platform/server/billing/can-offer-upgrade';
 import { listAssetUsersAction } from '@platform/server/content/media/list-asset-users-action';
 import { loadMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
@@ -15,12 +17,14 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 
 export type TMediaPageContentProps = {
   tenant: TPlatformTenant;
+  viewer: TPlatformViewer;
   listQuery: TMediaListQuery;
   sectionPath: TContentSectionPath;
 };
 
 export const MediaPageContent = async ({
   tenant,
+  viewer,
   listQuery,
   sectionPath,
 }: TMediaPageContentProps) => {
@@ -42,6 +46,7 @@ export const MediaPageContent = async ({
       listQuery={listQuery}
       basePath={basePath}
       archivedAt={tenant.archivedAt}
+      canUpgrade={canOfferUpgrade(tenant, viewer)}
       panel={
         openImage && (
           <MediaDetailPanel

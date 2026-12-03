@@ -9,24 +9,34 @@ import { useRevealFocus } from '@platform/components/features/content-editor/con
 import { useSwitchReveal } from '@platform/components/features/content-editor/content-document-form/use-switch-reveal';
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import {
+  isFieldLabelHidden,
+  shownFields,
+  type TGroupHeading,
+} from '@platform/utils/group-field-label/group-field-label';
 import type { TContentPath } from '@shinefold/config/content-model';
-import { hasLength } from '@shinefold/utils/primitives';
+import {
+  hasArrayGotMultipleItems,
+  hasLength,
+} from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 export type TContentFieldProps = {
   path: TContentPath;
   isUnderItsSwitch?: boolean;
+  group?: TGroupHeading;
 };
 
 export const ContentField = ({
   path,
   isUnderItsSwitch = false,
+  group,
 }: TContentFieldProps) => {
   const state = useContentField(path);
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
   const copy = useContentFieldCopy(state);
   const t = useTranslations('contentDocumentForm');
-  const { readOnlyNoticeId } = useContentDocumentForm();
+  const { readOnlyNoticeId, document, context } = useContentDocumentForm();
   const revealId = useRevealFocus(path);
 
   if (
@@ -43,11 +53,24 @@ export const ContentField = ({
   const lockReason = lock && t(`lock.${lock}`);
 
   if (kind === CONTENT_FIELD_KIND.GROUP) {
+    const fields = getGroupFields(at.field)?.fields ?? [];
+    const heading = {
+      label: copy.label,
+      isOnlyShownField: !hasArrayGotMultipleItems(
+        shownFields(fields, { document, value, context }),
+      ),
+    };
+
     return (
       <div id={revealId}>
-        <ContentFieldGroup copy={copy} lockReason={lockReason} onLeave={leave}>
-          {getGroupFields(at.field)?.fields.map(({ name }) => (
-            <ContentField key={name} path={[...path, name]} />
+        <ContentFieldGroup
+          copy={copy}
+          lockReason={lockReason}
+          onLeave={leave}
+          isNested={hasArrayGotMultipleItems(path)}
+        >
+          {fields.map(({ name }) => (
+            <ContentField key={name} path={[...path, name]} group={heading} />
           ))}
         </ContentFieldGroup>
       </div>
@@ -63,7 +86,7 @@ export const ContentField = ({
         field={valueField}
         value={value}
         onChange={setValue}
-        copy={copy}
+        copy={{ ...copy, isLabelHidden: isFieldLabelHidden(copy.label, group) }}
         access={{ isReadOnly, lockReason, describedBy: readOnlyNoticeId }}
         dependentFields={
           hasLength(dependents)

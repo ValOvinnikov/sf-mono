@@ -17,15 +17,17 @@ import {
   MEDIA_PANEL_WIDTH_PX,
   MEDIA_UPLOAD_INPUT_TEST_ID,
 } from '@platform/constants/media';
+import { USAGE_LEVEL } from '@platform/constants/usage';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
   mediaGridHref,
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
+import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
 import { ICONS } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import type { CSSProperties, ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 
 import { StorageCard } from './components/storage-card';
 import { mediaViewVariants } from './media-view-variants';
@@ -36,6 +38,7 @@ export type TMediaViewProps = {
   listQuery: TMediaListQuery;
   basePath: string;
   archivedAt: TMaybeUndefined<Date>;
+  canUpgrade: boolean;
   panel?: ReactNode;
 };
 
@@ -44,12 +47,23 @@ export const MediaView = ({
   listQuery,
   basePath,
   archivedAt,
+  canUpgrade,
   panel,
 }: TMediaViewProps) => {
   const t = useTranslations('contentEditor.media');
-  const { tiles, total, totalPages, uploadLimits } = library;
+  const storageNoteId = useId();
+  const { tiles, total, totalPages, storage, uploadLimits } = library;
+  const storageSummary = toUsageSummary({
+    used: storage.usedBytes,
+    allowance: storage.allowanceBytes,
+  });
+  const isStorageFull = storageSummary.level === USAGE_LEVEL.FULL;
   const { gridUpload, chooseFiles, inputRef, handleChosen } =
-    useMediaViewUpload(uploadLimits);
+    useMediaViewUpload(uploadLimits, {
+      isStorageFull,
+      storageNoteId,
+      canUpgrade,
+    });
   const hasPanel = Boolean(panel);
   const { columns, gridColumn, panelColumn, backLink } = mediaViewVariants({
     hasPanel,
@@ -68,6 +82,8 @@ export const MediaView = ({
             <Button
               variant={BUTTON_VARIANT.PRIMARY}
               focusGround={FOCUS_RING_GROUND.BG}
+              isAriaDisabled={isStorageFull}
+              aria-describedby={isStorageFull ? storageNoteId : undefined}
               onClick={chooseFiles}
             >
               <Icon name={ICONS.UPLOAD} size={ICON_SIZE.XL} />
@@ -77,7 +93,12 @@ export const MediaView = ({
         }
       />
       {archivedAt && <ArchivedTenantNotice archivedAt={archivedAt} />}
-      <StorageCard />
+      <StorageCard
+        storage={storage}
+        summary={storageSummary}
+        canUpgrade={canUpgrade}
+        noteId={storageNoteId}
+      />
       <div className={columns()} style={columnsStyle}>
         <div className={gridColumn()}>
           <Card>

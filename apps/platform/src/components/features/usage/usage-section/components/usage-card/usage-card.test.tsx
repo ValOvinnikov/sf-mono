@@ -5,6 +5,10 @@ import { loadUsageMeters } from '@platform/server/usage/load-usage-meters';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
+import {
+  MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+  MOCK_MEDIA_STORAGE_USED_BYTES,
+} from '@platform/testing/media/storage';
 import { mockTenant } from '@platform/testing/tenants/fixtures';
 import { MOCK_MARKETING_SITE_URL } from '@platform/testing/tenants/tenant-identity';
 import {
@@ -16,6 +20,7 @@ import {
   MOCK_USAGE_USED,
   mockUsageMeterRow,
 } from '@platform/testing/usage/fixtures';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { LOCALE_ISO_CODES, pricingPageUrl } from '@shinefold/config';
 import { TENANT_PLAN } from '@shinefold/config/constants';
@@ -146,6 +151,39 @@ describe(`<${UsageCard.name}/>`, () => {
       String(MOCK_USAGE_ALLOWANCE),
     );
     expect(note).toBeVisible();
+  });
+
+  it('shows image storage in bytes with a link to Media', async () => {
+    const media = adminRoutes.dashboardMedia();
+    vi.mocked(loadUsageMeters).mockResolvedValue([
+      mockUsageMeterRow({
+        meter: USAGE_METER.STORAGE,
+        reading: {
+          used: MOCK_MEDIA_STORAGE_USED_BYTES,
+          allowance: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
+        },
+        isMonthly: false,
+        href: media,
+      }),
+    ]);
+
+    await setup();
+
+    const label = t(`labels.${USAGE_METER.STORAGE}`);
+    const used = screen.getByText(
+      formatByteSize(MOCK_MEDIA_STORAGE_USED_BYTES),
+    );
+    const meter = screen.getByRole('meter', { name: label });
+    const link = screen.getByRole('link', {
+      name: t(`links.${USAGE_METER.STORAGE}`),
+    });
+
+    expect(used).toBeVisible();
+    expect(meter).toHaveAttribute(
+      ARIA_ATTRIBUTE.VALUEMAX,
+      String(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES),
+    );
+    expect(link).toHaveAttribute('href', media);
   });
 
   it('shows the failed state for a row whose read failed and keeps the others', async () => {

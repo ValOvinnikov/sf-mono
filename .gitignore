@@ -49,6 +49,7 @@ apps/web/contrast/.baseline-parts/
 # Playwright (apps/platform)
 apps/platform/playwright-report/
 apps/platform/test-results/
+apps/platform/parity-report/
 
 # Deployment
 .vercel/

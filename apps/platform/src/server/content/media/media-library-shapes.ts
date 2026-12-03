@@ -38,6 +38,11 @@ export type TMediaUploadLimits = {
   remainingBytes: number;
 };
 
+export type TMediaStorage = {
+  usedBytes: number;
+  allowanceBytes: number;
+};
+
 export const toMediaTile = ({
   id,
   url,

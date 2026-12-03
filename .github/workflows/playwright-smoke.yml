@@ -3,6 +3,8 @@ name: Playwright Smoke
 # Dispatch-only: there is no per-PR preview deploy to smoke, and every step is
 # skipped until the repo Variable SMOKE_URL names a live origin. SMOKE_URL and
 # SMOKE_FREE_URL must name the GROWTH_EN and FREE QA fixture hosts.
+# SMOKE_POSTGRES_URL names the Postgres-backed GROWTH_EN QA host; its project
+# is skipped while the variable is empty.
 on:
   workflow_dispatch:
 
@@ -23,6 +25,7 @@ jobs:
       NODE_VERSION: '24'
       SMOKE_URL: ${{ vars.SMOKE_URL }}
       SMOKE_FREE_URL: ${{ vars.SMOKE_FREE_URL }}
+      SMOKE_POSTGRES_URL: ${{ vars.SMOKE_POSTGRES_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

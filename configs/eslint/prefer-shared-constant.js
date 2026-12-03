@@ -53,6 +53,12 @@ const MODULE_PATH_CALLEES = new Set([
   'importMock',
   'resolve',
 ]);
+const SANITY_SCHEMA_CALLEES = new Set([
+  'defineField',
+  'defineType',
+  'defineArrayMember',
+]);
+const SANITY_SCHEMA_TYPE_KEY = 'type';
 const MAX_LISTED_CONSTS = 3;
 
 const readIndex = () => {
@@ -157,12 +163,31 @@ const isSpiedMethodName = (node) => {
   );
 };
 
+const isSanitySchemaType = (node) => {
+  const { parent } = node;
+  if (
+    parent.type !== 'Property' ||
+    parent.value !== node ||
+    parent.computed ||
+    (parent.key.name ?? parent.key.value) !== SANITY_SCHEMA_TYPE_KEY
+  ) {
+    return false;
+  }
+  const call = parent.parent.parent;
+  return (
+    call?.type === 'CallExpression' &&
+    call.arguments.includes(parent.parent) &&
+    SANITY_SCHEMA_CALLEES.has(calleeName(call.callee))
+  );
+};
+
 const isExemptString = (node) =>
   isStandardVocabulary(node) ||
   node.parent.type === 'ExpressionStatement' ||
   isModulePath(node) ||
   isAttributeName(node) ||
   isSpiedMethodName(node) ||
+  isSanitySchemaType(node) ||
   isKey(node) ||
   isClassString(node) ||
   isJsxChild(node);

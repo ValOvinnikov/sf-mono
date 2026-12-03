@@ -7,9 +7,11 @@ import {
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_PUBLISH_BAR_TEST_ID,
+  CONTENT_SECTION,
   CONTENT_SAVE_STATUS_TEST_ID,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
+import { useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import type {
   TPublishContent,
@@ -46,6 +48,7 @@ import {
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -53,6 +56,8 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
 
 import { ContentEditorView } from './content-editor-view';
+
+vi.mock('@platform/i18n/base-navigation');
 
 const {
   saveStatus: SAVE_STATUS,
@@ -81,6 +86,12 @@ const SAVED_AT_TIME = new Intl.DateTimeFormat('en', HOUR_MINUTE).format(
   MOCK_SAVE_TIME,
 );
 const DRAFT_SAVED = SAVE_STATUS.SAVED.replace('{time}', SAVED_AT_TIME);
+const MOCK_BACK = {
+  href: `${adminRoutes.dashboardContent(CONTENT_SECTION.LINKS)}?${editorViewFaker.lorem.slug()}`,
+  label: messages.contentEditor.sections.links.name,
+};
+const LEAVE_DIALOG_NAME = { name: messages.leavePageDialog.title };
+const { push } = vi.mocked(useRouter)();
 
 type TSetupOptions = {
   document?: TContentDocument;
@@ -104,6 +115,7 @@ const renderView = customRender(ContentEditorView, {
   references: mockContentReferences(),
   site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
   archivedAt: undefined,
+  back: MOCK_BACK,
 });
 
 const setup = ({
@@ -132,6 +144,12 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
 
       expect(title).toBeInTheDocument();
+    });
+
+    it('links back to the list it was opened from', () => {
+      const backLink = screen.getByRole('link', { name: MOCK_BACK.label });
+
+      expect(backLink).toHaveAttribute('href', MOCK_BACK.href);
     });
 
     it('keeps a publish bar for phones', () => {
@@ -374,6 +392,20 @@ describe(`<${ContentEditorView.name}/>`, () => {
         expect(status).toHaveTextContent(DRAFT_SAVED);
       });
 
+      it('warns before going back to the list while it still can’t save', async () => {
+        saveDraft.mockRejectedValue(new Error());
+        const backLink = screen.getByRole('link', { name: MOCK_BACK.label });
+
+        await user.click(backLink);
+
+        const dialog = await screen.findByRole(
+          'alertdialog',
+          LEAVE_DIALOG_NAME,
+        );
+        expect(dialog).toBeVisible();
+        expect(push).not.toHaveBeenCalled();
+      });
+
       it('saves again on Retry', async () => {
         const retryButton = screen.getByRole('button', {
           name: SAVE_STATUS.retry,
@@ -383,6 +415,17 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
         expect(saveDraft).toHaveBeenCalledTimes(2);
       });
+    });
+
+    it('goes back to the list without a warning once the draft is saved', async () => {
+      await saveAnEdit();
+      const backLink = screen.getByRole('link', { name: MOCK_BACK.label });
+
+      await user.click(backLink);
+
+      const dialog = screen.queryByRole('alertdialog', LEAVE_DIALOG_NAME);
+      expect(dialog).not.toBeInTheDocument();
+      expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_BACK.href);
     });
 
     it('keeps a draft that can never save from being retried', async () => {

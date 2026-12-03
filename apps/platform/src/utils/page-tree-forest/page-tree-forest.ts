@@ -7,9 +7,11 @@ export type TPageTreeInput = Omit<TPageTreeRow, 'address' | 'children'> & {
   slug: TMaybeUndefined<string>;
 };
 
+export type TLandingPathRow = Pick<TPageTreeInput, 'id' | 'parentId' | 'slug'>;
+
 const isInParentLoop = (
-  row: TPageTreeInput,
-  rowsById: Record<string, TPageTreeInput>,
+  row: TLandingPathRow,
+  rowsById: Record<string, TLandingPathRow>,
 ): boolean => {
   const seen = new Set<string>();
   let parentId = row.parentId;
@@ -24,16 +26,16 @@ const isInParentLoop = (
 };
 
 const placedParentId = (
-  row: TPageTreeInput,
-  rowsById: Record<string, TPageTreeInput>,
+  row: TLandingPathRow,
+  rowsById: Record<string, TLandingPathRow>,
 ): TMaybeNull<string> =>
   row.parentId && rowsById[row.parentId] && !isInParentLoop(row, rowsById)
     ? row.parentId
     : null;
 
-const landingPath = (
-  row: TPageTreeInput,
-  rowsById: Record<string, TPageTreeInput>,
+export const landingPath = (
+  row: TLandingPathRow,
+  rowsById: Record<string, TLandingPathRow>,
 ): TMaybeUndefined<string> => {
   const parentId = placedParentId(row, rowsById);
   const parent = parentId ? rowsById[parentId] : undefined;

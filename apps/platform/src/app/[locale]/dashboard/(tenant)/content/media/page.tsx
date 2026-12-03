@@ -17,13 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DashboardMediaPage({ searchParams }: TProps) {
-  const [{ tenant }, params] = await Promise.all([
+  const [{ tenant, viewer }, params] = await Promise.all([
     requireDashboardContentEditor(),
     searchParams,
   ]);
 
   return MediaPageContent({
     tenant,
+    viewer,
     listQuery: parseMediaListQuery(params),
     sectionPath: adminRoutes.dashboardContent,
   });

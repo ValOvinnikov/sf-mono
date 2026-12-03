@@ -1,3 +1,4 @@
+import { DocumentCrumbProvider } from '@platform/context/document-crumb-provider';
 import { ToastProvider } from '@platform/context/toast-provider';
 import { UnsavedChangesProvider } from '@platform/context/unsaved-changes-provider';
 import messages from '@platform/i18n/messages/en.json';
@@ -28,7 +29,9 @@ export const AppProviders = ({ children }: { children: ReactNode }) => (
     onError={throwIntlError}
   >
     <ToastProvider>
-      <UnsavedChangesProvider>{children}</UnsavedChangesProvider>
+      <UnsavedChangesProvider>
+        <DocumentCrumbProvider>{children}</DocumentCrumbProvider>
+      </UnsavedChangesProvider>
     </ToastProvider>
   </NextIntlClientProvider>
 );

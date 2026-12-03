@@ -1,8 +1,8 @@
 'use client';
 
-import type { TMediaUploadItem } from '@platform/components/features/content-editor/media/use-media-upload-items';
 import { Pagination } from '@platform/components/shared/pagination';
 import { Text } from '@platform/components/shared/text';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { MEDIA_PAGE_SIZE, MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
 import {
@@ -20,16 +20,9 @@ import { MediaGridToolbar } from './components/media-grid-toolbar';
 import { MediaImageTile } from './components/media-image-tile';
 import { MediaUploadAnnouncer } from './components/media-upload-announcer';
 import { MediaUploadTile } from './components/media-upload-tile';
+import type { TMediaGridUpload } from './media-grid-upload';
 import { mediaGridVariants } from './media-grid-variants';
 import { useMediaGridDrop } from './use-media-grid-drop';
-
-export type TMediaGridUpload = {
-  uploads: TMediaUploadItem[];
-  uploadLimitBytes: number;
-  onFiles: (files: File[]) => void;
-  onChoose: () => void;
-  onDismiss: (id: string) => void;
-};
 
 export type TMediaGridProps = {
   tiles: TMediaTile[];
@@ -98,12 +91,14 @@ export const MediaGrid = ({
         </div>
       )}
       <div className={dropArea()} {...dropHandlers}>
-        <ul role="list" className={tilesClass()}>
+        <ul role={ARIA_ROLE.LIST} className={tilesClass()}>
           {upload && (
             <li>
               <MediaDropTile
                 uploadLimitBytes={upload.uploadLimitBytes}
                 isDragging={isDragging}
+                isStorageFull={upload.isStorageFull}
+                storageNoteId={upload.storageNoteId}
                 onChoose={upload.onChoose}
               />
             </li>
@@ -113,6 +108,7 @@ export const MediaGrid = ({
               <MediaUploadTile
                 key={item.id}
                 upload={item}
+                canUpgrade={upload.canUpgrade}
                 onDismiss={upload.onDismiss}
               />
             ))}

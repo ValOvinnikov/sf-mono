@@ -1,0 +1,20 @@
+@import '../../../index.css';
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../../config/font-loaders/fonts/inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../config/font-loaders/fonts/jetbrains-mono.woff2')
+    format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+}
+
+body {
+  @apply bg-platform-bg font-platform text-platform-14 text-platform-text;
+}

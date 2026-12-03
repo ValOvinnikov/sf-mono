@@ -6,6 +6,7 @@ import type { TFieldKindProps } from '@platform/components/features/content-edit
 import { SortableListField } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { countMemberSegments } from '@platform/utils/content-path/content-path';
 import { listMemberTypes } from '@platform/utils/list-members/list-members';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 
 const MAX_LIST_DEPTH = 1;
 
@@ -17,7 +18,12 @@ export const ArrayOfObjectsField = (props: TFieldKindProps) => {
   }
 
   return (
-    <ContentFieldGroup copy={copy} lockReason={access.lockReason} isList={true}>
+    <ContentFieldGroup
+      copy={copy}
+      lockReason={access.lockReason}
+      isList={true}
+      isNested={hasArrayGotMultipleItems(path)}
+    >
       <SortableListField
         path={path}
         field={field}
