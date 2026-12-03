@@ -20,7 +20,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { countBlockWords, hasBlockText } from '@shinefold/utils/portable-text';
 import { isString } from '@shinefold/utils/primitives';
 
-export type TPostSummaryAllowance = { left: number; total: number };
+type TPostSummaryAllowance = { left: number; total: number };
 
 export type TPostSummaryRead = {
   summary: TPostSummary;
