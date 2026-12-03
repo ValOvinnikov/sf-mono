@@ -26,6 +26,6 @@ export default async function DashboardMediaPage({ searchParams }: TProps) {
     tenant,
     viewer,
     listQuery: parseMediaListQuery(params),
-    basePath: adminRoutes.dashboardMedia(),
+    sectionPath: adminRoutes.dashboardContent,
   });
 }

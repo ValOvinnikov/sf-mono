@@ -1,0 +1,31 @@
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
+import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
+import { TENANT_REFUSAL } from '@platform/constants/tenant';
+import type { TValueOf } from '@shinefold/config/utils';
+
+export const CONTENT_TRASH_REFUSAL = {
+  NOT_FOUND: TENANT_REFUSAL.NOT_FOUND,
+  ARCHIVED: TENANT_REFUSAL.ARCHIVED,
+  NOT_ALLOWED: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+} as const;
+
+export type TContentTrashRefusal = TValueOf<typeof CONTENT_TRASH_REFUSAL>;
+
+export const CONTENT_TRASH_LOG = {
+  MOVE_FAILED: 'content_trash.move_failed',
+  RESTORE_FAILED: 'content_trash.restore_failed',
+  DELETE_FOREVER_FAILED: 'content_trash.delete_forever_failed',
+  EMPTY_FAILED: 'content_trash.empty_failed',
+} as const;
+
+export const CONTENT_TRASH_COLUMN = {
+  ITEM: 'ITEM',
+  KIND: 'KIND',
+  DELETED: 'DELETED',
+  KEPT_FOR: 'KEPT_FOR',
+  ACTIONS: DATA_TABLE_COLUMN.ACTIONS,
+} as const;
+
+export const CONTENT_TRASH_WARNING_DAYS = 3;
+
+export const CONTENT_TRASH_HEADING_ID = 'content-trash-heading';
