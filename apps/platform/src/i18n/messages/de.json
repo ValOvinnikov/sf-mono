@@ -3261,9 +3261,20 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Hochgeladen",
       "uploadedBy": "{date}, von {name}",
-      "backToMedia": "Zurück zu Medien"
+      "backToMedia": "Zurück zu Medien",
+      "usedOn": "Verwendet auf",
+      "notUsedYet": "Noch nicht verwendet.",
+      "deleteTitle": "„{filename}“ löschen?",
+      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden."
     },
-    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
+    "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "trash": {
+      "deleteButton": "Löschen",
+      "deleting": "Wird gelöscht…",
+      "restorable": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
+      "moved": "In den Papierkorb verschoben.",
+      "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
+    }
   },
   "contentList": {
     "searchLabel": "Suchen",

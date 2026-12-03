@@ -3261,9 +3261,20 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Subida",
       "uploadedBy": "{date}, por {name}",
-      "backToMedia": "Volver a Multimedia"
+      "backToMedia": "Volver a Multimedia",
+      "usedOn": "Se usa en",
+      "notUsedYet": "Aún no se usa.",
+      "deleteTitle": "¿Eliminar «{filename}»?",
+      "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar."
     },
-    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar."
+    "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "trash": {
+      "deleteButton": "Eliminar",
+      "deleting": "Eliminando…",
+      "restorable": "Puedes restaurarlo desde la Papelera durante 30 días.",
+      "moved": "Movido a la Papelera.",
+      "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",

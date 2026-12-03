@@ -10782,6 +10782,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-export",
         "file": "apps/platform/src/constants/content-export.ts"
+      },
+      {
+        "ref": "INPUT_TYPE.FILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/input-type",
+        "file": "apps/platform/src/constants/input-type.ts"
       }
     ],
     "data.ndjson": [
@@ -12639,6 +12645,22 @@
     "media.upload_delete_failed": [
       {
         "ref": "MEDIA_LOG.UPLOAD_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.uses_failed": [
+      {
+        "ref": "MEDIA_LOG.USES_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.trash_failed": [
+      {
+        "ref": "MEDIA_LOG.TRASH_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"

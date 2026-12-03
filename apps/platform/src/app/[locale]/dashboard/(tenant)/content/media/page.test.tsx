@@ -1,5 +1,7 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { requireDashboardContentEditor } from '@platform/server/auth/require-content-editor';
+import { listAssetUsersAction } from '@platform/server/content/media/list-asset-users-action';
 import { loadMediaLibrary } from '@platform/server/content/media/load-media-library';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import {
@@ -8,6 +10,7 @@ import {
   mockMediaListQuery,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
+import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
@@ -22,12 +25,16 @@ vi.mock('@platform/server/auth/require-content-editor', () => ({
 vi.mock('@platform/server/content/media/load-media-library', () => ({
   loadMediaLibrary: vi.fn(),
 }));
+vi.mock('@platform/server/content/media/list-asset-users-action', () => ({
+  listAssetUsersAction: vi.fn(),
+}));
 
 const { title, detailsLabel } = messages.contentEditor.media;
 const MOCK_CONTEXT = mockContentEditorContext();
 const MOCK_TILE = mockMediaTile();
 const MOCK_OPEN_IMAGE = mockMediaImageDetails({ id: MOCK_TILE.id });
 const MOCK_LIBRARY = mockMediaLibrary({ tiles: [MOCK_TILE] });
+const MOCK_USE = mockMediaImageUse();
 
 const setup = customRenderAsync(DashboardMediaPage, {
   searchParams: Promise.resolve({ sort: MEDIA_SORT.NAME, image: MOCK_TILE.id }),
@@ -37,6 +44,13 @@ describe(`<${DashboardMediaPage.name}/>`, () => {
   beforeEach(() => {
     vi.mocked(requireDashboardContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(loadMediaLibrary).mockResolvedValue(MOCK_LIBRARY);
+    vi.mocked(listAssetUsersAction).mockResolvedValue([
+      {
+        id: MOCK_USE.id,
+        title: MOCK_USE.title,
+        section: CONTENT_SECTION.POSTS,
+      },
+    ]);
   });
 
   it('404s whoever the content gate turns away', async () => {
@@ -85,7 +99,13 @@ describe(`<${DashboardMediaPage.name}/>`, () => {
     await setup();
 
     const panel = screen.getByRole('complementary', { name: detailsLabel });
+    const useLink = screen.getByRole('link', { name: MOCK_USE.title });
 
     expect(panel).toBeInTheDocument();
+    expect(listAssetUsersAction).toHaveBeenCalledWith(
+      MOCK_CONTEXT.tenant.id,
+      MOCK_TILE.id,
+    );
+    expect(useLink).toHaveAttribute('href', MOCK_USE.href);
   });
 });

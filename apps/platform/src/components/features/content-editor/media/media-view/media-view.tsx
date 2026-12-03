@@ -11,6 +11,7 @@ import { PageStack } from '@platform/components/shared/page-stack';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
+import { INPUT_TYPE } from '@platform/constants/input-type';
 import {
   ACCEPTED_MEDIA_TYPES,
   MEDIA_PANEL_WIDTH_PX,
@@ -18,7 +19,7 @@ import {
 } from '@platform/constants/media';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
-  mediaListHref,
+  mediaGridHref,
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import { ICONS } from '@shinefold/config';
@@ -95,7 +96,7 @@ export const MediaView = ({
         {hasPanel && (
           <div className={panelColumn()}>
             <BackLink
-              href={mediaListHref(basePath, { ...listQuery, image: undefined })}
+              href={mediaGridHref(basePath, listQuery)}
               className={backLink()}
             >
               {t('backToMedia')}
@@ -107,7 +108,7 @@ export const MediaView = ({
       {gridUpload && (
         <input
           ref={inputRef}
-          type="file"
+          type={INPUT_TYPE.FILE}
           multiple={true}
           accept={ACCEPTED_MEDIA_TYPES.join(',')}
           hidden={true}

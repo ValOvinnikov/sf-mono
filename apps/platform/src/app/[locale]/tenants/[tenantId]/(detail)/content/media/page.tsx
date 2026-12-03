@@ -27,6 +27,6 @@ export default async function TenantMediaPage({
   return MediaPageContent({
     tenant,
     listQuery: parseMediaListQuery(query),
-    basePath: adminRoutes.tenantMedia(tenantId),
+    sectionPath: (section) => adminRoutes.tenantContent(tenantId, section),
   });
 }

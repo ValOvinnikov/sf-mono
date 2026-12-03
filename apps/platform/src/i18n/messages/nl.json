@@ -3261,9 +3261,20 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Geüpload",
       "uploadedBy": "{date}, door {name}",
-      "backToMedia": "Terug naar Media"
+      "backToMedia": "Terug naar Media",
+      "usedOn": "Gebruikt op",
+      "notUsedYet": "Nog niet gebruikt.",
+      "deleteTitle": "\"{filename}\" verwijderen?",
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina's}}, dus het kan niet worden verwijderd."
     },
-    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken."
+    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
+    "trash": {
+      "deleteButton": "Verwijderen",
+      "deleting": "Verwijderen…",
+      "restorable": "Je kunt het 30 dagen lang terugzetten vanuit de Prullenbak.",
+      "moved": "Naar de Prullenbak verplaatst.",
+      "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
+    }
   },
   "contentList": {
     "searchLabel": "Zoeken",
