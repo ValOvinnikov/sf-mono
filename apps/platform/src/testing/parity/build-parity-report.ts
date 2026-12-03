@@ -11,7 +11,9 @@ export type TUncoveredBoard = {
 const PARITY_NAME_PATTERN = /data-parity="([^"]+)"/g;
 
 export const listBoardParityNames = (html: string) =>
-  [...html.matchAll(PARITY_NAME_PATTERN)].map(([, name]) => name);
+  [...html.matchAll(PARITY_NAME_PATTERN)].flatMap(([, name]) =>
+    name ? [name] : [],
+  );
 
 const REPORT_STYLE = `body{font:14px/1.5 system-ui,sans-serif;margin:24px;color:#12141a;background:#f6f7f9}
 section{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:0 0 24px}

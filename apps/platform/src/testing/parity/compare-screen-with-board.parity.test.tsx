@@ -57,8 +57,8 @@ describe(compareScreenWithBoard.name, () => {
           screen: expect.anything(),
         }),
       ]);
-      const [{ board, screen }] = failures;
-      expect(board).not.toBe(screen);
+      const [failure] = failures;
+      expect(failure?.board).not.toBe(failure?.screen);
     },
   );
 
