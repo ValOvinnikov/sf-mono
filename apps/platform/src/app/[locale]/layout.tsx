@@ -4,6 +4,7 @@ import { OutOfDatePageDialog } from '@platform/components/features/layout/out-of
 import { inter } from '@platform/config/font-loaders/inter-font';
 import { jetbrainsMono } from '@platform/config/font-loaders/jetbrains-mono-font';
 import { DATA_THEME } from '@platform/constants/theme';
+import { DocumentCrumbProvider } from '@platform/context/document-crumb-provider';
 import { ToastProvider } from '@platform/context/toast-provider';
 import { UnsavedChangesProvider } from '@platform/context/unsaved-changes-provider';
 import { routing } from '@platform/i18n/routing';
@@ -55,7 +56,9 @@ export default async function LocaleLayout({ children, params }: TProps) {
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ToastProvider>
-            <UnsavedChangesProvider>{children}</UnsavedChangesProvider>
+            <UnsavedChangesProvider>
+              <DocumentCrumbProvider>{children}</DocumentCrumbProvider>
+            </UnsavedChangesProvider>
             <OutOfDatePageDialog />
           </ToastProvider>
         </NextIntlClientProvider>

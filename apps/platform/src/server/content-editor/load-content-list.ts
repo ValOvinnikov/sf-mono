@@ -11,9 +11,10 @@ import {
   type TContentListPage,
   toContentListPage,
 } from '@platform/utils/content-list-page/content-list-page';
-import type {
-  TContentListQuery,
-  TContentListTarget,
+import {
+  contentListHref,
+  type TContentListQuery,
+  type TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
 import { toContentListRows } from '@platform/utils/content-list-row/content-list-row';
 import { contentListValuesByType } from '@platform/utils/content-list-values/content-list-values';
@@ -70,7 +71,7 @@ export const loadContentList = async (
     toContentListRows(
       rows,
       contentLanguages,
-      (id) => contentDocumentHref(listPath, id),
+      (id) => contentListHref(contentDocumentHref(listPath, id), query),
       topicTitles,
     ),
     query,
