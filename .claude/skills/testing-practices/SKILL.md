@@ -689,6 +689,8 @@ tenant)`) is fine: that call is the contract with the outside.
   `no-class-assertions` rule (`configs/eslint/base.js`)
   fails `toHaveClass`, `.className`/`.classList` reads and `class`-attribute
   assertions in every `*.test.{ts,tsx}`, with no suppression baseline left.
+  A parity test ("Parity tests" below) is the one place a rendered style is
+  asserted, and it still never reads a class.
 - **No comments in a test file** other than directives: the
   `@vitest-environment` docblock ("Per-package setup"), the sanctioned
   `eslint-disable-next-line`, and `// @ts-expect-error -- <reason>` where a
@@ -702,6 +704,34 @@ tenant)`) is fine: that call is the contract with the outside.
   passes by faking a sibling `@shinefold/ui` component usually means the web
   component wraps the pure one instead of filling its slot — fix the
   structure (`web-component-practices`) and test the real tree.
+
+## Parity tests (`apps/platform`)
+
+**A parity test checks a built platform screen against the board it was
+drawn from, and it is the one place a rendered style is asserted.** It is a
+`<view>.parity.test.tsx` co-located with the screen's view, run in Chromium by
+the `parity` Vitest project — `pnpm check:parity`, not `pnpm test` or
+`pnpm verify`; CI's `Parity` job runs it on a pull request. It renders the view
+with `renderScreen(ui, PREVIEW_DEVICE.<X>)` and a fixture repeating the board's
+sample content, then calls `expectScreenMatchesBoard({ board, device, elements })`
+with the board's `PARITY_BOARD_PATH[PARITY_BOARD.<X>]` (`@platform/constants/parity`)
+and one `{ name, locator }` per element the change builds: `name` is the
+board's `data-parity="<name>"`, `locator` a role-and-name or test-id query.
+The comparison reads computed position, size, type, colour, border, radius
+and padding from both sides, so the class ban above does not apply to it — the
+expected value comes from the board, not the file under test — and it still
+never asserts a class.
+
+- **The report is the evidence.** Each run writes
+  `apps/platform/parity-report/index.html`: board and build side by side, a row
+  per failed element, and the board's `data-parity` names no test covers yet.
+  A failing element is fixed in the component or the fixture, never the
+  tolerance.
+- **A screen with no board gets no parity test**; its unit tests and
+  `platform-ui-practices` are the whole check.
+
+How the project, renderer and comparison are wired: `docs/context/ci-automation.md`
+§ "Platform parity tests run in Chromium".
 
 ## When you touch a test file (mandatory)
 

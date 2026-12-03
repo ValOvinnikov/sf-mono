@@ -34,9 +34,18 @@ number in the branch name — `closingIssuesReferences` is empty for every PR
 but an issue's last. A PR that names no issue has no criteria to review
 against: ask the user which issue it belongs to before dispatching.
 
-From them: the head SHA, the changed-file count, the PR body's **Examined**
-and **Reuse** lines, and the issue's **Copy** and **Cost** lines and
+From them: the head SHA, the changed-file count, the PR body's **Examined**,
+**Reuse** and **Parity** lines, the `Parity` check's conclusion on the head
+SHA (absent on a draft), and the issue's **Copy** and **Cost** lines and
 acceptance criteria.
+
+**A PR that changes a designed platform screen is reviewed against its
+board.** When the diff touches `apps/platform/src/components/**` and a screen
+it changes has a board (`platform-ui-practices` → "Designed screens and their
+boards"), it is a blocking finding if its `*.parity.test.tsx` gains none of
+the elements the diff builds, if the PR body's **Parity** line is missing or
+gives no `pnpm check:parity` report result, or if that report or the `Parity`
+check shows a failed element. A screen with no board is reviewed as before.
 
 **A PR that is one slice of a multi-PR issue is reviewed against its slice.**
 Quote the issue's delivery line for this PR and every Scope, Decided and
@@ -118,8 +127,9 @@ path, the head SHA, the base as `origin/<baseRefName>`, the changed-file
 count and a one-sentence summary of the change. A base other than `main` is
 also named as `TOUCHED_BASE_REF=origin/<baseRefName>` for the scripts.
 
-- **`reviewer`** with the issue number, its Copy and Cost lines, and the PR
-  body's Examined and Reuse lines verbatim. Its prompt gives step 3's result
+- **`reviewer`** with the issue number, its Copy and Cost lines, the PR
+  body's Examined, Reuse and Parity lines verbatim, and the `Parity` check's
+  conclusion when it ran. Its prompt gives step 3's result
   and says its own scripts run as `node scripts/<name>.mjs`.
 - **`correctness-reviewer`** with the issue number and its acceptance
   criteria verbatim — skipped under `develop-feature` §6's rule (every

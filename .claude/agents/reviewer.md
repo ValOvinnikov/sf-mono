@@ -93,6 +93,15 @@ skipped either cannot return `APPROVE`:
   each removal the implementing agent's **Examined** section lists against
   the test it names as still asserting it.
 
+**A designed screen is checked against its board.** When the diff changes a
+file under `apps/platform/src/components/**` that renders a screen a board
+draws (`platform-ui-practices` → "Designed screens and their boards"), read the
+**Parity** item — the platform agent's report, or the PR body's line — and
+the screen's `*.parity.test.tsx`. Blocking: the screen changes and its parity
+test does not name the elements the diff builds; the **Parity** item is
+missing or reports no `pnpm check:parity` result; the report it cites has a
+failed element. A screen with no board needs none of this.
+
 ### Pass 3 — General
 
 What a contract check won't catch: the skill's "How to run a review here"
@@ -135,8 +144,9 @@ A prompt that opens `PR review of #<n>` reviews an open pull request
 
 - The checkout is a detached worktree at the PR's head. `git rev-parse HEAD`
   must equal the head SHA the prompt names; a mismatch is blocking.
-- The **Examined** and **Reuse** sections come from the PR body. A PR body
-  missing either is the §6 Reuse finding.
+- The **Examined**, **Reuse** and **Parity** items come from the PR body,
+  with the `Parity` check's result on the head when the prompt gives one. A
+  PR body missing Examined or Reuse is the §6 Reuse finding.
 - `pnpm verify` is not run on a PR: the session that opened it ran it, CI
   requires it before merge, and the orchestrator ran the checks CI has no
   step for and the clone scan, whose result the prompt gives. Run §0's
