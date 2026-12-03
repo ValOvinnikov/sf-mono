@@ -4867,6 +4867,35 @@
     "publishing": "Publishing",
     "organise": "Organise",
     "searchAndSharing": "Search and sharing",
-    "layout": "Layout"
+    "layout": "Layout",
+    "summary": {
+      "title": "Summary",
+      "toReview": "To review",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "A summary is written for you when you first publish.",
+        "WAITING_TO_GO_LIVE": "A summary is written when this post goes live.",
+        "TO_REVIEW": "A summary was written from this post. Check it before readers see it — publishing approves it.",
+        "NO_SUMMARY": "No summary yet."
+      },
+      "writing": "Writing a summary…",
+      "wordCount": "{count, plural, one {# word} other {# words}}",
+      "review": "Review",
+      "edit": "Edit",
+      "writeYourself": "Write it yourself",
+      "allowance": "{left} of {total} left this month",
+      "dialog": {
+        "description": "Readers see exactly this. Write it as prose, and use a list only where the post lists things.",
+        "loading": "Loading the summary…",
+        "wordCount": "{count} of {max} words",
+        "problems": {
+          "TOO_MANY_WORDS": "Keep it to {max} words.",
+          "TOO_MANY_BLOCKS": "Keep it to {max} paragraphs or list items."
+        },
+        "save": "Save summary",
+        "cancel": "Cancel",
+        "saved": "Summary saved.",
+        "saveFailed": "Couldn't save the summary. Try again."
+      }
+    }
   }
 }

@@ -6048,6 +6048,12 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       },
       {
+        "ref": "POST_PUBLICATION.SCHEDULED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      },
+      {
         "ref": "NEWSLETTER_POST_STATE.SCHEDULED",
         "scope": "app:worker",
         "from": "@worker/constants/newsletter-send",
@@ -13538,6 +13544,116 @@
         "file": "apps/platform/src/constants/post-editor.ts"
       }
     ],
+    "UNPUBLISHED": [
+      {
+        "ref": "POST_PUBLICATION.UNPUBLISHED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "LIVE": [
+      {
+        "ref": "POST_PUBLICATION.LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "BEFORE_FIRST_PUBLISH": [
+      {
+        "ref": "POST_SUMMARY_STATE.BEFORE_FIRST_PUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "WAITING_TO_GO_LIVE": [
+      {
+        "ref": "POST_SUMMARY_STATE.WAITING_TO_GO_LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "WRITING": [
+      {
+        "ref": "POST_SUMMARY_STATE.WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "TO_REVIEW": [
+      {
+        "ref": "POST_SUMMARY_STATE.TO_REVIEW",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "HAS_SUMMARY": [
+      {
+        "ref": "POST_SUMMARY_STATE.HAS_SUMMARY",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "NO_SUMMARY": [
+      {
+        "ref": "POST_SUMMARY_STATE.NO_SUMMARY",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "TOO_MANY_WORDS": [
+      {
+        "ref": "POST_SUMMARY_PROBLEM.TOO_MANY_WORDS",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "TOO_MANY_BLOCKS": [
+      {
+        "ref": "POST_SUMMARY_PROBLEM.TOO_MANY_BLOCKS",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "post_summary.read_failed": [
+      {
+        "ref": "POST_SUMMARY_LOG.READ_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "post_summary.save_failed": [
+      {
+        "ref": "POST_SUMMARY_LOG.SAVE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "post_summary.save_refused": [
+      {
+        "ref": "POST_SUMMARY_LOG.SAVE_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
     "ROWS": [
       {
         "ref": "PRESET_LIST_LAYOUT.ROWS",
@@ -14024,14 +14140,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/request",
         "file": "apps/platform/src/constants/request.ts"
-      }
-    ],
-    "LIVE": [
-      {
-        "ref": "RICH_TEXT_LINK_HEALTH.LIVE",
-        "scope": "app:platform",
-        "from": "@platform/constants/rich-text-link",
-        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "LINK_DELETED": [
@@ -19934,6 +20042,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "POST_SUMMARY_POLL.maxTicks",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
       }
     ],
     "7": [
@@ -20294,6 +20408,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "POST_SUMMARY_POLL.intervalMs",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
       }
     ],
     "15000": [

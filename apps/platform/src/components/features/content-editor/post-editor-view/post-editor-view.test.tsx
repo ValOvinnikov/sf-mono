@@ -19,6 +19,7 @@ import {
   mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   act,
@@ -68,6 +69,7 @@ const renderView = customRender(PostEditorView, {
     },
     preview: MOCK_PREVIEW_HREF,
   },
+  summary: mockPostSummarySetup(),
 });
 
 const setup = (

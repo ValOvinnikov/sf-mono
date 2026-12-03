@@ -53,6 +53,7 @@ type TContentDocumentFormContext = {
   status: TContentEditorDocument['status'];
   publishContent: TPublishContent;
   markPublished: () => void;
+  markChanged: () => void;
 };
 
 const ContentDocumentFormContext =

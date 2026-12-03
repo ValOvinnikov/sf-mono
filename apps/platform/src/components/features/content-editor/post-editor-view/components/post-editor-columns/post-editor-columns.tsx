@@ -8,7 +8,6 @@ import { NewsletterCard } from '@platform/components/features/content-editor/pos
 import { OrganiseCard } from '@platform/components/features/content-editor/post-editor-view/components/organise-card/organise-card';
 import { PublishingCard } from '@platform/components/features/content-editor/post-editor-view/components/publishing-card/publishing-card';
 import { SectionsCard } from '@platform/components/features/content-editor/post-editor-view/components/sections-card/sections-card';
-import { SummaryCard } from '@platform/components/features/content-editor/post-editor-view/components/summary-card/summary-card';
 import { WritingCard } from '@platform/components/features/content-editor/post-editor-view/components/writing-card/writing-card';
 import { useViewTabs, ViewTabs } from '@platform/components/shared/view-tabs';
 import {
@@ -21,12 +20,15 @@ import {
   VIEW_TABS_VARIANT,
 } from '@platform/constants/view-tabs';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { postEditorColumnsVariants } from './post-editor-columns-variants';
 
 const [POST_VIEW, DETAILS_VIEW] = POST_DETAILS_VIEWS;
 
-export const PostEditorColumns = () => {
+type TPostEditorColumnsProps = { summaryCard: ReactNode };
+
+export const PostEditorColumns = ({ summaryCard }: TPostEditorColumnsProps) => {
   const t = useTranslations('postEditor');
   const { view, tabsProps, panelProps } = useViewTabs({
     views: POST_DETAILS_VIEWS,
@@ -62,7 +64,7 @@ export const PostEditorColumns = () => {
         >
           <PublishingCard />
           <OrganiseCard />
-          <SummaryCard />
+          {summaryCard}
           <NewsletterCard />
           <ContentDocumentCard
             title={t('searchAndSharing')}

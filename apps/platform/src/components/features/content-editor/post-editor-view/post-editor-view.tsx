@@ -4,13 +4,20 @@ import type { TContentEditorViewProps } from '@platform/components/features/cont
 import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
+import { SummaryCard } from '@platform/components/features/content-editor/post-editor-view/components/summary-card/summary-card';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
+import { isOutcomeSuccess } from '@shinefold/config';
 import { useId } from 'react';
 
 import { postEditorViewVariants } from './post-editor-view-variants';
+import { type TPostSummarySetup, usePostSummary } from './use-post-summary';
+
+export type TPostEditorViewProps = TContentEditorViewProps & {
+  summary: TPostSummarySetup;
+};
 
 export const PostEditorView = ({
   loaded,
@@ -18,13 +25,28 @@ export const PostEditorView = ({
   setup,
   archivedAt,
   links,
-}: TContentEditorViewProps) => {
+  summary,
+}: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
+  const postSummary = usePostSummary(summary, loaded.document._id);
+  const postActions: typeof actions = {
+    ...actions,
+    publishContent: async (input) => {
+      const result = await actions.publishContent(input);
+      if (isOutcomeSuccess(result)) void postSummary.reloadAfterPublish();
+      return result;
+    },
+    loadDraft: async () => {
+      const result = await actions.loadDraft();
+      if (isOutcomeSuccess(result)) void postSummary.reload();
+      return result;
+    },
+  };
 
   return (
     <EditorDocumentProvider
       loaded={loaded}
-      actions={actions}
+      actions={postActions}
       setup={setup}
       readOnlyNoticeId={archivedAt && archivedNoticeId}
       listHref={links.back.href}
@@ -35,7 +57,14 @@ export const PostEditorView = ({
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}
-        <PostEditorColumns />
+        <PostEditorColumns
+          summaryCard={
+            <SummaryCard
+              summary={postSummary}
+              isArchived={Boolean(archivedAt)}
+            />
+          }
+        />
         <PublishBar />
       </PageStack>
     </EditorDocumentProvider>

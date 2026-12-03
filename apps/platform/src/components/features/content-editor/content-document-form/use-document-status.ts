@@ -17,5 +17,11 @@ export const useDocumentStatus = (
         ? CONTENT_DOCUMENT_STATUS.CHANGED
         : status,
     markPublished: () => setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED),
+    markChanged: () =>
+      setStatus((current) =>
+        current === CONTENT_DOCUMENT_STATUS.DRAFT
+          ? current
+          : CONTENT_DOCUMENT_STATUS.CHANGED,
+      ),
   };
 };
