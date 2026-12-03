@@ -19,15 +19,6 @@ export const POST_SUMMARY_STATE = {
 
 export type TPostSummaryState = TValueOf<typeof POST_SUMMARY_STATE>;
 
-export const POST_SUMMARY_PROBLEM = {
-  TOO_MANY_WORDS: 'TOO_MANY_WORDS',
-  TOO_MANY_BLOCKS: 'TOO_MANY_BLOCKS',
-} as const;
-
-export type TPostSummaryProblem = TValueOf<typeof POST_SUMMARY_PROBLEM>;
-
-export const POST_SUMMARY_FIELD = 'summary';
-
 export const POST_SUMMARY_POLL = {
   intervalMs: 10_000,
   maxTicks: 6,

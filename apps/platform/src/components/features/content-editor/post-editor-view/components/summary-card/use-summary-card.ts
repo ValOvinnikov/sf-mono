@@ -25,10 +25,11 @@ export const useSummaryCard = (summary: TPostSummaryControl) => {
       previousState.current === POST_SUMMARY_STATE.WRITING &&
       state === POST_SUMMARY_STATE.TO_REVIEW
     ) {
+      markChanged();
       announce(t(`notes.${POST_SUMMARY_STATE.TO_REVIEW}`));
     }
     previousState.current = state;
-  }, [state, announce, t]);
+  }, [state, announce, markChanged, t]);
 
   return {
     isDialogOpen,

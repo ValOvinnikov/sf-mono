@@ -1,5 +1,6 @@
 'use client';
 
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
 import { findPostSummaryProblem } from '@platform/utils/post-summary-problem/post-summary-problem';
 import { postSummarySchema } from '@platform/utils/post-summary-schema/post-summary-schema';
@@ -22,14 +23,16 @@ export const useSummaryDialog = ({
   const [edited, setEdited] = useState<TPostSummary>();
   const [isPending, setIsPending] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
+  const { context } = useContentDocumentForm();
   const summary = edited ?? stored ?? [];
-  const problem = findPostSummaryProblem(summary);
-  const canSave = Boolean(stored) && !problem && hasBlockText(summary);
+  const hasText = hasBlockText(summary);
+  const problem = findPostSummaryProblem(summary, context);
+  const canSave = Boolean(stored) && hasText && !problem;
 
   return {
     summary,
     wordCount: countBlockWords(summary),
-    problem,
+    problem: hasText ? problem : undefined,
     canSave,
     isPending,
     hasFailed,

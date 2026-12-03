@@ -3,8 +3,16 @@ import type { TPostSummaryRead } from '@platform/server/content/load-post-summar
 import type { TReadPostSummary } from '@platform/server/content/read-post-summary-action';
 import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
 import { createMockFaker } from '@platform/testing/mock-faker';
+import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import {
+  POST_SUMMARY_MAX_BLOCKS,
+  POST_SUMMARY_MAX_WORDS,
+} from '@shinefold/config/constants';
+import type { TPostSummary, TPostTakeaways } from '@shinefold/config/types';
+import { buildTestPostTakeaways } from '@shinefold/db/testing/content-documents/post-fixtures';
 import { toOutcome } from '@shinefold/utils/to-outcome';
+import { times } from 'remeda';
 
 const summaryFaker = createMockFaker(8500);
 
@@ -32,3 +40,19 @@ export const mockPostSummarySetup = (loaded = mockPostSummaryRead()) => ({
   read: vi.fn<TReadPostSummary>(async () => loaded),
   save: vi.fn<TSavePostSummary>(async () => toOutcome(ACTION_OUTCOME.SUCCESS)),
 });
+
+export const mockGeneratedPostTakeaways = (): TPostTakeaways => ({
+  ...buildTestPostTakeaways(),
+  generatedAt: MOCK_SUMMARY_GENERATED_AT,
+  model: MOCK_SUMMARY_MODEL,
+});
+
+export const mockSummaryOverWordLimit = (): TPostSummary =>
+  [
+    mockTextBlock({
+      text: summaryFaker.lorem.words(POST_SUMMARY_MAX_WORDS + 1),
+    }),
+  ] as TPostSummary;
+
+export const mockSummaryOverBlockLimit = (): TPostSummary =>
+  times(POST_SUMMARY_MAX_BLOCKS + 1, () => mockTextBlock()) as TPostSummary;

@@ -8,10 +8,7 @@ import {
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import {
-  MOCK_SUMMARY_GENERATED_AT,
-  MOCK_SUMMARY_MODEL,
-} from '@platform/testing/content-editor/post-summary-fixtures';
+import { mockGeneratedPostTakeaways } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
@@ -32,9 +29,7 @@ import { countBlockWords } from '@shinefold/utils/portable-text';
 
 import { readPostSummaryAction } from './read-post-summary-action';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -45,18 +40,14 @@ vi.mock('@shinefold/db', () => ({
 
 const readFaker = createMockFaker(85001);
 const MOCK_USED = 3;
-const CONTEXT = mockEditorMembershipContext(
+const MOCK_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
-const { takeawaysPerMonth } = CONTEXT.tenant.entitlements;
-const TAKEAWAYS = buildTestPostTakeaways();
-const GENERATED = {
-  ...TAKEAWAYS,
-  generatedAt: MOCK_SUMMARY_GENERATED_AT,
-  model: MOCK_SUMMARY_MODEL,
-};
-const PAST = readFaker.date.past().toISOString();
-const FUTURE = readFaker.date.future().toISOString();
+const { takeawaysPerMonth } = MOCK_CONTEXT.tenant.entitlements;
+const MOCK_TAKEAWAYS = buildTestPostTakeaways();
+const MOCK_GENERATED = mockGeneratedPostTakeaways();
+const MOCK_PAST = readFaker.date.past().toISOString();
+const MOCK_FUTURE = readFaker.date.future().toISOString();
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
 const { countTakeawayGenerationsThisMonth } = vi.mocked(
   queries.takeawayGenerations,
@@ -88,17 +79,17 @@ const readStored = (
 
 describe(readPostSummaryAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     countTakeawayGenerationsThisMonth.mockResolvedValue(MOCK_USED);
     storeCopies({ [CONTENT_COPY.DRAFT]: mockPostDocument() });
   });
 
   it('reads a summary written by hand, its words and what is left this month', async () => {
-    storeCopies({ [CONTENT_COPY.DRAFT]: withTakeaways(TAKEAWAYS) });
+    storeCopies({ [CONTENT_COPY.DRAFT]: withTakeaways(MOCK_TAKEAWAYS) });
 
     await expect(read()).resolves.toEqual({
-      summary: TAKEAWAYS.summary,
-      wordCount: countBlockWords(TAKEAWAYS.summary ?? []),
+      summary: MOCK_TAKEAWAYS.summary,
+      wordCount: countBlockWords(MOCK_TAKEAWAYS.summary ?? []),
       isToReview: false,
       publication: POST_PUBLICATION.UNPUBLISHED,
       allowance: {
@@ -111,13 +102,17 @@ describe(readPostSummaryAction, () => {
   it.each([
     {
       case: 'a written summary not yet published',
-      published: TAKEAWAYS,
+      published: MOCK_TAKEAWAYS,
       expected: true,
     },
-    { case: 'the published summary', published: GENERATED, expected: false },
+    {
+      case: 'the published summary',
+      published: MOCK_GENERATED,
+      expected: false,
+    },
   ])('says $case is to review: $expected', async ({ published, expected }) => {
     const result = await readStored({
-      [CONTENT_COPY.DRAFT]: withTakeaways(GENERATED),
+      [CONTENT_COPY.DRAFT]: withTakeaways(MOCK_GENERATED),
       [CONTENT_COPY.PUBLISHED]: withTakeaways(published),
     });
 
@@ -127,12 +122,12 @@ describe(readPostSummaryAction, () => {
   it.each([
     {
       case: 'dated ahead',
-      publishedAt: FUTURE,
+      publishedAt: MOCK_FUTURE,
       expected: POST_PUBLICATION.SCHEDULED,
     },
     {
       case: 'dated in the past',
-      publishedAt: PAST,
+      publishedAt: MOCK_PAST,
       expected: POST_PUBLICATION.LIVE,
     },
     {

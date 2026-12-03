@@ -4411,7 +4411,11 @@
       "fields": {
         "summary": {
           "label": "Contenu",
-          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère."
+          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère.",
+          "problems": {
+            "MAX_WORDS": "{limit} mots au maximum.",
+            "MAX": "{limit} paragraphes ou éléments de liste au maximum."
+          }
         },
         "generatedAt": {
           "label": "Généré le"
@@ -4884,13 +4888,8 @@
       "writeYourself": "L’écrire vous-même",
       "allowance": "{left} sur {total} restants ce mois-ci",
       "dialog": {
-        "description": "Les lecteurs voient exactement ceci. Rédigez en phrases, et n’utilisez une liste que là où l’article énumère des choses.",
         "loading": "Chargement du résumé…",
         "wordCount": "{count} mots sur {max}",
-        "problems": {
-          "TOO_MANY_WORDS": "{max} mots au maximum.",
-          "TOO_MANY_BLOCKS": "{max} paragraphes ou éléments de liste au maximum."
-        },
         "save": "Enregistrer le résumé",
         "cancel": "Annuler",
         "saved": "Résumé enregistré.",

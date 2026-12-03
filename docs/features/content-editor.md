@@ -298,14 +298,16 @@ and Publish as the standard view, laid out in two columns.
 - Review, Edit and Write it yourself open `summary-dialog/` on the shared
   `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
   opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
-  bold, italic), "{count} of 100 words" as the field's description, Cancel and
-  "Save summary". Over `POST_SUMMARY_MAX_WORDS` words or
-  `POST_SUMMARY_MAX_BLOCKS` blocks, or empty, Save is refused and the limit
-  shows under the field. `save-post-summary-action.ts` re-checks the limits,
-  refuses an archived site and writes through `setPostSummaryDraft`, keeping
-  `generatedAt` and `model`, so an edited generated summary stays To review
-  until the post is published. A save says "Summary saved." and turns a
-  Published post Changed.
+  bold, italic), "{count} of 100 words" as the dialog's description, Cancel
+  and "Save summary". Empty, or breaking a rule `postTakeawaysType` declares
+  (`POST_SUMMARY_MAX_WORDS` words, `POST_SUMMARY_MAX_BLOCKS` blocks), Save is
+  refused and the rule's message shows under the field. The dialog and
+  `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
+  which runs `validateContentValue`; the action also refuses an archived site
+  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  so an edited generated summary stays To review until the post is published.
+  A save says "Summary saved." and turns a Published post Changed, and so does
+  a generated summary arriving, so Publish can approve it.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

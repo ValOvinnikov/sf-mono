@@ -4411,7 +4411,11 @@
       "fields": {
         "summary": {
           "label": "Contenido",
-          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas."
+          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas.",
+          "problems": {
+            "MAX_WORDS": "Máximo {limit} palabras.",
+            "MAX": "Máximo {limit} párrafos o elementos de lista."
+          }
         },
         "generatedAt": {
           "label": "Generado el"
@@ -4884,13 +4888,8 @@
       "writeYourself": "Escribirlo tú",
       "allowance": "Quedan {left} de {total} este mes",
       "dialog": {
-        "description": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas.",
         "loading": "Cargando el resumen…",
         "wordCount": "{count} de {max} palabras",
-        "problems": {
-          "TOO_MANY_WORDS": "Máximo {max} palabras.",
-          "TOO_MANY_BLOCKS": "Máximo {max} párrafos o elementos de lista."
-        },
         "save": "Guardar resumen",
         "cancel": "Cancelar",
         "saved": "Resumen guardado.",

@@ -4411,7 +4411,11 @@
       "fields": {
         "summary": {
           "label": "Inhalt",
-          "help": "Leser sehen genau das. Schreibe Fließtext und nutze eine Liste nur, wo der Beitrag etwas aufzählt."
+          "help": "Leser sehen genau das. Schreibe Fließtext und nutze eine Liste nur, wo der Beitrag etwas aufzählt.",
+          "problems": {
+            "MAX_WORDS": "Höchstens {limit} Wörter.",
+            "MAX": "Höchstens {limit} Absätze oder Listenpunkte."
+          }
         },
         "generatedAt": {
           "label": "Erstellt am"
@@ -4884,13 +4888,8 @@
       "writeYourself": "Selbst schreiben",
       "allowance": "{left} von {total} diesen Monat übrig",
       "dialog": {
-        "description": "Leser sehen genau diesen Text. Schreibe in ganzen Sätzen und nutze eine Liste nur, wo der Beitrag etwas aufzählt.",
         "loading": "Zusammenfassung wird geladen…",
         "wordCount": "{count} von {max} Wörtern",
-        "problems": {
-          "TOO_MANY_WORDS": "Höchstens {max} Wörter.",
-          "TOO_MANY_BLOCKS": "Höchstens {max} Absätze oder Listenpunkte."
-        },
         "save": "Zusammenfassung speichern",
         "cancel": "Abbrechen",
         "saved": "Zusammenfassung gespeichert.",

@@ -934,7 +934,6 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **POST_PUBLICATION**: `UNPUBLISHED`, `SCHEDULED`, `LIVE`
 - **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
-- **POST_SUMMARY_PROBLEM**: `TOO_MANY_WORDS`, `TOO_MANY_BLOCKS`
 - **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
 - **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
 

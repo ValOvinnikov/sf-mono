@@ -15,7 +15,10 @@ import { useId } from 'react';
 import { postEditorViewVariants } from './post-editor-view-variants';
 import { type TPostSummarySetup, usePostSummary } from './use-post-summary';
 
-export type TPostEditorViewProps = TContentEditorViewProps & {
+export type TPostEditorViewProps = Omit<
+  TContentEditorViewProps,
+  'children' | 'hasPreviewPane'
+> & {
   summary: TPostSummarySetup;
 };
 

@@ -4411,7 +4411,11 @@
       "fields": {
         "summary": {
           "label": "Content",
-          "help": "Readers see exactly this. Write it as prose, and use a list only where the post lists things."
+          "help": "Readers see exactly this. Write it as prose, and use a list only where the post lists things.",
+          "problems": {
+            "MAX_WORDS": "Keep it to {limit} words.",
+            "MAX": "Keep it to {limit} paragraphs or list items."
+          }
         },
         "generatedAt": {
           "label": "Generated at"
@@ -4884,13 +4888,8 @@
       "writeYourself": "Write it yourself",
       "allowance": "{left} of {total} left this month",
       "dialog": {
-        "description": "Readers see exactly this. Write it as prose, and use a list only where the post lists things.",
         "loading": "Loading the summary…",
         "wordCount": "{count} of {max} words",
-        "problems": {
-          "TOO_MANY_WORDS": "Keep it to {max} words.",
-          "TOO_MANY_BLOCKS": "Keep it to {max} paragraphs or list items."
-        },
         "save": "Save summary",
         "cancel": "Cancel",
         "saved": "Summary saved.",

@@ -13614,22 +13614,6 @@
         "file": "apps/platform/src/constants/post-summary.ts"
       }
     ],
-    "TOO_MANY_WORDS": [
-      {
-        "ref": "POST_SUMMARY_PROBLEM.TOO_MANY_WORDS",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-summary",
-        "file": "apps/platform/src/constants/post-summary.ts"
-      }
-    ],
-    "TOO_MANY_BLOCKS": [
-      {
-        "ref": "POST_SUMMARY_PROBLEM.TOO_MANY_BLOCKS",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-summary",
-        "file": "apps/platform/src/constants/post-summary.ts"
-      }
-    ],
     "post_summary.read_failed": [
       {
         "ref": "POST_SUMMARY_LOG.READ_FAILED",

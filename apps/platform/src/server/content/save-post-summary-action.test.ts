@@ -1,9 +1,5 @@
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
-import {
-  POST_SUMMARY_FIELD,
-  POST_SUMMARY_LOG,
-  POST_SUMMARY_PROBLEM,
-} from '@platform/constants/post-summary';
+import { POST_SUMMARY_LOG } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -13,6 +9,9 @@ import {
 import {
   MOCK_SUMMARY_GENERATED_AT,
   MOCK_SUMMARY_MODEL,
+  mockGeneratedPostTakeaways,
+  mockSummaryOverBlockLimit,
+  mockSummaryOverWordLimit,
 } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
@@ -24,21 +23,22 @@ import {
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import {
+  CONTENT_RULE,
   PORTABLE_TEXT_BLOCK_TYPE,
   POST_SUMMARY_MAX_BLOCKS,
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config/constants';
-import { POST_TAKEAWAYS_FIELD } from '@shinefold/config/content-model';
+import {
+  POST_TAKEAWAYS_FIELD,
+  POST_TAKEAWAYS_SUMMARY_FIELD,
+} from '@shinefold/config/content-model';
 import type { TPostSummary } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import { buildTestPostTakeaways } from '@shinefold/db/testing/content-documents/post-fixtures';
-import { times } from 'remeda';
 
 import { savePostSummaryAction } from './save-post-summary-action';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
+vi.mock('@platform/server/content-editor/build-content-model-context');
 
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -49,22 +49,22 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const CONTEXT = mockEditorMembershipContext(
+const MOCK_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
-const SUMMARY = [mockTextBlock()] as TPostSummary;
+const MOCK_SUMMARY = [mockTextBlock()] as TPostSummary;
 const { getContentDocument, setPostSummaryDraft } = vi.mocked(
   queries.contentDocuments,
 );
 
-const save = (summary: unknown = SUMMARY) =>
+const save = (summary: unknown = MOCK_SUMMARY) =>
   savePostSummaryAction(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID, {
     summary: summary as TPostSummary,
   });
 
 describe(savePostSummaryAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: mockPostDocument() }),
     );
@@ -76,7 +76,7 @@ describe(savePostSummaryAction, () => {
     expect(setPostSummaryDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       MOCK_CONTENT_DOCUMENT_ID,
-      expect.objectContaining({ summary: SUMMARY }),
+      expect.objectContaining({ summary: MOCK_SUMMARY }),
     );
   });
 
@@ -85,11 +85,7 @@ describe(savePostSummaryAction, () => {
       mockStoredContentDocument({
         document: {
           ...mockPostDocument(),
-          [POST_TAKEAWAYS_FIELD]: {
-            ...buildTestPostTakeaways(),
-            generatedAt: MOCK_SUMMARY_GENERATED_AT,
-            model: MOCK_SUMMARY_MODEL,
-          },
+          [POST_TAKEAWAYS_FIELD]: mockGeneratedPostTakeaways(),
         },
       }),
     );
@@ -100,7 +96,7 @@ describe(savePostSummaryAction, () => {
       MOCK_TENANT_ID,
       MOCK_CONTENT_DOCUMENT_ID,
       expect.objectContaining({
-        summary: SUMMARY,
+        summary: MOCK_SUMMARY,
         generatedAt: MOCK_SUMMARY_GENERATED_AT,
         model: MOCK_SUMMARY_MODEL,
       }),
@@ -110,24 +106,25 @@ describe(savePostSummaryAction, () => {
   it.each([
     {
       case: 'more words than allowed',
-      summary: [
-        mockTextBlock({
-          text: times(POST_SUMMARY_MAX_WORDS + 1, () => 'word').join(' '),
-        }),
-      ],
-      reason: POST_SUMMARY_PROBLEM.TOO_MANY_WORDS,
-      max: POST_SUMMARY_MAX_WORDS,
+      summary: mockSummaryOverWordLimit(),
+      reason: CONTENT_RULE.MAX_WORDS,
+      limit: POST_SUMMARY_MAX_WORDS,
     },
     {
       case: 'more blocks than allowed',
-      summary: times(POST_SUMMARY_MAX_BLOCKS + 1, () => mockTextBlock()),
-      reason: POST_SUMMARY_PROBLEM.TOO_MANY_BLOCKS,
-      max: POST_SUMMARY_MAX_BLOCKS,
+      summary: mockSummaryOverBlockLimit(),
+      reason: CONTENT_RULE.MAX,
+      limit: POST_SUMMARY_MAX_BLOCKS,
     },
-  ])('refuses a summary with $case', async ({ summary, reason, max }) => {
+  ])('refuses a summary with $case', async ({ summary, reason, limit }) => {
     await expect(save(summary)).resolves.toEqual({
       outcome: ACTION_OUTCOME.INVALID,
-      fieldErrors: { [POST_SUMMARY_FIELD]: { reason, values: { max } } },
+      fieldErrors: {
+        [POST_TAKEAWAYS_SUMMARY_FIELD]: {
+          reason,
+          values: expect.objectContaining({ limit }),
+        },
+      },
     });
     expect(setPostSummaryDraft).not.toHaveBeenCalled();
   });

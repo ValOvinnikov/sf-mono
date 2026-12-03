@@ -4,12 +4,11 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
-import {
-  POST_SUMMARY_FIELD,
-  POST_SUMMARY_LOG,
-  type TPostSummaryProblem,
-} from '@platform/constants/post-summary';
+import { POST_SUMMARY_LOG } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
+import { toRuleMessageValues } from '@platform/utils/content-model-copy/content-model-copy';
+import { invalidOutcome } from '@platform/utils/invalid-outcome/invalid-outcome';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { findPostSummaryProblem } from '@platform/utils/post-summary-problem/post-summary-problem';
@@ -17,6 +16,8 @@ import { postSummarySchema } from '@platform/utils/post-summary-schema/post-summ
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
+import type { TContentRule } from '@shinefold/config/constants';
+import { POST_TAKEAWAYS_SUMMARY_FIELD } from '@shinefold/config/content-model';
 import type { TPostSummary } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -29,8 +30,8 @@ import { readStoredTakeaways } from './load-post-summary';
 
 export type TSavePostSummaryResult = TActionResult<
   typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
-  typeof POST_SUMMARY_FIELD,
-  TPostSummaryProblem,
+  typeof POST_TAKEAWAYS_SUMMARY_FIELD,
+  TContentRule,
   TContentDocumentRefusal
 >;
 
@@ -46,11 +47,6 @@ const savePostSummaryInputSchema = z.object({
   summary: postSummarySchema.refine(hasBlockText),
 });
 
-const invalidInput = (): TSavePostSummaryResult => ({
-  outcome: ACTION_OUTCOME.INVALID,
-  fieldErrors: {},
-});
-
 export const savePostSummaryAction = async (
   tenantId: string,
   postId: string,
@@ -61,7 +57,7 @@ export const savePostSummaryAction = async (
     tenantId,
     postId,
   });
-  if (!parsed.success) return invalidInput();
+  if (!parsed.success) return invalidOutcome();
 
   const { tenant } = await requireContentEditor(parsed.data.tenantId);
   if (tenant.isArchived) {
@@ -69,15 +65,24 @@ export const savePostSummaryAction = async (
   }
 
   const { summary } = parsed.data;
-  const problem = findPostSummaryProblem(summary);
-  if (problem) {
-    return {
-      outcome: ACTION_OUTCOME.INVALID,
-      fieldErrors: { [POST_SUMMARY_FIELD]: problem },
-    };
-  }
 
   try {
+    const problem = findPostSummaryProblem(
+      summary,
+      await buildContentModelContext(tenant),
+    );
+    if (problem) {
+      return {
+        outcome: ACTION_OUTCOME.INVALID,
+        fieldErrors: {
+          [POST_TAKEAWAYS_SUMMARY_FIELD]: {
+            reason: problem.code,
+            values: toRuleMessageValues(problem.params),
+          },
+        },
+      };
+    }
+
     const draft = await queries.contentDocuments.getContentDocument(
       tenant.id,
       postId,

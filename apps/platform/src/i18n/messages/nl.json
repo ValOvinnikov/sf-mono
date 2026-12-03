@@ -4411,7 +4411,11 @@
       "fields": {
         "summary": {
           "label": "Inhoud",
-          "help": "Lezers zien precies dit. Schrijf het als lopende tekst en gebruik alleen een lijst waar het bericht iets opsomt."
+          "help": "Lezers zien precies dit. Schrijf het als lopende tekst en gebruik alleen een lijst waar het bericht iets opsomt.",
+          "problems": {
+            "MAX_WORDS": "Maximaal {limit} woorden.",
+            "MAX": "Maximaal {limit} alinea’s of lijstitems."
+          }
         },
         "generatedAt": {
           "label": "Gemaakt op"
@@ -4884,13 +4888,8 @@
       "writeYourself": "Zelf schrijven",
       "allowance": "Nog {left} van {total} deze maand",
       "dialog": {
-        "description": "Lezers zien precies dit. Schrijf in lopende tekst en gebruik alleen een lijst waar het bericht dingen opsomt.",
         "loading": "Samenvatting laden…",
         "wordCount": "{count} van {max} woorden",
-        "problems": {
-          "TOO_MANY_WORDS": "Maximaal {max} woorden.",
-          "TOO_MANY_BLOCKS": "Maximaal {max} alinea’s of lijstitems."
-        },
         "save": "Samenvatting opslaan",
         "cancel": "Annuleren",
         "saved": "Samenvatting opgeslagen.",
