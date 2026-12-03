@@ -31,10 +31,7 @@ import { rankAfterWrite } from './rank-section-pages';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./added-page-forest', () => ({ loadAddedPageForest: vi.fn() }));
-vi.mock('./rank-section-pages', () => ({
-  rankSectionPages: vi.fn(),
-  rankAfterWrite: vi.fn(),
-}));
+vi.mock('./rank-section-pages');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {

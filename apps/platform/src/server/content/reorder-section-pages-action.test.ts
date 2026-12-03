@@ -18,10 +18,7 @@ import { reorderSectionPagesAction } from './reorder-section-pages-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
-vi.mock('./rank-section-pages', () => ({
-  rankSectionPages: vi.fn(),
-  rankAfterWrite: vi.fn(),
-}));
+vi.mock('./rank-section-pages');
 
 const CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),

@@ -110,7 +110,8 @@ be added or deleted:
   pages beneath).
 - **Pages you added** — every `page_landing`, nested by its `parent` up to
   `LANDING_PAGE_MAX_DEPTH` levels and ordered by `orderRank` (unranked last,
-  then by title).
+  then by title). A page whose parent chain
+  loops back to it shows at the top level.
 - **Legal** — Privacy and Legal (their documents beneath) and the cookie
   statement, which reads Locked and "kept up to date for you".
 
@@ -279,7 +280,8 @@ for an array whose every member type is an object.
 - Every reorder step is announced through the editor's one polite live region
   (`shared/live-region/`, mounted by `ContentDocumentFormProvider`).
   `shared/sortable-rows/` holds the drag and keyboard reordering apart from
-  any form, with `SortableRowMoves` for the phone buttons; Pages adds its
+  any form, with `SortableRowGrip` and `SortableRowMoves` for the grip and the
+  phone buttons; Pages adds its
   optional `nesting` (right and left arrows, sideways drags) and `onSettle`,
   called once a reorder lands.
 - The validation context comes from the tenant on the server

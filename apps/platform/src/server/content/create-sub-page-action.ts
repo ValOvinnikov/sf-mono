@@ -6,7 +6,6 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
-import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import {
   canAddSubPage,
   findPageRow,
@@ -14,7 +13,6 @@ import {
 import { isOutcomeSuccess } from '@shinefold/config';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
-  buildNewDocument,
   findContentType,
   LANDING_PARENT_FIELD,
   LANGUAGE_FIELD,
@@ -22,12 +20,12 @@ import {
 import { reference } from '@shinefold/config/starter-content/starter-fields';
 
 import { loadAddedPageForest } from './added-page-forest';
+import { buildNewKindDocument } from './build-new-kind-document';
 import {
   admitContentDocumentAction,
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
-import { withKindTemplate } from './kind-template';
 import { rankAfterWrite } from './rank-section-pages';
 import { saveNewContentDocument } from './save-new-content-document';
 
@@ -57,15 +55,8 @@ export const createSubPageAction = async (
     tenantId: tenant.id,
     userId: membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: async (id) =>
-      withKindTemplate(tenant.id, {
-        ...buildNewDocument(
-          type,
-          await buildContentModelContext(tenant),
-          findContentType,
-        ),
-        _type: type.name,
-        _id: id,
+    buildDocument: (id) =>
+      buildNewKindDocument(tenant, type, id, {
         [LANGUAGE_FIELD]: parent.language,
         [LANDING_PARENT_FIELD]: reference(parentId),
       }),

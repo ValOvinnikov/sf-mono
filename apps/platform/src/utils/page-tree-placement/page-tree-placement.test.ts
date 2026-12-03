@@ -14,30 +14,26 @@ const MOCK_FOREIGN = mockPageTreeRow({ language: LOCALE_ISO_CODES.DE });
 const MOCK_FOREST = [MOCK_ROOT, MOCK_LEAF, MOCK_FOREIGN];
 
 describe('canPlaceUnder', () => {
-  it('allows moving to the top level', () => {
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_CHILD.id, null)).toBe(true);
-  });
-
-  it('allows a leaf under a page with room below it', () => {
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_LEAF.id, MOCK_CHILD.id)).toBe(true);
-  });
-
-  it('refuses a page under itself or its own descendant', () => {
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_ROOT.id, MOCK_ROOT.id)).toBe(false);
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_ROOT.id, MOCK_CHILD.id)).toBe(false);
-  });
-
-  it('refuses a placement past the depth limit', () => {
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_LEAF.id, MOCK_GRANDCHILD.id)).toBe(
+  it.each([
+    ['a sub-page to the top level', MOCK_CHILD.id, null, true],
+    [
+      'a leaf under a page with room below it',
+      MOCK_LEAF.id,
+      MOCK_CHILD.id,
+      true,
+    ],
+    ['a page under itself', MOCK_ROOT.id, MOCK_ROOT.id, false],
+    ['a page under its own descendant', MOCK_ROOT.id, MOCK_CHILD.id, false],
+    ['a leaf below the deepest level', MOCK_LEAF.id, MOCK_GRANDCHILD.id, false],
+    ['a deep branch under another page', MOCK_ROOT.id, MOCK_LEAF.id, false],
+    [
+      'a leaf under a page in another language',
+      MOCK_LEAF.id,
+      MOCK_FOREIGN.id,
       false,
-    );
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_ROOT.id, MOCK_LEAF.id)).toBe(false);
-  });
-
-  it('refuses a parent in another language', () => {
-    expect(canPlaceUnder(MOCK_FOREST, MOCK_LEAF.id, MOCK_FOREIGN.id)).toBe(
-      false,
-    );
+    ],
+  ])('placing %s gives %s', (_, id, parentId, isAllowed) => {
+    expect(canPlaceUnder(MOCK_FOREST, id, parentId)).toBe(isAllowed);
   });
 });
 

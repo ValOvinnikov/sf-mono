@@ -1,3 +1,4 @@
+import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
@@ -8,6 +9,7 @@ import {
 import { mockPageTreeRow } from '@platform/testing/content-editor/page-tree-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
+  MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -31,10 +33,7 @@ vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
 }));
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./added-page-forest', () => ({ loadAddedPageForest: vi.fn() }));
-vi.mock('./rank-section-pages', () => ({
-  rankSectionPages: vi.fn(),
-  rankAfterWrite: vi.fn(),
-}));
+vi.mock('./rank-section-pages');
 vi.mock('./kind-template', () => ({
   withKindTemplate: vi.fn(
     async (_tenantId: string, document: unknown) => document,
@@ -101,6 +100,25 @@ describe(createSubPageAction, () => {
     await expect(
       createSubPageAction(MOCK_TENANT_ID, parentId),
     ).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
+  it('refuses a sub-page on an archived site', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockEditorMembershipContext(
+        mockReadyTenant({
+          id: MOCK_TENANT_ID,
+          deprovisionedAt: MOCK_ARCHIVED_AT,
+        }),
+      ),
+    );
+
+    await expect(
+      createSubPageAction(MOCK_TENANT_ID, MOCK_PARENT.id),
+    ).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DOCUMENT_REFUSAL.ARCHIVED,
+    });
     expect(saveDraft).not.toHaveBeenCalled();
   });
 });

@@ -74,4 +74,23 @@ describe('buildPageTree', () => {
 
     expect(ids).not.toContain(MOCK_TRANSLATION.id);
   });
+
+  it('shows pages whose parents point at each other at the top level', () => {
+    const first = mockPageListRow({ slug: 'first' });
+    const second = mockPageListRow({ slug: 'second', parentId: first.id });
+    const looped = { ...first, parentId: second.id };
+
+    const { added } = buildPageTree(
+      [looped, second],
+      MOCK_CONTENT_LANGUAGES,
+      mockPageHref,
+    );
+
+    expect(added.map(({ id, parentId }) => ({ id, parentId }))).toEqual(
+      expect.arrayContaining([
+        { id: first.id, parentId: null },
+        { id: second.id, parentId: null },
+      ]),
+    );
+  });
 });

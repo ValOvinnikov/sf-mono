@@ -1,6 +1,9 @@
 'use server';
 
-import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
+import {
+  CONTENT_DRAFT_SAVE_REFUSAL,
+  type TContentDraftSaveRefusal,
+} from '@platform/constants/content-draft-save';
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
@@ -12,7 +15,7 @@ import {
 } from '@platform/utils/page-tree-placement/page-tree-placement';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
 import {
   LANDING_PARENT_FIELD,
   ORDER_RANK_FIELD,
@@ -27,7 +30,6 @@ import { z } from 'zod';
 import { loadAddedPageForest } from './added-page-forest';
 import { changedElsewhereOutcome } from './changed-elsewhere-outcome';
 import { rankAfterWrite } from './rank-section-pages';
-import type { TSaveContentDraftResult } from './save-content-draft-action';
 
 const moveInputSchema = z.object({
   pageId: z.string().min(1),
@@ -37,9 +39,12 @@ const moveInputSchema = z.object({
 
 type TMovePageInput = z.infer<typeof moveInputSchema>;
 
-export type TMovePageResult =
-  | Exclude<TSaveContentDraftResult, { outcome: typeof ACTION_OUTCOME.SUCCESS }>
-  | { outcome: typeof ACTION_OUTCOME.SUCCESS };
+export type TMovePageResult = TActionResult<
+  typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
+  never,
+  never,
+  TContentDraftSaveRefusal
+>;
 
 export const movePageAction = async (
   tenantId: string,

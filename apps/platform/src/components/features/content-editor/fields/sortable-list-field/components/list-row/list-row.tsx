@@ -1,18 +1,16 @@
 'use client';
 
-import { Button as BaseButton } from '@base-ui/react/button';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { ParentMemberTitleContext } from '@platform/components/features/content-editor/fields/sortable-list-field/member-title-context';
 import type { TListMember } from '@platform/components/features/content-editor/fields/sortable-list-field/use-list-members';
 import { Button } from '@platform/components/shared/button';
-import { Icon } from '@platform/components/shared/icon';
 import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import {
+  SortableRowGrip,
   SortableRowMoves,
   useSortableRow,
 } from '@platform/components/shared/sortable-rows';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { ICON_SIZE } from '@platform/constants/icon';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
@@ -40,7 +38,6 @@ export const ListRow = ({
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');
-  const tRows = useTranslations('sortableRows');
   const {
     rowRef,
     rowStyle,
@@ -60,7 +57,6 @@ export const ListRow = ({
     isPlaceholder,
     isHeld,
   });
-  const reorderLabel = tRows('reorder', { title });
   const editLabel =
     (isOpen && t('close')) || (hasProblem && t('fix')) || t('edit');
 
@@ -69,17 +65,13 @@ export const ListRow = ({
       <Collapsible.Root open={isOpen} onOpenChange={onOpenChange}>
         <div className={classes.head()}>
           {!isReadOnly && (
-            <BaseButton
-              ref={gripRef}
-              {...gripListeners}
-              onKeyDown={onGripKeyDown}
-              aria-label={reorderLabel}
-              aria-pressed={isHeld}
-              title={reorderLabel}
-              className={classes.grip()}
-            >
-              <Icon name={ICONS.GRIP} size={ICON_SIZE.SM} />
-            </BaseButton>
+            <SortableRowGrip
+              title={title}
+              isHeld={isHeld}
+              gripRef={gripRef}
+              gripListeners={gripListeners}
+              onGripKeyDown={onGripKeyDown}
+            />
           )}
           <span id={titleId} className={classes.title()}>
             {title}

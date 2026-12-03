@@ -1,6 +1,5 @@
 'use client';
 
-import { Button as BaseButton } from '@base-ui/react/button';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Menu } from '@base-ui/react/menu';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
@@ -8,17 +7,15 @@ import { useAddedPagesContext } from '@platform/components/features/content-edit
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
 import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
-import { Icon } from '@platform/components/shared/icon';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import {
+  SortableRowGrip,
   SortableRowMoves,
   useSortableRow,
   useSortableRows,
 } from '@platform/components/shared/sortable-rows';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { ICON_SIZE } from '@platform/constants/icon';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import { ICONS } from '@shinefold/config';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -37,7 +34,6 @@ export const AddedPageItem = ({
   children,
 }: TAddedPageItemProps) => {
   const t = useTranslations('pageTree');
-  const tRows = useTranslations('sortableRows');
   const { target, canAddSubPage, isOpen, setIsOpen, addSubPage, isAdding } =
     useAddedPagesContext();
   const { nestTargetId } = useSortableRows();
@@ -56,7 +52,6 @@ export const AddedPageItem = ({
   const hasSubPages = hasArrayGotItems(subPages);
   const isMovingHere = nestTargetId === id;
   const isExpanded = isOpen(id);
-  const reorderLabel = tRows('reorder', { title });
   const classes = addedPageItemVariants({
     isPlaceholder,
     isHeld,
@@ -81,17 +76,13 @@ export const AddedPageItem = ({
           leading={
             <>
               {!isArchived && (
-                <BaseButton
-                  ref={gripRef}
-                  {...gripListeners}
-                  onKeyDown={onGripKeyDown}
-                  aria-label={reorderLabel}
-                  aria-pressed={isHeld}
-                  title={reorderLabel}
-                  className={classes.grip()}
-                >
-                  <Icon name={ICONS.GRIP} size={ICON_SIZE.SM} />
-                </BaseButton>
+                <SortableRowGrip
+                  title={title}
+                  isHeld={isHeld}
+                  gripRef={gripRef}
+                  gripListeners={gripListeners}
+                  onGripKeyDown={onGripKeyDown}
+                />
               )}
               <PageTreeToggle
                 title={title}

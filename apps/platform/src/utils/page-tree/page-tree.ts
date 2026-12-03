@@ -1,5 +1,8 @@
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
-import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
+import {
+  ADDED_PAGE_TYPE,
+  LOCKED_PAGE_TYPE,
+} from '@platform/constants/page-tree';
 import {
   type TContentListLanguages,
   toContentListRows,
@@ -47,7 +50,7 @@ const SITE_ROWS: readonly TFixedRow[] = [
 const LEGAL_ROWS: readonly TFixedRow[] = [
   { type: 'page_privacyIndex', childType: 'page_privacyDocument' },
   { type: 'page_legalIndex', childType: 'page_legalDocument' },
-  { type: 'page_cookieStatement' },
+  { type: LOCKED_PAGE_TYPE },
 ];
 
 const byTitle = (rows: readonly TPageTreeRow[]): TPageTreeRow[] =>

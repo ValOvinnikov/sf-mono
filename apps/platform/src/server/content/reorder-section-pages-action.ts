@@ -10,16 +10,18 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
+import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
 import { rankSectionPages } from './rank-section-pages';
 
-export type TPageTreeChangeResult =
-  | TOutcome<typeof ACTION_OUTCOME.SUCCESS>
-  | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TContentDocumentRefusal }
-  | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
+export type TPageTreeChangeResult = TActionResult<
+  typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
+  never,
+  never,
+  TContentDocumentRefusal
+>;
 
 const documentIdSchema = z.string().min(1);
 

@@ -1,17 +1,42 @@
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { routes } from '@shinefold/config/routes';
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { groupBy, isDefined, omit, sortBy } from 'remeda';
 
 export type TPageTreeInput = Omit<TPageTreeRow, 'address' | 'children'> & {
   slug: TMaybeUndefined<string>;
 };
 
+const isInParentLoop = (
+  row: TPageTreeInput,
+  rowsById: Record<string, TPageTreeInput>,
+): boolean => {
+  const seen = new Set<string>();
+  let parentId = row.parentId;
+
+  while (parentId && rowsById[parentId] && !seen.has(parentId)) {
+    if (parentId === row.id) return true;
+    seen.add(parentId);
+    parentId = rowsById[parentId]?.parentId ?? null;
+  }
+
+  return false;
+};
+
+const placedParentId = (
+  row: TPageTreeInput,
+  rowsById: Record<string, TPageTreeInput>,
+): TMaybeNull<string> =>
+  row.parentId && rowsById[row.parentId] && !isInParentLoop(row, rowsById)
+    ? row.parentId
+    : null;
+
 const landingPath = (
   row: TPageTreeInput,
   rowsById: Record<string, TPageTreeInput>,
 ): TMaybeUndefined<string> => {
-  const parent = row.parentId ? rowsById[row.parentId] : undefined;
+  const parentId = placedParentId(row, rowsById);
+  const parent = parentId ? rowsById[parentId] : undefined;
   if (!row.slug) return undefined;
   if (!parent) return row.slug;
 
@@ -24,8 +49,9 @@ export const buildAddedForest = (
   rowsById: Record<string, TPageTreeInput>,
   orderRanks: Record<string, TMaybeUndefined<string>>,
 ): TPageTreeRow[] => {
-  const childrenOf = groupBy(landing, ({ parentId }) =>
-    parentId && rowsById[parentId] ? parentId : '',
+  const childrenOf = groupBy(
+    landing,
+    (row) => placedParentId(row, rowsById) ?? '',
   );
   const build = (parentKey: string): TPageTreeRow[] =>
     sortBy(
@@ -38,6 +64,7 @@ export const buildAddedForest = (
 
       return {
         ...omit(row, ['slug']),
+        parentId: placedParentId(row, rowsById),
         address: path && routes.landingPage(path),
         children: build(row.id),
       };
