@@ -84,9 +84,11 @@ const REPEATER_LISTS = {
 };
 
 const repeaterKeys = (moduleType: string, listName: string): string[] => {
-  const list = findContentType(moduleType)?.fields.find(
-    ({ name }) => name === listName,
-  );
+  const type = findContentType(moduleType);
+  const list =
+    type && type.kind !== CONTENT_TYPE_KIND.RICH_TEXT
+      ? type.fields.find(({ name }) => name === listName)
+      : undefined;
 
   return [
     contentModelCopy.typeTitle(moduleType),
