@@ -21,6 +21,12 @@ export const headingVariants = tv({
         'font-semibold',
         'wrap-anywhere',
       ],
+      smallTitle: [
+        'text-platform-13-5',
+        'leading-5',
+        'font-semibold',
+        'wrap-anywhere',
+      ],
     },
   },
 });

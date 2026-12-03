@@ -295,7 +295,14 @@ publishes a document together with others can pass its own.
   fields with no fieldset, then a card per fieldset in the order their fields
   appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
   with groups shows a Content/Appearance switch above the cards. A nested
-  object is a group of fields under an `h3`.
+  object is a group of fields under an `h3`, its fields on the same left edge
+  as the card's others: a hairline in the card's line colour sits above it and
+  below it when a field follows, and two groups in a row share one. A group
+  inside a group (or inside a list item) has no hairline and a smaller `h4`.
+  Inside a group, a field drops its visible label when the label repeats the
+  group's heading or the field is the only one the group shows; the label
+  stays the control's accessible name, and its hint, problem and lock reason
+  stay visible. A list of items keeps its own layout.
 - `ContentDocumentFormProvider` holds the document, its problems and the change
   handler; `useContentDocumentForm` reads them. `ContentField` renders one
   field by its path, with its label, help, problem, hidden, read-only and lock

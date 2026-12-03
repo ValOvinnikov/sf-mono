@@ -37,12 +37,22 @@ const TextFormField = (props: Omit<TFormFieldProps, 'children'>) => (
 const setup = customRender(TextFormField, { label: MOCK_LABEL });
 
 describe(`<${FormField.name}/>`, () => {
-  it('names the control by its label', () => {
-    setup();
+  describe('with only a label', () => {
+    let input: HTMLElement;
 
-    const input = screen.getByRole('textbox', { name: MOCK_LABEL });
+    beforeEach(() => {
+      setup();
+      input = screen.getByRole('textbox', { name: MOCK_LABEL });
+    });
 
-    expect(input).toBeVisible();
+    it('names the control by its label', () => {
+      expect(input).toBeVisible();
+    });
+
+    it('leaves the control undescribed and valid with no hint or error', () => {
+      expect(input).toHaveAccessibleDescription('');
+      expect(input).not.toBeInvalid();
+    });
   });
 
   describe('when its label is clicked', () => {
@@ -108,13 +118,12 @@ describe(`<${FormField.name}/>`, () => {
     expect(input).toBeInvalid();
   });
 
-  it('leaves the control undescribed and valid with no hint or error', () => {
-    setup();
+  it('keeps a hidden label as the control’s name, with its hint and error', () => {
+    setup({ isLabelHidden: true, hint: MOCK_HINT, error: MOCK_ERROR });
 
     const input = screen.getByRole('textbox', { name: MOCK_LABEL });
 
-    expect(input).toHaveAccessibleDescription('');
-    expect(input).not.toBeInvalid();
+    expect(input).toHaveAccessibleDescription(`${MOCK_HINT} ${MOCK_ERROR}`);
   });
 
   it('gives two fields with the same label distinct controls', () => {

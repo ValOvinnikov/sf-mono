@@ -21,6 +21,12 @@ const formFieldVariants = tv({
     error: ['text-platform-bad'],
   },
   variants: {
+    isLabelHidden: {
+      true: { label: ['sr-only'] },
+    },
+    isHeaderHidden: {
+      true: { header: ['sr-only'] },
+    },
     appearance: {
       [FIELD_APPEARANCE.DEFAULT]: {
         root: ['gap-[5px]'],
@@ -51,6 +57,7 @@ type TFormFieldControl = {
 
 export type TFormFieldProps = {
   label: string;
+  isLabelHidden?: boolean;
   hint?: ReactNode;
   error?: string;
   children: ReactNode;
@@ -61,6 +68,7 @@ export type TFormFieldProps = {
 
 export const FormField = ({
   label,
+  isLabelHidden = false,
   hint,
   error,
   children,
@@ -82,7 +90,11 @@ export const FormField = ({
     label: labelSlot,
     hint: hintSlot,
     error: errorSlot,
-  } = formFieldVariants({ appearance });
+  } = formFieldVariants({
+    appearance,
+    isLabelHidden,
+    isHeaderHidden: isLabelHidden && !actions,
+  });
   const isHintBelow = appearance === FIELD_APPEARANCE.WIZARD;
   const hintNode = hint && (
     <Field.Description

@@ -9,9 +9,10 @@ import {
   mockLinkDocument,
   mockLocalizedString,
   mockPersonDocument,
+  mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { screen } from '@platform/testing/custom-render';
+import { screen, within } from '@platform/testing/custom-render';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentDocumentForm } from './content-document-form';
@@ -150,6 +151,49 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
     );
 
     expect(problem).toBeInTheDocument();
+  });
+
+  describe('with a post', () => {
+    const { contentModel } = messages;
+
+    beforeEach(() => {
+      renderInContentDocumentForm(<ContentDocumentForm />, {
+        document: mockPostDocument(),
+      });
+    });
+
+    it.each([
+      {
+        group: contentModel.page_post.fields.headingBlock.label,
+        name: contentModel.pageHeadingBlock.fields.heading.label,
+      },
+      {
+        group: contentModel.page_post.fields.postTakeaways.label,
+        name: contentModel.postTakeaways.fields.summary.label,
+      },
+    ])(
+      'still names the field under $group by the label it no longer shows',
+      ({ group, name }) => {
+        const section = screen.getByRole('region', { name: group });
+        const control = within(section).getByRole('textbox', { name });
+
+        expect(control).toBeInTheDocument();
+      },
+    );
+
+    it('makes a group inside a group a heading one level down', () => {
+      const parent = screen.getByRole('heading', {
+        level: 3,
+        name: contentModel.page_post.fields.seo.label,
+      });
+      const nested = screen.getByRole('heading', {
+        level: 4,
+        name: contentModel.seo.fields.openGraph.label,
+      });
+
+      expect(parent).toBeInTheDocument();
+      expect(nested).toBeInTheDocument();
+    });
   });
 
   it('makes every field read-only on an archived site', () => {
