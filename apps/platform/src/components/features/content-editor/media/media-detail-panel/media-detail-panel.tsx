@@ -9,10 +9,11 @@ import { formatDate } from '@platform/utils/format-date/format-date';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { AssetAutosaveProvider } from './asset-autosave-provider';
 import { AltTextSection } from './components/alt-text-section';
+import { AssetSaveStatus } from './components/asset-save-status/asset-save-status';
 import { DeleteAction } from './components/delete-action';
 import { FocalPointSection } from './components/focal-point-section';
-import { MediaPanelImage } from './components/media-panel-image';
 import { ReplaceAction } from './components/replace-action';
 import { UsedOnRow } from './components/used-on-row';
 import { mediaDetailPanelVariants } from './media-detail-panel-variants';
@@ -37,7 +38,6 @@ export const MediaDetailPanel = ({
   const { root, title, body, actions } = mediaDetailPanelVariants();
   const {
     id,
-    url,
     filename,
     isSvg,
     dimensions,
@@ -56,37 +56,41 @@ export const MediaDetailPanel = ({
 
   return (
     <aside aria-label={t('detailsLabel')} className={root()}>
-      <Card>
-        <Card.Header title={<span className={title()}>{filename}</span>} />
-        <Card.Body>
-          <div className={body()}>
-            <MediaPanelImage url={url} dimensions={dimensions} isSvg={isSvg} />
-            <FocalPointSection />
-            <AltTextSection />
-            <DetailList>
-              <DetailList.Row label={t('size')}>{sizeText}</DetailList.Row>
-              <DetailList.Row label={t('uploadedOn')}>
-                {createdByName
-                  ? t('uploadedBy', { date, name: createdByName })
-                  : date}
-              </DetailList.Row>
-              {uses && <UsedOnRow uses={uses} />}
-            </DetailList>
-            {!isArchived && (
-              <div className={actions()}>
-                <ReplaceAction />
-                <DeleteAction
-                  tenantId={tenantId}
-                  assetId={id}
-                  filename={filename}
-                  useCount={uses?.length ?? 0}
-                  gridHref={gridHref}
-                />
-              </div>
-            )}
-          </div>
-        </Card.Body>
-      </Card>
+      <AssetAutosaveProvider tenantId={tenantId} assetId={id}>
+        <Card>
+          <Card.Header
+            title={<span className={title()}>{filename}</span>}
+            actions={<AssetSaveStatus />}
+          />
+          <Card.Body>
+            <div className={body()}>
+              <FocalPointSection image={image} isReadOnly={isArchived} />
+              <AltTextSection />
+              <DetailList>
+                <DetailList.Row label={t('size')}>{sizeText}</DetailList.Row>
+                <DetailList.Row label={t('uploadedOn')}>
+                  {createdByName
+                    ? t('uploadedBy', { date, name: createdByName })
+                    : date}
+                </DetailList.Row>
+                {uses && <UsedOnRow uses={uses} />}
+              </DetailList>
+              {!isArchived && (
+                <div className={actions()}>
+                  <ReplaceAction />
+                  <DeleteAction
+                    tenantId={tenantId}
+                    assetId={id}
+                    filename={filename}
+                    useCount={uses?.length ?? 0}
+                    gridHref={gridHref}
+                  />
+                </div>
+              )}
+            </div>
+          </Card.Body>
+        </Card>
+      </AssetAutosaveProvider>
     </aside>
   );
 };

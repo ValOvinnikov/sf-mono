@@ -3226,6 +3226,7 @@
       "UNSAVED": "Ungespeicherte Änderungen",
       "SAVING": "Wird gespeichert…",
       "SAVED": "Entwurf gespeichert {time}",
+      "savedChanges": "Gespeichert {time}",
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
     },
@@ -3283,6 +3284,18 @@
       "notUsedYet": "Noch nicht verwendet.",
       "deleteTitle": "„{filename}“ löschen?",
       "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden."
+    },
+    "focalPoint": {
+      "label": "Fokuspunkt",
+      "hint": "Ziehen Sie den Punkt oder bewegen Sie ihn mit den Pfeiltasten auf das, was beim Zuschneiden sichtbar bleiben muss. Mit gedrückter Umschalttaste springt er weiter; Pos1 zentriert ihn.",
+      "howItCrops": "So wird zugeschnitten",
+      "previews": {
+        "WIDE": "Breit",
+        "SQUARE": "Quadratisch",
+        "TALL": "Hoch"
+      },
+      "roleDescription": "Fokuspunkt",
+      "valueText": "{x} % von links, {y} % von oben"
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
     "richText": {

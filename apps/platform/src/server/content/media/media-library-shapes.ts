@@ -14,7 +14,7 @@ export type TMediaTile = {
   focalY: TMaybeNull<number>;
 };
 
-export type TMediaImageDimensions = {
+type TMediaImageDimensions = {
   width: number;
   height: number;
 };
