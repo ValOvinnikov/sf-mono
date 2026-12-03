@@ -90,3 +90,21 @@ export const getGroupFields = (
     ? { fields: type.fields, typeName: type.name }
     : undefined;
 };
+
+export const getImageFields = (
+  field: TField,
+): TMaybeUndefined<TFieldsOwner> => {
+  if (field.kind === FIELD_KIND.IMAGE) {
+    return { fields: field.fields ?? [] };
+  }
+
+  if (field.kind !== FIELD_KIND.NAMED) {
+    return undefined;
+  }
+
+  const type = findContentType(field.type);
+
+  return type?.kind === CONTENT_TYPE_KIND.OBJECT && type.isImage
+    ? { fields: type.fields, typeName: type.name }
+    : undefined;
+};

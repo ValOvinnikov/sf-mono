@@ -1,5 +1,6 @@
 'use client';
 
+import { EditorImagesProvider } from '@platform/components/features/content-editor/media/editor-images-provider';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -132,7 +133,12 @@ export const ContentDocumentFormProvider = ({
 
   return (
     <ContentDocumentFormContext value={value}>
-      <LiveRegionProvider>{children}</LiveRegionProvider>
+      <EditorImagesProvider
+        tenantId={tenantId}
+        initialDocument={initialDocument}
+      >
+        <LiveRegionProvider>{children}</LiveRegionProvider>
+      </EditorImagesProvider>
     </ContentDocumentFormContext>
   );
 };

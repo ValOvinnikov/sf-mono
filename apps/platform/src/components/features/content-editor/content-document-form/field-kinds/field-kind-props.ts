@@ -17,4 +17,5 @@ export type TFieldKindProps = {
   copy: TContentFieldCopy;
   access: TFieldKindAccess;
   dependentFields?: ReactNode;
+  renderSubfield?: (name: string) => ReactNode;
 };

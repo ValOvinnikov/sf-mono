@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 
 import { paginationVariants } from './pagination-variants';
 
-type TPaginationTarget =
+export type TPaginationTarget =
   | { pageHref: TPageHref; onPageChange?: never }
   | { onPageChange: (page: number) => void; pageHref?: never };
 
@@ -81,7 +81,7 @@ export const Pagination = ({
     >
       {renderStep(page - 1, t('previous'))}
       {hasStatus && (
-        <Text variant="meta">{t('status', { page, totalPages })}</Text>
+        <Text variant="meta">{t('pageOfTotal', { page, totalPages })}</Text>
       )}
       {renderStep(page + 1, t('next'))}
     </Root>

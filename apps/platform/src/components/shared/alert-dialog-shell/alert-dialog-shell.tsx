@@ -11,6 +11,7 @@ type TAlertDialogShellProps = {
   title: ReactNode;
   description?: ReactNode;
   actions: ReactNode;
+  initialFocus?: ComponentProps<typeof AlertDialog.Popup>['initialFocus'];
   finalFocus?: ComponentProps<typeof AlertDialog.Popup>['finalFocus'];
   isWide?: boolean;
   children?: ReactNode;
@@ -20,6 +21,7 @@ export const AlertDialogShell = ({
   title,
   description,
   actions,
+  initialFocus,
   finalFocus,
   isWide = false,
   children,
@@ -36,7 +38,11 @@ export const AlertDialogShell = ({
       <AlertDialog.Backdrop
         className={dialogBackdropVariants({ tone: DIALOG_BACKDROP_TONE.DIM })}
       />
-      <AlertDialog.Popup className={popup()} finalFocus={finalFocus}>
+      <AlertDialog.Popup
+        className={popup()}
+        initialFocus={initialFocus}
+        finalFocus={finalFocus}
+      >
         <AlertDialog.Title className={headingVariants({ size: 'cardTitle' })}>
           {title}
         </AlertDialog.Title>

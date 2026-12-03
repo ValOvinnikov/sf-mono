@@ -49,7 +49,7 @@ describe(`<${Pagination.name}/>`, () => {
 
     it('states the current position', () => {
       const position = screen.getByText(
-        t('status', { page: 2, totalPages: 3 }),
+        t('pageOfTotal', { page: 2, totalPages: 3 }),
       );
 
       expect(position).toBeVisible();
@@ -71,7 +71,7 @@ describe(`<${Pagination.name}/>`, () => {
     setup({ hasStatus: false });
 
     const position = screen.queryByText(
-      t('status', { page: 2, totalPages: 3 }),
+      t('pageOfTotal', { page: 2, totalPages: 3 }),
     );
 
     expect(position).not.toBeInTheDocument();
@@ -103,7 +103,7 @@ describe(`<${Pagination.name}/>`, () => {
       const previous = screen.getByRole('button', { name: PREVIOUS });
       await user.click(previous);
 
-      expect(previous).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(previous).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
       expect(onPageChange).not.toHaveBeenCalled();
     });
 

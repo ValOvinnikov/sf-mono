@@ -2,6 +2,7 @@ import { ContentEditorView } from '@platform/components/features/content-editor/
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
+  SANITY_BUILT_IN_TYPE,
 } from '@platform/constants/content-editor';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { usePathname, useRouter } from '@platform/i18n/base-navigation';
@@ -42,6 +43,7 @@ import { createFormatter, createTranslator } from 'next-intl';
 
 import { ChangedElsewhereDialog } from './changed-elsewhere-dialog';
 
+vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/i18n/base-navigation');
 
 const MINUTE_MS = 60_000;
@@ -57,7 +59,10 @@ const MOCK_SAVED_BY = dialogFaker.person.fullName();
 const MOCK_THEIR_TITLE = dialogFaker.lorem.words(3);
 const THEIR_DOCUMENT = mockLinkDocument({
   title: MOCK_THEIR_TITLE,
-  internalReference: { _type: 'reference', _ref: MOCK_CANDIDATE.id },
+  internalReference: {
+    _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+    _ref: MOCK_CANDIDATE.id,
+  },
 });
 const SITE_DETAILS_TYPE = CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS]
   .types[0] as string;

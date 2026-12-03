@@ -17,6 +17,8 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { SlugField } from './slug-field';
 
+vi.mock('@platform/server/content/media/get-field-images-action');
+
 let user: UserEvent;
 
 const MOCK_PARENT_ID = mockPageId();

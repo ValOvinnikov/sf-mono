@@ -5,7 +5,10 @@ import es from '@platform/i18n/messages/es.json';
 import fr from '@platform/i18n/messages/fr.json';
 import nl from '@platform/i18n/messages/nl.json';
 import { REPEATER } from '@platform/testing/content-editor/repeater-fixtures';
-import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import {
+  getGroupFields,
+  getImageFields,
+} from '@platform/utils/content-field-kind/content-field-kind';
 import { referenceTargetTypes } from '@platform/utils/reference-targets/reference-targets';
 import {
   CONTENT_RULE,
@@ -51,7 +54,7 @@ const fieldKeys = (
 ): string[] =>
   fields.flatMap((field) => {
     const copyKey = contentFieldCopyKey(ownerKey, field.name);
-    const group = getGroupFields(field);
+    const group = getGroupFields(field) ?? getImageFields(field);
     const nestedKeys = group?.typeName
       ? typeKeys(group.typeName)
       : fieldKeys(group?.fields ?? [], copyKey);

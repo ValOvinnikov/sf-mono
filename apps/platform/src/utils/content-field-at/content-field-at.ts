@@ -1,4 +1,7 @@
-import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import {
+  getGroupFields,
+  getImageFields,
+} from '@platform/utils/content-field-kind/content-field-kind';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import { isMemberSegment } from '@platform/utils/content-path/content-path';
 import { FIELD_KIND } from '@shinefold/config/constants';
@@ -44,7 +47,7 @@ const walkFields = (
   }
 
   const copyKey = contentFieldCopyKey(walk.copyKey, field.name);
-  const group = getGroupFields(field);
+  const group = getGroupFields(field) ?? getImageFields(field);
   const steps = [
     ...walk.steps,
     { name: field.name, containerType: group?.typeName },

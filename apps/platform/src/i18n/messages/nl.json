@@ -2078,7 +2078,7 @@
     "ariaLabel": "Paginering",
     "previous": "Vorige",
     "next": "Volgende",
-    "status": "Pagina {page} van {totalPages}"
+    "pageOfTotal": "Pagina {page} van {totalPages}"
   },
   "deleteLeadControl": {
     "triggerButton": "Verwijderen",
@@ -3374,7 +3374,30 @@
       "moved": "Naar de Prullenbak verplaatst.",
       "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
     },
-    "openPreview": "Voorbeeld openen"
+    "openPreview": "Voorbeeld openen",
+    "imageField": {
+      "choose": "Kiezen",
+      "replace": "Vervangen",
+      "focalPoint": "Focuspunt",
+      "remove": "Verwijderen",
+      "chooseNamed": "{field} kiezen",
+      "replaceNamed": "{field} vervangen",
+      "focalPointNamed": "Focuspunt voor {field}",
+      "removeNamed": "{field} verwijderen",
+      "deleted": "Deze afbeelding is uit Media verwijderd. Kies een andere of verwijder hem.",
+      "noImage": "Geen afbeelding gekozen.",
+      "focalPointTitle": "Focuspunt voor dit gebruik",
+      "useImageFocalPoint": "Focuspunt van de afbeelding gebruiken",
+      "done": "Klaar"
+    },
+    "mediaPicker": {
+      "title": "Een afbeelding kiezen",
+      "cancel": "Annuleren",
+      "choose": "Kiezen",
+      "loading": "Afbeeldingen laden…",
+      "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
+      "retry": "Opnieuw proberen"
+    }
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -4776,6 +4799,15 @@
     },
     "module_heroProfile": {
       "title": "Profielhero"
+    },
+    "imageWithAlt": {
+      "title": "Afbeelding",
+      "fields": {
+        "alt": {
+          "label": "Alternatieve tekst",
+          "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        }
+      }
     }
   },
   "sortableListField": {

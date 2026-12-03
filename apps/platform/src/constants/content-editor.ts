@@ -62,6 +62,11 @@ export const CONTENT_FIELD_LOCK = {
 
 export type TContentFieldLock = TValueOf<typeof CONTENT_FIELD_LOCK>;
 
+export const SANITY_BUILT_IN_TYPE = {
+  IMAGE: 'image',
+  REFERENCE: 'reference',
+} as const;
+
 export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {

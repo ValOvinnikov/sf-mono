@@ -2078,7 +2078,7 @@
     "ariaLabel": "Pagination",
     "previous": "Précédent",
     "next": "Suivant",
-    "status": "Page {page} sur {totalPages}"
+    "pageOfTotal": "Page {page} sur {totalPages}"
   },
   "deleteLeadControl": {
     "triggerButton": "Supprimer",
@@ -3374,7 +3374,30 @@
       "moved": "Déplacé dans la Corbeille.",
       "deleteFailed": "Impossible de supprimer. Réessayez."
     },
-    "openPreview": "Ouvrir l’aperçu"
+    "openPreview": "Ouvrir l’aperçu",
+    "imageField": {
+      "choose": "Choisir",
+      "replace": "Remplacer",
+      "focalPoint": "Point focal",
+      "remove": "Retirer",
+      "chooseNamed": "Choisir {field}",
+      "replaceNamed": "Remplacer {field}",
+      "focalPointNamed": "Point focal de {field}",
+      "removeNamed": "Retirer {field}",
+      "deleted": "Cette image a été supprimée des Médias. Choisissez-en une autre ou retirez-la.",
+      "noImage": "Aucune image choisie.",
+      "focalPointTitle": "Point focal pour cet usage",
+      "useImageFocalPoint": "Utiliser le point focal de l’image",
+      "done": "Terminé"
+    },
+    "mediaPicker": {
+      "title": "Choisir une image",
+      "cancel": "Annuler",
+      "choose": "Choisir",
+      "loading": "Chargement des images…",
+      "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
+      "retry": "Réessayer"
+    }
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -4776,6 +4799,15 @@
     },
     "module_heroProfile": {
       "title": "Bandeau de profil"
+    },
+    "imageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Texte alternatif",
+          "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        }
+      }
     }
   },
   "sortableListField": {

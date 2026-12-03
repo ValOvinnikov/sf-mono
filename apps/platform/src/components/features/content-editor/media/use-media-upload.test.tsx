@@ -120,7 +120,7 @@ describe(useMediaUpload, () => {
       MOCK_MEDIA_FILENAME,
     );
     expect(result.current.uploads[0]?.progress).toBe(MOCK_PROGRESS_PERCENT);
-    expect(onUploaded).toHaveBeenCalledOnce();
+    expect(onUploaded).toHaveBeenCalledExactlyOnceWith(MOCK_MEDIA_FILENAME);
   });
 
   it('drops a dismissed file from the list', () => {

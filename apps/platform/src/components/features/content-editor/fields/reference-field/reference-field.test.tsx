@@ -1,4 +1,5 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
 import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
@@ -14,6 +15,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ReferenceField } from './reference-field';
 
+vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/server/content/list-reference-candidates-action');
 
 const PAGE_FIELD = ['internalReference'];
@@ -34,7 +36,12 @@ const renderPageField = (chosenId?: string) =>
   renderInContentDocumentForm(<ContentField path={PAGE_FIELD} />, {
     document: mockLinkDocument(
       chosenId
-        ? { internalReference: { _type: 'reference', _ref: chosenId } }
+        ? {
+            internalReference: {
+              _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+              _ref: chosenId,
+            },
+          }
         : {},
     ),
     references: mockContentReferences({ [MOCK_CHOSEN.id]: MOCK_CHOSEN }),

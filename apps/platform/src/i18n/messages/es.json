@@ -2078,7 +2078,7 @@
     "ariaLabel": "Paginación",
     "previous": "Anterior",
     "next": "Siguiente",
-    "status": "Página {page} de {totalPages}"
+    "pageOfTotal": "Página {page} de {totalPages}"
   },
   "deleteLeadControl": {
     "triggerButton": "Eliminar",
@@ -3374,7 +3374,30 @@
       "moved": "Movido a la Papelera.",
       "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
     },
-    "openPreview": "Abrir vista previa"
+    "openPreview": "Abrir vista previa",
+    "imageField": {
+      "choose": "Elegir",
+      "replace": "Reemplazar",
+      "focalPoint": "Punto focal",
+      "remove": "Quitar",
+      "chooseNamed": "Elegir {field}",
+      "replaceNamed": "Reemplazar {field}",
+      "focalPointNamed": "Punto focal de {field}",
+      "removeNamed": "Quitar {field}",
+      "deleted": "Esta imagen se eliminó de Multimedia. Elige otra o quítala.",
+      "noImage": "No hay ninguna imagen elegida.",
+      "focalPointTitle": "Punto focal para este uso",
+      "useImageFocalPoint": "Usar el punto focal de la imagen",
+      "done": "Listo"
+    },
+    "mediaPicker": {
+      "title": "Elegir una imagen",
+      "cancel": "Cancelar",
+      "choose": "Elegir",
+      "loading": "Cargando imágenes…",
+      "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
+      "retry": "Reintentar"
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -4776,6 +4799,15 @@
     },
     "module_heroProfile": {
       "title": "Cabecera de perfil"
+    },
+    "imageWithAlt": {
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
+        }
+      }
     }
   },
   "sortableListField": {

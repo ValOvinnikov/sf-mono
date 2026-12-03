@@ -17,6 +17,7 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { HeadBlobResult } from '@vercel/blob';
+import { omit } from 'remeda';
 
 const mediaFaker = createMockFaker(8448);
 
@@ -72,6 +73,9 @@ export const MOCK_DENIED_MEDIA_UPLOADER_CASES = [
 ];
 
 export const MOCK_MEDIA_UPLOADER_NAME = mediaFaker.person.fullName();
+export const MOCK_MEDIA_ALT_TEXT = mediaFaker.lorem.sentence();
+const MOCK_MEDIA_DIMENSIONS = { width: 1600, height: 900 };
+const MOCK_MEDIA_SIZE_BYTES = 2.5 * BYTES_PER_MB;
 
 export const mockMediaTile = (
   overrides: Partial<TMediaTile> = {},
@@ -83,28 +87,20 @@ export const mockMediaTile = (
   blurPlaceholder: null,
   focalX: null,
   focalY: null,
+  dimensions: MOCK_MEDIA_DIMENSIONS,
+  sizeBytes: MOCK_MEDIA_SIZE_BYTES,
+  altText: {},
   ...overrides,
 });
 
 export const mockMediaImageDetails = (
   overrides: Partial<TMediaImageDetails> = {},
-): TMediaImageDetails => {
-  const { id, url, filename } = mockMediaTile();
-
-  return {
-    id,
-    url,
-    filename,
-    isSvg: false,
-    focalX: null,
-    focalY: null,
-    dimensions: { width: 1600, height: 900 },
-    sizeBytes: 2.5 * BYTES_PER_MB,
-    createdAt: mediaFaker.date.past(),
-    createdByName: MOCK_MEDIA_UPLOADER_NAME,
-    ...overrides,
-  };
-};
+): TMediaImageDetails => ({
+  ...omit(mockMediaTile(), ['blurPlaceholder', 'altText']),
+  createdAt: mediaFaker.date.past(),
+  createdByName: MOCK_MEDIA_UPLOADER_NAME,
+  ...overrides,
+});
 
 export const MOCK_MEDIA_BASE_PATH = adminRoutes.dashboardMedia();
 export const MOCK_MEDIA_SEARCH = mediaFaker.lorem.word();

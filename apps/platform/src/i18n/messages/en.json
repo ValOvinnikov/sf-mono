@@ -2078,7 +2078,7 @@
     "ariaLabel": "Pagination",
     "previous": "Previous",
     "next": "Next",
-    "status": "Page {page} of {totalPages}"
+    "pageOfTotal": "Page {page} of {totalPages}"
   },
   "deleteLeadControl": {
     "triggerButton": "Delete",
@@ -3374,7 +3374,30 @@
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
     },
-    "openPreview": "Open preview"
+    "openPreview": "Open preview",
+    "imageField": {
+      "choose": "Choose",
+      "replace": "Replace",
+      "focalPoint": "Focal point",
+      "remove": "Remove",
+      "chooseNamed": "Choose {field}",
+      "replaceNamed": "Replace {field}",
+      "focalPointNamed": "Focal point for {field}",
+      "removeNamed": "Remove {field}",
+      "deleted": "This image was deleted from Media. Choose another or remove it.",
+      "noImage": "No image chosen.",
+      "focalPointTitle": "Focal point for this use",
+      "useImageFocalPoint": "Use the image's focal point",
+      "done": "Done"
+    },
+    "mediaPicker": {
+      "title": "Choose an image",
+      "cancel": "Cancel",
+      "choose": "Choose",
+      "loading": "Loading images…",
+      "loadFailed": "Images couldn't load. Try again.",
+      "retry": "Try again"
+    }
   },
   "contentList": {
     "searchLabel": "Search",
@@ -4776,6 +4799,15 @@
     },
     "module_heroProfile": {
       "title": "Profile hero"
+    },
+    "imageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Alternative text",
+          "help": "Describe the image for screen readers and search engines."
+        }
+      }
     }
   },
   "sortableListField": {

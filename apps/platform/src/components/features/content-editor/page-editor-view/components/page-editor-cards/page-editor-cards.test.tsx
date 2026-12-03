@@ -23,6 +23,8 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorCards } from './page-editor-cards';
 
+vi.mock('@platform/server/content/media/get-field-images-action');
+
 const cardsFaker = createMockFaker(8481);
 
 const MOCK_TEMPLATE_CARD = cardsFaker.lorem.words(3);

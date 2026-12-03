@@ -68,6 +68,7 @@ import type { Mock } from 'vitest';
 
 import { ContentEditorView } from './content-editor-view';
 
+vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/i18n/base-navigation');
 
 const {

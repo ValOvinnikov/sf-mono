@@ -1,6 +1,7 @@
 'use client';
 
 import { MediaGrid } from '@platform/components/features/content-editor/media/media-grid';
+import { useMediaGridUpload } from '@platform/components/features/content-editor/media/use-media-grid-upload';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { Button } from '@platform/components/shared/button';
@@ -17,6 +18,7 @@ import {
   MEDIA_UPLOAD_INPUT_TEST_ID,
 } from '@platform/constants/media';
 import { USAGE_LEVEL } from '@platform/constants/usage';
+import { useRouter } from '@platform/i18n/navigation';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
   mediaGridHref,
@@ -26,11 +28,10 @@ import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { useId, type ReactNode } from 'react';
+import { useId, useTransition, type ReactNode } from 'react';
 
 import { StorageCard } from './components/storage-card';
 import { mediaViewVariants } from './media-view-variants';
-import { useMediaViewUpload } from './use-media-view-upload';
 
 export type TMediaViewProps = {
   library: Omit<TMediaLibrary, 'openImage'>;
@@ -51,6 +52,8 @@ export const MediaView = ({
 }: TMediaViewProps) => {
   const t = useTranslations('contentEditor.media');
   const storageNoteId = useId();
+  const router = useRouter();
+  const [, startTransition] = useTransition();
   const { tiles, total, totalPages, storage, uploadLimits } = library;
   const storageSummary = toUsageSummary({
     used: storage.usedBytes,
@@ -58,11 +61,11 @@ export const MediaView = ({
   });
   const isStorageFull = storageSummary.level === USAGE_LEVEL.FULL;
   const { gridUpload, chooseFiles, inputRef, handleChosen } =
-    useMediaViewUpload(uploadLimits, {
-      isStorageFull,
-      storageNoteId,
-      canUpgrade,
-    });
+    useMediaGridUpload(
+      uploadLimits,
+      { isStorageFull, storageNoteId, canUpgrade },
+      () => startTransition(() => router.refresh()),
+    );
   const hasPanel = Boolean(panel);
   const { columns, gridColumn, panelColumn, backLink } = mediaViewVariants({
     hasPanel,
