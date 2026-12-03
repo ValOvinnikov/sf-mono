@@ -5,7 +5,7 @@ import { useRichTextInsertsContext } from '@platform/components/features/content
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { BlockObjectRenderProps } from '@portabletext/editor';
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 
 import { richTextBlockCardVariants } from './rich-text-block-card-variants';
 import { useBlockCard } from './use-block-card';
@@ -26,7 +26,8 @@ export const RichTextBlockCard = ({
   const kindId = useId();
   const summaryId = useId();
   const { isReadOnly } = useRichTextInsertsContext();
-  const card = useBlockCard({ member: node, path, insert });
+  const cardRef = useRef<HTMLDivElement>(null);
+  const card = useBlockCard({ member: node, path, insert, cardRef });
   const { kind, summary, message, isOpen, firstFieldId, formId, memberPath } =
     card;
   const { Form } = insert;
@@ -38,6 +39,7 @@ export const RichTextBlockCard = ({
   return (
     <div {...attributes}>
       <div
+        ref={cardRef}
         contentEditable={false}
         role="group"
         aria-labelledby={joinIds(kindId, summaryId)}

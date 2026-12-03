@@ -5,6 +5,7 @@ import { useRichTextInsertsContext } from '@platform/components/features/content
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { useRichTextInsertName } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/use-rich-text-insert-name';
 import { useAnnounce } from '@platform/components/shared/live-region';
+import { EDITABLE_ROOT_SELECTOR } from '@platform/constants/portable-text';
 import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import {
   contentModelCopy,
@@ -16,8 +17,9 @@ import {
   type Path,
   type PortableTextObject,
 } from '@portabletext/editor';
+import type { TMaybeNull } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { useEffect, useId, useRef } from 'react';
+import { type RefObject, useEffect, useId, useRef } from 'react';
 
 import { endOfBlockBefore } from './end-of-block-before';
 
@@ -25,9 +27,15 @@ type TBlockCardScope = {
   member: PortableTextObject;
   path: Path;
   insert: TRichTextInsert;
+  cardRef: RefObject<TMaybeNull<HTMLDivElement>>;
 };
 
-export const useBlockCard = ({ member, path, insert }: TBlockCardScope) => {
+export const useBlockCard = ({
+  member,
+  path,
+  insert,
+  cardRef,
+}: TBlockCardScope) => {
   const editor = useEditor();
   const t = useTranslations('contentEditor.richText.insert');
   const tModel = useTranslations('contentModel');
@@ -89,8 +97,8 @@ export const useBlockCard = ({ member, path, insert }: TBlockCardScope) => {
       const before = endOfBlockBefore(editor.getSnapshot(), key);
 
       if (before) editor.send({ type: 'select', at: before });
+      cardRef.current?.closest<HTMLElement>(EDITABLE_ROOT_SELECTOR)?.focus();
       editor.send({ type: 'delete.block', at: path });
-      editor.send({ type: 'focus' });
       if (isOpen) setOpenKey(undefined);
       announce(t('removed', { kind }));
     },
