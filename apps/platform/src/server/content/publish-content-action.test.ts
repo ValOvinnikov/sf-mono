@@ -3,6 +3,7 @@ import {
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -69,13 +70,10 @@ const { getContentDocument, publishContentDocument } = vi.mocked(
   queries.contentDocuments,
 );
 
-const publish = () =>
-  publishContentAction(
-    MOCK_TENANT_ID,
-    CONTENT_SECTION.LINKS,
-    MOCK_CONTENT_DOCUMENT_ID,
-    { revision: MOCK_CONTENT_REVISION },
-  );
+const publish = (section: TEditableContentSection = CONTENT_SECTION.LINKS) =>
+  publishContentAction(MOCK_TENANT_ID, section, MOCK_CONTENT_DOCUMENT_ID, {
+    revision: MOCK_CONTENT_REVISION,
+  });
 
 const publishedDocument = (before: TMaybeUndefined<TContentDocument>) =>
   okResult({
@@ -194,14 +192,7 @@ describe(publishContentAction, () => {
     );
     vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
 
-    await expect(
-      publishContentAction(
-        MOCK_TENANT_ID,
-        CONTENT_SECTION.REDIRECTS,
-        MOCK_CONTENT_DOCUMENT_ID,
-        { revision: MOCK_CONTENT_REVISION },
-      ),
-    ).resolves.toEqual({
+    await expect(publish(CONTENT_SECTION.REDIRECTS)).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.READ_ONLY,
     });
