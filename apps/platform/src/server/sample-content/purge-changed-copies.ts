@@ -2,21 +2,12 @@ import 'server-only';
 
 import { SAMPLE_CONTENT_LOG } from '@platform/constants/sample-content';
 import { revalidateContent } from '@platform/server/content/revalidate-content';
+import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
 import { logger } from '@platform/utils/logger/logger';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
-import type { TContentDocument } from '@shinefold/config/types';
 import type { TChangedPublishedCopy } from '@shinefold/db/queries/content-documents';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { z } from 'zod';
-
-const contentDocumentSchema = z.looseObject({
-  _id: z.string(),
-  _type: z.string(),
-  language: z
-    .string()
-    .nullish()
-    .transform((language) => language ?? undefined),
-}) satisfies z.ZodType<TContentDocument>;
 
 const changedPublishedCopiesSchema = z.array(
   z

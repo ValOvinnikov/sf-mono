@@ -3138,6 +3138,13 @@
       "DRAFT": "Draft",
       "PUBLISHED": "Published",
       "CHANGED": "Changed"
+    },
+    "saveStatus": {
+      "UNSAVED": "Unsaved changes",
+      "SAVING": "Saving…",
+      "SAVED": "Draft saved {time}",
+      "FAILED": "Couldn’t save",
+      "retry": "Retry"
     }
   },
   "contentDocumentForm": {

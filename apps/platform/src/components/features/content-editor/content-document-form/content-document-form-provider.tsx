@@ -1,12 +1,14 @@
 'use client';
 
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import {
   startsWithContentPath,
   toContentPathKey,
 } from '@platform/utils/content-path/content-path';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
+import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   type TContentModelContext,
@@ -21,6 +23,9 @@ import type {
 } from '@shinefold/config/types';
 import { createContext, useContext, useMemo, useState } from 'react';
 
+import { useDraftAutosave } from './use-draft-autosave';
+import { useDraftLeaveProtection } from './use-draft-leave-protection';
+
 type TContentDocumentFormContext = {
   document: TContentDocument;
   context: TContentModelContext;
@@ -32,6 +37,7 @@ type TContentDocumentFormContext = {
   isFieldLeft: (path: TContentPath) => boolean;
   markFieldLeft: (path: TContentPath) => void;
   revealProblemsUnder: (path: TContentPath) => void;
+  draftSave: ReturnType<typeof useDraftAutosave>;
 };
 
 const ContentDocumentFormContext =
@@ -39,6 +45,8 @@ const ContentDocumentFormContext =
 
 type TContentDocumentFormProviderProps = IWithChildren & {
   initialDocument: TContentDocument;
+  revision: number;
+  saveDraft: TSaveContentDraft;
   context: TContentModelContext;
   siteAddress: string;
   archivedNoticeId?: string;
@@ -46,12 +54,26 @@ type TContentDocumentFormProviderProps = IWithChildren & {
 
 export const ContentDocumentFormProvider = ({
   initialDocument,
+  revision,
+  saveDraft,
   context,
   siteAddress,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
+  const language = context.defaultLanguage;
+  const draftSave = useDraftAutosave({
+    document,
+    revision,
+    saveDraft,
+    isEnabled: !archivedNoticeId,
+  });
+  useDraftLeaveProtection({
+    autosave: draftSave,
+    document,
+    pageTitle: useContentDocumentTitle(document, language),
+  });
   const [leftPaths, setLeftPaths] = useState<ReadonlySet<string>>(new Set());
   const [revealedPaths, setRevealedPaths] = useState<readonly TContentPath[]>(
     [],
@@ -64,11 +86,11 @@ export const ContentDocumentFormProvider = ({
   const value: TContentDocumentFormContext = {
     document,
     context,
-    language: context.defaultLanguage,
+    language,
     siteAddress,
     problems,
     archivedNoticeId,
-    setFieldValue: (steps, fieldValue) =>
+    setFieldValue: (steps, fieldValue) => {
       setDocument(
         (current) =>
           ({
@@ -76,14 +98,19 @@ export const ContentDocumentFormProvider = ({
             _id: current._id,
             _type: current._type,
           }) satisfies TContentDocument,
-      ),
+      );
+      draftSave.noteChange();
+    },
     isFieldLeft: (path) =>
       leftPaths.has(toContentPathKey(path)) ||
       revealedPaths.some((prefix) => startsWithContentPath(path, prefix)),
-    markFieldLeft: (path) =>
-      setLeftPaths((current) => new Set(current).add(toContentPathKey(path))),
+    markFieldLeft: (path) => {
+      setLeftPaths((current) => new Set(current).add(toContentPathKey(path)));
+      void draftSave.saveNow();
+    },
     revealProblemsUnder: (path) =>
       setRevealedPaths((current) => [...current, path]),
+    draftSave,
   };
 
   return (

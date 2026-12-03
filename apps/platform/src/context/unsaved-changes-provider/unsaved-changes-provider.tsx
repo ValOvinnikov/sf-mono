@@ -5,16 +5,11 @@ import {
   formatLanguageChanges,
   type TLanguageChangeCount,
 } from '@platform/utils/format-language-changes/format-language-changes';
-import type { TMaybeUndefined } from '@shinefold/config';
+import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
+import type { IWithChildren } from '@shinefold/config/react';
+import { isNull } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 
 import { LeavePageDialog } from './components/leave-page-dialog/leave-page-dialog';
 
@@ -26,31 +21,35 @@ export type TUnsavedChangesGuard = {
   changesByLanguage?: TLanguageChangeCount[];
   save: () => Promise<boolean>;
   discard: () => void;
+  saveBeforeLeaving?: () => Promise<boolean>;
 };
 
 type TUnsavedChangesContext = {
-  setGuard: (guard: TUnsavedChangesGuard | null) => void;
+  setGuard: (guard: TMaybeNull<TUnsavedChangesGuard>) => void;
   interceptNavigation: (href: string, event: TNavigateEvent) => void;
 };
 
 const UnsavedChangesContext =
   createContext<TMaybeUndefined<TUnsavedChangesContext>>(undefined);
 
-type TUnsavedChangesProviderProps = {
-  children: ReactNode;
-};
-
-export const UnsavedChangesProvider = ({
-  children,
-}: TUnsavedChangesProviderProps) => {
+export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
   const t = useTranslations('leavePageDialog');
   const router = useRouter();
-  const guardRef = useRef<TUnsavedChangesGuard | null>(null);
-  const [blocked, setBlocked] = useState<{
-    href: string;
-    guard: TUnsavedChangesGuard;
-  } | null>(null);
+  const routerRef = useRef(router);
+  const guardRef = useRef<TMaybeNull<TUnsavedChangesGuard>>(null);
+  const [blocked, setBlocked] =
+    useState<TMaybeNull<{ href: string; guard: TUnsavedChangesGuard }>>(null);
   const [isSaving, setIsSaving] = useState(false);
+
+  useEffect(() => {
+    routerRef.current = router;
+  });
+
+  const leave = (href: string) => {
+    guardRef.current = null;
+    setBlocked(null);
+    routerRef.current.push(href);
+  };
 
   const [context] = useState<TUnsavedChangesContext>(() => ({
     setGuard: (guard) => {
@@ -60,15 +59,16 @@ export const UnsavedChangesProvider = ({
       const guard = guardRef.current;
       if (!guard) return;
       event.preventDefault();
-      setBlocked({ href, guard });
+      if (!guard.saveBeforeLeaving) {
+        setBlocked({ href, guard });
+        return;
+      }
+      void guard.saveBeforeLeaving().then((isSaved) => {
+        if (isSaved) leave(href);
+        else setBlocked({ href, guard });
+      });
     },
   }));
-
-  const leave = (href: string) => {
-    guardRef.current = null;
-    setBlocked(null);
-    router.push(href);
-  };
 
   const handleDiscard = () => {
     if (!blocked) return;
@@ -102,7 +102,7 @@ export const UnsavedChangesProvider = ({
     <UnsavedChangesContext.Provider value={context}>
       {children}
       <LeavePageDialog
-        isOpen={blocked !== null}
+        isOpen={!isNull(blocked)}
         description={description}
         isSaving={isSaving}
         onStay={() => setBlocked(null)}
@@ -123,7 +123,9 @@ const useUnsavedChangesContext = (hookName: string) => {
   return context;
 };
 
-export const useUnsavedChangesGuard = (guard: TUnsavedChangesGuard | null) => {
+export const useUnsavedChangesGuard = (
+  guard: TMaybeNull<TUnsavedChangesGuard>,
+) => {
   const { setGuard } = useUnsavedChangesContext('useUnsavedChangesGuard');
 
   useEffect(() => {

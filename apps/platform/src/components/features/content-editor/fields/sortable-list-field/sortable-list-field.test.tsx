@@ -1,4 +1,5 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
+import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import messages from '@platform/i18n/messages/en.json';
 import {
   MOCK_SOCIAL_LINKS_PATH,
@@ -106,7 +107,7 @@ describe(`<${SortableListField.name}/>`, () => {
       let status: HTMLElement;
 
       beforeEach(async () => {
-        status = screen.getByRole('status');
+        status = screen.getByTestId(LIVE_REGION_TEST_ID);
         button(t(REORDER_KEY, { title: MOCK_FIRST })).focus();
         await user.keyboard(USER_EVENT_KEY.ENTER);
       });

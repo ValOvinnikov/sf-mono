@@ -4,6 +4,7 @@ import {
   type TPlatformTenant,
   toPlatformTenant,
 } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TMembership } from '@shinefold/db/schema/memberships';
 import { notFound } from 'next/navigation';
@@ -18,29 +19,21 @@ export type TTenantMembershipContext = {
   viewer: TPlatformViewer;
 };
 
-/** The tenant-section gate, called from a layout so every nested route is protected; an admin gets a virtual OWNER membership on any tenant. */
-export const requireTenantMembership = async (
+export const findTenantMembership = async (
   tenantId: string,
-): Promise<TTenantMembershipContext> => {
+): Promise<TMaybeUndefined<TTenantMembershipContext>> => {
   const userId = await requireSessionUserId();
   const [tenant, grants] = await Promise.all([
     queries.tenants.getTenantById(tenantId),
     queries.tenantEntitlementGrants.listResolvableEntitlementGrants(tenantId),
   ]);
-
-  if (!tenant) {
-    notFound();
-  }
+  if (!tenant) return undefined;
 
   const admin = await queries.admins.getAdminByUserId(userId);
-
   const membership = admin
     ? buildVirtualAdminMembership(userId, tenant.id)
     : await queries.memberships.getMembership(userId, tenant.id);
-
-  if (!membership) {
-    notFound();
-  }
+  if (!membership) return undefined;
 
   return {
     tenant: toPlatformTenant(tenant, grants),
@@ -48,3 +41,9 @@ export const requireTenantMembership = async (
     viewer: toPlatformViewer({ membership, admin }),
   };
 };
+
+/** The tenant-section gate, called from a layout so every nested route is protected; an admin gets a virtual OWNER membership on any tenant. */
+export const requireTenantMembership = async (
+  tenantId: string,
+): Promise<TTenantMembershipContext> =>
+  (await findTenantMembership(tenantId)) ?? notFound();

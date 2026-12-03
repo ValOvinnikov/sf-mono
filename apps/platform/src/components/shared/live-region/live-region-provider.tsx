@@ -1,5 +1,6 @@
 'use client';
 
+import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useCallback, useState } from 'react';
 
@@ -25,7 +26,11 @@ export const LiveRegionProvider = ({ children }: IWithChildren) => {
   return (
     <LiveRegionContext value={announce}>
       {children}
-      <div role="status" aria-live="polite" className={liveRegionVariants()}>
+      <div
+        aria-live="polite"
+        data-testid={LIVE_REGION_TEST_ID}
+        className={liveRegionVariants()}
+      >
         {/* A new key replaces the text node, so a repeated message is read again. */}
         <span key={count}>{message}</span>
       </div>

@@ -2,6 +2,7 @@ import {
   useUnsavedChangesGuard,
   type TUnsavedChangesGuard,
 } from '@platform/context/unsaved-changes-provider';
+import { useBeforeUnloadPrompt } from '@platform/utils/use-before-unload-prompt/use-before-unload-prompt';
 import { useEffect, useEffectEvent } from 'react';
 
 type TUnsavedPageProtection = TUnsavedChangesGuard & {
@@ -25,19 +26,14 @@ export const useUnsavedPageProtection = ({
     if (!isPending) void guard.save();
   });
 
+  useBeforeUnloadPrompt(isDirty);
+
   useEffect(() => {
     if (!isDirty) return;
 
     const handleKeyDown = (event: KeyboardEvent) => handleShortcut(event);
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-    };
 
     window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-    };
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isDirty]);
 };
