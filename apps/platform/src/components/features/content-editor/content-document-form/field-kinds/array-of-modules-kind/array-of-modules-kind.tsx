@@ -54,6 +54,7 @@ export const ArrayOfModulesKind = ({
           kindName,
           useCount: uses[id] ?? 0,
           problem: problem && contentProblemMessage(t, copyKey, problem),
+          status: documents[id]?.status,
         },
       ];
     },

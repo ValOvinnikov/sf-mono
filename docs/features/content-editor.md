@@ -38,7 +38,6 @@ code:
   - apps/platform/src/constants/focal-point.ts
   - apps/platform/src/utils/draft-save-state/**
   - apps/platform/src/utils/use-draft-retry/**
-  - apps/platform/src/utils/module-content-type/**
   - apps/platform/src/constants/focusable.ts
 epics: [8390, 8392]
 ---
@@ -319,9 +318,14 @@ and Publish as the standard view, laid out in two columns.
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
-  Changed beside its title. No add row yet.
+  Changed beside its title, from the module's stored status until its
+  section saves. No add row yet.
 - Edit opens a section in place, pushing the rows below down; Close (or ×
-  below `md`) folds it, and one section is open at a time. The row asks
+  below `md`) folds it, and one section is open at a time. Each toggle is
+  named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the
+  × carries the same expanded state. A section's form stays mounted once
+  opened, so folding it never drops a pending save, and "Remove from page"
+  saves anything pending first and keeps the row when that save fails. The row asks
   `loadContentDocumentAction` (`server/content/`) for the module — its draft
   if there is one, else the published copy — with its revision and the
   documents it points to, through `reloadContentDocument`, which the
@@ -330,8 +334,10 @@ and Publish as the standard view, laid out in two columns.
   (`fields/in-place-document/`, which any list of references can render
   given an `InPlaceDocumentsContext`), so it autosaves against the module's
   own id and revision through `saveContentDraftAction`, which accepts a
-  section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`: every module type for
-  Pages). "Opening…" shows while it loads, and "Couldn't open it." with Try
+  section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`: every type in
+  `MODULE_PACK_BY_TYPE` for Pages). The action refuses, as not found, a save
+  whose `_type` is not the stored document's, so a module can never be
+  written over a page, link or person. "Opening…" shows while it loads, and "Couldn't open it." with Try
   again if that fails. Its foot holds "Remove from page", which drops the
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
@@ -521,7 +527,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - A singleton or one-per-language type (`isPermanentContentType`) offers only
   "Load their version", with the description's last clause dropped, and so
   does a section opened in place: the title names it "this section"
-  (`isModuleContentType`), and their version reloads only that section's
+  (`getModulePack`), and their version reloads only that section's
   form.
 - The first action takes focus. Escape does not close the dialog, so the
   edits are never discarded without a choice.

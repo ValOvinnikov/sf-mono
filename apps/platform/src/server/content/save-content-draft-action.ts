@@ -8,16 +8,8 @@ import {
   CONTENT_EDITOR_LOG,
   KEPT_DRAFT_FIELDS,
 } from '@platform/constants/content-editor';
-import {
-  CONTENT_SECTION_EDITORS,
-  type TEditableContentSection,
-} from '@platform/constants/content-section-editors';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
-import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
-import {
-  inPlaceTypesOf,
-  isEditableContentSection,
-} from '@platform/utils/content-editor-section/content-editor-section';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -26,12 +18,15 @@ import {
   type TActionResult,
   type TOutcome,
 } from '@shinefold/config';
-import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { z } from 'zod';
 
 import { changedElsewhereValues } from './changed-elsewhere-values';
+import {
+  parseSaveContentDraftInput,
+  type TSaveContentDraftInput,
+} from './save-content-draft-input';
 
 type TSaveContentDraftFailure = Exclude<
   TActionResult<
@@ -47,29 +42,9 @@ export type TSaveContentDraftResult =
   | { outcome: typeof ACTION_OUTCOME.SUCCESS; revision: number }
   | TSaveContentDraftFailure;
 
-export type TSaveContentDraftInput = {
-  document: TContentDocument;
-  revision: number;
-};
-
 export type TSaveContentDraft = (
   input: TSaveContentDraftInput,
 ) => Promise<TSaveContentDraftResult>;
-
-const saveInputSchema = (
-  section: TEditableContentSection,
-  documentId: string,
-) =>
-  z.object({
-    revision: z.number().int().nonnegative(),
-    document: contentDocumentSchema.extend({
-      _id: z.literal(documentId),
-      _type: z.enum([
-        ...CONTENT_SECTION_EDITORS[section].types,
-        ...inPlaceTypesOf(section),
-      ]),
-    }),
-  });
 
 export const saveContentDraftAction = async (
   tenantId: string,
@@ -90,18 +65,23 @@ export const saveContentDraftAction = async (
   if (!editor) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED);
 
   const { tenant, membership } = editor;
-  const parsed =
-    isEditableContentSection(section) &&
-    saveInputSchema(section, documentId).safeParse(input);
-  if (!parsed || !parsed.success) {
-    return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
-  }
+  const parsed = parseSaveContentDraftInput(section, documentId, input);
+  if (!parsed) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
 
   if (tenant.isArchived) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
 
-  const { document, revision } = parsed.data;
+  const { document, revision } = parsed;
 
   try {
+    const stored = await queries.contentDocuments.getContentDocument(
+      tenant.id,
+      documentId,
+      CONTENT_COPY.DRAFT,
+    );
+    if (stored?.document._type !== document._type) {
+      return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+    }
+
     const saved = await queries.contentDocuments.saveContentDocumentDraft(
       tenant.id,
       document,

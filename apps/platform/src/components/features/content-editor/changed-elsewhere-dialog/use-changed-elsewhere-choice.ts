@@ -32,7 +32,7 @@ export const useChangedElsewhereChoice = ({
   const toast = useToast();
   const { document } = useContentDocumentForm();
   const router = useRouter();
-  const copy = useNewContentDocument(listHref ?? '');
+  const copy = useNewContentDocument(listHref);
   const [isLoading, startLoading] = useTransition();
 
   return {

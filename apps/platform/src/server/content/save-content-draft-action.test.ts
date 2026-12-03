@@ -11,6 +11,7 @@ import {
   MOCK_PERSON_NAME,
   mockLinkDocument,
   mockPostDocument,
+  mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockCtaModuleDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
@@ -32,7 +33,12 @@ vi.mock('@platform/server/auth/require-content-editor', () => ({
 }));
 
 vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
+  queries: {
+    contentDocuments: {
+      getContentDocument: vi.fn(),
+      saveContentDocumentDraft: vi.fn(),
+    },
+  },
 }));
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
@@ -44,7 +50,18 @@ const MOCK_OTHER_TYPE = saveDraftFaker.lorem.word();
 const MOCK_SAVED_AT = saveDraftFaker.date.past();
 const NEXT_REVISION = MOCK_CONTENT_REVISION + 1;
 
-const { saveContentDocumentDraft } = vi.mocked(queries.contentDocuments);
+const { getContentDocument, saveContentDocumentDraft } = vi.mocked(
+  queries.contentDocuments,
+);
+const MOCK_SECTION = mockCtaModuleDocument({ _id: MOCK_CONTENT_DOCUMENT_ID });
+
+const savePageSection = () =>
+  saveContentDraftAction(
+    MOCK_TENANT_ID,
+    CONTENT_SECTION.PAGES,
+    MOCK_CONTENT_DOCUMENT_ID,
+    { document: MOCK_SECTION, revision: MOCK_CONTENT_REVISION },
+  );
 
 const save = (document = MOCK_DOCUMENT) =>
   saveContentDraftAction(
@@ -57,6 +74,9 @@ const save = (document = MOCK_DOCUMENT) =>
 describe(saveContentDraftAction, () => {
   beforeEach(() => {
     vi.mocked(findContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    getContentDocument.mockResolvedValue(
+      mockStoredContentDocument({ document: MOCK_DOCUMENT }),
+    );
     saveContentDocumentDraft.mockResolvedValue(
       okResult({ revision: NEXT_REVISION }),
     );
@@ -78,6 +98,9 @@ describe(saveContentDraftAction, () => {
 
   it('keeps the stored summary when a post is saved', async () => {
     const post = mockPostDocument();
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: post }),
+    );
 
     await saveContentDraftAction(
       MOCK_TENANT_ID,
@@ -96,18 +119,15 @@ describe(saveContentDraftAction, () => {
   });
 
   it('saves a section a page edits in place', async () => {
-    const section = mockCtaModuleDocument({ _id: MOCK_CONTENT_DOCUMENT_ID });
-
-    await saveContentDraftAction(
-      MOCK_TENANT_ID,
-      CONTENT_SECTION.PAGES,
-      MOCK_CONTENT_DOCUMENT_ID,
-      { document: section, revision: MOCK_CONTENT_REVISION },
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: MOCK_SECTION }),
     );
+
+    await savePageSection();
 
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      section,
+      MOCK_SECTION,
       MOCK_CONTENT_REVISION,
       MOCK_CONTEXT.membership.userId,
       [],
@@ -142,6 +162,19 @@ describe(saveContentDraftAction, () => {
     ],
   ])('refuses %s', async (_, document) => {
     await expect(save(document)).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
+    });
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['another type stored under its id', mockStoredContentDocument()],
+    ['no stored document', undefined],
+  ])('refuses a section with %s', async (_, stored) => {
+    getContentDocument.mockResolvedValueOnce(stored);
+
+    await expect(savePageSection()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
     });

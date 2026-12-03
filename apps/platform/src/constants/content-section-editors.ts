@@ -3,11 +3,10 @@ import {
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
-import { isModuleContentType } from '@platform/utils/module-content-type/module-content-type';
+import { MODULE_PACK_BY_TYPE } from '@shinefold/config';
 import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { contentTypes } from '@shinefold/config/content-model';
 import type { TValueOf } from '@shinefold/config/utils';
-import { flatMap, values } from 'remeda';
+import { flatMap, keys, values } from 'remeda';
 
 export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
@@ -24,14 +23,10 @@ export type TContentSectionEditor = {
   hasListValues?: boolean;
 };
 
-const MODULE_TYPES = contentTypes
-  .map(({ name }) => name)
-  .filter(isModuleContentType);
-
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
     types: PAGE_TREE_TYPES,
-    inPlaceTypes: MODULE_TYPES,
+    inPlaceTypes: keys(MODULE_PACK_BY_TYPE),
     view: CONTENT_EDITOR_VIEW.PAGE,
   },
   [CONTENT_SECTION.POSTS]: {

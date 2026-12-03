@@ -8,6 +8,7 @@ import {
 } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -34,9 +35,10 @@ export const ModuleSectionsField = ({
   isReadOnly,
 }: TModuleSectionsFieldProps) => {
   const t = useTranslations('moduleSectionsField');
-  const { statuses } = useEditorDraftSave();
+  const { statuses, combined } = useEditorDraftSave();
   const focusModule = useContext(ModuleSectionFocusContext);
   const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
+  const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
 
   if (!hasLength(sections)) {
     return null;
@@ -48,6 +50,16 @@ export const ModuleSectionsField = ({
   const open = (section: TMaybeUndefined<TModuleSection>) => {
     setOpenKey(section?.key);
     focusModule(section?.id);
+    if (section && !openedKeys.includes(section.key)) {
+      setOpenedKeys([...openedKeys, section.key]);
+    }
+  };
+
+  const removeSection = async ({ key }: TModuleSection) => {
+    const isSaved = combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED;
+    if (!isSaved && !(await combined.saveNow())) return;
+    if (openKey === key) open(undefined);
+    onRemove(key);
   };
 
   return (
@@ -75,14 +87,14 @@ export const ModuleSectionsField = ({
             onOpenChange={(isOpen) => open(isOpen ? section : undefined)}
             remove={{
               label: t('remove'),
-              onRemove: () => {
-                if (openKey === section.key) open(undefined);
-                onRemove(section.key);
-              },
+              onRemove: () => void removeSection(section),
             }}
             isReadOnly={isReadOnly}
+            isPanelKeptMounted={true}
           >
-            <InPlaceDocument documentId={section.id} />
+            {openedKeys.includes(section.key) && (
+              <InPlaceDocument documentId={section.id} />
+            )}
           </ListRow>
         ))}
       </ul>

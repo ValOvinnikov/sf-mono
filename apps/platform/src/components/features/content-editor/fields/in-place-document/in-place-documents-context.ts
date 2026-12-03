@@ -1,8 +1,6 @@
 import type { TLoadContentDocument } from '@platform/server/content/load-content-document-action';
-import type {
-  TSaveContentDraftInput,
-  TSaveContentDraftResult,
-} from '@platform/server/content/save-content-draft-action';
+import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
+import type { TSaveContentDraftInput } from '@platform/server/content/save-content-draft-input';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
 

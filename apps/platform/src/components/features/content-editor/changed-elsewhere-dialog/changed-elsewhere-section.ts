@@ -1,6 +1,6 @@
 import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
-import { isModuleContentType } from '@platform/utils/module-content-type/module-content-type';
+import { getModulePack } from '@shinefold/config';
 
 export const changedElsewhereSection = (typeName: string) =>
   contentSectionOfType(typeName) ??
-  (isModuleContentType(typeName) ? 'section' : 'other');
+  (getModulePack(typeName) ? 'section' : 'other');

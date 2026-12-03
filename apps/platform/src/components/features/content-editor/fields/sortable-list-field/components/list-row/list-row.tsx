@@ -29,13 +29,19 @@ export type TListRowMember = Pick<
   isProblemWarning?: boolean;
 };
 
+type TListRowRemove = {
+  label: string;
+  onRemove: () => void;
+};
+
 type TListRowProps = IWithChildren & {
   member: TListRowMember;
   position: { index: number; total: number };
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  remove: { label: string; onRemove: () => void };
+  remove: TListRowRemove;
   isReadOnly: boolean;
+  isPanelKeptMounted?: boolean;
 };
 
 export const ListRow = ({
@@ -45,6 +51,7 @@ export const ListRow = ({
   onOpenChange,
   remove: { label: removeLabel, onRemove },
   isReadOnly,
+  isPanelKeptMounted,
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');
@@ -61,10 +68,12 @@ export const ListRow = ({
     isPlaceholder,
     isHeld,
   });
-  const editLabel =
-    (isOpen && t('close')) ||
-    (hasProblem && !isProblemWarning && t('fix')) ||
-    t('edit');
+  const editKey =
+    (isOpen && 'close') || (hasProblem && !isProblemWarning && 'fix') || 'edit';
+  const toggle = {
+    'aria-expanded': isOpen,
+    'aria-controls': panelId,
+  };
 
   return (
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
@@ -89,17 +98,18 @@ export const ListRow = ({
               ref={editRef}
               size={SIZE.XS}
               variant={BUTTON_VARIANT.SECONDARY}
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              aria-describedby={titleId}
+              {...toggle}
+              aria-label={t(`${editKey}Item`, { title })}
               onClick={() => onOpenChange(!isOpen)}
               className={classes.editButton()}
             >
-              {editLabel}
+              {t(editKey)}
             </Button>
             {isOpen && (
               <IconSoloButton
-                ariaLabel={t('close')}
+                ariaLabel={t('closeItem', { title })}
+                isExpanded={isOpen}
+                ariaControls={panelId}
                 icon={ICONS.X}
                 onClick={() => onOpenChange(false)}
                 className={classes.closeButton()}
@@ -107,7 +117,7 @@ export const ListRow = ({
             )}
           </div>
         </div>
-        <Collapsible.Panel id={panelId}>
+        <Collapsible.Panel id={panelId} keepMounted={isPanelKeptMounted}>
           <div
             ref={panelRef}
             role="group"

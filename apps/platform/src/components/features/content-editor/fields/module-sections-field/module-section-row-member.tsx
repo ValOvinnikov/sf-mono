@@ -15,17 +15,28 @@ const UNPUBLISHED_STATUSES = [
 ];
 
 export const moduleSectionRowMember = (
-  { key, title, kindName, useCount, problem }: TModuleSection,
+  {
+    key,
+    title,
+    kindName,
+    useCount,
+    problem,
+    status: storedStatus,
+  }: TModuleSection,
   usedOn: string,
-  status: TMaybeUndefined<TContentDocumentStatus>,
-): TListRowMember => ({
-  key,
-  title,
-  detail: useCount > 0 ? undefined : kindName,
-  badge: !problem && useCount > 0 ? usedOn : undefined,
-  problem,
-  isProblemWarning: true,
-  status: status && isOneOf(UNPUBLISHED_STATUSES, status) && (
-    <ContentStatusBadge status={status} />
-  ),
-});
+  editedStatus: TMaybeUndefined<TContentDocumentStatus>,
+): TListRowMember => {
+  const status = editedStatus ?? storedStatus;
+
+  return {
+    key,
+    title,
+    detail: useCount > 0 ? undefined : kindName,
+    badge: !problem && useCount > 0 ? usedOn : undefined,
+    problem,
+    isProblemWarning: true,
+    status: status && isOneOf(UNPUBLISHED_STATUSES, status) && (
+      <ContentStatusBadge status={status} />
+    ),
+  };
+};
