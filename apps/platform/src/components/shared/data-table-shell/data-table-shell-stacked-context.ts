@@ -4,7 +4,7 @@ import type { TDataTablePhoneRole } from '@platform/constants/data-table';
 import type { TMaybeUndefined } from '@shinefold/config';
 import { createContext, useContext, type ReactNode } from 'react';
 
-export type TDataTableShellStackedColumns = Record<
+type TDataTableShellStackedColumns = Record<
   string,
   { label: ReactNode; phoneRole?: TDataTablePhoneRole }
 >;
