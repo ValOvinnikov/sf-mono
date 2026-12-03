@@ -6,7 +6,6 @@ import { useAddedPagesContext } from '@platform/components/features/content-edit
 import { pageTreeListVariants } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages-variants';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { pageTreeToggleVariants } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle-variants';
-import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import type { TMaybeNull } from '@shinefold/config/types';
@@ -33,7 +32,6 @@ export const AddedPageGroup = ({
     moveAmongSiblings,
     settleSiblings,
   } = useAddedPagesContext();
-  const rowTitle = usePageTreeTitle();
   const { overlay } = addedPageGroupVariants();
   const canEdit = !target.isArchived;
   const isNested = Boolean(parentId);
@@ -46,10 +44,8 @@ export const AddedPageGroup = ({
         <div className={overlay()}>
           <PageTreeLine
             row={row}
-            title={rowTitle(row)}
             depth={depth}
             detail={undefined}
-            isLocked={false}
             leading={<span className={pageTreeToggleVariants().spacer()} />}
           />
         </div>

@@ -5,12 +5,12 @@ import { pageTreeColumnsVariants } from './page-tree-columns-variants';
 export const PageTreeColumns = () => {
   const t = useTranslations('pageTree');
   const tList = useTranslations('contentList');
-  const { frame, root } = pageTreeColumnsVariants();
+  const { frame, root, page } = pageTreeColumnsVariants();
 
   return (
     <div className={frame()} aria-hidden={true}>
       <div className={root()}>
-        <span>{t('columnPage')}</span>
+        <span className={page()}>{t('columnPage')}</span>
         <span>{t('columnAddress')}</span>
         <span>{tList('columnLanguages')}</span>
         <span>{tList('columnStatus')}</span>

@@ -186,13 +186,15 @@ has a show/hide toggle, and a row without keeps the toggle's empty slot, so
 titles at one depth line up; a sub-page is indented 32px per level at every
 width.
 
-The layout follows the tree's own width, not the window's. From `md` up, once
-a row is at least 36rem wide, the column headings Page, Address, Languages
-and Status sit above the first group and each value sits under its heading.
+The layout follows the tree's own width, not the window's. Once the tree is
+at least 46rem wide, the column headings Page, Address, Languages and Status
+sit above the first group and each value sits under its heading; the title
+column takes the indent, so a deep title wraps rather than reach Address.
 Narrower, the headings are hidden and a row is two lines: the title, with the
 row's actions (Move up, Move down and the menu) at its right, then the address,
 child count, languages and status, wrapping, starting at the title's left
-edge. The row menu offers Duplicate, and on
+edge. When a deep title leaves too little room, the actions drop to their own
+line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
 Added pages reorder within their sibling group with the shared

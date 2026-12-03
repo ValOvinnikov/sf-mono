@@ -68,14 +68,12 @@ export const AddedPageItem = ({
       >
         <PageTreeLine
           row={row}
-          title={title}
           depth={depth}
           detail={
             hasSubPages
               ? t('childCounts.page_landing', { count: subPages.length })
               : undefined
           }
-          isLocked={false}
           leading={
             <>
               {!isArchived && (

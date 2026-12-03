@@ -6,7 +6,8 @@ export const pageTreeColumnsVariants = tv({
     root: [
       'hidden gap-x-3 border-b border-platform-line px-platform-cell-inset py-2.5',
       'text-platform-11 font-bold text-platform-muted uppercase tracking-platform-caps',
-      'md:@xl:grid md:@xl:grid-cols-(--page-tree-columns)',
+      '@page-tree-columns:grid @page-tree-columns:grid-cols-(--page-tree-columns)',
     ],
+    page: ['col-span-2'],
   },
 });

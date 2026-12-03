@@ -4,38 +4,44 @@ export const pageTreeLineVariants = tv({
   slots: {
     frame: ['@container'],
     root: [
-      'grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-platform-cell-inset py-platform-row-y',
+      'grid min-h-11 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 px-platform-cell-inset py-platform-row-y',
       'max-md:min-h-platform-row',
-      'md:@xl:grid-cols-(--page-tree-columns)',
-    ],
-    page: [
-      'contents',
-      'md:@xl:flex md:@xl:min-w-0 md:@xl:items-center md:@xl:gap-3',
+      '@page-tree-columns:grid-cols-(--page-tree-columns) @page-tree-columns:items-center',
     ],
     leading: [
-      'col-start-1 row-start-1 flex shrink-0 items-center gap-1',
+      'col-start-1 row-start-1 flex min-h-11 shrink-0 items-center gap-1',
       'ms-[calc(var(--page-tree-depth)*var(--spacing)*8)]',
+      '@page-tree-columns:min-h-0',
+    ],
+    body: [
+      'col-start-2 row-start-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1',
+      '@page-tree-columns:contents',
     ],
     heading: [
-      'col-start-2 row-start-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1',
+      'flex min-h-11 min-w-24 flex-1 flex-wrap items-center gap-x-2 gap-y-1',
+      '@page-tree-columns:col-start-2 @page-tree-columns:row-start-1 @page-tree-columns:min-h-0 @page-tree-columns:min-w-0',
     ],
     meta: [
-      'col-span-2 col-start-2 row-start-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1',
-      'md:@xl:contents',
+      'order-last flex min-w-0 basis-full flex-wrap items-center gap-x-2.5 gap-y-1',
+      '@page-tree-columns:contents',
     ],
     place: [
       'contents',
-      'md:@xl:flex md:@xl:min-w-0 md:@xl:flex-col md:@xl:gap-0.5',
+      '@page-tree-columns:col-start-3 @page-tree-columns:row-start-1 @page-tree-columns:flex @page-tree-columns:min-w-0 @page-tree-columns:flex-col @page-tree-columns:gap-0.5',
     ],
     address: ['font-platform-mono [overflow-wrap:anywhere]'],
     locked: ['inline-flex items-center gap-1'],
     languages: [
-      'text-platform-12-5 text-platform-muted max-md:empty:hidden @max-xl:empty:hidden',
+      'text-platform-12-5 text-platform-muted @max-page-tree-columns:empty:hidden',
+      '@page-tree-columns:col-start-4 @page-tree-columns:row-start-1',
     ],
-    status: ['flex items-center'],
+    status: [
+      'flex items-center',
+      '@page-tree-columns:col-start-5 @page-tree-columns:row-start-1',
+    ],
     actions: [
-      'col-start-3 row-start-1 flex shrink-0 items-center justify-end gap-2',
-      'md:@xl:col-start-5',
+      'ms-auto flex shrink-0 items-center justify-end gap-2',
+      '@page-tree-columns:col-start-6 @page-tree-columns:row-start-1',
     ],
     columnName: ['sr-only'],
   },

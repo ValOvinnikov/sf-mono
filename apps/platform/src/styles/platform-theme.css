@@ -451,6 +451,7 @@
 
   /* Keep equal to LOOK_LAYOUT_LIMIT.TWO_COLUMN_MIN_WIDTH in constants/look-layout.ts. */
   --container-look-split: 900px;
+  --container-page-tree-columns: 46rem;
 
   --radius-platform: 6px;
   --radius-platform-control: 4px;

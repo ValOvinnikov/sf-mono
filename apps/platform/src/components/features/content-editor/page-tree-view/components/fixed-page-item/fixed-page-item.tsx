@@ -7,7 +7,6 @@ import { PageTreeLine } from '@platform/components/features/content-editor/page-
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
 import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
 import type {
   TPageTreeRow,
   TPageTreeTarget,
@@ -38,14 +37,12 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
       <Collapsible.Root open={isOpen} onOpenChange={setIsOpen}>
         <PageTreeLine
           row={row}
-          title={title}
           depth={depth}
           detail={
             t.has(countKey)
               ? t(countKey, { count: children.length })
               : undefined
           }
-          isLocked={type === LOCKED_PAGE_TYPE}
           leading={
             <PageTreeToggle
               title={title}

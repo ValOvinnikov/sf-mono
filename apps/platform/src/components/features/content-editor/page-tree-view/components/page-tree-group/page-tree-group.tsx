@@ -1,3 +1,4 @@
+import { Heading } from '@platform/components/shared/heading';
 import { useId, type ReactNode } from 'react';
 
 import { pageTreeGroupVariants } from './page-tree-group-variants';
@@ -13,9 +14,9 @@ export const PageTreeGroup = ({ title, children }: TPageTreeGroupProps) => {
 
   return (
     <section className={root()} aria-labelledby={headingId}>
-      <h2 id={headingId} className={heading()}>
+      <Heading id={headingId} level={2} size="smallTitle" className={heading()}>
         {title}
-      </h2>
+      </Heading>
       {children}
     </section>
   );

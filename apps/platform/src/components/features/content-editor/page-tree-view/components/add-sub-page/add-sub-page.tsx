@@ -21,20 +21,20 @@ export const AddSubPage = ({ parentId, depth }: TAddSubPageProps) => {
   const t = useTranslations('pageTree');
   const tList = useTranslations('contentList');
   const { addSubPage, isAdding } = useAddedPagesContext();
-  const { frame, root, page, leading, heading } = pageTreeLineVariants();
+  const { frame, root, leading, body, heading } = pageTreeLineVariants();
 
   return (
     <li>
       <div className={frame()} style={pageTreeDepthStyle(depth)}>
         <div className={root()}>
-          <span className={page()}>
-            <span className={leading()} aria-hidden={true}>
-              <span
-                className={sortableRowGripVariants({ class: 'invisible' })}
-              />
-              <span className={pageTreeToggleVariants().spacer()} />
-            </span>
-            <span className={heading()}>
+          <span className={leading()} aria-hidden={true}>
+            <span className={sortableRowGripVariants({ class: 'invisible' })} />
+            <span className={pageTreeToggleVariants().spacer()} />
+          </span>
+          <span className={body()}>
+            <span
+              className={heading({ class: '@page-tree-columns:col-span-5' })}
+            >
               <Button
                 size={SIZE.XS}
                 variant={BUTTON_VARIANT.SECONDARY}
