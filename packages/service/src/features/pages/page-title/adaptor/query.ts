@@ -1,4 +1,5 @@
 import { q } from '@shinefold/service/sanity/query/query';
+import { PAGE_IN_LOCALE_FILTER } from '@shinefold/service/shared/expressions/localization/page-in-locale';
 import type { TLocaleQueryParams } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
 
 export const pageTitleQuery = q
@@ -13,8 +14,7 @@ export const pageTitleQuery = q
     'page_cookieStatement',
   )
   .filterBy('_id == $id')
-  // groqd's typed filterBy has no coalesce, and a Home with no language is the default language's
-  .filterRaw('coalesce(language, $defaultLocale) == $locale')
+  .filterRaw(PAGE_IN_LOCALE_FILTER)
   .slice(0)
   .project((sub) => ({
     title: sub.field('title').notNull(),
