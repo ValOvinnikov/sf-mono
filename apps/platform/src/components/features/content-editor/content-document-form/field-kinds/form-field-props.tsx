@@ -8,9 +8,13 @@ export const toFormFieldProps = (
   hasOwnAccessibleName?: boolean,
 ): Omit<TFormFieldProps, 'children'> => ({
   label,
-  isLabelHidden,
   hint,
   error,
-  control: { describedBy, isLocked: Boolean(lockReason), hasOwnAccessibleName },
+  control: {
+    describedBy,
+    isLocked: Boolean(lockReason),
+    hasOwnAccessibleName,
+    isLabelHidden,
+  },
   footer: <FieldNotes warning={warning} lockReason={lockReason} />,
 });

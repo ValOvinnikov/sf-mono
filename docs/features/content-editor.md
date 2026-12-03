@@ -302,7 +302,9 @@ publishes a document together with others can pass its own.
   Inside a group, a field drops its visible label when the label repeats the
   group's heading or the field is the only one the group shows; the label
   stays the control's accessible name, and its hint, problem and lock reason
-  stay visible. A list of items keeps its own layout.
+  stay visible. Only fields drawn as a `FormField` follow this rule: a switch and
+  a reference field keep their own label. A list of items keeps its own layout,
+  its heading an `h4` when it sits inside a group.
 - `ContentDocumentFormProvider` holds the document, its problems and the change
   handler; `useContentDocumentForm` reads them. `ContentField` renders one
   field by its path, with its label, help, problem, hidden, read-only and lock

@@ -1,4 +1,5 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { HIDDEN_FIELD_LABEL_TEST_ID } from '@platform/constants/form-field';
 import messages from '@platform/i18n/messages/en.json';
 import {
   MOCK_ARCHIVED_NOTICE_ID,
@@ -172,14 +173,27 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
         name: contentModel.postTakeaways.fields.summary.label,
       },
     ])(
-      'still names the field under $group by the label it no longer shows',
+      'hides the one label under $group but still names its field by it',
       ({ group, name }) => {
-        const section = screen.getByRole('region', { name: group });
-        const control = within(section).getByRole('textbox', { name });
+        const section = within(screen.getByRole('region', { name: group }));
+        const control = section.getByRole('textbox', { name });
+        const hiddenLabel = section.getByTestId(HIDDEN_FIELD_LABEL_TEST_ID);
 
         expect(control).toBeInTheDocument();
+        expect(hiddenLabel).toHaveTextContent(name);
       },
     );
+
+    it('keeps every label in a group of differently labelled fields', () => {
+      const section = within(
+        screen.getByRole('region', {
+          name: contentModel.page_post.fields.seo.label,
+        }),
+      );
+      const hiddenLabel = section.queryByTestId(HIDDEN_FIELD_LABEL_TEST_ID);
+
+      expect(hiddenLabel).not.toBeInTheDocument();
+    });
 
     it('makes a group inside a group a heading one level down', () => {
       const parent = screen.getByRole('heading', {

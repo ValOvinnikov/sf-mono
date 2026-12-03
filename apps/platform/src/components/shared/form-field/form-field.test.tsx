@@ -109,22 +109,17 @@ describe(`<${FormField.name}/>`, () => {
     expect(input).toBeVisible();
   });
 
-  it('describes the control with its hint, then its error', () => {
-    setup({ hint: MOCK_HINT, error: MOCK_ERROR });
+  it.each([{ isLabelHidden: false }, { isLabelHidden: true }])(
+    'describes the control with its hint, then its error, when its label is hidden: $isLabelHidden',
+    ({ isLabelHidden }) => {
+      setup({ hint: MOCK_HINT, error: MOCK_ERROR, control: { isLabelHidden } });
 
-    const input = screen.getByRole('textbox', { name: MOCK_LABEL });
+      const input = screen.getByRole('textbox', { name: MOCK_LABEL });
 
-    expect(input).toHaveAccessibleDescription(`${MOCK_HINT} ${MOCK_ERROR}`);
-    expect(input).toBeInvalid();
-  });
-
-  it('keeps a hidden label as the control’s name, with its hint and error', () => {
-    setup({ isLabelHidden: true, hint: MOCK_HINT, error: MOCK_ERROR });
-
-    const input = screen.getByRole('textbox', { name: MOCK_LABEL });
-
-    expect(input).toHaveAccessibleDescription(`${MOCK_HINT} ${MOCK_ERROR}`);
-  });
+      expect(input).toHaveAccessibleDescription(`${MOCK_HINT} ${MOCK_ERROR}`);
+      expect(input).toBeInvalid();
+    },
+  );
 
   it('gives two fields with the same label distinct controls', () => {
     renderWithIntl(

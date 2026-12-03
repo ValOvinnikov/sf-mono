@@ -7,6 +7,7 @@ import {
   FIELD_APPEARANCE,
   type TFieldAppearance,
 } from '@platform/constants/field-appearance';
+import { HIDDEN_FIELD_LABEL_TEST_ID } from '@platform/constants/form-field';
 import { tv } from '@platform/utils/tv/tv';
 import type { ReactNode } from 'react';
 
@@ -52,12 +53,12 @@ type TFormFieldControl = {
   isLocked?: boolean;
   describedBy?: string;
   hasOwnAccessibleName?: boolean;
+  isLabelHidden?: boolean;
   appearance?: TFieldAppearance;
 };
 
 export type TFormFieldProps = {
   label: string;
-  isLabelHidden?: boolean;
   hint?: ReactNode;
   error?: string;
   children: ReactNode;
@@ -68,7 +69,6 @@ export type TFormFieldProps = {
 
 export const FormField = ({
   label,
-  isLabelHidden = false,
   hint,
   error,
   children,
@@ -82,6 +82,7 @@ export const FormField = ({
     isLocked,
     describedBy,
     hasOwnAccessibleName,
+    isLabelHidden = false,
     appearance = FIELD_APPEARANCE.DEFAULT,
   } = control;
   const {
@@ -110,7 +111,10 @@ export const FormField = ({
       invalid={Boolean(error)}
       disabled={isDisabled}
     >
-      <div className={header()}>
+      <div
+        className={header()}
+        data-testid={isLabelHidden ? HIDDEN_FIELD_LABEL_TEST_ID : undefined}
+      >
         {hasOwnAccessibleName ? (
           <span className={labelSlot()}>{label}</span>
         ) : (
