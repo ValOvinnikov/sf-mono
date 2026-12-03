@@ -49,7 +49,7 @@ export const AddedPageItem = ({
     onGripKeyDown,
   } = useSortableRow(row.id);
   const title = usePageTreeTitle()(row);
-  const { id, children: subPages } = row;
+  const { id, status, children: subPages } = row;
   const { tenantId, listPath, isArchived } = target;
   const hasSubPages = hasArrayGotItems(subPages);
   const isMovingHere = nestTargetId === id;
@@ -111,6 +111,7 @@ export const AddedPageItem = ({
                   }}
                   documentId={id}
                   title={title}
+                  status={status}
                 >
                   {!hasSubPages && canAddSubPage(id) && (
                     <Menu.Item

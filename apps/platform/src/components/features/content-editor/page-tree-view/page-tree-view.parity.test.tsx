@@ -14,12 +14,6 @@ import { page, userEvent } from 'vitest/browser';
 
 import { PageTreeView } from './page-tree-view';
 
-vi.mock('@platform/server/content/create-content-document-action');
-vi.mock('@platform/server/content/duplicate-content-document-action');
-vi.mock('@platform/server/content/create-sub-page-action');
-vi.mock('@platform/server/content/move-page-action');
-vi.mock('@platform/server/content/reorder-section-pages-action');
-
 const t = makeEnTranslator('pageTree');
 const tRows = makeEnTranslator('sortableRows');
 const tList = makeEnTranslator('contentList');

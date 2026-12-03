@@ -6,15 +6,13 @@ import {
   mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
+  mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { page } from 'vitest/browser';
 
 import { ContentListView } from './content-list-view';
-
-vi.mock('@platform/server/content/create-content-document-action');
-vi.mock('@platform/server/content/duplicate-content-document-action');
 
 const tEditor = makeEnTranslator('contentEditor');
 const [TOPIC_TYPE] = CONTENT_SECTION_EDITORS[CONTENT_SECTION.TOPICS].types;
@@ -30,6 +28,7 @@ describe(`<${ContentListView.name}/> in a browser`, () => {
           list={mockContentListPage({
             rows: [mockContentListEntry({ type: TOPIC_TYPE })],
           })}
+          trash={mockContentTrashLink()}
         />,
         device,
       );

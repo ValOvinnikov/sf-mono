@@ -19,6 +19,7 @@ export * from './consent-category';
 export * from './content-ceiling';
 export * from './content-model';
 export * from './content-rule';
+export * from './content-trash';
 export * from './contrast';
 export * from './cta';
 export * from './currency';

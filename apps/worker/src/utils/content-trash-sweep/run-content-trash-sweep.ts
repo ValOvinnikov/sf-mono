@@ -1,10 +1,8 @@
+import { CONTENT_TRASH_KEPT_DAYS } from '@shinefold/config/constants';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { expireTrashedContentDocuments } from '@shinefold/db/queries/content-documents';
 import { daysBefore } from '@shinefold/db/utils/day-offset/day-offset';
-import {
-  CONTENT_TRASH_KEPT_DAYS,
-  CONTENT_TRASH_LOG,
-} from '@worker/constants/content-trash';
+import { CONTENT_TRASH_LOG } from '@worker/constants/content-trash';
 import { env } from '@worker/utils/env/env';
 import { logger } from '@worker/utils/logger/logger';
 
