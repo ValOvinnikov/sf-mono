@@ -198,7 +198,7 @@ describe(`<${PageTreeView.name}/>`, () => {
       );
 
       await user.click(rowMenu);
-      const addSubPage = screen.getByRole('menuitem', {
+      const addSubPage = await screen.findByRole('menuitem', {
         name: t('addSubPage'),
       });
       await user.click(addSubPage);

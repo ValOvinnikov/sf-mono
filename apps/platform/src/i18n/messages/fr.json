@@ -3725,10 +3725,88 @@
       "title": "Tableau"
     },
     "page_home": {
-      "title": "Page d’accueil"
+      "title": "Page d’accueil",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_landing": {
-      "title": "Page d’atterrissage"
+      "title": "Page d’atterrissage",
+      "fields": {
+        "orderRank": {
+          "label": "Position"
+        },
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "parent": {
+          "label": "Page parente"
+        },
+        "slug": {
+          "label": "Adresse"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "sectionNavigation": {
+          "label": "Navigation de section"
+        },
+        "sectionNavigationTitle": {
+          "label": "Titre de la barre latérale de section"
+        },
+        "showPreviousNextLinks": {
+          "label": "Afficher les liens précédent et suivant"
+        },
+        "showSubPagesInNavigation": {
+          "label": "Afficher les sous-pages dans la navigation latérale"
+        },
+        "showSectionNavigation": {
+          "label": "Afficher la navigation de section sur cette page"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_post": {
       "title": "Article",
@@ -3808,34 +3886,334 @@
       }
     },
     "page_postIndex": {
-      "title": "Index des articles"
+      "title": "Index des articles",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_topic": {
-      "title": "Page de thème"
+      "title": "Page de thème",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "slug": {
+          "label": "Adresse"
+        },
+        "topic": {
+          "label": "Thème"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_topicIndex": {
-      "title": "Index des thèmes"
+      "title": "Index des thèmes",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        },
+        "taxonomyList": {
+          "label": "Liste de taxonomie"
+        }
+      }
     },
     "page_tag": {
-      "title": "Page d’étiquette"
+      "title": "Page d’étiquette",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "slug": {
+          "label": "Adresse"
+        },
+        "tag": {
+          "label": "Étiquette"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_tagIndex": {
-      "title": "Index des étiquettes"
+      "title": "Index des étiquettes",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        },
+        "taxonomyList": {
+          "label": "Liste de taxonomie"
+        }
+      }
     },
     "page_privacyIndex": {
-      "title": "Index de confidentialité"
+      "title": "Index de confidentialité",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_privacyDocument": {
-      "title": "Page de confidentialité"
+      "title": "Page de confidentialité",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "slug": {
+          "label": "Adresse"
+        },
+        "kind": {
+          "label": "Type",
+          "options": {
+            "PRIVACY_POLICY": "Politique de confidentialité",
+            "OTHER": "Autre"
+          }
+        },
+        "content": {
+          "label": "Contenu"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_legalIndex": {
-      "title": "Index juridique"
+      "title": "Index juridique",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "template": {
+          "label": "Modèle"
+        },
+        "modules": {
+          "label": "Sections"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_legalDocument": {
-      "title": "Page juridique"
+      "title": "Page juridique",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "slug": {
+          "label": "Adresse"
+        },
+        "kind": {
+          "label": "Type",
+          "options": {
+            "TERMS": "Conditions d’utilisation",
+            "IMPRINT": "Mentions légales",
+            "OTHER": "Autre"
+          }
+        },
+        "content": {
+          "label": "Contenu"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "page_cookieStatement": {
-      "title": "Déclaration relative aux cookies"
+      "title": "Déclaration relative aux cookies",
+      "fields": {
+        "language": {
+          "label": "Langue"
+        },
+        "title": {
+          "label": "Titre"
+        },
+        "headingBlock": {
+          "label": "Titre"
+        },
+        "contentAlignment": {
+          "label": "Alignement du titre",
+          "options": {
+            "LEFT": "Gauche",
+            "CENTER": "Centré"
+          }
+        },
+        "content": {
+          "label": "Contenu"
+        },
+        "seo": {
+          "label": "Recherche et partage"
+        }
+      }
     },
     "pageHeadingBlock": {
       "title": "Bloc de titre",
@@ -4148,6 +4526,69 @@
     },
     "module_taxonomyList": {
       "title": "Thèmes et mots-clés"
+    },
+    "template_home": {
+      "title": "Modèle d’accueil"
+    },
+    "module_content": {
+      "title": "Contenu"
+    },
+    "module_postFeatured": {
+      "title": "Articles à la une"
+    },
+    "module_featureList": {
+      "title": "Fonctionnalités"
+    },
+    "module_featureHighlights": {
+      "title": "Fonctionnalités phares"
+    },
+    "module_testimonial": {
+      "title": "Témoignage"
+    },
+    "module_team": {
+      "title": "Équipe"
+    },
+    "module_faq": {
+      "title": "FAQ"
+    },
+    "module_embed": {
+      "title": "Intégration"
+    },
+    "module_contactForm": {
+      "title": "Formulaire de contact"
+    },
+    "module_cookieSettings": {
+      "title": "Paramètres des cookies"
+    },
+    "template_landing": {
+      "title": "Modèle d’atterrissage"
+    },
+    "module_sectionPages": {
+      "title": "Pages de la section"
+    },
+    "template_postIndex": {
+      "title": "Modèle d’index des articles"
+    },
+    "module_postList": {
+      "title": "Liste d’articles"
+    },
+    "template_topic": {
+      "title": "Modèle de thème"
+    },
+    "template_topicIndex": {
+      "title": "Modèle d’index des thèmes"
+    },
+    "template_tag": {
+      "title": "Modèle d’étiquette"
+    },
+    "template_tagIndex": {
+      "title": "Modèle d’index des étiquettes"
+    },
+    "template_privacyIndex": {
+      "title": "Modèle d’index de confidentialité"
+    },
+    "template_legalIndex": {
+      "title": "Modèle d’index juridique"
     }
   },
   "sortableListField": {
