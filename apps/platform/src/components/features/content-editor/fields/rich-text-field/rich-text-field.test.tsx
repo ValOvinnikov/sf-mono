@@ -1,6 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
+import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
 import { listSavedLinksAction } from '@platform/server/content/list-saved-links-action';
@@ -44,6 +46,8 @@ faker.seed(8434);
 
 const toolbarCopy = messages.portableTextEditorToolbar;
 const linkCopy = messages.contentEditor.richText.link;
+const insertCopy = messages.contentEditor.richText.insert;
+const cookieListCopy = insertCopy.kinds.cookieList;
 const MOCK_LABEL = faker.lorem.words(2);
 const MOCK_HINT = faker.lorem.sentence();
 const MOCK_LINKED_TEXT = faker.lorem.words(2);
@@ -73,7 +77,7 @@ const MOCK_PARAGRAPH = faker.lorem.words(4);
 
 const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
 const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
-const HEADING_SHAPE = fieldShape('moduleHeadingBlock', 'heading');
+const HEADING_SHAPE = fieldShape('moduleHeadingBlock', POST_FIELD.HEADING);
 const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
 const ARTICLE_SHAPE = fieldShape('module_content', 'body');
 const SECTION_SHAPE = fieldShape(
@@ -81,6 +85,16 @@ const SECTION_SHAPE = fieldShape(
   'body',
 );
 
+const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
+const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
+
+const mockCookieList = () => ({
+  _type: COOKIE_LIST,
+  _key: faker.string.alphanumeric(8),
+});
+const keysOf = (value: readonly { _key?: unknown }[]) =>
+  value.map(({ _key }) => _key);
+const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
 const ARTICLE_KIND = 'an article';
 const SECTION_KIND = 'an expandable section';
 
@@ -99,6 +113,7 @@ const setup = (overrides: Partial<ComponentProps<typeof RichTextField>> = {}) =>
     <RichTextField
       formField={{ label: MOCK_LABEL, hint: MOCK_HINT }}
       shape={BIO_SHAPE}
+      path={MOCK_FIELD_PATH}
       value={[]}
       onChange={vi.fn()}
       isReadOnly={false}
@@ -153,6 +168,18 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.subscript,
         toolbarCopy.superscript,
       ]);
+    });
+
+    it('names why Link is unavailable until text is selected', () => {
+      const link = screen.getByRole('button', { name: linkCopy.link });
+
+      expect(link).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(link).toHaveAccessibleDescription(linkCopy.selectText);
+    });
+    it('offers no insert menu, its text taking no blocks', () => {
+      const insert = screen.queryByRole('button', { name: insertCopy.insert });
+
+      expect(insert).not.toBeInTheDocument();
     });
 
     it('names the shortcut of a toggle that has one', () => {
@@ -235,6 +262,7 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.bulletList,
         toolbarCopy.numberedList,
         linkCopy.link,
+        insertCopy.insert,
       ]);
     });
 
@@ -254,6 +282,7 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.italic,
         toolbarCopy.moreFormatting,
         linkCopy.link,
+        insertCopy.insert,
       ]);
       expect(items.map((item) => item.textContent)).toEqual([
         toolbarCopy.underlined,
@@ -473,14 +502,6 @@ describe(`<${RichTextField.name}/>`, () => {
     });
   });
 
-  it('names why Link is unavailable until text is selected', () => {
-    setup();
-    const link = screen.getByRole('button', { name: linkCopy.link });
-
-    expect(link).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
-    expect(link).toHaveAccessibleDescription(linkCopy.selectText);
-  });
-
   it('leaves a linked text unmarked while its link exists', async () => {
     const linkId = faker.string.uuid();
     vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
@@ -612,6 +633,169 @@ describe(`<${RichTextField.name}/>`, () => {
     const buttons = screen.queryAllByRole('button');
 
     expect(text).toHaveAttribute(ARIA_ATTRIBUTE.READONLY, String(true));
+    expect(buttons).toEqual([]);
+  });
+  it('invites a / in an empty article', () => {
+    setup({ shape: ARTICLE_SHAPE });
+    const placeholder = screen.getByText(insertCopy.placeholder);
+
+    expect(placeholder).toBeVisible();
+  });
+
+  describe('with the insert menu open in an article', () => {
+    const onChange = vi.fn();
+    const paragraph = mockTextBlock({ text: MOCK_PARAGRAPH });
+    let item: HTMLElement;
+
+    beforeEach(async () => {
+      onChange.mockClear();
+      stubIsContentEditable();
+      stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+      setup({ shape: ARTICLE_SHAPE, value: [paragraph], onChange });
+      const text = await screen.findByText(MOCK_PARAGRAPH);
+      await userEvent.click(text);
+      const insert = screen.getByRole('button', { name: insertCopy.insert });
+      await userEvent.click(insert);
+      item = await screen.findByRole('menuitem', {
+        name: new RegExp(cookieListCopy.name),
+      });
+    });
+
+    it('offers the cookie list with its hint', () => {
+      expect(item).toHaveTextContent(cookieListCopy.hint);
+    });
+
+    it('adds the cookie list after the paragraph and announces it', async () => {
+      await userEvent.click(item);
+      const status = screen.getByTestId(LIVE_REGION_TEST_ID);
+      const summary = await screen.findByText(cookieListCopy.summary);
+
+      await waitFor(() => {
+        expect(onChange).toHaveBeenLastCalledWith([
+          expect.objectContaining({ _key: paragraph._key }),
+          expect.objectContaining({
+            _type: COOKIE_LIST,
+            _key: expect.any(String),
+          }),
+        ]);
+      });
+      expect(status).toHaveTextContent(announced(insertCopy.inserted));
+      expect(summary).toBeVisible();
+    });
+  });
+
+  describe('with a cookie list between two paragraphs', () => {
+    const onChange = vi.fn();
+    const before = mockTextBlock();
+    const after = mockTextBlock({ text: MOCK_PARAGRAPH });
+    const cookieList = mockCookieList();
+    const keys = keysOf([before, cookieList, after]);
+    const lastKeys = () => keysOf(onChange.mock.lastCall?.[0] ?? []);
+
+    beforeEach(() => {
+      onChange.mockClear();
+      stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+      setup({
+        shape: ARTICLE_SHAPE,
+        value: [before, cookieList, after],
+        onChange,
+      });
+    });
+
+    it('names the block by its kind and summary', async () => {
+      const block = await screen.findByRole('group', {
+        name: `${cookieListCopy.name} ${cookieListCopy.summary}`,
+      });
+
+      expect(block).toBeVisible();
+    });
+
+    it.each([
+      { action: insertCopy.moveUp, copy: insertCopy.movedUp, order: [1, 0, 2] },
+      {
+        action: insertCopy.moveDown,
+        copy: insertCopy.movedDown,
+        order: [0, 2, 1],
+      },
+    ])('moves it with $action and says so', async ({ action, copy, order }) => {
+      const move = await screen.findByRole('button', { name: action });
+      await userEvent.click(move);
+      const status = screen.getByTestId(LIVE_REGION_TEST_ID);
+
+      await waitFor(() => {
+        expect(lastKeys()).toEqual(order.map((index) => keys[index]));
+      });
+      expect(status).toHaveTextContent(announced(copy));
+    });
+
+    describe('once removed', () => {
+      beforeEach(async () => {
+        stubIsContentEditable();
+        const remove = await screen.findByRole('button', {
+          name: insertCopy.remove,
+        });
+        await userEvent.click(remove);
+      });
+
+      it('leaves the paragraphs and says so', async () => {
+        const status = screen.getByTestId(LIVE_REGION_TEST_ID);
+
+        await waitFor(() => {
+          expect(lastKeys()).toEqual(keysOf([before, after]));
+        });
+        expect(status).toHaveTextContent(announced(insertCopy.removed));
+      });
+
+      it('comes back on undo', async () => {
+        const text = screen.getByText(MOCK_PARAGRAPH);
+        await userEvent.click(text);
+        await userEvent.keyboard(USER_EVENT_KEY.CONTROL_Z);
+
+        await waitFor(() => {
+          expect(lastKeys()).toEqual(keys);
+        });
+      });
+    });
+  });
+
+  it('cannot move a lone block either way', async () => {
+    stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+    setup({ shape: ARTICLE_SHAPE, value: [mockCookieList()] });
+
+    const up = await screen.findByRole('button', { name: insertCopy.moveUp });
+    const down = screen.getByRole('button', { name: insertCopy.moveDown });
+
+    expect(up).toBeDisabled();
+    expect(down).toBeDisabled();
+  });
+
+  it('puts a block’s actions in its more actions menu on a phone', async () => {
+    setup({ shape: ARTICLE_SHAPE, value: [mockTextBlock(), mockCookieList()] });
+    const more = await screen.findByRole('button', {
+      name: insertCopy.moreActions,
+    });
+
+    await userEvent.click(more);
+    const items = await screen.findAllByRole('menuitem');
+
+    expect(items.map(({ textContent }) => textContent)).toEqual([
+      insertCopy.moveUp,
+      insertCopy.moveDown,
+      insertCopy.remove,
+    ]);
+  });
+
+  it('shows a block’s summary and no actions on a read-only text', async () => {
+    setup({
+      shape: ARTICLE_SHAPE,
+      isReadOnly: true,
+      value: [mockCookieList()],
+    });
+
+    const summary = await screen.findByText(cookieListCopy.summary);
+    const buttons = screen.queryAllByRole('button');
+
+    expect(summary).toBeVisible();
     expect(buttons).toEqual([]);
   });
 });

@@ -15,6 +15,7 @@ type TPortableTextEditorField = {
   id?: string;
   isInvalid?: boolean;
   describedBy?: string;
+  activeDescendant?: string;
   tokens?: readonly string[];
   placeholder?: string;
 };

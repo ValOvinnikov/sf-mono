@@ -1,0 +1,96 @@
+'use client';
+
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
+import {
+  richTextInsertCopyKey,
+  type TRichTextInsert,
+  type TRichTextInsertMember,
+} from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import { useAnnounce } from '@platform/components/shared/live-region';
+import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
+import {
+  contentModelCopy,
+  toRuleMessageValues,
+} from '@platform/utils/content-model-copy/content-model-copy';
+import { useEditor, useEditorSelector, type Path } from '@portabletext/editor';
+import { useTranslations } from 'next-intl';
+import { useEffect, useId, useRef } from 'react';
+
+type TBlockCardScope = {
+  member: TRichTextInsertMember;
+  path: Path;
+  insert: TRichTextInsert;
+};
+
+export const useBlockCard = ({ member, path, insert }: TBlockCardScope) => {
+  const editor = useEditor();
+  const t = useTranslations('contentEditor.richText.insert');
+  const tModel = useTranslations('contentModel');
+  const announce = useAnnounce();
+  const { fieldPath, openKey, setOpenKey } = useRichTextInsertsContext();
+  const { problems, revealField } = useContentDocumentForm();
+  const editRef = useRef<HTMLButtonElement>(null);
+  const firstFieldId = useId();
+  const { _key: key } = member;
+  const kind = t(richTextInsertCopyKey.name(insert.type));
+  const isOpen = openKey === key && Boolean(insert.Form);
+  const isFirst = useEditorSelector(
+    editor,
+    ({ context: { value } }) => value[0]?._key === key,
+  );
+  const isLast = useEditorSelector(
+    editor,
+    ({ context: { value } }) => value.at(-1)?._key === key,
+  );
+  const memberPath = [...fieldPath, { _key: key }];
+  const problem = findMemberProblem(problems, memberPath);
+  const message =
+    insert.failureOf?.(member, t) ??
+    (problem &&
+      tModel(
+        contentModelCopy.rule(problem.code),
+        toRuleMessageValues(problem.params),
+      ));
+
+  useEffect(() => {
+    if (isOpen) document.getElementById(firstFieldId)?.focus();
+  }, [isOpen, firstFieldId]);
+
+  return {
+    kind,
+    summary: insert.summary(member, t),
+    message,
+    isOpen,
+    isFirst,
+    isLast,
+    editRef,
+    firstFieldId,
+    memberPath,
+    toggle: () => {
+      setOpenKey(isOpen ? undefined : key);
+      if (isOpen) editRef.current?.focus();
+    },
+    moveUp: () => {
+      editor.send({ type: 'move.block up', at: path });
+      announce(t('movedUp', { kind }));
+    },
+    moveDown: () => {
+      editor.send({ type: 'move.block down', at: path });
+      announce(t('movedDown', { kind }));
+    },
+    remove: () => {
+      editor.send({ type: 'delete.block', at: path });
+      if (isOpen) setOpenKey(undefined);
+      announce(t('removed', { kind }));
+    },
+    fix: () => {
+      setOpenKey(key);
+      if (problem) revealField(problem.path);
+    },
+    update: (props: Record<string, unknown>) =>
+      editor.send({ type: 'block.set', at: path, props }),
+  };
+};
+
+export type TBlockCard = ReturnType<typeof useBlockCard>;

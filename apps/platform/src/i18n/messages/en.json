@@ -3365,6 +3365,28 @@
           "PAGE_DELETED": "The page this link goes to was deleted."
         },
         "destinationDeleted": "Link destination deleted"
+      },
+      "insert": {
+        "insert": "Insert",
+        "placeholder": "Write, or press / to insert…",
+        "edit": "Edit",
+        "close": "Close",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "remove": "Remove",
+        "fix": "Fix",
+        "moreActions": "More actions",
+        "inserted": "{kind} inserted.",
+        "movedUp": "{kind} moved up.",
+        "movedDown": "{kind} moved down.",
+        "removed": "{kind} removed.",
+        "kinds": {
+          "cookieList": {
+            "name": "Cookie list",
+            "hint": "The cookies your site sets",
+            "summary": "The cookies your site sets, filled in automatically."
+          }
+        }
       }
     },
     "trash": {

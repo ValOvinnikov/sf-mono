@@ -3365,6 +3365,28 @@
           "PAGE_DELETED": "De pagina waar deze link naartoe gaat is verwijderd."
         },
         "destinationDeleted": "Linkbestemming verwijderd"
+      },
+      "insert": {
+        "insert": "Invoegen",
+        "placeholder": "Schrijf, of druk op / om in te voegen…",
+        "edit": "Bewerken",
+        "close": "Sluiten",
+        "moveUp": "Omhoog",
+        "moveDown": "Omlaag",
+        "remove": "Verwijderen",
+        "fix": "Oplossen",
+        "moreActions": "Meer acties",
+        "inserted": "{kind} ingevoegd.",
+        "movedUp": "{kind} omhoog verplaatst.",
+        "movedDown": "{kind} omlaag verplaatst.",
+        "removed": "{kind} verwijderd.",
+        "kinds": {
+          "cookieList": {
+            "name": "Cookielijst",
+            "hint": "De cookies die je site plaatst",
+            "summary": "De cookies die je site plaatst, automatisch ingevuld."
+          }
+        }
       }
     },
     "trash": {

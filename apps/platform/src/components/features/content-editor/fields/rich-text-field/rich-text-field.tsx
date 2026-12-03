@@ -10,11 +10,21 @@ import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { AnnotationRender, BlockObjectRender } from '@portabletext/editor';
 import { SIZE } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
-import type { TRichTextShape } from '@shinefold/config/content-model';
+import type {
+  TContentPath,
+  TRichTextShape,
+} from '@shinefold/config/content-model';
+import { hasLength } from '@shinefold/utils/primitives';
+import { useTranslations } from 'next-intl';
 import { useId, useMemo } from 'react';
 
 import { RichTextEmbeddedBlock } from './components/embedded-block/rich-text-embedded-block';
 import { RichTextInsertControl } from './components/insert-control/rich-text-insert-control';
+import {
+  RichTextInsertsContext,
+  slashMenuItemId,
+} from './components/inserts-context/rich-text-inserts-context';
+import { useRichTextInserts } from './components/inserts-context/use-rich-text-inserts';
 import { RichTextLinkAnnotation } from './components/link-annotation/rich-text-link-annotation';
 import { RichTextLinkControl } from './components/link-control/rich-text-link-control';
 import { RichTextLinkDialogHost } from './components/link-dialog/rich-text-link-dialog-host';
@@ -25,6 +35,7 @@ import { toStoredRichText } from './to-stored-rich-text';
 export type TRichTextFieldProps = {
   formField: Omit<TFormFieldProps, 'children' | 'actions'>;
   shape: TRichTextShape;
+  path: TContentPath;
   value: readonly unknown[];
   onChange: (value: unknown[]) => void;
   isReadOnly: boolean;
@@ -41,11 +52,19 @@ const renderBlockObject: BlockObjectRender = (props) => (
 export const RichTextField = ({
   formField,
   shape,
+  path,
   value,
   onChange,
   isReadOnly,
 }: TRichTextFieldProps) => {
+  const t = useTranslations('contentEditor.richText.insert');
   const hintId = useId();
+  const inserts = useRichTextInserts({
+    embeds: shape.embeds,
+    fieldPath: path,
+    isReadOnly,
+  });
+  const { slashMenu, slashMenuId } = inserts;
   const schema = useMemo(() => toEditorSchema(shape), [shape]);
   const { label, hint, error, control } = formField;
   const { annotations } = shape;
@@ -56,33 +75,41 @@ export const RichTextField = ({
 
   return (
     <RichTextLinksProvider initialValue={value}>
-      <FormField
-        {...formField}
-        hint={hint && <span id={hintId}>{hint}</span>}
-        control={{ ...control, hasOwnAccessibleName: true }}
-      >
-        <PortableTextEditor<unknown>
-          initialValue={[...value]}
-          onChange={(next) => onChange(toStoredRichText(next))}
-          field={{
-            label,
-            isInvalid: Boolean(error),
-            describedBy: joinIds(
-              hint ? hintId : undefined,
-              control?.describedBy,
-            ),
-          }}
-          schema={schema}
-          mode={isReadOnly ? CONTROL_MODE.READ_ONLY : CONTROL_MODE.EDITABLE}
-          size={shape.isOneLine ? SIZE.SM : SIZE.MD}
-          extensions={{
-            linkControl: hasLink && <RichTextLinkControl />,
-            toolbarEnd: <RichTextInsertControl />,
-            renderAnnotation,
-            renderBlockObject,
-          }}
-        />
-      </FormField>
+      <RichTextInsertsContext value={inserts}>
+        <FormField
+          {...formField}
+          hint={hint && <span id={hintId}>{hint}</span>}
+          control={{ ...control, hasOwnAccessibleName: true }}
+        >
+          <PortableTextEditor<unknown>
+            initialValue={[...value]}
+            onChange={(next) => onChange(toStoredRichText(next))}
+            field={{
+              label,
+              isInvalid: Boolean(error),
+              describedBy: joinIds(
+                hint ? hintId : undefined,
+                control?.describedBy,
+              ),
+              placeholder: hasLength(inserts.inserts)
+                ? t('placeholder')
+                : undefined,
+              activeDescendant:
+                slashMenu &&
+                slashMenuItemId(slashMenuId, slashMenu.highlighted),
+            }}
+            schema={schema}
+            mode={isReadOnly ? CONTROL_MODE.READ_ONLY : CONTROL_MODE.EDITABLE}
+            size={shape.isOneLine ? SIZE.SM : SIZE.MD}
+            extensions={{
+              linkControl: hasLink && <RichTextLinkControl />,
+              toolbarEnd: <RichTextInsertControl />,
+              renderAnnotation,
+              renderBlockObject,
+            }}
+          />
+        </FormField>
+      </RichTextInsertsContext>
       {hasLink && (
         <RichTextLinkDialogHost canLinkCookieSettings={canLinkCookieSettings} />
       )}

@@ -3365,6 +3365,28 @@
           "PAGE_DELETED": "Se eliminó la página a la que lleva este enlace."
         },
         "destinationDeleted": "Destino del enlace eliminado"
+      },
+      "insert": {
+        "insert": "Insertar",
+        "placeholder": "Escribe, o pulsa / para insertar…",
+        "edit": "Editar",
+        "close": "Cerrar",
+        "moveUp": "Subir",
+        "moveDown": "Bajar",
+        "remove": "Quitar",
+        "fix": "Corregir",
+        "moreActions": "Más acciones",
+        "inserted": "{kind} insertado.",
+        "movedUp": "{kind} subido.",
+        "movedDown": "{kind} bajado.",
+        "removed": "{kind} quitado.",
+        "kinds": {
+          "cookieList": {
+            "name": "Lista de cookies",
+            "hint": "Las cookies que usa tu sitio",
+            "summary": "Las cookies que usa tu sitio, rellenadas automáticamente."
+          }
+        }
       }
     },
     "trash": {

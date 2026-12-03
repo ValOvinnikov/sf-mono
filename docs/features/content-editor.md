@@ -450,11 +450,12 @@ publishes a document together with others can pass its own.
 - Choosing a problem closes the dialog and calls the form's `revealField`
   with the problem's full path. It trims the path to the deepest field the
   form renders (`utils/content-field-reveal/`), so a member of a list
-  (`['content', { _key }, 'kind']`) or a value inside rich text lands on its
-  field. Each container opens itself when the revealed field lies under it
-  (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
-  container (a rich-text block) adds the same hook. The field then takes
-  focus (`useRevealFocus`).
+  (`['content', { _key }, 'kind']`) or a field inside a rich-text member
+  (`contentFieldAt` walks a member of a rich text through its own type)
+  lands on its field. Each container opens itself when the revealed field
+  lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
+  row and a rich-text block's form. The field then takes focus
+  (`useRevealFocus`).
 
 ### Changed elsewhere
 
@@ -565,11 +566,44 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
   height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. Any embedded block shows as a
-  locked card naming its kind (the type's `contentModel.<type>.title`) with
-  "You can edit this here soon." and is kept as it is through editing and
-  saving. The insert control is an empty slot until the insert menu lands.
-  On an archived site the text is read-only with no toolbar. A
+  shell. Emptying a text stores an empty list. On an archived site the text
+  is read-only with no toolbar.
+- Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
+  between its paragraphs. Each entry names its `_type`, icon, catalogue
+  name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
+  its new value, its summary, and its form; an insert is offered where the
+  type's description allows it and the registry holds it. Today the registry
+  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
+  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
+  site sets, filled in automatically."; the site renders it as before. Where
+  a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
+  `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
+  its name and hint, and the text's placeholder reads "Write, or press / to
+  insert…". Typing `/` at the start of an empty paragraph opens the same
+  items at the caret with focus kept in the text (`aria-activedescendant` on
+  the highlighted one): typing filters by name and closes it when nothing
+  matches, Up/Down/Home/End move, Enter inserts, Escape closes and leaves the
+  `/`, Backspace past the `/` closes it. Inserting puts the member after the
+  current paragraph (replacing it when empty, `/` alone, or the `/` command)
+  with a new `_key`, selects it, opens its form and announces "{kind}
+  inserted." in the form's polite live region.
+- A member with a registry entry is a block card: `platform-surface-2`,
+  `platform-line`, `rounded-platform-control`, a head with its kind and
+  summary, a group named by both, selected (a `platform-selected-edge` ring)
+  by click or by the text cursor. Its `XS` actions are Edit (Close when
+  open; only for an insert with a form), Move up, Move down and Remove, in a
+  More actions menu below `md`; Move up is disabled on the first member and
+  Move down on the last. Moves and removals go through the editor, so Undo
+  restores them, and are announced ("{kind} moved up.", "… moved down.",
+  "… removed."). Enter on a selected card opens its form in place under the
+  head, focus moving to its first field; Close returns focus to Edit; one
+  form is open at a time. A member with a validator error, or one its insert
+  reports it cannot show, carries `platform-bad-weak` and
+  `platform-bad-line` with its message, and "Fix" opens its form at the
+  field. On a read-only text a card shows its summary and no actions. A
+  member with no registry entry (image, code block, aside, expandable
+  section and table today) stays a locked card naming its kind with "You can
+  edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
