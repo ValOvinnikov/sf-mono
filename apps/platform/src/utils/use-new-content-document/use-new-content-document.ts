@@ -22,7 +22,8 @@ export const REFUSAL_KEYS = {
   [CONTENT_DOCUMENT_REFUSAL.ARCHIVED]: 'refusal.ARCHIVED',
 } as const satisfies Record<TContentDocumentRefusal, string>;
 
-type TFailureKey = 'createFailed' | 'duplicateFailed';
+type TFailureKey =
+  'createFailed' | 'duplicateFailed' | 'personLink.changeFailed';
 
 type TNewContentFailure =
   | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TContentDocumentRefusal }

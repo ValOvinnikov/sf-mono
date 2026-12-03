@@ -97,6 +97,9 @@ rest of epic #8390.
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+- In People, the member's linked person carries a `neutral` "You" badge after
+  its title, and the row menu adds "This is me" or "This is not me"
+  ([posts](./posts.md)).
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.

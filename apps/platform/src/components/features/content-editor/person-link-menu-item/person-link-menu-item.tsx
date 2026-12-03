@@ -6,8 +6,13 @@ import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import { linkAuthorAction } from '@platform/server/content/link-author-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
-import { REFUSAL_KEYS } from '@platform/utils/use-new-content-document/use-new-content-document';
-import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
+import { useNewContentFailureToast } from '@platform/utils/use-new-content-document/use-new-content-document';
+import {
+  ACTION_OUTCOME,
+  isOutcomeInvalid,
+  isOutcomeSuccess,
+} from '@shinefold/config';
+import { toOutcome } from '@shinefold/utils/to-outcome';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 
@@ -27,7 +32,8 @@ export const PersonLinkMenuItem = ({
   const t = useTranslations('contentList');
   const toast = useToast();
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const showFailure = useNewContentFailureToast();
+  const [, startTransition] = useTransition();
 
   const change = () => {
     startTransition(async () => {
@@ -43,20 +49,17 @@ export const PersonLinkMenuItem = ({
         router.refresh();
         return;
       }
-      toast.error({
-        message: isOutcomeRefused(result)
-          ? t(REFUSAL_KEYS[result.reason])
-          : t('personLink.changeFailed'),
-      });
+      showFailure(
+        isOutcomeInvalid(result)
+          ? toOutcome(ACTION_OUTCOME.SERVER_ERROR)
+          : result,
+        'personLink.changeFailed',
+      );
     });
   };
 
   return (
-    <Menu.Item
-      className={menuSurfaceVariants().item()}
-      disabled={isPending}
-      onClick={change}
-    >
+    <Menu.Item className={menuSurfaceVariants().item()} onClick={change}>
       {isLinked ? t('personLink.notMe') : t('personLink.isMe')}
     </Menu.Item>
   );
