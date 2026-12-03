@@ -105,7 +105,13 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
         document,
         status: CONTENT_DOCUMENT_STATUS.DRAFT,
       }),
-      actions: { saveDraft, publishContent, loadDraft, createContent },
+      actions: {
+        ...mockContentEditorViewProps().actions,
+        saveDraft,
+        publishContent,
+        loadDraft,
+        createContent,
+      },
     });
     vi.setSystemTime(MOCK_REFUSED_AT);
   };

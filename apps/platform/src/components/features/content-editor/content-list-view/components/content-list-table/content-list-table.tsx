@@ -10,6 +10,7 @@ import {
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_SECTION_FILTER_STATUSES,
 } from '@platform/constants/content-list';
+import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
@@ -29,6 +30,7 @@ export type TContentListTableProps = {
   query: TContentListQuery;
   list: TContentListPage;
   trash: TContentTrashLink;
+  personLink?: TPersonLink;
 };
 
 export const ContentListTable = ({
@@ -36,6 +38,7 @@ export const ContentListTable = ({
   query,
   list,
   trash,
+  personLink,
 }: TContentListTableProps) => {
   const t = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
@@ -66,7 +69,12 @@ export const ContentListTable = ({
         isRedirects ? (
           <RedirectListRow key={row.id} row={row} target={target} />
         ) : (
-          <ContentListRow key={row.id} row={row} target={target} />
+          <ContentListRow
+            key={row.id}
+            row={row}
+            target={target}
+            personLink={personLink}
+          />
         )
       }
     >

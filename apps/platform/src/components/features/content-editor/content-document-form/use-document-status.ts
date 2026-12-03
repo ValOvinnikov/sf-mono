@@ -22,5 +22,6 @@ export const useDocumentStatus = (
       setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED);
       setPublishCount((count) => count + 1);
     },
+    markUnpublished: () => setStatus(CONTENT_DOCUMENT_STATUS.DRAFT),
   };
 };

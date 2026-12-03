@@ -134,6 +134,7 @@ const setup = ({
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
     actions: {
+      ...MOCK_VIEW_PROPS.actions,
       saveDraft,
       publishContent,
       moveToTrash,

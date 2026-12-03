@@ -5,43 +5,33 @@ import {
   CONTENT_PUBLISH_REFUSAL,
   type TContentPublishRefusal,
 } from '@platform/constants/content-publish';
-import {
-  CONTENT_SECTION_EDITORS,
-  type TEditableContentSection,
-} from '@platform/constants/content-section-editors';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
-import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
-import { CONTENT_COPY } from '@shinefold/db/constants';
-import { hasLength, isOneOf } from '@shinefold/utils/primitives';
+import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { z } from 'zod';
 
+import {
+  admitContentRevisionAction,
+  findSectionDocument,
+  type TContentRevisionInput,
+} from './admit-content-revision-action';
 import { changedElsewhereValues } from './changed-elsewhere-values';
-import type {
-  TPublishContentInput,
-  TPublishContentResult,
-} from './publish-content-result';
+import type { TPublishContentResult } from './publish-content-result';
 import { revalidateContent } from './revalidate-content';
-
-const publishInputSchema = z.object({
-  revision: z.number().int().nonnegative(),
-});
 
 export const publishContentAction = async (
   tenantId: string,
   section: TEditableContentSection,
   documentId: string,
-  input: TPublishContentInput,
+  input: TContentRevisionInput,
 ): Promise<TPublishContentResult> => {
   const refuse = (reason: TContentPublishRefusal) => {
     logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REFUSED, {
@@ -52,35 +42,21 @@ export const publishContentAction = async (
     return refusedOutcome(reason);
   };
 
-  const parsed = publishInputSchema.safeParse(input);
-  if (
-    !tenantIdSchema.safeParse(tenantId).success ||
-    !isEditableContentSection(section) ||
-    !parsed.success
-  ) {
-    return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
-  }
+  const access = await admitContentRevisionAction(tenantId, section, input);
+  if (!access.isAdmitted) return refuse(access.reason);
 
-  const { tenant, membership } = await requireContentEditor(tenantId);
-  if (tenant.isArchived) return refuse(CONTENT_PUBLISH_REFUSAL.ARCHIVED);
-
-  const { revision } = parsed.data;
+  const {
+    context: { tenant, membership },
+    section: admittedSection,
+    revision,
+  } = access;
 
   try {
     const [entry, context] = await Promise.all([
-      queries.contentDocuments.getContentDocument(
-        tenant.id,
-        documentId,
-        CONTENT_COPY.DRAFT,
-      ),
+      findSectionDocument(tenant.id, admittedSection, documentId),
       buildContentModelContext(tenant),
     ]);
-    if (
-      !entry ||
-      !isOneOf(CONTENT_SECTION_EDITORS[section].types, entry.document._type)
-    ) {
-      return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
-    }
+    if (!entry) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
 
     const problems =
       entry.revision === revision

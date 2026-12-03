@@ -1,4 +1,5 @@
 import {
+  CONTENT_TRASH_ITEM_KIND,
   CONTENT_TRASH_REFUSAL,
   CONTENT_TRASH_WARNING_DAYS,
   type TContentTrashRefusal,
@@ -43,6 +44,7 @@ export const mockContentTrashRow = (
   overrides: Partial<TContentTrashRow> = {},
 ): TContentTrashRow => ({
   id: MOCK_CONTENT_DOCUMENT_ID,
+  itemKind: CONTENT_TRASH_ITEM_KIND.DOCUMENT,
   title: MOCK_LINK_TITLE,
   kind: MOCK_TRASH_KIND,
   deletedAt: MOCK_TRASH_DELETED_AT,

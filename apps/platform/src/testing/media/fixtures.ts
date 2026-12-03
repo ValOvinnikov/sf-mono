@@ -16,7 +16,6 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
-import type { HeadBlobResult } from '@vercel/blob';
 
 const mediaFaker = createMockFaker(8448);
 
@@ -36,27 +35,11 @@ const MOCK_BLOB_STORE_HOST = `${mediaFaker.string.alphanumeric(16).toLowerCase()
 export const mockBlobUrl = (pathname: string): string =>
   `https://${MOCK_BLOB_STORE_HOST}/${pathname}`;
 
-export const mockMediaHeadResult = (
-  overrides: Partial<HeadBlobResult> = {},
-): HeadBlobResult => {
-  const pathname =
-    overrides.pathname ??
-    mediaBlobPathname(MOCK_TENANT_ID, MOCK_MEDIA_FILENAME);
-  const url = mockBlobUrl(pathname);
-
-  return {
-    size: 0,
-    uploadedAt: mediaFaker.date.recent(),
-    pathname,
-    contentType: '',
-    contentDisposition: mediaFaker.lorem.word(),
-    url,
-    downloadUrl: url,
-    cacheControl: mediaFaker.lorem.word(),
-    etag: mediaFaker.string.uuid(),
-    ...overrides,
-  };
-};
+export const MOCK_MEDIA_BLOB_PATHNAME = mediaBlobPathname(
+  MOCK_TENANT_ID,
+  MOCK_MEDIA_FILENAME,
+);
+export const MOCK_MEDIA_BLOB_URL = mockBlobUrl(MOCK_MEDIA_BLOB_PATHNAME);
 
 export const MOCK_DENIED_MEDIA_UPLOADER_CASES = [
   {
@@ -77,7 +60,7 @@ export const mockMediaTile = (
   overrides: Partial<TMediaTile> = {},
 ): TMediaTile => ({
   id: `image-${mediaFaker.string.uuid()}`,
-  url: mockBlobUrl(mediaBlobPathname(MOCK_TENANT_ID, MOCK_MEDIA_FILENAME)),
+  url: MOCK_MEDIA_BLOB_URL,
   filename: mediaFaker.system.commonFileName(DETECTED_IMAGE_TYPE.JPG),
   isSvg: false,
   blurPlaceholder: null,

@@ -62,7 +62,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
-| `/dashboard/content/trash`                  | Trash: deleted documents, kept for 30 days              |
+| `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
@@ -98,6 +98,9 @@ rest of epic #8390.
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+- In People, the member's linked person carries a `neutral` "You" badge after
+  its title, and the row menu adds "This is me" or "This is not me"
+  ([posts](./posts.md)).
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
@@ -145,7 +148,7 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})".
+- Every list's footer links "Trash ({count})", counting deleted documents and images.
 
 ## Trash
 
@@ -153,19 +156,31 @@ rest of epic #8390.
   "More actions" menu, asks to confirm and then moves the document to the
   trash ("Moved to Trash."); from the editor it returns to the list, keeping
   its filters. A permanent type (`isPermanentContentType`: Site details, the
-  Home page and other one-per-language pages) has no editor menu, and a
-  read-only editor shows none.
+  Home page and other one-per-language pages) offers no Delete, and a
+  read-only editor shows no menu.
 - Moving a published document to the trash revalidates the site as a
   `delete`; restoring one revalidates it as a `create`. A draft touches no
   reader.
 - The delete strings shared with the editor (Delete, Deleting…, the
   restorable note, "Moved to Trash." and the failure) are
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
-- `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
+- `ContentTrashView` lists deleted documents and images in one table, most
+  recently deleted first (`loadContentTrash`; each row carries its
+  `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
+  `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
+  ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
   stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
+- `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
+  take the item's kind and id; an unknown kind is a not-found refusal.
+  Restoring an image puts it back in Media with its alt text and focal point.
+  Deleting an image for good, and Empty trash (which empties documents and
+  images together), then deletes each returned Blob file with
+  `deleteBlobBestEffort`, one Blob delete per image; a failure is logged
+  (`content_trash.file_delete_failed`) and the action still succeeds. A
+  starter placeholder's shared static path returns no file to delete.
 - An editor may move to the trash and restore; deleting for good and emptying
   the trash are refused unless `viewer.canManage`, and the note says "Only
   the owner can delete items for good." An archived site shows no trash
@@ -250,8 +265,8 @@ announced; a refused save puts it back and shows a toast.
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then a
-  More actions slot that renders nothing yet, then Publish. Below `md`
+  copy) or Changed (both). Its actions row holds the save status, then
+  More actions (Unpublishing and discarding, Trash), then Publish. Below `md`
   Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
@@ -489,6 +504,46 @@ publishes a document together with others can pass its own.
   (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
   container (a rich-text block) adds the same hook. The field then takes
   focus (`useRevealFocus`).
+
+### Unpublishing and discarding
+
+The editor's More actions menu (`content-editor/more-actions/`) offers
+"Unpublish" when the document has a published copy (Published, Changed or
+Scheduled) and "Discard changes" when it is Changed. A permanent type
+(`isPermanentContentType`) never offers Unpublish; Discard changes works on it
+as on any document. A Draft permanent document shows no menu, and a read-only
+editor (an archived site, an automatic redirect) shows none.
+
+- Both confirm through one `ConfirmDialog`: "Unpublish “{title}”?" / "Readers
+  stop seeing it now. It stays here as a draft.", and "Discard your changes to
+  “{title}”?" / "It goes back to what readers see now. This can't be undone."
+  Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
+  pending automatic save, waits for one in flight, and calls the action at the
+  revision the editor read.
+- `unpublishContentAction` and `discardContentChangesAction`
+  (`server/content/`) share `runContentRevert`. Like `publishContentAction`,
+  it admits through `admitContentRevisionAction` and `findSectionDocument`
+  (`admit-content-revision-action.ts`): they re-check the editor, refuse an
+  archived site and a document outside the section (`NOT_FOUND`); it also refuses,
+  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
+  `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
+  Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
+  `CHANGED_ELSEWHERE` carries the last save and opens the "changed elsewhere"
+  dialog. A thrown write is logged as `content_editor.unpublish_failed` or
+  `content_editor.discard_draft_failed`.
+- Unpublish calls `revalidateContent` with `operation` `delete` and the copy it
+  removed. The badge turns Draft, the form keeps its content, and an edit
+  whose save was cancelled saves at the revision unpublishing returned.
+  `toast.success` "Unpublished."
+- Discard reloads the document (`loadContentDraftAction`, through the editor
+  provider's `useReloadEditorDocument`), so the form shows the published
+  content under the Published badge. `toast.success` "Changes discarded."; if
+  the reload fails, `toast.error` says the changes were discarded and asks for a
+  refresh.
+- A revert that does not succeed resumes the cancelled save. Any other failure
+  closes the dialog with `toast.error` "Couldn't unpublish.
+  Try again." or "Couldn't discard your changes. Try again."
 
 ### Changed elsewhere
 
@@ -959,8 +1014,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
-- `apps/platform/src/server/content/content-trash-access.ts` and the four
-  trash actions beside it
+- `apps/platform/src/server/content/content-trash-access.ts`, the four
+  trash actions beside it and `delete-trashed-files.ts`
 - `apps/platform/src/components/features/content-editor/content-trash-view/`
 - `apps/platform/src/components/features/content-editor/content-actions-menu/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`

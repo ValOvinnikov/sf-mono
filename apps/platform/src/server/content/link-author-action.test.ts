@@ -71,6 +71,18 @@ describe(linkAuthorAction, () => {
     expect(result).toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
   });
 
+  it('clears the link when the member says the person is not them', async () => {
+    const result = await link({ personId: null });
+
+    expect(setLink).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      CONTEXT.membership.userId,
+      null,
+    );
+    expect(publishNewPerson).not.toHaveBeenCalled();
+    expect(result).toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
+  });
+
   it('publishes a person with the trimmed name and links the member to it', async () => {
     const result = await link({ name: ` ${MOCK_PERSON_NAME} ` });
 
