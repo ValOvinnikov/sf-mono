@@ -9,7 +9,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength, isString } from '@shinefold/utils/primitives';
 import { mapToObj } from 'remeda';
 
-const contentPreviewTitlePath = (typeName: string): string => {
+export const contentPreviewTitlePath = (typeName: string): string => {
   const type = findContentType(typeName);
 
   return (type && 'preview' in type && type.preview?.title) || TITLE_FIELD;
