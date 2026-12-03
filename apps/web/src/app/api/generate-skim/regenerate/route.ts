@@ -4,6 +4,7 @@ import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { isBearerSecretMatch } from '@web/server/bearer-secret/is-bearer-secret-match/is-bearer-secret-match';
 import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { messageResponse } from '@web/server/message-response/message-response';
+import { parseJsonBody } from '@web/server/parse-json-body/parse-json-body';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import { skimPostRequestSchema } from '@web/server/skim/go-live-request/go-live-request';
 import { refuseUnlessPublished } from '@web/server/skim/refuse-unless-published/refuse-unless-published';
@@ -18,15 +19,6 @@ export const runtime = 'nodejs';
 // Leaves the body read and save room after SKIM_GENERATION_DEADLINE_MS; route segment config must be a literal.
 export const maxDuration = 80;
 
-const parseBody = async (request: Request) => {
-  try {
-    const parsed = skimPostRequestSchema.safeParse(await request.json());
-    return parsed.success ? parsed.data : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
 export async function POST(request: Request): Promise<NextResponse> {
   const { SITE_CONFIG_REVALIDATE_SECRET: secret, ANTHROPIC_API_KEY: apiKey } =
     env;
@@ -38,7 +30,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return respondEmpty(HTTP_STATUS.UNAUTHORIZED);
   }
 
-  const body = await parseBody(request);
+  const body = await parseJsonBody(request, skimPostRequestSchema);
   if (!body) {
     return respondEmpty(HTTP_STATUS.BAD_REQUEST);
   }
