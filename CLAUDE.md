@@ -258,7 +258,8 @@ except the Gate 0 `board-keeper` dispatch and the board write after
   with client state.
 - `platform-ui-practices` when building or changing any UI in `apps/platform`
   — the platform design standard, reusable blocks on Base UI, and the red flags to
-  stop on.
+  stop on. A screen drawn on a board ships with a parity test and a passing
+  `pnpm check:parity` report: its § "Designed screens and their boards".
 - `ui-storybook` / `web-storybook` when adding or editing stories in
   `packages/ui` / `apps/web`.
 - `testing-practices` when adding/updating tests.

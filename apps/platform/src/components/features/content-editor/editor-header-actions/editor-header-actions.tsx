@@ -6,10 +6,10 @@ import {
   type TMoreActionsProps,
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
-import { SaveStatus } from '@platform/components/features/content-editor/save-status';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import type { ReactNode } from 'react';
 
+import { DraftSaveStatus } from './components/draft-save-status/draft-save-status';
 import { editorHeaderActionsVariants } from './editor-header-actions-variants';
 
 type TEditorHeaderActionsProps = Partial<
@@ -31,7 +31,7 @@ export const EditorHeaderActions = ({
 
   return (
     <>
-      <SaveStatus />
+      <DraftSaveStatus />
       {preview}
       {moveToTrash && canMoveToTrash && (
         <MoreActions moveToTrash={moveToTrash} listHref={listHref} />

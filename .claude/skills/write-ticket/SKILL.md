@@ -50,6 +50,18 @@ criterion against `testing-practices` → "What not to test" and `CLAUDE.md`
 A body that fails this check is rewritten before dispatch — never dispatched
 and corrected in review.
 
+**A ticket that builds or changes a designed platform screen names its board
+and its parity test.** A designed screen is one a board under
+`docs/design-reference/content-editor/` draws (`platform-ui-practices` →
+"Designed screens and their boards"). Its `## Scope` carries one `Parity:`
+line — the board file, the screen's `*.parity.test.tsx`, and the board's
+`data-parity` elements this ticket builds — and its acceptance criteria carry
+"`pnpm check:parity` passes for <board>", whose report is what the review
+reads. A parity test is a test the ticket may name: it compares rendered
+values with the board, so the class-assertion check above does not apply to
+it. A screen with no board gets no `Parity:` line and follows
+`platform-ui-practices` alone.
+
 ### Issue body template
 
 **An issue body is a work item in fixed sections, not a design document.** A
@@ -68,9 +80,11 @@ sections:
 - <layer>: <what changes>
 - Feature doc: docs/features/<feature>.md (update | create | none)
 - Cost: <volume and free-allowance fit> (only when the ticket adds a cron, Workflow run, paid API call, Blob/KV use or hot-path query)
+- Parity: docs/design-reference/content-editor/<Board>.html — <view>.parity.test.tsx — adds <data-parity elements> (only when the ticket builds or changes a designed platform screen)
 
 ## Acceptance criteria
 - [ ] <observable outcome, not an implementation step>
+- [ ] `pnpm check:parity` passes for <Board> (only with a `Parity:` line)
 
 ## Verify
 pnpm verify

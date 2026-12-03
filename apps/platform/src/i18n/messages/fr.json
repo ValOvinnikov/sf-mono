@@ -3228,6 +3228,7 @@
       "UNSAVED": "Modifications non enregistrées",
       "SAVING": "Enregistrement…",
       "SAVED": "Brouillon enregistré à {time}",
+      "savedChanges": "Enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
     },
@@ -3285,6 +3286,18 @@
       "notUsedYet": "Pas encore utilisée.",
       "deleteTitle": "Supprimer « {filename} » ?",
       "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée."
+    },
+    "focalPoint": {
+      "label": "Point focal",
+      "hint": "Faites glisser le point, ou utilisez les flèches, vers ce qui doit rester visible quand l’image est recadrée. Maintenez Maj pour le déplacer plus loin ; Début le recentre.",
+      "howItCrops": "Aperçu du recadrage",
+      "previews": {
+        "WIDE": "Large",
+        "SQUARE": "Carré",
+        "TALL": "Haut"
+      },
+      "roleDescription": "point focal",
+      "valueText": "{x} % depuis la gauche, {y} % depuis le haut"
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
     "trash": {

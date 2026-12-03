@@ -460,6 +460,8 @@ Run once, after all work is complete:
   input and re-checks authorization.
 - Every new operator-initiated lifecycle mutation records an audit event, or
   the report says why it doesn't.
+- A designed screen the diff builds or changes has its elements in its parity
+  test, and `pnpm check:parity` passes.
 
 **Commit before you report.** Stage the files you changed by path (never
 `git add -A`) and commit with a conventional message scoped to this layer
@@ -483,6 +485,12 @@ turn.
   `__mocks__/`, the nearest sibling) and the result: `reused <name> (<file>)`
   or `none found — added <name>`. Write "nothing added" only when the diff
   adds none (CLAUDE.md → "Reuse before you create").
+- **Parity** (required): each board the diff's screens are drawn from, the
+  `data-parity` elements added to its `*.parity.test.tsx`, and the result of
+  `pnpm check:parity` from its report (`apps/platform/parity-report/index.html`)
+  — passed, or each failed element with both values
+  (`platform-ui-practices` → "Designed screens and their boards"). Write "no
+  designed screen" only when no screen the diff changes has a board.
 - Routes and Server Actions created or changed.
 - The `@shinefold/db` functions you consumed, and any you needed that don't exist.
 - Any `@shinefold/ui` component composed in `site-preview/`, and any gap you worked

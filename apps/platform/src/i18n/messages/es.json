@@ -3228,6 +3228,7 @@
       "UNSAVED": "Cambios sin guardar",
       "SAVING": "Guardando…",
       "SAVED": "Borrador guardado {time}",
+      "savedChanges": "Guardado {time}",
       "FAILED": "No se pudo guardar",
       "retry": "Reintentar"
     },
@@ -3285,6 +3286,18 @@
       "notUsedYet": "Aún no se usa.",
       "deleteTitle": "¿Eliminar «{filename}»?",
       "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar."
+    },
+    "focalPoint": {
+      "label": "Punto focal",
+      "hint": "Arrastra el punto, o usa las teclas de flecha, hasta lo que debe seguir visible cuando se recorte la imagen. Mantén Mayús para moverlo más; Inicio lo centra.",
+      "howItCrops": "Cómo se recorta",
+      "previews": {
+        "WIDE": "Ancho",
+        "SQUARE": "Cuadrado",
+        "TALL": "Alto"
+      },
+      "roleDescription": "punto focal",
+      "valueText": "{x} % desde la izquierda, {y} % desde arriba"
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
     "trash": {
