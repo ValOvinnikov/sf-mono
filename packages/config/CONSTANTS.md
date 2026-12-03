@@ -798,6 +798,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
 - **ICON_STROKE_WIDTH**: `CONTROL`=`1.8`, `STATUS_LINE`=`2.2`, `CHIP_TICK`=`2.4`, `CHIP_ERROR`=`2.5`, `RAIL_BADGE`=`2.6`, `RADIO_TICK`=`3`
 
+### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
+
+- **INPUT_TYPE**: `FILE`=`"file"`
+
 ### `@platform/constants/keyboard` — `apps/platform/src/constants/keyboard.ts`
 
 - **KEY**: `ARROW_LEFT`=`"ArrowLeft"`, `ARROW_RIGHT`=`"ArrowRight"`, `ARROW_UP`=`"ArrowUp"`, `ARROW_DOWN`=`"ArrowDown"`, `HOME`=`"Home"`, `END`=`"End"`, `ENTER`=`"Enter"`, `SPACE`=`" "`, `TAB`=`"Tab"`, `ESCAPE`=`"Escape"`
@@ -1099,7 +1103,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/usage` — `apps/platform/src/constants/usage.ts`
 
-- **USAGE_METER**: `TAKEAWAYS`, `EMAILS`, `SEATS`, `LANGUAGES`
+- **USAGE_METER**: `TAKEAWAYS`, `EMAILS`, `SEATS`, `LANGUAGES`, `STORAGE`
 - **USAGE_LEVEL**: `UNDER`, `NEAR`, `FULL`
 - **USAGE_LOG**: `METER_READ_FAILED`=`"usage.meter_read_failed"`
 

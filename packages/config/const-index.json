@@ -10782,6 +10782,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-export",
         "file": "apps/platform/src/constants/content-export.ts"
+      },
+      {
+        "ref": "INPUT_TYPE.FILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/input-type",
+        "file": "apps/platform/src/constants/input-type.ts"
       }
     ],
     "data.ndjson": [
@@ -15572,6 +15578,14 @@
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "STORAGE": [
+      {
+        "ref": "USAGE_METER.STORAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/usage",
+        "file": "apps/platform/src/constants/usage.ts"
       }
     ],
     "usage.meter_read_failed": [

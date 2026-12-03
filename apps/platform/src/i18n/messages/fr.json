@@ -2872,14 +2872,17 @@
       "TAKEAWAYS": "Points clés IA ce mois-ci",
       "EMAILS": "E-mails envoyés ce mois-ci",
       "SEATS": "Places de l'équipe",
-      "LANGUAGES": "Langues supplémentaires"
+      "LANGUAGES": "Langues supplémentaires",
+      "STORAGE": "Stockage des images"
     },
     "links": {
       "SEATS": "Équipe",
       "LANGUAGES": "Langues",
-      "EMAILS": "Abonnés"
+      "EMAILS": "Abonnés",
+      "STORAGE": "Médias"
     },
     "value": "<count>{used, number}</count> sur {allowance, number}",
+    "byteValue": "<count>{used}</count> sur {allowance}",
     "failed": "Impossible de charger ce total. Rechargez la page pour réessayer.",
     "footer": {
       "limits": "Votre offre fixe ces limites.",
@@ -2905,6 +2908,11 @@
         "UNDER": "Votre langue par défaut n'est pas comptée.",
         "NEAR": "{left, plural, one {Il reste # langue.} other {Il reste # langues.}}",
         "FULL": "Toutes sont utilisées. Retirez-en une pour en ajouter une autre."
+      },
+      "STORAGE": {
+        "UNDER": "Les images de la corbeille comptent jusqu'à leur suppression définitive.",
+        "NEAR": "Presque plein.",
+        "FULL": "Stockage plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure."
       },
       "paused": "Envoi en pause — le prochain article en demande {count, number}. Réinitialisation le {date}."
     }
@@ -3261,7 +3269,15 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Importée",
       "uploadedBy": "{date}, par {name}",
-      "backToMedia": "Retour aux médias"
+      "backToMedia": "Retour aux médias",
+      "storageFullTitle": "Stockage plein",
+      "storage": {
+        "title": "Stockage",
+        "value": "{used} sur {allowance}",
+        "nearlyFull": "Presque plein.",
+        "full": "Stockage plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
+        "seePlans": "Voir les offres"
+      }
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
   },

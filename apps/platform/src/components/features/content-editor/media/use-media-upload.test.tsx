@@ -137,25 +137,31 @@ describe(useMediaUpload, () => {
       scenario: 'a type that is not an image we accept',
       file: () => mockImage(1, MOCK_MEDIA_FILENAME),
       refusal: () => t('mediaTypeUnsupported'),
+      refusalReason: UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED,
     },
     {
       scenario: 'a file over the per-upload limit',
       file: () => mockImage(MOCK_UPLOAD_LIMIT_BYTES + 1),
       refusal: () =>
         t('fileTooLarge', { limit: formatByteSize(MOCK_UPLOAD_LIMIT_BYTES) }),
+      refusalReason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
     },
-  ])('refuses $scenario without uploading it', async ({ file, refusal }) => {
-    uploadFiles([file()]);
+  ])(
+    'refuses $scenario without uploading it',
+    async ({ file, refusal, refusalReason }) => {
+      uploadFiles([file()]);
 
-    expect(result.current.uploads[0]).toEqual({
-      id: result.current.uploads[0]?.id,
-      name: MOCK_MEDIA_FILENAME,
-      progress: 0,
-      phase: MEDIA_UPLOAD_PHASE.REFUSED,
-      refusal: refusal(),
-    });
-    expect(upload).not.toHaveBeenCalled();
-  });
+      expect(result.current.uploads[0]).toEqual({
+        id: result.current.uploads[0]?.id,
+        name: MOCK_MEDIA_FILENAME,
+        progress: 0,
+        phase: MEDIA_UPLOAD_PHASE.REFUSED,
+        refusal: refusal(),
+        refusalReason,
+      });
+      expect(upload).not.toHaveBeenCalled();
+    },
+  );
 
   it('shows the server’s refusal of an upload', async () => {
     vi.mocked(recordMediaUploadAction).mockResolvedValueOnce({
@@ -168,7 +174,10 @@ describe(useMediaUpload, () => {
     await waitFor(() =>
       expect(result.current.uploads[0]?.phase).toBe(MEDIA_UPLOAD_PHASE.REFUSED),
     );
-    expect(result.current.uploads[0]?.refusal).toBe(t('uploadNotOurs'));
+    expect(result.current.uploads[0]).toMatchObject({
+      refusal: t('uploadNotOurs'),
+      refusalReason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
+    });
   });
 
   it.each([
@@ -206,10 +215,18 @@ describe(useMediaUpload, () => {
         mockImage(MOCK_UPLOAD_LIMIT_BYTES),
       ]);
 
-      expect(result.current.uploads.map(({ refusal }) => refusal)).toEqual([
-        undefined,
-        undefined,
-        t('storageFull'),
+      expect(
+        result.current.uploads.map(({ refusal, refusalReason }) => ({
+          refusal,
+          refusalReason,
+        })),
+      ).toEqual([
+        { refusal: undefined, refusalReason: undefined },
+        { refusal: undefined, refusalReason: undefined },
+        {
+          refusal: t('storageFull'),
+          refusalReason: UPLOAD_REFUSAL.STORAGE_FULL,
+        },
       ]);
     });
 

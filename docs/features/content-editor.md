@@ -473,8 +473,9 @@ fails when one of its keys is missing from any catalogue.
 ### The Media page
 
 `MediaPageContent` loads one page of `MEDIA_PAGE_SIZE` images, the open image
-with its uploader's name and the upload allowance in one `Promise.all`
-(`server/content/media/load-media-library.ts`). The address carries the list:
+with its uploader's name, and the storage used with the upload allowance in one
+`Promise.all` (`server/content/media/load-media-library.ts`); the storage used
+is one `sumContentAssetStorageBytes` read, also on an archived site. The address carries the list:
 `?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
 default), `?page=` and `?image=`; `mediaListHref` builds it and
 `parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
@@ -482,6 +483,19 @@ end redirects to the last one. A starter placeholder's relative URL, which
 only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
 grid or the panel.
 
+- **Storage card** (`media/media-view/components/storage-card/`): a `Card`
+  under the header, "Storage" with "{used} of {allowance}"
+  (`formatByteSize`, capped at the allowance by `toUsageSummary`) and the
+  shared `UsageMeter` in `usageMeterTone`'s colour. From `USAGE_NEAR_PERCENT`
+  it says "Nearly full." in `platform-warn`; at the allowance "Storage full.
+  Delete images you don't use, or move to a bigger plan." in `platform-bad`.
+  Near or at the limit the real owner gets "See plans" (`UpgradeLinkButton`,
+  shown when `canOfferUpgrade`); an editor and an operator do not. Below `md`
+  the text stacks above the bar. At the allowance, Upload and the drop tile
+  (which reads "Storage full") stay focusable with `isAriaDisabled`, described
+  by that note; a dropped file is still taken and refused on its own tile
+  (`STORAGE_FULL`), with "See plans" for the owner. Deleting images for good
+  refreshes the page, which lowers the bar and lifts the block.
 - **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
   with the `Spinner`, the tiles
@@ -498,8 +512,7 @@ grid or the panel.
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. Its focal point, alt text, Used on, Replace,
-  Delete and save status are empty slots for later tickets, as is the storage
-  card under the page header.
+  Delete and save status are empty slots for later tickets.
 - **Archived**: the notice shows, with no Upload, no drop tile and nothing
   editable in the panel.
 

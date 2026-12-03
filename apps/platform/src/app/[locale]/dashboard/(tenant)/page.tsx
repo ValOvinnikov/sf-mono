@@ -7,6 +7,7 @@ import { getDomainVerificationStatus } from '@platform/server/provisioning/get-d
 import { siteSetupFor } from '@platform/server/provisioning/site-setup-for';
 import { sampleContentFor } from '@platform/server/sample-content/sample-content-for';
 import { canManageSubscribers } from '@platform/server/subscribers/can-manage-subscribers';
+import { canEditContent } from '@platform/utils/can-edit-content/can-edit-content';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { queries } from '@shinefold/db';
 import type { Metadata } from 'next';
@@ -17,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DashboardOverviewPage() {
   const context = await resolveDashboardTenant();
-  const { tenant, viewer } = context;
+  const { tenant, viewer, membership } = context;
 
   const domainVerificationStatus = getDomainVerificationStatus(
     tenant.primaryDomain,
@@ -45,6 +46,9 @@ export default async function DashboardOverviewPage() {
           team: viewer.canManage ? adminRoutes.dashboardTeam() : undefined,
           subscribers: hasSubscribers
             ? adminRoutes.dashboardSubscribers()
+            : undefined,
+          media: canEditContent(tenant.contentSource, membership.role)
+            ? adminRoutes.dashboardMedia()
             : undefined,
         },
         hasPlansFooter: viewer.isOwner,
