@@ -1,0 +1,51 @@
+# Content editor boards
+
+Static exports of the 14 boards on the content editor canvas,
+https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. The canvas is where a design
+is agreed; these files are what a session and a script read. Each opens from
+the repo in a browser with no network: styles and the Inter font are inline,
+and nothing loads the canvas runtime. Open a board at its width to see what the
+canvas shows; a 1280 px board is a fluid page and also reflows narrower.
+
+| Board                                 | Screen                                                             | Width  | Built by                                    |
+| ------------------------------------- | ------------------------------------------------------------------ | ------ | ------------------------------------------- |
+| [Main](Main.html)                     | The Posts list                                                     | 1280px | [#8390], [#8394], [#8395]                   |
+| [Modules](Modules.html)               | The Modules library                                                | 1280px | [#8393], [#8395]                            |
+| [Media](Media.html)                   | Media: the image grid, focal point and detail panel                | 1280px | [#8392], [#8395]                            |
+| [More](More.html)                     | The More page and the lists behind it                              | 1280px | [#8390]                                     |
+| [PageEditor](PageEditor.html)         | The page editor: sections and preview                              | 1280px | [#8390], [#8393], [#8395]                   |
+| [PostEditor](PostEditor.html)         | The post editor                                                    | 1280px | [#8390], [#8391], [#8392], [#8394], [#8395] |
+| [ModulePicker](ModulePicker.html)     | Add section: module glyphs, the picker and the publish dialogs     | 1280px | [#8390], [#8393], [#8396]                   |
+| [PagePhone](PagePhone.html)           | The page editor on a phone                                         | 390px  | [#8390], [#8393], [#8394]                   |
+| [Pages](Pages.html)                   | The Pages tree                                                     | 1280px | [#8393], [#8395]                            |
+| [Templates](Templates.html)           | The template editor                                                | 1280px | [#8393], [#8396]                            |
+| [SiteParts](SiteParts.html)           | Navigation, Redirects, Trash, the delete dialogs and locked fields | 1280px | [#8390], [#8392], [#8393], [#8396]          |
+| [ArticleDialogs](ArticleDialogs.html) | The article editor's link dialog, insert menu and table            | 1280px | [#8391], [#8392]                            |
+| [SectionNav](SectionNav.html)         | A guide in New page, in the Pages tree and in the page editor      | 1280px | [#8393]                                     |
+| [SectionBuilder](SectionBuilder.html) | The Guide builder                                                  | 1280px | [#8393]                                     |
+
+"Built by" names the epic; its sub-issues are the tickets, and the epic's
+design page under `docs/superpowers/specs/2026-12-01-own-cms-*-design.md` says
+which part of a board each one builds.
+
+## Keeping them current
+
+A board changed on the canvas is re-exported in the pull request that changes
+the tickets it affects, so the file here never lags the tickets built from it.
+To re-export one:
+
+1. Read `project/<Board>.dc.html` from the canvas.
+2. Drop the `./support.js` script, the `text/x-dc` script and the `<x-dc>`
+   wrapper, and move the `<helmet>` style into `<head>`.
+3. Replace the Google Fonts link with the `@font-face` rule at the top of the
+   style in any board here, and point links to `<Board>.dc.html` at
+   `<Board>.html`.
+4. Save it as `<Board>.html` and update its row above.
+
+[#8390]: https://github.com/ValOvinnikov/sf-mono/issues/8390
+[#8391]: https://github.com/ValOvinnikov/sf-mono/issues/8391
+[#8392]: https://github.com/ValOvinnikov/sf-mono/issues/8392
+[#8393]: https://github.com/ValOvinnikov/sf-mono/issues/8393
+[#8394]: https://github.com/ValOvinnikov/sf-mono/issues/8394
+[#8395]: https://github.com/ValOvinnikov/sf-mono/issues/8395
+[#8396]: https://github.com/ValOvinnikov/sf-mono/issues/8396

@@ -577,3 +577,5 @@ have no stories.
 
 - [Embedded Studio](embedded-studio.md) — what a Sanity site has instead.
 - [Platform shell](platform-shell.md) — the sidebar and breadcrumb this adds to.
+- [Content editor boards](../design-reference/content-editor/README.md) — the
+  canvas's 14 boards as static pages, and the tickets that build each one.
