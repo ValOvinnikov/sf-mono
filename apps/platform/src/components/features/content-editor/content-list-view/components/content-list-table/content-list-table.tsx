@@ -5,7 +5,6 @@ import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
-  CONTENT_LIST_COLUMN,
   CONTENT_LIST_FILTER_STATUSES,
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_SECTION_FILTER_STATUSES,
@@ -19,6 +18,7 @@ import {
 } from '@platform/utils/content-list-query/content-list-query';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { toPageRange } from '@platform/utils/pagination/pagination';
+import { useContentListColumns } from '@platform/utils/use-content-list-columns/use-content-list-columns';
 import { useTranslations } from 'next-intl';
 
 export type TContentListTableProps = {
@@ -37,27 +37,8 @@ export const ContentListTable = ({
   const { rows, counts, total, sectionTotal, page, totalPages } = list;
   const { search } = query;
   const { section, listPath } = target;
-  const hasKind = section === CONTENT_SECTION.REUSABLE_BLOCKS;
-  const hasTopic = section === CONTENT_SECTION.POSTS;
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
-  const kindColumn = { key: CONTENT_LIST_COLUMN.KIND, label: t('columnKind') };
-  const sectionColumns = isRedirects
-    ? [
-        { key: CONTENT_LIST_COLUMN.FROM, label: t('columnFrom') },
-        { key: CONTENT_LIST_COLUMN.TO, label: t('columnTo') },
-        kindColumn,
-        { key: CONTENT_LIST_COLUMN.ADDED, label: t('columnAdded') },
-      ]
-    : [
-        { key: CONTENT_LIST_COLUMN.TITLE, label: t('columnTitle') },
-        { key: CONTENT_LIST_COLUMN.STATUS, label: t('columnStatus') },
-        ...(hasKind ? [kindColumn] : []),
-        ...(hasTopic
-          ? [{ key: CONTENT_LIST_COLUMN.TOPIC, label: t('columnTopic') }]
-          : []),
-        { key: CONTENT_LIST_COLUMN.LANGUAGES, label: t('columnLanguages') },
-        { key: CONTENT_LIST_COLUMN.UPDATED, label: t('columnUpdated') },
-      ];
+  const columns = useContentListColumns(section);
   const range = toPageRange({
     page,
     pageSize: CONTENT_LIST_PAGE_SIZE,
@@ -75,14 +56,7 @@ export const ContentListTable = ({
         sectionTotal,
       })}
       isStacked={true}
-      columns={[
-        ...sectionColumns,
-        {
-          key: CONTENT_LIST_COLUMN.ACTIONS,
-          label: t('columnActions'),
-          isLabelHidden: true,
-        },
-      ]}
+      columns={columns}
       renderRow={(row) =>
         isRedirects ? (
           <RedirectListRow key={row.id} row={row} target={target} />

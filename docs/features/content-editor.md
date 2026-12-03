@@ -130,10 +130,15 @@ rest of epic #8390.
   row reads "Read-only" where the row menu would be. A section opts into
   reading its type's field values for its rows with `hasListValues` in
   `CONTENT_SECTION_EDITORS`.
-- More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
-  rows stack, each value named by its column.
+- More than 20 rows page, with "Showing {from}–{to} of {count}". When the
+  list's card is narrower than 768px each row is two lines, each value named
+  by its column for screen readers: the title (or a redirect's From) with the
+  row menu at its right, then status, languages and updated date side by side
+  (a reusable block's kind joins them; a post's topic is left out), or a
+  redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
-  too.
+  too. It and the status filter sit above the list's card, search first, the
+  filter beside it when there is room and under it when there is not.
 
 ## Pages
 

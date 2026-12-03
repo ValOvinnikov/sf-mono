@@ -696,6 +696,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/data-table` — `apps/platform/src/constants/data-table.ts`
 
 - **DATA_TABLE_COLUMN**: `ACTIONS`
+- **DATA_TABLE_PHONE_ROLE**: `TITLE`, `DETAIL`, `ACTION`, `HIDDEN`
 
 ### `@platform/constants/device-frame` — `apps/platform/src/constants/device-frame.ts`
 

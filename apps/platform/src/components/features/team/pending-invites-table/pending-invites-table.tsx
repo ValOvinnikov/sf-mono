@@ -64,10 +64,7 @@ export const PendingInvitesTable = ({
                 )}
               />
             </DataTableShell.Cell>
-            <DataTableShell.Cell
-              column={TEAM_COLUMN.ROLE}
-              isHiddenWhenStacked={true}
-            >
+            <DataTableShell.Cell column={TEAM_COLUMN.ROLE}>
               {tRole(role)}
             </DataTableShell.Cell>
             {hasStudioAccess && (
