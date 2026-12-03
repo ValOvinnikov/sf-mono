@@ -9,7 +9,10 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
-import { MoreActions } from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
+import {
+  MoreActions,
+  type TContentDocumentTrash,
+} from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
 import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
@@ -37,6 +40,7 @@ export type TContentEditorViewProps = {
   references: TContentReferences;
   site: TContentEditorSite;
   archivedAt: TMaybeUndefined<Date>;
+  trash?: TContentDocumentTrash;
 };
 
 export const ContentEditorView = ({
@@ -46,6 +50,7 @@ export const ContentEditorView = ({
   references,
   site,
   archivedAt,
+  trash,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const archivedNoticeId = useId();
@@ -73,7 +78,7 @@ export const ContentEditorView = ({
           actions={
             <>
               <SaveStatus />
-              <MoreActions />
+              {trash && !readOnlyNoticeId && <MoreActions trash={trash} />}
               <div className={desktopOnly()}>
                 <PublishAction />
               </div>

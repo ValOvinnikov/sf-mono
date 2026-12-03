@@ -655,6 +655,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_EDITOR_VIEW**: `STANDARD`
 
+### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
+
+- **CONTENT_TRASH_LOG**: `MOVE_FAILED`=`"content_trash.move_failed"`, `RESTORE_FAILED`=`"content_trash.restore_failed"`, `DELETE_FOREVER_FAILED`=`"content_trash.delete_forever_failed"`, `EMPTY_FAILED`=`"content_trash.empty_failed"`
+- **CONTENT_TRASH_COLUMN**: `ITEM`, `KIND`, `DELETED`, `KEPT_FOR`
+
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
 - **CONTENT_LIST_VALUE**: `PUBLISHED_AT`, `TOPIC_ID`

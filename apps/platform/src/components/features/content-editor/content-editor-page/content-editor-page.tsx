@@ -4,6 +4,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
+import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
@@ -11,6 +12,7 @@ import { loadContentEditorDocument } from '@platform/server/content-editor/load-
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { isUndefined } from '@shinefold/utils/primitives';
 
 const EDITOR_VIEWS = {
   [CONTENT_EDITOR_VIEW.STANDARD]: ContentEditorView,
@@ -20,12 +22,14 @@ export type TContentEditorPageProps = {
   tenant: TPlatformTenant;
   section: TEditableContentSection;
   documentId: string;
+  listPath?: string;
 };
 
 export const ContentEditorPage = async ({
   tenant,
   section,
   documentId,
+  listPath,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
   const [{ loaded, referencedDocuments }, context, siteCurrency] =
@@ -60,6 +64,19 @@ export const ContentEditorPage = async ({
       references={{ tenantId: id, documents: referencedDocuments }}
       site={{ address: primaryDomain, currency: siteCurrency }}
       archivedAt={archivedAt}
+      trash={
+        isUndefined(listPath)
+          ? undefined
+          : {
+              moveToTrash: moveContentDocumentToTrashAction.bind(
+                null,
+                id,
+                section,
+                documentId,
+              ),
+              listPath,
+            }
+      }
     />
   );
 };

@@ -41,7 +41,8 @@
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
-    "contentMedia": "Media"
+    "contentMedia": "Media",
+    "contentTrash": "Trash"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -3318,7 +3319,41 @@
     "redirectKinds": {
       "PERMANENT": "Permanent",
       "TEMPORARY": "Temporary"
-    }
+    },
+    "trashLink": "Trash ({count})"
+  },
+  "contentTrash": {
+    "deleteAction": "Delete",
+    "deleting": "Deleting…",
+    "moreActions": "More actions",
+    "deleteTitle": "Delete “{title}”?",
+    "deleteDescription": "Readers stop seeing it now. You can restore it from Trash for 30 days.",
+    "deleteDraftDescription": "You can restore it from Trash for 30 days.",
+    "title": "Trash",
+    "columnItem": "Item",
+    "columnKind": "Kind",
+    "columnDeleted": "Deleted",
+    "columnKeptFor": "Kept for",
+    "columnActions": "Actions",
+    "deletedBy": "By {name}, {time}",
+    "keptFor": "{days, plural, one {# more day} other {# more days}}",
+    "restore": "Restore",
+    "restoring": "Restoring…",
+    "deleteForever": "Delete forever",
+    "emptyTrash": "Empty trash",
+    "emptying": "Emptying…",
+    "keptNote": "Items are deleted for good after 30 days.",
+    "ownerOnlyNote": "Only the owner can delete items for good.",
+    "empty": "Nothing in the trash.",
+    "deleteForeverTitle": "Delete “{title}” for good?",
+    "emptyTitle": "Delete {count, plural, one {# item} other {# items}} for good?",
+    "cannotUndo": "This can’t be undone.",
+    "movedToast": "Moved to Trash.",
+    "restoredToast": "Restored.",
+    "deletedForeverToast": "Deleted for good.",
+    "emptiedToast": "Trash emptied.",
+    "deleteFailed": "Couldn’t delete. Try again.",
+    "restoreFailed": "Couldn’t restore. Try again."
   },
   "contentDocumentForm": {
     "show": "Show",

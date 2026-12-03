@@ -5,6 +5,7 @@ import {
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
 import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TValueOf } from '@shinefold/config/utils';
+import { flatMap, values } from 'remeda';
 
 export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
@@ -59,3 +60,8 @@ export const CONTENT_SECTION_EDITORS = {
 } as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
 
 export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
+
+export const CONTENT_EDITOR_TYPES = flatMap(
+  values(CONTENT_SECTION_EDITORS),
+  ({ types }) => types,
+);
