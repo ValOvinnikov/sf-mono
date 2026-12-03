@@ -1,12 +1,22 @@
 'use client';
 
-import { ListRowOverlay } from '@platform/components/features/content-editor/fields/sortable-list-field';
+import { useEditorDraftSave } from '@platform/components/features/content-editor/content-document-form';
+import { InPlaceDocument } from '@platform/components/features/content-editor/fields/in-place-document';
+import {
+  ListRow,
+  ListRowOverlay,
+} from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
+import { useTranslations } from 'next-intl';
+import { useContext, useState } from 'react';
 
-import { ModuleSectionRow } from './components/module-section-row/module-section-row';
 import type { TModuleSection } from './module-section';
+import { ModuleSectionFocusContext } from './module-section-focus-context';
+import { moduleSectionRowMember } from './module-section-row-member';
 import { moduleSectionsFieldVariants } from './module-sections-field-variants';
 
 type TModuleSectionsFieldProps = {
@@ -24,12 +34,33 @@ export const ModuleSectionsField = ({
   onRemove,
   isReadOnly,
 }: TModuleSectionsFieldProps) => {
+  const t = useTranslations('moduleSectionsField');
+  const { statuses, combined } = useEditorDraftSave();
+  const focusModule = useContext(ModuleSectionFocusContext);
+  const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
+  const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
+
   if (!hasLength(sections)) {
     return null;
   }
 
   const titleOf = (key: string) =>
     sections.find((section) => section.key === key)?.title ?? '';
+
+  const open = (section: TMaybeUndefined<TModuleSection>) => {
+    setOpenKey(section?.key);
+    focusModule(section?.id);
+    if (section && !openedKeys.includes(section.key)) {
+      setOpenedKeys([...openedKeys, section.key]);
+    }
+  };
+
+  const removeSection = async ({ key }: TModuleSection) => {
+    const isSaved = combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED;
+    if (!isSaved && !(await combined.saveNow())) return;
+    if (openKey === key) open(undefined);
+    onRemove(key);
+  };
 
   return (
     <SortableRows
@@ -44,13 +75,27 @@ export const ModuleSectionsField = ({
         className={moduleSectionsFieldVariants()}
       >
         {sections.map((section, index) => (
-          <ModuleSectionRow
+          <ListRow
             key={section.key}
-            section={section}
+            member={moduleSectionRowMember(
+              section,
+              t('usedOn', { count: section.useCount }),
+              statuses[section.id],
+            )}
             position={{ index, total: sections.length }}
-            onRemove={() => onRemove(section.key)}
+            isOpen={openKey === section.key}
+            onOpenChange={(isOpen) => open(isOpen ? section : undefined)}
+            remove={{
+              label: t('remove'),
+              onRemove: () => void removeSection(section),
+            }}
             isReadOnly={isReadOnly}
-          />
+            isPanelKeptMounted={true}
+          >
+            {openedKeys.includes(section.key) && (
+              <InPlaceDocument documentId={section.id} />
+            )}
+          </ListRow>
         ))}
       </ul>
     </SortableRows>

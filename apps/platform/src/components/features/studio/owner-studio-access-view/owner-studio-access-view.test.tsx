@@ -1,4 +1,6 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { checkOwnerAccessAction } from '@platform/server/owner-access/check-owner-access-action';
+import { resendOwnerInviteAction } from '@platform/server/owner-access/resend-owner-invite-action';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
@@ -8,20 +10,12 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { OwnerStudioAccessView } from './owner-studio-access-view';
 
-const { checkOwnerAccessActionMock, resendOwnerInviteActionMock } = vi.hoisted(
-  () => ({
-    checkOwnerAccessActionMock: vi.fn(),
-    resendOwnerInviteActionMock: vi.fn(),
-  }),
-);
+vi.mock('@platform/server/owner-access/check-owner-access-action');
 
-vi.mock('@platform/server/owner-access/check-owner-access-action', () => ({
-  checkOwnerAccessAction: checkOwnerAccessActionMock,
-}));
+vi.mock('@platform/server/owner-access/resend-owner-invite-action');
 
-vi.mock('@platform/server/owner-access/resend-owner-invite-action', () => ({
-  resendOwnerInviteAction: resendOwnerInviteActionMock,
-}));
+const checkOwnerAccessActionMock = vi.mocked(checkOwnerAccessAction);
+const resendOwnerInviteActionMock = vi.mocked(resendOwnerInviteAction);
 
 const setup = customRender(OwnerStudioAccessView, {
   tenantId: MOCK_TENANT_ID,
@@ -122,7 +116,7 @@ describe(`<${OwnerStudioAccessView.name}/>`, () => {
 
       expect(resendInviteButton).toHaveAttribute(
         ARIA_ATTRIBUTE.DISABLED,
-        'true',
+        String(true),
       );
       expect(checkNowButton).toBeDisabled();
     });

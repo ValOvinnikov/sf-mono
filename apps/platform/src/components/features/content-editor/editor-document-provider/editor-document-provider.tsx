@@ -7,7 +7,7 @@ import {
   type TContentDocumentActions,
   type TContentDocumentSetup,
 } from '@platform/components/features/content-editor/content-document-form';
-import type { TReloadedContentDocument } from '@platform/server/content/load-content-draft-action';
+import type { TReloadedContentDocument } from '@platform/server/content/reload-content-document';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -21,7 +21,7 @@ type TEditorDocumentProviderProps = IWithChildren & {
   actions: TEditorDocumentActions;
   setup: TContentDocumentSetup;
   readOnlyNoticeId: TMaybeUndefined<string>;
-  listHref: string;
+  listHref?: string;
 };
 
 export const EditorDocumentProvider = ({

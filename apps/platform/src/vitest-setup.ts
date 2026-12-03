@@ -36,9 +36,9 @@ vi.mock('next-intl/server', () => ({
   getLocale: vi.fn(async () => LOCALE_ISO_CODES.EN),
   getTranslations: vi.fn(async (arg?: TGetTranslationsArg) =>
     createLooseTranslator({
-      locale: 'en',
+      locale: LOCALE_ISO_CODES.EN,
       messages:
-        typeof arg === 'object' && arg.locale
+        !isString(arg) && arg?.locale
           ? (await import(`./i18n/messages/${arg.locale.toLowerCase()}.json`))
               .default
           : messages,
@@ -51,30 +51,9 @@ vi.mock('next-intl/server', () => ({
   ),
 }));
 
-// Total: an export not listed here is undefined, so add it here, never per test.
-// createNavigation reads permanentRedirect at import, so it must exist.
-vi.mock('next/navigation', async () => {
-  const { createRouterStub } = await import('@platform/testing/router-stub');
-  const { NEXT_NAVIGATION_ERROR } = await import('@shinefold/config');
-
-  return {
-    redirect: vi.fn(() => {
-      throw new Error(NEXT_NAVIGATION_ERROR.NEXT_REDIRECT);
-    }),
-    notFound: vi.fn(() => {
-      throw new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
-    }),
-    permanentRedirect: vi.fn(() => {
-      throw new Error(NEXT_NAVIGATION_ERROR.NEXT_REDIRECT);
-    }),
-    unstable_isUnrecognizedActionError: vi.fn(() => false),
-    unstable_rethrow: vi.fn(),
-    useParams: vi.fn(() => ({})),
-    usePathname: vi.fn(() => '/'),
-    useSelectedLayoutSegment: vi.fn(() => null),
-    useRouter: vi.fn(createRouterStub),
-  };
-});
+vi.mock('next/navigation', async () =>
+  (await import('@platform/testing/next-navigation-mock')).nextNavigationMock(),
+);
 
 const REACT_ACT_WARNINGS = [
   'not wrapped in act',

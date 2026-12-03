@@ -33,6 +33,11 @@ test.describe('newsletter sign-up', () => {
   });
 
   test('asks the reader to confirm from their inbox', async ({ page }) => {
+    test.skip(
+      Boolean(process.env['CI']),
+      'Vercel BotID blocks headless sign-ups in CI',
+    );
+
     const signup = await submitSignup(page, RESEND_DELIVERED_TEST_ADDRESS);
 
     await expect(signup.getByText(newsletterForm.successMessage)).toBeVisible();

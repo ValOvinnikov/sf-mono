@@ -16,27 +16,42 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
-import { useId } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { listRowVariants } from './list-row-variants';
 import { useListRowFocus } from './use-list-row-focus';
 
+export type TListRowMember = Pick<
+  TListMember,
+  'key' | 'title' | 'detail' | 'badge' | 'problem'
+> & {
+  status?: ReactNode;
+  isProblemWarning?: boolean;
+};
+
+type TListRowRemove = {
+  label: string;
+  onRemove: () => void;
+};
+
 type TListRowProps = IWithChildren & {
-  member: TListMember;
+  member: TListRowMember;
   position: { index: number; total: number };
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onRemove: () => void;
+  remove: TListRowRemove;
   isReadOnly: boolean;
+  isPanelKeptMounted?: boolean;
 };
 
 export const ListRow = ({
-  member: { key, title, detail, badge, problem },
+  member: { key, title, detail, badge, problem, status, isProblemWarning },
   position,
   isOpen,
   onOpenChange,
-  onRemove,
+  remove: { label: removeLabel, onRemove },
   isReadOnly,
+  isPanelKeptMounted,
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');
@@ -49,11 +64,16 @@ export const ListRow = ({
   const classes = listRowVariants({
     isOpen,
     hasProblem,
+    isProblemWarning: hasProblem && isProblemWarning,
     isPlaceholder,
     isHeld,
   });
-  const editLabel =
-    (isOpen && t('close')) || (hasProblem && t('fix')) || t('edit');
+  const editKey =
+    (isOpen && 'close') || (hasProblem && !isProblemWarning && 'fix') || 'edit';
+  const toggle = {
+    'aria-expanded': isOpen,
+    'aria-controls': panelId,
+  };
 
   return (
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
@@ -63,6 +83,7 @@ export const ListRow = ({
           <span id={titleId} className={classes.title()}>
             {title}
           </span>
+          {status}
           {badge && <StatusBadge tone={BADGE_TONE.BRAND}>{badge}</StatusBadge>}
           {(hasProblem ? problem : detail) && (
             <span className={classes.summary()}>
@@ -77,17 +98,18 @@ export const ListRow = ({
               ref={editRef}
               size={SIZE.XS}
               variant={BUTTON_VARIANT.SECONDARY}
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              aria-describedby={titleId}
+              {...toggle}
+              aria-label={t(`${editKey}Item`, { title })}
               onClick={() => onOpenChange(!isOpen)}
               className={classes.editButton()}
             >
-              {editLabel}
+              {t(editKey)}
             </Button>
             {isOpen && (
               <IconSoloButton
-                ariaLabel={t('close')}
+                ariaLabel={t('closeItem', { title })}
+                isExpanded={isOpen}
+                ariaControls={panelId}
                 icon={ICONS.X}
                 onClick={() => onOpenChange(false)}
                 className={classes.closeButton()}
@@ -95,7 +117,7 @@ export const ListRow = ({
             )}
           </div>
         </div>
-        <Collapsible.Panel id={panelId}>
+        <Collapsible.Panel id={panelId} keepMounted={isPanelKeptMounted}>
           <div
             ref={panelRef}
             role="group"
@@ -112,7 +134,7 @@ export const ListRow = ({
                   variant={BUTTON_VARIANT.SECONDARY}
                   onClick={onRemove}
                 >
-                  {t('remove')}
+                  {removeLabel}
                 </Button>
               </div>
             )}
