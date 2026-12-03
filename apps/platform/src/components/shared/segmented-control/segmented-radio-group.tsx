@@ -21,8 +21,9 @@ import {
 import { SelectedDescription } from './components/selected-description/selected-description';
 import {
   SEGMENTED_FADE_WIDTH_PX,
-  segmentedRadioGroupVariants,
-} from './segmented-radio-group-variants';
+  TrackFades,
+} from './components/track-fades/track-fades';
+import { segmentedRadioGroupVariants } from './segmented-radio-group-variants';
 import { useLockedArrowFocus } from './use-locked-arrow-focus';
 import { useSelectedDescription } from './use-selected-description';
 
@@ -96,12 +97,12 @@ export const SegmentedRadioGroup = <TValue extends string>({
           />
         ))}
       </RadioGroup>
-      {hasMoreStart ? (
-        <span aria-hidden="true" className={fade({ class: fadeStart() })} />
-      ) : null}
-      {hasMoreEnd ? (
-        <span aria-hidden="true" className={fade({ class: fadeEnd() })} />
-      ) : null}
+      <TrackFades
+        hasMoreStart={hasMoreStart}
+        hasMoreEnd={hasMoreEnd}
+        startClassName={fade({ class: fadeStart() })}
+        endClassName={fade({ class: fadeEnd() })}
+      />
       {isTiles && (
         <SelectedDescription id={descriptionId} description={description} />
       )}

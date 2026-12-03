@@ -2,6 +2,7 @@
 
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import { Spinner } from '@platform/components/shared/spinner';
+import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   TENANT_VISIBILITY,
   type TTenantVisibility,
@@ -47,6 +48,7 @@ export const ArchivedTenantsToggle = ({
         ]}
         value={value}
         onChange={handleChange}
+        layout={SEGMENTED_LAYOUT.STRIP}
       />
     </div>
   );

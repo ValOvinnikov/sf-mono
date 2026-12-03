@@ -20,6 +20,12 @@ export const segmentedControlVariants = tv({
       focusRingClasses(FOCUS_RING_GROUND.BG),
     ],
     glyph: ['flex'],
+    strip: [],
+    fade: [
+      'pointer-events-none absolute inset-y-px w-7 from-platform-bg to-platform-bg/0',
+    ],
+    fadeStart: ['left-px rounded-l-platform-control bg-linear-to-r'],
+    fadeEnd: ['right-px rounded-r-platform-control bg-linear-to-l'],
   },
   variants: {
     hasGlyphs: {
@@ -37,6 +43,18 @@ export const segmentedControlVariants = tv({
       [SEGMENTED_LAYOUT.SINGLE_ROW]: {
         root: [
           'max-lg:auto-cols-fr max-lg:grid-flow-col max-lg:grid-cols-none',
+        ],
+      },
+      [SEGMENTED_LAYOUT.STRIP]: {
+        strip: ['relative flex max-w-full min-w-0 self-start'],
+        root: [
+          'flex w-auto max-w-full min-w-0 flex-nowrap gap-[2px] overflow-x-auto',
+          'rounded-platform-control border bg-platform-bg p-[2px] lg:flex lg:flex-nowrap',
+          '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        ],
+        option: [
+          'shrink-0 justify-center rounded-platform-3 border-0 bg-transparent text-center whitespace-nowrap',
+          'lg:h-[34px]',
         ],
       },
     },
@@ -66,6 +84,30 @@ export const segmentedControlVariants = tv({
       false: {},
     },
   },
+  compoundVariants: [
+    {
+      layout: SEGMENTED_LAYOUT.STRIP,
+      isInactive: false,
+      class: {
+        root: ['border-platform-control-line'],
+        option: [
+          'bg-transparent text-platform-muted',
+          'data-[pressed]:inset-ring data-[pressed]:inset-ring-platform-selected-edge',
+        ],
+      },
+    },
+    {
+      layout: SEGMENTED_LAYOUT.STRIP,
+      isInactive: true,
+      class: {
+        root: ['border-platform-control-line-locked'],
+        option: [
+          'bg-transparent',
+          'data-[pressed]:not-focus-visible:shadow-[inset_0_0_0_1px_var(--platform-control-line)]',
+        ],
+      },
+    },
+  ],
   defaultVariants: {
     isInactive: false,
     isLocked: false,
