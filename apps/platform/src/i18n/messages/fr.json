@@ -473,7 +473,7 @@
   },
   "getStartedCard": {
     "title": "Premiers pas",
-    "supportingText": "{total, plural, =2 {Deux étapes vers un site qui vous ressemble} =4 {Quatre étapes vers un site qui vous ressemble} other {# étapes vers un site qui vous ressemble}}",
+    "supportingText": "{total, plural, =3 {Trois étapes vers un site qui vous ressemble} =4 {Quatre étapes vers un site qui vous ressemble} other {# étapes vers un site qui vous ressemble}}",
     "doneCount": "{done} sur {total} terminées",
     "liveTitle": "Votre site est en ligne",
     "copyAddress": "Copier l’adresse",
@@ -494,7 +494,8 @@
     "firstPostReady": "Votre éditeur est prêt",
     "openLook": "Ouvrir Apparence",
     "openVoice": "Ouvrir Voix",
-    "openStudio": "Ouvrir Studio"
+    "openStudio": "Ouvrir Studio",
+    "writePost": "Écrire un article"
   },
   "provisioningBanner": {
     "readyTitle": "Provisionné",
@@ -3421,6 +3422,7 @@
     "newKindLabel": "Choisir quoi créer",
     "createFailed": "La création a échoué. Réessayez.",
     "duplicateFailed": "La duplication a échoué. Réessayez.",
+    "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté."

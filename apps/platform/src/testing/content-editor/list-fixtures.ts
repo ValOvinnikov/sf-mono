@@ -108,3 +108,7 @@ export const mockContentListRow = (
   missingLanguages: undefined,
   ...overrides,
 });
+
+export const MOCK_POSTS_LIST_TARGET = mockContentListTarget({
+  section: CONTENT_SECTION.POSTS,
+});

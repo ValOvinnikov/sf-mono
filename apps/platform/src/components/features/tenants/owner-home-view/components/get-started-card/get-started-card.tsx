@@ -2,7 +2,6 @@ import { Card } from '@platform/components/shared/card';
 import { LinkButton } from '@platform/components/shared/link-button';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
-import { BUTTON_VARIANT } from '@platform/constants/button';
 import {
   GET_STARTED_STEP,
   type TGetStartedStep,
@@ -17,9 +16,12 @@ import type { ReactNode } from 'react';
 import { ChecklistRow } from './components/checklist-row/checklist-row';
 import { EditorInviteStatus } from './components/editor-invite-status/editor-invite-status';
 import { LiveSiteBlock } from './components/live-site-block/live-site-block';
+import {
+  type TFirstPostStart,
+  WritePostButton,
+} from './components/write-post-button/write-post-button';
 import { getStartedCardVariants } from './get-started-card-variants';
-
-const STEP_LINK = { variant: BUTTON_VARIANT.LINK, hasArrow: true } as const;
+import { STEP_LINK } from './step-link';
 
 type TChecklistStep = {
   step: TGetStartedStep;
@@ -30,14 +32,25 @@ type TChecklistStep = {
 
 export type TGetStartedCardProps = {
   getStarted: TGetStarted;
+  firstPostStart?: TFirstPostStart;
 };
 
-export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
-  const { tenantId, siteAddress, siteUrl, doneSteps, studioAccess } =
-    getStarted;
+export const GetStartedCard = ({
+  getStarted,
+  firstPostStart,
+}: TGetStartedCardProps) => {
+  const {
+    tenantId,
+    siteAddress,
+    siteUrl,
+    doneSteps,
+    studioAccess,
+    isPostgresContent,
+  } = getStarted;
   const t = useTranslations('getStartedCard');
   const { body, list } = getStartedCardVariants();
-  const isEditorReady = studioAccess === STUDIO_ACCESS.READY;
+  const isEditorReady =
+    isPostgresContent || studioAccess === STUDIO_ACCESS.READY;
   const isInviteDone = doneSteps[GET_STARTED_STEP.EDITOR_INVITE];
   const firstPostDescriptionKey = isEditorReady
     ? 'firstPostReady'
@@ -77,10 +90,17 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
       step: GET_STARTED_STEP.FIRST_POST,
       description: t(firstPostDescriptionKey),
       isLocked: !isEditorReady,
-      actions: isEditorReady && (
-        <LinkButton {...STEP_LINK} href={adminRoutes.dashboardStudio()}>
-          {t('openStudio')}
-        </LinkButton>
+      actions: firstPostStart ? (
+        <WritePostButton
+          target={firstPostStart.target}
+          authorPrompt={firstPostStart.authorPrompt}
+        />
+      ) : (
+        isEditorReady && (
+          <LinkButton {...STEP_LINK} href={adminRoutes.dashboardStudio()}>
+            {t('openStudio')}
+          </LinkButton>
+        )
       ),
     },
   ];
@@ -91,6 +111,7 @@ export const GetStartedCard = ({ getStarted }: TGetStartedCardProps) => {
     <Card>
       <Card.Header
         title={t('title')}
+        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD
         supportingText={t('supportingText', { total: stepTotal })}
         actions={
           <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
