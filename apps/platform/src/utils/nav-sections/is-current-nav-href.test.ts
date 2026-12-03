@@ -88,6 +88,24 @@ describe(isCurrentNavHref, () => {
     },
   );
 
+  it.each([
+    [
+      'owner',
+      adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+      adminRoutes.dashboardMedia(),
+    ],
+    [
+      'operator',
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.MORE),
+      adminRoutes.tenantMedia(MOCK_TENANT_ID),
+    ],
+  ])(
+    'leaves the %s More row unmatched on the Media page',
+    (_, moreHref, pathname) => {
+      expect(isCurrentNavHref(moreHref, pathname)).toBe(false);
+    },
+  );
+
   it('does not match More outside the content pages', () => {
     expect(
       isCurrentNavHref(
