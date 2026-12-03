@@ -19,6 +19,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@portabletext/editor": "^8.2.15",
+    "@portabletext/plugin-one-line": "^8.0.28",
     "@shinefold/auth": "workspace:*",
     "@shinefold/config": "workspace:*",
     "@shinefold/db": "workspace:*",

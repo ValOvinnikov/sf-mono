@@ -11,7 +11,10 @@ import { toContentFieldKind } from '@platform/utils/content-field-kind/content-f
 import { contentFieldLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { readContentValueAt } from '@platform/utils/content-value-at/content-value-at';
-import { writeLocalizedFieldValue } from '@platform/utils/localized-field-value/localized-field-value';
+import {
+  toLocalizedEntryType,
+  writeLocalizedFieldValue,
+} from '@platform/utils/localized-field-value/localized-field-value';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
   findContentType,
@@ -25,11 +28,6 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { useContentDocumentForm } from './content-document-form-provider';
-
-const LOCALIZED_ENTRY_TYPE: Partial<Record<TField['kind'], string>> = {
-  [FIELD_KIND.STRING]: 'internationalizedArrayStringValue',
-  [FIELD_KIND.TEXT]: 'internationalizedArrayTextValue',
-};
 
 export type TContentFieldState = {
   at: TContentFieldAt;
@@ -63,7 +61,7 @@ export const useContentField = (
   const kind = toContentFieldKind(field);
   const isLocalized = field.kind === FIELD_KIND.LOCALIZED;
   const valueField = isLocalized ? field.of : field;
-  const entryType = LOCALIZED_ENTRY_TYPE[valueField.kind] ?? '';
+  const entryType = toLocalizedEntryType(valueField);
 
   return {
     at,

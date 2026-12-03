@@ -1415,7 +1415,18 @@
     "linkUrlLabel": "Link URL",
     "linkApply": "Apply",
     "linkCancel": "Cancel",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Formatting",
+    "underlined": "Underline",
+    "inlineCode": "Code",
+    "highlight": "Highlight",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "strikeThrough": "Strike-through",
+    "moreFormatting": "More formatting",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Voice",
@@ -3475,6 +3486,24 @@
           "help": "An optional line shown beneath the heading."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Image"
+    },
+    "code": {
+      "title": "Code block"
+    },
+    "aside": {
+      "title": "Aside"
+    },
+    "cookieList": {
+      "title": "Cookie list"
+    },
+    "expandableSection": {
+      "title": "Expandable section"
+    },
+    "table": {
+      "title": "Table"
     },
     "groups": {
       "CONTENT": "Content",

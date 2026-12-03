@@ -9444,6 +9444,14 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
+    "aria-keyshortcuts": [
+      {
+        "ref": "ARIA_ATTRIBUTE.KEYSHORTCUTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-attribute",
+        "file": "apps/platform/src/constants/aria-attribute.ts"
+      }
+    ],
     "aria-label": [
       {
         "ref": "ARIA_ATTRIBUTE.LABEL",

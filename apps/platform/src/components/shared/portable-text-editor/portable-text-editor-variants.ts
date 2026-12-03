@@ -58,8 +58,17 @@ export const portableTextEditorVariants = tv({
         ],
       },
     },
+    isOneLine: {
+      true: {},
+      false: {},
+    },
   },
   compoundVariants: [
+    {
+      size: SIZE.SM,
+      isOneLine: true,
+      class: { editable: ['min-h-0 md:min-h-0 px-[11px] py-[9px]'] },
+    },
     {
       size: SIZE.MD,
       mode: CONTROL_MODE.EDITABLE,
@@ -69,6 +78,7 @@ export const portableTextEditorVariants = tv({
   defaultVariants: {
     size: SIZE.MD,
     mode: CONTROL_MODE.EDITABLE,
+    isOneLine: false,
   },
 });
 

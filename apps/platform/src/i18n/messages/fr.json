@@ -1415,7 +1415,18 @@
     "linkUrlLabel": "URL du lien",
     "linkApply": "Appliquer",
     "linkCancel": "Annuler",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Mise en forme",
+    "underlined": "Souligné",
+    "inlineCode": "Code",
+    "highlight": "Surligner",
+    "subscript": "Indice",
+    "superscript": "Exposant",
+    "strikeThrough": "Barré",
+    "moreFormatting": "Plus de mise en forme",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Voix",
@@ -3475,6 +3486,24 @@
           "help": "Une ligne facultative sous le titre."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Image"
+    },
+    "code": {
+      "title": "Bloc de code"
+    },
+    "aside": {
+      "title": "Encadré"
+    },
+    "cookieList": {
+      "title": "Liste des cookies"
+    },
+    "expandableSection": {
+      "title": "Section dépliable"
+    },
+    "table": {
+      "title": "Tableau"
     },
     "groups": {
       "CONTENT": "Contenu",

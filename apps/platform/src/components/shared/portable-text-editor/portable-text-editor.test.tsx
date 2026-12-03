@@ -10,6 +10,7 @@ import {
   NUMBER_LIST_ITEM,
 } from '@platform/testing/portable-text-editor/fixtures';
 import { SIZE, VOICE_PORTABLE_TEXT_SCHEMA } from '@shinefold/config';
+import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -36,7 +37,7 @@ const mockLinkBody = (href: string): TEmailTemplateBlock[] => {
     {
       _type: 'block',
       _key: faker.string.uuid(),
-      style: 'normal',
+      style: RICH_TEXT_STYLE.NORMAL,
       children: [
         {
           _type: 'span',
@@ -72,7 +73,7 @@ describe(`<${PortableTextEditor.name}/>`, () => {
       const field = screen.getByRole('textbox', { name: MOCK_LABEL });
 
       expect(field).toBeVisible();
-      expect(field).toHaveAttribute(ARIA_ATTRIBUTE.MULTILINE, 'true');
+      expect(field).toHaveAttribute(ARIA_ATTRIBUTE.MULTILINE, String(true));
       expect(field).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
     });
 
@@ -117,7 +118,7 @@ describe(`<${PortableTextEditor.name}/>`, () => {
       (name) => {
         const toggle = screen.getByRole('button', { name });
 
-        expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, 'false');
+        expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, String(false));
       },
     );
   });
@@ -160,8 +161,8 @@ describe(`<${PortableTextEditor.name}/>`, () => {
     it('conveys its disabled state to assistive technology', () => {
       const field = screen.getByRole('textbox', { name: MOCK_LABEL });
 
-      expect(field).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
-      expect(field).toHaveAttribute(ARIA_ATTRIBUTE.MULTILINE, 'true');
+      expect(field).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(field).toHaveAttribute(ARIA_ATTRIBUTE.MULTILINE, String(true));
       expect(field).not.toHaveAttribute('tabindex');
     });
   });
@@ -172,14 +173,14 @@ describe(`<${PortableTextEditor.name}/>`, () => {
     const field = screen.getByRole('textbox', { name: MOCK_LABEL });
     const toolbarButton = screen.queryByRole('button');
 
-    expect(field).toHaveAttribute(ARIA_ATTRIBUTE.READONLY, 'true');
+    expect(field).toHaveAttribute(ARIA_ATTRIBUTE.READONLY, String(true));
     expect(field).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
     expect(field).toHaveAttribute('tabindex', '0');
     expect(toolbarButton).not.toBeInTheDocument();
   });
 
   it('shows the placeholder while empty', () => {
-    setup({ placeholder: MOCK_PLACEHOLDER });
+    setup({ field: { label: MOCK_LABEL, placeholder: MOCK_PLACEHOLDER } });
 
     const placeholder = screen.getByText(MOCK_PLACEHOLDER);
 
@@ -197,7 +198,7 @@ describe(`<${PortableTextEditor.name}/>`, () => {
 
     const field = screen.getByRole('textbox', { name: MOCK_LABEL });
 
-    expect(field).toHaveAttribute(ARIA_ATTRIBUTE.INVALID, 'true');
+    expect(field).toHaveAttribute(ARIA_ATTRIBUTE.INVALID, String(true));
     expect(field).toHaveAttribute(
       ARIA_ATTRIBUTE.DESCRIBEDBY,
       MOCK_DESCRIPTION_ID,

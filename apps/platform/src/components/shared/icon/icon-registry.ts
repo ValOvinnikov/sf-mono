@@ -8,6 +8,7 @@ import ChevronDown from '@platform/assets/icons/chevron-down.svg';
 import ChevronRight from '@platform/assets/icons/chevron-right.svg';
 import ChevronUp from '@platform/assets/icons/chevron-up.svg';
 import Clock from '@platform/assets/icons/clock.svg';
+import Code from '@platform/assets/icons/code.svg';
 import Comment from '@platform/assets/icons/comment.svg';
 import Copy from '@platform/assets/icons/copy.svg';
 import Crosshair from '@platform/assets/icons/crosshair.svg';
@@ -20,6 +21,7 @@ import GitHub from '@platform/assets/icons/github.svg';
 import Globe from '@platform/assets/icons/globe.svg';
 import Google from '@platform/assets/icons/google.svg';
 import Grid from '@platform/assets/icons/grid.svg';
+import Highlight from '@platform/assets/icons/highlight.svg';
 import House from '@platform/assets/icons/house.svg';
 import Info from '@platform/assets/icons/info.svg';
 import Italic from '@platform/assets/icons/italic.svg';
@@ -32,6 +34,7 @@ import MenuRows from '@platform/assets/icons/menu-rows.svg';
 import Menu from '@platform/assets/icons/menu.svg';
 import Monitor from '@platform/assets/icons/monitor.svg';
 import Moon from '@platform/assets/icons/moon.svg';
+import More from '@platform/assets/icons/more.svg';
 import Palette from '@platform/assets/icons/palette.svg';
 import Pause from '@platform/assets/icons/pause.svg';
 import Phone from '@platform/assets/icons/phone.svg';
@@ -45,10 +48,14 @@ import Send from '@platform/assets/icons/send.svg';
 import Settings from '@platform/assets/icons/settings.svg';
 import ShieldCheck from '@platform/assets/icons/shield-check.svg';
 import Sidebar from '@platform/assets/icons/sidebar.svg';
+import StrikeThrough from '@platform/assets/icons/strike-through.svg';
 import Studio from '@platform/assets/icons/studio.svg';
+import Subscript from '@platform/assets/icons/subscript.svg';
 import Sun from '@platform/assets/icons/sun.svg';
+import Superscript from '@platform/assets/icons/superscript.svg';
 import Tablet from '@platform/assets/icons/tablet.svg';
 import Tick from '@platform/assets/icons/tick.svg';
+import Underline from '@platform/assets/icons/underline.svg';
 import Unfold from '@platform/assets/icons/unfold.svg';
 import Upload from '@platform/assets/icons/upload.svg';
 import UserCheck from '@platform/assets/icons/user-check.svg';
@@ -76,6 +83,7 @@ export const ICON_REGISTRY = {
   [ICONS.CLOCK]: Clock,
   // The error notice's circled cross, the same key @shinefold/ui's Alert uses for ERROR.
   [ICONS.CLOSE]: ErrorCircle,
+  [ICONS.CODE]: Code,
   [ICONS.COMMENT]: Comment,
   [ICONS.COPY]: Copy,
   [ICONS.CROSSHAIR]: Crosshair,
@@ -87,6 +95,7 @@ export const ICON_REGISTRY = {
   [ICONS.GLOBE]: Globe,
   [ICONS.GOOGLE]: Google,
   [ICONS.GRID]: Grid,
+  [ICONS.HIGHLIGHT]: Highlight,
   [ICONS.HOUSE]: House,
   [ICONS.INFO]: Info,
   [ICONS.ITALIC]: Italic,
@@ -99,6 +108,7 @@ export const ICON_REGISTRY = {
   [ICONS.MENU_ROWS]: MenuRows,
   [ICONS.MONITOR]: Monitor,
   [ICONS.MOON]: Moon,
+  [ICONS.MORE]: More,
   [ICONS.PALETTE]: Palette,
   [ICONS.PAUSE]: Pause,
   [ICONS.PHONE]: Phone,
@@ -111,10 +121,14 @@ export const ICON_REGISTRY = {
   [ICONS.SETTINGS]: Settings,
   [ICONS.SHIELD_CHECK]: ShieldCheck,
   [ICONS.SIDEBAR]: Sidebar,
+  [ICONS.STRIKE_THROUGH]: StrikeThrough,
   [ICONS.STUDIO]: Studio,
+  [ICONS.SUBSCRIPT]: Subscript,
+  [ICONS.SUPERSCRIPT]: Superscript,
   [ICONS.SUN]: Sun,
   [ICONS.TABLET]: Tablet,
   [ICONS.TICK]: Tick,
+  [ICONS.UNDERLINE]: Underline,
   [ICONS.UNFOLD]: Unfold,
   [ICONS.UPLOAD]: Upload,
   [ICONS.USER]: User,
