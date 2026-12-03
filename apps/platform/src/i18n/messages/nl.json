@@ -3226,6 +3226,7 @@
       "UNSAVED": "Niet-opgeslagen wijzigingen",
       "SAVING": "Opslaan…",
       "SAVED": "Concept opgeslagen {time}",
+      "savedChanges": "Opgeslagen {time}",
       "FAILED": "Opslaan mislukt",
       "retry": "Opnieuw proberen"
     },
@@ -3305,7 +3306,53 @@
       "deleteTitle": "\"{filename}\" verwijderen?",
       "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd."
     },
+    "focalPoint": {
+      "label": "Focuspunt",
+      "hint": "Sleep de punt, of gebruik de pijltjestoetsen, naar wat zichtbaar moet blijven als de afbeelding wordt bijgesneden. Houd Shift ingedrukt voor grotere stappen; Home zet hem in het midden.",
+      "howItCrops": "Zo wordt bijgesneden",
+      "previews": {
+        "WIDE": "Breed",
+        "SQUARE": "Vierkant",
+        "TALL": "Hoog"
+      },
+      "roleDescription": "focuspunt",
+      "valueText": "{x}% vanaf links, {y}% vanaf boven"
+    },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
+    "richText": {
+      "link": {
+        "link": "Link",
+        "selectText": "Selecteer de tekst die je wilt linken",
+        "addTitle": "Link toevoegen",
+        "editTitle": "Link bewerken",
+        "linkTo": "Linken naar",
+        "targets": {
+          "PAGE": "Pagina of bericht",
+          "SAVED": "Opgeslagen link",
+          "ADDRESS": "Webadres"
+        },
+        "findPage": "Zoek een pagina of bericht",
+        "findSavedLink": "Zoek een opgeslagen link",
+        "noPageMatch": "Geen pagina of bericht komt overeen met ‘{search}’.",
+        "noSavedLinkMatch": "Geen opgeslagen link komt overeen met ‘{search}’.",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Begin met https://",
+        "openInNewTab": "Openen in een nieuw tabblad",
+        "cookieInstead": "Liever naar de cookie-instellingen linken",
+        "opensCookieSettings": "Opent de cookie-instellingen",
+        "pageOrAddressInstead": "Liever naar een pagina of adres linken",
+        "remove": "Link verwijderen",
+        "cancel": "Annuleren",
+        "save": "Opslaan",
+        "saving": "Opslaan…",
+        "saveFailed": "De link kon niet worden opgeslagen. Probeer het opnieuw.",
+        "broken": {
+          "LINK_DELETED": "De link waar hij naar verwees is verwijderd.",
+          "PAGE_DELETED": "De pagina waar deze link naartoe gaat is verwijderd."
+        },
+        "destinationDeleted": "Linkbestemming verwijderd"
+      }
+    },
     "trash": {
       "deleteButton": "Verwijderen",
       "deleting": "Verwijderen…",

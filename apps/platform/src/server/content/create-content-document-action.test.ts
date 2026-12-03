@@ -32,9 +32,7 @@ import { errorResult, okResult } from '@shinefold/utils';
 import { createContentDocumentAction } from './create-content-document-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./kind-template');
 vi.mock('@shinefold/db', () => ({

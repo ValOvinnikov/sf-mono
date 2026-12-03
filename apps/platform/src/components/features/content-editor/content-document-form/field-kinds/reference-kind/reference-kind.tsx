@@ -4,8 +4,8 @@ import type { TFieldKindProps } from '@platform/components/features/content-edit
 import { ReferenceField } from '@platform/components/features/content-editor/fields/reference-field';
 import { isContentFieldRequired } from '@platform/utils/content-field-required/content-field-required';
 import {
-  isReferenceField,
   readReferenceId,
+  isReferenceField,
   toReferenceSource,
   toReferenceValue,
 } from '@platform/utils/reference-value/reference-value';

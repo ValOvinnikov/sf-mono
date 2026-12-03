@@ -1012,6 +1012,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/image-proportion.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.SQUARE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       }
     ],
     "ROUNDED": [
@@ -1128,6 +1134,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/layout.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.WIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       },
       {
         "ref": "SEGMENTED_LAYOUT.WIDE",
@@ -8374,6 +8386,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/onboarding",
         "file": "apps/platform/src/constants/onboarding.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.ADDRESS",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "DOMAIN": [
@@ -10392,6 +10410,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-draft-save",
         "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.SAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "UNSAVED": [
@@ -10694,6 +10718,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.rich_text_links_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.RICH_TEXT_LINKS_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.rich_text_link_save_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.RICH_TEXT_LINK_SAVE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -10984,6 +11024,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       },
       {
         "ref": "SAMPLE_KIND.PAGE",
@@ -12034,6 +12080,14 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "TALL": [
+      {
+        "ref": "FOCAL_POINT_PREVIEW.TALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
+      }
+    ],
     "SIDE": [
       {
         "ref": "FOCUS_RING_GROUND.SIDE",
@@ -12733,6 +12787,30 @@
     "media.upload_delete_failed": [
       {
         "ref": "MEDIA_LOG.UPLOAD_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_refused": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_failed": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.users_revalidate_failed": [
+      {
+        "ref": "MEDIA_LOG.USERS_REVALIDATE_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
@@ -13730,6 +13808,30 @@
         "scope": "app:platform",
         "from": "@platform/constants/request",
         "file": "apps/platform/src/constants/request.ts"
+      }
+    ],
+    "LIVE": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "LINK_DELETED": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LINK_DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "PAGE_DELETED": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.PAGE_DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "/api/sample-content/remove": [

@@ -16,13 +16,18 @@ type TToggleDisclosure = {
   controls: string;
 };
 
+type TToggleState = {
+  disclosure?: TToggleDisclosure;
+  disabledReason?: string;
+};
+
 export type TPortableTextEditorToggleButtonProps = {
   label: string;
   isActive: boolean;
   onToggle: () => void;
   icon?: TRegisteredIconName;
   shortcutKey?: string;
-  disclosure?: TToggleDisclosure;
+  state?: TToggleState;
   size?: TPortableTextEditorSize;
 };
 
@@ -32,7 +37,7 @@ export const PortableTextEditorToggleButton = ({
   onToggle,
   icon,
   shortcutKey,
-  disclosure,
+  state: { disclosure, disabledReason } = {},
   size = SIZE.MD,
 }: TPortableTextEditorToggleButtonProps) => {
   const t = useTranslations('portableTextEditorToolbar');
@@ -42,15 +47,28 @@ export const PortableTextEditorToggleButton = ({
     isIconOnly: !isUndefined(icon),
     size,
   });
-  const toggle = <Toggle pressed={isActive} onPressedChange={onToggle} />;
-  const disclosureProps = {
+  const isDisabled = !isUndefined(disabledReason);
+  const toggle = (
+    <Toggle
+      pressed={isActive}
+      onPressedChange={onToggle}
+      disabled={isDisabled}
+    />
+  );
+  const stateProps = {
     'aria-expanded': disclosure?.isExpanded,
     'aria-controls': disclosure?.controls,
+    'aria-description': disabledReason,
   };
 
   if (isUndefined(icon)) {
     return (
-      <Toolbar.Button render={toggle} {...disclosureProps} className={button()}>
+      <Toolbar.Button
+        render={toggle}
+        disabled={isDisabled}
+        {...stateProps}
+        className={button()}
+      >
         {label}
       </Toolbar.Button>
     );
@@ -59,16 +77,18 @@ export const PortableTextEditorToggleButton = ({
   return (
     <Tooltip
       label={
-        hint ? t('withShortcut', { label, shortcut: hint.shortcut }) : label
+        disabledReason ??
+        (hint ? t('withShortcut', { label, shortcut: hint.shortcut }) : label)
       }
       side="top"
       align="center"
       trigger={
         <Toolbar.Button
           render={toggle}
+          disabled={isDisabled}
           aria-label={label}
           aria-keyshortcuts={hint?.ariaKeyShortcuts}
-          {...disclosureProps}
+          {...stateProps}
           className={button()}
         >
           <PortableTextEditorToolbarGlyph icon={icon} size={size} />

@@ -50,6 +50,7 @@ export const MediaPageContent = async ({
       panel={
         openImage && (
           <MediaDetailPanel
+            key={openImage.id}
             tenantId={tenant.id}
             image={openImage}
             uses={uses}

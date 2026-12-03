@@ -34,6 +34,9 @@ code:
   - apps/platform/src/utils/use-new-content-document/**
   - apps/platform/src/components/shared/sortable-rows/**
   - apps/platform/src/utils/format-byte-size/**
+  - apps/platform/src/constants/focal-point.ts
+  - apps/platform/src/utils/draft-save-state/**
+  - apps/platform/src/utils/use-draft-retry/**
 epics: [8390, 8392]
 ---
 
@@ -461,14 +464,40 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
   height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. A link in the value shows
-  underlined and any embedded block as a locked card naming its kind (the
-  type's `contentModel.<type>.title`) with "You can edit this here soon.";
-  both are kept as they are through editing and saving. The link control and
-  the insert control are empty slots until the link dialog and insert menu
-  land. On an archived site the text is read-only with no toolbar. A
+  shell. Emptying a text stores an empty list. Any embedded block shows as a
+  locked card naming its kind (the type's `contentModel.<type>.title`) with
+  "You can edit this here soon." and is kept as it is through editing and
+  saving. The insert control is an empty slot until the insert menu lands.
+  On an archived site the text is read-only with no toolbar. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
+- Text links (`rich-text-field/components/link-*`, `links-provider/`) show
+  only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
+  off a Mac) is disabled, its tooltip and description reading "Select the text
+  to link", until text is selected or the caret is in a link; clicking linked
+  text opens the same dialog. The dialog ("Add a link" / "Edit link", a bottom
+  sheet below `md`) offers Page or post, Saved link and Web address in a
+  segmented control. Page or post searches the `link` type's
+  `internalReference` targets with the reference pickers' candidate action;
+  Saved link lists the site's published `link` documents
+  (`list-saved-links-action.ts`) and reuses the one picked. Saving a page or
+  a web address calls `save-rich-text-link-action.ts`, which reuses a
+  published link to the same page, or with the same default-language address
+  and new-tab choice, and otherwise creates a `link` document named after the
+  page or the address's host and path, trimmed to the type's length limit,
+  and publishes it. A web address is checked with the `link` type's own rule,
+  so a refused one shows `contentModel.rules.LINK_ADDRESS` under the field and
+  writes nothing; any other failure shows "Couldn't save the link. Try
+  again." and is logged (`content_editor.rich_text_link_save_failed`). In
+  article and expandable-section text the dialog also offers "Link to cookie
+  settings instead", which writes a `cookiePreferencesLink` mark. Remove link
+  takes the mark off the whole linked run. Closing the dialog returns focus
+  to the text. On load the field resolves its links once
+  (`resolve-rich-text-links-action.ts`); a link whose document, or whose
+  page, was deleted is underlined dotted in `platform-bad`, described "Link
+  destination deleted", and its dialog says which was deleted. The dialog
+  renders beside the field's `FormField`, not inside it, so its own fields
+  do not inherit the text's hint.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
@@ -635,12 +664,20 @@ grid or the panel.
   is recorded. "No images yet." keeps the drop tile; a search with no match
   says so.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
-  grid from `lg`, titled by the filename, with the image at its natural ratio,
+  grid from `lg`, titled by the filename, with the focal-point control (below),
   its size (`formatByteSize`, in the locale's units) and when and by whom it
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
-  the search, sort and page. Its focal point, alt text, Replace and save
-  status are empty slots for later tickets.
+  the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
+  holds `useAssetAutosave`, which saves a change one second
+  (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the last one, keeps one save in flight
+  and sends a change made meanwhile once it returns, and retries a failure
+  after 2, 5 and 15 seconds (`useDraftRetry`), then when the browser is back
+  online. The card header shows the shared `SaveStatus`
+  (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
+  {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
+  another one starts fresh and a pending change is saved on the way out. Alt
+  text and Replace are empty slots for later tickets.
 - **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
   `listAssetUsersAction` beside the image. It lists every live document whose
   draft or published copy refers to the image — a trashed one is left out —
@@ -661,6 +698,32 @@ grid or the panel.
   `contentEditor.trash` for the document trash to reuse.
 - **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
   nothing editable in the panel.
+
+### Focal point
+
+`FocalPointControl` (`fields/focal-point-control/`) draws the image at its
+natural ratio, up to the panel's width and 16rem tall, with the point at the
+image's `focal_x`/`focal_y`, or at the centre when it has none. Pressing on the
+image moves the point there and dragging moves it (a crosshair cursor, a 44px
+touch target below `md`). The point is a `slider` with `aria-roledescription`
+"focal point", `aria-valuetext` "{x}% from the left, {y}% from the top" and
+`aria-valuenow`/`-valuemin`/`-valuemax` on the horizontal axis;
+the arrow keys move it 1%, Shift with an arrow 10%, and Home centres it. Every
+position is a whole percent, clamped to the image. Under it, Wide (16:9),
+Square (1:1) and Tall (4:5) previews cover their box at the point, as
+`next/image` does on the site, and follow it while it moves; they are hidden
+from screen readers. Read-only (an archived site), the point shows and nothing
+moves it.
+
+`updateAssetFocalPointAction` re-checks the content-editor gate, refuses an
+archived site or a missing image (`MEDIA_ASSET_REFUSAL`) and saves the point
+with `updateContentAssetFocalPoint`. It then returns, and in `after()` calls
+`revalidateAssetUsers`,
+which sends `revalidateContent` an `update` for every document whose published
+copy uses the image, with that copy as before and after. A failed lookup or
+call is logged and never reaches the editor: the point stays saved. The
+panel retries a failed save by itself, but never a refused one, which only
+Retry sends again.
 
 ### Media upload
 
@@ -756,6 +819,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
+- `apps/platform/src/server/content/save-rich-text-link-action.ts`
+- `apps/platform/src/server/content/resolve-rich-text-links-action.ts`
+- `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
@@ -764,6 +830,10 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/media-page-content/`
 - `apps/platform/src/server/content/media/load-media-library.ts`
+- `apps/platform/src/server/content/media/update-asset-focal-point-action.ts`
+- `apps/platform/src/server/content/media/revalidate-asset-users.ts`
+- `apps/platform/src/components/features/content-editor/media/media-detail-panel/use-asset-autosave.ts`
+- `apps/platform/src/components/features/content-editor/save-status/`
 
 ## Tests and stories
 
@@ -774,10 +844,14 @@ view and reorder, move and sub-page actions, the template on create, the editor 
 cards, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the reference pickers, their
-candidate action and filters, the catalogue's completeness, the media upload's
-token route, record action and client hook, and the Media pages, grid, view,
-detail panel and list query. `apps/platform` has no Storybook, so the pickers
-have no stories.
+candidate action and filters, the text-link dialog and its save and resolve
+actions, the catalogue's completeness, the media upload's
+token route, record action and client hook, the Media pages, grid, view,
+detail panel (its focal point's autosave) and list query, and the focal-point
+control, action and site refresh. `apps/platform` has no Storybook, so the
+pickers and the focal-point control have no stories; the Chromium parity
+project cannot load `next/image` yet, so the control has no parity test
+either.
 
 ## Related
 
