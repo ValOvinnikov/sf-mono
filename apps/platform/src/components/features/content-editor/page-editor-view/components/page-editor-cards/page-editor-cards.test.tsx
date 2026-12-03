@@ -35,6 +35,7 @@ import {
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { MODULE_PACK } from '@shinefold/config/constants';
@@ -60,7 +61,6 @@ const MOCK_FAQ = mockReferenceCandidate({
 const MOCK_PRICING_ID = mockPageId();
 const pageEditorCopy = makeEnTranslator('pageEditor');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
-const formCopy = makeEnTranslator('contentDocumentForm');
 const listCopy = makeEnTranslator('sortableListField');
 const landingFields = messages.contentModel.page_landing.fields;
 const MODULE_TITLE_NAME = {
@@ -354,29 +354,56 @@ describe(`<${PageEditorCards.name}/>`, () => {
     });
   });
 
-  describe('with Page details and Search and sharing', () => {
-    let showButtons: HTMLElement[];
+  describe('with Page details and SEO and social sharing', () => {
+    let headers: HTMLElement[];
 
     beforeEach(() => {
-      showButtons = [
+      headers = [
         pageEditorCopy('details'),
         pageEditorCopy('searchAndSharing'),
-      ].map((title) =>
-        screen.getByRole('button', {
-          name: formCopy('showSection', { title }),
-        }),
-      );
+      ].map((title) => screen.getByRole('button', { name: title }));
     });
 
     it('starts both folded', () => {
-      showButtons.forEach((show) =>
-        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false)),
+      headers.forEach((header) =>
+        expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false)),
+      );
+    });
+
+    it('opens a card from the keyboard on Enter or Space', async () => {
+      const [details, searchAndSharing] = headers;
+
+      details!.focus();
+      await user.keyboard(USER_EVENT_KEY.ENTER);
+      searchAndSharing!.focus();
+      await user.keyboard(USER_EVENT_KEY.SPACE);
+
+      headers.forEach((header) =>
+        expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true)),
+      );
+    });
+
+    it('titles the search card once, with Meta title first under it', async () => {
+      const [, searchAndSharing] = headers;
+
+      await user.click(searchAndSharing!);
+      const [card] = screen.getAllByRole('region', {
+        name: pageEditorCopy('searchAndSharing'),
+      });
+      const titles = within(card!).getAllByText(
+        pageEditorCopy('searchAndSharing'),
+      );
+      const [firstField] = within(card!).getAllByRole('textbox');
+
+      expect(titles).toHaveLength(1);
+      expect(firstField).toHaveAccessibleName(
+        messages.contentModel.seo.fields.metaTitle.label,
       );
     });
 
     it('shows no section navigation setting once opened', async () => {
-      for (const show of showButtons) {
-        await user.click(show);
+      for (const header of headers) {
+        await user.click(header);
       }
       const parentLabel = screen.getByText(landingFields.parent.label);
       const sectionNavigation = screen.queryByText(

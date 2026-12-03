@@ -294,8 +294,8 @@ and Publish as the standard view, laid out in two columns.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured),
   Organise (author, topic, tags, cover image), the Summary and Newsletter
-  cards (empty for now), then Search and sharing (`seo`) and Layout
-  (`contentAlignment`), both folded until Show. `template` and `modules` are
+  cards (empty for now), then SEO and social sharing (`seo`) and Layout
+  (`contentAlignment`), both folded until their header is pressed. `template` and `modules` are
   not shown yet.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
@@ -357,9 +357,10 @@ and Publish as the standard view, laid out in two columns.
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
   preview at once and on the site after it is published.
-- "Page details" and "Search and sharing" start folded behind Show. Details
+- "Page details" and "SEO and social sharing" start folded. Details
   holds every other field (title, address, parent, heading, alignment);
-  Search and sharing holds `seo`. A landing page's five section settings are
+  SEO and social sharing holds `seo`, labelled Meta title, Meta description
+  and Social sharing (Open Graph). A landing page's five section settings are
   in neither — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
@@ -592,7 +593,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - `ContentDocumentForm` renders a document from its content-model description
   (`@shinefold/config/content-model`): one card titled by the type for the
   fields with no fieldset, then a card per fieldset in the order their fields
-  appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
+  appear. A folded card's whole header is one row-variant `Accordion`
+  trigger — a chevron that turns when open, then the title — and a publish
+  problem inside it opens it. A folded card whose only field is a group shows
+  that group's fields straight under the card's title, which names the
+  group; its problem or lock reason still heads the body. A type
   with groups shows a Content/Appearance switch above the cards. A nested
   object is a group of fields under an `h3`, its fields on the same left edge
   as the card's others: a hairline in the card's line colour sits above it and

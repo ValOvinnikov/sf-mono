@@ -5,15 +5,19 @@ import { useContext, type ReactNode } from 'react';
 
 export type TAccordionPanelProps = {
   children: ReactNode;
+  className?: string;
 };
 
-export const AccordionPanel = ({ children }: TAccordionPanelProps) => {
+export const AccordionPanel = ({
+  children,
+  className,
+}: TAccordionPanelProps) => {
   const { variant } = useContext(AccordionContext);
   const { panel, panelContent } = accordionVariants({ variant });
 
   return (
     <BaseAccordion.Panel className={panel()}>
-      <div className={panelContent()}>{children}</div>
+      <div className={panelContent({ class: className })}>{children}</div>
     </BaseAccordion.Panel>
   );
 };

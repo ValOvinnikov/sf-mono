@@ -25,12 +25,14 @@ export type TContentFieldProps = {
   path: TContentPath;
   isUnderItsSwitch?: boolean;
   group?: TGroupHeading;
+  titleId?: string;
 };
 
 export const ContentField = ({
   path,
   isUnderItsSwitch = false,
   group,
+  titleId,
 }: TContentFieldProps) => {
   const state = useContentField(path);
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
@@ -67,6 +69,7 @@ export const ContentField = ({
           copy={copy}
           lockReason={lockReason}
           onLeave={leave}
+          titleId={titleId}
           isNested={hasArrayGotMultipleItems(path)}
         >
           {fields.map(({ name }) => (

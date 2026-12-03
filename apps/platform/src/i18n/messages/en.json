@@ -3500,10 +3500,6 @@
     "restoreFailed": "Couldn’t restore. Try again."
   },
   "contentDocumentForm": {
-    "show": "Show",
-    "hide": "Hide",
-    "showSection": "Show {title}",
-    "hideSection": "Hide {title}",
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
@@ -3540,7 +3536,7 @@
     "sections": "Sections on this page",
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Page details",
-    "searchAndSharing": "Search and sharing"
+    "searchAndSharing": "SEO and social sharing"
   },
   "contentPreview": {
     "paneHeading": "Preview · draft",
@@ -3954,7 +3950,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4008,7 +4004,7 @@
           "label": "Show section navigation on this page"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4085,7 +4081,7 @@
           "help": "The short summary readers open from the post page."
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4115,7 +4111,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4151,7 +4147,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4181,7 +4177,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         },
         "taxonomyList": {
           "label": "Taxonomy list"
@@ -4220,7 +4216,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4250,7 +4246,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         },
         "taxonomyList": {
           "label": "Taxonomy list"
@@ -4283,7 +4279,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4320,7 +4316,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4350,7 +4346,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4388,7 +4384,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4415,7 +4411,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4448,34 +4444,34 @@
       }
     },
     "seo": {
-      "title": "Search and sharing",
+      "title": "SEO and social sharing",
       "fields": {
         "metaTitle": {
-          "label": "Search title",
+          "label": "Meta title",
           "help": "The title shown in search results and browser tabs."
         },
         "metaDescription": {
-          "label": "Search description",
+          "label": "Meta description",
           "help": "The summary shown beneath the title in search results. Aim for a sentence or two."
         },
         "openGraph": {
-          "label": "Sharing preview"
+          "label": "Social sharing (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Sharing preview",
+      "title": "Social sharing (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Sharing title",
+          "label": "Social title",
           "help": "The title shown when the page is shared on social media."
         },
         "ogDescription": {
-          "label": "Sharing description",
+          "label": "Social description",
           "help": "The description shown when the page is shared on social media."
         },
         "ogImage": {
-          "label": "Sharing image",
+          "label": "Social image",
           "help": "The image shown when the page is shared. 1200×630 px works best."
         }
       }
@@ -6602,7 +6598,7 @@
     "preview": "Preview",
     "publishing": "Publishing",
     "organise": "Organise",
-    "searchAndSharing": "Search and sharing",
+    "searchAndSharing": "SEO and social sharing",
     "layout": "Layout"
   },
   "inPlaceDocument": {
