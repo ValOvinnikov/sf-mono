@@ -2872,14 +2872,17 @@
       "TAKEAWAYS": "KI-Kernaussagen diesen Monat",
       "EMAILS": "Diesen Monat gesendete E-Mails",
       "SEATS": "Team-Plätze",
-      "LANGUAGES": "Zusätzliche Sprachen"
+      "LANGUAGES": "Zusätzliche Sprachen",
+      "STORAGE": "Bildspeicher"
     },
     "links": {
       "SEATS": "Team",
       "LANGUAGES": "Sprachen",
-      "EMAILS": "Abonnenten"
+      "EMAILS": "Abonnenten",
+      "STORAGE": "Medien"
     },
     "value": "<count>{used, number}</count> von {allowance, number}",
+    "byteValue": "<count>{used}</count> von {allowance}",
     "failed": "Dieser Wert konnte nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
     "footer": {
       "limits": "Ihr Tarif legt diese Grenzen fest.",
@@ -2905,6 +2908,11 @@
         "UNDER": "Ihre Standardsprache wird nicht mitgezählt.",
         "NEAR": "{left, plural, one {Noch # Sprache frei.} other {Noch # Sprachen frei.}}",
         "FULL": "Alle belegt. Entfernen Sie eine, um eine weitere hinzuzufügen."
+      },
+      "STORAGE": {
+        "UNDER": "Bilder im Papierkorb zählen, bis sie endgültig gelöscht sind.",
+        "NEAR": "Fast voll.",
+        "FULL": "Speicher voll. Löschen Sie Bilder, die Sie nicht nutzen, oder wechseln Sie zu einem größeren Tarif."
       },
       "paused": "Versand pausiert — der nächste Beitrag braucht {count, number}. Wird am {date} zurückgesetzt."
     }
@@ -3261,7 +3269,15 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Hochgeladen",
       "uploadedBy": "{date}, von {name}",
-      "backToMedia": "Zurück zu Medien"
+      "backToMedia": "Zurück zu Medien",
+      "storageFullTitle": "Speicher voll",
+      "storage": {
+        "title": "Speicher",
+        "value": "{used} von {allowance}",
+        "nearlyFull": "Fast voll.",
+        "full": "Speicher voll. Lösche Bilder, die du nicht nutzt, oder wechsle zu einem größeren Tarif.",
+        "seePlans": "Tarife ansehen"
+      }
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
   },

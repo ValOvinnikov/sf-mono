@@ -2872,14 +2872,17 @@
       "TAKEAWAYS": "AI-kernpunten deze maand",
       "EMAILS": "Deze maand verzonden e-mails",
       "SEATS": "Teamplaatsen",
-      "LANGUAGES": "Extra talen"
+      "LANGUAGES": "Extra talen",
+      "STORAGE": "Afbeeldingsopslag"
     },
     "links": {
       "SEATS": "Team",
       "LANGUAGES": "Talen",
-      "EMAILS": "Abonnees"
+      "EMAILS": "Abonnees",
+      "STORAGE": "Media"
     },
     "value": "<count>{used, number}</count> van {allowance, number}",
+    "byteValue": "<count>{used}</count> van {allowance}",
     "failed": "Dit aantal kon niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
     "footer": {
       "limits": "Uw abonnement bepaalt deze limieten.",
@@ -2905,6 +2908,11 @@
         "UNDER": "Uw standaardtaal telt niet mee.",
         "NEAR": "{left, plural, one {Nog # taal over.} other {Nog # talen over.}}",
         "FULL": "Alle in gebruik. Verwijder er een om een andere toe te voegen."
+      },
+      "STORAGE": {
+        "UNDER": "Afbeeldingen in de prullenbak tellen mee tot ze definitief zijn verwijderd.",
+        "NEAR": "Bijna vol.",
+        "FULL": "Opslag vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement."
       },
       "paused": "Verzenden gepauzeerd — het volgende bericht heeft er {count, number} nodig. Wordt op {date} gereset."
     }
@@ -3261,7 +3269,15 @@
       "svgSize": "SVG · {size}",
       "uploadedOn": "Geüpload",
       "uploadedBy": "{date}, door {name}",
-      "backToMedia": "Terug naar Media"
+      "backToMedia": "Terug naar Media",
+      "storageFullTitle": "Opslag vol",
+      "storage": {
+        "title": "Opslag",
+        "value": "{used} van {allowance}",
+        "nearlyFull": "Bijna vol.",
+        "full": "Opslag vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
+        "seePlans": "Abonnementen bekijken"
+      }
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken."
   },
