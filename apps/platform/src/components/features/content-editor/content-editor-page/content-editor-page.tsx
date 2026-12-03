@@ -10,13 +10,10 @@ import {
 } from '@platform/constants/content-section-editors';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
-import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
-import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
-import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
-import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
@@ -77,18 +74,7 @@ export const ContentEditorPage = async ({
   };
   const viewProps = {
     loaded,
-    actions: {
-      saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
-      publishContent: publishContentAction.bind(null, id, section, documentId),
-      loadDraft: loadContentDraftAction.bind(null, id, section, documentId),
-      createContent: createContentDocumentAction.bind(null, id, section),
-      moveToTrash: moveContentDocumentToTrashAction.bind(
-        null,
-        id,
-        section,
-        documentId,
-      ),
-    },
+    actions: bindContentEditorActions(id, section, documentId),
     setup,
     archivedAt,
     links: {

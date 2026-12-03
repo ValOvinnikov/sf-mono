@@ -101,6 +101,8 @@
   --platform-preview-column-line: transparent;
   --platform-rail-header-line: transparent;
   --platform-topbar: 67px;
+  --platform-control: 44px;
+  --platform-control-compact: 44px;
   --platform-view-tab: 44px;
   --platform-view-tab-border: 1px;
   --platform-view-tabs: calc(
@@ -115,6 +117,8 @@
 @media (width >= 48rem) {
   :root {
     --platform-topbar: 59px;
+    --platform-control: 40px;
+    --platform-control-compact: 36px;
   }
 }
 
@@ -426,6 +430,8 @@
 
   /* Clears the sticky topbar for sticky panels and scroll targets. */
   --spacing-platform-topbar: var(--platform-topbar);
+  --spacing-platform-control: var(--platform-control);
+  --spacing-platform-control-compact: var(--platform-control-compact);
   --spacing-platform-card: 18px;
   --spacing-platform-cell-inset: 14px;
   --spacing-platform-hue-readout: 62px;

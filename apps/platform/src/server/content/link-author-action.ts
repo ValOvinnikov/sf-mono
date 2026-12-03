@@ -26,7 +26,7 @@ import { z } from 'zod';
 import { publishNewPerson } from './publish-new-person';
 
 const authorLinkChoiceSchema = z.union([
-  z.strictObject({ personId: z.string().min(1) }),
+  z.strictObject({ personId: z.string().min(1).nullable() }),
   z.strictObject({ name: z.string().trim() }),
 ]);
 

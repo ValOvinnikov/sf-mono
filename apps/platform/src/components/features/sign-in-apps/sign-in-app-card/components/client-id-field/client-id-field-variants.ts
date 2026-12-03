@@ -10,7 +10,9 @@ export const clientIdFieldVariants = tv({
       true: { input: ['pr-11 md:pr-9'] },
     },
     isMasked: {
-      true: { input: ['font-mono text-platform-12'] },
+      true: {
+        input: ['h-auto font-mono text-platform-12 leading-platform-18'],
+      },
     },
   },
 });

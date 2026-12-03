@@ -2,6 +2,7 @@ import { ContentListView } from '@platform/components/features/content-editor/co
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadAuthorPrompt } from '@platform/server/content/load-author-prompt';
+import { loadPersonLink } from '@platform/server/content/load-person-link';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { loadContentList } from '@platform/server/content-editor/load-content-list';
 import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
@@ -28,10 +29,11 @@ export const ContentListPage = async ({
   language,
 }: TContentListPageProps) => {
   const { tenant } = context;
-  const [list, trashCount, authorPrompt] = await Promise.all([
+  const [list, trashCount, authorPrompt, personLink] = await Promise.all([
     loadContentList(tenant, target, query),
     loadContentTrashCount(tenant.id),
     loadAuthorPrompt(context, target),
+    loadPersonLink(context, target),
   ]);
   const languageState = resolveContentLanguageState(context, language);
 
@@ -47,6 +49,7 @@ export const ContentListPage = async ({
         list={list}
         trash={{ count: trashCount, href: trashPath }}
         authorPrompt={authorPrompt}
+        personLink={personLink}
       />
     </ContentLanguageProvider>
   );
