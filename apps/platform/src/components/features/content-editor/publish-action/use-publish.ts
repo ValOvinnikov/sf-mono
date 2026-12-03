@@ -23,7 +23,7 @@ const publishedRevision = (result: TMaybeUndefined<TPublishContentResult>) =>
 const refusalOf = (result: TMaybeUndefined<TPublishContentResult>) =>
   result && isOutcomeRefused(result) ? result : undefined;
 
-export const usePublish = (publish: TPublishContent) => {
+export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
   const t = useTranslations('contentEditor.publish');
   const toast = useToast();
   const { draftSave, markPublished, revealProblemsUnder } =
@@ -56,7 +56,8 @@ export const usePublish = (publish: TPublishContent) => {
     start: async () => {
       setIsPending(true);
       const result = await draftSave.publishHeld({
-        publish: (revision) => publish({ revision }).catch(() => undefined),
+        publish: async (revision) =>
+          publish?.({ revision }).catch(() => undefined),
         publishedRevision,
       });
       show(result);

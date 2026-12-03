@@ -25,7 +25,7 @@ export const ContentTrashRow = ({
 }: TContentTrashRowProps) => {
   const t = useTranslations('contentTrash');
   const format = useFormatter();
-  const { id, title, kind, deletedAt, deletedByName, daysLeft } = row;
+  const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
   const time = format.dateTime(deletedAt, DAY_MONTH_YEAR_SHORT_UTC);
   const { keptFor } = contentTrashRowVariants({
     isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
@@ -51,7 +51,8 @@ export const ContentTrashRow = ({
         <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.ACTIONS}>
           <TrashRowActions
             tenantId={tenantId}
-            documentId={id}
+            itemKind={itemKind}
+            itemId={id}
             title={title}
             canManage={canManage}
           />

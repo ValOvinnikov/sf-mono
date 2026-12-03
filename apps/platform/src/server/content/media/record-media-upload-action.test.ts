@@ -3,6 +3,7 @@ import { IMAGE_CONTENT_TYPE, UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
 import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
+import { mockMediaHeadResult } from '@platform/testing/media/blob-head';
 import {
   MOCK_DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_FILENAME,
@@ -11,7 +12,6 @@ import {
   MOCK_SVG_VIEWBOX_HEIGHT,
   MOCK_SVG_VIEWBOX_WIDTH,
   mockBlobUrl,
-  mockMediaHeadResult,
 } from '@platform/testing/media/fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';

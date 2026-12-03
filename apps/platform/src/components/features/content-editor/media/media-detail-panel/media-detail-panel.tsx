@@ -82,7 +82,7 @@ export const MediaDetailPanel = ({
                     tenantId={tenantId}
                     assetId={id}
                     filename={filename}
-                    useCount={uses?.length ?? 0}
+                    uses={uses}
                     gridHref={gridHref}
                   />
                 </div>

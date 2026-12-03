@@ -1,9 +1,11 @@
 import { CONTENT_TRASH_REFUSAL } from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
+  MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
   mockTrashRefusal,
 } from '@platform/testing/content-editor/trash-fixtures';
+import { MOCK_MEDIA_BLOB_URL } from '@platform/testing/media/fixtures';
 import {
   mockEditorMembershipContext,
   mockOperatorMembershipContext,
@@ -14,31 +16,54 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { queries } from '@shinefold/db';
 
+import { deleteTrashedFiles } from './delete-trashed-files';
 import { emptyContentTrashAction } from './empty-content-trash-action';
 
+vi.mock('@platform/utils/env/env');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./delete-trashed-files');
 vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { emptyContentTrash: vi.fn() } },
+  queries: {
+    contentDocuments: { emptyContentTrash: vi.fn() },
+    contentAssets: { emptyContentAssetTrash: vi.fn() },
+  },
 }));
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
 const { emptyContentTrash } = vi.mocked(queries.contentDocuments);
+const { emptyContentAssetTrash } = vi.mocked(queries.contentAssets);
 
 describe(emptyContentTrashAction, () => {
   beforeEach(() => {
-    emptyContentTrash.mockResolvedValue(1);
-  });
-
-  it('lets an operator empty the site’s trash', async () => {
-    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+    vi.mocked(requireContentEditor).mockResolvedValue(
       mockOperatorMembershipContext(MOCK_TENANT),
     );
+    emptyContentTrash.mockResolvedValue(1);
+    emptyContentAssetTrash.mockResolvedValue([MOCK_MEDIA_BLOB_URL]);
+  });
 
+  it('lets an operator empty documents and images with their files', async () => {
     const result = await emptyContentTrashAction(MOCK_TENANT_ID);
 
     expect(emptyContentTrash).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID);
+    expect(emptyContentAssetTrash).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+    );
+    expect(deleteTrashedFiles).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, [
+      MOCK_MEDIA_BLOB_URL,
+    ]);
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
+  });
+
+  it('keeps images and their files when emptying documents fails', async () => {
+    emptyContentTrash.mockRejectedValueOnce(new Error());
+
+    await expect(emptyContentTrashAction(MOCK_TENANT_ID)).resolves.toEqual(
+      MOCK_TRASH_SERVER_ERROR,
+    );
+    expect(emptyContentAssetTrash).not.toHaveBeenCalled();
+    expect(deleteTrashedFiles).not.toHaveBeenCalled();
   });
 
   it('refuses an editor without emptying', async () => {
@@ -50,5 +75,6 @@ describe(emptyContentTrashAction, () => {
       mockTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_ALLOWED),
     );
     expect(emptyContentTrash).not.toHaveBeenCalled();
+    expect(emptyContentAssetTrash).not.toHaveBeenCalled();
   });
 });

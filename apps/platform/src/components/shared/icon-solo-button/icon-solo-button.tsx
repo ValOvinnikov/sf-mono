@@ -10,6 +10,8 @@ type TIconSoloButtonTooltip = { label?: string; isEndAligned?: boolean };
 
 export type TIconSoloButtonProps = IWithClassName & {
   ariaLabel: string;
+  isExpanded?: boolean;
+  ariaControls?: string;
   tooltip?: TIconSoloButtonTooltip;
   icon: TRegisteredIconName;
   onClick: () => void;
@@ -19,6 +21,8 @@ export type TIconSoloButtonProps = IWithClassName & {
 
 export const IconSoloButton = ({
   ariaLabel,
+  isExpanded,
+  ariaControls,
   tooltip: { label: tooltip = ariaLabel, isEndAligned } = {},
   onClick,
   isDisabled,
@@ -30,6 +34,14 @@ export const IconSoloButton = ({
     ariaLabel={ariaLabel}
     tooltip={tooltip}
     isTooltipEndAligned={isEndAligned}
-    control={<Button ref={ref} onClick={onClick} disabled={isDisabled} />}
+    control={
+      <Button
+        ref={ref}
+        aria-expanded={isExpanded}
+        aria-controls={ariaControls}
+        onClick={onClick}
+        disabled={isDisabled}
+      />
+    }
   />
 );

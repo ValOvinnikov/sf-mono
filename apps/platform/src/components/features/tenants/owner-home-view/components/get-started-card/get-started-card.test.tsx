@@ -13,13 +13,9 @@ import { STUDIO_ACCESS } from '@shinefold/config/constants';
 import type { TFirstPostStart } from './components/write-post-button/write-post-button';
 import { GetStartedCard } from './get-started-card';
 
-vi.mock('@platform/server/owner-access/check-owner-access-action', () => ({
-  checkOwnerAccessAction: vi.fn(),
-}));
+vi.mock('@platform/server/owner-access/check-owner-access-action');
 
-vi.mock('@platform/server/owner-access/resend-owner-invite-action', () => ({
-  resendOwnerInviteAction: vi.fn(),
-}));
+vi.mock('@platform/server/owner-access/resend-owner-invite-action');
 
 vi.mock('@platform/server/content/create-content-document-action');
 
