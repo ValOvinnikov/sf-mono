@@ -1,11 +1,12 @@
 import type { TValueOf } from '@shinefold/config/utils';
-import { type TSeoResolved, urlForSanityImage } from '@shinefold/service';
+import type { TSeoResolved } from '@shinefold/service';
 import {
   ALTERNATE_TYPE,
   type OG_TYPE,
   TWITTER_CARD,
 } from '@web/constants/metadata';
 import { getRequestContext } from '@web/server/request-context/request-context';
+import { toSharingImage } from '@web/utils/to-sharing-image';
 import type { Metadata } from 'next';
 
 export type TToMetadataOptions = {
@@ -30,12 +31,10 @@ export const toMetadata = async (
   const { canonical, ogType, titleAbsolute, feedUrl, article } = opts;
   const { title, description, ogTitle, ogDescription, ogImage } = seo;
   const { sanityContext } = await getRequestContext();
-  const ogImageUrl = ogImage
-    ? urlForSanityImage(ogImage, sanityContext)
+  const sharingImages = ogImage
+    ? [toSharingImage(ogImage, sanityContext)]
     : undefined;
-  const ogImages = ogImageUrl ? [{ url: ogImageUrl }] : undefined;
-  const twitterImages = ogImageUrl ? [ogImageUrl] : undefined;
-  const twitterCard = ogImageUrl
+  const twitterCard = sharingImages
     ? TWITTER_CARD.SUMMARY_LARGE_IMAGE
     : TWITTER_CARD.SUMMARY;
 
@@ -49,7 +48,7 @@ export const toMetadata = async (
     openGraph: {
       title: ogTitle,
       description: ogDescription,
-      images: ogImages,
+      images: sharingImages,
       type: ogType,
       ...(article?.publishedTime && { publishedTime: article.publishedTime }),
       ...(article?.authors && { authors: article.authors }),
@@ -58,7 +57,7 @@ export const toMetadata = async (
       card: twitterCard,
       title: ogTitle,
       description: ogDescription,
-      images: twitterImages,
+      images: sharingImages,
     },
   };
 };

@@ -609,6 +609,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **UPGRADE_SEARCH_PARAM**: `PROMO`=`"promo"`, `SESSION_ID`=`"session_id"`
 - **UPGRADE_POLL**: `INTERVAL_MS`=`2000`, `MAX_TICKS`=`30`
 
+### `@platform/constants/blob` — `apps/platform/src/constants/blob.ts`
+
+- **BLOB_ACCESS**: `PUBLIC`=`"public"`
+- **BLOB_UPLOAD_EVENT**: `GENERATE_CLIENT_TOKEN`=`"blob.generate-client-token"`
+
 ### `@platform/constants/button` — `apps/platform/src/constants/button.ts`
 
 - **BUTTON_VARIANT**: `PRIMARY`, `SECONDARY`, `GHOST`, `DANGER`, `UNSTYLED`, `LINK`
@@ -805,6 +810,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/media-query` — `apps/platform/src/constants/media-query.ts`
 
 - **MEDIA_QUERY**: `LG_UP`=`"(width >= 64rem)"`, `PREFERS_DARK`=`"(prefers-color-scheme: dark)"`, `COARSE_POINTER`=`"(pointer: coarse)"`, `REDUCED_MOTION`=`"(prefers-reduced-motion: reduce)"`
+
+### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
+
+- **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
@@ -1045,8 +1055,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/upload` — `apps/platform/src/constants/upload.ts`
 
-- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`
+- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`, `MEDIA_TYPE_UNSUPPORTED`, `STORAGE_FULL`, `UPLOAD_NOT_OURS`
 - **UPLOAD_OPERATION**: `UPLOAD`, `CLEAR`
+- **IMAGE_CONTENT_TYPE**: `PNG`=`"image/png"`, `JPEG`=`"image/jpeg"`, `WEBP`=`"image/webp"`, `AVIF`=`"image/avif"`, `GIF`=`"image/gif"`
+- **DETECTED_IMAGE_TYPE**: `PNG`=`"png"`, `JPG`=`"jpg"`, `WEBP`=`"webp"`, `AVIF`=`"avif"`, `GIF`=`"gif"`, `SVG`=`"svg"`
 
 ### `@platform/constants/usage` — `apps/platform/src/constants/usage.ts`
 
@@ -1163,7 +1175,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/generate-skim` — `apps/web/src/constants/generate-skim.ts`
 
-- **GENERATE_SKIM_LOG**: `CONFIG_MISSING`=`"generate_skim.config_missing"`, `HOST_UNRESOLVABLE`=`"generate_skim.host_unresolvable"`, `WRITE_TENANT_UNRESOLVABLE`=`"generate_skim.write_tenant_unresolvable"`, `TENANT_WRITE_CREDENTIALS_MISSING`=`"generate_skim.tenant_write_credentials_missing"`, `TENANT_NOT_ACTIVE`=`"generate_skim.tenant_not_active"`, `ALLOWANCE_USED`=`"generate_skim.allowance_used"`, `CLAIM_FAILED`=`"generate_skim.claim_failed"`, `CLAIM_RELEASE_FAILED`=`"generate_skim.claim_release_failed"`, `POST_BODY_FETCH_FAILED`=`"generate_skim.post_body_fetch_failed"`, `GENERATION_FAILED`=`"generate_skim.generation_failed"`, `SUMMARY_OVER_WORD_LIMIT`=`"generate_skim.summary_over_word_limit"`, `SUMMARY_EMPTY`=`"generate_skim.summary_empty"`, `WRITE_CLIENT_UNCONFIGURED`=`"generate_skim.write_client_unconfigured"`, `DRAFT_SAVE_FAILED`=`"generate_skim.draft_save_failed"`, `PUBLISHED_AT_LOOKUP_FAILED`=`"generate_skim.published_at_lookup_failed"`, `PUBLISH_START_FAILED`=`"generate_skim.publish_start_failed"`, `GO_LIVE_ENQUEUE_SKIPPED`=`"generate_skim.go_live_enqueue_skipped"`, `GO_LIVE_ENQUEUE_REFUSED`=`"generate_skim.go_live_enqueue_refused"`, `GO_LIVE_ENQUEUE_FAILED`=`"generate_skim.go_live_enqueue_failed"`, `GO_LIVE_SECRET_MISSING`=`"generate_skim.go_live_secret_missing"`, `GO_LIVE_TENANT_LOOKUP_FAILED`=`"generate_skim.go_live_tenant_lookup_failed"`, `SUMMARY_LOOKUP_FAILED`=`"generate_skim.summary_lookup_failed"`, `TENANT_NOT_SERVABLE`=`"generate_skim.tenant_not_servable"`, `TENANT_RESOLVE_FAILED`=`"generate_skim.tenant_resolve_failed"`
+- **GENERATE_SKIM_LOG**: `CONFIG_MISSING`=`"generate_skim.config_missing"`, `HOST_UNRESOLVABLE`=`"generate_skim.host_unresolvable"`, `WRITE_TENANT_UNRESOLVABLE`=`"generate_skim.write_tenant_unresolvable"`, `TENANT_WRITE_CREDENTIALS_MISSING`=`"generate_skim.tenant_write_credentials_missing"`, `TENANT_NOT_ACTIVE`=`"generate_skim.tenant_not_active"`, `ALLOWANCE_USED`=`"generate_skim.allowance_used"`, `CLAIM_FAILED`=`"generate_skim.claim_failed"`, `CLAIM_RELEASE_FAILED`=`"generate_skim.claim_release_failed"`, `POST_BODY_FETCH_FAILED`=`"generate_skim.post_body_fetch_failed"`, `GENERATION_FAILED`=`"generate_skim.generation_failed"`, `SUMMARY_OVER_WORD_LIMIT`=`"generate_skim.summary_over_word_limit"`, `SUMMARY_EMPTY`=`"generate_skim.summary_empty"`, `WRITE_CLIENT_UNCONFIGURED`=`"generate_skim.write_client_unconfigured"`, `DRAFT_SAVE_FAILED`=`"generate_skim.draft_save_failed"`, `PUBLISHED_AT_LOOKUP_FAILED`=`"generate_skim.published_at_lookup_failed"`, `PUBLISH_START_FAILED`=`"generate_skim.publish_start_failed"`, `GO_LIVE_ENQUEUE_SKIPPED`=`"generate_skim.go_live_enqueue_skipped"`, `GO_LIVE_ENQUEUE_REFUSED`=`"generate_skim.go_live_enqueue_refused"`, `GO_LIVE_ENQUEUE_FAILED`=`"generate_skim.go_live_enqueue_failed"`, `GO_LIVE_SECRET_MISSING`=`"generate_skim.go_live_secret_missing"`, `GO_LIVE_TENANT_LOOKUP_FAILED`=`"generate_skim.go_live_tenant_lookup_failed"`, `SUMMARY_LOOKUP_FAILED`=`"generate_skim.summary_lookup_failed"`, `TENANT_NOT_SERVABLE`=`"generate_skim.tenant_not_servable"`, `TENANT_RESOLVE_FAILED`=`"generate_skim.tenant_resolve_failed"`, `CONTENT_SOURCE_MISMATCH`=`"generate_skim.content_source_mismatch"`
 - **SUMMARY_BLOCK_STYLE**: `PARAGRAPH`, `BULLET`, `NUMBER`
 
 ### `@web/constants/header-action` — `apps/web/src/constants/header-action.ts`
@@ -1192,7 +1204,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/http` — `apps/web/src/constants/http.ts`
 
-- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`
+- **CACHE_CONTROL**: `PRIVATE_NO_STORE`=`"private, no-store"`, `PUBLIC_ONE_MINUTE`=`"public, max-age=60, s-maxage=60"`, `PUBLIC_IMMUTABLE`=`"public, max-age=31536000, immutable"`, `PUBLIC_IMMUTABLE_CDN`=`"public, max-age=31536000, s-maxage=31536000, immutable"`
 - **ROBOTS_DIRECTIVE**: `NOINDEX`=`"noindex"`
 
 ### `@web/constants/icon` — `apps/web/src/constants/icon.ts`
@@ -1319,6 +1331,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@web/constants/settings-features` — `apps/web/src/constants/settings-features.ts`
 
 - **SETTINGS_FEATURES_LOG**: `PLAN_FETCH_FAILED`=`"settings_features.plan_fetch_failed"`, `EFFECTIVE_FETCH_FAILED`=`"settings_features.effective_fetch_failed"`
+
+### `@web/constants/share-image` — `apps/web/src/constants/share-image.ts`
+
+- **SHARE_IMAGE_SIZE**: `WIDTH`=`1200`, `HEIGHT`=`630`
+- **SHARE_IMAGE_SEARCH_PARAM**: `X`=`"x"`, `Y`=`"y"`, `VERSION`=`"v"`
 
 ### `@web/constants/sign-in` — `apps/web/src/constants/sign-in.ts`
 

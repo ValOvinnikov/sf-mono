@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
-import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 import { REVALIDATE_LOG } from '@web/constants/revalidate';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
@@ -9,6 +8,7 @@ import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
+  MOCK_TENANT_STORE_CONTEXT,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 
@@ -89,7 +89,7 @@ describe(schedulePostPurge, () => {
 
   it.each([
     ['Sanity', MOCK_TENANT_SANITY_CONTEXT],
-    ['store', mockStoreTenant({}, { tenantId: MOCK_TENANT_ID })],
+    ['store', MOCK_TENANT_STORE_CONTEXT],
   ])(
     'reads the date from the published post in its %s tenant',
     async (_label, tenant) => {

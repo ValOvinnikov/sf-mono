@@ -1,6 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_BCP47_TAGS, LOCALE_ISO_CODES, routes } from '@shinefold/config';
 import { type TPostDetail, urlForSanityImage } from '@shinefold/service';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
+import { SHARE_IMAGE_PATH } from '@web/constants/share-image';
 import { MOCK_POST_DETAIL } from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_TENANT_SANITY_CONTEXT } from '@web/testing/shared/tenant/fixtures';
 
@@ -90,6 +92,19 @@ describe(buildBlogPostingSchema, () => {
     );
 
     expect(schema).toBeUndefined();
+  });
+
+  it("points a store tenant's image at its cut-to-size share image on the site", () => {
+    const schema = buildBlogPostingSchema(
+      MOCK_POST_DETAIL,
+      new URL(MOCK_BASE_URL),
+      mockStoreTenant(),
+      DEFAULT_LANGUAGE,
+    );
+    const image = new URL(schema!.image!);
+
+    expect(image.origin).toBe(new URL(MOCK_BASE_URL).origin);
+    expect(image.pathname).toContain(SHARE_IMAGE_PATH);
   });
 
   describe('for a post in a non-default language', () => {

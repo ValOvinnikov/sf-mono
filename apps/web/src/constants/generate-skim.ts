@@ -29,6 +29,7 @@ export const GENERATE_SKIM_LOG = {
   SUMMARY_LOOKUP_FAILED: 'generate_skim.summary_lookup_failed',
   TENANT_NOT_SERVABLE: 'generate_skim.tenant_not_servable',
   TENANT_RESOLVE_FAILED: 'generate_skim.tenant_resolve_failed',
+  CONTENT_SOURCE_MISMATCH: 'generate_skim.content_source_mismatch',
 } as const;
 
 export const SKIM_GO_LIVE_PATH = '/api/scheduled-post-skim';

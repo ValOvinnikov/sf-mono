@@ -20,7 +20,7 @@ import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
 
 import {
   getHostTenantSanityContext,
-  getHostTenantSanityWriteContext,
+  getHostTenantWriteContext,
 } from './tenant-sanity-context';
 
 faker.seed(9154);
@@ -115,7 +115,7 @@ describe(getHostTenantSanityContext, () => {
   });
 });
 
-describe(getHostTenantSanityWriteContext, () => {
+describe(getHostTenantWriteContext, () => {
   let credentials: TTenantSanityWriteCredentials;
 
   beforeEach(() => {
@@ -127,12 +127,28 @@ describe(getHostTenantSanityWriteContext, () => {
       credentials,
     );
 
-    await expect(getHostTenantSanityWriteContext()).resolves.toEqual({
+    await expect(getHostTenantWriteContext()).resolves.toEqual({
       isResolvable: true,
       tenant: credentials,
       tenantId: MOCK_TENANT_ID,
       isActive: true,
     });
+  });
+
+  it('resolves a Postgres tenant to its own store, never Sanity write credentials', async () => {
+    vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
+      mockServableTenant(MOCK_POSTGRES_CONTENT_STORE),
+    );
+
+    await expect(getHostTenantWriteContext()).resolves.toMatchObject({
+      isResolvable: true,
+      tenant: { tenantId: MOCK_TENANT_ID },
+      tenantId: MOCK_TENANT_ID,
+      isActive: true,
+    });
+    expect(
+      queries.tenants.toTenantSanityWriteCredentials,
+    ).not.toHaveBeenCalled();
   });
 
   it('reports a suspended resolved tenant as not active', async () => {
@@ -143,7 +159,7 @@ describe(getHostTenantSanityWriteContext, () => {
       credentials,
     );
 
-    await expect(getHostTenantSanityWriteContext()).resolves.toEqual({
+    await expect(getHostTenantWriteContext()).resolves.toEqual({
       isResolvable: true,
       tenant: credentials,
       tenantId: MOCK_TENANT_ID,
@@ -155,7 +171,7 @@ describe(getHostTenantSanityWriteContext, () => {
     vi.mocked(isRequestHostPlatformFallback).mockResolvedValue(false);
     vi.mocked(resolveRequestTenant).mockResolvedValueOnce(undefined);
 
-    await expect(getHostTenantSanityWriteContext()).resolves.toEqual({
+    await expect(getHostTenantWriteContext()).resolves.toEqual({
       isResolvable: false,
     });
     expect(
@@ -166,7 +182,7 @@ describe(getHostTenantSanityWriteContext, () => {
   it('resolves without a tenant on a platform fallback host when no tenant resolves', async () => {
     vi.mocked(resolveRequestTenant).mockResolvedValueOnce(undefined);
 
-    await expect(getHostTenantSanityWriteContext()).resolves.toEqual({
+    await expect(getHostTenantWriteContext()).resolves.toEqual({
       isResolvable: true,
       tenant: undefined,
       tenantId: undefined,
@@ -175,7 +191,7 @@ describe(getHostTenantSanityWriteContext, () => {
   });
 
   it('keeps the tenant id when the resolved tenant has no write credentials', async () => {
-    await expect(getHostTenantSanityWriteContext()).resolves.toEqual({
+    await expect(getHostTenantWriteContext()).resolves.toEqual({
       isResolvable: true,
       tenant: undefined,
       tenantId: MOCK_TENANT_ID,
@@ -208,7 +224,7 @@ describe('request-scoped memoization', () => {
   });
 
   it('dedupes the write context when called more than once in one render pass', async () => {
-    const { getHostTenantSanityWriteContext: freshGetWriteContext } =
+    const { getHostTenantWriteContext: freshGetWriteContext } =
       await import('./tenant-sanity-context');
     const { resolveRequestTenant: freshResolveRequestTenant } =
       await import('@web/server/tenant/request-tenant/request-tenant');

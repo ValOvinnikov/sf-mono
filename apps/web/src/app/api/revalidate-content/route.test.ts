@@ -6,7 +6,6 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
-import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { okResult } from '@shinefold/utils';
 import {
   EXPIRE_NOW,
@@ -21,6 +20,7 @@ import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive
 import { withScopedTags } from '@web/testing/server/revalidate/scoped-tags';
 import {
   MOCK_TENANT_ID,
+  MOCK_TENANT_STORE_CONTEXT,
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
@@ -109,8 +109,6 @@ const MOCK_BOOKMARKS_REMOVED = faker.number.int({ min: 2, max: 9 });
 
 const MOCK_STORE_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
 
-const MOCK_STORE_CONTEXT = mockStoreTenant({}, { tenantId: MOCK_TENANT_ID });
-
 const mockPostCopy = (slug: string) => ({
   _id: MOCK_POST_ID,
   _type: POST_TYPE,
@@ -150,7 +148,7 @@ describe(POST, () => {
     vi.setSystemTime(MOCK_NOW);
     envMock.SITE_CONFIG_REVALIDATE_SECRET = MOCK_SECRET;
     getTenantByIdMock.mockResolvedValue(MOCK_STORE_TENANT);
-    toTenantContentContextMock.mockReturnValue(MOCK_STORE_CONTEXT);
+    toTenantContentContextMock.mockReturnValue(MOCK_TENANT_STORE_CONTEXT);
     deriveRevalidatePathsMock.mockResolvedValue(okResult([MOCK_POST_PATH]));
     resolveReferencingModuleTagsMock.mockResolvedValue([MOCK_MODULE_TAG]);
     runPostSideEffectsMock.mockResolvedValue(MOCK_BOOKMARKS_REMOVED);
@@ -189,7 +187,7 @@ describe(POST, () => {
         type: POST_TYPE,
         id: MOCK_POST_ID,
         tenantId: MOCK_TENANT_ID,
-        tenant: MOCK_STORE_CONTEXT,
+        tenant: MOCK_TENANT_STORE_CONTEXT,
       });
     });
 
@@ -202,7 +200,7 @@ describe(POST, () => {
         operation: SANITY_WEBHOOK_OPERATION.UPDATE,
         redirect: {},
         tenantId: MOCK_TENANT_ID,
-        tenant: MOCK_STORE_CONTEXT,
+        tenant: MOCK_TENANT_STORE_CONTEXT,
       });
       expect(revalidatePathMock).toHaveBeenCalledWith(MOCK_POST_PATH);
     });
@@ -213,7 +211,7 @@ describe(POST, () => {
         type: POST_TYPE,
         id: MOCK_POST_ID,
         tenantId: MOCK_TENANT_ID,
-        tenant: MOCK_STORE_CONTEXT,
+        tenant: MOCK_TENANT_STORE_CONTEXT,
       });
     });
 

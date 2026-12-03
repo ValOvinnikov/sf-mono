@@ -7,6 +7,7 @@ import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content
 import { MOCK_NO_HOLD } from '@shinefold/db/testing/tenants/inactivity';
 import { MOCK_NO_OWNER_ACCESS } from '@shinefold/db/testing/tenants/owner-access';
 import type { TTenantSanityContext } from '@shinefold/service';
+import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
 import type { TNotFoundContext } from '@web/server/request-context/to-not-found-context/to-not-found-context';
 import { createMockFaker } from '@web/testing/mock-faker';
@@ -34,6 +35,11 @@ export const MOCK_TENANT_SANITY_CONTEXT: TTenantSanityContext = {
   dataset: 'default-tenant-dataset',
   token: 'default-tenant-token',
 };
+
+export const MOCK_TENANT_STORE_CONTEXT = mockStoreTenant(
+  {},
+  { tenantId: MOCK_TENANT_ID },
+);
 
 export const MOCK_REQUEST_CONTEXT: TRequestContext = {
   tenantId: MOCK_TENANT_ID,

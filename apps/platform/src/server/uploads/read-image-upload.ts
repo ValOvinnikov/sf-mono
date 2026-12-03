@@ -1,13 +1,12 @@
 import 'server-only';
 
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import type { TImageFormat } from '@platform/server/uploads/image-format';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { imageSize } from 'image-size';
-
-export type TImageFormat = { contentType: string; extension: string };
 
 export type TImageUploadValidationResult = TResult<
   TImageFormat & { buffer: Buffer },
@@ -24,12 +23,12 @@ type TReadImageUploadResult = TResult<
   TUploadFailure
 >;
 
-/**
- * Reads the real header bytes rather than trusting the browser-reported
- * `File.type`/`.size`, which are attacker-controlled.
- */
+// EXIF orientations 5 to 8 turn the image a quarter, so it displays with its stored width and height swapped.
+const FIRST_QUARTER_TURN_ORIENTATION = 5;
+
+// Reads the real bytes: a browser-reported `type` and `size` are attacker-controlled.
 export const readImageUpload = async (
-  file: File,
+  file: Blob,
   maxBytes: number,
   maxSizeLabel: string,
 ): Promise<TReadImageUploadResult> => {
@@ -51,8 +50,14 @@ export const readImageUpload = async (
   const buffer = Buffer.from(await file.arrayBuffer());
 
   try {
-    const { type, width, height } = imageSize(buffer);
-    return okResult({ buffer, type, width, height });
+    const { type, width, height, orientation = 1 } = imageSize(buffer);
+    const isQuarterTurned = orientation >= FIRST_QUARTER_TURN_ORIENTATION;
+    return okResult({
+      buffer,
+      type,
+      width: isQuarterTurned ? height : width,
+      height: isQuarterTurned ? width : height,
+    });
   } catch {
     return errorResult({
       outcome: ACTION_OUTCOME.REFUSED,

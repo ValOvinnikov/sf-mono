@@ -30,6 +30,7 @@ export const MOCK_TRANSLATED_ALT_TEXT = {
   [LOCALE_ISO_CODES.NL]: 'Een vuurtoren',
 };
 export const MOCK_TRASHED_ASSET_STATE = { deletedAt: MOCK_DELETED_AT };
+export const MOCK_STORAGE_LIMIT_BYTES = Number.MAX_SAFE_INTEGER;
 export const MOCK_FOCAL_POINT: TFocalPoint = { x: 0.25, y: 0.75 };
 export const MOCK_MEDIA_FIRST_PAGE: TContentAssetsPageRequest = {
   search: '',
