@@ -19,7 +19,7 @@ The product has not launched. There is no customer content, the development data
 
 ### The copy tool
 
-A one-off operator tool in `packages/db/scripts/`, not a framework, used for at most three tenants per environment.
+A one-off operator command in `apps/platform/src/cli/` (`import-content-export`), not a framework, used for at most three tenants per environment.
 
 - **Input:** the `.tar.gz` a `sanity dataset export` writes (documents as NDJSON, images and files beside them) and a tenant id. It reads the file; it never calls Sanity and imports no Sanity package.
 - **Documents:** each document is written by its id. A `drafts.<id>` document becomes the draft copy of `<id>`; a document with only a draft gets a draft and no published copy. `versions.*`, `system.*` and `sanity.*` documents other than image and file assets are skipped and counted. References keep their ids, so links between documents survive.

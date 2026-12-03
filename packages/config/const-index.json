@@ -10526,6 +10526,134 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_export.arguments_invalid": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.tenant_not_found": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.TENANT_NOT_FOUND",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.tenant_not_on_postgres": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.TENANT_NOT_ON_POSTGRES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.operator_not_found": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.OPERATOR_NOT_FOUND",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.file_unreadable": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.FILE_UNREADABLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.uploads_not_configured": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.UPLOADS_NOT_CONFIGURED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.document_invalid": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.DOCUMENT_INVALID",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.asset_refused": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.ASSET_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.asset_delete_failed": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.ASSET_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.planned": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.PLANNED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.imported": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.IMPORTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "content_export.import_failed": [
+      {
+        "ref": "CONTENT_EXPORT_LOG.IMPORT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "image": [
+      {
+        "ref": "SANITY_EXPORT_ASSET_KIND.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "file": [
+      {
+        "ref": "SANITY_EXPORT_ASSET_KIND.FILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "data.ndjson": [
+      {
+        "ref": "SANITY_EXPORT_FILE.DATA",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "assets.json": [
+      {
+        "ref": "SANITY_EXPORT_FILE.ASSET_MAP",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
     "status": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.STATUS",
