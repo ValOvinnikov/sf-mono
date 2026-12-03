@@ -1,10 +1,11 @@
 import { CONTENT_TRASH_REFUSAL } from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
+  MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
-  MOCK_TRASHED_FILE_URL,
   mockTrashRefusal,
 } from '@platform/testing/content-editor/trash-fixtures';
+import { MOCK_MEDIA_BLOB_URL } from '@platform/testing/media/fixtures';
 import {
   mockEditorMembershipContext,
   mockOperatorMembershipContext,
@@ -35,15 +36,14 @@ const { emptyContentAssetTrash } = vi.mocked(queries.contentAssets);
 
 describe(emptyContentTrashAction, () => {
   beforeEach(() => {
+    vi.mocked(requireContentEditor).mockResolvedValue(
+      mockOperatorMembershipContext(MOCK_TENANT),
+    );
     emptyContentTrash.mockResolvedValue(1);
-    emptyContentAssetTrash.mockResolvedValue([MOCK_TRASHED_FILE_URL]);
+    emptyContentAssetTrash.mockResolvedValue([MOCK_MEDIA_BLOB_URL]);
   });
 
   it('lets an operator empty documents and images with their files', async () => {
-    vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockOperatorMembershipContext(MOCK_TENANT),
-    );
-
     const result = await emptyContentTrashAction(MOCK_TENANT_ID);
 
     expect(emptyContentTrash).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID);
@@ -51,9 +51,19 @@ describe(emptyContentTrashAction, () => {
       MOCK_TENANT_ID,
     );
     expect(deleteTrashedFiles).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, [
-      MOCK_TRASHED_FILE_URL,
+      MOCK_MEDIA_BLOB_URL,
     ]);
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
+  });
+
+  it('keeps images and their files when emptying documents fails', async () => {
+    emptyContentTrash.mockRejectedValueOnce(new Error());
+
+    await expect(emptyContentTrashAction(MOCK_TENANT_ID)).resolves.toEqual(
+      MOCK_TRASH_SERVER_ERROR,
+    );
+    expect(emptyContentAssetTrash).not.toHaveBeenCalled();
+    expect(deleteTrashedFiles).not.toHaveBeenCalled();
   });
 
   it('refuses an editor without emptying', async () => {

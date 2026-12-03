@@ -17,6 +17,7 @@ import {
   mockContentEditorContext,
   mockEditorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -45,6 +46,9 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
+const MOCK_UNKNOWN_TRASH_ITEM_KIND = createMockFaker(
+  8799,
+).lorem.word() as TContentTrashItemKind;
 const { restoreContentDocument } = vi.mocked(queries.contentDocuments);
 const { restoreContentAsset } = vi.mocked(queries.contentAssets);
 
@@ -126,7 +130,7 @@ describe(restoreContentTrashItemAction, () => {
   it('refuses an unknown kind without restoring', async () => {
     const result = await restoreContentTrashItemAction(
       MOCK_TENANT_ID,
-      MOCK_CONTENT_DOCUMENT_ID as TContentTrashItemKind,
+      MOCK_UNKNOWN_TRASH_ITEM_KIND,
       MOCK_CONTENT_DOCUMENT_ID,
     );
 

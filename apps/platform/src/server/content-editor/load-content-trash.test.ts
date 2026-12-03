@@ -16,7 +16,7 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const TENANT = mockReadyTenant();
+const MOCK_TENANT = mockReadyTenant();
 const trashLoadFaker = createMockFaker(8458);
 const MOCK_EARLIER_DELETED_AT = trashLoadFaker.date.past();
 const MOCK_LATER_DELETED_AT = trashLoadFaker.date.recent();
@@ -47,7 +47,7 @@ describe(loadContentTrash, () => {
   });
 
   it('lists images beside documents, most recently deleted first', async () => {
-    const rows = await loadContentTrash(TENANT);
+    const rows = await loadContentTrash(MOCK_TENANT);
 
     expect(rows.map(({ id }) => id)).toEqual([
       MOCK_CONTENT_ASSET_ID,
@@ -66,6 +66,6 @@ describe(loadContentTrash, () => {
   });
 
   it('counts images with documents', async () => {
-    await expect(loadContentTrashCount(TENANT.id)).resolves.toBe(2);
+    await expect(loadContentTrashCount(MOCK_TENANT.id)).resolves.toBe(2);
   });
 });

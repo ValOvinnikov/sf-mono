@@ -25,10 +25,10 @@ export const emptyContentTrashAction = async (
     failureEvent: CONTENT_TRASH_LOG.EMPTY_FAILED,
     logContext: { tenantId: tenant.id },
     write: async () => {
-      const [, fileUrls] = await Promise.all([
-        queries.contentDocuments.emptyContentTrash(tenant.id),
-        queries.contentAssets.emptyContentAssetTrash(tenant.id),
-      ]);
+      await queries.contentDocuments.emptyContentTrash(tenant.id);
+      const fileUrls = await queries.contentAssets.emptyContentAssetTrash(
+        tenant.id,
+      );
       await deleteTrashedFiles(tenant.id, fileUrls);
       return contentTrashSuccess();
     },

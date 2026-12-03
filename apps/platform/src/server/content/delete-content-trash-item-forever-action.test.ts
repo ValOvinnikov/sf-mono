@@ -7,9 +7,9 @@ import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtu
 import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SUCCESS,
-  MOCK_TRASHED_FILE_URL,
   mockTrashRefusal,
 } from '@platform/testing/content-editor/trash-fixtures';
+import { MOCK_MEDIA_BLOB_URL } from '@platform/testing/media/fixtures';
 import {
   mockEditorMembershipContext,
   mockMembershipContext,
@@ -61,7 +61,7 @@ describe(deleteContentTrashItemForeverAction, () => {
     );
     deleteContentDocumentForever.mockResolvedValue(true);
     deleteContentAssetForever.mockResolvedValue({
-      fileUrl: MOCK_TRASHED_FILE_URL,
+      fileUrl: MOCK_MEDIA_BLOB_URL,
     });
   });
 
@@ -107,7 +107,7 @@ describe(deleteContentTrashItemForeverAction, () => {
       MOCK_CONTENT_ASSET_ID,
     );
     expect(deleteTrashedFiles).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, [
-      MOCK_TRASHED_FILE_URL,
+      MOCK_MEDIA_BLOB_URL,
     ]);
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
