@@ -9,7 +9,11 @@ import {
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
-import { ACTION_OUTCOME, NEWSLETTER_SEND_NOW_REFUSAL } from '@shinefold/config';
+import {
+  ACTION_OUTCOME,
+  NEWSLETTER_SEND_NOW_REFUSAL,
+  type TNewsletterSendNowRefusal,
+} from '@shinefold/config';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 
 import { sendPostNowAction } from './send-post-now-action';
@@ -24,7 +28,7 @@ vi.mock('@platform/server/newsletter-post-send/start-newsletter-post-send-now');
 const MOCK_REQUEST = { postId: MOCK_CONTENT_DOCUMENT_ID, isPublished: true };
 const MOCK_SEND_ERROR = new Error('send failed');
 
-const refused = (reason: string) => ({
+const refused = (reason: TNewsletterSendNowRefusal) => ({
   outcome: ACTION_OUTCOME.REFUSED,
   reason,
 });
