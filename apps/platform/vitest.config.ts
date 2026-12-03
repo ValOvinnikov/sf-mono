@@ -2,24 +2,39 @@ import { fileURLToPath } from 'node:url';
 
 import {
   blogPackageAlias,
+  createParityProject,
   createVitestConfig,
 } from '@shinefold/vitest-config/preset';
+import { playwright } from '@vitest/browser-playwright';
+import { mergeConfig } from 'vitest/config';
 
-export default createVitestConfig({
-  resolve: {
-    alias: [
-      {
-        find: /^@platform\//,
-        replacement: `${fileURLToPath(new URL('./src', import.meta.url))}/`,
-      },
-      blogPackageAlias('db', import.meta.url),
-      blogPackageAlias('auth', import.meta.url),
-      blogPackageAlias('insight', import.meta.url),
-      blogPackageAlias('config', import.meta.url),
-      blogPackageAlias('ui', import.meta.url),
-      blogPackageAlias('studio', import.meta.url),
-      blogPackageAlias('utils', import.meta.url),
-      blogPackageAlias('email', import.meta.url),
+const alias = [
+  {
+    find: /^@platform\//,
+    replacement: `${fileURLToPath(new URL('./src', import.meta.url))}/`,
+  },
+  blogPackageAlias('db', import.meta.url),
+  blogPackageAlias('auth', import.meta.url),
+  blogPackageAlias('insight', import.meta.url),
+  blogPackageAlias('config', import.meta.url),
+  blogPackageAlias('ui', import.meta.url),
+  blogPackageAlias('studio', import.meta.url),
+  blogPackageAlias('utils', import.meta.url),
+  blogPackageAlias('email', import.meta.url),
+];
+
+export default mergeConfig(createVitestConfig({ resolve: { alias } }), {
+  test: {
+    projects: [
+      createParityProject({
+        alias,
+        setupFiles: ['./src/testing/parity/parity-setup.ts'],
+        browser: {
+          provider: playwright(),
+          instances: [{ browser: 'chromium' }],
+          screenshotDirectory: '.vitest/parity-screenshots',
+        },
+      }),
     ],
   },
 });
