@@ -1,4 +1,3 @@
-import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { BILLING_LOG } from '@platform/constants/billing';
@@ -15,10 +14,12 @@ import { saveOrRemoveCataloguePrice } from '@platform/server/billing/catalogue/s
 import { saveOrRemoveCataloguePromotionCode } from '@platform/server/billing/catalogue/sync-catalogue-promotion-code';
 import { toListExpand } from '@platform/server/billing/catalogue/to-list-expand';
 import { getStripeClient } from '@platform/server/billing/stripe-client';
+import { isDirectRun } from '@platform/utils/is-direct-run/is-direct-run';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { stripeEnv } from '@platform/utils/stripe-env/stripe-env';
 import type { TMaybeUndefined } from '@shinefold/config';
+import { TYPESCRIPT_TYPE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { STRIPE_PRICE_LOOKUP_KEY } from '@shinefold/db/constants';
 import { isOneOf } from '@shinefold/utils/primitives';
@@ -79,7 +80,7 @@ export const syncStripeCatalogue = async (
 const readSyncMode = (args: string[]): TMaybeUndefined<TStripeKeyMode> => {
   const { values } = parseArgs({
     args,
-    options: { mode: { type: 'string' } },
+    options: { mode: { type: TYPESCRIPT_TYPE.STRING } },
     strict: false,
   });
   return isOneOf(Object.values(STRIPE_KEY_MODE), values.mode)
@@ -121,9 +122,6 @@ export const runStripeCatalogueSync = async (args: string[]): Promise<void> => {
   await revalidatePlatformSite();
 };
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+if (isDirectRun(import.meta.url)) {
   void runStripeCatalogueSync(process.argv.slice(2));
 }

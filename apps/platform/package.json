@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "test": "vitest run --passWithNoTests",
     "test:e2e": "playwright test",
-    "sync-stripe-catalogue": "tsx --conditions=react-server src/cli/sync-stripe-catalogue.ts"
+    "sync-stripe-catalogue": "tsx --conditions=react-server src/cli/sync-stripe-catalogue.ts",
+    "import-content-export": "tsx --conditions=react-server src/cli/import-content-export.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -76,6 +77,7 @@
     "eslint": "catalog:",
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "tar": "^7.5.23",
     "tsx": "^4.23.15",
     "typescript": "catalog:",
     "vitest": "catalog:"

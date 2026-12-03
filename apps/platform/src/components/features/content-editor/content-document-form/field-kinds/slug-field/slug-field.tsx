@@ -20,7 +20,9 @@ export const SlugField = ({
   copy,
   access,
 }: TFieldKindProps) => {
-  const { siteAddress } = useContentDocumentForm();
+  const {
+    site: { address },
+  } = useContentDocumentForm();
   const slugField = field.kind === FIELD_KIND.SLUG ? field : undefined;
   const sourceState = useContentField(
     slugField?.source ? [slugField.source] : [],
@@ -33,7 +35,7 @@ export const SlugField = ({
       slug={readText(readObject(value).current)}
       onChange={(slug) => onChange(toStoredSlug(slug))}
       toFullAddress={(slug) =>
-        pageAddress(siteAddress, slugField?.urlPreview, slug)
+        pageAddress(address, slugField?.urlPreview, slug)
       }
       source={
         sourceState &&

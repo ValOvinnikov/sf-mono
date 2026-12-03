@@ -1,5 +1,5 @@
 import { MEDIA_PAGE_SIZE } from '@platform/constants/media';
-import { resolveMediaUploadAllowance } from '@platform/server/content/media/media-upload-allowance';
+import { resolveMediaUploadAllowance } from '@platform/server/content/media/resolve-media-upload-allowance';
 import { MOCK_SIGN_IN_USER_ID } from '@platform/testing/auth/fixtures';
 import { MOCK_WEB_APP_URL } from '@platform/testing/env/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
@@ -37,9 +37,12 @@ vi.mock('@shinefold/db', () => ({
     },
   },
 }));
-vi.mock('@platform/server/content/media/media-upload-allowance', () => ({
-  resolveMediaUploadAllowance: vi.fn(),
-}));
+vi.mock(
+  '@platform/server/content/media/resolve-media-upload-allowance',
+  () => ({
+    resolveMediaUploadAllowance: vi.fn(),
+  }),
+);
 vi.mock('@platform/utils/env/env');
 vi.mock('next/navigation', () => ({ redirect: vi.fn() }));
 

@@ -35,7 +35,7 @@ const LandingPageForm = ({ children }: IWithChildren) => (
       }}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={mockContentReferences()}
-      siteAddress={MOCK_TENANT_DOMAIN}
+      site={{ address: MOCK_TENANT_DOMAIN, currency: undefined }}
     >
       {children}
     </ContentDocumentFormProvider>

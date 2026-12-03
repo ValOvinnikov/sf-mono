@@ -3732,6 +3732,188 @@
       "REDIRECT_SOURCE_NOT_HOME": "The home page can’t be redirected.",
       "REDIRECT_SITE_PATH": "Enter an address on this site, starting with /.",
       "REDIRECT_DESTINATION_DIFFERS": "Send visitors somewhere other than where they started."
+    },
+    "pricingTier": {
+      "title": "Pricing tier",
+      "fields": {
+        "name": {
+          "label": "Name"
+        },
+        "description": {
+          "label": "Description"
+        },
+        "platformPlan": {
+          "label": "Linked plan",
+          "help": "Shows this platform plan’s live price instead of prices you enter.",
+          "options": {
+            "STARTER": "Starter",
+            "GROWTH": "Growth"
+          }
+        },
+        "platformPlanInterval": {
+          "label": "Billing",
+          "options": {
+            "MONTH": "Monthly",
+            "YEAR": "Yearly",
+            "MONTH_AND_YEAR": "Monthly and yearly"
+          }
+        },
+        "prices": {
+          "label": "Prices"
+        },
+        "priceLabel": {
+          "label": "Price wording",
+          "help": "Shown instead of a price, such as “Free” or “Let’s talk”."
+        },
+        "features": {
+          "label": "Features"
+        },
+        "ctaButtons": {
+          "label": "Buttons"
+        },
+        "highlightLabel": {
+          "label": "Highlight label",
+          "help": "Highlights this tier with a short label, such as “Most popular”. Highlight one tier at most."
+        },
+        "footnote": {
+          "label": "Footnote"
+        }
+      }
+    },
+    "pricingPrice": {
+      "title": "Price",
+      "fields": {
+        "period": {
+          "label": "Period",
+          "options": {
+            "ONE_TIME": "One-time",
+            "HOUR": "Per hour",
+            "SESSION": "Per session",
+            "MONTH": "Per month",
+            "YEAR": "Per year"
+          }
+        },
+        "amount": {
+          "label": "Amount"
+        },
+        "compareAtAmount": {
+          "label": "Earlier price",
+          "help": "Shown struck through beside the price."
+        },
+        "isStartingAt": {
+          "label": "Starting at",
+          "help": "Reads “From” before the price."
+        }
+      }
+    },
+    "pricingFeature": {
+      "title": "Feature",
+      "fields": {
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "ctaButton": {
+      "title": "Button",
+      "fields": {
+        "variant": {
+          "label": "Style",
+          "options": {
+            "PRIMARY": "Primary",
+            "SECONDARY": "Secondary"
+          }
+        },
+        "appearance": {
+          "label": "Shape",
+          "options": {
+            "CONTAINED": "Button",
+            "INLINE": "Text link"
+          }
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "timelineItem": {
+      "title": "Timeline step",
+      "fields": {
+        "marker": {
+          "label": "Marker",
+          "help": "A short mark for this step, such as a year."
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "body": {
+          "label": "Text"
+        }
+      }
+    },
+    "stat": {
+      "title": "Stat",
+      "fields": {
+        "value": {
+          "label": "Value",
+          "help": "The figure itself, such as “98%”."
+        },
+        "label": {
+          "label": "Label"
+        },
+        "description": {
+          "label": "Description"
+        }
+      }
+    },
+    "logoItem": {
+      "title": "Logo",
+      "fields": {
+        "name": {
+          "label": "Name"
+        },
+        "image": {
+          "label": "Logo"
+        },
+        "imageDark": {
+          "label": "Logo on dark"
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "module_pricing": {
+      "title": "Pricing",
+      "fields": {
+        "tiers": {
+          "label": "Tiers"
+        }
+      }
+    },
+    "module_timeline": {
+      "title": "Timeline",
+      "fields": {
+        "items": {
+          "label": "Steps"
+        }
+      }
+    },
+    "module_stats": {
+      "title": "Stats",
+      "fields": {
+        "stats": {
+          "label": "Stats"
+        }
+      }
+    },
+    "module_logoWall": {
+      "title": "Logo wall",
+      "fields": {
+        "logos": {
+          "label": "Logos"
+        }
+      }
     }
   },
   "sortableListField": {
@@ -3741,7 +3923,29 @@
     "add": "Add {item}",
     "addUnder": "Add an item under {title}",
     "fix": "Fix",
-    "addLimit": "You can add up to {max}."
+    "addLimit": "You can add up to {max}.",
+    "addTier": "Add a tier",
+    "addPrice": "Add a price",
+    "addFeature": "Add a feature",
+    "addItem": "Add an item",
+    "addStat": "Add a stat",
+    "addLogo": "Add a logo",
+    "rowSummary": {
+      "highlighted": "Highlighted",
+      "startingAt": "From {price}",
+      "pricePerPeriod": "{price} / {period}",
+      "untitledTier": "Untitled tier",
+      "untitledItem": "Untitled item",
+      "untitledStat": "Untitled stat",
+      "untitledLogo": "Untitled logo",
+      "periods": {
+        "ONE_TIME": "one-time",
+        "HOUR": "hour",
+        "SESSION": "session",
+        "MONTH": "month",
+        "YEAR": "year"
+      }
+    }
   },
   "sortableRows": {
     "pickedUp": "Picked up {title}, position {position} of {total}.",

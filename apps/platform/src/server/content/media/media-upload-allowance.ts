@@ -1,13 +1,12 @@
 import 'server-only';
 
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
+import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import { notFound } from 'next/navigation';
 
 export type TMediaUploadAllowance = {
   tenantId: string;
@@ -17,20 +16,16 @@ export type TMediaUploadAllowance = {
   remainingBytes: number;
 };
 
-export const resolveMediaUploadAllowance = async (
-  tenantId: string,
+export const loadMediaUploadAllowance = async (
+  { id, entitlements }: Pick<TPlatformTenant, 'id' | 'entitlements'>,
+  userId: string,
 ): Promise<TMediaUploadAllowance> => {
-  const { tenant, membership } = await requireContentEditor(tenantId);
-  if (tenant.isArchived) notFound();
-
-  const { mediaUploadBytes, mediaStorageBytes } = tenant.entitlements;
-  const usedBytes = await queries.contentAssets.sumContentAssetStorageBytes(
-    tenant.id,
-  );
+  const { mediaUploadBytes, mediaStorageBytes } = entitlements;
+  const usedBytes = await queries.contentAssets.sumContentAssetStorageBytes(id);
 
   return {
-    tenantId: tenant.id,
-    userId: membership.userId,
+    tenantId: id,
+    userId,
     uploadLimitBytes: mediaUploadBytes,
     storageLimitBytes: mediaStorageBytes,
     remainingBytes: Math.max(0, mediaStorageBytes - usedBytes),
