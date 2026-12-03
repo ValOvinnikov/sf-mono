@@ -1,4 +1,5 @@
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
@@ -44,6 +45,11 @@ export const mockLoadContentDraft = (
     loaded,
     referencedDocuments,
   }));
+
+export const MOCK_DRAFT_NOT_FOUND = {
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
+} as const;
 
 export const MOCK_TITLE_EDIT = createMockFaker(8417).string.alpha(1);
 export const MOCK_EDITED_LINK_DOCUMENT = mockLinkDocument({

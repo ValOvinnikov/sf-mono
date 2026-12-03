@@ -1,4 +1,3 @@
-import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_EDITOR_LOG,
@@ -6,6 +5,7 @@ import {
 } from '@platform/constants/content-editor';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
+import { MOCK_DRAFT_NOT_FOUND } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_NEXT_CONTENT_REVISION,
@@ -46,10 +46,6 @@ vi.mock('@shinefold/db', () => ({
 const MOCK_DOCUMENT = mockLinkDocument();
 const MOCK_CANDIDATE = mockReferenceCandidate();
 const MOCK_REFERENCED_DOCUMENTS = { [MOCK_CANDIDATE.id]: MOCK_CANDIDATE };
-const MOCK_DRAFT_NOT_FOUND = {
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
-};
 const MOCK_UNKNOWN_SECTION = createMockFaker(8417).lorem.word();
 const { getContentDocument, listContentDocumentRows } = vi.mocked(
   queries.contentDocuments,

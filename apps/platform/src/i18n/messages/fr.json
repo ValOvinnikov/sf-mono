@@ -3259,6 +3259,18 @@
         "redirects": "cette redirection",
         "site-details": "ces détails du site",
         "other": "cet élément"
+      },
+      "trashed": {
+        "pages": "Cette page a été placée dans la corbeille.",
+        "posts": "Cet article a été placé dans la corbeille.",
+        "topics": "Ce sujet a été placé dans la corbeille.",
+        "tags": "Ce mot-clé a été placé dans la corbeille.",
+        "people": "Cette personne a été placée dans la corbeille.",
+        "reusable-blocks": "Ce bloc a été placé dans la corbeille.",
+        "links": "Ce lien a été placé dans la corbeille.",
+        "redirects": "Cette redirection a été placée dans la corbeille.",
+        "site-details": "Ces détails du site ont été placés dans la corbeille.",
+        "other": "Cet élément a été placé dans la corbeille."
       }
     },
     "media": {

@@ -5,22 +5,17 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { AlertDialogShell } from '@platform/components/shared/alert-dialog-shell';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import type { TReloadedContentDocument } from '@platform/server/content/load-content-draft-action';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 
 import { ChangedElsewhereTitle } from './components/changed-elsewhere-title/changed-elsewhere-title';
 import {
-  type TChangedElsewhereActions,
+  type TChangedElsewhereChoice,
   useChangedElsewhereChoice,
 } from './use-changed-elsewhere-choice';
 
-export type TChangedElsewhereDialogProps = TChangedElsewhereActions & {
-  onLoaded: (reloaded: TReloadedContentDocument) => void;
-};
-
 export const ChangedElsewhereDialog = (
-  choiceOptions: TChangedElsewhereDialogProps,
+  choiceOptions: TChangedElsewhereChoice,
 ) => {
   const t = useTranslations('contentEditor.changedElsewhere');
   const {

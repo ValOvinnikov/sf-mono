@@ -116,6 +116,7 @@ export const ContentEditorView = ({
         <ChangedElsewhereDialog
           loadDraft={actions.loadDraft}
           createContent={actions.createContent}
+          listHref={back.href}
           onLoaded={setReloaded}
         />
       </PageStack>

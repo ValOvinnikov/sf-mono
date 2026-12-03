@@ -1,6 +1,6 @@
 'use client';
 
-import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
+import { changedElsewhereSection } from '@platform/components/features/content-editor/changed-elsewhere-dialog/changed-elsewhere-section';
 import type { TReasonValues } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { useFormatter, useTranslations } from 'next-intl';
@@ -19,7 +19,7 @@ export const ChangedElsewhereTitle = ({
   const format = useFormatter();
   const [openedAt] = useState(Date.now);
   const values = {
-    thing: t(`things.${contentSectionOfType(typeName) ?? 'other'}`),
+    thing: t(`things.${changedElsewhereSection(typeName)}`),
     time: format.relativeTime(new Date(savedAt ?? openedAt), openedAt),
   };
 

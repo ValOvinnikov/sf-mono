@@ -3259,6 +3259,18 @@
         "redirects": "this redirect",
         "site-details": "these site details",
         "other": "this item"
+      },
+      "trashed": {
+        "pages": "This page was moved to the trash.",
+        "posts": "This post was moved to the trash.",
+        "topics": "This topic was moved to the trash.",
+        "tags": "This tag was moved to the trash.",
+        "people": "This person was moved to the trash.",
+        "reusable-blocks": "This block was moved to the trash.",
+        "links": "This link was moved to the trash.",
+        "redirects": "This redirect was moved to the trash.",
+        "site-details": "These site details were moved to the trash.",
+        "other": "This item was moved to the trash."
       }
     },
     "media": {

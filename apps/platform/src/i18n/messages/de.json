@@ -3259,6 +3259,18 @@
         "redirects": "diese Weiterleitung",
         "site-details": "diese Website-Details",
         "other": "diesen Eintrag"
+      },
+      "trashed": {
+        "pages": "Diese Seite wurde in den Papierkorb verschoben.",
+        "posts": "Dieser Beitrag wurde in den Papierkorb verschoben.",
+        "topics": "Dieses Thema wurde in den Papierkorb verschoben.",
+        "tags": "Dieses Schlagwort wurde in den Papierkorb verschoben.",
+        "people": "Diese Person wurde in den Papierkorb verschoben.",
+        "reusable-blocks": "Dieser Baustein wurde in den Papierkorb verschoben.",
+        "links": "Dieser Link wurde in den Papierkorb verschoben.",
+        "redirects": "Diese Weiterleitung wurde in den Papierkorb verschoben.",
+        "site-details": "Diese Website-Details wurden in den Papierkorb verschoben.",
+        "other": "Dieser Eintrag wurde in den Papierkorb verschoben."
       }
     },
     "media": {

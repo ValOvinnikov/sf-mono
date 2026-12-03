@@ -386,10 +386,15 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   revision; the route then refreshes so a page editor's modules, addresses and
   template sections follow. A failed load shows "Couldn't load their version.
   Try again."
+- When the load is refused as not found, someone moved the document to the
+  trash (a document leaves the editor no other way), so the editor returns to
+  its list (`back.href`) with an info toast from
+  `contentEditor.changedElsewhere.trashed`: "This {type} was moved to the
+  trash.", one sentence per section so each language can inflect it.
 - "Keep mine as a copy" (secondary) calls `createContentDocumentAction` with
   the type and the person's edits: it saves them as a new draft through
   `duplicateContentDocument`, so the address (and a post's publish date and
-  takeaways) is cleared, then opens the copy's editor. The original keeps the
+  takeaways) is cleared, then opens the copy's editor under the list's path. The original keeps the
   other person's content.
 - A singleton or one-per-language type (`isPermanentContentType`) offers only
   "Load their version", with the description's last clause dropped.

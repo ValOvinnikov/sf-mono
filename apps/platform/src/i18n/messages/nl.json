@@ -3259,6 +3259,18 @@
         "redirects": "deze doorverwijzing",
         "site-details": "deze websitegegevens",
         "other": "dit item"
+      },
+      "trashed": {
+        "pages": "Deze pagina is naar de prullenbak verplaatst.",
+        "posts": "Dit bericht is naar de prullenbak verplaatst.",
+        "topics": "Dit onderwerp is naar de prullenbak verplaatst.",
+        "tags": "Deze tag is naar de prullenbak verplaatst.",
+        "people": "Deze persoon is naar de prullenbak verplaatst.",
+        "reusable-blocks": "Dit blok is naar de prullenbak verplaatst.",
+        "links": "Deze link is naar de prullenbak verplaatst.",
+        "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
+        "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
+        "other": "Dit item is naar de prullenbak verplaatst."
       }
     },
     "media": {

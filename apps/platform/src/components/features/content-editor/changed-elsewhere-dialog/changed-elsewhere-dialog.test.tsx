@@ -9,6 +9,7 @@ import { usePathname, useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import {
+  MOCK_DRAFT_NOT_FOUND,
   MOCK_EDITED_LINK_DOCUMENT,
   MOCK_TITLE_EDIT,
   mockContentEditorDocument,
@@ -76,6 +77,7 @@ const COPY_PATH = contentEditorRoutes.dashboardContentDocument(
   CONTENT_SECTION.LINKS,
   MOCK_NEW_DOCUMENT_ID,
 );
+const LIST_PATH = contentEditorRoutes.dashboardContent(CONTENT_SECTION.LINKS);
 const { push } = vi.mocked(useRouter)();
 
 const changedElsewhere = (
@@ -190,14 +192,28 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
       await waitFor(() => expect(push).toHaveBeenCalledWith(COPY_PATH));
     });
 
+    const clickLoadTheirs = async () => {
+      const loadTheirs = within(dialog).getByRole('button', {
+        name: COPY.loadTheirs,
+      });
+      await user.click(loadTheirs);
+    };
+
+    it('returns to the list when their version was moved to the trash', async () => {
+      loadDraft.mockResolvedValueOnce(MOCK_DRAFT_NOT_FOUND);
+
+      await clickLoadTheirs();
+
+      const toast = await screen.findByText(COPY.trashed.links);
+      expect(toast).toBeVisible();
+      expect(push).toHaveBeenCalledExactlyOnceWith(LIST_PATH);
+    });
+
     describe('then Load their version', () => {
       let titleInput: HTMLElement;
 
       beforeEach(async () => {
-        const loadTheirs = within(dialog).getByRole('button', {
-          name: COPY.loadTheirs,
-        });
-        await user.click(loadTheirs);
+        await clickLoadTheirs();
         titleInput = await screen.findByDisplayValue(MOCK_THEIR_TITLE);
       });
 
