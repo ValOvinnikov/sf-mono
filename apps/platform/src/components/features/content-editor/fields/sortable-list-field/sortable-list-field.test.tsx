@@ -6,6 +6,10 @@ import {
   mockPersonDocument,
   mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
+import {
+  buttonNamed,
+  listRowTitles,
+} from '@platform/testing/content-editor/list-rows';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, within } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
@@ -40,16 +44,9 @@ const renderList = (
     document: mockPersonDocument({ socialLinks }),
   });
 
-const rowTitles = () =>
-  within(screen.getByRole('list'))
-    .getAllByRole('listitem')
-    .map((row) => within(row).getAllByText(/./)[0]?.textContent);
-
 const MOVE_DOWN_KEY = 'sortableRows.moveDown';
 const REORDER_KEY = 'sortableRows.reorder';
 const MOVE_UP_KEY = 'sortableRows.moveUp';
-
-const button = (name: string) => screen.getByRole('button', { name });
 
 beforeEach(() => {
   user = userEvent.setup();
@@ -62,7 +59,7 @@ describe(`<${SortableListField.name}/>`, () => {
     });
 
     it('shows each member as a row titled from its fields', () => {
-      expect(rowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
+      expect(listRowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
     });
 
     it('opens a member in place and folds it again', async () => {
@@ -84,23 +81,23 @@ describe(`<${SortableListField.name}/>`, () => {
     });
 
     it('appends a new member open, and removes it', async () => {
-      const add = button(
+      const add = buttonNamed(
         t('sortableListField.add', { item: socialProfile.title }),
       );
 
       await user.click(add);
       const form = screen.getByRole('group', { name: socialProfile.title });
 
-      expect(rowTitles()).toEqual([
+      expect(listRowTitles()).toEqual([
         MOCK_FIRST,
         MOCK_SECOND,
         socialProfile.title,
       ]);
       expect(form).toBeInTheDocument();
 
-      await user.click(button(listCopy.remove));
+      await user.click(buttonNamed(listCopy.remove));
 
-      expect(rowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
+      expect(listRowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
     });
 
     describe('when the first row is picked up with the keyboard', () => {
@@ -108,7 +105,7 @@ describe(`<${SortableListField.name}/>`, () => {
 
       beforeEach(async () => {
         status = screen.getByTestId(LIVE_REGION_TEST_ID);
-        button(t(REORDER_KEY, { title: MOCK_FIRST })).focus();
+        buttonNamed(t(REORDER_KEY, { title: MOCK_FIRST })).focus();
         await user.keyboard(USER_EVENT_KEY.ENTER);
       });
 
@@ -130,7 +127,7 @@ describe(`<${SortableListField.name}/>`, () => {
         expect(status).toHaveTextContent(
           t('sortableRows.dropped', MOCK_FIRST_SECOND),
         );
-        expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
+        expect(listRowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
       });
 
       it('puts the row back on Escape', async () => {
@@ -138,34 +135,38 @@ describe(`<${SortableListField.name}/>`, () => {
           `${USER_EVENT_KEY.ARROW_DOWN}${USER_EVENT_KEY.ESCAPE}`,
         );
 
-        expect(rowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
+        expect(listRowTitles()).toEqual([MOCK_FIRST, MOCK_SECOND]);
         expect(status).toHaveTextContent(messages.sortableRows.cancelled);
-        expect(button(t(REORDER_KEY, { title: MOCK_FIRST }))).toHaveFocus();
+        expect(
+          buttonNamed(t(REORDER_KEY, { title: MOCK_FIRST })),
+        ).toHaveFocus();
       });
     });
 
     it('locks Move up on the first row and Move down on the last', () => {
-      const firstUp = button(t(MOVE_UP_KEY, { title: MOCK_FIRST }));
-      const lastDown = button(t(MOVE_DOWN_KEY, { title: MOCK_SECOND }));
+      const firstUp = buttonNamed(t(MOVE_UP_KEY, { title: MOCK_FIRST }));
+      const lastDown = buttonNamed(t(MOVE_DOWN_KEY, { title: MOCK_SECOND }));
 
       expect(firstUp).toBeDisabled();
       expect(lastDown).toBeDisabled();
     });
 
     it('moves a row down with Move down', async () => {
-      const firstDown = button(t(MOVE_DOWN_KEY, { title: MOCK_FIRST }));
+      const firstDown = buttonNamed(t(MOVE_DOWN_KEY, { title: MOCK_FIRST }));
 
       await user.click(firstDown);
 
-      expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
-      expect(button(t(MOVE_UP_KEY, { title: MOCK_FIRST }))).toHaveFocus();
+      expect(listRowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
+      expect(buttonNamed(t(MOVE_UP_KEY, { title: MOCK_FIRST }))).toHaveFocus();
     });
 
     it('keeps focus on the moved row when Move up reaches the top', async () => {
-      await user.click(button(t(MOVE_UP_KEY, { title: MOCK_SECOND })));
+      await user.click(buttonNamed(t(MOVE_UP_KEY, { title: MOCK_SECOND })));
 
-      expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
-      expect(button(t(MOVE_DOWN_KEY, { title: MOCK_SECOND }))).toHaveFocus();
+      expect(listRowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
+      expect(
+        buttonNamed(t(MOVE_DOWN_KEY, { title: MOCK_SECOND })),
+      ).toHaveFocus();
     });
   });
 
@@ -176,9 +177,9 @@ describe(`<${SortableListField.name}/>`, () => {
       mockSocialProfile({ platform: SOCIAL_PLATFORMS.BLUESKY }),
     ]);
 
-    await user.click(button(t(MOVE_DOWN_KEY, { title: MOCK_FIRST })));
+    await user.click(buttonNamed(t(MOVE_DOWN_KEY, { title: MOCK_FIRST })));
 
-    expect(rowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
+    expect(listRowTitles()).toEqual([MOCK_SECOND, MOCK_FIRST]);
   });
 
   it('marks a member with a problem, and Fix opens it with the problem shown', async () => {
@@ -188,7 +189,7 @@ describe(`<${SortableListField.name}/>`, () => {
 
     expect(rowProblem).toBeInTheDocument();
 
-    await user.click(button(listCopy.fix));
+    await user.click(buttonNamed(listCopy.fix));
     const form = screen.getByRole('group', { name: socialProfile.title });
     const fieldProblem = within(form).getByText(REQUIRED);
 

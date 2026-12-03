@@ -93,7 +93,7 @@ const renderView = customRender(ContentEditorView, {
   },
   context: MOCK_CONTENT_MODEL_CONTEXT,
   references: mockContentReferences(),
-  siteAddress: MOCK_TENANT_DOMAIN,
+  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
   archivedAt: undefined,
 });
 

@@ -11,7 +11,7 @@ import type {
   TReferencedDocuments,
 } from '@platform/utils/reference-candidate/reference-candidate';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type { TCurrency, TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   type TContentModelContext,
   type TContentPath,
@@ -42,13 +42,18 @@ export type TContentReferences = {
   documents: TReferencedDocuments;
 };
 
+export type TContentEditorSite = {
+  address: string;
+  currency: TMaybeUndefined<TCurrency>;
+};
+
 type TContentDocumentFormContext = {
   document: TContentDocument;
   references: TContentReferences;
   rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
-  siteAddress: string;
+  site: TContentEditorSite;
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
@@ -72,7 +77,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
-  siteAddress: string;
+  site: TContentEditorSite;
   archivedNoticeId?: string;
 };
 
@@ -81,7 +86,7 @@ export const ContentDocumentFormProvider = ({
   actions: { saveDraft, publishContent },
   context,
   references: { tenantId, documents: initialReferences },
-  siteAddress,
+  site,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
@@ -118,7 +123,7 @@ export const ContentDocumentFormProvider = ({
       })),
     context,
     language,
-    siteAddress,
+    site,
     problems,
     archivedNoticeId,
     setFieldValue: (steps, fieldValue) => {

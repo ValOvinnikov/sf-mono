@@ -3885,6 +3885,188 @@
       "REDIRECT_SITE_PATH": "Vul een adres op deze site in dat met / begint.",
       "REDIRECT_DESTINATION_DIFFERS": "Stuur bezoekers naar een ander adres dan waar ze begonnen."
     },
+    "pricingTier": {
+      "title": "Prijspakket",
+      "fields": {
+        "name": {
+          "label": "Naam"
+        },
+        "description": {
+          "label": "Omschrijving"
+        },
+        "platformPlan": {
+          "label": "Gekoppeld abonnement",
+          "help": "Toont de actuele prijs van dit platformabonnement in plaats van de prijzen die je invoert.",
+          "options": {
+            "STARTER": "Starter",
+            "GROWTH": "Growth"
+          }
+        },
+        "platformPlanInterval": {
+          "label": "Facturering",
+          "options": {
+            "MONTH": "Maandelijks",
+            "YEAR": "Jaarlijks",
+            "MONTH_AND_YEAR": "Maandelijks en jaarlijks"
+          }
+        },
+        "prices": {
+          "label": "Prijzen"
+        },
+        "priceLabel": {
+          "label": "Prijstekst",
+          "help": "Wordt getoond in plaats van een prijs, zoals ‘Gratis’ of ‘Neem contact op’."
+        },
+        "features": {
+          "label": "Kenmerken"
+        },
+        "ctaButtons": {
+          "label": "Knoppen"
+        },
+        "highlightLabel": {
+          "label": "Uitgelicht-label",
+          "help": "Licht dit pakket uit met een kort label, zoals ‘Populairst’. Licht hooguit één pakket uit."
+        },
+        "footnote": {
+          "label": "Voetnoot"
+        }
+      }
+    },
+    "pricingPrice": {
+      "title": "Prijs",
+      "fields": {
+        "period": {
+          "label": "Periode",
+          "options": {
+            "ONE_TIME": "Eenmalig",
+            "HOUR": "Per uur",
+            "SESSION": "Per sessie",
+            "MONTH": "Per maand",
+            "YEAR": "Per jaar"
+          }
+        },
+        "amount": {
+          "label": "Bedrag"
+        },
+        "compareAtAmount": {
+          "label": "Eerdere prijs",
+          "help": "Wordt doorgestreept naast de prijs getoond."
+        },
+        "isStartingAt": {
+          "label": "Vanaf-prijs",
+          "help": "Toont ‘Vanaf’ voor de prijs."
+        }
+      }
+    },
+    "pricingFeature": {
+      "title": "Kenmerk",
+      "fields": {
+        "text": {
+          "label": "Tekst"
+        }
+      }
+    },
+    "ctaButton": {
+      "title": "Knop",
+      "fields": {
+        "variant": {
+          "label": "Stijl",
+          "options": {
+            "PRIMARY": "Primair",
+            "SECONDARY": "Secundair"
+          }
+        },
+        "appearance": {
+          "label": "Vorm",
+          "options": {
+            "CONTAINED": "Knop",
+            "INLINE": "Tekstlink"
+          }
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "timelineItem": {
+      "title": "Tijdlijnstap",
+      "fields": {
+        "marker": {
+          "label": "Markering",
+          "help": "Een korte markering voor deze stap, zoals een jaartal."
+        },
+        "heading": {
+          "label": "Kop"
+        },
+        "body": {
+          "label": "Tekst"
+        }
+      }
+    },
+    "stat": {
+      "title": "Cijfer",
+      "fields": {
+        "value": {
+          "label": "Waarde",
+          "help": "Het cijfer zelf, zoals ‘98%’."
+        },
+        "label": {
+          "label": "Label"
+        },
+        "description": {
+          "label": "Omschrijving"
+        }
+      }
+    },
+    "logoItem": {
+      "title": "Logo",
+      "fields": {
+        "name": {
+          "label": "Naam"
+        },
+        "image": {
+          "label": "Logo"
+        },
+        "imageDark": {
+          "label": "Logo op donker"
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "module_pricing": {
+      "title": "Prijzen",
+      "fields": {
+        "tiers": {
+          "label": "Pakketten"
+        }
+      }
+    },
+    "module_timeline": {
+      "title": "Tijdlijn",
+      "fields": {
+        "items": {
+          "label": "Stappen"
+        }
+      }
+    },
+    "module_stats": {
+      "title": "Cijfers",
+      "fields": {
+        "stats": {
+          "label": "Cijfers"
+        }
+      }
+    },
+    "module_logoWall": {
+      "title": "Logowand",
+      "fields": {
+        "logos": {
+          "label": "Logo’s"
+        }
+      }
+    },
     "template_post": {
       "title": "Berichtsjabloon"
     },
@@ -3911,7 +4093,29 @@
     "add": "{item} toevoegen",
     "addUnder": "Item toevoegen onder {title}",
     "fix": "Herstellen",
-    "addLimit": "Je kunt er maximaal {max} toevoegen."
+    "addLimit": "Je kunt er maximaal {max} toevoegen.",
+    "addTier": "Pakket toevoegen",
+    "addPrice": "Prijs toevoegen",
+    "addFeature": "Kenmerk toevoegen",
+    "addItem": "Stap toevoegen",
+    "addStat": "Cijfer toevoegen",
+    "addLogo": "Logo toevoegen",
+    "rowSummary": {
+      "highlighted": "Uitgelicht",
+      "startingAt": "Vanaf {price}",
+      "pricePerPeriod": "{price} / {period}",
+      "untitledTier": "Naamloos pakket",
+      "untitledItem": "Naamloze stap",
+      "untitledStat": "Naamloos cijfer",
+      "untitledLogo": "Naamloos logo",
+      "periods": {
+        "ONE_TIME": "eenmalig",
+        "HOUR": "uur",
+        "SESSION": "sessie",
+        "MONTH": "maand",
+        "YEAR": "jaar"
+      }
+    }
   },
   "sortableRows": {
     "pickedUp": "{title} opgepakt, positie {position} van {total}.",
