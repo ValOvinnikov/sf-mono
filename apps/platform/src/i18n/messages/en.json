@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Confirmed",
       "columnActions": "Actions",
       "showing": "Showing {from, number}–{to, number} of {count, number}",
-      "showingShort": "{from, number}–{to, number} of {count, number}",
-      "confirmedOn": "Confirmed {date}",
+      "confirmedOn": "<label>Confirmed</label> {date}",
       "emailUnavailable": "Email unavailable"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "No email on file",
       "joined": "Joined <time>{date}</time>",
       "joinedToday": "Joined <time>today</time>",
-      "joinedWithRole": "Joined <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "Joined <time>today</time> · {role}",
       "noEditorsNoFreeSeats": "No editors yet. Every free seat is held by a pending invite.",
       "noEditors": "No editors yet. Invite up to {free, plural, one {# person} other {# people}} to write and publish in Studio with you."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# invite} other {# invites}}",
       "invited": "Invited <time>{date}</time> · hasn't joined yet",
       "invitedToday": "Invited <time>today</time> · hasn't joined yet",
-      "invitedWithRole": "Invited <time>{date}</time> · hasn't joined yet · {role}",
-      "invitedTodayWithRole": "Invited <time>today</time> · hasn't joined yet · {role}",
       "studioAccess": "Starts once they join"
     },
     "studioAccess": {

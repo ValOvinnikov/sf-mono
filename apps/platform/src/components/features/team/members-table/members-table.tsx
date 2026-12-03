@@ -37,10 +37,6 @@ export const MembersTable = ({ tenantId, team }: TMembersTableProps) => {
       isStacked={true}
       renderRow={(member) => {
         const { membershipId, email, role, joinedAt, isJoinedToday } = member;
-        const values = {
-          ...richDate(joinedAt, locale),
-          role: tRole(role),
-        };
 
         return (
           <DataTableShell.Row key={membershipId}>
@@ -51,11 +47,7 @@ export const MembersTable = ({ tenantId, team }: TMembersTableProps) => {
                 isYou={member.isYou}
                 detail={t.rich(
                   isJoinedToday ? 'joinedToday' : 'joined',
-                  values,
-                )}
-                stackedDetail={t.rich(
-                  isJoinedToday ? 'joinedTodayWithRole' : 'joinedWithRole',
-                  values,
+                  richDate(joinedAt, locale),
                 )}
               />
             </DataTableShell.Cell>

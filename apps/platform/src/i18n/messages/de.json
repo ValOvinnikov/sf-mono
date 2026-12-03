@@ -2660,8 +2660,7 @@
       "columnConfirmed": "Bestätigt",
       "columnActions": "Aktionen",
       "showing": "{from, number}–{to, number} von {count, number} angezeigt",
-      "showingShort": "{from, number}–{to, number} von {count, number}",
-      "confirmedOn": "Bestätigt am {date}",
+      "confirmedOn": "<label>Bestätigt am</label> {date}",
       "emailUnavailable": "E-Mail-Adresse nicht verfügbar"
     },
     "remove": {
@@ -2981,8 +2980,6 @@
       "noEmail": "Keine E-Mail-Adresse hinterlegt",
       "joined": "Beigetreten am <time>{date}</time>",
       "joinedToday": "<time>Heute</time> beigetreten",
-      "joinedWithRole": "Beigetreten am <time>{date}</time> · {role}",
-      "joinedTodayWithRole": "<time>Heute</time> beigetreten · {role}",
       "noEditorsNoFreeSeats": "Noch keine Redakteure. Jeder freie Platz ist durch eine offene Einladung belegt.",
       "noEditors": "Noch keine Redakteure. Laden Sie bis zu {free, plural, one {# Person} other {# Personen}} ein, die mit Ihnen in Studio schreiben und veröffentlichen."
     },
@@ -2992,8 +2989,6 @@
       "count": "{count, plural, one {# Einladung} other {# Einladungen}}",
       "invited": "Eingeladen am <time>{date}</time> · noch nicht beigetreten",
       "invitedToday": "<time>Heute</time> eingeladen · noch nicht beigetreten",
-      "invitedWithRole": "Eingeladen am <time>{date}</time> · noch nicht beigetreten · {role}",
-      "invitedTodayWithRole": "<time>Heute</time> eingeladen · noch nicht beigetreten · {role}",
       "studioAccess": "Beginnt mit dem Beitritt"
     },
     "studioAccess": {
