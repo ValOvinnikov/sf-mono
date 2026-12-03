@@ -114,10 +114,8 @@ export const useDraftAutosave = ({
       const running = inFlightRef.current;
       return run(running ? ((await running).revision ?? revision) : revision);
     },
-    adoptUnpublished: (unpublishedRevision: number) => {
-      outcome.adoptRevision(unpublishedRevision);
-      timer.schedule();
-    },
+    adoptRevision: outcome.adoptRevision,
+    resumeSaving: timer.schedule,
     noteChangedElsewhere: outcome.noteChangedElsewhere,
     hasChangedElsewhere: outcome.hasChangedElsewhere,
   };

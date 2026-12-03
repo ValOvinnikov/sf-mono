@@ -3389,7 +3389,8 @@
         "title": "Je wijzigingen in ‘{title}’ verwerpen?",
         "description": "Het gaat terug naar wat lezers nu zien. Dit kan niet ongedaan worden gemaakt.",
         "done": "Wijzigingen verworpen.",
-        "failed": "Je wijzigingen verwerpen mislukt. Probeer het opnieuw."
+        "failed": "Je wijzigingen verwerpen mislukt. Probeer het opnieuw.",
+        "reloadFailed": "Wijzigingen verworpen, maar de pagina kon niet opnieuw laden. Vernieuw om te zien wat lezers zien."
       }
     },
     "openPreview": "Voorbeeld openen"

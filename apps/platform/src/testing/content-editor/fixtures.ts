@@ -84,6 +84,11 @@ export const mockLinkDocument = (
   ...overrides,
 });
 
+export const mockSiteDetailsDocument = (): TContentDocument => ({
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: 'settings_site',
+});
+
 export const mockFeatureDocument = (): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: 'block_feature',

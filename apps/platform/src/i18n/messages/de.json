@@ -3389,7 +3389,8 @@
         "title": "Deine Änderungen an „{title}“ verwerfen?",
         "description": "Es wird auf das zurückgesetzt, was Leser jetzt sehen. Das lässt sich nicht rückgängig machen.",
         "done": "Änderungen verworfen.",
-        "failed": "Deine Änderungen konnten nicht verworfen werden. Versuche es erneut."
+        "failed": "Deine Änderungen konnten nicht verworfen werden. Versuche es erneut.",
+        "reloadFailed": "Änderungen verworfen, aber die Seite konnte nicht neu geladen werden. Aktualisiere sie, um zu sehen, was Leser sehen."
       }
     },
     "openPreview": "Vorschau öffnen"

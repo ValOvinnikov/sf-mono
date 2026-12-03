@@ -1,19 +1,18 @@
 'use server';
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { queries } from '@shinefold/db';
 
-import type {
-  TRevertContentInput,
-  TRevertContentResult,
-} from './revert-content-result';
+import type { TContentRevisionInput } from './admit-content-revision-action';
+import type { TRevertContentResult } from './revert-content-result';
 import { runContentRevert } from './run-content-revert';
 
 export const discardContentChangesAction = async (
   tenantId: string,
-  section: string,
+  section: TEditableContentSection,
   documentId: string,
-  input: TRevertContentInput,
+  input: TContentRevisionInput,
 ): Promise<TRevertContentResult> =>
   runContentRevert({
     tenantId,

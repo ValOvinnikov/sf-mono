@@ -12,13 +12,13 @@ import { DraftSaveStatus } from './components/draft-save-status/draft-save-statu
 import { editorHeaderActionsVariants } from './editor-header-actions-variants';
 
 export type TEditorHeaderActionsProps = {
-  actions: Omit<TMoreActionsProps, 'listHref'>;
+  actions: Pick<TMoreActionsProps, 'moveToTrash' | 'revert'>;
   listHref: string;
   preview?: ReactNode;
 };
 
 export const EditorHeaderActions = ({
-  actions,
+  actions: { moveToTrash, revert },
   listHref,
   preview,
 }: TEditorHeaderActionsProps) => {
@@ -29,7 +29,13 @@ export const EditorHeaderActions = ({
     <>
       <DraftSaveStatus />
       {preview}
-      {!readOnlyNoticeId && <MoreActions {...actions} listHref={listHref} />}
+      {!readOnlyNoticeId && (
+        <MoreActions
+          moveToTrash={moveToTrash}
+          revert={revert}
+          listHref={listHref}
+        />
+      )}
       <div className={desktopOnly()}>
         <PublishAction />
       </div>

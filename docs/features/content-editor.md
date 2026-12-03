@@ -473,8 +473,10 @@ editor (an archived site, an automatic redirect) shows none.
   pending automatic save, waits for one in flight, and calls the action at the
   revision the editor read.
 - `unpublishContentAction` and `discardContentChangesAction`
-  (`server/content/`) share `runContentRevert`: they re-check the editor,
-  refuse an archived site, a document outside the section (`NOT_FOUND`) and,
+  (`server/content/`) share `runContentRevert`. Like `publishContentAction`,
+  it admits through `admitContentRevisionAction` and `findSectionDocument`
+  (`admit-content-revision-action.ts`): they re-check the editor, refuse an
+  archived site and a document outside the section (`NOT_FOUND`); it also refuses,
   for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
   `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
   Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
@@ -487,8 +489,11 @@ editor (an archived site, an automatic redirect) shows none.
   `toast.success` "Unpublished."
 - Discard reloads the document (`loadContentDraftAction`, through the editor
   provider's `useReloadEditorDocument`), so the form shows the published
-  content under the Published badge. `toast.success` "Changes discarded."
-- Any other failure closes the dialog with `toast.error` "Couldn't unpublish.
+  content under the Published badge. `toast.success` "Changes discarded."; if
+  the reload fails, `toast.error` says the changes were discarded and asks for a
+  refresh.
+- A revert that does not succeed resumes the cancelled save. Any other failure
+  closes the dialog with `toast.error` "Couldn't unpublish.
   Try again." or "Couldn't discard your changes. Try again."
 
 ### Changed elsewhere

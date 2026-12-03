@@ -1,4 +1,7 @@
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  type TDocumentRevertActions,
+  useContentDocumentForm,
+} from '@platform/components/features/content-editor/content-document-form';
 import { useReloadEditorDocument } from '@platform/components/features/content-editor/editor-document-provider';
 import {
   CONTENT_REVERT,
@@ -6,7 +9,7 @@ import {
   type TContentRevert,
 } from '@platform/constants/content-revert';
 import { useToast } from '@platform/context/toast-provider';
-import type { TDocumentRevertActions } from '@platform/server/content/revert-content-result';
+import type { TRevertContentResult } from '@platform/server/content/revert-content-result';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { okResult } from '@shinefold/utils/result';
@@ -16,7 +19,7 @@ import { useState } from 'react';
 export const useDocumentRevert = ({
   unpublish,
   discardChanges,
-}: Partial<TDocumentRevertActions>) => {
+}: TDocumentRevertActions) => {
   const t = useTranslations('contentEditor.revert');
   const toast = useToast();
   const reload = useReloadEditorDocument();
@@ -25,38 +28,43 @@ export const useDocumentRevert = ({
     CONTENT_REVERT.UNPUBLISH,
   );
 
-  const finish = async (revision: number) => {
-    if (revert === CONTENT_REVERT.UNPUBLISH) {
-      draftSave.adoptUnpublished(revision);
-      markUnpublished();
+  const finishUnpublish = (revision: number) => {
+    draftSave.adoptRevision(revision);
+    markUnpublished();
+    draftSave.resumeSaving();
+    toast.success({ message: t('UNPUBLISH.done') });
+  };
+
+  const finishDiscard = async () => {
+    if (await reload()) toast.success({ message: t('DISCARD.done') });
+    else toast.error({ message: t('DISCARD.reloadFailed') });
+  };
+
+  const fail = (result: TRevertContentResult) => {
+    draftSave.resumeSaving();
+    if (
+      isOutcomeRefused(result) &&
+      result.reason === CONTENT_REVERT_REFUSAL.CHANGED_ELSEWHERE
+    ) {
+      draftSave.noteChangedElsewhere(result.values ?? {});
     } else {
-      await reload();
+      toast.error({ message: t(`${revert}.failed`) });
     }
-    toast.success({ message: t(`${revert}.done`) });
   };
 
   return {
     revert,
     choose: setRevert,
     confirm: async () => {
-      const action =
-        revert === CONTENT_REVERT.UNPUBLISH ? unpublish : discardChanges;
-      if (!action) return okResult();
-
+      const isUnpublish = revert === CONTENT_REVERT.UNPUBLISH;
+      const action = isUnpublish ? unpublish : discardChanges;
       const result = await draftSave.runInsteadOfSave((revision) =>
         settleAction(action({ revision })),
       );
 
-      if (isOutcomeSuccess(result)) {
-        await finish(result.revision);
-      } else if (
-        isOutcomeRefused(result) &&
-        result.reason === CONTENT_REVERT_REFUSAL.CHANGED_ELSEWHERE
-      ) {
-        draftSave.noteChangedElsewhere(result.values ?? {});
-      } else {
-        toast.error({ message: t(`${revert}.failed`) });
-      }
+      if (!isOutcomeSuccess(result)) fail(result);
+      else if (isUnpublish) finishUnpublish(result.revision);
+      else await finishDiscard();
 
       return okResult();
     },

@@ -12,13 +12,13 @@ import {
   mockLoadContentDraft,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
-  MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
   mockLinkDocument,
   mockRevertContent,
+  mockSiteDetailsDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -34,10 +34,6 @@ const STATUS = messages.contentEditor.status;
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const UNPUBLISH_NAME = { name: UNPUBLISH.action };
 const DISCARD_NAME = { name: DISCARD.action };
-const MOCK_SITE_DETAILS: TContentDocument = {
-  _id: MOCK_CONTENT_DOCUMENT_ID,
-  _type: 'settings_site',
-};
 const MOCK_READER_DOCUMENT = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
@@ -58,8 +54,7 @@ describe(`<${MoreActions.name}/>`, () => {
       actions: {
         ...MOCK_VIEW_PROPS.actions,
         loadDraft,
-        unpublish,
-        discardChanges,
+        revert: { unpublish, discardChanges },
       },
     });
 
@@ -117,7 +112,7 @@ describe(`<${MoreActions.name}/>`, () => {
   });
 
   it('offers only Discard changes for a document that exists once', async () => {
-    setup(CONTENT_DOCUMENT_STATUS.CHANGED, MOCK_SITE_DETAILS);
+    setup(CONTENT_DOCUMENT_STATUS.CHANGED, mockSiteDetailsDocument());
 
     const offered = await openMenu();
 
@@ -168,6 +163,16 @@ describe(`<${MoreActions.name}/>`, () => {
       expect(badge).toBeInTheDocument();
       expect(title).toHaveValue(MOCK_PERSON_NAME);
     });
+  });
+
+  it('says the page could not reload when discarding cannot show the result', async () => {
+    loadDraft.mockResolvedValueOnce({ outcome: ACTION_OUTCOME.SERVER_ERROR });
+    setup(CONTENT_DOCUMENT_STATUS.CHANGED);
+
+    await confirm(DISCARD_NAME);
+    const toast = await screen.findByText(DISCARD.reloadFailed);
+
+    expect(toast).toBeVisible();
   });
 
   it('changes nothing when the dialog is cancelled', async () => {

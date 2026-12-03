@@ -1,13 +1,15 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  type TDocumentRevertActions,
+  useContentDocumentForm,
+} from '@platform/components/features/content-editor/content-document-form';
 import { DocumentActionsMenu } from '@platform/components/features/content-editor/more-actions/components/document-actions-menu/document-actions-menu';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
-import type { TDocumentRevertActions } from '@platform/server/content/revert-content-result';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -16,15 +18,16 @@ import { isTruthy } from 'remeda';
 
 import { useDocumentRevert } from './use-document-revert';
 
-export type TMoreActionsProps = Partial<TDocumentRevertActions> & {
+export type TMoreActionsProps = {
   moveToTrash?: () => Promise<TContentTrashResult>;
+  revert: TDocumentRevertActions;
   listHref: string;
 };
 
 export const MoreActions = ({
   moveToTrash,
+  revert: revertActions,
   listHref,
-  ...revertActions
 }: TMoreActionsProps) => {
   const t = useTranslations('contentTrash');
   const tRevert = useTranslations('contentEditor.revert');
@@ -34,13 +37,10 @@ export const MoreActions = ({
   const { revert, choose, confirm } = useDocumentRevert(revertActions);
   const isPermanent = isPermanentContentType(document._type);
   const reverts = [
-    revertActions.unpublish &&
-      !isPermanent &&
+    !isPermanent &&
       status !== CONTENT_DOCUMENT_STATUS.DRAFT &&
       CONTENT_REVERT.UNPUBLISH,
-    revertActions.discardChanges &&
-      status === CONTENT_DOCUMENT_STATUS.CHANGED &&
-      CONTENT_REVERT.DISCARD,
+    status === CONTENT_DOCUMENT_STATUS.CHANGED && CONTENT_REVERT.DISCARD,
   ].filter(isTruthy);
   const deletion =
     moveToTrash && !isPermanent

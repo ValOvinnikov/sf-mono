@@ -94,16 +94,13 @@ describe(useDraftAutosave, () => {
 
   describe('running an action in place of a pending save', () => {
     const run = vi.fn(async (atRevision: number) => atRevision);
-    let adoptUnpublished: () => Promise<void>;
+    let draftSave: { current: ReturnType<typeof useDraftAutosave> };
 
     beforeEach(async () => {
       const { result, change } = setup(true);
+      draftSave = result;
       change(MOCK_EDITED_LINK_DOCUMENT);
       await act(() => result.current.runInsteadOfSave(run));
-      adoptUnpublished = async () => {
-        act(() => result.current.adoptUnpublished(MOCK_NEXT_CONTENT_REVISION));
-        await waitOutSaveDelay();
-      };
     });
 
     it('cancels the save and runs at the revision it read', async () => {
@@ -113,8 +110,22 @@ describe(useDraftAutosave, () => {
       expect(saveDraft).not.toHaveBeenCalled();
     });
 
-    it('saves the edit at the revision unpublishing returned', async () => {
-      await adoptUnpublished();
+    it('saves the cancelled edit once saving resumes', async () => {
+      act(() => draftSave.current.resumeSaving());
+      await waitOutSaveDelay();
+
+      expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+        document: MOCK_EDITED_LINK_DOCUMENT,
+        revision: MOCK_CONTENT_REVISION,
+      });
+    });
+
+    it('saves it at a revision the action returned', async () => {
+      act(() => {
+        draftSave.current.adoptRevision(MOCK_NEXT_CONTENT_REVISION);
+        draftSave.current.resumeSaving();
+      });
+      await waitOutSaveDelay();
 
       expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
         document: MOCK_EDITED_LINK_DOCUMENT,

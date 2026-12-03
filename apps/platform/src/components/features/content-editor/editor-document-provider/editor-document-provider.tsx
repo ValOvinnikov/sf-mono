@@ -6,9 +6,9 @@ import {
   ContentDocumentFormProvider,
   type TContentDocumentActions,
   type TContentDocumentSetup,
+  type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import type { TReloadedContentDocument } from '@platform/server/content/load-content-draft-action';
-import type { TDocumentRevertActions } from '@platform/server/content/revert-content-result';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { isOutcomeSuccess } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
@@ -18,8 +18,7 @@ import { useState } from 'react';
 import { EditorDocumentReloadContext } from './editor-document-reload-context';
 
 export type TEditorDocumentActions = TContentDocumentActions &
-  TChangedElsewhereActions &
-  Partial<TDocumentRevertActions>;
+  TChangedElsewhereActions & { revert: TDocumentRevertActions };
 
 type TEditorDocumentProviderProps = IWithChildren & {
   loaded: TContentEditorDocument;

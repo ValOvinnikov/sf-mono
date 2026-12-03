@@ -8,6 +8,7 @@ export type {
   TContentDocumentActions,
   TContentDocumentSetup,
   TContentReferences,
+  TDocumentRevertActions,
 } from './content-document-form-types';
 export { ContentField } from './content-field/content-field';
 export { useDocumentCrumb } from './use-document-crumb';

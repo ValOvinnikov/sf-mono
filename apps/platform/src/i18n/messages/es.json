@@ -3389,7 +3389,8 @@
         "title": "¿Descartar tus cambios en «{title}»?",
         "description": "Vuelve a lo que los lectores ven ahora. Esto no se puede deshacer.",
         "done": "Cambios descartados.",
-        "failed": "No se pudieron descartar tus cambios. Inténtalo de nuevo."
+        "failed": "No se pudieron descartar tus cambios. Inténtalo de nuevo.",
+        "reloadFailed": "Cambios descartados, pero la página no se pudo recargar. Actualízala para ver lo que ven los lectores."
       }
     },
     "openPreview": "Abrir vista previa"

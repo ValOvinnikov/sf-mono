@@ -77,13 +77,15 @@ export const ContentEditorPage = async ({
         section,
         documentId,
       ),
-      unpublish: unpublishContentAction.bind(null, id, section, documentId),
-      discardChanges: discardContentChangesAction.bind(
-        null,
-        id,
-        section,
-        documentId,
-      ),
+      revert: {
+        unpublish: unpublishContentAction.bind(null, id, section, documentId),
+        discardChanges: discardContentChangesAction.bind(
+          null,
+          id,
+          section,
+          documentId,
+        ),
+      },
     },
     setup,
     archivedAt,

@@ -2,6 +2,8 @@ import type { TContentRevertRefusal } from '@platform/constants/content-revert';
 import type { ACTION_OUTCOME, TOutcome } from '@shinefold/config';
 import type { TReasonValues } from '@shinefold/config/types';
 
+import type { TContentRevisionInput } from './admit-content-revision-action';
+
 export type TRevertContentResult =
   | { outcome: typeof ACTION_OUTCOME.SUCCESS; revision: number }
   | {
@@ -11,13 +13,6 @@ export type TRevertContentResult =
     }
   | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
 
-export type TRevertContentInput = { revision: number };
-
 export type TRevertContent = (
-  input: TRevertContentInput,
+  input: TContentRevisionInput,
 ) => Promise<TRevertContentResult>;
-
-export type TDocumentRevertActions = {
-  unpublish: TRevertContent;
-  discardChanges: TRevertContent;
-};

@@ -3,13 +3,14 @@ import {
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
 import { CONTENT_REVERT_REFUSAL } from '@platform/constants/content-revert';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   MOCK_NEXT_CONTENT_REVISION,
   mockLinkDocument,
+  mockSiteDetailsDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
@@ -21,7 +22,6 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
-import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
@@ -45,15 +45,11 @@ const MOCK_EDITOR_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
 const MOCK_PUBLISHED = mockLinkDocument();
-const MOCK_SITE_DETAILS: TContentDocument = {
-  _id: MOCK_CONTENT_DOCUMENT_ID,
-  _type: CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types[0]!,
-};
 const { getContentDocument, unpublishContentDocument } = vi.mocked(
   queries.contentDocuments,
 );
 
-const unpublish = (section: string = CONTENT_SECTION.LINKS) =>
+const unpublish = (section: TEditableContentSection = CONTENT_SECTION.LINKS) =>
   unpublishContentAction(MOCK_TENANT_ID, section, MOCK_CONTENT_DOCUMENT_ID, {
     revision: MOCK_CONTENT_REVISION,
   });
@@ -106,7 +102,7 @@ describe(unpublishContentAction, () => {
 
   it('refuses a document that exists once, such as the site details', async () => {
     getContentDocument.mockResolvedValueOnce(
-      mockStoredContentDocument({ document: MOCK_SITE_DETAILS }),
+      mockStoredContentDocument({ document: mockSiteDetailsDocument() }),
     );
 
     await expect(unpublish(CONTENT_SECTION.SITE_DETAILS)).resolves.toEqual({

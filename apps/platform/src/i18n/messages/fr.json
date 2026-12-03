@@ -3389,7 +3389,8 @@
         "title": "Annuler vos modifications de « {title} » ?",
         "description": "Il revient à ce que les lecteurs voient maintenant. Cette action est irréversible.",
         "done": "Modifications annulées.",
-        "failed": "Impossible d’annuler vos modifications. Réessayez."
+        "failed": "Impossible d’annuler vos modifications. Réessayez.",
+        "reloadFailed": "Modifications annulées, mais la page n’a pas pu se recharger. Actualisez-la pour voir ce que voient les lecteurs."
       }
     },
     "openPreview": "Ouvrir l’aperçu"

@@ -87,8 +87,10 @@ export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
     publishContent: mockPublishContent(),
     loadDraft: mockLoadContentDraft(),
     createContent: mockCreateContentDocument(),
-    unpublish: mockRevertContent(),
-    discardChanges: mockRevertContent(),
+    revert: {
+      unpublish: mockRevertContent(),
+      discardChanges: mockRevertContent(),
+    },
   },
   setup: {
     context: MOCK_CONTENT_MODEL_CONTEXT,
