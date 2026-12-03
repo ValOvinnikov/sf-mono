@@ -32,6 +32,7 @@ vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
   buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
 }));
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./kind-template');
 vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
 }));

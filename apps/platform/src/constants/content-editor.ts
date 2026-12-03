@@ -1,3 +1,4 @@
+import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
 import {
   FIELD_KIND,
   PERSON_TYPE,
@@ -5,11 +6,11 @@ import {
 } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
-import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
+  PAGES: 'pages',
   POSTS: 'posts',
   MEDIA: 'media',
   MORE: 'more',
@@ -23,11 +24,6 @@ export const CONTENT_SECTION = {
 } as const;
 
 export type TContentSection = TValueOf<typeof CONTENT_SECTION>;
-
-export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
-  MEMBERSHIP_ROLE.OWNER,
-  MEMBERSHIP_ROLE.EDITOR,
-];
 
 export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
@@ -73,6 +69,10 @@ type TContentSectionEditor = {
 };
 
 export const CONTENT_SECTION_EDITORS = {
+  [CONTENT_SECTION.PAGES]: {
+    types: PAGE_TREE_TYPES,
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
   [CONTENT_SECTION.POSTS]: {
     types: [POST_PAGE_TYPE],
     view: CONTENT_EDITOR_VIEW.STANDARD,
@@ -127,4 +127,7 @@ export const CONTENT_EDITOR_LOG = {
   REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
+  PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
+  PAGE_MOVE_FAILED: 'content_editor.page_move_failed',
+  PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',
 } as const;

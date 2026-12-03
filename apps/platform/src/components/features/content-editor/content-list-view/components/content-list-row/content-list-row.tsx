@@ -1,6 +1,6 @@
-import { ContentLanguages } from '@platform/components/features/content-editor/content-list-view/components/content-languages/content-languages';
-import { ContentRowMenu } from '@platform/components/features/content-editor/content-list-view/components/content-row-menu/content-row-menu';
+import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
+import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { StatusBadge } from '@platform/components/shared/status-badge';

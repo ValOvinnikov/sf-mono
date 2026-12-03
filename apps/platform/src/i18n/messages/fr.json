@@ -40,6 +40,7 @@
     "contentEditor": "Modifier le contenu",
     "contentList": "Contenu",
     "contentSiteDetails": "Détails du site",
+    "contentPages": "Pages",
     "contentMedia": "Médias"
   },
   "signInPage": {
@@ -278,6 +279,7 @@
     "supportSectionLabel": "Assistance",
     "help": "Aide",
     "contentSections": {
+      "pages": "Pages",
       "posts": "Articles",
       "media": "Médias"
     },
@@ -3131,6 +3133,11 @@
         "noMatches": "Aucun article ne correspond à « {search} ».",
         "noFilterMatches": "Aucun article ne correspond à ce filtre."
       },
+      "pages": {
+        "name": "Pages",
+        "description": "Les pages fixes de votre site, et les pages que vous ajoutez.",
+        "newAction": "Nouvelle page"
+      },
       "media": {
         "name": "Médias",
         "description": "Des images à utiliser partout sur votre site."
@@ -3278,7 +3285,12 @@
     "kinds": {
       "block_faq": "Question fréquente",
       "block_testimonial": "Témoignage",
-      "block_feature": "Fonctionnalité"
+      "block_feature": "Fonctionnalité",
+      "page_landing": "Page",
+      "page_topic": "Page de sujet",
+      "page_tag": "Page de mot-clé",
+      "page_privacyDocument": "Document de confidentialité",
+      "page_legalDocument": "Document juridique"
     }
   },
   "contentDocumentForm": {
@@ -3893,14 +3905,11 @@
     }
   },
   "sortableListField": {
-    "reorder": "Réordonner {title}",
     "edit": "Modifier",
     "close": "Fermer",
     "remove": "Retirer",
     "add": "Ajouter {item}",
     "addUnder": "Ajouter un élément sous {title}",
-    "moveUp": "Monter {title}",
-    "moveDown": "Descendre {title}",
     "fix": "Corriger",
     "addLimit": "Vous pouvez en ajouter jusqu’à {max}."
   },
@@ -3908,6 +3917,44 @@
     "pickedUp": "{title} saisi, position {position} sur {total}.",
     "moved": "{title} déplacé en position {position} sur {total}.",
     "dropped": "{title} déposé en position {position} sur {total}.",
-    "cancelled": "Réorganisation annulée."
+    "cancelled": "Réorganisation annulée.",
+    "reorder": "Réordonner {title}",
+    "moveUp": "Monter {title}",
+    "moveDown": "Descendre {title}"
+  },
+  "pageTree": {
+    "groups": {
+      "SITE": "Votre site",
+      "ADDED": "Pages que vous avez ajoutées",
+      "LEGAL": "Mentions légales"
+    },
+    "fixedTitles": {
+      "page_home": "Accueil",
+      "page_postIndex": "Blog",
+      "page_topicIndex": "Sujets",
+      "page_tagIndex": "Mots-clés",
+      "page_privacyIndex": "Confidentialité",
+      "page_legalIndex": "Mentions légales",
+      "page_cookieStatement": "Déclaration relative aux cookies"
+    },
+    "childCounts": {
+      "page_topicIndex": "{count, plural, one {# page de sujet} other {# pages de sujet}}",
+      "page_tagIndex": "{count, plural, one {# page de mot-clé} other {# pages de mot-clé}}",
+      "page_privacyIndex": "{count, plural, one {# document} other {# documents}}",
+      "page_legalIndex": "{count, plural, one {# document} other {# documents}}",
+      "page_landing": "{count, plural, one {# sous-page} other {# sous-pages}}"
+    },
+    "keptUpToDate": "tenue à jour pour vous",
+    "locked": "Verrouillée",
+    "guide": "Guide",
+    "addSubPage": "Ajouter une sous-page",
+    "movingHere": "Déplacer ici",
+    "showChildren": "Afficher les sous-pages de {title}",
+    "hideChildren": "Masquer les sous-pages de {title}",
+    "note": "Accueil, Blog, Sujets, Mots-clés et les pages juridiques existent une fois par langue et ne peuvent être ni ajoutés ni supprimés. Faites glisser une page que vous avez ajoutée pour la réordonner ou la placer sous une autre.",
+    "movedUnder": "{title} déplacée sous {parent}.",
+    "movedToTopLevel": "{title} déplacée au premier niveau.",
+    "moveFailed": "Le déplacement a échoué. Réessayez.",
+    "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version."
   }
 }
