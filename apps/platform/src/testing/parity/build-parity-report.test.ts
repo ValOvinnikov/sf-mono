@@ -1,9 +1,13 @@
-import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import {
+  MEDIA_BOARD_PARITY_NAME,
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+} from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 
 import { buildParityReport, listBoardParityNames } from './build-parity-report';
 
-const MOCK_TILE = 'drop-tile';
+const MOCK_TILE = MEDIA_BOARD_PARITY_NAME.DROP_TILE;
 const MOCK_HEADING = 'heading';
 const MOCK_SCREEN = 'Media library';
 const MOCK_BOARD = PARITY_BOARD_PATH[PARITY_BOARD.MEDIA];
