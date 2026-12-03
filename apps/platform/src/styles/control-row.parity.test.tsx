@@ -16,6 +16,11 @@ import {
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import { SELECT_APPEARANCE } from '@platform/constants/select-appearance';
 import { mockIconToggleOption } from '@platform/testing/icon-toggle-group/fixtures';
+import {
+  COMPACT_CONTROL_HEIGHT_PX,
+  MIN_PHONE_CONTROL_HEIGHT_PX,
+  STANDARD_CONTROL_HEIGHT_PX,
+} from '@platform/testing/parity/control-heights';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { ICONS, LOCALE_ISO_CODES, SIZE } from '@shinefold/config';
 import type { ReactNode } from 'react';
@@ -24,21 +29,18 @@ import { page } from 'vitest/browser';
 faker.seed(8736);
 
 const { EN, FR } = LOCALE_ISO_CODES;
-const STANDARD_HEIGHT_PX = 40;
-const COMPACT_HEIGHT_PX = 36;
-const MIN_PHONE_HEIGHT_PX = 44;
-const SEARCH_INPUT_ID = faker.string.alpha(8);
-const TEXT_LABEL = `text ${faker.lorem.word()}`;
-const SELECT_LABEL = `select ${faker.lorem.word()}`;
-const BUTTON_LABEL = `button ${faker.lorem.word()}`;
-const STRIP_LABEL = `strip ${faker.lorem.word()}`;
-const SEARCH_LABEL = `search ${faker.lorem.word()}`;
-const TOOLBAR_LABEL = `toolbar ${faker.lorem.word()}`;
-const TOGGLE_LABEL = `toggle ${faker.lorem.word()}`;
-const SOLO_LABEL = `solo ${faker.lorem.word()}`;
-const EDITING_LABEL = `editing ${faker.lorem.word()}`;
-const FIRST_VALUE = faker.lorem.word();
-const OPTIONS = [FIRST_VALUE, faker.lorem.words(2)].map((label) => ({
+const MOCK_SEARCH_INPUT_ID = faker.string.alpha(8);
+const MOCK_TEXT_LABEL = `text ${faker.lorem.word()}`;
+const MOCK_SELECT_LABEL = `select ${faker.lorem.word()}`;
+const MOCK_BUTTON_LABEL = `button ${faker.lorem.word()}`;
+const MOCK_STRIP_LABEL = `strip ${faker.lorem.word()}`;
+const MOCK_SEARCH_LABEL = `search ${faker.lorem.word()}`;
+const MOCK_TOOLBAR_LABEL = `toolbar ${faker.lorem.word()}`;
+const MOCK_TOGGLE_LABEL = `toggle ${faker.lorem.word()}`;
+const MOCK_SOLO_LABEL = `solo ${faker.lorem.word()}`;
+const MOCK_EDITING_LABEL = `editing ${faker.lorem.word()}`;
+const MOCK_FIRST_VALUE = faker.lorem.word();
+const MOCK_OPTIONS = [MOCK_FIRST_VALUE, faker.lorem.words(2)].map((label) => ({
   value: label,
   label,
 }));
@@ -51,28 +53,28 @@ const Row = ({ children }: { children: ReactNode }) => (
 
 const standardRow = (
   <Row>
-    <FormField label={TEXT_LABEL}>
+    <FormField label={MOCK_TEXT_LABEL}>
       <TextInput value="" onChange={vi.fn()} />
     </FormField>
     <OptionSelect
-      options={OPTIONS}
-      value={FIRST_VALUE}
+      options={MOCK_OPTIONS}
+      value={MOCK_FIRST_VALUE}
       onChange={vi.fn()}
-      aria={{ label: SELECT_LABEL }}
+      aria={{ label: MOCK_SELECT_LABEL }}
     />
-    <Button size={SIZE.XL}>{BUTTON_LABEL}</Button>
+    <Button size={SIZE.XL}>{MOCK_BUTTON_LABEL}</Button>
     <Cell>
       <SegmentedControl
-        aria={{ label: STRIP_LABEL }}
-        options={OPTIONS}
-        value={FIRST_VALUE}
+        aria={{ label: MOCK_STRIP_LABEL }}
+        options={MOCK_OPTIONS}
+        value={MOCK_FIRST_VALUE}
         onChange={vi.fn()}
         layout={SEGMENTED_LAYOUT.STRIP}
       />
     </Cell>
     <ListSearch
-      inputId={SEARCH_INPUT_ID}
-      label={SEARCH_LABEL}
+      inputId={MOCK_SEARCH_INPUT_ID}
+      label={MOCK_SEARCH_LABEL}
       search=""
       onSearch={vi.fn()}
     />
@@ -82,25 +84,25 @@ const standardRow = (
 const compactRow = (
   <Row>
     <OptionSelect
-      options={OPTIONS}
-      value={FIRST_VALUE}
+      options={MOCK_OPTIONS}
+      value={MOCK_FIRST_VALUE}
       onChange={vi.fn()}
-      aria={{ label: SELECT_LABEL }}
+      aria={{ label: MOCK_SELECT_LABEL }}
       appearance={SELECT_APPEARANCE.COMPACT}
     />
-    <Button size={SIZE.LG}>{BUTTON_LABEL}</Button>
+    <Button size={SIZE.LG}>{MOCK_BUTTON_LABEL}</Button>
     <SegmentedControl
-      aria={{ label: STRIP_LABEL }}
-      options={OPTIONS}
-      value={FIRST_VALUE}
+      aria={{ label: MOCK_STRIP_LABEL }}
+      options={MOCK_OPTIONS}
+      value={MOCK_FIRST_VALUE}
       onChange={vi.fn()}
       layout={SEGMENTED_LAYOUT.COMPACT_STRIP}
     />
     <IconToolbar
-      ariaLabel={TOOLBAR_LABEL}
+      ariaLabel={MOCK_TOOLBAR_LABEL}
       groups={[
         {
-          ariaLabel: TOGGLE_LABEL,
+          ariaLabel: MOCK_TOGGLE_LABEL,
           options: [mockIconToggleOption(), mockIconToggleOption()],
           value: '',
           onChange: vi.fn(),
@@ -108,7 +110,7 @@ const compactRow = (
       ]}
     >
       <IconSoloButton
-        ariaLabel={SOLO_LABEL}
+        ariaLabel={MOCK_SOLO_LABEL}
         icon={ICONS.MAXIMIZE}
         onClick={vi.fn()}
       />
@@ -117,19 +119,19 @@ const compactRow = (
 );
 
 const standardControls = () => [
-  page.getByRole('textbox', { name: TEXT_LABEL }),
-  page.getByRole('combobox', { name: SELECT_LABEL }),
-  page.getByRole('button', { name: BUTTON_LABEL }),
-  page.getByRole('group', { name: STRIP_LABEL }),
-  page.getByRole('searchbox', { name: SEARCH_LABEL }),
+  page.getByRole('textbox', { name: MOCK_TEXT_LABEL }),
+  page.getByRole('combobox', { name: MOCK_SELECT_LABEL }),
+  page.getByRole('button', { name: MOCK_BUTTON_LABEL }),
+  page.getByRole('group', { name: MOCK_STRIP_LABEL }),
+  page.getByRole('searchbox', { name: MOCK_SEARCH_LABEL }),
 ];
 
 const compactControls = () => [
-  page.getByRole('combobox', { name: SELECT_LABEL }),
-  page.getByRole('button', { name: BUTTON_LABEL }),
-  page.getByRole('group', { name: STRIP_LABEL }),
-  page.getByRole('group', { name: TOGGLE_LABEL }),
-  page.getByRole('button', { name: SOLO_LABEL }),
+  page.getByRole('combobox', { name: MOCK_SELECT_LABEL }),
+  page.getByRole('button', { name: MOCK_BUTTON_LABEL }),
+  page.getByRole('group', { name: MOCK_STRIP_LABEL }),
+  page.getByRole('group', { name: MOCK_TOGGLE_LABEL }),
+  page.getByRole('button', { name: MOCK_SOLO_LABEL }),
 ];
 
 const rectsOf = (locators: ReturnType<typeof standardControls>) =>
@@ -142,9 +144,13 @@ describe('Controls sharing a row in a browser', () => {
     {
       row: standardRow,
       controls: standardControls,
-      height: STANDARD_HEIGHT_PX,
+      height: STANDARD_CONTROL_HEIGHT_PX,
     },
-    { row: compactRow, controls: compactControls, height: COMPACT_HEIGHT_PX },
+    {
+      row: compactRow,
+      controls: compactControls,
+      height: COMPACT_CONTROL_HEIGHT_PX,
+    },
   ])(
     'stand $height px tall on desktop, level at top and bottom',
     async ({ row, controls, height }) => {
@@ -169,7 +175,17 @@ describe('Controls sharing a row in a browser', () => {
     await renderScreen(row, PREVIEW_DEVICE.PHONE);
 
     for (const rect of rectsOf(controls())) {
-      expect(rect.height).toBeGreaterThanOrEqual(MIN_PHONE_HEIGHT_PX);
+      expect(rect.height).toBeGreaterThanOrEqual(MIN_PHONE_CONTROL_HEIGHT_PX);
+    }
+  });
+
+  it('keeps every compact control but the strip at the compact height on a tablet', async () => {
+    await renderScreen(compactRow, PREVIEW_DEVICE.TABLET);
+
+    const [select, button, , toggles, solo] = rectsOf(compactControls());
+
+    for (const rect of [select, button, toggles, solo]) {
+      expect(rect?.height).toBe(COMPACT_CONTROL_HEIGHT_PX);
     }
   });
 
@@ -182,10 +198,10 @@ describe('Controls sharing a row in a browser', () => {
           actions={
             <>
               <OptionSelect
-                options={OPTIONS}
-                value={FIRST_VALUE}
+                options={MOCK_OPTIONS}
+                value={MOCK_FIRST_VALUE}
                 onChange={vi.fn()}
-                aria={{ label: EDITING_LABEL }}
+                aria={{ label: MOCK_EDITING_LABEL }}
               />
               <LanguagePicker
                 locales={[EN, FR]}
@@ -201,7 +217,7 @@ describe('Controls sharing a row in a browser', () => {
       );
 
       const select = page
-        .getByRole('combobox', { name: EDITING_LABEL })
+        .getByRole('combobox', { name: MOCK_EDITING_LABEL })
         .element()
         .getBoundingClientRect();
       const strip = page

@@ -454,7 +454,8 @@ No other value between those things: no `gap-5`, `gap-[18px]`, `mb-[18px]`, or
   tokens: `h-platform-control` (40px from `md`, 44 below) for a text field,
   select, `xl` button and strip; `h-platform-control-compact` (36px from
   `md`, 44 below) for a bar above a preview or a list of sections — a
-  compact select, an `lg` button, `COMPACT_STRIP`. Pick the button size and
+  compact select, an `lg` button, `COMPACT_STRIP`, a preview toolbar's icon
+  controls. A strip reads its token from `lg`, keeping 44px options below. Pick the button size and
   layout that reads the row's token; never set a pixel height on a control.
   A control taller by design keeps its height and the row centres on it.
 - Archived tenant: `ArchivedTenantNotice` under the header. Every editing

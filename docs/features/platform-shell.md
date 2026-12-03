@@ -689,12 +689,15 @@ save still settles as the form's generic server error.
   field (`TextInput`, so every search field), a select, an `xl` button and a
   list filter's strip take the standard height; a bar above a preview or a
   list of sections takes the compact one — a compact select, an `lg` button,
-  the `COMPACT_STRIP` layout, Voice's section chips and text fields, and an
-  icon button inside a preview toolbar beside its 36px toggle groups. Text
+  the `COMPACT_STRIP` layout, Voice's section chips and text fields, and a
+  preview toolbar's icon toggle groups and icon buttons (Look's fullscreen
+  close button too). Text
   fields set a whole line height (24px, 20px from `md`), so a field is a
-  whole 44 or 40px, and the list table's headers set 16px. Below `md` every
-  control in these rows is at least 44px; a strip's options stay 44px each,
-  so the strip is taller there. A control whose content is taller by design —
+  whole 44 or 40px, and the list table's headers set 16px; Sign-in apps'
+  12px mono credential fields keep their own 18px line height. Below `md`
+  every control in these rows is at least 44px. A strip reads its token from
+  `lg`, not `md`: below `lg` its options stay 44px touch targets, so the
+  strip is taller there. A control whose content is taller by design —
   the language strip's two-line options, Look's glyph settings — keeps its
   height, and the controls beside it are centred on it (Email's "Editing"
   select beside the language strip).

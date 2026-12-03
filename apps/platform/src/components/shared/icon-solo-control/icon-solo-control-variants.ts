@@ -14,8 +14,8 @@ export const iconSoloControlVariants = tv({
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
   variants: {
-    isInToolbar: {
-      true: 'lg:size-platform-control-compact',
+    isInBar: {
+      true: 'md:size-platform-control-compact lg:size-platform-control-compact',
     },
   },
 });

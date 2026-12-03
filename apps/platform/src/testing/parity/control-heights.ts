@@ -1,0 +1,3 @@
+export const STANDARD_CONTROL_HEIGHT_PX = 40;
+export const COMPACT_CONTROL_HEIGHT_PX = 36;
+export const MIN_PHONE_CONTROL_HEIGHT_PX = 44;

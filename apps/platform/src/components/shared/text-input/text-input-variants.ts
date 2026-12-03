@@ -2,6 +2,7 @@ import { FIELD_APPEARANCE } from '@platform/constants/field-appearance';
 import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import {
   FIELD_FOCUS_CLASSES,
+  FIELD_INPUT_LINE_HEIGHT_CLASSES,
   FIELD_SURFACE_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
 import { INVALID_SURFACE_CLASSES } from '@platform/utils/invalid-state-classes/invalid-state-classes';
@@ -22,7 +23,7 @@ export const textInputVariants = tv({
     },
     isMultiline: {
       true: '',
-      false: 'h-platform-control leading-6 md:leading-5',
+      false: `h-platform-control ${FIELD_INPUT_LINE_HEIGHT_CLASSES}`,
     },
     isDisabled: {
       true: `${DISABLED_READONLY_SURFACE_CLASSES} text-platform-muted cursor-not-allowed`,
