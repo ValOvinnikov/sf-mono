@@ -2,6 +2,7 @@ import { HERO_VARIANT } from '@shinefold/config';
 import type { THeroProfileModule } from '@shinefold/service';
 import { Avatar } from '@shinefold/ui/components/atoms/avatar';
 import { Hero } from '@shinefold/ui/components/organisms/hero';
+import type { THeadingLevel } from '@shinefold/ui/lib/react';
 import { hasLength } from '@shinefold/utils/primitives';
 import { HeroModuleShell } from '@web/components/shared/hero-module-shell';
 import { heroMediaImageVariants } from '@web/components/shared/hero-module-shell/hero-module-shell-variants';
@@ -19,11 +20,13 @@ import {
 
 export interface IHeroProfileModuleViewProps {
   id: string;
+  headingLevel?: THeadingLevel;
   module: THeroProfileModule;
 }
 
 export const HeroProfileModuleView = ({
   id,
+  headingLevel,
   module,
 }: IHeroProfileModuleViewProps) => {
   const {
@@ -47,6 +50,7 @@ export const HeroProfileModuleView = ({
       brandVariant={brandVariant}
       presentation={presentation}
       eyebrow={eyebrow}
+      headingLevel={headingLevel}
       title={headingBlock}
       excerpt={supportingText}
       layout={layout}

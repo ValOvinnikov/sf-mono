@@ -1,17 +1,15 @@
 import { service } from '@shinefold/service';
 import { HERO_STATEMENT_LOG } from '@web/constants/hero-statement';
+import type { IHeroModuleComponentProps } from '@web/modules/module-renderer';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { logger } from '@web/utils/logger/logger';
 
 import { HeroStatementModuleView } from './hero-statement-module-view';
 
-export interface IHeroStatementModuleProps {
-  id: string;
-}
-
 export const HeroStatementModule = async ({
   id,
-}: IHeroStatementModuleProps) => {
+  headingLevel,
+}: IHeroModuleComponentProps) => {
   const { sanityContext } = await getRequestContext();
   const result = await service.modules.heroStatement.v1.getHeroStatement(
     id,
@@ -26,5 +24,11 @@ export const HeroStatementModule = async ({
     return null;
   }
 
-  return <HeroStatementModuleView id={id} module={result.data} />;
+  return (
+    <HeroStatementModuleView
+      id={id}
+      headingLevel={headingLevel}
+      module={result.data}
+    />
+  );
 };
