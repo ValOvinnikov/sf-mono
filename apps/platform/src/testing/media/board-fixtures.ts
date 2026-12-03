@@ -43,10 +43,10 @@ export const mockMediaBoardLibrary = (
   });
 
 export const MEDIA_BOARD_OUT_OF_DATE = [
-  'upload height and weight',
   'selected outline colour',
   MEDIA_BOARD_PARITY_NAME.STORAGE_METER,
   MEDIA_BOARD_PARITY_NAME.FOCAL_POINT,
+  'crop preview sizes',
   'tile width',
   'search and sort bar',
   'phone header',

@@ -13116,9 +13116,9 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
-    "upload": [
+    "upload-button": [
       {
-        "ref": "MEDIA_BOARD_PARITY_NAME.UPLOAD",
+        "ref": "MEDIA_BOARD_PARITY_NAME.UPLOAD_BUTTON",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

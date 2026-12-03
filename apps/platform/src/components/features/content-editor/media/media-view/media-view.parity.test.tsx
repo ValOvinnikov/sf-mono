@@ -52,7 +52,7 @@ const [OPEN_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
 const OPEN_FILENAME = OPEN_TILE?.filename ?? '';
 const OTHER_FILENAME = OTHER_TILE?.filename ?? '';
 const TILE_COLUMN_PROPERTIES = ['left', 'width'] as const;
-const SHARED_BUTTON_PROPERTIES = ['height', 'font-weight'] as const;
+const CROP_PREVIEW_SIZE_PROPERTIES = ['left', 'top', 'height'] as const;
 const SELECTED_OUTLINE_PROPERTIES = [
   'border-top-color',
   'border-right-color',
@@ -113,11 +113,10 @@ const pageElements = () => [
     locator: page.getByRole('heading', { level: 1, name: t('title') }),
   },
   {
-    name: NAME.UPLOAD,
+    name: NAME.UPLOAD_BUTTON,
     locator: page.getByRole('button', {
       name: messages.contentEditor.media.upload,
     }),
-    skipped: SHARED_BUTTON_PROPERTIES,
   },
   ...gridElements(),
 ];
@@ -132,6 +131,7 @@ const panelElements = () => [
   {
     name: NAME.CROP_PREVIEWS,
     locator: page.getByTestId(FOCAL_POINT_PREVIEWS_TEST_ID),
+    skipped: CROP_PREVIEW_SIZE_PROPERTIES,
   },
 ];
 

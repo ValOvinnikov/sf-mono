@@ -10,7 +10,6 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
-import { ICON_SIZE } from '@platform/constants/icon';
 import { INPUT_TYPE } from '@platform/constants/input-type';
 import {
   ACCEPTED_MEDIA_TYPES,
@@ -24,7 +23,7 @@ import {
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
-import { ICONS } from '@shinefold/config';
+import { ICONS, SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useId, type CSSProperties, type ReactNode } from 'react';
@@ -81,12 +80,13 @@ export const MediaView = ({
           gridUpload && (
             <Button
               variant={BUTTON_VARIANT.PRIMARY}
+              size={SIZE.LG}
               focusGround={FOCUS_RING_GROUND.BG}
               isAriaDisabled={isStorageFull}
               aria-describedby={isStorageFull ? storageNoteId : undefined}
               onClick={chooseFiles}
             >
-              <Icon name={ICONS.UPLOAD} size={ICON_SIZE.XL} />
+              <Icon name={ICONS.UPLOAD} />
               {t('upload')}
             </Button>
           )
