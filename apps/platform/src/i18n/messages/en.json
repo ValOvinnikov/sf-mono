@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Edit or preview",
     "editTab": "Edit",
-    "previewTab": "Preview"
+    "previewTab": "Preview",
+    "postTab": "Post",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "English",
@@ -3226,6 +3228,7 @@
       "UNSAVED": "Unsaved changes",
       "SAVING": "Saving…",
       "SAVED": "Draft saved {time}",
+      "savedChanges": "Saved {time}",
       "FAILED": "Couldn’t save",
       "retry": "Retry"
     },
@@ -3284,7 +3287,53 @@
       "deleteTitle": "Delete \"{filename}\"?",
       "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted."
     },
+    "focalPoint": {
+      "label": "Focal point",
+      "hint": "Drag the point, or use the arrow keys, to what must stay in view when the image is cropped. Hold Shift to move it further; Home centres it.",
+      "howItCrops": "How it crops",
+      "previews": {
+        "WIDE": "Wide",
+        "SQUARE": "Square",
+        "TALL": "Tall"
+      },
+      "roleDescription": "focal point",
+      "valueText": "{x}% from the left, {y}% from the top"
+    },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "richText": {
+      "link": {
+        "link": "Link",
+        "selectText": "Select the text to link",
+        "addTitle": "Add a link",
+        "editTitle": "Edit link",
+        "linkTo": "Link to",
+        "targets": {
+          "PAGE": "Page or post",
+          "SAVED": "Saved link",
+          "ADDRESS": "Web address"
+        },
+        "findPage": "Find a page or post",
+        "findSavedLink": "Find a saved link",
+        "noPageMatch": "No page or post matches “{search}”.",
+        "noSavedLinkMatch": "No saved link matches “{search}”.",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Include https://",
+        "openInNewTab": "Open in a new tab",
+        "cookieInstead": "Link to cookie settings instead",
+        "opensCookieSettings": "Opens cookie settings",
+        "pageOrAddressInstead": "Link to a page or address instead",
+        "remove": "Remove link",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving…",
+        "saveFailed": "Couldn’t save the link. Try again.",
+        "broken": {
+          "LINK_DELETED": "The link it pointed to was deleted.",
+          "PAGE_DELETED": "The page this link goes to was deleted."
+        },
+        "destinationDeleted": "Link destination deleted"
+      }
+    },
     "trash": {
       "deleteButton": "Delete",
       "deleting": "Deleting…",
@@ -3382,6 +3431,8 @@
   "contentDocumentForm": {
     "show": "Show",
     "hide": "Hide",
+    "showSection": "Show {title}",
+    "hideSection": "Hide {title}",
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
@@ -4753,5 +4804,19 @@
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
     "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
+  },
+  "postEditor": {
+    "editPost": "Edit post",
+    "tabsLabel": "Post or details",
+    "titleLabel": "Title",
+    "introduction": "Introduction",
+    "introductionPlaceholder": "Add an introduction",
+    "readingTime": "{count, plural, one {# min read} other {# min read}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Preview",
+    "publishing": "Publishing",
+    "organise": "Organise",
+    "searchAndSharing": "Search and sharing",
+    "layout": "Layout"
   }
 }

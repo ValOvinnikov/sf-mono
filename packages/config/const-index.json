@@ -1012,6 +1012,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/image-proportion.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.SQUARE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       }
     ],
     "ROUNDED": [
@@ -1128,6 +1134,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/layout.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.WIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       },
       {
         "ref": "SEGMENTED_LAYOUT.WIDE",
@@ -4554,6 +4566,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/http-methods.ts"
+      },
+      {
+        "ref": "CONTENT_EDITOR_VIEW.POST",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
       },
       {
         "ref": "SAMPLE_KIND.POST",
@@ -8374,6 +8392,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/onboarding",
         "file": "apps/platform/src/constants/onboarding.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.ADDRESS",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "DOMAIN": [
@@ -10392,6 +10416,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-draft-save",
         "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.SAVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       }
     ],
     "UNSAVED": [
@@ -10456,6 +10486,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
+        "ref": "POST_FIELD.TAGS",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
       }
     ],
     "people": [
@@ -10681,6 +10717,22 @@
     "content_editor.page_rank_skipped": [
       {
         "ref": "CONTENT_EDITOR_LOG.PAGE_RANK_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.rich_text_links_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.RICH_TEXT_LINKS_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.rich_text_link_save_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.RICH_TEXT_LINK_SAVE_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -10976,6 +11028,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "RICH_TEXT_LINK_TARGET.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
       },
       {
         "ref": "SAMPLE_KIND.PAGE",
@@ -12026,6 +12084,14 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "TALL": [
+      {
+        "ref": "FOCAL_POINT_PREVIEW.TALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
+      }
+    ],
     "SIDE": [
       {
         "ref": "FOCUS_RING_GROUND.SIDE",
@@ -12730,6 +12796,30 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "media.focal_point_refused": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_failed": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.users_revalidate_failed": [
+      {
+        "ref": "MEDIA_LOG.USERS_REVALIDATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
     "media.uses_failed": [
       {
         "ref": "MEDIA_LOG.USES_FAILED",
@@ -13236,6 +13326,62 @@
         "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
+    "heading": [
+      {
+        "ref": "POST_FIELD.HEADING",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "supportingText": [
+      {
+        "ref": "POST_FIELD.SUPPORTING_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "content": [
+      {
+        "ref": "POST_FIELD.CONTENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "author": [
+      {
+        "ref": "POST_FIELD.AUTHOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "sendToSubscribers": [
+      {
+        "ref": "POST_FIELD.SEND_TO_SUBSCRIBERS",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "seo": [
+      {
+        "ref": "POST_FIELD.SEO",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "contentAlignment": [
+      {
+        "ref": "POST_FIELD.CONTENT_ALIGNMENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
     "ROWS": [
       {
         "ref": "PRESET_LIST_LAYOUT.ROWS",
@@ -13724,6 +13870,30 @@
         "file": "apps/platform/src/constants/request.ts"
       }
     ],
+    "LIVE": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "LINK_DELETED": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.LINK_DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "PAGE_DELETED": [
+      {
+        "ref": "RICH_TEXT_LINK_HEALTH.PAGE_DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-link",
+        "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
     "/api/sample-content/remove": [
       {
         "ref": "SAMPLE_CONTENT_PATH.REMOVE",
@@ -13869,6 +14039,14 @@
     "SINGLE_ROW": [
       {
         "ref": "SEGMENTED_LAYOUT.SINGLE_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/segmented-control",
+        "file": "apps/platform/src/constants/segmented-control.ts"
+      }
+    ],
+    "STRIP": [
+      {
+        "ref": "SEGMENTED_LAYOUT.STRIP",
         "scope": "app:platform",
         "from": "@platform/constants/segmented-control",
         "file": "apps/platform/src/constants/segmented-control.ts"

@@ -31,7 +31,7 @@ A post is an article written in the Studio: a heading and lead, an optional hero
 
 - **Public** — `/blog/{slug}` (`BlogPostPage`). Posts also feed the listing modules on every other page, the site and tag RSS feeds, the sitemap, and the [bookmarks](./bookmarks.md) page.
 - **Studio** — Pages → Blog → Post Page, listed by language. Each post is a translated document; translations of one post are linked through `translation.metadata`.
-- **Platform** — for a site whose content is in Postgres, Content → Posts lists every post with its status (Scheduled for one dated ahead), topic, languages and last update, starts a new post in the site's default language and duplicates one without its address, publish date or summary ([content-editor](./content-editor.md#the-list)).
+- **Platform** — for a site whose content is in Postgres, Content → Posts lists every post with its status (Scheduled for one dated ahead), topic, languages and last update, starts a new post in the site's default language and duplicates one without its address, publish date or summary ([content-editor](./content-editor.md#the-list)). A post opens in the writing-first post editor: title, introduction, address and reading time, and body in one column, its details in a side panel, and the two as Post and Details tabs on phones ([content-editor](./content-editor.md#the-post-editor)). Saving a post keeps the stored summary.
 
 ## Data
 

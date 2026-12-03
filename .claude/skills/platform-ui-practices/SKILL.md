@@ -445,6 +445,10 @@ No other value between those things: no `gap-5`, `gap-[18px]`, `mb-[18px]`, or
   either/or, `TextInput`, `Textarea`, `PortableTextEditor`, `AssetUploadField`,
   `PresetPicker`, `FontPicker`, `HueSlider`). A mode one of them lacks belongs
   in it (raise it if your ticket doesn't cover it), never in a copy beside it.
+- A list filter or a view switch takes `SegmentedControl`'s
+  `SEGMENTED_LAYOUT.STRIP`, which stays one strip on a phone and matches a
+  search field's 40px from `lg`; a setting keeps `FIT`, `WIDE` or
+  `SINGLE_ROW`, which become tiles below `lg`.
 - Archived tenant: `ArchivedTenantNotice` under the header. Every editing
   control takes its read-only look (`isReadOnly`), not `isDisabled`'s faint
   text; one with no read-only mode, such as `Switch`, takes `isDisabled`. Its
@@ -701,6 +705,26 @@ of them:
   a shared component renders on both trees follows the owner rule ("this
   site"), since `/tenants/...` reads fine either way.
 
+## Designed screens and their boards
+
+**A screen drawn on a board is built to that board, and a parity test proves
+it.** A designed screen is one a board under
+`docs/design-reference/content-editor/` draws — a `PARITY_BOARD` key in
+`@platform/constants/parity`.
+
+- **The change that builds a designed screen adds its parity test**
+  (`testing-practices` → "Parity tests"), naming every board element it
+  builds. A board is usually built by several changes: each later one adds the
+  elements it builds to that same test, so the report's uncovered names are
+  only what is not built yet.
+- **`pnpm check:parity` passes before the change is done**, and its report
+  (`apps/platform/parity-report/index.html`) is the evidence the review reads.
+  A failing element is fixed in the component or the fixture, never the
+  tolerance; where the board and this skill disagree on a value, that goes to
+  the user, and neither file is changed to settle it.
+- **A screen with no board follows this skill alone.** No parity test is
+  written for it, and no board is invented.
+
 ## Red flags — stop
 
 | You are about to write…                                                                                          | Write instead                                                                                                                     |
@@ -736,6 +760,7 @@ of them:
 | An English literal in JSX, an `aria-label` or a placeholder                                                      | A key in all five catalogues                                                                                                      |
 | `label.toLowerCase()`, `` `${a} — ${b}` ``, `` `${hue}°` ``                                                      | One ICU message with arguments                                                                                                    |
 | `min-h-11` or `text-platform-16` at a shared primitive's call site                                               | Nothing; the primitive owns phone sizing                                                                                          |
+| A designed screen, or a board element on one, built with no parity test change                                   | The element added to the screen's `*.parity.test.tsx` and `pnpm check:parity` passing (§ Designed screens and their boards)       |
 | More code in a file over its size budget                                                                         | Extract the part you change first (`react-component-practices` § Size and splitting)                                              |
 | A feature component styling a Base UI part another page also uses                                                | A block at the level its consumers share (`react-component-practices` § Where a component lives), used from both                  |
 | A new prop on a component at seven (`FormField`, `FormTextInput`)                                                | Restructure first (`react-component-practices` § Props), or compose its parts, as `FormField` around `TextInput`                  |

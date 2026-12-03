@@ -678,6 +678,19 @@ save still settles as the form's generic server error.
   disc. It is a `status` named by its label, which it can also show beside
   it.
 
+- A list filter or a view switch (a content list's status filter, the
+  Tenants Active / All toggle, the email preview's width and a content
+  document form's group tabs) is a `SegmentedControl` in its `STRIP` layout:
+  one bordered strip at every width, never the two-column tiles a setting
+  becomes below `lg`. When its options do not fit it scrolls sideways with a
+  fade on each cut-off side and keeps the chosen option in view (the shared
+  `useTrackScroll`, as `SegmentedRadioGroup`'s track does). Each option is at
+  least 44px tall below `lg`; from `lg` the strip is 40px, as tall as a
+  search field (whose 20px line height makes it a whole 40px), so the two sit
+  level in a toolbar. Settings — Look fields, the tenant plan and default
+  language, the analytics tool and the upgrade choices — keep their layouts
+  and their 36px strip from `lg`.
+
 ## Dependencies
 
 - `@shinefold/db` (`queries.admins`, `queries.memberships`, `queries.tenants`,
@@ -708,6 +721,10 @@ save still settles as the form's generic server error.
   `app/api/dashboard/select-tenant/route.test.ts`, `i18n/routing.test.ts` and
   `proxy.test.ts`, and the palette contrast guard
   `styles/platform-theme-contrast.test.ts`. `apps/platform` has no Storybook.
+- `segmented-control.parity.test.tsx` checks in Chromium that a `STRIP`
+  stays one row at phone, tablet and desktop widths, scrolls to its chosen
+  option, keeps 44px options on a phone and lines up with the content list's
+  search field at 40px, and that glyph options still wrap into tiles.
 
 ## Related
 

@@ -1,4 +1,5 @@
-import { FIELD_KIND } from '@shinefold/config/constants';
+import { POST_FIELD } from '@platform/constants/post-editor';
+import { FIELD_KIND, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 
@@ -63,6 +64,10 @@ export type TContentFieldLock = TValueOf<typeof CONTENT_FIELD_LOCK>;
 
 export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
+export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
+  [POST_PAGE_TYPE]: [POST_FIELD.SUMMARY],
+};
+
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
@@ -79,4 +84,6 @@ export const CONTENT_EDITOR_LOG = {
   PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
   PAGE_MOVE_FAILED: 'content_editor.page_move_failed',
   PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',
+  RICH_TEXT_LINKS_FAILED: 'content_editor.rich_text_links_failed',
+  RICH_TEXT_LINK_SAVE_FAILED: 'content_editor.rich_text_link_save_failed',
 } as const;

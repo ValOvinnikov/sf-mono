@@ -3,12 +3,14 @@ import {
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import { POST_FIELD } from '@platform/constants/post-editor';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   MOCK_PERSON_NAME,
   mockLinkDocument,
+  mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
@@ -69,6 +71,26 @@ describe(saveContentDraftAction, () => {
       MOCK_DOCUMENT,
       MOCK_CONTENT_REVISION,
       MOCK_CONTEXT.membership.userId,
+      [],
+    );
+  });
+
+  it('keeps the stored summary when a post is saved', async () => {
+    const post = mockPostDocument();
+
+    await saveContentDraftAction(
+      MOCK_TENANT_ID,
+      CONTENT_SECTION.POSTS,
+      MOCK_CONTENT_DOCUMENT_ID,
+      { document: post, revision: MOCK_CONTENT_REVISION },
+    );
+
+    expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      post,
+      MOCK_CONTENT_REVISION,
+      MOCK_CONTEXT.membership.userId,
+      [POST_FIELD.SUMMARY],
     );
   });
 

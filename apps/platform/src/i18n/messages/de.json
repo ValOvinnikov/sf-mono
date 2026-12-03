@@ -1962,7 +1962,9 @@
   "viewTabs": {
     "ariaLabel": "Bearbeiten oder Vorschau",
     "editTab": "Bearbeiten",
-    "previewTab": "Vorschau"
+    "previewTab": "Vorschau",
+    "postTab": "Beitrag",
+    "detailsTab": "Details"
   },
   "languageNames": {
     "EN": "Englisch",
@@ -3226,6 +3228,7 @@
       "UNSAVED": "Ungespeicherte Änderungen",
       "SAVING": "Wird gespeichert…",
       "SAVED": "Entwurf gespeichert {time}",
+      "savedChanges": "Gespeichert {time}",
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
     },
@@ -3284,7 +3287,53 @@
       "deleteTitle": "„{filename}“ löschen?",
       "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden."
     },
+    "focalPoint": {
+      "label": "Fokuspunkt",
+      "hint": "Ziehen Sie den Punkt oder bewegen Sie ihn mit den Pfeiltasten auf das, was beim Zuschneiden sichtbar bleiben muss. Mit gedrückter Umschalttaste springt er weiter; Pos1 zentriert ihn.",
+      "howItCrops": "So wird zugeschnitten",
+      "previews": {
+        "WIDE": "Breit",
+        "SQUARE": "Quadratisch",
+        "TALL": "Hoch"
+      },
+      "roleDescription": "Fokuspunkt",
+      "valueText": "{x} % von links, {y} % von oben"
+    },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "richText": {
+      "link": {
+        "link": "Link",
+        "selectText": "Markiere den Text, den du verlinken möchtest",
+        "addTitle": "Link hinzufügen",
+        "editTitle": "Link bearbeiten",
+        "linkTo": "Verlinken auf",
+        "targets": {
+          "PAGE": "Seite oder Beitrag",
+          "SAVED": "Gespeicherter Link",
+          "ADDRESS": "Webadresse"
+        },
+        "findPage": "Seite oder Beitrag suchen",
+        "findSavedLink": "Gespeicherten Link suchen",
+        "noPageMatch": "Keine Seite und kein Beitrag passt zu „{search}“.",
+        "noSavedLinkMatch": "Kein gespeicherter Link passt zu „{search}“.",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Mit https:// am Anfang",
+        "openInNewTab": "In neuem Tab öffnen",
+        "cookieInstead": "Stattdessen auf die Cookie-Einstellungen verlinken",
+        "opensCookieSettings": "Öffnet die Cookie-Einstellungen",
+        "pageOrAddressInstead": "Stattdessen auf eine Seite oder Adresse verlinken",
+        "remove": "Link entfernen",
+        "cancel": "Abbrechen",
+        "save": "Speichern",
+        "saving": "Wird gespeichert…",
+        "saveFailed": "Der Link konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "broken": {
+          "LINK_DELETED": "Der Link, auf den er verwies, wurde gelöscht.",
+          "PAGE_DELETED": "Die Seite, auf die dieser Link führt, wurde gelöscht."
+        },
+        "destinationDeleted": "Linkziel gelöscht"
+      }
+    },
     "trash": {
       "deleteButton": "Löschen",
       "deleting": "Wird gelöscht…",
@@ -3382,6 +3431,8 @@
   "contentDocumentForm": {
     "show": "Anzeigen",
     "hide": "Ausblenden",
+    "showSection": "{title} anzeigen",
+    "hideSection": "{title} ausblenden",
     "switchOn": "An",
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
@@ -4753,5 +4804,19 @@
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
     "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
+  },
+  "postEditor": {
+    "editPost": "Beitrag bearbeiten",
+    "tabsLabel": "Beitrag oder Details",
+    "titleLabel": "Titel",
+    "introduction": "Einleitung",
+    "introductionPlaceholder": "Einleitung hinzufügen",
+    "readingTime": "{count, plural, one {# Min. Lesezeit} other {# Min. Lesezeit}}",
+    "addressLine": "<mono>{address}</mono> · {readingTime}",
+    "preview": "Vorschau",
+    "publishing": "Veröffentlichung",
+    "organise": "Einordnen",
+    "searchAndSharing": "Suche und Teilen",
+    "layout": "Layout"
   }
 }

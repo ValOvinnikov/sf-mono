@@ -2,12 +2,13 @@ import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import messages from '@platform/i18n/messages/en.json';
-import {
-  customRender,
-  fireEvent,
-  screen,
-  waitFor,
-} from '@platform/testing/custom-render';
+import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
+import { listSavedLinksAction } from '@platform/server/content/list-saved-links-action';
+import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
+import { saveRichTextLinkAction } from '@platform/server/content/save-rich-text-link-action';
+import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { mockRichTextLink } from '@platform/testing/content-editor/rich-text-link-fixtures';
+import { fireEvent, screen, waitFor } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
@@ -16,8 +17,11 @@ import {
 } from '@platform/testing/portable-text-editor/fixtures';
 import { pastePortableText } from '@platform/testing/portable-text-editor/paste-portable-text';
 import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
+import { ACTION_OUTCOME } from '@shinefold/config';
 import {
+  CONTENT_RULE,
   FIELD_KIND,
+  LINK_TYPE,
   PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
   RICH_TEXT_DECORATOR,
@@ -28,7 +32,10 @@ import {
   type TRichTextShape,
 } from '@shinefold/config/content-model';
 import { linkReferenceField } from '@shinefold/config/content-model/fields';
+import { reference } from '@shinefold/config/starter-content/starter-fields';
+import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent from '@testing-library/user-event';
+import type { ComponentProps } from 'react';
 
 import { RichTextField } from './rich-text-field';
 import { readRichTextShape } from './to-editor-schema';
@@ -36,9 +43,11 @@ import { readRichTextShape } from './to-editor-schema';
 faker.seed(8434);
 
 const toolbarCopy = messages.portableTextEditorToolbar;
+const linkCopy = messages.contentEditor.richText.link;
 const MOCK_LABEL = faker.lorem.words(2);
 const MOCK_HINT = faker.lorem.sentence();
 const MOCK_LINKED_TEXT = faker.lorem.words(2);
+const MOCK_ADDRESS = faker.internet.url();
 
 const fieldShape = (typeName: string, fieldName: string): TRichTextShape => {
   const type = findContentType(typeName);
@@ -75,21 +84,27 @@ const SECTION_SHAPE = fieldShape(
 const ARTICLE_KIND = 'an article';
 const SECTION_KIND = 'an expandable section';
 
-const mockLinkRef = () => ({
+const mockLinkRef = (linkId = faker.string.uuid()) => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-  [linkReferenceField().name]: {
-    _type: 'reference',
-    _ref: faker.string.uuid(),
-  },
+  [linkReferenceField().name]: reference(linkId),
 });
 
-const setup = customRender(RichTextField, {
-  formField: { label: MOCK_LABEL, hint: MOCK_HINT },
-  shape: BIO_SHAPE,
-  value: [],
-  onChange: vi.fn(),
-  isReadOnly: false,
-});
+vi.mock('@platform/server/content/list-reference-candidates-action');
+vi.mock('@platform/server/content/list-saved-links-action');
+vi.mock('@platform/server/content/resolve-rich-text-links-action');
+vi.mock('@platform/server/content/save-rich-text-link-action');
+
+const setup = (overrides: Partial<ComponentProps<typeof RichTextField>> = {}) =>
+  renderInContentDocumentForm(
+    <RichTextField
+      formField={{ label: MOCK_LABEL, hint: MOCK_HINT }}
+      shape={BIO_SHAPE}
+      value={[]}
+      onChange={vi.fn()}
+      isReadOnly={false}
+      {...overrides}
+    />,
+  );
 
 const toolbarButtonNames = () =>
   screen
@@ -100,6 +115,21 @@ const toolbarButtonNames = () =>
     );
 
 describe(`<${RichTextField.name}/>`, () => {
+  beforeEach(() => {
+    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
+      isLoaded: true,
+      links: [],
+    });
+    vi.mocked(listSavedLinksAction).mockResolvedValue({
+      isLoaded: true,
+      links: [],
+    });
+    vi.mocked(listReferenceCandidatesAction).mockResolvedValue({
+      isLoaded: true,
+      candidates: [],
+    });
+  });
+
   describe('for a bio', () => {
     beforeEach(() => {
       setup();
@@ -143,6 +173,7 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.bold,
         toolbarCopy.italic,
         toolbarCopy.moreFormatting,
+        linkCopy.link,
       ],
     },
     {
@@ -154,6 +185,7 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.moreFormatting,
         toolbarCopy.bulletList,
         toolbarCopy.numberedList,
+        linkCopy.link,
       ],
     },
     {
@@ -202,6 +234,7 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.moreFormatting,
         toolbarCopy.bulletList,
         toolbarCopy.numberedList,
+        linkCopy.link,
       ]);
     });
 
@@ -220,6 +253,7 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.bold,
         toolbarCopy.italic,
         toolbarCopy.moreFormatting,
+        linkCopy.link,
       ]);
       expect(items.map((item) => item.textContent)).toEqual([
         toolbarCopy.underlined,
@@ -420,13 +454,6 @@ describe(`<${RichTextField.name}/>`, () => {
     expect(text).toHaveAttribute(ARIA_ATTRIBUTE.MULTILINE, String(false));
   });
 
-  it('shows a linked text without dropping it', async () => {
-    setup({ value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())] });
-    const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
-
-    expect(linkedText).toBeVisible();
-  });
-
   it('keeps the target of a pasted linked word', async () => {
     const onChange = vi.fn();
     const linkRef = mockLinkRef();
@@ -443,6 +470,117 @@ describe(`<${RichTextField.name}/>`, () => {
           markDefs: [expect.objectContaining(linkRef)],
         }),
       ]);
+    });
+  });
+
+  it('names why Link is unavailable until text is selected', () => {
+    setup();
+    const link = screen.getByRole('button', { name: linkCopy.link });
+
+    expect(link).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+    expect(link).toHaveAccessibleDescription(linkCopy.selectText);
+  });
+
+  it('leaves a linked text unmarked while its link exists', async () => {
+    const linkId = faker.string.uuid();
+    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
+      isLoaded: true,
+      links: [mockRichTextLink(linkId)],
+    });
+    setup({
+      value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef(linkId))],
+    });
+    await waitFor(() => {
+      expect(resolveRichTextLinksAction).toHaveBeenCalled();
+    });
+    const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
+    const deletedMark = screen.queryByTitle(linkCopy.destinationDeleted);
+
+    expect(deletedMark).not.toBeInTheDocument();
+    expect(linkedText).toBeVisible();
+  });
+
+  describe('with a linked text whose link was deleted', () => {
+    beforeEach(async () => {
+      setup({ value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())] });
+      await screen.findByTitle(linkCopy.destinationDeleted);
+    });
+
+    it('shows the linked text without dropping it', () => {
+      const linkedText = screen.getByText(MOCK_LINKED_TEXT);
+
+      expect(linkedText).toBeVisible();
+    });
+
+    it('marks it as pointing at a deleted destination', () => {
+      const linkedText = screen.getByTitle(linkCopy.destinationDeleted);
+
+      expect(linkedText).toHaveTextContent(
+        `${MOCK_LINKED_TEXT}${linkCopy.destinationDeleted}`,
+      );
+    });
+
+    describe('with its dialog open', () => {
+      const saveAddress = async () => {
+        const addressTab = screen.getByRole('button', {
+          name: linkCopy.targets.ADDRESS,
+        });
+        await userEvent.click(addressTab);
+        const address = screen.getByRole('textbox', {
+          name: linkCopy.targets.ADDRESS,
+        });
+        await userEvent.type(address, MOCK_ADDRESS);
+        const save = screen.getByRole('button', { name: linkCopy.save });
+        await userEvent.click(save);
+
+        return address;
+      };
+
+      beforeEach(async () => {
+        const linkedText = screen.getByTitle(linkCopy.destinationDeleted);
+        await userEvent.click(linkedText);
+      });
+
+      it('says the link it pointed to was deleted', async () => {
+        const dialog = await screen.findByRole('dialog', {
+          name: linkCopy.editTitle,
+        });
+
+        expect(dialog).toHaveTextContent(linkCopy.broken.LINK_DELETED);
+      });
+
+      it('shows the rule message when a web address is refused', async () => {
+        vi.mocked(saveRichTextLinkAction).mockResolvedValue({
+          outcome: ACTION_OUTCOME.INVALID,
+          fieldErrors: { url: { reason: CONTENT_RULE.LINK_ADDRESS } },
+        });
+        const address = await saveAddress();
+
+        await waitFor(() => {
+          expect(address).toHaveAccessibleDescription(
+            `${linkCopy.addressHint} ${messages.contentModel.rules.LINK_ADDRESS}`,
+          );
+        });
+        expect(saveRichTextLinkAction).toHaveBeenCalledWith(
+          expect.objectContaining({
+            destination: {
+              linkType: LINK_TYPE.EXTERNAL,
+              url: MOCK_ADDRESS,
+              openInNewTab: false,
+            },
+          }),
+        );
+      });
+
+      it('says the link could not be saved when saving fails', async () => {
+        vi.mocked(saveRichTextLinkAction).mockResolvedValue(
+          toOutcome(ACTION_OUTCOME.SERVER_ERROR),
+        );
+        await saveAddress();
+        const alert = await screen.findByText(linkCopy.saveFailed);
+
+        expect(alert).toBeVisible();
+      });
     });
   });
 
