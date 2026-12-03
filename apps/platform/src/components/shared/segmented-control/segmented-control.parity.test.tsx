@@ -19,6 +19,7 @@ import { SegmentedControl } from './segmented-control';
 
 vi.mock('@platform/server/content/create-content-document-action');
 vi.mock('@platform/server/content/duplicate-content-document-action');
+vi.mock('@platform/server/content/link-author-action');
 vi.mock('@platform/server/content/move-content-document-to-trash-action');
 
 faker.seed(8732);
