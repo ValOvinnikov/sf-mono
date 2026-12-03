@@ -8,7 +8,7 @@ import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { buildParityReport, listBoardParityNames } from './build-parity-report';
 
 const MOCK_TILE = MEDIA_BOARD_PARITY_NAME.DROP_TILE;
-const MOCK_HEADING = 'heading';
+const MOCK_TITLE = MEDIA_BOARD_PARITY_NAME.PAGE_TITLE;
 const MOCK_SCREEN = 'Media library';
 const MOCK_BOARD = PARITY_BOARD_PATH[PARITY_BOARD.MEDIA];
 
@@ -19,13 +19,13 @@ describe(buildParityReport.name, () => {
       [
         {
           board: MOCK_BOARD,
-          named: [MOCK_TILE, MOCK_HEADING],
-          uncovered: [MOCK_TILE, MOCK_HEADING],
+          named: [MOCK_TILE, MOCK_TITLE],
+          uncovered: [MOCK_TILE, MOCK_TITLE],
         },
       ],
     );
 
-    expect(report).toContain(`${MOCK_BOARD}: ${MOCK_TILE}, ${MOCK_HEADING}`);
+    expect(report).toContain(`${MOCK_BOARD}: ${MOCK_TILE}, ${MOCK_TITLE}`);
   });
 
   it('shows a failed element with both values', () => {
@@ -60,7 +60,7 @@ describe(buildParityReport.name, () => {
           board: MOCK_BOARD,
           device: PREVIEW_DEVICE.PHONE,
           elements: [MOCK_TILE],
-          outdated: [MOCK_HEADING],
+          outdated: [MOCK_TITLE],
           failures: [],
           boardShot: '',
           screenShot: '',
@@ -69,9 +69,7 @@ describe(buildParityReport.name, () => {
       [],
     );
 
-    expect(report).toContain(
-      `Board out of date, not compared: ${MOCK_HEADING}`,
-    );
+    expect(report).toContain(`Board out of date, not compared: ${MOCK_TITLE}`);
   });
 });
 
@@ -79,8 +77,8 @@ describe(listBoardParityNames.name, () => {
   it('reads every data-parity name from a board', () => {
     expect(
       listBoardParityNames(
-        `<main data-parity-root><h1 data-parity="${MOCK_HEADING}">Media</h1><div data-parity="${MOCK_TILE}"></div></main>`,
+        `<main data-parity-root><h1 data-parity="${MOCK_TITLE}">Media</h1><div data-parity="${MOCK_TILE}"></div></main>`,
       ),
-    ).toStrictEqual([MOCK_HEADING, MOCK_TILE]);
+    ).toStrictEqual([MOCK_TITLE, MOCK_TILE]);
   });
 });
