@@ -1,6 +1,7 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   mockContentListPage,
+  mockContentTrashLink,
   mockContentListQuery,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
@@ -29,6 +30,7 @@ const setup = customRender(ContentListView, {
   target: mockContentListTarget({ section: CONTENT_SECTION.REDIRECTS }),
   query: mockContentListQuery(),
   list: mockContentListPage({ rows: [mockRedirectListEntry()] }),
+  trash: mockContentTrashLink(),
 });
 
 const setupWithRow = (values: Record<string, unknown>) =>

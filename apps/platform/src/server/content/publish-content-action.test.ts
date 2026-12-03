@@ -40,7 +40,8 @@ import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
-vi.mock('./revalidate-content', () => ({ revalidateContent: vi.fn() }));
+vi.mock('@platform/utils/env/env');
+vi.mock('./revalidate-content');
 vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
   ...(await importOriginal()),
   validateContentDocument: vi.fn(),

@@ -41,7 +41,8 @@
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
-    "contentMedia": "Multimedia"
+    "contentMedia": "Multimedia",
+    "contentTrash": "Papelera"
   },
   "signInPage": {
     "heading": "Iniciar sesión",
@@ -3379,7 +3380,38 @@
     "redirectKinds": {
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporal"
-    }
+    },
+    "trashLink": "Papelera ({count})"
+  },
+  "contentTrash": {
+    "moreActions": "Más acciones",
+    "deleteTitle": "¿Eliminar «{title}»?",
+    "deleteDescription": "Los lectores dejan de verlo ahora. Puedes restaurarlo desde la Papelera durante 30 días.",
+    "title": "Papelera",
+    "columnItem": "Elemento",
+    "columnKind": "Tipo",
+    "columnDeleted": "Eliminado",
+    "columnKeptFor": "Se conserva",
+    "columnActions": "Acciones",
+    "deletedBy": "Por {name}, {time}",
+    "keptFor": "{days, plural, one {# día más} other {# días más}}",
+    "restore": "Restaurar",
+    "restoreItem": "Restaurar {title}",
+    "restoring": "Restaurando…",
+    "deleteForever": "Eliminar definitivamente",
+    "emptyTrash": "Vaciar papelera",
+    "emptying": "Vaciando…",
+    "keptNote": "Los elementos se eliminan definitivamente a los 30 días.",
+    "ownerOnlyNote": "Solo el propietario puede eliminar elementos definitivamente.",
+    "empty": "La papelera está vacía.",
+    "deleteForeverItem": "Eliminar {title} definitivamente",
+    "deleteForeverTitle": "¿Eliminar «{title}» definitivamente?",
+    "emptyTitle": "¿Eliminar {count, plural, one {# elemento} other {# elementos}} definitivamente?",
+    "cannotUndo": "Esto no se puede deshacer.",
+    "restoredToast": "Restaurado.",
+    "deletedForeverToast": "Eliminado definitivamente.",
+    "emptiedToast": "Papelera vaciada.",
+    "restoreFailed": "No se pudo restaurar. Inténtalo de nuevo."
   },
   "contentDocumentForm": {
     "show": "Mostrar",
