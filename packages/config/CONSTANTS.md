@@ -766,6 +766,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **FIELD_APPEARANCE**: `DEFAULT`, `WIZARD`
 
+### `@platform/constants/focal-point` — `apps/platform/src/constants/focal-point.ts`
+
+- **FOCAL_POINT_PREVIEW**: `WIDE`, `SQUARE`, `TALL`
+
 ### `@platform/constants/focus-ring` — `apps/platform/src/constants/focus-ring.ts`
 
 - **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`
@@ -843,7 +847,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
-- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
+- **MEDIA_ASSET_REFUSAL**: `NOT_ALLOWED`, `NOT_FOUND`, `ARCHIVED`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 

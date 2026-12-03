@@ -27,7 +27,16 @@ export const MediaPageContent = async ({
       listQuery={listQuery}
       basePath={basePath}
       archivedAt={tenant.archivedAt}
-      panel={openImage && <MediaDetailPanel image={openImage} />}
+      panel={
+        openImage && (
+          <MediaDetailPanel
+            key={openImage.id}
+            image={openImage}
+            tenantId={tenant.id}
+            isReadOnly={tenant.isArchived}
+          />
+        )
+      }
     />
   );
 };

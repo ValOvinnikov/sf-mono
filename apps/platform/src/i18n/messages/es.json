@@ -3217,6 +3217,7 @@
       "UNSAVED": "Cambios sin guardar",
       "SAVING": "Guardando…",
       "SAVED": "Borrador guardado {time}",
+      "savedChanges": "Guardado {time}",
       "FAILED": "No se pudo guardar",
       "retry": "Reintentar"
     },
@@ -3262,6 +3263,18 @@
       "uploadedOn": "Subida",
       "uploadedBy": "{date}, por {name}",
       "backToMedia": "Volver a Multimedia"
+    },
+    "focalPoint": {
+      "label": "Punto focal",
+      "hint": "Arrastra el punto hasta lo que debe seguir visible cuando se recorte la imagen.",
+      "howItCrops": "Cómo se recorta",
+      "previews": {
+        "WIDE": "Ancho",
+        "SQUARE": "Cuadrado",
+        "TALL": "Alto"
+      },
+      "roleDescription": "punto focal",
+      "valueText": "{x} % desde la izquierda, {y} % desde arriba"
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar."
   },

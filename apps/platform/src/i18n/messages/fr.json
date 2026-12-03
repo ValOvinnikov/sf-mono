@@ -3217,6 +3217,7 @@
       "UNSAVED": "Modifications non enregistrées",
       "SAVING": "Enregistrement…",
       "SAVED": "Brouillon enregistré à {time}",
+      "savedChanges": "Enregistré à {time}",
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
     },
@@ -3262,6 +3263,18 @@
       "uploadedOn": "Importée",
       "uploadedBy": "{date}, par {name}",
       "backToMedia": "Retour aux médias"
+    },
+    "focalPoint": {
+      "label": "Point focal",
+      "hint": "Faites glisser le point sur ce qui doit rester visible quand l’image est recadrée.",
+      "howItCrops": "Aperçu du recadrage",
+      "previews": {
+        "WIDE": "Large",
+        "SQUARE": "Carré",
+        "TALL": "Haut"
+      },
+      "roleDescription": "point focal",
+      "valueText": "{x} % depuis la gauche, {y} % depuis le haut"
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
   },

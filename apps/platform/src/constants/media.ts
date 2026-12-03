@@ -50,9 +50,20 @@ export const MEDIA_UPLOAD_PHASE = {
 
 export type TMediaUploadPhase = TValueOf<typeof MEDIA_UPLOAD_PHASE>;
 
+export const MEDIA_ASSET_REFUSAL = {
+  NOT_ALLOWED: 'NOT_ALLOWED',
+  NOT_FOUND: 'NOT_FOUND',
+  ARCHIVED: 'ARCHIVED',
+} as const;
+
+export type TMediaAssetRefusal = TValueOf<typeof MEDIA_ASSET_REFUSAL>;
+
 export const MEDIA_LOG = {
   UPLOAD_REFUSED: 'media.upload_refused',
   UPLOAD_RECORDED: 'media.upload_recorded',
   UPLOAD_FAILED: 'media.upload_failed',
   UPLOAD_DELETE_FAILED: 'media.upload_delete_failed',
+  FOCAL_POINT_REFUSED: 'media.focal_point_refused',
+  FOCAL_POINT_FAILED: 'media.focal_point_failed',
+  USERS_REVALIDATE_FAILED: 'media.users_revalidate_failed',
 } as const;

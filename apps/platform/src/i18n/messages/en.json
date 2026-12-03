@@ -3217,6 +3217,7 @@
       "UNSAVED": "Unsaved changes",
       "SAVING": "Saving…",
       "SAVED": "Draft saved {time}",
+      "savedChanges": "Saved {time}",
       "FAILED": "Couldn’t save",
       "retry": "Retry"
     },
@@ -3262,6 +3263,18 @@
       "uploadedOn": "Uploaded",
       "uploadedBy": "{date}, by {name}",
       "backToMedia": "Back to Media"
+    },
+    "focalPoint": {
+      "label": "Focal point",
+      "hint": "Drag the point to what must stay in view when the image is cropped.",
+      "howItCrops": "How it crops",
+      "previews": {
+        "WIDE": "Wide",
+        "SQUARE": "Square",
+        "TALL": "Tall"
+      },
+      "roleDescription": "focal point",
+      "valueText": "{x}% from the left, {y}% from the top"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited."
   },

@@ -3217,6 +3217,7 @@
       "UNSAVED": "Ungespeicherte Änderungen",
       "SAVING": "Wird gespeichert…",
       "SAVED": "Entwurf gespeichert {time}",
+      "savedChanges": "Gespeichert {time}",
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
     },
@@ -3262,6 +3263,18 @@
       "uploadedOn": "Hochgeladen",
       "uploadedBy": "{date}, von {name}",
       "backToMedia": "Zurück zu Medien"
+    },
+    "focalPoint": {
+      "label": "Fokuspunkt",
+      "hint": "Ziehe den Punkt auf das, was beim Zuschneiden des Bildes sichtbar bleiben muss.",
+      "howItCrops": "So wird zugeschnitten",
+      "previews": {
+        "WIDE": "Breit",
+        "SQUARE": "Quadratisch",
+        "TALL": "Hoch"
+      },
+      "roleDescription": "Fokuspunkt",
+      "valueText": "{x} % von links, {y} % von oben"
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
   },
