@@ -5,10 +5,7 @@ import {
 } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
-import {
-  MOCK_CONTENT_MODEL_CONTEXT,
-  MOCK_CONTENT_REVISION,
-} from '@platform/testing/content-editor/fixtures';
+import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import { customRenderAsync } from '@platform/testing/custom-render';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
@@ -19,9 +16,7 @@ import TenantSiteDetailsPage from './page';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-editor-document');
 vi.mock('@platform/server/content-editor/load-site-currency');
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 
 const MOCK_TENANT = mockReadyTenant();
 

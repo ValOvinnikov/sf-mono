@@ -10,6 +10,7 @@ import type {
 } from '@portabletext/editor';
 import * as selectors from '@portabletext/editor/selectors';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import { reference } from '@shinefold/config/starter-content/starter-fields';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { useState } from 'react';
@@ -75,7 +76,7 @@ export const useLinkAnnotation = ({
     annotation,
     linkTo: (linkId: string) =>
       apply(LINK_REF, {
-        link: { _type: 'reference', _ref: linkId },
+        link: reference(linkId),
         marker: undefined,
       }),
     linkToCookieSettings: () =>

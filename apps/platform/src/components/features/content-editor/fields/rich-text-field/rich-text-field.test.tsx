@@ -32,6 +32,7 @@ import {
   type TRichTextShape,
 } from '@shinefold/config/content-model';
 import { linkReferenceField } from '@shinefold/config/content-model/fields';
+import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
@@ -85,7 +86,7 @@ const SECTION_KIND = 'an expandable section';
 
 const mockLinkRef = (linkId = faker.string.uuid()) => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-  [linkReferenceField().name]: { _type: 'reference', _ref: linkId },
+  [linkReferenceField().name]: reference(linkId),
 });
 
 vi.mock('@platform/server/content/list-reference-candidates-action');
@@ -514,7 +515,9 @@ describe(`<${RichTextField.name}/>`, () => {
     it('marks it as pointing at a deleted destination', () => {
       const linkedText = screen.getByTitle(linkCopy.destinationDeleted);
 
-      expect(linkedText).toHaveTextContent(MOCK_LINKED_TEXT);
+      expect(linkedText).toHaveTextContent(
+        `${MOCK_LINKED_TEXT}${linkCopy.destinationDeleted}`,
+      );
     });
 
     describe('with its dialog open', () => {

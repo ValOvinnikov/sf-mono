@@ -2,7 +2,6 @@ import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_URL,
   MOCK_NEXT_CONTENT_REVISION,
@@ -13,23 +12,19 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_TENANT_ID,
-  mockReadyTenant,
-} from '@platform/testing/tenants/fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { CONTENT_RULE, LINK_TYPE } from '@shinefold/config/constants';
+import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { saveRichTextLinkAction } from './save-rich-text-link-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -43,12 +38,12 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_MALFORMED_ADDRESS = 'not a web address';
-const CONTEXT = mockEditorMembershipContext(mockReadyTenant());
-const PAGE_DESTINATION = {
+const CONTEXT = mockContentEditorContext();
+const MOCK_PAGE_DESTINATION = {
   linkType: LINK_TYPE.INTERNAL,
   pageId: MOCK_CONTENT_DOCUMENT_ID,
 };
-const ADDRESS_DESTINATION = {
+const MOCK_ADDRESS_DESTINATION = {
   linkType: LINK_TYPE.EXTERNAL,
   url: MOCK_LINK_URL,
   openInNewTab: true,
@@ -93,22 +88,38 @@ describe(saveRichTextLinkAction, () => {
     );
   });
 
-  it('reuses a published link to the same page and writes nothing', async () => {
-    const existing = mockLinkDocument({
-      _id: MOCK_NEW_DOCUMENT_ID,
-      internalReference: { _type: 'reference', _ref: MOCK_CONTENT_DOCUMENT_ID },
-    });
-    publishedLinks(existing);
+  it.each([
+    {
+      kind: 'a link to the same page',
+      destination: MOCK_PAGE_DESTINATION,
+      existing: { internalReference: reference(MOCK_CONTENT_DOCUMENT_ID) },
+    },
+    {
+      kind: 'a web link with the same address and new-tab choice',
+      destination: MOCK_ADDRESS_DESTINATION,
+      existing: {
+        linkType: LINK_TYPE.EXTERNAL,
+        url: mockLocalizedString(MOCK_LINK_URL),
+        openInNewTab: true,
+      },
+    },
+  ])(
+    'reuses a published $kind and writes nothing',
+    async ({ destination, existing }) => {
+      publishedLinks(
+        mockLinkDocument({ _id: MOCK_NEW_DOCUMENT_ID, ...existing }),
+      );
 
-    await expect(save(PAGE_DESTINATION)).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SUCCESS,
-      linkId: MOCK_NEW_DOCUMENT_ID,
-    });
-    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
-  });
+      await expect(save(destination)).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        linkId: MOCK_NEW_DOCUMENT_ID,
+      });
+      expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+    },
+  );
 
   it('creates and publishes a link named after the page when none exists', async () => {
-    const result = await save(PAGE_DESTINATION);
+    const result = await save(MOCK_PAGE_DESTINATION);
 
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
@@ -116,10 +127,7 @@ describe(saveRichTextLinkAction, () => {
         _id: MOCK_NEW_DOCUMENT_ID,
         title: MOCK_POST_TITLE,
         linkType: LINK_TYPE.INTERNAL,
-        internalReference: {
-          _type: 'reference',
-          _ref: MOCK_CONTENT_DOCUMENT_ID,
-        },
+        internalReference: reference(MOCK_CONTENT_DOCUMENT_ID),
       }),
       undefined,
       CONTEXT.membership.userId,
@@ -136,26 +144,9 @@ describe(saveRichTextLinkAction, () => {
     });
   });
 
-  it('reuses a published web link with the same address and new-tab choice', async () => {
-    publishedLinks(
-      mockLinkDocument({
-        _id: MOCK_NEW_DOCUMENT_ID,
-        linkType: LINK_TYPE.EXTERNAL,
-        url: mockLocalizedString(MOCK_LINK_URL),
-        openInNewTab: true,
-      }),
-    );
-
-    await expect(save(ADDRESS_DESTINATION)).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SUCCESS,
-      linkId: MOCK_NEW_DOCUMENT_ID,
-    });
-    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
-  });
-
   it('refuses a malformed web address with the link type’s rule and writes nothing', async () => {
     const result = await save({
-      ...ADDRESS_DESTINATION,
+      ...MOCK_ADDRESS_DESTINATION,
       url: MOCK_MALFORMED_ADDRESS,
     });
 
@@ -169,7 +160,7 @@ describe(saveRichTextLinkAction, () => {
   it('refuses a page that no longer exists', async () => {
     getContentDocument.mockResolvedValue(undefined);
 
-    await expect(save(PAGE_DESTINATION)).resolves.toEqual({
+    await expect(save(MOCK_PAGE_DESTINATION)).resolves.toEqual({
       outcome: ACTION_OUTCOME.INVALID,
       fieldErrors: {},
     });
@@ -179,7 +170,7 @@ describe(saveRichTextLinkAction, () => {
   it('reports a server error and logs it when publishing the new link fails', async () => {
     publishContentDocument.mockResolvedValue(errorResult(undefined));
 
-    await expect(save(ADDRESS_DESTINATION)).resolves.toEqual({
+    await expect(save(MOCK_ADDRESS_DESTINATION)).resolves.toEqual({
       outcome: ACTION_OUTCOME.SERVER_ERROR,
     });
     expect(logger.error).toHaveBeenCalledExactlyOnceWith(

@@ -37,12 +37,16 @@ export const RichTextLinkAnnotation = ({
 
   return (
     <span
-      aria-description={description}
       title={description}
       onClick={readOnly ? undefined : editLink}
       className={richTextLinkAnnotationVariants({ isBroken })}
     >
       {children}
+      {description && (
+        <span contentEditable={false} className="sr-only">
+          {description}
+        </span>
+      )}
     </span>
   );
 };

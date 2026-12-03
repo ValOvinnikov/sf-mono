@@ -9,13 +9,11 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_TENANT_ID,
-  mockReadyTenant,
-} from '@platform/testing/tenants/fixtures';
+import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { LINK_TYPE } from '@shinefold/config/constants';
+import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { queries } from '@shinefold/db';
 
 import { resolveRichTextLinksAction } from './resolve-rich-text-links-action';
@@ -32,10 +30,10 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_PERSON_ID = 'person-document';
-const CONTEXT = mockEditorMembershipContext(mockReadyTenant());
-const LINK_TO_PAGE = mockLinkDocument({
+const CONTEXT = mockContentEditorContext();
+const MOCK_LINK_TO_PAGE = mockLinkDocument({
   _id: MOCK_NEW_DOCUMENT_ID,
-  internalReference: { _type: 'reference', _ref: MOCK_CONTENT_DOCUMENT_ID },
+  internalReference: reference(MOCK_CONTENT_DOCUMENT_ID),
 });
 
 const { getContentDocument, listContentDocuments } = vi.mocked(
@@ -58,13 +56,13 @@ describe(resolveRichTextLinksAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
     listContentDocuments.mockResolvedValue([
-      mockStoredContentDocument({ document: LINK_TO_PAGE }),
+      mockStoredContentDocument({ document: MOCK_LINK_TO_PAGE }),
     ]);
   });
 
   it('summarises a published link to a page that exists', async () => {
     storedById({
-      [MOCK_NEW_DOCUMENT_ID]: LINK_TO_PAGE,
+      [MOCK_NEW_DOCUMENT_ID]: MOCK_LINK_TO_PAGE,
       [MOCK_CONTENT_DOCUMENT_ID]: mockPostDocument(),
     });
 
@@ -83,7 +81,7 @@ describe(resolveRichTextLinksAction, () => {
   });
 
   it('flags a link whose page was deleted', async () => {
-    storedById({ [MOCK_NEW_DOCUMENT_ID]: LINK_TO_PAGE });
+    storedById({ [MOCK_NEW_DOCUMENT_ID]: MOCK_LINK_TO_PAGE });
 
     await expect(resolve([MOCK_NEW_DOCUMENT_ID])).resolves.toEqual({
       isLoaded: true,

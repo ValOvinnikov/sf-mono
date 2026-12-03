@@ -18,6 +18,7 @@ import type {
   InternationalizedArrayStringValue,
   Link,
 } from '@shinefold/config/content-model/generated/content-types';
+import { reference } from '@shinefold/config/starter-content/starter-fields';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -79,7 +80,7 @@ const buildLinkDocument = (
   ...(destination.linkType === LINK_TYPE.INTERNAL
     ? {
         linkType: destination.linkType,
-        internalReference: { _type: 'reference', _ref: destination.pageId },
+        internalReference: reference(destination.pageId),
       }
     : {
         linkType: destination.linkType,
