@@ -14,7 +14,7 @@ export type TMediaTile = {
   focalY: TMaybeNull<number>;
 };
 
-export type TMediaImageDimensions = {
+type TMediaImageDimensions = {
   width: number;
   height: number;
 };
@@ -24,6 +24,12 @@ export type TMediaImageDetails = Omit<TMediaTile, 'blurPlaceholder'> & {
   sizeBytes: number;
   createdAt: Date;
   createdByName: TMaybeUndefined<string>;
+};
+
+export type TMediaImageUse = {
+  id: string;
+  title: string;
+  href: TMaybeUndefined<string>;
 };
 
 export type TMediaUploadLimits = {

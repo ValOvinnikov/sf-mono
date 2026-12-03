@@ -9,10 +9,10 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
+import { DraftSaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/draft-save-status/draft-save-status';
 import { MoreActions } from '@platform/components/features/content-editor/content-editor-view/components/more-actions/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/content-editor-view/components/publish-action/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/content-editor-view/components/publish-bar/publish-bar';
-import { SaveStatus } from '@platform/components/features/content-editor/content-editor-view/components/save-status/save-status';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
@@ -22,6 +22,7 @@ import type { TContentEditorDocument } from '@platform/server/content-editor/loa
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import {
   isAutomaticRedirectDocument,
+  isPermanentContentType,
   type TContentModelContext,
 } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
@@ -58,6 +59,7 @@ export const ContentEditorView = ({
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
+  const { moveToTrash } = actions;
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
   const isAutomatic = isAutomaticRedirectDocument(loaded.document);
@@ -65,6 +67,8 @@ export const ContentEditorView = ({
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
   ].find(isString);
+  const canMoveToTrash =
+    !readOnlyNoticeId && !isPermanentContentType(loaded.document._type);
   const { root, desktopOnly } = contentEditorViewVariants();
 
   return (
@@ -83,8 +87,10 @@ export const ContentEditorView = ({
           badges={<DocumentStatusBadge />}
           actions={
             <>
-              <SaveStatus />
-              <MoreActions />
+              <DraftSaveStatus />
+              {moveToTrash && canMoveToTrash && (
+                <MoreActions moveToTrash={moveToTrash} listHref={back.href} />
+              )}
               <div className={desktopOnly()}>
                 <PublishAction />
               </div>

@@ -1,0 +1,79 @@
+'use server';
+
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import {
+  CONTENT_TRASH_LOG,
+  CONTENT_TRASH_REFUSAL,
+} from '@platform/constants/content-trash';
+import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
+import { CONTENT_COPY } from '@shinefold/db/constants';
+
+import { isNewDocumentType } from './content-document-action-input';
+import {
+  admitContentTrashAction,
+  contentTrashRefusal,
+  contentTrashSuccess,
+  runContentTrashWrite,
+  type TContentTrashResult,
+} from './content-trash-access';
+import { revalidateContent } from './revalidate-content';
+
+export const moveContentDocumentToTrashAction = async (
+  tenantId: string,
+  section: string,
+  documentId: string,
+): Promise<TContentTrashResult> => {
+  if (!isContentDocumentSection(section)) {
+    return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+  }
+
+  const access = await admitContentTrashAction(tenantId, {
+    isManagerOnly: false,
+  });
+  if (!access.isAdmitted) return access.refusal;
+
+  const { tenant, membership } = access.context;
+
+  return runContentTrashWrite({
+    failureEvent: CONTENT_TRASH_LOG.MOVE_FAILED,
+    logContext: { tenantId: tenant.id, documentId },
+    write: async () => {
+      const entry = await queries.contentDocuments.getContentDocument(
+        tenant.id,
+        documentId,
+        CONTENT_COPY.DRAFT,
+      );
+      if (
+        !entry ||
+        !isNewDocumentType(
+          CONTENT_SECTION_EDITORS[section].types,
+          entry.document._type,
+        )
+      ) {
+        return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+      }
+
+      const moved = await queries.contentDocuments.moveContentDocumentToTrash(
+        tenant.id,
+        documentId,
+        membership.userId,
+      );
+      if (!moved.ok)
+        return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+
+      const { published } = moved.data;
+      if (published) {
+        await revalidateContent({
+          tenantId: tenant.id,
+          operation: SANITY_WEBHOOK_OPERATION.DELETE,
+          before: published,
+          after: null,
+        });
+      }
+
+      return contentTrashSuccess();
+    },
+  });
+};

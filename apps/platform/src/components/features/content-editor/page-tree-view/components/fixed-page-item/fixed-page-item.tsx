@@ -26,7 +26,7 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
   const [isOpen, setIsOpen] = useState(false);
-  const { id, type, children } = row;
+  const { id, type, status, children } = row;
   const { tenantId, listPath, isArchived } = target;
   const title = titleOf(row);
   const countKey = `childCounts.${type}`;
@@ -57,6 +57,7 @@ export const FixedPageItem = ({ row, target }: TFixedPageItemProps) => {
                 target={{ tenantId, section: CONTENT_SECTION.PAGES, listPath }}
                 documentId={id}
                 title={title}
+                status={status}
               />
             )
           }

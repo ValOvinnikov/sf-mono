@@ -9,6 +9,7 @@ import {
   mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
+  mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -18,6 +19,7 @@ import { SegmentedControl } from './segmented-control';
 
 vi.mock('@platform/server/content/create-content-document-action');
 vi.mock('@platform/server/content/duplicate-content-document-action');
+vi.mock('@platform/server/content/move-content-document-to-trash-action');
 
 faker.seed(8732);
 
@@ -136,6 +138,7 @@ describe(`<${SegmentedControl.name}/> in a browser`, () => {
           list={mockContentListPage({
             rows: [mockContentListEntry({ type: TOPIC_TYPE })],
           })}
+          trash={mockContentTrashLink()}
         />,
         PREVIEW_DEVICE.DESKTOP,
       );

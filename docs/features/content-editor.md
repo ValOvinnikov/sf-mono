@@ -34,6 +34,9 @@ code:
   - apps/platform/src/utils/use-new-content-document/**
   - apps/platform/src/components/shared/sortable-rows/**
   - apps/platform/src/utils/format-byte-size/**
+  - apps/platform/src/constants/focal-point.ts
+  - apps/platform/src/utils/draft-save-state/**
+  - apps/platform/src/utils/use-draft-retry/**
 epics: [8390, 8392]
 ---
 
@@ -57,6 +60,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
+| `/dashboard/content/trash`                  | Trash: deleted documents, kept for 30 days              |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
@@ -134,6 +138,33 @@ rest of epic #8390.
   rows stack, each value named by its column.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too.
+- Every list's footer links "Trash ({count})".
+
+## Trash
+
+- Delete, in a list row's menu, the page tree's row menu and the editor's
+  "More actions" menu, asks to confirm and then moves the document to the
+  trash ("Moved to Trash."); from the editor it returns to the list, keeping
+  its filters. A permanent type (`isPermanentContentType`: Site details, the
+  Home page and other one-per-language pages) has no editor menu, and a
+  read-only editor shows none.
+- Moving a published document to the trash revalidates the site as a
+  `delete`; restoring one revalidates it as a `create`. A draft touches no
+  reader.
+- The delete strings shared with the editor (Delete, Deleting…, the
+  restorable note, "Moved to Trash." and the failure) are
+  `contentEditor.trash`; the trash page's own copy is `contentTrash`.
+- `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
+  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
+  stacked below `md`. Each row offers Restore and, for a viewer who can
+  manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
+  actions confirm first and say they cannot be undone.
+- An editor may move to the trash and restore; deleting for good and emptying
+  the trash are refused unless `viewer.canManage`, and the note says "Only
+  the owner can delete items for good." An archived site shows no trash
+  actions, and the four actions in `server/content/` refuse it.
+- The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
+  with the worker's sweep below.
 
 ## Pages
 
@@ -572,14 +603,66 @@ grid or the panel.
   is recorded. "No images yet." keeps the drop tile; a search with no match
   says so.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
-  grid from `lg`, titled by the filename, with the image at its natural ratio,
+  grid from `lg`, titled by the filename, with the focal-point control (below),
   its size (`formatByteSize`, in the locale's units) and when and by whom it
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
-  the search, sort and page. Its focal point, alt text, Used on, Replace,
-  Delete and save status are empty slots for later tickets.
-- **Archived**: the notice shows, with no Upload, no drop tile and nothing
-  editable in the panel.
+  the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
+  holds `useAssetAutosave`, which saves a change one second
+  (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the last one, keeps one save in flight
+  and sends a change made meanwhile once it returns, and retries a failure
+  after 2, 5 and 15 seconds (`useDraftRetry`), then when the browser is back
+  online. The card header shows the shared `SaveStatus`
+  (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
+  {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
+  another one starts fresh and a pending change is saved on the way out. Alt
+  text and Replace are empty slots for later tickets.
+- **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
+  `listAssetUsersAction` beside the image. It lists every live document whose
+  draft or published copy refers to the image — a trashed one is left out —
+  by its preview title ("Untitled {type}" when it has none), linked to its
+  editor where its type has a section in `CONTENT_SECTION_EDITORS` (Site
+  details links to the section itself) and as plain text otherwise, joined
+  with the locale's list format. "Not used yet." when there are none; the row
+  is left out when the uses could not be read.
+- **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
+  button sharing the actions row with Replace. For an image in use it is
+  `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
+  under the actions as its description. Otherwise `ConfirmDialog` asks
+  "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
+  `moveAssetToTrashAction` (the content gate; refuses an archived site;
+  `REFUSED` with the count when the image came into use meanwhile) moves it
+  to the trash. Success returns to the grid with "Moved to Trash."; anything
+  else is a `toast.error` and a refresh. The trash copy lives in
+  `contentEditor.trash` for the document trash to reuse.
+- **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
+  nothing editable in the panel.
+
+### Focal point
+
+`FocalPointControl` (`fields/focal-point-control/`) draws the image at its
+natural ratio, up to the panel's width and 16rem tall, with the point at the
+image's `focal_x`/`focal_y`, or at the centre when it has none. Pressing on the
+image moves the point there and dragging moves it (a crosshair cursor, a 44px
+touch target below `md`). The point is a `slider` with `aria-roledescription`
+"focal point", `aria-valuetext` "{x}% from the left, {y}% from the top" and
+`aria-valuenow`/`-valuemin`/`-valuemax` on the horizontal axis;
+the arrow keys move it 1%, Shift with an arrow 10%, and Home centres it. Every
+position is a whole percent, clamped to the image. Under it, Wide (16:9),
+Square (1:1) and Tall (4:5) previews cover their box at the point, as
+`next/image` does on the site, and follow it while it moves; they are hidden
+from screen readers. Read-only (an archived site), the point shows and nothing
+moves it.
+
+`updateAssetFocalPointAction` re-checks the content-editor gate, refuses an
+archived site or a missing image (`MEDIA_ASSET_REFUSAL`) and saves the point
+with `updateContentAssetFocalPoint`. It then returns, and in `after()` calls
+`revalidateAssetUsers`,
+which sends `revalidateContent` an `update` for every document whose published
+copy uses the image, with that copy as before and after. A failed lookup or
+call is logged and never reaches the editor: the point stays saved. The
+panel retries a failed save by itself, but never a refused one, which only
+Retry sends again.
 
 ### Media upload
 
@@ -665,6 +748,10 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
+- `apps/platform/src/server/content/content-trash-access.ts` and the four
+  trash actions beside it
+- `apps/platform/src/components/features/content-editor/content-trash-view/`
+- `apps/platform/src/components/features/content-editor/content-actions-menu/`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
@@ -677,19 +764,26 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/media-page-content/`
 - `apps/platform/src/server/content/media/load-media-library.ts`
+- `apps/platform/src/server/content/media/update-asset-focal-point-action.ts`
+- `apps/platform/src/server/content/media/revalidate-asset-users.ts`
+- `apps/platform/src/components/features/content-editor/media/media-detail-panel/use-asset-autosave.ts`
+- `apps/platform/src/components/features/content-editor/save-status/`
 
 ## Tests and stories
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
-filtering and New/Duplicate actions, the page tree's build, placement rules,
+filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
 candidate action and filters, the catalogue's completeness, the media upload's
-token route, record action and client hook, and the Media pages, grid, view,
-detail panel and list query. `apps/platform` has no Storybook, so the pickers
-have no stories.
+token route, record action and client hook, the Media pages, grid, view,
+detail panel (its focal point's autosave) and list query, and the focal-point
+control, action and site refresh. `apps/platform` has no Storybook, so the
+pickers and the focal-point control have no stories; the Chromium parity
+project cannot load `next/image` yet, so the control has no parity test
+either.
 
 ## Related
 

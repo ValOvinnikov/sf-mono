@@ -20,7 +20,7 @@ import {
 import { USAGE_LEVEL } from '@platform/constants/usage';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
-  mediaListHref,
+  mediaGridHref,
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
@@ -117,7 +117,7 @@ export const MediaView = ({
         {hasPanel && (
           <div className={panelColumn()}>
             <BackLink
-              href={mediaListHref(basePath, { ...listQuery, image: undefined })}
+              href={mediaGridHref(basePath, listQuery)}
               className={backLink()}
             >
               {t('backToMedia')}

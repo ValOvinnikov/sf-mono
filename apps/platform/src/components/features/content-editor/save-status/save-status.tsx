@@ -1,23 +1,35 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { Button } from '@platform/components/shared/button';
 import { Text } from '@platform/components/shared/text';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
+import {
+  CONTENT_DRAFT_SAVE_STATE,
+  type TContentDraftSaveState,
+} from '@platform/constants/content-draft-save';
 import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { SIZE } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { saveStatusVariants } from './save-status-variants';
 
 const readerTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-export const SaveStatus = () => {
-  const {
-    draftSave: { state, savedAt, saveNow },
-  } = useContentDocumentForm();
+export type TSaveStatusProps = {
+  state: TContentDraftSaveState;
+  savedAt: TMaybeUndefined<Date>;
+  isDraft: boolean;
+  onRetry: () => void;
+};
+
+export const SaveStatus = ({
+  state,
+  savedAt,
+  isDraft,
+  onRetry,
+}: TSaveStatusProps) => {
   const t = useTranslations('contentEditor.saveStatus');
   const format = useFormatter();
   const isFailed = state === CONTENT_DRAFT_SAVE_STATE.FAILED;
@@ -34,7 +46,7 @@ export const SaveStatus = () => {
         {(!isSaved || savedAt) && (
           <Text variant="meta" as="span" className={message()}>
             {savedAt && isSaved
-              ? t(state, {
+              ? t(isDraft ? state : 'savedChanges', {
                   time: format.dateTime(savedAt, {
                     ...HOUR_MINUTE,
                     timeZone: readerTimeZone(),
@@ -45,7 +57,7 @@ export const SaveStatus = () => {
         )}
       </span>
       {isFailed && (
-        <Button size={SIZE.XS} onClick={() => void saveNow()}>
+        <Button size={SIZE.XS} onClick={onRetry}>
           {t('retry')}
         </Button>
       )}

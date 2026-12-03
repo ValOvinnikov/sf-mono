@@ -1,0 +1,31 @@
+'use server';
+
+import { CONTENT_TRASH_LOG } from '@platform/constants/content-trash';
+import { queries } from '@shinefold/db';
+
+import {
+  admitContentTrashAction,
+  contentTrashSuccess,
+  runContentTrashWrite,
+  type TContentTrashResult,
+} from './content-trash-access';
+
+export const emptyContentTrashAction = async (
+  tenantId: string,
+): Promise<TContentTrashResult> => {
+  const access = await admitContentTrashAction(tenantId, {
+    isManagerOnly: true,
+  });
+  if (!access.isAdmitted) return access.refusal;
+
+  const { tenant } = access.context;
+
+  return runContentTrashWrite({
+    failureEvent: CONTENT_TRASH_LOG.EMPTY_FAILED,
+    logContext: { tenantId: tenant.id },
+    write: async () => {
+      await queries.contentDocuments.emptyContentTrash(tenant.id);
+      return contentTrashSuccess();
+    },
+  });
+};

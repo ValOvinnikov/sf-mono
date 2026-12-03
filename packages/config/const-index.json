@@ -588,6 +588,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/sanity-project.ts"
+      },
+      {
+        "ref": "CONTENT_TRASH_COLUMN.DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "READER_DATA_PURGED": [
@@ -1006,6 +1012,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/image-proportion.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.SQUARE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       }
     ],
     "ROUNDED": [
@@ -1122,6 +1134,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/layout.ts"
+      },
+      {
+        "ref": "FOCAL_POINT_PREVIEW.WIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
       },
       {
         "ref": "SEGMENTED_LAYOUT.WIDE",
@@ -10890,6 +10908,12 @@
         "file": "apps/platform/src/constants/content-list.ts"
       },
       {
+        "ref": "CONTENT_TRASH_COLUMN.KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      },
+      {
         "ref": "DATA_REQUEST_MATCH_COLUMN.KIND",
         "scope": "app:platform",
         "from": "@platform/constants/data-request",
@@ -10970,6 +10994,54 @@
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "content_trash.move_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.MOVE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.restore_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.RESTORE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.delete_forever_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.DELETE_FOREVER_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      }
+    ],
+    "content_trash.empty_failed": [
+      {
+        "ref": "CONTENT_TRASH_LOG.EMPTY_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      }
+    ],
+    "ITEM": [
+      {
+        "ref": "CONTENT_TRASH_COLUMN.ITEM",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
+      }
+    ],
+    "KEPT_FOR": [
+      {
+        "ref": "CONTENT_TRASH_COLUMN.KEPT_FOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "PUBLISHED_AT": [
@@ -11966,6 +12038,14 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "TALL": [
+      {
+        "ref": "FOCAL_POINT_PREVIEW.TALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/focal-point",
+        "file": "apps/platform/src/constants/focal-point.ts"
+      }
+    ],
     "SIDE": [
       {
         "ref": "FOCUS_RING_GROUND.SIDE",
@@ -12665,6 +12745,46 @@
     "media.upload_delete_failed": [
       {
         "ref": "MEDIA_LOG.UPLOAD_DELETE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_refused": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.focal_point_failed": [
+      {
+        "ref": "MEDIA_LOG.FOCAL_POINT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.users_revalidate_failed": [
+      {
+        "ref": "MEDIA_LOG.USERS_REVALIDATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.uses_failed": [
+      {
+        "ref": "MEDIA_LOG.USES_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.trash_failed": [
+      {
+        "ref": "MEDIA_LOG.TRASH_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"

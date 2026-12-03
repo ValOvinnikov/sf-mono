@@ -1,7 +1,10 @@
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_LIST_SEARCH_PARAM } from '@platform/constants/content-list';
+import { TENANT_REFUSAL } from '@platform/constants/tenant';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
 import type { TValueOf } from '@shinefold/config/utils';
+import { CONTENT_ASSET_TRASH_REFUSAL } from '@shinefold/db/constants';
 
 export const ACCEPTED_MEDIA_TYPES = [
   IMAGE_CONTENT_TYPE.JPEG,
@@ -50,9 +53,29 @@ export const MEDIA_UPLOAD_PHASE = {
 
 export type TMediaUploadPhase = TValueOf<typeof MEDIA_UPLOAD_PHASE>;
 
+export const MEDIA_ASSET_REFUSAL = {
+  NOT_ALLOWED: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+  NOT_FOUND: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
+  ARCHIVED: CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED,
+} as const;
+
+export type TMediaAssetRefusal = TValueOf<typeof MEDIA_ASSET_REFUSAL>;
+
 export const MEDIA_LOG = {
   UPLOAD_REFUSED: 'media.upload_refused',
   UPLOAD_RECORDED: 'media.upload_recorded',
   UPLOAD_FAILED: 'media.upload_failed',
   UPLOAD_DELETE_FAILED: 'media.upload_delete_failed',
+  FOCAL_POINT_REFUSED: 'media.focal_point_refused',
+  FOCAL_POINT_FAILED: 'media.focal_point_failed',
+  USERS_REVALIDATE_FAILED: 'media.users_revalidate_failed',
+  USES_FAILED: 'media.uses_failed',
+  TRASH_FAILED: 'media.trash_failed',
 } as const;
+
+export const MEDIA_TRASH_REFUSAL = {
+  ...CONTENT_ASSET_TRASH_REFUSAL,
+  ARCHIVED: TENANT_REFUSAL.ARCHIVED,
+} as const;
+
+export type TMediaTrashRefusal = TValueOf<typeof MEDIA_TRASH_REFUSAL>;
