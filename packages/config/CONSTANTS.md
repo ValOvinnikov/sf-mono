@@ -571,7 +571,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/aria-attribute` — `apps/platform/src/constants/aria-attribute.ts`
 
-- **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
+- **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
 
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
@@ -629,12 +629,12 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
 - **CONTENT_EDITOR_VIEW**: `STANDARD`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
-- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
+- **CONTENT_EDITOR_LOG**: `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -830,6 +830,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
 
+- **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`
 
@@ -881,6 +882,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ADMIN_INVITE_FIELD_ERROR**: `ROLE_INVALID`
 - **PLATFORM_ADMIN_LOG**: `INVITE_FAILED`=`"platform_admin.invite_failed"`, `INVITE_EMAIL_FAILED`=`"platform_admin.invite_email_failed"`, `INVITE_AUDIT_FAILED`=`"platform_admin.invite_audit_failed"`, `RESEND_FAILED`=`"platform_admin.resend_failed"`, `RESEND_EMAIL_FAILED`=`"platform_admin.resend_email_failed"`, `CANCEL_FAILED`=`"platform_admin.cancel_failed"`, `CANCEL_AUDIT_FAILED`=`"platform_admin.cancel_audit_failed"`, `REMOVE_FAILED`=`"platform_admin.remove_failed"`, `REMOVE_AUDIT_FAILED`=`"platform_admin.remove_audit_failed"`, `REMOVE_SESSIONS_FAILED`=`"platform_admin.remove_sessions_failed"`
+
+### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
+
+- **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
@@ -1192,7 +1197,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/generate-skim` — `apps/web/src/constants/generate-skim.ts`
 
-- **GENERATE_SKIM_LOG**: `CONFIG_MISSING`=`"generate_skim.config_missing"`, `HOST_UNRESOLVABLE`=`"generate_skim.host_unresolvable"`, `WRITE_TENANT_UNRESOLVABLE`=`"generate_skim.write_tenant_unresolvable"`, `TENANT_WRITE_CREDENTIALS_MISSING`=`"generate_skim.tenant_write_credentials_missing"`, `TENANT_NOT_ACTIVE`=`"generate_skim.tenant_not_active"`, `ALLOWANCE_USED`=`"generate_skim.allowance_used"`, `CLAIM_FAILED`=`"generate_skim.claim_failed"`, `CLAIM_RELEASE_FAILED`=`"generate_skim.claim_release_failed"`, `POST_BODY_FETCH_FAILED`=`"generate_skim.post_body_fetch_failed"`, `GENERATION_FAILED`=`"generate_skim.generation_failed"`, `SUMMARY_OVER_WORD_LIMIT`=`"generate_skim.summary_over_word_limit"`, `SUMMARY_EMPTY`=`"generate_skim.summary_empty"`, `WRITE_CLIENT_UNCONFIGURED`=`"generate_skim.write_client_unconfigured"`, `DRAFT_SAVE_FAILED`=`"generate_skim.draft_save_failed"`, `PUBLISHED_AT_LOOKUP_FAILED`=`"generate_skim.published_at_lookup_failed"`, `PUBLISH_START_FAILED`=`"generate_skim.publish_start_failed"`, `GO_LIVE_ENQUEUE_SKIPPED`=`"generate_skim.go_live_enqueue_skipped"`, `GO_LIVE_ENQUEUE_REFUSED`=`"generate_skim.go_live_enqueue_refused"`, `GO_LIVE_ENQUEUE_FAILED`=`"generate_skim.go_live_enqueue_failed"`, `GO_LIVE_SECRET_MISSING`=`"generate_skim.go_live_secret_missing"`, `GO_LIVE_TENANT_LOOKUP_FAILED`=`"generate_skim.go_live_tenant_lookup_failed"`, `SUMMARY_LOOKUP_FAILED`=`"generate_skim.summary_lookup_failed"`, `TENANT_NOT_SERVABLE`=`"generate_skim.tenant_not_servable"`, `TENANT_RESOLVE_FAILED`=`"generate_skim.tenant_resolve_failed"`, `CONTENT_SOURCE_MISMATCH`=`"generate_skim.content_source_mismatch"`
+- **GENERATE_SKIM_LOG**: `CONFIG_MISSING`=`"generate_skim.config_missing"`, `HOST_UNRESOLVABLE`=`"generate_skim.host_unresolvable"`, `WRITE_TENANT_UNRESOLVABLE`=`"generate_skim.write_tenant_unresolvable"`, `TENANT_WRITE_CREDENTIALS_MISSING`=`"generate_skim.tenant_write_credentials_missing"`, `TENANT_NOT_ACTIVE`=`"generate_skim.tenant_not_active"`, `ALLOWANCE_USED`=`"generate_skim.allowance_used"`, `CLAIM_FAILED`=`"generate_skim.claim_failed"`, `CLAIM_RELEASE_FAILED`=`"generate_skim.claim_release_failed"`, `POST_BODY_FETCH_FAILED`=`"generate_skim.post_body_fetch_failed"`, `GENERATION_FAILED`=`"generate_skim.generation_failed"`, `SUMMARY_OVER_WORD_LIMIT`=`"generate_skim.summary_over_word_limit"`, `SUMMARY_EMPTY`=`"generate_skim.summary_empty"`, `WRITE_CLIENT_UNCONFIGURED`=`"generate_skim.write_client_unconfigured"`, `DRAFT_SAVE_FAILED`=`"generate_skim.draft_save_failed"`, `PUBLISHED_AT_LOOKUP_FAILED`=`"generate_skim.published_at_lookup_failed"`, `PUBLISH_START_FAILED`=`"generate_skim.publish_start_failed"`, `GO_LIVE_ENQUEUE_SKIPPED`=`"generate_skim.go_live_enqueue_skipped"`, `GO_LIVE_ENQUEUE_REFUSED`=`"generate_skim.go_live_enqueue_refused"`, `GO_LIVE_ENQUEUE_FAILED`=`"generate_skim.go_live_enqueue_failed"`, `GO_LIVE_SECRET_MISSING`=`"generate_skim.go_live_secret_missing"`, `GO_LIVE_TENANT_LOOKUP_FAILED`=`"generate_skim.go_live_tenant_lookup_failed"`, `SUMMARY_LOOKUP_FAILED`=`"generate_skim.summary_lookup_failed"`, `TENANT_NOT_SERVABLE`=`"generate_skim.tenant_not_servable"`, `TENANT_RESOLVE_FAILED`=`"generate_skim.tenant_resolve_failed"`, `CONTENT_SOURCE_MISMATCH`=`"generate_skim.content_source_mismatch"`, `REGENERATE_SECRET_MISSING`=`"generate_skim.regenerate_secret_missing"`
 - **SUMMARY_BLOCK_STYLE**: `PARAGRAPH`, `BULLET`, `NUMBER`
 
 ### `@web/constants/header-action` — `apps/web/src/constants/header-action.ts`

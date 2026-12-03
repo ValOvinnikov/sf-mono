@@ -114,6 +114,8 @@ export const mockContentListRow = (
   hasDraft: true,
   hasPublished: false,
   updatedAt: contentEditorFaker.date.past(),
+  createdAt: contentEditorFaker.date.past(),
+  updatedByName: undefined,
   translationGroupId: undefined,
   values: undefined,
   missingLanguages: undefined,

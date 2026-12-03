@@ -16,8 +16,9 @@ import {
 
 type TWalkScope = { findType: TFindContentType; seen: readonly string[] };
 
-const isLookupRule = (rule: TContentRuleDescription): rule is TLookupRule =>
-  'lookup' in rule;
+export const isLookupRule = (
+  rule: TContentRuleDescription,
+): rule is TLookupRule => 'lookup' in rule;
 
 const lookupsOf = (
   rules: readonly TContentRuleDescription[] = [],

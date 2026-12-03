@@ -5,7 +5,6 @@ import {
   MEDIA_UPLOAD_BATCH_FILES,
   MEDIA_UPLOAD_PHASE,
   MEDIA_UPLOADS_IN_FLIGHT,
-  type TMediaUploadPhase,
 } from '@platform/constants/media';
 import { recordMediaUploadAction } from '@platform/server/content/media/record-media-upload-action';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
@@ -15,15 +14,9 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 import { useUploadRefusalText } from '@platform/utils/use-upload-error-text/use-upload-error-text';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { upload } from '@vercel/blob/client';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
-export type TMediaUploadItem = {
-  id: string;
-  name: string;
-  progress: number;
-  phase: TMediaUploadPhase;
-  refusal?: string;
-};
+import { useMediaUploadItems } from './use-media-upload-items';
 
 type TQueuedFile = { id: string; file: File };
 
@@ -31,22 +24,19 @@ type TUseMediaUploadOptions = {
   tenantId: string;
   uploadLimitBytes: number;
   remainingBytes: number;
+  onUploaded?: () => void;
 };
 
 export const useMediaUpload = ({
   tenantId,
   uploadLimitBytes,
   remainingBytes,
+  onUploaded,
 }: TUseMediaUploadOptions) => {
   const refusalText = useUploadRefusalText();
-  const [uploads, setUploads] = useState<TMediaUploadItem[]>([]);
+  const { uploads, addUploads, update, dismiss } = useMediaUploadItems();
   const queueRef = useRef<TQueuedFile[]>([]);
   const inFlightRef = useRef(0);
-
-  const update = (id: string, patch: Partial<TMediaUploadItem>) =>
-    setUploads((current) =>
-      current.map((item) => (item.id === id ? { ...item, ...patch } : item)),
-    );
 
   const uploadOne = async ({ id, file }: TQueuedFile) => {
     try {
@@ -70,6 +60,7 @@ export const useMediaUpload = ({
       );
       if (isOutcomeSuccess(result)) {
         update(id, { phase: MEDIA_UPLOAD_PHASE.DONE });
+        onUploaded?.();
       } else if (isOutcomeRefused(result)) {
         update(id, {
           phase: MEDIA_UPLOAD_PHASE.REFUSED,
@@ -122,9 +113,9 @@ export const useMediaUpload = ({
       };
     });
 
-    setUploads((current) => [...items, ...current]);
+    addUploads(items);
     pump();
   };
 
-  return { uploads, uploadFiles };
+  return { uploads, uploadFiles, dismiss };
 };

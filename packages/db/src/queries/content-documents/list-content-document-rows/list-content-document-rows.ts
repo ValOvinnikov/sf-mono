@@ -20,9 +20,11 @@ import {
   titleByType,
   toContentDocumentListRow,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
+import { users } from '@shinefold/db/schema/auth';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
+import { decryptOptionalPersonalValue } from '@shinefold/db/utils/personal-data/personal-data';
 import { isNull, isPlainObject } from '@shinefold/utils/primitives';
-import { and, asc, inArray, type SQL, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, type SQL, sql } from 'drizzle-orm';
 import { entries, flatMap, isEmpty, keys, pickBy } from 'remeda';
 
 export type TContentListValue = {
@@ -31,6 +33,8 @@ export type TContentListValue = {
 };
 
 export type TContentListRowWithValues = TContentDocumentListRow & {
+  createdAt: Date;
+  updatedByName: TMaybeUndefined<string>;
   values: TMaybeUndefined<Record<string, unknown>>;
   missingLanguages: TMaybeUndefined<TLocaleIsoCode[]>;
 };
@@ -53,7 +57,7 @@ function valuesByTypeColumn(
     isEmpty(values) ? [] : [sql`when ${type} then ${valuesObject(values)}`],
   );
 
-  return isEmpty(whens) ? sql`null` : sql`(${caseByType(whens)})::text`;
+  return isEmpty(whens) ? sql`${null}` : sql`(${caseByType(whens)})::text`;
 }
 
 function toValues(
@@ -79,10 +83,13 @@ export async function listContentDocumentRows(
   const rows = await getDb()
     .select({
       ...contentDocumentRowColumns(tenantId, titleByType(titlePathByType)),
+      createdAt: contentDocuments.createdAt,
+      updatedByNameEncrypted: users.nameEncrypted,
       valuesJson: valuesByTypeColumn(valuesByType),
       missingLanguagesJson: missingLanguagesColumn(contentLanguages),
     })
     .from(contentDocuments)
+    .leftJoin(users, eq(contentDocuments.updatedBy, users.id))
     .where(
       and(
         liveDocumentsWithCopy(tenantId, CONTENT_COPY.DRAFT),
@@ -91,12 +98,16 @@ export async function listContentDocumentRows(
     )
     .orderBy(asc(contentDocuments.id));
 
-  return rows.map(({ valuesJson, missingLanguagesJson, ...row }) => ({
-    ...toContentDocumentListRow(row),
-    values: toValues(valuesJson),
-    missingLanguages: toMissingLanguages(
-      missingLanguagesJson,
-      contentLanguages,
-    ),
-  }));
+  return rows.map(
+    ({ valuesJson, missingLanguagesJson, updatedByNameEncrypted, ...row }) => ({
+      ...toContentDocumentListRow(row),
+      updatedByName:
+        decryptOptionalPersonalValue(updatedByNameEncrypted) ?? undefined,
+      values: toValues(valuesJson),
+      missingLanguages: toMissingLanguages(
+        missingLanguagesJson,
+        contentLanguages,
+      ),
+    }),
+  );
 }

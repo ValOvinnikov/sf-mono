@@ -3,14 +3,26 @@ import {
   ASIDE_KIND,
   LOCALE_ISO_CODES,
   PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_DECORATOR,
+  RICH_TEXT_LIST,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
 import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import { mockRawTopic } from '@shinefold/service/testing/entities/fixtures';
 import {
-  mockRawPostDetail,
+  mockRawCtaRef,
+  mockRawHeroRef,
+  mockRawPostLatestRef,
   mockSlugPageDocument,
 } from '@shinefold/service/testing/pages/fixtures';
+import { mockRawPostDetail } from '@shinefold/service/testing/pages/post-detail/fixtures';
+import {
+  MOCK_TEMPLATE_REFERENCE,
+  mockModuleReferences,
+  mockTemplatedPageDocument,
+  mockTemplateLayoutDocuments,
+} from '@shinefold/service/testing/pages/template-layout/fixtures';
 import {
   MOCK_POST_TITLE,
   mockRawBodyImageBlock,
@@ -104,7 +116,7 @@ describe('postPageQuery', () => {
   });
 
   it.each([
-    ['no page-builder modules', null],
+    ['no page-builder modules', []],
     ['page-builder modules set', MODULE_REFS],
   ])('parses a post with %s', (_, modules) => {
     const raw = mockRawPostDetail({ modules });
@@ -127,7 +139,7 @@ describe('postPageQuery', () => {
       _type: 'block',
       _key: MOCK_RICH_BLOCK_KEY,
       style: 'h2',
-      listItem: 'bullet',
+      listItem: RICH_TEXT_LIST.BULLET,
       level: 1,
       markDefs: [
         {
@@ -141,7 +153,7 @@ describe('postPageQuery', () => {
           _type: 'span',
           _key: MOCK_SPAN_KEY,
           text: MOCK_SPAN_TEXT,
-          marks: ['strong'],
+          marks: [RICH_TEXT_DECORATOR.STRONG],
         },
       ],
     };
@@ -158,7 +170,7 @@ describe('postPageQuery', () => {
         {
           _type: 'block',
           _key: MOCK_ASIDE_BLOCK_KEY,
-          style: 'normal',
+          style: RICH_TEXT_STYLE.NORMAL,
           children: [
             { _type: 'span', _key: MOCK_ASIDE_SPAN_KEY, text: MOCK_ASIDE_TEXT },
           ],
@@ -252,6 +264,55 @@ describe('postPageQuery', () => {
         { language: EN, slug: MOCK_EN_SLUG },
         { language: NL, slug: MOCK_NL_SLUG },
       ]);
+    });
+  });
+
+  describe('template layout', () => {
+    const { EN } = LOCALE_ISO_CODES;
+
+    function run(fields: Record<string, unknown> = {}): Promise<unknown> {
+      const post = mockTemplatedPageDocument({
+        ...mockSlugPageDocument({
+          _id: MOCK_EN_ID,
+          _type: 'page_post',
+          slug: MOCK_EN_SLUG,
+          language: EN,
+          publishedAt: MOCK_PUBLISHED_AT,
+        }),
+        modules: mockModuleReferences([mockRawPostLatestRef()]),
+        ...fields,
+      });
+
+      return evaluateGroqExpression(
+        postPageQuery.query,
+        [
+          post,
+          ...mockTemplateLayoutDocuments({
+            _type: 'template_post',
+            modules: [mockRawCtaRef()],
+          }),
+          mockRawPostLatestRef(),
+        ],
+        null,
+        { slug: MOCK_EN_SLUG, locale: EN, isDraftPreview: false },
+      );
+    }
+
+    it('resolves the template hero, its modules, then the post own modules', async () => {
+      const result = await run({ template: MOCK_TEMPLATE_REFERENCE });
+
+      expect(result).toHaveProperty('hero', mockRawHeroRef());
+      expect(result).toHaveProperty('modules', [
+        mockRawCtaRef(),
+        mockRawPostLatestRef(),
+      ]);
+    });
+
+    it('resolves no hero and only its own modules without a template', async () => {
+      const result = await run();
+
+      expect(result).toHaveProperty('hero', null);
+      expect(result).toHaveProperty('modules', [mockRawPostLatestRef()]);
     });
   });
 });

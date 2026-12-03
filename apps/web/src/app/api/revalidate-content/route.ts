@@ -9,6 +9,7 @@ import {
 import { isBearerSecretMatch } from '@web/server/bearer-secret/is-bearer-secret-match/is-bearer-secret-match';
 import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { messageResponse } from '@web/server/message-response/message-response';
+import { parseJsonBody } from '@web/server/parse-json-body/parse-json-body';
 import { buildRevalidatedTags } from '@web/server/revalidate/build-revalidated-tags/build-revalidated-tags';
 import { contentChangeBodySchema } from '@web/server/revalidate/content-change-body/content-change-body';
 import { purgeRevalidatedCache } from '@web/server/revalidate/purge-revalidated-cache/purge-revalidated-cache';
@@ -23,15 +24,6 @@ import { NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const parseBody = async (request: Request) => {
-  try {
-    const parsed = contentChangeBodySchema.safeParse(await request.json());
-    return parsed.success ? parsed.data : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
 export async function POST(request: Request): Promise<NextResponse> {
   const secret = env.SITE_CONFIG_REVALIDATE_SECRET;
   if (!secret) {
@@ -45,7 +37,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return messageResponse(SECRET_REFUSED_MESSAGE, HTTP_STATUS.UNAUTHORIZED);
   }
 
-  const body = await parseBody(request);
+  const body = await parseJsonBody(request, contentChangeBodySchema);
   const document = body && toRevalidateWebhookBody(body);
   if (!body || !document) {
     return messageResponse(MALFORMED_BODY_MESSAGE, HTTP_STATUS.BAD_REQUEST);

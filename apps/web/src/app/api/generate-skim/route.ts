@@ -1,8 +1,9 @@
-import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
+import { HTTP_STATUS } from '@shinefold/config';
 import { isTenantStoreContext } from '@shinefold/service';
 import { isSecretMatch } from '@shinefold/utils';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { messageResponse } from '@web/server/message-response/message-response';
+import { parseJsonBody } from '@web/server/parse-json-body/parse-json-body';
 import { generatePostSkim } from '@web/server/skim/generate-post-skim/generate-post-skim';
 import {
   getHostTenantSanityContext,
@@ -21,17 +22,6 @@ const requestBodySchema = z.object({ _id: z.string().min(1) });
 const UNRESOLVED_TENANT_MESSAGE = 'Failed to resolve the requesting tenant.';
 const STORE_TENANT_MESSAGE = 'Skim generation is not available for this site.';
 
-const parsePostId = async (
-  request: Request,
-): Promise<TMaybeUndefined<string>> => {
-  try {
-    const parsedBody = requestBodySchema.safeParse(await request.json());
-    return parsedBody.success ? parsedBody.data._id : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
 export async function POST(request: Request): Promise<NextResponse> {
   const { SANITY_GENERATE_SECRET: secret, ANTHROPIC_API_KEY: apiKey } = env;
 
@@ -48,10 +38,11 @@ export async function POST(request: Request): Promise<NextResponse> {
     return messageResponse('Invalid secret.', HTTP_STATUS.UNAUTHORIZED);
   }
 
-  const postId = await parsePostId(request);
-  if (!postId) {
+  const body = await parseJsonBody(request, requestBodySchema);
+  if (!body) {
     return messageResponse('Malformed request body.', HTTP_STATUS.BAD_REQUEST);
   }
+  const { _id: postId } = body;
 
   const hostTenant = await getHostTenantSanityContext();
   if (!hostTenant.isResolvable) {

@@ -39,7 +39,8 @@
     "contentMore": "Meer content",
     "contentEditor": "Inhoud bewerken",
     "contentList": "Inhoud",
-    "contentSiteDetails": "Sitegegevens"
+    "contentSiteDetails": "Sitegegevens",
+    "contentMedia": "Media"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -276,6 +277,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Ondersteuning",
     "help": "Help",
+    "contentMedia": "Media",
     "contentMore": "Meer"
   },
   "navItemContent": {
@@ -1418,7 +1420,18 @@
     "linkUrlLabel": "Link-URL",
     "linkApply": "Toepassen",
     "linkCancel": "Annuleren",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Opmaak",
+    "underlined": "Onderstrepen",
+    "inlineCode": "Code",
+    "highlight": "Markeren",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "strikeThrough": "Doorhalen",
+    "moreFormatting": "Meer opmaak",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Toon",
@@ -3107,6 +3120,10 @@
   "contentEditor": {
     "moreTitle": "Meer content",
     "sections": {
+      "media": {
+        "name": "Media",
+        "description": "Afbeeldingen die je overal op je site kunt gebruiken."
+      },
       "topics": {
         "name": "Onderwerpen",
         "description": "Groepeer berichten op onderwerp.",
@@ -3168,6 +3185,39 @@
       "SAVED": "Concept opgeslagen {time}",
       "FAILED": "Opslaan mislukt",
       "retry": "Opnieuw proberen"
+    },
+    "media": {
+      "title": "Media",
+      "description": "Afbeeldingen die je overal op je site kunt gebruiken.",
+      "upload": "Uploaden",
+      "searchLabel": "Zoeken",
+      "sortLabel": "Sorteren",
+      "sorts": {
+        "NEWEST": "Nieuwste eerst",
+        "OLDEST": "Oudste eerst",
+        "NAME": "Naam",
+        "LARGEST": "Grootste eerst"
+      },
+      "dropTitle": "Zet afbeeldingen hier neer",
+      "dropLimit": "Tot {size} per stuk",
+      "dropToUpload": "Neerzetten om te uploaden",
+      "uploading": "Uploaden… {percent}%",
+      "processingUpload": "Verwerken…",
+      "dismiss": "Sluiten",
+      "uploaded": "{filename} geüpload.",
+      "uploadFailed": "{filename} kon niet worden geüpload. Probeer het opnieuw.",
+      "showing": "{from, number}–{to, number} van {count, number}",
+      "emptyTitle": "Nog geen afbeeldingen.",
+      "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
+      "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
+      "updating": "Afbeeldingen bijwerken…",
+      "detailsLabel": "Afbeeldingsdetails",
+      "size": "Grootte",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Geüpload",
+      "uploadedBy": "{date}, door {name}",
+      "backToMedia": "Terug naar Media"
     }
   },
   "contentList": {
@@ -3219,6 +3269,19 @@
     "lock": {
       "NOT_ON_PLAN": "Je abonnement bevat dit niet.",
       "FEATURE_OFF": "Zet dit aan bij Functies om het te gebruiken."
+    },
+    "reference": {
+      "choose": "{type} kiezen",
+      "add": "{type} toevoegen",
+      "remove": "{title} verwijderen",
+      "removeDeleted": "Verwijderd item weghalen",
+      "clear": "Wissen",
+      "noMatch": "Geen {type} gevonden voor ‘{search}’.",
+      "noCandidates": "Nog niets om te kiezen ({type}).",
+      "loading": "Laden…",
+      "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",
+      "deleted": "Het gekoppelde item ({type}) is verwijderd",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3539,6 +3602,63 @@
           "help": "Een optionele regel onder de kop."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Afbeelding"
+    },
+    "code": {
+      "title": "Codeblok"
+    },
+    "aside": {
+      "title": "Kader"
+    },
+    "cookieList": {
+      "title": "Cookielijst"
+    },
+    "expandableSection": {
+      "title": "Uitklapbare sectie"
+    },
+    "table": {
+      "title": "Tabel"
+    },
+    "page_home": {
+      "title": "Startpagina"
+    },
+    "page_landing": {
+      "title": "Landingspagina"
+    },
+    "page_post": {
+      "title": "Bericht"
+    },
+    "page_postIndex": {
+      "title": "Berichtenoverzicht"
+    },
+    "page_topic": {
+      "title": "Onderwerppagina"
+    },
+    "page_topicIndex": {
+      "title": "Onderwerpenoverzicht"
+    },
+    "page_tag": {
+      "title": "Tagpagina"
+    },
+    "page_tagIndex": {
+      "title": "Tagoverzicht"
+    },
+    "page_privacyIndex": {
+      "title": "Privacyoverzicht"
+    },
+    "page_privacyDocument": {
+      "title": "Privacypagina"
+    },
+    "page_legalIndex": {
+      "title": "Juridisch overzicht"
+    },
+    "page_legalDocument": {
+      "title": "Juridische pagina"
+    },
+    "page_cookieStatement": {
+      "title": "Cookieverklaring"
     },
     "groups": {
       "CONTENT": "Inhoud",

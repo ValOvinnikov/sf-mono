@@ -3,7 +3,7 @@ import 'server-only';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
-import { formatMegabytes } from '@platform/utils/format-megabytes/format-megabytes';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -50,7 +50,7 @@ export const refuseMediaUploadSize = (
   if (sizeBytes > uploadLimitBytes) {
     return {
       ...refusedOutcome(UPLOAD_REFUSAL.FILE_TOO_LARGE),
-      values: { limit: formatMegabytes(uploadLimitBytes) },
+      values: { limit: formatByteSize(uploadLimitBytes) },
     };
   }
   if (sizeBytes > remainingBytes) {
