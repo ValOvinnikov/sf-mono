@@ -12,7 +12,7 @@ import {
   SIZE,
 } from '@shinefold/config';
 import type { TConfirmedSubscriber } from '@shinefold/db/queries/subscribers/confirmed-subscribers';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 

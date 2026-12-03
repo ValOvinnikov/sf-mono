@@ -11,6 +11,7 @@ import {
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
@@ -136,6 +137,10 @@ export const ContentEditorPage = async ({
       <PageEditorView
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
+        inPlaceActions={{
+          loadDocument: loadContentDocumentAction.bind(null, id, section),
+          saveDraft: saveContentDraftAction.bind(null, id, section),
+        }}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

@@ -10,3 +10,14 @@ vi.mock('@platform/server/content/move-content-document-to-trash-action');
 vi.mock('@platform/server/content/create-sub-page-action');
 vi.mock('@platform/server/content/move-page-action');
 vi.mock('@platform/server/content/reorder-section-pages-action');
+vi.mock('@platform/server/team/check-member-access-action');
+vi.mock('@platform/server/team/invite-team-member-action');
+vi.mock('@platform/server/team/remove-team-member-action');
+vi.mock('@platform/server/team/resend-member-invite-action');
+vi.mock('@platform/server/team/cancel-team-invite-action');
+vi.mock('@platform/server/owner-access/check-owner-access-action');
+vi.mock('@platform/server/owner-access/resend-owner-invite-action');
+vi.mock('@platform/server/subscribers/remove-subscriber-action');
+vi.mock('next/navigation', async () =>
+  (await import('@platform/testing/next-navigation-mock')).nextNavigationMock(),
+);

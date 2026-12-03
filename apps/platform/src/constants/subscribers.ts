@@ -4,6 +4,11 @@ export const SUBSCRIBERS_SEARCH_PARAM = {
   MOVED_UP: 'MOVED_UP',
 } as const;
 
+export const SUBSCRIBERS_COLUMN = {
+  EMAIL: 'EMAIL',
+  CONFIRMED: 'CONFIRMED',
+} as const;
+
 export const SUBSCRIBERS_PAGE_SIZE = 25;
 
 export const SUBSCRIBERS_EXPORT_FILE_PREFIX = 'subscribers';
