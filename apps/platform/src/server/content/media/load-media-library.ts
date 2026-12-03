@@ -8,7 +8,7 @@ import {
   type TMediaTile,
   type TMediaUploadLimits,
 } from '@platform/server/content/media/media-library-shapes';
-import { resolveMediaUploadAllowance } from '@platform/server/content/media/media-upload-allowance';
+import { resolveMediaUploadAllowance } from '@platform/server/content/media/resolve-media-upload-allowance';
 import { resolveTotalPages } from '@platform/server/pagination/resolve-total-pages';
 import { env } from '@platform/utils/env/env';
 import {

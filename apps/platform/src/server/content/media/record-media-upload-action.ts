@@ -16,7 +16,7 @@ import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
 import { findOwnedMediaBlob } from './find-owned-media-blob';
-import { resolveMediaUploadAllowance } from './media-upload-allowance';
+import { resolveMediaUploadAllowance } from './resolve-media-upload-allowance';
 import { storeMediaUpload } from './store-media-upload';
 
 export type TRecordMediaUploadResult =
