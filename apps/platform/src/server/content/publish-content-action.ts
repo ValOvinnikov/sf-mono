@@ -5,10 +5,7 @@ import {
   CONTENT_PUBLISH_REFUSAL,
   type TContentPublishRefusal,
 } from '@platform/constants/content-publish';
-import {
-  CONTENT_SECTION_EDITORS,
-  type TEditableContentSection,
-} from '@platform/constants/content-section-editors';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
@@ -21,8 +18,7 @@ import { ACTION_OUTCOME } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
-import { CONTENT_COPY } from '@shinefold/db/constants';
-import { hasLength, isOneOf } from '@shinefold/utils/primitives';
+import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
@@ -31,6 +27,7 @@ import type {
   TPublishContentInput,
   TPublishContentResult,
 } from './publish-content-result';
+import { loadPublishableDraft } from './publishable-draft';
 import { revalidateContent } from './revalidate-content';
 
 const publishInputSchema = z.object({
@@ -67,20 +64,13 @@ export const publishContentAction = async (
   const { revision } = parsed.data;
 
   try {
-    const [entry, context] = await Promise.all([
-      queries.contentDocuments.getContentDocument(
-        tenant.id,
-        documentId,
-        CONTENT_COPY.DRAFT,
-      ),
+    const [draft, context] = await Promise.all([
+      loadPublishableDraft(tenant.id, section, documentId),
       buildContentModelContext(tenant),
     ]);
-    if (
-      !entry ||
-      !isOneOf(CONTENT_SECTION_EDITORS[section].types, entry.document._type)
-    ) {
-      return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
-    }
+    if (!draft.isPublishable) return refuse(draft.refusal);
+
+    const { entry } = draft;
 
     const problems =
       entry.revision === revision

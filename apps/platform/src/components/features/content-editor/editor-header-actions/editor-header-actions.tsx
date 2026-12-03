@@ -6,7 +6,10 @@ import {
   type TMoreActionsProps,
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
-import { isPermanentContentType } from '@shinefold/config/content-model';
+import {
+  isAutomaticRedirectDocument,
+  isPermanentContentType,
+} from '@shinefold/config/content-model';
 import type { ReactNode } from 'react';
 
 import { DraftSaveStatus } from './components/draft-save-status/draft-save-status';
@@ -27,7 +30,8 @@ export const EditorHeaderActions = ({
   const { document, readOnlyNoticeId } = useContentDocumentForm();
   const { desktopOnly } = editorHeaderActionsVariants();
   const canMoveToTrash =
-    !readOnlyNoticeId && !isPermanentContentType(document._type);
+    (!readOnlyNoticeId || isAutomaticRedirectDocument(document)) &&
+    !isPermanentContentType(document._type);
 
   return (
     <>

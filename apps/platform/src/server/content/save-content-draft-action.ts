@@ -29,6 +29,7 @@ import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
 import { changedElsewhereValues } from './changed-elsewhere-values';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 type TSaveContentDraftFailure = Exclude<
   TActionResult<
@@ -93,6 +94,10 @@ export const saveContentDraftAction = async (
   const { document, revision } = parsed.data;
 
   try {
+    if (await isStoredAutomaticRedirect(tenant.id, section, documentId)) {
+      return refuse(CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY);
+    }
+
     const saved = await queries.contentDocuments.saveContentDocumentDraft(
       tenant.id,
       document,

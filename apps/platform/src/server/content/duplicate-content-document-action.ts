@@ -15,6 +15,7 @@ import {
   type TNewContentDocumentResult,
 } from './content-document-action-input';
 import { saveNewContentDocument } from './save-new-content-document';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 export const duplicateContentDocumentAction = async (
   tenantId: string,
@@ -30,7 +31,11 @@ export const duplicateContentDocumentAction = async (
     documentId,
     CONTENT_COPY.DRAFT,
   );
-  if (!entry || !isNewDocumentType(types, entry.document._type)) {
+  if (
+    !entry ||
+    !isNewDocumentType(types, entry.document._type) ||
+    (await isStoredAutomaticRedirect(context.tenant.id, section, documentId))
+  ) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
   }
 

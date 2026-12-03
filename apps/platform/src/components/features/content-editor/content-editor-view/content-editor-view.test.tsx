@@ -249,8 +249,21 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
     });
 
-    it('offers none on an archived site', () => {
-      setup({ moveToTrash, archivedAt: new Date(0) });
+    it('keeps Delete for a redirect the site made', async () => {
+      setup({ moveToTrash, document: mockAutomaticRedirectDocument() });
+      const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
+
+      await user.click(moreActions);
+      const deleteItem = await screen.findByRole('menuitem', DELETE_NAME);
+
+      expect(deleteItem).toBeInTheDocument();
+    });
+
+    it.each([
+      ['a document', mockLinkDocument()],
+      ['a redirect the site made', mockAutomaticRedirectDocument()],
+    ])('offers none for %s on an archived site', (_, document) => {
+      setup({ moveToTrash, document, archivedAt: new Date(0) });
       const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
 
       expect(moreActions).not.toBeInTheDocument();

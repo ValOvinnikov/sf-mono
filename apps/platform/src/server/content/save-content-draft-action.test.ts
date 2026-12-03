@@ -12,6 +12,7 @@ import {
   mockLinkDocument,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
@@ -25,11 +26,13 @@ import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { saveContentDraftAction } from './save-content-draft-action';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor', () => ({
   findContentEditor: vi.fn(),
 }));
 
+vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
 }));
@@ -51,6 +54,14 @@ const save = (document = MOCK_DOCUMENT) =>
     CONTENT_SECTION.LINKS,
     MOCK_CONTENT_DOCUMENT_ID,
     { document, revision: MOCK_CONTENT_REVISION },
+  );
+
+const saveRedirect = () =>
+  saveContentDraftAction(
+    MOCK_TENANT_ID,
+    CONTENT_SECTION.REDIRECTS,
+    MOCK_CONTENT_DOCUMENT_ID,
+    { document: mockRedirectDocument(), revision: MOCK_CONTENT_REVISION },
   );
 
 describe(saveContentDraftAction, () => {
@@ -138,6 +149,32 @@ describe(saveContentDraftAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED,
     });
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+  });
+
+  it('saves a redirect the site did not make', async () => {
+    await expect(saveRedirect()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: NEXT_REVISION,
+    });
+  });
+
+  it('refuses, and logs, saving over a redirect the site made', async () => {
+    vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
+
+    await expect(saveRedirect()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY,
+    });
+    expect(isStoredAutomaticRedirect).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      CONTENT_SECTION.REDIRECTS,
+      MOCK_CONTENT_DOCUMENT_ID,
+    );
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED,
+      expect.objectContaining({ reason: CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY }),
+    );
     expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 

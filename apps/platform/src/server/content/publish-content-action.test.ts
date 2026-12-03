@@ -14,6 +14,7 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
@@ -37,11 +38,13 @@ import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishContentAction } from './publish-content-action';
 import { revalidateContent } from './revalidate-content';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
   ...(await importOriginal()),
   validateContentDocument: vi.fn(),
@@ -183,6 +186,30 @@ describe(publishContentAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
     });
+  });
+
+  it('refuses, and logs, publishing a redirect the site made', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockAutomaticRedirectDocument() }),
+    );
+    vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
+
+    await expect(
+      publishContentAction(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.REDIRECTS,
+        MOCK_CONTENT_DOCUMENT_ID,
+        { revision: MOCK_CONTENT_REVISION },
+      ),
+    ).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.READ_ONLY,
+    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.READ_ONLY }),
+    );
+    expect(publishContentDocument).not.toHaveBeenCalled();
   });
 
   it('says who saved last when the revision has moved', async () => {
