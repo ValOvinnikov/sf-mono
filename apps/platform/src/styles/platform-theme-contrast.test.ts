@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
-
 import { CONTRAST_ROLE, CONTRAST_ROLE_MIN } from '@shinefold/config';
 import { hexToOklch, renderedContrastRatio } from '@shinefold/utils/color';
+
+import css from './platform-theme.css?raw';
 
 const TEXT = CONTRAST_ROLE_MIN[CONTRAST_ROLE.TEXT];
 const BOUNDARY = CONTRAST_ROLE_MIN[CONTRAST_ROLE.UI_BOUNDARY];
@@ -11,11 +11,6 @@ const SELECTED_OVER_HOVER_TINT_MIN = 1.1;
 const LIGHT_SELECTOR = ':root {';
 const DARK_SELECTOR = ":root[data-theme='dark'] {";
 const SYSTEM_DARK_SELECTOR = ":root:not([data-theme='light']) {";
-
-const css = readFileSync(
-  new URL('./platform-theme.css', import.meta.url),
-  'utf8',
-);
 
 const blockOf = (selector: string) => {
   const start = css.indexOf(selector);

@@ -7,7 +7,10 @@ import {
 } from '@platform/constants/content-section-editors';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
-import type { TContentDocument } from '@shinefold/config/types';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { notFound } from 'next/navigation';
@@ -18,11 +21,11 @@ export type TContentEditorDocument = {
   status: TContentDocumentStatus;
 };
 
-export const loadContentEditorDocument = async (
+export const findContentEditorDocument = async (
   tenantId: string,
   section: TEditableContentSection,
   documentId: string,
-): Promise<TContentEditorDocument> => {
+): Promise<TMaybeUndefined<TContentEditorDocument>> => {
   const { types } = CONTENT_SECTION_EDITORS[section];
   const [entry, rows] = await Promise.all([
     queries.contentDocuments.getContentDocument(
@@ -34,13 +37,25 @@ export const loadContentEditorDocument = async (
   ]);
   const row = rows.find(({ id }) => id === documentId);
 
-  if (!entry || !row) {
+  return entry && row
+    ? {
+        document: entry.document,
+        revision: entry.revision,
+        status: contentDocumentStatus(row),
+      }
+    : undefined;
+};
+
+export const loadContentEditorDocument = async (
+  tenantId: string,
+  section: TEditableContentSection,
+  documentId: string,
+): Promise<TContentEditorDocument> => {
+  const loaded = await findContentEditorDocument(tenantId, section, documentId);
+
+  if (!loaded) {
     notFound();
   }
 
-  return {
-    document: entry.document,
-    revision: entry.revision,
-    status: contentDocumentStatus(row),
-  };
+  return loaded;
 };

@@ -3242,6 +3242,39 @@
       "publishedToast": "Veröffentlicht.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} hat {thing} {time} gespeichert",
+      "savedBySomeone": "Jemand hat {thing} {time} gespeichert",
+      "description": "Deine Änderungen sind noch da. Lade die andere Version, um damit weiterzumachen, oder behalte deine als Kopie.",
+      "descriptionWithoutCopy": "Deine Änderungen sind noch da. Lade die andere Version, um damit weiterzumachen.",
+      "loadTheirs": "Andere Version laden",
+      "keepMine": "Meine als Kopie behalten",
+      "loadFailed": "Die andere Version konnte nicht geladen werden. Versuche es erneut.",
+      "things": {
+        "pages": "diese Seite",
+        "posts": "diesen Beitrag",
+        "topics": "dieses Thema",
+        "tags": "dieses Schlagwort",
+        "people": "diese Person",
+        "reusable-blocks": "diesen Baustein",
+        "links": "diesen Link",
+        "redirects": "diese Weiterleitung",
+        "site-details": "diese Website-Details",
+        "other": "diesen Eintrag"
+      },
+      "trashed": {
+        "pages": "Diese Seite wurde in den Papierkorb verschoben.",
+        "posts": "Dieser Beitrag wurde in den Papierkorb verschoben.",
+        "topics": "Dieses Thema wurde in den Papierkorb verschoben.",
+        "tags": "Dieses Schlagwort wurde in den Papierkorb verschoben.",
+        "people": "Diese Person wurde in den Papierkorb verschoben.",
+        "reusable-blocks": "Dieser Baustein wurde in den Papierkorb verschoben.",
+        "links": "Dieser Link wurde in den Papierkorb verschoben.",
+        "redirects": "Diese Weiterleitung wurde in den Papierkorb verschoben.",
+        "site-details": "Diese Website-Details wurden in den Papierkorb verschoben.",
+        "other": "Dieser Eintrag wurde in den Papierkorb verschoben."
+      }
+    },
     "media": {
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",

@@ -397,8 +397,8 @@ Drafts save themselves; Publish is the only explicit act.
   `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
   The refusals live in `constants/content-draft-save.ts`.
 - A save refused as `CHANGED_ELSEWHERE` (someone saved a later revision)
-  stops saving; the refusal carries the saver's name, time and revision, and
-  is held on the form for the "changed elsewhere" dialog.
+  stops saving and is never retried; the refusal carries the saver's name,
+  time and revision, and opens the "changed elsewhere" dialog (below).
 - Leaving: an in-app link first finishes the pending save through the
   unsaved-changes guard's `saveBeforeLeaving`, and opens `LeavePageDialog`
   only if that save fails, or straight away once a save has failed or the
@@ -434,8 +434,9 @@ publishes a document together with others can pass its own.
   no published copy before, else `update`. A failed revalidation is logged
   and never changes the result.
 - Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
-  `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
-  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  `CHANGED_ELSEWHERE` carries the last save as the save action's does and
+  opens the "changed elsewhere" dialog, as does a flush refused that way, with
+  no "Couldn't publish" toast; `NOTHING_TO_PUBLISH`
   shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
   "Couldn't publish. Try again." `NOT_FOUND`
   and `ARCHIVED` are logged as `content_editor.publish_refused`.
@@ -454,6 +455,47 @@ publishes a document together with others can pass its own.
   (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
   container (a rich-text block) adds the same hook. The field then takes
   focus (`useRevealFocus`).
+
+### Changed elsewhere
+
+`ChangedElsewhereDialog` (`content-editor/changed-elsewhere-dialog/`) is an
+`AlertDialogShell` that `EditorDocumentProvider` renders, open while the form holds
+a `CHANGED_ELSEWHERE` refusal from a save or a publish.
+
+- The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
+  {time}" when the refusal carries no name; `{thing}` is the noun phrase of
+  the document's section (`contentSectionOfType`,
+  `contentEditor.changedElsewhere.things`: "this topic", "these site
+  details", "this item" for any other) so each language can inflect it, and
+  `{time}` is relative to when the dialog opened (`ChangedElsewhereTitle`
+  mounts with the popup). Under it: "Your edits are still here. Load their
+  version to carry on from it, or keep yours as a copy."
+- "Load their version" (primary) calls `loadContentDraftAction`
+  (`server/content/load-content-draft-action.ts`), which reads the stored
+  draft, its revision and status through `findContentEditorDocument`, and the
+  documents it points to through `loadReferencedDocuments`.
+  `EditorDocumentProvider` (`content-editor/editor-document-provider/`, the
+  form provider both `ContentEditorView` and `PostEditorView` wrap their
+  page in) keeps the reloaded document and references in state and
+  keys the form provider by the revision, so the form remounts on their
+  version, the unsaved edits are dropped and saving resumes at the new
+  revision; the route then refreshes so a page editor's modules, addresses and
+  template sections follow. A failed load shows "Couldn't load their version.
+  Try again."
+- When the load is refused as not found, someone moved the document to the
+  trash (a document leaves the editor no other way), so the editor returns to
+  its list (`back.href`) with an info toast from
+  `contentEditor.changedElsewhere.trashed`: "This {type} was moved to the
+  trash.", one sentence per section so each language can inflect it.
+- "Keep mine as a copy" (secondary) calls `createContentDocumentAction` with
+  the type and the person's edits: it saves them as a new draft through
+  `duplicateContentDocument`, so the address (and a post's publish date and
+  takeaways) is cleared, then opens the copy's editor under the list's path. The original keeps the
+  other person's content.
+- A singleton or one-per-language type (`isPermanentContentType`) offers only
+  "Load their version", with the description's last clause dropped.
+- The first action takes focus. Escape does not close the dialog, so the
+  edits are never discarded without a choice.
 
 ### The form engine
 
@@ -888,6 +930,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/resolve-rich-text-links-action.ts`
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
+- `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
+- `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
@@ -905,7 +950,8 @@ view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, layout, preview pane, frame messages and preview action, template card and their loaders, the form
-engine's behaviour, autosave and the save action, the reference pickers, their
+engine's behaviour, autosave and the save action, the "changed elsewhere"
+dialog and the load action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
