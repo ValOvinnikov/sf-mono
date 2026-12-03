@@ -1,4 +1,5 @@
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
+import { DISABLED_AFFORDANCE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { SELECTED_COMPACT_FILL_CLASSES } from '@platform/utils/selected-choice-classes/selected-choice-classes';
 import { tv } from '@platform/utils/tv/tv';
@@ -12,6 +13,7 @@ export const portableTextEditorToggleButtonVariants = tv({
       'text-platform-text',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
       'cursor-pointer',
+      ...DISABLED_AFFORDANCE_CLASSES,
     ],
   },
   variants: {

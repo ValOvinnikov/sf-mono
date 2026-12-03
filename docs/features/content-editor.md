@@ -333,14 +333,40 @@ publishes a document together with others can pass its own.
   `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
   height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. A link in the value shows
-  underlined and any embedded block as a locked card naming its kind (the
-  type's `contentModel.<type>.title`) with "You can edit this here soon.";
-  both are kept as they are through editing and saving. The link control and
-  the insert control are empty slots until the link dialog and insert menu
-  land. On an archived site the text is read-only with no toolbar. A
+  shell. Emptying a text stores an empty list. Any embedded block shows as a
+  locked card naming its kind (the type's `contentModel.<type>.title`) with
+  "You can edit this here soon." and is kept as it is through editing and
+  saving. The insert control is an empty slot until the insert menu lands.
+  On an archived site the text is read-only with no toolbar. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
+- Text links (`rich-text-field/components/link-*`, `links-provider/`) show
+  only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
+  off a Mac) is disabled, its tooltip and description reading "Select the text
+  to link", until text is selected or the caret is in a link; clicking linked
+  text opens the same dialog. The dialog ("Add a link" / "Edit link", a bottom
+  sheet below `md`) offers Page or post, Saved link and Web address in a
+  segmented control. Page or post searches the `link` type's
+  `internalReference` targets with the reference pickers' candidate action;
+  Saved link lists the site's published `link` documents
+  (`list-saved-links-action.ts`) and reuses the one picked. Saving a page or
+  a web address calls `save-rich-text-link-action.ts`, which reuses a
+  published link to the same page, or with the same default-language address
+  and new-tab choice, and otherwise creates a `link` document named after the
+  page or the address's host and path, trimmed to the type's length limit,
+  and publishes it. A web address is checked with the `link` type's own rule,
+  so a refused one shows `contentModel.rules.LINK_ADDRESS` under the field and
+  writes nothing; any other failure shows "Couldn't save the link. Try
+  again." and is logged (`content_editor.rich_text_link_save_failed`). In
+  article and expandable-section text the dialog also offers "Link to cookie
+  settings instead", which writes a `cookiePreferencesLink` mark. Remove link
+  takes the mark off the whole linked run. Closing the dialog returns focus
+  to the text. On load the field resolves its links once
+  (`resolve-rich-text-links-action.ts`); a link whose document, or whose
+  page, was deleted is underlined dotted in `platform-bad`, described "Link
+  destination deleted", and its dialog says which was deleted. The dialog
+  renders beside the field's `FormField`, not inside it, so its own fields
+  do not inherit the text's hint.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
@@ -586,6 +612,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
+- `apps/platform/src/server/content/save-rich-text-link-action.ts`
+- `apps/platform/src/server/content/resolve-rich-text-links-action.ts`
+- `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
@@ -600,7 +629,8 @@ view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
-candidate action and filters, the catalogue's completeness, the media upload's
+candidate action and filters, the text-link dialog and its save and resolve
+actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, and the Media pages, grid, view,
 detail panel and list query. `apps/platform` has no Storybook, so the pickers
 have no stories.
