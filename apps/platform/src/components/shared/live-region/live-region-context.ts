@@ -1,3 +1,5 @@
+'use client';
+
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
 
