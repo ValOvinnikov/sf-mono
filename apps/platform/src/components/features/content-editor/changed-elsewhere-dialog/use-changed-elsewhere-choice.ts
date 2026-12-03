@@ -2,10 +2,8 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TCreateContentDocument } from '@platform/server/content/create-content-document-action';
-import type {
-  TLoadContentDraft,
-  TReloadedContentDocument,
-} from '@platform/server/content/load-content-draft-action';
+import type { TLoadContentDraft } from '@platform/server/content/load-content-draft-action';
+import type { TReloadedContentDocument } from '@platform/server/content/reload-content-document';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { useTranslations } from 'next-intl';

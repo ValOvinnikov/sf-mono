@@ -12,6 +12,7 @@ import {
   mockLinkDocument,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockCtaModuleDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
@@ -94,6 +95,25 @@ describe(saveContentDraftAction, () => {
     );
   });
 
+  it('saves a section a page edits in place', async () => {
+    const section = mockCtaModuleDocument({ _id: MOCK_CONTENT_DOCUMENT_ID });
+
+    await saveContentDraftAction(
+      MOCK_TENANT_ID,
+      CONTENT_SECTION.PAGES,
+      MOCK_CONTENT_DOCUMENT_ID,
+      { document: section, revision: MOCK_CONTENT_REVISION },
+    );
+
+    expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      section,
+      MOCK_CONTENT_REVISION,
+      MOCK_CONTEXT.membership.userId,
+      [],
+    );
+  });
+
   it('refuses, and logs, a save by someone no longer allowed to edit', async () => {
     vi.mocked(findContentEditor).mockResolvedValueOnce(undefined);
 
@@ -112,6 +132,10 @@ describe(saveContentDraftAction, () => {
 
   it.each([
     ['another document', mockLinkDocument({ _id: MOCK_OTHER_DOCUMENT_ID })],
+    [
+      'a section in a section that edits none in place',
+      mockCtaModuleDocument({ _id: MOCK_CONTENT_DOCUMENT_ID }),
+    ],
     [
       'a type outside the section',
       mockLinkDocument({ _type: MOCK_OTHER_TYPE }),

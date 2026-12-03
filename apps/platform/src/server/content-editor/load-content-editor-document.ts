@@ -21,12 +21,11 @@ export type TContentEditorDocument = {
   status: TContentDocumentStatus;
 };
 
-export const findContentEditorDocument = async (
+export const findContentDocumentOfTypes = async (
   tenantId: string,
-  section: TEditableContentSection,
+  types: readonly string[],
   documentId: string,
 ): Promise<TMaybeUndefined<TContentEditorDocument>> => {
-  const { types } = CONTENT_SECTION_EDITORS[section];
   const [entry, rows] = await Promise.all([
     queries.contentDocuments.getContentDocument(
       tenantId,
@@ -45,6 +44,17 @@ export const findContentEditorDocument = async (
       }
     : undefined;
 };
+
+export const findContentEditorDocument = (
+  tenantId: string,
+  section: TEditableContentSection,
+  documentId: string,
+): Promise<TMaybeUndefined<TContentEditorDocument>> =>
+  findContentDocumentOfTypes(
+    tenantId,
+    CONTENT_SECTION_EDITORS[section].types,
+    documentId,
+  );
 
 export const loadContentEditorDocument = async (
   tenantId: string,

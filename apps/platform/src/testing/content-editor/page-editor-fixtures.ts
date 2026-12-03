@@ -15,6 +15,8 @@ export const MOCK_HERO_MODULE_TYPE = 'module_heroStatement';
 export const MOCK_LANDING_TEMPLATE_TYPE = 'template_landing';
 export const MOCK_PARENT_PAGE_ADDRESS = '/about';
 const MOCK_PAGE_TITLE = pageEditorFaker.lorem.words(2);
+export const MOCK_MODULE_ID = mockPageId();
+export const MOCK_MODULE_TITLE = pageEditorFaker.lorem.words(2);
 
 export const mockModuleMember = (
   type: string,
@@ -38,5 +40,14 @@ export const mockLandingPageDocument = (
   language: LOCALE_ISO_CODES.EN,
   title: MOCK_PAGE_TITLE,
   modules: [],
+  ...overrides,
+});
+
+export const mockCtaModuleDocument = (
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument => ({
+  _id: MOCK_MODULE_ID,
+  _type: MOCK_CTA_MODULE_TYPE,
+  title: MOCK_MODULE_TITLE,
   ...overrides,
 });

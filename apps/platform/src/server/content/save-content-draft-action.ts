@@ -14,7 +14,10 @@ import {
 } from '@platform/constants/content-section-editors';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
-import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import {
+  inPlaceTypesOf,
+  isEditableContentSection,
+} from '@platform/utils/content-editor-section/content-editor-section';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -58,7 +61,10 @@ const saveInputSchema = (
     revision: z.number().int().nonnegative(),
     document: contentDocumentSchema.extend({
       _id: z.literal(documentId),
-      _type: z.enum(CONTENT_SECTION_EDITORS[section].types),
+      _type: z.enum([
+        ...CONTENT_SECTION_EDITORS[section].types,
+        ...inPlaceTypesOf(section),
+      ]),
     }),
   });
 
