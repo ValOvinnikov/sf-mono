@@ -70,17 +70,10 @@ describe(getIndexPage, () => {
     expect(seo.description).toBe(MOCK_SUPPORTING_TEXT);
   });
 
-  it.each([
-    [
-      'maps the thin page-builder modules array to module refs',
-      [mockRawTaxonomyListRef()],
-      [mockTaxonomyListSlotView()],
-    ],
-    ['defaults modules to an empty array when the page has none', null, []],
-  ])('%s', async (_, modules, expected) => {
-    const result = await loadIndexPage({ modules });
+  it('maps the thin page-builder modules array to module refs', async () => {
+    const result = await loadIndexPage({ modules: [mockRawTaxonomyListRef()] });
 
-    expect(result.modules).toEqual(expected);
+    expect(result.modules).toEqual([mockTaxonomyListSlotView()]);
   });
 
   it.each([

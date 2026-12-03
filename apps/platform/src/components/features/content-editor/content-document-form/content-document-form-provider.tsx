@@ -5,11 +5,11 @@ import type { TContentDocumentStatus } from '@platform/constants/content-editor'
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
-import {
-  startsWithContentPath,
-  toContentPathKey,
-} from '@platform/utils/content-path/content-path';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
+import type {
+  TReferenceCandidate,
+  TReferencedDocuments,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
@@ -24,14 +24,23 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { createContext, useContext, useMemo, useState } from 'react';
+import { indexBy } from 'remeda';
 
 import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftLeaveProtection } from './use-draft-leave-protection';
+import { useLeftFields } from './use-left-fields';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
+
+export type TContentReferences = {
+  tenantId: string;
+  documents: TReferencedDocuments;
+};
 
 type TContentDocumentFormContext = {
   document: TContentDocument;
+  references: TContentReferences;
+  rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
   siteAddress: string;
@@ -60,6 +69,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   publishContent: TPublishContent;
   status: TContentDocumentStatus;
   context: TContentModelContext;
+  references: TContentReferences;
   siteAddress: string;
   archivedNoticeId?: string;
 };
@@ -71,11 +81,14 @@ export const ContentDocumentFormProvider = ({
   publishContent,
   status: loadedStatus,
   context,
+  references: { tenantId, documents: initialReferences },
   siteAddress,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
+  const [referencedDocuments, setReferencedDocuments] =
+    useState(initialReferences);
   const language = context.defaultLanguage;
   const draftSave = useDraftAutosave({
     document,
@@ -88,10 +101,7 @@ export const ContentDocumentFormProvider = ({
     document,
     pageTitle: useContentDocumentTitle(document, language),
   });
-  const [leftPaths, setLeftPaths] = useState<ReadonlySet<string>>(new Set());
-  const [revealedPaths, setRevealedPaths] = useState<readonly TContentPath[]>(
-    [],
-  );
+  const leftFields = useLeftFields(draftSave.saveNow);
   const reveal = useRevealTarget(document);
   const documentStatus = useDocumentStatus(loadedStatus, draftSave);
   const problems = useMemo(
@@ -101,6 +111,12 @@ export const ContentDocumentFormProvider = ({
 
   const value: TContentDocumentFormContext = {
     document,
+    references: { tenantId, documents: referencedDocuments },
+    rememberReferences: (candidates) =>
+      setReferencedDocuments((current) => ({
+        ...current,
+        ...indexBy(candidates, ({ id }) => id),
+      })),
     context,
     language,
     siteAddress,
@@ -117,15 +133,7 @@ export const ContentDocumentFormProvider = ({
       );
       draftSave.noteChange();
     },
-    isFieldLeft: (path) =>
-      leftPaths.has(toContentPathKey(path)) ||
-      revealedPaths.some((prefix) => startsWithContentPath(path, prefix)),
-    markFieldLeft: (path) => {
-      setLeftPaths((current) => new Set(current).add(toContentPathKey(path)));
-      void draftSave.saveNow();
-    },
-    revealProblemsUnder: (path) =>
-      setRevealedPaths((current) => [...current, path]),
+    ...leftFields,
     ...reveal,
     draftSave,
     ...documentStatus,

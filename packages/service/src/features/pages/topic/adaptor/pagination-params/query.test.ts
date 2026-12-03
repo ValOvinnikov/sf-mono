@@ -35,7 +35,7 @@ describe('topicPaginationParamsQuery', () => {
     ],
     [
       'with no modules and zero posts',
-      [{ slug: MOCK_EMPTY_SLUG, moduleRefs: null, postCount: 0 }],
+      [{ slug: MOCK_EMPTY_SLUG, moduleRefs: [], postCount: 0 }],
     ],
   ])('parses a topic page %s', (_, raw) => {
     expect(() => topicPaginationParamsQuery.parse(raw)).not.toThrow();
@@ -66,8 +66,8 @@ describe('topicPaginationParamsQuery', () => {
     );
 
     expect(result).toEqual([
-      { slug: MOCK_EN_SLUG, language: EN, postCount: 3, moduleRefs: null },
-      { slug: MOCK_NL_SLUG, language: NL, postCount: 1, moduleRefs: null },
+      { slug: MOCK_EN_SLUG, language: EN, postCount: 3, moduleRefs: [] },
+      { slug: MOCK_NL_SLUG, language: NL, postCount: 1, moduleRefs: [] },
     ]);
   });
 });

@@ -1,16 +1,15 @@
 import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
+import type { TPageModuleRef } from '@shinefold/service/shared/expressions/module/page-modules';
 
 import { getPostListPageSizes } from './loader';
 import { toFirstPostListPageSize } from './transformer';
 
-type TModuleRef = { _ref: string };
-
 export async function getFirstPostListPageSizes(
-  moduleRefsByPage: (TModuleRef[] | null)[],
+  moduleRefsByPage: TPageModuleRef[][],
   tenant: TTenantContentContext,
 ): Promise<(number | null)[]> {
   const idsByPage = moduleRefsByPage.map((refs) =>
-    (refs ?? []).map(({ _ref }) => _ref),
+    refs.map(({ _ref }) => _ref),
   );
   const ids = [...new Set(idsByPage.flat())];
   const raw = await getPostListPageSizes(ids, tenant);

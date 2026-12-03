@@ -1,4 +1,7 @@
-import { ContentDocumentFormProvider } from '@platform/components/features/content-editor/content-document-form';
+import {
+  ContentDocumentFormProvider,
+  type TContentReferences,
+} from '@platform/components/features/content-editor/content-document-form';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
@@ -8,6 +11,7 @@ import {
   mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { renderWithIntl } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -18,10 +22,12 @@ export const renderInContentDocumentForm = (
   {
     document = mockLinkDocument(),
     archivedNoticeId,
+    references = mockContentReferences(),
     saveDraft = mockSaveContentDraft(),
   }: {
     document?: TContentDocument;
     archivedNoticeId?: string;
+    references?: TContentReferences;
     saveDraft?: TSaveContentDraft;
   } = {},
 ) =>
@@ -33,6 +39,7 @@ export const renderInContentDocumentForm = (
       publishContent={mockPublishContent()}
       status={CONTENT_DOCUMENT_STATUS.DRAFT}
       context={MOCK_CONTENT_MODEL_CONTEXT}
+      references={references}
       siteAddress={MOCK_TENANT_DOMAIN}
       archivedNoticeId={archivedNoticeId}
     >

@@ -63,17 +63,16 @@ describe(getIndexPage, () => {
     expect(seo.description).toBe(MOCK_SUPPORTING_TEXT);
   });
 
-  it.each([
-    [
-      'maps the page-builder modules to module refs',
-      [{ _id: MOCK_NEWSLETTER_MODULE_ID, _type: 'module_newsletter' } as const],
-      [{ id: MOCK_NEWSLETTER_MODULE_ID, type: 'module_newsletter' }],
-    ],
-    ['defaults modules to an empty array when the page has none', null, []],
-  ])('%s', async (_, modules, expected) => {
-    const result = await loadIndexPage({ modules });
+  it('maps the page-builder modules to module refs', async () => {
+    const result = await loadIndexPage({
+      modules: [
+        { _id: MOCK_NEWSLETTER_MODULE_ID, _type: 'module_newsletter' } as const,
+      ],
+    });
 
-    expect(result.modules).toEqual(expected);
+    expect(result.modules).toEqual([
+      { id: MOCK_NEWSLETTER_MODULE_ID, type: 'module_newsletter' },
+    ]);
   });
 
   it.each([

@@ -3229,6 +3229,19 @@
     "lock": {
       "NOT_ON_PLAN": "Tu plan no incluye esto.",
       "FEATURE_OFF": "Actívalo en Funciones para usarlo."
+    },
+    "reference": {
+      "choose": "Elegir: {type}",
+      "add": "Añadir: {type}",
+      "remove": "Quitar {title}",
+      "removeDeleted": "Quitar el elemento eliminado",
+      "clear": "Borrar",
+      "noMatch": "Ningún resultado de {type} coincide con «{search}».",
+      "noCandidates": "Todavía no hay nada para elegir ({type}).",
+      "loading": "Cargando…",
+      "loadFailed": "No se pudo cargar la lista. Ciérrala e inténtalo de nuevo.",
+      "deleted": "El elemento enlazado ({type}) se eliminó",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3549,6 +3562,45 @@
           "help": "Una línea opcional bajo el encabezado."
         }
       }
+    },
+    "page_home": {
+      "title": "Página de inicio"
+    },
+    "page_landing": {
+      "title": "Página de destino"
+    },
+    "page_post": {
+      "title": "Entrada"
+    },
+    "page_postIndex": {
+      "title": "Índice de entradas"
+    },
+    "page_topic": {
+      "title": "Página de tema"
+    },
+    "page_topicIndex": {
+      "title": "Índice de temas"
+    },
+    "page_tag": {
+      "title": "Página de etiqueta"
+    },
+    "page_tagIndex": {
+      "title": "Índice de etiquetas"
+    },
+    "page_privacyIndex": {
+      "title": "Índice de privacidad"
+    },
+    "page_privacyDocument": {
+      "title": "Página de privacidad"
+    },
+    "page_legalIndex": {
+      "title": "Índice legal"
+    },
+    "page_legalDocument": {
+      "title": "Página legal"
+    },
+    "page_cookieStatement": {
+      "title": "Declaración de cookies"
     },
     "groups": {
       "CONTENT": "Contenido",

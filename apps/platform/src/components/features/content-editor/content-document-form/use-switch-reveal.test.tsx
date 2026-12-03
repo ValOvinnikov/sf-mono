@@ -7,6 +7,7 @@ import {
   mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { AppProviders, renderHook } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import {
@@ -29,6 +30,7 @@ const LandingPageForm = ({ children }: IWithChildren) => (
       publishContent={mockPublishContent()}
       status={CONTENT_DOCUMENT_STATUS.DRAFT}
       context={MOCK_CONTENT_MODEL_CONTEXT}
+      references={mockContentReferences()}
       siteAddress={MOCK_TENANT_DOMAIN}
     >
       {children}

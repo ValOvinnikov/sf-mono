@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 import {
-  HTTP_METHOD,
   HTTP_STATUS,
   LOCALE_ISO_CODES,
   SANITY_WEBHOOK_OPERATION,
@@ -17,6 +16,10 @@ import {
 } from '@web/constants/revalidate';
 import type * as DeriveRevalidatePathsModule from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
 import { POST_TYPE } from '@web/server/revalidate/derive-revalidate-paths/derive-revalidate-paths';
+import {
+  mockBearerRequest,
+  toBearerAuthorization,
+} from '@web/testing/server/bearer-secret/fixtures';
 import { withScopedTags } from '@web/testing/server/revalidate/scoped-tags';
 import {
   MOCK_TENANT_ID,
@@ -129,11 +132,11 @@ const POST_TAGS = [
 
 const makeRequest = (
   body: unknown,
-  authorization = `Bearer ${MOCK_SECRET}`,
+  authorization = toBearerAuthorization(MOCK_SECRET),
 ): Request =>
-  new Request(MOCK_URL, {
-    method: HTTP_METHOD.POST,
-    headers: { authorization },
+  mockBearerRequest({
+    url: MOCK_URL,
+    authorization,
     body: JSON.stringify(body),
   });
 
@@ -250,7 +253,7 @@ describe(POST, () => {
     const response = await POST(
       makeRequest(
         MOCK_REPUBLISH_BODY,
-        `Bearer ${faker.string.alphanumeric(32)}`,
+        toBearerAuthorization(faker.string.alphanumeric(32)),
       ),
     );
 
