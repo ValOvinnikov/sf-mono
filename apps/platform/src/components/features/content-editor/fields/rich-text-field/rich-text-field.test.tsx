@@ -1,17 +1,19 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import messages from '@platform/i18n/messages/en.json';
-import { customRender, screen } from '@platform/testing/custom-render';
+import { customRender, screen, waitFor } from '@platform/testing/custom-render';
+import { mockLinkedTextBlock } from '@platform/testing/portable-text-editor/fixtures';
+import { pastePortableText } from '@platform/testing/portable-text-editor/paste-portable-text';
 import {
   FIELD_KIND,
   PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
-  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   findContentType,
   type TRichTextShape,
 } from '@shinefold/config/content-model';
+import { linkReferenceField } from '@shinefold/config/content-model/fields';
 import userEvent from '@testing-library/user-event';
 
 import { RichTextField } from './rich-text-field';
@@ -43,30 +45,13 @@ const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
 const HEADING_SHAPE = fieldShape('moduleHeadingBlock', 'heading');
 const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
 
-const mockLinkedBlock = () => {
-  const linkKey = faker.string.alphanumeric(8);
-
-  return {
-    _type: 'block',
-    _key: faker.string.alphanumeric(8),
-    style: RICH_TEXT_STYLE.NORMAL,
-    markDefs: [
-      {
-        _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-        _key: linkKey,
-        reference: { _type: 'reference', _ref: faker.string.uuid() },
-      },
-    ],
-    children: [
-      {
-        _type: 'span',
-        _key: faker.string.alphanumeric(8),
-        text: MOCK_LINKED_TEXT,
-        marks: [linkKey],
-      },
-    ],
-  };
-};
+const mockLinkRef = () => ({
+  _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
+  [linkReferenceField().name]: {
+    _type: 'reference',
+    _ref: faker.string.uuid(),
+  },
+});
 
 const setup = customRender(RichTextField, {
   formField: { label: MOCK_LABEL, hint: MOCK_HINT },
@@ -96,16 +81,6 @@ describe(`<${RichTextField.name}/>`, () => {
       expect(text).toHaveAccessibleDescription(MOCK_HINT);
     });
 
-    it('offers bold, italic and more formatting, with no lists or link control', () => {
-      const names = toolbarButtonNames();
-
-      expect(names).toEqual([
-        toolbarCopy.bold,
-        toolbarCopy.italic,
-        toolbarCopy.moreFormatting,
-      ]);
-    });
-
     it('puts subscript and superscript, and no strike-through, under more formatting', async () => {
       const moreFormatting = screen.getByRole('button', {
         name: toolbarCopy.moreFormatting,
@@ -130,30 +105,46 @@ describe(`<${RichTextField.name}/>`, () => {
     });
   });
 
-  it('offers an FAQ answer bulleted and numbered lists', () => {
-    setup({ shape: ANSWER_SHAPE });
-    const names = toolbarButtonNames();
+  it.each([
+    {
+      kind: 'bio',
+      shape: BIO_SHAPE,
+      expected: [
+        toolbarCopy.bold,
+        toolbarCopy.italic,
+        toolbarCopy.moreFormatting,
+      ],
+    },
+    {
+      kind: 'FAQ answer',
+      shape: ANSWER_SHAPE,
+      expected: [
+        toolbarCopy.bold,
+        toolbarCopy.italic,
+        toolbarCopy.moreFormatting,
+        toolbarCopy.bulletList,
+        toolbarCopy.numberedList,
+      ],
+    },
+    {
+      kind: 'post summary',
+      shape: SUMMARY_SHAPE,
+      expected: [
+        toolbarCopy.bold,
+        toolbarCopy.italic,
+        toolbarCopy.bulletList,
+        toolbarCopy.numberedList,
+      ],
+    },
+  ])(
+    'offers a $kind only the formatting its model allows',
+    ({ shape, expected }) => {
+      setup({ shape });
+      const names = toolbarButtonNames();
 
-    expect(names).toEqual([
-      toolbarCopy.bold,
-      toolbarCopy.italic,
-      toolbarCopy.moreFormatting,
-      toolbarCopy.bulletList,
-      toolbarCopy.numberedList,
-    ]);
-  });
-
-  it('offers a post summary bold, italic and lists, and nothing more', () => {
-    setup({ shape: SUMMARY_SHAPE });
-    const names = toolbarButtonNames();
-
-    expect(names).toEqual([
-      toolbarCopy.bold,
-      toolbarCopy.italic,
-      toolbarCopy.bulletList,
-      toolbarCopy.numberedList,
-    ]);
-  });
+      expect(names).toEqual(expected);
+    },
+  );
 
   it('offers a heading the highlight alone, on a single line', () => {
     setup({ shape: HEADING_SHAPE });
@@ -165,10 +156,29 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows a linked text without dropping it', async () => {
-    setup({ value: [mockLinkedBlock()] });
+    setup({ value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())] });
     const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
 
     expect(linkedText).toBeVisible();
+  });
+
+  it('keeps the target of a pasted linked word', async () => {
+    const onChange = vi.fn();
+    const linkRef = mockLinkRef();
+    setup({ onChange });
+    const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+
+    await pastePortableText(text, [
+      mockLinkedTextBlock(MOCK_LINKED_TEXT, linkRef),
+    ]);
+
+    await waitFor(() => {
+      expect(onChange).toHaveBeenLastCalledWith([
+        expect.objectContaining({
+          markDefs: [expect.objectContaining(linkRef)],
+        }),
+      ]);
+    });
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {

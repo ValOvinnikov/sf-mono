@@ -16,7 +16,7 @@ export const RichTextKindField = (props: TFieldKindProps) => {
 
   return (
     <RichTextField
-      formField={toFormFieldProps(copy, access, true)}
+      formField={toFormFieldProps(copy, access)}
       shape={shape}
       value={Array.isArray(value) ? value : []}
       onChange={onChange}

@@ -4,12 +4,17 @@ import { useTranslations } from 'next-intl';
 
 import { richTextEmbeddedBlockVariants } from './rich-text-embedded-block-variants';
 
+type TRichTextEmbeddedBlockProps = Pick<
+  BlockObjectRenderProps,
+  'attributes' | 'children' | 'node' | 'selected'
+>;
+
 export const RichTextEmbeddedBlock = ({
   attributes,
   children,
   node,
   selected,
-}: BlockObjectRenderProps) => {
+}: TRichTextEmbeddedBlockProps) => {
   const tModel = useTranslations('contentModel');
   const t = useTranslations('contentDocumentForm');
   const { card, kind, note } = richTextEmbeddedBlockVariants({

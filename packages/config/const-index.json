@@ -6858,6 +6858,12 @@
         "file": "packages/config/src/constants/typescript-type.ts"
       },
       {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.NUMBER",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      },
+      {
         "ref": "TEXT_INPUT_TYPE.NUMBER",
         "scope": "app:platform",
         "from": "@platform/constants/text-input",
@@ -7984,6 +7990,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/typescript-type.ts"
+      },
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.STRING",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "boolean": [
@@ -7992,6 +8004,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/typescript-type.ts"
+      },
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.BOOLEAN",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "unknown": [
@@ -12608,6 +12626,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/platform-admins",
         "file": "apps/platform/src/constants/platform-admins.ts"
+      }
+    ],
+    "object": [
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.OBJECT",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      }
+    ],
+    "array": [
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.ARRAY",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "ROWS": [

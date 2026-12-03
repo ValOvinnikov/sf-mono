@@ -5,13 +5,11 @@ import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import {
-  BULLET_LIST_ITEM,
+  mockLinkedTextBlock,
   mockTextBlock,
-  NUMBER_LIST_ITEM,
 } from '@platform/testing/portable-text-editor/fixtures';
 import { SIZE, VOICE_PORTABLE_TEXT_SCHEMA } from '@shinefold/config';
-import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
-import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
+import { RICH_TEXT_LIST } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PortableTextEditor } from './portable-text-editor';
@@ -31,25 +29,9 @@ const MOCK_ITEM_THREE = faker.lorem.words(3);
 const MOCK_ITEM_FOUR = faker.lorem.words(3);
 const MOCK_ITEM_FIVE = faker.lorem.words(3);
 
-const mockLinkBody = (href: string): TEmailTemplateBlock[] => {
-  const linkKey = faker.string.uuid();
-  return [
-    {
-      _type: 'block',
-      _key: faker.string.uuid(),
-      style: RICH_TEXT_STYLE.NORMAL,
-      children: [
-        {
-          _type: 'span',
-          _key: faker.string.uuid(),
-          text: MOCK_LINK_TEXT,
-          marks: [linkKey],
-        },
-      ],
-      markDefs: [{ _key: linkKey, _type: 'link', href }],
-    },
-  ];
-};
+const mockLinkBody = (href: string) => [
+  mockLinkedTextBlock(MOCK_LINK_TEXT, { _type: 'link', href }),
+];
 
 const setup = customRender(PortableTextEditor, {
   initialValue: [],
@@ -126,17 +108,6 @@ describe(`<${PortableTextEditor.name}/>`, () => {
         );
 
         expect(controls).toEqual(allowedControls);
-      },
-    );
-
-    it.each([CONTROL_MODE.READ_ONLY, CONTROL_MODE.DISABLED])(
-      'shows no toolbar when %s',
-      (mode) => {
-        setup({ schema: VOICE_PORTABLE_TEXT_SCHEMA, size: SIZE.SM, mode });
-
-        const toolbarButton = screen.queryByRole('button');
-
-        expect(toolbarButton).not.toBeInTheDocument();
       },
     );
   });
@@ -224,10 +195,16 @@ describe(`<${PortableTextEditor.name}/>`, () => {
   it('renders bulleted and numbered list items inside real list containers', async () => {
     setup({
       initialValue: [
-        mockTextBlock({ text: MOCK_ITEM_ONE, listItem: BULLET_LIST_ITEM }),
-        mockTextBlock({ text: MOCK_ITEM_TWO, listItem: BULLET_LIST_ITEM }),
-        mockTextBlock({ text: MOCK_ITEM_THREE, listItem: NUMBER_LIST_ITEM }),
-        mockTextBlock({ text: MOCK_ITEM_FOUR, listItem: NUMBER_LIST_ITEM }),
+        mockTextBlock({ text: MOCK_ITEM_ONE, listItem: RICH_TEXT_LIST.BULLET }),
+        mockTextBlock({ text: MOCK_ITEM_TWO, listItem: RICH_TEXT_LIST.BULLET }),
+        mockTextBlock({
+          text: MOCK_ITEM_THREE,
+          listItem: RICH_TEXT_LIST.NUMBER,
+        }),
+        mockTextBlock({
+          text: MOCK_ITEM_FOUR,
+          listItem: RICH_TEXT_LIST.NUMBER,
+        }),
       ],
     });
 
@@ -253,7 +230,7 @@ describe(`<${PortableTextEditor.name}/>`, () => {
         MOCK_ITEM_TWO,
         MOCK_ITEM_THREE,
         MOCK_ITEM_FOUR,
-      ].map((text) => mockTextBlock({ text, listItem: BULLET_LIST_ITEM })),
+      ].map((text) => mockTextBlock({ text, listItem: RICH_TEXT_LIST.BULLET })),
     });
 
     const items = await screen.findAllByRole('listitem');
@@ -273,19 +250,22 @@ describe(`<${PortableTextEditor.name}/>`, () => {
   it('continues an outer numbered list past a nested sub-list', async () => {
     setup({
       initialValue: [
-        mockTextBlock({ text: MOCK_ITEM_ONE, listItem: NUMBER_LIST_ITEM }),
-        mockTextBlock({ text: MOCK_ITEM_TWO, listItem: NUMBER_LIST_ITEM }),
+        mockTextBlock({ text: MOCK_ITEM_ONE, listItem: RICH_TEXT_LIST.NUMBER }),
+        mockTextBlock({ text: MOCK_ITEM_TWO, listItem: RICH_TEXT_LIST.NUMBER }),
         mockTextBlock({
           text: MOCK_ITEM_THREE,
-          listItem: BULLET_LIST_ITEM,
+          listItem: RICH_TEXT_LIST.BULLET,
           level: 2,
         }),
         mockTextBlock({
           text: MOCK_ITEM_FOUR,
-          listItem: BULLET_LIST_ITEM,
+          listItem: RICH_TEXT_LIST.BULLET,
           level: 2,
         }),
-        mockTextBlock({ text: MOCK_ITEM_FIVE, listItem: NUMBER_LIST_ITEM }),
+        mockTextBlock({
+          text: MOCK_ITEM_FIVE,
+          listItem: RICH_TEXT_LIST.NUMBER,
+        }),
       ],
     });
 

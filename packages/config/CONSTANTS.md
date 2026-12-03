@@ -870,6 +870,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **ADMIN_INVITE_FIELD_ERROR**: `ROLE_INVALID`
 - **PLATFORM_ADMIN_LOG**: `INVITE_FAILED`=`"platform_admin.invite_failed"`, `INVITE_EMAIL_FAILED`=`"platform_admin.invite_email_failed"`, `INVITE_AUDIT_FAILED`=`"platform_admin.invite_audit_failed"`, `RESEND_FAILED`=`"platform_admin.resend_failed"`, `RESEND_EMAIL_FAILED`=`"platform_admin.resend_email_failed"`, `CANCEL_FAILED`=`"platform_admin.cancel_failed"`, `CANCEL_AUDIT_FAILED`=`"platform_admin.cancel_audit_failed"`, `REMOVE_FAILED`=`"platform_admin.remove_failed"`, `REMOVE_AUDIT_FAILED`=`"platform_admin.remove_audit_failed"`, `REMOVE_SESSIONS_FAILED`=`"platform_admin.remove_sessions_failed"`
 
+### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
+
+- **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
+
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
 - **PRESET_LIST_LAYOUT**: `GRID`, `ROWS`

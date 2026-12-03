@@ -7,8 +7,13 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
+import { toEditorFields } from './to-editor-fields';
+
 const toDefinitions = (names: readonly string[]) =>
   names.map((name) => ({ name }));
+
+const toObjectDefinitions = (names: readonly string[]) =>
+  names.map((name) => ({ name, fields: toEditorFields(name) }));
 
 const readRichTextType = (
   typeName: string,
@@ -41,7 +46,7 @@ export const toEditorSchema = ({
   styles: toDefinitions(styles),
   lists: toDefinitions(lists),
   decorators: toDefinitions(decorators),
-  annotations: toDefinitions(annotations),
-  blockObjects: toDefinitions(embeds),
+  annotations: toObjectDefinitions(annotations),
+  blockObjects: toObjectDefinitions(embeds),
   isOneLine,
 });

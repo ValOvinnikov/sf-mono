@@ -1,23 +1,43 @@
 import { faker } from '@faker-js/faker';
+import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
-
-export const BULLET_LIST_ITEM = 'bullet';
-export const NUMBER_LIST_ITEM = 'number';
+import { isUndefined } from '@shinefold/utils/primitives';
 
 type TMockTextBlockOverrides = {
   text?: string;
   listItem?: string;
   level?: number;
+  marks?: string[];
 };
 
 export const mockTextBlock = ({
   text = faker.lorem.words(3),
   listItem,
   level = 1,
+  marks = [],
 }: TMockTextBlockOverrides = {}): TEmailTemplateBlock => ({
   _type: 'block',
   _key: faker.string.uuid(),
-  style: 'normal',
-  ...(listItem === undefined ? {} : { listItem, level }),
-  children: [{ _type: 'span', _key: faker.string.uuid(), text, marks: [] }],
+  style: RICH_TEXT_STYLE.NORMAL,
+  ...(isUndefined(listItem) ? {} : { listItem, level }),
+  children: [{ _type: 'span', _key: faker.string.uuid(), text, marks }],
 });
+
+type TMockMarkDef = { _type: string; [field: string]: unknown };
+
+export const mockLinkedTextBlock = (
+  text: string,
+  markDef: TMockMarkDef,
+): TEmailTemplateBlock => {
+  const markKey = faker.string.alphanumeric(8);
+
+  return {
+    _type: 'block',
+    _key: faker.string.uuid(),
+    style: RICH_TEXT_STYLE.NORMAL,
+    markDefs: [{ ...markDef, _key: markKey }],
+    children: [
+      { _type: 'span', _key: faker.string.uuid(), text, marks: [markKey] },
+    ],
+  };
+};

@@ -1,9 +1,6 @@
 import { faker } from '@faker-js/faker';
-import {
-  BULLET_LIST_ITEM,
-  mockTextBlock,
-  NUMBER_LIST_ITEM,
-} from '@platform/testing/portable-text-editor/fixtures';
+import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
+import { RICH_TEXT_LIST } from '@shinefold/config/constants';
 
 import { getListItemRun, isSameListItemRun } from './list-item-run';
 
@@ -12,9 +9,9 @@ faker.seed(5995);
 describe(getListItemRun, () => {
   it('places each item of an unbroken run by position and run size', () => {
     const value = [
-      mockTextBlock({ listItem: BULLET_LIST_ITEM }),
-      mockTextBlock({ listItem: BULLET_LIST_ITEM }),
-      mockTextBlock({ listItem: BULLET_LIST_ITEM }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET }),
     ];
 
     const runs = value.map((_, index) => getListItemRun(value, index));
@@ -31,10 +28,10 @@ describe(getListItemRun, () => {
     { index: 3, case: 'a different list type' },
   ])('ends a run at $case', ({ index }) => {
     const value = [
-      mockTextBlock({ listItem: BULLET_LIST_ITEM }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET }),
       mockTextBlock(),
-      mockTextBlock({ listItem: BULLET_LIST_ITEM }),
-      mockTextBlock({ listItem: NUMBER_LIST_ITEM }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.NUMBER }),
     ];
 
     const run = getListItemRun(value, index);
@@ -47,10 +44,10 @@ describe(getListItemRun, () => {
     { index: 2, case: 'the second nested item' },
   ])('counts a run across a nested sub-list for $case', ({ index }) => {
     const value = [
-      mockTextBlock({ listItem: NUMBER_LIST_ITEM, level: 1 }),
-      mockTextBlock({ listItem: BULLET_LIST_ITEM, level: 2 }),
-      mockTextBlock({ listItem: BULLET_LIST_ITEM, level: 2 }),
-      mockTextBlock({ listItem: NUMBER_LIST_ITEM, level: 1 }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.NUMBER, level: 1 }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET, level: 2 }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET, level: 2 }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.NUMBER, level: 1 }),
     ];
 
     const run = getListItemRun(value, index);
@@ -65,7 +62,7 @@ describe(getListItemRun, () => {
   ])('has no run for $case', ({ index }) => {
     const value = [
       mockTextBlock(),
-      mockTextBlock({ listItem: BULLET_LIST_ITEM }),
+      mockTextBlock({ listItem: RICH_TEXT_LIST.BULLET }),
     ];
 
     const run = getListItemRun(value, index);
