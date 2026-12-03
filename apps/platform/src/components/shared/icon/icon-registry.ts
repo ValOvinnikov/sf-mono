@@ -3,6 +3,7 @@ import ArrowUp from '@platform/assets/icons/arrow-up.svg';
 import Arrow from '@platform/assets/icons/arrow.svg';
 import Bold from '@platform/assets/icons/bold.svg';
 import Book from '@platform/assets/icons/book.svg';
+import Camera from '@platform/assets/icons/camera.svg';
 import CheckCircle from '@platform/assets/icons/check-circle.svg';
 import CheckSheet from '@platform/assets/icons/check-sheet.svg';
 import ChevronDown from '@platform/assets/icons/chevron-down.svg';
@@ -71,6 +72,7 @@ export const ICON_REGISTRY = {
   [ICONS.ARROW_UP]: ArrowUp,
   [ICONS.BOLD]: Bold,
   [ICONS.BOOK]: Book,
+  [ICONS.CAMERA]: Camera,
   [ICONS.CHECK]: CheckCircle,
   [ICONS.CHECK_SHEET]: CheckSheet,
   [ICONS.CHEVRON_DOWN]: ChevronDown,

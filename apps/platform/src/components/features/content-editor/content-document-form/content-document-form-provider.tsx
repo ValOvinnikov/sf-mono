@@ -8,6 +8,10 @@ import {
   toContentPathKey,
 } from '@platform/utils/content-path/content-path';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
+import type {
+  TReferenceCandidate,
+  TReferencedDocuments,
+} from '@platform/utils/reference-candidate/reference-candidate';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
@@ -22,12 +26,20 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { createContext, useContext, useMemo, useState } from 'react';
+import { indexBy } from 'remeda';
 
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftLeaveProtection } from './use-draft-leave-protection';
 
+export type TContentReferences = {
+  tenantId: string;
+  documents: TReferencedDocuments;
+};
+
 type TContentDocumentFormContext = {
   document: TContentDocument;
+  references: TContentReferences;
+  rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
   siteAddress: string;
@@ -48,6 +60,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   revision: number;
   saveDraft: TSaveContentDraft;
   context: TContentModelContext;
+  references: TContentReferences;
   siteAddress: string;
   readOnlyNoticeId?: string;
 };
@@ -57,11 +70,14 @@ export const ContentDocumentFormProvider = ({
   revision,
   saveDraft,
   context,
+  references: { tenantId, documents: initialReferences },
   siteAddress,
   readOnlyNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
+  const [referencedDocuments, setReferencedDocuments] =
+    useState(initialReferences);
   const language = context.defaultLanguage;
   const draftSave = useDraftAutosave({
     document,
@@ -85,6 +101,12 @@ export const ContentDocumentFormProvider = ({
 
   const value: TContentDocumentFormContext = {
     document,
+    references: { tenantId, documents: referencedDocuments },
+    rememberReferences: (candidates) =>
+      setReferencedDocuments((current) => ({
+        ...current,
+        ...indexBy(candidates, ({ id }) => id),
+      })),
     context,
     language,
     siteAddress,

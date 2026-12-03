@@ -9,6 +9,7 @@ import {
   MOCK_REDIRECT_SOURCE,
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
@@ -26,6 +27,7 @@ const setup = customRender(ContentEditorView, {
   saveDraft: mockSaveContentDraft(),
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   context: MOCK_CONTENT_MODEL_CONTEXT,
+  references: mockContentReferences(),
   siteAddress: MOCK_TENANT_DOMAIN,
   archivedAt: undefined,
 });

@@ -39,7 +39,8 @@
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
     "contentList": "Inhalte",
-    "contentSiteDetails": "Website-Details"
+    "contentSiteDetails": "Website-Details",
+    "contentMedia": "Medien"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -276,6 +277,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Hilfe",
+    "contentMedia": "Medien",
     "contentMore": "Mehr"
   },
   "navItemContent": {
@@ -3107,6 +3109,10 @@
   "contentEditor": {
     "moreTitle": "Weitere Inhalte",
     "sections": {
+      "media": {
+        "name": "Medien",
+        "description": "Bilder, die du überall auf deiner Website verwenden kannst."
+      },
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
@@ -3177,6 +3183,39 @@
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
     },
+    "media": {
+      "title": "Medien",
+      "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
+      "upload": "Hochladen",
+      "searchLabel": "Suchen",
+      "sortLabel": "Sortieren",
+      "sorts": {
+        "NEWEST": "Neueste zuerst",
+        "OLDEST": "Älteste zuerst",
+        "NAME": "Name",
+        "LARGEST": "Größte zuerst"
+      },
+      "dropTitle": "Bilder hier ablegen",
+      "dropLimit": "Bis zu {size} pro Bild",
+      "dropToUpload": "Zum Hochladen ablegen",
+      "uploading": "Wird hochgeladen… {percent} %",
+      "processingUpload": "Wird verarbeitet…",
+      "dismiss": "Schließen",
+      "uploaded": "{filename} hochgeladen.",
+      "uploadFailed": "{filename} konnte nicht hochgeladen werden. Versuche es erneut.",
+      "showing": "{from, number}–{to, number} von {count, number}",
+      "emptyTitle": "Noch keine Bilder.",
+      "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
+      "noMatches": "Keine Bilder passen zu „{search}“.",
+      "updating": "Bilder werden aktualisiert…",
+      "detailsLabel": "Bilddetails",
+      "size": "Größe",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Hochgeladen",
+      "uploadedBy": "{date}, von {name}",
+      "backToMedia": "Zurück zu Medien"
+    },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden."
   },
   "contentList": {
@@ -3240,6 +3279,19 @@
     "lock": {
       "NOT_ON_PLAN": "Dein Tarif enthält das nicht.",
       "FEATURE_OFF": "Aktiviere das unter Funktionen, um es zu nutzen."
+    },
+    "reference": {
+      "choose": "{type} wählen",
+      "add": "{type} hinzufügen",
+      "remove": "{title} entfernen",
+      "removeDeleted": "Gelöschtes Element entfernen",
+      "clear": "Leeren",
+      "noMatch": "Kein Treffer für „{search}“ ({type}).",
+      "noCandidates": "Noch nichts zur Auswahl ({type}).",
+      "loading": "Wird geladen…",
+      "loadFailed": "Die Liste konnte nicht geladen werden. Schließen und erneut versuchen.",
+      "deleted": "Das verknüpfte Element ({type}) wurde gelöscht",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3597,6 +3649,45 @@
           "help": "Eine optionale Zeile unter der Überschrift."
         }
       }
+    },
+    "page_home": {
+      "title": "Startseite"
+    },
+    "page_landing": {
+      "title": "Landingpage"
+    },
+    "page_post": {
+      "title": "Beitrag"
+    },
+    "page_postIndex": {
+      "title": "Beitragsübersicht"
+    },
+    "page_topic": {
+      "title": "Themenseite"
+    },
+    "page_topicIndex": {
+      "title": "Themenübersicht"
+    },
+    "page_tag": {
+      "title": "Schlagwortseite"
+    },
+    "page_tagIndex": {
+      "title": "Schlagwortübersicht"
+    },
+    "page_privacyIndex": {
+      "title": "Datenschutzübersicht"
+    },
+    "page_privacyDocument": {
+      "title": "Datenschutzseite"
+    },
+    "page_legalIndex": {
+      "title": "Rechtliche Übersicht"
+    },
+    "page_legalDocument": {
+      "title": "Rechtliche Seite"
+    },
+    "page_cookieStatement": {
+      "title": "Cookie-Erklärung"
     },
     "groups": {
       "CONTENT": "Inhalt",

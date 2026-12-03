@@ -39,7 +39,8 @@
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
     "contentList": "Contenu",
-    "contentSiteDetails": "Détails du site"
+    "contentSiteDetails": "Détails du site",
+    "contentMedia": "Médias"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -276,6 +277,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Assistance",
     "help": "Aide",
+    "contentMedia": "Médias",
     "contentMore": "Plus"
   },
   "navItemContent": {
@@ -3107,6 +3109,10 @@
   "contentEditor": {
     "moreTitle": "Plus de contenu",
     "sections": {
+      "media": {
+        "name": "Médias",
+        "description": "Des images à utiliser partout sur votre site."
+      },
       "topics": {
         "name": "Thèmes",
         "description": "Regroupez les articles par thème.",
@@ -3177,6 +3183,39 @@
       "FAILED": "Impossible d’enregistrer",
       "retry": "Réessayer"
     },
+    "media": {
+      "title": "Médias",
+      "description": "Des images à utiliser partout sur votre site.",
+      "upload": "Importer",
+      "searchLabel": "Rechercher",
+      "sortLabel": "Trier",
+      "sorts": {
+        "NEWEST": "Plus récentes d’abord",
+        "OLDEST": "Plus anciennes d’abord",
+        "NAME": "Nom",
+        "LARGEST": "Plus lourdes d’abord"
+      },
+      "dropTitle": "Déposez les images ici",
+      "dropLimit": "Jusqu’à {size} chacune",
+      "dropToUpload": "Déposez pour importer",
+      "uploading": "Importation… {percent} %",
+      "processingUpload": "Traitement…",
+      "dismiss": "Ignorer",
+      "uploaded": "{filename} importée.",
+      "uploadFailed": "Impossible d’importer {filename}. Réessayez.",
+      "showing": "Affichage de {from, number} à {to, number} sur {count, number}",
+      "emptyTitle": "Aucune image pour l’instant.",
+      "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
+      "noMatches": "Aucune image ne correspond à « {search} ».",
+      "updating": "Mise à jour des images…",
+      "detailsLabel": "Détails de l’image",
+      "size": "Taille",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Importée",
+      "uploadedBy": "{date}, par {name}",
+      "backToMedia": "Retour aux médias"
+    },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée."
   },
   "contentList": {
@@ -3240,6 +3279,19 @@
     "lock": {
       "NOT_ON_PLAN": "Votre offre n’inclut pas ceci.",
       "FEATURE_OFF": "Activez-le dans Fonctionnalités pour l’utiliser."
+    },
+    "reference": {
+      "choose": "Choisir : {type}",
+      "add": "Ajouter : {type}",
+      "remove": "Retirer {title}",
+      "removeDeleted": "Retirer l’élément supprimé",
+      "clear": "Effacer",
+      "noMatch": "Aucun résultat ({type}) pour « {search} ».",
+      "noCandidates": "Rien à choisir pour l’instant ({type}).",
+      "loading": "Chargement…",
+      "loadFailed": "Impossible de charger la liste. Fermez-la et réessayez.",
+      "deleted": "L’élément lié ({type}) a été supprimé",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3597,6 +3649,45 @@
           "help": "Une ligne facultative sous le titre."
         }
       }
+    },
+    "page_home": {
+      "title": "Page d’accueil"
+    },
+    "page_landing": {
+      "title": "Page d’atterrissage"
+    },
+    "page_post": {
+      "title": "Article"
+    },
+    "page_postIndex": {
+      "title": "Index des articles"
+    },
+    "page_topic": {
+      "title": "Page de thème"
+    },
+    "page_topicIndex": {
+      "title": "Index des thèmes"
+    },
+    "page_tag": {
+      "title": "Page d’étiquette"
+    },
+    "page_tagIndex": {
+      "title": "Index des étiquettes"
+    },
+    "page_privacyIndex": {
+      "title": "Index de confidentialité"
+    },
+    "page_privacyDocument": {
+      "title": "Page de confidentialité"
+    },
+    "page_legalIndex": {
+      "title": "Index juridique"
+    },
+    "page_legalDocument": {
+      "title": "Page juridique"
+    },
+    "page_cookieStatement": {
+      "title": "Déclaration relative aux cookies"
     },
     "groups": {
       "CONTENT": "Contenu",

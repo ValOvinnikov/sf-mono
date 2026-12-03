@@ -23,7 +23,7 @@ export function toHomePage(
     headingBlock: toHeadingBlock(raw.headingBlock),
     headingAlignment: toHeadingAlignment(raw.contentAlignment),
     hero: toHeroSlot(raw.hero),
-    modules: (raw.modules ?? []).map(toModule),
+    modules: raw.modules.map(toModule),
     seo: resolveSeo(raw.seo),
     translations: toPageLanguages(raw.translations, defaultLocale),
   };

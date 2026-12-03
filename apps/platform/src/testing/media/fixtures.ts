@@ -1,4 +1,9 @@
 import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
+import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
+import type {
+  TMediaImageDetails,
+  TMediaTile,
+} from '@platform/server/content/media/media-library-shapes';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
@@ -6,6 +11,9 @@ import {
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
+import type { TMediaListQuery } from '@platform/utils/media-list-query/media-list-query';
+import { adminRoutes } from '@platform/utils/routes/routes';
+import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { HeadBlobResult } from '@vercel/blob';
 
@@ -61,3 +69,61 @@ export const MOCK_DENIED_MEDIA_UPLOADER_CASES = [
     }),
   },
 ];
+
+export const MOCK_MEDIA_UPLOADER_NAME = mediaFaker.person.fullName();
+
+export const mockMediaTile = (
+  overrides: Partial<TMediaTile> = {},
+): TMediaTile => ({
+  id: `image-${mediaFaker.string.uuid()}`,
+  url: mockBlobUrl(mediaBlobPathname(MOCK_TENANT_ID, MOCK_MEDIA_FILENAME)),
+  filename: mediaFaker.system.commonFileName(DETECTED_IMAGE_TYPE.JPG),
+  isSvg: false,
+  blurPlaceholder: null,
+  focalX: null,
+  focalY: null,
+  ...overrides,
+});
+
+export const mockMediaImageDetails = (
+  overrides: Partial<TMediaImageDetails> = {},
+): TMediaImageDetails => {
+  const { id, url, filename } = mockMediaTile();
+
+  return {
+    id,
+    url,
+    filename,
+    isSvg: false,
+    focalX: null,
+    focalY: null,
+    dimensions: { width: 1600, height: 900 },
+    sizeBytes: 2.5 * BYTES_PER_MB,
+    createdAt: mediaFaker.date.past(),
+    createdByName: MOCK_MEDIA_UPLOADER_NAME,
+    ...overrides,
+  };
+};
+
+export const MOCK_MEDIA_BASE_PATH = adminRoutes.dashboardMedia();
+export const MOCK_MEDIA_SEARCH = mediaFaker.lorem.word();
+
+export const mockMediaListQuery = (
+  overrides: Partial<TMediaListQuery> = {},
+): TMediaListQuery => ({
+  search: '',
+  sort: MEDIA_SORT.NEWEST,
+  page: 1,
+  ...overrides,
+});
+
+export const mockMediaLibrary = (
+  overrides: Partial<TMediaLibrary> = {},
+): TMediaLibrary => ({
+  tiles: [mockMediaTile()],
+  total: 1,
+  totalPages: 1,
+  openImage: undefined,
+  uploadLimits: undefined,
+  ...overrides,
+});

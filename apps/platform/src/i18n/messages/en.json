@@ -39,7 +39,8 @@
     "contentMore": "More content",
     "contentEditor": "Edit content",
     "contentList": "Content",
-    "contentSiteDetails": "Site details"
+    "contentSiteDetails": "Site details",
+    "contentMedia": "Media"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -276,6 +277,7 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Help",
+    "contentMedia": "Media",
     "contentMore": "More"
   },
   "navItemContent": {
@@ -3107,6 +3109,10 @@
   "contentEditor": {
     "moreTitle": "More content",
     "sections": {
+      "media": {
+        "name": "Media",
+        "description": "Images you can use anywhere on your site."
+      },
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
@@ -3177,6 +3183,39 @@
       "FAILED": "Couldn’t save",
       "retry": "Retry"
     },
+    "media": {
+      "title": "Media",
+      "description": "Images you can use anywhere on your site.",
+      "upload": "Upload",
+      "searchLabel": "Search",
+      "sortLabel": "Sort",
+      "sorts": {
+        "NEWEST": "Newest first",
+        "OLDEST": "Oldest first",
+        "NAME": "Name",
+        "LARGEST": "Largest first"
+      },
+      "dropTitle": "Drop images here",
+      "dropLimit": "Up to {size} each",
+      "dropToUpload": "Drop to upload",
+      "uploading": "Uploading… {percent}%",
+      "processingUpload": "Processing…",
+      "dismiss": "Dismiss",
+      "uploaded": "{filename} uploaded.",
+      "uploadFailed": "Couldn't upload {filename}. Try again.",
+      "showing": "Showing {from, number}–{to, number} of {count, number}",
+      "emptyTitle": "No images yet.",
+      "emptyDescription": "Upload one to use it anywhere on your site.",
+      "noMatches": "No images match \"{search}\".",
+      "updating": "Updating images…",
+      "detailsLabel": "Image details",
+      "size": "Size",
+      "dimensions": "{width, number} × {height, number} · {size}",
+      "svgSize": "SVG · {size}",
+      "uploadedOn": "Uploaded",
+      "uploadedBy": "{date}, by {name}",
+      "backToMedia": "Back to Media"
+    },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited."
   },
   "contentList": {
@@ -3240,6 +3279,19 @@
     "lock": {
       "NOT_ON_PLAN": "Your plan doesn’t include this.",
       "FEATURE_OFF": "Turn this on in Features to use it."
+    },
+    "reference": {
+      "choose": "Choose {type}",
+      "add": "Add {type}",
+      "remove": "Remove {title}",
+      "removeDeleted": "Remove the deleted item",
+      "clear": "Clear",
+      "noMatch": "No {type} matches “{search}”.",
+      "noCandidates": "There’s no {type} to choose yet.",
+      "loading": "Loading…",
+      "loadFailed": "Couldn’t load the list. Close it and try again.",
+      "deleted": "The {type} it pointed to was deleted",
+      "kindAndStatus": "{kind} · {status}"
     }
   },
   "contentModel": {
@@ -3597,6 +3649,45 @@
           "help": "An optional line shown beneath the heading."
         }
       }
+    },
+    "page_home": {
+      "title": "Home page"
+    },
+    "page_landing": {
+      "title": "Landing page"
+    },
+    "page_post": {
+      "title": "Post"
+    },
+    "page_postIndex": {
+      "title": "Post index page"
+    },
+    "page_topic": {
+      "title": "Topic page"
+    },
+    "page_topicIndex": {
+      "title": "Topic index page"
+    },
+    "page_tag": {
+      "title": "Tag page"
+    },
+    "page_tagIndex": {
+      "title": "Tag index page"
+    },
+    "page_privacyIndex": {
+      "title": "Privacy index page"
+    },
+    "page_privacyDocument": {
+      "title": "Privacy page"
+    },
+    "page_legalIndex": {
+      "title": "Legal index page"
+    },
+    "page_legalDocument": {
+      "title": "Legal page"
+    },
+    "page_cookieStatement": {
+      "title": "Cookie statement"
     },
     "groups": {
       "CONTENT": "Content",

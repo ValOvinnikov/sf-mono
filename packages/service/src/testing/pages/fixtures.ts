@@ -2,7 +2,6 @@ import { faker } from '@faker-js/faker';
 import { LEGAL_PAGE_KIND, LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TRawCookieStatementPage } from '@shinefold/service/features/pages/cookie-statement/adaptor/transformer';
 import type { TRawHomePage } from '@shinefold/service/features/pages/home/adaptor/transformer';
-import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
 import type { TRawBlogPage } from '@shinefold/service/features/pages/post-index/adaptor/index-page/transformer';
 import type { TRawSectionDocumentDetail } from '@shinefold/service/features/pages/section-document/adaptor/detail-page/transformer';
 import type { TRawSectionIndexPage } from '@shinefold/service/features/pages/section-index/adaptor/transformer';
@@ -27,6 +26,7 @@ import {
 import {
   MOCK_CONTENT_MODULE_ID,
   MOCK_CTA_MODULE_ID,
+  MOCK_FAQ_MODULE_ID,
   MOCK_POST_LIST_PAGE_SIZE,
   MOCK_TAXONOMY_LIST_MODULE_ID,
 } from '@shinefold/service/testing/modules/fixtures';
@@ -38,7 +38,6 @@ import {
   MOCK_POST_TITLE,
   mockRawHeadingBlock,
   mockRawSeo,
-  mockReference,
 } from '@shinefold/service/testing/shared/fixtures';
 import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import { mockTranslationLink } from '@shinefold/service/testing/shared/localized';
@@ -52,7 +51,6 @@ export const MOCK_TAG_INDEX_HEADING = 'Browse by tag';
 export const MOCK_TAG_PAGE_DESCRIPTION = 'Posts about TypeScript.';
 export const MOCK_ABOUT_PAGE_TITLE = 'About Us';
 export const MOCK_CURATED_SUPPORTING_TEXT = 'Hand-picked reads.';
-export const MOCK_TEMPLATE_REFERENCE = mockReference('template-a');
 
 const POST_LIST_MODULE_ID = 'post-list-1';
 
@@ -79,6 +77,10 @@ export function mockTaxonomyListSlotView(): TModule {
 
 export function mockRawCtaRef() {
   return { _id: MOCK_CTA_MODULE_ID, _type: 'module_cta' } as const;
+}
+
+export function mockRawFaqRef() {
+  return { _id: MOCK_FAQ_MODULE_ID, _type: 'module_faq' } as const;
 }
 
 export function mockCtaSlotView(): TModule {
@@ -110,16 +112,6 @@ export function mockRawPostLatestRef() {
     _id: MOCK_POST_LATEST_MODULE_ID,
     _type: 'module_postLatest',
   } as const;
-}
-
-export function mockTemplatedPageDocument({
-  template,
-  ...fields
-}: { _type: string; template?: typeof MOCK_TEMPLATE_REFERENCE } & Record<
-  string,
-  unknown
->) {
-  return { _id: 'page-a', ...fields, ...(template ? { template } : {}) };
 }
 
 export function mockIndexPageDocument({
@@ -186,24 +178,7 @@ export function mockTranslatedSlugPageDocuments({
   ];
 }
 
-export function mockTemplateLayoutDocuments({ _type }: { _type: string }) {
-  return [
-    {
-      _id: MOCK_TEMPLATE_REFERENCE._ref,
-      _type,
-      hero: mockReference(MOCK_HERO_MODULE_ID),
-      modules: [
-        mockReference(MOCK_POST_LATEST_MODULE_ID, {
-          _key: MOCK_POST_LATEST_MODULE_ID,
-        }),
-      ],
-    },
-    mockRawHeroRef(),
-    mockRawPostLatestRef(),
-  ];
-}
-
-function mockRawPostSummary() {
+export function mockRawPostSummary() {
   return {
     _id: MOCK_POST_ID,
     headingBlock: mockRawHeadingBlock(MOCK_POST_TITLE, {
@@ -224,22 +199,6 @@ export function mockRawPostCard(
   return {
     ...mockRawPostSummary(),
     author: mockRawPersonCard({ image: mockRawAuthor().image }),
-    ...overrides,
-  };
-}
-
-export function mockRawPostDetail(
-  overrides: Partial<TRawPostDetail> = {},
-): TRawPostDetail {
-  return {
-    ...mockRawPostSummary(),
-    body: [],
-    postTakeaways: null,
-    seo: mockRawSeo(),
-    author: mockRawAuthor(),
-    tags: [mockRawTag()],
-    modules: [],
-    translations: [{ language: LOCALE_ISO_CODES.EN, slug: MOCK_POST_SLUG }],
     ...overrides,
   };
 }

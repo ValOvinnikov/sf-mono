@@ -33,6 +33,12 @@ mkdir -p "$agent_tree/scripts" "$agent_tree/node_modules/typescript" "$agent_tre
 git -C "$agent_tree" init -q
 cp "$project/scripts/gen-const-index.mjs" "$agent_tree/scripts/"
 
+outside=$(cd "$(mktemp -d)" && pwd -P)
+trap 'rm -rf "$project" "$outside"' EXIT
+mkdir -p "$outside/scripts" "$outside/node_modules/typescript" "$outside/packages/config/src/constants"
+git -C "$outside" init -q
+cp "$project/scripts/gen-const-index.mjs" "$outside/scripts/"
+
 payload_for() {
   printf '{"session_id":"%s","tool_input":{"file_path":"%s"}}' "${2:-s1}" "$1"
 }
@@ -100,6 +106,9 @@ mkdir "$project/node_modules/typescript"
 
 run_hook "$(payload_for "$agent_tree/packages/config/src/constants/cta.ts")"
 expect "an edit in a layer agent's worktree regenerates that worktree's index" 0 "gen cwd=$agent_tree" ""
+
+run_hook "$(payload_for "$outside/packages/config/src/constants/cta.ts")"
+expect "a checkout outside the project never runs its own generator" 0 "" ""
 
 run_hook "$(payload_for "$project/packages/studio/src/schema-types/post.ts" s2)"
 expect "a schema type edit flags typegen" 2 "" "pnpm typegen"

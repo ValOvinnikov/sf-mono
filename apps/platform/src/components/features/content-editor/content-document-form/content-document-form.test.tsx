@@ -98,7 +98,7 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
       messages.contentDocumentForm.comingSoon,
     );
 
-    expect(lockedNotes).toHaveLength(3);
+    expect(lockedNotes).toHaveLength(2);
   });
 
   it('shows a nested object’s own problem once one of its fields is left', async () => {

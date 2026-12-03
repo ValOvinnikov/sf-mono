@@ -28,6 +28,7 @@ code:
   - apps/platform/src/server/blob/put-public-blob.ts
   - apps/platform/src/utils/refused-outcome/**
   - apps/platform/src/utils/media-*/**
+  - apps/platform/src/utils/format-byte-size/**
 epics: [8390, 8392]
 ---
 
@@ -45,20 +46,23 @@ rest of epic #8390.
 
 | Route                                       | Shows                                                   |
 | ------------------------------------------- | ------------------------------------------------------- |
+| `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
-- The sidebar's Content section on a Postgres site holds More, in the
-  expanded sidebar, the collapsed rail and the phone drawer alike. A Sanity
-  site keeps its Studio item there instead, and has no More.
-- More stays the current sidebar item on every content page.
+- The sidebar's Content section on a Postgres site holds Media (`ICONS.CAMERA`)
+  then More, in the expanded sidebar, the collapsed rail and the phone drawer
+  alike; Media keeps its place after Templates and before Navigation as those
+  arrive. A Sanity site keeps its Studio item there instead, and has neither.
+- More stays the current sidebar item on every content page but Media.
 - The More page lists Topics, Tags, People, Reusable blocks, Links,
   Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`).
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
-  and Dashboard / More / Topics on a section, with More linked. The operator
+  Dashboard / More / Topics on a section, with More linked, and Dashboard /
+  Media on Media. The operator
   breadcrumb ends the same way after the tenant's name.
 
 ## The list
@@ -187,9 +191,9 @@ Drafts save themselves; Publish is the only explicit act.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
-  sortable list for an array of objects, and the address field for a slug.
-  Reference, a list of references, image, rich text and code show locked with
-  "You can edit this here soon." until their own tickets.
+  sortable list for an array of objects, the address field for a slug, and the
+  reference pickers. Image, rich text and code show locked with "You can edit
+  this here soon." until their own tickets.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
@@ -252,6 +256,34 @@ for an array whose every member type is an object.
   that field, and a reference to a document outside the list is not checked.
   The platform's context passes no documents today.
 
+### Reference pickers
+
+- A reference field is a combobox (`fields/reference-field/`) whose closed
+  face shows the chosen document's title, with its kind on the right; an
+  optional filled field has Clear. An array of references
+  (`fields/reference-list-field/`) shows the chosen documents as chips, each
+  with a "Remove {title}" button (a deleted one's reads "Remove the deleted
+  item"), above an "Add {type}" combobox that never
+  offers a document already chosen. Both share `fields/reference-combobox/`,
+  and each option is `fields/reference-candidate-option/`: title over kind and
+  status.
+- Candidates load once, when the list first opens, through
+  `listReferenceCandidatesAction` (`server/content/`), with a spinner
+  meanwhile. It re-runs `requireContentEditor`, lists the referenced types'
+  live rows for that tenant only, leaves out the document itself and applies
+  the field's `REFERENCE_FILTER` (`utils/reference-filter/`): a published
+  post; a module the plan allows; one page per translation group, its
+  default-language document where there is one; another page in the edited
+  page's language. A failed load says so in the list, and the next open
+  tries again.
+- The documents the edited document already points to are resolved on the
+  server when the page loads (`load-referenced-documents.ts`), so a closed
+  field and its chips show titles before any list opens. A reference whose
+  document is gone from the live rows (deleted or in the trash) shows "The
+  {type} it pointed to was deleted" in `platform-bad`.
+- `{type}` in the field's copy is the referenced type's title when the field
+  points to one type, and the field's label when it points to several.
+
 ### Copy
 
 Every label, help line, option name and problem message comes from the
@@ -266,8 +298,42 @@ Every label, help line, option name and problem message comes from the
   browser's currency names;
 - `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
 
-A test walks every type reachable from `CONTENT_SECTION_EDITORS` and fails when
-one of its keys is missing from any catalogue.
+A test walks every type reachable from `CONTENT_SECTION_EDITORS`, and every
+type a reference among them points to (for its title, the option's kind), and
+fails when one of its keys is missing from any catalogue.
+
+### The Media page
+
+`MediaPageContent` loads one page of `MEDIA_PAGE_SIZE` images, the open image
+with its uploader's name and the upload allowance in one `Promise.all`
+(`server/content/media/load-media-library.ts`). The address carries the list:
+`?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
+default), `?page=` and `?image=`; `mediaListHref` builds it and
+`parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
+end redirects to the last one. A starter placeholder's relative URL, which
+only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
+grid or the panel.
+
+- **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
+  `ListSearch` box and the sort `Select` navigate through `useListNavigation`
+  with the `Spinner`, the tiles
+  showing the twelve-tile skeleton meanwhile. The drop tile comes first and
+  opens the file chooser; files dropped anywhere on the grid upload, and the
+  rest of the page swallows stray drops. Files in flight show their own tiles
+  first; a refused or failed one stays until dismissed. A polite live region
+  announces each uploaded or refused file, and the page refreshes once a file
+  is recorded. "No images yet." keeps the drop tile; a search with no match
+  says so.
+- **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
+  grid from `lg`, titled by the filename, with the image at its natural ratio,
+  its size (`formatByteSize`, in the locale's units) and when and by whom it
+  was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
+  `lg` the open image replaces the grid, under a Back to Media link that keeps
+  the search, sort and page. Its focal point, alt text, Used on, Replace,
+  Delete and save status are empty slots for later tickets, as is the storage
+  card under the page header.
+- **Archived**: the notice shows, with no Upload, no drop tile and nothing
+  editable in the panel.
 
 ### Media upload
 
@@ -303,7 +369,7 @@ refused (with its catalogue line) or failed.
   is removed by the daily sweep.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
-  `refusedOutcome` and `formatMegabytes`. Brand kinds, favicon squareness and the `FormData` path
+  `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
   stay brand-only.
 
 ## Data
@@ -346,19 +412,25 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/components/features/content-editor/fields/`
+- `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
+- `apps/platform/src/components/features/content-editor/media/media-page-content/`
+- `apps/platform/src/server/content/media/load-media-library.ts`
 
 ## Tests and stories
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the editor routes and view, the form
-engine's behaviour, autosave and the save action, the catalogue's
-completeness, and the media upload's token route, record action and client
-hook.
+engine's behaviour, autosave and the save action, the reference pickers, their
+candidate action and filters, the catalogue's completeness, the media upload's
+token route, record action and client hook, and the Media pages, grid, view,
+detail panel and list query. `apps/platform` has no Storybook, so the pickers
+have no stories.
 
 ## Related
 

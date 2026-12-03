@@ -6,6 +6,7 @@ import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
+  MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',
   TAGS: 'tags',
@@ -128,6 +129,7 @@ export const CONTENT_EDITOR_LOG = {
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
+  REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
 } as const;

@@ -61,7 +61,7 @@ export function toLandingPage(raw: TRawLandingPage): TLandingPageDocument {
     headingBlock: toHeadingBlock(raw.headingBlock),
     headingAlignment: toHeadingAlignment(raw.contentAlignment),
     hero: toHeroSlot(raw.hero),
-    modules: (raw.modules ?? []).map(toModule),
+    modules: raw.modules.map(toModule),
     seo: resolveSeo(raw.seo),
     translations: toPageTranslations(raw.translations),
     sectionNavigation: toSectionNavigation(raw),

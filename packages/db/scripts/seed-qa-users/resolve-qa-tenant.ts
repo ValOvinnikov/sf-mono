@@ -11,7 +11,6 @@ import type { TTenant } from '@shinefold/db/schema/tenants';
 export type TQaTenant = {
   tenant: TTenant;
   owner: TUser;
-  ownerEmail: string;
 };
 
 export async function resolveQaTenant(domain: string): Promise<TQaTenant> {
@@ -30,7 +29,7 @@ export async function resolveQaTenant(domain: string): Promise<TQaTenant> {
     );
   }
 
-  return { tenant, owner, ownerEmail };
+  return { tenant, owner };
 }
 
 export async function resolveQaTenantOnPostgres(
