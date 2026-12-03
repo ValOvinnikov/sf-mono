@@ -1,8 +1,30 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import type { TMaybeNull } from '@shinefold/config/types';
+import { hasLength, isNull, isUndefined } from '@shinefold/utils/primitives';
+
 const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SRC_ROOT = resolve(PACKAGE_ROOT, 'src');
+
+const SOURCES = import.meta.glob<string>(['./**/*.ts', '!./**/*.test.ts'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+function sourceKey(file: string): string {
+  return `./${relative(SRC_ROOT, file)}`;
+}
+
+function sourceOf(file: string): string {
+  const source = SOURCES[sourceKey(file)];
+  if (isUndefined(source)) {
+    throw new Error(`${file} is not a source file of @shinefold/email`);
+  }
+  return source;
+}
 
 const FORBIDDEN_SPECIFIERS = ['server-only', 'resend'];
 
@@ -23,10 +45,10 @@ function extractSpecifiers(source: string): string[] {
   const bareImport = /(?:^|\n)\s*import\s+['"]([^'"]+)['"]/g;
 
   for (const pattern of [fromImport, bareImport]) {
-    let match: RegExpExecArray | null;
-    while ((match = pattern.exec(source)) !== null) {
+    let match: TMaybeNull<RegExpExecArray>;
+    while (!isNull((match = pattern.exec(source)))) {
       const specifier = match[1];
-      if (specifier !== undefined) {
+      if (!isUndefined(specifier)) {
         specifiers.push(specifier);
       }
     }
@@ -35,7 +57,7 @@ function extractSpecifiers(source: string): string[] {
   return specifiers;
 }
 
-function toModulePath(specifier: string, fromFile: string): string | null {
+function toModulePath(specifier: string, fromFile: string): TMaybeNull<string> {
   if (specifier.startsWith('.')) {
     return resolve(dirname(fromFile), specifier);
   }
@@ -54,7 +76,7 @@ function toFilePath(modulePath: string): string {
     return modulePath;
   }
   const asFile = `${modulePath}.ts`;
-  if (existsSync(asFile)) {
+  if (sourceKey(asFile) in SOURCES) {
     return asFile;
   }
   return resolve(modulePath, 'index.ts');
@@ -68,17 +90,17 @@ function collectModuleGraph(entryFile: string): {
   const external = new Set<string>();
   const queue = [entryFile];
 
-  while (queue.length > 0) {
+  while (hasLength(queue)) {
     const current = queue.pop();
-    if (current === undefined || internal.has(current)) {
+    if (isUndefined(current) || internal.has(current)) {
       continue;
     }
     internal.add(current);
 
-    const source = readFileSync(current, 'utf8');
+    const source = sourceOf(current);
     for (const specifier of extractSpecifiers(source)) {
       const modulePath = toModulePath(specifier, current);
-      if (modulePath === null) {
+      if (isNull(modulePath)) {
         external.add(specifier);
         continue;
       }
