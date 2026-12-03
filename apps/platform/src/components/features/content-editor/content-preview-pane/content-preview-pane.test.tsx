@@ -14,7 +14,7 @@ import { createMockFaker } from '@platform/testing/mock-faker';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 import { COLOR_MODE, type TColorMode } from '@shinefold/config';
-import userEvent from '@testing-library/user-event';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentPreviewPane } from './content-preview-pane';
 
@@ -54,58 +54,67 @@ afterEach(() => {
 });
 
 describe(`<${ContentPreviewPane.name}/>`, () => {
-  it('frames the page on the real site at its freshly signed draft address', async () => {
-    setup();
+  describe('on a site whose readers choose their colours', () => {
+    let user: UserEvent;
+    let frame: HTMLElement;
 
-    const frame = await screen.findByTitle(FRAME_NAME);
-
-    expect(resolveContentPreviewAction).toHaveBeenCalledWith({
-      tenantId: MOCK_TENANT_ID,
-      documentId: MOCK_CONTENT_DOCUMENT_ID,
-    });
-    expect(frame).toHaveAttribute('src', MOCK_PREVIEW.frameUrl);
-  });
-
-  it('names the preview as the draft and says when readers see it', async () => {
-    setup();
-
-    const heading = await screen.findByRole('heading', {
-      level: 2,
-      name: t('heading'),
-    });
-    const note = screen.getByText(t('note'));
-
-    expect(heading).toBeVisible();
-    expect(note).toBeVisible();
-  });
-
-  it('offers Desktop and Phone, and narrows the frame to a phone', async () => {
-    const user = userEvent.setup();
-    setup();
-    await screen.findByTitle(FRAME_NAME);
-    const tablet = screen.queryByRole('button', {
-      name: tDevice('deviceTablet'),
+    beforeEach(async () => {
+      user = userEvent.setup();
+      setup();
+      frame = await screen.findByTitle(FRAME_NAME);
     });
 
-    await user.click(
-      screen.getByRole('button', { name: tDevice('devicePhone') }),
-    );
-
-    expect(tablet).not.toBeInTheDocument();
-    expect(screen.getByTestId(DEVICE_FRAME_TEST_ID.CONTENT)).toHaveStyle({
-      width: `${PREVIEW_DEVICE_WIDTH[PREVIEW_DEVICE.PHONE]}px`,
+    it('frames the page on the real site at its freshly signed draft address', () => {
+      expect(resolveContentPreviewAction).toHaveBeenCalledWith({
+        tenantId: MOCK_TENANT_ID,
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
+      });
+      expect(frame).toHaveAttribute('src', MOCK_PREVIEW.frameUrl);
     });
-  });
 
-  it('offers Light and Dark on a site whose readers choose', async () => {
-    setup();
-    await screen.findByTitle(FRAME_NAME);
+    it('names the preview as the draft and says when readers see it', () => {
+      const heading = screen.getByRole('heading', {
+        level: 2,
+        name: t('heading'),
+      });
+      const note = screen.getByText(t('note'));
 
-    const light = screen.queryByRole('button', { name: tMode('modeLight') });
-    const dark = screen.queryByRole('button', { name: tMode('modeDark') });
+      expect(heading).toBeVisible();
+      expect(note).toBeVisible();
+    });
 
-    expect(light).toBeInTheDocument();
-    expect(dark).toBeInTheDocument();
+    it('offers Desktop and Phone, not Tablet', () => {
+      const desktop = screen.queryByRole('button', {
+        name: tDevice('deviceDesktop'),
+      });
+      const tablet = screen.queryByRole('button', {
+        name: tDevice('deviceTablet'),
+      });
+
+      expect(desktop).toBeInTheDocument();
+      expect(tablet).not.toBeInTheDocument();
+    });
+
+    it('narrows the frame to a phone', async () => {
+      const phone = screen.getByRole('button', {
+        name: tDevice('devicePhone'),
+      });
+      const content = screen.getByTestId(DEVICE_FRAME_TEST_ID.CONTENT);
+
+      await user.click(phone);
+
+      expect(content).toHaveStyle({
+        width: `${PREVIEW_DEVICE_WIDTH[PREVIEW_DEVICE.PHONE]}px`,
+      });
+    });
+
+    it('offers Light and Dark', () => {
+      const light = screen.queryByRole('button', { name: tMode('modeLight') });
+      const dark = screen.queryByRole('button', { name: tMode('modeDark') });
+
+      expect(light).toBeInTheDocument();
+      expect(dark).toBeInTheDocument();
+    });
   });
 
   it('offers only Light on a site fixed to light', async () => {
@@ -117,7 +126,7 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
     expect(dark).not.toBeInTheDocument();
   });
 
-  it('shows why a page cannot be previewed instead of the frame', async () => {
+  it('shows why a page cannot be previewed, with no frame', async () => {
     vi.mocked(resolveContentPreviewAction).mockResolvedValueOnce({
       isReady: false,
       refusal: DRAFT_PREVIEW_REFUSAL.LANGUAGE_OFF,
@@ -125,8 +134,9 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
     setup();
 
     const message = await screen.findByText(tRefusal('refusalLanguageOff'));
+    const frame = screen.queryByTitle(FRAME_NAME);
 
     expect(message).toBeVisible();
-    expect(screen.queryByTitle(FRAME_NAME)).not.toBeInTheDocument();
+    expect(frame).not.toBeInTheDocument();
   });
 });

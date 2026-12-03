@@ -14,7 +14,6 @@ import {
   type TMaybeUndefined,
 } from '@shinefold/config';
 import { noop } from '@shinefold/utils/primitives';
-
 import type { MockInstance } from 'vitest';
 
 import { usePreviewFrameMessages } from './use-preview-frame-messages';
@@ -33,6 +32,12 @@ type THookProps = {
   savedAt: TMaybeUndefined<Date>;
 };
 
+const IDLE_PROPS: THookProps = {
+  colorMode: COLOR_MODE.LIGHT,
+  focusedModuleId: undefined,
+  savedAt: undefined,
+};
+
 let frame: HTMLIFrameElement;
 let postMessage: MockInstance<Window['postMessage']>;
 let fetchFrameUrl: ReturnType<
@@ -41,7 +46,7 @@ let fetchFrameUrl: ReturnType<
 
 const frameWindow = () => frame.contentWindow as Window;
 
-const setup = (initialProps: Partial<THookProps> = {}) =>
+const setup = () =>
   renderHook(
     (props: THookProps) =>
       usePreviewFrameMessages({
@@ -51,12 +56,7 @@ const setup = (initialProps: Partial<THookProps> = {}) =>
         ...props,
       }),
     {
-      initialProps: {
-        colorMode: COLOR_MODE.LIGHT,
-        focusedModuleId: undefined,
-        savedAt: undefined,
-        ...initialProps,
-      },
+      initialProps: IDLE_PROPS,
     },
   );
 
@@ -88,110 +88,94 @@ afterEach(() => {
 });
 
 describe(usePreviewFrameMessages, () => {
-  it('tells the frame its colour mode and focus once the site says it has loaded', () => {
-    setup({ colorMode: COLOR_MODE.DARK, focusedModuleId: MOCK_MODULE_ID });
-    postMessage.mockClear();
+  let rerender: (props: THookProps) => void;
 
-    sendFromFrame(MOCK_SITE_ORIGIN);
+  describe('while the editor is idle', () => {
+    beforeEach(() => {
+      ({ rerender } = setup());
+      postMessage.mockClear();
+    });
 
-    expect(postMessage).toHaveBeenCalledWith(
-      {
-        type: PREVIEW_FRAME_MESSAGE_TYPE.COLOR_MODE,
+    it('tells the frame its colour mode and focus once the site says it has loaded', () => {
+      rerender({
+        ...IDLE_PROPS,
         colorMode: COLOR_MODE.DARK,
-      },
-      MOCK_SITE_ORIGIN,
-    );
-    expect(postMessage).toHaveBeenCalledWith(
-      {
-        type: PREVIEW_FRAME_MESSAGE_TYPE.FOCUS,
-        moduleIds: [MOCK_MODULE_ID],
-        mode: PREVIEW_FRAME_FOCUS_MODE.OUTLINE,
-        outlineColor: MOCK_HIGHLIGHT,
-      },
-      MOCK_SITE_ORIGIN,
-    );
-  });
+        focusedModuleId: MOCK_MODULE_ID,
+      });
+      postMessage.mockClear();
 
-  it('ignores a loaded message from another origin', () => {
-    setup();
-    postMessage.mockClear();
+      sendFromFrame(MOCK_SITE_ORIGIN);
 
-    sendFromFrame(MOCK_OTHER_ORIGIN);
-
-    expect(postMessage).not.toHaveBeenCalled();
-  });
-
-  it('ignores a loaded message from another window', () => {
-    setup();
-    postMessage.mockClear();
-
-    sendFromFrame(MOCK_SITE_ORIGIN, window);
-
-    expect(postMessage).not.toHaveBeenCalled();
-  });
-
-  it('outlines a section when it opens and clears the outline when it closes', () => {
-    const { rerender } = setup();
-    postMessage.mockClear();
-
-    rerender({
-      colorMode: COLOR_MODE.LIGHT,
-      focusedModuleId: MOCK_MODULE_ID,
-      savedAt: undefined,
-    });
-    rerender({
-      colorMode: COLOR_MODE.LIGHT,
-      focusedModuleId: undefined,
-      savedAt: undefined,
+      expect(postMessage).toHaveBeenCalledWith(
+        {
+          type: PREVIEW_FRAME_MESSAGE_TYPE.COLOR_MODE,
+          colorMode: COLOR_MODE.DARK,
+        },
+        MOCK_SITE_ORIGIN,
+      );
+      expect(postMessage).toHaveBeenCalledWith(
+        {
+          type: PREVIEW_FRAME_MESSAGE_TYPE.FOCUS,
+          moduleIds: [MOCK_MODULE_ID],
+          mode: PREVIEW_FRAME_FOCUS_MODE.OUTLINE,
+          outlineColor: MOCK_HIGHLIGHT,
+        },
+        MOCK_SITE_ORIGIN,
+      );
     });
 
-    expect(
-      messagesOfType(PREVIEW_FRAME_MESSAGE_TYPE.FOCUS).map(
+    it('ignores a loaded message from another origin', () => {
+      sendFromFrame(MOCK_OTHER_ORIGIN);
+
+      expect(postMessage).not.toHaveBeenCalled();
+    });
+
+    it('ignores a loaded message from another window', () => {
+      sendFromFrame(MOCK_SITE_ORIGIN, window);
+
+      expect(postMessage).not.toHaveBeenCalled();
+    });
+
+    it('outlines a section when it opens and clears the outline when it closes', () => {
+      rerender({ ...IDLE_PROPS, focusedModuleId: MOCK_MODULE_ID });
+      rerender(IDLE_PROPS);
+      const focusedIds = messagesOfType(PREVIEW_FRAME_MESSAGE_TYPE.FOCUS).map(
         ([{ moduleIds }]) => moduleIds,
-      ),
-    ).toEqual([[MOCK_MODULE_ID], []]);
-  });
+      );
 
-  it('tells the frame a newly chosen colour mode', () => {
-    const { rerender } = setup();
-    postMessage.mockClear();
-
-    rerender({
-      colorMode: COLOR_MODE.DARK,
-      focusedModuleId: undefined,
-      savedAt: undefined,
+      expect(focusedIds).toEqual([[MOCK_MODULE_ID], []]);
     });
 
-    expect(postMessage).toHaveBeenCalledWith(
-      {
-        type: PREVIEW_FRAME_MESSAGE_TYPE.COLOR_MODE,
-        colorMode: COLOR_MODE.DARK,
-      },
-      MOCK_SITE_ORIGIN,
-    );
+    it('tells the frame a newly chosen colour mode', () => {
+      rerender({ ...IDLE_PROPS, colorMode: COLOR_MODE.DARK });
+
+      expect(postMessage).toHaveBeenCalledWith(
+        {
+          type: PREVIEW_FRAME_MESSAGE_TYPE.COLOR_MODE,
+          colorMode: COLOR_MODE.DARK,
+        },
+        MOCK_SITE_ORIGIN,
+      );
+    });
+
+    it('asks for no address before any save', () => {
+      expect(fetchFrameUrl).not.toHaveBeenCalled();
+    });
   });
 
   describe('after saves', () => {
+    const save = () => rerender({ ...IDLE_PROPS, savedAt: new Date() });
+
     beforeEach(() => {
       vi.useFakeTimers();
+      ({ rerender } = setup());
     });
-
-    const save = (
-      rerender: (props: THookProps) => void,
-      savedAt = new Date(),
-    ) =>
-      rerender({
-        colorMode: COLOR_MODE.LIGHT,
-        focusedModuleId: undefined,
-        savedAt,
-      });
 
     it('moves the frame to a freshly signed address after a save', async () => {
       const freshUrl = mockReadyDraftPreview().frameUrl;
       fetchFrameUrl.mockResolvedValueOnce(freshUrl);
-      const { rerender } = setup();
 
-      save(rerender);
+      save();
       await act(() => vi.runOnlyPendingTimersAsync());
 
       expect(postMessage).toHaveBeenCalledWith(
@@ -201,15 +185,13 @@ describe(usePreviewFrameMessages, () => {
     });
 
     it('refreshes at most once every two seconds while saves keep coming', async () => {
-      const { rerender } = setup();
-
-      save(rerender);
+      save();
       await act(() => vi.advanceTimersByTimeAsync(0));
-      save(rerender);
+      save();
       await act(() =>
         vi.advanceTimersByTimeAsync(PREVIEW_REFRESH_INTERVAL_MS / 2),
       );
-      save(rerender);
+      save();
       await act(() =>
         vi.advanceTimersByTimeAsync(PREVIEW_REFRESH_INTERVAL_MS / 4),
       );
@@ -223,20 +205,13 @@ describe(usePreviewFrameMessages, () => {
 
     it('posts no refresh when the page can no longer be previewed', async () => {
       fetchFrameUrl.mockResolvedValueOnce(undefined);
-      const { rerender } = setup();
 
-      save(rerender);
+      save();
       await act(() => vi.runOnlyPendingTimersAsync());
 
       expect(messagesOfType(PREVIEW_FRAME_MESSAGE_TYPE.REFRESH)).toHaveLength(
         0,
       );
     });
-  });
-
-  it('asks for no address before any save', () => {
-    setup();
-
-    expect(fetchFrameUrl).not.toHaveBeenCalled();
   });
 });

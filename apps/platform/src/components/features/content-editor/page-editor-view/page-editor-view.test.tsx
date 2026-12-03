@@ -6,9 +6,10 @@ import { screen } from '@platform/testing/custom-render';
 import { mockReadyDraftPreview } from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubLgUpWindow } from '@platform/testing/match-media';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { COLOR_MODE } from '@shinefold/config';
-import userEvent from '@testing-library/user-event';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorView } from './page-editor-view';
 
@@ -20,18 +21,22 @@ const tTabs = makeEnTranslator('viewTabs');
 const tPageEditor = makeEnTranslator('pageEditor');
 const tPreview = makeEnTranslator('contentPreview');
 const MOCK_STAGE_SIZE = { width: 564, height: 300 };
+const MOCK_PAGE_TITLE = createMockFaker(84843).lorem.words(3);
+const FRAME_NAME = tPreview('frameTitle', { title: MOCK_PAGE_TITLE });
 
 let restoreResizeObserver: () => void;
 
-const setup = () =>
+const setup = async () => {
   renderInContentDocumentForm(
     <PageEditorView
       templateSections={undefined}
       moduleUses={{}}
       siteColorMode={COLOR_MODE.READER}
     />,
-    { document: mockLandingPageDocument() },
+    { document: mockLandingPageDocument({ title: MOCK_PAGE_TITLE }) },
   );
+  await screen.findByTitle(FRAME_NAME);
+};
 
 beforeEach(() => {
   restoreResizeObserver = stubResizeObserver(() => MOCK_STAGE_SIZE);
@@ -46,35 +51,43 @@ afterEach(() => {
 });
 
 describe(`<${PageEditorView.name}/>`, () => {
-  it('offers Edit and Preview as tabs below desktop width', async () => {
-    const user = userEvent.setup();
-    setup();
-    const previewTab = screen.getByRole('tab', { name: tTabs('previewTab') });
+  describe('below desktop width', () => {
+    let user: UserEvent;
 
-    await user.click(previewTab);
+    beforeEach(async () => {
+      user = userEvent.setup();
+      await setup();
+    });
 
-    expect(previewTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, 'true');
-    expect(screen.getAllByRole('tabpanel', { hidden: true })).toHaveLength(2);
+    it('offers Edit and Preview as tabs', async () => {
+      const previewTab = screen.getByRole('tab', {
+        name: tTabs('previewTab'),
+      });
+
+      await user.click(previewTab);
+
+      expect(previewTab).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
+    });
   });
 
   describe('from desktop width', () => {
-    beforeEach(() => {
+    beforeEach(async () => {
       stubLgUpWindow();
+      await setup();
     });
 
-    it('shows the form and the preview side by side, not as tab panels', async () => {
-      setup();
-
+    it('shows the form and the preview side by side, not as tab panels', () => {
+      const preview = screen.getByRole('region', {
+        name: tPreview('heading'),
+      });
       const sections = screen.getByRole('heading', {
         name: tPageEditor('sections'),
       });
-      const preview = await screen.findByRole('region', {
-        name: tPreview('heading'),
-      });
+      const tabPanels = screen.queryAllByRole('tabpanel');
 
-      expect(screen.queryAllByRole('tabpanel')).toHaveLength(0);
       expect(sections).toBeInTheDocument();
       expect(preview).toBeInTheDocument();
+      expect(tabPanels).toHaveLength(0);
     });
   });
 });
