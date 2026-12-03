@@ -79,4 +79,6 @@ export const CONTENT_EDITOR_LOG = {
   PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
   PAGE_MOVE_FAILED: 'content_editor.page_move_failed',
   PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',
+  RICH_TEXT_LINKS_FAILED: 'content_editor.rich_text_links_failed',
+  RICH_TEXT_LINK_SAVE_FAILED: 'content_editor.rich_text_link_save_failed',
 } as const;

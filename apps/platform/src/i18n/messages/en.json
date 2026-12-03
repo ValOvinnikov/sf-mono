@@ -3298,6 +3298,40 @@
       "valueText": "{x}% from the left, {y}% from the top"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "richText": {
+      "link": {
+        "link": "Link",
+        "selectText": "Select the text to link",
+        "addTitle": "Add a link",
+        "editTitle": "Edit link",
+        "linkTo": "Link to",
+        "targets": {
+          "PAGE": "Page or post",
+          "SAVED": "Saved link",
+          "ADDRESS": "Web address"
+        },
+        "findPage": "Find a page or post",
+        "findSavedLink": "Find a saved link",
+        "noPageMatch": "No page or post matches “{search}”.",
+        "noSavedLinkMatch": "No saved link matches “{search}”.",
+        "savedLinkMeta": "{kind} · {destination}",
+        "addressHint": "Include https://",
+        "openInNewTab": "Open in a new tab",
+        "cookieInstead": "Link to cookie settings instead",
+        "opensCookieSettings": "Opens cookie settings",
+        "pageOrAddressInstead": "Link to a page or address instead",
+        "remove": "Remove link",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving…",
+        "saveFailed": "Couldn’t save the link. Try again.",
+        "broken": {
+          "LINK_DELETED": "The link it pointed to was deleted.",
+          "PAGE_DELETED": "The page this link goes to was deleted."
+        },
+        "destinationDeleted": "Link destination deleted"
+      }
+    },
     "trash": {
       "deleteButton": "Delete",
       "deleting": "Deleting…",
