@@ -5,8 +5,11 @@ export const pageAddress = (
   siteAddress: string,
   pageType: TMaybeUndefined<string>,
   slug: string,
+  parentAddress?: string,
 ): TMaybeUndefined<string> => {
-  const path = slugPagePath(pageType, slug);
+  const path = parentAddress
+    ? `${parentAddress}/${slug}`
+    : slugPagePath(pageType, slug);
 
   return path && `${siteAddress}${path}`;
 };

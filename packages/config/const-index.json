@@ -10462,6 +10462,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "templates": [
+      {
+        "ref": "CONTENT_SECTION.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "links": [
       {
         "ref": "CONTENT_SECTION.LINKS",
@@ -10529,6 +10537,14 @@
     "ARRAY_OF_REFERENCES": [
       {
         "ref": "CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "ARRAY_OF_MODULES": [
+      {
+        "ref": "CONTENT_FIELD_KIND.ARRAY_OF_MODULES",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -10930,6 +10946,26 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-section-editors",
         "file": "apps/platform/src/constants/content-section-editors.ts"
+      }
+    ],
+    "PAGE": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
+      },
+      {
+        "ref": "DEVICE_FRAME_FIT.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/device-frame",
+        "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
       }
     ],
     "PUBLISHED_AT": [
@@ -11446,20 +11482,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"
-      }
-    ],
-    "PAGE": [
-      {
-        "ref": "DEVICE_FRAME_FIT.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/device-frame",
-        "file": "apps/platform/src/constants/device-frame.ts"
-      },
-      {
-        "ref": "SAMPLE_KIND.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
       }
     ],
     "STAGE": [

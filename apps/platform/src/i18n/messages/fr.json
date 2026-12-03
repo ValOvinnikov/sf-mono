@@ -3350,6 +3350,25 @@
       "kindAndStatus": "{kind} · {status}"
     }
   },
+  "moduleSectionsField": {
+    "usedOn": "Utilisée sur {count, plural, one {# page} other {# pages}}",
+    "remove": "Retirer de la page"
+  },
+  "pageEditor": {
+    "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
+    "sections": "Sections de cette page",
+    "sectionCount": "{count, plural, one {# section} other {# sections}}",
+    "details": "Détails de la page",
+    "searchAndSharing": "Recherche et partage"
+  },
+  "templateSectionsCard": {
+    "title": "Issu du modèle",
+    "editTemplate": "Modifier le modèle : {title}",
+    "hero": "Bandeau · {type}",
+    "fixed": "Fixe",
+    "changed": "Modifié dans le modèle",
+    "empty": "Le modèle de cette page n’ajoute encore rien."
+  },
   "contentModel": {
     "blog_topic": {
       "title": "Thème",
@@ -4589,6 +4608,15 @@
     },
     "template_legalIndex": {
       "title": "Modèle d’index juridique"
+    },
+    "module_heroBlog": {
+      "title": "Bandeau de blog"
+    },
+    "module_heroStatement": {
+      "title": "Bandeau d’accroche"
+    },
+    "module_heroProfile": {
+      "title": "Bandeau de profil"
     }
   },
   "sortableListField": {

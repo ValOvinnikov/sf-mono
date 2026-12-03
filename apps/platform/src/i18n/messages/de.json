@@ -3350,6 +3350,25 @@
       "kindAndStatus": "{kind} · {status}"
     }
   },
+  "moduleSectionsField": {
+    "usedOn": "Auf {count, plural, one {# Seite} other {# Seiten}} verwendet",
+    "remove": "Von der Seite entfernen"
+  },
+  "pageEditor": {
+    "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
+    "sections": "Abschnitte auf dieser Seite",
+    "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
+    "details": "Seitendetails",
+    "searchAndSharing": "Suche und Teilen"
+  },
+  "templateSectionsCard": {
+    "title": "Aus der Vorlage",
+    "editTemplate": "Vorlage bearbeiten: {title}",
+    "hero": "Hero · {type}",
+    "fixed": "Fest",
+    "changed": "In der Vorlage geändert",
+    "empty": "Die Vorlage dieser Seite fügt noch nichts hinzu."
+  },
   "contentModel": {
     "blog_topic": {
       "title": "Thema",
@@ -4589,6 +4608,15 @@
     },
     "template_legalIndex": {
       "title": "Vorlage für die Rechtsübersicht"
+    },
+    "module_heroBlog": {
+      "title": "Blog-Hero"
+    },
+    "module_heroStatement": {
+      "title": "Statement-Hero"
+    },
+    "module_heroProfile": {
+      "title": "Profil-Hero"
     }
   },
   "sortableListField": {

@@ -6,6 +6,7 @@ import {
   CONTENT_TYPE_KIND,
   FIELD_DISPLAY,
   FIELD_KIND,
+  REFERENCE_FILTER,
   type TFieldDisplay,
 } from '@shinefold/config/constants';
 import {
@@ -39,6 +40,20 @@ const toNamedKind = (typeName: string): TContentFieldKind => {
     : CONTENT_FIELD_KIND.GROUP;
 };
 
+const isModuleMember = (member: TField): boolean =>
+  member.kind === FIELD_KIND.REFERENCE &&
+  member.filter === REFERENCE_FILTER.ENTITLED_MODULE;
+
+const toArrayKind = (members: readonly TField[]): TContentFieldKind => {
+  if (members.every(isModuleMember)) {
+    return CONTENT_FIELD_KIND.ARRAY_OF_MODULES;
+  }
+
+  return members.every(({ kind }) => kind === FIELD_KIND.REFERENCE)
+    ? CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES
+    : CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS;
+};
+
 export const toContentFieldKind = (field: TField): TContentFieldKind => {
   switch (field.kind) {
     case FIELD_KIND.STRING:
@@ -46,9 +61,7 @@ export const toContentFieldKind = (field: TField): TContentFieldKind => {
         ? KIND_BY_DISPLAY[field.display]
         : CONTENT_FIELD_KIND.STRING;
     case FIELD_KIND.ARRAY:
-      return field.of.every(({ kind }) => kind === FIELD_KIND.REFERENCE)
-        ? CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES
-        : CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS;
+      return toArrayKind(field.of);
     case FIELD_KIND.OBJECT:
       return CONTENT_FIELD_KIND.GROUP;
     case FIELD_KIND.NAMED:

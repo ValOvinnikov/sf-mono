@@ -3350,6 +3350,25 @@
       "kindAndStatus": "{kind} · {status}"
     }
   },
+  "moduleSectionsField": {
+    "usedOn": "Used on {count, plural, one {# page} other {# pages}}",
+    "remove": "Remove from page"
+  },
+  "pageEditor": {
+    "templatePlacement": "Shared by every page that uses this template.",
+    "sections": "Sections on this page",
+    "sectionCount": "{count, plural, one {# section} other {# sections}}",
+    "details": "Page details",
+    "searchAndSharing": "Search and sharing"
+  },
+  "templateSectionsCard": {
+    "title": "From the template",
+    "editTemplate": "Edit template: {title}",
+    "hero": "Hero · {type}",
+    "fixed": "Fixed",
+    "changed": "Changed in the template",
+    "empty": "This page’s template adds nothing yet."
+  },
   "contentModel": {
     "blog_topic": {
       "title": "Topic",
@@ -4589,6 +4608,15 @@
     },
     "template_legalIndex": {
       "title": "Legal index template"
+    },
+    "module_heroBlog": {
+      "title": "Blog hero"
+    },
+    "module_heroStatement": {
+      "title": "Statement hero"
+    },
+    "module_heroProfile": {
+      "title": "Profile hero"
     }
   },
   "sortableListField": {

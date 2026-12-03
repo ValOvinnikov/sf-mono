@@ -2,6 +2,7 @@ import { ContentEditorPage } from '@platform/components/features/content-editor/
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -25,5 +26,6 @@ export default async function TenantContentDocumentPage({ params }: TProps) {
     tenant,
     section,
     documentId,
+    sectionHref: (section) => adminRoutes.tenantContent(tenantId, section),
   });
 }

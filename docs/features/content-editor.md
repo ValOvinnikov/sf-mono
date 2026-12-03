@@ -174,8 +174,11 @@ announced; a refused save puts it back and shows a toast.
 
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
   (`apps/platform/src/constants/content-section-editors.ts`), which also lists each
-  section's document types. Every section so far opens the standard view,
-  `ContentEditorView`; a later section adds its own view by naming it there.
+  section's document types. Pages opens `PageEditorView`
+  (`page-editor-view/`); every other section opens the standard view,
+  `ContentEditorView`, and a later section adds its own view by naming it
+  there. The route passes `ContentEditorPage` a `sectionHref` so a view can
+  link to another section under the same layout.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -190,6 +193,43 @@ announced; a refused save puts it back and shows a toast.
   never saves a draft. Keeping Delete for it is part of the Delete action,
   which is not built yet.
 - A language field's options read as language names.
+
+### The page editor
+
+- `PageEditorView` keeps the standard header and, for a page type with
+  sections (`modules`), arranges four cards; a legal or cookie page has none
+  and keeps the standard form.
+- "From the template" (`template-sections-card/`, a server component taking
+  the template's id, its route and a placement line, so the post editor can
+  show the same card): "Edit template: {title}" links to the template under
+  Templates; then a fixed row for the hero ("Hero · {type}") and one per
+  template section, on `platform-surface-2` in `platform-muted` with a
+  neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
+  module has a draft, then the placement line ("Shared by every page that
+  uses this template."). A template with neither reads "This page's template
+  adds nothing yet." It is read on the server with `getContentDocument` and
+  the section rows (`server/content-editor/load-template-sections.ts`). The
+  page's `template` is never a field here; a new page gets its template when
+  it is created.
+- "Sections on this page" with "{count} sections" in its header: the
+  `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
+  (an array whose members are `ENTITLED_MODULE` references) through
+  `fields/module-sections-field/`, on the sortable list. Each row shows the
+  module's title and, on the right, its type name, or "Used on {count}
+  pages" in `brand` when other pages use it, draft-or-published, through
+  templates too, leaving out this page and its translations
+  (`load-module-section-uses.ts`). A section with a problem — one outside
+  the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
+  rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
+  Move up and Move down below `md`, and "Remove from page" drops the
+  reference and leaves the module in the library. No add row or in-place
+  form yet.
+- "Page details" and "Search and sharing" start folded behind Show. Details
+  holds every other field (title, address, parent, heading, alignment);
+  Search and sharing holds `seo`. A landing page's five section settings are
+  in neither — the Guide builder edits them.
+- A landing page's address field shows its parents' addresses before its
+  own, from the page tree's rows (`utils/page-tree-addresses/`).
 
 ### Saving
 
@@ -584,6 +624,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
+- `apps/platform/src/components/features/content-editor/page-editor-view/`
+- `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
@@ -598,7 +640,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate actions, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, the template on create, the editor routes and view, the form
+view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
+cards, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the reference pickers, their
 candidate action and filters, the catalogue's completeness, the media upload's
 token route, record action and client hook, and the Media pages, grid, view,
