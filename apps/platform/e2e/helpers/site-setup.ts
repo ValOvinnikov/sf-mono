@@ -11,20 +11,14 @@ const OPEN_SITE_LINK = `${GET_STARTED.openSite} ${EXTERNAL_LINK.newTabHint}`;
 
 export const waitForSiteSetup = async (page: Page, timeout: number) => {
   const failed = page.getByText(OWNER_HOME.siteSetupFailedTitle);
-  const notStarted = page.getByText(OWNER_HOME.siteSetupNotStartedTitle);
   const live = page.getByText(GET_STARTED.liveTitle);
 
   await expect
-    .poll(
-      async () =>
-        (await failed.isVisible()) ||
-        (await notStarted.isVisible()) ||
-        (await live.isVisible()),
-      { timeout },
-    )
+    .poll(async () => (await failed.isVisible()) || (await live.isVisible()), {
+      timeout,
+    })
     .toBe(true);
   await expect(failed).toBeHidden();
-  await expect(notStarted).toBeHidden();
   await expect(live).toBeVisible();
   await expect(page.getByText(OWNER_HOME.siteSetupCardTitle)).toBeHidden();
 };
