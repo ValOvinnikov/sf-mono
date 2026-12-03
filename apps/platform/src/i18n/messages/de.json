@@ -3277,9 +3277,20 @@
         "nearlyFull": "Fast voll.",
         "full": "Speicher voll. Lösche Bilder, die du nicht nutzt, oder wechsle zu einem größeren Tarif.",
         "seePlans": "Tarife ansehen"
-      }
+      },
+      "usedOn": "Verwendet auf",
+      "notUsedYet": "Noch nicht verwendet.",
+      "deleteTitle": "„{filename}“ löschen?",
+      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden."
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "trash": {
+      "deleteButton": "Löschen",
+      "deleting": "Wird gelöscht…",
+      "restorable": "Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen.",
+      "moved": "In den Papierkorb verschoben.",
+      "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
+    },
     "openPreview": "Vorschau öffnen"
   },
   "contentList": {

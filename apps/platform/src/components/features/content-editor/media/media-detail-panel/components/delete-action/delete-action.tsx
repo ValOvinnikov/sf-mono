@@ -1,1 +1,78 @@
-export const DeleteAction = () => null;
+'use client';
+
+import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
+import { MEDIA_TRASH_REFUSAL } from '@platform/constants/media';
+import { useToast } from '@platform/context/toast-provider';
+import { useRouter } from '@platform/i18n/navigation';
+import { moveAssetToTrashAction } from '@platform/server/content/media/move-asset-to-trash-action';
+import { settleAction } from '@platform/utils/settle-action/settle-action';
+import {
+  isOutcomeRefused,
+  isOutcomeSuccess,
+  type TMaybeUndefined,
+} from '@shinefold/config';
+import { okResult } from '@shinefold/utils';
+import { useTranslations } from 'next-intl';
+import { useRef } from 'react';
+
+export type TDeleteActionProps = {
+  tenantId: string;
+  assetId: string;
+  filename: string;
+  useCount: number;
+  gridHref: string;
+};
+
+export const DeleteAction = ({
+  tenantId,
+  assetId,
+  filename,
+  useCount,
+  gridHref,
+}: TDeleteActionProps) => {
+  const t = useTranslations('contentEditor.media');
+  const tTrash = useTranslations('contentEditor.trash');
+  const toast = useToast();
+  const router = useRouter();
+  const settle = useRef<TMaybeUndefined<() => void>>(undefined);
+
+  const onConfirm = async () => {
+    const result = await settleAction(
+      moveAssetToTrashAction(tenantId, assetId),
+    );
+    if (isOutcomeSuccess(result)) {
+      settle.current = () => {
+        toast.success({ message: tTrash('moved') });
+        router.push(gridHref);
+      };
+      return okResult();
+    }
+    const isInUse =
+      isOutcomeRefused(result) && result.reason === MEDIA_TRASH_REFUSAL.IN_USE;
+    settle.current = () => {
+      toast.error({
+        message: isInUse ? t('inUse', result.values) : tTrash('deleteFailed'),
+      });
+      router.refresh();
+    };
+    return okResult();
+  };
+
+  return (
+    <ConfirmDialog onConfirm={onConfirm} onConfirmed={() => settle.current?.()}>
+      <ConfirmDialog.Trigger
+        disabledReason={
+          useCount > 0 ? t('inUse', { count: useCount }) : undefined
+        }
+      >
+        {tTrash('deleteButton')}
+      </ConfirmDialog.Trigger>
+      <ConfirmDialog.Content
+        title={t('deleteTitle', { filename })}
+        description={tTrash('restorable')}
+        confirmButtonLabel={tTrash('deleteButton')}
+        confirmingButtonLabel={tTrash('deleting')}
+      />
+    </ConfirmDialog>
+  );
+};
