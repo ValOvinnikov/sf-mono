@@ -16,12 +16,8 @@ import { page } from 'vitest/browser';
 
 import { SegmentedControl } from './segmented-control';
 
-vi.mock('@platform/server/content/create-content-document-action', () => ({
-  createContentDocumentAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/duplicate-content-document-action', () => ({
-  duplicateContentDocumentAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/create-content-document-action');
+vi.mock('@platform/server/content/duplicate-content-document-action');
 
 faker.seed(8732);
 
