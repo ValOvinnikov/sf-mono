@@ -27,7 +27,6 @@ import {
   mockCreateContentDocument,
   mockLoadContentDraft,
   typeInLinkTitle,
-  mockChangedElsewhere,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -505,17 +504,6 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
       expect(callsWhileOffline).toBe(CONTENT_DRAFT_RETRY_DELAYS_MS.length + 1);
       expect(saveDraft).toHaveBeenCalledTimes(callsWhileOffline + 1);
-    });
-
-    it('never retries a save refused because the draft changed elsewhere', async () => {
-      saveDraft.mockResolvedValueOnce(mockChangedElsewhere());
-      await saveAnEdit();
-
-      for (const delay of CONTENT_DRAFT_RETRY_DELAYS_MS) await waitFor(delay);
-
-      const dialog = await screen.findByRole('alertdialog');
-      expect(dialog).toBeVisible();
-      expect(saveDraft).toHaveBeenCalledTimes(1);
     });
   });
 

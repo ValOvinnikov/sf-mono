@@ -1,7 +1,8 @@
 import {
+  CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
-  CONTENT_DRAFT_SAVE_REFUSAL,
 } from '@platform/constants/content-draft-save';
+import { mockChangedElsewhere } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
@@ -10,7 +11,6 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { act, renderHook } from '@platform/testing/custom-render';
-import { ACTION_OUTCOME } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 
 import { useDraftAutosave } from './use-draft-autosave';
@@ -53,16 +53,27 @@ describe(useDraftAutosave, () => {
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
-  it('never saves a later change once the draft changed elsewhere', async () => {
-    saveDraft.mockResolvedValueOnce({
-      outcome: ACTION_OUTCOME.REFUSED,
-      reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
+  describe('once a save was refused because the draft changed elsewhere', () => {
+    let edit: (document: TContentDocument) => Promise<void>;
+
+    beforeEach(async () => {
+      saveDraft.mockResolvedValueOnce(mockChangedElsewhere());
+      edit = setup(true);
+      await edit(mockLinkDocument({ title: MOCK_PERSON_NAME }));
     });
-    const edit = setup(true);
-    await edit(mockLinkDocument({ title: MOCK_PERSON_NAME }));
 
-    await edit(mockLinkDocument({ title: MOCK_LINK_TITLE }));
+    it('never retries it', async () => {
+      for (const delay of CONTENT_DRAFT_RETRY_DELAYS_MS) {
+        await act(() => vi.advanceTimersByTimeAsync(delay));
+      }
 
-    expect(saveDraft).toHaveBeenCalledTimes(1);
+      expect(saveDraft).toHaveBeenCalledTimes(1);
+    });
+
+    it('never saves a later change', async () => {
+      await edit(mockLinkDocument({ title: MOCK_LINK_TITLE }));
+
+      expect(saveDraft).toHaveBeenCalledTimes(1);
+    });
   });
 });
