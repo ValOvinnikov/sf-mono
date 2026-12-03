@@ -27,8 +27,7 @@ cwd=$(printf '%s\n' "$fields" | sed -n 2p)
 tree=
 [ -n "$cwd" ] && tree=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null)
 [ -n "$tree" ] || tree=${CLAUDE_PROJECT_DIR:-}
-. "$(dirname "$0")/lib/trusted-tree.sh"
-tree=$(trusted_tree "$tree") || exit 0
+tree=$(node "$(dirname "$0")/lib/trusted-tree.mjs" "$tree") || exit 0
 
 check="$tree/scripts/check-diff-hygiene.mjs"
 [ -f "$check" ] || exit 0

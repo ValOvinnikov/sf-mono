@@ -458,7 +458,7 @@ file` are all denied alike) — an earlier version only handled the
     `CLAUDE_PROJECT_DIR`, which names the primary checkout even for a layer
     agent editing in its own worktree. That tree must be
     `CLAUDE_PROJECT_DIR` itself or a `.claude/worktrees/<name>` checkout
-    inside it (`.claude/hooks/lib/trusted-tree.sh`); an edit in any other
+    inside it (`.claude/hooks/lib/trusted-tree.mjs`); an edit in any other
     git checkout runs nothing, so a cloned or downloaded repository's own
     scripts never run at hook trust. An edited Studio schema type
     (`packages/studio/src/schema-types/`, its `index.ts` included) tells the
@@ -489,7 +489,7 @@ file` are all denied alike) — an earlier version only handled the
   - `stop-diff-hygiene.sh` — `Stop` hook for the main session: runs
     `scripts/check-diff-hygiene.mjs` (well under a second) in the git
     toplevel of the payload's `cwd`, so a worktree session checks its own
-    branch — the same `trusted-tree.sh` check applies, and with no
+    branch — the same `trusted-tree.mjs` check applies, and with no
     `CLAUDE_PROJECT_DIR` it runs nothing — and on a finding keeps the turn going with the findings as
     feedback, so a leftover `console.*`, `debugger`, focused test or
     conflict marker is fixed before `reviewer` is dispatched. It nudges once
