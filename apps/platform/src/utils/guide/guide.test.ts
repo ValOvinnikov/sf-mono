@@ -90,6 +90,13 @@ describe('guide', () => {
     expect(findGuideOf([MOCK_PARENT, MOCK_OUTSIDE], pageId)).toBeUndefined();
   });
 
+  it('finds the outermost guide, as the site does', () => {
+    const inner = mockPageTreeRow({ isGuide: true, children: [MOCK_PAGE] });
+    const outer = mockPageTreeRow({ isGuide: true, children: [inner] });
+
+    expect(findGuideOf([outer], MOCK_PAGE.id)?.id).toBe(outer.id);
+  });
+
   it('shows a guide in Pages as one row that opens the guide', () => {
     expect(asGuideRow(MOCK_GUIDE, MOCK_PAGE_TREE_PATH)).toMatchObject({
       href: `${MOCK_PAGE_TREE_PATH}/${GUIDE_SEGMENT}/${MOCK_GUIDE.id}`,

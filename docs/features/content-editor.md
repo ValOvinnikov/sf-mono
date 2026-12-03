@@ -275,6 +275,12 @@ page's own language).
 - A landing page that is a guide's top page or sits inside one shows a Guide
   card first in its editor: "This page is the top of {title}." or "This page
   is part of {title}.", with "Open guide".
+- A guide never sits inside another, because the site takes the outermost one,
+  and a page's guide is that outermost one. A page inside a guide has no
+  section-navigation switch (`loadPageEditor` names it in the form's
+  `hiddenFieldNames`). Guide is offered only as a new top-level page, and
+  `saveContentDraftAction` refuses with `NESTED_GUIDE` a draft that turns the
+  switch on under a guide or moves a guide under one (`makesNestedGuide`).
 - Not built yet: adding and reordering pages here, the "What readers get"
   switches, Publish for the whole guide, and the language switcher, which
   arrives with the content language switcher; until then a guide shows its
