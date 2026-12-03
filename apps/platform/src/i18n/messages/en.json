@@ -1422,7 +1422,18 @@
     "linkUrlLabel": "Link URL",
     "linkApply": "Apply",
     "linkCancel": "Cancel",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Formatting",
+    "underlined": "Underline",
+    "inlineCode": "Code",
+    "highlight": "Highlight",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "strikeThrough": "Strike-through",
+    "moreFormatting": "More formatting",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Voice",
@@ -3182,6 +3193,16 @@
       "FAILED": "Couldn’t save",
       "retry": "Retry"
     },
+    "publish": {
+      "publishAction": "Publish",
+      "publishing": "Publishing…",
+      "nothingToPublish": "Nothing to publish",
+      "problemsTitle": "Fix {count, plural, one {# thing} other {# things}} before publishing",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Back to editing",
+      "publishedToast": "Published.",
+      "failed": "Couldn’t publish. Try again."
+    },
     "media": {
       "title": "Media",
       "description": "Images you can use anywhere on your site.",
@@ -3603,6 +3624,24 @@
           "help": "An optional line shown beneath the heading."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Image"
+    },
+    "code": {
+      "title": "Code block"
+    },
+    "aside": {
+      "title": "Aside"
+    },
+    "cookieList": {
+      "title": "Cookie list"
+    },
+    "expandableSection": {
+      "title": "Expandable section"
+    },
+    "table": {
+      "title": "Table"
     },
     "page_home": {
       "title": "Home page"

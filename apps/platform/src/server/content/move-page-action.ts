@@ -28,7 +28,7 @@ import { omit } from 'remeda';
 import { z } from 'zod';
 
 import { loadAddedPageForest } from './added-page-forest';
-import { changedElsewhereOutcome } from './changed-elsewhere-outcome';
+import { changedElsewhereValues } from './changed-elsewhere-values';
 import { rankAfterWrite } from './rank-section-pages';
 
 const moveInputSchema = z.object({
@@ -90,7 +90,10 @@ export const movePageAction = async (
     );
     if (!saved.ok) {
       return saved.error
-        ? changedElsewhereOutcome(saved.error)
+        ? refusedOutcome(
+            CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
+            changedElsewhereValues(saved.error),
+          )
         : refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
     }
 

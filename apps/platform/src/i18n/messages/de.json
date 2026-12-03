@@ -1422,7 +1422,18 @@
     "linkUrlLabel": "Link-URL",
     "linkApply": "Übernehmen",
     "linkCancel": "Abbrechen",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Formatierung",
+    "underlined": "Unterstrichen",
+    "inlineCode": "Code",
+    "highlight": "Hervorheben",
+    "subscript": "Tiefgestellt",
+    "superscript": "Hochgestellt",
+    "strikeThrough": "Durchgestrichen",
+    "moreFormatting": "Weitere Formatierung",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Strg+{key}"
   },
   "voiceSettings": {
     "heading": "Tonalität",
@@ -3182,6 +3193,16 @@
       "FAILED": "Speichern fehlgeschlagen",
       "retry": "Erneut versuchen"
     },
+    "publish": {
+      "publishAction": "Veröffentlichen",
+      "publishing": "Wird veröffentlicht…",
+      "nothingToPublish": "Nichts zu veröffentlichen",
+      "problemsTitle": "Vor dem Veröffentlichen {count, plural, one {# Sache} other {# Sachen}} beheben",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Zurück zum Bearbeiten",
+      "publishedToast": "Veröffentlicht.",
+      "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
+    },
     "media": {
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
@@ -3603,6 +3624,24 @@
           "help": "Eine optionale Zeile unter der Überschrift."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Bild"
+    },
+    "code": {
+      "title": "Codeblock"
+    },
+    "aside": {
+      "title": "Infokasten"
+    },
+    "cookieList": {
+      "title": "Cookie-Liste"
+    },
+    "expandableSection": {
+      "title": "Aufklappbarer Abschnitt"
+    },
+    "table": {
+      "title": "Tabelle"
     },
     "page_home": {
       "title": "Startseite"

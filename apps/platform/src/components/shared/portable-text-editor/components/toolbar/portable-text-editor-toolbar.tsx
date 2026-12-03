@@ -5,9 +5,12 @@ import type { TPortableTextEditorSize } from '@platform/components/shared/portab
 import { Tooltip } from '@platform/components/shared/tooltip';
 import type { SchemaDefinition } from '@portabletext/editor';
 import { ICONS, SIZE } from '@shinefold/config';
+import { RICH_TEXT_LIST, RICH_TEXT_STYLE } from '@shinefold/config/constants';
+import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 
+import { PortableTextEditorDecoratorToggles } from './components/decorator-toggles/portable-text-editor-decorator-toggles';
 import { PortableTextEditorLinkControl } from './components/link-control/portable-text-editor-link-control';
 import { PortableTextEditorToggleButton } from './components/toggle-button/portable-text-editor-toggle-button';
 import { getSchemaFormats } from './get-schema-formats';
@@ -18,28 +21,24 @@ import { useToolbarCommands } from './use-toolbar-commands';
 export type TPortableTextEditorToolbarProps = {
   schema: SchemaDefinition;
   size?: TPortableTextEditorSize;
+  linkControl?: ReactNode;
+  endControls?: ReactNode;
 };
 
 /** Offers only what `schema` allows, so no control can author a mark the value's renderer would drop. */
 export const PortableTextEditorToolbar = ({
   schema,
   size = SIZE.MD,
+  linkControl,
+  endControls,
 }: TPortableTextEditorToolbarProps) => {
   const t = useTranslations('portableTextEditorToolbar');
-  const {
-    focusEditor,
-    toggleDecorator,
-    toggleStyle,
-    toggleListItem,
-    addLink,
-    removeLink,
-  } = useToolbarCommands();
+  const { focusEditor, toggleStyle, toggleListItem, addLink, removeLink } =
+    useToolbarCommands();
   const linkControlId = useId();
   const [isLinkControlOpen, setIsLinkControlOpen] = useState(false);
 
   const {
-    isBoldActive,
-    isItalicActive,
     isHeadingActive,
     isBulletListActive,
     isNumberedListActive,
@@ -48,27 +47,11 @@ export const PortableTextEditorToolbar = ({
   } = useToolbarActiveFormats();
 
   const { root, bar, divider } = portableTextEditorToolbarVariants({ size });
-  const {
-    hasBold,
-    hasItalic,
-    hasHeading,
-    hasBulletList,
-    hasNumberedList,
-    hasLink,
-  } = getSchemaFormats(schema);
+  const { decorators, hasHeading, hasBulletList, hasNumberedList, hasLink } =
+    getSchemaFormats(schema);
   const hasLists = hasBulletList || hasNumberedList;
 
-  const handleLinkApply = (href: string) => {
-    if (isLinkActive) {
-      removeLink();
-    }
-    addLink(href);
-    setIsLinkControlOpen(false);
-    focusEditor();
-  };
-
-  const handleLinkRemove = () => {
-    removeLink();
+  const closeLinkControl = () => {
     setIsLinkControlOpen(false);
     focusEditor();
   };
@@ -76,23 +59,11 @@ export const PortableTextEditorToolbar = ({
   return (
     <Tooltip.Provider>
       <div className={root()}>
-        <Toolbar.Root className={bar()}>
-          {hasBold && (
-            <PortableTextEditorToggleButton
+        <Toolbar.Root aria-label={t('formatting')} className={bar()}>
+          {hasLength(decorators) && (
+            <PortableTextEditorDecoratorToggles
+              decorators={decorators}
               size={size}
-              label={t('bold')}
-              isActive={isBoldActive}
-              icon={ICONS.BOLD}
-              onToggle={() => toggleDecorator('strong')}
-            />
-          )}
-          {hasItalic && (
-            <PortableTextEditorToggleButton
-              size={size}
-              label={t('italic')}
-              isActive={isItalicActive}
-              icon={ICONS.ITALIC}
-              onToggle={() => toggleDecorator('em')}
             />
           )}
           {hasHeading && (
@@ -102,7 +73,13 @@ export const PortableTextEditorToolbar = ({
                 size={size}
                 label={t('heading')}
                 isActive={isHeadingActive}
-                onToggle={() => toggleStyle(isHeadingActive ? 'normal' : 'h2')}
+                onToggle={() =>
+                  toggleStyle(
+                    isHeadingActive
+                      ? RICH_TEXT_STYLE.NORMAL
+                      : RICH_TEXT_STYLE.H2,
+                  )
+                }
               />
             </>
           )}
@@ -112,7 +89,7 @@ export const PortableTextEditorToolbar = ({
               size={size}
               label={t('bulletList')}
               isActive={isBulletListActive}
-              onToggle={() => toggleListItem('bullet')}
+              onToggle={() => toggleListItem(RICH_TEXT_LIST.BULLET)}
             />
           )}
           {hasNumberedList && (
@@ -120,7 +97,7 @@ export const PortableTextEditorToolbar = ({
               size={size}
               label={t('numberedList')}
               isActive={isNumberedListActive}
-              onToggle={() => toggleListItem('number')}
+              onToggle={() => toggleListItem(RICH_TEXT_LIST.NUMBER)}
             />
           )}
           {hasLink && (
@@ -131,24 +108,34 @@ export const PortableTextEditorToolbar = ({
                 label={t('link')}
                 icon={ICONS.LINK}
                 isActive={isLinkActive}
-                isExpanded={isLinkControlOpen}
-                ariaControls={linkControlId}
+                disclosure={{
+                  isExpanded: isLinkControlOpen,
+                  controls: linkControlId,
+                }}
                 onToggle={() => setIsLinkControlOpen((open) => !open)}
               />
             </>
           )}
+          {linkControl}
+          {endControls}
         </Toolbar.Root>
         {isLinkControlOpen && (
           <PortableTextEditorLinkControl
             id={linkControlId}
             initialHref={activeLinkHref}
             hasExistingLink={isLinkActive}
-            onApply={handleLinkApply}
-            onRemove={handleLinkRemove}
-            onCancel={() => {
-              setIsLinkControlOpen(false);
-              focusEditor();
+            onApply={(href) => {
+              if (isLinkActive) {
+                removeLink();
+              }
+              addLink(href);
+              closeLinkControl();
             }}
+            onRemove={() => {
+              removeLink();
+              closeLinkControl();
+            }}
+            onCancel={closeLinkControl}
           />
         )}
       </div>

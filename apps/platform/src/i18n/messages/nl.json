@@ -1422,7 +1422,18 @@
     "linkUrlLabel": "Link-URL",
     "linkApply": "Toepassen",
     "linkCancel": "Annuleren",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Opmaak",
+    "underlined": "Onderstrepen",
+    "inlineCode": "Code",
+    "highlight": "Markeren",
+    "subscript": "Subscript",
+    "superscript": "Superscript",
+    "strikeThrough": "Doorhalen",
+    "moreFormatting": "Meer opmaak",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Toon",
@@ -3182,6 +3193,16 @@
       "FAILED": "Opslaan mislukt",
       "retry": "Opnieuw proberen"
     },
+    "publish": {
+      "publishAction": "Publiceren",
+      "publishing": "Bezig met publiceren…",
+      "nothingToPublish": "Niets te publiceren",
+      "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Terug naar bewerken",
+      "publishedToast": "Gepubliceerd.",
+      "failed": "Publiceren is mislukt. Probeer het opnieuw."
+    },
     "media": {
       "title": "Media",
       "description": "Afbeeldingen die je overal op je site kunt gebruiken.",
@@ -3603,6 +3624,24 @@
           "help": "Een optionele regel onder de kop."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Afbeelding"
+    },
+    "code": {
+      "title": "Codeblok"
+    },
+    "aside": {
+      "title": "Kader"
+    },
+    "cookieList": {
+      "title": "Cookielijst"
+    },
+    "expandableSection": {
+      "title": "Uitklapbare sectie"
+    },
+    "table": {
+      "title": "Tabel"
     },
     "page_home": {
       "title": "Startpagina"

@@ -152,9 +152,9 @@ announced; a refused save puts it back and shows a toast.
   is a document path under Site details or Trash.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then two
-  slots that render nothing yet: More actions and Publish. Below `md` the
-  Publish slot moves into a sticky bar at the foot of the screen.
+  copy) or Changed (both). Its actions row holds the save status, then a
+  More actions slot that renders nothing yet, then Publish. Below `md`
+  Publish moves into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 
 ### Saving
@@ -192,6 +192,53 @@ Drafts save themselves; Publish is the only explicit act.
   shows the browser's leave prompt.
 - An archived site never saves.
 
+### Publishing
+
+Publish is the only explicit act. `PublishAction`
+(`content-editor-view/components/publish-action/`) is a primary `LG` button,
+in the header and in the phone publish bar alike; it takes the Server Action
+it calls, defaulting to the form's `publishContent`, so an editor that
+publishes a document together with others can pass its own.
+
+- With nothing to publish (a Published document with nothing unsaved) it
+  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site it
+  is `isAriaDisabled` and described by the archived notice.
+- Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
+  holds autosave, flushes the pending save, shows "Publishing…", then calls
+  `publishContentAction` (`server/content/publish-content-action.ts`) at the
+  revision that save wrote. Edits typed while the publish is pending are not
+  saved until it returns; `publishHeld` then saves the latest document at the
+  revision the publish returned, even if the editor has closed meanwhile.
+  `saveNow` during a publish waits for that save.
+- The action re-checks the editor (`requireContentEditor`), refuses an
+  archived site, reads the stored draft and runs `validateContentDocument`
+  with the tenant's context. Errors return `INVALID` with the problems;
+  warnings never block. Otherwise it publishes at the revision the editor
+  read and calls `revalidateContent` with `operation` `create` when there was
+  no published copy before, else `update`. A failed revalidation is logged
+  and never changes the result.
+- Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
+  `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
+  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
+  "Couldn't publish. Try again." `NOT_FOUND`
+  and `ARCHIVED` are logged as `content_editor.publish_refused`.
+- Success shows `toast.success` "Published.", the badge turns Published and
+  the save status clears; the next save shows Changed.
+- With errors, every field's problem shows, and `PublishProblemsDialog`
+  (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
+  {field}" over its message on `platform-bad-weak`, with "Back to editing".
+  The link is a `LINK` button, since it reveals a field rather than
+  navigating.
+- Choosing a problem closes the dialog and calls the form's `revealField`
+  with the problem's full path. It trims the path to the deepest field the
+  form renders (`utils/content-field-reveal/`), so a member of a list
+  (`['content', { _key }, 'kind']`) or a value inside rich text lands on its
+  field. Each container opens itself when the revealed field lies under it
+  (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
+  container (a rich-text block) adds the same hook. The field then takes
+  focus (`useRevealFocus`).
+
 ### The form engine
 
 - `ContentDocumentForm` renders a document from its content-model description
@@ -223,9 +270,28 @@ Drafts save themselves; Publish is the only explicit act.
 - Each field kind maps to one component in
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
-  sortable list for an array of objects, the address field for a slug, and the
-  reference pickers. Image, rich text and code show locked with "You can edit
-  this here soon." until their own tickets.
+  sortable list for an array of objects, the address field for a slug, the
+  reference pickers and rich text. Image and code show locked with "You can
+  edit this here soon." until their own tickets.
+- A rich-text field (`content-editor/fields/rich-text-field/`) builds its
+  editor schema from the field's rich-text description, named
+  (`paragraphText`, `listedText`, `headingText`, …) or inline on an object (a
+  post summary, a table cell), with `to-editor-schema.ts`, and renders the
+  shared `PortableTextEditor`. Its toolbar offers only what the description
+  allows: Bold, Italic, Underline, Code and Highlight as toggles; subscript,
+  superscript and strike-through in a More formatting menu; the lists. The
+  editor's own shortcuts and paste conversion run against the same schema, so
+  a mark the type does not allow cannot be written. Heading text is one line
+  (`@portabletext/plugin-one-line`) in the compact shell at a text input's
+  height, its highlight on `platform-brand-weak`; the others use the full
+  shell. Emptying a text stores an empty list. A link in the value shows
+  underlined and any embedded block as a locked card naming its kind (the
+  type's `contentModel.<type>.title`) with "You can edit this here soon.";
+  both are kept as they are through editing and saving. The link control and
+  the insert control are empty slots until the link dialog and insert menu
+  land. On an archived site the text is read-only with no toolbar. A
+  `LOCALIZED` rich-text field writes its default-language entry as
+  `internationalizedArray<Type>Value`.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,

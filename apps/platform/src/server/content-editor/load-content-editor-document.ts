@@ -12,7 +12,7 @@ import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { notFound } from 'next/navigation';
 
-type TContentEditorDocument = {
+export type TContentEditorDocument = {
   document: TContentDocument;
   revision: number;
   status: TContentDocumentStatus;

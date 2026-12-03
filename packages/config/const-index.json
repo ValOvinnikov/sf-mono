@@ -6864,6 +6864,12 @@
         "file": "packages/config/src/constants/typescript-type.ts"
       },
       {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.NUMBER",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      },
+      {
         "ref": "TEXT_INPUT_TYPE.NUMBER",
         "scope": "app:platform",
         "from": "@platform/constants/text-input",
@@ -7996,6 +8002,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/typescript-type.ts"
+      },
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.STRING",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "boolean": [
@@ -8004,6 +8016,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/typescript-type.ts"
+      },
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.BOOLEAN",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "unknown": [
@@ -9480,6 +9498,14 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
+    "aria-keyshortcuts": [
+      {
+        "ref": "ARIA_ATTRIBUTE.KEYSHORTCUTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-attribute",
+        "file": "apps/platform/src/constants/aria-attribute.ts"
+      }
+    ],
     "aria-label": [
       {
         "ref": "ARIA_ATTRIBUTE.LABEL",
@@ -9619,6 +9645,28 @@
     "cell": [
       {
         "ref": "ARIA_ROLE.CELL",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      }
+    ],
+    "status": [
+      {
+        "ref": "ARIA_ROLE.STATUS",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.STATUS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "list": [
+      {
+        "ref": "ARIA_ROLE.LIST",
         "scope": "app:platform",
         "from": "@platform/constants/aria-role",
         "file": "apps/platform/src/constants/aria-role.ts"
@@ -10508,6 +10556,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.publish_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PUBLISH_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.publish_refused": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PUBLISH_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.revalidate_error": [
       {
         "ref": "CONTENT_EDITOR_LOG.REVALIDATE_ERROR",
@@ -10580,14 +10644,6 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
-    "status": [
-      {
-        "ref": "CONTENT_LIST_SEARCH_PARAM.STATUS",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      }
-    ],
     "page": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
@@ -10658,6 +10714,14 @@
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "NOTHING_TO_PUBLISH": [
+      {
+        "ref": "CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
       }
     ],
     "contrast_result.record_failed": [
@@ -12764,6 +12828,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/platform-admins",
         "file": "apps/platform/src/constants/platform-admins.ts"
+      }
+    ],
+    "object": [
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.OBJECT",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      }
+    ],
+    "array": [
+      {
+        "ref": "PORTABLE_TEXT_FIELD_TYPE.ARRAY",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "ROWS": [

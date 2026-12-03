@@ -1,6 +1,7 @@
 'use client';
 
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
+import { useRevealOpen } from '@platform/components/features/content-editor/content-document-form/use-reveal-open';
 import { Button } from '@platform/components/shared/button';
 import { Card } from '@platform/components/shared/card';
 import { BUTTON_VARIANT } from '@platform/constants/button';
@@ -24,6 +25,9 @@ export const ContentDocumentCard = ({
   const t = useTranslations('contentDocumentForm');
   const bodyId = useId();
   const [isOpen, setIsOpen] = useState(!isCollapsible);
+  useRevealOpen(([name]) => {
+    if (fieldNames.some((fieldName) => fieldName === name)) setIsOpen(true);
+  });
 
   return (
     <Card>

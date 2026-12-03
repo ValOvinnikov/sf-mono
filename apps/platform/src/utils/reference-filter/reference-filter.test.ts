@@ -1,7 +1,5 @@
-import {
-  MOCK_CONTENT_DOCUMENT_ID,
-  mockContentListRow,
-} from '@platform/testing/content-editor/fixtures';
+import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   LOCALE_ISO_CODES,

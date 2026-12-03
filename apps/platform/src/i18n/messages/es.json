@@ -1422,7 +1422,18 @@
     "linkUrlLabel": "URL del enlace",
     "linkApply": "Aplicar",
     "linkCancel": "Cancelar",
-    "linkUrlPlaceholder": "https://…"
+    "linkUrlPlaceholder": "https://…",
+    "formatting": "Formato",
+    "underlined": "Subrayado",
+    "inlineCode": "Código",
+    "highlight": "Resaltar",
+    "subscript": "Subíndice",
+    "superscript": "Superíndice",
+    "strikeThrough": "Tachado",
+    "moreFormatting": "Más formato",
+    "withShortcut": "{label} ({shortcut})",
+    "shortcutApple": "⌘{key}",
+    "shortcutOther": "Ctrl+{key}"
   },
   "voiceSettings": {
     "heading": "Voz",
@@ -3182,6 +3193,16 @@
       "FAILED": "No se pudo guardar",
       "retry": "Reintentar"
     },
+    "publish": {
+      "publishAction": "Publicar",
+      "publishing": "Publicando…",
+      "nothingToPublish": "Nada que publicar",
+      "problemsTitle": "Corrige {count, plural, one {# cosa} other {# cosas}} antes de publicar",
+      "problemLink": "{card} · {field}",
+      "backToEditing": "Volver a editar",
+      "publishedToast": "Publicado.",
+      "failed": "No se pudo publicar. Inténtalo de nuevo."
+    },
     "media": {
       "title": "Multimedia",
       "description": "Imágenes que puedes usar en cualquier parte de tu sitio.",
@@ -3603,6 +3624,24 @@
           "help": "Una línea opcional bajo el encabezado."
         }
       }
+    },
+    "bodyImage": {
+      "title": "Imagen"
+    },
+    "code": {
+      "title": "Bloque de código"
+    },
+    "aside": {
+      "title": "Nota destacada"
+    },
+    "cookieList": {
+      "title": "Lista de cookies"
+    },
+    "expandableSection": {
+      "title": "Sección desplegable"
+    },
+    "table": {
+      "title": "Tabla"
     },
     "page_home": {
       "title": "Página de inicio"

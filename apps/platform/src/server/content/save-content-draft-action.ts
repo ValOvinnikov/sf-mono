@@ -25,7 +25,7 @@ import { queries } from '@shinefold/db';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
-import { changedElsewhereOutcome } from './changed-elsewhere-outcome';
+import { changedElsewhereValues } from './changed-elsewhere-values';
 
 type TSaveContentDraftFailure = Exclude<
   TActionResult<
@@ -101,7 +101,10 @@ export const saveContentDraftAction = async (
     }
 
     return saved.error
-      ? changedElsewhereOutcome(saved.error)
+      ? refusedOutcome(
+          CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
+          changedElsewhereValues(saved.error),
+        )
       : refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.SAVE_DRAFT_FAILED, {

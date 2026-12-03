@@ -1,9 +1,9 @@
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import {
   MOCK_LINK_TITLE,
-  mockContentListRow,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
