@@ -1,18 +1,27 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { useToast } from '@platform/context/toast-provider';
-import type { TPublishContent } from '@platform/server/content/publish-content-result';
+import type {
+  TPublishContent,
+  TPublishContentResult,
+} from '@platform/server/content/publish-content-result';
 import {
   isOutcomeInvalid,
   isOutcomeRefused,
   isOutcomeSuccess,
 } from '@shinefold/config';
 import type { TContentProblem } from '@shinefold/config/content-model';
-import { isUndefined } from '@shinefold/utils/primitives';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 const NO_PROBLEMS: readonly TContentProblem[] = [];
+
+const publishedRevision = (result: TMaybeUndefined<TPublishContentResult>) =>
+  result && isOutcomeSuccess(result) ? result.revision : undefined;
+
+const refusalOf = (result: TMaybeUndefined<TPublishContentResult>) =>
+  result && isOutcomeRefused(result) ? result : undefined;
 
 export const usePublish = (publish: TPublishContent) => {
   const t = useTranslations('contentEditor.publish');
@@ -22,21 +31,19 @@ export const usePublish = (publish: TPublishContent) => {
   const [isPending, setIsPending] = useState(false);
   const [problems, setProblems] = useState(NO_PROBLEMS);
 
-  const publishAt = async (revision: number) => {
-    const result = await publish({ revision }).catch(() => undefined);
+  const show = (result: TMaybeUndefined<TPublishContentResult>) => {
+    const refusal = refusalOf(result);
 
     if (result && isOutcomeSuccess(result)) {
-      markPublished(result.revision);
+      markPublished();
       toast.success({ message: t('publishedToast') });
     } else if (result && isOutcomeInvalid(result)) {
       revealProblemsUnder([]);
       setProblems(result.problems);
-    } else if (
-      result &&
-      isOutcomeRefused(result) &&
-      result.reason === CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE
-    ) {
-      draftSave.markChangedElsewhere(result.values ?? {});
+    } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE) {
+      draftSave.noteChangedElsewhere(refusal.values ?? {});
+    } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH) {
+      toast.info({ message: t('nothingToPublish') });
     } else {
       toast.error({ message: t('failed') });
     }
@@ -48,9 +55,11 @@ export const usePublish = (publish: TPublishContent) => {
     closeProblems: () => setProblems(NO_PROBLEMS),
     start: async () => {
       setIsPending(true);
-      const revision = await draftSave.flush();
-      if (isUndefined(revision)) toast.error({ message: t('failed') });
-      else await publishAt(revision);
+      const result = await draftSave.publishHeld({
+        publish: (revision) => publish({ revision }).catch(() => undefined),
+        publishedRevision,
+      });
+      show(result);
       setIsPending(false);
     },
   };

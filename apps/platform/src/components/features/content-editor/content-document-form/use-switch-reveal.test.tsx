@@ -24,11 +24,15 @@ import { useSwitchReveal } from './use-switch-reveal';
 const LandingPageForm = ({ children }: IWithChildren) => (
   <AppProviders>
     <ContentDocumentFormProvider
-      initialDocument={{ _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' }}
-      revision={MOCK_CONTENT_REVISION}
-      saveDraft={mockSaveContentDraft()}
-      publishContent={mockPublishContent()}
-      status={CONTENT_DOCUMENT_STATUS.DRAFT}
+      loaded={{
+        document: { _id: MOCK_CONTENT_DOCUMENT_ID, _type: 'page_landing' },
+        revision: MOCK_CONTENT_REVISION,
+        status: CONTENT_DOCUMENT_STATUS.DRAFT,
+      }}
+      actions={{
+        saveDraft: mockSaveContentDraft(),
+        publishContent: mockPublishContent(),
+      }}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={mockContentReferences()}
       siteAddress={MOCK_TENANT_DOMAIN}

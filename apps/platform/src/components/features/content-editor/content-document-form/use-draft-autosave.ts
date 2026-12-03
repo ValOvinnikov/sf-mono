@@ -1,21 +1,16 @@
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
-import type {
-  TSaveContentDraft,
-  TSaveContentDraftResult,
-} from '@platform/server/content/save-content-draft-action';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
-import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import type {
   TContentDocument,
   TMaybeUndefined,
-  TReasonValues,
 } from '@shinefold/config/types';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
-import { changedElsewhereOf } from './changed-elsewhere-of';
 import { draftSaveState } from './draft-save-state';
 import { useDraftRetry } from './use-draft-retry';
+import { useSaveOutcome } from './use-save-outcome';
 
 type TDraftAutosaveOptions = {
   document: TContentDocument;
@@ -29,50 +24,36 @@ type TSaveAttempt = {
   revision: TMaybeUndefined<number>;
 };
 
+type THeldPublish<T> = {
+  publish: (revision: number) => Promise<T>;
+  publishedRevision: (result: T) => TMaybeUndefined<number>;
+};
+
 export const useDraftAutosave = ({
   document,
   revision: loadedRevision,
   saveDraft,
   isEnabled,
 }: TDraftAutosaveOptions) => {
-  const [revision, setRevision] = useState(loadedRevision);
-  const [savedDocument, setSavedDocument] = useState(document);
-  const [savedAt, setSavedAt] = useState<Date>();
+  const outcome = useSaveOutcome(document, loadedRevision);
+  const { revision, savedDocument, failures, changedElsewhere, isRefused } =
+    outcome;
   const [isSaving, setIsSaving] = useState(false);
-  const [failures, setFailures] = useState(0);
-  const [changedElsewhere, setChangedElsewhere] = useState<TReasonValues>();
-  const [isRefused, setIsRefused] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
   const inFlightRef = useRef<Promise<TSaveAttempt>>(undefined);
-
-  const finish = (
-    saved: TContentDocument,
-    result: TMaybeUndefined<TSaveContentDraftResult>,
-  ): TSaveAttempt => {
-    setIsSaving(false);
-    if (result && isOutcomeSuccess(result)) {
-      setRevision(result.revision);
-      setSavedDocument(saved);
-      setSavedAt(new Date());
-      setFailures(0);
-      return { document: saved, revision: result.revision };
-    }
-
-    const refusal = changedElsewhereOf(result);
-    if (refusal) setChangedElsewhere(refusal);
-    else if (result && isOutcomeRefused(result)) setIsRefused(true);
-    setFailures(failures + 1);
-    return { document: saved, revision: undefined };
-  };
+  const isHeldRef = useRef(false);
 
   const save = async (
     toSave: TContentDocument,
     atRevision = revision,
+    isPublishFlush = false,
   ): Promise<TMaybeUndefined<number>> => {
+    if (isHeldRef.current && !isPublishFlush) return undefined;
     const running = inFlightRef.current;
     if (running) {
       const previous = await running;
       if (previous.document === toSave) return previous.revision;
-      return save(toSave, previous.revision ?? atRevision);
+      return save(toSave, previous.revision ?? atRevision, isPublishFlush);
     }
     if (changedElsewhere) return undefined;
     if (toSave === savedDocument) return atRevision;
@@ -82,7 +63,8 @@ export const useDraftAutosave = ({
       .catch(() => undefined)
       .then((result) => {
         inFlightRef.current = undefined;
-        return finish(toSave, result);
+        setIsSaving(false);
+        return { document: toSave, revision: outcome.record(toSave, result) };
       });
     inFlightRef.current = attempt;
     return (await attempt).revision;
@@ -97,11 +79,14 @@ export const useDraftAutosave = ({
 
   useDraftRetry({
     failures,
-    canRetry: !isSaving && !changedElsewhere && !isRefused,
+    canRetry: !isSaving && !isPublishing && !changedElsewhere && !isRefused,
     retry: () => void save(document),
   });
 
   useEffect(() => () => saveLatest(), []);
+  useEffect(() => {
+    if (!isPublishing) saveLatest();
+  }, [isPublishing]);
 
   return {
     state: draftSaveState({
@@ -110,24 +95,36 @@ export const useDraftAutosave = ({
       failures,
       isSaved: document === savedDocument,
     }),
-    savedAt,
+    savedAt: outcome.savedAt,
     savedDocument,
     changedElsewhere,
     noteChange: () => {
       if (!isEnabled || changedElsewhere || isRefused) return;
-      setFailures(0);
+      outcome.clearFailures(false);
       timer.schedule();
     },
     saveNow: async () => {
-      setFailures(0);
-      setIsRefused(false);
+      outcome.clearFailures(true);
       return !isUndefined(await save(document));
     },
-    flush: () => save(document),
-    markPublished: (publishedRevision: number) => {
-      setRevision(publishedRevision);
-      setSavedAt(undefined);
+    publishHeld: async <T>({
+      publish,
+      publishedRevision,
+    }: THeldPublish<T>): Promise<TMaybeUndefined<T>> => {
+      isHeldRef.current = true;
+      setIsPublishing(true);
+      try {
+        const flushed = await save(document, revision, true);
+        if (isUndefined(flushed)) return undefined;
+        const result = await publish(flushed);
+        const published = publishedRevision(result);
+        if (!isUndefined(published)) outcome.adoptRevision(published);
+        return result;
+      } finally {
+        isHeldRef.current = false;
+        setIsPublishing(false);
+      }
     },
-    markChangedElsewhere: setChangedElsewhere,
+    noteChangedElsewhere: outcome.noteChangedElsewhere,
   };
 };

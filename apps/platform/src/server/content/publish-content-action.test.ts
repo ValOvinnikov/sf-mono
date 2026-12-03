@@ -8,8 +8,11 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
+  MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
+  MOCK_STORED_AT,
   mockLinkDocument,
+  mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
@@ -59,9 +62,7 @@ const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const MOCK_DRAFT = mockLinkDocument();
 const MOCK_PUBLISHED_BEFORE = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const publishFaker = createMockFaker(8416);
-const MOCK_SAVED_AT = publishFaker.date.past();
-const NEXT_REVISION = MOCK_CONTENT_REVISION + 1;
-const MISSING_TITLE = mockContentProblem(['title']);
+const MOCK_MISSING_TITLE = mockContentProblem(['title']);
 
 const { getContentDocument, publishContentDocument } = vi.mocked(
   queries.contentDocuments,
@@ -78,7 +79,7 @@ const publish = () =>
 const publishedDocument = (before: TMaybeUndefined<TContentDocument>) =>
   okResult({
     id: MOCK_CONTENT_DOCUMENT_ID,
-    revision: NEXT_REVISION,
+    revision: MOCK_NEXT_CONTENT_REVISION,
     before,
     after: MOCK_DRAFT,
   });
@@ -87,12 +88,7 @@ describe(publishContentAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
-    getContentDocument.mockResolvedValue({
-      document: MOCK_DRAFT,
-      revision: MOCK_CONTENT_REVISION,
-      createdAt: MOCK_SAVED_AT,
-      updatedAt: MOCK_SAVED_AT,
-    });
+    getContentDocument.mockResolvedValue(mockStoredContentDocument());
     publishContentDocument.mockResolvedValue(
       publishedDocument(MOCK_PUBLISHED_BEFORE),
     );
@@ -101,7 +97,7 @@ describe(publishContentAction, () => {
   it('publishes the draft as the editor at the revision it read', async () => {
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
-      revision: NEXT_REVISION,
+      revision: MOCK_NEXT_CONTENT_REVISION,
     });
     expect(publishContentDocument).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -136,11 +132,13 @@ describe(publishContentAction, () => {
   });
 
   it('lists the errors and publishes nothing when the draft is invalid', async () => {
-    vi.mocked(validateContentDocument).mockReturnValueOnce([MISSING_TITLE]);
+    vi.mocked(validateContentDocument).mockReturnValueOnce([
+      MOCK_MISSING_TITLE,
+    ]);
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.INVALID,
-      problems: [MISSING_TITLE],
+      problems: [MOCK_MISSING_TITLE],
     });
     expect(publishContentDocument).not.toHaveBeenCalled();
   });
@@ -177,12 +175,11 @@ describe(publishContentAction, () => {
   });
 
   it('refuses a document outside the section', async () => {
-    getContentDocument.mockResolvedValueOnce({
-      document: mockLinkDocument({ _type: publishFaker.lorem.word() }),
-      revision: MOCK_CONTENT_REVISION,
-      createdAt: MOCK_SAVED_AT,
-      updatedAt: MOCK_SAVED_AT,
-    });
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({
+        document: mockLinkDocument({ _type: publishFaker.lorem.word() }),
+      }),
+    );
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -193,8 +190,8 @@ describe(publishContentAction, () => {
   it('says who saved last when the revision has moved', async () => {
     publishContentDocument.mockResolvedValueOnce(
       errorResult({
-        revision: NEXT_REVISION,
-        updatedAt: MOCK_SAVED_AT,
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        updatedAt: MOCK_STORED_AT,
         updatedByName: MOCK_PERSON_NAME,
       }),
     );
@@ -203,8 +200,8 @@ describe(publishContentAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
       values: {
-        revision: NEXT_REVISION,
-        savedAt: MOCK_SAVED_AT.getTime(),
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        savedAt: MOCK_STORED_AT.getTime(),
         savedBy: MOCK_PERSON_NAME,
       },
     });

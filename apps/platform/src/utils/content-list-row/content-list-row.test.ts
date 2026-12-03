@@ -2,10 +2,12 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
-  mockContentListRow,
   mockLocalizedString,
 } from '@platform/testing/content-editor/fixtures';
-import { mockContentDocumentHref } from '@platform/testing/content-editor/list-fixtures';
+import {
+  mockContentDocumentHref,
+  mockContentListRow,
+} from '@platform/testing/content-editor/list-fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 
 import { toContentListRows } from './content-list-row';

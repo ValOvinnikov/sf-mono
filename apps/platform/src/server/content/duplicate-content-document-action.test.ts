@@ -5,6 +5,7 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
   mockPersonDocument,
+  mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
@@ -41,12 +42,9 @@ const { getContentDocument, saveContentDocumentDraft: saveDraft } = vi.mocked(
 );
 
 const arrangeSource = (document: TContentDocument) => {
-  getContentDocument.mockResolvedValueOnce({
-    document,
-    revision: 1,
-    createdAt: new Date(0),
-    updatedAt: new Date(0),
-  });
+  getContentDocument.mockResolvedValueOnce(
+    mockStoredContentDocument({ document }),
+  );
 };
 
 const duplicate = () =>

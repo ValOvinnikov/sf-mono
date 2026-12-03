@@ -4,6 +4,7 @@ import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { AlertDialogShell } from '@platform/components/shared/alert-dialog-shell';
 import { Button } from '@platform/components/shared/button';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type {
   TContentPath,
@@ -58,7 +59,7 @@ export const PublishProblemsDialog = ({
           </AlertDialog.Close>
         }
       >
-        <ul role="list" className={list()}>
+        <ul role={ARIA_ROLE.LIST} className={list()}>
           {links.map(({ key, label, message: problemMessage, path }) => (
             <li key={key} className={item()}>
               <Button

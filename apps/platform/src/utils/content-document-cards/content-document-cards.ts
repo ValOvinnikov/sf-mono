@@ -11,12 +11,17 @@ export type TContentDocumentCard = {
 
 const MAIN_CARD_KEY = '';
 
+export const fieldGroup = (
+  field: TMaybeUndefined<TDocumentType['fields'][number]>,
+  groups: TDocumentType['groups'] = [],
+): TMaybeUndefined<TFieldGroup> => field?.group ?? groups[0];
+
 export const contentDocumentCards = (
   { fields, fieldsets = [], groups = [] }: TDocumentType,
   group: TMaybeUndefined<TFieldGroup>,
 ): readonly TContentDocumentCard[] =>
   fields
-    .filter((field) => !group || (field.group ?? groups[0]) === group)
+    .filter((field) => !group || fieldGroup(field, groups) === group)
     .reduce<readonly TContentDocumentCard[]>((cards, field) => {
       const key = field.fieldset ?? MAIN_CARD_KEY;
       const existing = cards.find((card) => card.key === key);

@@ -151,10 +151,12 @@ publishes a document together with others can pass its own.
 - With nothing to publish (a Published document with nothing unsaved) it
   reads "Nothing to publish" and is `isAriaDisabled`; on an archived site it
   is `isAriaDisabled` and described by the archived notice.
-- Pressing it first flushes the pending save (`useDraftAutosave`'s `flush`,
-  which returns the revision written), shows "Publishing…", then calls
-  `publishContentAction` (`server/content/publish-content-action.ts`) at that
-  revision.
+- Pressing it runs `useDraftAutosave`'s `publishHeld`: it holds autosave,
+  flushes the pending save, shows "Publishing…", then calls
+  `publishContentAction` (`server/content/publish-content-action.ts`) at the
+  revision that save wrote. Edits typed while the publish is pending are not
+  saved until it returns; then they save at the revision the publish
+  returned.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, reads the stored draft and runs `validateContentDocument`
   with the tenant's context. Errors return `INVALID` with the problems;
@@ -164,8 +166,9 @@ publishes a document together with others can pass its own.
   and never changes the result.
 - Refusals are `CONTENT_PUBLISH_REFUSAL` (`constants/content-publish.ts`):
   `CHANGED_ELSEWHERE` carries the last save as the save action's does and is
-  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`,
-  `NOT_FOUND` and `ARCHIVED` show "Couldn't publish. Try again." `NOT_FOUND`
+  held on the form for the "changed elsewhere" dialog; `NOTHING_TO_PUBLISH`
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
+  "Couldn't publish. Try again." `NOT_FOUND`
   and `ARCHIVED` are logged as `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
   the save status clears; the next save shows Changed.

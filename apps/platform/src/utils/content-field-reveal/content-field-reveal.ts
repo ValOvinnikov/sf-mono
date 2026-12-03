@@ -1,5 +1,6 @@
 import {
   contentDocumentCards,
+  fieldGroup,
   type TContentDocumentCard,
 } from '@platform/utils/content-document-cards/content-document-cards';
 import { contentFieldAt } from '@platform/utils/content-field-at/content-field-at';
@@ -30,7 +31,10 @@ export const fieldGroupOf = (
   { fields, groups = [] }: TDocumentType,
   name: TMaybeUndefined<TContentPath[number]>,
 ): TMaybeUndefined<TFieldGroup> =>
-  fields.find((field) => field.name === name)?.group ?? groups[0];
+  fieldGroup(
+    fields.find((field) => field.name === name),
+    groups,
+  );
 
 export const fieldCardOf = (
   type: TDocumentType,

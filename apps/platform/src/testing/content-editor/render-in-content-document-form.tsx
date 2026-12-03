@@ -33,11 +33,12 @@ export const renderInContentDocumentForm = (
 ) =>
   renderWithIntl(
     <ContentDocumentFormProvider
-      initialDocument={document}
-      revision={MOCK_CONTENT_REVISION}
-      saveDraft={saveDraft}
-      publishContent={mockPublishContent()}
-      status={CONTENT_DOCUMENT_STATUS.DRAFT}
+      loaded={{
+        document,
+        revision: MOCK_CONTENT_REVISION,
+        status: CONTENT_DOCUMENT_STATUS.DRAFT,
+      }}
+      actions={{ saveDraft, publishContent: mockPublishContent() }}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={references}
       siteAddress={MOCK_TENANT_DOMAIN}

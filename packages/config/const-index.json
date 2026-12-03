@@ -7042,12 +7042,6 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       },
       {
-        "ref": "CONTENT_PUBLISH_REFUSAL.ARCHIVED",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-publish",
-        "file": "apps/platform/src/constants/content-publish.ts"
-      },
-      {
         "ref": "DRAFT_PREVIEW_REFUSAL.ARCHIVED",
         "scope": "app:platform",
         "from": "@platform/constants/draft-preview",
@@ -7290,12 +7284,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-draft-save",
         "file": "apps/platform/src/constants/content-draft-save.ts"
-      },
-      {
-        "ref": "CONTENT_PUBLISH_REFUSAL.NOT_FOUND",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-publish",
-        "file": "apps/platform/src/constants/content-publish.ts"
       },
       {
         "ref": "DRAFT_PREVIEW_REFUSAL.NOT_FOUND",
@@ -9644,6 +9632,14 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "list": [
+      {
+        "ref": "ARIA_ROLE.LIST",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      }
+    ],
     "FRAMED": [
       {
         "ref": "ASSET_UPLOAD_LAYOUT.FRAMED",
@@ -10330,12 +10326,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-draft-save",
         "file": "apps/platform/src/constants/content-draft-save.ts"
-      },
-      {
-        "ref": "CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-publish",
-        "file": "apps/platform/src/constants/content-publish.ts"
       }
     ],
     "SAVED": [

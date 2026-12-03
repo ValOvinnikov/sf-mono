@@ -21,6 +21,7 @@ import type {
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';
 
 const contentListFaker = createMockFaker(8414);
 
@@ -76,5 +77,21 @@ export const mockContentListPage = (
   sectionTotal: 1,
   page: 1,
   totalPages: 1,
+  ...overrides,
+});
+
+export const mockContentListRow = (
+  overrides: Partial<TContentListRowWithValues> = {},
+): TContentListRowWithValues => ({
+  id: MOCK_CONTENT_DOCUMENT_ID,
+  type: MOCK_LINK_TYPE_NAME,
+  language: undefined,
+  title: MOCK_LINK_TITLE,
+  hasDraft: true,
+  hasPublished: false,
+  updatedAt: contentListFaker.date.past(),
+  translationGroupId: undefined,
+  values: undefined,
+  missingLanguages: undefined,
   ...overrides,
 });

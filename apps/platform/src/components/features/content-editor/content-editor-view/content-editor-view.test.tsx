@@ -7,12 +7,20 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_PUBLISH_BAR_TEST_ID,
   CONTENT_SAVE_STATUS_TEST_ID,
+  type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
+import type {
+  TPublishContent,
+  TPublishContentResult,
+} from '@platform/server/content/publish-content-result';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
+  MOCK_NEXT_CONTENT_REVISION,
+  MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
   mockPersonDocument,
   mockPublishContent,
@@ -33,6 +41,7 @@ import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
 
@@ -68,17 +77,42 @@ const SAVED_AT_TIME = new Intl.DateTimeFormat('en', HOUR_MINUTE).format(
 );
 const DRAFT_SAVED = SAVE_STATUS.SAVED.replace('{time}', SAVED_AT_TIME);
 
-const setup = customRender(ContentEditorView, {
-  document: mockLinkDocument(),
-  revision: MOCK_CONTENT_REVISION,
-  saveDraft: mockSaveContentDraft(),
-  publishContent: mockPublishContent(),
-  status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+type TSetupOptions = {
+  document?: TContentDocument;
+  status?: TContentDocumentStatus;
+  saveDraft?: TSaveContentDraft;
+  publishContent?: TPublishContent;
+  archivedAt?: Date;
+};
+
+const renderView = customRender(ContentEditorView, {
+  loaded: {
+    document: mockLinkDocument(),
+    revision: MOCK_CONTENT_REVISION,
+    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  },
+  actions: {
+    saveDraft: mockSaveContentDraft(),
+    publishContent: mockPublishContent(),
+  },
   context: MOCK_CONTENT_MODEL_CONTEXT,
   references: mockContentReferences(),
   siteAddress: MOCK_TENANT_DOMAIN,
   archivedAt: undefined,
 });
+
+const setup = ({
+  document = mockLinkDocument(),
+  status = CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  saveDraft = mockSaveContentDraft(),
+  publishContent = mockPublishContent(),
+  archivedAt,
+}: TSetupOptions = {}) =>
+  renderView({
+    loaded: { document, revision: MOCK_CONTENT_REVISION, status },
+    actions: { saveDraft, publishContent },
+    archivedAt,
+  });
 
 describe(`<${ContentEditorView.name}/>`, () => {
   describe('with a titled document', () => {
@@ -142,9 +176,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await user.type(titleInput, MOCK_EDIT);
     };
 
-    const saveAnEdit = async (
-      overrides: Partial<Parameters<typeof ContentEditorView>[0]> = {},
-    ) => {
+    const saveAnEdit = async (overrides: TSetupOptions = {}) => {
       setup({ saveDraft, ...overrides });
       await typeInTitle();
       await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
@@ -211,7 +243,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
 
         expect(saveDraft).toHaveBeenLastCalledWith(
-          expect.objectContaining({ revision: MOCK_CONTENT_REVISION + 1 }),
+          expect.objectContaining({ revision: MOCK_NEXT_CONTENT_REVISION }),
         );
       });
     });
@@ -230,7 +262,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await act(async () => {
         finishFirstSave({
           outcome: ACTION_OUTCOME.SUCCESS,
-          revision: MOCK_CONTENT_REVISION + 1,
+          revision: MOCK_NEXT_CONTENT_REVISION,
         });
       });
 
@@ -239,7 +271,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         document: mockLinkDocument({
           title: `${MOCK_LINK_TITLE}${MOCK_EDIT}${MOCK_EDIT}`,
         }),
-        revision: MOCK_CONTENT_REVISION + 1,
+        revision: MOCK_NEXT_CONTENT_REVISION,
       });
     });
 
@@ -349,6 +381,15 @@ describe(`<${ContentEditorView.name}/>`, () => {
         problems,
       });
 
+    const publishDraft = async (overrides: TSetupOptions = {}) => {
+      setup({
+        publishContent,
+        status: CONTENT_DOCUMENT_STATUS.DRAFT,
+        ...overrides,
+      });
+      await user.click(publishButton());
+    };
+
     beforeEach(() => {
       user = userEvent.setup();
       publishContent = mockPublishContent();
@@ -356,8 +397,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
     describe('a valid draft', () => {
       beforeEach(async () => {
-        setup({ publishContent, status: CONTENT_DOCUMENT_STATUS.DRAFT });
-        await user.click(publishButton());
+        await publishDraft();
       });
 
       it('publishes at the revision the editor read', () => {
@@ -399,13 +439,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     it('keeps Publish from publishing on an archived site', async () => {
-      setup({
-        publishContent,
-        status: CONTENT_DOCUMENT_STATUS.DRAFT,
-        archivedAt: new Date(0),
-      });
-
-      await user.click(publishButton());
+      await publishDraft({ archivedAt: new Date(0) });
 
       expect(publishContent).not.toHaveBeenCalled();
     });
@@ -423,15 +457,39 @@ describe(`<${ContentEditorView.name}/>`, () => {
         revision: MOCK_CONTENT_REVISION,
       });
       expect(publishContent).toHaveBeenCalledExactlyOnceWith({
-        revision: MOCK_CONTENT_REVISION + 1,
+        revision: MOCK_NEXT_CONTENT_REVISION,
+      });
+    });
+
+    it('saves what was typed during a publish at the revision it returns', async () => {
+      const { promise: pendingPublish, resolve: finishPublish } =
+        Promise.withResolvers<TPublishContentResult>();
+      publishContent.mockReturnValueOnce(pendingPublish);
+      const saveDraft = mockSaveContentDraft();
+      await publishDraft({ saveDraft });
+      const titleInput = screen.getByRole('textbox', TITLE_NAME);
+
+      await user.type(titleInput, MOCK_EDIT);
+      await user.tab();
+      const savesWhilePublishing = saveDraft.mock.calls.length;
+      await act(async () => {
+        finishPublish({
+          outcome: ACTION_OUTCOME.SUCCESS,
+          revision: MOCK_NEXT_CONTENT_REVISION,
+        });
+      });
+
+      expect(savesWhilePublishing).toBe(0);
+      expect(saveDraft).toHaveBeenCalledExactlyOnceWith({
+        document: EDITED_DOCUMENT,
+        revision: MOCK_NEXT_CONTENT_REVISION,
       });
     });
 
     it('says it couldn’t publish when the publish fails', async () => {
       publishContent.mockRejectedValueOnce(new Error());
-      setup({ publishContent, status: CONTENT_DOCUMENT_STATUS.DRAFT });
 
-      await user.click(publishButton());
+      await publishDraft();
 
       const toast = await screen.findByText(PUBLISH.failed);
       expect(toast).toBeVisible();
@@ -440,12 +498,9 @@ describe(`<${ContentEditorView.name}/>`, () => {
     describe('a draft with a missing required value', () => {
       beforeEach(async () => {
         failWith();
-        setup({
-          publishContent,
-          status: CONTENT_DOCUMENT_STATUS.DRAFT,
+        await publishDraft({
           document: mockLinkDocument({ title: undefined }),
         });
-        await user.click(publishButton());
       });
 
       it('lists the problem by its field', () => {
@@ -475,17 +530,14 @@ describe(`<${ContentEditorView.name}/>`, () => {
       const profile = mockSocialProfile();
       failWith([
         mockContentProblem([
-          'socialLinks',
+          ...MOCK_SOCIAL_LINKS_PATH,
           { _key: String(profile._key) },
           'platform',
         ]),
       ]);
-      setup({
-        publishContent,
-        status: CONTENT_DOCUMENT_STATUS.DRAFT,
+      await publishDraft({
         document: mockPersonDocument({ socialLinks: [profile] }),
       });
-      await user.click(publishButton());
 
       const { socialProfile } = messages.contentModel;
       const link = screen.getByRole('button', {

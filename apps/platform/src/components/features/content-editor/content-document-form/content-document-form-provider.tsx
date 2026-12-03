@@ -1,9 +1,9 @@
 'use client';
 
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
-import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import type {
@@ -32,6 +32,11 @@ import { useDraftLeaveProtection } from './use-draft-leave-protection';
 import { useLeftFields } from './use-left-fields';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
 
+export type TContentDocumentActions = {
+  saveDraft: TSaveContentDraft;
+  publishContent: TPublishContent;
+};
+
 export type TContentReferences = {
   tenantId: string;
   documents: TReferencedDocuments;
@@ -54,20 +59,17 @@ type TContentDocumentFormContext = {
   revealField: (path: TContentPath) => void;
   endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
-  status: TContentDocumentStatus;
+  status: TContentEditorDocument['status'];
   publishContent: TPublishContent;
-  markPublished: (revision: number) => void;
+  markPublished: () => void;
 };
 
 const ContentDocumentFormContext =
   createContext<TMaybeUndefined<TContentDocumentFormContext>>(undefined);
 
 type TContentDocumentFormProviderProps = IWithChildren & {
-  initialDocument: TContentDocument;
-  revision: number;
-  saveDraft: TSaveContentDraft;
-  publishContent: TPublishContent;
-  status: TContentDocumentStatus;
+  loaded: TContentEditorDocument;
+  actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
   siteAddress: string;
@@ -75,11 +77,8 @@ type TContentDocumentFormProviderProps = IWithChildren & {
 };
 
 export const ContentDocumentFormProvider = ({
-  initialDocument,
-  revision,
-  saveDraft,
-  publishContent,
-  status: loadedStatus,
+  loaded: { document: initialDocument, revision, status: loadedStatus },
+  actions: { saveDraft, publishContent },
   context,
   references: { tenantId, documents: initialReferences },
   siteAddress,
@@ -103,7 +102,7 @@ export const ContentDocumentFormProvider = ({
   });
   const leftFields = useLeftFields(draftSave.saveNow);
   const reveal = useRevealTarget(document);
-  const documentStatus = useDocumentStatus(loadedStatus, draftSave);
+  const documentStatus = useDocumentStatus(loadedStatus, draftSave.savedAt);
   const problems = useMemo(
     () => validateContentDocument(document, context),
     [document, context],

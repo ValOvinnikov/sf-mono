@@ -575,7 +575,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
-- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`
+- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`
 
 ### `@platform/constants/asset-upload` — `apps/platform/src/constants/asset-upload.ts`
 
@@ -644,7 +644,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
-- **CONTENT_PUBLISH_REFUSAL**: `ARCHIVED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`, `NOTHING_TO_PUBLISH`
+- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
 
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`
 

@@ -7,6 +7,7 @@ import { ListAdd } from '@platform/components/features/content-editor/fields/sor
 import { ListRow } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-row/list-row';
 import { ListRowOverlay } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-row-overlay/list-row-overlay';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   countMemberSegments,
   startsWithContentPath,
@@ -92,7 +93,7 @@ export const SortableListField = ({
           onMove={move}
           renderOverlay={(id) => <ListRowOverlay title={titleOf(id)} />}
         >
-          <ul role="list" className={list()}>
+          <ul role={ARIA_ROLE.LIST} className={list()}>
             {members.map((member, index) => (
               <ListRow
                 key={member.key}
