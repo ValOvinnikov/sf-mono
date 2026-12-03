@@ -38,7 +38,7 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_MALFORMED_ADDRESS = 'not a web address';
-const CONTEXT = mockContentEditorContext();
+const MOCK_CONTEXT = mockContentEditorContext();
 const MOCK_PAGE_DESTINATION = {
   linkType: LINK_TYPE.INTERNAL,
   pageId: MOCK_CONTENT_DOCUMENT_ID,
@@ -70,7 +70,7 @@ describe(saveRichTextLinkAction, () => {
     vi.spyOn(crypto, 'randomUUID').mockReturnValue(
       MOCK_NEW_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
     );
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: mockPostDocument() }),
     );
@@ -122,7 +122,7 @@ describe(saveRichTextLinkAction, () => {
     const result = await save(MOCK_PAGE_DESTINATION);
 
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
-      CONTEXT.tenant.id,
+      MOCK_CONTEXT.tenant.id,
       expect.objectContaining({
         _id: MOCK_NEW_DOCUMENT_ID,
         title: MOCK_POST_TITLE,
@@ -130,13 +130,13 @@ describe(saveRichTextLinkAction, () => {
         internalReference: reference(MOCK_CONTENT_DOCUMENT_ID),
       }),
       undefined,
-      CONTEXT.membership.userId,
+      MOCK_CONTEXT.membership.userId,
     );
     expect(publishContentDocument).toHaveBeenCalledExactlyOnceWith(
-      CONTEXT.tenant.id,
+      MOCK_CONTEXT.tenant.id,
       MOCK_NEW_DOCUMENT_ID,
       MOCK_CONTENT_REVISION,
-      CONTEXT.membership.userId,
+      MOCK_CONTEXT.membership.userId,
     );
     expect(result).toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,

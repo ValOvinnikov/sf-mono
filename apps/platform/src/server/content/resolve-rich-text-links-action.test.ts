@@ -30,7 +30,7 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_PERSON_ID = 'person-document';
-const CONTEXT = mockContentEditorContext();
+const MOCK_CONTEXT = mockContentEditorContext();
 const MOCK_LINK_TO_PAGE = mockLinkDocument({
   _id: MOCK_NEW_DOCUMENT_ID,
   internalReference: reference(MOCK_CONTENT_DOCUMENT_ID),
@@ -54,7 +54,7 @@ const resolve = (linkIds: string[]) =>
 
 describe(resolveRichTextLinksAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     listContentDocuments.mockResolvedValue([
       mockStoredContentDocument({ document: MOCK_LINK_TO_PAGE }),
     ]);
@@ -106,7 +106,7 @@ describe(resolveRichTextLinksAction, () => {
     });
     expect(logger.error).toHaveBeenCalledExactlyOnceWith(
       CONTENT_EDITOR_LOG.RICH_TEXT_LINKS_FAILED,
-      expect.objectContaining({ tenantId: CONTEXT.tenant.id }),
+      expect.objectContaining({ tenantId: MOCK_CONTEXT.tenant.id }),
     );
   });
 });
