@@ -445,6 +445,10 @@ No other value between those things: no `gap-5`, `gap-[18px]`, `mb-[18px]`, or
   either/or, `TextInput`, `Textarea`, `PortableTextEditor`, `AssetUploadField`,
   `PresetPicker`, `FontPicker`, `HueSlider`). A mode one of them lacks belongs
   in it (raise it if your ticket doesn't cover it), never in a copy beside it.
+- A list filter or a view switch takes `SegmentedControl`'s
+  `SEGMENTED_LAYOUT.STRIP`, which stays one strip on a phone and matches a
+  search field's 40px from `lg`; a setting keeps `FIT`, `WIDE` or
+  `SINGLE_ROW`, which become tiles below `lg`.
 - Archived tenant: `ArchivedTenantNotice` under the header. Every editing
   control takes its read-only look (`isReadOnly`), not `isDisabled`'s faint
   text; one with no read-only mode, such as `Switch`, takes `isDisabled`. Its

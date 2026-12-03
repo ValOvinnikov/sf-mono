@@ -5,6 +5,7 @@ import { DetailList } from '@platform/components/shared/detail-list';
 import { PreviewFrame } from '@platform/components/shared/preview-frame';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import { PREVIEW_WIDTH, type TPreviewWidth } from '@platform/constants/preview';
+import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import type { TEmailSenderDraft } from '@platform/utils/email-draft/email-draft';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
@@ -43,6 +44,7 @@ export const EmailPreview = ({
           ]}
           value={width}
           onChange={setWidth}
+          layout={SEGMENTED_LAYOUT.STRIP}
         />
       }
       actions={actions}
