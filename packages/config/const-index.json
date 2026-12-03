@@ -10670,6 +10670,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-export",
         "file": "apps/platform/src/constants/content-export.ts"
+      },
+      {
+        "ref": "MEDIA_LIST_SEARCH_PARAM.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "file": [
@@ -12411,14 +12417,6 @@
     "sort": [
       {
         "ref": "MEDIA_LIST_SEARCH_PARAM.SORT",
-        "scope": "app:platform",
-        "from": "@platform/constants/media",
-        "file": "apps/platform/src/constants/media.ts"
-      }
-    ],
-    "image": [
-      {
-        "ref": "MEDIA_LIST_SEARCH_PARAM.IMAGE",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
