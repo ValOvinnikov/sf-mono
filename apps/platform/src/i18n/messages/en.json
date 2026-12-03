@@ -276,6 +276,9 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Support",
     "help": "Help",
+    "contentSections": {
+      "posts": "Posts"
+    },
     "contentMore": "More"
   },
   "navItemContent": {
@@ -3107,6 +3110,14 @@
   "contentEditor": {
     "moreTitle": "More content",
     "sections": {
+      "posts": {
+        "name": "Posts",
+        "description": "Everything on your blog, newest first.",
+        "newAction": "New post",
+        "empty": "No posts yet.",
+        "noMatches": "No posts match “{search}”.",
+        "noFilterMatches": "No posts match this filter."
+      },
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
@@ -3156,12 +3167,14 @@
         "description": "Deleted items, kept for 30 days."
       }
     },
-    "untitled": "Untitled {type}",
+    "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {type}}}",
     "status": {
       "DRAFT": "Draft",
       "PUBLISHED": "Published",
-      "CHANGED": "Changed"
+      "CHANGED": "Changed",
+      "SCHEDULED": "Scheduled"
     },
+    "scheduledOn": "Scheduled · {date}",
     "saveStatus": {
       "UNSAVED": "Unsaved changes",
       "SAVING": "Saving…",
@@ -3176,11 +3189,15 @@
       "ALL": "All {count}",
       "PUBLISHED": "Published {count}",
       "DRAFT": "Drafts {count}",
-      "CHANGED": "Changed {count}"
+      "CHANGED": "Changed {count}",
+      "SCHEDULED": "Scheduled {count}"
     },
     "columnTitle": "Title",
     "columnStatus": "Status",
     "columnKind": "Kind",
+    "columnTopic": "Topic",
+    "noTopic": "None yet",
+    "sample": "Sample",
     "columnLanguages": "Languages",
     "columnUpdated": "Updated",
     "columnActions": "Actions",
@@ -3537,6 +3554,144 @@
         "supportingText": {
           "label": "Supporting text",
           "help": "An optional line shown beneath the heading."
+        }
+      }
+    },
+    "page_post": {
+      "title": "Post",
+      "fields": {
+        "language": {
+          "label": "Language",
+          "options": {
+            "EN": "English",
+            "NL": "Dutch",
+            "FR": "French",
+            "DE": "German",
+            "ES": "Spanish"
+          }
+        },
+        "title": {
+          "label": "Title"
+        },
+        "slug": {
+          "label": "Address",
+          "help": "Where the post lives on your site, made from its title."
+        },
+        "headingBlock": {
+          "label": "Heading"
+        },
+        "contentAlignment": {
+          "label": "Heading alignment",
+          "options": {
+            "LEFT": "Left",
+            "CENTER": "Centre"
+          }
+        },
+        "heroImage": {
+          "label": "Cover image",
+          "help": "Shown at the top of the post and when it’s shared."
+        },
+        "content": {
+          "label": "Content",
+          "help": "The body of the post."
+        },
+        "featured": {
+          "label": "Featured",
+          "help": "Shows this post where your blog features posts."
+        },
+        "author": {
+          "label": "Author",
+          "help": "The person who wrote this post."
+        },
+        "topic": {
+          "label": "Topic",
+          "help": "The main subject this post is filed under."
+        },
+        "tags": {
+          "label": "Tags",
+          "help": "Help readers find related posts."
+        },
+        "template": {
+          "label": "Template"
+        },
+        "modules": {
+          "label": "Sections after this post"
+        },
+        "publishedAt": {
+          "label": "Publish date",
+          "help": "Orders your posts and is the date readers see."
+        },
+        "sendToSubscribers": {
+          "label": "Send to subscribers when published",
+          "help": "Emails this post to your confirmed subscribers when it’s first published. Later edits never send it again."
+        },
+        "postTakeaways": {
+          "label": "Summary",
+          "help": "The short summary readers open from the post page."
+        },
+        "seo": {
+          "label": "Search and sharing"
+        }
+      }
+    },
+    "pageHeadingBlock": {
+      "title": "Heading block",
+      "fields": {
+        "heading": {
+          "label": "Heading",
+          "help": "The main heading readers see."
+        },
+        "supportingText": {
+          "label": "Supporting text",
+          "help": "An optional line shown beneath the heading."
+        }
+      }
+    },
+    "postTakeaways": {
+      "title": "Summary",
+      "fields": {
+        "summary": {
+          "label": "Content",
+          "help": "Readers see exactly this. Write it as prose, and use a list only where the post lists things."
+        },
+        "generatedAt": {
+          "label": "Generated at"
+        },
+        "model": {
+          "label": "Model"
+        }
+      }
+    },
+    "seo": {
+      "title": "Search and sharing",
+      "fields": {
+        "metaTitle": {
+          "label": "Search title",
+          "help": "The title shown in search results and browser tabs."
+        },
+        "metaDescription": {
+          "label": "Search description",
+          "help": "The summary shown beneath the title in search results. Aim for a sentence or two."
+        },
+        "openGraph": {
+          "label": "Sharing preview"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Sharing preview",
+      "fields": {
+        "ogTitle": {
+          "label": "Sharing title",
+          "help": "The title shown when the page is shared on social media."
+        },
+        "ogDescription": {
+          "label": "Sharing description",
+          "help": "The description shown when the page is shared on social media."
+        },
+        "ogImage": {
+          "label": "Sharing image",
+          "help": "The image shown when the page is shared. 1200×630 px works best."
         }
       }
     },

@@ -5,12 +5,14 @@ import {
   CONTENT_DOCUMENT_STATUS,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
-import { useTranslations } from 'next-intl';
+import { DAY_MONTH_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { useFormatter, useTranslations } from 'next-intl';
 
 const STATUS_TONE = {
   [CONTENT_DOCUMENT_STATUS.DRAFT]: BADGE_TONE.NEUTRAL,
   [CONTENT_DOCUMENT_STATUS.PUBLISHED]: BADGE_TONE.OK,
   [CONTENT_DOCUMENT_STATUS.CHANGED]: BADGE_TONE.WARN,
+  [CONTENT_DOCUMENT_STATUS.SCHEDULED]: BADGE_TONE.SCHEDULED,
 } as const satisfies Record<
   TContentDocumentStatus,
   TStatusBadgeVariants['tone']
@@ -18,14 +20,25 @@ const STATUS_TONE = {
 
 export type TContentStatusBadgeProps = {
   status: TContentDocumentStatus;
+  publishedAt?: Date;
 };
 
-export const ContentStatusBadge = ({ status }: TContentStatusBadgeProps) => {
+export const ContentStatusBadge = ({
+  status,
+  publishedAt,
+}: TContentStatusBadgeProps) => {
   const t = useTranslations('contentEditor');
+  const format = useFormatter();
+  const isScheduled =
+    status === CONTENT_DOCUMENT_STATUS.SCHEDULED && publishedAt;
 
   return (
     <StatusBadge tone={STATUS_TONE[status]}>
-      {t(`status.${status}`)}
+      {isScheduled
+        ? t('scheduledOn', {
+            date: format.dateTime(publishedAt, DAY_MONTH_SHORT_UTC),
+          })
+        : t(`status.${status}`)}
     </StatusBadge>
   );
 };

@@ -96,4 +96,25 @@ describe(isCurrentNavHref, () => {
       ),
     ).toBe(false);
   });
+
+  it.each([
+    ['the list', adminRoutes.dashboardContent(CONTENT_SECTION.POSTS)],
+    [
+      'an editor',
+      `${adminRoutes.dashboardContent(CONTENT_SECTION.POSTS)}/${MOCK_TENANT_ID}`,
+    ],
+  ])('matches Posts, not More, on %s under Posts', (_, pathname) => {
+    expect(
+      isCurrentNavHref(
+        adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+        pathname,
+      ),
+    ).toBe(true);
+    expect(
+      isCurrentNavHref(
+        adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+        pathname,
+      ),
+    ).toBe(false);
+  });
 });

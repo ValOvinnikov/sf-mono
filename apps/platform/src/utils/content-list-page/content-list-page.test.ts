@@ -39,6 +39,7 @@ describe(toContentListPage, () => {
       [CONTENT_LIST_STATUS.PUBLISHED]: 1,
       [CONTENT_LIST_STATUS.DRAFT]: 2,
       [CONTENT_LIST_STATUS.CHANGED]: 0,
+      [CONTENT_LIST_STATUS.SCHEDULED]: 0,
     });
   });
 

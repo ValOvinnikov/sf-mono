@@ -5984,6 +5984,12 @@
         "file": "packages/config/src/constants/newsletter-post-send.ts"
       },
       {
+        "ref": "CONTENT_DOCUMENT_STATUS.SCHEDULED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
         "ref": "NEWSLETTER_POST_STATE.SCHEDULED",
         "scope": "app:worker",
         "from": "@worker/constants/newsletter-send",
@@ -9712,6 +9718,14 @@
         "file": "apps/platform/src/constants/badge-tone.ts"
       }
     ],
+    "scheduled": [
+      {
+        "ref": "BADGE_TONE.SCHEDULED",
+        "scope": "app:platform",
+        "from": "@platform/constants/badge-tone",
+        "file": "apps/platform/src/constants/badge-tone.ts"
+      }
+    ],
     "KEEP": [
       {
         "ref": "BILLING_GRACE.KEEP",
@@ -10330,6 +10344,14 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       }
     ],
+    "posts": [
+      {
+        "ref": "CONTENT_SECTION.POSTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "more": [
       {
         "ref": "CONTENT_SECTION.MORE",
@@ -10586,6 +10608,20 @@
         "file": "apps/platform/src/constants/signup-block.ts"
       }
     ],
+    "TOPIC": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
     "LANGUAGES": [
       {
         "ref": "CONTENT_LIST_COLUMN.LANGUAGES",
@@ -10604,6 +10640,22 @@
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "PUBLISHED_AT": [
+      {
+        "ref": "CONTENT_LIST_VALUE.PUBLISHED_AT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-type-values",
+        "file": "apps/platform/src/constants/content-type-values.ts"
+      }
+    ],
+    "TOPIC_ID": [
+      {
+        "ref": "CONTENT_LIST_VALUE.TOPIC_ID",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-type-values",
+        "file": "apps/platform/src/constants/content-type-values.ts"
       }
     ],
     "contrast_result.record_failed": [
@@ -13209,14 +13261,6 @@
     "AUTHOR": [
       {
         "ref": "SAMPLE_KIND.AUTHOR",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
-      }
-    ],
-    "TOPIC": [
-      {
-        "ref": "SAMPLE_KIND.TOPIC",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"

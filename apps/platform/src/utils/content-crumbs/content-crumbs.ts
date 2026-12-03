@@ -1,5 +1,6 @@
 import type { TBreadcrumbItem } from '@platform/components/shared/breadcrumbs';
 import {
+  CONTENT_NAV_SECTIONS,
   CONTENT_SECTION,
   CONTENT_SEGMENT,
 } from '@platform/constants/content-editor';
@@ -41,6 +42,14 @@ export const contentCrumbs = ({
 
   if (section === CONTENT_SECTION.MORE) {
     return [{ label: moreLabel }];
+  }
+
+  const navSection = CONTENT_NAV_SECTIONS.find(
+    (candidate) => candidate.section === section,
+  );
+
+  if (navSection) {
+    return [{ label: contentSectionName(tContentEditor, navSection.section) }];
   }
 
   return [

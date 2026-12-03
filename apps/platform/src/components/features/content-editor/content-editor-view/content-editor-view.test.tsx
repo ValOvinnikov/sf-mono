@@ -12,6 +12,7 @@ import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
+  MOCK_UNTITLED_LINK_TITLE,
   mockLinkDocument,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
@@ -23,11 +24,6 @@ import { ACTION_OUTCOME } from '@shinefold/config';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentEditorView } from './content-editor-view';
-
-const UNTITLED_LINK = messages.contentEditor.untitled.replace(
-  '{type}',
-  messages.contentModel.link.title,
-);
 
 const { saveStatus: SAVE_STATUS, status: STATUS } = messages.contentEditor;
 const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
@@ -80,7 +76,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     setup({ document: mockLinkDocument({ title: undefined }) });
     const title = screen.getByRole('heading', {
       level: 1,
-      name: UNTITLED_LINK,
+      name: MOCK_UNTITLED_LINK_TITLE,
     });
 
     expect(title).toBeInTheDocument();

@@ -276,6 +276,9 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Ondersteuning",
     "help": "Help",
+    "contentSections": {
+      "posts": "Berichten"
+    },
     "contentMore": "Meer"
   },
   "navItemContent": {
@@ -3107,6 +3110,14 @@
   "contentEditor": {
     "moreTitle": "Meer content",
     "sections": {
+      "posts": {
+        "name": "Berichten",
+        "description": "Alles op je blog, het nieuwste eerst.",
+        "newAction": "Nieuw bericht",
+        "empty": "Nog geen berichten.",
+        "noMatches": "Geen berichten komen overeen met ‘{search}’.",
+        "noFilterMatches": "Geen berichten komen overeen met dit filter."
+      },
       "topics": {
         "name": "Onderwerpen",
         "description": "Groepeer berichten op onderwerp.",
@@ -3156,12 +3167,14 @@
         "description": "Verwijderde items, 30 dagen bewaard."
       }
     },
-    "untitled": "{type} zonder titel",
+    "untitled": "{typeName, select, page_post {Bericht zonder titel} other {{type} zonder titel}}",
     "status": {
       "DRAFT": "Concept",
       "PUBLISHED": "Gepubliceerd",
-      "CHANGED": "Gewijzigd"
+      "CHANGED": "Gewijzigd",
+      "SCHEDULED": "Ingepland"
     },
+    "scheduledOn": "Ingepland · {date}",
     "saveStatus": {
       "UNSAVED": "Niet-opgeslagen wijzigingen",
       "SAVING": "Opslaan…",
@@ -3176,11 +3189,15 @@
       "ALL": "Alle {count}",
       "PUBLISHED": "Gepubliceerd {count}",
       "DRAFT": "Concepten {count}",
-      "CHANGED": "Gewijzigd {count}"
+      "CHANGED": "Gewijzigd {count}",
+      "SCHEDULED": "Ingepland {count}"
     },
     "columnTitle": "Titel",
     "columnStatus": "Status",
     "columnKind": "Soort",
+    "columnTopic": "Onderwerp",
+    "noTopic": "Nog geen",
+    "sample": "Voorbeeld",
     "columnLanguages": "Talen",
     "columnUpdated": "Bijgewerkt",
     "columnActions": "Acties",
@@ -3537,6 +3554,144 @@
         "supportingText": {
           "label": "Ondersteunende tekst",
           "help": "Een optionele regel onder de kop."
+        }
+      }
+    },
+    "page_post": {
+      "title": "Bericht",
+      "fields": {
+        "language": {
+          "label": "Taal",
+          "options": {
+            "EN": "Engels",
+            "NL": "Nederlands",
+            "FR": "Frans",
+            "DE": "Duits",
+            "ES": "Spaans"
+          }
+        },
+        "title": {
+          "label": "Titel"
+        },
+        "slug": {
+          "label": "Adres",
+          "help": "Waar het bericht op je site staat, gemaakt van de titel."
+        },
+        "headingBlock": {
+          "label": "Kop"
+        },
+        "contentAlignment": {
+          "label": "Uitlijning van de kop",
+          "options": {
+            "LEFT": "Links",
+            "CENTER": "Midden"
+          }
+        },
+        "heroImage": {
+          "label": "Omslagafbeelding",
+          "help": "Staat boven aan het bericht en wordt getoond als het wordt gedeeld."
+        },
+        "content": {
+          "label": "Inhoud",
+          "help": "De tekst van het bericht."
+        },
+        "featured": {
+          "label": "Uitgelicht",
+          "help": "Toont dit bericht waar je blog berichten uitlicht."
+        },
+        "author": {
+          "label": "Auteur",
+          "help": "De persoon die dit bericht heeft geschreven."
+        },
+        "topic": {
+          "label": "Onderwerp",
+          "help": "Het hoofdonderwerp waaronder dit bericht valt."
+        },
+        "tags": {
+          "label": "Tags",
+          "help": "Helpen lezers verwante berichten te vinden."
+        },
+        "template": {
+          "label": "Sjabloon"
+        },
+        "modules": {
+          "label": "Secties na dit bericht"
+        },
+        "publishedAt": {
+          "label": "Publicatiedatum",
+          "help": "Bepaalt de volgorde van je berichten en is de datum die lezers zien."
+        },
+        "sendToSubscribers": {
+          "label": "Naar abonnees sturen bij publicatie",
+          "help": "Mailt dit bericht naar je bevestigde abonnees als het voor het eerst wordt gepubliceerd. Latere wijzigingen sturen het nooit opnieuw."
+        },
+        "postTakeaways": {
+          "label": "Samenvatting",
+          "help": "De korte samenvatting die lezers openen vanaf de berichtpagina."
+        },
+        "seo": {
+          "label": "Zoeken en delen"
+        }
+      }
+    },
+    "pageHeadingBlock": {
+      "title": "Kopblok",
+      "fields": {
+        "heading": {
+          "label": "Kop",
+          "help": "De hoofdkop die lezers zien."
+        },
+        "supportingText": {
+          "label": "Ondersteunende tekst",
+          "help": "Een optionele regel onder de kop."
+        }
+      }
+    },
+    "postTakeaways": {
+      "title": "Samenvatting",
+      "fields": {
+        "summary": {
+          "label": "Inhoud",
+          "help": "Lezers zien precies dit. Schrijf het als lopende tekst en gebruik alleen een lijst waar het bericht iets opsomt."
+        },
+        "generatedAt": {
+          "label": "Gemaakt op"
+        },
+        "model": {
+          "label": "Model"
+        }
+      }
+    },
+    "seo": {
+      "title": "Zoeken en delen",
+      "fields": {
+        "metaTitle": {
+          "label": "Zoektitel",
+          "help": "De titel in zoekresultaten en browsertabbladen."
+        },
+        "metaDescription": {
+          "label": "Zoekomschrijving",
+          "help": "De samenvatting onder de titel in zoekresultaten. Mik op een of twee zinnen."
+        },
+        "openGraph": {
+          "label": "Voorbeeld bij delen"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Voorbeeld bij delen",
+      "fields": {
+        "ogTitle": {
+          "label": "Titel bij delen",
+          "help": "De titel als de pagina op sociale media wordt gedeeld."
+        },
+        "ogDescription": {
+          "label": "Omschrijving bij delen",
+          "help": "De omschrijving als de pagina op sociale media wordt gedeeld."
+        },
+        "ogImage": {
+          "label": "Afbeelding bij delen",
+          "help": "De afbeelding als de pagina wordt gedeeld. 1200×630 px werkt het best."
         }
       }
     },

@@ -15,8 +15,11 @@ const toMoment = (text: string): TMaybeUndefined<Date> => {
   return Number.isNaN(moment.getTime()) ? undefined : moment;
 };
 
+export const storedMoment = (value: unknown): TMaybeUndefined<Date> =>
+  isString(value) ? toMoment(value) : undefined;
+
 export const toLocalDateTime = (value: unknown): TLocalDateTime => {
-  const moment = isString(value) ? toMoment(value) : undefined;
+  const moment = storedMoment(value);
 
   if (!moment) {
     return EMPTY_LOCAL_DATE_TIME;

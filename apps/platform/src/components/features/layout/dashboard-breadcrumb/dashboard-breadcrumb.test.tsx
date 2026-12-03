@@ -123,4 +123,19 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
     );
     expect(topicsItem).toBeVisible();
   });
+
+  it('names a sidebar content section on its own, without More', () => {
+    vi.mocked(usePathname).mockReturnValueOnce(
+      adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+    );
+    setup();
+
+    const postsItem = screen.getByText(
+      messages.contentEditor.sections.posts.name,
+    );
+    const moreItem = screen.queryByText(more);
+
+    expect(postsItem).toBeVisible();
+    expect(moreItem).not.toBeInTheDocument();
+  });
 });

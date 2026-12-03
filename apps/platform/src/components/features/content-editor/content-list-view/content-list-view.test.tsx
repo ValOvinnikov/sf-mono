@@ -1,4 +1,7 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import {
+  CONTENT_DOCUMENT_STATUS,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_STATUS,
@@ -8,7 +11,9 @@ import { duplicateContentDocumentAction } from '@platform/server/content/duplica
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
+  MOCK_UNTITLED_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
+  MOCK_SCHEDULED_AT,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_LIST_PATH,
@@ -24,7 +29,8 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
@@ -46,6 +52,7 @@ const MOCK_TESTIMONIAL_TYPE = 'block_testimonial';
 const MOCK_LINKS_NAME = tEditor('sections.links.name');
 const MOCK_NEW_LINK = tEditor('sections.links.newAction');
 const MOCK_NEW_HREF = mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID);
+const MOCK_TOPIC_TITLE = 'Field notes';
 
 const setup = customRender(ContentListView, {
   target: mockContentListTarget(),
@@ -153,9 +160,7 @@ describe(`<${ContentListView.name}/>`, () => {
       }),
     });
     const title = screen.getByRole('link', {
-      name: tEditor('untitled', {
-        type: makeEnTranslator('contentModel')(`${MOCK_LINK_TYPE_NAME}.title`),
-      }),
+      name: MOCK_UNTITLED_LINK_TITLE,
     });
 
     expect(title).toBeInTheDocument();
@@ -250,6 +255,59 @@ describe(`<${ContentListView.name}/>`, () => {
         CONTENT_SECTION.REUSABLE_BLOCKS,
         MOCK_TESTIMONIAL_TYPE,
       );
+    });
+  });
+
+  describe('for posts', () => {
+    beforeEach(() => {
+      setup({
+        target: mockContentListTarget({ section: CONTENT_SECTION.POSTS }),
+        list: mockContentListPage({
+          rows: [
+            mockContentListEntry({
+              type: POST_PAGE_TYPE,
+              status: CONTENT_DOCUMENT_STATUS.SCHEDULED,
+              publishedAt: MOCK_SCHEDULED_AT,
+              topicTitle: MOCK_TOPIC_TITLE,
+            }),
+            mockContentListEntry({
+              id: STARTER_DOCUMENT_IDS.BLOG_HERO,
+              type: POST_PAGE_TYPE,
+              title: undefined,
+            }),
+          ],
+        }),
+      });
+    });
+
+    it('shows each post’s topic, and None yet without one', () => {
+      const topic = screen.getByText(MOCK_TOPIC_TITLE);
+      const noTopic = screen.getByText(t('noTopic'));
+
+      expect(topic).toBeInTheDocument();
+      expect(noTopic).toBeInTheDocument();
+    });
+
+    it('dates a scheduled post in its status', () => {
+      const scheduled = screen.getByText('Scheduled · Dec 4');
+
+      expect(scheduled).toBeInTheDocument();
+    });
+
+    it('marks starter content as a sample and names an untitled post', () => {
+      const untitled = screen.getByRole('link', { name: 'Untitled post' });
+      const sample = screen.getByText(t('sample'));
+
+      expect(untitled).toBeInTheDocument();
+      expect(sample).toBeInTheDocument();
+    });
+
+    it('offers the Scheduled filter after Changed', () => {
+      const scheduled = screen.getByRole('button', {
+        name: t(`status.${CONTENT_LIST_STATUS.SCHEDULED}`, { count: 0 }),
+      });
+
+      expect(scheduled).toBeInTheDocument();
     });
   });
 });

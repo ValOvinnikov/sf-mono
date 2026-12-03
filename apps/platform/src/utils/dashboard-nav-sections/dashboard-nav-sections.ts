@@ -2,7 +2,6 @@ import type {
   TSidebarNavItem,
   TSidebarNavSection,
 } from '@platform/components/features/layout/sidebar';
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { billingNavItem } from '@platform/utils/billing-nav-item/billing-nav-item';
 import {
   configurationNavItems,
@@ -34,7 +33,7 @@ export const dashboardNavSections = (
     signIn: adminRoutes.dashboardSignIn(),
     email: adminRoutes.dashboardEmail(),
     studio: adminRoutes.dashboardStudio(),
-    contentMore: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    content: adminRoutes.dashboardContent,
     subscribers: adminRoutes.dashboardSubscribers(),
   };
 

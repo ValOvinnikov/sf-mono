@@ -1,4 +1,9 @@
-import { FIELD_KIND, PERSON_TYPE } from '@shinefold/config/constants';
+import { ICONS } from '@shinefold/config';
+import {
+  FIELD_KIND,
+  PERSON_TYPE,
+  POST_PAGE_TYPE,
+} from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
@@ -6,6 +11,7 @@ import { MEMBERSHIP_ROLE, type TMembershipRole } from '@shinefold/db/constants';
 export const CONTENT_SEGMENT = 'content';
 
 export const CONTENT_SECTION = {
+  POSTS: 'posts',
   MORE: 'more',
   TOPICS: 'topics',
   TAGS: 'tags',
@@ -28,6 +34,10 @@ export const MORE_CONTENT_SECTIONS = [
   CONTENT_SECTION.TRASH,
 ] as const satisfies readonly TContentSection[];
 
+export const CONTENT_NAV_SECTIONS = [
+  { section: CONTENT_SECTION.POSTS, icon: ICONS.PEN },
+] as const;
+
 export const CONTENT_EDITOR_ROLES: readonly TMembershipRole[] = [
   MEMBERSHIP_ROLE.OWNER,
   MEMBERSHIP_ROLE.EDITOR,
@@ -43,6 +53,7 @@ export const CONTENT_DOCUMENT_STATUS = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',
   CHANGED: 'CHANGED',
+  SCHEDULED: 'SCHEDULED',
 } as const;
 
 export type TContentDocumentStatus = TValueOf<typeof CONTENT_DOCUMENT_STATUS>;
@@ -76,6 +87,10 @@ type TContentSectionEditor = {
 };
 
 export const CONTENT_SECTION_EDITORS = {
+  [CONTENT_SECTION.POSTS]: {
+    types: [POST_PAGE_TYPE],
+    view: CONTENT_EDITOR_VIEW.STANDARD,
+  },
   [CONTENT_SECTION.TOPICS]: {
     types: ['blog_topic'],
     view: CONTENT_EDITOR_VIEW.STANDARD,

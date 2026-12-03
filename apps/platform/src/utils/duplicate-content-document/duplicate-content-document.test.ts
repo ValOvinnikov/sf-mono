@@ -1,10 +1,16 @@
+import { POST_PUBLISHED_AT_FIELD } from '@platform/constants/content-type-values';
 import {
   MOCK_LINK_TITLE,
+  MOCK_SCHEDULED_AT,
   mockLinkDocument,
+  mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_COPY_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { SLUG_FIELD } from '@shinefold/config/content-model';
+import {
+  POST_TAKEAWAYS_FIELD,
+  SLUG_FIELD,
+} from '@shinefold/config/content-model';
 
 import { duplicateContentDocument } from './duplicate-content-document';
 
@@ -30,5 +36,21 @@ describe(duplicateContentDocument, () => {
 
     expect(copy).not.toHaveProperty(SLUG_FIELD);
     expect(copy.title).toBe(MOCK_LINK_TITLE);
+  });
+
+  it('clears a post’s publish date and summary, keeping the rest', () => {
+    const copy = duplicateContentDocument(
+      {
+        ...mockPostDocument(),
+        [POST_PUBLISHED_AT_FIELD]: MOCK_SCHEDULED_AT.toISOString(),
+        [POST_TAKEAWAYS_FIELD]: { summary: [] },
+      },
+      MOCK_COPY_DOCUMENT_ID,
+    );
+
+    expect(copy).toEqual({
+      ...mockPostDocument(),
+      _id: MOCK_COPY_DOCUMENT_ID,
+    });
   });
 });

@@ -276,6 +276,9 @@
     "collapsedStatusTooltip": "{label} · {status}",
     "supportSectionLabel": "Soporte",
     "help": "Ayuda",
+    "contentSections": {
+      "posts": "Entradas"
+    },
     "contentMore": "Más"
   },
   "navItemContent": {
@@ -3107,6 +3110,14 @@
   "contentEditor": {
     "moreTitle": "Más contenido",
     "sections": {
+      "posts": {
+        "name": "Entradas",
+        "description": "Todo lo de tu blog, lo más reciente primero.",
+        "newAction": "Nueva entrada",
+        "empty": "Aún no hay entradas.",
+        "noMatches": "Ninguna entrada coincide con «{search}».",
+        "noFilterMatches": "Ninguna entrada coincide con este filtro."
+      },
       "topics": {
         "name": "Temas",
         "description": "Agrupa las entradas por tema.",
@@ -3156,12 +3167,14 @@
         "description": "Elementos eliminados, se conservan 30 días."
       }
     },
-    "untitled": "{type} sin título",
+    "untitled": "{typeName, select, page_post {Entrada sin título} other {{type} sin título}}",
     "status": {
       "DRAFT": "Borrador",
       "PUBLISHED": "Publicado",
-      "CHANGED": "Modificado"
+      "CHANGED": "Modificado",
+      "SCHEDULED": "Programada"
     },
+    "scheduledOn": "Programada · {date}",
     "saveStatus": {
       "UNSAVED": "Cambios sin guardar",
       "SAVING": "Guardando…",
@@ -3176,11 +3189,15 @@
       "ALL": "Todos {count}",
       "PUBLISHED": "Publicados {count}",
       "DRAFT": "Borradores {count}",
-      "CHANGED": "Modificados {count}"
+      "CHANGED": "Modificados {count}",
+      "SCHEDULED": "Programadas {count}"
     },
     "columnTitle": "Título",
     "columnStatus": "Estado",
     "columnKind": "Tipo",
+    "columnTopic": "Tema",
+    "noTopic": "Ninguno aún",
+    "sample": "Ejemplo",
     "columnLanguages": "Idiomas",
     "columnUpdated": "Actualizado",
     "columnActions": "Acciones",
@@ -3537,6 +3554,144 @@
         "supportingText": {
           "label": "Texto de apoyo",
           "help": "Una línea opcional bajo el encabezado."
+        }
+      }
+    },
+    "page_post": {
+      "title": "Entrada",
+      "fields": {
+        "language": {
+          "label": "Idioma",
+          "options": {
+            "EN": "Inglés",
+            "NL": "Neerlandés",
+            "FR": "Francés",
+            "DE": "Alemán",
+            "ES": "Español"
+          }
+        },
+        "title": {
+          "label": "Título"
+        },
+        "slug": {
+          "label": "Dirección",
+          "help": "Dónde vive la entrada en tu sitio, creada a partir de su título."
+        },
+        "headingBlock": {
+          "label": "Encabezado"
+        },
+        "contentAlignment": {
+          "label": "Alineación del encabezado",
+          "options": {
+            "LEFT": "Izquierda",
+            "CENTER": "Centro"
+          }
+        },
+        "heroImage": {
+          "label": "Imagen de portada",
+          "help": "Se muestra al principio de la entrada y al compartirla."
+        },
+        "content": {
+          "label": "Contenido",
+          "help": "El cuerpo de la entrada."
+        },
+        "featured": {
+          "label": "Destacada",
+          "help": "Muestra esta entrada donde tu blog destaca entradas."
+        },
+        "author": {
+          "label": "Autor",
+          "help": "La persona que escribió esta entrada."
+        },
+        "topic": {
+          "label": "Tema",
+          "help": "El tema principal en el que se archiva la entrada."
+        },
+        "tags": {
+          "label": "Etiquetas",
+          "help": "Ayudan a los lectores a encontrar entradas relacionadas."
+        },
+        "template": {
+          "label": "Plantilla"
+        },
+        "modules": {
+          "label": "Secciones después de esta entrada"
+        },
+        "publishedAt": {
+          "label": "Fecha de publicación",
+          "help": "Ordena tus entradas y es la fecha que ven los lectores."
+        },
+        "sendToSubscribers": {
+          "label": "Enviar a los suscriptores al publicar",
+          "help": "Envía esta entrada a tus suscriptores confirmados cuando se publica por primera vez. Las ediciones posteriores no la vuelven a enviar."
+        },
+        "postTakeaways": {
+          "label": "Resumen",
+          "help": "El breve resumen que los lectores abren desde la página de la entrada."
+        },
+        "seo": {
+          "label": "Búsqueda y compartir"
+        }
+      }
+    },
+    "pageHeadingBlock": {
+      "title": "Bloque de encabezado",
+      "fields": {
+        "heading": {
+          "label": "Encabezado",
+          "help": "El encabezado principal que ven los lectores."
+        },
+        "supportingText": {
+          "label": "Texto de apoyo",
+          "help": "Una línea opcional bajo el encabezado."
+        }
+      }
+    },
+    "postTakeaways": {
+      "title": "Resumen",
+      "fields": {
+        "summary": {
+          "label": "Contenido",
+          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas."
+        },
+        "generatedAt": {
+          "label": "Generado el"
+        },
+        "model": {
+          "label": "Modelo"
+        }
+      }
+    },
+    "seo": {
+      "title": "Búsqueda y compartir",
+      "fields": {
+        "metaTitle": {
+          "label": "Título en buscadores",
+          "help": "El título que aparece en los resultados de búsqueda y las pestañas del navegador."
+        },
+        "metaDescription": {
+          "label": "Descripción en buscadores",
+          "help": "El resumen bajo el título en los resultados de búsqueda. Intenta escribir una o dos frases."
+        },
+        "openGraph": {
+          "label": "Vista previa al compartir"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Vista previa al compartir",
+      "fields": {
+        "ogTitle": {
+          "label": "Título al compartir",
+          "help": "El título que aparece al compartir la página en redes sociales."
+        },
+        "ogDescription": {
+          "label": "Descripción al compartir",
+          "help": "La descripción que aparece al compartir la página en redes sociales."
+        },
+        "ogImage": {
+          "label": "Imagen al compartir",
+          "help": "La imagen que aparece al compartir la página. Lo ideal es 1200×630 px."
         }
       }
     },

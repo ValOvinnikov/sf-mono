@@ -6,4 +6,7 @@ export const untitledContentTitle = (
   tModel: TLooseTranslator,
   typeName: string,
 ) =>
-  tEditor('untitled', { type: tModel(contentModelCopy.typeTitle(typeName)) });
+  tEditor('untitled', {
+    typeName,
+    type: tModel(contentModelCopy.typeTitle(typeName)),
+  });

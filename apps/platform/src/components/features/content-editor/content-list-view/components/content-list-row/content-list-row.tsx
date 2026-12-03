@@ -3,14 +3,19 @@ import { ContentRowMenu } from '@platform/components/features/content-editor/con
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
+import { StatusBadge } from '@platform/components/shared/status-badge';
 import { TextLink } from '@platform/components/shared/text-link';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
+import { STARTER_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+
+import { contentListRowVariants } from './content-list-row-variants';
 
 export type TContentListRowProps = {
   row: TContentListRow;
@@ -20,21 +25,46 @@ export type TContentListRowProps = {
 export const ContentListRow = ({ row, target }: TContentListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
-  const { id, type, title, status, languages, updatedAt, href } = row;
+  const {
+    id,
+    type,
+    title,
+    status,
+    languages,
+    updatedAt,
+    href,
+    publishedAt,
+    topicTitle,
+  } = row;
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
+  const hasTopic = target.section === CONTENT_SECTION.POSTS;
+  const isSample = id.startsWith(STARTER_DOCUMENT_ID_PREFIX);
+  const { title: titleClass, muted } = contentListRowVariants();
 
   return (
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
-        <TextLink href={href}>{shownTitle}</TextLink>
+        <span className={titleClass()}>
+          <TextLink href={href}>
+            {title ?? <span className={muted()}>{shownTitle}</span>}
+          </TextLink>
+          {isSample && (
+            <StatusBadge tone={BADGE_TONE.BRAND}>{t('sample')}</StatusBadge>
+          )}
+        </span>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>
-        <ContentStatusBadge status={status} />
+        <ContentStatusBadge status={status} publishedAt={publishedAt} />
       </DataTableShell.Cell>
       {hasKind && (
         <DataTableShell.Cell column={CONTENT_LIST_COLUMN.KIND}>
           {t(`kinds.${type}`)}
+        </DataTableShell.Cell>
+      )}
+      {hasTopic && (
+        <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TOPIC}>
+          {topicTitle ?? <span className={muted()}>{t('noTopic')}</span>}
         </DataTableShell.Cell>
       )}
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.LANGUAGES}>

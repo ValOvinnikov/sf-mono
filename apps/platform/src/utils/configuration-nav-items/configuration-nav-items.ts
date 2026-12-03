@@ -1,4 +1,5 @@
 import type { TSidebarNavItem } from '@platform/components/features/layout/sidebar';
+import type { TContentSection } from '@platform/constants/content-editor';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type {
   TPlanPage,
@@ -16,7 +17,7 @@ export type TTenantNavHrefs = {
   signIn: string;
   email: string;
   studio: string;
-  contentMore: string;
+  content: (section: TContentSection) => string;
   subscribers?: string;
 };
 

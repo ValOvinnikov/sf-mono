@@ -9,6 +9,7 @@ import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
   buildNewDocument,
   findContentType,
+  LANGUAGE_FIELD,
 } from '@shinefold/config/content-model';
 
 import {
@@ -40,14 +41,18 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: async (id) => ({
-      ...buildNewDocument(
-        type,
-        await buildContentModelContext(context.tenant),
-        findContentType,
-      ),
-      _type: type.name,
-      _id: id,
-    }),
+    buildDocument: async (id) => {
+      const modelContext = await buildContentModelContext(context.tenant);
+      const hasLanguage = type.fields.some(
+        ({ name }) => name === LANGUAGE_FIELD,
+      );
+
+      return {
+        ...buildNewDocument(type, modelContext, findContentType),
+        ...(hasLanguage && { [LANGUAGE_FIELD]: modelContext.defaultLanguage }),
+        _type: type.name,
+        _id: id,
+      };
+    },
   });
 };

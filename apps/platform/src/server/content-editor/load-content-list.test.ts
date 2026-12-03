@@ -1,3 +1,4 @@
+import { CONTENT_LIST_VALUES_BY_TYPE } from '@platform/constants/content-type-values';
 import {
   MOCK_LINK_TYPE_NAME,
   mockContentListRow,
@@ -46,7 +47,7 @@ describe(loadContentList, () => {
     ).toHaveBeenCalledExactlyOnceWith(
       TENANT.id,
       { [MOCK_LINK_TYPE_NAME]: TITLE_FIELD },
-      {},
+      CONTENT_LIST_VALUES_BY_TYPE,
       { defaultLanguage: TENANT.locale, languages: MOCK_LIVE_LANGUAGES },
     );
     expect(list.rows).toEqual([
