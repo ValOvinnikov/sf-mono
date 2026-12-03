@@ -17974,6 +17974,14 @@
         "file": "apps/web/src/constants/smoke-env.ts"
       }
     ],
+    "SMOKE_POSTGRES_URL": [
+      {
+        "ref": "SMOKE_ENV.SMOKE_POSTGRES_URL",
+        "scope": "app:web",
+        "from": "@web/constants/smoke-env",
+        "file": "apps/web/src/constants/smoke-env.ts"
+      }
+    ],
     "SMOKE_READER_SESSION_TOKEN": [
       {
         "ref": "SMOKE_ENV.SMOKE_READER_SESSION_TOKEN",

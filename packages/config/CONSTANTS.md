@@ -1394,7 +1394,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@web/constants/smoke-env` — `apps/web/src/constants/smoke-env.ts`
 
-- **SMOKE_ENV**: `SMOKE_URL`, `SMOKE_FREE_URL`, `SMOKE_READER_SESSION_TOKEN`, `SMOKE_SITE_URLS`, `VERCEL_AUTOMATION_BYPASS_SECRET`
+- **SMOKE_ENV**: `SMOKE_URL`, `SMOKE_FREE_URL`, `SMOKE_POSTGRES_URL`, `SMOKE_READER_SESSION_TOKEN`, `SMOKE_SITE_URLS`, `VERCEL_AUTOMATION_BYPASS_SECRET`
 
 ### `@web/constants/stats` — `apps/web/src/constants/stats.ts`
 
