@@ -31,7 +31,7 @@ import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
-export type TContentEditorBack = {
+type TContentEditorBack = {
   href: string;
   label: string;
 };
