@@ -16,7 +16,7 @@ import { useToast } from '@platform/context/toast-provider';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { ICONS, isOutcomeSuccess } from '@shinefold/config';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 

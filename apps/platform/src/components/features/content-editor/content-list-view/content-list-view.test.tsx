@@ -35,7 +35,6 @@ import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-tit
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
-import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { DAY_MONTH_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -101,8 +100,7 @@ describe(`<${ContentListView.name}/>`, () => {
 
   beforeEach(() => {
     user = userEvent.setup();
-    push = mockLocaleRouter().push;
-    refresh = mockRouterRefresh();
+    ({ push, refresh } = mockLocaleRouter());
     vi.mocked(moveContentDocumentToTrashAction).mockResolvedValue(
       MOCK_TRASH_SUCCESS,
     );

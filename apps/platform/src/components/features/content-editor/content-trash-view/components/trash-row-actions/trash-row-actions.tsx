@@ -9,7 +9,7 @@ import { deleteContentDocumentForeverAction } from '@platform/server/content/del
 import { restoreContentDocumentAction } from '@platform/server/content/restore-content-document-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeSuccess, SIZE } from '@shinefold/config';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';

@@ -6,7 +6,7 @@ import { useToast } from '@platform/context/toast-provider';
 import { emptyContentTrashAction } from '@platform/server/content/empty-content-trash-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeSuccess, SIZE } from '@shinefold/config';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
