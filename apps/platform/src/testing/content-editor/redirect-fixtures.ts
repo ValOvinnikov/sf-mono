@@ -8,6 +8,7 @@ import {
   REDIRECT_IS_AUTOMATIC_FIELD,
   REDIRECT_IS_PREFIX_FIELD,
   REDIRECT_SOURCE_FIELD,
+  REDIRECT_STATUS_FIELD,
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 
@@ -24,7 +25,7 @@ export const mockRedirectValues = (
   [REDIRECT_SOURCE_FIELD]: MOCK_REDIRECT_SOURCE,
   [REDIRECT_DESTINATION_FIELD]: MOCK_REDIRECT_DESTINATION,
   [REDIRECT_IS_PREFIX_FIELD]: false,
-  status: REDIRECT_STATUS.PERMANENT,
+  [REDIRECT_STATUS_FIELD]: REDIRECT_STATUS.PERMANENT,
   ...overrides,
 });
 

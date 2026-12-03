@@ -4,9 +4,10 @@ import {
   type TRedirectStatus,
 } from '@shinefold/config/constants';
 import {
+  isAutomaticRedirectDocument,
   REDIRECT_DESTINATION_FIELD,
-  REDIRECT_IS_AUTOMATIC_FIELD,
   REDIRECT_IS_PREFIX_FIELD,
+  REDIRECT_STATUS_FIELD,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
@@ -21,7 +22,7 @@ export type TRedirectListEntry = {
 export const toRedirectListEntry = ({
   values = {},
 }: Pick<TContentListRow, 'values'>): TRedirectListEntry => {
-  const { status } = values;
+  const status = values[REDIRECT_STATUS_FIELD];
   const to = values[REDIRECT_DESTINATION_FIELD];
 
   return {
@@ -31,6 +32,6 @@ export const toRedirectListEntry = ({
       status === REDIRECT_STATUS.TEMPORARY
         ? REDIRECT_STATUS.TEMPORARY
         : REDIRECT_STATUS.PERMANENT,
-    isAutomatic: values[REDIRECT_IS_AUTOMATIC_FIELD] === true,
+    isAutomatic: isAutomaticRedirectDocument(values),
   };
 };

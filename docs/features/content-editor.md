@@ -16,7 +16,6 @@ code:
   - apps/platform/src/constants/content-list.ts
   - apps/platform/src/utils/duplicate-content-document/**
   - apps/platform/src/utils/redirect-list-entry/**
-  - apps/platform/src/utils/automatic-redirect/**
   - apps/platform/src/components/shared/list-search/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**

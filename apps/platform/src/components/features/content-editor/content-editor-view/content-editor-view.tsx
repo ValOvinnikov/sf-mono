@@ -17,9 +17,11 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
-import { isAutomaticRedirectDocument } from '@platform/utils/automatic-redirect/automatic-redirect';
 import { ALERT_TYPE } from '@shinefold/config/constants';
-import type { TContentModelContext } from '@shinefold/config/content-model';
+import {
+  isAutomaticRedirectDocument,
+  type TContentModelContext,
+} from '@shinefold/config/content-model';
 import type {
   TContentDocument,
   TMaybeUndefined,

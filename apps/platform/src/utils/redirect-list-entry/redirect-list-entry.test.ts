@@ -7,6 +7,7 @@ import {
   REDIRECT_DESTINATION_FIELD,
   REDIRECT_IS_AUTOMATIC_FIELD,
   REDIRECT_IS_PREFIX_FIELD,
+  REDIRECT_STATUS_FIELD,
 } from '@shinefold/config/content-model';
 
 import { toRedirectListEntry } from './redirect-list-entry';
@@ -16,7 +17,7 @@ describe(toRedirectListEntry, () => {
     const entry = toRedirectListEntry({
       values: mockRedirectValues({
         [REDIRECT_IS_PREFIX_FIELD]: true,
-        status: REDIRECT_STATUS.TEMPORARY,
+        [REDIRECT_STATUS_FIELD]: REDIRECT_STATUS.TEMPORARY,
       }),
     });
 
