@@ -1,24 +1,26 @@
 'use client';
 
 import {
-  type TContentDocumentActions,
   useContentDocumentForm,
   useDocumentCrumb,
 } from '@platform/components/features/content-editor/content-document-form';
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
-import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import {
+  EditorHeaderActions,
+  type TEditorHeaderActionsProps,
+} from '@platform/components/features/content-editor/editor-header-actions';
 import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { useTranslations } from 'next-intl';
 
 type TPostEditorHeaderProps = Pick<TContentEditorViewProps, 'links'> &
-  Pick<TContentDocumentActions, 'moveToTrash'>;
+  Pick<TEditorHeaderActionsProps, 'actions'>;
 
 export const PostEditorHeader = ({
   links: { back, preview },
-  moveToTrash,
+  actions,
 }: TPostEditorHeaderProps) => {
   const t = useTranslations('postEditor');
   const { document } = useContentDocumentForm();
@@ -35,7 +37,7 @@ export const PostEditorHeader = ({
       }
       actions={
         <EditorHeaderActions
-          moveToTrash={moveToTrash}
+          actions={actions}
           listHref={back.href}
           preview={
             <OpenPreviewButton href={preview}>{t('preview')}</OpenPreviewButton>

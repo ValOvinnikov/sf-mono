@@ -3372,6 +3372,25 @@
       "moved": "Naar de Prullenbak verplaatst.",
       "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Publicatie intrekken",
+        "pending": "Bezig met intrekken…",
+        "title": "Publicatie van ‘{title}’ intrekken?",
+        "description": "Lezers zien het vanaf nu niet meer. Het blijft hier als concept.",
+        "done": "Publicatie ingetrokken.",
+        "failed": "Publicatie intrekken mislukt. Probeer het opnieuw."
+      },
+      "DISCARD": {
+        "action": "Wijzigingen verwerpen",
+        "pending": "Bezig met verwerpen…",
+        "title": "Je wijzigingen in ‘{title}’ verwerpen?",
+        "description": "Het gaat terug naar wat lezers nu zien. Dit kan niet ongedaan worden gemaakt.",
+        "done": "Wijzigingen verworpen.",
+        "failed": "Je wijzigingen verwerpen mislukt. Probeer het opnieuw.",
+        "reloadFailed": "Wijzigingen verworpen, maar de pagina kon niet opnieuw laden. Vernieuw om te zien wat lezers zien."
+      }
+    },
     "openPreview": "Voorbeeld openen"
   },
   "contentList": {

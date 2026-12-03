@@ -3372,6 +3372,25 @@
       "moved": "In den Papierkorb verschoben.",
       "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Veröffentlichung aufheben",
+        "pending": "Wird zurückgezogen…",
+        "title": "Veröffentlichung von „{title}“ aufheben?",
+        "description": "Leser sehen es ab sofort nicht mehr. Es bleibt hier als Entwurf.",
+        "done": "Veröffentlichung aufgehoben.",
+        "failed": "Veröffentlichung konnte nicht aufgehoben werden. Versuche es erneut."
+      },
+      "DISCARD": {
+        "action": "Änderungen verwerfen",
+        "pending": "Wird verworfen…",
+        "title": "Deine Änderungen an „{title}“ verwerfen?",
+        "description": "Es wird auf das zurückgesetzt, was Leser jetzt sehen. Das lässt sich nicht rückgängig machen.",
+        "done": "Änderungen verworfen.",
+        "failed": "Deine Änderungen konnten nicht verworfen werden. Versuche es erneut.",
+        "reloadFailed": "Änderungen verworfen, aber die Seite konnte nicht neu geladen werden. Aktualisiere sie, um zu sehen, was Leser sehen."
+      }
+    },
     "openPreview": "Vorschau öffnen"
   },
   "contentList": {
