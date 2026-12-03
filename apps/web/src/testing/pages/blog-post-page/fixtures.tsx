@@ -1,3 +1,4 @@
+import { RICH_TEXT_LIST } from '@shinefold/config/constants';
 import type { TPostDetail, TPostTakeaways } from '@shinefold/service';
 import { createMockFaker } from '@web/testing/mock-faker';
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
@@ -29,7 +30,10 @@ export const MOCK_POST_TAKEAWAYS: TPostTakeaways = {
   summary: [
     mockPortableTextBlock(MOCK_POST_SUMMARY_PARAGRAPH),
     ...MOCK_POST_SUMMARY_ITEMS.map((item) =>
-      mockPortableTextBlock(item, { listItem: 'bullet', level: 1 }),
+      mockPortableTextBlock(item, {
+        listItem: RICH_TEXT_LIST.BULLET,
+        level: 1,
+      }),
     ),
   ],
   generatedAt: '2026-01-16T00:00:00Z',
@@ -46,6 +50,7 @@ export const MOCK_POST_DETAIL: TPostDetail = {
   featured: false,
   body: [mockPortableTextBlock(MOCK_POST_DETAIL_BODY_TEXT)],
   postTakeaways: undefined,
+  hero: undefined,
   modules: [{ id: mockFaker.string.uuid(), type: 'module_postRelated' }],
   seo: mockSeo({
     title: MOCK_POST_TITLE,

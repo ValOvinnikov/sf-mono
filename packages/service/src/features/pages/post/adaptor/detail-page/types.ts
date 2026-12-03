@@ -1,4 +1,5 @@
 import type {
+  THeroModuleType,
   TMaybeUndefined,
   TPagePostType,
   TPortableTextBlock,
@@ -27,6 +28,7 @@ export type TPostDetail = Omit<TPostCard, 'author' | 'topic'> & {
   author: TPostDetailAuthor;
   topic: TTopic;
   tags: TTag[];
+  hero: TMaybeUndefined<TModule<THeroModuleType>>;
   modules: TModule<TPagePostType>[];
   readingTimeMinutes: number;
   translations: TPageTranslation[];

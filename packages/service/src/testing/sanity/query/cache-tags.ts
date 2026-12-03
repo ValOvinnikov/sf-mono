@@ -28,6 +28,7 @@ export const MOCK_PAGE_TOPIC_INDEX_CACHE_TAG = `${TENANT_TAG_PREFIX}page_topicIn
 export const MOCK_POSTS_CACHE_TAG = `${TENANT_TAG_PREFIX}posts`;
 export const MOCK_TAG_CACHE_TAG = `${TENANT_TAG_PREFIX}tag`;
 export const MOCK_TAGS_CACHE_TAG = `${TENANT_TAG_PREFIX}tags`;
+export const MOCK_TEMPLATE_POST_CACHE_TAG = `${TENANT_TAG_PREFIX}template_post`;
 export const MOCK_TEMPLATE_POST_INDEX_CACHE_TAG = `${TENANT_TAG_PREFIX}template_postIndex`;
 export const MOCK_TEMPLATE_TAG_CACHE_TAG = `${TENANT_TAG_PREFIX}template_tag`;
 export const MOCK_TEMPLATE_TOPIC_CACHE_TAG = `${TENANT_TAG_PREFIX}template_topic`;

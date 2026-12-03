@@ -1,5 +1,6 @@
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TTenantContentContext } from '@shinefold/service/sanity/query/query';
+import type { TPageModuleRef } from '@shinefold/service/shared/expressions/module/page-modules';
 import {
   toPaginationParams,
   type TPaginationParam,
@@ -11,7 +12,7 @@ type TPaginatedPage = {
   slug: string;
   language: TLocaleIsoCode;
   postCount: number;
-  moduleRefs: { _ref: string }[] | null;
+  moduleRefs: TPageModuleRef[];
 };
 
 export async function getPaginationParamsWithPageSizes(

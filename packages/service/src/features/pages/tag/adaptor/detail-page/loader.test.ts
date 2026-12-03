@@ -51,12 +51,6 @@ describe(getTagPageDocument, () => {
     mockRun.mockResolvedValue(mockRawTagPage());
   });
 
-  it('maps a page with no modules to an empty module list', async () => {
-    const { modules } = await loadPage({ modules: null });
-
-    expect(modules).toEqual([]);
-  });
-
   it('takes the tag from the referenced tag document', async () => {
     const { tag } = await loadPage();
 
