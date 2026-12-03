@@ -1,4 +1,5 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
+import { SUMMARY_JOINER } from '@platform/constants/summary';
 import messages from '@platform/i18n/messages/en.json';
 import { mockLocalizedString } from '@platform/testing/content-editor/fixtures';
 import {
@@ -27,6 +28,7 @@ import {
   mockPricingTier,
   mockStat,
   mockTimelineItem,
+  REPEATER,
 } from '@platform/testing/content-editor/repeater-fixtures';
 import { screen, within } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
@@ -45,19 +47,22 @@ const summaryCopy = listCopy.rowSummary;
 const { contentModel } = messages;
 const { fields: TIER_FIELDS } = contentModel.pricingTier;
 const MOCK_EURO_PRICE = '€12';
+const MOCK_FREE_PRICE = '€0';
 const pricePerPeriod = (period: string) =>
   t('sortableListField.rowSummary.pricePerPeriod', {
     price: MOCK_EURO_PRICE,
     period,
   });
 const MOCK_MONTHLY_PRICE = pricePerPeriod(summaryCopy.periods.MONTH);
-const JOINED_TIMELINE_TITLE = `${MOCK_TIMELINE_MARKER} · ${MOCK_TIMELINE_HEADING}`;
-const JOINED_STAT_TITLE = `${MOCK_STAT_VALUE} · ${MOCK_STAT_LABEL}`;
+const JOINED_TIMELINE_TITLE = [
+  MOCK_TIMELINE_MARKER,
+  MOCK_TIMELINE_HEADING,
+].join(SUMMARY_JOINER);
+const JOINED_STAT_TITLE = [MOCK_STAT_VALUE, MOCK_STAT_LABEL].join(
+  SUMMARY_JOINER,
+);
 
-const PRICING = { type: 'module_pricing', list: 'tiers' };
-const TIMELINE = { type: 'module_timeline', list: 'items' };
-const STATS = { type: 'module_stats', list: 'stats' };
-const LOGO_WALL = { type: 'module_logoWall', list: 'logos' };
+const { PRICING, TIMELINE, STATS, LOGO_WALL } = REPEATER;
 
 const mockHighlightedTier = () =>
   mockPricingTier({
@@ -98,6 +103,12 @@ describe('row summaries', () => {
         prices: [mockPricingPrice({ period: PRICE_PERIOD.YEAR })],
       }),
       [pricePerPeriod(summaryCopy.periods.YEAR)],
+    ],
+    [
+      'a free price without its period',
+      PRICING,
+      mockPricingTier({ prices: [mockPricingPrice({ amount: 0 })] }),
+      [MOCK_FREE_PRICE],
     ],
     [
       'a starting-at price with From',

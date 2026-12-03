@@ -19,12 +19,13 @@ const priceText = (
     return undefined;
   }
 
-  const price = isOneOf(values(PRICE_PERIOD), period)
-    ? t('pricePerPeriod', {
-        price: formatPrice(amount),
-        period: t(`periods.${period}`),
-      })
-    : formatPrice(amount);
+  const price =
+    amount > 0 && isOneOf(values(PRICE_PERIOD), period)
+      ? t('pricePerPeriod', {
+          price: formatPrice(amount),
+          period: t(`periods.${period}`),
+        })
+      : formatPrice(amount);
 
   return isStartingAt === true ? t('startingAt', { price }) : price;
 };

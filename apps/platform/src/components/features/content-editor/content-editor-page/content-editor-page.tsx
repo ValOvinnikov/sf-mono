@@ -51,8 +51,7 @@ export const ContentEditorPage = async ({
       status={status}
       context={context}
       references={{ tenantId: id, documents: referencedDocuments }}
-      siteAddress={primaryDomain}
-      siteCurrency={siteCurrency}
+      site={{ address: primaryDomain, currency: siteCurrency }}
       archivedAt={archivedAt}
       saveDraft={saveContentDraftAction.bind(null, id, section, documentId)}
     />

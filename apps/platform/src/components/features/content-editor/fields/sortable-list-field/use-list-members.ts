@@ -49,8 +49,13 @@ export const useListMembers = ({
   const t = useTranslations('contentModel');
   const tSummary = useTranslations('sortableListField.rowSummary');
   const format = useFormatter();
-  const { context, language, siteCurrency, problems, revealProblemsUnder } =
-    useContentDocumentForm();
+  const {
+    context,
+    language,
+    site: { currency },
+    problems,
+    revealProblemsUnder,
+  } = useContentDocumentForm();
   const stored = readMembers(value).map(readObject);
   const scope = { t, language, listCopyKey };
   const summaryScope = {
@@ -58,8 +63,8 @@ export const useListMembers = ({
     t: tSummary,
     formatPrice: (amount: number) =>
       format.number(amount, {
-        style: siteCurrency ? 'currency' : 'decimal',
-        currency: siteCurrency,
+        style: currency ? 'currency' : 'decimal',
+        currency,
         trailingZeroDisplay: 'stripIfInteger',
       }),
   };

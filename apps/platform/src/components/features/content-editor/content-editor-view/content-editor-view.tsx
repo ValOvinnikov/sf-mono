@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
+  type TContentEditorSite,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
@@ -16,7 +17,6 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
-import type { TCurrency } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
@@ -33,8 +33,7 @@ export type TContentEditorViewProps = {
   status: TContentDocumentStatus;
   context: TContentModelContext;
   references: TContentReferences;
-  siteAddress: string;
-  siteCurrency: TMaybeUndefined<TCurrency>;
+  site: TContentEditorSite;
   archivedAt: TMaybeUndefined<Date>;
 };
 
@@ -45,8 +44,7 @@ export const ContentEditorView = ({
   status,
   context,
   references,
-  siteAddress,
-  siteCurrency,
+  site,
   archivedAt,
 }: TContentEditorViewProps) => {
   const archivedNoticeId = useId();
@@ -59,8 +57,7 @@ export const ContentEditorView = ({
       saveDraft={saveDraft}
       context={context}
       references={references}
-      siteAddress={siteAddress}
-      siteCurrency={siteCurrency}
+      site={site}
       archivedNoticeId={archivedAt ? archivedNoticeId : undefined}
     >
       <PageStack className={root()}>

@@ -39,8 +39,7 @@ export const renderInContentDocumentForm = (
       saveDraft={saveDraft}
       context={MOCK_CONTENT_MODEL_CONTEXT}
       references={references}
-      siteAddress={MOCK_TENANT_DOMAIN}
-      siteCurrency={siteCurrency}
+      site={{ address: MOCK_TENANT_DOMAIN, currency: siteCurrency }}
       archivedNoticeId={archivedNoticeId}
     >
       {ui}

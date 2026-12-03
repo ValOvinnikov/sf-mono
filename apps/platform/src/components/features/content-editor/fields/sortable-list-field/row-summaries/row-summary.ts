@@ -1,10 +1,9 @@
+import { SUMMARY_JOINER } from '@platform/constants/summary';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import type { useTranslations } from 'next-intl';
-
-const ROW_TITLE_SEPARATOR = ' · ';
 
 export type TRowSummaryScope = {
   language: TLocaleIsoCode;
@@ -28,5 +27,5 @@ export const joinRowTitle = (
 ): TMaybeUndefined<string> => {
   const filled = parts.filter(hasLength);
 
-  return hasLength(filled) ? filled.join(ROW_TITLE_SEPARATOR) : undefined;
+  return hasLength(filled) ? filled.join(SUMMARY_JOINER) : undefined;
 };

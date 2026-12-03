@@ -36,14 +36,18 @@ export type TContentReferences = {
   documents: TReferencedDocuments;
 };
 
+export type TContentEditorSite = {
+  address: string;
+  currency: TMaybeUndefined<TCurrency>;
+};
+
 type TContentDocumentFormContext = {
   document: TContentDocument;
   references: TContentReferences;
   rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
-  siteAddress: string;
-  siteCurrency: TMaybeUndefined<TCurrency>;
+  site: TContentEditorSite;
   problems: readonly TContentProblem[];
   archivedNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
@@ -62,8 +66,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
   saveDraft: TSaveContentDraft;
   context: TContentModelContext;
   references: TContentReferences;
-  siteAddress: string;
-  siteCurrency: TMaybeUndefined<TCurrency>;
+  site: TContentEditorSite;
   archivedNoticeId?: string;
 };
 
@@ -73,8 +76,7 @@ export const ContentDocumentFormProvider = ({
   saveDraft,
   context,
   references: { tenantId, documents: initialReferences },
-  siteAddress,
-  siteCurrency,
+  site,
   archivedNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
@@ -112,8 +114,7 @@ export const ContentDocumentFormProvider = ({
       })),
     context,
     language,
-    siteAddress,
-    siteCurrency,
+    site,
     problems,
     archivedNoticeId,
     setFieldValue: (steps, fieldValue) => {

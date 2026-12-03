@@ -23,6 +23,13 @@ export const MOCK_STAT_VALUE = '98%';
 export const MOCK_STAT_LABEL = repeaterFaker.lorem.word();
 export const MOCK_LOGO_NAME = repeaterFaker.company.name();
 
+export const REPEATER = {
+  PRICING: { type: 'module_pricing', list: 'tiers' },
+  TIMELINE: { type: 'module_timeline', list: 'items' },
+  STATS: { type: 'module_stats', list: 'stats' },
+  LOGO_WALL: { type: 'module_logoWall', list: 'logos' },
+} as const;
+
 const member = (type: string, fields: TContentValue): TContentValue => ({
   _key: repeaterFaker.string.alphanumeric(12),
   _type: type,
@@ -62,7 +69,7 @@ export const mockStat = (overrides: TContentValue = {}) =>
 
 export const mockLogoItem = (overrides: TContentValue = {}) =>
   member('logoItem', {
-    name: mockLocalizedString(MOCK_LOGO_NAME),
+    name: MOCK_LOGO_NAME,
     ...overrides,
   });
 

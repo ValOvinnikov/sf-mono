@@ -4,6 +4,7 @@ import en from '@platform/i18n/messages/en.json';
 import es from '@platform/i18n/messages/es.json';
 import fr from '@platform/i18n/messages/fr.json';
 import nl from '@platform/i18n/messages/nl.json';
+import { REPEATER } from '@platform/testing/content-editor/repeater-fixtures';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
 import { referenceTargetTypes } from '@platform/utils/reference-targets/reference-targets';
 import {
@@ -16,8 +17,8 @@ import {
   findContentType,
   type TNamedField,
 } from '@shinefold/config/content-model';
-import { isString } from '@shinefold/utils/primitives';
-import { entries, flatMap, unique, values } from 'remeda';
+import { isPlainObject, isString } from '@shinefold/utils/primitives';
+import { flatMap, unique, values } from 'remeda';
 
 import { contentFieldCopyKey, contentModelCopy } from './content-model-copy';
 
@@ -77,13 +78,6 @@ const typeKeys = (typeName: string): string[] => {
   ];
 };
 
-const REPEATER_LISTS = {
-  module_pricing: 'tiers',
-  module_timeline: 'items',
-  module_stats: 'stats',
-  module_logoWall: 'logos',
-};
-
 const repeaterKeys = (moduleType: string, listName: string): string[] => {
   const type = findContentType(moduleType);
   const list =
@@ -101,9 +95,7 @@ const REQUIRED_KEYS = unique([
   ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
     types.flatMap(typeKeys),
   ),
-  ...entries(REPEATER_LISTS).flatMap(([moduleType, listName]) =>
-    repeaterKeys(moduleType, listName),
-  ),
+  ...values(REPEATER).flatMap(({ type, list }) => repeaterKeys(type, list)),
   ...flatMap(values(CONTENT_SECTION_EDITORS), ({ types }) =>
     types.flatMap(referenceTargetTypes).map(contentModelCopy.typeTitle),
   ),
@@ -114,10 +106,7 @@ const readKey = (catalogue: unknown, key: string): unknown =>
   key
     .split('.')
     .reduce<unknown>(
-      (node, segment) =>
-        node && typeof node === 'object'
-          ? (node as Record<string, unknown>)[segment]
-          : undefined,
+      (node, segment) => (isPlainObject(node) ? node[segment] : undefined),
       catalogue,
     );
 
