@@ -66,6 +66,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       full: ${{ steps.filter.outputs.full }}
+      test-full: ${{ steps.filter.outputs.test-full }}
       studio: ${{ steps.filter.outputs.studio }}
       env-presence: ${{ steps.filter.outputs.env-presence }}
       scripts: ${{ steps.filter.outputs.scripts }}
@@ -91,6 +92,9 @@ jobs:
       # `full` mirrors turbo.json's globalDependencies plus the root manifests:
       # any of them changing drops `--affected`, so turbo's own detection is
       # not the only thing standing between a root change and a skipped task.
+      # `test-full` adds what Vitest's import graph cannot see — a workspace
+      # manifest, tsconfig, vitest config, setup file or `__mocks__` file — so
+      # the Test job runs every suite rather than only the changed files' tests.
       # With `full`, no pull-request base, or when this file changes, every
       # output is set, so a gated check runs rather than skipping and reading
       # as passed.
@@ -103,6 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           full=false
+          test_full=false
           studio=false
           env_presence=false
           scripts=false
@@ -110,6 +115,7 @@ jobs:
           if [ "${FULL_GATE}" = 'true' ] || [ -z "${BASE_SHA}" ] || [ -z "${HEAD_SHA}" ]; then
             echo "::notice::Full gate or no pull-request base; setting every output."
             full=true
+            test_full=true
             studio=true
             env_presence=true
             scripts=true
@@ -120,6 +126,7 @@ jobs:
               case "${file}" in
                 .github/workflows/ci.yml)
                   full=true
+                  test_full=true
                   studio=true
                   env_presence=true
                   scripts=true
@@ -127,7 +134,12 @@ jobs:
               esac
               case "${file}" in
                 configs/* | .github/actions/setup/* | .nvmrc | pnpm-lock.yaml | turbo.json | package.json | pnpm-workspace.yaml)
-                  full=true ;;
+                  full=true
+                  test_full=true ;;
+              esac
+              case "${file}" in
+                */package.json | tsconfig*.json | */tsconfig*.json | */vitest.config.* | */vitest-setup.ts | */test-setup.ts | */src/testing/*setup.ts | */src/testing/rtl-cleanup.ts | */__mocks__/*)
+                  test_full=true ;;
               esac
               case "${file}" in
                 packages/studio/* | packages/config/* | packages/utils/* | pnpm-lock.yaml)
@@ -149,6 +161,7 @@ jobs:
           fi
           {
             echo "full=${full}"
+            echo "test-full=${test_full}"
             echo "studio=${studio}"
             echo "env-presence=${env_presence}"
             echo "scripts=${scripts}"
@@ -399,16 +412,18 @@ jobs:
 
       # Capped at two suites at a time: the default (10) oversubscribes the
       # runner and times out vitest hooks (#3364; docs/context/ci-automation.md).
+      # `--changed` narrows each affected suite to the test files whose imports
+      # reach a file changed since the base.
       - name: Test
         env:
-          FULL: ${{ needs.changes.outputs.full }}
+          TEST_FULL: ${{ needs.changes.outputs.test-full }}
           TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha }}
           TURBO_RUN_SUMMARY: 'true'
         run: |
-          if [ "${FULL}" = 'true' ]; then
+          if [ "${TEST_FULL}" = 'true' ]; then
             pnpm turbo run test --concurrency=2
           else
-            pnpm turbo run test --affected --concurrency=2
+            pnpm turbo run test --affected --concurrency=2 -- --changed "${TURBO_SCM_BASE}"
           fi
 
       - name: Turbo test hash inputs
