@@ -9,7 +9,7 @@ import type { TModule } from '@shinefold/service';
 import { PageHeading } from '@web/components/shared/page-heading';
 import { ContentModule } from '@web/modules/content/content-module';
 import { CtaModule } from '@web/modules/cta/cta-module';
-import { HeroBlogModule } from '@web/modules/hero-blog/hero-blog-module';
+import { HERO_MODULE_MAP } from '@web/modules/hero-module-map';
 import {
   renderHeroModule,
   renderModules,
@@ -25,7 +25,7 @@ type TTaxonomyIndexModuleType = TPageTagIndexType | TPageTopicIndexType;
 const TAXONOMY_INDEX_MAP: Partial<
   Record<TTaxonomyIndexModuleType, TModuleComponent>
 > = {
-  module_heroBlog: HeroBlogModule,
+  ...HERO_MODULE_MAP,
   module_taxonomyList: TaxonomyListModule,
   module_postLatest: PostLatestModule,
   module_cta: CtaModule,

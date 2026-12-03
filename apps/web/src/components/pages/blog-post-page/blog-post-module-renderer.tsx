@@ -1,9 +1,7 @@
 import type { THeroModuleType, TPagePostType } from '@shinefold/config';
 import type { TModule } from '@shinefold/service';
 import { CtaModule } from '@web/modules/cta/cta-module';
-import { HeroBlogModule } from '@web/modules/hero-blog/hero-blog-module';
-import { HeroProfileModule } from '@web/modules/hero-profile/hero-profile-module';
-import { HeroStatementModule } from '@web/modules/hero-statement/hero-statement-module';
+import { HERO_MODULE_MAP } from '@web/modules/hero-module-map';
 import {
   renderHeroModule,
   renderModules,
@@ -24,12 +22,6 @@ const BLOG_POST_MAP: Partial<Record<TPagePostType, TModuleComponent>> = {
   module_taxonomyList: TaxonomyListModule,
 };
 
-const BLOG_POST_HERO_MAP: Record<THeroModuleType, TModuleComponent> = {
-  module_heroBlog: HeroBlogModule,
-  module_heroProfile: HeroProfileModule,
-  module_heroStatement: HeroStatementModule,
-};
-
 export interface IBlogPostHeroProps {
   hero: TModule<THeroModuleType>;
 }
@@ -37,7 +29,7 @@ export interface IBlogPostHeroProps {
 export const BlogPostHero = async ({
   hero,
 }: IBlogPostHeroProps): Promise<ReactNode> =>
-  renderHeroModule({ hero, map: BLOG_POST_HERO_MAP, headingLevel: 2 });
+  renderHeroModule({ hero, map: HERO_MODULE_MAP, headingLevel: 2 });
 
 export interface IBlogPostModuleRendererProps {
   modules: TModule<TPagePostType>[];

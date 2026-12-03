@@ -2,10 +2,8 @@ import { faker } from '@faker-js/faker';
 import { SITE_MESSAGES } from '@shinefold/config';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config/constants';
 import { service } from '@shinefold/service';
-import { headingTags } from '@shinefold/ui/lib/react';
 import { errorResult, okResult } from '@shinefold/utils';
 import { POST_LOG } from '@web/constants/post';
-import type { IHeroModuleComponentProps } from '@web/modules/module-renderer';
 import { isCapabilityEnabled } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { isReaderAccountFeatureEnabled } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import {
@@ -67,14 +65,7 @@ vi.mock('@web/server/bookmarks/bookmark-actions/bookmark-actions', () => ({
 
 vi.mock('@web/server/settings-features/is-module-entitled/is-module-entitled');
 
-vi.mock('@web/modules/hero-blog/hero-blog-module', () => ({
-  HeroBlogModule: vi.fn(
-    async ({ id, headingLevel = 1 }: IHeroModuleComponentProps) => {
-      const HeadingTag = headingTags[headingLevel];
-      return <HeadingTag data-testid={MOCK_HERO_STUB_TEST_ID}>{id}</HeadingTag>;
-    },
-  ),
-}));
+vi.mock('@web/modules/hero-blog/hero-blog-module');
 
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
