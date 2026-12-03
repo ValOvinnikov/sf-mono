@@ -573,6 +573,39 @@ required check. How to run them: `docs/context/getting-started.md` §
 "Platform flow specs". The `*.smoke.spec.ts` files beside them are the
 exception: the deploy smoke jobs below run those.
 
+## Platform parity tests run in Chromium
+
+`apps/platform` has a third Vitest project, `parity`, beside `node` and
+`jsdom`: it runs `src/**/*.parity.test.tsx` in Chromium through Vitest browser
+mode on `@vitest/browser-playwright`, with `index.css` (the theme and Tailwind)
+and the Inter and JetBrains Mono faces loaded. `createParityProject` in
+`configs/vitest/preset.ts` builds it with the same plugins and aliases as the
+unit projects; it does not `extends: true`, because an extending project
+concatenates the root's `include` and setup files. The `jsdom` project
+excludes the parity glob, and `apps/platform`'s `test` script names
+`--project node --project jsdom`, so `pnpm test` never starts a browser.
+
+- **Run it:** `pnpm check:parity` from the root, or `test:parity` in
+  `apps/platform`. Not in `pnpm verify`, and no workflow runs it yet. It needs
+  no database, environment file or network, only the Chromium that
+  `pnpm exec playwright install chromium` fetches. `test:parity` passes
+  `--reporter default`, so it never overwrites the `timings.json` that
+  `check:test-budget` reads.
+- **Write one:** `renderScreen(ui, PREVIEW_DEVICE.<X>)` from
+  `src/testing/parity/render-screen.tsx` sizes the viewport to
+  `PREVIEW_DEVICE_WIDTH`/`HEIGHT` (1280×800, 390×844 for a phone) and renders
+  with the English catalogue; a missing message throws. `page.screenshot()`
+  saves under `apps/platform/.vitest/parity-screenshots/`. The setup mocks
+  `@platform/i18n/navigation` and `base-navigation`; a view's server actions
+  are mocked per file, as in its unit test.
+- **Server code:** `server-only` resolves to the preset's no-op stub, so a view
+  that imports it renders. A module that reaches a Node built-in fails the file
+  with Vite's `Module "node:<name>" has been externalized` error, naming it.
+- **A warm cache can reload once:** a new import Vite has not pre-bundled
+  re-optimises its dependencies mid-run and fails that run with
+  `Failed to fetch dynamically imported module`. Run it again; a cold cache
+  scans every test file first and does not hit it.
+
 ## The dev deploy smoke gate
 
 `deploy-development.yml`'s `Smoke staged apps` job checks what a run staged in
@@ -739,6 +772,7 @@ it would have stayed out). Before that chain,
 | **Dependency scan** (advisory)        | None — queries the OSV database over the network; run osv-scanner on `pnpm-lock.yaml` by hand to reproduce.                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Required env** (matrix, advisory)   | `pnpm check:required-env` runs the classification half locally with no credentials; the per-environment presence half reads the repository secrets and has no local mirror. Not in `pnpm verify` — not a required check. See "Required env vars" below.                                                                                                                                                                                                                                            |
 | **Contrast** (on demand)              | `pnpm --filter web storybook:build && pnpm --filter web test:contrast` — not in `pnpm verify`: the full matrix takes about half an hour on four cores. A `-g '<story id>'` filter reruns one story.                                                                                                                                                                                                                                                                                                |
+| Parity (local only)                   | `pnpm check:parity` — not in `pnpm verify` and no CI step yet; see "Platform parity tests run in Chromium" above.                                                                                                                                                                                                                                                                                                                                                                                  |
 
 The checks with no local mirror are why a local session still owns the CI
 tail once any PR is marked ready: `ci-watcher` reports them, and a red one is

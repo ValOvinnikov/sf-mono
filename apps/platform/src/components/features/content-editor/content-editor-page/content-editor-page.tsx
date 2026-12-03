@@ -18,6 +18,7 @@ import {
   contentDocumentHref,
   type TContentSectionHref,
 } from '@platform/utils/content-editor-routes/content-editor-routes';
+import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { getTranslations } from 'next-intl/server';
 
@@ -25,6 +26,7 @@ export type TContentEditorPageProps = {
   tenant: TPlatformTenant;
   section: TEditableContentSection;
   documentId: string;
+  listHref: string;
   sectionHref: TContentSectionHref;
 };
 
@@ -32,23 +34,29 @@ export const ContentEditorPage = async ({
   tenant,
   section,
   documentId,
+  listHref,
   sectionHref,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
-  const [{ loaded, referencedDocuments }, context, siteCurrency] =
-    await Promise.all([
-      loadContentEditorDocument(id, section, documentId).then(
-        async (entry) => ({
-          loaded: entry,
-          referencedDocuments: await loadReferencedDocuments(
-            tenant,
-            entry.document,
-          ),
-        }),
+  const [
+    { loaded, referencedDocuments },
+    context,
+    siteCurrency,
+    tNavSections,
+    tContentEditor,
+  ] = await Promise.all([
+    loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
+      loaded: entry,
+      referencedDocuments: await loadReferencedDocuments(
+        tenant,
+        entry.document,
       ),
-      buildContentModelContext(tenant),
-      loadSiteCurrency(id),
-    ]);
+    })),
+    buildContentModelContext(tenant),
+    loadSiteCurrency(id),
+    getTranslations('navSections'),
+    getTranslations('contentEditor'),
+  ]);
   const viewProps = {
     loaded,
     actions: {
@@ -59,16 +67,24 @@ export const ContentEditorPage = async ({
     references: { tenantId: id, documents: referencedDocuments },
     site: { address: primaryDomain, currency: siteCurrency },
     archivedAt,
+    back: {
+      href: listHref,
+      label:
+        section === CONTENT_SECTION.SITE_DETAILS
+          ? tNavSections('contentMore')
+          : contentSectionName(tContentEditor, section),
+    },
   };
 
   if (CONTENT_SECTION_EDITORS[section].view !== CONTENT_EDITOR_VIEW.PAGE) {
     return <ContentEditorView {...viewProps} />;
   }
 
-  const [{ moduleUses, pageAddresses, templateId }, t] = await Promise.all([
-    loadPageEditor(tenant, loaded.document, sectionHref),
-    getTranslations('pageEditor'),
-  ]);
+  const [{ moduleUses, pageAddresses, templateId }, tPageEditor] =
+    await Promise.all([
+      loadPageEditor(tenant, loaded.document, sectionHref),
+      getTranslations('pageEditor'),
+    ]);
 
   return (
     <PageEditorView
@@ -84,7 +100,7 @@ export const ContentEditorPage = async ({
               sectionHref(CONTENT_SECTION.TEMPLATES),
               templateId,
             )}
-            placement={t('templatePlacement')}
+            placement={tPageEditor('templatePlacement')}
           />
         )
       }
