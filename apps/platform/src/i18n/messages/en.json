@@ -474,7 +474,7 @@
   },
   "getStartedCard": {
     "title": "Get started",
-    "supportingText": "{total, plural, =2 {Two steps to a site that's yours} =4 {Four steps to a site that's yours} other {# steps to a site that's yours}}",
+    "supportingText": "{total, plural, =3 {Three steps to a site that's yours} =4 {Four steps to a site that's yours} other {# steps to a site that's yours}}",
     "doneCount": "{done} of {total} done",
     "liveTitle": "Your site is live",
     "copyAddress": "Copy address",
@@ -495,7 +495,8 @@
     "firstPostReady": "Your editor is ready",
     "openLook": "Open Look",
     "openVoice": "Open Voice",
-    "openStudio": "Open Studio"
+    "openStudio": "Open Studio",
+    "writePost": "Write a post"
   },
   "provisioningBanner": {
     "readyTitle": "Provisioned",
@@ -3373,6 +3374,25 @@
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Unpublish",
+        "pending": "Unpublishing…",
+        "title": "Unpublish “{title}”?",
+        "description": "Readers stop seeing it now. It stays here as a draft.",
+        "done": "Unpublished.",
+        "failed": "Couldn’t unpublish. Try again."
+      },
+      "DISCARD": {
+        "action": "Discard changes",
+        "pending": "Discarding…",
+        "title": "Discard your changes to “{title}”?",
+        "description": "It goes back to what readers see now. This can’t be undone.",
+        "done": "Changes discarded.",
+        "failed": "Couldn’t discard your changes. Try again.",
+        "reloadFailed": "Changes discarded, but the page couldn’t reload. Refresh to see what readers see."
+      }
+    },
     "openPreview": "Open preview"
   },
   "contentList": {
@@ -3403,6 +3423,7 @@
     "newKindLabel": "Choose what to create",
     "createFailed": "It couldn’t be created. Try again.",
     "duplicateFailed": "It couldn’t be duplicated. Try again.",
+    "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added."
@@ -3440,6 +3461,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Enter the name to show on your posts."
       }
+    },
+    "personLink": {
+      "you": "You",
+      "isMe": "This is me",
+      "notMe": "This is not me",
+      "linked": "New posts you start will be credited to {name}.",
+      "unlinked": "New posts you start will ask who you are.",
+      "changeFailed": "Who you are couldn’t be changed. Try again."
     }
   },
   "contentTrash": {
@@ -3449,6 +3478,7 @@
     "title": "Trash",
     "columnItem": "Item",
     "columnKind": "Kind",
+    "kindImage": "Image",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",

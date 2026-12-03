@@ -20,6 +20,7 @@ import type { TTenantOwnerMembership } from '@shinefold/db/queries/memberships';
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 
+import type { TFirstPostStart } from './components/get-started-card/components/write-post-button/write-post-button';
 import { GetStartedCard } from './components/get-started-card/get-started-card';
 import { MakeItYoursCard } from './components/make-it-yours-card/make-it-yours-card';
 import { SampleContentCard } from './components/sample-content-card/sample-content-card';
@@ -32,6 +33,7 @@ import { ownerHomeViewVariants } from './owner-home-view-variants';
 type TOwnerFirstRun = {
   siteSetup?: TSiteSetup;
   getStarted?: TGetStarted;
+  firstPostStart?: TFirstPostStart;
   sampleContent?: TSampleContent;
 };
 
@@ -48,7 +50,7 @@ export const OwnerHomeView = ({
   tenant,
   domainVerificationStatus,
   owner,
-  firstRun: { siteSetup, getStarted, sampleContent } = {},
+  firstRun: { siteSetup, getStarted, firstPostStart, sampleContent } = {},
   canUpgrade = false,
   usage,
 }: TOwnerHomeViewProps) => {
@@ -70,7 +72,12 @@ export const OwnerHomeView = ({
 
       {siteSetup && <SiteSetupCard siteSetup={siteSetup} />}
 
-      {getStarted && <GetStartedCard getStarted={getStarted} />}
+      {getStarted && (
+        <GetStartedCard
+          getStarted={getStarted}
+          firstPostStart={firstPostStart}
+        />
+      )}
 
       <YourSiteCard tenant={tenant} />
 

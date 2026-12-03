@@ -474,7 +474,7 @@
   },
   "getStartedCard": {
     "title": "Premiers pas",
-    "supportingText": "{total, plural, =2 {Deux étapes vers un site qui vous ressemble} =4 {Quatre étapes vers un site qui vous ressemble} other {# étapes vers un site qui vous ressemble}}",
+    "supportingText": "{total, plural, =3 {Trois étapes vers un site qui vous ressemble} =4 {Quatre étapes vers un site qui vous ressemble} other {# étapes vers un site qui vous ressemble}}",
     "doneCount": "{done} sur {total} terminées",
     "liveTitle": "Votre site est en ligne",
     "copyAddress": "Copier l’adresse",
@@ -495,7 +495,8 @@
     "firstPostReady": "Votre éditeur est prêt",
     "openLook": "Ouvrir Apparence",
     "openVoice": "Ouvrir Voix",
-    "openStudio": "Ouvrir Studio"
+    "openStudio": "Ouvrir Studio",
+    "writePost": "Écrire un article"
   },
   "provisioningBanner": {
     "readyTitle": "Provisionné",
@@ -3373,6 +3374,25 @@
       "moved": "Déplacé dans la Corbeille.",
       "deleteFailed": "Impossible de supprimer. Réessayez."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Dépublier",
+        "pending": "Dépublication…",
+        "title": "Dépublier « {title} » ?",
+        "description": "Les lecteurs ne le voient plus dès maintenant. Il reste ici en brouillon.",
+        "done": "Dépublié.",
+        "failed": "Impossible de dépublier. Réessayez."
+      },
+      "DISCARD": {
+        "action": "Annuler les modifications",
+        "pending": "Annulation…",
+        "title": "Annuler vos modifications de « {title} » ?",
+        "description": "Il revient à ce que les lecteurs voient maintenant. Cette action est irréversible.",
+        "done": "Modifications annulées.",
+        "failed": "Impossible d’annuler vos modifications. Réessayez.",
+        "reloadFailed": "Modifications annulées, mais la page n’a pas pu se recharger. Actualisez-la pour voir ce que voient les lecteurs."
+      }
+    },
     "openPreview": "Ouvrir l’aperçu"
   },
   "contentList": {
@@ -3403,6 +3423,7 @@
     "newKindLabel": "Choisir quoi créer",
     "createFailed": "La création a échoué. Réessayez.",
     "duplicateFailed": "La duplication a échoué. Réessayez.",
+    "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté."
@@ -3440,6 +3461,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Saisissez le nom à afficher sur vos articles."
       }
+    },
+    "personLink": {
+      "you": "Vous",
+      "isMe": "C’est moi",
+      "notMe": "Ce n’est pas moi",
+      "linked": "Les articles que vous commencerez seront attribués à {name}.",
+      "unlinked": "Les articles que vous commencerez vous demanderont qui vous êtes.",
+      "changeFailed": "La modification a échoué. Réessayez."
     }
   },
   "contentTrash": {
@@ -3449,6 +3478,7 @@
     "title": "Corbeille",
     "columnItem": "Élément",
     "columnKind": "Type",
+    "kindImage": "Image",
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",

@@ -450,8 +450,17 @@ No other value between those things: no `gap-5`, `gap-[18px]`, `mb-[18px]`, or
   in it (raise it if your ticket doesn't cover it), never in a copy beside it.
 - A list filter or a view switch takes `SegmentedControl`'s
   `SEGMENTED_LAYOUT.STRIP`, which stays one strip on a phone and matches a
-  search field's 40px from `lg`; a setting keeps `FIT`, `WIDE` or
-  `SINGLE_ROW`, which become tiles below `lg`.
+  search field's height from `lg`; in a bar above a preview it takes
+  `COMPACT_STRIP`. A setting keeps `FIT`, `WIDE` or `SINGLE_ROW`, which
+  become tiles below `lg`.
+- **Controls in one row share a height**, from `platform-theme.css`'s two
+  tokens: `h-platform-control` (40px from `md`, 44 below) for a text field,
+  select, `xl` button and strip; `h-platform-control-compact` (36px from
+  `md`, 44 below) for a bar above a preview or a list of sections — a
+  compact select, an `lg` button, `COMPACT_STRIP`, a preview toolbar's icon
+  controls. A strip reads its token from `lg`, keeping 44px options below. Pick the button size and
+  layout that reads the row's token; never set a pixel height on a control.
+  A control taller by design keeps its height and the row centres on it.
 - Archived tenant: `ArchivedTenantNotice` under the header. Every editing
   control takes its read-only look (`isReadOnly`), not `isDisabled`'s faint
   text; one with no read-only mode, such as `Switch`, takes `isDisabled`. Its
@@ -463,7 +472,8 @@ No other value between those things: no `gap-5`, `gap-[18px]`, `mb-[18px]`, or
   `FieldResetButton` the caller places, shown only for a customised value and
   hidden when read-only.
 - Buttons: one primary per surface; `md` by default; `sm` in `Card.Header`
-  actions and toolbars; `xs` for a field's Reset (28px from `md`, 44px below). A pending button uses `isPending` +
+  actions and toolbars; `lg` beside compact controls and `xl` beside standard
+  ones; `xs` for a field's Reset (28px from `md`, 44px below). A pending button uses `isPending` +
   `pendingLabel`. A destructive action goes through `ConfirmDialog`.
 
 ## Reusable blocks

@@ -474,7 +474,7 @@
   },
   "getStartedCard": {
     "title": "Primeros pasos",
-    "supportingText": "{total, plural, =2 {Dos pasos para un sitio que sea tuyo} =4 {Cuatro pasos para un sitio que sea tuyo} other {# pasos para un sitio que sea tuyo}}",
+    "supportingText": "{total, plural, =3 {Tres pasos para un sitio que sea tuyo} =4 {Cuatro pasos para un sitio que sea tuyo} other {# pasos para un sitio que sea tuyo}}",
     "doneCount": "{done} de {total} hechos",
     "liveTitle": "Tu sitio está en línea",
     "copyAddress": "Copiar dirección",
@@ -495,7 +495,8 @@
     "firstPostReady": "Tu editor está listo",
     "openLook": "Abrir Aspecto",
     "openVoice": "Abrir Voz",
-    "openStudio": "Abrir Studio"
+    "openStudio": "Abrir Studio",
+    "writePost": "Escribir una entrada"
   },
   "provisioningBanner": {
     "readyTitle": "Aprovisionado",
@@ -3373,6 +3374,25 @@
       "moved": "Movido a la Papelera.",
       "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Despublicar",
+        "pending": "Despublicando…",
+        "title": "¿Despublicar «{title}»?",
+        "description": "Los lectores dejan de verlo ahora. Se queda aquí como borrador.",
+        "done": "Despublicado.",
+        "failed": "No se pudo despublicar. Inténtalo de nuevo."
+      },
+      "DISCARD": {
+        "action": "Descartar cambios",
+        "pending": "Descartando…",
+        "title": "¿Descartar tus cambios en «{title}»?",
+        "description": "Vuelve a lo que los lectores ven ahora. Esto no se puede deshacer.",
+        "done": "Cambios descartados.",
+        "failed": "No se pudieron descartar tus cambios. Inténtalo de nuevo.",
+        "reloadFailed": "Cambios descartados, pero la página no se pudo recargar. Actualízala para ver lo que ven los lectores."
+      }
+    },
     "openPreview": "Abrir vista previa"
   },
   "contentList": {
@@ -3403,6 +3423,7 @@
     "newKindLabel": "Elige qué crear",
     "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
     "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada."
@@ -3440,6 +3461,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Escribe el nombre que se mostrará en tus publicaciones."
       }
+    },
+    "personLink": {
+      "you": "Tú",
+      "isMe": "Soy yo",
+      "notMe": "No soy yo",
+      "linked": "Las publicaciones que empieces se atribuirán a {name}.",
+      "unlinked": "Las publicaciones que empieces te preguntarán quién eres.",
+      "changeFailed": "No se ha podido cambiar. Inténtalo de nuevo."
     }
   },
   "contentTrash": {
@@ -3449,6 +3478,7 @@
     "title": "Papelera",
     "columnItem": "Elemento",
     "columnKind": "Tipo",
+    "kindImage": "Imagen",
     "columnDeleted": "Eliminado",
     "columnKeptFor": "Se conserva",
     "columnActions": "Acciones",

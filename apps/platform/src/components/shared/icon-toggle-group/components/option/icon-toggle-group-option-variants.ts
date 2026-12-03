@@ -4,7 +4,7 @@ import { tv } from '@platform/utils/tv/tv';
 
 export const iconToggleGroupOptionVariants = tv({
   base: [
-    'inline-flex size-11 cursor-pointer items-center justify-center md:size-7.5 pointer-coarse:size-11',
+    'inline-flex size-11 cursor-pointer items-center justify-center md:aspect-square md:h-full md:w-auto pointer-coarse:size-11',
     'rounded-platform-3 border-0 bg-transparent text-platform-muted',
     'hover:bg-platform-hover-tint hover:text-platform-text',
     'data-[pressed]:bg-platform-selected-tint data-[pressed]:text-platform-text',

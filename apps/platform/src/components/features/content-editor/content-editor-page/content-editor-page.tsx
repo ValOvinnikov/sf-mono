@@ -1,8 +1,6 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
-import { GuideCard } from '@platform/components/features/content-editor/guide-card';
-import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
+import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
-import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
@@ -10,17 +8,16 @@ import {
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
-import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
+import { discardContentChangesAction } from '@platform/server/content/discard-content-changes-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { unpublishContentAction } from '@platform/server/content/unpublish-content-action';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
-import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
-import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { getTranslations } from 'next-intl/server';
@@ -80,6 +77,15 @@ export const ContentEditorPage = async ({
         section,
         documentId,
       ),
+      revert: {
+        unpublish: unpublishContentAction.bind(null, id, section, documentId),
+        discardChanges: discardContentChangesAction.bind(
+          null,
+          id,
+          section,
+          documentId,
+        ),
+      },
     },
     setup,
     archivedAt,
@@ -104,52 +110,13 @@ export const ContentEditorPage = async ({
     return <ContentEditorView {...viewProps} />;
   }
 
-  const [
-    {
-      moduleUses,
-      pageSite,
-      guide,
-      hasTemplate,
-      templateSections,
-      siteColorMode,
-    },
-    t,
-  ] = await Promise.all([
-    loadPageEditor(tenant, loaded.document, listPath),
-    getTranslations('pageEditor'),
-  ]);
-
   return (
-    <ContentEditorView
-      {...viewProps}
-      setup={{ ...setup, site: { ...setup.site, ...pageSite } }}
-      hasPreviewPane={true}
-    >
-      <PageEditorView
-        moduleUses={moduleUses}
-        siteColorMode={siteColorMode}
-        guideCard={
-          guide && (
-            <GuideCard
-              guide={guide}
-              isTop={guide.id === documentId}
-              href={guideHref(listPath, guide.id, documentId)}
-            />
-          )
-        }
-        inPlaceActions={{
-          loadDocument: loadContentDocumentAction.bind(null, id, section),
-          saveDraft: saveContentDraftAction.bind(null, id, section),
-        }}
-        templateSections={
-          hasTemplate && (
-            <TemplateSectionsCard
-              sections={templateSections}
-              placement={t('templatePlacement')}
-            />
-          )
-        }
-      />
-    </ContentEditorView>
+    <PageEditorPage
+      tenant={tenant}
+      section={section}
+      documentId={documentId}
+      listPath={listPath}
+      viewProps={viewProps}
+    />
   );
 };

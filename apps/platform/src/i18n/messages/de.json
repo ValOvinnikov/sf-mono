@@ -474,7 +474,7 @@
   },
   "getStartedCard": {
     "title": "Erste Schritte",
-    "supportingText": "{total, plural, =2 {Zwei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
+    "supportingText": "{total, plural, =3 {Drei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
     "doneCount": "{done} von {total} erledigt",
     "liveTitle": "Ihre Website ist online",
     "copyAddress": "Adresse kopieren",
@@ -495,7 +495,8 @@
     "firstPostReady": "Ihr Editor ist bereit",
     "openLook": "Erscheinungsbild öffnen",
     "openVoice": "Tonalität öffnen",
-    "openStudio": "Studio öffnen"
+    "openStudio": "Studio öffnen",
+    "writePost": "Beitrag schreiben"
   },
   "provisioningBanner": {
     "readyTitle": "Bereitgestellt",
@@ -3373,6 +3374,25 @@
       "moved": "In den Papierkorb verschoben.",
       "deleteFailed": "Löschen fehlgeschlagen. Versuche es erneut."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Veröffentlichung aufheben",
+        "pending": "Wird zurückgezogen…",
+        "title": "Veröffentlichung von „{title}“ aufheben?",
+        "description": "Leser sehen es ab sofort nicht mehr. Es bleibt hier als Entwurf.",
+        "done": "Veröffentlichung aufgehoben.",
+        "failed": "Veröffentlichung konnte nicht aufgehoben werden. Versuche es erneut."
+      },
+      "DISCARD": {
+        "action": "Änderungen verwerfen",
+        "pending": "Wird verworfen…",
+        "title": "Deine Änderungen an „{title}“ verwerfen?",
+        "description": "Es wird auf das zurückgesetzt, was Leser jetzt sehen. Das lässt sich nicht rückgängig machen.",
+        "done": "Änderungen verworfen.",
+        "failed": "Deine Änderungen konnten nicht verworfen werden. Versuche es erneut.",
+        "reloadFailed": "Änderungen verworfen, aber die Seite konnte nicht neu geladen werden. Aktualisiere sie, um zu sehen, was Leser sehen."
+      }
+    },
     "openPreview": "Vorschau öffnen"
   },
   "contentList": {
@@ -3403,6 +3423,7 @@
     "newKindLabel": "Auswählen, was erstellt wird",
     "createFailed": "Das konnte nicht erstellt werden. Versuche es erneut.",
     "duplicateFailed": "Das konnte nicht dupliziert werden. Versuche es erneut.",
+    "startPostFailed": "Der Beitrag konnte nicht angelegt werden. Versuche es erneut.",
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden."
@@ -3440,6 +3461,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Geben Sie den Namen ein, der bei Ihren Beiträgen erscheinen soll."
       }
+    },
+    "personLink": {
+      "you": "Sie",
+      "isMe": "Das bin ich",
+      "notMe": "Das bin nicht ich",
+      "linked": "Neue Beiträge, die Sie beginnen, werden {name} zugeschrieben.",
+      "unlinked": "Bei neuen Beiträgen, die Sie beginnen, werden Sie gefragt, wer Sie sind.",
+      "changeFailed": "Das konnte nicht geändert werden. Versuchen Sie es erneut."
     }
   },
   "contentTrash": {
@@ -3449,6 +3478,7 @@
     "title": "Papierkorb",
     "columnItem": "Eintrag",
     "columnKind": "Art",
+    "kindImage": "Bild",
     "columnDeleted": "Gelöscht",
     "columnKeptFor": "Aufbewahrt für",
     "columnActions": "Aktionen",

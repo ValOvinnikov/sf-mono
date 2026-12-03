@@ -474,7 +474,7 @@
   },
   "getStartedCard": {
     "title": "Aan de slag",
-    "supportingText": "{total, plural, =2 {Twee stappen naar een site die helemaal van jou is} =4 {Vier stappen naar een site die helemaal van jou is} other {# stappen naar een site die helemaal van jou is}}",
+    "supportingText": "{total, plural, =3 {Drie stappen naar een site die helemaal van jou is} =4 {Vier stappen naar een site die helemaal van jou is} other {# stappen naar een site die helemaal van jou is}}",
     "doneCount": "{done} van {total} klaar",
     "liveTitle": "Je site is live",
     "copyAddress": "Adres kopiëren",
@@ -495,7 +495,8 @@
     "firstPostReady": "Je editor is klaar",
     "openLook": "Uiterlijk openen",
     "openVoice": "Toon openen",
-    "openStudio": "Studio openen"
+    "openStudio": "Studio openen",
+    "writePost": "Bericht schrijven"
   },
   "provisioningBanner": {
     "readyTitle": "Ingericht",
@@ -3373,6 +3374,25 @@
       "moved": "Naar de Prullenbak verplaatst.",
       "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
     },
+    "revert": {
+      "UNPUBLISH": {
+        "action": "Publicatie intrekken",
+        "pending": "Bezig met intrekken…",
+        "title": "Publicatie van ‘{title}’ intrekken?",
+        "description": "Lezers zien het vanaf nu niet meer. Het blijft hier als concept.",
+        "done": "Publicatie ingetrokken.",
+        "failed": "Publicatie intrekken mislukt. Probeer het opnieuw."
+      },
+      "DISCARD": {
+        "action": "Wijzigingen verwerpen",
+        "pending": "Bezig met verwerpen…",
+        "title": "Je wijzigingen in ‘{title}’ verwerpen?",
+        "description": "Het gaat terug naar wat lezers nu zien. Dit kan niet ongedaan worden gemaakt.",
+        "done": "Wijzigingen verworpen.",
+        "failed": "Je wijzigingen verwerpen mislukt. Probeer het opnieuw.",
+        "reloadFailed": "Wijzigingen verworpen, maar de pagina kon niet opnieuw laden. Vernieuw om te zien wat lezers zien."
+      }
+    },
     "openPreview": "Voorbeeld openen"
   },
   "contentList": {
@@ -3403,6 +3423,7 @@
     "newKindLabel": "Kies wat je wilt maken",
     "createFailed": "Dit kon niet worden gemaakt. Probeer het opnieuw.",
     "duplicateFailed": "Dit kon niet worden gedupliceerd. Probeer het opnieuw.",
+    "startPostFailed": "Er kon geen bericht worden gestart. Probeer het opnieuw.",
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd."
@@ -3440,6 +3461,14 @@
       "fieldError": {
         "NAME_REQUIRED": "Vul de naam in die bij je berichten moet staan."
       }
+    },
+    "personLink": {
+      "you": "Jij",
+      "isMe": "Dit ben ik",
+      "notMe": "Dit ben ik niet",
+      "linked": "Nieuwe berichten die je begint, worden aan {name} toegeschreven.",
+      "unlinked": "Bij nieuwe berichten die je begint, wordt gevraagd wie je bent.",
+      "changeFailed": "Dit kon niet worden gewijzigd. Probeer het opnieuw."
     }
   },
   "contentTrash": {
@@ -3449,6 +3478,7 @@
     "title": "Prullenbak",
     "columnItem": "Item",
     "columnKind": "Soort",
+    "kindImage": "Afbeelding",
     "columnDeleted": "Verwijderd",
     "columnKeptFor": "Bewaard",
     "columnActions": "Acties",
