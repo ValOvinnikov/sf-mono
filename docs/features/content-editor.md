@@ -12,6 +12,10 @@ code:
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
   - apps/platform/src/server/content-editor/**
+  - apps/platform/src/server/content/**
+  - apps/platform/src/constants/content-list.ts
+  - apps/platform/src/utils/duplicate-content-document/**
+  - apps/platform/src/components/shared/list-search/**
   - apps/platform/src/components/features/content-editor/**
   - apps/platform/src/app/**/content/**
   - apps/platform/src/app/api/content/media-upload/**
@@ -31,16 +35,16 @@ epics: [8390, 8392]
 
 A site on the Postgres content source has no Studio. Its content is edited in
 the platform itself, under a Content section of the sidebar. This page covers
-the section, its routes, who may open them and the form a document opens in;
-the list table, the remaining field components and saving arrive with the rest
-of epic #8390.
+the section, its routes, who may open them, each section's list and the form a
+document opens in; the remaining field components and saving arrive with the
+rest of epic #8390.
 
 ## Surfaces and routes
 
 | Route                                       | Shows                                                   |
 | ------------------------------------------- | ------------------------------------------------------- |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
-| `/dashboard/content/<section>`              | That section's list (not built yet)                     |
+| `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
@@ -54,6 +58,36 @@ of epic #8390.
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   and Dashboard / More / Topics on a section, with More linked. The operator
   breadcrumb ends the same way after the tenant's name.
+
+## The list
+
+- Topics, Tags, People, Reusable blocks and Links each list their documents in
+  `ContentListView`: the section's title and description over a "New {type}"
+  action, then a table of Title (a link to the editor), Status, Kind (Reusable
+  blocks only), Languages, Updated and a row menu. Newest update first.
+- New saves a draft with the type's defaults and a new id, then opens its
+  editor. Reusable blocks' New is a menu of FAQ entry, Testimonial and
+  Feature. Duplicate saves a draft copy of the current content (the draft if
+  there is one) with a new id and every address (slug) field dropped, then
+  opens it. A type that exists once or once per language offers neither, and
+  the actions refuse it, as they refuse on an archived site.
+- The toolbar's status filter (All, Published, Drafts, Changed, each with its
+  count) and the search over titles live in the address (`?status=`,
+  `?search=`, `?page=`), so a filtered list survives a reload and Back. The
+  counts follow the search; the filter then narrows the rows.
+- An empty section says "No {type} yet."; a search with no match names the
+  search text, and a status filter with no match says "No {type} match this
+  filter." Search also matches an untitled row's "Untitled {type}" wording.
+- Languages are names in the locale's list format: for a shared document the
+  site's live languages its translatable fields are not missing (the
+  `missingLanguages` of `listContentDocumentRows`); for a per-language document
+  its own language and its translations'.
+- Updated reads "Today, {time}" for today, else the short date, in the
+  viewer's time zone once the page has hydrated.
+- More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
+  rows stack, each value named by its column.
+- The search box is the shared `ListSearch` block, which the tenants list uses
+  too.
 
 ## The editor
 
@@ -287,6 +321,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 
 - `apps/platform/src/server/auth/require-content-editor.ts`
 - `apps/platform/src/components/features/content-editor/content-more-view/`
+- `apps/platform/src/components/features/content-editor/content-list-view/`
+- `apps/platform/src/server/content/create-content-document-action.ts`
+- `apps/platform/src/server/content/duplicate-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
@@ -297,7 +334,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 ## Tests and stories
 
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
-view, both content layouts and More pages, the editor routes and view, the form
+view, both content layouts and More pages, the list routes, view, query,
+filtering and New/Duplicate actions, the editor routes and view, the form
 engine's behaviour, autosave and the save action, the catalogue's
 completeness, and the media upload's token route, record action and client
 hook.

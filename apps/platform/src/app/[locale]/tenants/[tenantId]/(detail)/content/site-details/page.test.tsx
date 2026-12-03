@@ -16,9 +16,7 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
 import TenantSiteDetailsPage from './page';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/load-content-editor-document');
 vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
   buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),

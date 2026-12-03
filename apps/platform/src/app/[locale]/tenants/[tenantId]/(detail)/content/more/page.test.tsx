@@ -12,9 +12,7 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
 import TenantContentMorePage from './page';
 
-vi.mock('@platform/server/auth/require-content-editor', () => ({
-  requireContentEditor: vi.fn(),
-}));
+vi.mock('@platform/server/auth/require-content-editor');
 
 const setup = customRenderAsync(TenantContentMorePage, {
   params: Promise.resolve({ tenantId: MOCK_OTHER_TENANT_ID }),
