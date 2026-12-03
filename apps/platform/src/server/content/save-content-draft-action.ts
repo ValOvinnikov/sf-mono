@@ -4,11 +4,11 @@ import {
   CONTENT_DRAFT_SAVE_REFUSAL,
   type TContentDraftSaveRefusal,
 } from '@platform/constants/content-draft-save';
+import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import {
-  CONTENT_EDITOR_LOG,
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
-} from '@platform/constants/content-editor';
+} from '@platform/constants/content-section-editors';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
 import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';

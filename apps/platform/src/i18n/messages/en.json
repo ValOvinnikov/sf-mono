@@ -3171,6 +3171,14 @@
         "noMatches": "No links match “{search}”.",
         "noFilterMatches": "No links match this filter."
       },
+      "redirects": {
+        "name": "Redirects",
+        "description": "Old addresses and where they send readers.",
+        "newAction": "New redirect",
+        "empty": "No redirects yet.",
+        "noMatches": "No redirects match “{search}”.",
+        "noFilterMatches": "No redirects match this filter."
+      },
       "site-details": {
         "name": "Site details",
         "description": "Your site’s name, currency and price wording."
@@ -3235,7 +3243,8 @@
       "uploadedOn": "Uploaded",
       "uploadedBy": "{date}, by {name}",
       "backToMedia": "Back to Media"
-    }
+    },
+    "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited."
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3274,6 +3283,18 @@
       "page_tag": "Tag page",
       "page_privacyDocument": "Privacy document",
       "page_legalDocument": "Legal document"
+    },
+    "columnFrom": "From",
+    "columnTo": "To",
+    "columnAdded": "Added",
+    "prefixAddress": "{address}/…",
+    "automatic": "Automatic",
+    "addedAutomatically": "when the page moved, {date}",
+    "addedBy": "By {name}, {date}",
+    "readOnly": "Read-only",
+    "redirectKinds": {
+      "PERMANENT": "Permanent",
+      "TEMPORARY": "Temporary"
     }
   },
   "contentDocumentForm": {
@@ -3536,6 +3557,43 @@
         "openInNewTab": {
           "label": "Open in a new tab",
           "help": "Opens the link in a new browser tab instead of leaving the page."
+        }
+      }
+    },
+    "redirect": {
+      "title": "Redirect",
+      "fields": {
+        "language": {
+          "label": "Language",
+          "help": "The language whose addresses this redirect covers."
+        },
+        "source": {
+          "label": "From",
+          "help": "The old address, starting with /."
+        },
+        "destination": {
+          "label": "To",
+          "help": "Where readers are sent, starting with /."
+        },
+        "isPrefix": {
+          "label": "Include sub-pages",
+          "help": "Also sends every address under the old one, keeping the rest of the path."
+        },
+        "status": {
+          "label": "Kind",
+          "help": "Permanent tells search engines the page moved for good.",
+          "options": {
+            "PERMANENT": "Permanent",
+            "TEMPORARY": "Temporary"
+          }
+        },
+        "description": {
+          "label": "Notes",
+          "help": "Why this redirect exists. Only you see it."
+        },
+        "isAutomatic": {
+          "label": "Automatic",
+          "help": "Made when a published page moved."
         }
       }
     },

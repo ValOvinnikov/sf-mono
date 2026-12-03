@@ -1,3 +1,4 @@
+import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import {
   CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
@@ -28,6 +29,10 @@ import {
   mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import {
+  MOCK_REDIRECT_SOURCE,
+  mockAutomaticRedirectDocument,
+} from '@platform/testing/content-editor/redirect-fixtures';
 import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import {
   act,
@@ -64,6 +69,9 @@ const TITLE_PROBLEM_LINK = t(PROBLEM_LINK_KEY, {
   field: messages.contentModel.link.fields.title.label,
 });
 const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
+const REDIRECT_FIELDS = messages.contentModel.redirect.fields;
+const AUTOMATIC_REDIRECT_NOTICE =
+  messages.contentEditor.automaticRedirectNotice;
 const editorViewFaker = createMockFaker(8415);
 const MOCK_EDIT = editorViewFaker.string.alpha(1);
 const MOCK_SAVE_TIME = new Date(
@@ -162,6 +170,63 @@ describe(`<${ContentEditorView.name}/>`, () => {
     const notice = screen.getByText(messages.archivedTenantNotice.title);
 
     expect(notice).toBeInTheDocument();
+  });
+
+  describe('for an automatic redirect', () => {
+    let saveDraft: ReturnType<typeof mockSaveContentDraft>;
+    let user: UserEvent;
+    let from: HTMLElement;
+
+    beforeEach(() => {
+      user = userEvent.setup();
+      saveDraft = mockSaveContentDraft();
+      setup({ document: mockAutomaticRedirectDocument(), saveDraft });
+      from = screen.getByRole('textbox', {
+        name: REDIRECT_FIELDS.source.label,
+      });
+    });
+
+    it('says the site made it and it can’t be edited', () => {
+      const notice = screen.getByText(AUTOMATIC_REDIRECT_NOTICE);
+
+      expect(notice).toBeInTheDocument();
+    });
+
+    it('opens every field read-only, described by the notice', () => {
+      const notes = screen.getByRole('textbox', {
+        name: REDIRECT_FIELDS.description.label,
+      });
+
+      expect(from).toHaveValue(MOCK_REDIRECT_SOURCE);
+      expect(from).toHaveAttribute('readonly');
+      expect(notes).toHaveAttribute('readonly');
+      expect(from).toHaveAccessibleDescription(
+        expect.stringContaining(AUTOMATIC_REDIRECT_NOTICE),
+      );
+    });
+
+    it('locks the include sub-pages switch', () => {
+      const subPages = screen.getByRole('switch', {
+        name: REDIRECT_FIELDS.isPrefix.label,
+      });
+
+      expect(subPages).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+    });
+
+    it('names its language in words', () => {
+      const language = screen.getByText(
+        messages.languageNames[LOCALE_ISO_CODES.EN],
+      );
+
+      expect(language).toBeInTheDocument();
+    });
+
+    it('never saves a draft when a field is left', async () => {
+      await user.click(from);
+      await user.tab();
+
+      expect(saveDraft).not.toHaveBeenCalled();
+    });
   });
 
   describe('saving the draft', () => {
@@ -441,6 +506,12 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
     it('keeps Publish from publishing on an archived site', async () => {
       await publishDraft({ archivedAt: new Date(0) });
+
+      expect(publishContent).not.toHaveBeenCalled();
+    });
+
+    it('keeps Publish from publishing an automatic redirect', async () => {
+      await publishDraft({ document: mockAutomaticRedirectDocument() });
 
       expect(publishContent).not.toHaveBeenCalled();
     });

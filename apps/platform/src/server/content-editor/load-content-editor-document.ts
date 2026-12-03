@@ -1,10 +1,10 @@
 import 'server-only';
 
+import { type TContentDocumentStatus } from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
-  type TContentDocumentStatus,
   type TEditableContentSection,
-} from '@platform/constants/content-editor';
+} from '@platform/constants/content-section-editors';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
 import type { TContentDocument } from '@shinefold/config/types';

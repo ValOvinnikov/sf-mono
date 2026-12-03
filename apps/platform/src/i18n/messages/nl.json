@@ -3171,6 +3171,14 @@
         "noMatches": "Geen links komen overeen met ‘{search}’.",
         "noFilterMatches": "Geen links komen overeen met dit filter."
       },
+      "redirects": {
+        "name": "Doorverwijzingen",
+        "description": "Oude adressen en waar ze lezers heen sturen.",
+        "newAction": "Nieuwe doorverwijzing",
+        "empty": "Nog geen doorverwijzingen.",
+        "noMatches": "Geen doorverwijzingen passen bij ‘{search}’.",
+        "noFilterMatches": "Geen doorverwijzingen passen bij dit filter."
+      },
       "site-details": {
         "name": "Websitegegevens",
         "description": "De naam, valuta en prijsformulering van je site."
@@ -3235,7 +3243,8 @@
       "uploadedOn": "Geüpload",
       "uploadedBy": "{date}, door {name}",
       "backToMedia": "Terug naar Media"
-    }
+    },
+    "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken."
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3274,6 +3283,18 @@
       "page_tag": "Tagpagina",
       "page_privacyDocument": "Privacydocument",
       "page_legalDocument": "Juridisch document"
+    },
+    "columnFrom": "Van",
+    "columnTo": "Naar",
+    "columnAdded": "Toegevoegd",
+    "prefixAddress": "{address}/…",
+    "automatic": "Automatisch",
+    "addedAutomatically": "toen de pagina verhuisde, {date}",
+    "addedBy": "Door {name}, {date}",
+    "readOnly": "Alleen-lezen",
+    "redirectKinds": {
+      "PERMANENT": "Permanent",
+      "TEMPORARY": "Tijdelijk"
     }
   },
   "contentDocumentForm": {
@@ -3536,6 +3557,43 @@
         "openInNewTab": {
           "label": "Openen in een nieuw tabblad",
           "help": "Opent de link in een nieuw tabblad in plaats van de pagina te verlaten."
+        }
+      }
+    },
+    "redirect": {
+      "title": "Doorverwijzing",
+      "fields": {
+        "language": {
+          "label": "Taal",
+          "help": "De taal waarvan deze doorverwijzing de adressen dekt."
+        },
+        "source": {
+          "label": "Van",
+          "help": "Het oude adres, beginnend met /."
+        },
+        "destination": {
+          "label": "Naar",
+          "help": "Waar lezers heen gaan, beginnend met /."
+        },
+        "isPrefix": {
+          "label": "Subpagina’s meenemen",
+          "help": "Stuurt ook elk adres onder het oude door en houdt de rest van het pad."
+        },
+        "status": {
+          "label": "Soort",
+          "help": "Permanent vertelt zoekmachines dat de pagina voorgoed is verhuisd.",
+          "options": {
+            "PERMANENT": "Permanent",
+            "TEMPORARY": "Tijdelijk"
+          }
+        },
+        "description": {
+          "label": "Notities",
+          "help": "Waarom deze doorverwijzing bestaat. Alleen jij ziet dit."
+        },
+        "isAutomatic": {
+          "label": "Automatisch",
+          "help": "Gemaakt toen een gepubliceerde pagina verhuisde."
         }
       }
     },

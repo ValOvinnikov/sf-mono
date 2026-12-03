@@ -51,7 +51,7 @@ export const useContentField = (
   path: TContentPath,
 ): TMaybeUndefined<TContentFieldState> => {
   const form = useContentDocumentForm();
-  const { document, context, language, archivedNoticeId } = form;
+  const { document, context, language, readOnlyNoticeId } = form;
   const type = findContentType(document._type);
   const at =
     type && 'fields' in type ? contentFieldAt(type, path, document) : undefined;
@@ -88,7 +88,7 @@ export const useContentField = (
           : value,
       ),
     isHidden: isFieldHidden(field, scope),
-    isReadOnly: Boolean(archivedNoticeId) || isFieldReadOnly(field, scope),
+    isReadOnly: Boolean(readOnlyNoticeId) || isFieldReadOnly(field, scope),
     lock: contentFieldLock(field, context),
     problem: form.isFieldLeft(path)
       ? findContentFieldProblem(
