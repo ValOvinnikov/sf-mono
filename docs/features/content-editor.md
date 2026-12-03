@@ -273,7 +273,8 @@ announced; a refused save puts it back and shows a toast.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
   never saves a draft. Its More actions keeps Delete (not on an archived
-  site), so an owner can remove a redirect no longer wanted.
+  site), so an owner can remove a redirect no longer wanted, and offers no
+  Unpublish or Discard.
 - A language field's options read as language names.
 
 ### The post editor
