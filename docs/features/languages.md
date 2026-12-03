@@ -42,6 +42,7 @@ A tenant's site is published in one or more languages from a curated list — En
 - **Platform:** `/dashboard/languages` — shown and served only when the plan allows more than one language, otherwise hidden from the sidebar and a 404 — and `/tenants/<tenantId>/languages`, the operator view, which ignores the plan. Both list the default language, the stored additional languages, which of them are live, and the plan's limit. An operator sets the default language in the tenant details form.
 - **Public site:** every route under `app/[tenant]/[locale]/`; `/api/switch-language?to=&from=`, which redirects to the current page's translation and remembers the choice; one RSS feed per language (`/rss.xml`, `/<lang>/rss.xml`, likewise per tag).
 - **Language switcher:** in the header and footer when `settings_navigation.showLanguageSwitcher` / `settings_footer.showLanguageSwitcher` is on, and only with two or more live languages. Style comes from Look: `MENU_CODE` (default), `MENU_GLOBE` or `CODES`, with `CODES` falling back to `MENU_CODE` past four languages. `CODES` and `MENU_CODE` look the same at every width; in the header `MENU_GLOBE` shows the globe from `lg` and the code menu below it. The header `CODES` list is a 36px round frame around 24px code chips (44px on touch screens); the footer codes are plain inline links. In `CODES`, the current language's code is marked text, not a link: no pointer, no hover, skipped by Tab, and announced as current in its own language.
+- **Content editor** (a Postgres site): one language switcher in the header of every content list and editor, its choice in `?language=<tag>`, and a warning while a kept language is chosen ([content-editor](./content-editor.md#the-content-language)).
 - **Studio:** the language filter and one create template per language on translated page types, translation links on the one-per-language types, per-document and per-field notices naming missing languages, and a notice on a `link` whose internal target is untranslated.
 
 ## Data
@@ -56,7 +57,7 @@ A tenant's site is published in one or more languages from a curated list — En
 ## Configuration
 
 - **Owner or member:** chooses additional languages on the Languages page, within the plan limit. **Operator:** sets the default language in the tenant details form, and opens the Languages page for any tenant whatever its plan; additional languages stay capped by the plan for operators too.
-- **Editors:** translate in the embedded Studio, which receives the default and live languages from the platform mount.
+- **Editors:** on a Sanity site, translate in the embedded Studio, which receives the default and live languages from the platform mount; on a Postgres site, translate in the content editor, which offers the default and every stored additional language, a kept one included.
 - **Look:** the switcher style control appears only with more than one live language; with one, its card shows a note instead. **Voice:** overrides are kept per live language (./voice.md).
 
 ## Constraints and invariants
@@ -86,12 +87,13 @@ A tenant's site is published in one or more languages from a curated list — En
 - `packages/studio/src/studio-config.ts` (plugin wiring, translated type lists)
 - `packages/service/src/shared/localization/get-localized-field/get-localized-field.ts`
 - `apps/platform/src/server/tenants/update-tenant-languages-action.ts`, `apps/platform/src/utils/plan-page-access/plan-page-access.ts`
+- `apps/platform/src/server/content/resolve-content-languages.ts`, `apps/platform/src/utils/content-language-param/content-language-param.ts`, `apps/platform/src/components/features/content-editor/language-switcher/language-switcher.tsx`
 
 ## Tests and stories
 
 - `apps/web`: `src/proxy.test.ts`, `src/i18n/request.test.ts`, `src/i18n/routing.test.ts`, `app/api/switch-language/route.test.ts`, `components/shared/language-switcher/language-switcher.test.tsx`, and tests beside the `find-translated-path`, `language-cookie`, `match-accept-language` and `to-switch-language-target` utils.
 - `packages/service/src/shared/localization/**/*.test.ts`; `packages/db/src/queries/tenants/{get-tenant-live-locales,set-tenant-additional-locales}/*.test.ts`; `packages/studio/src/schema-types/inputs/localization-notice-input/*.test.ts`, `packages/studio/src/structure/locales/order-locales.test.ts`.
-- `apps/platform`: `components/features/languages/languages-settings/languages-settings.test.tsx`, `server/tenants/update-tenant-languages-action.test.ts`.
+- `apps/platform`: `components/features/languages/languages-settings/languages-settings.test.tsx`, `server/tenants/update-tenant-languages-action.test.ts`, `components/features/content-editor/language-switcher/language-switcher.test.tsx`, `utils/content-language-param/content-language-param.test.ts`.
 - Story: `apps/web/src/components/shared/language-switcher/language-switcher.stories.tsx`.
 
 ## Related

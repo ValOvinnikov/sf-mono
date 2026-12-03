@@ -1,4 +1,5 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
+import { ContentLanguageScope } from '@platform/components/features/content-editor/content-language-scope';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
@@ -8,6 +9,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
+import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
@@ -19,24 +21,28 @@ import { loadPageEditor } from '@platform/server/content-editor/load-page-editor
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
-import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TSearchParam } from '@shinefold/config/types';
 import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 
 export type TContentEditorPageProps = {
-  tenant: TPlatformTenant;
+  context: TTenantMembershipContext;
   section: TEditableContentSection;
   documentId: string;
   listHref: string;
   previewHref: string;
+  language: TSearchParam;
 };
 
 export const ContentEditorPage = async ({
-  tenant,
+  context: membership,
   section,
   documentId,
   listHref,
   previewHref,
+  language,
 }: TContentEditorPageProps) => {
+  const { tenant } = membership;
   const { id, primaryDomain, archivedAt } = tenant;
   const [
     { loaded, referencedDocuments },
@@ -90,13 +96,18 @@ export const ContentEditorPage = async ({
     },
   };
   const { view } = CONTENT_SECTION_EDITORS[section];
+  const inLanguage = (editor: ReactNode) => (
+    <ContentLanguageScope context={membership} language={language}>
+      {editor}
+    </ContentLanguageScope>
+  );
 
   if (view === CONTENT_EDITOR_VIEW.POST) {
-    return <PostEditorView {...viewProps} />;
+    return inLanguage(<PostEditorView {...viewProps} />);
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
-    return <ContentEditorView {...viewProps} />;
+    return inLanguage(<ContentEditorView {...viewProps} />);
   }
 
   const [
@@ -107,7 +118,7 @@ export const ContentEditorPage = async ({
     getTranslations('pageEditor'),
   ]);
 
-  return (
+  return inLanguage(
     <ContentEditorView
       {...viewProps}
       setup={{ ...setup, site: { ...setup.site, pageAddresses } }}
@@ -125,6 +136,6 @@ export const ContentEditorPage = async ({
           )
         }
       />
-    </ContentEditorView>
+    </ContentEditorView>,
   );
 };

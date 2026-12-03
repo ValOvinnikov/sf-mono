@@ -1,3 +1,4 @@
+import { ContentLanguageScope } from '@platform/components/features/content-editor/content-language-scope';
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadAuthorPrompt } from '@platform/server/content/load-author-prompt';
@@ -7,12 +8,14 @@ import type {
   TContentListQuery,
   TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
+import type { TSearchParam } from '@shinefold/config/types';
 
 export type TContentListPageProps = {
   context: TTenantMembershipContext;
   target: TContentListTarget;
   query: TContentListQuery;
   trashPath: string;
+  language: TSearchParam;
 };
 
 export const ContentListPage = async ({
@@ -20,6 +23,7 @@ export const ContentListPage = async ({
   target,
   query,
   trashPath,
+  language,
 }: TContentListPageProps) => {
   const { tenant } = context;
   const [list, trashCount, authorPrompt] = await Promise.all([
@@ -29,12 +33,14 @@ export const ContentListPage = async ({
   ]);
 
   return (
-    <ContentListView
-      target={target}
-      query={{ ...query, page: list.page }}
-      list={list}
-      trash={{ count: trashCount, href: trashPath }}
-      authorPrompt={authorPrompt}
-    />
+    <ContentLanguageScope context={context} language={language}>
+      <ContentListView
+        target={target}
+        query={{ ...query, page: list.page }}
+        list={list}
+        trash={{ count: trashCount, href: trashPath }}
+        authorPrompt={authorPrompt}
+      />
+    </ContentLanguageScope>
   );
 };

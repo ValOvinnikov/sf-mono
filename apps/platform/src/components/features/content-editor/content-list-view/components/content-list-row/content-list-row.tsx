@@ -1,10 +1,10 @@
+import { ContentLanguageLink } from '@platform/components/features/content-editor/content-language-link';
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
-import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
@@ -43,9 +43,9 @@ export const ContentListRow = ({ row, target }: TContentListRowProps) => {
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
         <span className={titleClass()}>
-          <TextLink href={href}>
+          <ContentLanguageLink href={href}>
             {title ?? <span className={muted()}>{shownTitle}</span>}
-          </TextLink>
+          </ContentLanguageLink>
           <SampleBadge documentId={id} />
         </span>
       </DataTableShell.Cell>

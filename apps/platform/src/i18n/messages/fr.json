@@ -4868,5 +4868,11 @@
     "organise": "Organiser",
     "searchAndSharing": "Recherche et partage",
     "layout": "Mise en page"
+  },
+  "contentLanguage": {
+    "switcherLabel": "Langue : {language}",
+    "defaultLanguage": "Langue par défaut",
+    "keptTitle": "{language} n'est pas en ligne avec votre formule",
+    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut."
   }
 }

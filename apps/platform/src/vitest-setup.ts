@@ -38,7 +38,7 @@ vi.mock('next-intl/server', () => ({
     createLooseTranslator({
       locale: 'en',
       messages:
-        typeof arg === 'object' && arg.locale
+        !isString(arg) && arg?.locale
           ? (await import(`./i18n/messages/${arg.locale.toLowerCase()}.json`))
               .default
           : messages,
@@ -73,6 +73,7 @@ vi.mock('next/navigation', async () => {
     usePathname: vi.fn(() => '/'),
     useSelectedLayoutSegment: vi.fn(() => null),
     useRouter: vi.fn(createRouterStub),
+    useSearchParams: vi.fn(() => new URLSearchParams()),
   };
 });
 

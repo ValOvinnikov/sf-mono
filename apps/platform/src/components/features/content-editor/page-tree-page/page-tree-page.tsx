@@ -1,22 +1,33 @@
+import { ContentLanguageScope } from '@platform/components/features/content-editor/content-language-scope';
 import { PageTreeView } from '@platform/components/features/content-editor/page-tree-view';
+import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadPageTree } from '@platform/server/content-editor/load-page-tree';
-import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TSearchParam } from '@shinefold/config/types';
 
 export type TPageTreePageProps = {
-  tenant: TPlatformTenant;
+  context: TTenantMembershipContext;
   listPath: string;
+  language: TSearchParam;
 };
 
 export const PageTreePage = async ({
-  tenant,
+  context,
   listPath,
+  language,
 }: TPageTreePageProps) => {
+  const { tenant } = context;
   const tree = await loadPageTree(tenant, listPath);
 
   return (
-    <PageTreeView
-      target={{ tenantId: tenant.id, listPath, isArchived: tenant.isArchived }}
-      tree={tree}
-    />
+    <ContentLanguageScope context={context} language={language}>
+      <PageTreeView
+        target={{
+          tenantId: tenant.id,
+          listPath,
+          isArchived: tenant.isArchived,
+        }}
+        tree={tree}
+      />
+    </ContentLanguageScope>
   );
 };

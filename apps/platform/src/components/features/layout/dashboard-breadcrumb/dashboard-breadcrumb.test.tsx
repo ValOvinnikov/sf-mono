@@ -3,6 +3,7 @@ import {
   CONTENT_SECTION,
   type TContentSection,
 } from '@platform/constants/content-editor';
+import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import {
@@ -12,7 +13,9 @@ import {
 } from '@platform/testing/custom-render';
 import { DocumentCrumbSupplier } from '@platform/testing/document-crumb/document-crumb-harness';
 import { mockDashboardStudioInnerPath } from '@platform/testing/layout/fixtures';
+import { mockSearchParams } from '@platform/testing/search-params';
 import { adminRoutes } from '@platform/utils/routes/routes';
+import { LOCALE_BCP47_TAGS } from '@shinefold/config/constants';
 
 import { DashboardBreadcrumb } from './dashboard-breadcrumb';
 
@@ -30,6 +33,7 @@ const MOCK_OTHER_DOCUMENT_ID = faker.string.uuid();
 const MOCK_DOCUMENT_TITLE = faker.lorem.words(3);
 const MOCK_LINKS_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.LINKS);
 const MOCK_LEFT_LIST_HREF = `${MOCK_LINKS_PATHNAME}?${faker.lorem.slug()}`;
+const DUTCH_QUERY = `${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.NL}`;
 
 const {
   dashboardLabel,
@@ -211,6 +215,23 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
       expect(pagesLink).toHaveAttribute('href', MOCK_PAGES_PATHNAME);
       expect(documentItem).toBeVisible();
       expect(moreItem).not.toBeInTheDocument();
+    });
+
+    it('keeps the chosen language on More and the list', () => {
+      mockSearchParams(DUTCH_QUERY);
+      setupEditor(CONTENT_SECTION.LINKS, MOCK_LINKS_PATHNAME);
+
+      const moreLink = screen.getByRole('link', { name: more });
+      const linksLink = screen.getByRole('link', { name: MOCK_LINKS_NAME });
+
+      expect(moreLink).toHaveAttribute(
+        'href',
+        `${adminRoutes.dashboardContent(CONTENT_SECTION.MORE)}?${DUTCH_QUERY}`,
+      );
+      expect(linksLink).toHaveAttribute(
+        'href',
+        `${MOCK_LINKS_PATHNAME}?${DUTCH_QUERY}`,
+      );
     });
 
     it('ignores a crumb another document left behind', () => {

@@ -4868,5 +4868,11 @@
     "organise": "Ordenen",
     "searchAndSharing": "Zoeken en delen",
     "layout": "Opmaak"
+  },
+  "contentLanguage": {
+    "switcherLabel": "Taal: {language}",
+    "defaultLanguage": "Standaardtaal",
+    "keptTitle": "{language} is niet live binnen uw abonnement",
+    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat."
   }
 }

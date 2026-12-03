@@ -4868,5 +4868,11 @@
     "organise": "Einordnen",
     "searchAndSharing": "Suche und Teilen",
     "layout": "Layout"
+  },
+  "contentLanguage": {
+    "switcherLabel": "Sprache: {language}",
+    "defaultLanguage": "Standardsprache",
+    "keptTitle": "{language} ist in Ihrem Tarif nicht live",
+    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst."
   }
 }
