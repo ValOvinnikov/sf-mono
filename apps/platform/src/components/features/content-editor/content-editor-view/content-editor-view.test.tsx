@@ -100,6 +100,10 @@ const LEAVE_DIALOG_NAME = { name: messages.leavePageDialog.title };
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const DELETE_NAME = { name: messages.contentEditor.trash.deleteButton };
 const { push } = vi.mocked(useRouter)();
+const OPEN_PREVIEW_NAME = {
+  name: new RegExp(messages.contentEditor.openPreview),
+};
+const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE);
 
 type TSetupOptions = {
   document?: TContentDocument;
@@ -108,13 +112,14 @@ type TSetupOptions = {
   publishContent?: TPublishContent;
   moveToTrash?: () => Promise<TContentTrashResult>;
   archivedAt?: Date;
+  hasPreviewPane?: boolean;
 };
 
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
 const renderView = customRender(ContentEditorView, {
   ...MOCK_VIEW_PROPS,
-  links: { ...MOCK_VIEW_PROPS.links, back: MOCK_BACK },
+  links: { back: MOCK_BACK, preview: MOCK_PREVIEW_HREF },
 });
 
 const setup = ({
@@ -124,6 +129,7 @@ const setup = ({
   publishContent = mockPublishContent(),
   moveToTrash,
   archivedAt,
+  hasPreviewPane,
 }: TSetupOptions = {}) =>
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
@@ -135,6 +141,7 @@ const setup = ({
       createContent: mockCreateContentDocument(),
     },
     archivedAt,
+    hasPreviewPane,
   });
 
 describe(`<${ContentEditorView.name}/>`, () => {
@@ -163,6 +170,29 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
       expect(publishBar).toBeInTheDocument();
     });
+  });
+
+  describe('beside a preview pane', () => {
+    beforeEach(() => {
+      setup({ hasPreviewPane: true });
+    });
+
+    it('opens the draft preview in a new tab from the header and the phone bar', () => {
+      const links = screen.getAllByRole('link', OPEN_PREVIEW_NAME);
+
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute('href', MOCK_PREVIEW_HREF);
+        expect(link).toHaveAttribute('target', '_blank');
+      }
+    });
+  });
+
+  it('offers no preview link without a preview pane', () => {
+    setup();
+    const link = screen.queryByRole('link', OPEN_PREVIEW_NAME);
+
+    expect(link).not.toBeInTheDocument();
   });
 
   it('titles an untitled document by its type', () => {
@@ -581,13 +611,10 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     it.each([
-      { case: 'on an archived site', overrides: { archivedAt: new Date(0) } },
-      {
-        case: 'an automatic redirect',
-        overrides: { document: mockAutomaticRedirectDocument() },
-      },
-    ])('keeps Publish from publishing $case', async ({ overrides }) => {
-      await publishDraft(overrides);
+      ['on an archived site', { archivedAt: new Date(0) }],
+      ['an automatic redirect', { document: mockAutomaticRedirectDocument() }],
+    ])('keeps Publish from publishing %s', async (_label, props) => {
+      await publishDraft(props);
 
       expect(publishContent).not.toHaveBeenCalled();
     });

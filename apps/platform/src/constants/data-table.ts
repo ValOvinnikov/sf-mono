@@ -1,3 +1,14 @@
+import type { TValueOf } from '@shinefold/config/utils';
+
 export const DATA_TABLE_COLUMN = {
   ACTIONS: 'ACTIONS',
 } as const;
+
+export const DATA_TABLE_PHONE_ROLE = {
+  TITLE: 'TITLE',
+  DETAIL: 'DETAIL',
+  ACTION: 'ACTION',
+  HIDDEN: 'HIDDEN',
+} as const;
+
+export type TDataTablePhoneRole = TValueOf<typeof DATA_TABLE_PHONE_ROLE>;

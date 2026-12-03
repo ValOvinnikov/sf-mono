@@ -140,7 +140,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/error.ts`
 
-- **ERROR_CODE**: `DB_NOT_FOUND`, `DB_DUPLICATE_DOMAIN`, `DB_LAST_LINKED_METHOD`, `DB_HOLDS_PLATFORM_ROLE`, `DB_ALREADY_PROVISIONING`, `DB_INVALID_DOMAIN`, `DB_INVALID_EMAIL`, `DB_LOCALE_LIMIT_EXCEEDED`, `DB_DEFAULT_LOCALE_REPEATED`, `DB_ALREADY_OWNS_FREE_TENANT`, `DB_DOMAIN_CLAIM_EXISTS`, `DB_ENTITLEMENT_ALREADY_GRANTED`, `DB_ENTITLEMENT_EXPIRY_SHORTENED`
+- **ERROR_CODE**: `DB_NOT_FOUND`, `DB_DUPLICATE_DOMAIN`, `DB_LAST_LINKED_METHOD`, `DB_HOLDS_PLATFORM_ROLE`, `DB_ALREADY_PROVISIONING`, `DB_INVALID_DOMAIN`, `DB_INVALID_EMAIL`, `DB_LOCALE_LIMIT_EXCEEDED`, `DB_DEFAULT_LOCALE_REPEATED`, `DB_ALREADY_OWNS_FREE_TENANT`, `DB_DOMAIN_CLAIM_EXISTS`, `DB_ENTITLEMENT_ALREADY_GRANTED`, `DB_ENTITLEMENT_EXPIRY_SHORTENED`, `DB_URL_ALREADY_RECORDED`, `DB_STORAGE_LIMIT_EXCEEDED`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/finding.ts`
 
@@ -581,6 +581,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ASSET_UPLOAD_LAYOUT**: `FRAMED`, `BARE`
 
+### `@platform/constants/author-link` — `apps/platform/src/constants/author-link.ts`
+
+- **AUTHOR_LINK_LOG**: `LINK_FAILED`=`"content.author_link_failed"`
+
 ### `@platform/constants/avatar` — `apps/platform/src/constants/avatar.ts`
 
 - **AVATAR_VARIANT**: `TABLE`, `ACCOUNT`, `SWITCHER`, `MEMBER`, `PENDING`
@@ -701,6 +705,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/data-table` — `apps/platform/src/constants/data-table.ts`
 
 - **DATA_TABLE_COLUMN**: `ACTIONS`
+- **DATA_TABLE_PHONE_ROLE**: `TITLE`, `DETAIL`, `ACTION`, `HIDDEN`
 
 ### `@platform/constants/device-frame` — `apps/platform/src/constants/device-frame.ts`
 
@@ -979,7 +984,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/segmented-control` — `apps/platform/src/constants/segmented-control.ts`
 
-- **SEGMENTED_LAYOUT**: `FIT`, `WIDE`, `SINGLE_ROW`
+- **SEGMENTED_LAYOUT**: `FIT`, `WIDE`, `SINGLE_ROW`, `STRIP`
 - **SEGMENTED_RADIO_LAYOUT**: `TRACK`, `TILES`
 
 ### `@platform/constants/select-appearance` — `apps/platform/src/constants/select-appearance.ts`

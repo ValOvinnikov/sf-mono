@@ -1,23 +1,28 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
   mockPersonDocument,
+  mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_COPY_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { findAuthorField } from '@platform/utils/author-field/author-field';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -47,10 +52,10 @@ const arrangeSource = (document: TContentDocument) => {
   );
 };
 
-const duplicate = () =>
+const duplicate = (section: string = CONTENT_SECTION.LINKS) =>
   duplicateContentDocumentAction(
     MOCK_TENANT_ID,
-    CONTENT_SECTION.LINKS,
+    section,
     MOCK_CONTENT_DOCUMENT_ID,
   );
 
@@ -86,6 +91,17 @@ describe(duplicateContentDocumentAction, () => {
     });
   });
 
+  it('keeps the author of a duplicated post', async () => {
+    const authorField = findAuthorField(POST_PAGE_TYPE)?.name ?? '';
+    const author = mockReference(MOCK_AUTHOR_PERSON_ID);
+    arrangeSource({ ...mockPostDocument(), [authorField]: author });
+
+    await duplicate(CONTENT_SECTION.POSTS);
+    const [[, copy] = []] = saveDraft.mock.calls;
+
+    expect(copy?.[authorField]).toEqual(author);
+  });
+
   it('404s whoever the content gate turns away, before reading', async () => {
     vi.mocked(requireContentEditor).mockRejectedValueOnce(
       new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
@@ -118,9 +134,9 @@ describe(duplicateContentDocumentAction, () => {
     await expect(duplicate()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SERVER_ERROR,
     });
-    expect(logger.error).toHaveBeenCalledWith(
-      CONTENT_DOCUMENT_LOG.DUPLICATE_FAILED,
-      expect.objectContaining({ documentId: MOCK_COPY_DOCUMENT_ID }),
-    );
+    const [[event, context] = []] = vi.mocked(logger.error).mock.calls;
+
+    expect(event).toBe(CONTENT_DOCUMENT_LOG.DUPLICATE_FAILED);
+    expect(context?.documentId).toBe(MOCK_COPY_DOCUMENT_ID);
   });
 });

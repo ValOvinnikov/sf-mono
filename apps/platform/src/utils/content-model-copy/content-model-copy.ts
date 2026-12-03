@@ -1,4 +1,8 @@
 import type { TFieldGroup } from '@shinefold/config/constants';
+import type { TContentRuleParams } from '@shinefold/config/content-model';
+import type { TReasonValues } from '@shinefold/config/types';
+import { isString } from '@shinefold/utils/primitives';
+import { isNumber, pickBy } from 'remeda';
 
 const FIELDS_SEGMENT = 'fields';
 
@@ -16,3 +20,11 @@ export const contentModelCopy = {
   rule: (code: string) => `rules.${code}`,
   group: (group: TFieldGroup) => `groups.${group}`,
 };
+
+export const toRuleMessageValues = (
+  params: TContentRuleParams,
+): TReasonValues =>
+  pickBy(
+    params,
+    (value): value is string | number => isString(value) || isNumber(value),
+  );

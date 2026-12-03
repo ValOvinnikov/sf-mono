@@ -17,6 +17,7 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { memberAuthorFields } from './member-author-fields';
 import { saveNewContentDocument } from './save-new-content-document';
 
 export type TCreateContentDocument = (
@@ -52,6 +53,11 @@ export const createContentDocumentAction = async (
     buildDocument: async (id) =>
       parsedEdits?.success
         ? duplicateContentDocument(parsedEdits.data, id)
-        : buildNewKindDocument(context.tenant, type, id),
+        : buildNewKindDocument(
+            context.tenant,
+            type,
+            id,
+            await memberAuthorFields(context, type.name),
+          ),
   });
 };

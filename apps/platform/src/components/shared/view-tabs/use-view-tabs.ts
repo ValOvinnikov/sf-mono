@@ -14,7 +14,7 @@ import { fromKeys } from 'remeda';
 
 type TViewTabsOptions = { isTabbed?: boolean };
 
-type TViewTabs<TPanel extends TView> = {
+export type TViewTabs<TPanel extends TView> = {
   view: TPanel;
   hasTabPanels: boolean;
   tabsProps: {

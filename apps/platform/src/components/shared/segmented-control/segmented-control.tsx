@@ -8,11 +8,16 @@ import {
   type TSegmentedLayout,
 } from '@platform/constants/segmented-control';
 import { singleSelectToggleGroupProps } from '@platform/utils/single-select-toggle-group/single-select-toggle-group';
-import type { TControlAria, TControlLock } from '@shinefold/config';
+import { useTrackScroll } from '@platform/utils/use-track-scroll/use-track-scroll';
+import type { TControlAria, TControlLock, TMaybeNull } from '@shinefold/config';
 import type { IWithClassName } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
 import { SelectedDescription } from './components/selected-description/selected-description';
+import {
+  SEGMENTED_FADE_WIDTH_PX,
+  TrackFades,
+} from './components/track-fades/track-fades';
 import { segmentedControlVariants } from './segmented-control-variants';
 import { useLockedArrowFocus } from './use-locked-arrow-focus';
 import { useSelectedDescription } from './use-selected-description';
@@ -45,15 +50,28 @@ export const SegmentedControl = <TValue extends string>({
   const { isDisabled = false, isLocked = false } = lock;
   const { label: ariaLabel, labelledBy, describedBy } = aria;
   const { setOptionRef, onKeyDown } = useLockedArrowFocus(isLocked);
+  const { trackRef, setItemRef, onScroll, hasMoreStart, hasMoreEnd } =
+    useTrackScroll<HTMLDivElement, HTMLButtonElement>({
+      selectedIndex: options.findIndex(
+        ({ value: optionValue }) => optionValue === value,
+      ),
+      fadeWidth: SEGMENTED_FADE_WIDTH_PX,
+    });
+  const isStrip = layout === SEGMENTED_LAYOUT.STRIP;
   const hasDescriptions = options.some(({ description }) => description);
   const hasGlyphs = options.some(({ glyph }) => glyph);
   const { descriptionId, description, groupDescribedBy } =
     useSelectedDescription(options, value, describedBy);
+  const outerClassName = hasDescriptions ? undefined : className;
   const {
     wrapper,
+    strip,
     root,
     option,
     glyph: glyphSlot,
+    fade,
+    fadeStart,
+    fadeEnd,
   } = segmentedControlVariants({
     isInactive: isLocked || isDisabled,
     isLocked,
@@ -61,20 +79,27 @@ export const SegmentedControl = <TValue extends string>({
     layout,
   });
 
+  const setRef = (index: number) => (node: TMaybeNull<HTMLButtonElement>) => {
+    setItemRef(index)(node);
+    setOptionRef(index)(node);
+  };
+
   const group = (
     <ToggleGroup
       {...singleSelectToggleGroupProps(value, onChange, { isLocked })}
+      ref={trackRef}
       disabled={isDisabled}
       aria-label={ariaLabel}
       aria-labelledby={labelledBy}
       aria-describedby={groupDescribedBy}
       onKeyDown={onKeyDown}
-      className={root({ class: hasDescriptions ? undefined : className })}
+      onScroll={onScroll}
+      className={root({ class: isStrip ? undefined : outerClassName })}
     >
       {options.map(({ value: optionValue, label, glyph }, index) => (
         <Toggle
           key={optionValue}
-          ref={setOptionRef(index)}
+          ref={setRef(index)}
           value={optionValue}
           aria-disabled={isLocked || undefined}
           className={option()}
@@ -86,13 +111,27 @@ export const SegmentedControl = <TValue extends string>({
     </ToggleGroup>
   );
 
+  const control = isStrip ? (
+    <div className={strip({ class: outerClassName })}>
+      {group}
+      <TrackFades
+        hasMoreStart={hasMoreStart}
+        hasMoreEnd={hasMoreEnd}
+        startClassName={fade({ class: fadeStart() })}
+        endClassName={fade({ class: fadeEnd() })}
+      />
+    </div>
+  ) : (
+    group
+  );
+
   if (!hasDescriptions) {
-    return group;
+    return control;
   }
 
   return (
     <div className={wrapper({ class: className })}>
-      {group}
+      {control}
       <SelectedDescription id={descriptionId} description={description} />
     </div>
   );

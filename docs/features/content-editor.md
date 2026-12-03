@@ -135,10 +135,15 @@ rest of epic #8390.
   row reads "Read-only" where the row menu would be. A section opts into
   reading its type's field values for its rows with `hasListValues` in
   `CONTENT_SECTION_EDITORS`.
-- More than 20 rows page, with "Showing {from}–{to} of {count}". Below `md` the
-  rows stack, each value named by its column.
+- More than 20 rows page, with "Showing {from}–{to} of {count}". When the
+  list's card is narrower than 768px each row is two lines, each value named
+  by its column for screen readers: the title (or a redirect's From) with the
+  row menu at its right, then status, languages and updated date side by side
+  (a reusable block's kind joins them; a post's topic is left out), or a
+  redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
-  too.
+  too. It and the status filter sit above the list's card, search first, the
+  filter beside it when there is room and under it when there is not.
 - Every list's footer links "Trash ({count})".
 
 ## Trash
@@ -157,7 +162,7 @@ rest of epic #8390.
   `contentEditor.trash`; the trash page's own copy is `contentTrash`.
 - `ContentTrashView` lists Item, Kind, Deleted ("By {name}, {time}") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked below `md`. Each row offers Restore and, for a viewer who can
+  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
 - An editor may move to the trash and restore; deleting for good and emptying
@@ -170,8 +175,9 @@ rest of epic #8390.
 ## Pages
 
 `PageTreeView` (`components/features/content-editor/page-tree-view/`) shows the
-site's pages in the default language as three cards, then a note on what can't
-be added or deleted:
+site's pages in the default language in one card, then a note on what can't
+be added or deleted. The card holds three groups, each opening with its heading
+as a row across the card (an `h2` that names the group for screen readers):
 
 - **Your site** — Home, Blog, Topics (its topic pages beneath) and Tags (its tag
   pages beneath).
@@ -183,8 +189,21 @@ be added or deleted:
   statement, which reads Locked and "kept up to date for you".
 
 Each row links to the page's editor and shows its address, its child count,
-a Guide badge when it has section navigation, its languages and its status. A
-row with children has a show/hide toggle. The row menu offers Duplicate, and on
+a Guide badge when it has section navigation, its languages and its status;
+each value carries its column's name for screen readers. A row with children
+has a show/hide toggle, and a row without keeps the toggle's empty slot, so
+titles at one depth line up; a sub-page is indented 32px per level at every
+width.
+
+The layout follows the tree's own width, not the window's. Once the tree is
+at least 46rem wide, the column headings Page, Address, Languages and Status
+sit above the first group and each value sits under its heading; the title
+column takes the indent, so a deep title wraps rather than reach Address.
+Narrower, the headings are hidden and a row is two lines: the title, with the
+row's actions (Move up, Move down and the menu) at its right, then the address,
+child count, languages and status, wrapping, starting at the title's left
+edge. When a deep title leaves too little room, the actions drop to their own
+line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
 Added pages reorder within their sibling group with the shared
@@ -307,6 +326,47 @@ and Publish as the standard view, laid out in two columns.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
+- Beside the form from `lg`, sticky as the form scrolls, sits the preview
+  (`content-preview-pane/`): the real site reading the draft, framed. Below
+  `lg`, `ViewTabs` "Edit" and "Preview" show one at a time; the shared
+  `ViewSplit` (`components/shared/view-split/`), which the email settings
+  use too, lays out both. The pane, titled
+  "Preview · draft", takes the id of the page to show, so another editor can
+  pass one. It asks `resolveContentPreviewAction`
+  (`server/content/`, `requireContentEditor`) for a freshly signed frame
+  address through `resolveDraftPreview`; a refusal shows the draft-preview
+  refusal (`components/shared/draft-preview-refusal/`, shared with the
+  preview page) in place of the frame. Its toolbar offers Desktop and Phone,
+  and Light and Dark, or only the mode the site's Look fixes
+  (`LOCKED_PREVIEW_MODE`, from the site config `load-page-editor.ts` reads).
+  The note under it reads "The real site, reading your draft. Readers see it
+  after you publish." A page in another live language previews at its own
+  language's address; one in a language that is off shows the refusal.
+- The pane talks to the frame with `postMessage` through
+  `use-preview-frame-messages.ts`, posting only to the site's origin and
+  accepting only the frame's loaded message from it, in the preview frame
+  vocabulary of `@shinefold/config`. After a save succeeds, at most once
+  every 2 seconds (`PREVIEW_REFRESH_INTERVAL_MS`), it asks for a fresh
+  address and posts refresh, so the frame moves to the latest draft without
+  jumping to the top and outlives the five-minute token. On loaded it posts
+  the colour mode and the focus. A focused module is outlined in
+  `platform-highlight`, read from the platform's theme; no focus posts an
+  empty one. The pane takes a `focusedModuleId`; nothing sets it yet, so the
+  page editor posts an empty focus.
+- "Open preview" opens the preview page in a new tab: in the header between
+  `md` and `lg`, and in the phone publish bar beside Publish
+  (`ContentEditorView`'s `hasPreviewPane`). Its button,
+  `content-editor/open-preview-button/`, is the post editor's Preview too.
+- The page editor routes, dashboard and operator, are in
+  `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
+  that frames any secure site; every other content route keeps the
+  site-wide one. That policy comes from a response header, so it applies only
+  to a full page load: every way into a page editor loads the whole
+  document — `TextLink` renders a plain anchor for a route
+  `isFramingRoute` matches, and a new or duplicated page opens through
+  `loadDocument`, never `router.push`. Each refresh signs a token and makes one uncached draft
+  render on the site: at most one every 2 seconds per open editor while
+  someone types, none while idle.
 
 ### Saving
 
@@ -350,7 +410,7 @@ Drafts save themselves; Publish is the only explicit act.
 ### Publishing
 
 Publish is the only explicit act. `PublishAction`
-(`content-editor-view/components/publish-action/`) is a primary `LG` button,
+(`content-editor/publish-action/`) is a primary `LG` button,
 in the header and in the phone publish bar alike; it takes the Server Action
 it calls, defaulting to the form's `publishContent`, so an editor that
 publishes a document together with others can pass its own.
@@ -799,7 +859,11 @@ refused (with its catalogue line) or failed.
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
   when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
-  uploads never exceed the allowance (`STORAGE_FULL`). The filename is trimmed
+  uploads never exceed the allowance (`STORAGE_FULL`). A tenant's `url` is
+  unique in `content_assets`, so of two records of one file racing past the
+  first check, one writes the row and the other is refused as
+  `UPLOAD_NOT_OURS` and keeps the file. A URL is unique per tenant, not
+  globally, because every tenant's starter placeholder images share theirs. The filename is trimmed
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
@@ -857,6 +921,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-editor-page/`
 - `apps/platform/src/components/features/content-editor/content-document-form/`
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
+- `apps/platform/src/components/features/content-editor/content-preview-pane/`
+- `apps/platform/src/server/content/resolve-content-preview-action.ts`
 - `apps/platform/src/components/features/content-editor/template-sections-card/`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
@@ -883,7 +949,7 @@ Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
-cards, template card and their loaders, the form
+cards, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve

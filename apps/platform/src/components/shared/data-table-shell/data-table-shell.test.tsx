@@ -264,12 +264,14 @@ describe(`<${DataTableShell.name}/>`, () => {
       expect(shown).toBeVisible();
     });
 
-    it('keeps the toolbar', () => {
+    it('keeps the toolbar above the card, outside it', () => {
       const toolbarControl = screen.getByRole('button', {
         name: MOCK_TOOLBAR_LABEL,
       });
+      const card = screen.getByRole('region', { name: MOCK_TITLE });
 
       expect(toolbarControl).toBeVisible();
+      expect(card).not.toContainElement(toolbarControl);
     });
   });
 });

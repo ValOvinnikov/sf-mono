@@ -3373,7 +3373,8 @@
       "restorable": "Vous pouvez le restaurer depuis la Corbeille pendant 30 jours.",
       "moved": "Déplacé dans la Corbeille.",
       "deleteFailed": "Impossible de supprimer. Réessayez."
-    }
+    },
+    "openPreview": "Ouvrir l’aperçu"
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3429,7 +3430,18 @@
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporaire"
     },
-    "trashLink": "Corbeille ({count})"
+    "trashLink": "Corbeille ({count})",
+    "authorLink": {
+      "title": "Qui êtes-vous sur ce site ?",
+      "description": "Les articles que vous commencez sont attribués à cette personne. Vous pouvez changer l’auteur de n’importe quel article.",
+      "addMe": "M’ajouter en tant que",
+      "nameLabel": "Votre nom",
+      "continue": "Continuer",
+      "notNow": "Pas maintenant",
+      "fieldError": {
+        "NAME_REQUIRED": "Saisissez le nom à afficher sur vos articles."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Plus d’actions",
@@ -3503,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Détails de la page",
     "searchAndSharing": "Recherche et partage"
+  },
+  "contentPreview": {
+    "paneHeading": "Aperçu · brouillon",
+    "frameTitle": "Aperçu de {title}",
+    "note": "Le vrai site, avec votre brouillon. Les lecteurs le verront une fois publié."
   },
   "templateSectionsCard": {
     "title": "Issu du modèle",
@@ -4807,6 +4824,8 @@
       "ADDED": "Pages que vous avez ajoutées",
       "LEGAL": "Mentions légales"
     },
+    "columnPage": "Page",
+    "columnAddress": "Adresse",
     "fixedTitles": {
       "page_home": "Accueil",
       "page_postIndex": "Blog",

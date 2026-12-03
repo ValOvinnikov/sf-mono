@@ -3373,7 +3373,8 @@
       "restorable": "You can restore it from Trash for 30 days.",
       "moved": "Moved to Trash.",
       "deleteFailed": "Couldn’t delete. Try again."
-    }
+    },
+    "openPreview": "Open preview"
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3429,7 +3430,18 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Temporary"
     },
-    "trashLink": "Trash ({count})"
+    "trashLink": "Trash ({count})",
+    "authorLink": {
+      "title": "Who are you on this site?",
+      "description": "Posts you start are credited to this person. You can change the author on any post.",
+      "addMe": "Add me as",
+      "nameLabel": "Your name",
+      "continue": "Continue",
+      "notNow": "Not now",
+      "fieldError": {
+        "NAME_REQUIRED": "Enter the name to show on your posts."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "More actions",
@@ -3503,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# section} other {# sections}}",
     "details": "Page details",
     "searchAndSharing": "Search and sharing"
+  },
+  "contentPreview": {
+    "paneHeading": "Preview · draft",
+    "frameTitle": "Preview of {title}",
+    "note": "The real site, reading your draft. Readers see it after you publish."
   },
   "templateSectionsCard": {
     "title": "From the template",
@@ -4807,6 +4824,8 @@
       "ADDED": "Pages you added",
       "LEGAL": "Legal"
     },
+    "columnPage": "Page",
+    "columnAddress": "Address",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",

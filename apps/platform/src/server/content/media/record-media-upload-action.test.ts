@@ -24,8 +24,13 @@ import {
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { logger } from '@platform/utils/logger/logger';
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
-import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
+import {
+  ACTION_OUTCOME,
+  ERROR_CODE,
+  NEXT_NAVIGATION_ERROR,
+} from '@shinefold/config';
 import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
+import { errorResult, okResult } from '@shinefold/utils';
 import { BlobNotFoundError, del, head, put } from '@vercel/blob';
 
 import { recordMediaUploadAction } from './record-media-upload-action';
@@ -72,6 +77,9 @@ const fetchMock = vi.fn();
 const MOCK_BITMAP_SIGNATURE = 'BM';
 const MOCK_SCRIPT_TAG = '<script';
 const MOCK_QUARTER_TURN_ORIENTATION = 6;
+const MOCK_STORAGE_LIMIT_EXCEEDED = errorResult(
+  ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED,
+);
 const UPLOAD_NOT_OURS_FAILURE = {
   outcome: ACTION_OUTCOME.REFUSED,
   reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
@@ -103,7 +111,7 @@ describe(recordMediaUploadAction, () => {
       async (urls: string[]) => urls,
     );
     recordContentAssetMock.mockImplementation(async (tenantId, upload) =>
-      mockContentAssetRow(tenantId, upload),
+      okResult(mockContentAssetRow(tenantId, upload)),
     );
     vi.mocked(put).mockResolvedValue({
       url: MOCK_REWRITTEN_URL,
@@ -146,7 +154,7 @@ describe(recordMediaUploadAction, () => {
     });
 
     it('refuses it and deletes it when a racing upload filled the storage first', async () => {
-      recordContentAssetMock.mockResolvedValueOnce(undefined);
+      recordContentAssetMock.mockResolvedValueOnce(MOCK_STORAGE_LIMIT_EXCEEDED);
 
       const result = await recordUpload(url);
 
@@ -155,6 +163,17 @@ describe(recordMediaUploadAction, () => {
         reason: UPLOAD_REFUSAL.STORAGE_FULL,
       });
       expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+    });
+
+    it('refuses it and keeps its file when a racing call recorded it first', async () => {
+      recordContentAssetMock.mockResolvedValueOnce(
+        errorResult(ERROR_CODE.DB_URL_ALREADY_RECORDED),
+      );
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+      expect(del).not.toHaveBeenCalled();
     });
 
     it('returns the recorded image and keeps its file', async () => {
@@ -225,7 +244,7 @@ describe(recordMediaUploadAction, () => {
     });
 
     it('deletes both copies, and nothing else, when the storage is full', async () => {
-      recordContentAssetMock.mockResolvedValueOnce(undefined);
+      recordContentAssetMock.mockResolvedValueOnce(MOCK_STORAGE_LIMIT_EXCEEDED);
 
       await recordUpload(url);
 

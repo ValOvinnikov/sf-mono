@@ -11,6 +11,14 @@ import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-
 
 const pageTreeFaker = createMockFaker(8479);
 
+export const MOCK_ADDED_PAGE_TITLE = pageTreeFaker.lorem.word();
+export const MOCK_SECOND_ADDED_PAGE_TITLE = pageTreeFaker.lorem.word();
+export const MOCK_GUIDE_PAGE_TITLE = pageTreeFaker.lorem.word();
+export const MOCK_SUB_PAGE_TITLE = pageTreeFaker.lorem.word();
+export const MOCK_DEEP_PAGE_TITLE = pageTreeFaker.lorem.words(2);
+export const MOCK_FIXED_PAGE_ADDRESS = `/${pageTreeFaker.lorem.slug(1)}`;
+export const MOCK_INDEX_PAGE_ADDRESS = `/${pageTreeFaker.lorem.slug(2)}`;
+
 const MOCK_PAGE_TREE_PATH = '/dashboard/content/pages';
 export const MOCK_PAGE_REVISION = 3;
 

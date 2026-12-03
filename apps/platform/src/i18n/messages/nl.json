@@ -3373,7 +3373,8 @@
       "restorable": "Je kunt het 30 dagen lang terugzetten vanuit de Prullenbak.",
       "moved": "Naar de Prullenbak verplaatst.",
       "deleteFailed": "Verwijderen mislukt. Probeer het opnieuw."
-    }
+    },
+    "openPreview": "Voorbeeld openen"
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3429,7 +3430,18 @@
       "PERMANENT": "Permanent",
       "TEMPORARY": "Tijdelijk"
     },
-    "trashLink": "Prullenbak ({count})"
+    "trashLink": "Prullenbak ({count})",
+    "authorLink": {
+      "title": "Wie ben je op deze site?",
+      "description": "Berichten die je begint, worden aan deze persoon toegeschreven. Je kunt de auteur van elk bericht wijzigen.",
+      "addMe": "Voeg mij toe als",
+      "nameLabel": "Je naam",
+      "continue": "Doorgaan",
+      "notNow": "Niet nu",
+      "fieldError": {
+        "NAME_REQUIRED": "Vul de naam in die bij je berichten moet staan."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Meer acties",
@@ -3503,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# sectie} other {# secties}}",
     "details": "Paginagegevens",
     "searchAndSharing": "Zoeken en delen"
+  },
+  "contentPreview": {
+    "paneHeading": "Voorbeeld · concept",
+    "frameTitle": "Voorbeeld van {title}",
+    "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",
@@ -4807,6 +4824,8 @@
       "ADDED": "Pagina’s die je hebt toegevoegd",
       "LEGAL": "Juridisch"
     },
+    "columnPage": "Pagina",
+    "columnAddress": "Adres",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",
