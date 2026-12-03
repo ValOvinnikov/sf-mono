@@ -1,5 +1,6 @@
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';
@@ -15,11 +16,9 @@ export const MOCK_LANDING_TEMPLATE_TYPE = 'template_landing';
 export const MOCK_PARENT_PAGE_ADDRESS = '/about';
 const MOCK_PAGE_TITLE = pageEditorFaker.lorem.words(2);
 
-export const mockDocumentId = () => pageEditorFaker.string.uuid();
-
 export const mockModuleMember = (
   type: string,
-  id: string = mockDocumentId(),
+  id: string = mockPageId(),
 ): TContentValue => ({
   _key: pageEditorFaker.string.alphanumeric(12),
   _type: type,

@@ -1,10 +1,9 @@
 import { Card } from '@platform/components/shared/card';
 import { Text } from '@platform/components/shared/text';
-import { TextLink } from '@platform/components/shared/text-link';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { loadTemplateSections } from '@platform/server/content-editor/load-template-sections';
+import type { TTemplateSections } from '@platform/server/content-editor/load-template-sections';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
-import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { getTranslations } from 'next-intl/server';
 import { isDefined } from 'remeda';
@@ -13,20 +12,15 @@ import { TemplateSectionRow } from './components/template-section-row/template-s
 import { templateSectionsCardVariants } from './template-sections-card-variants';
 
 type TTemplateSectionsCardProps = {
-  tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
-  templateId: string;
-  templateHref: string;
+  sections: TMaybeUndefined<TTemplateSections>;
   placement: string;
 };
 
 export const TemplateSectionsCard = async ({
-  tenant,
-  templateId,
-  templateHref,
+  sections,
   placement,
 }: TTemplateSectionsCardProps) => {
-  const [sections, t, tModel] = await Promise.all([
-    loadTemplateSections(tenant, templateId),
+  const [t, tModel] = await Promise.all([
     getTranslations('templateSectionsCard'),
     getTranslations('contentModel'),
   ]);
@@ -47,16 +41,7 @@ export const TemplateSectionsCard = async ({
 
   return (
     <Card>
-      <Card.Header
-        title={t('title')}
-        actions={
-          sections?.title && (
-            <TextLink href={templateHref}>
-              {t('editTemplate', { title: sections.title })}
-            </TextLink>
-          )
-        }
-      />
+      <Card.Header title={t('title')} />
       <Card.Body className={body()}>
         {hasLength(rows) ? (
           <>
@@ -65,7 +50,7 @@ export const TemplateSectionsCard = async ({
                 <TemplateSectionRow
                   key={id}
                   title={title ?? detail}
-                  detail={detail}
+                  detail={title && detail}
                   isChanged={isChanged}
                 />
               ))}

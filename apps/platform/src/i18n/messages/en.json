@@ -3363,7 +3363,6 @@
   },
   "templateSectionsCard": {
     "title": "From the template",
-    "editTemplate": "Edit template: {title}",
     "hero": "Hero · {type}",
     "fixed": "Fixed",
     "changed": "Changed in the template",

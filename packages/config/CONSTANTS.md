@@ -629,7 +629,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `TEMPLATES`=`"templates"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`

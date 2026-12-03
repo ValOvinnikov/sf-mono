@@ -42,6 +42,5 @@ export default async function TenantContentDocumentPage({
       adminRoutes.tenantContent(tenantId, section),
       parseContentListQuery(search),
     ),
-    sectionHref: (target) => adminRoutes.tenantContent(tenantId, target),
   });
 }

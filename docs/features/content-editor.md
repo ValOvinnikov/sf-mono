@@ -183,8 +183,8 @@ announced; a refused save puts it back and shows a toast.
   section's document types. Pages opens `PageEditorView`
   (`page-editor-view/`); every other section opens the standard view,
   `ContentEditorView`, and a later section adds its own view by naming it
-  there. The route passes `ContentEditorPage` a `sectionHref` so a view can
-  link to another section under the same layout.
+  there. `ContentEditorPage` renders `ContentEditorView` either way and, for
+  a page, passes `PageEditorView` in as its children.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -214,15 +214,16 @@ announced; a refused save puts it back and shows a toast.
   sections (`modules`), arranges four cards; a legal or cookie page has none
   and keeps the standard form.
 - "From the template" (`template-sections-card/`, a server component taking
-  the template's id, its route and a placement line, so the post editor can
-  show the same card): "Edit template: {title}" links to the template under
-  Templates; then a fixed row for the hero ("Hero · {type}") and one per
+  the template's sections and a placement line, so the post editor can show
+  the same card; the link to edit the template arrives with the Templates
+  section): a fixed row for the hero ("Hero · {type}") and one per
   template section, on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
   uses this template."). A template with neither reads "This page's template
   adds nothing yet." It is read on the server with `getContentDocument` and
-  the section rows (`server/content-editor/load-template-sections.ts`). The
+  the section rows (`server/content-editor/load-template-sections.ts`),
+  alongside the page's other loads (`load-page-editor.ts`). The
   page's `template` is never a field here; a new page gets its template when
   it is created.
 - "Sections on this page" with "{count} sections" in its header: the
@@ -243,7 +244,8 @@ announced; a refused save puts it back and shows a toast.
   Search and sharing holds `seo`. A landing page's five section settings are
   in neither — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
-  own, from the page tree's rows (`utils/page-tree-addresses/`).
+  own, from the page rows in the document's own language
+  (`utils/landing-page-addresses/`).
 
 ### Saving
 

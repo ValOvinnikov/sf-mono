@@ -2,10 +2,12 @@ import {
   MOCK_CTA_MODULE_TYPE,
   MOCK_LANDING_TEMPLATE_TYPE,
   mockLandingPageDocument,
-  mockDocumentId,
   mockModuleMember,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockPageListRow } from '@platform/testing/content-editor/page-tree-fixtures';
+import {
+  mockPageId,
+  mockPageListRow,
+} from '@platform/testing/content-editor/page-tree-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { queries } from '@shinefold/db';
 
@@ -20,11 +22,11 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const MOCK_MODULE_ID = mockDocumentId();
+const MOCK_MODULE_ID = mockPageId();
 const MOCK_PAGE = mockLandingPageDocument({
   modules: [mockModuleMember(MOCK_CTA_MODULE_TYPE, MOCK_MODULE_ID)],
 });
-const MOCK_TRANSLATION_ID = mockDocumentId();
+const MOCK_TRANSLATION_ID = mockPageId();
 
 describe(loadModuleSectionUses, () => {
   it('reads nothing for a page without sections', async () => {

@@ -1,4 +1,1 @@
-export {
-  ContentEditorView,
-  type TContentEditorViewProps,
-} from './content-editor-view';
+export { ContentEditorView } from './content-editor-view';

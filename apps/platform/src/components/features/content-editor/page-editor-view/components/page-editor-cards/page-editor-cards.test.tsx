@@ -6,9 +6,9 @@ import {
   MOCK_FAQ_MODULE_TYPE,
   MOCK_PRICING_MODULE_TYPE,
   mockLandingPageDocument,
-  mockDocumentId,
   mockModuleMember,
 } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
   mockContentReferences,
   mockReferenceCandidate,
@@ -32,7 +32,7 @@ const MOCK_CTA = mockReferenceCandidate({
   title: MOCK_CTA_TITLE,
 });
 const MOCK_FAQ = mockReferenceCandidate({ type: MOCK_FAQ_MODULE_TYPE });
-const MOCK_PRICING_ID = mockDocumentId();
+const MOCK_PRICING_ID = mockPageId();
 const pageEditorCopy = makeEnTranslator('pageEditor');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
 const formCopy = makeEnTranslator('contentDocumentForm');

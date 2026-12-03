@@ -10,8 +10,6 @@ const dashboardContent = (section: TContentSection) =>
 const tenantContent = (tenantId: string, section: TContentSection) =>
   `/tenants/${tenantId}/${CONTENT_SEGMENT}/${section}`;
 
-export type TContentSectionHref = (section: TContentSection) => string;
-
 export const contentDocumentHref = (listPath: string, documentId: string) =>
   `${listPath}/${encodeURIComponent(documentId)}`;
 

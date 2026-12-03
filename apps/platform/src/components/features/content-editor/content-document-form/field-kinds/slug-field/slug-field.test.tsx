@@ -7,9 +7,9 @@ import {
 import {
   MOCK_PARENT_PAGE_ADDRESS,
   mockLandingPageDocument,
-  mockDocumentId,
   mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
@@ -19,7 +19,7 @@ import { SlugField } from './slug-field';
 
 let user: UserEvent;
 
-const MOCK_PARENT_ID = mockDocumentId();
+const MOCK_PARENT_ID = mockPageId();
 
 beforeEach(() => {
   user = userEvent.setup();

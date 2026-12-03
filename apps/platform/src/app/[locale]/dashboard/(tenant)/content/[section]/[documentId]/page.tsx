@@ -42,6 +42,5 @@ export default async function DashboardContentDocumentPage({
       adminRoutes.dashboardContent(section),
       parseContentListQuery(search),
     ),
-    sectionHref: adminRoutes.dashboardContent,
   });
 }

@@ -13,7 +13,6 @@ export const CONTENT_SECTION = {
   TAGS: 'tags',
   PEOPLE: 'people',
   REUSABLE_BLOCKS: 'reusable-blocks',
-  TEMPLATES: 'templates',
   LINKS: 'links',
   REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',

@@ -3,7 +3,7 @@ import 'server-only';
 import {
   readReferenceId,
   readReferenceMembers,
-} from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-value';
+} from '@platform/utils/reference-value/reference-value';
 import { TEMPLATE_TYPE_PREFIX } from '@shinefold/config/constants';
 import { MODULES_FIELD } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';

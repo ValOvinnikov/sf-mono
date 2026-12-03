@@ -14,10 +14,6 @@ import { loadContentEditorDocument } from '@platform/server/content-editor/load-
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
-import {
-  contentDocumentHref,
-  type TContentSectionHref,
-} from '@platform/utils/content-editor-routes/content-editor-routes';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { getTranslations } from 'next-intl/server';
@@ -27,7 +23,6 @@ export type TContentEditorPageProps = {
   section: TEditableContentSection;
   documentId: string;
   listHref: string;
-  sectionHref: TContentSectionHref;
 };
 
 export const ContentEditorPage = async ({
@@ -35,7 +30,6 @@ export const ContentEditorPage = async ({
   section,
   documentId,
   listHref,
-  sectionHref,
 }: TContentEditorPageProps) => {
   const { id, primaryDomain, archivedAt } = tenant;
   const [
@@ -80,30 +74,28 @@ export const ContentEditorPage = async ({
     return <ContentEditorView {...viewProps} />;
   }
 
-  const [{ moduleUses, pageAddresses, templateId }, tPageEditor] =
+  const [{ moduleUses, pageAddresses, hasTemplate, templateSections }, t] =
     await Promise.all([
-      loadPageEditor(tenant, loaded.document, sectionHref),
+      loadPageEditor(tenant, loaded.document),
       getTranslations('pageEditor'),
     ]);
 
   return (
-    <PageEditorView
+    <ContentEditorView
       {...viewProps}
       site={{ ...viewProps.site, pageAddresses }}
-      moduleUses={moduleUses}
-      templateSections={
-        templateId && (
-          <TemplateSectionsCard
-            tenant={tenant}
-            templateId={templateId}
-            templateHref={contentDocumentHref(
-              sectionHref(CONTENT_SECTION.TEMPLATES),
-              templateId,
-            )}
-            placement={tPageEditor('templatePlacement')}
-          />
-        )
-      }
-    />
+    >
+      <PageEditorView
+        moduleUses={moduleUses}
+        templateSections={
+          hasTemplate && (
+            <TemplateSectionsCard
+              sections={templateSections}
+              placement={t('templatePlacement')}
+            />
+          )
+        }
+      />
+    </ContentEditorView>
   );
 };

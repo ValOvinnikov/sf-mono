@@ -6,9 +6,9 @@ import {
   ContentField,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
-import { readReferenceMembers } from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-value';
 import { Card } from '@platform/components/shared/card';
 import { Text } from '@platform/components/shared/text';
+import { readReferenceMembers } from '@platform/utils/reference-value/reference-value';
 import {
   findContentType,
   LANDING_SECTION_SETTINGS,

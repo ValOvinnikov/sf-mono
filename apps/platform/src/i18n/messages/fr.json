@@ -3363,7 +3363,6 @@
   },
   "templateSectionsCard": {
     "title": "Issu du modèle",
-    "editTemplate": "Modifier le modèle : {title}",
     "hero": "Bandeau · {type}",
     "fixed": "Fixe",
     "changed": "Modifié dans le modèle",
