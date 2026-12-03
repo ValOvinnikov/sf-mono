@@ -142,7 +142,7 @@ jobs:
                   scripts=true ;;
               esac
               case "${file}" in
-                apps/platform/* | docs/design-reference/content-editor/*)
+                apps/platform/* | docs/design-reference/content-editor/* | configs/vitest/* | pnpm-lock.yaml)
                   parity=true ;;
               esac
             done <<< "${changed}"

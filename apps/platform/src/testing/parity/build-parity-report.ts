@@ -1,11 +1,12 @@
-import { escapeHtml } from '@shinefold/email/html/escape-html/escape-html';
+import { escapeHtml } from '@shinefold/email/html';
 import { hasLength } from '@shinefold/utils/primitives';
 
 import type { TParityFailure, TParityResult } from './parity-types';
 
 export type TUncoveredBoard = {
-  file: string;
-  names: string[];
+  board: string;
+  named: string[];
+  uncovered: string[];
 };
 
 const PARITY_NAME_PATTERN = /data-parity="([^"]+)"/g;
@@ -52,8 +53,17 @@ const renderResult = ({
 ${renderFailures(failures)}
 </section>`;
 
-const renderUncovered = ({ file, names }: TUncoveredBoard) =>
-  `<li>${escapeHtml(file)}: ${hasLength(names) ? names.map(escapeHtml).join(', ') : 'every named element is covered'}</li>`;
+const describeUncovered = ({ named, uncovered }: TUncoveredBoard) => {
+  if (!hasLength(named)) {
+    return 'no named elements';
+  }
+  return hasLength(uncovered)
+    ? uncovered.map(escapeHtml).join(', ')
+    : 'every named element is covered';
+};
+
+const renderUncovered = (board: TUncoveredBoard) =>
+  `<li>${escapeHtml(board.board)}: ${describeUncovered(board)}</li>`;
 
 export const buildParityReport = (
   results: TParityResult[],

@@ -1,17 +1,21 @@
-import { PARITY_STYLE_PROPERTIES } from '@platform/constants/parity';
+import {
+  PARITY_PRESENCE,
+  PARITY_STYLE_PROPERTIES,
+} from '@platform/constants/parity';
 import type { TMaybeNull } from '@shinefold/config';
 import { fromKeys } from 'remeda';
 
 import type { TParityMeasure, TParityValue } from './parity-types';
+import { roundParityLength as round } from './round-parity-length';
 
 const PX_SUFFIX = 'px';
 const PERCENT_SUFFIX = '%';
 const COLOUR_SUFFIX = 'color';
 const RADIUS_SUFFIX = 'radius';
-const ROUNDING = 100;
+const BORDER_PREFIX = 'border-';
+const WIDTH_SUFFIX = 'width';
+const NO_LENGTH = '0px';
 const WHOLE_PERCENT = 100;
-
-const round = (value: number) => Math.round(value * ROUNDING) / ROUNDING;
 
 // Canvas resolves every colour syntax (hex, rgb, oklch, color-mix) to the same sRGB bytes, so a board's hex and a token's oklch compare equal.
 const toRgba = (colour: string) => {
@@ -35,11 +39,22 @@ const toRadius = (raw: string, shortSide: number) => {
   return round(Math.min(length, shortSide / 2));
 };
 
+// A side with no border draws no colour, so its colour cannot differ from the board's.
+const hasNoBorder = (property: string, style: CSSStyleDeclaration) =>
+  property.startsWith(BORDER_PREFIX) &&
+  property.endsWith(COLOUR_SUFFIX) &&
+  style.getPropertyValue(property.replace(COLOUR_SUFFIX, WIDTH_SUFFIX)) ===
+    NO_LENGTH;
+
 const toValue = (
   property: string,
-  raw: string,
+  style: CSSStyleDeclaration,
   shortSide: number,
 ): TParityValue => {
+  const raw = style.getPropertyValue(property);
+  if (hasNoBorder(property, style)) {
+    return PARITY_PRESENCE.ABSENT;
+  }
   if (property.endsWith(COLOUR_SUFFIX)) {
     return toRgba(raw);
   }
@@ -62,7 +77,7 @@ export const measureParityElement = (
   const style = view.getComputedStyle(element);
   const shortSide = Math.min(box.width, box.height);
   const styles = fromKeys(PARITY_STYLE_PROPERTIES, (property) =>
-    toValue(property, style.getPropertyValue(property), shortSide),
+    toValue(property, style, shortSide),
   );
   return {
     left: round(box.left - origin.left),

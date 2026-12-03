@@ -1,8 +1,4 @@
 import {
-  PARITY_BOARD_FILE,
-  type TParityBoard,
-} from '@platform/constants/parity';
-import {
   PREVIEW_DEVICE_WIDTH,
   type TPreviewDevice,
 } from '@platform/constants/preview';
@@ -14,7 +10,7 @@ import {
 } from './compare-screen-with-board';
 
 export type TExpectScreenMatchesBoardOptions = {
-  board: TParityBoard;
+  board: string;
   device: TPreviewDevice;
   elements: TParityElement[];
 };
@@ -25,7 +21,7 @@ export const expectScreenMatchesBoard = async ({
   elements,
 }: TExpectScreenMatchesBoardOptions) => {
   const { failures, frame, screenRoot } = await compareScreenWithBoard({
-    boardHtml: await commands.readParityBoard(PARITY_BOARD_FILE[board]),
+    boardHtml: await commands.readParityBoard(board),
     device,
     elements,
   });
@@ -35,7 +31,7 @@ export const expectScreenMatchesBoard = async ({
     document.documentElement.scrollHeight,
   );
   await commands.writeParityResult({
-    screen: expect.getState().currentTestName ?? PARITY_BOARD_FILE[board],
+    screen: expect.getState().currentTestName ?? board,
     board,
     device,
     elements: elements.map(({ name }) => name),

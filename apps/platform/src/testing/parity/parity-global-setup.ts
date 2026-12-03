@@ -1,15 +1,15 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { PARITY_BOARD_FILE } from '@platform/constants/parity';
+import { PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { values } from 'remeda';
 
 import { buildParityReport, listBoardParityNames } from './build-parity-report';
 import {
   PARITY_REPORT_PATH,
   PARITY_RESULTS_PATH,
-  readBoardFile,
   readParityText,
+  readRepoFile,
 } from './parity-paths';
 import type { TParityResult } from './parity-types';
 
@@ -29,16 +29,17 @@ const readResults = async () => {
 
 const listUncovered = (results: TParityResult[]) =>
   Promise.all(
-    values(PARITY_BOARD_FILE).map(async (file) => {
+    values(PARITY_BOARD_PATH).map(async (board) => {
       const covered = new Set(
         results
-          .filter(({ board }) => PARITY_BOARD_FILE[board] === file)
+          .filter((result) => result.board === board)
           .flatMap(({ elements }) => elements),
       );
-      const html = await readBoardFile(file);
+      const named = listBoardParityNames(await readRepoFile(board));
       return {
-        file,
-        names: listBoardParityNames(html).filter((name) => !covered.has(name)),
+        board,
+        named,
+        uncovered: named.filter((name) => !covered.has(name)),
       };
     }),
   );

@@ -1,6 +1,7 @@
 import {
   PARITY_LENGTH_TOLERANCE_PX,
   PARITY_PRESENCE,
+  PARITY_PRESENCE_PROPERTY,
 } from '@platform/constants/parity';
 import type { TMaybeNull } from '@shinefold/config';
 import { isNumber, keys } from 'remeda';
@@ -10,15 +11,14 @@ import type {
   TParityMeasure,
   TParityValue,
 } from './parity-types';
-
-const PRESENCE_PROPERTY = 'element';
+import { roundParityLength } from './round-parity-length';
 
 const presenceOf = (measure: TMaybeNull<TParityMeasure>) =>
   measure ? PARITY_PRESENCE.PRESENT : PARITY_PRESENCE.ABSENT;
 
 const isWithinTolerance = (board: TParityValue, screen: TParityValue) =>
   isNumber(board) && isNumber(screen)
-    ? Math.abs(board - screen) <= PARITY_LENGTH_TOLERANCE_PX
+    ? roundParityLength(Math.abs(board - screen)) <= PARITY_LENGTH_TOLERANCE_PX
     : board === screen;
 
 export const diffParityMeasures = (
@@ -30,7 +30,7 @@ export const diffParityMeasures = (
     return [
       {
         element,
-        property: PRESENCE_PROPERTY,
+        property: PARITY_PRESENCE_PROPERTY,
         board: presenceOf(board),
         screen: presenceOf(screen),
       },

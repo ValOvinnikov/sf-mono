@@ -20,17 +20,21 @@ export const PARITY_BOARD = {
 
 export type TParityBoard = TValueOf<typeof PARITY_BOARD>;
 
-export const PARITY_BOARD_FILE = {
-  [PARITY_BOARD.MAIN]: 'Main.html',
-  [PARITY_BOARD.MEDIA]: 'Media.html',
-  [PARITY_BOARD.MODULES]: 'Modules.html',
-  [PARITY_BOARD.MORE]: 'More.html',
-  [PARITY_BOARD.PAGE_EDITOR]: 'PageEditor.html',
-  [PARITY_BOARD.PAGE_PHONE]: 'PagePhone.html',
-  [PARITY_BOARD.PAGES]: 'Pages.html',
-  [PARITY_BOARD.POST_EDITOR]: 'PostEditor.html',
-  [PARITY_BOARD.TEMPLATES]: 'Templates.html',
+const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
+
+export const PARITY_BOARD_PATH = {
+  [PARITY_BOARD.MAIN]: `${PARITY_BOARD_DIRECTORY}/Main.html`,
+  [PARITY_BOARD.MEDIA]: `${PARITY_BOARD_DIRECTORY}/Media.html`,
+  [PARITY_BOARD.MODULES]: `${PARITY_BOARD_DIRECTORY}/Modules.html`,
+  [PARITY_BOARD.MORE]: `${PARITY_BOARD_DIRECTORY}/More.html`,
+  [PARITY_BOARD.PAGE_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PageEditor.html`,
+  [PARITY_BOARD.PAGE_PHONE]: `${PARITY_BOARD_DIRECTORY}/PagePhone.html`,
+  [PARITY_BOARD.PAGES]: `${PARITY_BOARD_DIRECTORY}/Pages.html`,
+  [PARITY_BOARD.POST_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PostEditor.html`,
+  [PARITY_BOARD.TEMPLATES]: `${PARITY_BOARD_DIRECTORY}/Templates.html`,
 } as const satisfies Record<TParityBoard, string>;
+
+export const PARITY_PRESENCE_PROPERTY = 'element';
 
 export const PARITY_PRESENCE = {
   PRESENT: 'PRESENT',

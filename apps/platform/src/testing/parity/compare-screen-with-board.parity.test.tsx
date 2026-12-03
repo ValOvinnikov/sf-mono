@@ -1,43 +1,59 @@
 import {
-  PARITY_NAME_ATTRIBUTE,
   PARITY_PRESENCE,
-  PARITY_ROOT_ATTRIBUTE,
+  PARITY_PRESENCE_PROPERTY,
 } from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
-import { page } from 'vitest/browser';
+import { commands, page } from 'vitest/browser';
 
 import { compareScreenWithBoard } from './compare-screen-with-board';
+import { expectScreenMatchesBoard } from './expect-screen-matches-board';
 import { renderScreen } from './render-screen';
 
-const TILE = 'tile';
-const TILE_CLASS = 'parity-fixture-tile';
-const TILE_CSS = `.${TILE_CLASS}{box-sizing:border-box;width:120px;height:40px;padding:8px;font-size:14px;line-height:20px;font-weight:600;color:#12141a;background:#fff1c2;border:1px solid #e5e7eb;border-radius:8px}`;
-const ROOT_CSS = `[${PARITY_ROOT_ATTRIBUTE}]{box-sizing:border-box;padding:26px}`;
+const MOCK_BOARD_PATH =
+  'apps/platform/src/testing/parity/fixtures/tile-board.html';
+const MOCK_TILE = 'tile';
+const MOCK_TILE_CLASS = 'parity-fixture-tile';
+const MOCK_STYLE_END = '</style>';
 
-const boardHtml = (extraCss = '', name = TILE) =>
-  `<!doctype html><html><head><style>${ROOT_CSS}${TILE_CSS}${extraCss}</style></head><body><main ${PARITY_ROOT_ATTRIBUTE}><div class="${TILE_CLASS}" ${PARITY_NAME_ATTRIBUTE}="${name}">Tile</div></main></body></html>`;
+const readBoard = () => commands.readParityBoard(MOCK_BOARD_PATH);
 
-const compareTile = async (board: string) => {
+const withBoardCss = (board: string, css: string) =>
+  board.replace(MOCK_STYLE_END, `.${MOCK_TILE_CLASS}{${css}}${MOCK_STYLE_END}`);
+
+const renderTile = async (board: string, hasTile = true) => {
+  const boardStyle =
+    new DOMParser().parseFromString(board, 'text/html').querySelector('style')
+      ?.textContent ?? '';
   await renderScreen(
     <>
-      <style>{TILE_CSS}</style>
-      <div className={TILE_CLASS} data-testid={TILE}>
-        Tile
-      </div>
+      <style>{boardStyle}</style>
+      {hasTile && (
+        <div className={MOCK_TILE_CLASS} data-testid={MOCK_TILE}>
+          Tile
+        </div>
+      )}
     </>,
     PREVIEW_DEVICE.DESKTOP,
   );
+};
+
+const tileElements = () => [
+  { name: MOCK_TILE, locator: page.getByTestId(MOCK_TILE) },
+];
+
+const compareTile = async (board: string, hasTile = true) => {
+  await renderTile(await readBoard(), hasTile);
   const { failures } = await compareScreenWithBoard({
     boardHtml: board,
     device: PREVIEW_DEVICE.DESKTOP,
-    elements: [{ name: TILE, locator: page.getByTestId(TILE) }],
+    elements: tileElements(),
   });
   return failures;
 };
 
 describe(compareScreenWithBoard.name, () => {
   it('passes a screen that matches its board', async () => {
-    expect(await compareTile(boardHtml())).toStrictEqual([]);
+    expect(await compareTile(await readBoard())).toStrictEqual([]);
   });
 
   it.each([
@@ -47,11 +63,11 @@ describe(compareScreenWithBoard.name, () => {
   ])(
     'fails an element drawn with %s and names both values',
     async (_change, css, property) => {
-      const failures = await compareTile(boardHtml(`.${TILE_CLASS}{${css}}`));
+      const failures = await compareTile(withBoardCss(await readBoard(), css));
 
       expect(failures).toStrictEqual([
         expect.objectContaining({
-          element: TILE,
+          element: MOCK_TILE,
           property,
           board: expect.anything(),
           screen: expect.anything(),
@@ -63,10 +79,12 @@ describe(compareScreenWithBoard.name, () => {
   );
 
   it('fails an element the board does not carry', async () => {
-    expect(await compareTile(boardHtml('', 'other'))).toStrictEqual([
+    const board = (await readBoard()).replace(`"${MOCK_TILE}"`, '"other"');
+
+    expect(await compareTile(board)).toStrictEqual([
       {
-        element: TILE,
-        property: 'element',
+        element: MOCK_TILE,
+        property: PARITY_PRESENCE_PROPERTY,
         board: PARITY_PRESENCE.ABSENT,
         screen: PARITY_PRESENCE.PRESENT,
       },
@@ -74,21 +92,25 @@ describe(compareScreenWithBoard.name, () => {
   });
 
   it('fails an element the screen does not render', async () => {
-    await renderScreen(<div />, PREVIEW_DEVICE.DESKTOP);
-
-    const { failures } = await compareScreenWithBoard({
-      boardHtml: boardHtml(),
-      device: PREVIEW_DEVICE.DESKTOP,
-      elements: [{ name: TILE, locator: page.getByTestId(TILE) }],
-    });
-
-    expect(failures).toStrictEqual([
+    expect(await compareTile(await readBoard(), false)).toStrictEqual([
       {
-        element: TILE,
-        property: 'element',
+        element: MOCK_TILE,
+        property: PARITY_PRESENCE_PROPERTY,
         board: PARITY_PRESENCE.PRESENT,
         screen: PARITY_PRESENCE.ABSENT,
       },
     ]);
+  });
+});
+
+describe(expectScreenMatchesBoard.name, () => {
+  it('passes a screen that matches the board file', async () => {
+    await renderTile(await readBoard());
+
+    await expectScreenMatchesBoard({
+      board: MOCK_BOARD_PATH,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: tileElements(),
+    });
   });
 });

@@ -143,8 +143,9 @@ head against its base (merge-base, triple-dot) with no install, setting five
   `scripts/check-required-env*`.
 - `scripts` — anything under `scripts/` (the `.mjs` guards and their tests, and
   the `.sh` scripts and their `.test.sh`) or `.claude/hooks/`.
-- `parity` — anything under `apps/platform/` or
-  `docs/design-reference/content-editor/` (the boards).
+- `parity` — anything under `apps/platform/`,
+  `docs/design-reference/content-editor/` (the boards) or `configs/vitest/`,
+  or `pnpm-lock.yaml`.
 
 A docs-only or `apps/web`-only PR sets none. A change to `.github/workflows/ci.yml`
 sets every output, so a workflow edit runs every gated job. With no
@@ -589,8 +590,9 @@ excludes the parity glob, and `apps/platform`'s `test` script names
 
 - **Run it:** `pnpm check:parity` from the root, or `test:parity` in
   `apps/platform`. Not in `pnpm verify`; the `Parity` job runs it on every
-  pull request that touches `apps/platform/**` or
-  `docs/design-reference/content-editor/**`, and a failed element fails `CI`.
+  pull request that touches `apps/platform/**`,
+  `docs/design-reference/content-editor/**`, `configs/vitest/**` or the
+  lockfile, and a failed element fails `CI`.
   It needs no database, environment file or network, only the Chromium that
   `pnpm exec playwright install chromium` fetches. `test:parity` passes
   `--reporter default`, so it never overwrites the `timings.json` that
@@ -614,8 +616,9 @@ excludes the parity glob, and `apps/platform`'s `test` script names
 
 A parity test calls `expectScreenMatchesBoard({ board, device, elements })`
 from `src/testing/parity/expect-screen-matches-board.ts` after
-`renderScreen`. `board` is a `PARITY_BOARD` key (`@platform/constants/parity`
-maps it to its export under `docs/design-reference/content-editor/`), and each
+`renderScreen`. `board` is a repository-relative path, normally
+`PARITY_BOARD_PATH[PARITY_BOARD.<X>]` from `@platform/constants/parity` (an
+export under `docs/design-reference/content-editor/`), and each
 element is `{ name, locator }`: the name matches `data-parity="<name>"` on the
 board, the locator finds it on the screen.
 
@@ -626,10 +629,11 @@ board, the locator finds it on the screen.
   the board root's width. Per element: position and size relative to its root,
   font size, weight and line height, text colour, background, each border's
   width and colour, each corner's radius, and padding. Lengths pass within
-  `PARITY_LENGTH_TOLERANCE_PX` (1px); colours resolve to sRGB bytes through a
+  `PARITY_LENGTH_TOLERANCE_PX` (1px, the difference rounded to hundredths); colours resolve to sRGB bytes through a
   canvas, so a board's hex and a token's `oklch` compare equal, and must be
   equal; a radius clamps to half the short side, so `999px` and
-  `rounded-full` agree. An element absent on either side fails. The sheet
+  `rounded-full` agree; a border colour on a side with no width reads
+  `ABSENT`, so one colour change fails once. An element absent on either side fails. The sheet
   boards (`ArticleDialogs`, `ModulePicker`, `SectionBuilder`, `SectionNav`,
   `SiteParts`) carry several states and no content root, so they have no
   `PARITY_BOARD` key.
@@ -637,7 +641,10 @@ board, the locator finds it on the screen.
   project's global setup on every run (git-ignored). Per test it shows the
   board and the build side by side, a row per failed element, and under
   "Board elements no parity test covers" every `data-parity` name on a board
-  that no test named. The `Parity` job uploads it as the `parity-report`
+  that no test named ("no named elements" when the board has none). The
+  `src/testing/parity/fixtures/tile-board.html` fixture's own test runs
+  through `expectScreenMatchesBoard`, so the report always holds one passing
+  pair. The `Parity` job uploads it as the `parity-report`
   artifact whether the run passed or failed.
 - **Reading a failure:** the assertion prints a row per failed property —
   `element`, `property`, `board`, `screen` — and the report shows the same
