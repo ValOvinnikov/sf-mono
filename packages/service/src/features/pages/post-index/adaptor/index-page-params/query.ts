@@ -1,4 +1,5 @@
 import { q } from '@shinefold/service/sanity/query/query';
+import { PAGE_IN_LOCALE_FILTER } from '@shinefold/service/shared/expressions/localization/page-in-locale';
 import {
   PAGE_MODULE_REFS_EXPRESSION,
   type TPageModuleRef,
@@ -9,8 +10,7 @@ import { publishedPostsInLocale } from '@shinefold/service/shared/localization/p
 export const indexPageParamsQuery = q
   .parameters<TLocaleQueryParams>()
   .star.filterByType('page_postIndex')
-  // groqd's typed filterBy has no coalesce, and a page with no language is the default language's
-  .filterRaw('coalesce(language, $defaultLocale) == $locale')
+  .filterRaw(PAGE_IN_LOCALE_FILTER)
   .slice(0)
   .project((page) => ({
     blogPosts: q.project((sub) => ({
