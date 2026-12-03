@@ -3,7 +3,9 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { Button } from '@platform/components/shared/button';
 import { Text } from '@platform/components/shared/text';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
+import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { SIZE } from '@shinefold/config';
 import { useFormatter, useTranslations } from 'next-intl';
@@ -24,7 +26,11 @@ export const SaveStatus = () => {
 
   return (
     <span className={root()}>
-      <span role="status" aria-live="polite">
+      <span
+        role={ARIA_ROLE.STATUS}
+        aria-live="polite"
+        data-testid={CONTENT_SAVE_STATUS_TEST_ID}
+      >
         {(!isSaved || savedAt) && (
           <Text variant="meta" as="span" className={message()}>
             {savedAt && isSaved
