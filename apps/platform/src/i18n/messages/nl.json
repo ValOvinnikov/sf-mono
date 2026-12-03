@@ -3350,6 +3350,24 @@
       "kindAndStatus": "{kind} · {status}"
     }
   },
+  "moduleSectionsField": {
+    "usedOn": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}",
+    "remove": "Van pagina verwijderen"
+  },
+  "pageEditor": {
+    "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
+    "sections": "Secties op deze pagina",
+    "sectionCount": "{count, plural, one {# sectie} other {# secties}}",
+    "details": "Paginagegevens",
+    "searchAndSharing": "Zoeken en delen"
+  },
+  "templateSectionsCard": {
+    "title": "Uit de sjabloon",
+    "hero": "Hero · {type}",
+    "fixed": "Vast",
+    "changed": "Gewijzigd in de sjabloon",
+    "empty": "De sjabloon van deze pagina voegt nog niets toe."
+  },
   "contentModel": {
     "blog_topic": {
       "title": "Onderwerp",
@@ -4589,6 +4607,15 @@
     },
     "template_legalIndex": {
       "title": "Sjabloon voor het juridische overzicht"
+    },
+    "module_heroBlog": {
+      "title": "Bloghero"
+    },
+    "module_heroStatement": {
+      "title": "Statementhero"
+    },
+    "module_heroProfile": {
+      "title": "Profielhero"
     }
   },
   "sortableListField": {

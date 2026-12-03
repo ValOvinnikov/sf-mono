@@ -1,14 +1,14 @@
 'use client';
 
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
+import { ReferenceListField } from '@platform/components/features/content-editor/fields/reference-list-field';
 import {
   isReferenceField,
   readReferenceMembers,
   toChosenReferences,
   toReferenceMember,
   toReferenceSource,
-} from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-value';
-import { ReferenceListField } from '@platform/components/features/content-editor/fields/reference-list-field';
+} from '@platform/utils/reference-value/reference-value';
 import { FIELD_KIND } from '@shinefold/config/constants';
 
 export const ArrayOfReferencesKind = ({

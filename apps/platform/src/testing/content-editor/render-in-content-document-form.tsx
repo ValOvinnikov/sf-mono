@@ -15,6 +15,7 @@ import { mockContentReferences } from '@platform/testing/content-editor/referenc
 import { renderWithIntl } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import type { TCurrency } from '@shinefold/config/constants';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
@@ -26,12 +27,16 @@ export const renderInContentDocumentForm = (
     references = mockContentReferences(),
     saveDraft = mockSaveContentDraft(),
     siteCurrency,
+    context = MOCK_CONTENT_MODEL_CONTEXT,
+    pageAddresses,
   }: {
     document?: TContentDocument;
     readOnlyNoticeId?: string;
     references?: TContentReferences;
     saveDraft?: TSaveContentDraft;
     siteCurrency?: TCurrency;
+    context?: TContentModelContext;
+    pageAddresses?: Record<string, string>;
   } = {},
 ) =>
   renderWithIntl(
@@ -42,9 +47,13 @@ export const renderInContentDocumentForm = (
         status: CONTENT_DOCUMENT_STATUS.DRAFT,
       }}
       actions={{ saveDraft, publishContent: mockPublishContent() }}
-      context={MOCK_CONTENT_MODEL_CONTEXT}
+      context={context}
       references={references}
-      site={{ address: MOCK_TENANT_DOMAIN, currency: siteCurrency }}
+      site={{
+        address: MOCK_TENANT_DOMAIN,
+        currency: siteCurrency,
+        pageAddresses,
+      }}
       readOnlyNoticeId={readOnlyNoticeId}
     >
       {ui}

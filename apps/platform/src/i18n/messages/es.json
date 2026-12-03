@@ -3350,6 +3350,24 @@
       "kindAndStatus": "{kind} · {status}"
     }
   },
+  "moduleSectionsField": {
+    "usedOn": "Usada en {count, plural, one {# página} other {# páginas}}",
+    "remove": "Quitar de la página"
+  },
+  "pageEditor": {
+    "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
+    "sections": "Secciones de esta página",
+    "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
+    "details": "Detalles de la página",
+    "searchAndSharing": "Búsqueda y compartir"
+  },
+  "templateSectionsCard": {
+    "title": "De la plantilla",
+    "hero": "Cabecera · {type}",
+    "fixed": "Fija",
+    "changed": "Cambiada en la plantilla",
+    "empty": "La plantilla de esta página aún no añade nada."
+  },
   "contentModel": {
     "blog_topic": {
       "title": "Tema",
@@ -4589,6 +4607,15 @@
     },
     "template_legalIndex": {
       "title": "Plantilla del índice legal"
+    },
+    "module_heroBlog": {
+      "title": "Cabecera de blog"
+    },
+    "module_heroStatement": {
+      "title": "Cabecera de declaración"
+    },
+    "module_heroProfile": {
+      "title": "Cabecera de perfil"
     }
   },
   "sortableListField": {
