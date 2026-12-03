@@ -3237,6 +3237,39 @@
       "publishedToast": "Publié.",
       "failed": "Impossible de publier. Réessayez."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} a enregistré {thing} {time}",
+      "savedBySomeone": "Quelqu’un a enregistré {thing} {time}",
+      "description": "Vos modifications sont toujours là. Chargez l’autre version pour repartir de celle-ci, ou gardez la vôtre comme copie.",
+      "descriptionWithoutCopy": "Vos modifications sont toujours là. Chargez l’autre version pour repartir de celle-ci.",
+      "loadTheirs": "Charger l’autre version",
+      "keepMine": "Garder la mienne comme copie",
+      "loadFailed": "Impossible de charger l’autre version. Réessayez.",
+      "things": {
+        "pages": "cette page",
+        "posts": "cet article",
+        "topics": "ce sujet",
+        "tags": "ce mot-clé",
+        "people": "cette personne",
+        "reusable-blocks": "ce bloc",
+        "links": "ce lien",
+        "redirects": "cette redirection",
+        "site-details": "ces détails du site",
+        "other": "cet élément"
+      },
+      "trashed": {
+        "pages": "Cette page a été placée dans la corbeille.",
+        "posts": "Cet article a été placé dans la corbeille.",
+        "topics": "Ce sujet a été placé dans la corbeille.",
+        "tags": "Ce mot-clé a été placé dans la corbeille.",
+        "people": "Cette personne a été placée dans la corbeille.",
+        "reusable-blocks": "Ce bloc a été placé dans la corbeille.",
+        "links": "Ce lien a été placé dans la corbeille.",
+        "redirects": "Cette redirection a été placée dans la corbeille.",
+        "site-details": "Ces détails du site ont été placés dans la corbeille.",
+        "other": "Cet élément a été placé dans la corbeille."
+      }
+    },
     "media": {
       "title": "Médias",
       "description": "Des images à utiliser partout sur votre site.",

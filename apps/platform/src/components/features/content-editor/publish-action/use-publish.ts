@@ -44,7 +44,7 @@ export const usePublish = (publish: TPublishContent) => {
       draftSave.noteChangedElsewhere(refusal.values ?? {});
     } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH) {
       toast.info({ message: t('nothingToPublish') });
-    } else {
+    } else if (!draftSave.hasChangedElsewhere()) {
       toast.error({ message: t('failed') });
     }
   };

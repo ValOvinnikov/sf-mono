@@ -1,3 +1,4 @@
+import type { TEditorDocumentActions } from '@platform/components/features/content-editor/editor-document-provider';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
 import {
@@ -7,7 +8,10 @@ import {
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
-  MOCK_CONTENT_MODEL_CONTEXT,
+  mockChangedElsewhere,
+  mockContentEditorViewProps,
+} from '@platform/testing/content-editor/editor-view-fixtures';
+import {
   MOCK_CONTENT_REVISION,
   MOCK_POST_PREFIX,
   MOCK_POST_SLUG,
@@ -16,7 +20,6 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
-import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import {
   act,
   customRender,
@@ -27,7 +30,6 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
-import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { STARTER_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
@@ -53,19 +55,12 @@ const MOCK_SAMPLE_ID = `${STARTER_DOCUMENT_ID_PREFIX}${postEditorFaker.string.uu
 const tForm = makeEnTranslator('contentDocumentForm');
 
 const renderView = customRender(PostEditorView, {
+  ...mockContentEditorViewProps(),
   loaded: {
     document: mockPostDocument(),
     revision: MOCK_CONTENT_REVISION,
     status: CONTENT_DOCUMENT_STATUS.DRAFT,
   },
-  actions: {
-    saveDraft: mockSaveContentDraft(),
-    publishContent: mockPublishContent(),
-  },
-  context: MOCK_CONTENT_MODEL_CONTEXT,
-  references: mockContentReferences(),
-  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
-  archivedAt: undefined,
   links: {
     back: {
       href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
@@ -77,10 +72,7 @@ const renderView = customRender(PostEditorView, {
 
 const setup = (
   document: TContentDocument = mockPostDocument(),
-  actions = {
-    saveDraft: mockSaveContentDraft(),
-    publishContent: mockPublishContent(),
-  },
+  actions: Partial<TEditorDocumentActions> = {},
 ) =>
   renderView({
     loaded: {
@@ -88,7 +80,7 @@ const setup = (
       revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
     },
-    actions,
+    actions: { ...mockContentEditorViewProps().actions, ...actions },
   });
 
 const chooseProblem = async (user: UserEvent, field: string, label: string) => {
@@ -97,10 +89,7 @@ const chooseProblem = async (user: UserEvent, field: string, label: string) => {
     outcome: ACTION_OUTCOME.INVALID,
     problems: [mockContentProblem([field])],
   });
-  setup(mockPostDocument(), {
-    saveDraft: mockSaveContentDraft(),
-    publishContent,
-  });
+  setup(mockPostDocument(), { publishContent });
   const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
   await user.click(publish!);
   const problem = screen.getByRole('button', { name: new RegExp(label) });
@@ -224,6 +213,20 @@ describe(`<${PostEditorView.name}/>`, () => {
     });
   });
 
+  it('asks what to keep when someone else saved first', async () => {
+    const publishContent = mockPublishContent();
+    publishContent.mockResolvedValueOnce(mockChangedElsewhere());
+    setup(mockPostDocument(), { publishContent });
+    const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+
+    await user.click(publish!);
+
+    const dialog = await screen.findByRole('alertdialog');
+    expect(dialog).toHaveTextContent(
+      messages.contentEditor.changedElsewhere.description,
+    );
+  });
+
   it('shows the Sample badge on a starter post', () => {
     setup({ ...mockPostDocument(), _id: MOCK_SAMPLE_ID });
 
@@ -266,10 +269,7 @@ describe(`<${PostEditorView.name}/>`, () => {
       saveDraft = mockSaveContentDraft();
       setup(
         { ...mockPostDocument(), [POST_FIELD.TITLE]: undefined },
-        {
-          saveDraft,
-          publishContent: mockPublishContent(),
-        },
+        { saveDraft },
       );
 
       const title = screen.getByRole('textbox', { name: COPY.titleLabel });

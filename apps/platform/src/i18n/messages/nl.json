@@ -3237,6 +3237,39 @@
       "publishedToast": "Gepubliceerd.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw."
     },
+    "changedElsewhere": {
+      "savedBy": "{name} heeft {thing} {time} opgeslagen",
+      "savedBySomeone": "Iemand heeft {thing} {time} opgeslagen",
+      "description": "Je wijzigingen zijn er nog. Laad de andere versie om daarmee verder te gaan, of bewaar de jouwe als kopie.",
+      "descriptionWithoutCopy": "Je wijzigingen zijn er nog. Laad de andere versie om daarmee verder te gaan.",
+      "loadTheirs": "Andere versie laden",
+      "keepMine": "Mijn versie als kopie bewaren",
+      "loadFailed": "De andere versie kon niet worden geladen. Probeer het opnieuw.",
+      "things": {
+        "pages": "deze pagina",
+        "posts": "dit bericht",
+        "topics": "dit onderwerp",
+        "tags": "deze tag",
+        "people": "deze persoon",
+        "reusable-blocks": "dit blok",
+        "links": "deze link",
+        "redirects": "deze doorverwijzing",
+        "site-details": "deze websitegegevens",
+        "other": "dit item"
+      },
+      "trashed": {
+        "pages": "Deze pagina is naar de prullenbak verplaatst.",
+        "posts": "Dit bericht is naar de prullenbak verplaatst.",
+        "topics": "Dit onderwerp is naar de prullenbak verplaatst.",
+        "tags": "Deze tag is naar de prullenbak verplaatst.",
+        "people": "Deze persoon is naar de prullenbak verplaatst.",
+        "reusable-blocks": "Dit blok is naar de prullenbak verplaatst.",
+        "links": "Deze link is naar de prullenbak verplaatst.",
+        "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
+        "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
+        "other": "Dit item is naar de prullenbak verplaatst."
+      }
+    },
     "media": {
       "title": "Media",
       "description": "Afbeeldingen die je overal op je site kunt gebruiken.",
