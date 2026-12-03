@@ -6,7 +6,6 @@ import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
@@ -40,9 +39,7 @@ import { publishContentAction } from './publish-content-action';
 import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
-vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
-  buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
-}));
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('@shinefold/config/content-model', async (importOriginal) => ({

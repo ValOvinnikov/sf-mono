@@ -20,5 +20,6 @@ export default async function DashboardSiteDetailsPage() {
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
     listHref: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    previewHref: adminRoutes.dashboardDraftPreview(SITE_DETAILS_DOCUMENT_ID),
   });
 }

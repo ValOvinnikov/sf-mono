@@ -1,0 +1,331 @@
+import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
+import {
+  CONTENT_DOCUMENT_STATUS,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
+import { POST_FIELD } from '@platform/constants/post-editor';
+import messages from '@platform/i18n/messages/en.json';
+import {
+  MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_CONTENT_REVISION,
+  MOCK_POST_PREFIX,
+  MOCK_POST_SLUG,
+  mockPostDocument,
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/fixtures';
+import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
+import {
+  act,
+  customRender,
+  screen,
+  waitFor as waitForExpect,
+  within,
+} from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import { createMockFaker } from '@platform/testing/mock-faker';
+import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
+import { adminRoutes } from '@platform/utils/routes/routes';
+import { ACTION_OUTCOME } from '@shinefold/config';
+import { STARTER_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
+import type { TContentDocument } from '@shinefold/config/types';
+import userEvent, { type UserEvent } from '@testing-library/user-event';
+
+import { PostEditorView } from './post-editor-view';
+
+vi.mock('@platform/i18n/base-navigation');
+
+const COPY = messages.postEditor;
+const POST_FIELDS = messages.contentModel.page_post.fields;
+const PUBLISH_ACTION = messages.contentEditor.publish.publishAction;
+const postEditorFaker = createMockFaker(8498);
+const MOCK_HEADING = postEditorFaker.lorem.words(3);
+const MOCK_BODY_WORD_COUNT = 250;
+const MOCK_BODY_READING_TIME = '2 min read';
+const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
+  postEditorFaker.string.uuid(),
+);
+const MOCK_SAMPLE_ID = `${STARTER_DOCUMENT_ID_PREFIX}${postEditorFaker.string.uuid()}`;
+
+const tForm = makeEnTranslator('contentDocumentForm');
+
+const renderView = customRender(PostEditorView, {
+  loaded: {
+    document: mockPostDocument(),
+    revision: MOCK_CONTENT_REVISION,
+    status: CONTENT_DOCUMENT_STATUS.DRAFT,
+  },
+  actions: {
+    saveDraft: mockSaveContentDraft(),
+    publishContent: mockPublishContent(),
+  },
+  context: MOCK_CONTENT_MODEL_CONTEXT,
+  references: mockContentReferences(),
+  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
+  archivedAt: undefined,
+  links: {
+    back: {
+      href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+      label: messages.contentEditor.sections.posts.name,
+    },
+    preview: MOCK_PREVIEW_HREF,
+  },
+});
+
+const setup = (
+  document: TContentDocument = mockPostDocument(),
+  actions = {
+    saveDraft: mockSaveContentDraft(),
+    publishContent: mockPublishContent(),
+  },
+) =>
+  renderView({
+    loaded: {
+      document,
+      revision: MOCK_CONTENT_REVISION,
+      status: CONTENT_DOCUMENT_STATUS.DRAFT,
+    },
+    actions,
+  });
+
+const chooseProblem = async (user: UserEvent, field: string, label: string) => {
+  const publishContent = mockPublishContent();
+  publishContent.mockResolvedValueOnce({
+    outcome: ACTION_OUTCOME.INVALID,
+    problems: [mockContentProblem([field])],
+  });
+  setup(mockPostDocument(), {
+    saveDraft: mockSaveContentDraft(),
+    publishContent,
+  });
+  const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+  await user.click(publish!);
+  const problem = screen.getByRole('button', { name: new RegExp(label) });
+  await user.click(problem);
+};
+
+describe(`<${PostEditorView.name}/>`, () => {
+  let user: UserEvent;
+
+  beforeEach(() => {
+    user = userEvent.setup();
+  });
+
+  describe('a post', () => {
+    beforeEach(() => {
+      setup();
+    });
+
+    it('heads the page "Edit post" with its status', () => {
+      const heading = screen.getByRole('heading', {
+        level: 1,
+        name: COPY.editPost,
+      });
+      const status = screen.getByText(messages.contentEditor.status.DRAFT);
+
+      expect(heading).toBeInTheDocument();
+      expect(status).toBeInTheDocument();
+    });
+
+    it('opens the draft preview in a new tab', () => {
+      const preview = screen.getByRole('link', {
+        name: `${COPY.preview} ${messages.externalLink.newTabHint}`,
+      });
+
+      expect(preview).toHaveAttribute('href', MOCK_PREVIEW_HREF);
+      expect(preview).toHaveAttribute('target', '_blank');
+    });
+
+    it('offers Publish in the header', () => {
+      const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+
+      expect(publish).toBeInTheDocument();
+    });
+
+    it('labels the introduction and invites one', () => {
+      const introduction = screen.getByRole('textbox', {
+        name: COPY.introduction,
+      });
+
+      expect(introduction).toHaveAttribute(
+        'placeholder',
+        COPY.introductionPlaceholder,
+      );
+    });
+
+    it('shows no Sample badge', () => {
+      const sample = screen.queryByText(messages.contentList.sample);
+
+      expect(sample).not.toBeInTheDocument();
+    });
+
+    it.each([COPY.searchAndSharing, COPY.layout])(
+      'folds %s until its Show is pressed',
+      async (title) => {
+        const show = screen.getByRole('button', {
+          name: tForm('showSection', { title }),
+        });
+
+        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false));
+
+        await user.click(show);
+
+        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
+      },
+    );
+
+    it.each([
+      [
+        COPY.publishing,
+        [
+          POST_FIELDS.publishedAt.label,
+          POST_FIELDS.slug.label,
+          POST_FIELDS.featured.label,
+        ],
+      ],
+      [
+        COPY.organise,
+        [
+          POST_FIELDS.author.label,
+          POST_FIELDS.topic.label,
+          POST_FIELDS.tags.label,
+          POST_FIELDS.heroImage.label,
+        ],
+      ],
+    ])('places the %s fields in their card', (title, labels) => {
+      const card = screen.getByRole('region', { name: title });
+
+      labels.forEach((label) => expect(card).toHaveTextContent(label));
+    });
+
+    it('shows Featured as a switch', () => {
+      const featured = screen.getByRole('switch', {
+        name: POST_FIELDS.featured.label,
+      });
+
+      expect(featured).toBeInTheDocument();
+    });
+
+    it('splits the columns into Post and Details tabs', async () => {
+      const details = screen.getByRole('tab', {
+        name: messages.viewTabs.detailsTab,
+      });
+
+      await user.click(details);
+
+      const panel = screen.getByRole('tabpanel', {
+        name: messages.viewTabs.detailsTab,
+      });
+      expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
+      expect(panel).toBeInTheDocument();
+    });
+  });
+
+  it('shows the Sample badge on a starter post', () => {
+    setup({ ...mockPostDocument(), _id: MOCK_SAMPLE_ID });
+
+    const sample = screen.getByText(messages.contentList.sample);
+
+    expect(sample).toBeInTheDocument();
+  });
+
+  it('shows the full web address and a reading time that follows the body', () => {
+    setup({
+      ...mockPostDocument(),
+      [POST_FIELD.SLUG]: { _type: POST_FIELD.SLUG, current: MOCK_POST_SLUG },
+      [POST_FIELD.CONTENT]: [
+        mockTextBlock({
+          text: postEditorFaker.lorem.words(MOCK_BODY_WORD_COUNT),
+        }),
+      ],
+    });
+
+    const postPanel = screen.getByRole('tabpanel', {
+      name: messages.viewTabs.postTab,
+    });
+    const address = within(postPanel).getByText(
+      `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
+    );
+    const readingTime = within(postPanel).getByText(
+      new RegExp(MOCK_BODY_READING_TIME),
+    );
+
+    expect(address).toBeInTheDocument();
+    expect(readingTime).toBeInTheDocument();
+  });
+
+  describe('typing the title', () => {
+    let saveDraft: ReturnType<typeof mockSaveContentDraft>;
+
+    beforeEach(async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      saveDraft = mockSaveContentDraft();
+      setup(
+        { ...mockPostDocument(), [POST_FIELD.TITLE]: undefined },
+        {
+          saveDraft,
+          publishContent: mockPublishContent(),
+        },
+      );
+
+      const title = screen.getByRole('textbox', { name: COPY.titleLabel });
+      await user.type(title, MOCK_HEADING);
+      await act(() => vi.advanceTimersByTimeAsync(CONTENT_DRAFT_SAVE_DELAY_MS));
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('saves it as the heading readers see and the title the list shows', () => {
+      expect(saveDraft).toHaveBeenLastCalledWith({
+        document: expect.objectContaining({
+          [POST_FIELD.TITLE]: MOCK_HEADING,
+          [POST_FIELD.HEADING_BLOCK]: expect.objectContaining({
+            [POST_FIELD.HEADING]: MOCK_HEADING,
+          }),
+        }),
+        revision: MOCK_CONTENT_REVISION,
+      });
+    });
+  });
+
+  describe('choosing the Topic problem', () => {
+    beforeEach(async () => {
+      await chooseProblem(user, POST_FIELD.TOPIC, POST_FIELDS.topic.label);
+    });
+
+    it('switches to Details and puts the cursor in Topic', async () => {
+      const details = screen.getByRole('tab', {
+        name: messages.viewTabs.detailsTab,
+      });
+      const topic = screen.getByRole('combobox', {
+        name: POST_FIELDS.topic.label,
+      });
+
+      expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
+      await waitForExpect(() => expect(topic).toHaveFocus());
+    });
+  });
+
+  describe('choosing the missing heading problem', () => {
+    beforeEach(async () => {
+      await chooseProblem(
+        user,
+        POST_FIELD.HEADING_BLOCK,
+        POST_FIELDS.headingBlock.label,
+      );
+    });
+
+    it('marks the title and puts the cursor in it', async () => {
+      const title = screen.getByRole('textbox', { name: COPY.titleLabel });
+
+      expect(title).toHaveAttribute(ARIA_ATTRIBUTE.INVALID, String(true));
+      await waitForExpect(() => expect(title).toHaveFocus());
+    });
+  });
+});

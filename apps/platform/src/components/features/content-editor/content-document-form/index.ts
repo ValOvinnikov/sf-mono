@@ -10,3 +10,5 @@ export type {
   TContentReferences,
 } from './content-document-form-types';
 export { ContentField } from './content-field/content-field';
+export { useDocumentCrumb } from './use-document-crumb';
+export { useRevealOpen } from './use-reveal-open';
