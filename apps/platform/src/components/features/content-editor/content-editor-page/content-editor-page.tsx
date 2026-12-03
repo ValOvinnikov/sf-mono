@@ -54,8 +54,12 @@ export const ContentEditorPage = async ({
     getTranslations('navSections'),
     getTranslations('contentEditor'),
   ]);
+  const setup = {
+    context,
+    references: { tenantId: id, documents: referencedDocuments },
+    site: { address: primaryDomain, currency: siteCurrency },
+  };
   const viewProps = {
-    section,
     loaded,
     actions: {
       saveDraft: saveContentDraftAction.bind(null, id, section, documentId),
@@ -69,9 +73,7 @@ export const ContentEditorPage = async ({
         documentId,
       ),
     },
-    context,
-    references: { tenantId: id, documents: referencedDocuments },
-    site: { address: primaryDomain, currency: siteCurrency },
+    setup,
     archivedAt,
     back: {
       href: listHref,
@@ -95,7 +97,7 @@ export const ContentEditorPage = async ({
   return (
     <ContentEditorView
       {...viewProps}
-      site={{ ...viewProps.site, pageAddresses }}
+      setup={{ ...setup, site: { ...setup.site, pageAddresses } }}
     >
       <PageEditorView
         moduleUses={moduleUses}

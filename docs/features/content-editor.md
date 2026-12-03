@@ -366,18 +366,23 @@ publishes a document together with others can pass its own.
 a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 
 - The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
-  {time}" when the refusal carries no name; `{thing}` is the section's noun
-  phrase (`contentEditor.changedElsewhere.things`, "this topic", "these site
-  details") so each language can inflect it, and `{time}` is relative. Under
-  it: "Your edits are still here. Load their version to carry on from it, or
-  keep yours as a copy."
+  {time}" when the refusal carries no name; `{thing}` is the noun phrase of
+  the document's section (`contentSectionOfType`,
+  `contentEditor.changedElsewhere.things`: "this topic", "these site
+  details", "this item" for any other) so each language can inflect it, and
+  `{time}` is relative to when the dialog opened (`ChangedElsewhereTitle`
+  mounts with the popup). Under it: "Your edits are still here. Load their
+  version to carry on from it, or keep yours as a copy."
 - "Load their version" (primary) calls `loadContentDraftAction`
   (`server/content/load-content-draft-action.ts`), which reads the stored
-  draft, its revision and status through `findContentEditorDocument`.
-  `ContentEditorView` keeps the loaded document in state and keys the form
-  provider by its revision, so the form remounts on their version, the
-  unsaved edits are dropped and saving resumes at the new revision. A failed
-  load shows "Couldn't load their version. Try again."
+  draft, its revision and status through `findContentEditorDocument`, and the
+  documents it points to through `loadReferencedDocuments`.
+  `ContentEditorView` keeps the reloaded document and references in state and
+  keys the form provider by the revision, so the form remounts on their
+  version, the unsaved edits are dropped and saving resumes at the new
+  revision; the route then refreshes so a page editor's modules, addresses and
+  template sections follow. A failed load shows "Couldn't load their version.
+  Try again."
 - "Keep mine as a copy" (secondary) calls `createContentDocumentAction` with
   the type and the person's edits: it saves them as a new draft through
   `duplicateContentDocument`, so the address (and a post's publish date and

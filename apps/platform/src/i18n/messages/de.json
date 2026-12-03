@@ -3256,7 +3256,8 @@
         "reusable-blocks": "diesen Baustein",
         "links": "diesen Link",
         "redirects": "diese Weiterleitung",
-        "site-details": "diese Website-Details"
+        "site-details": "diese Website-Details",
+        "other": "diesen Eintrag"
       }
     },
     "media": {

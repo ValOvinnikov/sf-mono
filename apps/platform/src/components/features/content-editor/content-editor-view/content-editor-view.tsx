@@ -5,9 +5,8 @@ import type { TChangedElsewhereActions } from '@platform/components/features/con
 import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
-  type TContentEditorSite,
   type TContentDocumentActions,
-  type TContentReferences,
+  type TContentDocumentSetup,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/content-editor-view/components/document-status-badge/document-status-badge';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
@@ -20,13 +19,12 @@ import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenan
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
-import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import type { TReloadedContentDocument } from '@platform/server/content/load-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import {
   isAutomaticRedirectDocument,
   isPermanentContentType,
-  type TContentModelContext,
 } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -42,29 +40,24 @@ type TContentEditorBack = {
 };
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
-  section: TEditableContentSection;
   loaded: TContentEditorDocument;
   actions: TContentDocumentActions & TChangedElsewhereActions;
-  context: TContentModelContext;
-  references: TContentReferences;
-  site: TContentEditorSite;
+  setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
   back: TContentEditorBack;
 };
 
 export const ContentEditorView = ({
-  section,
   loaded: initiallyLoaded,
   actions,
-  context,
-  references,
-  site,
+  setup: { context, references, site },
   archivedAt,
   back,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
-  const [loaded, setLoaded] = useState(initiallyLoaded);
+  const [reloaded, setReloaded] = useState<TReloadedContentDocument>();
+  const loaded = reloaded?.loaded ?? initiallyLoaded;
   const { moveToTrash } = actions;
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
@@ -83,7 +76,11 @@ export const ContentEditorView = ({
       loaded={loaded}
       actions={actions}
       context={context}
-      references={references}
+      references={
+        reloaded
+          ? { ...references, documents: reloaded.referencedDocuments }
+          : references
+      }
       site={site}
       readOnlyNoticeId={readOnlyNoticeId}
     >
@@ -117,10 +114,9 @@ export const ContentEditorView = ({
         {children}
         <PublishBar />
         <ChangedElsewhereDialog
-          section={section}
           loadDraft={actions.loadDraft}
           createContent={actions.createContent}
-          onLoaded={setLoaded}
+          onLoaded={setReloaded}
         />
       </PageStack>
     </ContentDocumentFormProvider>

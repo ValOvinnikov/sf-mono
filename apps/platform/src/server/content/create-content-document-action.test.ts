@@ -110,15 +110,6 @@ describe(createContentDocumentAction, () => {
     );
   });
 
-  it('refuses edits of another type', async () => {
-    const edits = mockLinkDocument({ _type: TOPIC_TYPE_NAME });
-
-    await expect(
-      create(CONTENT_SECTION.LINKS, MOCK_LINK_TYPE_NAME, edits),
-    ).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
-    expect(saveDraft).not.toHaveBeenCalled();
-  });
-
   it('404s whoever the content gate turns away, before writing', async () => {
     vi.mocked(requireContentEditor).mockRejectedValueOnce(
       new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
@@ -146,8 +137,14 @@ describe(createContentDocumentAction, () => {
       section: CONTENT_SECTION.TRASH,
       type: MOCK_LINK_TYPE_NAME,
     },
-  ])('refuses $case', async ({ section, type }) => {
-    await expect(create(section, type)).resolves.toEqual(
+    {
+      case: 'edits of another type',
+      section: CONTENT_SECTION.LINKS,
+      type: MOCK_LINK_TYPE_NAME,
+      edits: mockLinkDocument({ _type: TOPIC_TYPE_NAME }),
+    },
+  ])('refuses $case', async ({ section, type, edits }) => {
+    await expect(create(section, type, edits)).resolves.toEqual(
       MOCK_CONTENT_NOT_FOUND_RESULT,
     );
     expect(saveDraft).not.toHaveBeenCalled();

@@ -7,13 +7,18 @@ import messages from '@platform/i18n/messages/en.json';
 import type { TCreateContentDocument } from '@platform/server/content/create-content-document-action';
 import type { TLoadContentDraft } from '@platform/server/content/load-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
+import { screen } from '@platform/testing/custom-render';
+import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
+import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import type { UserEvent } from '@testing-library/user-event';
 
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
+  MOCK_LINK_TITLE,
   mockLinkDocument,
   mockPublishContent,
   mockSaveContentDraft,
@@ -32,11 +37,26 @@ export const mockContentEditorDocument = (
 
 export const mockLoadContentDraft = (
   loaded: TContentEditorDocument = mockContentEditorDocument(),
+  referencedDocuments: TReferencedDocuments = {},
 ) =>
   vi.fn<TLoadContentDraft>(async () => ({
     outcome: ACTION_OUTCOME.SUCCESS,
     loaded,
+    referencedDocuments,
   }));
+
+export const MOCK_TITLE_EDIT = createMockFaker(8417).string.alpha(1);
+export const MOCK_EDITED_LINK_DOCUMENT = mockLinkDocument({
+  title: `${MOCK_LINK_TITLE}${MOCK_TITLE_EDIT}`,
+});
+export const LINK_TITLE_FIELD_NAME = {
+  name: messages.contentModel.link.fields.title.label,
+};
+
+export const typeInLinkTitle = async (user: UserEvent) => {
+  const titleInput = screen.getByRole('textbox', LINK_TITLE_FIELD_NAME);
+  await user.type(titleInput, MOCK_TITLE_EDIT);
+};
 
 export const mockCreateContentDocument = () =>
   vi.fn<TCreateContentDocument>(async () => ({
@@ -45,7 +65,6 @@ export const mockCreateContentDocument = () =>
   }));
 
 export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
-  section: CONTENT_SECTION.LINKS,
   loaded: mockContentEditorDocument(),
   actions: {
     saveDraft: mockSaveContentDraft(),
@@ -53,9 +72,11 @@ export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
     loadDraft: mockLoadContentDraft(),
     createContent: mockCreateContentDocument(),
   },
-  context: MOCK_CONTENT_MODEL_CONTEXT,
-  references: mockContentReferences(),
-  site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
+  setup: {
+    context: MOCK_CONTENT_MODEL_CONTEXT,
+    references: mockContentReferences(),
+    site: { address: MOCK_TENANT_DOMAIN, currency: undefined },
+  },
   archivedAt: undefined,
   back: {
     href: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),

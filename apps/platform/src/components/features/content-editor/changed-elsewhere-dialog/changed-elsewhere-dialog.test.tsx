@@ -4,22 +4,21 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
-import {
-  CONTENT_SECTION_EDITORS,
-  type TEditableContentSection,
-} from '@platform/constants/content-section-editors';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { usePathname, useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import {
+  MOCK_EDITED_LINK_DOCUMENT,
+  MOCK_TITLE_EDIT,
   mockContentEditorDocument,
   mockContentEditorViewProps,
   mockCreateContentDocument,
   mockLoadContentDraft,
+  typeInLinkTitle,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
   MOCK_NEXT_CONTENT_REVISION,
   mockLinkDocument,
@@ -27,6 +26,7 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
+import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
 import {
   customRender,
   screen,
@@ -49,20 +49,22 @@ const MINUTE_MS = 60_000;
 const COPY = messages.contentEditor.changedElsewhere;
 const t = createTranslator({ locale: LOCALE_ISO_CODES.EN, messages });
 const dialogFaker = createMockFaker(8417);
-const MOCK_SAVED_AT = Date.now() - MINUTE_MS;
+const MOCK_OPENED_AT = dialogFaker.date.recent().getTime();
+const MOCK_REFUSED_AT = MOCK_OPENED_AT + 15 * MINUTE_MS;
+const MOCK_SAVED_AT = MOCK_REFUSED_AT - MINUTE_MS;
+const MOCK_CANDIDATE_TITLE = dialogFaker.lorem.words(2);
+const MOCK_CANDIDATE = mockReferenceCandidate({ title: MOCK_CANDIDATE_TITLE });
 const MOCK_SAVED_BY = dialogFaker.person.fullName();
 const MOCK_THEIR_TITLE = dialogFaker.lorem.words(3);
-const MOCK_EDIT = dialogFaker.string.alpha(1);
-const EDITED_DOCUMENT = mockLinkDocument({
-  title: `${MOCK_LINK_TITLE}${MOCK_EDIT}`,
+const THEIR_DOCUMENT = mockLinkDocument({
+  title: MOCK_THEIR_TITLE,
+  internalReference: { _type: 'reference', _ref: MOCK_CANDIDATE.id },
 });
-const THEIR_DOCUMENT = mockLinkDocument({ title: MOCK_THEIR_TITLE });
 const SITE_DETAILS_TYPE = CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS]
   .types[0] as string;
-const TITLE_NAME = { name: messages.contentModel.link.fields.title.label };
 const SAVED_AGO = createFormatter({
   locale: LOCALE_ISO_CODES.EN,
-}).relativeTime(MOCK_SAVED_AT, Date.now());
+}).relativeTime(MOCK_SAVED_AT, MOCK_REFUSED_AT);
 const LINK_THING = COPY.things.links;
 const PUBLISH_NAME = { name: messages.contentEditor.publish.publishAction };
 const PUBLISH_FAILED = messages.contentEditor.publish.failed;
@@ -104,23 +106,18 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
   let loadDraft: ReturnType<typeof mockLoadContentDraft>;
   let createContent: ReturnType<typeof mockCreateContentDocument>;
 
-  const setup = (
-    section: TEditableContentSection = CONTENT_SECTION.LINKS,
-    document: TContentDocument = mockLinkDocument(),
-  ) =>
+  const setup = (document: TContentDocument = mockLinkDocument()) => {
     renderView({
-      section,
       loaded: mockContentEditorDocument({
         document,
         status: CONTENT_DOCUMENT_STATUS.DRAFT,
       }),
       actions: { saveDraft, publishContent, loadDraft, createContent },
     });
-
-  const typeInTitle = async () => {
-    const titleInput = screen.getByRole('textbox', TITLE_NAME);
-    await user.type(titleInput, MOCK_EDIT);
+    vi.setSystemTime(MOCK_REFUSED_AT);
   };
+
+  const typeInTitle = () => typeInLinkTitle(user);
 
   const typeARefusedEdit = async () => {
     setup();
@@ -137,6 +134,7 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
     screen.findByRole('alertdialog', { name });
 
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: MOCK_OPENED_AT });
     user = userEvent.setup();
     saveDraft = mockSaveContentDraft();
     saveDraft.mockResolvedValueOnce(changedElsewhere());
@@ -147,9 +145,14 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
         document: THEIR_DOCUMENT,
         revision: MOCK_NEXT_CONTENT_REVISION,
       }),
+      { [MOCK_CANDIDATE.id]: MOCK_CANDIDATE },
     );
     createContent = mockCreateContentDocument();
     vi.mocked(usePathname).mockReturnValue(EDITOR_PATH);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   describe('after a save someone else beat', () => {
@@ -182,7 +185,7 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
 
       expect(createContent).toHaveBeenCalledExactlyOnceWith(
         MOCK_LINK_TYPE_NAME,
-        EDITED_DOCUMENT,
+        MOCK_EDITED_LINK_DOCUMENT,
       );
       await waitFor(() => expect(push).toHaveBeenCalledWith(COPY_PATH));
     });
@@ -198,21 +201,24 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
         titleInput = await screen.findByDisplayValue(MOCK_THEIR_TITLE);
       });
 
-      it('shows their content in place of the edits', () => {
+      it('shows their content and what it points to in place of the edits', () => {
         const openDialog = screen.queryByRole('alertdialog');
+        const reference = screen.getByDisplayValue(MOCK_CANDIDATE_TITLE);
 
         expect(titleInput).toBeInTheDocument();
+        expect(reference).toBeInTheDocument();
         expect(openDialog).not.toBeInTheDocument();
       });
 
       it('saves later edits at their revision', async () => {
-        await user.type(titleInput, MOCK_EDIT);
+        await user.type(titleInput, MOCK_TITLE_EDIT);
         await user.tab();
 
         expect(saveDraft).toHaveBeenLastCalledWith({
-          document: mockLinkDocument({
-            title: `${MOCK_THEIR_TITLE}${MOCK_EDIT}`,
-          }),
+          document: {
+            ...THEIR_DOCUMENT,
+            title: `${MOCK_THEIR_TITLE}${MOCK_TITLE_EDIT}`,
+          },
           revision: MOCK_NEXT_CONTENT_REVISION,
         });
       });
@@ -253,7 +259,7 @@ describe(`<${ChangedElsewhereDialog.name}/>`, () => {
 
   describe('on site details', () => {
     beforeEach(async () => {
-      setup(CONTENT_SECTION.SITE_DETAILS, {
+      setup({
         _id: MOCK_CONTENT_DOCUMENT_ID,
         _type: SITE_DETAILS_TYPE,
       });

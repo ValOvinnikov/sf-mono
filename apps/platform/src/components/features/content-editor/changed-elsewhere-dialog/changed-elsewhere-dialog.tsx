@@ -5,49 +5,42 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { AlertDialogShell } from '@platform/components/shared/alert-dialog-shell';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import type { TEditableContentSection } from '@platform/constants/content-section-editors';
-import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
+import type { TReloadedContentDocument } from '@platform/server/content/load-content-draft-action';
 import { isPermanentContentType } from '@shinefold/config/content-model';
-import { isString } from '@shinefold/utils/primitives';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
+import { ChangedElsewhereTitle } from './components/changed-elsewhere-title/changed-elsewhere-title';
 import {
   type TChangedElsewhereActions,
   useChangedElsewhereChoice,
 } from './use-changed-elsewhere-choice';
 
 export type TChangedElsewhereDialogProps = TChangedElsewhereActions & {
-  section: TEditableContentSection;
-  onLoaded: (loaded: TContentEditorDocument) => void;
+  onLoaded: (reloaded: TReloadedContentDocument) => void;
 };
 
-export const ChangedElsewhereDialog = ({
-  section,
-  ...choiceOptions
-}: TChangedElsewhereDialogProps) => {
+export const ChangedElsewhereDialog = (
+  choiceOptions: TChangedElsewhereDialogProps,
+) => {
   const t = useTranslations('contentEditor.changedElsewhere');
-  const format = useFormatter();
-  const now = useNow();
   const {
     document,
     draftSave: { changedElsewhere },
   } = useContentDocumentForm();
   const { isLoading, isCopying, loadTheirs, keepMine } =
     useChangedElsewhereChoice(choiceOptions);
-  const { savedBy, savedAt } = changedElsewhere ?? {};
   const canCopy = !isPermanentContentType(document._type);
-  const values = {
-    thing: t(`things.${section}`),
-    time: format.relativeTime(new Date(savedAt ?? now), now),
-  };
 
   return (
     <AlertDialog.Root open={Boolean(changedElsewhere)}>
       <AlertDialogShell
         title={
-          isString(savedBy)
-            ? t('savedBy', { ...values, name: savedBy })
-            : t('savedBySomeone', values)
+          changedElsewhere && (
+            <ChangedElsewhereTitle
+              typeName={document._type}
+              lastSave={changedElsewhere}
+            />
+          )
         }
         description={canCopy ? t('description') : t('descriptionWithoutCopy')}
         actions={

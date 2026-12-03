@@ -3256,7 +3256,8 @@
         "reusable-blocks": "dit blok",
         "links": "deze link",
         "redirects": "deze doorverwijzing",
-        "site-details": "deze websitegegevens"
+        "site-details": "deze websitegegevens",
+        "other": "dit item"
       }
     },
     "media": {

@@ -3256,7 +3256,8 @@
         "reusable-blocks": "este bloque",
         "links": "este enlace",
         "redirects": "esta redirección",
-        "site-details": "estos detalles del sitio"
+        "site-details": "estos detalles del sitio",
+        "other": "este elemento"
       }
     },
     "media": {

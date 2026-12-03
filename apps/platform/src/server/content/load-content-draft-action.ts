@@ -7,15 +7,22 @@ import {
   findContentEditorDocument,
   type TContentEditorDocument,
 } from '@platform/server/content-editor/load-content-editor-document';
+import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { isEditableContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
+import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
+export type TReloadedContentDocument = {
+  loaded: TContentEditorDocument;
+  referencedDocuments: TReferencedDocuments;
+};
+
 export type TLoadContentDraftResult =
-  | { outcome: typeof ACTION_OUTCOME.SUCCESS; loaded: TContentEditorDocument }
+  | ({ outcome: typeof ACTION_OUTCOME.SUCCESS } & TReloadedContentDocument)
   | {
       outcome: typeof ACTION_OUTCOME.REFUSED;
       reason: typeof CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND;
@@ -34,18 +41,26 @@ export const loadContentDraftAction = async (
     return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   }
 
+  const { tenant } = editor;
   try {
     const loaded = await findContentEditorDocument(
-      editor.tenant.id,
+      tenant.id,
       section,
       documentId,
     );
-    return loaded
-      ? { outcome: ACTION_OUTCOME.SUCCESS, loaded }
-      : refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+    if (!loaded) return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+
+    return {
+      outcome: ACTION_OUTCOME.SUCCESS,
+      loaded,
+      referencedDocuments: await loadReferencedDocuments(
+        tenant,
+        loaded.document,
+      ),
+    };
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.LOAD_DRAFT_FAILED, {
-      tenantId: editor.tenant.id,
+      tenantId: tenant.id,
       documentId,
       ...toLoggableError(error),
     });
