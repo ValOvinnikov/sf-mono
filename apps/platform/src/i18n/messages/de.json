@@ -3790,6 +3790,188 @@
       "REDIRECT_SOURCE_NOT_HOME": "Die Startseite kann nicht umgeleitet werden.",
       "REDIRECT_SITE_PATH": "Gib eine Adresse auf dieser Website ein, beginnend mit /.",
       "REDIRECT_DESTINATION_DIFFERS": "Leite Besucher an eine andere Adresse als die Ausgangsadresse."
+    },
+    "pricingTier": {
+      "title": "Preisstufe",
+      "fields": {
+        "name": {
+          "label": "Name"
+        },
+        "description": {
+          "label": "Beschreibung"
+        },
+        "platformPlan": {
+          "label": "Verknüpfter Tarif",
+          "help": "Zeigt den aktuellen Preis dieses Plattform-Tarifs statt eingegebener Preise.",
+          "options": {
+            "STARTER": "Starter",
+            "GROWTH": "Growth"
+          }
+        },
+        "platformPlanInterval": {
+          "label": "Abrechnung",
+          "options": {
+            "MONTH": "Monatlich",
+            "YEAR": "Jährlich",
+            "MONTH_AND_YEAR": "Monatlich und jährlich"
+          }
+        },
+        "prices": {
+          "label": "Preise"
+        },
+        "priceLabel": {
+          "label": "Preistext",
+          "help": "Wird statt eines Preises gezeigt, etwa „Kostenlos“ oder „Sprechen wir“."
+        },
+        "features": {
+          "label": "Leistungen"
+        },
+        "ctaButtons": {
+          "label": "Schaltflächen"
+        },
+        "highlightLabel": {
+          "label": "Hervorhebung",
+          "help": "Hebt diese Stufe mit einem kurzen Text hervor, etwa „Am beliebtesten“. Höchstens eine Stufe."
+        },
+        "footnote": {
+          "label": "Fußnote"
+        }
+      }
+    },
+    "pricingPrice": {
+      "title": "Preis",
+      "fields": {
+        "period": {
+          "label": "Zeitraum",
+          "options": {
+            "ONE_TIME": "Einmalig",
+            "HOUR": "Pro Stunde",
+            "SESSION": "Pro Sitzung",
+            "MONTH": "Pro Monat",
+            "YEAR": "Pro Jahr"
+          }
+        },
+        "amount": {
+          "label": "Betrag"
+        },
+        "compareAtAmount": {
+          "label": "Früherer Preis",
+          "help": "Wird durchgestrichen neben dem Preis gezeigt."
+        },
+        "isStartingAt": {
+          "label": "Ab-Preis",
+          "help": "Zeigt „Ab“ vor dem Preis."
+        }
+      }
+    },
+    "pricingFeature": {
+      "title": "Leistung",
+      "fields": {
+        "text": {
+          "label": "Text"
+        }
+      }
+    },
+    "ctaButton": {
+      "title": "Schaltfläche",
+      "fields": {
+        "variant": {
+          "label": "Stil",
+          "options": {
+            "PRIMARY": "Primär",
+            "SECONDARY": "Sekundär"
+          }
+        },
+        "appearance": {
+          "label": "Form",
+          "options": {
+            "CONTAINED": "Schaltfläche",
+            "INLINE": "Textlink"
+          }
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "timelineItem": {
+      "title": "Zeitleistenschritt",
+      "fields": {
+        "marker": {
+          "label": "Markierung",
+          "help": "Eine kurze Markierung für diesen Schritt, etwa eine Jahreszahl."
+        },
+        "heading": {
+          "label": "Überschrift"
+        },
+        "body": {
+          "label": "Text"
+        }
+      }
+    },
+    "stat": {
+      "title": "Kennzahl",
+      "fields": {
+        "value": {
+          "label": "Wert",
+          "help": "Die Zahl selbst, etwa „98 %“."
+        },
+        "label": {
+          "label": "Bezeichnung"
+        },
+        "description": {
+          "label": "Beschreibung"
+        }
+      }
+    },
+    "logoItem": {
+      "title": "Logo",
+      "fields": {
+        "name": {
+          "label": "Name"
+        },
+        "image": {
+          "label": "Logo"
+        },
+        "imageDark": {
+          "label": "Logo auf dunklem Grund"
+        },
+        "link": {
+          "label": "Link"
+        }
+      }
+    },
+    "module_pricing": {
+      "title": "Preise",
+      "fields": {
+        "tiers": {
+          "label": "Stufen"
+        }
+      }
+    },
+    "module_timeline": {
+      "title": "Zeitleiste",
+      "fields": {
+        "items": {
+          "label": "Schritte"
+        }
+      }
+    },
+    "module_stats": {
+      "title": "Kennzahlen",
+      "fields": {
+        "stats": {
+          "label": "Kennzahlen"
+        }
+      }
+    },
+    "module_logoWall": {
+      "title": "Logowand",
+      "fields": {
+        "logos": {
+          "label": "Logos"
+        }
+      }
     }
   },
   "sortableListField": {
@@ -3799,7 +3981,29 @@
     "add": "{item} hinzufügen",
     "addUnder": "Eintrag unter {title} hinzufügen",
     "fix": "Beheben",
-    "addLimit": "Du kannst bis zu {max} hinzufügen."
+    "addLimit": "Du kannst bis zu {max} hinzufügen.",
+    "addTier": "Stufe hinzufügen",
+    "addPrice": "Preis hinzufügen",
+    "addFeature": "Leistung hinzufügen",
+    "addItem": "Schritt hinzufügen",
+    "addStat": "Kennzahl hinzufügen",
+    "addLogo": "Logo hinzufügen",
+    "rowSummary": {
+      "highlighted": "Hervorgehoben",
+      "startingAt": "Ab {price}",
+      "pricePerPeriod": "{price} / {period}",
+      "untitledTier": "Unbenannte Stufe",
+      "untitledItem": "Unbenannter Schritt",
+      "untitledStat": "Unbenannte Kennzahl",
+      "untitledLogo": "Unbenanntes Logo",
+      "periods": {
+        "ONE_TIME": "einmalig",
+        "HOUR": "Stunde",
+        "SESSION": "Sitzung",
+        "MONTH": "Monat",
+        "YEAR": "Jahr"
+      }
+    }
   },
   "sortableRows": {
     "pickedUp": "{title} aufgenommen, Position {position} von {total}.",

@@ -5,6 +5,7 @@ import en from '@platform/i18n/messages/en.json';
 import es from '@platform/i18n/messages/es.json';
 import fr from '@platform/i18n/messages/fr.json';
 import nl from '@platform/i18n/messages/nl.json';
+import { REPEATER } from '@platform/testing/content-editor/repeater-fixtures';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
 import { referenceTargetTypes } from '@platform/utils/reference-targets/reference-targets';
 import {
@@ -80,6 +81,19 @@ const typeKeys = (typeName: string): string[] => {
   ];
 };
 
+const repeaterKeys = (moduleType: string, listName: string): string[] => {
+  const type = findContentType(moduleType);
+  const list =
+    type && type.kind !== CONTENT_TYPE_KIND.RICH_TEXT
+      ? type.fields.find(({ name }) => name === listName)
+      : undefined;
+
+  return [
+    contentModelCopy.typeTitle(moduleType),
+    ...(list ? fieldKeys([list], moduleType) : []),
+  ];
+};
+
 // TODO: walk Pages too once the page editor brings the page types' copy (#8480).
 const FORM_SECTION_EDITORS = omit(CONTENT_SECTION_EDITORS, [
   CONTENT_SECTION.PAGES,
@@ -89,6 +103,7 @@ const REQUIRED_KEYS = unique([
   ...flatMap(values(FORM_SECTION_EDITORS), ({ types }) =>
     types.flatMap(typeKeys),
   ),
+  ...values(REPEATER).flatMap(({ type, list }) => repeaterKeys(type, list)),
   ...flatMap(values(FORM_SECTION_EDITORS), ({ types }) =>
     types.flatMap(referenceTargetTypes).map(contentModelCopy.typeTitle),
   ),

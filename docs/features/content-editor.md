@@ -355,6 +355,24 @@ for an array whose every member type is an object.
   Fix, which opens it with every problem inside shown at once.
 - A list inside a member is indented under a rule, with "Add an item under
   {title}" as a link; a list nested deeper shows locked.
+- A member type in `fields/sortable-list-field/row-summaries/` gets a designed
+  row instead of its preview title, one file per type:
+  - `pricingTier`: its name, its first price in the site's currency with the
+    period ("€12 / month"; "From €9 / month" when starting at; the price
+    wording when it has no price), and a `brand` "Highlighted" badge when it
+    has a highlight label;
+  - `timelineItem`: marker and heading ("2019 · Founded");
+  - `stat`: value and label ("98% · Uptime");
+  - `logoItem`: its name (its thumbnail joins once media lands).
+
+  An empty one reads "Untitled tier", "Untitled item", "Untitled stat" or
+  "Untitled logo". The site's currency is read from the published site
+  details (`server/content-editor/load-site-currency.ts`) and handed to the
+  form provider; with none set the price shows as a plain number.
+
+- A list of one of those types, or of a tier's prices and features, names
+  its add row for the member ("Add a tier", "Add a price", "Add a feature",
+  "Add an item", "Add a stat", "Add a logo"; `list-add-label.ts`).
 - Reordering: drag the grip (a placeholder holds the drop position); or press
   Space or Enter on the grip to pick the row up, Up and Down to move it, Space
   or Enter to drop and Escape to put it back. Below `md` there is no grip and

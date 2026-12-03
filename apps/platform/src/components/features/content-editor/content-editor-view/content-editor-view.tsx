@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   ContentDocumentFormProvider,
+  type TContentEditorSite,
   type TContentDocumentActions,
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
@@ -34,7 +35,7 @@ export type TContentEditorViewProps = {
   actions: TContentDocumentActions;
   context: TContentModelContext;
   references: TContentReferences;
-  siteAddress: string;
+  site: TContentEditorSite;
   archivedAt: TMaybeUndefined<Date>;
 };
 
@@ -43,7 +44,7 @@ export const ContentEditorView = ({
   actions,
   context,
   references,
-  siteAddress,
+  site,
   archivedAt,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
@@ -62,7 +63,7 @@ export const ContentEditorView = ({
       actions={actions}
       context={context}
       references={references}
-      siteAddress={siteAddress}
+      site={site}
       readOnlyNoticeId={readOnlyNoticeId}
     >
       <PageStack className={root()}>

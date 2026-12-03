@@ -1,5 +1,5 @@
 const DRAFT_ID_PREFIX = 'drafts.';
-const VERSION_ID_PREFIX = 'versions.';
+export const VERSION_ID_PREFIX = 'versions.';
 
 export function toDraftId(documentId: string): string {
   return documentId.startsWith(DRAFT_ID_PREFIX)
@@ -15,4 +15,8 @@ export function toPublishedId(documentId: string): string {
     return documentId.split('.').slice(2).join('.');
   }
   return documentId;
+}
+
+export function isVersionId(documentId: string): boolean {
+  return documentId.startsWith(VERSION_ID_PREFIX);
 }

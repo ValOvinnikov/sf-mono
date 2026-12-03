@@ -1,6 +1,7 @@
 export { ContentDocumentForm } from './content-document-form';
 export {
   ContentDocumentFormProvider,
+  type TContentEditorSite,
   type TContentDocumentActions,
   type TContentReferences,
   useContentDocumentForm,
