@@ -12,8 +12,8 @@ import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
+import { SEGMENTED_FADE_WIDTH_PX } from './components/track-fades/track-fades';
 import { SegmentedRadioGroup } from './segmented-radio-group';
-import { SEGMENTED_FADE_WIDTH_PX } from './segmented-radio-group-variants';
 
 faker.seed(6407);
 
@@ -282,7 +282,10 @@ describe(`<${SegmentedRadioGroup.name}/>`, () => {
           });
 
           radios.forEach((radio) =>
-            expect(radio).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true'),
+            expect(radio).toHaveAttribute(
+              ARIA_ATTRIBUTE.DISABLED,
+              String(true),
+            ),
           );
           expect(firstRadio).toBeChecked();
         });

@@ -24,7 +24,7 @@ export default async function DashboardContentListPage({
   params,
   searchParams,
 }: TProps) {
-  const [{ tenant }, { section }, search] = await Promise.all([
+  const [context, { section }, search] = await Promise.all([
     requireDashboardContentEditor(),
     params,
     searchParams,
@@ -35,9 +35,9 @@ export default async function DashboardContentListPage({
   }
 
   return ContentListPage({
-    tenant,
+    context,
     target: {
-      tenantId: tenant.id,
+      tenantId: context.tenant.id,
       section,
       listPath: adminRoutes.dashboardContent(section),
     },

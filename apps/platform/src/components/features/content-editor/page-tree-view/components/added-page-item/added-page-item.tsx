@@ -24,12 +24,14 @@ import { addedPageItemVariants } from './added-page-item-variants';
 
 export type TAddedPageItemProps = {
   row: TPageTreeRow;
+  depth: number;
   position: { index: number; total: number };
   children?: ReactNode;
 };
 
 export const AddedPageItem = ({
   row,
+  depth,
   position,
   children,
 }: TAddedPageItemProps) => {
@@ -66,13 +68,12 @@ export const AddedPageItem = ({
       >
         <PageTreeLine
           row={row}
-          title={title}
+          depth={depth}
           detail={
             hasSubPages
               ? t('childCounts.page_landing', { count: subPages.length })
               : undefined
           }
-          isLocked={false}
           leading={
             <>
               {!isArchived && (
@@ -91,14 +92,14 @@ export const AddedPageItem = ({
               />
             </>
           }
-          trailing={
+          note={
+            isMovingHere && (
+              <span className={classes.movingHere()}>{t('movingHere')}</span>
+            )
+          }
+          actions={
             !isArchived && (
               <>
-                {isMovingHere && (
-                  <span className={classes.movingHere()}>
-                    {t('movingHere')}
-                  </span>
-                )}
                 <SortableRowMoves id={id} title={title} position={position} />
                 <ContentRowMenu
                   target={{

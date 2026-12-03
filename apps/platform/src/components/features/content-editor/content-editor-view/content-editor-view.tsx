@@ -11,6 +11,7 @@ import {
   type TEditorDocumentActions,
 } from '@platform/components/features/content-editor/editor-document-provider';
 import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
@@ -39,6 +40,7 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
+  hasPreviewPane?: boolean;
 };
 
 export const ContentEditorView = ({
@@ -46,13 +48,19 @@ export const ContentEditorView = ({
   actions,
   setup,
   archivedAt,
-  links: { back },
+  links: {
+    back: { href: listHref, label: backLabel },
+    preview,
+  },
+  hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
+  const { document } = loaded;
+  const { root, tabletOnly } = contentEditorViewVariants({ hasPreviewPane });
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
-  const isAutomatic = isAutomaticRedirectDocument(loaded.document);
+  const isAutomatic = isAutomaticRedirectDocument(document);
   const readOnlyNoticeId = [
     archivedAt && archivedNoticeId,
     isAutomatic && automaticNoticeId,
@@ -64,17 +72,26 @@ export const ContentEditorView = ({
       actions={actions}
       setup={setup}
       readOnlyNoticeId={readOnlyNoticeId}
-      listHref={back.href}
+      listHref={listHref}
     >
-      <PageStack className={contentEditorViewVariants()}>
-        <BackLink href={back.href}>{back.label}</BackLink>
+      <PageStack className={root()}>
+        <BackLink href={listHref}>{backLabel}</BackLink>
         <PageHeader
-          title={<DocumentTitle listHref={back.href} />}
+          title={<DocumentTitle listHref={listHref} />}
           badges={<DocumentStatusBadge />}
           actions={
             <EditorHeaderActions
               moveToTrash={actions.moveToTrash}
-              listHref={back.href}
+              listHref={listHref}
+              preview={
+                hasPreviewPane && (
+                  <div className={tabletOnly()}>
+                    <OpenPreviewButton href={preview}>
+                      {t('openPreview')}
+                    </OpenPreviewButton>
+                  </div>
+                )
+              }
             />
           }
         />
@@ -89,7 +106,7 @@ export const ContentEditorView = ({
           />
         )}
         {children}
-        <PublishBar />
+        <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
       </PageStack>
     </EditorDocumentProvider>
   );

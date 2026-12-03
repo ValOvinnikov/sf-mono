@@ -1,24 +1,11 @@
 import { DraftPreviewFrame } from '@platform/components/features/draft-preview/draft-preview-frame';
-import { Alert } from '@platform/components/shared/alert';
 import { DetailList } from '@platform/components/shared/detail-list';
+import { DraftPreviewRefusal } from '@platform/components/shared/draft-preview-refusal';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
-import {
-  DRAFT_PREVIEW_REFUSAL,
-  type TDraftPreviewRefusal,
-} from '@platform/constants/draft-preview';
 import { resolveDraftPreview } from '@platform/server/draft-preview/resolve-draft-preview';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { ALERT_TYPE } from '@shinefold/config';
 import { getTranslations } from 'next-intl/server';
-
-const REFUSAL_MESSAGE_KEY = {
-  [DRAFT_PREVIEW_REFUSAL.NOT_FOUND]: 'refusalNotFound',
-  [DRAFT_PREVIEW_REFUSAL.LANGUAGE_OFF]: 'refusalLanguageOff',
-  [DRAFT_PREVIEW_REFUSAL.SUSPENDED]: 'refusalSuspended',
-  [DRAFT_PREVIEW_REFUSAL.ARCHIVED]: 'refusalArchived',
-  [DRAFT_PREVIEW_REFUSAL.UNAVAILABLE]: 'refusalUnavailable',
-} as const satisfies Record<TDraftPreviewRefusal, string>;
 
 export type TDraftPreviewPageContentProps = {
   tenant: TPlatformTenant;
@@ -53,15 +40,7 @@ export const DraftPreviewPageContent = async ({
           />
         </>
       ) : (
-        <Alert
-          type={
-            preview.refusal === DRAFT_PREVIEW_REFUSAL.UNAVAILABLE
-              ? ALERT_TYPE.ERROR
-              : ALERT_TYPE.WARNING
-          }
-          title={t('refusedTitle')}
-          description={t(REFUSAL_MESSAGE_KEY[preview.refusal])}
-        />
+        <DraftPreviewRefusal refusal={preview.refusal} />
       )}
     </PageStack>
   );

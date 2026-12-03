@@ -5,7 +5,10 @@ import {
   nextSort,
 } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
-import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_COLUMN,
+  DATA_TABLE_PHONE_ROLE,
+} from '@platform/constants/data-table';
 import { TENANTS_PAGE_SIZE } from '@platform/constants/tenant';
 import { toPageRange } from '@platform/utils/pagination/pagination';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -77,11 +80,16 @@ export const TenantsTable = ({
             direction: sort.column === column ? sort.direction : undefined,
             onSort: () => sortBy(column),
           },
+          phoneRole:
+            column === TENANT_SORT_COLUMN.NAME
+              ? DATA_TABLE_PHONE_ROLE.TITLE
+              : DATA_TABLE_PHONE_ROLE.DETAIL,
         })),
         {
           key: DATA_TABLE_COLUMN.ACTIONS,
           label: t('columnActions'),
           isLabelHidden: true,
+          phoneRole: DATA_TABLE_PHONE_ROLE.ACTION,
         },
       ]}
       renderRow={(tenant) => (

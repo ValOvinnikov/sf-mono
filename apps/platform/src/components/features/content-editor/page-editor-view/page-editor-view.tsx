@@ -1,6 +1,12 @@
 'use client';
 
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { ContentPreviewPane } from '@platform/components/features/content-editor/content-preview-pane';
 import { ModuleSectionUsesContext } from '@platform/components/features/content-editor/fields/module-sections-field';
+import { ViewSplit } from '@platform/components/shared/view-split';
+import { useViewTabs } from '@platform/components/shared/view-tabs';
+import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
+import type { TColorMode } from '@shinefold/config';
 import type { ReactNode } from 'react';
 
 import { PageEditorCards } from './components/page-editor-cards/page-editor-cards';
@@ -8,13 +14,32 @@ import { PageEditorCards } from './components/page-editor-cards/page-editor-card
 type TPageEditorViewProps = {
   templateSections: ReactNode;
   moduleUses: Record<string, number>;
+  siteColorMode: TColorMode;
 };
 
 export const PageEditorView = ({
   templateSections,
   moduleUses,
-}: TPageEditorViewProps) => (
-  <ModuleSectionUsesContext value={moduleUses}>
-    <PageEditorCards templateSections={templateSections} />
-  </ModuleSectionUsesContext>
-);
+  siteColorMode,
+}: TPageEditorViewProps) => {
+  const { document, language } = useContentDocumentForm();
+  const pageTitle = useContentDocumentTitle(document, language);
+  const tabs = useViewTabs();
+
+  return (
+    <ModuleSectionUsesContext value={moduleUses}>
+      <ViewSplit
+        tabs={tabs}
+        edit={<PageEditorCards templateSections={templateSections} />}
+        preview={
+          <ContentPreviewPane
+            documentId={document._id}
+            pageTitle={pageTitle}
+            siteColorMode={siteColorMode}
+          />
+        }
+        isPreviewSticky={true}
+      />
+    </ModuleSectionUsesContext>
+  );
+};

@@ -1,0 +1,1 @@
+ALTER TABLE "content_assets" ADD CONSTRAINT "content_assets_tenant_url_unique" UNIQUE("tenant_id","url");

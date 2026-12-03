@@ -1,5 +1,13 @@
 import { tv } from '@platform/utils/tv/tv';
 
 export const contentEditorViewVariants = tv({
-  base: ['max-w-3xl'],
+  slots: {
+    root: [],
+    tabletOnly: ['hidden md:contents lg:hidden'],
+  },
+  variants: {
+    hasPreviewPane: {
+      false: { root: ['max-w-3xl'] },
+    },
+  },
 });

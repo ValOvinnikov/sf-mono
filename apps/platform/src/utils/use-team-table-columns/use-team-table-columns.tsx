@@ -1,3 +1,4 @@
+import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
 import { TEAM_COLUMN } from '@platform/constants/team-access';
 import { useTranslations } from 'next-intl';
 
@@ -19,7 +20,12 @@ export const useTeamTableColumns = (hasStudioAccess: boolean) => {
       label: t('columnPerson'),
       width: shareOfRest(PERSON_SHARE, sharedWidth),
     },
-    { key: TEAM_COLUMN.ROLE, label: t('columnRole'), width: '96px' as const },
+    {
+      key: TEAM_COLUMN.ROLE,
+      label: t('columnRole'),
+      width: '96px' as const,
+      phoneRole: DATA_TABLE_PHONE_ROLE.HIDDEN,
+    },
     ...(hasStudioAccess
       ? [
           {

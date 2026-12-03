@@ -3373,7 +3373,8 @@
       "restorable": "Puedes restaurarlo desde la Papelera durante 30 días.",
       "moved": "Movido a la Papelera.",
       "deleteFailed": "No se pudo eliminar. Inténtalo de nuevo."
-    }
+    },
+    "openPreview": "Abrir vista previa"
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3429,7 +3430,18 @@
       "PERMANENT": "Permanente",
       "TEMPORARY": "Temporal"
     },
-    "trashLink": "Papelera ({count})"
+    "trashLink": "Papelera ({count})",
+    "authorLink": {
+      "title": "¿Quién eres en este sitio?",
+      "description": "Las publicaciones que empieces se atribuyen a esta persona. Puedes cambiar el autor de cualquier publicación.",
+      "addMe": "Añadirme como",
+      "nameLabel": "Tu nombre",
+      "continue": "Continuar",
+      "notNow": "Ahora no",
+      "fieldError": {
+        "NAME_REQUIRED": "Escribe el nombre que se mostrará en tus publicaciones."
+      }
+    }
   },
   "contentTrash": {
     "moreActions": "Más acciones",
@@ -3503,6 +3515,11 @@
     "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
     "details": "Detalles de la página",
     "searchAndSharing": "Búsqueda y compartir"
+  },
+  "contentPreview": {
+    "paneHeading": "Vista previa · borrador",
+    "frameTitle": "Vista previa de {title}",
+    "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },
   "templateSectionsCard": {
     "title": "De la plantilla",
@@ -4807,6 +4824,8 @@
       "ADDED": "Páginas que has añadido",
       "LEGAL": "Legal"
     },
+    "columnPage": "Página",
+    "columnAddress": "Dirección",
     "fixedTitles": {
       "page_home": "Inicio",
       "page_postIndex": "Blog",
