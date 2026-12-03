@@ -30,15 +30,8 @@ export const ModuleSectionRow = ({
   isReadOnly,
 }: TModuleSectionRowProps) => {
   const t = useTranslations('moduleSectionsField');
-  const {
-    rowRef,
-    rowStyle,
-    isPlaceholder,
-    isHeld,
-    gripRef,
-    gripListeners,
-    onGripKeyDown,
-  } = useSortableRow(key);
+  const sortable = useSortableRow(key);
+  const { rowRef, rowStyle, isPlaceholder, isHeld } = sortable;
   const titleId = useId();
   const classes = moduleSectionRowVariants({
     hasProblem: Boolean(problem),
@@ -49,15 +42,7 @@ export const ModuleSectionRow = ({
   return (
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
       <div className={classes.head()}>
-        {!isReadOnly && (
-          <SortableRowGrip
-            title={title}
-            isHeld={isHeld}
-            gripRef={gripRef}
-            gripListeners={gripListeners}
-            onGripKeyDown={onGripKeyDown}
-          />
-        )}
+        {!isReadOnly && <SortableRowGrip title={title} {...sortable} />}
         <span id={titleId} className={classes.title()}>
           {title}
         </span>
