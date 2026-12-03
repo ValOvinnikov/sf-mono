@@ -2,22 +2,32 @@ import { ContentEditorPage } from '@platform/components/features/content-editor/
 import { requireDashboardContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import {
+  contentListHref,
+  parseContentListQuery,
+  type TContentListSearchParams,
+} from '@platform/utils/content-list-query/content-list-query';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 type TProps = {
   params: Promise<{ section: string; documentId: string }>;
+  searchParams: Promise<TContentListSearchParams>;
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('contentEditor');
 }
 
-export default async function DashboardContentDocumentPage({ params }: TProps) {
-  const [{ tenant }, { section, documentId }] = await Promise.all([
+export default async function DashboardContentDocumentPage({
+  params,
+  searchParams,
+}: TProps) {
+  const [{ tenant }, { section, documentId }, search] = await Promise.all([
     requireDashboardContentEditor(),
     params,
+    searchParams,
   ]);
 
   if (!isContentDocumentSection(section)) {
@@ -28,6 +38,9 @@ export default async function DashboardContentDocumentPage({ params }: TProps) {
     tenant,
     section,
     documentId,
-    listPath: adminRoutes.dashboardContent(section),
+    listHref: contentListHref(
+      adminRoutes.dashboardContent(section),
+      parseContentListQuery(search),
+    ),
   });
 }

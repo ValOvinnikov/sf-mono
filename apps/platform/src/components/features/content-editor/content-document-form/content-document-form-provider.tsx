@@ -2,7 +2,6 @@
 
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
@@ -26,16 +25,12 @@ import type {
 import { createContext, useContext, useMemo, useState } from 'react';
 import { indexBy } from 'remeda';
 
+import type { TContentDocumentActions } from './content-document-actions';
 import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftLeaveProtection } from './use-draft-leave-protection';
 import { useLeftFields } from './use-left-fields';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
-
-export type TContentDocumentActions = {
-  saveDraft: TSaveContentDraft;
-  publishContent: TPublishContent;
-};
 
 export type TContentReferences = {
   tenantId: string;

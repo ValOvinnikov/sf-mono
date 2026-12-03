@@ -37,6 +37,7 @@
     "check:review-hits": "node scripts/check-review-hits.mjs",
     "check:review-hits:test": "node --test scripts/check-review-hits.test.mjs",
     "check:clones": "node scripts/check-clones.mjs",
+    "check:parity": "pnpm --filter platform test:parity",
     "check:turbo-env-sync": "node scripts/check-turbo-env-sync.mjs",
     "check:turbo-env-sync:test": "node --test scripts/check-turbo-env-sync.test.mjs",
     "check:layer-contracts": "node scripts/check-layer-contracts.mjs",
