@@ -16,7 +16,7 @@ export type TContentFieldCopy = {
   optionName: (value: string) => string;
 };
 
-const toMessageValues = ({ params }: TContentProblem) =>
+export const toMessageValues = ({ params }: TContentProblem) =>
   pickBy(
     params,
     (value): value is string | number => isString(value) || isNumber(value),

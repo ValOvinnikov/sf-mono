@@ -1,5 +1,5 @@
 import type { TContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
-import type { TField } from '@shinefold/config/content-model';
+import type { TContentPath, TField } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
@@ -10,6 +10,7 @@ type TFieldKindAccess = {
 };
 
 export type TFieldKindProps = {
+  path: TContentPath;
   field: TField;
   value: unknown;
   onChange: (value: unknown) => void;

@@ -24,8 +24,9 @@ const MOCK_DATE = '2026-12-04';
 const MOCK_TIME = '09:00';
 const MOCK_MOMENT = new Date(2026, 11, 4, 9, 0).toISOString();
 const MOCK_START_OF_DAY = new Date(2026, 11, 4).toISOString();
-const OPTIONAL_FIELD = field.datetime('publishedAt');
-const REQUIRED_FIELD = field.datetime('publishedAt', {
+const MOCK_FIELD_NAME = 'publishedAt';
+const OPTIONAL_FIELD = field.datetime(MOCK_FIELD_NAME);
+const REQUIRED_FIELD = field.datetime(MOCK_FIELD_NAME, {
   rules: [rule.required()],
 });
 const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -58,6 +59,7 @@ const Harness = ({
 
   return (
     <DateTimeField
+      path={[MOCK_FIELD_NAME]}
       field={harnessField}
       value={value}
       onChange={(next) => {
