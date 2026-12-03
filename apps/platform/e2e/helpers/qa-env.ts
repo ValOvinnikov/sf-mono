@@ -31,4 +31,16 @@ export const qaScratchOwner = (): TQaOwner => ({
   sessionToken: readQaEnv('PLATFORM_E2E_SCRATCH_OWNER_TOKEN'),
 });
 
+const qaPostgresDomain = () => readQaEnv('PLATFORM_E2E_POSTGRES_DOMAIN');
+
+export const qaPostgresOwner = (): TQaOwner => ({
+  domain: qaPostgresDomain(),
+  sessionToken: readQaEnv('PLATFORM_E2E_POSTGRES_OWNER_TOKEN'),
+});
+
+export const qaPostgresEditor = (): TQaOwner => ({
+  domain: qaPostgresDomain(),
+  sessionToken: readQaEnv('PLATFORM_E2E_POSTGRES_EDITOR_TOKEN'),
+});
+
 export const qaSiteUrl = (domain: string) => `https://${domain}/`;

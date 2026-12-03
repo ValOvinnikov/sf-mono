@@ -119,7 +119,7 @@ const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
 const renderView = customRender(ContentEditorView, {
   ...MOCK_VIEW_PROPS,
-  links: { ...MOCK_VIEW_PROPS.links, back: MOCK_BACK },
+  links: { back: MOCK_BACK, preview: MOCK_PREVIEW_HREF },
 });
 
 const setup = ({
