@@ -1,5 +1,8 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import { FOCAL_POINT_IMAGE_TEST_ID } from '@platform/constants/focal-point';
+import {
+  FOCAL_POINT_CENTRE,
+  FOCAL_POINT_IMAGE_TEST_ID,
+} from '@platform/constants/focal-point';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
@@ -20,7 +23,7 @@ const setup = customRender(FocalPointControl, {
   onChange,
 });
 
-const thePoint = () => screen.getByRole('button', { name: t('label') });
+const thePoint = () => screen.getByRole('slider', { name: t('label') });
 
 describe(`<${FocalPointControl.name}/>`, () => {
   let user: UserEvent;
@@ -36,6 +39,7 @@ describe(`<${FocalPointControl.name}/>`, () => {
       ARIA_ATTRIBUTE.VALUETEXT,
       t('valueText', { x: 30, y: 60 }),
     );
+    expect(thePoint()).toHaveAttribute(ARIA_ATTRIBUTE.VALUENOW, String(30));
     expect(thePoint()).toHaveAttribute(
       'aria-roledescription',
       t('roleDescription'),
@@ -57,7 +61,7 @@ describe(`<${FocalPointControl.name}/>`, () => {
     [ARROW_UP, { x: 0.3, y: 0.59 }],
     [ARROW_DOWN, { x: 0.3, y: 0.61 }],
     [`{Shift>}${ARROW_RIGHT}{/Shift}`, { x: 0.4, y: 0.6 }],
-    [HOME, { x: 0.5, y: 0.5 }],
+    [HOME, FOCAL_POINT_CENTRE],
   ])('moves the point with %s', async (keys, point) => {
     setup();
     thePoint().focus();

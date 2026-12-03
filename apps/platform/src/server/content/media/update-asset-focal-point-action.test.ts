@@ -22,6 +22,8 @@ vi.mock('@shinefold/db', () => ({
   queries: { contentAssets: { updateContentAssetFocalPoint: vi.fn() } },
 }));
 
+vi.mock('next/server');
+
 vi.mock('./revalidate-asset-users', () => ({
   revalidateAssetUsers: vi.fn(),
 }));

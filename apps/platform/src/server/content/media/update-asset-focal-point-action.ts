@@ -13,6 +13,7 @@ import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
 import { toOutcome } from '@shinefold/utils/to-outcome';
+import { after } from 'next/server';
 import { z } from 'zod';
 
 import { revalidateAssetUsers } from './revalidate-asset-users';
@@ -66,7 +67,7 @@ export const updateAssetFocalPointAction = async (
     return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
   }
 
-  await revalidateAssetUsers(tenant.id, parsed.data.assetId);
+  after(() => revalidateAssetUsers(tenant.id, parsed.data.assetId));
 
   return toOutcome(ACTION_OUTCOME.SUCCESS);
 };

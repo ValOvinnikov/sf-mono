@@ -7078,12 +7078,6 @@
         "file": "apps/platform/src/constants/draft-preview.ts"
       },
       {
-        "ref": "MEDIA_ASSET_REFUSAL.ARCHIVED",
-        "scope": "app:platform",
-        "from": "@platform/constants/media",
-        "file": "apps/platform/src/constants/media.ts"
-      },
-      {
         "ref": "TENANT_REFUSAL.ARCHIVED",
         "scope": "app:platform",
         "from": "@platform/constants/tenant",
@@ -7332,12 +7326,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/lead",
         "file": "apps/platform/src/constants/lead.ts"
-      },
-      {
-        "ref": "MEDIA_ASSET_REFUSAL.NOT_FOUND",
-        "scope": "app:platform",
-        "from": "@platform/constants/media",
-        "file": "apps/platform/src/constants/media.ts"
       },
       {
         "ref": "SETTINGS_REFUSAL.NOT_FOUND",
@@ -10388,12 +10376,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-draft-save",
         "file": "apps/platform/src/constants/content-draft-save.ts"
-      },
-      {
-        "ref": "MEDIA_ASSET_REFUSAL.NOT_ALLOWED",
-        "scope": "app:platform",
-        "from": "@platform/constants/media",
-        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "CHANGED_ELSEWHERE": [

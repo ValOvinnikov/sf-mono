@@ -1,7 +1,6 @@
 'use client';
 
 import { updateAssetFocalPointAction } from '@platform/server/content/media/update-asset-focal-point-action';
-import { isOutcomeSuccess } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
@@ -24,10 +23,8 @@ export const AssetAutosaveProvider = ({
   assetId,
   children,
 }: TAssetAutosaveProviderProps) => {
-  const autosave = useAssetAutosave(async (focalPoint: TFocalPoint) =>
-    isOutcomeSuccess(
-      await updateAssetFocalPointAction(tenantId, assetId, focalPoint),
-    ),
+  const autosave = useAssetAutosave((focalPoint: TFocalPoint) =>
+    updateAssetFocalPointAction(tenantId, assetId, focalPoint),
   );
 
   return (

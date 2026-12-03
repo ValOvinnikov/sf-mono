@@ -5,6 +5,8 @@ export const FOCAL_POINT_STEP = 0.01;
 
 export const FOCAL_POINT_LARGE_STEP = 0.1;
 
+export const FOCAL_POINT_MAX_PERCENT = 100;
+
 export const FOCAL_POINT_CENTRE: TFocalPoint = { x: 0.5, y: 0.5 };
 
 export const FOCAL_POINT_PREVIEW = {

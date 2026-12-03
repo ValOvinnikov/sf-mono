@@ -3266,7 +3266,7 @@
     },
     "focalPoint": {
       "label": "Point focal",
-      "hint": "Faites glisser le point sur ce qui doit rester visible quand l’image est recadrée.",
+      "hint": "Faites glisser le point, ou utilisez les flèches, vers ce qui doit rester visible quand l’image est recadrée. Maintenez Maj pour le déplacer plus loin ; Début le recentre.",
       "howItCrops": "Aperçu du recadrage",
       "previews": {
         "WIDE": "Large",

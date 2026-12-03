@@ -27,7 +27,7 @@ export const useFocalPointInput = ({
   onChange,
   isReadOnly,
 }: TFocalPointInputOptions) => {
-  const pointRef = useRef<HTMLButtonElement>(null);
+  const pointRef = useRef<HTMLSpanElement>(null);
   const isDraggingRef = useRef(false);
 
   const moveTo = (event: PointerEvent<HTMLElement>) => {
@@ -63,7 +63,7 @@ export const useFocalPointInput = ({
           onPointerUp: stopDragging,
           onPointerCancel: stopDragging,
         },
-    onPointKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
+    onPointKeyDown: (event: KeyboardEvent<HTMLSpanElement>) => {
       if (isReadOnly) return;
       if (event.key === KEY.HOME) {
         event.preventDefault();

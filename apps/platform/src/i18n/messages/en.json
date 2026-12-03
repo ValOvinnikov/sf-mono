@@ -3266,7 +3266,7 @@
     },
     "focalPoint": {
       "label": "Focal point",
-      "hint": "Drag the point to what must stay in view when the image is cropped.",
+      "hint": "Drag the point, or use the arrow keys, to what must stay in view when the image is cropped. Hold Shift to move it further; Home centres it.",
       "howItCrops": "How it crops",
       "previews": {
         "WIDE": "Wide",

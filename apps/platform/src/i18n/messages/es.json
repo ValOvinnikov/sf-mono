@@ -3266,7 +3266,7 @@
     },
     "focalPoint": {
       "label": "Punto focal",
-      "hint": "Arrastra el punto hasta lo que debe seguir visible cuando se recorte la imagen.",
+      "hint": "Arrastra el punto, o usa las teclas de flecha, hasta lo que debe seguir visible cuando se recorte la imagen. Mantén Mayús para moverlo más; Inicio lo centra.",
       "howItCrops": "Cómo se recorta",
       "previews": {
         "WIDE": "Ancho",

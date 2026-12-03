@@ -2,17 +2,20 @@ import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-s
 import { draftSaveState } from '@platform/utils/draft-save-state/draft-save-state';
 import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
 import { useDraftRetry } from '@platform/utils/use-draft-retry/use-draft-retry';
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
+import type { TActionOutcome } from '@shinefold/config/constants';
+import type { TMaybeUndefined, TOutcome } from '@shinefold/config/types';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 type TUnsavedChange<TValue> = { value: TValue };
 
 export const useAssetAutosave = <TValue>(
-  saveChange: (value: TValue) => Promise<boolean>,
+  saveChange: (value: TValue) => Promise<TOutcome<TActionOutcome>>,
 ) => {
   const unsavedRef = useRef<TMaybeUndefined<TUnsavedChange<TValue>>>(undefined);
   const isInFlightRef = useRef(false);
   const isQueuedRef = useRef(false);
+  const [isRefused, setIsRefused] = useState(false);
   const [hasUnsaved, setHasUnsaved] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [failures, setFailures] = useState(0);
@@ -28,12 +31,13 @@ export const useAssetAutosave = <TValue>(
 
     isInFlightRef.current = true;
     setIsSaving(true);
-    const isSaved = await saveChange(change.value).catch(() => false);
+    const result = await saveChange(change.value).catch(() => undefined);
     isInFlightRef.current = false;
     setIsSaving(false);
 
-    if (!isSaved) {
+    if (!result || !isOutcomeSuccess(result)) {
       isQueuedRef.current = false;
+      setIsRefused(Boolean(result && isOutcomeRefused(result)));
       setFailures((current) => current + 1);
       return;
     }
@@ -58,7 +62,11 @@ export const useAssetAutosave = <TValue>(
 
   useEffect(() => () => saveOnLeave(), []);
 
-  useDraftRetry({ failures, canRetry: !isSaving, retry: () => void save() });
+  useDraftRetry({
+    failures,
+    canRetry: !isSaving && !isRefused,
+    retry: () => void save(),
+  });
 
   return {
     state: draftSaveState({
@@ -74,6 +82,7 @@ export const useAssetAutosave = <TValue>(
       timer.schedule();
     },
     saveNow: () => {
+      setIsRefused(false);
       setFailures(0);
       timer.cancel();
       void save();

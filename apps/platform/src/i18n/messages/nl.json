@@ -3266,7 +3266,7 @@
     },
     "focalPoint": {
       "label": "Focuspunt",
-      "hint": "Sleep het punt naar wat zichtbaar moet blijven als de afbeelding wordt bijgesneden.",
+      "hint": "Sleep de punt, of gebruik de pijltjestoetsen, naar wat zichtbaar moet blijven als de afbeelding wordt bijgesneden. Houd Shift ingedrukt voor grotere stappen; Home zet hem in het midden.",
       "howItCrops": "Zo wordt bijgesneden",
       "previews": {
         "WIDE": "Breed",

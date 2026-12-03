@@ -5,6 +5,8 @@ import {
   CONTENT_DRAFT_SAVE_STATE,
 } from '@platform/constants/content-draft-save';
 import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
+import { FOCAL_POINT_CENTRE } from '@platform/constants/focal-point';
+import { MEDIA_ASSET_REFUSAL } from '@platform/constants/media';
 import { updateAssetFocalPointAction } from '@platform/server/content/media/update-asset-focal-point-action';
 import { act, customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -55,7 +57,7 @@ const setup = customRender(MediaDetailPanel, {
 
 const theStatus = () => screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
 const thePoint = () =>
-  screen.getByRole('button', { name: tFocalPoint('label') });
+  screen.getByRole('slider', { name: tFocalPoint('label') });
 const theRetry = () =>
   screen.getByRole('button', { name: tSaveStatus('retry') });
 const waitFor = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
@@ -189,7 +191,7 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       expect(updateAssetFocalPointAction).toHaveBeenLastCalledWith(
         MOCK_TENANT_ID,
         MOCK_IMAGE.id,
-        { x: 0.5, y: 0.5 },
+        FOCAL_POINT_CENTRE,
       );
     });
 
@@ -225,6 +227,36 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
 
         expect(updateAssetFocalPointAction).toHaveBeenCalledTimes(2);
       });
+    });
+  });
+
+  describe('when the save is refused', () => {
+    let user: UserEvent;
+
+    beforeEach(async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true, now: MOCK_SAVE_TIME });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      vi.mocked(updateAssetFocalPointAction).mockResolvedValue({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: MEDIA_ASSET_REFUSAL.NOT_FOUND,
+      });
+      setup();
+      thePoint().focus();
+      await user.keyboard(ARROW_RIGHT);
+      await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('says it couldn’t save and never retries by itself', async () => {
+      await waitFor(CONTENT_DRAFT_RETRY_DELAYS_MS[0]);
+
+      expect(theStatus()).toHaveTextContent(
+        tSaveStatus(CONTENT_DRAFT_SAVE_STATE.FAILED),
+      );
+      expect(updateAssetFocalPointAction).toHaveBeenCalledOnce();
     });
   });
 

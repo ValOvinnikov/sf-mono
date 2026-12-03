@@ -534,8 +534,9 @@ grid or the panel.
 natural ratio, up to the panel's width and 16rem tall, with the point at the
 image's `focal_x`/`focal_y`, or at the centre when it has none. Pressing on the
 image moves the point there and dragging moves it (a crosshair cursor, a 44px
-touch target below `md`). The point is a `button` with `aria-roledescription`
-"focal point" and `aria-valuetext` "{x}% from the left, {y}% from the top";
+touch target below `md`). The point is a `slider` with `aria-roledescription`
+"focal point", `aria-valuetext` "{x}% from the left, {y}% from the top" and
+`aria-valuenow`/`-valuemin`/`-valuemax` on the horizontal axis;
 the arrow keys move it 1%, Shift with an arrow 10%, and Home centres it. Every
 position is a whole percent, clamped to the image. Under it, Wide (16:9),
 Square (1:1) and Tall (4:5) previews cover their box at the point, as
@@ -545,10 +546,13 @@ moves it.
 
 `updateAssetFocalPointAction` re-checks the content-editor gate, refuses an
 archived site or a missing image (`MEDIA_ASSET_REFUSAL`) and saves the point
-with `updateContentAssetFocalPoint`. It then calls `revalidateAssetUsers`,
+with `updateContentAssetFocalPoint`. It then returns, and in `after()` calls
+`revalidateAssetUsers`,
 which sends `revalidateContent` an `update` for every document whose published
 copy uses the image, with that copy as before and after. A failed lookup or
-call is logged and never reaches the editor: the point stays saved.
+call is logged and never reaches the editor: the point stays saved. The
+panel retries a failed save by itself, but never a refused one, which only
+Retry sends again.
 
 ### Media upload
 

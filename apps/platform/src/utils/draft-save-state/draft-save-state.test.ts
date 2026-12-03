@@ -3,7 +3,7 @@ import { createMockFaker } from '@platform/testing/mock-faker';
 
 import { draftSaveState } from './draft-save-state';
 
-const SETTLED = {
+const MOCK_SETTLED = {
   isSaving: false,
   changedElsewhere: undefined,
   failures: 0,
@@ -29,6 +29,6 @@ describe(draftSaveState, () => {
     ['saved', {}, CONTENT_DRAFT_SAVE_STATE.SAVED],
     ['not yet saved', { isSaved: false }, CONTENT_DRAFT_SAVE_STATE.UNSAVED],
   ])('reads a %s draft as %s', (_, overrides, state) => {
-    expect(draftSaveState({ ...SETTLED, ...overrides })).toBe(state);
+    expect(draftSaveState({ ...MOCK_SETTLED, ...overrides })).toBe(state);
   });
 });

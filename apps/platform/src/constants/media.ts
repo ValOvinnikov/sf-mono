@@ -1,3 +1,4 @@
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_LIST_SEARCH_PARAM } from '@platform/constants/content-list';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
@@ -51,9 +52,9 @@ export const MEDIA_UPLOAD_PHASE = {
 export type TMediaUploadPhase = TValueOf<typeof MEDIA_UPLOAD_PHASE>;
 
 export const MEDIA_ASSET_REFUSAL = {
-  NOT_ALLOWED: 'NOT_ALLOWED',
-  NOT_FOUND: 'NOT_FOUND',
-  ARCHIVED: 'ARCHIVED',
+  NOT_ALLOWED: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+  NOT_FOUND: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
+  ARCHIVED: CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED,
 } as const;
 
 export type TMediaAssetRefusal = TValueOf<typeof MEDIA_ASSET_REFUSAL>;

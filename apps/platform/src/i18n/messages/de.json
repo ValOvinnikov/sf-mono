@@ -3266,7 +3266,7 @@
     },
     "focalPoint": {
       "label": "Fokuspunkt",
-      "hint": "Ziehe den Punkt auf das, was beim Zuschneiden des Bildes sichtbar bleiben muss.",
+      "hint": "Ziehen Sie den Punkt oder bewegen Sie ihn mit den Pfeiltasten auf das, was beim Zuschneiden sichtbar bleiben muss. Mit gedrückter Umschalttaste springt er weiter; Pos1 zentriert ihn.",
       "howItCrops": "So wird zugeschnitten",
       "previews": {
         "WIDE": "Breit",
