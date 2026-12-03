@@ -8,6 +8,12 @@ const tEditor = makeEnTranslator('contentEditor');
 const tList = makeEnTranslator('contentList');
 const tTrash = makeEnTranslator('contentTrash');
 const tTopicFields = makeEnTranslator('contentModel.blog_topic.fields');
+const tHomeFields = makeEnTranslator('contentModel.page_home.fields');
+const tHeadingBlockFields = makeEnTranslator(
+  'contentModel.pageHeadingBlock.fields',
+);
+const tPageTree = makeEnTranslator('pageTree');
+const PAGES_LABEL = makeEnTranslator('navSections')('contentSections.pages');
 const DELETE_LABEL = tEditor('trash.deleteButton');
 const DRAFT_SAVED = tEditor('saveStatus.SAVED', { time: '' }).trim();
 
@@ -26,6 +32,17 @@ export const topicDescriptionField = (page: Page) =>
   page.getByRole('textbox', {
     name: startsWith(tTopicFields('description.label')),
   });
+
+export const homeHeadingField = (page: Page) =>
+  page
+    .getByRole('region', {
+      name: tHomeFields('headingBlock.label'),
+      exact: true,
+    })
+    .first()
+    .getByRole('textbox', {
+      name: startsWith(tHeadingBlockFields('heading.label')),
+    });
 
 export const contentRow = (page: Page, title: string) =>
   page.getByRole('row').filter({ hasText: title });
@@ -59,6 +76,12 @@ export const openMoreSection = async (page: Page, sectionName: string) => {
 export const openTopics = (page: Page) =>
   openMoreSection(page, tEditor('sections.topics.name'));
 
+export const expectDraftSaved = async (page: Page) => {
+  await expect(page.getByTestId(CONTENT_SAVE_STATUS_TEST_ID)).toHaveText(
+    startsWith(DRAFT_SAVED),
+  );
+};
+
 export const createTopic = async (
   page: Page,
   { title, description }: TQaTopic,
@@ -68,9 +91,18 @@ export const createTopic = async (
     .click();
   await topicTitleField(page).fill(title);
   await topicDescriptionField(page).fill(description);
-  await expect(page.getByTestId(CONTENT_SAVE_STATUS_TEST_ID)).toHaveText(
-    startsWith(DRAFT_SAVED),
-  );
+  await expectDraftSaved(page);
+};
+
+export const openHomePage = async (page: Page) => {
+  await openSidebarPage(page, PAGES_LABEL);
+  await page
+    .getByRole('main')
+    .getByRole('link', {
+      name: tPageTree('fixedTitles.page_home'),
+      exact: true,
+    })
+    .click();
 };
 
 export const publishDocument = async (page: Page) => {
