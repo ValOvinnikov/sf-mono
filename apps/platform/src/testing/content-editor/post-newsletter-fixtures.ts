@@ -1,25 +1,24 @@
 import type { TPostNewsletterActions } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
-import messages from '@platform/i18n/messages/en.json' with { type: 'json' };
 import type { TReadPostSendStatus } from '@platform/server/content/read-post-send-status-action';
 import type { TSendPostNow } from '@platform/server/content/send-post-now-action';
+import type { TNewsletterPostSendRequest } from '@platform/server/newsletter-post-send/read-newsletter-post-send';
+import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { makeEnMarkupLine } from '@platform/testing/en-translator';
 import {
   ACTION_OUTCOME,
-  LOCALE_ISO_CODES,
   type TNewsletterPostSendStatus,
 } from '@shinefold/config';
 import { mockNewsletterPostSendStatus } from '@shinefold/config/testing/newsletter-post-send-status';
-import { createTranslator } from 'next-intl';
 
-const tNewsletter = createTranslator({
-  locale: LOCALE_ISO_CODES.EN,
-  messages,
-  namespace: 'postNewsletter',
+export const newsletterLine = makeEnMarkupLine('postNewsletter');
+
+export const mockPostSendRequest = (
+  overrides: Partial<TNewsletterPostSendRequest> = {},
+): TNewsletterPostSendRequest => ({
+  postId: MOCK_CONTENT_DOCUMENT_ID,
+  isPublished: true,
+  ...overrides,
 });
-
-export const newsletterLine = (
-  key: Parameters<typeof tNewsletter.markup>[0],
-  values: Record<string, string | number> = {},
-) => tNewsletter.markup(key, { ...values, strong: (chunks: string) => chunks });
 
 export const mockReadPostSendStatus = (
   status: TNewsletterPostSendStatus = mockNewsletterPostSendStatus(),

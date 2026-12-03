@@ -15,13 +15,13 @@ import {
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 
 import { loadContentDraftAction } from './load-content-draft-action';

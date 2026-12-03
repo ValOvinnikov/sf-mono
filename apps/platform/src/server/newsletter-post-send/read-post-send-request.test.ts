@@ -4,6 +4,7 @@ import {
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockPostSendRequest } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -24,7 +25,7 @@ describe(readPostSendRequest, () => {
 
     await expect(
       readPostSendRequest(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID),
-    ).resolves.toEqual({ postId: MOCK_CONTENT_DOCUMENT_ID, isPublished: true });
+    ).resolves.toEqual(mockPostSendRequest());
     expect(getContentDocument).toHaveBeenCalledWith(
       MOCK_TENANT_ID,
       MOCK_CONTENT_DOCUMENT_ID,
@@ -32,27 +33,17 @@ describe(readPostSendRequest, () => {
     );
   });
 
-  it('reads a post that was never published as unpublished', async () => {
-    getContentDocument.mockResolvedValueOnce(undefined);
+  it.each([
+    { copy: 'no published copy', stored: undefined },
+    {
+      copy: 'a published copy that is not a post',
+      stored: mockStoredContentDocument({ document: mockLinkDocument() }),
+    },
+  ])('reads a post with $copy as unpublished', async ({ stored }) => {
+    getContentDocument.mockResolvedValueOnce(stored);
 
     await expect(
       readPostSendRequest(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID),
-    ).resolves.toEqual({
-      postId: MOCK_CONTENT_DOCUMENT_ID,
-      isPublished: false,
-    });
-  });
-
-  it('never reads a published document that is not a post as a published post', async () => {
-    getContentDocument.mockResolvedValueOnce(
-      mockStoredContentDocument({ document: mockLinkDocument() }),
-    );
-
-    const { isPublished } = await readPostSendRequest(
-      MOCK_TENANT_ID,
-      MOCK_CONTENT_DOCUMENT_ID,
-    );
-
-    expect(isPublished).toBe(false);
+    ).resolves.toEqual(mockPostSendRequest({ isPublished: false }));
   });
 });

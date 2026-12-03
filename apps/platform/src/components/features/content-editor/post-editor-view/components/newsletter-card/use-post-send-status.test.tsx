@@ -23,7 +23,7 @@ const MOCK_SENT = mockNewsletterPostSendStatus({
   settledAt: MOCK_SEND_DATE,
 });
 const MOCK_NO_CLAIM = mockNewsletterPostSendStatus();
-const SERVER_ERROR = { outcome: ACTION_OUTCOME.SERVER_ERROR } as const;
+const MOCK_SERVER_ERROR = { outcome: ACTION_OUTCOME.SERVER_ERROR } as const;
 
 const advanceOneRefresh = async () => {
   await act(async () => {
@@ -82,7 +82,7 @@ describe(usePostSendStatus, () => {
     });
 
     it('keeps the last status after a failed read', async () => {
-      readStatus.mockResolvedValueOnce(SERVER_ERROR);
+      readStatus.mockResolvedValueOnce(MOCK_SERVER_ERROR);
 
       await advanceOneRefresh();
 
@@ -119,7 +119,7 @@ describe(usePostSendStatus, () => {
 
   it('says the status could not be read when no read has succeeded', async () => {
     const hook = renderStatus(
-      mockReadPostSendStatus().mockResolvedValue(SERVER_ERROR),
+      mockReadPostSendStatus().mockResolvedValue(MOCK_SERVER_ERROR),
     );
 
     await settle(hook);

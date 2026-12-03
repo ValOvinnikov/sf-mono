@@ -4,7 +4,6 @@ import {
 } from '@platform/constants/preview';
 import { act, renderHook } from '@platform/testing/custom-render';
 import { mockReadyDraftPreview } from '@platform/testing/draft-preview/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_URL } from '@platform/testing/tenants/fixtures';
 import {
   COLOR_MODE,
@@ -13,6 +12,7 @@ import {
   type TColorMode,
   type TMaybeUndefined,
 } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { noop } from '@shinefold/utils/primitives';
 import type { MockInstance } from 'vitest';
 

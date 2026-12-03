@@ -26,13 +26,13 @@ import {
   mockMediaImageDetails,
 } from '@platform/testing/media/fixtures';
 import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { MediaDetailPanel } from './media-detail-panel';

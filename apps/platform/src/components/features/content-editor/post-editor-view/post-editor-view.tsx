@@ -13,7 +13,10 @@ import { useId } from 'react';
 
 import { postEditorViewVariants } from './post-editor-view-variants';
 
-type TPostEditorViewProps = TContentEditorViewProps & {
+type TPostEditorViewProps = Omit<
+  TContentEditorViewProps,
+  'children' | 'hasPreviewPane'
+> & {
   newsletter: TPostNewsletterActions;
 };
 

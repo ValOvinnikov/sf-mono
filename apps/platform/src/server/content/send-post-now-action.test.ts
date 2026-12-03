@@ -3,9 +3,11 @@ import { requireContentEditor } from '@platform/server/auth/require-content-edit
 import { readPostSendRequest } from '@platform/server/newsletter-post-send/read-post-send-request';
 import { startNewsletterPostSendNow } from '@platform/server/newsletter-post-send/start-newsletter-post-send-now';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { mockPostSendRequest } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
+  MOCK_MALFORMED_TENANT_ID,
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
@@ -20,12 +22,12 @@ import { sendPostNowAction } from './send-post-now-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/env/env');
-vi.mock('@shinefold/db', () => ({ queries: {} }));
+vi.mock('@shinefold/db');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/server/newsletter-post-send/read-post-send-request');
 vi.mock('@platform/server/newsletter-post-send/start-newsletter-post-send-now');
 
-const MOCK_REQUEST = { postId: MOCK_CONTENT_DOCUMENT_ID, isPublished: true };
+const MOCK_REQUEST = mockPostSendRequest();
 const MOCK_SEND_ERROR = new Error('send failed');
 
 const refused = (reason: TNewsletterSendNowRefusal) => ({
@@ -78,7 +80,7 @@ describe(sendPostNowAction, () => {
   });
 
   it('refuses a malformed site id without sending', async () => {
-    await expect(sendNow(MOCK_CONTENT_DOCUMENT_ID.slice(1))).resolves.toEqual(
+    await expect(sendNow(MOCK_MALFORMED_TENANT_ID)).resolves.toEqual(
       refused(NEWSLETTER_SEND_NOW_REFUSAL.FORBIDDEN),
     );
     expect(startNewsletterPostSendNow).not.toHaveBeenCalled();

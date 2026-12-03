@@ -7,6 +7,8 @@ import {
 } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, waitFor, within } from '@platform/testing/custom-render';
+import { ARCHIVED_NOTICE_ID } from '@platform/testing/render-in-settings-form';
+import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import {
@@ -35,8 +37,10 @@ const SWITCH_NAME = {
 };
 const SEND_EMAILS = { name: COPY.sendEmails };
 const MOCK_SENT_COUNT = MOCK_RECIPIENTS - 1;
-const MOCK_READ_ONLY_NOTICE_ID = 'archived-notice';
-const SEND_OFFER = { isOffered: true, emailsLeft: MOCK_EMAILS_LEFT } as const;
+const MOCK_SEND_OFFER = {
+  isOffered: true,
+  emailsLeft: MOCK_EMAILS_LEFT,
+} as const;
 
 const renderCard = (
   status: TNewsletterPostSendStatus,
@@ -62,29 +66,21 @@ const statusRegion = async () => {
 const sendDay = () => formatDate(new Date(MOCK_SEND_DATE), LOCALE_ISO_CODES.EN);
 
 describe(`<${NewsletterCard.name}/>`, () => {
-  it('describes the switch with the count of confirmed subscribers', async () => {
-    renderCard(mockNewsletterPostSendStatus());
+  it.each([MOCK_CONFIRMED_COUNT, 0])(
+    'describes the switch with %i confirmed subscribers',
+    async (confirmedCount) => {
+      renderCard(mockNewsletterPostSendStatus(undefined, { confirmedCount }));
 
-    const toggle = await screen.findByRole('switch', {
-      ...SWITCH_NAME,
-      description: newsletterLine('switchDescription', {
-        count: MOCK_CONFIRMED_COUNT,
-      }),
-    });
+      const toggle = await screen.findByRole('switch', {
+        ...SWITCH_NAME,
+        description: newsletterLine('switchDescription', {
+          count: confirmedCount,
+        }),
+      });
 
-    expect(toggle).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
-  });
-
-  it('speaks of your confirmed subscribers when there are none', async () => {
-    renderCard(mockNewsletterPostSendStatus(undefined, { confirmedCount: 0 }));
-
-    const toggle = await screen.findByRole('switch', {
-      ...SWITCH_NAME,
-      description: newsletterLine('switchDescription', { count: 0 }),
-    });
-
-    expect(toggle).toBeInTheDocument();
-  });
+      expect(toggle).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+    },
+  );
 
   it('locks the switch behind Growth on a plan without Newsletter', async () => {
     renderCard(
@@ -104,15 +100,15 @@ describe(`<${NewsletterCard.name}/>`, () => {
     expect(plans).toHaveAttribute('href', adminRoutes.dashboardUpgrade());
   });
 
-  it('locks the switch with its cause while emailing posts is off', async () => {
-    renderCard(
-      mockNewsletterPostSendStatus(undefined, {
-        sendingOffCause: NEWSLETTER_SKIP_REASON.SENDING_OFF,
-      }),
-    );
+  it.each([
+    NEWSLETTER_SKIP_REASON.SENDING_OFF,
+    NEWSLETTER_SKIP_REASON.NEWSLETTER_OFF,
+    NEWSLETTER_SKIP_REASON.SITE_INACTIVE,
+  ])('locks the switch with its cause while %s', async (sendingOffCause) => {
+    renderCard(mockNewsletterPostSendStatus(undefined, { sendingOffCause }));
 
     const toggle = await screen.findByRole('switch', SWITCH_NAME);
-    const reason = screen.getByText(COPY.lock.SENDING_OFF);
+    const reason = screen.getByText(COPY.lock[sendingOffCause]);
 
     expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
     expect(reason).toBeVisible();
@@ -173,6 +169,34 @@ describe(`<${NewsletterCard.name}/>`, () => {
     );
   });
 
+  it.each([
+    {
+      when: 'before any email went out',
+      recipients: undefined,
+      line: newsletterLine('status.failedBeforeAny'),
+    },
+    {
+      when: 'part-way',
+      recipients: MOCK_RECIPIENTS,
+      line: newsletterLine('status.failedPartWay', {
+        sent: MOCK_SENT_COUNT,
+        recipients: MOCK_RECIPIENTS,
+      }),
+    },
+  ])('says when sending failed $when', async ({ recipients, line }) => {
+    renderCard(
+      mockNewsletterPostSendStatus({
+        status: NEWSLETTER_SEND_STATUS.FAILED,
+        sent: MOCK_SENT_COUNT,
+        recipients,
+      }),
+    );
+
+    const status = await statusRegion();
+
+    expect(status).toHaveTextContent(line);
+  });
+
   it('says a post skipped for its plan was not emailed, and why', async () => {
     renderCard(
       mockNewsletterPostSendStatus({
@@ -228,7 +252,7 @@ describe(`<${NewsletterCard.name}/>`, () => {
     });
 
     const offered = (
-      sendNow: TNewsletterPostSendStatus['sendNow'] = SEND_OFFER,
+      sendNow: TNewsletterPostSendStatus['sendNow'] = MOCK_SEND_OFFER,
     ) =>
       mockNewsletterPostSendStatus(
         {
@@ -293,27 +317,52 @@ describe(`<${NewsletterCard.name}/>`, () => {
       expect(toast).toBeVisible();
     });
 
-    it('is locked with its reason over the subscriber band', async () => {
-      renderCard(
-        offered({
+    it.each([
+      {
+        over: 'the subscriber band',
+        sendNow: {
           isOffered: true,
           disabledBy: NEWSLETTER_SEND_NOW_REFUSAL.OVER_BAND,
           bandCeiling: MOCK_BAND_CEILING,
-        }),
-      );
-
-      const button = await screen.findByRole('button', {
-        ...SEND_EMAILS,
-        description: newsletterLine('disabled.OVER_BAND', {
+        },
+        reason: newsletterLine('disabled.OVER_BAND', {
           bandCeiling: MOCK_BAND_CEILING,
         }),
-      });
+      },
+      {
+        over: "the month's emails",
+        sendNow: {
+          isOffered: true,
+          disabledBy: NEWSLETTER_SEND_NOW_REFUSAL.OVER_MONTH,
+          emailsNeeded: MOCK_RECIPIENTS,
+          emailsLeft: MOCK_EMAILS_LEFT,
+          resetsAt: MOCK_SEND_DATE,
+        },
+        reason: newsletterLine('disabled.OVER_MONTH', {
+          emailsNeeded: MOCK_RECIPIENTS,
+          emailsLeft: MOCK_EMAILS_LEFT,
+          date: new Intl.DateTimeFormat(
+            LOCALE_ISO_CODES.EN,
+            DAY_MONTH_YEAR_SHORT_UTC,
+          ).format(new Date(MOCK_SEND_DATE)),
+        }),
+      },
+    ] as const)(
+      'is locked with its reason over $over',
+      async ({ sendNow, reason }) => {
+        renderCard(offered(sendNow));
 
-      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
-    });
+        const button = await screen.findByRole('button', {
+          ...SEND_EMAILS,
+          description: reason,
+        });
+
+        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      },
+    );
 
     it('is not offered on an archived site', async () => {
-      renderCard(offered(), MOCK_READ_ONLY_NOTICE_ID);
+      renderCard(offered(), ARCHIVED_NOTICE_ID);
 
       await statusRegion();
       const button = screen.queryByRole('button', SEND_EMAILS);
@@ -323,7 +372,7 @@ describe(`<${NewsletterCard.name}/>`, () => {
   });
 
   it('keeps the switch from changing on an archived site', async () => {
-    renderCard(mockNewsletterPostSendStatus(), MOCK_READ_ONLY_NOTICE_ID);
+    renderCard(mockNewsletterPostSendStatus(), ARCHIVED_NOTICE_ID);
 
     const toggle = await screen.findByRole('switch', SWITCH_NAME);
 

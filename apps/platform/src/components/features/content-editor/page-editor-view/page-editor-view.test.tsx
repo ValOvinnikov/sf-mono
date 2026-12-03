@@ -9,9 +9,9 @@ import {
 } from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubLgUpWindow } from '@platform/testing/match-media';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { COLOR_MODE } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorView } from './page-editor-view';

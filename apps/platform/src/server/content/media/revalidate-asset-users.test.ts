@@ -8,10 +8,10 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockMediaImageDetails } from '@platform/testing/media/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TContentAssetUse } from '@shinefold/db/queries/content-assets';

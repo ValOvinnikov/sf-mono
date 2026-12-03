@@ -33,9 +33,9 @@ import {
   waitFor,
   within,
 } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createFormatter, createTranslator } from 'next-intl';

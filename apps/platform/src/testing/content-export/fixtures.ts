@@ -11,12 +11,12 @@ import {
   toExportAssetFolder,
   toExportAssetId,
 } from '@platform/server/content-export/export-asset-id';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_JPEG_HEIGHT,
   MOCK_JPEG_WIDTH,
 } from '@platform/testing/upload/fixtures';
 import { PERSON_TYPE } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import { c as createTar } from 'tar';
 

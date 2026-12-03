@@ -1,9 +1,9 @@
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 
 const pageEditorFaker = createMockFaker(8480);
