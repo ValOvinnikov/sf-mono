@@ -1,17 +1,13 @@
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Page } from '@playwright/test';
 
-import { messages } from './messages';
-
-const {
-  ownerHomePage: OWNER_HOME,
-  getStartedCard: GET_STARTED,
-  externalLink: EXTERNAL_LINK,
-} = messages;
-const OPEN_SITE_LINK = `${GET_STARTED.openSite} ${EXTERNAL_LINK.newTabHint}`;
+const tOwnerHome = makeEnTranslator('ownerHomePage');
+const tGetStarted = makeEnTranslator('getStartedCard');
+const OPEN_SITE_LINK = `${tGetStarted('openSite')} ${makeEnTranslator('externalLink')('newTabHint')}`;
 
 export const waitForSiteSetup = async (page: Page, timeout: number) => {
-  const failed = page.getByText(OWNER_HOME.siteSetupFailedTitle);
-  const live = page.getByText(GET_STARTED.liveTitle);
+  const failed = page.getByText(tOwnerHome('siteSetupFailedTitle'));
+  const live = page.getByText(tGetStarted('liveTitle'));
 
   await expect
     .poll(async () => (await failed.isVisible()) || (await live.isVisible()), {
@@ -20,12 +16,12 @@ export const waitForSiteSetup = async (page: Page, timeout: number) => {
     .toBe(true);
   await expect(failed).toBeHidden();
   await expect(live).toBeVisible();
-  await expect(page.getByText(OWNER_HOME.siteSetupCardTitle)).toBeHidden();
+  await expect(page.getByText(tOwnerHome('siteSetupCardTitle'))).toBeHidden();
 };
 
 export const readLiveSiteDomain = async (page: Page) => {
   const href = await page
-    .getByRole('region', { name: GET_STARTED.title, exact: true })
+    .getByRole('region', { name: tGetStarted('title'), exact: true })
     .getByRole('link', { name: OPEN_SITE_LINK, exact: true })
     .getAttribute('href');
   if (!href) {
