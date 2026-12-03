@@ -60,11 +60,7 @@ export const buildPageTree = (
 ): TPageTree => {
   const listRowsById = indexBy(
     toContentListRows(
-      pageRows.map((row) => ({
-        ...row,
-        values: undefined,
-        missingLanguages: undefined,
-      })),
+      pageRows.map((row) => ({ ...row, missingLanguages: undefined })),
       contentLanguages,
       documentHref,
     ),
