@@ -888,6 +888,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **PAGE_TREE_GROUP**: `SITE`, `ADDED`, `LEGAL`
 
+### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
+
+- **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
+
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`
 
 - **PLAN_CHANGE_TIMING**: `NOW`, `AT_RENEWAL`, `CANCEL_PENDING`

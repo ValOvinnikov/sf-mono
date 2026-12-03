@@ -5326,6 +5326,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "PARITY_BOARD.MORE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "UNDERLINE": [
@@ -12862,6 +12868,86 @@
         "scope": "app:platform",
         "from": "@platform/constants/page-tree",
         "file": "apps/platform/src/constants/page-tree.ts"
+      }
+    ],
+    "MAIN": [
+      {
+        "ref": "PARITY_BOARD.MAIN",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "MEDIA": [
+      {
+        "ref": "PARITY_BOARD.MEDIA",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "MODULES": [
+      {
+        "ref": "PARITY_BOARD.MODULES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGE_EDITOR": [
+      {
+        "ref": "PARITY_BOARD.PAGE_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGE_PHONE": [
+      {
+        "ref": "PARITY_BOARD.PAGE_PHONE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGES": [
+      {
+        "ref": "PARITY_BOARD.PAGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "POST_EDITOR": [
+      {
+        "ref": "PARITY_BOARD.POST_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "TEMPLATES": [
+      {
+        "ref": "PARITY_BOARD.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PRESENT": [
+      {
+        "ref": "PARITY_PRESENCE.PRESENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "ABSENT": [
+      {
+        "ref": "PARITY_PRESENCE.ABSENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "NOW": [
