@@ -10,10 +10,10 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
+import { ICON_SIZE } from '@platform/constants/icon';
 import { INPUT_TYPE } from '@platform/constants/input-type';
 import {
   ACCEPTED_MEDIA_TYPES,
-  MEDIA_PANEL_WIDTH_PX,
   MEDIA_UPLOAD_INPUT_TEST_ID,
 } from '@platform/constants/media';
 import { USAGE_LEVEL } from '@platform/constants/usage';
@@ -26,7 +26,7 @@ import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 import { StorageCard } from './components/storage-card';
 import { mediaViewVariants } from './media-view-variants';
@@ -67,9 +67,6 @@ export const MediaView = ({
   const { columns, gridColumn, panelColumn, backLink } = mediaViewVariants({
     hasPanel,
   });
-  const columnsStyle = {
-    '--media-panel-width': `${MEDIA_PANEL_WIDTH_PX}px`,
-  } as CSSProperties;
 
   return (
     <PageStack>
@@ -86,7 +83,7 @@ export const MediaView = ({
               aria-describedby={isStorageFull ? storageNoteId : undefined}
               onClick={chooseFiles}
             >
-              <Icon name={ICONS.UPLOAD} />
+              <Icon name={ICONS.UPLOAD} size={ICON_SIZE.XL} />
               {t('upload')}
             </Button>
           )
@@ -99,7 +96,7 @@ export const MediaView = ({
         canUpgrade={canUpgrade}
         noteId={storageNoteId}
       />
-      <div className={columns()} style={columnsStyle}>
+      <div className={columns()}>
         <div className={gridColumn()}>
           <Card>
             <Card.Body>

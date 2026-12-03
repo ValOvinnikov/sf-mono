@@ -43,6 +43,7 @@ export const mockMediaBoardLibrary = (
   });
 
 export const MEDIA_BOARD_OUT_OF_DATE = [
+  'upload width',
   'selected outline colour',
   MEDIA_BOARD_PARITY_NAME.STORAGE_METER,
   MEDIA_BOARD_PARITY_NAME.FOCAL_POINT,
