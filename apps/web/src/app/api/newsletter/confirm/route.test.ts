@@ -163,7 +163,7 @@ describe(GET, () => {
     expect(response.headers.get('location')).toBe(MOCK_FAILED_LOCATION);
     expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
       NEWSLETTER_LOG.CONFIRM_FAILED,
-      { error: MOCK_ERROR },
+      { error: MOCK_ERROR, tenantId: MOCK_TENANT_ID },
     );
   });
 });

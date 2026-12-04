@@ -6,6 +6,7 @@ import { cookieListInsert } from './cookie-list/cookie-list-insert';
 import { expandableSectionInsert } from './expandable-section/expandable-section-insert';
 import { imageInsert } from './image/image-insert';
 import type { TRichTextInsert } from './rich-text-insert';
+import { tableInsert } from './table/table-insert';
 
 const RICH_TEXT_INSERTS: readonly TRichTextInsert[] = [
   imageInsert,
@@ -13,6 +14,7 @@ const RICH_TEXT_INSERTS: readonly TRichTextInsert[] = [
   asideInsert,
   cookieListInsert,
   expandableSectionInsert,
+  tableInsert,
 ];
 
 export const findRichTextInsert = (

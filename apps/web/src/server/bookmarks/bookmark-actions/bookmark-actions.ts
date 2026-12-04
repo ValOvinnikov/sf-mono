@@ -13,7 +13,7 @@ import { auth } from '@web/server/auth/auth';
 import { isReaderAccountFeatureEnabledForTenant } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import { getRequestTenantId } from '@web/server/tenant/request-tenant/request-tenant';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 
 export type TSetBookmarkResult = TActionResult<
   typeof ACTION_OUTCOME.UNAVAILABLE | typeof ACTION_OUTCOME.SERVER_ERROR
@@ -51,6 +51,7 @@ export const setBookmarkStatus = async (
     return SERVER_ERROR;
   }
   const { data: tenantId } = tenant;
+  const tenantLog = tenantLogger(tenantId);
 
   if (
     !(await isReaderAccountFeatureEnabledForTenant(
@@ -69,7 +70,7 @@ export const setBookmarkStatus = async (
         postId,
       );
       if (!result.ok) {
-        logger.error(BOOKMARK_LOG.UPDATE_FAILED, {
+        tenantLog.error(BOOKMARK_LOG.UPDATE_FAILED, {
           postId,
           error: result.error,
         });
@@ -80,7 +81,7 @@ export const setBookmarkStatus = async (
     }
     return toOutcome(ACTION_OUTCOME.SUCCESS);
   } catch (error) {
-    logger.error(BOOKMARK_LOG.UPDATE_FAILED, { postId, error });
+    tenantLog.error(BOOKMARK_LOG.UPDATE_FAILED, { postId, error });
     return SERVER_ERROR;
   }
 };

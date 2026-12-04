@@ -14,7 +14,7 @@ import { deliverNewsletterConfirmation } from '@web/server/newsletter/newsletter
 import { clearNewsletterSubscribedCookieSafely } from '@web/server/newsletter/newsletter-subscribed-cookie/newsletter-subscribed-cookie';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 
 export type TUnsubscribeResult = TActionResult<
   typeof ACTION_OUTCOME.SERVER_ERROR
@@ -43,7 +43,7 @@ export const unsubscribeAction = async (): Promise<TUnsubscribeResult> => {
     await clearNewsletterSubscribedCookieSafely();
     return SUCCESS;
   } catch (error) {
-    logger.error(NEWSLETTER_LOG.UNSUBSCRIBE_FAILED, { error });
+    tenantLogger(tenantId).error(NEWSLETTER_LOG.UNSUBSCRIBE_FAILED, { error });
     return SERVER_ERROR;
   }
 };
@@ -82,7 +82,9 @@ export const resendConfirmationAction =
       );
       return SUCCESS;
     } catch (error) {
-      logger.error(NEWSLETTER_LOG.CONFIRMATION_RESEND_FAILED, { error });
+      tenantLogger(tenantId).error(NEWSLETTER_LOG.CONFIRMATION_RESEND_FAILED, {
+        error,
+      });
       return SERVER_ERROR;
     }
   };

@@ -24,7 +24,7 @@ const MOCK_DELETED_ID = listFaker.string.uuid();
 const MOCK_DELETED_KEY = listFaker.string.alphanumeric(12);
 const TAG_TITLE = messages.contentModel.blog_tag.title;
 const referenceCopy = makeEnTranslator('contentDocumentForm.reference');
-const ADD_PLACEHOLDER = referenceCopy('add', { type: TAG_TITLE });
+const ADD_PLACEHOLDER = messages.contentDocumentForm.reference.addOne.blog_tag;
 const removeName = (title: string) => ({
   name: referenceCopy('remove', { title }),
 });

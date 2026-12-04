@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Bold",
     "italic": "Italic",
-    "heading": "Heading",
+    "headingToggle": "Heading",
     "paragraph": "Paragraph",
     "heading2": "Heading 2",
     "heading3": "Heading 3",
@@ -1428,6 +1428,7 @@
     "quote": "Quote",
     "textStyle": "Text style",
     "bulletList": "Bullet list",
+    "listToggle": "List",
     "numberedList": "Numbered list",
     "link": "Link",
     "removeLink": "Remove link",
@@ -3429,8 +3430,26 @@
             "name": "Expandable section",
             "hint": "Hidden until a reader opens it",
             "summary": "Untitled section"
+          },
+          "table": {
+            "name": "Table",
+            "hint": "Up to {max} columns",
+            "summary": "{columns, plural, one {# column} other {# columns}}, {rows, plural, one {# row} other {# rows}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Row above",
+        "rowBelow": "Row below",
+        "columnLeft": "Column left",
+        "columnRight": "Column right",
+        "deleteRow": "Delete row",
+        "deleteColumn": "Delete column",
+        "selectCellFirst": "Select a cell first",
+        "firstRowHeader": "First row is a header",
+        "columnLimit": "{count} of {max} columns. A table can’t be wider.",
+        "cellHelp": "A cell takes bold, italic and links, nothing else.",
+        "cellName": "Row {row}, column {column}"
       }
     },
     "trash": {
@@ -3506,6 +3525,7 @@
   },
   "contentList": {
     "searchLabel": "Search",
+    "searchPlaceholder": "Search by title",
     "status": {
       "ALL": "All {count}",
       "PUBLISHED": "Published {count}",
@@ -3633,6 +3653,9 @@
     "reference": {
       "choose": "Choose {type}",
       "add": "Add {type}",
+      "addOne": {
+        "blog_tag": "Add a tag"
+      },
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
@@ -4167,7 +4190,15 @@
       }
     },
     "table": {
-      "title": "Table"
+      "title": "Table",
+      "fields": {
+        "headerRows": {
+          "label": "Header rows"
+        },
+        "rows": {
+          "label": "Rows"
+        }
+      }
     },
     "page_home": {
       "title": "Home page",
@@ -4288,7 +4319,7 @@
           "help": "Shown at the top of the post and when it’s shared."
         },
         "content": {
-          "label": "Content",
+          "label": "Text",
           "help": "The body of the post."
         },
         "featured": {
@@ -4753,7 +4784,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Highlight one plan at most.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choose how often this plan is billed.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Enter how the price reads.",
-      "TABLE_COLUMN_COUNT": "Give every row the same number of columns.",
+      "TABLE_COLUMN_COUNT": "Readers on phones will scroll this table sideways. Consider fewer columns, or splitting it into two tables.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "A side-by-side timeline holds fewer steps. Remove some or stack them.",
       "TIMELINE_MARKER_REQUIRED": "Give each step a marker.",
       "CTA_ACTION_VARIANT_UNIQUE": "Give each button a different style.",
@@ -6848,7 +6879,6 @@
   "guide": {
     "sidebar": "Sidebar",
     "openGuide": "Open guide",
-    "openGuideAriaLabel": "Open guide {title}",
     "editPage": "Edit page",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",

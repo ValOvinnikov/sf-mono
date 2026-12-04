@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Negrita",
     "italic": "Cursiva",
-    "heading": "Título",
+    "headingToggle": "Título",
     "paragraph": "Párrafo",
     "heading2": "Encabezado 2",
     "heading3": "Encabezado 3",
@@ -1428,6 +1428,7 @@
     "quote": "Cita",
     "textStyle": "Estilo de texto",
     "bulletList": "Lista con viñetas",
+    "listToggle": "Lista",
     "numberedList": "Lista numerada",
     "link": "Enlace",
     "removeLink": "Quitar enlace",
@@ -3429,8 +3430,26 @@
             "name": "Sección desplegable",
             "hint": "Oculta hasta que un lector la abre",
             "summary": "Sección sin título"
+          },
+          "table": {
+            "name": "Tabla",
+            "hint": "Hasta {max} columnas",
+            "summary": "{columns, plural, one {# columna} other {# columnas}}, {rows, plural, one {# fila} other {# filas}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Fila encima",
+        "rowBelow": "Fila debajo",
+        "columnLeft": "Columna a la izquierda",
+        "columnRight": "Columna a la derecha",
+        "deleteRow": "Eliminar fila",
+        "deleteColumn": "Eliminar columna",
+        "selectCellFirst": "Selecciona primero una celda",
+        "firstRowHeader": "La primera fila es el encabezado",
+        "columnLimit": "{count} de {max} columnas. Una tabla no puede ser más ancha.",
+        "cellHelp": "Una celda admite negrita, cursiva y enlaces, nada más.",
+        "cellName": "Fila {row}, columna {column}"
       }
     },
     "trash": {
@@ -3506,6 +3525,7 @@
   },
   "contentList": {
     "searchLabel": "Buscar",
+    "searchPlaceholder": "Buscar por título",
     "status": {
       "ALL": "Todos {count}",
       "PUBLISHED": "Publicados {count}",
@@ -3633,6 +3653,9 @@
     "reference": {
       "choose": "Elegir: {type}",
       "add": "Añadir: {type}",
+      "addOne": {
+        "blog_tag": "Añadir una etiqueta"
+      },
       "remove": "Quitar {title}",
       "removeDeleted": "Quitar el elemento eliminado",
       "clear": "Borrar",
@@ -4167,7 +4190,15 @@
       }
     },
     "table": {
-      "title": "Tabla"
+      "title": "Tabla",
+      "fields": {
+        "headerRows": {
+          "label": "Filas de encabezado"
+        },
+        "rows": {
+          "label": "Filas"
+        }
+      }
     },
     "page_home": {
       "title": "Página de inicio",
@@ -4288,7 +4319,7 @@
           "help": "Se muestra al principio de la entrada y al compartirla."
         },
         "content": {
-          "label": "Contenido",
+          "label": "Texto",
           "help": "El cuerpo de la entrada."
         },
         "featured": {
@@ -4753,7 +4784,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Destaca un plan como máximo.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Elige cada cuánto se factura este plan.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Escribe cómo se lee el precio.",
-      "TABLE_COLUMN_COUNT": "Da a cada fila el mismo número de columnas.",
+      "TABLE_COLUMN_COUNT": "En el móvil, esta tabla se tendrá que desplazar de lado. Usa menos columnas o divídela en dos tablas.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Una cronología horizontal admite menos pasos. Elimina algunos o apílalos.",
       "TIMELINE_MARKER_REQUIRED": "Da un marcador a cada paso.",
       "CTA_ACTION_VARIANT_UNIQUE": "Da a cada botón un estilo distinto.",
@@ -6848,7 +6879,6 @@
   "guide": {
     "sidebar": "Barra lateral",
     "openGuide": "Abrir guía",
-    "openGuideAriaLabel": "Abrir guía {title}",
     "editPage": "Editar página",
     "pageCount": "{count, plural, one {# página} other {# páginas}}",
     "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",

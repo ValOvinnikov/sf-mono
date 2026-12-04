@@ -7,6 +7,7 @@ import {
   FIELD_APPEARANCE,
   type TFieldAppearance,
 } from '@platform/constants/field-appearance';
+import type { TFocusRingGround } from '@platform/constants/focus-ring';
 import { HIDDEN_FIELD_LABEL_TEST_ID } from '@platform/constants/form-field';
 import { tv } from '@platform/utils/tv/tv';
 import type { ReactNode } from 'react';
@@ -55,6 +56,7 @@ type TFormFieldControl = {
   hasOwnAccessibleName?: boolean;
   isLabelHidden?: boolean;
   appearance?: TFieldAppearance;
+  insetFocusRingGround?: TFocusRingGround;
 };
 
 export type TFormFieldProps = {

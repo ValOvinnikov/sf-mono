@@ -18,6 +18,7 @@ export type TListSearchProps = {
   inputId: string;
   label: string;
   hint?: string;
+  placeholder?: string;
   search: string;
   onSearch: (search: string) => void;
 };
@@ -26,6 +27,7 @@ export const ListSearch = ({
   inputId,
   label,
   hint,
+  placeholder,
   search,
   onSearch,
 }: TListSearchProps) => {
@@ -53,6 +55,7 @@ export const ListSearch = ({
             ref={inputRef}
             type={TEXT_INPUT_TYPE.SEARCH}
             value={value}
+            placeholder={placeholder}
             onChange={change}
             className={input()}
           />
