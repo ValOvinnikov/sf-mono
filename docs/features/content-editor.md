@@ -187,6 +187,8 @@ rest of epic #8390.
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
 - Every list's footer links "Trash ({count})", counting deleted documents and images.
+- Below 768px a row's title link and the "Trash ({count})" link take a 44px
+  tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
 ## Trash
 
@@ -207,8 +209,11 @@ rest of epic #8390.
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
   ("By {name}, {time}") and Kept
-  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
+  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
+  When its card is narrower than 768px a row takes the shared phone row: the
+  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}") and
+  "Kept {n} more days" on one wrapped line, with Restore and Delete forever on
+  a line of their own below. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
 - `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
@@ -629,8 +634,9 @@ it calls, defaulting to the form's `publishContent`, so an editor that
 publishes a document together with others can pass its own.
 
 - With nothing to publish (a Published document with nothing unsaved) it
-  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site or
-  an automatic redirect it is `isAriaDisabled` and described by that
+  keeps its "Publish" label, is `isAriaDisabled` and is described by a muted
+  "Nothing to publish" beside it, in the header and the phone publish bar; on
+  an archived site or an automatic redirect it is `isAriaDisabled` and described by that
   read-only notice.
 - Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
   holds autosave, flushes the pending save, shows "Publishing…", then calls
