@@ -1481,7 +1481,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   templates, navigation, footer, redirects, site details), and may not
   unpublish or move to trash a type of the Pages section; posts are not in it.
   It never reads `membership.role` or `viewer.isOwner`.
-- Create (keep mine as a copy included), New sub-page, New guide, duplicate,
+- Create (keep mine as a copy included), New sub-page, New guide, a new
+  section from the module picker, duplicate,
   save draft, the guide setting matched across languages, move page, reorder
   pages, publish, unpublish, discard, move to
   trash, save summary and write again ask it after the guard, for the document

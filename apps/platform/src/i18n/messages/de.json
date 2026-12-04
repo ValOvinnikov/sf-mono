@@ -3677,7 +3677,8 @@
     "refusal": {
       "NOT_FOUND": "Dieser Abschnitt kann hier nicht hinzugefügt werden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
-      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden."
+      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden.",
+      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
     }
   },
   "pageEditor": {

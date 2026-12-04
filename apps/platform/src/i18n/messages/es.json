@@ -3677,7 +3677,8 @@
     "refusal": {
       "NOT_FOUND": "Esta sección no se puede añadir aquí. Recarga la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
-      "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo."
+      "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo.",
+      "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto."
     }
   },
   "pageEditor": {

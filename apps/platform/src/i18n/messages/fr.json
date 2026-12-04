@@ -3677,7 +3677,8 @@
     "refusal": {
       "NOT_FOUND": "Cette section ne peut pas être ajoutée ici. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé, rien ne peut donc être ajouté.",
-      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment."
+      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment.",
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     }
   },
   "pageEditor": {

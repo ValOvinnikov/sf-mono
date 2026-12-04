@@ -3677,7 +3677,8 @@
     "refusal": {
       "NOT_FOUND": "Deze sectie kan hier niet worden toegevoegd. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
-      "LOCKED": "Je site kan dit soort sectie nu niet gebruiken."
+      "LOCKED": "Je site kan dit soort sectie nu niet gebruiken.",
+      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
     }
   },
   "pageEditor": {
