@@ -5,7 +5,7 @@ import {
 } from '@platform/constants/content-section-editors';
 import type { TContentListQuery } from '@platform/utils/content-list-query/content-list-query';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
-import { TRANSLATED_PAGES } from '@shinefold/config/constants';
+import { isTranslatedPageType } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 type TContentListEmptiness = Pick<TContentListQuery, 'status' | 'search'> & {
@@ -14,14 +14,8 @@ type TContentListEmptiness = Pick<TContentListQuery, 'status' | 'search'> & {
   translationLanguageName: TMaybeUndefined<string>;
 };
 
-const TRANSLATED_PAGE_TYPES: readonly string[] = TRANSLATED_PAGES.map(
-  ({ type }) => type,
-);
-
 const isPerLanguageSection = (section: TEditableContentSection) =>
-  CONTENT_SECTION_EDITORS[section].types.every((type) =>
-    TRANSLATED_PAGE_TYPES.includes(type),
-  );
+  CONTENT_SECTION_EDITORS[section].types.every(isTranslatedPageType);
 
 export const contentListEmptyMessage = (
   tEditor: TLooseTranslator,

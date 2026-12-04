@@ -4,7 +4,10 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { arrangeNewDocumentSave } from '@platform/testing/content-editor/arrange-new-document-save';
+import {
+  arrangeNewDocumentSave,
+  savedNewDocument,
+} from '@platform/testing/content-editor/arrange-new-document-save';
 import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import { mockHomePageDocument } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
@@ -44,10 +47,7 @@ import {
   POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import { LANGUAGE_FIELD, SLUG_FIELD } from '@shinefold/config/content-model';
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
+import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { errorResult } from '@shinefold/utils';
 
@@ -72,15 +72,9 @@ const getAuthorPersonId = vi.mocked(
   queries.memberships.getMemberAuthorPersonId,
 );
 
-const savedDocument = (): TMaybeUndefined<TContentDocument> => {
-  const [[, document] = []] = saveDraft.mock.calls;
-
-  return document;
-};
-
 const savedAuthor = () =>
   MOCK_AUTHOR_FIELD?.name
-    ? savedDocument()?.[MOCK_AUTHOR_FIELD.name]
+    ? savedNewDocument()?.[MOCK_AUTHOR_FIELD.name]
     : undefined;
 
 const create = (
@@ -89,7 +83,10 @@ const create = (
   edits?: TContentDocument,
   language?: string,
 ) =>
-  createContentDocumentAction(MOCK_TENANT_ID, section, type, edits, language);
+  createContentDocumentAction(MOCK_TENANT_ID, section, type, {
+    edits,
+    language,
+  });
 
 const { EN, NL, DE } = LOCALE_ISO_CODES;
 
@@ -101,7 +98,7 @@ describe(createContentDocumentAction, () => {
   it('saves a draft with the type’s defaults and a new id, and returns the id', async () => {
     const result = await create();
     const [[tenantId, , revision, userId] = []] = saveDraft.mock.calls;
-    const document = savedDocument();
+    const document = savedNewDocument();
 
     expect(tenantId).toBe(CONTEXT.tenant.id);
     expect(revision).toBeUndefined();
@@ -117,7 +114,7 @@ describe(createContentDocumentAction, () => {
 
   it('starts a post in the site’s default language with Send to subscribers on', async () => {
     await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
-    const document = savedDocument();
+    const document = savedNewDocument();
 
     expect(document?._type).toBe(POST_PAGE_TYPE);
     expect(document?.[LANGUAGE_FIELD]).toBe(
@@ -145,7 +142,7 @@ describe(createContentDocumentAction, () => {
         LOCALE_BCP47_TAGS[language],
       );
 
-      expect(savedDocument()?.[LANGUAGE_FIELD]).toBe(expected);
+      expect(savedNewDocument()?.[LANGUAGE_FIELD]).toBe(expected);
     },
   );
 

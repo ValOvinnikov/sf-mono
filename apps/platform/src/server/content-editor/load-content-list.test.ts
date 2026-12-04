@@ -1,3 +1,4 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
@@ -62,6 +63,17 @@ describe(loadContentList, () => {
     const list = await loadContentList(
       mockReadyTenant(),
       mockContentListTarget(),
+      mockContentListQuery(),
+      EN,
+    );
+
+    expect(list.isMultilingual).toBe(false);
+  });
+
+  it('keeps redirects in one language on a multilingual site', async () => {
+    const list = await loadContentList(
+      TENANT,
+      mockContentListTarget({ section: CONTENT_SECTION.REDIRECTS }),
       mockContentListQuery(),
       EN,
     );

@@ -12,10 +12,15 @@ import { useAddedPages } from './use-added-pages';
 export type TAddedPagesProps = {
   forest: TPageTreeRow[];
   target: TPageTreeTarget;
+  hasLanguages: boolean;
 };
 
-export const AddedPages = ({ forest, target }: TAddedPagesProps) => {
-  const context = useAddedPages(forest, target);
+export const AddedPages = ({
+  forest,
+  target,
+  hasLanguages,
+}: TAddedPagesProps) => {
+  const context = useAddedPages(forest, target, hasLanguages);
 
   return (
     <AddedPagesContext value={context}>

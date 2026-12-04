@@ -79,7 +79,9 @@ export const loadContentList = async (
       untitledTitle: (type) => untitledContentTitle(tEditor, tModel, type),
       defaultLanguage,
       shownLanguage,
-      isMultilingual: hasArrayGotMultipleItems(languages),
+      isMultilingual:
+        hasArrayGotMultipleItems(languages) &&
+        section !== CONTENT_SECTION.REDIRECTS,
     },
   );
 };

@@ -139,8 +139,7 @@ describe(`<${ContentListView.name}/>`, () => {
         MOCK_TENANT_ID,
         CONTENT_SECTION.LINKS,
         MOCK_LINK_TYPE_NAME,
-        undefined,
-        undefined,
+        { language: undefined },
       );
       expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
     });
@@ -375,8 +374,7 @@ describe(`<${ContentListView.name}/>`, () => {
         MOCK_TENANT_ID,
         CONTENT_SECTION.REUSABLE_BLOCKS,
         MOCK_TESTIMONIAL_TYPE,
-        undefined,
-        undefined,
+        { language: undefined },
       );
     });
   });

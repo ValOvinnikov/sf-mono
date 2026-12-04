@@ -16,6 +16,7 @@ import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { pageHref } from '@shinefold/config/routes';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { groupBy, indexBy, mapToObj, sortBy } from 'remeda';
 
 export type TPageTreeRow = {
@@ -37,6 +38,7 @@ export type TPageTree = {
   site: TPageTreeRow[];
   added: TPageTreeRow[];
   legal: TPageTreeRow[];
+  isMultilingual: boolean;
 };
 
 type TFixedRow = { type: string; childType?: string };
@@ -53,8 +55,6 @@ const LEGAL_ROWS: readonly TFixedRow[] = [
   { type: 'page_legalIndex', childType: 'page_legalDocument' },
   { type: LOCKED_PAGE_TYPE },
 ];
-
-const FIXED_TYPES = [...SITE_ROWS, ...LEGAL_ROWS].map(({ type }) => type);
 
 const byTitle = (rows: readonly TPageTreeRow[]): TPageTreeRow[] =>
   sortBy(rows, ({ title }) => title ?? '');
@@ -73,7 +73,7 @@ export const buildPageTree = (
     ),
     ({ id }) => id,
   );
-  const inputs: TPageTreeInput[] = pageRowsInLanguage(pageRows, FIXED_TYPES, {
+  const inputs: TPageTreeInput[] = pageRowsInLanguage(pageRows, {
     defaultLanguage: contentLanguages.defaultLanguage,
     shownLanguage,
   }).flatMap((row) => {
@@ -117,6 +117,7 @@ export const buildPageTree = (
       orderRanks,
     ),
     legal: fixedRows(LEGAL_ROWS),
+    isMultilingual: hasArrayGotMultipleItems(contentLanguages.languages),
   };
 };
 

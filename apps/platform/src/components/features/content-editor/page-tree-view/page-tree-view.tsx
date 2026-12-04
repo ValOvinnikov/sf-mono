@@ -26,7 +26,7 @@ export type TPageTreeViewProps = {
 export const PageTreeView = ({ target, tree }: TPageTreeViewProps) => {
   const t = useTranslations('pageTree');
   const { tenantId, listPath, isArchived } = target;
-  const { site, added, legal } = tree;
+  const { site, added, legal, isMultilingual } = tree;
 
   return (
     <PageStack>
@@ -40,18 +40,30 @@ export const PageTreeView = ({ target, tree }: TPageTreeViewProps) => {
           )
         }
       />
-      <Card className={pageTreeViewVariants()}>
-        <PageTreeColumns />
+      <Card className={pageTreeViewVariants({ hasLanguages: isMultilingual })}>
+        <PageTreeColumns hasLanguages={isMultilingual} />
         <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.SITE}`)}>
-          <FixedPages rows={site} target={target} />
+          <FixedPages
+            rows={site}
+            target={target}
+            hasLanguages={isMultilingual}
+          />
         </PageTreeGroup>
         <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.ADDED}`)}>
           <LiveRegionProvider>
-            <AddedPages forest={added} target={target} />
+            <AddedPages
+              forest={added}
+              target={target}
+              hasLanguages={isMultilingual}
+            />
           </LiveRegionProvider>
         </PageTreeGroup>
         <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.LEGAL}`)}>
-          <FixedPages rows={legal} target={target} />
+          <FixedPages
+            rows={legal}
+            target={target}
+            hasLanguages={isMultilingual}
+          />
         </PageTreeGroup>
       </Card>
       <Text variant="hint">{t('note')}</Text>

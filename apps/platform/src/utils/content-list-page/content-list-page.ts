@@ -56,7 +56,9 @@ export const toContentListPage = (
 ): TContentListPage => {
   const { defaultLanguage, shownLanguage } = languages;
   const translationLanguage =
-    shownLanguage === defaultLanguage ? undefined : shownLanguage;
+    isMultilingual && shownLanguage !== defaultLanguage
+      ? shownLanguage
+      : undefined;
   const status =
     !translationLanguage && query.status === CONTENT_LIST_STATUS.UNTRANSLATED
       ? CONTENT_LIST_STATUS.ALL

@@ -1,4 +1,7 @@
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import {
+  ONE_PER_LANGUAGE_PAGE_TYPES,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
 
 type TPageRowsLanguage = {
@@ -8,7 +11,6 @@ type TPageRowsLanguage = {
 
 export const pageRowsInLanguage = (
   pageRows: readonly TPageListRow[],
-  oncePerLanguageTypes: readonly string[],
   { defaultLanguage, shownLanguage }: TPageRowsLanguage,
 ): TPageListRow[] => {
   const shownTypes = pageRows
@@ -19,7 +21,7 @@ export const pageRowsInLanguage = (
     ({ language, type }) =>
       language === shownLanguage ||
       (language === defaultLanguage &&
-        oncePerLanguageTypes.includes(type) &&
+        ONE_PER_LANGUAGE_PAGE_TYPES.includes(type) &&
         !shownTypes.includes(type)),
   );
 };

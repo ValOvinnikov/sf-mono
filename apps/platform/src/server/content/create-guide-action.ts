@@ -18,10 +18,12 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { contentLanguageFields } from './content-language-fields';
 import { saveNewContentDocument } from './save-new-content-document';
 
 export const createGuideAction = async (
   tenantId: string,
+  language?: string,
 ): Promise<TNewContentDocumentResult> => {
   const access = await admitContentDocumentAction(
     tenantId,
@@ -41,6 +43,7 @@ export const createGuideAction = async (
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
     buildDocument: (id) =>
       buildNewKindDocument(tenant, type, id, {
+        ...contentLanguageFields(tenant, language),
         [SECTION_NAVIGATION_FIELD]: true,
       }),
   });

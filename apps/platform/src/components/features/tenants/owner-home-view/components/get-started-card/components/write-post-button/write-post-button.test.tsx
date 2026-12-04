@@ -55,8 +55,7 @@ describe(`<${WritePostButton.name}/>`, () => {
       MOCK_TENANT_ID,
       CONTENT_SECTION.POSTS,
       POST_PAGE_TYPE,
-      undefined,
-      undefined,
+      { language: undefined },
     );
     expect(push).toHaveBeenCalledExactlyOnceWith(
       mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID),

@@ -15,7 +15,7 @@ import type {
 import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
-const offeredContentLanguages = (tenant: TPlatformTenant) => {
+export const offeredContentLanguages = (tenant: TPlatformTenant) => {
   const { defaultLanguage, languages } = tenantContentLanguages(tenant);
 
   return { defaultLanguage, offered: languages };

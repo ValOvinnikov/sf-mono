@@ -4,7 +4,7 @@ import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
-import { readTenantContentLanguage } from '@platform/server/content/resolve-content-language-state';
+import { contentLanguageFields } from '@platform/server/content/content-language-fields';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
 import { duplicateContentDocument } from '@platform/utils/duplicate-content-document/duplicate-content-document';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
@@ -13,7 +13,6 @@ import {
   LANGUAGE_FIELD,
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
-import { z } from 'zod';
 
 import { buildNewKindDocument } from './build-new-kind-document';
 import {
@@ -25,19 +24,21 @@ import {
 import { memberAuthorFields } from './member-author-fields';
 import { saveNewContentDocument } from './save-new-content-document';
 
-const languageTagSchema = z.string().optional().catch(undefined);
-
 export type TCreateContentDocument = (
   typeName: string,
   edits?: TContentDocument,
 ) => Promise<TNewContentDocumentResult>;
 
+type TNewContentDocumentOptions = {
+  edits?: TContentDocument;
+  language?: string;
+};
+
 export const createContentDocumentAction = async (
   tenantId: string,
   section: string,
   typeName: string,
-  edits?: TContentDocument,
-  language?: string,
+  { edits, language }: TNewContentDocumentOptions = {},
 ): Promise<TNewContentDocumentResult> => {
   const access = await admitContentDocumentAction(tenantId, section);
   if (!access.isAdmitted) return access.refusal;
@@ -72,13 +73,7 @@ export const createContentDocumentAction = async (
       );
 
       return LANGUAGE_FIELD in document
-        ? {
-            ...document,
-            [LANGUAGE_FIELD]: readTenantContentLanguage(
-              context.tenant,
-              languageTagSchema.parse(language),
-            ),
-          }
+        ? { ...document, ...contentLanguageFields(context.tenant, language) }
         : document;
     },
   });

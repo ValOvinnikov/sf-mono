@@ -19,10 +19,16 @@ import { useState } from 'react';
 export type TFixedPageItemProps = {
   row: TPageTreeRow;
   target: TPageTreeTarget;
+  hasLanguages: boolean;
   depth: number;
 };
 
-export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
+export const FixedPageItem = ({
+  row,
+  target,
+  hasLanguages,
+  depth,
+}: TFixedPageItemProps) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
   const [isOpen, setIsOpen] = useState(false);
@@ -38,6 +44,7 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
         <PageTreeLine
           row={row}
           depth={depth}
+          hasLanguages={hasLanguages}
           detail={
             t.has(countKey)
               ? t(countKey, { count: children.length })
@@ -68,6 +75,7 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
                 key={child.id}
                 row={child}
                 target={target}
+                hasLanguages={hasLanguages}
                 depth={depth + 1}
               />
             ))}

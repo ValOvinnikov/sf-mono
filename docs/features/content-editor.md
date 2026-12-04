@@ -121,7 +121,10 @@ rest of epic #8390.
 - A content list follows the chosen language ("The list"); so does the Pages
   tree, which shows that language's pages and, for a page that exists once per
   language and has no version in it, the default language's, opening in the
-  chosen language. Which values an editor shows for it is not built yet.
+  chosen language; on a site with one language it shows no Languages column.
+  New, a new guide and a new sub-page start in the chosen language, and every
+  new document, a duplicate included, opens with `?language=`. Which values an editor shows for it is
+  not built yet.
 
 ## The list
 
@@ -170,7 +173,8 @@ rest of epic #8390.
   (`?status=UNTRANSLATED`): for a per-language type, the default language's
   documents with no version in the chosen language, each opening its editor
   in it; for a shared type, the documents missing that language. In the
-  default language the filter is absent and the parameter reads as All.
+  default language, and on Redirects, the filter is absent and the parameter
+  reads as All.
 - An empty section says "No {type} yet.", or for posts in a chosen language
   "No posts in {language} yet."; a search with no match names the search
   text, a status filter with no match says "No {type} match this filter.",

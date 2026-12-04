@@ -38,8 +38,15 @@ export const AddedPageItem = ({
 }: TAddedPageItemProps) => {
   const t = useTranslations('pageTree');
   const tGuide = useTranslations('guide');
-  const { target, canAddSubPage, isOpen, setIsOpen, addSubPage, isAdding } =
-    useAddedPagesContext();
+  const {
+    target,
+    hasLanguages,
+    canAddSubPage,
+    isOpen,
+    setIsOpen,
+    addSubPage,
+    isAdding,
+  } = useAddedPagesContext();
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
   const { tenantId, listPath, isArchived } = target;
@@ -63,6 +70,7 @@ export const AddedPageItem = ({
         <PageTreeLine
           row={shownRow}
           depth={depth}
+          hasLanguages={hasLanguages}
           detail={detail}
           leading={
             <>

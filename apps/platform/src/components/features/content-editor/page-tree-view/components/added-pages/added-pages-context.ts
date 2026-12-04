@@ -8,6 +8,7 @@ import { createContext, useContext } from 'react';
 
 export type TAddedPagesContext = TPageSiblingEdit & {
   target: TPageTreeTarget;
+  hasLanguages: boolean;
   forest: readonly TPageTreeRow[];
   canAddSubPage: (id: string) => boolean;
   isOpen: (id: string) => boolean;

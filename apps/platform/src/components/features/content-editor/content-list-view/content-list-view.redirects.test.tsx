@@ -29,13 +29,19 @@ const tEditor = makeEnTranslator('contentEditor');
 const setup = customRender(ContentListView, {
   target: mockContentListTarget({ section: CONTENT_SECTION.REDIRECTS }),
   query: mockContentListQuery(),
-  list: mockContentListPage({ rows: [mockRedirectListEntry()] }),
+  list: mockContentListPage({
+    rows: [mockRedirectListEntry()],
+    isMultilingual: false,
+  }),
   trash: mockContentTrashLink(),
 });
 
 const setupWithRow = (values: Record<string, unknown>) =>
   setup({
-    list: mockContentListPage({ rows: [mockRedirectListEntry(values)] }),
+    list: mockContentListPage({
+      rows: [mockRedirectListEntry(values)],
+      isMultilingual: false,
+    }),
   });
 
 describe(`<${ContentListView.name}/> for redirects`, () => {

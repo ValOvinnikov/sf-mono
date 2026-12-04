@@ -14,6 +14,7 @@ import {
   mockContentListRow,
 } from '@platform/testing/content-editor/list-fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { toContentListRows } from './content-list-row';
 
@@ -26,7 +27,7 @@ const MOCK_OLDER = new Date('2026-11-01T09:00:00.000Z');
 const MOCK_NEWER = new Date('2026-11-20T09:00:00.000Z');
 const MOCK_OLDER_ID = 'older';
 const MOCK_NEWER_ID = 'newer';
-const MOCK_DUTCH_TITLE = 'Openingstijden';
+const MOCK_DUTCH_TITLE = createMockFaker(8513).lorem.words(2);
 
 const mockTitles = (titles: readonly string[]) =>
   titles.map((value, index) => ({

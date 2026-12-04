@@ -13,6 +13,7 @@ import type { TAddedPagesContext } from './added-pages-context';
 export const useAddedPages = (
   initialForest: TPageTreeRow[],
   target: TPageTreeTarget,
+  hasLanguages: boolean,
 ): TAddedPagesContext => {
   const { tenantId, listPath } = target;
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
@@ -31,6 +32,7 @@ export const useAddedPages = (
   return {
     ...edit,
     target,
+    hasLanguages,
     canAddSubPage: (id) => canAddSubPage(edit.forest, id),
     isOpen: (id) => openIds.has(id),
     setIsOpen,

@@ -104,20 +104,23 @@ describe(buildPageTree, () => {
   });
 
   describe('in a language other than the default', () => {
-    const dutchHome = mockPageListRow({ type: 'page_home', language: NL });
-    const englishHome = mockPageListRow({ type: 'page_home' });
-    const englishLanding = mockPageListRow();
-    const dutchLanding = mockPageListRow({ language: NL });
+    const MOCK_DUTCH_HOME = mockPageListRow({
+      type: 'page_home',
+      language: NL,
+    });
+    const MOCK_ENGLISH_HOME = mockPageListRow({ type: 'page_home' });
+    const MOCK_ENGLISH_LANDING = mockPageListRow();
+    const MOCK_DUTCH_LANDING = mockPageListRow({ language: NL });
 
     const buildDutchTree = () =>
       buildPageTree(
         [
-          englishHome,
-          dutchHome,
+          MOCK_ENGLISH_HOME,
+          MOCK_DUTCH_HOME,
           MOCK_TOPIC_INDEX,
           MOCK_TOPIC_A,
-          englishLanding,
-          dutchLanding,
+          MOCK_ENGLISH_LANDING,
+          MOCK_DUTCH_LANDING,
         ],
         MOCK_CONTENT_LANGUAGES,
         mockPageHref,
@@ -127,7 +130,7 @@ describe(buildPageTree, () => {
     it('shows that language’s pages', () => {
       const { added } = buildDutchTree();
 
-      expect(added.map(({ id }) => id)).toEqual([dutchLanding.id]);
+      expect(added.map(({ id }) => id)).toEqual([MOCK_DUTCH_LANDING.id]);
     });
   });
 });

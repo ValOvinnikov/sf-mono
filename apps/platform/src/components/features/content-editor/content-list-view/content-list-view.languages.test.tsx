@@ -120,10 +120,10 @@ describe(`<${ContentListView.name}/> with a language other than the default chos
       const newAction = screen.getByRole('button', { name: NEW_LINK });
 
       await user.click(newAction);
-      const [[, , , , language] = []] = vi.mocked(createContentDocumentAction)
-        .mock.calls;
+      const [[, , , options] = []] = vi.mocked(createContentDocumentAction).mock
+        .calls;
 
-      expect(language).toBe(LOCALE_BCP47_TAGS.NL);
+      expect(options?.language).toBe(LOCALE_BCP47_TAGS.NL);
       expect(push).toHaveBeenCalledExactlyOnceWith(
         `${mockContentDocumentHref(MOCK_NEW_DOCUMENT_ID)}?${DUTCH_QUERY}`,
       );

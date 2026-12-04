@@ -22,6 +22,7 @@ import { pageTreeLineVariants } from './page-tree-line-variants';
 export type TPageTreeLineProps = {
   row: TPageTreeRow;
   depth: number;
+  hasLanguages: boolean;
   detail: TMaybeUndefined<string>;
   leading: ReactNode;
   note?: ReactNode;
@@ -31,6 +32,7 @@ export type TPageTreeLineProps = {
 export const PageTreeLine = ({
   row,
   depth,
+  hasLanguages,
   detail,
   leading,
   note,
@@ -83,7 +85,7 @@ export const PageTreeLine = ({
               {note}
             </span>
             <span className={classes.languages()}>
-              {hasLength(languages) && (
+              {hasLanguages && hasLength(languages) && (
                 <>
                   <span className={classes.columnName()}>
                     {tList('columnLanguages')}

@@ -57,8 +57,7 @@ export const ContentListTable = ({
   const { search, status } = query;
   const { section, listPath } = target;
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
-  const hasLanguages = isMultilingual && !isRedirects;
-  const columns = useContentListColumns(section, hasLanguages);
+  const columns = useContentListColumns(section, isMultilingual);
   const sectionStatuses =
     CONTENT_LIST_SECTION_FILTER_STATUSES[section] ??
     CONTENT_LIST_FILTER_STATUSES;
@@ -91,7 +90,7 @@ export const ContentListTable = ({
             key={row.id}
             row={row}
             target={target}
-            hasLanguages={hasLanguages}
+            hasLanguages={isMultilingual}
             personLink={personLink}
           />
         )
@@ -102,7 +101,7 @@ export const ContentListTable = ({
           query={query}
           counts={counts}
           statuses={
-            hasLanguages && translationLanguage
+            translationLanguage
               ? [...sectionStatuses, CONTENT_LIST_STATUS.UNTRANSLATED]
               : sectionStatuses
           }

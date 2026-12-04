@@ -51,6 +51,7 @@ const MOCK_TREE = {
     mockPageTreeRow({ title: MOCK_GUIDE_PAGE_TITLE, isGuide: true }),
   ],
   legal: [mockPageTreeRow({ type: 'page_cookieStatement' })],
+  isMultilingual: true,
 };
 const COLUMN_NAMES = [
   t('columnPage'),

@@ -9,12 +9,23 @@ import { pageTreeListVariants } from './fixed-pages-variants';
 export type TFixedPagesProps = {
   rows: readonly TPageTreeRow[];
   target: TPageTreeTarget;
+  hasLanguages: boolean;
 };
 
-export const FixedPages = ({ rows, target }: TFixedPagesProps) => (
+export const FixedPages = ({
+  rows,
+  target,
+  hasLanguages,
+}: TFixedPagesProps) => (
   <ul className={pageTreeListVariants()}>
     {rows.map((row) => (
-      <FixedPageItem key={row.id} row={row} target={target} depth={0} />
+      <FixedPageItem
+        key={row.id}
+        row={row}
+        target={target}
+        hasLanguages={hasLanguages}
+        depth={0}
+      />
     ))}
   </ul>
 );

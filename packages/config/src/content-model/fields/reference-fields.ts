@@ -8,7 +8,7 @@ import {
   CONTENT_LOOKUP_RULE,
   type FIELD_KIND,
   RULE_LEVEL,
-  TRANSLATED_PAGES,
+  TRANSLATED_PAGE_TYPES,
 } from '@shinefold/config/constants';
 
 type TLinkReferenceFieldOptions = { name?: string; isRequired?: boolean };
@@ -45,8 +45,6 @@ type TPageReferenceOptions = Omit<
   TFieldOptionsByKind[typeof FIELD_KIND.REFERENCE],
   'to'
 >;
-
-const TRANSLATED_PAGE_TYPES = TRANSLATED_PAGES.map(({ type }) => type);
 
 export const translatedPageReference = () =>
   field.reference({ to: TRANSLATED_PAGE_TYPES });

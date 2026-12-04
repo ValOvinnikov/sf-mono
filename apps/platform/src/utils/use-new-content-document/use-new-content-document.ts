@@ -2,10 +2,12 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
+import { useContentLanguageTag } from '@platform/context/content-language-provider';
 import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
 import { navigateTo } from '@platform/utils/navigate-to/navigate-to';
 import {
   type ACTION_OUTCOME,
@@ -48,6 +50,7 @@ export const useNewContentFailureToast = () => {
 export const useNewContentDocument = (listPath: TMaybeUndefined<string>) => {
   const showFailure = useNewContentFailureToast();
   const router = useRouter();
+  const languageTag = useContentLanguageTag();
   const [isPending, startTransition] = useTransition();
 
   const open = (
@@ -61,7 +64,9 @@ export const useNewContentDocument = (listPath: TMaybeUndefined<string>) => {
 
       if (isOutcomeSuccess(result)) {
         const href = hrefOf(result.id);
-        if (href) navigateTo(router, href);
+        if (href) {
+          navigateTo(router, withContentLanguageParam(href, languageTag));
+        }
         return;
       }
 

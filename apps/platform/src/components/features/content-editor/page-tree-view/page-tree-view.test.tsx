@@ -73,6 +73,7 @@ const setup = customRender(PageTreeView, {
     site: [MOCK_TOPIC_INDEX],
     added: [MOCK_ABOUT, MOCK_CONTACT],
     legal: [MOCK_COOKIES],
+    isMultilingual: true,
   },
 });
 
@@ -227,7 +228,14 @@ describe(`<${PageTreeView.name}/>`, () => {
     const MOCK_GUIDE_HREF = guideHref(MOCK_PAGE_TREE_PATH, MOCK_GUIDE.id);
 
     beforeEach(() => {
-      setup({ tree: { site: [], added: [MOCK_GUIDE], legal: [] } });
+      setup({
+        tree: {
+          site: [],
+          added: [MOCK_GUIDE],
+          legal: [],
+          isMultilingual: true,
+        },
+      });
     });
 
     it('is one Changed row with its badge and page count', () => {
@@ -264,10 +272,25 @@ describe(`<${PageTreeView.name}/>`, () => {
           MOCK_CONTACT,
         ],
         legal: [],
+        isMultilingual: true,
       },
     });
     const samples = screen.getAllByText(tList('sample'));
 
     expect(samples).toHaveLength(1);
+  });
+
+  it('leaves out the Languages column on a site with one language', () => {
+    setup({
+      tree: {
+        site: [MOCK_TOPIC_INDEX],
+        added: [MOCK_ABOUT],
+        legal: [MOCK_COOKIES],
+        isMultilingual: false,
+      },
+    });
+    const languages = screen.queryAllByText(tList('columnLanguages'));
+
+    expect(languages).toHaveLength(0);
   });
 });
