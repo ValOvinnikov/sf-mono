@@ -7,9 +7,10 @@ import {
 import { DeleteMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/delete-menu-item/delete-menu-item';
 import { DuplicateMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/duplicate-menu-item/duplicate-menu-item';
 import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
-import { SpinnerSlot } from '@platform/components/features/content-editor/spinner-slot';
 import { MoreActionsMenu } from '@platform/components/shared/more-actions-menu';
+import { Spinner } from '@platform/components/shared/spinner';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
+import { SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useId } from 'react';
@@ -38,7 +39,7 @@ export const ContentActionsMenu = ({
   const ownTriggerId = useId();
   const menuTriggerId = triggerId ?? ownTriggerId;
   const { isPending, open } = useNewContentDocument(duplicate?.listPath);
-  const { root } = contentActionsMenuVariants();
+  const { root, spinner } = contentActionsMenuVariants();
   const menu = (
     <MoreActionsMenu label={label} isInBar={isInBar} triggerId={menuTriggerId}>
       {leading}
@@ -55,7 +56,13 @@ export const ContentActionsMenu = ({
 
   return (
     <div className={root()}>
-      <SpinnerSlot isPending={isPending} label={t('duplicating')} />
+      {isPending && (
+        <Spinner
+          label={t('duplicating')}
+          size={SIZE.SM}
+          className={spinner()}
+        />
+      )}
       {deletion ? (
         <DeleteConfirmDialog deletion={deletion} returnFocusId={menuTriggerId}>
           {menu}

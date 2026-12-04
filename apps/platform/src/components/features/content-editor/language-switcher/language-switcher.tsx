@@ -2,7 +2,7 @@
 
 import { Menu } from '@base-ui/react/menu';
 import { LanguageSwitcherItem } from '@platform/components/features/content-editor/language-switcher/components/language-switcher-item/language-switcher-item';
-import { SpinnerSlot } from '@platform/components/features/content-editor/spinner-slot';
+import { SpinnerSlot } from '@platform/components/features/content-editor/language-switcher/components/spinner-slot';
 import { buttonVariants } from '@platform/components/shared/button/button-variants';
 import { Icon } from '@platform/components/shared/icon';
 import {
