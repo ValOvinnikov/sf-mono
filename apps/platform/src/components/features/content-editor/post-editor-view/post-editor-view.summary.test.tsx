@@ -11,11 +11,13 @@ import {
 import messages from '@platform/i18n/messages/en.json';
 import { mockPublishContent } from '@platform/testing/content-editor/action-fixtures';
 import {
+  mockChangedElsewhere,
   mockContentEditorDocument,
   mockContentEditorViewProps,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_REVISION,
+  MOCK_NEXT_CONTENT_REVISION,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
@@ -55,6 +57,7 @@ import { PostEditorView } from './post-editor-view';
 vi.mock('@platform/i18n/base-navigation');
 
 const t = makeEnTranslator('postEditor.summary');
+const SAVED_TOAST = t('dialog.saved');
 const TITLE = t('title');
 const NOT_PUBLISHED_BADGE = t('notPublished');
 const SAVE = t('dialog.save');
@@ -333,11 +336,12 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
       it('saves the summary and turns the post Changed', async () => {
         await pressSave(user, dialog);
-        const saved = await screen.findByText(t('dialog.saved'));
+        const saved = await screen.findByText(SAVED_TOAST);
         const changed = screen.getByText(messages.contentEditor.status.CHANGED);
 
         expect(summary.save).toHaveBeenCalledExactlyOnceWith({
           summary: MOCK_SUMMARY,
+          revision: MOCK_CONTENT_REVISION,
         });
         expect(saved).toBeVisible();
         expect(changed).toBeInTheDocument();
@@ -352,6 +356,45 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         const failed = await within(dialog).findByText(t('dialog.saveFailed'));
 
         expect(failed).toBeVisible();
+      });
+    });
+
+    describe('saved on a published post with Publish waiting', () => {
+      const summary = mockPostSummarySetup(MOCK_WRITTEN);
+      const { actions } = mockContentEditorViewProps();
+
+      beforeEach(async () => {
+        vi.mocked(actions.saveDraft).mockClear();
+        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED, { actions });
+      });
+
+      it('saves and publishes from the revision the summary was saved at, with no conflict', async () => {
+        await pressSave(user, await openDialog(user, EDIT));
+        await screen.findByText(SAVED_TOAST);
+        const [publish] = screen.getAllByRole('button', {
+          name: PUBLISH_ACTION,
+        });
+
+        await user.click(publish!);
+
+        await screen.findByText(messages.contentEditor.publish.publishedToast);
+        const conflict = screen.queryByRole('alertdialog');
+
+        expect(actions.saveDraft).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ revision: MOCK_NEXT_CONTENT_REVISION }),
+        );
+        expect(conflict).not.toBeInTheDocument();
+      });
+
+      it('asks what to keep when someone else saved the post first', async () => {
+        summary.save.mockResolvedValueOnce(mockChangedElsewhere());
+
+        await pressSave(user, await openDialog(user, EDIT));
+
+        const changed = await screen.findByRole('alertdialog');
+        expect(changed).toHaveTextContent(
+          messages.contentEditor.changedElsewhere.description,
+        );
       });
     });
 

@@ -52,7 +52,7 @@ export const dataTableShellVariants = tv({
   },
   variants: {
     isLoading: {
-      true: { rows: ['opacity-90'] },
+      true: { rows: ['opacity-50'] },
     },
     isAscending: {
       true: { sortIcon: ['rotate-180'] },

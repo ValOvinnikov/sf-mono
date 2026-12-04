@@ -9,6 +9,7 @@ import {
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { toContentPathKey } from '@platform/utils/content-path/content-path';
 import { contentProblemLanguage } from '@platform/utils/content-problem-language/content-problem-language';
+import { toRequiredChildProblems } from '@platform/utils/required-child-problems/required-child-problems';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import {
   CONTENT_TYPE_KIND,
@@ -71,7 +72,7 @@ export const usePublishProblemLinks = (
     };
   };
 
-  return problems.map((problem) => {
+  return toRequiredChildProblems(document, problems).map((problem) => {
     const { path, code } = problem;
     const section = sectionProblemField(document, documents, path);
     if (section) return sectionLink(problem, section);

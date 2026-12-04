@@ -3,6 +3,7 @@
 import { EditorImagesProvider } from '@platform/components/features/content-editor/media/editor-images-provider';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
+import { toRequiredChildProblems } from '@platform/utils/required-child-problems/required-child-problems';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import {
   type TContentModelContext,
@@ -71,7 +72,11 @@ export const ContentDocumentFormProvider = ({
     markPublished: () => documentStatus.markPublished(),
   });
   const problems = useMemo(
-    () => validateContentDocument(document, context),
+    () =>
+      toRequiredChildProblems(
+        document,
+        validateContentDocument(document, context),
+      ),
     [document, context],
   );
 

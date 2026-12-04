@@ -1,8 +1,11 @@
+import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { POST_SUMMARY_LOG } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_REVISION,
+  MOCK_NEXT_CONTENT_REVISION,
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
@@ -34,17 +37,20 @@ import {
 } from '@shinefold/config/content-model';
 import type { TPostSummary } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import { errorResult, okResult } from '@shinefold/utils';
 
 import { savePostSummaryAction } from './save-post-summary-action';
+import { settleSavedDraft } from './settle-saved-draft';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
+vi.mock('./settle-saved-draft');
 
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
       getContentDocument: vi.fn(),
-      setPostSummaryDraft: vi.fn(),
+      saveContentDocumentDraft: vi.fn(),
     },
   },
 }));
@@ -53,14 +59,19 @@ const MOCK_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
 const MOCK_SUMMARY = [mockTextBlock()] as TPostSummary;
-const { getContentDocument, setPostSummaryDraft } = vi.mocked(
+const MOCK_SAVED_AT = new Date(MOCK_SUMMARY_GENERATED_AT);
+const { getContentDocument, saveContentDocumentDraft } = vi.mocked(
   queries.contentDocuments,
 );
 
 const save = (summary: unknown = MOCK_SUMMARY) =>
   savePostSummaryAction(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID, {
     summary: summary as TPostSummary,
+    revision: MOCK_CONTENT_REVISION,
   });
+
+const savedTakeaways = () =>
+  saveContentDocumentDraft.mock.calls[0]?.[1][POST_TAKEAWAYS_FIELD];
 
 describe(savePostSummaryAction, () => {
   beforeEach(() => {
@@ -68,16 +79,61 @@ describe(savePostSummaryAction, () => {
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: mockPostDocument() }),
     );
-    setPostSummaryDraft.mockResolvedValue(true);
+    saveContentDocumentDraft.mockResolvedValue(
+      okResult({ revision: MOCK_NEXT_CONTENT_REVISION }),
+    );
+    vi.mocked(settleSavedDraft).mockImplementation(async ({ revision }) => ({
+      revision,
+      matchesPublished: false,
+    }));
   });
 
-  it('writes a summary written by hand into the draft', async () => {
-    await expect(save()).resolves.toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
-    expect(setPostSummaryDraft).toHaveBeenCalledExactlyOnceWith(
+  it('saves the summary into the draft at the editor’s revision', async () => {
+    await expect(save()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: MOCK_NEXT_CONTENT_REVISION,
+    });
+    expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      MOCK_CONTENT_DOCUMENT_ID,
-      expect.objectContaining({ summary: MOCK_SUMMARY }),
+      expect.objectContaining({
+        [POST_TAKEAWAYS_FIELD]: expect.objectContaining({
+          summary: MOCK_SUMMARY,
+        }),
+      }),
+      MOCK_CONTENT_REVISION,
+      MOCK_CONTEXT.membership.userId,
     );
+  });
+
+  it('answers with the revision left once a draft matching the live post is discarded', async () => {
+    vi.mocked(settleSavedDraft).mockResolvedValueOnce({
+      revision: MOCK_NEXT_CONTENT_REVISION + 1,
+      matchesPublished: true,
+    });
+
+    await expect(save()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: MOCK_NEXT_CONTENT_REVISION + 1,
+    });
+  });
+
+  it('refuses as changed elsewhere when another save moved the revision', async () => {
+    saveContentDocumentDraft.mockResolvedValueOnce(
+      errorResult({
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        updatedAt: MOCK_SAVED_AT,
+        updatedByName: undefined,
+      }),
+    );
+
+    await expect(save()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
+      values: {
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        savedAt: MOCK_SAVED_AT.getTime(),
+      },
+    });
   });
 
   it('keeps when and by which model an edited summary was written', async () => {
@@ -92,9 +148,7 @@ describe(savePostSummaryAction, () => {
 
     await save();
 
-    expect(setPostSummaryDraft).toHaveBeenCalledWith(
-      MOCK_TENANT_ID,
-      MOCK_CONTENT_DOCUMENT_ID,
+    expect(savedTakeaways()).toEqual(
       expect.objectContaining({
         summary: MOCK_SUMMARY,
         generatedAt: MOCK_SUMMARY_GENERATED_AT,
@@ -126,7 +180,7 @@ describe(savePostSummaryAction, () => {
         },
       },
     });
-    expect(setPostSummaryDraft).not.toHaveBeenCalled();
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -140,7 +194,7 @@ describe(savePostSummaryAction, () => {
       outcome: ACTION_OUTCOME.INVALID,
       fieldErrors: {},
     });
-    expect(setPostSummaryDraft).not.toHaveBeenCalled();
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 
   it('refuses on an archived site', async () => {
@@ -154,7 +208,7 @@ describe(savePostSummaryAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DOCUMENT_REFUSAL.ARCHIVED,
     });
-    expect(setPostSummaryDraft).not.toHaveBeenCalled();
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 
   it('404s whoever the content gate turns away, before writing', async () => {
@@ -163,11 +217,11 @@ describe(savePostSummaryAction, () => {
     );
 
     await expect(save()).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
-    expect(setPostSummaryDraft).not.toHaveBeenCalled();
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 
-  it('refuses a post the store will not write', async () => {
-    setPostSummaryDraft.mockResolvedValueOnce(false);
+  it('refuses a post that has left the live documents', async () => {
+    saveContentDocumentDraft.mockResolvedValueOnce(errorResult(undefined));
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -176,7 +230,7 @@ describe(savePostSummaryAction, () => {
   });
 
   it('logs and reports a failed write', async () => {
-    setPostSummaryDraft.mockRejectedValueOnce(new Error());
+    saveContentDocumentDraft.mockRejectedValueOnce(new Error());
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SERVER_ERROR,
