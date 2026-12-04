@@ -23,7 +23,6 @@ export const userLabelColumns = {
   emailEncrypted: users.emailEncrypted,
 };
 
-/** The encrypted and index columns for whichever of a user's email and name a write sets. */
 export function userPersonalColumns({
   email,
   name,

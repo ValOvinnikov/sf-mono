@@ -10,6 +10,7 @@ import {
   MOCK_TITLE_PATH_BY_TYPE,
 } from '@shinefold/db/testing/content-documents/fixtures';
 import {
+  insertTestReader,
   insertTestTenant,
   insertTestUser,
   MOCK_USER_EMAIL,
@@ -67,10 +68,7 @@ describe(listTrashedContentDocuments, () => {
   });
 
   it('names a deleter with no name by their email', async () => {
-    const { id: userId } = await insertTestUser(
-      db(),
-      userPersonalColumns({ email: MOCK_USER_EMAIL }),
-    );
+    const { id: userId } = await insertTestReader(db(), MOCK_USER_EMAIL);
     await insertTrashedDocumentDeletedBy(userId);
 
     const [trashed] = await listTrashedContentDocuments(

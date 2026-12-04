@@ -1,4 +1,3 @@
-import { userPersonalColumns } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import * as schema from '@shinefold/db/schema';
 import { useContentAssetTestDb } from '@shinefold/db/testing/content-assets/content-asset-test-db';
 import {
@@ -7,8 +6,8 @@ import {
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import {
+  insertTestReader,
   insertTestTenant,
-  insertTestUser,
   MOCK_USER_EMAIL,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
@@ -39,10 +38,7 @@ describe(listTrashedContentAssets, () => {
   });
 
   it('names a deleter with no name by their email', async () => {
-    const { id: userId } = await insertTestUser(
-      db(),
-      userPersonalColumns({ email: MOCK_USER_EMAIL }),
-    );
+    const { id: userId } = await insertTestReader(db(), MOCK_USER_EMAIL);
     await insertTestContentAsset(db(), tenant().id, {
       ...MOCK_TRASHED_ASSET_STATE,
       deletedBy: userId,
