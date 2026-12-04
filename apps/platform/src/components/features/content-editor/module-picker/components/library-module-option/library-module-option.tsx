@@ -6,8 +6,7 @@ import { RadioRowOption } from '@platform/components/features/content-editor/rad
 import { MODULE_TYPE_GLYPH_SIZE } from '@platform/constants/module-type-glyph';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
-import type { TMaybeNull } from '@shinefold/config';
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import type { Ref } from 'react';
 

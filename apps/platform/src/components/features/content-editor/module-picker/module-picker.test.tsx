@@ -47,6 +47,17 @@ const MOCK_LIBRARY_TITLE = pickerFaker.lorem.words(3);
 const MOCK_LIBRARY_MODULE = mockLibraryModule({ title: MOCK_LIBRARY_TITLE });
 const MOCK_PLACED_MODULE = mockLibraryModule();
 const MOCK_ERROR = new Error(pickerFaker.lorem.sentence());
+const MOCK_SHARED_WORD = pickerFaker.string.alpha(10);
+const MOCK_OPEN_TITLE = `${MOCK_SHARED_WORD} ${pickerFaker.string.alpha(6)}`;
+const MOCK_LOCKED_TITLE = `${MOCK_SHARED_WORD} ${pickerFaker.string.alpha(6)}`;
+const MOCK_NARROWED_MODULES = [
+  mockLibraryModule({ type: MOCK_CTA_MODULE_TYPE, title: MOCK_OPEN_TITLE }),
+  mockLibraryModule({ title: MOCK_LOCKED_TITLE }),
+  mockLibraryModule({
+    type: MOCK_CTA_MODULE_TYPE,
+    title: pickerFaker.string.alpha(14),
+  }),
+];
 const PICKED_FAQ_NAME = t('add', { name: FAQ_NAME });
 
 let user: UserEvent;
@@ -233,6 +244,30 @@ describe(`<${ModulePicker.name}/>`, () => {
 
       const noMatches = screen.getByText(t('noMatches', { search: unmatched }));
       expect(noMatches).toBeVisible();
+    });
+  });
+
+  describe('with the library narrowed by search to an open and a locked row', () => {
+    beforeEach(async () => {
+      actions = mockModulePickerActions(MOCK_NARROWED_MODULES);
+      renderPicker(new Set([MOCK_FAQ_MODULE_TYPE]));
+      const libraryTab = await screen.findByRole('tab', {
+        name: t('libraryTab', { count: MOCK_NARROWED_MODULES.length }),
+      });
+      await user.click(libraryTab);
+      const search = screen.getByRole('searchbox', { name: t('searchLabel') });
+      await user.type(search, `${MOCK_SHARED_WORD}${USER_EVENT_KEY.ENTER}`);
+      const lockedRow = screen.getByRole('radio', { name: MOCK_LOCKED_TITLE });
+      await user.click(lockedRow);
+    });
+
+    it('arrows off the locked row onto the open row and chooses it', async () => {
+      await user.keyboard(USER_EVENT_KEY.ARROW_DOWN);
+
+      const openRow = screen.getByRole('radio', { name: MOCK_OPEN_TITLE });
+      expect(openRow).toHaveFocus();
+      const add = addButton(t('add', { name: MOCK_OPEN_TITLE }));
+      expect(add).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
     });
   });
 

@@ -6,8 +6,10 @@ import { useRef, type KeyboardEvent } from 'react';
 type TOptionNode = TMaybeNull<HTMLButtonElement>;
 
 type TLockedArrowFocusOptions = {
+  optionCount: number;
   hasVerticalArrows?: boolean;
   lockedIndices?: ReadonlySet<number>;
+  onArriveAtOpenOption?: (index: number) => void;
 };
 
 const NO_LOCKED_INDICES: ReadonlySet<number> = new Set();
@@ -16,9 +18,11 @@ const NO_LOCKED_INDICES: ReadonlySet<number> = new Set();
 export const useLockedArrowFocus = (
   isLocked: boolean,
   {
+    optionCount,
     hasVerticalArrows = false,
     lockedIndices = NO_LOCKED_INDICES,
-  }: TLockedArrowFocusOptions = {},
+    onArriveAtOpenOption,
+  }: TLockedArrowFocusOptions,
 ) => {
   const optionRefs = useRef<TOptionNode[]>([]);
 
@@ -27,7 +31,7 @@ export const useLockedArrowFocus = (
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const options = optionRefs.current;
+    const options = optionRefs.current.slice(0, optionCount);
     const current = options.findIndex((option) => option === event.target);
     const next = arrowKeyIndex(
       event.key,
@@ -42,6 +46,7 @@ export const useLockedArrowFocus = (
     event.preventDefault();
     event.stopPropagation();
     options[next]?.focus();
+    if (!isLocked && !lockedIndices.has(next)) onArriveAtOpenOption?.(next);
   };
 
   return { setOptionRef, onKeyDown };

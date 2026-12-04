@@ -50,7 +50,9 @@ export const SegmentedControl = <TValue extends string>({
 }: TSegmentedControlProps<TValue>) => {
   const { isDisabled = false, isLocked = false } = lock;
   const { label: ariaLabel, labelledBy, describedBy } = aria;
-  const { setOptionRef, onKeyDown } = useLockedArrowFocus(isLocked);
+  const { setOptionRef, onKeyDown } = useLockedArrowFocus(isLocked, {
+    optionCount: options.length,
+  });
   const { trackRef, setItemRef, onScroll, hasMoreStart, hasMoreEnd } =
     useTrackScroll<HTMLDivElement, HTMLButtonElement>({
       selectedIndex: options.findIndex(

@@ -61,6 +61,7 @@ export const SegmentedRadioGroup = <TValue extends string>({
     options.flatMap(({ lockReason }, index) => (lockReason ? [index] : [])),
   );
   const { setOptionRef, onKeyDown } = useLockedArrowFocus(isInactive, {
+    optionCount: options.length,
     hasVerticalArrows: true,
     lockedIndices,
   });

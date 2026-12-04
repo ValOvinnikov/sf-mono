@@ -1,5 +1,6 @@
 'use client';
 
+import { useAlreadyOnPageReason } from '@platform/components/features/content-editor/module-picker/use-already-on-page-reason';
 import { ModuleTypeGlyph } from '@platform/components/features/content-editor/module-type-glyph/module-type-glyph';
 import { GrowthBadge } from '@platform/components/shared/growth-badge';
 import { Heading } from '@platform/components/shared/heading';
@@ -46,6 +47,7 @@ export const ModuleKindTiles = ({
   const t = useTranslations('modulePicker');
   const tFeature = useTranslations('featuresSettings.toggleLabel');
   const { kindOf } = useReferenceCopy();
+  const alreadyOnPage = useAlreadyOnPageReason(placedOnceTypes);
   const headingId = useId();
 
   const lockReason = (type: TModuleType) => {
@@ -59,7 +61,7 @@ export const ModuleKindTiles = ({
       case CONTENT_FIELD_LOCK.FEATURE_OFF:
         return capability && t('featureOff', { feature: tFeature(capability) });
       default:
-        return placedOnceTypes.has(type) ? t('alreadyOnPage') : undefined;
+        return alreadyOnPage(type);
     }
   };
 

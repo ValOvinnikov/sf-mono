@@ -2,6 +2,7 @@
 
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { LibraryModuleOption } from '@platform/components/features/content-editor/module-picker/components/library-module-option/library-module-option';
+import { useAlreadyOnPageReason } from '@platform/components/features/content-editor/module-picker/use-already-on-page-reason';
 import type { TLibraryModules } from '@platform/components/features/content-editor/module-picker/use-library-modules';
 import { Alert } from '@platform/components/shared/alert';
 import { Button } from '@platform/components/shared/button';
@@ -39,16 +40,20 @@ export const LibraryPanel = ({
   const { titleOf } = useReferenceCopy();
   const searchId = useId();
   const [search, setSearch] = useState('');
+  const alreadyOnPage = useAlreadyOnPageReason(placedOnceTypes);
   const { root, status, list } = libraryPanelVariants();
   const shown = (modules ?? []).filter((libraryModule) =>
     matchesTitleSearch(titleOf(libraryModule), search, locale),
   );
   const lockedIndices = new Set(
-    shown.flatMap(({ type }, index) =>
-      placedOnceTypes.has(type) ? [index] : [],
-    ),
+    shown.flatMap(({ type }, index) => (alreadyOnPage(type) ? [index] : [])),
   );
   const { setOptionRef, onKeyDown } = useLockedArrowFocus(false, {
+    optionCount: shown.length,
+    onArriveAtOpenOption: (index) => {
+      const arrived = shown[index];
+      if (arrived) onPick(arrived);
+    },
     hasVerticalArrows: true,
     lockedIndices,
   });
@@ -93,7 +98,7 @@ export const LibraryPanel = ({
           value={pickedId ?? ''}
           onValueChange={(id) => {
             const picked = shown.find((candidate) => candidate.id === id);
-            if (picked && !placedOnceTypes.has(picked.type)) onPick(picked);
+            if (picked && !alreadyOnPage(picked.type)) onPick(picked);
           }}
           onKeyDownCapture={onKeyDown}
           className={list()}
@@ -103,11 +108,7 @@ export const LibraryPanel = ({
               key={libraryModule.id}
               ref={setOptionRef(index)}
               libraryModule={libraryModule}
-              lockReason={
-                placedOnceTypes.has(libraryModule.type)
-                  ? t('alreadyOnPage')
-                  : undefined
-              }
+              lockReason={alreadyOnPage(libraryModule.type)}
               isSelected={libraryModule.id === pickedId}
             />
           ))}
