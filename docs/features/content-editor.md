@@ -1390,11 +1390,11 @@ refused (with its catalogue line) or failed.
   upload filled the space, so two at once may both be refused, never both
   kept. A refusal is `STORAGE_FULL`, as for an upload, and deletes only the
   new file. When that recheck throws, it may or may not have put the old
-  file back, so both files are kept, neither the old file nor the site's
-  pages are touched, and `media.replace_limit_recheck_failed` is logged.
-  Otherwise, on success the action deletes the old file with `deleteBlobBestEffort` unless
-  it is a placeholder's static path, and tells the site through
-  `revalidateAssetUsers` after the response.
+  file back, so the old file is kept and
+  `media.replace_limit_recheck_failed` is logged. Otherwise, on success the
+  action deletes the old file with `deleteBlobBestEffort` unless it is a
+  placeholder's static path. Every replace that committed tells the site
+  through `revalidateAssetUsers` after the response.
   An image trashed meanwhile is refused as `UPLOAD_NOT_OURS` and the new file
   deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map

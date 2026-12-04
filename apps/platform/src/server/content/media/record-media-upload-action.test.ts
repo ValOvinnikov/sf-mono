@@ -616,7 +616,7 @@ describe(recordMediaUploadAction, () => {
           expect(revalidateAssetUsers).not.toHaveBeenCalled();
         });
 
-        it('keeps both files and logs when the storage recheck fails', async () => {
+        it('keeps both files, tells the site and logs when the storage recheck fails', async () => {
           takeBackReplacedFileMock.mockRejectedValue(
             new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
           );
@@ -628,6 +628,10 @@ describe(recordMediaUploadAction, () => {
             asset: { id: replaced.id, url },
           });
           expect(del).not.toHaveBeenCalled();
+          expect(revalidateAssetUsers).toHaveBeenCalledExactlyOnceWith(
+            MOCK_TENANT_ID,
+            replaced.id,
+          );
           expect(
             vi.mocked(logger).error.mock.calls.map(([event]) => event),
           ).toEqual([MEDIA_LOG.REPLACE_LIMIT_RECHECK_FAILED]);

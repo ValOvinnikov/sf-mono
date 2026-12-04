@@ -108,11 +108,11 @@ export const recordMediaUploadAction = async (
         isStoredFileTaken ? stored.data.url : undefined,
       );
     }
-    const { asset, replacedUrl } = saved.data;
+    const { asset, isReplace } = saved.data;
     await storedFiles.deleteAll(asset.url);
     await retireReplacedMediaFile(allowance.tenantId, saved.data, logContext);
     logger.info(
-      replacedUrl ? MEDIA_LOG.FILE_REPLACED : MEDIA_LOG.UPLOAD_RECORDED,
+      isReplace ? MEDIA_LOG.FILE_REPLACED : MEDIA_LOG.UPLOAD_RECORDED,
       { ...logContext, assetId: asset.id },
     );
 
