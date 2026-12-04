@@ -33,11 +33,13 @@ const [POST_VIEW, DETAILS_VIEW] = POST_DETAILS_VIEWS;
 type TPostEditorColumnsProps = {
   summaryCard: ReactNode;
   newsletter: TPostNewsletterSetup;
+  templateSections: ReactNode;
 };
 
 export const PostEditorColumns = ({
   summaryCard,
   newsletter,
+  templateSections,
 }: TPostEditorColumnsProps) => {
   const t = useTranslations('postEditor');
   const tViewTabs = useTranslations('viewTabs');
@@ -74,7 +76,7 @@ export const PostEditorColumns = ({
           className={writingColumn({ isActive: view === POST_VIEW })}
         >
           <WritingCard />
-          <SectionsCard />
+          <SectionsCard templateSections={templateSections} />
         </div>
         <div
           {...panelProps(DETAILS_VIEW)}

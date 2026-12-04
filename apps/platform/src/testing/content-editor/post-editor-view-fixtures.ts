@@ -12,6 +12,10 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
+import {
+  mockInPlaceActions,
+  mockModulePickerActions,
+} from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -35,4 +39,10 @@ export const mockPostEditorViewProps = (): TPostEditorViewProps => ({
   },
   summary: mockPostSummarySetup(),
   newsletter: mockUnsettledPostNewsletterSetup(),
+  sections: {
+    moduleUses: {},
+    inPlaceActions: mockInPlaceActions(),
+    pickerActions: mockModulePickerActions(),
+    template: undefined,
+  },
 });

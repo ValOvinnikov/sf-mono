@@ -25,14 +25,17 @@ export type TContentSectionEditor = {
   hasListValues?: boolean;
 };
 
+const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
+
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
     types: PAGE_TREE_TYPES,
-    inPlaceTypes: keys(MODULE_PACK_BY_TYPE),
+    inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.PAGE,
   },
   [CONTENT_SECTION.POSTS]: {
     types: [POST_PAGE_TYPE],
+    inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.POST,
   },
   [CONTENT_SECTION.TOPICS]: {

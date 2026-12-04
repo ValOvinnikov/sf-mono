@@ -2,7 +2,7 @@ import { ContentDocumentForm } from '@platform/components/features/content-edito
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
 import { LinkPageLanguagesNote } from '@platform/components/features/content-editor/link-page-languages-note';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
-import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
+import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
@@ -12,7 +12,6 @@ import {
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
-import { loadPostEditorSetup } from '@platform/server/content/load-post-editor-setup';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
@@ -58,21 +57,18 @@ export const ContentEditorPage = async ({
   } = membership;
   const { id, primaryDomain, archivedAt } = tenant;
   const { view } = CONTENT_SECTION_EDITORS[section];
-  const isPost = view === CONTENT_EDITOR_VIEW.POST;
   const [
     { loaded, referencedDocuments, translations, linkPageLanguages },
     context,
     siteCurrency,
     tNavSections,
     tContentEditor,
-    postSetup,
   ] = await Promise.all([
     loadEditorDocument(tenant, section, documentId),
     buildContentModelContext(tenant),
     loadSiteCurrency(id),
     getTranslations('navSections'),
     getTranslations('contentEditor'),
-    isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const languageState = {
     ...resolveContentLanguageState(
@@ -121,8 +117,15 @@ export const ContentEditorPage = async ({
   });
   if (translationMissing) return inLanguage(translationMissing);
 
-  if (postSetup) {
-    return inLanguage(<PostEditorView {...viewProps} {...postSetup} />);
+  if (view === CONTENT_EDITOR_VIEW.POST) {
+    return inLanguage(
+      <PostEditorPage
+        tenant={tenant}
+        section={section}
+        documentId={documentId}
+        viewProps={viewProps}
+      />,
+    );
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
