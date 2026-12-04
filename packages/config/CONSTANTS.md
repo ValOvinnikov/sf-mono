@@ -658,6 +658,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
+- **CONTENT_LIST_STATUS**: `UNTRANSLATED`
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
 - **CONTENT_DOCUMENT_REFUSAL**: `PERMANENT`
 - **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`

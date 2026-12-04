@@ -5,6 +5,7 @@ import { resolveContentLanguageState } from '@platform/server/content/resolve-co
 import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
 import { loadPageTree } from '@platform/server/content-editor/load-page-tree';
 import type { TSearchParam } from '@shinefold/config/types';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 
 export type TPageTreePageProps = {
   context: TTenantMembershipContext;
@@ -20,20 +21,20 @@ export const PageTreePage = async ({
   language,
 }: TPageTreePageProps) => {
   const { tenant } = context;
+  const languageState = resolveContentLanguageState(context, language);
   const [tree, trashCount] = await Promise.all([
-    loadPageTree(tenant, listPath),
+    loadPageTree(tenant, listPath, languageState.current),
     loadContentTrashCount(tenant.id),
   ]);
 
   return (
-    <ContentLanguageProvider
-      value={resolveContentLanguageState(context, language)}
-    >
+    <ContentLanguageProvider value={languageState}>
       <PageTreeView
         target={{
           tenantId: tenant.id,
           listPath,
           isArchived: tenant.isArchived,
+          hasLanguages: hasArrayGotMultipleItems(languageState.offered),
         }}
         tree={tree}
         trash={{ count: trashCount, href: trashPath }}

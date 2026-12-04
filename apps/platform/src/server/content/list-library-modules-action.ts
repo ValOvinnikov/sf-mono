@@ -32,6 +32,7 @@ const listLibraryModulesInputSchema = z.object({
 export type TLibraryModule = TReferenceCandidate & {
   type: TModuleType;
   languages: TLocaleIsoCode[];
+  missingLanguages: TLocaleIsoCode[];
   useCount: number;
 };
 
@@ -76,6 +77,7 @@ export const listLibraryModulesAction = async (
               ...toReferenceCandidate(row, tenant.locale),
               type,
               languages: listRowLanguages(row, [], contentLanguages),
+              missingLanguages: row.missingLanguages ?? [],
               useCount: uses[row.id] ?? 0,
             },
           ]

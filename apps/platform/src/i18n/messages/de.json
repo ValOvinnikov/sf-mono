@@ -3149,7 +3149,8 @@
         "newAction": "Neuer Beitrag",
         "empty": "Noch keine Beiträge.",
         "noMatches": "Keine Beiträge passen zu „{search}“.",
-        "noFilterMatches": "Keine Beiträge passen zu diesem Filter."
+        "noFilterMatches": "Keine Beiträge passen zu diesem Filter.",
+        "emptyInLanguage": "Noch keine Beiträge auf {language}."
       },
       "pages": {
         "name": "Seiten",
@@ -3529,7 +3530,8 @@
       "loadFailed": "Die Bilder konnten nicht geladen werden. Versuche es erneut.",
       "retry": "Erneut versuchen",
       "uploadNotChosen": "Hochgeladen, konnte aber nicht ausgewählt werden. Wähle es aus der Liste."
-    }
+    },
+    "everythingTranslated": "Alles ist auf {language} übersetzt."
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3539,7 +3541,8 @@
       "PUBLISHED": "Veröffentlicht {count}",
       "DRAFT": "Entwürfe {count}",
       "CHANGED": "Geändert {count}",
-      "SCHEDULED": "Geplant {count}"
+      "SCHEDULED": "Geplant {count}",
+      "UNTRANSLATED": "Nicht übersetzt {count}"
     },
     "columnTitle": "Titel",
     "columnStatus": "Status",
@@ -3608,7 +3611,8 @@
       "linked": "Neue Beiträge, die Sie beginnen, werden {name} zugeschrieben.",
       "unlinked": "Bei neuen Beiträgen, die Sie beginnen, werden Sie gefragt, wer Sie sind.",
       "changeFailed": "Das konnte nicht geändert werden. Versuchen Sie es erneut."
-    }
+    },
+    "languageMissing": "{language} fehlt"
   },
   "contentTrash": {
     "moreActions": "Weitere Aktionen",

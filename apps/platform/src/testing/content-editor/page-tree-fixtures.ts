@@ -4,6 +4,7 @@ import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type {
   TPageTreeRow,
   TPageTreeTarget,
+  TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -37,6 +38,14 @@ export const mockPageTreeTarget = (
   tenantId: MOCK_TENANT_ID,
   listPath: MOCK_PAGE_TREE_PATH,
   isArchived: false,
+  ...overrides,
+});
+
+export const mockPageTreeViewTarget = (
+  overrides: Partial<TPageTreeViewTarget> = {},
+): TPageTreeViewTarget => ({
+  ...mockPageTreeTarget(),
+  hasLanguages: true,
   ...overrides,
 });
 

@@ -36,13 +36,13 @@ export const ContentListPage = async ({
   language,
 }: TContentListPageProps) => {
   const { tenant } = context;
+  const languageState = resolveContentLanguageState(context, language);
   const [list, trashCount, authorPrompt, personLink] = await Promise.all([
-    loadContentList(tenant, target, query),
+    loadContentList(tenant, target, query, languageState.current),
     loadContentTrashCount(tenant.id),
     loadAuthorPrompt(context, target),
     loadPersonLink(context, target),
   ]);
-  const languageState = resolveContentLanguageState(context, language);
   const languageTag = contentLanguageTag(languageState);
 
   return (
@@ -51,6 +51,7 @@ export const ContentListPage = async ({
         target={target}
         query={{
           ...query,
+          status: list.status,
           page: list.page,
           language: languageTag,
         }}

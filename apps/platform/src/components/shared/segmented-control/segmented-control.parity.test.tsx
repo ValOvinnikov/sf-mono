@@ -1,16 +1,7 @@
 import { faker } from '@faker-js/faker';
-import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
-import {
-  mockContentListEntry,
-  mockContentListPage,
-  mockContentListQuery,
-  mockContentListTarget,
-  mockContentTrashLink,
-} from '@platform/testing/content-editor/list-fixtures';
+import { renderTopicsListScreen } from '@platform/testing/content-editor/render-topics-list-screen';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MIN_PHONE_CONTROL_HEIGHT_PX,
@@ -39,7 +30,6 @@ const MOCK_GLYPH_OPTIONS = faker.helpers
 const PHONE_GLYPH_TILE_HEIGHT_PX = 60;
 
 const tContentList = makeEnTranslator('contentList');
-const [TOPIC_TYPE] = CONTENT_SECTION_EDITORS[CONTENT_SECTION.TOPICS].types;
 
 const rectOf = (element: Element) => element.getBoundingClientRect();
 
@@ -133,17 +123,7 @@ describe(`<${SegmentedControl.name}/> in a browser`, () => {
     });
 
     it('stands as tall as the search field beside it, level at top and bottom', async () => {
-      await renderScreen(
-        <ContentListView
-          target={mockContentListTarget({ section: CONTENT_SECTION.TOPICS })}
-          query={mockContentListQuery()}
-          list={mockContentListPage({
-            rows: [mockContentListEntry({ type: TOPIC_TYPE })],
-          })}
-          trash={mockContentTrashLink()}
-        />,
-        PREVIEW_DEVICE.DESKTOP,
-      );
+      await renderTopicsListScreen(PREVIEW_DEVICE.DESKTOP);
 
       const strip = rectOf(groupElement(tContentList('columnStatus')));
       const search = rectOf(

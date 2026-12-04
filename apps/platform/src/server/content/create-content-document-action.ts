@@ -5,10 +5,14 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
+import { contentLanguageFields } from '@platform/server/content/content-language-fields';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
 import { duplicateContentDocument } from '@platform/utils/duplicate-content-document/duplicate-content-document';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
-import { findContentType } from '@shinefold/config/content-model';
+import {
+  findContentType,
+  LANGUAGE_FIELD,
+} from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 
 import { buildNewKindDocument } from './build-new-kind-document';
@@ -26,11 +30,16 @@ export type TCreateContentDocument = (
   edits?: TContentDocument,
 ) => Promise<TNewContentDocumentResult>;
 
+type TNewContentDocumentOptions = {
+  edits?: TContentDocument;
+  language?: string;
+};
+
 export const createContentDocumentAction = async (
   tenantId: string,
   section: string,
   typeName: string,
-  edits?: TContentDocument,
+  { edits, language }: TNewContentDocumentOptions = {},
 ): Promise<TNewContentDocumentResult> => {
   const access = await admitContentDocumentAction(tenantId, section);
   if (!access.isAdmitted) return access.refusal;
@@ -55,14 +64,21 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: async (id) =>
-      parsedEdits?.success
-        ? duplicateContentDocument(parsedEdits.data, id)
-        : buildNewKindDocument(
-            context.tenant,
-            type,
-            id,
-            await memberAuthorFields(context, type.name),
-          ),
+    buildDocument: async (id) => {
+      if (parsedEdits?.success) {
+        return duplicateContentDocument(parsedEdits.data, id);
+      }
+
+      const document = await buildNewKindDocument(
+        context.tenant,
+        type,
+        id,
+        await memberAuthorFields(context, type.name),
+      );
+
+      return LANGUAGE_FIELD in document
+        ? { ...document, ...contentLanguageFields(context.tenant, language) }
+        : document;
+    },
   });
 };

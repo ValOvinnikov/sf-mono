@@ -8,7 +8,10 @@ import { useTranslations } from 'next-intl';
 
 const { TITLE, DETAIL, ACTION, HIDDEN } = DATA_TABLE_PHONE_ROLE;
 
-export const useContentListColumns = (section: TContentSection) => {
+export const useContentListColumns = (
+  section: TContentSection,
+  hasLanguages: boolean,
+) => {
   const t = useTranslations('contentList');
   const hasKind = section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = section === CONTENT_SECTION.POSTS;
@@ -58,11 +61,15 @@ export const useContentListColumns = (section: TContentSection) => {
                 },
               ]
             : []),
-          {
-            key: CONTENT_LIST_COLUMN.LANGUAGES,
-            label: t('columnLanguages'),
-            phoneRole: DETAIL,
-          },
+          ...(hasLanguages
+            ? [
+                {
+                  key: CONTENT_LIST_COLUMN.LANGUAGES,
+                  label: t('columnLanguages'),
+                  phoneRole: DETAIL,
+                },
+              ]
+            : []),
           {
             key: CONTENT_LIST_COLUMN.UPDATED,
             label: t('columnUpdated'),

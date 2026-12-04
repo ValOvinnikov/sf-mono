@@ -11468,6 +11468,14 @@
         "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
+    "UNTRANSLATED": [
+      {
+        "ref": "CONTENT_LIST_STATUS.UNTRANSLATED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "page": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",

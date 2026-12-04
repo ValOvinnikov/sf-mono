@@ -92,6 +92,7 @@ export const mockLibraryModule = (
   title: pageEditorFaker.lorem.words(2),
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
   languages: [LOCALE_ISO_CODES.EN],
+  missingLanguages: [],
   useCount: 0,
   ...overrides,
 });
