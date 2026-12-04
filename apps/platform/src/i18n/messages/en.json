@@ -3317,6 +3317,11 @@
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
       "deleteTitle": "Delete \"{filename}\"?",
+      "replace": "Replace",
+      "replaced": "Image replaced.",
+      "replaceFailed": "Couldn't replace the image. Try again.",
+      "replaceInProgress": "A new file is being uploaded.",
+      "uploadingStatus": "Uploading…",
       "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
       "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
