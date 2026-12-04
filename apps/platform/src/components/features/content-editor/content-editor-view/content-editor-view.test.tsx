@@ -19,7 +19,15 @@ import type {
   TPublishContent,
   TPublishContentResult,
 } from '@platform/server/content/publish-content-result';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type {
+  TSaveContentDraft,
+  TSaveContentDraftResult,
+} from '@platform/server/content/save-content-draft-action';
+import {
+  MOCK_DRAFT_SAVED,
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   MOCK_EDITED_LINK_DOCUMENT,
@@ -38,8 +46,6 @@ import {
   MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
   mockPersonDocument,
-  mockPublishContent,
-  mockSaveContentDraft,
   mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
@@ -428,7 +434,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
     it('sends an edit made during a save once that save returns', async () => {
       const { promise: firstSave, resolve: finishFirstSave } =
-        Promise.withResolvers<{ outcome: 'SUCCESS'; revision: number }>();
+        Promise.withResolvers<TSaveContentDraftResult>();
       saveDraft.mockReturnValueOnce(firstSave);
       setup({ saveDraft });
       await typeInTitle();
@@ -438,10 +444,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
       const callsWhileSaving = saveDraft.mock.calls.length;
       await act(async () => {
-        finishFirstSave({
-          outcome: ACTION_OUTCOME.SUCCESS,
-          revision: MOCK_NEXT_CONTENT_REVISION,
-        });
+        finishFirstSave(MOCK_DRAFT_SAVED);
       });
 
       expect(callsWhileSaving).toBe(1);
@@ -462,6 +465,25 @@ describe(`<${ContentEditorView.name}/>`, () => {
         await saveAnEdit({ status });
 
         const badge = screen.getByText(STATUS[after]);
+        expect(badge).toBeInTheDocument();
+      },
+    );
+
+    it.each([
+      CONTENT_DOCUMENT_STATUS.PUBLISHED,
+      CONTENT_DOCUMENT_STATUS.CHANGED,
+    ])(
+      'shows a %s document as Published once its draft is edited back to the published copy',
+      async (status) => {
+        saveDraft.mockResolvedValueOnce({
+          ...MOCK_DRAFT_SAVED,
+          matchesPublished: true,
+        });
+        await saveAnEdit({ status });
+
+        const badge = screen.getByText(
+          STATUS[CONTENT_DOCUMENT_STATUS.PUBLISHED],
+        );
         expect(badge).toBeInTheDocument();
       },
     );

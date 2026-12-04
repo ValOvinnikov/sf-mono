@@ -48,5 +48,6 @@ export default async function TenantContentListPage({
     query: parseContentListQuery(search),
     language: search.language,
     trashPath: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.TRASH),
+    morePath: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
   });
 }

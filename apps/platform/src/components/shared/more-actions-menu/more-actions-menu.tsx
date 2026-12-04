@@ -13,10 +13,12 @@ import type { IWithClassName } from '@shinefold/config/types';
 type TMoreActionsMenuProps = IWithChildren &
   IWithClassName & {
     label: string;
+    isInBar?: boolean;
   };
 
 export const MoreActionsMenu = ({
   label,
+  isInBar,
   children,
   className,
 }: TMoreActionsMenuProps) => {
@@ -29,6 +31,7 @@ export const MoreActionsMenu = ({
         tooltip={label}
         icon={ICONS.MORE}
         isTooltipEndAligned={true}
+        isInBar={isInBar}
         control={<Menu.Trigger />}
         className={className}
       />

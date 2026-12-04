@@ -7,6 +7,10 @@ import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-edi
 import { usePathname, useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import {
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
+import {
   mockChangedElsewhere,
   MOCK_DRAFT_NOT_FOUND,
   MOCK_EDITED_LINK_DOCUMENT,
@@ -22,8 +26,6 @@ import {
   MOCK_LINK_TYPE_NAME,
   MOCK_NEXT_CONTENT_REVISION,
   mockLinkDocument,
-  mockPublishContent,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';

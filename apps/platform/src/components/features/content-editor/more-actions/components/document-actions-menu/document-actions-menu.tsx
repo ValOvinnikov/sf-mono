@@ -28,7 +28,7 @@ export const DocumentActionsMenu = ({
   const { item } = menuSurfaceVariants();
 
   return (
-    <ContentActionsMenu label={label} deletion={deletion}>
+    <ContentActionsMenu label={label} deletion={deletion} isInBar={true}>
       {reverts.map((revert) => (
         <Menu.Item
           key={revert}

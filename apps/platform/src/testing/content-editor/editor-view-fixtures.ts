@@ -19,13 +19,15 @@ import type { TReasonValues } from '@shinefold/config/types';
 import type { UserEvent } from '@testing-library/user-event';
 
 import {
+  mockPublishContent,
+  mockRevertContent,
+  mockSaveContentDraft,
+} from './action-fixtures';
+import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   mockLinkDocument,
-  mockPublishContent,
-  mockRevertContent,
-  mockSaveContentDraft,
 } from './fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from './list-fixtures';
 import { mockContentReferences } from './reference-fixtures';

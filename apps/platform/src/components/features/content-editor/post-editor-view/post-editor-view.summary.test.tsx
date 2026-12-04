@@ -8,6 +8,7 @@ import {
   POST_SUMMARY_POLL,
 } from '@platform/constants/post-summary';
 import messages from '@platform/i18n/messages/en.json';
+import { mockPublishContent } from '@platform/testing/content-editor/action-fixtures';
 import {
   mockContentEditorDocument,
   mockContentEditorViewProps,
@@ -15,7 +16,6 @@ import {
 import {
   MOCK_CONTENT_REVISION,
   mockPostDocument,
-  mockPublishContent,
 } from '@platform/testing/content-editor/fixtures';
 import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import {

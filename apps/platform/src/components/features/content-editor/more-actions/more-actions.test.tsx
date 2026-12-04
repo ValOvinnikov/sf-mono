@@ -4,6 +4,7 @@ import {
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
+import { mockRevertContent } from '@platform/testing/content-editor/action-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   mockChangedElsewhere,
@@ -17,7 +18,6 @@ import {
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
   mockLinkDocument,
-  mockRevertContent,
   mockSiteDetailsDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';

@@ -29,6 +29,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { discardDraftMatchingPublished } from './discard-draft-matching-published';
 import { saveContentDraftAction } from './save-content-draft-action';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -37,6 +38,7 @@ vi.mock('@platform/server/auth/require-content-editor', () => ({
 }));
 
 vi.mock('./stored-automatic-redirect');
+vi.mock('./discard-draft-matching-published');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -54,6 +56,7 @@ const MOCK_OTHER_DOCUMENT_ID = saveDraftFaker.string.uuid();
 const MOCK_OTHER_TYPE = saveDraftFaker.lorem.word();
 const MOCK_SAVED_AT = saveDraftFaker.date.past();
 const NEXT_REVISION = MOCK_CONTENT_REVISION + 1;
+const DISCARDED_REVISION = NEXT_REVISION + 1;
 
 const { getContentDocument, saveContentDocumentDraft } = vi.mocked(
   queries.contentDocuments,
@@ -87,6 +90,7 @@ describe(saveContentDraftAction, () => {
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       revision: NEXT_REVISION,
+      matchesPublished: false,
     });
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -95,6 +99,24 @@ describe(saveContentDraftAction, () => {
       MOCK_CONTEXT.membership.userId,
       [],
     );
+  });
+
+  it('reports a draft edited back to its published copy at the revision that discarded it', async () => {
+    vi.mocked(discardDraftMatchingPublished).mockResolvedValueOnce(
+      DISCARDED_REVISION,
+    );
+
+    await expect(save()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: DISCARDED_REVISION,
+      matchesPublished: true,
+    });
+    expect(discardDraftMatchingPublished).toHaveBeenCalledExactlyOnceWith({
+      tenantId: MOCK_TENANT_ID,
+      documentId: MOCK_CONTENT_DOCUMENT_ID,
+      revision: NEXT_REVISION,
+      userId: MOCK_CONTEXT.membership.userId,
+    });
   });
 
   it('keeps the stored summary when a post is saved', async () => {

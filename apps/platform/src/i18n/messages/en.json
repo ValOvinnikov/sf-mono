@@ -3212,7 +3212,7 @@
         "description": "Deleted items, kept for 30 days."
       }
     },
-    "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {type}}}",
+    "untitled": "{typeName, select, page_post {Untitled post} block_faq {Untitled FAQ item} other {Untitled {typeInSentence}}}",
     "status": {
       "DRAFT": "Draft",
       "PUBLISHED": "Published",

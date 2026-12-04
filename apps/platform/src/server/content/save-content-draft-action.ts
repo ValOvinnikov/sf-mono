@@ -20,9 +20,11 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
 import { changedElsewhereValues } from './changed-elsewhere-values';
+import { discardDraftMatchingPublished } from './discard-draft-matching-published';
 import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
@@ -40,7 +42,11 @@ type TSaveContentDraftFailure = Exclude<
 >;
 
 export type TSaveContentDraftResult =
-  | { outcome: typeof ACTION_OUTCOME.SUCCESS; revision: number }
+  | {
+      outcome: typeof ACTION_OUTCOME.SUCCESS;
+      revision: number;
+      matchesPublished: boolean;
+    }
   | TSaveContentDraftFailure;
 
 export type TSaveContentDraft = (
@@ -94,7 +100,18 @@ export const saveContentDraftAction = async (
       KEPT_DRAFT_FIELDS[document._type] ?? [],
     );
     if (saved.ok) {
-      return { outcome: ACTION_OUTCOME.SUCCESS, revision: saved.data.revision };
+      const discardedRevision = await discardDraftMatchingPublished({
+        tenantId: tenant.id,
+        documentId,
+        revision: saved.data.revision,
+        userId: membership.userId,
+      });
+
+      return {
+        outcome: ACTION_OUTCOME.SUCCESS,
+        revision: discardedRevision ?? saved.data.revision,
+        matchesPublished: !isUndefined(discardedRevision),
+      };
     }
 
     return saved.error

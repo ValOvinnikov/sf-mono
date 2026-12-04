@@ -11,16 +11,18 @@ import type { ReactNode } from 'react';
 export type TContentActionsMenuProps = {
   label: string;
   deletion?: TContentDeletion;
+  isInBar?: boolean;
   children?: ReactNode;
 };
 
 export const ContentActionsMenu = ({
   label,
   deletion,
+  isInBar,
   children,
 }: TContentActionsMenuProps) => {
   const menu = (
-    <MoreActionsMenu label={label}>
+    <MoreActionsMenu label={label} isInBar={isInBar}>
       {children}
       {deletion && <DeleteMenuItem />}
     </MoreActionsMenu>

@@ -1,9 +1,7 @@
 import type { TInPlaceDocumentActions } from '@platform/components/features/content-editor/fields/in-place-document';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
-import {
-  MOCK_CONTENT_DOCUMENT_ID,
-  mockSaveContentDraft,
-} from '@platform/testing/content-editor/fixtures';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
+import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';

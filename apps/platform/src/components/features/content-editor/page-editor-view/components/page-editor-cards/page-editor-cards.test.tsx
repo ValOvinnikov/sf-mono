@@ -11,12 +11,14 @@ import {
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
+import {
+  MOCK_DRAFT_SAVED,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
 import { mockChangedElsewhere } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
-  MOCK_NEXT_CONTENT_REVISION,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
@@ -35,7 +37,6 @@ import {
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { ACTION_OUTCOME } from '@shinefold/config';
 import { MODULE_PACK } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -309,10 +310,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
       const statusWhileSaving = saveStatus().textContent;
 
       await act(async () => {
-        finishModuleSave({
-          outcome: ACTION_OUTCOME.SUCCESS,
-          revision: MOCK_NEXT_CONTENT_REVISION,
-        });
+        finishModuleSave(MOCK_DRAFT_SAVED);
       });
       const changedBadge = await screen.findByText(STATUS.CHANGED);
 
