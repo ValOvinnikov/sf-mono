@@ -1,3 +1,13 @@
 export const queries = {
-  contentDocuments: { saveContentDocumentDraft: vi.fn() },
+  contentDocuments: {
+    saveContentDocumentDraft: vi.fn(),
+    getContentDocument: vi.fn(),
+    getContentDocuments: vi.fn(),
+    listContentDocumentRows: vi.fn(),
+    listContentDocumentUses: vi.fn(),
+    listContentDocumentTranslations: vi.fn(),
+    publishContentDocument: vi.fn(),
+    publishContentDocuments: vi.fn(),
+    copyModulesForPage: vi.fn(),
+  },
 };

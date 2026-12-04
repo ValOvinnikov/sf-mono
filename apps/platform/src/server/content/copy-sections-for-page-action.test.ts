@@ -6,6 +6,7 @@ import {
   MOCK_NEXT_CONTENT_REVISION,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { MOCK_CTA_MODULE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageListRow } from '@platform/testing/content-editor/page-tree-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
@@ -23,6 +24,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   MODULES_FIELD,
@@ -42,23 +44,8 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
-vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
-  ...(await importOriginal()),
-  validateContentDocument: vi.fn(),
-}));
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: {
-      getContentDocument: vi.fn(),
-      getContentDocuments: vi.fn(),
-      listContentDocumentRows: vi.fn(),
-      listContentDocumentUses: vi.fn(),
-      listContentDocumentTranslations: vi.fn(),
-      publishContentDocuments: vi.fn(),
-      copyModulesForPage: vi.fn(),
-    },
-  },
-}));
+vi.mock('@shinefold/config/content-model');
+vi.mock('@shinefold/db');
 
 const t = makeEnTranslator('contentEditor.publish');
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
@@ -75,6 +62,10 @@ const copy = () =>
     mockPublishSetInput(),
   );
 
+const MOCK_SECTION_USES = {
+  [MOCK_SECTION_ID]: { referrers: [mockPageListRow()], templatePages: [] },
+};
+
 const copiedModule = (): TMaybeUndefined<TContentDocument> =>
   copyModulesForPage.mock.calls[0]?.[3][0];
 
@@ -82,14 +73,7 @@ describe(copySectionsForPageAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
-    arrangePublishSetQueries({
-      uses: {
-        [MOCK_SECTION_ID]: {
-          referrers: [mockPageListRow()],
-          templatePages: [],
-        },
-      },
-    });
+    arrangePublishSetQueries({ uses: MOCK_SECTION_USES });
     copyModulesForPage.mockResolvedValue(
       okResult({ revision: MOCK_NEXT_CONTENT_REVISION }),
     );
@@ -131,6 +115,25 @@ describe(copySectionsForPageAction, () => {
         { ...MOCK_SECTION_MEMBER, _ref: copiedModule()?._id },
       ]);
     });
+  });
+
+  it('names an untitled section’s copy by its type', async () => {
+    arrangePublishSetQueries({
+      isSectionUntitled: true,
+      uses: MOCK_SECTION_USES,
+    });
+
+    await copy();
+
+    expect(copiedModule()?.[TITLE_FIELD]).toBe(
+      t('copyTitle', {
+        title: untitledContentTitle(
+          makeEnTranslator('contentEditor'),
+          makeEnTranslator('contentModel'),
+          MOCK_CTA_MODULE_TYPE,
+        ),
+      }),
+    );
   });
 
   it('publishes the page with the copy in place of the original', async () => {

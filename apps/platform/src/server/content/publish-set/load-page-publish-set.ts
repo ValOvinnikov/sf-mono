@@ -7,9 +7,9 @@ import {
   admitContentRevisionAction,
   findSectionDocument,
 } from '@platform/server/content/admit-content-revision-action';
+import type { TPublishContentRefusal } from '@platform/server/content/publish-content-result';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { inPlaceTypesOf } from '@platform/utils/content-editor-section/content-editor-section';
-import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { sectionMembers } from '@platform/utils/section-members/section-members';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -19,7 +19,6 @@ import {
   publishSetInputSchema,
   type TPublishDocumentSet,
   type TPublishSetInput,
-  type TPublishSetResult,
 } from './publish-set-types';
 
 type TPagePublishAccess =
@@ -28,7 +27,7 @@ type TPagePublishAccess =
       context: TTenantMembershipContext;
       input: TPublishSetInput;
     }
-  | { isAdmitted: false; refusal: TPublishSetResult };
+  | { isAdmitted: false; reason: TPublishContentRefusal };
 
 export type TPagePublishSet = {
   context: TContentModelContext;
@@ -46,13 +45,10 @@ export const admitPagePublish = async (
     input,
   );
   if (!access.isAdmitted) {
-    return { isAdmitted: false, refusal: refusedOutcome(access.reason) };
+    return { isAdmitted: false, reason: access.reason };
   }
   if (!parsed.success) {
-    return {
-      isAdmitted: false,
-      refusal: refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOT_FOUND),
-    };
+    return { isAdmitted: false, reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND };
   }
 
   return { isAdmitted: true, context: access.context, input: parsed.data };

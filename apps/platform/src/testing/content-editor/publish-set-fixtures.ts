@@ -63,12 +63,14 @@ export const mockPublishSetInput = (
 type TPublishSetArrangement = {
   hasPageDraft?: boolean;
   hasSectionDraft?: boolean;
+  isSectionUntitled?: boolean;
   uses?: Record<string, TContentDocumentUses>;
 };
 
 export const arrangePublishSetQueries = ({
   hasPageDraft = true,
   hasSectionDraft = true,
+  isSectionUntitled = false,
   uses = {},
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
@@ -89,7 +91,7 @@ export const arrangePublishSetQueries = ({
     mockContentListRow({
       id: MOCK_SECTION_ID,
       type: MOCK_CTA_MODULE_TYPE,
-      title: MOCK_SECTION_TITLE,
+      title: isSectionUntitled ? undefined : MOCK_SECTION_TITLE,
       hasDraft: hasSectionDraft,
     }),
   ]);

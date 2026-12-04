@@ -52,18 +52,8 @@ vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('./stored-automatic-redirect');
-vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
-  ...(await importOriginal()),
-  validateContentDocument: vi.fn(),
-}));
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: {
-      getContentDocument: vi.fn(),
-      publishContentDocument: vi.fn(),
-    },
-  },
-}));
+vi.mock('@shinefold/config/content-model');
+vi.mock('@shinefold/db');
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
 const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);

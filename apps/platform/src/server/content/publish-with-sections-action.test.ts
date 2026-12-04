@@ -60,22 +60,8 @@ vi.mock(
     canTakeContentAction: vi.fn(),
   }),
 );
-vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
-  ...(await importOriginal()),
-  validateContentDocument: vi.fn(),
-}));
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: {
-      getContentDocument: vi.fn(),
-      getContentDocuments: vi.fn(),
-      listContentDocumentRows: vi.fn(),
-      listContentDocumentUses: vi.fn(),
-      listContentDocumentTranslations: vi.fn(),
-      publishContentDocuments: vi.fn(),
-    },
-  },
-}));
+vi.mock('@shinefold/config/content-model');
+vi.mock('@shinefold/db');
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
 const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
@@ -319,6 +305,10 @@ describe(publishWithSectionsAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.ARCHIVED,
     });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.ARCHIVED }),
+    );
   });
 
   it('refuses when the page is gone', async () => {
