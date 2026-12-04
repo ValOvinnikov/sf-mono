@@ -195,31 +195,55 @@ dev; no CI job runs them.
 
 | Spec                            | Signed in as                  | Checks                                                                                              |
 | ------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| `operator-tenants.spec.ts`      | the QA admin                  | the Free QA tenant shows in the tenants list                                                        |
+| `operator-tenants.spec.ts`      | the QA super admin            | the Free QA tenant shows in the tenants list                                                        |
 | `owner-dashboard.spec.ts`       | the Growth owner              | the owner's dashboard opens on their own site                                                       |
 | `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                          |
 | `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                        |
 | `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good |
 | `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site |
 
-A spec that signs up uses the siteless QA user, whose token goes in
-`PLATFORM_E2E_SITELESS_TOKEN`; the next seed run removes the site it created,
-so run the seed again before repeating `sign-up-and-edit-home.spec.ts`. That
-spec needs dev's platform on `NEW_TENANT_CONTENT_SOURCE=POSTGRES`.
+`sign-up-and-edit-home.spec.ts` needs dev's platform on
+`NEW_TENANT_CONTENT_SOURCE=POSTGRES`, and needs no seed run of its own. Before
+each run it resets the siteless QA user with `resetSitelessQaUser()` — removing
+any site an earlier run left behind — and signs in with the token that returns,
+which is never printed. After each run, failed or not, it deletes the site it
+created through the operator Danger page, so the user is siteless again.
 
 `look-save.spec.ts` saves a brand name on the Scratch tenant and restores the
-previous one afterwards. Set each value from the seed's output, then run:
+previous one afterwards.
+
+The Playwright config loads `apps/platform/.env.e2e.local` when it exists
+(gitignored; a variable already set in the shell wins). Put each value from the
+seed's output in it:
+
+```dotenv
+PLATFORM_E2E_URL=<dev platform origin>
+VERCEL_AUTOMATION_BYPASS_SECRET=<dev platform's protection bypass secret>
+PLATFORM_E2E_OPERATOR_TOKEN=<PLATFORM token of qa.superadmin@shinefold.test>
+PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain>
+PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its QA owner's token>
+PLATFORM_E2E_FREE_DOMAIN=<FREE domain>
+PLATFORM_E2E_FREE_OWNER_TOKEN=<its QA owner's token>
+PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain>
+PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its QA owner's token>
+PLATFORM_E2E_POSTGRES_DOMAIN=<Postgres QA domain>
+PLATFORM_E2E_POSTGRES_OWNER_TOKEN=<its QA owner's token>
+PLATFORM_E2E_POSTGRES_EDITOR_TOKEN=<its editor's token>
+DATABASE_URL=<dev database URL>
+DEVELOPMENT_DB_HOST=<dev Neon host>
+```
+
+The operator token is the super admin's, because deleting a site on the Danger
+page needs that role. When the reset finds a site left behind by a run whose
+teardown did not finish, it also needs `db:deprovision-tenant`'s variables
+("Signing in as a QA user" above); add them to the file too. Then the whole
+procedure for the sign-up spec, twice in a row, is:
 
 ```bash
-export PLATFORM_E2E_URL=<dev platform origin>
-export PLATFORM_E2E_OPERATOR_TOKEN=<PLATFORM token of qa.admin@shinefold.test>
-export PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain> PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its QA owner's token>
-export PLATFORM_E2E_FREE_DOMAIN=<FREE domain> PLATFORM_E2E_FREE_OWNER_TOKEN=<its QA owner's token>
-export PLATFORM_E2E_SCRATCH_DOMAIN=<SCRATCH domain> PLATFORM_E2E_SCRATCH_OWNER_TOKEN=<its QA owner's token>
-export PLATFORM_E2E_SITELESS_TOKEN=<PLATFORM token of qa.siteless@shinefold.test>
-export PLATFORM_E2E_POSTGRES_DOMAIN=<Postgres QA domain>
-export PLATFORM_E2E_POSTGRES_OWNER_TOKEN=<its QA owner's token> PLATFORM_E2E_POSTGRES_EDITOR_TOKEN=<its editor's token>
+pnpm --filter platform test:e2e sign-up-and-edit-home --repeat-each=2
 ```
+
+and every spec runs with:
 
 ```bash
 pnpm --filter platform test:e2e

@@ -60,7 +60,9 @@ The candidate is `main`'s HEAD measured against the greatest `vX.Y.Z` tag:
   - the last tag, the latest commit and the count of commits since the tag;
   - the commits table (short sha, first line of the message, author, date),
     with a note "showing the newest N of M" when fewer commits are listed
-    than `totalCommits`;
+    than `totalCommits`; when its card is narrower than 768px each commit is
+    a phone row led by its message, wrapping, with the sha, author and date
+    on the line below;
   - the touched areas (UI and rendering, database migrations, Sanity
     migrations, environment variables), each Touched or Not touched, with the
     migration counts beside the two migration areas. When

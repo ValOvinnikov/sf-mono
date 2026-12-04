@@ -787,6 +787,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **FIELD_APPEARANCE**: `DEFAULT`, `WIZARD`
 
+### `@platform/constants/findings` — `apps/platform/src/constants/findings.ts`
+
+- **FINDINGS_COLUMN**: `TENANT`, `SOURCE`, `KIND`, `SEVERITY`, `LAST_SEEN`, `DETAILS`
+
 ### `@platform/constants/focal-point` — `apps/platform/src/constants/focal-point.ts`
 
 - **FOCAL_POINT_PREVIEW**: `WIDE`, `SQUARE`, `TALL`
@@ -830,6 +834,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
 
 - **INPUT_TYPE**: `FILE`=`"file"`
+
+### `@platform/constants/invoices` — `apps/platform/src/constants/invoices.ts`
+
+- **INVOICES_COLUMN**: `DATE`, `AMOUNT`, `STATUS`
 
 ### `@platform/constants/keyboard` — `apps/platform/src/constants/keyboard.ts`
 
@@ -878,7 +886,8 @@ Every key/value const an agent should reuse before writing a literal. The
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **FIELD_IMAGE_STATUS**: `LOADING`, `FOUND`, `DELETED`, `FAILED`
 - **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`
-- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `FILE_REPLACED`=`"media.file_replaced"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
+- **MEDIA_ASSET_CHANGE**: `FOCAL_POINT`, `ALT_TEXT`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `FILE_REPLACED`=`"media.file_replaced"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `ALT_TEXT_REFUSED`=`"media.alt_text_refused"`, `ALT_TEXT_FAILED`=`"media.alt_text_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
@@ -926,7 +935,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
 - **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
-- **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`
+- **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`
@@ -938,6 +947,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ADMIN_INVITE_FIELD_ERROR**: `ROLE_INVALID`
 - **PLATFORM_ADMIN_LOG**: `INVITE_FAILED`=`"platform_admin.invite_failed"`, `INVITE_EMAIL_FAILED`=`"platform_admin.invite_email_failed"`, `INVITE_AUDIT_FAILED`=`"platform_admin.invite_audit_failed"`, `RESEND_FAILED`=`"platform_admin.resend_failed"`, `RESEND_EMAIL_FAILED`=`"platform_admin.resend_email_failed"`, `CANCEL_FAILED`=`"platform_admin.cancel_failed"`, `CANCEL_AUDIT_FAILED`=`"platform_admin.cancel_audit_failed"`, `REMOVE_FAILED`=`"platform_admin.remove_failed"`, `REMOVE_AUDIT_FAILED`=`"platform_admin.remove_audit_failed"`, `REMOVE_SESSIONS_FAILED`=`"platform_admin.remove_sessions_failed"`
+- **ADMINS_COLUMN**: `NAME`, `EMAIL`, `ROLE`, `GRANTED`
+- **ADMIN_INVITES_COLUMN**: `EMAIL`, `ROLE`, `INVITED`, `STATUS`
 
 ### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
 
@@ -985,6 +996,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **RELEASE_FAILURE**: `NO_RELEASE_TAG`, `TAG_LIST_INCOMPLETE`, `DB_ERROR`
 - **RELEASE_RUN_STATUS**: `DISPATCHED`, `RUNNING`, `SUCCEEDED`, `FAILED`
 - **RELEASE_LOG**: `CONTRAST_CHECK_AUDIT_FAILED`=`"releases.contrast_check_audit_failed"`, `CONTRAST_DISPATCH_ERROR`=`"releases.contrast_dispatch_error"`, `CONTRAST_DISPATCH_FAILED`=`"releases.contrast_dispatch_failed"`, `CONTRAST_DISPATCH_SKIPPED`=`"releases.contrast_dispatch_skipped"`, `DB_READ_FAILED`=`"releases.db_read_failed"`, `DEV_DEPLOY_DISPATCHED`=`"releases.dev_deploy_dispatched"`, `DEV_DEPLOY_DISPATCH_ERROR`=`"releases.dev_deploy_dispatch_error"`, `DEV_DEPLOY_DISPATCH_FAILED`=`"releases.dev_deploy_dispatch_failed"`, `DEV_DEPLOY_DISPATCH_SKIPPED`=`"releases.dev_deploy_dispatch_skipped"`, `RELEASE_AUDIT_FAILED`=`"releases.release_audit_failed"`, `RELEASE_DISPATCH_ERROR`=`"releases.release_dispatch_error"`, `RELEASE_DISPATCH_FAILED`=`"releases.release_dispatch_failed"`, `RELEASE_DISPATCH_SKIPPED`=`"releases.release_dispatch_skipped"`, `RELEASE_OVERRIDE_AUDIT_FAILED`=`"releases.release_override_audit_failed"`, `TENANT_MIGRATIONS_AUDIT_FAILED`=`"releases.tenant_migrations_audit_failed"`, `TENANT_MIGRATIONS_DISPATCH_ERROR`=`"releases.tenant_migrations_dispatch_error"`, `TENANT_MIGRATIONS_DISPATCH_FAILED`=`"releases.tenant_migrations_dispatch_failed"`, `TENANT_MIGRATIONS_DISPATCH_SKIPPED`=`"releases.tenant_migrations_dispatch_skipped"`
+- **RELEASE_COMMITS_COLUMN**: `SHA`, `MESSAGE`, `AUTHOR`, `DATE`
 
 ### `@platform/constants/request` — `apps/platform/src/constants/request.ts`
 

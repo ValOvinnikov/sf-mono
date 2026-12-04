@@ -29,7 +29,6 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
-import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -53,8 +52,6 @@ const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
   postEditorFaker.string.uuid(),
 );
 const MOCK_SAMPLE_ID = `${STARTER_DOCUMENT_ID_PREFIX}${postEditorFaker.string.uuid()}`;
-
-const tForm = makeEnTranslator('contentDocumentForm');
 
 const renderView = customRender(PostEditorView, {
   ...mockContentEditorViewProps(),
@@ -158,17 +155,19 @@ describe(`<${PostEditorView.name}/>`, () => {
     });
 
     it.each([COPY.searchAndSharing, COPY.layout])(
-      'folds %s until its Show is pressed',
+      'folds %s until its header is pressed, and again',
       async (title) => {
-        const show = screen.getByRole('button', {
-          name: tForm('showSection', { title }),
-        });
+        const header = screen.getByRole('button', { name: title });
 
-        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false));
+        expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false));
 
-        await user.click(show);
+        await user.click(header);
 
-        expect(show).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
+        expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
+
+        await user.click(header);
+
+        expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false));
       },
     );
 
@@ -327,6 +326,24 @@ describe(`<${PostEditorView.name}/>`, () => {
 
       expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
       await waitForExpect(() => expect(topic).toHaveFocus());
+    });
+  });
+
+  describe('choosing an SEO and social sharing problem', () => {
+    beforeEach(async () => {
+      await chooseProblem(user, POST_FIELD.SEO, POST_FIELDS.seo.label);
+    });
+
+    it('opens the folded card and puts the cursor in its first field', async () => {
+      const header = screen.getByRole('button', {
+        name: COPY.searchAndSharing,
+      });
+      const metaTitle = screen.getByRole('textbox', {
+        name: messages.contentModel.seo.fields.metaTitle.label,
+      });
+
+      expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
+      await waitForExpect(() => expect(metaTitle).toHaveFocus());
     });
   });
 

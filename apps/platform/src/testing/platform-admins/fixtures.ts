@@ -1,3 +1,7 @@
+import type {
+  TAdminInviteRow,
+  TPlatformAdminRow,
+} from '@platform/server/platform-admins/load-platform-admins';
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import {
@@ -63,6 +67,29 @@ export const mockAdminListEntry = (
   role: ADMIN_ROLE.ADMIN,
   grantedVia: GRANTED_VIA.INVITE,
   grantedAt: MOCK_ADMIN_GRANTED_AT,
+  ...overrides,
+});
+
+export const mockPlatformAdminRow = (
+  overrides: Partial<TPlatformAdminRow> = {},
+): TPlatformAdminRow => ({
+  adminId: MOCK_LISTED_ADMIN_ID,
+  name: MOCK_LISTED_ADMIN_NAME,
+  email: MOCK_LISTED_ADMIN_EMAIL,
+  role: ADMIN_ROLE.ADMIN,
+  grantedAt: MOCK_ADMIN_GRANTED_AT,
+  isYou: false,
+  ...overrides,
+});
+
+export const mockAdminInviteTableRow = (
+  overrides: Partial<TAdminInviteRow> = {},
+): TAdminInviteRow => ({
+  inviteId: MOCK_ADMIN_INVITE_ID,
+  email: MOCK_INVITED_ADMIN_EMAIL,
+  role: ADMIN_ROLE.SUPERADMIN,
+  invitedAt: MOCK_ADMIN_INVITED_AT,
+  isExpired: false,
   ...overrides,
 });
 

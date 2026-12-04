@@ -6,10 +6,9 @@ import {
   MOCK_ADMIN_INVITE_ID,
   MOCK_INVITED_ADMIN_EMAIL,
   MOCK_LISTED_ADMIN_EMAIL,
-  MOCK_LISTED_ADMIN_ID,
   MOCK_LISTED_ADMIN_NAME,
-  MOCK_ADMIN_GRANTED_AT,
-  MOCK_ADMIN_INVITED_AT,
+  mockAdminInviteTableRow,
+  mockPlatformAdminRow,
 } from '@platform/testing/platform-admins/fixtures';
 import { ADMIN_ROLE } from '@shinefold/db/constants';
 
@@ -28,33 +27,17 @@ const tRemove = makeEnTranslator('removeAdminControl');
 const tResend = makeEnTranslator('resendAdminInviteControl');
 const tCancel = makeEnTranslator('cancelAdminInviteControl');
 
-const MOCK_VIEWER_ROW = {
+const MOCK_VIEWER_ROW = mockPlatformAdminRow({
   adminId: MOCK_ADMIN_INVITE_ID,
   name: null,
   email: MOCK_ADMIN_EMAIL,
   role: ADMIN_ROLE.SUPERADMIN,
-  grantedAt: MOCK_ADMIN_GRANTED_AT,
   isYou: true,
-};
-const MOCK_OTHER_ROW = {
-  adminId: MOCK_LISTED_ADMIN_ID,
-  name: MOCK_LISTED_ADMIN_NAME,
-  email: MOCK_LISTED_ADMIN_EMAIL,
-  role: ADMIN_ROLE.ADMIN,
-  grantedAt: MOCK_ADMIN_GRANTED_AT,
-  isYou: false,
-};
-const MOCK_INVITE_ROW = {
-  inviteId: MOCK_ADMIN_INVITE_ID,
-  email: MOCK_INVITED_ADMIN_EMAIL,
-  role: ADMIN_ROLE.SUPERADMIN,
-  invitedAt: MOCK_ADMIN_INVITED_AT,
-  isExpired: false,
-};
+});
 
 const setup = customRender(AdminsView, {
-  admins: [MOCK_VIEWER_ROW, MOCK_OTHER_ROW],
-  invites: [MOCK_INVITE_ROW],
+  admins: [MOCK_VIEWER_ROW, mockPlatformAdminRow()],
+  invites: [mockAdminInviteTableRow()],
 });
 
 describe(`<${AdminsView.name}/>`, () => {
@@ -113,7 +96,7 @@ describe(`<${AdminsView.name}/>`, () => {
   });
 
   it('marks an expired invite as expired', () => {
-    setup({ invites: [{ ...MOCK_INVITE_ROW, isExpired: true }] });
+    setup({ invites: [mockAdminInviteTableRow({ isExpired: true })] });
 
     const status = screen.getByText(adminInvitesTable.statusExpired);
 

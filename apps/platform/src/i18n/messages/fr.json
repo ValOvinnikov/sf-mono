@@ -3337,6 +3337,16 @@
       "roleDescription": "point focal",
       "valueText": "{x} % depuis la gauche, {y} % depuis le haut"
     },
+    "altText": {
+      "label": "Texte alternatif",
+      "labelInLanguage": "Texte alternatif · {language}",
+      "hint": "Décrit l’image pour les personnes qui ne peuvent pas la voir. Copié dans chaque nouvelle utilisation.",
+      "notTranslated": "{language} : pas encore traduit",
+      "translated": "{language} : <preview>{text}</preview>",
+      "tooLong": "Le texte alternatif fait au plus 250 caractères.",
+      "editLanguage": "Modifier le texte alternatif en {language}",
+      "tooLongInLanguage": "Le texte alternatif en {language} fait au plus 250 caractères."
+    },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
     "richText": {
       "link": {
@@ -3557,10 +3567,6 @@
     "restoreFailed": "Impossible de restaurer. Réessayez."
   },
   "contentDocumentForm": {
-    "show": "Afficher",
-    "hide": "Masquer",
-    "showSection": "Afficher {title}",
-    "hideSection": "Masquer {title}",
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
@@ -3601,7 +3607,7 @@
     "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",
     "noSections": "Cette page n’a pas de sections propres. Elle affiche celles de son modèle.",
     "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
-    "searchAndSharing": "Recherche et partage"
+    "searchAndSharing": "SEO et partage sur les réseaux sociaux"
   },
   "contentPreview": {
     "paneHeading": "Aperçu · brouillon",
@@ -4015,7 +4021,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4069,7 +4075,7 @@
           "label": "Afficher la navigation de section sur cette page"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4146,7 +4152,7 @@
           "help": "Le court résumé que les lecteurs ouvrent depuis la page de l’article."
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4176,7 +4182,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4212,7 +4218,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4242,7 +4248,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         },
         "taxonomyList": {
           "label": "Liste de taxonomie"
@@ -4281,7 +4287,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4311,7 +4317,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         },
         "taxonomyList": {
           "label": "Liste de taxonomie"
@@ -4344,7 +4350,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4381,7 +4387,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4411,7 +4417,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4449,7 +4455,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4476,7 +4482,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4513,34 +4519,34 @@
       }
     },
     "seo": {
-      "title": "Recherche et partage",
+      "title": "SEO et partage sur les réseaux sociaux",
       "fields": {
         "metaTitle": {
-          "label": "Titre pour la recherche",
+          "label": "Titre Meta",
           "help": "Le titre affiché dans les résultats de recherche et les onglets du navigateur."
         },
         "metaDescription": {
-          "label": "Description pour la recherche",
+          "label": "Description Meta",
           "help": "Le résumé affiché sous le titre dans les résultats de recherche. Visez une ou deux phrases."
         },
         "openGraph": {
-          "label": "Aperçu de partage"
+          "label": "Partage sur les réseaux sociaux (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Aperçu de partage",
+      "title": "Partage sur les réseaux sociaux (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titre de partage",
+          "label": "Titre pour les réseaux sociaux",
           "help": "Le titre affiché quand la page est partagée sur les réseaux sociaux."
         },
         "ogDescription": {
-          "label": "Description de partage",
+          "label": "Description pour les réseaux sociaux",
           "help": "La description affichée quand la page est partagée sur les réseaux sociaux."
         },
         "ogImage": {
-          "label": "Image de partage",
+          "label": "Image pour les réseaux sociaux",
           "help": "L’image affichée quand la page est partagée. 1200×630 px conviennent le mieux."
         }
       }
@@ -6686,7 +6692,7 @@
     "preview": "Aperçu",
     "publishing": "Publication",
     "organise": "Organiser",
-    "searchAndSharing": "Recherche et partage",
+    "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
     "summary": {
       "title": "Résumé",
