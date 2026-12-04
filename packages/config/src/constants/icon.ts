@@ -100,6 +100,7 @@ export const ICONS = {
   HIGHLIGHT: 'HIGHLIGHT',
   IMAGE: 'IMAGE',
   TABLE: 'TABLE',
+  DASHBOARD: 'DASHBOARD',
 } as const;
 
 export type TIconName = TValueOf<typeof ICONS>;
