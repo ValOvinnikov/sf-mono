@@ -38,6 +38,7 @@
     "subscribers": "Suscriptores",
     "contentMore": "Más contenido",
     "contentEditor": "Editar contenido",
+    "contentGuide": "Guía",
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
@@ -3558,9 +3559,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
+    "pageCard": "Página",
+    "titleHint": "El nombre de esta página en tu lista de páginas. Los lectores nunca lo ven.",
+    "headingCoveredByHero": "La plantilla de esta página tiene una cabecera, así que los lectores ven eso en lugar de este encabezado.",
     "sections": "Secciones de esta página",
-    "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
-    "details": "Detalles de la página",
+    "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
+    "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
     "searchAndSharing": "SEO y redes sociales"
   },
   "contentPreview": {
@@ -6615,6 +6620,16 @@
     "movedToTopLevel": "{title} movida al nivel superior.",
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
     "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
+  },
+  "guide": {
+    "sidebar": "Barra lateral",
+    "openGuide": "Abrir guía",
+    "openGuideAriaLabel": "Abrir guía {title}",
+    "editPage": "Editar página",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",
+    "topOf": "Esta página es la principal de {title}.",
+    "partOf": "Esta página forma parte de {title}."
   },
   "postEditor": {
     "editPost": "Editar entrada",

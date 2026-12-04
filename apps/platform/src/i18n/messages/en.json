@@ -38,6 +38,7 @@
     "subscribers": "Subscribers",
     "contentMore": "More content",
     "contentEditor": "Edit content",
+    "contentGuide": "Guide",
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
@@ -3558,9 +3559,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Shared by every page that uses this template.",
+    "pageCard": "Page",
+    "titleHint": "The name of this page in your Pages list. Readers never see it.",
+    "headingCoveredByHero": "This page’s template has a hero, so readers see that instead of this heading.",
     "sections": "Sections on this page",
-    "sectionCount": "{count, plural, one {# section} other {# sections}}",
-    "details": "Page details",
+    "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
+    "noSections": "This page has no sections of its own. It shows its template’s.",
+    "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}",
     "searchAndSharing": "SEO and social sharing"
   },
   "contentPreview": {
@@ -6615,6 +6620,16 @@
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
     "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
+  },
+  "guide": {
+    "sidebar": "Sidebar",
+    "openGuide": "Open guide",
+    "openGuideAriaLabel": "Open guide {title}",
+    "editPage": "Edit page",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",
+    "topOf": "This page is the top of {title}.",
+    "partOf": "This page is part of {title}."
   },
   "postEditor": {
     "editPost": "Edit post",

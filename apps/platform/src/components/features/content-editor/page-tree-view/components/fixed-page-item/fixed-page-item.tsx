@@ -5,12 +5,12 @@ import { ContentRowMenu } from '@platform/components/features/content-editor/con
 import { pageTreeListVariants } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages-variants';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
-import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type {
   TPageTreeRow,
   TPageTreeTarget,
 } from '@platform/utils/page-tree/page-tree';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';

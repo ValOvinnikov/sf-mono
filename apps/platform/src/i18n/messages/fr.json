@@ -38,6 +38,7 @@
     "subscribers": "Abonnés",
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
+    "contentGuide": "Guide",
     "contentList": "Contenu",
     "contentSiteDetails": "Détails du site",
     "contentPages": "Pages",
@@ -3558,9 +3559,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
+    "pageCard": "Page",
+    "titleHint": "Le nom de cette page dans votre liste de pages. Les lecteurs ne le voient jamais.",
+    "headingCoveredByHero": "Le modèle de cette page a un bandeau, les lecteurs voient donc celui-ci à la place de ce titre.",
     "sections": "Sections de cette page",
-    "sectionCount": "{count, plural, one {# section} other {# sections}}",
-    "details": "Détails de la page",
+    "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",
+    "noSections": "Cette page n’a pas de sections propres. Elle affiche celles de son modèle.",
+    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux"
   },
   "contentPreview": {
@@ -6615,6 +6620,16 @@
     "movedToTopLevel": "{title} déplacée au premier niveau.",
     "moveFailed": "Le déplacement a échoué. Réessayez.",
     "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version."
+  },
+  "guide": {
+    "sidebar": "Barre latérale",
+    "openGuide": "Ouvrir le guide",
+    "openGuideAriaLabel": "Ouvrir le guide {title}",
+    "editPage": "Modifier la page",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "description": "Un guide : un ensemble de pages avec une barre latérale, comme une documentation ou un manuel.",
+    "topOf": "Cette page est la page principale de {title}.",
+    "partOf": "Cette page fait partie de {title}."
   },
   "postEditor": {
     "editPost": "Modifier l’article",

@@ -12,6 +12,15 @@ const MOCK_ROOT = mockPageTreeRow({ children: [MOCK_CHILD] });
 const MOCK_LEAF = mockPageTreeRow();
 const MOCK_FOREIGN = mockPageTreeRow({ language: LOCALE_ISO_CODES.DE });
 const MOCK_FOREST = [MOCK_ROOT, MOCK_LEAF, MOCK_FOREIGN];
+const MOCK_GUIDE_CHAPTER = mockPageTreeRow();
+const MOCK_GUIDE = mockPageTreeRow({
+  isGuide: true,
+  children: [MOCK_GUIDE_CHAPTER],
+});
+const MOCK_OTHER_GUIDE = mockPageTreeRow({ isGuide: true });
+const MOCK_HOLDER = mockPageTreeRow({ children: [MOCK_OTHER_GUIDE] });
+const MOCK_GUIDE_FOREST = [MOCK_GUIDE, MOCK_HOLDER, MOCK_LEAF];
+const PLACING_TITLE = 'placing %s gives %s';
 
 describe('canPlaceUnder', () => {
   it.each([
@@ -32,8 +41,29 @@ describe('canPlaceUnder', () => {
       MOCK_FOREIGN.id,
       false,
     ],
-  ])('placing %s gives %s', (_, id, parentId, isAllowed) => {
+  ])(PLACING_TITLE, (_, id, parentId, isAllowed) => {
     expect(canPlaceUnder(MOCK_FOREST, id, parentId)).toBe(isAllowed);
+  });
+});
+
+describe('canPlaceUnder with guides', () => {
+  it.each([
+    ['a page into a guide', MOCK_LEAF.id, MOCK_GUIDE_CHAPTER.id, true],
+    ['a guide under a guide', MOCK_OTHER_GUIDE.id, MOCK_GUIDE.id, false],
+    [
+      'a guide under a guide’s page',
+      MOCK_OTHER_GUIDE.id,
+      MOCK_GUIDE_CHAPTER.id,
+      false,
+    ],
+    [
+      'a page holding a guide into a guide',
+      MOCK_HOLDER.id,
+      MOCK_GUIDE.id,
+      false,
+    ],
+  ])(PLACING_TITLE, (_, id, parentId, isAllowed) => {
+    expect(canPlaceUnder(MOCK_GUIDE_FOREST, id, parentId)).toBe(isAllowed);
   });
 });
 

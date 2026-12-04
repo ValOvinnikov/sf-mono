@@ -16,12 +16,14 @@ import { contentDocumentCardVariants } from './content-document-card-variants';
 type TContentDocumentCardProps = {
   title: string;
   fieldNames: readonly string[];
+  notes?: Readonly<Record<string, string>>;
   isCollapsible?: boolean;
 };
 
 export const ContentDocumentCard = ({
   title,
   fieldNames,
+  notes,
   isCollapsible = false,
 }: TContentDocumentCardProps) => {
   const titleId = useId();
@@ -38,6 +40,7 @@ export const ContentDocumentCard = ({
         <ContentField
           key={name}
           path={[name]}
+          notes={notes}
           titleId={isTitlingItsOnlyField ? titleId : undefined}
         />
       ))}

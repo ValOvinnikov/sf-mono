@@ -44,8 +44,10 @@ export const FindingsTable = ({ findings }: TFindingsTableProps) => {
             {finding.tenantId ? (
               <LinkButton
                 href={adminRoutes.tenantOverview(finding.tenantId)}
-                variant={BUTTON_VARIANT.SECONDARY}
-                size={SIZE.SM}
+                buttonStyle={{
+                  variant: BUTTON_VARIANT.SECONDARY,
+                  size: SIZE.SM,
+                }}
               >
                 {finding.tenantName ?? finding.tenantId}
               </LinkButton>

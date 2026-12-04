@@ -10484,6 +10484,14 @@
         "file": "apps/platform/src/constants/sign-in-apps.ts"
       }
     ],
+    "NESTED_GUIDE": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NESTED_GUIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      }
+    ],
     "SAVED": [
       {
         "ref": "CONTENT_DRAFT_SAVE_STATE.SAVED",
@@ -11180,6 +11188,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/device-frame",
         "file": "apps/platform/src/constants/device-frame.ts"
+      },
+      {
+        "ref": "GUIDE_ROW_KIND.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       },
       {
         "ref": "RICH_TEXT_LINK_TARGET.PAGE",
@@ -12542,6 +12556,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/growth-layer",
         "file": "apps/platform/src/constants/growth-layer.ts"
+      }
+    ],
+    "GUIDE": [
+      {
+        "ref": "GUIDE_ROW_KIND.GUIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
+      }
+    ],
+    "CHAPTER": [
+      {
+        "ref": "GUIDE_ROW_KIND.CHAPTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "button": [

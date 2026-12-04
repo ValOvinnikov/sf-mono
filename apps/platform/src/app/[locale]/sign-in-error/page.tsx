@@ -1,5 +1,6 @@
 import { DeadEndView } from '@platform/components/features/layout/dead-end-view';
 import { LinkButton } from '@platform/components/shared/link-button';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -21,7 +22,7 @@ export default async function SignInErrorPage({ searchParams }: TProps) {
     searchParams,
     getTranslations('signInErrorPage'),
   ]);
-  const badge = { label: t('badge'), tone: 'brand' } as const;
+  const badge = { label: t('badge'), tone: BADGE_TONE.BRAND } as const;
 
   if (error === SPENT_LINK_ERROR) {
     return (
@@ -32,7 +33,7 @@ export default async function SignInErrorPage({ searchParams }: TProps) {
         action={
           <LinkButton
             href={adminRoutes.signIn()}
-            variant={BUTTON_VARIANT.PRIMARY}
+            buttonStyle={{ variant: BUTTON_VARIANT.PRIMARY }}
           >
             {t('requestNewLink')}
           </LinkButton>
@@ -44,12 +45,13 @@ export default async function SignInErrorPage({ searchParams }: TProps) {
   return (
     <DeadEndView
       badge={badge}
+      // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD.HEADING
       title={t('heading')}
       description={t('description')}
       action={
         <LinkButton
           href={adminRoutes.signIn()}
-          variant={BUTTON_VARIANT.SECONDARY}
+          buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY }}
         >
           {t('backToSignIn')}
         </LinkButton>

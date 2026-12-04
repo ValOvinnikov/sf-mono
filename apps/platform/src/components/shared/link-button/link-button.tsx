@@ -5,39 +5,31 @@ import {
 import { Icon } from '@platform/components/shared/icon';
 import { Link } from '@platform/i18n/navigation';
 import { ICONS } from '@shinefold/config';
+import type { IWithClassName } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
-export type TLinkButtonProps = {
+export type TLinkButtonProps = IWithClassName & {
   href: string;
-  variant?: TButtonVariants['variant'];
-  size?: TButtonVariants['size'];
-  focusGround?: TButtonVariants['focusGround'];
+  buttonStyle?: Pick<TButtonVariants, 'variant' | 'size' | 'focusGround'>;
   children?: ReactNode;
-  className?: string;
   ariaLabel?: string;
   hasArrow?: boolean;
 };
 
 export const LinkButton = ({
   href,
-  variant,
-  size,
-  focusGround,
+  buttonStyle,
   children,
   className,
   ariaLabel,
   hasArrow,
-}: TLinkButtonProps) => {
-  return (
-    <Link
-      href={href}
-      className={buttonVariants({ variant, size, focusGround }).root({
-        class: className,
-      })}
-      aria-label={ariaLabel}
-    >
-      {children}
-      {hasArrow && <Icon name={ICONS.ARROW} />}
-    </Link>
-  );
-};
+}: TLinkButtonProps) => (
+  <Link
+    href={href}
+    className={buttonVariants(buttonStyle).root({ class: className })}
+    aria-label={ariaLabel}
+  >
+    {children}
+    {hasArrow && <Icon name={ICONS.ARROW} />}
+  </Link>
+);

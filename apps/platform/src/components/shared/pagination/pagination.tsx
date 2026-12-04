@@ -39,8 +39,7 @@ export const Pagination = ({
       return (
         <LinkButton
           href={pageHref(target)}
-          size={SIZE.SM}
-          focusGround={focusGround}
+          buttonStyle={{ size: SIZE.SM, focusGround }}
         >
           {label}
         </LinkButton>

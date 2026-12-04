@@ -37,14 +37,14 @@ export default async function TenantContentDocumentPage({
     notFound();
   }
 
+  const listPath = adminRoutes.tenantContent(tenantId, section);
+
   return ContentEditorPage({
     context,
     section,
     documentId,
-    listHref: contentListHref(
-      adminRoutes.tenantContent(tenantId, section),
-      parseContentListQuery(search),
-    ),
+    listPath,
+    listHref: contentListHref(listPath, parseContentListQuery(search)),
     language: search.language,
     previewHref: adminRoutes.tenantDraftPreview(tenantId, documentId),
   });

@@ -1,9 +1,5 @@
 'use client';
 
-import {
-  useContentDocumentForm,
-  useEditorDraftSave,
-} from '@platform/components/features/content-editor/content-document-form';
 import { DeviceFrame } from '@platform/components/shared/device-frame';
 import { DraftPreviewIframe } from '@platform/components/shared/draft-preview-iframe';
 import { DraftPreviewRefusal } from '@platform/components/shared/draft-preview-refusal';
@@ -28,25 +24,23 @@ const CONTENT_PREVIEW_DEVICES = [PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE];
 const PAGE_FIT = { mode: DEVICE_FRAME_FIT.PAGE };
 
 type TContentPreviewPaneProps = {
+  tenantId: string;
   documentId: string;
   pageTitle: string;
   siteColorMode: TColorMode;
   focusedModuleId?: string;
+  savedAt?: Date;
 };
 
 export const ContentPreviewPane = ({
+  tenantId,
   documentId,
   pageTitle,
   siteColorMode,
   focusedModuleId,
+  savedAt,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
-  const {
-    references: { tenantId },
-  } = useContentDocumentForm();
-  const {
-    combined: { savedAt },
-  } = useEditorDraftSave();
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
   const [device, setDevice] = useState<TPreviewDevice>(PREVIEW_DEVICE.DESKTOP);
   const colorScheme = usePreviewColorScheme(LOCKED_PREVIEW_MODE[siteColorMode]);
