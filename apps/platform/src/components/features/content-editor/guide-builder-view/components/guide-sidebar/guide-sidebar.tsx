@@ -1,64 +1,44 @@
-import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
-import { Card } from '@platform/components/shared/card';
-import { GUIDE_ROW_KIND } from '@platform/constants/guide';
-import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { useTranslations } from 'next-intl';
+'use client';
 
-import { guideSidebarVariants } from './guide-sidebar-variants';
+import { GuideSidebarTree } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-tree/guide-sidebar-tree';
+import { Card } from '@platform/components/shared/card';
+import { LiveRegionProvider } from '@platform/components/shared/live-region';
+import type {
+  TPageTreeRow,
+  TPageTreeTarget,
+} from '@platform/utils/page-tree/page-tree';
+import { useTranslations } from 'next-intl';
 
 export type TGuideSidebarProps = {
   guide: TPageTreeRow;
+  target: TPageTreeTarget;
   chosenId: string;
   onChoose: (id: string) => void;
 };
 
 export const GuideSidebar = ({
   guide,
+  target,
   chosenId,
   onChoose,
 }: TGuideSidebarProps) => {
   const t = useTranslations('guide');
-  const { list, chapter } = guideSidebarVariants();
 
   return (
     <Card>
-      <Card.Header title={t('sidebar')} />
+      <Card.Header
+        title={t('sidebar')}
+        supportingText={target.isArchived ? undefined : t('sidebarHint')}
+      />
       <Card.Body>
-        <ul className={list()}>
-          <li>
-            <GuideSidebarRow
-              page={guide}
-              kind={GUIDE_ROW_KIND.GUIDE}
-              isChosen={guide.id === chosenId}
-              onChoose={onChoose}
-            />
-          </li>
-          {guide.children.map((chapterRow) => (
-            <li key={chapterRow.id} className={chapter()}>
-              <GuideSidebarRow
-                page={chapterRow}
-                kind={GUIDE_ROW_KIND.CHAPTER}
-                isChosen={chapterRow.id === chosenId}
-                onChoose={onChoose}
-              />
-              {hasArrayGotItems(chapterRow.children) && (
-                <ul className={list()}>
-                  {chapterRow.children.map((page) => (
-                    <li key={page.id}>
-                      <GuideSidebarRow
-                        page={page}
-                        kind={GUIDE_ROW_KIND.PAGE}
-                        isChosen={page.id === chosenId}
-                        onChoose={onChoose}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
+        <LiveRegionProvider>
+          <GuideSidebarTree
+            guide={guide}
+            target={target}
+            chosenId={chosenId}
+            onChoose={onChoose}
+          />
+        </LiveRegionProvider>
       </Card.Body>
     </Card>
   );

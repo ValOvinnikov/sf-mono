@@ -3,7 +3,7 @@
 import { Input } from '@base-ui/react/input';
 import { useFormFieldControl } from '@platform/components/shared/form-field';
 import type { TControlAria } from '@shinefold/config';
-import type { Ref } from 'react';
+import type { ClipboardEvent, KeyboardEvent, Ref } from 'react';
 
 import {
   textInputVariants,
@@ -13,6 +13,8 @@ import {
 export type TTextInputProps = {
   value: string;
   onChange: (value: string) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
+  onPaste?: (event: ClipboardEvent<HTMLInputElement>) => void;
   type?: string;
   placeholder?: string;
   isReadOnly?: TTextInputVariants['isReadOnly'];
@@ -24,6 +26,8 @@ export type TTextInputProps = {
 export const TextInput = ({
   value,
   onChange,
+  onKeyDown,
+  onPaste,
   type,
   placeholder,
   isReadOnly,
@@ -43,6 +47,8 @@ export const TextInput = ({
       readOnly={isInert}
       value={value}
       onValueChange={(nextValue) => onChange(nextValue)}
+      onKeyDown={onKeyDown}
+      onPaste={onPaste}
       aria-label={aria?.label}
       aria-describedby={describedBy}
       aria-disabled={isLocked || undefined}

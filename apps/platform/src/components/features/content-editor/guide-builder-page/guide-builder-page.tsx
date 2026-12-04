@@ -33,7 +33,11 @@ export const GuideBuilderPage = async ({
 
   return (
     <GuideBuilderView
-      tenantId={tenant.id}
+      target={{
+        tenantId: tenant.id,
+        listPath: pagesPath,
+        isArchived: tenant.isArchived,
+      }}
       guide={guide}
       chosenPageId={firstSearchParam(search[GUIDE_SEARCH_PARAM.PAGE])}
       siteColorMode={siteColorMode}

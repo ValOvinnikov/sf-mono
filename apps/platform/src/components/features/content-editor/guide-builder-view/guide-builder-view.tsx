@@ -6,7 +6,10 @@ import { PageStack } from '@platform/components/shared/page-stack';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { guideStatus } from '@platform/utils/guide/guide';
-import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import type {
+  TPageTreeRow,
+  TPageTreeTarget,
+} from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TColorMode } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -18,14 +21,14 @@ import { guideBuilderViewVariants } from './guide-builder-view-variants';
 import { useGuideChoice } from './use-guide-choice';
 
 export type TGuideBuilderViewProps = {
-  tenantId: string;
+  target: TPageTreeTarget;
   guide: TPageTreeRow;
   chosenPageId: TMaybeUndefined<string>;
   siteColorMode: TColorMode;
 };
 
 export const GuideBuilderView = ({
-  tenantId,
+  target,
   guide,
   chosenPageId,
   siteColorMode,
@@ -58,9 +61,14 @@ export const GuideBuilderView = ({
         }
       />
       <div className={columns()}>
-        <GuideSidebar guide={guide} chosenId={chosen.id} onChoose={choose} />
+        <GuideSidebar
+          guide={guide}
+          target={target}
+          chosenId={chosen.id}
+          onChoose={choose}
+        />
         <GuidePagePreview
-          tenantId={tenantId}
+          tenantId={target.tenantId}
           page={chosen}
           siteColorMode={siteColorMode}
         />

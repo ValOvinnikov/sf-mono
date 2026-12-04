@@ -3,6 +3,7 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Menu } from '@base-ui/react/menu';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
+import { pageSiblingRowVariants } from '@platform/components/features/content-editor/page-sibling-rows';
 import { useAddedPagesContext } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages-context';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
@@ -23,8 +24,6 @@ import { SIZE } from '@shinefold/config';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-
-import { addedPageItemVariants } from './added-page-item-variants';
 
 export type TAddedPageItemProps = {
   row: TPageTreeRow;
@@ -66,7 +65,7 @@ export const AddedPageItem = ({
       : undefined;
   const isMovingHere = nestTargetId === id;
   const isExpanded = isOpen(id);
-  const classes = addedPageItemVariants({
+  const classes = pageSiblingRowVariants({
     isPlaceholder,
     isHeld,
     isMovingHere,
