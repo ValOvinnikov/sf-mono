@@ -5,8 +5,7 @@ import {
   CONTENT_TRASH_WARNING_DAYS,
 } from '@platform/constants/content-trash';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
-import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useNow, useTranslations } from 'next-intl';
 
 import { contentTrashRowVariants } from './content-trash-row-variants';
 
@@ -25,9 +24,13 @@ export const ContentTrashRow = ({
 }: TContentTrashRowProps) => {
   const t = useTranslations('contentTrash');
   const format = useFormatter();
+  const now = useNow();
   const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
-  const time = format.dateTime(deletedAt, DAY_MONTH_YEAR_SHORT_UTC);
-  const { keptFor } = contentTrashRowVariants({
+  const {
+    deleter,
+    deletedAt: deletedAtSlot,
+    keptFor,
+  } = contentTrashRowVariants({
     isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
   });
 
@@ -40,8 +43,13 @@ export const ContentTrashRow = ({
         {kind}
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.DELETED}>
-        <time dateTime={deletedAt.toISOString()}>
-          {deletedByName ? t('deletedBy', { name: deletedByName, time }) : time}
+        {deletedByName && (
+          <span className={deleter()}>
+            {t('deletedBy', { name: deletedByName })}
+          </span>
+        )}
+        <time dateTime={deletedAt.toISOString()} className={deletedAtSlot()}>
+          {format.relativeTime(deletedAt, now)}
         </time>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.KEPT_FOR}>

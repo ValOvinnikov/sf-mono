@@ -1,5 +1,6 @@
 import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
+import { ICONS, type TIconName } from '@shinefold/config';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_REVERT_REFUSAL = {
@@ -17,3 +18,8 @@ export const CONTENT_REVERT = {
 } as const;
 
 export type TContentRevert = TValueOf<typeof CONTENT_REVERT>;
+
+export const CONTENT_REVERT_ICON = {
+  [CONTENT_REVERT.UNPUBLISH]: ICONS.EYE_OFF,
+  [CONTENT_REVERT.DISCARD]: ICONS.UNDO,
+} as const satisfies Record<TContentRevert, TIconName>;

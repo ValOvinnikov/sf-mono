@@ -1,3 +1,4 @@
+import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TRevertContent } from '@platform/server/content/revert-content-result';
@@ -16,6 +17,11 @@ export type TContentDocumentActions = {
 export type TDocumentRevertActions = {
   unpublish: TRevertContent;
   discardChanges: TRevertContent;
+};
+
+export type TDocumentDuplicate = {
+  request: () => Promise<TNewContentDocumentResult>;
+  listPath: string;
 };
 
 export type TContentReferences = {

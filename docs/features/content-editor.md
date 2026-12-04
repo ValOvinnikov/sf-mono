@@ -84,11 +84,11 @@ rest of epic #8390.
 - The lists under More (Topics, Tags, People, Reusable blocks, Links,
   Redirects) carry a back link, "← More", above their header, on the
   dashboard and operator routes alike; Pages, Posts and Media do not.
-- The topbar breadcrumb carries the path: Dashboard / More on the More page,
-  Dashboard / More / Topics on a section, with More linked, and Dashboard /
-  Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row. In a document's editor the
-  section is linked and the document's title follows it (Dashboard / More /
-  Links / "Instagram", Dashboard / Pages / "About"), the title tracking the
+- The topbar breadcrumb carries the path, starting at Overview (the sidebar's name for the dashboard home): Overview / More on the More page,
+  Overview / More / Topics on a section, with More linked, and Overview /
+  Pages, Overview / Posts or Overview / Media on a section with its own sidebar row. In a document's editor the
+  section is linked and the document's title follows it (Overview / More /
+  Links / "Instagram", Overview / Pages / "About"), the title tracking the
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
@@ -464,8 +464,9 @@ and Publish as the standard view, laid out in two columns.
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
-- "Open preview" opens the preview page in a new tab: in the header between
-  `md` and `lg`, and in the phone publish bar beside Publish
+- "Open preview" opens the preview page in a new tab: in the header at every
+  width, between the save status and More actions, and in the phone publish
+  bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
   `content-editor/open-preview-button/`, is the post editor's Preview too.
 - The page editor routes, dashboard and operator, are in

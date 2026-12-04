@@ -3,6 +3,7 @@
 import {
   ContentDocumentForm,
   type TContentDocumentSetup,
+  type TDocumentDuplicate,
   type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
@@ -38,7 +39,10 @@ type TContentEditorLinks = {
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
   loaded: TContentEditorDocument;
-  actions: TEditorDocumentActions & { revert: TDocumentRevertActions };
+  actions: TEditorDocumentActions & {
+    revert: TDocumentRevertActions;
+    duplicate?: TDocumentDuplicate;
+  };
   setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
@@ -59,7 +63,7 @@ export const ContentEditorView = ({
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const { document } = loaded;
-  const { root, tabletOnly } = contentEditorViewVariants({ hasPreviewPane });
+  const { root } = contentEditorViewVariants({ hasPreviewPane });
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
   const isAutomatic = isAutomaticRedirectDocument(document);
@@ -89,11 +93,9 @@ export const ContentEditorView = ({
               listHref={listHref}
               preview={
                 hasPreviewPane && (
-                  <div className={tabletOnly()}>
-                    <OpenPreviewButton href={preview}>
-                      {t('openPreview')}
-                    </OpenPreviewButton>
-                  </div>
+                  <OpenPreviewButton href={preview}>
+                    {t('openPreview')}
+                  </OpenPreviewButton>
                 )
               }
             />

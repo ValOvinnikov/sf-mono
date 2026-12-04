@@ -1372,6 +1372,12 @@
         "file": "packages/config/src/constants/content-model.ts"
       },
       {
+        "ref": "RULE_MEASURE.TEXT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      },
+      {
         "ref": "CONTRAST_ROLE.TEXT",
         "scope": "config",
         "from": "@shinefold/config/constants",
@@ -1390,6 +1396,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "RULE_MEASURE.NUMBER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
       },
       {
         "ref": "SUMMARY_BLOCK_STYLE.NUMBER",
@@ -2151,6 +2163,14 @@
     "TAXONOMY_LIST_MATCHES_KIND": [
       {
         "ref": "CONTENT_LOOKUP_RULE.TAXONOMY_LIST_MATCHES_KIND",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/content-rule.ts"
+      }
+    ],
+    "ITEMS": [
+      {
+        "ref": "RULE_MEASURE.ITEMS",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-rule.ts"
@@ -5453,6 +5473,54 @@
     "TRASH": [
       {
         "ref": "ICONS.TRASH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "HASH": [
+      {
+        "ref": "ICONS.HASH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "TAG": [
+      {
+        "ref": "ICONS.TAG",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "REDIRECT": [
+      {
+        "ref": "ICONS.REDIRECT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "BROWSER": [
+      {
+        "ref": "ICONS.BROWSER",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "UNDO": [
+      {
+        "ref": "ICONS.UNDO",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
+    "MORE_VERTICAL": [
+      {
+        "ref": "ICONS.MORE_VERTICAL",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"

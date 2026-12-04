@@ -3136,7 +3136,8 @@
     "failed": "No se pudo enviar la invitación a {email}; inténtalo de nuevo."
   },
   "contentEditor": {
-    "moreTitle": "Más contenido",
+    "moreTitle": "Más",
+    "moreDescription": "El resto del contenido de tu sitio y lo que has eliminado.",
     "sections": {
       "posts": {
         "name": "Entradas",
@@ -3504,7 +3505,7 @@
     "columnDeleted": "Eliminado",
     "columnKeptFor": "Se conserva",
     "columnActions": "Acciones",
-    "deletedBy": "Por {name}, {time}",
+    "deletedBy": "Por {name}",
     "keptFor": "{days, plural, one {# día más} other {# días más}}",
     "restore": "Restaurar",
     "restoreItem": "Restaurar {title}",
@@ -3518,6 +3519,7 @@
     "deleteForeverItem": "Eliminar {title} definitivamente",
     "deleteForeverTitle": "¿Eliminar «{title}» definitivamente?",
     "emptyTitle": "¿Eliminar {count, plural, one {# elemento} other {# elementos}} definitivamente?",
+    "itemCount": "{count, plural, one {# elemento} other {# elementos}}",
     "cannotUndo": "Esto no se puede deshacer.",
     "restoredToast": "Restaurado.",
     "deletedForeverToast": "Eliminado definitivamente.",
@@ -4516,8 +4518,8 @@
     "groupsLabel": "Campos que mostrar",
     "rules": {
       "REQUIRED": "Rellena este campo.",
-      "MIN": "Se necesitan al menos {limit}.",
-      "MAX": "Se permiten como máximo {limit}.",
+      "MIN": "{measure, select, TEXT {Se necesitan al menos {limit, plural, one {# carácter} other {# caracteres}}.} ITEMS {Se necesitan al menos {limit, plural, one {# elemento} other {# elementos}}.} other {Se necesitan al menos {limit}.}}",
+      "MAX": "{measure, select, TEXT {Se permiten como máximo {limit, plural, one {# carácter} other {# caracteres}}.} ITEMS {Se permiten como máximo {limit, plural, one {# elemento} other {# elementos}}.} other {Se permiten como máximo {limit}.}}",
       "MAX_LENGTH": "Usa {limit} caracteres como máximo.",
       "UNIQUE": "Elimina el duplicado.",
       "INTEGER": "Escribe un número entero.",

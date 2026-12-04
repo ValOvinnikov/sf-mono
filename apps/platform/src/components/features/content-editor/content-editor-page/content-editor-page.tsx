@@ -79,7 +79,7 @@ export const ContentEditorPage = async ({
   };
   const viewProps = {
     loaded,
-    actions: bindContentEditorActions(id, section, documentId),
+    actions: bindContentEditorActions(id, section, documentId, listHref),
     setup,
     archivedAt,
     links: {

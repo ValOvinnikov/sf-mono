@@ -8,7 +8,7 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 
 import { ContentMoreView } from './content-more-view';
 
-const { moreTitle, sections } = messages.contentEditor;
+const { moreTitle, moreDescription, sections } = messages.contentEditor;
 
 const sectionHref = vi.fn((section: TContentSection) =>
   adminRoutes.tenantContent(MOCK_TENANT_ID, section),
@@ -21,10 +21,16 @@ describe(`<${ContentMoreView.name}/>`, () => {
     setup();
   });
 
-  it('titles the page More content', () => {
+  it('titles the page More', () => {
     const heading = screen.getByRole('heading', { level: 1, name: moreTitle });
 
     expect(heading).toBeVisible();
+  });
+
+  it('describes what the page holds', () => {
+    const description = screen.getByText(moreDescription);
+
+    expect(description).toBeVisible();
   });
 
   it('links every section in order to its own page', () => {

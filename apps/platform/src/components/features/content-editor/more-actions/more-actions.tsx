@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  type TDocumentDuplicate,
   type TDocumentRevertActions,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
@@ -24,12 +25,14 @@ import { useDocumentRevert } from './use-document-revert';
 export type TMoreActionsProps = {
   moveToTrash?: () => Promise<TContentTrashResult>;
   revert: TDocumentRevertActions;
+  duplicate?: TDocumentDuplicate;
   listHref: string;
 };
 
 export const MoreActions = ({
   moveToTrash,
   revert: revertActions,
+  duplicate,
   listHref,
 }: TMoreActionsProps) => {
   const t = useTranslations('contentTrash');
@@ -39,7 +42,8 @@ export const MoreActions = ({
   const title = useContentDocumentTitle(document, language);
   const { revert, choose, confirm } = useDocumentRevert(revertActions);
   const isPermanent = isPermanentContentType(document._type);
-  const reverts = isAutomaticRedirectDocument(document)
+  const isAutomatic = isAutomaticRedirectDocument(document);
+  const reverts = isAutomatic
     ? []
     : [
         !isPermanent &&
@@ -52,7 +56,9 @@ export const MoreActions = ({
       ? { title, status, moveToTrash, onDeleted: () => router.push(listHref) }
       : undefined;
 
-  if (!deletion && !hasLength(reverts)) return null;
+  const duplication = isPermanent || isAutomatic ? undefined : duplicate;
+
+  if (!deletion && !duplication && !hasLength(reverts)) return null;
 
   return (
     <ConfirmDialog onConfirm={confirm}>
@@ -60,6 +66,7 @@ export const MoreActions = ({
         label={t('moreActions')}
         deletion={deletion}
         reverts={reverts}
+        duplicate={duplication}
         onChoose={choose}
       />
       <ConfirmDialog.Content

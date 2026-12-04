@@ -101,6 +101,12 @@ export const ICONS = {
   IMAGE: 'IMAGE',
   TABLE: 'TABLE',
   TRASH: 'TRASH',
+  HASH: 'HASH',
+  TAG: 'TAG',
+  REDIRECT: 'REDIRECT',
+  BROWSER: 'BROWSER',
+  UNDO: 'UNDO',
+  MORE_VERTICAL: 'MORE_VERTICAL',
 } as const;
 
 export type TIconName = TValueOf<typeof ICONS>;

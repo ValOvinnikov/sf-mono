@@ -67,6 +67,7 @@ export const ContentTrashView = ({
       >
         <DataTableShell.Title
           id={CONTENT_TRASH_HEADING_ID}
+          count={hasLength(rows) && t('itemCount', { count: rows.length })}
           actions={
             canEmpty && (
               <EmptyTrashControl tenantId={tenantId} count={rows.length} />

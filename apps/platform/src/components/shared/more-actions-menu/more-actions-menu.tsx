@@ -29,7 +29,7 @@ export const MoreActionsMenu = ({
       <IconSoloControl
         ariaLabel={label}
         tooltip={label}
-        icon={ICONS.MORE}
+        icon={isInBar ? ICONS.MORE_VERTICAL : ICONS.MORE}
         isTooltipEndAligned={true}
         isInBar={isInBar}
         control={<Menu.Trigger />}

@@ -31,7 +31,9 @@ export const ContentSectionLink = ({
 
   return (
     <Link href={href} className={row()}>
-      <Icon name={icon} className={iconSlot()} />
+      <span className={iconSlot()}>
+        <Icon name={icon} />
+      </span>
       <span className={text()}>
         <span className={nameSlot()}>{name}</span>
         <span className={descriptionSlot()}>{description}</span>

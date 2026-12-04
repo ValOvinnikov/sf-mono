@@ -8,6 +8,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_DAYS_LEFT,
+  MOCK_TRASH_DELETED_BY,
   MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
   mockContentTrashRow,
@@ -77,6 +78,20 @@ describe(`<${ContentTrashView.name}/>`, () => {
 
       expect(title).toBeInTheDocument();
       expect(keptFor).toBeInTheDocument();
+    });
+
+    it('names who deleted each item', () => {
+      const deleter = screen.getByText(
+        t('deletedBy', { name: MOCK_TRASH_DELETED_BY }),
+      );
+
+      expect(deleter).toBeInTheDocument();
+    });
+
+    it('counts the items in the card header', () => {
+      const count = screen.getByText(t('itemCount', { count: 1 }));
+
+      expect(count).toBeVisible();
     });
 
     it('restores an item and refreshes the list', async () => {

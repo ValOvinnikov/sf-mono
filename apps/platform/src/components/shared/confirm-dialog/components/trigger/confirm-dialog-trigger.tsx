@@ -48,7 +48,8 @@ export const ConfirmDialogTrigger = ({
           />
         }
       >
-        {icon ? <Icon name={icon} /> : children}
+        {icon && <Icon name={icon} />}
+        {children}
       </AlertDialog.Trigger>
       {isDisabled && (
         <Text id={disabledReasonId} variant="meta">
