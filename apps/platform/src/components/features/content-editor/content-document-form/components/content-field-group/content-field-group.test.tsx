@@ -1,3 +1,4 @@
+import { mockFieldKindCopy } from '@platform/testing/content-editor/field-kind-fixtures';
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
@@ -17,13 +18,7 @@ const renderTitledByCard = (lockReason?: string) =>
     <section aria-labelledby={MOCK_CARD_TITLE_ID}>
       <h2 id={MOCK_CARD_TITLE_ID}>{MOCK_CARD_TITLE}</h2>
       <ContentFieldGroup
-        copy={{
-          label: MOCK_LABEL,
-          hint: undefined,
-          error: MOCK_ERROR,
-          warning: undefined,
-          optionName: (value) => value,
-        }}
+        copy={mockFieldKindCopy({ label: MOCK_LABEL, error: MOCK_ERROR })}
         lockReason={lockReason}
         titleId={MOCK_CARD_TITLE_ID}
       >

@@ -15,14 +15,20 @@ import {
   MOCK_SECTION_PRICING_TITLE,
   MOCK_SECTION_ROOT_PATH,
   MOCK_SECTION_ROOT_TITLE,
+  MOCK_SECTION_SUPPORT_CONTACT_TITLE,
+  MOCK_SECTION_SUPPORT_PATH,
+  MOCK_SECTION_SUPPORT_TITLE,
 } from '@web/testing/pages/landing-page/fixtures';
 
 import { SectionNavigation } from './section-navigation';
 
 faker.seed(5776);
 
-const { label: NAV_NAME, backTo: BACK_TO_TEMPLATE } =
-  SITE_MESSAGES.sectionNavigation;
+const {
+  label: NAV_NAME,
+  backTo: BACK_TO_TEMPLATE,
+  otherSections: OTHER_SECTIONS,
+} = SITE_MESSAGES.sectionNavigation;
 const MOCK_AUTHORED_TITLE = faker.lorem.words(2);
 const MOCK_PARENT_TITLE = faker.lorem.words(2);
 const MOCK_PARENT_PATH = faker.lorem.slug();
@@ -33,6 +39,29 @@ const SECTION_LINK_TARGETS = [
   [MOCK_SECTION_FAQ_TITLE, routes.landingPage(MOCK_SECTION_FAQ_PATH)],
   [MOCK_SECTION_PRICING_TITLE, routes.landingPage(MOCK_SECTION_PRICING_PATH)],
 ];
+
+const MOCK_ROOT_LINK_TARGET = [
+  MOCK_SECTION_ROOT_TITLE,
+  routes.landingPage(MOCK_SECTION_ROOT_PATH),
+];
+const MOCK_FAQ_LINK_TARGET = [
+  MOCK_SECTION_FAQ_TITLE,
+  routes.landingPage(MOCK_SECTION_FAQ_PATH),
+];
+const MOCK_PRICING_LINK_TARGET = [
+  MOCK_SECTION_PRICING_TITLE,
+  routes.landingPage(MOCK_SECTION_PRICING_PATH),
+];
+const MOCK_SUPPORT_LINK_TARGET = [
+  MOCK_SECTION_SUPPORT_TITLE,
+  routes.landingPage(MOCK_SECTION_SUPPORT_PATH),
+];
+
+const getCurrentLinkNames = () =>
+  screen
+    .getAllByRole('link')
+    .filter((link) => link.hasAttribute(ARIA_CURRENT))
+    .map((link) => link.textContent);
 
 const getLinkTargets = () =>
   screen
@@ -163,16 +192,23 @@ describe(`<${SectionNavigation.name}/>`, () => {
     });
   });
 
-  describe('with a group of sub-pages and the current page inside it', () => {
+  describe('with sub-pages shown and the current page inside a group', () => {
     beforeEach(() => {
       setup({ sectionNavigation: mockGroupedLandingSectionNavigation() });
     });
 
-    it("lists each group's title followed by its pages", () => {
+    it('keeps the nav landmark name', () => {
+      const nav = screen.getByRole('navigation', { name: NAV_NAME });
+
+      expect(nav).toBeVisible();
+    });
+
+    it('links the heading, the group and its pages, then the other sections', () => {
       const links = getLinkTargets();
 
       expect(links).toEqual([
-        ...SECTION_LINK_TARGETS,
+        MOCK_ROOT_LINK_TARGET,
+        MOCK_PRICING_LINK_TARGET,
         [
           MOCK_SECTION_PRICING_PLANS_TITLE,
           routes.landingPage(MOCK_SECTION_PRICING_PLANS_PATH),
@@ -181,16 +217,109 @@ describe(`<${SectionNavigation.name}/>`, () => {
           MOCK_SECTION_PRICING_TIERS_TITLE,
           routes.landingPage(MOCK_SECTION_PRICING_TIERS_PATH),
         ],
+        MOCK_FAQ_LINK_TARGET,
+        MOCK_SUPPORT_LINK_TARGET,
       ]);
     });
 
-    it('marks the sub-page as current and not its group', () => {
-      const currentLinks = screen
-        .getAllByRole('link')
-        .filter((link) => link.hasAttribute(ARIA_CURRENT))
-        .map((link) => link.textContent);
+    it('lists the remaining children under the other sections label', () => {
+      const otherSections = screen.getByRole('list', { name: OTHER_SECTIONS });
 
-      expect(currentLinks).toEqual([MOCK_SECTION_PRICING_PLANS_TITLE]);
+      expect(otherSections).toBeVisible();
+    });
+
+    it("shows the section's title once, as the heading", () => {
+      const rootLinks = screen.getAllByRole('link', {
+        name: MOCK_SECTION_ROOT_TITLE,
+      });
+      const heading = screen.getByRole('heading', {
+        level: 2,
+        name: MOCK_SECTION_ROOT_TITLE,
+      });
+
+      expect(rootLinks).toHaveLength(1);
+      expect(heading).toContainElement(rootLinks[0] ?? null);
+    });
+
+    it('marks the sub-page as current and not its group', () => {
+      expect(getCurrentLinkNames()).toEqual([MOCK_SECTION_PRICING_PLANS_TITLE]);
+    });
+
+    it('names the current page on the mobile selector', () => {
+      const selector = screen.getByRole('button', {
+        name: `${NAV_NAME} ${MOCK_SECTION_PRICING_PLANS_TITLE}`,
+      });
+
+      expect(selector).toBeVisible();
+    });
+
+    it("never lists another group's pages", () => {
+      const contactLink = screen.queryByRole('link', {
+        name: MOCK_SECTION_SUPPORT_CONTACT_TITLE,
+      });
+
+      expect(contactLink).not.toBeInTheDocument();
+    });
+  });
+
+  describe('with sub-pages shown on a group page', () => {
+    beforeEach(() => {
+      setup({
+        sectionNavigation: mockGroupedLandingSectionNavigation({
+          currentPath: MOCK_SECTION_PRICING_PATH,
+        }),
+      });
+    });
+
+    it('marks the group itself as current', () => {
+      expect(getCurrentLinkNames()).toEqual([MOCK_SECTION_PRICING_TITLE]);
+    });
+
+    it('still lists the other sections', () => {
+      const otherSections = screen.getByRole('list', { name: OTHER_SECTIONS });
+
+      expect(otherSections).toBeVisible();
+    });
+  });
+
+  describe("with sub-pages shown on the section's top page", () => {
+    beforeEach(() => {
+      setup({
+        sectionNavigation: mockGroupedLandingSectionNavigation({
+          currentPath: MOCK_SECTION_ROOT_PATH,
+        }),
+      });
+    });
+
+    it('links the heading, then each child by title only', () => {
+      const links = getLinkTargets();
+
+      expect(links).toEqual([
+        MOCK_ROOT_LINK_TARGET,
+        MOCK_FAQ_LINK_TARGET,
+        MOCK_PRICING_LINK_TARGET,
+        MOCK_SUPPORT_LINK_TARGET,
+      ]);
+    });
+
+    it('leaves the one list unlabelled', () => {
+      const labelledList = screen.queryByRole('list', {
+        name: MOCK_SECTION_ROOT_TITLE,
+      });
+
+      expect(labelledList).not.toBeInTheDocument();
+    });
+
+    it('marks the heading link as current', () => {
+      expect(getCurrentLinkNames()).toEqual([MOCK_SECTION_ROOT_TITLE]);
+    });
+
+    it('names the top page on the mobile selector', () => {
+      const selector = screen.getByRole('button', {
+        name: `${NAV_NAME} ${MOCK_SECTION_ROOT_TITLE}`,
+      });
+
+      expect(selector).toBeVisible();
     });
   });
 });

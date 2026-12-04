@@ -83,7 +83,8 @@
   "sectionNavigation": {
     "label": "In this section",
     "backTo": "Back to {title}",
-    "adjacentPages": "Previous and next pages"
+    "adjacentPages": "Previous and next pages",
+    "otherSections": "Other sections"
   },
   "topicPage": {
     "empty": "No posts in {name} yet.",

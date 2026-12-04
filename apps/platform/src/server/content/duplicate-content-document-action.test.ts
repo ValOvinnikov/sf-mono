@@ -11,6 +11,7 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_CONTENT_AT_CEILING_RESULT,
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_CONTENT_OWNER_ONLY_RESULT,
   MOCK_CONTENT_PERMANENT_RESULT,
@@ -39,10 +40,12 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { okResult } from '@shinefold/utils';
 
 import { duplicateContentDocumentAction } from './duplicate-content-document-action';
+import { isAtContentCeiling } from './is-at-content-ceiling';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./is-at-content-ceiling');
 vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -159,6 +162,20 @@ describe(duplicateContentDocumentAction, () => {
       MOCK_CONTENT_OWNER_ONLY_RESULT,
     );
     expect(isStoredAutomaticRedirect).not.toHaveBeenCalled();
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
+  it('refuses a copy of a post at the content ceiling', async () => {
+    arrangeSource(mockPostDocument());
+    vi.mocked(isAtContentCeiling).mockResolvedValueOnce(true);
+
+    await expect(duplicate(CONTENT_SECTION.POSTS)).resolves.toEqual(
+      MOCK_CONTENT_AT_CEILING_RESULT,
+    );
+    expect(isAtContentCeiling).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      POST_PAGE_TYPE,
+    );
     expect(saveDraft).not.toHaveBeenCalled();
   });
 

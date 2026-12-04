@@ -12,7 +12,7 @@ export const headingTextFieldVariants = tv({
       ],
       false: [
         'resize-none field-sizing-content',
-        'text-platform-16 leading-6 text-platform-muted md:text-platform-15',
+        'text-platform-16 leading-6 md:text-platform-15',
         'placeholder:text-platform-muted',
       ],
     },

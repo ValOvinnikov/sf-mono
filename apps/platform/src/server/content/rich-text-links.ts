@@ -36,15 +36,16 @@ const loadPage = async (
   tenant: TLinkTenant,
   pageId: string,
 ): Promise<TRichTextLinkPage & { isDeleted: boolean }> => {
-  const entry = await queries.contentDocuments.getContentDocument(
-    tenant.id,
-    pageId,
-    CONTENT_COPY.DRAFT,
+  const [entry, published] = await Promise.all(
+    [CONTENT_COPY.DRAFT, CONTENT_COPY.PUBLISHED].map((copy) =>
+      queries.contentDocuments.getContentDocument(tenant.id, pageId, copy),
+    ),
   );
 
   return {
     id: pageId,
     isDeleted: !entry,
+    isPublished: Boolean(published),
     title: entry && contentDocumentTitle(entry.document, tenant.locale),
     address: entry && pageHref(entry.document._type, readSlug(entry.document)),
   };
@@ -76,7 +77,12 @@ export const summarizeLinks = async (
       id: link._id,
       title: contentDocumentTitle(link, tenant.locale),
       linkType: isInternal ? LINK_TYPE.INTERNAL : LINK_TYPE.EXTERNAL,
-      page: page && { id: page.id, title: page.title, address: page.address },
+      page: page && {
+        id: page.id,
+        title: page.title,
+        address: page.address,
+        isPublished: page.isPublished,
+      },
       url: isInternal
         ? undefined
         : readLocalizedString(link.url, tenant.locale),

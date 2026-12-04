@@ -5,10 +5,8 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { ComponentType, ReactNode } from 'react';
 
 export type TRichTextInsertFormProps = {
-  member: PortableTextObject;
   firstFieldId: string;
   renderField: (fieldName: string) => ReactNode;
-  setField: (fieldName: string, value: unknown) => void;
 };
 
 export type TRichTextInsertChooserProps = {

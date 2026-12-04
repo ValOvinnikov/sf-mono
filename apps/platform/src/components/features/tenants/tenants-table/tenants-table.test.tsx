@@ -1,9 +1,17 @@
+import { ArchivedTenantsToggle } from '@platform/components/features/tenants/archived-tenants-toggle';
+import { TenantsSearch } from '@platform/components/features/tenants/tenants-search';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { DATA_TABLE_SHELL_ROWS_TEST_ID } from '@platform/constants/data-table';
 import { TENANTS_PAGE_SIZE } from '@platform/constants/tenant';
 import messages from '@platform/i18n/messages/en.json';
-import { screen } from '@platform/testing/custom-render';
+import { act, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { mockLocaleRouterPush } from '@platform/testing/mock-locale-router';
+import { holdNavigation } from '@platform/testing/held-navigation';
+import { waitOutSearchDebounce } from '@platform/testing/list-search/fixtures';
+import {
+  mockLocaleRouter,
+  mockLocaleRouterPush,
+} from '@platform/testing/mock-locale-router';
 import { pinLabelsFor } from '@platform/testing/pinned-tenants/pin-labels';
 import { customRenderInPinnedTenants } from '@platform/testing/pinned-tenants/render-in-pinned-tenants';
 import {
@@ -47,6 +55,8 @@ const tTable = makeEnTranslator('tenantsTable');
 const tPlan = makeEnTranslator('planNames');
 const tView = makeEnTranslator('tenantsView');
 const tPagination = makeEnTranslator('pagination');
+const tToggle = makeEnTranslator('archivedTenantsToggle');
+const tSearch = makeEnTranslator('tenantsSearch');
 const TENANT_LABELS = pinLabelsFor(MOCK_TENANT_NAME);
 const MANAGE_TENANT = tTable('manageAriaLabel', {
   tenantName: MOCK_TENANT_NAME,
@@ -272,6 +282,7 @@ describe(`<${TenantsTable.name}/>`, () => {
 
       it('shows the current page out of the page count', () => {
         const position = screen.getByText(
+          // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a catalogue key, not ARIA_ROLE.STATUS
           tPagination('status', {
             page: MOCK_MIDDLE_PAGE,
             totalPages: MOCK_TOTAL_PAGES,
@@ -426,6 +437,80 @@ describe(`<${TenantsTable.name}/>`, () => {
       expect(push).toHaveBeenCalledWith(
         '/tenants?sort=PLAN&direction=descending',
       );
+    });
+  });
+
+  describe('while a change loads', () => {
+    let user: UserEvent;
+    let router: ReturnType<typeof mockLocaleRouter>;
+
+    const setupHeld = (navigation: 'push' | 'replace') => {
+      const { NavigationGate, arrive } = holdNavigation(router[navigation]);
+      const listQuery = mockTenantsListQuery();
+      setup({
+        listQuery,
+        toolbar: (
+          <>
+            <NavigationGate />
+            <TenantsSearch listQuery={listQuery} />
+            <ArchivedTenantsToggle listQuery={listQuery} />
+          </>
+        ),
+      });
+      return arrive;
+    };
+
+    const rows = () => screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
+
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      router = mockLocaleRouter();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      ['the visibility', () => tToggle('allOption')],
+      ['a column sort', () => TENANT_COLUMN],
+    ])(
+      'marks the rows busy while %s loads, and not once it arrives',
+      async (_change, buttonName) => {
+        const arrive = setupHeld('push');
+        const button = screen.getByRole('button', { name: buttonName() });
+        await act(() => user.click(button));
+        const busyRows = rows();
+
+        expect(busyRows).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, String(true));
+
+        await arrive();
+
+        expect(rows()).not.toHaveAttribute(ARIA_ATTRIBUTE.BUSY);
+      },
+    );
+
+    it('marks the rows busy while a search loads, and not once it arrives', async () => {
+      const arrive = setupHeld('replace');
+      const search = screen.getByRole('searchbox', { name: tSearch('label') });
+      await user.type(search, MOCK_TENANT_SLUG);
+      await waitOutSearchDebounce();
+      const busyRows = rows();
+
+      expect(busyRows).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, String(true));
+
+      await arrive();
+
+      expect(rows()).not.toHaveAttribute(ARIA_ATTRIBUTE.BUSY);
+    });
+
+    it('highlights the chosen visibility before the rows arrive', async () => {
+      setupHeld('push');
+      const all = screen.getByRole('button', { name: tToggle('allOption') });
+      await act(() => user.click(all));
+
+      expect(all).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, String(true));
     });
   });
 });

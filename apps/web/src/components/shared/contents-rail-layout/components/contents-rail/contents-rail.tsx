@@ -28,7 +28,7 @@ export const ContentsRail = ({ headings, className }: IContentsRailProps) => {
   return (
     <SidebarNav
       className={className}
-      items={items}
+      groups={[{ items }]}
       activeHref={activeKey && toAnchor(activeKey)}
       label={t('label')}
       ariaCurrent="location"

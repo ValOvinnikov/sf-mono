@@ -5,7 +5,12 @@ export type TSidebarNavLink = {
 
 export type TSidebarNavItem = TSidebarNavLink & {
   level: 1 | 2;
-  subItems?: TSidebarNavLink[];
+};
+
+export type TSidebarNavGroup = {
+  label?: string;
+  href?: string;
+  items: TSidebarNavItem[];
 };
 
 export type TSidebarNavBackLink = TSidebarNavLink & {

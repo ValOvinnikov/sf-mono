@@ -570,3 +570,12 @@
     --spacing(--value(number)) + env(safe-area-inset-bottom)
   );
 }
+
+/* Below 42rem tall the post body would show fewer than six lines, so the page scrolls instead. */
+@custom-variant viewport-pinned {
+  @media (width >= 64rem) and (height >= 42rem) {
+    &:has([data-viewport-pinned]) {
+      @slot;
+    }
+  }
+}

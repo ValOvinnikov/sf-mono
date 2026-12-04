@@ -8,7 +8,10 @@ import {
   mockContentLanguageState,
 } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
-import { MOCK_COPY_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
+import {
+  MOCK_CONTENT_AT_CEILING_RESULT,
+  MOCK_COPY_DOCUMENT_ID,
+} from '@platform/testing/content-editor/list-fixtures';
 import { MOCK_PAGE_TITLE } from '@platform/testing/content-editor/page-editor-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import { screen } from '@platform/testing/custom-render';
@@ -129,6 +132,22 @@ describe(`<${TranslationMissing.name}/>`, () => {
     const toast = await screen.findByText(t('createFailed', DUTCH));
 
     expect(toast).toBeVisible();
+  });
+
+  it('says the site holds as many pages and posts as it can', async () => {
+    vi.mocked(createTranslationAction).mockResolvedValueOnce(
+      MOCK_CONTENT_AT_CEILING_RESULT,
+    );
+    renderMissing();
+
+    const create = screen.getByRole('button', { name: CREATE_DUTCH });
+    await user.click(create);
+    const toast = await screen.findByText(
+      makeEnTranslator('contentList')('refusal.AT_CEILING'),
+    );
+
+    expect(toast).toBeVisible();
+    expect(loadDocument).not.toHaveBeenCalled();
   });
 
   it('links a version in the trash to Trash, with no create action', () => {

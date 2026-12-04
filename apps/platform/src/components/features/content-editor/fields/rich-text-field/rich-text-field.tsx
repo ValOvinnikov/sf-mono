@@ -26,6 +26,7 @@ import {
 } from './components/inserts-context/rich-text-inserts-context';
 import { useRichTextInserts } from './components/inserts-context/use-rich-text-inserts';
 import { RichTextLinkAnnotation } from './components/link-annotation/rich-text-link-annotation';
+import { RichTextLinkCardHost } from './components/link-card/rich-text-link-card-host';
 import { RichTextLinkControl } from './components/link-control/rich-text-link-control';
 import { RichTextLinkDialogHost } from './components/link-dialog/rich-text-link-dialog-host';
 import { RichTextLinksProvider } from './components/links-provider/rich-text-links-provider';
@@ -122,7 +123,12 @@ export const RichTextField = ({
         </FormField>
       </RichTextInsertsContext>
       {hasLink && (
-        <RichTextLinkDialogHost canLinkCookieSettings={canLinkCookieSettings} />
+        <>
+          <RichTextLinkCardHost />
+          <RichTextLinkDialogHost
+            canLinkCookieSettings={canLinkCookieSettings}
+          />
+        </>
       )}
     </RichTextLinksProvider>
   );

@@ -1,5 +1,6 @@
 import { TextLink } from '@platform/components/shared/text-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
+import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 import { pageTreeFooterVariants } from './page-tree-footer-variants';
@@ -16,7 +17,7 @@ export const PageTreeFooter = ({ pageCount, trash }: TPageTreeFooterProps) => {
   return (
     <div className={pageTreeFooterVariants()}>
       <span>{tGuide('pageCount', { count: pageCount })}</span>
-      <TextLink href={trash.href} hasPhoneTapArea={true}>
+      <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
         {tList('trashLink', { count: trash.count })}
       </TextLink>
     </div>

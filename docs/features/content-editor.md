@@ -124,8 +124,9 @@ rest of epic #8390.
 - The choice lives in the address as `?language=<tag>`, the BCP 47 tag
   (`?language=nl`); the default language is never written, and an unknown or
   not offered tag reads as the default. Choosing replaces the address without
-  a history entry, marks the trigger busy and shows a spinner until the page
-  has re-rendered. The page reads the parameter on the server
+  a history entry, marks the trigger busy and shows a spinner beside it until
+  the page has re-rendered; the spinner's space is kept while idle, so nothing
+  beside the trigger moves. The page reads the parameter on the server
   (`resolveContentLanguageState`), so the first render is already in that
   language, and hands the current, default, offered and live languages to the
   screen through `ContentLanguageProvider`.
@@ -226,6 +227,10 @@ rest of epic #8390.
   Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
   counts follow the search; the filter then narrows the rows.
+- A status change or a search highlights the choice at once and leaves the
+  toolbar where and as wide as it was; until the new rows arrive the current
+  ones stay, dimmed and marked busy, with one polite "Loading" announcement
+  (`DataTableShell`'s loading state, which its toolbar controls share).
 - With a language other than the default chosen, on a site with more than one
   language, the filter ends with "Not translated {count}"
   (`?status=UNTRANSLATED`): for a per-language type, the default language's
@@ -323,6 +328,24 @@ rest of epic #8390.
   actions, and the four actions in `server/content/` refuse it.
 - The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
   with the worker's sweep below.
+
+### The content ceiling
+
+- A site holds at most `CONTENT_CEILING` (`@shinefold/config`) pages and
+  posts, live or draft, outside the trash, on every plan; the number is never
+  shown. New page, New post, Duplicate, "Keep mine as a copy" and "Create
+  {language} version" count them (`isAtContentCeiling`,
+  `server/content/is-at-content-ceiling.ts`, over the db
+  `countPagesAndPosts`) and, at or past the ceiling, refuse with `REFUSED`
+  `AT_CEILING` for every role, writing nothing. The toast is
+  `contentList.refusal.AT_CEILING`: "This site holds as many pages and posts
+  as it can. Delete some to make room, or contact support." Moving a page or
+  post to the trash makes room again.
+- Only a page or post type is counted; a topic, module, link or any other type
+  is never refused. Adding sub-pages and creating a guide are not checked.
+- The count and the write are separate statements, so two creates at once can
+  pass the ceiling by one: it is a soft ceiling. One count query runs per
+  create of a page or post.
 
 ### A document in use
 
@@ -581,11 +604,18 @@ and Publish as the standard view, laid out in two columns.
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
   rest, the field border on hover and the focus ring on focus. An empty
-  `sections-card/` sits under it. From `lg` the card stretches to the
-  column's full height — at least to the bottom of the viewport, since the
-  shell's content column is a flex column the page fills — and the body
-  editor grows with it.
-- From `lg` a side panel of cards sits beside it, each placing fields with
+  `sections-card/` sits under it.
+- From `lg`, on a viewport at least 42rem tall, the editor fills the viewport
+  under the topbar and the page does not scroll: the columns carry
+  `data-viewport-pinned`, and the shell's `viewport-pinned` variant
+  (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
+  The header, the writing card and the actions stay put. In the card Title
+  and Introduction stay in place and the body editor takes the rest of the
+  height; a longer body scrolls inside its box under its toolbar (a long-form
+  `PortableTextEditor` scrolls its editable area). Shorter than 42rem the body
+  would show fewer than six lines, so the page scrolls as a whole instead.
+- From `lg` a side panel of cards sits beside it, a keyboard-focusable
+  region named "Details" that scrolls on its own, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
   Organise (author, topic, tags, cover image), the Summary card, the
@@ -651,7 +681,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
-  card and focuses it (`POST_SIDE_PANEL_FIELDS`).
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`). From `lg` the same choice
+  scrolls the Details column to the field and focuses it; the page itself
+  stays where it is.
 - `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
   Email keep the default Edit and Preview.
 
@@ -879,8 +911,10 @@ publishes a document together with others can pass its own.
   `saveNow` during a publish waits for that save.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, refuses (`READ_ONLY`) an automatic redirect as the save
-  does, reads the stored draft and runs `validateContentDocument`
-  with the tenant's context. Errors return `INVALID` with the problems;
+  does, reads the stored draft alone (`getContentDocumentDraft`, never the
+  published copy) and runs `validateContentDocument` with the tenant's
+  context; a document with no draft is refused `NOTHING_TO_PUBLISH` before
+  anything is validated. Errors return `INVALID` with the problems;
   warnings never block. Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
   no published copy before, else `update`. A failed revalidation is logged
@@ -1143,9 +1177,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
   sortable list for an array of objects, the address field for a slug, the
-  reference pickers, rich text, the image field and the table grid (an
-  array of `row` objects, `CONTENT_FIELD_KIND.TABLE`,
-  `field-kinds/table-kind/`). Code shows locked with
+  reference pickers, rich text, the image field, and three kinds an insert
+  owns, each resolved from that one field of its content type
+  (`utils/content-field-kind/insert-field-kind.ts`): the table grid (the
+  table's `rows`, `CONTENT_FIELD_KIND.TABLE`, `field-kinds/table-kind/`), the
+  code block's language picker (`CODE_LANGUAGE`, `field-kinds/code-language-kind/`)
+  and its line entry (`HIGHLIGHTED_LINES`,
+  `field-kinds/highlighted-lines-kind/`). Code shows locked with
   "You can edit this here soon." until its own ticket.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
@@ -1208,10 +1246,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   highlight ("For example 3, 5–7"), read and written as the stored line
   numbers (`3, 5–7` is `[3, 5, 6, 7]`), an unreadable entry showing "Enter
   line numbers, like 3, 5–7." under the field and leaving the stored lines
-  as they were. Filename and Code are drawn by `renderField`; Language and
-  Lines to highlight read the stored `member` and write through `setField`,
-  which goes through the same `ContentFieldWriteContext`. An emptied value is
-  unset, not stored empty. Closed, it reads "{filename} · {language}" when
+  as they were. All four are drawn by `renderField`; Language and Lines to
+  highlight through their own field kinds (above). An insert's form receives
+  only `firstFieldId` and `renderField`, never the member or a setter, so
+  every field it shows is a content field. An emptied value is unset, not
+  stored empty. Closed, it reads "{filename} · {language}" when
   both are set, otherwise its first line of code. The aside (`inserts/aside/`,
   `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
   no kind chosen; its form is Kind (the six aside kinds, named by the
@@ -1298,8 +1337,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
-  to link", until text is selected or the caret is in a link; clicking linked
-  text opens the same dialog. The dialog ("Add a link" / "Edit link", a bottom
+  to link", until text is selected or the caret is in a link. The dialog ("Add a link" / "Edit link", a bottom
   sheet below `md`) offers Page or post, Saved link and Web address in a
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
@@ -1322,6 +1360,24 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   destination deleted", and its dialog says which was deleted. The dialog
   renders beside the field's `FormField`, not inside it, so its own fields
   do not inherit the text's hint.
+- A link's card (`link-card/`, a non-modal Base UI `Popover` anchored under
+  the linked text) shows after the pointer rests on a link
+  (`RICH_TEXT_LINK_CARD_OPEN_DELAY_MS`), or while the text cursor is in one,
+  which a click or a tap on the link places. It reads only what the
+  field already resolved: the destination's name (the saved link's name,
+  else the page's title; none while resolving), its address in the mono face
+  shortened in the middle (the site path for a page or post, the full web
+  address), "Opens in a new tab", and in `platform-warn` "Not published yet"
+  for a page or post with no published copy, or the dialog's deleted wording.
+  While a link resolves the card is named "Link". A cookie settings link shows
+  "Opens cookie settings". "Open" opens the address on the site in a new tab
+  and is absent for a deleted, unpublished or unresolved one; "Edit"
+  opens the Edit link dialog and is absent when the field is read-only. The
+  card never takes focus; it renders straight after the field, so Tab from
+  the text reaches its actions, and Escape from them returns focus to the
+  text. Escape, a press outside the link and card, or the cursor leaving the
+  link closes it, as does the pointer leaving both the link and the card
+  (`RICH_TEXT_LINK_CARD_CLOSE_DELAY_MS`).
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
@@ -1502,8 +1558,8 @@ grid or the panel.
 - **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
   card whose header reads "{count} images" (the list's total): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
-  with the `Spinner`, the tiles
-  showing the twelve-tile skeleton meanwhile. The drop tile, as wide as an
+  with no spinner, the tiles showing the twelve-tile skeleton meanwhile, so
+  nothing in the toolbar moves. The drop tile, as wide as an
   image tile, comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
@@ -1747,6 +1803,18 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   they write, and refuse with `REFUSED` `OWNER_ONLY` before any other read or
   write; create and duplicate show "Only the site owner can do this." Restore,
   the reference candidates and every read ask nothing more.
+- The screens ask the same function: the list, page tree and editor pages put
+  the viewer's `canManage` in `ContentViewerProvider`, and `viewOnlySectionOf`
+  names the owner-only section an Editor is looking at. On that section's list
+  (Redirects) an Editor gets no New and no row menu, and on its document (a
+  redirect, Site details) every control in its read-only look, with no Publish,
+  phone publish bar, More actions, save status or "Add section", and no
+  autosave. Templates, Navigation, Footer and the template page have no editor
+  screen yet; they follow on the same provider. Both carry an info `Alert` under
+  the header: "Only the site owner can change {section}." On a page's editor
+  and in the page tree's row menu an Editor gets no Delete or Unpublish, and
+  More actions ends with "Only the site owner can delete or unpublish pages."
+  Posts, the sidebar, More and Trash are unchanged for an Editor.
 - The sidebar shows More only to a viewer the guard admits
   (`canEditContent`), so a reader never sees a link that 404s.
 - `requireDashboardContentEditor()` checks the dashboard's already resolved
@@ -1824,7 +1892,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
+view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and

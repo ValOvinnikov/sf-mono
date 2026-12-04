@@ -6,7 +6,9 @@ import {
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import {
+  insertTestReader,
   insertTestTenant,
+  MOCK_USER_EMAIL,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
 import { eq } from 'drizzle-orm';
@@ -33,6 +35,18 @@ describe(listTrashedContentAssets, () => {
         deletedByName: MOCK_USER_NAME,
       },
     ]);
+  });
+
+  it('names a deleter with no name by their email', async () => {
+    const { id: userId } = await insertTestReader(db(), MOCK_USER_EMAIL);
+    await insertTestContentAsset(db(), tenant().id, {
+      ...MOCK_TRASHED_ASSET_STATE,
+      deletedBy: userId,
+    });
+
+    const [trashed] = await listTrashedContentAssets(tenant().id);
+
+    expect(trashed?.deletedByName).toBe(MOCK_USER_EMAIL);
   });
 
   it('keeps an image whose deleter was removed, with no deleter', async () => {

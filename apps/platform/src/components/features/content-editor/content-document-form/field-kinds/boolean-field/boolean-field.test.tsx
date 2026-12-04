@@ -1,4 +1,8 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import {
+  MOCK_FIELD_KIND_ACCESS,
+  mockFieldKindCopy,
+} from '@platform/testing/content-editor/field-kind-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { field } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -21,14 +25,8 @@ const setup = customRender(BooleanField, {
   field: field.boolean(MOCK_FIELD_NAME),
   value: true,
   onChange,
-  copy: {
-    label: MOCK_LABEL,
-    hint: undefined,
-    error: undefined,
-    warning: undefined,
-    optionName: (value: string) => value,
-  },
-  access: { isReadOnly: false, lockReason: undefined, describedBy: undefined },
+  copy: mockFieldKindCopy({ label: MOCK_LABEL }),
+  access: MOCK_FIELD_KIND_ACCESS,
 });
 
 describe(`<${BooleanField.name}/>`, () => {
@@ -53,11 +51,7 @@ describe(`<${BooleanField.name}/>`, () => {
   it('keeps the fields depending on a locked switch as they are', async () => {
     setup({
       dependentFields: <p>{MOCK_DEPENDENT}</p>,
-      access: {
-        isReadOnly: false,
-        lockReason: MOCK_LOCK_REASON,
-        describedBy: undefined,
-      },
+      access: { ...MOCK_FIELD_KIND_ACCESS, lockReason: MOCK_LOCK_REASON },
     });
     const toggle = screen.getByRole('switch', SWITCH_NAME);
 

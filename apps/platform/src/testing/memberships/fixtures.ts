@@ -46,6 +46,11 @@ export const mockViewer = (
   },
 ): TPlatformViewer => toPlatformViewer(records);
 
+export const mockEditorViewer = (): TPlatformViewer =>
+  mockViewer({
+    membership: mockMembership({ role: MEMBERSHIP_ROLE.EDITOR }),
+  });
+
 export const mockOperatorViewer = (role: TAdminRole): TPlatformViewer =>
   mockViewer({ admin: mockAdmin({ role }) });
 

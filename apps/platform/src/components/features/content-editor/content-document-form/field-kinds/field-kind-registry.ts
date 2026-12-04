@@ -6,9 +6,11 @@ import { ChoiceDropdownField } from '@platform/components/features/content-edito
 import { ChoiceRadioField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-radio-field/choice-radio-field';
 import { ChoiceSegmentedField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-segmented-field/choice-segmented-field';
 import { ChoiceTilesField } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-tiles-field/choice-tiles-field';
+import { CodeLanguageKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/code-language-kind/code-language-kind';
 import { ComingSoonField } from '@platform/components/features/content-editor/content-document-form/field-kinds/coming-soon-field/coming-soon-field';
 import { DateTimeField } from '@platform/components/features/content-editor/content-document-form/field-kinds/date-time-field/date-time-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
+import { HighlightedLinesKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/highlighted-lines-kind/highlighted-lines-kind';
 import { ImageKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/image-kind/image-kind';
 import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
 import { ReferenceKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-kind/reference-kind';
@@ -44,6 +46,8 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.RICH_TEXT]: RichTextKindField,
   [CONTENT_FIELD_KIND.CODE]: ComingSoonField,
   [CONTENT_FIELD_KIND.TABLE]: TableKind,
+  [CONTENT_FIELD_KIND.CODE_LANGUAGE]: CodeLanguageKind,
+  [CONTENT_FIELD_KIND.HIGHLIGHTED_LINES]: HighlightedLinesKind,
 } as const satisfies Record<
   Exclude<TContentFieldKind, typeof CONTENT_FIELD_KIND.GROUP>,
   ComponentType<TFieldKindProps>
