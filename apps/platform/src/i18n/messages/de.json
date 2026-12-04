@@ -3398,9 +3398,8 @@
     "richText": {
       "link": {
         "link": "Link",
+        "close": "Schließen",
         "selectText": "Markiere den Text, den du verlinken möchtest",
-        "addTitle": "Link hinzufügen",
-        "editTitle": "Link bearbeiten",
         "linkTo": "Verlinken auf",
         "targets": {
           "PAGE": "Seite oder Beitrag",

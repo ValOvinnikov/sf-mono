@@ -3398,9 +3398,8 @@
     "richText": {
       "link": {
         "link": "Enlace",
+        "close": "Cerrar",
         "selectText": "Selecciona el texto que quieres enlazar",
-        "addTitle": "Añadir un enlace",
-        "editTitle": "Editar enlace",
         "linkTo": "Enlazar a",
         "targets": {
           "PAGE": "Página o entrada",

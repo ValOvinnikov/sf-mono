@@ -986,6 +986,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
 
 - **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
+- **PORTABLE_TEXT_EVENT**: `DELETE`=`"delete"`
 
 ### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
 

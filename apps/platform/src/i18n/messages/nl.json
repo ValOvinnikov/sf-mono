@@ -3398,9 +3398,8 @@
     "richText": {
       "link": {
         "link": "Link",
+        "close": "Sluiten",
         "selectText": "Selecteer de tekst die je wilt linken",
-        "addTitle": "Link toevoegen",
-        "editTitle": "Link bewerken",
         "linkTo": "Linken naar",
         "targets": {
           "PAGE": "Pagina of bericht",

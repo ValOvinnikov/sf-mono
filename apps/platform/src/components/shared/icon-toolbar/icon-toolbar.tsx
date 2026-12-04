@@ -10,9 +10,9 @@ import {
   ToolbarTabStopProvider,
 } from '@platform/components/shared/toolbar-tab-stop';
 import { Tooltip } from '@platform/components/shared/tooltip';
+import { focusToolbarEdge } from '@platform/utils/focus-toolbar-edge/focus-toolbar-edge';
 import type { PropsWithChildren } from 'react';
 
-import { focusToolbarEdge } from './focus-toolbar-edge';
 import { iconToolbarVariants } from './icon-toolbar-variants';
 
 export type TIconToolbarProps = PropsWithChildren<{
