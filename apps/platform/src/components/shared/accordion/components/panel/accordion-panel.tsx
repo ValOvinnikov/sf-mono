@@ -1,11 +1,11 @@
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import { AccordionContext } from '@platform/components/shared/accordion/accordion-context';
 import { accordionVariants } from '@platform/components/shared/accordion/accordion-variants';
+import type { IWithClassName } from '@shinefold/config/types';
 import { useContext, type ReactNode } from 'react';
 
-export type TAccordionPanelProps = {
+export type TAccordionPanelProps = IWithClassName & {
   children: ReactNode;
-  className?: string;
 };
 
 export const AccordionPanel = ({
