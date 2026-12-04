@@ -1,7 +1,5 @@
-import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import {
-  MOCK_LINK_TITLE,
   mockLinkDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
@@ -12,6 +10,10 @@ import {
   MOCK_SUB_LINK_ID,
   mockNavigationDocument,
 } from '@platform/testing/content-editor/navigation-fixtures';
+import {
+  MOCK_PAGE_TITLE,
+  mockReference,
+} from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { INTERNAL_REFERENCE_FIELD } from '@platform/utils/link-document-type/link-document-type';
@@ -34,10 +36,7 @@ const MOCK_TENANT = { id: MOCK_TENANT_ID, locale: LOCALE_ISO_CODES.EN };
 const MOCK_PAGE_ID = mockPageId();
 const MOCK_LINK = mockLinkDocument({
   _id: MOCK_MENU_LINK_ID,
-  [INTERNAL_REFERENCE_FIELD]: {
-    _type: SANITY_BUILT_IN_TYPE.REFERENCE,
-    _ref: MOCK_PAGE_ID,
-  },
+  [INTERNAL_REFERENCE_FIELD]: mockReference(MOCK_PAGE_ID),
 });
 
 const { getContentDocuments } = vi.mocked(queries.contentDocuments);
@@ -77,7 +76,7 @@ describe(loadMenuLinks, () => {
       mockStoredContentDocument({ document: MOCK_LINK }),
     ]);
     vi.mocked(listContentRows).mockResolvedValueOnce([
-      mockContentListRow({ id: MOCK_PAGE_ID }),
+      mockContentListRow({ id: MOCK_PAGE_ID, title: MOCK_PAGE_TITLE }),
     ]);
 
     const { links, pages } = await loadMenuLinks(
@@ -86,6 +85,6 @@ describe(loadMenuLinks, () => {
     );
 
     expect(links).toEqual({ [MOCK_MENU_LINK_ID]: MOCK_LINK });
-    expect(pages[MOCK_PAGE_ID]?.title).toBe(MOCK_LINK_TITLE);
+    expect(pages[MOCK_PAGE_ID]?.title).toBe(MOCK_PAGE_TITLE);
   });
 });

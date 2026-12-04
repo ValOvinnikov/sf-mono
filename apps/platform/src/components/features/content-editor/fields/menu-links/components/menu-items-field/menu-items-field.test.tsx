@@ -1,6 +1,7 @@
 import { InPlaceDocumentsContext } from '@platform/components/features/content-editor/fields/in-place-document';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
+import { mockDocumentCreated } from '@platform/testing/content-editor/action-fixtures';
 import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_MENU_LINK_ID,
@@ -35,11 +36,6 @@ let createLink: ReturnType<
   typeof vi.fn<() => Promise<TNewContentDocumentResult>>
 >;
 
-const created = (id: string): TNewContentDocumentResult => ({
-  outcome: ACTION_OUTCOME.SUCCESS,
-  id,
-});
-
 const MenuWithLinks = () => (
   <MenuLinksContext
     value={useMenuLinksState({ links: {}, pages: {} }, createLink)}
@@ -70,10 +66,11 @@ const menuRows = () =>
     screen.getByRole('list', { name: navigationCopy('menu') }),
   ).getAllByRole('listitem');
 
-const subItemList = () =>
-  screen.queryByRole('list', {
-    name: navigationCopy('underItem', { title: MOCK_UNTITLED_LINK }),
-  });
+const SUB_ITEMS_NAME = navigationCopy('underItem', {
+  title: MOCK_UNTITLED_LINK,
+});
+
+const subItemList = () => screen.getByRole('list', { name: SUB_ITEMS_NAME });
 
 beforeEach(() => {
   user = userEvent.setup();
@@ -91,8 +88,8 @@ describe(`<${MenuItemsField.name}/>`, () => {
   describe('once a menu item is added', () => {
     beforeEach(async () => {
       createLink
-        .mockResolvedValueOnce(created(MOCK_MENU_LINK_ID))
-        .mockResolvedValueOnce(created(MOCK_SUB_LINK_ID));
+        .mockResolvedValueOnce(mockDocumentCreated(MOCK_MENU_LINK_ID))
+        .mockResolvedValueOnce(mockDocumentCreated(MOCK_SUB_LINK_ID));
       const add = screen.getByRole('button', {
         name: navigationCopy('addMenuItem'),
       });
@@ -103,22 +100,30 @@ describe(`<${MenuItemsField.name}/>`, () => {
       expect(menuRows()).toHaveLength(1);
     });
 
-    it('nests an item under it, and takes the nested one away again', async () => {
-      const addUnder = await screen.findByRole('button', {
-        name: listCopy('addUnder', { title: MOCK_UNTITLED_LINK }),
+    describe('with an item nested under it', () => {
+      beforeEach(async () => {
+        const addUnder = await screen.findByRole('button', {
+          name: listCopy('addUnder', { title: MOCK_UNTITLED_LINK }),
+        });
+        await user.click(addUnder);
       });
-      await user.click(addUnder);
-      const nested = within(subItemList()!).getAllByRole('listitem');
 
-      expect(nested).toHaveLength(1);
+      it('lists the nested item under it', () => {
+        const nested = within(subItemList()).getAllByRole('listitem');
 
-      const [, removeNested] = screen.getAllByRole('button', {
-        name: listCopy('remove'),
+        expect(nested).toHaveLength(1);
       });
-      await user.click(removeNested!);
-      const emptied = subItemList();
 
-      expect(emptied).not.toBeInTheDocument();
+      it('takes the nested item away again', async () => {
+        const removeNested = within(subItemList()).getByRole('button', {
+          name: listCopy('remove'),
+        });
+
+        await user.click(removeNested);
+        const emptied = screen.queryByRole('list', { name: SUB_ITEMS_NAME });
+
+        expect(emptied).not.toBeInTheDocument();
+      });
     });
   });
 

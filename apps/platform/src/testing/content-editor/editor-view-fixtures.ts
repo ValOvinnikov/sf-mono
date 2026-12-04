@@ -23,6 +23,7 @@ import {
   mockPublishContent,
   mockRevertContent,
   mockSaveContentDraft,
+  mockDocumentCreated,
 } from './action-fixtures';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
@@ -77,10 +78,8 @@ export const typeInLinkTitle = async (user: UserEvent) => {
   await user.type(titleInput, MOCK_TITLE_EDIT);
 };
 
-const newDocumentCreated = async () => ({
-  outcome: ACTION_OUTCOME.SUCCESS,
-  id: MOCK_NEW_DOCUMENT_ID,
-});
+const newDocumentCreated = async () =>
+  mockDocumentCreated(MOCK_NEW_DOCUMENT_ID);
 
 export const mockCreateContentDocument = () =>
   vi.fn<TCreateContentDocument>(newDocumentCreated);

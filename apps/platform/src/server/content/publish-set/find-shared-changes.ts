@@ -48,9 +48,27 @@ const toPage = (
     : [];
 };
 
+type TSharedChangeScope = {
+  holderTypes: readonly string[];
+  loadOwnIds: (
+    tenantId: string,
+    rootId: string,
+  ) => Promise<ReadonlySet<string>>;
+};
+
+const SECTION_SCOPE: TSharedChangeScope = {
+  holderTypes: SECTION_HOLDER_TYPES,
+  loadOwnIds,
+};
+
+const LINK_SCOPE: TSharedChangeScope = {
+  holderTypes: contentTypes.map(({ name }) => name),
+  loadOwnIds: async (_tenantId, rootId) => new Set([rootId]),
+};
+
 export const findSharedChanges = async (
   { tenant, set: { root, members } }: TSharedChangeLookup,
-  holderTypes: readonly string[] = SECTION_HOLDER_TYPES,
+  { holderTypes, loadOwnIds: loadOwn }: TSharedChangeScope = SECTION_SCOPE,
 ): Promise<TSharedChange[]> => {
   if (!hasArrayGotItems(members)) return [];
 
@@ -61,7 +79,7 @@ export const findSharedChanges = async (
       CONTENT_COPY.PUBLISHED,
       documentTitlePathsByType(holderTypes),
     ),
-    loadOwnIds(tenant.id, root.id),
+    loadOwn(tenant.id, root.id),
   ]);
 
   return members.flatMap(({ id, title, document: { _type: type } }) => {
@@ -78,11 +96,11 @@ export const findSharedChanges = async (
 
 const toSharedChangesCheck =
   (
-    holderTypes: readonly string[],
+    scope: TSharedChangeScope,
   ): ((tenant: TSharedChangeLookup['tenant']) => TPublishSetCheck) =>
   (tenant) =>
   async (set) => {
-    const sharedChanges = await findSharedChanges({ tenant, set }, holderTypes);
+    const sharedChanges = await findSharedChanges({ tenant, set }, scope);
 
     return hasArrayGotItems(sharedChanges)
       ? {
@@ -93,8 +111,6 @@ const toSharedChangesCheck =
       : undefined;
   };
 
-export const sharedChangesCheck = toSharedChangesCheck(SECTION_HOLDER_TYPES);
+export const sharedChangesCheck = toSharedChangesCheck(SECTION_SCOPE);
 
-export const sharedLinkChangesCheck = toSharedChangesCheck(
-  contentTypes.map(({ name }) => name),
-);
+export const sharedLinkChangesCheck = toSharedChangesCheck(LINK_SCOPE);

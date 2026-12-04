@@ -10,6 +10,7 @@ import {
   mockLinkDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentDocumentTranslation } from '@platform/testing/content-editor/guide-fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_MENU_LINK_ID,
@@ -58,6 +59,7 @@ const MOCK_LINK = mockLinkDocument({
   _id: MOCK_MENU_LINK_ID,
   _type: LINK_DOCUMENT_TYPE,
 });
+const MOCK_TRANSLATION_ID = mockContentDocumentTranslation().id;
 const MOCK_PERSON_PAGE = mockPageListRow({ type: PERSON_TYPE });
 
 const contentDocuments = vi.mocked(queries.contentDocuments);
@@ -129,6 +131,20 @@ describe(publishNavigationAction, () => {
 
     await expect(publish()).resolves.toMatchObject({
       outcome: ACTION_OUTCOME.SUCCESS,
+    });
+  });
+
+  it('asks first when the menu in another language uses the link', async () => {
+    linkUsedBy(
+      mockPageListRow({ id: MOCK_TRANSLATION_ID, type: NAVIGATION_TYPE }),
+    );
+    contentDocuments.listContentDocumentTranslations.mockResolvedValue([
+      mockContentDocumentTranslation({ id: MOCK_TRANSLATION_ID }),
+    ]);
+
+    await expect(publish()).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
     });
   });
 
