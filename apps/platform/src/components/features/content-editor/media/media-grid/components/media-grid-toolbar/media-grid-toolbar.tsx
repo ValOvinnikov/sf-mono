@@ -18,21 +18,22 @@ import { mediaGridToolbarVariants } from './media-grid-toolbar-variants';
 export type TMediaGridToolbarProps = {
   search: string;
   sort: TMediaSort;
-  usage: TMediaUsage;
+  usageFilter?: {
+    usage: TMediaUsage;
+    onChange: (usage: TMediaUsage) => void;
+  };
   isPending: boolean;
   onSearch: (search: string) => void;
   onSort: (sort: TMediaSort) => void;
-  onUsage: (usage: TMediaUsage) => void;
 };
 
 export const MediaGridToolbar = ({
   search,
   sort,
-  usage,
+  usageFilter,
   isPending,
   onSearch,
   onSort,
-  onUsage,
 }: TMediaGridToolbarProps) => {
   const t = useTranslations('contentEditor.media');
   const {
@@ -64,18 +65,20 @@ export const MediaGridToolbar = ({
           />
         </FormField>
       </div>
-      <div className={select()}>
-        <FormField label={t('usageLabel')}>
-          <OptionSelect
-            options={Object.values(MEDIA_USAGE).map((option) => ({
-              value: option,
-              label: t(`usages.${option}`),
-            }))}
-            value={usage}
-            onChange={onUsage}
-          />
-        </FormField>
-      </div>
+      {usageFilter && (
+        <div className={select()}>
+          <FormField label={t('usageLabel')}>
+            <OptionSelect
+              options={Object.values(MEDIA_USAGE).map((option) => ({
+                value: option,
+                label: t(`usages.${option}`),
+              }))}
+              value={usageFilter.usage}
+              onChange={usageFilter.onChange}
+            />
+          </FormField>
+        </div>
+      )}
       {isPending && <Spinner label={t('updating')} className={spinner()} />}
     </div>
   );

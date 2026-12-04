@@ -24,7 +24,6 @@ const listMediaInputSchema = z.object({
   tenantId: tenantIdSchema,
   search: z.string().transform(parseListSearch),
   sort: z.enum(MEDIA_SORT),
-  usage: z.enum(MEDIA_USAGE),
   page: z.number().int().min(1),
 });
 
@@ -47,7 +46,7 @@ export const listMediaAction = async (
   const parsed = listMediaInputSchema.safeParse(input);
   if (!parsed.success) return { isLoaded: false };
 
-  const { search, sort, usage, page } = parsed.data;
+  const { search, sort, page } = parsed.data;
   const { tenant, viewer } = await requireContentEditor(parsed.data.tenantId);
 
   try {
@@ -55,7 +54,6 @@ export const listMediaAction = async (
       queries.contentAssets.listContentAssetsPage(tenant.id, {
         search,
         sort,
-        usage,
         page,
         pageSize: MEDIA_PAGE_SIZE,
       }),
@@ -64,7 +62,7 @@ export const listMediaAction = async (
     const isLibraryEmpty = await isMediaLibraryEmpty({
       tenantId: tenant.id,
       search,
-      usage,
+      usage: MEDIA_USAGE.ALL,
       total,
     });
 

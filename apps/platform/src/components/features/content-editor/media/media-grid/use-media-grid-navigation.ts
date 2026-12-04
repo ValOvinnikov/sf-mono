@@ -28,10 +28,8 @@ export const useMediaGridNavigation = (
     return {
       isPending,
       sort: listQuery.sort,
-      usage: listQuery.usage,
       onSearch: (search: string) => onQuery({ page: 1, search }),
       onSort: (sort: TMediaSort) => onQuery({ page: 1, sort }),
-      onUsage: (usage: TMediaUsage) => onQuery({ page: 1, usage }),
       pageTarget,
     };
   }
@@ -43,12 +41,14 @@ export const useMediaGridNavigation = (
   return {
     isPending: link.isPending,
     sort: optimisticSort,
-    usage: optimisticUsage,
+    usageFilter: {
+      usage: optimisticUsage,
+      onChange: (usage: TMediaUsage) =>
+        link.navigate({ usage }, () => setOptimisticUsage(usage)),
+    },
     onSearch: (search: string) => link.navigate({ search }),
     onSort: (sort: TMediaSort) =>
       link.navigate({ sort }, () => setOptimisticSort(sort)),
-    onUsage: (usage: TMediaUsage) =>
-      link.navigate({ usage }, () => setOptimisticUsage(usage)),
     pageTarget,
   };
 };

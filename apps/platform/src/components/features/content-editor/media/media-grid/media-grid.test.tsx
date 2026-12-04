@@ -179,7 +179,7 @@ describe(`<${MediaGrid.name}/>`, () => {
     });
   });
 
-  it('shows the chosen usage from the first page', async () => {
+  it('goes back to the first page when Show changes', async () => {
     const push = mockLocaleRouterPush();
     setup({ listQuery: { ...MOCK_LIST_QUERY, page: 2 } });
     const showSelect = screen.getByRole('combobox', {

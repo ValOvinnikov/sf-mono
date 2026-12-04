@@ -28,7 +28,7 @@ import {
 } from '@platform/testing/media/picker-fixtures';
 import { toAssetReference } from '@platform/utils/reference-value/reference-value';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { MEDIA_USAGE, PERSON_TYPE } from '@shinefold/config/constants';
+import { PERSON_TYPE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { upload } from '@vercel/blob/client';
 
@@ -43,7 +43,6 @@ vi.mock('@vercel/blob/client', () => ({ upload: vi.fn() }));
 
 const t = makeEnTranslator('contentEditor.imageField');
 const tPicker = makeEnTranslator('contentEditor.mediaPicker');
-const tMedia = makeEnTranslator('contentEditor.media');
 const { image: IMAGE_COPY } = messages.contentModel.person.fields;
 const ALT_LABEL = messages.contentModel.localizedImageWithAlt.fields.alt.label;
 const FIELD = { field: IMAGE_COPY.label };
@@ -149,24 +148,6 @@ describe(`<${ImageField.name}/>`, () => {
         tile = await within(picker).findByRole('radio', {
           name: MOCK_TILE.filename,
         });
-      });
-
-      it('lists only the images nothing uses once Not used is shown', async () => {
-        const show = within(picker).getByRole('combobox', {
-          name: tMedia('usageLabel'),
-        });
-
-        await user.click(show);
-        const notUsed = await screen.findByRole('option', {
-          name: tMedia(`usages.${MEDIA_USAGE.UNUSED}`),
-        });
-        await user.click(notUsed);
-
-        await waitFor(() =>
-          expect(listMediaAction).toHaveBeenLastCalledWith(
-            expect.objectContaining({ usage: MEDIA_USAGE.UNUSED, page: 1 }),
-          ),
-        );
       });
 
       it('fills the field and its alt text from the image chosen', async () => {

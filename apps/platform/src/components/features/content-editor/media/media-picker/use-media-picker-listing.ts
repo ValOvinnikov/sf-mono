@@ -22,12 +22,10 @@ export const useMediaPickerListing = (isOpen: boolean) => {
     if (!isOpen || !isPending) return;
 
     let isCurrent = true;
-    const { search, sort, usage, page } = query;
-    void listMediaAction({ tenantId, search, sort, usage, page }).then(
-      (result) => {
-        if (isCurrent) keepPickerListing({ query, result });
-      },
-    );
+    const { search, sort, page } = query;
+    void listMediaAction({ tenantId, search, sort, page }).then((result) => {
+      if (isCurrent) keepPickerListing({ query, result });
+    });
 
     return () => {
       isCurrent = false;

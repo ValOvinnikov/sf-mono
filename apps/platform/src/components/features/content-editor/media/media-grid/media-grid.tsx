@@ -44,7 +44,7 @@ export const MediaGrid = ({
   ...mode
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
-  const { isPending, sort, usage, onSearch, onSort, onUsage, pageTarget } =
+  const { isPending, sort, usageFilter, onSearch, onSort, pageTarget } =
     useMediaGridNavigation(listQuery, mode);
   const { isDragging, dropHandlers } = useMediaGridDrop(upload?.onFiles);
   const { search, page, image } = listQuery;
@@ -72,11 +72,10 @@ export const MediaGrid = ({
         key={search}
         search={search}
         sort={sort}
-        usage={usage}
+        usageFilter={usageFilter}
         isPending={isPending}
         onSearch={onSearch}
         onSort={onSort}
-        onUsage={onUsage}
       />
       {total === 0 && !isPending && (
         <MediaGridEmpty

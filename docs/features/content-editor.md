@@ -1520,8 +1520,7 @@ grid or the panel.
   (`listContentAssetsPage`'s `usage`), so an image used only by a trashed
   document counts as not used. Under every choice an image nothing uses
   carries a neutral "Not used" `StatusBadge` over its tile
-  (`media-image-tile/`); a used one carries none. The picker shows the same
-  toolbar and passes Show to `listMediaAction` without touching the address.
+  (`media-image-tile/`); a used one carries none. The picker has no Show.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
   grid from `lg`, titled by the filename with "{width} × {height} · {size}"
   under it ("SVG · {size}" for an SVG; `formatByteSize`, in the locale's
