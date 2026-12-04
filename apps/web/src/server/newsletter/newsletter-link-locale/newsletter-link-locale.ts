@@ -2,12 +2,13 @@ import {
   isLocaleIsoCode,
   type TLocaleIsoCode,
   type TMaybeNull,
+  type TMaybeUndefined,
 } from '@shinefold/config';
 import { NEWSLETTER_LOG } from '@web/constants/newsletter';
 import { routing } from '@web/i18n/routing';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
 import { selectTenantLiveLocales } from '@web/server/tenant/tenant-live-locales/tenant-live-locales';
-import { logger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 
 export type TNewsletterLinkLocale = {
   locale: TLocaleIsoCode;
@@ -23,9 +24,11 @@ const FALLBACK_LINK_LOCALE: TNewsletterLinkLocale = {
 export const resolveNewsletterLinkLocale = async (
   lang: TMaybeNull<string>,
 ): Promise<TNewsletterLinkLocale> => {
+  let tenantId: TMaybeUndefined<string>;
   try {
     const tenant = await resolveRequestTenant();
     if (!tenant) return FALLBACK_LINK_LOCALE;
+    tenantId = tenant.id;
 
     const { locale: defaultLocale } = tenant;
     const liveLocales = await selectTenantLiveLocales(tenant);
@@ -35,7 +38,10 @@ export const resolveNewsletterLinkLocale = async (
         : defaultLocale;
     return { locale, defaultLocale };
   } catch (error) {
-    logger.warn(NEWSLETTER_LOG.LINK_LOCALE_TENANT_LOOKUP_FAILED, { error });
+    tenantLogger(tenantId).warn(
+      NEWSLETTER_LOG.LINK_LOCALE_TENANT_LOOKUP_FAILED,
+      { error },
+    );
     return FALLBACK_LINK_LOCALE;
   }
 };

@@ -1,11 +1,8 @@
 import { arrayMove } from '@dnd-kit/sortable';
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
 import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
-import {
-  contentModelCopy,
-  toRuleMessageValues,
-} from '@platform/utils/content-model-copy/content-model-copy';
 import {
   buildListMember,
   type TListMemberType,
@@ -94,12 +91,7 @@ export const useListMembers = ({
         fieldNames: (getGroupFields(memberType.field)?.fields ?? []).map(
           ({ name }) => name,
         ),
-        problem:
-          problem &&
-          t(
-            contentModelCopy.rule(problem.code),
-            toRuleMessageValues(problem.params),
-          ),
+        problem: problem && contentProblemMessage(t, listCopyKey, problem),
         ...(rowSummary
           ? rowSummary(member, summaryScope)
           : memberCopy(member, memberType, scope, label)),

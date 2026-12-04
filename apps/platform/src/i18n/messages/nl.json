@@ -3163,6 +3163,7 @@
       "topics": {
         "name": "Onderwerpen",
         "description": "Groepeer berichten op onderwerp.",
+        "count": "{count, plural, one {# onderwerp} other {# onderwerpen}}",
         "newAction": "Nieuw onderwerp",
         "empty": "Nog geen onderwerpen.",
         "noMatches": "Geen onderwerpen komen overeen met ‘{search}’.",
@@ -3171,6 +3172,7 @@
       "tags": {
         "name": "Tags",
         "description": "Geef berichten trefwoorden.",
+        "count": "{count, plural, one {# tag} other {# tags}}",
         "newAction": "Nieuwe tag",
         "empty": "Nog geen tags.",
         "noMatches": "Geen tags komen overeen met ‘{search}’.",
@@ -3179,6 +3181,7 @@
       "people": {
         "name": "Personen",
         "description": "Auteurs en teamleden.",
+        "count": "{count, plural, one {# persoon} other {# personen}}",
         "newAction": "Nieuwe persoon",
         "empty": "Nog geen personen.",
         "noMatches": "Geen personen komen overeen met ‘{search}’.",
@@ -3187,6 +3190,7 @@
       "reusable-blocks": {
         "name": "Herbruikbare blokken",
         "description": "Veelgestelde vragen, getuigenissen en functies die modules gebruiken.",
+        "count": "{count, plural, one {# blok} other {# blokken}}",
         "newAction": "Nieuw blok",
         "empty": "Nog geen herbruikbare blokken.",
         "noMatches": "Geen blokken komen overeen met ‘{search}’.",
@@ -3195,6 +3199,7 @@
       "links": {
         "name": "Links",
         "description": "Opgeslagen links voor menu’s en knoppen.",
+        "count": "{count, plural, one {# link} other {# links}}",
         "newAction": "Nieuwe link",
         "empty": "Nog geen links.",
         "noMatches": "Geen links komen overeen met ‘{search}’.",
@@ -3203,6 +3208,7 @@
       "redirects": {
         "name": "Doorverwijzingen",
         "description": "Oude adressen en waar ze lezers heen sturen.",
+        "count": "{count, plural, one {# doorverwijzing} other {# doorverwijzingen}}",
         "newAction": "Nieuwe doorverwijzing",
         "empty": "Nog geen doorverwijzingen.",
         "noMatches": "Geen doorverwijzingen passen bij ‘{search}’.",
@@ -3214,7 +3220,8 @@
       },
       "trash": {
         "name": "Prullenbak",
-        "description": "Verwijderde items, 30 dagen bewaard."
+        "description": "Verwijderde items, 30 dagen bewaard.",
+        "count": "{count, plural, one {# item} other {# items}}"
       }
     },
     "untitled": "{typeName, select, page_post {Bericht zonder titel} other {{type} zonder titel}}",
@@ -3430,8 +3437,26 @@
             "name": "Uitklapbare sectie",
             "hint": "Verborgen tot een lezer hem opent",
             "summary": "Naamloze sectie"
+          },
+          "table": {
+            "name": "Tabel",
+            "hint": "Tot {max} kolommen",
+            "summary": "{columns, plural, one {# kolom} other {# kolommen}}, {rows, plural, one {# rij} other {# rijen}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Rij erboven",
+        "rowBelow": "Rij eronder",
+        "columnLeft": "Kolom links",
+        "columnRight": "Kolom rechts",
+        "deleteRow": "Rij verwijderen",
+        "deleteColumn": "Kolom verwijderen",
+        "selectCellFirst": "Selecteer eerst een cel",
+        "firstRowHeader": "Eerste rij is een kop",
+        "columnLimit": "{count} van {max} kolommen. Breder kan een tabel niet.",
+        "cellHelp": "Een cel kan vet, cursief en links bevatten, verder niets.",
+        "cellName": "Rij {row}, kolom {column}"
       }
     },
     "trash": {
@@ -3507,6 +3532,7 @@
   },
   "contentList": {
     "searchLabel": "Zoeken",
+    "searchPlaceholder": "Zoeken op titel",
     "status": {
       "ALL": "Alle {count}",
       "PUBLISHED": "Gepubliceerd {count}",
@@ -3537,7 +3563,8 @@
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
-      "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen."
+      "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen.",
+      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
     },
     "kinds": {
       "block_faq": "Veelgestelde vraag",
@@ -3646,6 +3673,11 @@
       "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",
       "deleted": "Het gekoppelde item ({type}) is verwijderd",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>nog niet vertaald</link>",
+      "missingInLinkLabel": "{language}: nog niet vertaald, {field}",
+      "fallback": "Nog niet vertaald. Lezers zien de tekst in het {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3688,7 +3720,8 @@
     "refusal": {
       "NOT_FOUND": "Deze sectie kan hier niet worden toegevoegd. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
-      "LOCKED": "Je site kan dit soort sectie nu niet gebruiken."
+      "LOCKED": "Je site kan dit soort sectie nu niet gebruiken.",
+      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
     }
   },
   "pageEditor": {
@@ -4171,7 +4204,15 @@
       }
     },
     "table": {
-      "title": "Tabel"
+      "title": "Tabel",
+      "fields": {
+        "headerRows": {
+          "label": "Kopregels"
+        },
+        "rows": {
+          "label": "Rijen"
+        }
+      }
     },
     "page_home": {
       "title": "Startpagina",
@@ -4757,7 +4798,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Laat maximaal één abonnement opvallen.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Kies hoe vaak dit abonnement wordt gefactureerd.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Vul in hoe de prijs luidt.",
-      "TABLE_COLUMN_COUNT": "Geef elke rij hetzelfde aantal kolommen.",
+      "TABLE_COLUMN_COUNT": "Op een telefoon moet je deze tabel opzij scrollen. Gebruik minder kolommen, of splits hem in twee tabellen.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Een tijdlijn naast elkaar heeft ruimte voor minder stappen. Verwijder er een paar of zet ze onder elkaar.",
       "TIMELINE_MARKER_REQUIRED": "Geef elke stap een markering.",
       "CTA_ACTION_VARIANT_UNIQUE": "Geef elke knop een andere stijl.",
@@ -6852,7 +6893,6 @@
   "guide": {
     "sidebar": "Zijbalk",
     "openGuide": "Gids openen",
-    "openGuideAriaLabel": "Gids openen: {title}",
     "editPage": "Pagina bewerken",
     "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
     "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",
@@ -6942,7 +6982,8 @@
     "switcherLabel": "Taal: {language}",
     "defaultLanguage": "Standaardtaal",
     "keptTitle": "{language} is niet live binnen uw abonnement",
-    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat."
+    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat.",
+    "fieldsNotTranslated": "{count, plural, one {# veld niet vertaald} other {# velden niet vertaald}}"
   },
   "postNewsletter": {
     "title": "Nieuwsbrief",

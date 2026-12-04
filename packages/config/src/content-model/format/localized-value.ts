@@ -12,6 +12,8 @@ import type { TContentValue } from './content-model-context';
 import { readObject } from './content-problem';
 import { readTextBlocks } from './text-blocks';
 
+export const LOCALIZED_ENTRY_VALUE_FIELD = 'value';
+
 type TLocalizedEntry<TValue> = { language?: string; value?: TValue };
 
 export const getLocalizedValue = <TValue>(

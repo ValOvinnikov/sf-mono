@@ -7,8 +7,10 @@ import {
   FIELD_APPEARANCE,
   type TFieldAppearance,
 } from '@platform/constants/field-appearance';
+import type { TFocusRingGround } from '@platform/constants/focus-ring';
 import { HIDDEN_FIELD_LABEL_TEST_ID } from '@platform/constants/form-field';
 import { tv } from '@platform/utils/tv/tv';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { ReactNode } from 'react';
 
 import { FormFieldControlProvider } from './form-field-control-provider';
@@ -55,6 +57,8 @@ type TFormFieldControl = {
   hasOwnAccessibleName?: boolean;
   isLabelHidden?: boolean;
   appearance?: TFieldAppearance;
+  insetFocusRingGround?: TFocusRingGround;
+  lang?: TLocaleBcp47Tag;
 };
 
 export type TFormFieldProps = {
@@ -84,6 +88,7 @@ export const FormField = ({
     hasOwnAccessibleName,
     isLabelHidden = false,
     appearance = FIELD_APPEARANCE.DEFAULT,
+    lang,
   } = control;
   const {
     root,
@@ -128,6 +133,7 @@ export const FormField = ({
         describedBy={describedBy}
         appearance={appearance}
         isLocked={isLocked}
+        lang={lang}
       >
         {children}
       </FormFieldControlProvider>

@@ -4,15 +4,24 @@ export const DAY_MONTH_LONG_UTC = {
   timeZone: 'UTC',
 } as const satisfies Intl.DateTimeFormatOptions;
 
-export const DAY_MONTH_SHORT_UTC = {
+export const DAY_MONTH_SHORT = {
   day: 'numeric',
   month: 'short',
+} as const satisfies Intl.DateTimeFormatOptions;
+
+export const DAY_MONTH_YEAR_SHORT = {
+  ...DAY_MONTH_SHORT,
+  year: 'numeric',
+} as const satisfies Intl.DateTimeFormatOptions;
+
+export const DAY_MONTH_SHORT_UTC = {
+  ...DAY_MONTH_SHORT,
   timeZone: 'UTC',
 } as const satisfies Intl.DateTimeFormatOptions;
 
 export const DAY_MONTH_YEAR_SHORT_UTC = {
-  ...DAY_MONTH_SHORT_UTC,
-  year: 'numeric',
+  ...DAY_MONTH_YEAR_SHORT,
+  timeZone: 'UTC',
 } as const satisfies Intl.DateTimeFormatOptions;
 
 export const HOUR_MINUTE = {

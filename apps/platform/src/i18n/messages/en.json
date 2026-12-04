@@ -3163,6 +3163,7 @@
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
+        "count": "{count, plural, one {# topic} other {# topics}}",
         "newAction": "New topic",
         "empty": "No topics yet.",
         "noMatches": "No topics match “{search}”.",
@@ -3171,6 +3172,7 @@
       "tags": {
         "name": "Tags",
         "description": "Label posts with keywords.",
+        "count": "{count, plural, one {# tag} other {# tags}}",
         "newAction": "New tag",
         "empty": "No tags yet.",
         "noMatches": "No tags match “{search}”.",
@@ -3179,6 +3181,7 @@
       "people": {
         "name": "People",
         "description": "Authors and team members.",
+        "count": "{count, plural, one {# person} other {# people}}",
         "newAction": "New person",
         "empty": "No people yet.",
         "noMatches": "No people match “{search}”.",
@@ -3187,6 +3190,7 @@
       "reusable-blocks": {
         "name": "Reusable blocks",
         "description": "FAQ entries, testimonials and features used by modules.",
+        "count": "{count, plural, one {# block} other {# blocks}}",
         "newAction": "New block",
         "empty": "No reusable blocks yet.",
         "noMatches": "No reusable blocks match “{search}”.",
@@ -3195,6 +3199,7 @@
       "links": {
         "name": "Links",
         "description": "Saved links used in menus and buttons.",
+        "count": "{count, plural, one {# link} other {# links}}",
         "newAction": "New link",
         "empty": "No links yet.",
         "noMatches": "No links match “{search}”.",
@@ -3203,6 +3208,7 @@
       "redirects": {
         "name": "Redirects",
         "description": "Old addresses and where they send readers.",
+        "count": "{count, plural, one {# redirect} other {# redirects}}",
         "newAction": "New redirect",
         "empty": "No redirects yet.",
         "noMatches": "No redirects match “{search}”.",
@@ -3214,7 +3220,8 @@
       },
       "trash": {
         "name": "Trash",
-        "description": "Deleted items, kept for 30 days."
+        "description": "Deleted items, kept for 30 days.",
+        "count": "{count, plural, one {# item} other {# items}}"
       }
     },
     "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {typeInSentence}}}",
@@ -3430,8 +3437,26 @@
             "name": "Expandable section",
             "hint": "Hidden until a reader opens it",
             "summary": "Untitled section"
+          },
+          "table": {
+            "name": "Table",
+            "hint": "Up to {max} columns",
+            "summary": "{columns, plural, one {# column} other {# columns}}, {rows, plural, one {# row} other {# rows}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Row above",
+        "rowBelow": "Row below",
+        "columnLeft": "Column left",
+        "columnRight": "Column right",
+        "deleteRow": "Delete row",
+        "deleteColumn": "Delete column",
+        "selectCellFirst": "Select a cell first",
+        "firstRowHeader": "First row is a header",
+        "columnLimit": "{count} of {max} columns. A table can’t be wider.",
+        "cellHelp": "A cell takes bold, italic and links, nothing else.",
+        "cellName": "Row {row}, column {column}"
       }
     },
     "trash": {
@@ -3507,6 +3532,7 @@
   },
   "contentList": {
     "searchLabel": "Search",
+    "searchPlaceholder": "Search by title",
     "status": {
       "ALL": "All {count}",
       "PUBLISHED": "Published {count}",
@@ -3537,7 +3563,8 @@
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
+      "OWNER_ONLY": "Only the site owner can do this."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -3646,6 +3673,11 @@
       "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>not translated yet</link>",
+      "missingInLinkLabel": "{language}: not translated yet, {field}",
+      "fallback": "Not translated yet. Readers see the {defaultLanguage} text: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3688,7 +3720,8 @@
     "refusal": {
       "NOT_FOUND": "This section can’t be added here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "LOCKED": "Your site can’t use this kind of section right now."
+      "LOCKED": "Your site can’t use this kind of section right now.",
+      "OWNER_ONLY": "Only the site owner can do this."
     }
   },
   "pageEditor": {
@@ -4171,7 +4204,15 @@
       }
     },
     "table": {
-      "title": "Table"
+      "title": "Table",
+      "fields": {
+        "headerRows": {
+          "label": "Header rows"
+        },
+        "rows": {
+          "label": "Rows"
+        }
+      }
     },
     "page_home": {
       "title": "Home page",
@@ -4757,7 +4798,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Highlight one plan at most.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choose how often this plan is billed.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Enter how the price reads.",
-      "TABLE_COLUMN_COUNT": "Give every row the same number of columns.",
+      "TABLE_COLUMN_COUNT": "Readers on phones will scroll this table sideways. Consider fewer columns, or splitting it into two tables.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "A side-by-side timeline holds fewer steps. Remove some or stack them.",
       "TIMELINE_MARKER_REQUIRED": "Give each step a marker.",
       "CTA_ACTION_VARIANT_UNIQUE": "Give each button a different style.",
@@ -6852,7 +6893,6 @@
   "guide": {
     "sidebar": "Sidebar",
     "openGuide": "Open guide",
-    "openGuideAriaLabel": "Open guide {title}",
     "editPage": "Edit page",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",
@@ -6942,7 +6982,8 @@
     "switcherLabel": "Language: {language}",
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
-    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "fieldsNotTranslated": "{count, plural, one {# field not translated} other {# fields not translated}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

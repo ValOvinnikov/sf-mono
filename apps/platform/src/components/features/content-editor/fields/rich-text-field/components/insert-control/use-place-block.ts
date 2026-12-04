@@ -40,10 +40,11 @@ export const usePlaceBlock = () => {
     if (isReplaced) {
       editor.send({ type: 'delete.block', at: focus.path });
     }
-    editor.send({ type: 'focus' });
     setSlashMenu(undefined);
     if (insert.Form) {
       setOpenKey(key);
+    } else {
+      editor.send({ type: 'focus' });
     }
     announce(t('inserted', { kind: nameOf(insert.type) }));
   };

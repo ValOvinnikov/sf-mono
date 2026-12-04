@@ -18,7 +18,7 @@ import {
 } from './starter-content';
 import { internalLink, navigationLink } from './starter-links';
 
-const QA_SITE_NAME = 'Shinefold QA';
+export const QA_SITE_NAME = 'Shinefold QA';
 
 type TQaFixtureSettings = {
   locale: TLocaleIsoCode;
