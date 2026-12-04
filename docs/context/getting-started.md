@@ -198,6 +198,8 @@ dev; no CI job runs them.
 | `operator-tenants.spec.ts`      | the QA super admin            | the Free QA tenant shows in the tenants list                                                                                                                |
 | `owner-dashboard.spec.ts`       | the Growth owner              | the owner's dashboard opens on their own site                                                                                                               |
 | `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                                                                                  |
+| `features-save.spec.ts`         | the Scratch owner             | the newsletter signup leaves the home page while Newsletter is off and returns when it is on                                                                |
+| `voice-save.spec.ts`            | the Scratch owner             | a saved Not found heading reaches the site's 404 page, and Reset brings the default back                                                                    |
 | `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                                                                                |
 | `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good                                                         |
 | `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                                                                        |
@@ -212,8 +214,11 @@ any site an earlier run left behind — and signs in with the token that returns
 which is never printed. After each run, failed or not, it deletes the site it
 created through the operator Danger page, so the user is siteless again.
 
-`look-save.spec.ts` saves a brand name on the Scratch tenant and restores the
-previous one afterwards.
+`look-save.spec.ts`, `features-save.spec.ts` and `voice-save.spec.ts` change
+a setting on the Scratch tenant and restore what they found afterwards, failed
+or not. Each waits up to a minute for the site to show the saved value and
+fails if it does not. `features-save.spec.ts` needs Newsletter on and the
+newsletter signup the `SCRATCH` fixture seeds on the home page.
 
 The Playwright config loads `apps/platform/.env.e2e.local` when it exists
 (gitignored; a variable already set in the shell wins). Put each value from the
