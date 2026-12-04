@@ -1,14 +1,13 @@
 import type {
   TPageTreeRow,
-  TPageTreeTarget,
+  TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
 import type { TPageSiblingEdit } from '@platform/utils/use-page-forest-edit/use-page-forest-edit';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
 
 export type TAddedPagesContext = TPageSiblingEdit & {
-  target: TPageTreeTarget;
-  hasLanguages: boolean;
+  target: TPageTreeViewTarget;
   forest: readonly TPageTreeRow[];
   canAddSubPage: (id: string) => boolean;
   isOpen: (id: string) => boolean;

@@ -8,7 +8,7 @@ import { PageTreeToggle } from '@platform/components/features/content-editor/pag
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type {
   TPageTreeRow,
-  TPageTreeTarget,
+  TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { isPermanentContentType } from '@shinefold/config/content-model';
@@ -18,22 +18,16 @@ import { useState } from 'react';
 
 export type TFixedPageItemProps = {
   row: TPageTreeRow;
-  target: TPageTreeTarget;
-  hasLanguages: boolean;
+  target: TPageTreeViewTarget;
   depth: number;
 };
 
-export const FixedPageItem = ({
-  row,
-  target,
-  hasLanguages,
-  depth,
-}: TFixedPageItemProps) => {
+export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
   const [isOpen, setIsOpen] = useState(false);
   const { id, type, status, children } = row;
-  const { tenantId, listPath, isArchived } = target;
+  const { tenantId, listPath, isArchived, hasLanguages } = target;
   const title = titleOf(row);
   const countKey = `childCounts.${type}`;
   const hasMenu = !isArchived && !isPermanentContentType(type);
@@ -75,7 +69,6 @@ export const FixedPageItem = ({
                 key={child.id}
                 row={child}
                 target={target}
-                hasLanguages={hasLanguages}
                 depth={depth + 1}
               />
             ))}

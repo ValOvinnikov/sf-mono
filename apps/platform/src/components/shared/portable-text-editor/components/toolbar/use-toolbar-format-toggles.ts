@@ -21,6 +21,7 @@ export type TToolbarToggle = {
 type TToolbarFormatToggleSource = {
   decorators: readonly TToolbarDecorator[];
   lists: readonly TToolbarList[];
+  isLongForm: boolean;
   isPhoneLayout: boolean;
 };
 
@@ -29,6 +30,7 @@ const isInMoreMenu = ({ isInMoreMenu }: TToolbarToggle) => isInMoreMenu;
 export const useToolbarFormatToggles = ({
   decorators,
   lists,
+  isLongForm,
   isPhoneLayout,
 }: TToolbarFormatToggleSource) => {
   const t = useTranslations('portableTextEditorToolbar');
@@ -52,13 +54,20 @@ export const useToolbarFormatToggles = ({
       entry.isInMoreMenu || (isPhoneLayout && entry.isInPhoneMoreMenu),
     onToggle: () => toggleDecorator(entry.decorator),
   }));
-  const listToggles = lists.map(({ listItem, labelKey }): TToolbarToggle => ({
-    key: listItem,
-    label: t(labelKey),
-    isActive: activeLists.includes(listItem),
-    isInMoreMenu: isPhoneLayout,
-    onToggle: () => toggleListItem(listItem),
-  }));
+  const listToggles = lists.map((entry): TToolbarToggle => {
+    const isInMore =
+      isPhoneLayout || (isLongForm && entry.isInLongFormMoreMenu);
+
+    return {
+      key: entry.listItem,
+      label: t(
+        isLongForm && !isInMore ? entry.longFormRowLabelKey : entry.labelKey,
+      ),
+      isActive: activeLists.includes(entry.listItem),
+      isInMoreMenu: isInMore,
+      onToggle: () => toggleListItem(entry.listItem),
+    };
+  });
   const [moreMarks, rowMarks] = partition(markToggles, isInMoreMenu);
   const [moreLists, rowLists] = partition(listToggles, isInMoreMenu);
 

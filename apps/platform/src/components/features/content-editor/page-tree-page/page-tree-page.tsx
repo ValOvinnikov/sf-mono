@@ -4,6 +4,7 @@ import type { TTenantMembershipContext } from '@platform/server/auth/require-ten
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { loadPageTree } from '@platform/server/content-editor/load-page-tree';
 import type { TSearchParam } from '@shinefold/config/types';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 
 export type TPageTreePageProps = {
   context: TTenantMembershipContext;
@@ -27,6 +28,7 @@ export const PageTreePage = async ({
           tenantId: tenant.id,
           listPath,
           isArchived: tenant.isArchived,
+          hasLanguages: hasArrayGotMultipleItems(languageState.offered),
         }}
         tree={tree}
       />

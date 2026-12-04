@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Vet",
     "italic": "Cursief",
-    "heading": "Kop",
+    "headingToggle": "Kop",
     "paragraph": "Alinea",
     "heading2": "Kop 2",
     "heading3": "Kop 3",
@@ -1428,6 +1428,7 @@
     "quote": "Citaat",
     "textStyle": "Tekststijl",
     "bulletList": "Opsommingslijst",
+    "listToggle": "Lijst",
     "numberedList": "Genummerde lijst",
     "link": "Link",
     "removeLink": "Link verwijderen",
@@ -3139,7 +3140,8 @@
     "failed": "De uitnodiging aan {email} kon niet worden verstuurd — probeer het opnieuw."
   },
   "contentEditor": {
-    "moreTitle": "Meer content",
+    "moreTitle": "Meer",
+    "moreDescription": "De rest van de content van je site, en wat je hebt verwijderd.",
     "sections": {
       "posts": {
         "name": "Berichten",
@@ -3403,6 +3405,12 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "bodyImage": {
+            "name": "Afbeelding",
+            "hint": "Uit Media, of upload",
+            "altText": "Alternatieve tekst: {alt}",
+            "noAltText": "Geen alternatieve tekst"
+          },
           "code": {
             "name": "Codeblok",
             "hint": "Met een taal en bestandsnaam",
@@ -3589,7 +3597,7 @@
     "columnDeleted": "Verwijderd",
     "columnKeptFor": "Bewaard",
     "columnActions": "Acties",
-    "deletedBy": "Door {name}, {time}",
+    "deletedBy": "Door {name}",
     "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
     "phoneDeleted": "Verwijderd op {time}",
     "phoneDeletedBy": "Verwijderd door {name}, {time}",
@@ -3606,6 +3614,7 @@
     "deleteForeverItem": "{title} definitief verwijderen",
     "deleteForeverTitle": "‘{title}’ definitief verwijderen?",
     "emptyTitle": "{count, plural, one {# item} other {# items}} definitief verwijderen?",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
     "cannotUndo": "Dit kan niet ongedaan worden gemaakt.",
     "restoredToast": "Teruggezet.",
     "deletedForeverToast": "Definitief verwijderd.",
@@ -3616,7 +3625,7 @@
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
-    "generateFrom": "Genereren uit {source}",
+    "generateFrom": "Genereren uit {lowerSource}",
     "dateLabel": "Datum",
     "timeLabel": "Tijd",
     "clear": "Wissen",
@@ -3629,6 +3638,9 @@
     "reference": {
       "choose": "{type} kiezen",
       "add": "{type} toevoegen",
+      "addOne": {
+        "blog_tag": "Een tag toevoegen"
+      },
       "remove": "{title} verwijderen",
       "removeDeleted": "Verwijderd item weghalen",
       "clear": "Wissen",
@@ -4063,7 +4075,23 @@
       }
     },
     "bodyImage": {
-      "title": "Afbeelding"
+      "title": "Afbeelding",
+      "fields": {
+        "alt": {
+          "label": "Alternatieve tekst",
+          "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        },
+        "layout": {
+          "label": "Indeling",
+          "help": "Hoe de afbeelding in de tekst staat. Laat leeg om haar in de tekst te tonen.",
+          "options": {
+            "INLINE": "In de tekst",
+            "FULL_BLEED": "Volle breedte",
+            "FLOAT_LEFT": "Links zwevend",
+            "FLOAT_RIGHT": "Rechts zwevend"
+          }
+        }
+      }
     },
     "code": {
       "title": "Codeblok",
@@ -4268,7 +4296,7 @@
           "help": "Staat boven aan het bericht en wordt getoond als het wordt gedeeld."
         },
         "content": {
-          "label": "Inhoud",
+          "label": "Tekst",
           "help": "De tekst van het bericht."
         },
         "featured": {
@@ -4712,8 +4740,8 @@
     "groupsLabel": "Velden om te tonen",
     "rules": {
       "REQUIRED": "Vul dit in.",
-      "MIN": "Hier zijn er minstens {limit} nodig.",
-      "MAX": "Hier zijn er maximaal {limit} toegestaan.",
+      "MIN": "{measure, select, TEXT {Hier zijn er minstens {limit, plural, one {# teken} other {# tekens}} nodig.} ITEMS {Hier zijn er minstens {limit, plural, one {# item} other {# items}} nodig.} other {Hier zijn er minstens {limit} nodig.}}",
+      "MAX": "{measure, select, TEXT {Hier zijn er maximaal {limit, plural, one {# teken} other {# tekens}} toegestaan.} ITEMS {Hier zijn er maximaal {limit, plural, one {# item} other {# items}} toegestaan.} other {Hier zijn er maximaal {limit} toegestaan.}}",
       "MAX_LENGTH": "Gebruik maximaal {limit} tekens.",
       "UNIQUE": "Verwijder het dubbele item.",
       "INTEGER": "Vul een heel getal in.",
@@ -6852,7 +6880,10 @@
     "addHint": "Enter voegt haar toe als concept. Plak een lijst om er meerdere toe te voegen.",
     "newPageIn": "Nieuwe pagina in {title}",
     "newChapter": "Nieuw hoofdstuk",
-    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen."
+    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen.",
+    "moveToChapter": "Naar hoofdstuk verplaatsen…",
+    "moveToChapterLabel": "Hoofdstukken waarnaar je {title} kunt verplaatsen",
+    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

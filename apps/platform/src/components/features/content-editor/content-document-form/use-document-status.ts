@@ -14,19 +14,47 @@ type TLoadedDocumentStatus = {
   publishedAt?: Date;
 };
 
+type TDraftSave = {
+  savedAt: TMaybeUndefined<Date>;
+  matchesPublished: boolean;
+};
+
+const statusAfterSave = (
+  status: TContentDocumentStatus,
+  matchesPublished: boolean,
+  publishedAt: TMaybeUndefined<Date>,
+) => {
+  if (matchesPublished) {
+    return status === CONTENT_DOCUMENT_STATUS.CHANGED
+      ? contentDocumentStatus({
+          hasDraft: false,
+          hasPublished: true,
+          publishedAt,
+        })
+      : status;
+  }
+
+  return isLiveContentStatus(status) ? CONTENT_DOCUMENT_STATUS.CHANGED : status;
+};
+
 export const useDocumentStatus = (
   loaded: TLoadedDocumentStatus,
-  savedAt: TMaybeUndefined<Date>,
+  { savedAt, matchesPublished }: TDraftSave,
 ) => {
   const [status, setStatus] = useState(loaded.status);
   const [publishedAt, setPublishedAt] = useState(loaded.publishedAt);
   const [publishCount, setPublishCount] = useState(0);
+  const [seenSavedAt, setSeenSavedAt] = useState(savedAt);
+
+  if (savedAt !== seenSavedAt) {
+    setSeenSavedAt(savedAt);
+    if (savedAt) {
+      setStatus(statusAfterSave(status, matchesPublished, publishedAt));
+    }
+  }
 
   return {
-    status:
-      savedAt && isLiveContentStatus(status)
-        ? CONTENT_DOCUMENT_STATUS.CHANGED
-        : status,
+    status,
     publishedAt,
     publishCount,
     markPublished: (at?: Date) => {

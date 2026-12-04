@@ -1,31 +1,20 @@
 import { FixedPageItem } from '@platform/components/features/content-editor/page-tree-view/components/fixed-page-item/fixed-page-item';
 import type {
   TPageTreeRow,
-  TPageTreeTarget,
+  TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
 
 import { pageTreeListVariants } from './fixed-pages-variants';
 
 export type TFixedPagesProps = {
   rows: readonly TPageTreeRow[];
-  target: TPageTreeTarget;
-  hasLanguages: boolean;
+  target: TPageTreeViewTarget;
 };
 
-export const FixedPages = ({
-  rows,
-  target,
-  hasLanguages,
-}: TFixedPagesProps) => (
+export const FixedPages = ({ rows, target }: TFixedPagesProps) => (
   <ul className={pageTreeListVariants()}>
     {rows.map((row) => (
-      <FixedPageItem
-        key={row.id}
-        row={row}
-        target={target}
-        hasLanguages={hasLanguages}
-        depth={0}
-      />
+      <FixedPageItem key={row.id} row={row} target={target} depth={0} />
     ))}
   </ul>
 );

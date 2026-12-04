@@ -10,10 +10,8 @@ import type {
   TLibraryModule,
   TListLibraryModules,
 } from '@platform/server/content/list-library-modules-action';
-import {
-  MOCK_CONTENT_DOCUMENT_ID,
-  mockSaveContentDraft,
-} from '@platform/testing/content-editor/fixtures';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
+import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';

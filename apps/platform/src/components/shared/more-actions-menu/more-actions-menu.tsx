@@ -9,16 +9,21 @@ import {
 import { ICONS } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { IWithClassName } from '@shinefold/config/types';
+import type { Ref } from 'react';
 
 type TMoreActionsMenuProps = IWithChildren &
   IWithClassName & {
     label: string;
+    isInBar?: boolean;
     triggerId?: string;
+    triggerRef?: Ref<HTMLButtonElement>;
   };
 
 export const MoreActionsMenu = ({
   label,
+  isInBar,
   triggerId,
+  triggerRef,
   children,
   className,
 }: TMoreActionsMenuProps) => {
@@ -29,9 +34,10 @@ export const MoreActionsMenu = ({
       <IconSoloControl
         ariaLabel={label}
         tooltip={label}
-        icon={ICONS.MORE}
+        icon={isInBar ? ICONS.MORE_VERTICAL : ICONS.MORE}
         isTooltipEndAligned={true}
-        control={<Menu.Trigger id={triggerId} />}
+        isInBar={isInBar}
+        control={<Menu.Trigger id={triggerId} ref={triggerRef} />}
         className={className}
       />
       <Menu.Portal>

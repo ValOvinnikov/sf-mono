@@ -47,5 +47,6 @@ export default async function DashboardContentListPage({
     query: parseContentListQuery(search),
     language: search.language,
     trashPath: adminRoutes.dashboardContent(CONTENT_SECTION.TRASH),
+    morePath: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
   });
 }

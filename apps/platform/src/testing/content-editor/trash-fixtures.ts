@@ -19,7 +19,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 const trashFaker = createMockFaker(8418);
 
 const MOCK_TRASH_KIND = trashFaker.lorem.word();
-const MOCK_TRASH_DELETED_BY = trashFaker.person.fullName();
+export const MOCK_TRASH_DELETED_BY = trashFaker.person.fullName();
 const MOCK_TRASH_DELETED_AT = trashFaker.date.past();
 export const MOCK_TRASH_DAYS_LEFT = trashFaker.number.int({
   min: CONTENT_TRASH_WARNING_DAYS + 1,

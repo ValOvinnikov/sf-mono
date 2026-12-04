@@ -15,7 +15,7 @@ import {
   MOCK_SECOND_ADDED_PAGE_TITLE,
   mockPageHref,
   mockPageTreeRow,
-  mockPageTreeTarget,
+  mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -68,12 +68,11 @@ const MOCK_TOPICS_TITLE = t('fixedTitles.page_topicIndex');
 const MOCK_NEW_PAGE = tEditor('sections.pages.newAction');
 
 const setup = customRender(PageTreeView, {
-  target: mockPageTreeTarget(),
+  target: mockPageTreeViewTarget(),
   tree: {
     site: [MOCK_TOPIC_INDEX],
     added: [MOCK_ABOUT, MOCK_CONTACT],
     legal: [MOCK_COOKIES],
-    isMultilingual: true,
   },
 });
 
@@ -213,7 +212,7 @@ describe(`<${PageTreeView.name}/>`, () => {
   });
 
   it('offers no reordering or new page on an archived site', () => {
-    setup({ target: mockPageTreeTarget({ isArchived: true }) });
+    setup({ target: mockPageTreeViewTarget({ isArchived: true }) });
 
     const grip = screen.queryByRole('button', {
       name: tRows('reorder', { title: MOCK_ADDED_PAGE_TITLE }),
@@ -233,7 +232,6 @@ describe(`<${PageTreeView.name}/>`, () => {
           site: [],
           added: [MOCK_GUIDE],
           legal: [],
-          isMultilingual: true,
         },
       });
     });
@@ -272,7 +270,6 @@ describe(`<${PageTreeView.name}/>`, () => {
           MOCK_CONTACT,
         ],
         legal: [],
-        isMultilingual: true,
       },
     });
     const samples = screen.getAllByText(tList('sample'));
@@ -282,12 +279,7 @@ describe(`<${PageTreeView.name}/>`, () => {
 
   it('leaves out the Languages column on a site with one language', () => {
     setup({
-      tree: {
-        site: [MOCK_TOPIC_INDEX],
-        added: [MOCK_ABOUT],
-        legal: [MOCK_COOKIES],
-        isMultilingual: false,
-      },
+      target: mockPageTreeViewTarget({ hasLanguages: false }),
     });
     const languages = screen.queryAllByText(tList('columnLanguages'));
 

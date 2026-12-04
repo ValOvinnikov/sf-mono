@@ -1,3 +1,4 @@
+import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
 import {
   CONTENT_DOCUMENT_STATUS,
@@ -38,6 +39,7 @@ import {
   act,
   customRender,
   screen,
+  waitFor,
   within,
 } from '@platform/testing/custom-render';
 import {
@@ -92,6 +94,7 @@ const tEditor = makeEnTranslator('contentEditor');
 const tPreview = makeEnTranslator('contentPreview');
 const tLanguage = makeEnTranslator('languageNames');
 const tRows = makeEnTranslator('sortableRows');
+const tList = makeEnTranslator('contentList');
 const MOCK_CHAPTER_TITLE = guideFaker.lorem.words(2);
 const MOCK_SECOND_CHAPTER_TITLE = guideFaker.lorem.words(3);
 const MOCK_SECOND_PAGE_TITLE = guideFaker.lorem.words(4);
@@ -188,6 +191,27 @@ const openAddRow = async (user: UserEvent, name: string, inputName: string) => {
 const sidebarRow = (title: string) =>
   sidebar().getByRole('button', { name: new RegExp(`^${title}`) });
 
+const rowMenuButton = (title: string) =>
+  sidebar().queryByRole('button', {
+    name: tList('rowActionsLabel', { title }),
+  });
+
+const openRowMenu = async (user: UserEvent, title: string) => {
+  const opener = sidebar().getByRole('button', {
+    name: tList('rowActionsLabel', { title }),
+  });
+  await user.click(opener);
+  return screen.findByRole('menuitem', { name: t('moveToChapter') });
+};
+
+const openMoveToChapter = async (user: UserEvent, title: string) => {
+  const moveToChapter = await openRowMenu(user, title);
+  await user.click(moveToChapter);
+  return screen.findByRole('menu', {
+    name: t('moveToChapterLabel', { title }),
+  });
+};
+
 const previewCard = (title: string) =>
   within(screen.getByRole('region', { name: title }));
 
@@ -203,6 +227,7 @@ beforeEach(() => {
     async (_tenantId, _section, _documentId, { revision }) => ({
       outcome: ACTION_OUTCOME.SUCCESS,
       revision: (revision ?? MOCK_CONTENT_REVISION) + 1,
+      matchesPublished: false,
     }),
   );
   vi.mocked(loadGuidePageAction).mockResolvedValue({
@@ -666,6 +691,60 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       });
     });
 
+    describe('with Move to chapter open on a page', () => {
+      let chapters: HTMLElement;
+
+      beforeEach(async () => {
+        chapters = await openMoveToChapter(user, MOCK_SUB_PAGE_TITLE);
+      });
+
+      it('moves the page into the chosen chapter', async () => {
+        const chapter = screen.getByRole('menuitem', {
+          name: MOCK_SECOND_CHAPTER_TITLE,
+        });
+
+        await user.click(chapter);
+
+        expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
+          pageId: MOCK_PAGE.id,
+          parentId: MOCK_SECOND_CHAPTER.id,
+          revision: MOCK_PAGE.revision,
+        });
+      });
+
+      it('lists only the other chapters', () => {
+        const items = within(chapters).getAllByRole('menuitem');
+
+        expect(items).toHaveLength(1);
+        expect(items[0]).toHaveAccessibleName(MOCK_SECOND_CHAPTER_TITLE);
+      });
+    });
+
+    it('moves a page to another chapter with the keyboard alone, keeping focus on it', async () => {
+      act(() => rowMenuButton(MOCK_SECOND_PAGE_TITLE)?.focus());
+      await user.keyboard(USER_EVENT_KEY.ENTER);
+      await screen.findByRole('menuitem', { name: t('moveToChapter') });
+      await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
+      await screen.findByRole('menu', {
+        name: t('moveToChapterLabel', { title: MOCK_SECOND_PAGE_TITLE }),
+      });
+      await user.keyboard(USER_EVENT_KEY.ENTER);
+
+      expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
+        pageId: MOCK_SECOND_PAGE.id,
+        parentId: MOCK_SECOND_CHAPTER.id,
+        revision: MOCK_SECOND_PAGE.revision,
+      });
+      await waitFor(() =>
+        expect(rowMenuButton(MOCK_SECOND_PAGE_TITLE)).toHaveFocus(),
+      );
+    });
+
+    it('offers no row menu on a chapter or the top page', () => {
+      expect(rowMenuButton(MOCK_CHAPTER_TITLE)).not.toBeInTheDocument();
+      expect(rowMenuButton(MOCK_GUIDE_PAGE_TITLE)).not.toBeInTheDocument();
+    });
+
     it('keeps a chapter inside the guide', async () => {
       await pickUpRow(user, MOCK_CHAPTER_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
@@ -686,6 +765,23 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
     expect(grip).not.toBeInTheDocument();
     expect(addChapter).not.toBeInTheDocument();
+    expect(rowMenuButton(MOCK_SUB_PAGE_TITLE)).not.toBeInTheDocument();
+  });
+
+  describe('in a guide with one chapter', () => {
+    let user: UserEvent;
+
+    beforeEach(async () => {
+      user = userEvent.setup();
+      await setup({ guide: { ...MOCK_GUIDE, children: [MOCK_CHAPTER] } });
+    });
+
+    it('shows Move to chapter unavailable, saying why', async () => {
+      const item = await openRowMenu(user, MOCK_SUB_PAGE_TITLE);
+
+      expect(item).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+      expect(item).toHaveAccessibleDescription(t('noOtherChapter'));
+    });
   });
 });
 

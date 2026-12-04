@@ -45,4 +45,12 @@ export const pageTreeLineVariants = tv({
     ],
     columnName: ['sr-only'],
   },
+  variants: {
+    hasLanguages: {
+      false: {
+        status: '@page-tree-columns:col-start-4',
+        actions: '@page-tree-columns:col-start-5',
+      },
+    },
+  },
 });

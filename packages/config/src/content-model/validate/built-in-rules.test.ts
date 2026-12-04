@@ -9,6 +9,7 @@ import {
 import {
   CONTENT_RULE,
   LOCALE_ISO_CODES,
+  RULE_MEASURE,
   URI_SCHEME,
 } from '@shinefold/config/constants';
 
@@ -104,15 +105,20 @@ describe.each([
   const check = builtInRuleChecks[code];
 
   it.each([
-    { case: 'a number', value: under },
-    { case: 'a string length', value: toText(under) },
+    { case: 'a number', value: under, measure: RULE_MEASURE.NUMBER },
+    {
+      case: 'a string length',
+      value: toText(under),
+      measure: RULE_MEASURE.TEXT,
+    },
     {
       case: 'a list length',
       value: Array.from({ length: under }, () => MOCK_TEXT),
+      measure: RULE_MEASURE.ITEMS,
     },
-  ])('reports $case beyond the limit', ({ value }) => {
+  ])('reports $case beyond the limit', ({ value, measure }) => {
     expect(check(MOCK_STRING_FIELD, value, MOCK_LIMIT)).toEqual([
-      MOCK_LIMIT_PARAMS,
+      { params: { limit: MOCK_LIMIT, measure } },
     ]);
   });
 

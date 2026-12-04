@@ -94,6 +94,40 @@ describe(listLibraryModulesAction, () => {
     });
   });
 
+  it('marks the languages a module is missing', async () => {
+    const { EN, NL } = LOCALE_ISO_CODES;
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(mockTenant({ additionalLocales: [NL] })),
+    );
+    listRows.mockResolvedValueOnce([
+      mockContentListRow({
+        id: MOCK_CTA_ID,
+        type: MOCK_CTA_MODULE_TYPE,
+        missingLanguages: [NL],
+      }),
+    ]);
+    vi.mocked(listModuleUses).mockResolvedValueOnce({});
+
+    const result = await listLibraryModulesAction(MOCK_TENANT_ID, [
+      MOCK_CTA_MODULE_TYPE,
+    ]);
+
+    expect(result).toEqual({
+      isLoaded: true,
+      modules: [
+        {
+          id: MOCK_CTA_ID,
+          type: MOCK_CTA_MODULE_TYPE,
+          title: MOCK_LINK_TITLE,
+          status: CONTENT_DOCUMENT_STATUS.DRAFT,
+          languages: [EN, NL],
+          missingLanguages: [NL],
+          useCount: 0,
+        },
+      ],
+    });
+  });
+
   it('reads only module types the plan includes and the features allow', async () => {
     listRows.mockResolvedValueOnce([]);
 

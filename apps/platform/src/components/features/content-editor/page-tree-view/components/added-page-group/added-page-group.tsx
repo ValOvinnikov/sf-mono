@@ -23,7 +23,7 @@ export const AddedPageGroup = ({
   depth,
 }: TAddedPageGroupProps) => {
   const context = useAddedPagesContext();
-  const { target, hasLanguages, canAddSubPage } = context;
+  const { target, canAddSubPage } = context;
   const canEdit = !target.isArchived;
   const isNested = Boolean(parentId);
 
@@ -36,7 +36,7 @@ export const AddedPageGroup = ({
         <PageTreeLine
           row={row}
           depth={depth}
-          hasLanguages={hasLanguages}
+          hasLanguages={target.hasLanguages}
           detail={undefined}
           leading={<span className={pageTreeToggleVariants().spacer()} />}
         />

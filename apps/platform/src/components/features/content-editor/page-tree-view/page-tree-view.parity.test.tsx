@@ -13,7 +13,7 @@ import {
   MOCK_INDEX_PAGE_ADDRESS,
   MOCK_SUB_PAGE_TITLE,
   mockPageTreeRow,
-  mockPageTreeTarget,
+  mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -51,7 +51,6 @@ const MOCK_TREE = {
     mockPageTreeRow({ title: MOCK_GUIDE_PAGE_TITLE, isGuide: true }),
   ],
   legal: [mockPageTreeRow({ type: 'page_cookieStatement' })],
-  isMultilingual: true,
 };
 const COLUMN_NAMES = [
   t('columnPage'),
@@ -98,7 +97,7 @@ const isApart = (a: DOMRect, b: DOMRect) =>
 
 const renderTree = async (device: TPreviewDevice) => {
   await renderScreen(
-    <PageTreeView target={mockPageTreeTarget()} tree={MOCK_TREE} />,
+    <PageTreeView target={mockPageTreeViewTarget()} tree={MOCK_TREE} />,
     device,
   );
   for (const title of [

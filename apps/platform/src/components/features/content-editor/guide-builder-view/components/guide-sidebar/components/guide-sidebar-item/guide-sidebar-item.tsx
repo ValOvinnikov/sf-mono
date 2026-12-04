@@ -1,3 +1,4 @@
+import { GuidePageMenu } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-page-menu/guide-page-menu';
 import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
 import { useGuideSidebarContext } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
 import { usePageSiblingRow } from '@platform/components/features/content-editor/page-sibling-rows';
@@ -6,7 +7,7 @@ import {
   SortableRowMoves,
   type TSortableRowPosition,
 } from '@platform/components/shared/sortable-rows';
-import type { TGuideRowKind } from '@platform/constants/guide';
+import { GUIDE_ROW_KIND, type TGuideRowKind } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -49,6 +50,9 @@ export const GuideSidebarItem = ({
         )}
         {canEdit && (
           <SortableRowMoves id={id} title={title} position={position} />
+        )}
+        {canEdit && kind === GUIDE_ROW_KIND.PAGE && (
+          <GuidePageMenu id={id} title={title} />
         )}
       </div>
       {children}

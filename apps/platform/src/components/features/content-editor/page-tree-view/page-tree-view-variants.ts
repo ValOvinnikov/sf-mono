@@ -5,7 +5,7 @@ export const pageTreeViewVariants = tv({
   variants: {
     hasLanguages: {
       true: '[--page-tree-columns:auto_minmax(0,1fr)_20%_15%_7rem_2.75rem]',
-      false: '[--page-tree-columns:auto_minmax(0,1fr)_20%_0_7rem_2.75rem]',
+      false: '[--page-tree-columns:auto_minmax(0,1fr)_20%_7rem_2.75rem]',
     },
   },
 });

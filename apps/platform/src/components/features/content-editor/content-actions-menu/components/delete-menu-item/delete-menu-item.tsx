@@ -1,8 +1,8 @@
 'use client';
 
-import { Menu } from '@base-ui/react/menu';
 import { useConfirmDialogContext } from '@platform/components/shared/confirm-dialog';
-import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
+import { IconMenuItem } from '@platform/components/shared/icon-menu-item';
+import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 export const DeleteMenuItem = () => {
@@ -10,11 +10,12 @@ export const DeleteMenuItem = () => {
   const { requestOpenChange } = useConfirmDialogContext();
 
   return (
-    <Menu.Item
-      className={menuSurfaceVariants().item()}
+    <IconMenuItem
+      icon={ICONS.TRASH}
+      isDanger={true}
       onClick={() => requestOpenChange(true)}
     >
       {t('deleteButton')}
-    </Menu.Item>
+    </IconMenuItem>
   );
 };

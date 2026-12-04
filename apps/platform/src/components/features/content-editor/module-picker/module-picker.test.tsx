@@ -17,7 +17,11 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { CAPABILITY, MODULE_PACK } from '@shinefold/config/constants';
+import {
+  CAPABILITY,
+  LOCALE_ISO_CODES,
+  MODULE_PACK,
+} from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
@@ -34,6 +38,8 @@ vi.mock('@platform/i18n/base-navigation');
 const pickerFaker = createMockFaker(8482);
 const t = makeEnTranslator('modulePicker');
 const tTabs = makeEnTranslator('viewTabs');
+const tList = makeEnTranslator('contentList');
+const tLanguage = makeEnTranslator('languageNames');
 const MOCK_PAGE_TITLE = pickerFaker.lorem.words(2);
 const MOCK_NEWSLETTER_MODULE_TYPE = 'module_newsletter';
 const FAQ_NAME = messages.contentModel.module_faq.title;
@@ -44,7 +50,12 @@ const MOCK_ACCEPTED_TYPES = [
   MOCK_NEWSLETTER_MODULE_TYPE,
 ];
 const MOCK_LIBRARY_TITLE = pickerFaker.lorem.words(3);
-const MOCK_LIBRARY_MODULE = mockLibraryModule({ title: MOCK_LIBRARY_TITLE });
+const { EN, NL } = LOCALE_ISO_CODES;
+const MOCK_LIBRARY_MODULE = mockLibraryModule({
+  title: MOCK_LIBRARY_TITLE,
+  languages: [EN, NL],
+  missingLanguages: [NL],
+});
 const MOCK_PLACED_MODULE = mockLibraryModule();
 const MOCK_ERROR = new Error(pickerFaker.lorem.sentence());
 const MOCK_SHARED_WORD = pickerFaker.string.alpha(10);
@@ -218,6 +229,14 @@ describe(`<${ModulePicker.name}/>`, () => {
       });
 
       expect(placed).not.toBeInTheDocument();
+    });
+
+    it('marks a language a module is missing', () => {
+      const missing = screen.getByText(
+        tList('languageMissing', { language: tLanguage(NL) }),
+      );
+
+      expect(missing).toBeVisible();
     });
 
     it('adds the chosen module without creating a copy', async () => {

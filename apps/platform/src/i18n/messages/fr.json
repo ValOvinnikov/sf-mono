@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Gras",
     "italic": "Italique",
-    "heading": "Titre",
+    "headingToggle": "Titre",
     "paragraph": "Paragraphe",
     "heading2": "Titre 2",
     "heading3": "Titre 3",
@@ -1428,6 +1428,7 @@
     "quote": "Citation",
     "textStyle": "Style de texte",
     "bulletList": "Liste à puces",
+    "listToggle": "Liste",
     "numberedList": "Liste numérotée",
     "link": "Lien",
     "removeLink": "Supprimer le lien",
@@ -3139,7 +3140,8 @@
     "failed": "Impossible d’envoyer l’invitation à {email} — réessayez."
   },
   "contentEditor": {
-    "moreTitle": "Plus de contenu",
+    "moreTitle": "Plus",
+    "moreDescription": "Le reste du contenu de votre site, et ce que vous avez supprimé.",
     "sections": {
       "posts": {
         "name": "Articles",
@@ -3403,6 +3405,12 @@
         "movedDown": "{kind} descendu.",
         "removed": "{kind} retiré.",
         "kinds": {
+          "bodyImage": {
+            "name": "Image",
+            "hint": "Depuis les médias, ou à téléverser",
+            "altText": "Texte alternatif : {alt}",
+            "noAltText": "Aucun texte alternatif"
+          },
           "code": {
             "name": "Bloc de code",
             "hint": "Avec un langage et un nom de fichier",
@@ -3589,7 +3597,7 @@
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",
-    "deletedBy": "Par {name}, {time}",
+    "deletedBy": "Par {name}",
     "keptFor": "{days, plural, one {encore # jour} other {encore # jours}}",
     "phoneDeleted": "Supprimé le {time}",
     "phoneDeletedBy": "Supprimé par {name}, {time}",
@@ -3606,6 +3614,7 @@
     "deleteForeverItem": "Supprimer {title} définitivement",
     "deleteForeverTitle": "Supprimer « {title} » définitivement ?",
     "emptyTitle": "Supprimer {count, plural, one {# élément} other {# éléments}} définitivement ?",
+    "itemCount": "{count, plural, one {# élément} other {# éléments}}",
     "cannotUndo": "Cette action est irréversible.",
     "restoredToast": "Restauré.",
     "deletedForeverToast": "Supprimé définitivement.",
@@ -3616,7 +3625,7 @@
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
-    "generateFrom": "Générer à partir de {source}",
+    "generateFrom": "Générer à partir de {lowerSource}",
     "dateLabel": "Date",
     "timeLabel": "Heure",
     "clear": "Effacer",
@@ -3629,6 +3638,9 @@
     "reference": {
       "choose": "Choisir : {type}",
       "add": "Ajouter : {type}",
+      "addOne": {
+        "blog_tag": "Ajouter un mot-clé"
+      },
       "remove": "Retirer {title}",
       "removeDeleted": "Retirer l’élément supprimé",
       "clear": "Effacer",
@@ -4063,7 +4075,23 @@
       }
     },
     "bodyImage": {
-      "title": "Image"
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Texte alternatif",
+          "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        },
+        "layout": {
+          "label": "Mise en page",
+          "help": "La place de l’image dans le texte. Laissez vide pour l’afficher dans le texte.",
+          "options": {
+            "INLINE": "Dans le texte",
+            "FULL_BLEED": "Pleine largeur",
+            "FLOAT_LEFT": "Flottante à gauche",
+            "FLOAT_RIGHT": "Flottante à droite"
+          }
+        }
+      }
     },
     "code": {
       "title": "Bloc de code",
@@ -4268,7 +4296,7 @@
           "help": "Affichée en haut de l’article et lorsqu’il est partagé."
         },
         "content": {
-          "label": "Contenu",
+          "label": "Texte",
           "help": "Le corps de l’article."
         },
         "featured": {
@@ -4712,8 +4740,8 @@
     "groupsLabel": "Champs à afficher",
     "rules": {
       "REQUIRED": "Remplissez ce champ.",
-      "MIN": "Il en faut au moins {limit}.",
-      "MAX": "{limit} au maximum.",
+      "MIN": "{measure, select, TEXT {Il en faut au moins {limit, plural, one {# caractère} other {# caractères}}.} ITEMS {Il en faut au moins {limit, plural, one {# élément} other {# éléments}}.} other {Il en faut au moins {limit}.}}",
+      "MAX": "{measure, select, TEXT {{limit, plural, one {# caractère} other {# caractères}} au maximum.} ITEMS {{limit, plural, one {# élément} other {# éléments}} au maximum.} other {{limit} au maximum.}}",
       "MAX_LENGTH": "{limit} caractères au maximum.",
       "UNIQUE": "Supprimez le doublon.",
       "INTEGER": "Saisissez un nombre entier.",
@@ -6852,7 +6880,10 @@
     "addHint": "Entrée l’ajoute comme brouillon. Collez une liste pour en ajouter plusieurs.",
     "newPageIn": "Nouvelle page dans {title}",
     "newChapter": "Nouveau chapitre",
-    "tooManyPages": "Vous pouvez ajouter jusqu’à {count} pages à la fois."
+    "tooManyPages": "Vous pouvez ajouter jusqu’à {count} pages à la fois.",
+    "moveToChapter": "Déplacer vers le chapitre…",
+    "moveToChapterLabel": "Chapitres où déplacer {title}",
+    "noOtherChapter": "Ajoutez un autre chapitre pour déplacer des pages entre eux."
   },
   "postEditor": {
     "editPost": "Modifier l’article",

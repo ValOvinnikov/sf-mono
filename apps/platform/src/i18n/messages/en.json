@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Bold",
     "italic": "Italic",
-    "heading": "Heading",
+    "headingToggle": "Heading",
     "paragraph": "Paragraph",
     "heading2": "Heading 2",
     "heading3": "Heading 3",
@@ -1428,6 +1428,7 @@
     "quote": "Quote",
     "textStyle": "Text style",
     "bulletList": "Bullet list",
+    "listToggle": "List",
     "numberedList": "Numbered list",
     "link": "Link",
     "removeLink": "Remove link",
@@ -3139,7 +3140,8 @@
     "failed": "Couldn't send the invite to {email} — try again."
   },
   "contentEditor": {
-    "moreTitle": "More content",
+    "moreTitle": "More",
+    "moreDescription": "The rest of your site's content, and what you deleted.",
     "sections": {
       "posts": {
         "name": "Posts",
@@ -3216,7 +3218,7 @@
         "description": "Deleted items, kept for 30 days."
       }
     },
-    "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {type}}}",
+    "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {typeInSentence}}}",
     "status": {
       "DRAFT": "Draft",
       "PUBLISHED": "Published",
@@ -3403,6 +3405,12 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "bodyImage": {
+            "name": "Image",
+            "hint": "From Media, or upload",
+            "altText": "Alt text: {alt}",
+            "noAltText": "No alt text"
+          },
           "code": {
             "name": "Code block",
             "hint": "With a language and filename",
@@ -3589,7 +3597,7 @@
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",
-    "deletedBy": "By {name}, {time}",
+    "deletedBy": "By {name}",
     "keptFor": "{days, plural, one {# more day} other {# more days}}",
     "phoneDeleted": "Deleted {time}",
     "phoneDeletedBy": "Deleted by {name}, {time}",
@@ -3606,6 +3614,7 @@
     "deleteForeverItem": "Delete {title} forever",
     "deleteForeverTitle": "Delete “{title}” for good?",
     "emptyTitle": "Delete {count, plural, one {# item} other {# items}} for good?",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
     "cannotUndo": "This can’t be undone.",
     "restoredToast": "Restored.",
     "deletedForeverToast": "Deleted for good.",
@@ -3616,7 +3625,7 @@
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
-    "generateFrom": "Generate from {source}",
+    "generateFrom": "Generate from {lowerSource}",
     "dateLabel": "Date",
     "timeLabel": "Time",
     "clear": "Clear",
@@ -3629,6 +3638,9 @@
     "reference": {
       "choose": "Choose {type}",
       "add": "Add {type}",
+      "addOne": {
+        "blog_tag": "Add a tag"
+      },
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
@@ -4063,7 +4075,23 @@
       }
     },
     "bodyImage": {
-      "title": "Image"
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Alternative text",
+          "help": "Describe the image for screen readers and search engines."
+        },
+        "layout": {
+          "label": "Layout",
+          "help": "How the image is positioned in the text. Leave it empty to show it inline.",
+          "options": {
+            "INLINE": "Inline",
+            "FULL_BLEED": "Full bleed",
+            "FLOAT_LEFT": "Float left",
+            "FLOAT_RIGHT": "Float right"
+          }
+        }
+      }
     },
     "code": {
       "title": "Code block",
@@ -4268,7 +4296,7 @@
           "help": "Shown at the top of the post and when it’s shared."
         },
         "content": {
-          "label": "Content",
+          "label": "Text",
           "help": "The body of the post."
         },
         "featured": {
@@ -4712,8 +4740,8 @@
     "groupsLabel": "Fields to show",
     "rules": {
       "REQUIRED": "Fill this in.",
-      "MIN": "This needs at least {limit}.",
-      "MAX": "This can have at most {limit}.",
+      "MIN": "{measure, select, TEXT {This needs at least {limit, plural, one {# character} other {# characters}}.} ITEMS {This needs at least {limit, plural, one {# item} other {# items}}.} other {This needs at least {limit}.}}",
+      "MAX": "{measure, select, TEXT {This can have at most {limit, plural, one {# character} other {# characters}}.} ITEMS {This can have at most {limit, plural, one {# item} other {# items}}.} other {This can have at most {limit}.}}",
       "MAX_LENGTH": "Keep this to {limit} characters or fewer.",
       "UNIQUE": "Remove the duplicate.",
       "INTEGER": "Enter a whole number.",
@@ -6852,7 +6880,10 @@
     "addHint": "Enter adds it as a draft. Paste a list to add several.",
     "newPageIn": "New page in {title}",
     "newChapter": "New chapter",
-    "tooManyPages": "You can add up to {count} pages at once."
+    "tooManyPages": "You can add up to {count} pages at once.",
+    "moveToChapter": "Move to chapter…",
+    "moveToChapterLabel": "Chapters to move {title} to",
+    "noOtherChapter": "Add another chapter to move pages between them."
   },
   "postEditor": {
     "editPost": "Edit post",

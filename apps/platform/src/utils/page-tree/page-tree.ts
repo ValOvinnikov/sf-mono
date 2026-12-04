@@ -16,7 +16,6 @@ import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { pageHref } from '@shinefold/config/routes';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
-import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { groupBy, indexBy, mapToObj, sortBy } from 'remeda';
 
 export type TPageTreeRow = {
@@ -38,7 +37,6 @@ export type TPageTree = {
   site: TPageTreeRow[];
   added: TPageTreeRow[];
   legal: TPageTreeRow[];
-  isMultilingual: boolean;
 };
 
 type TFixedRow = { type: string; childType?: string };
@@ -117,7 +115,6 @@ export const buildPageTree = (
       orderRanks,
     ),
     legal: fixedRows(LEGAL_ROWS),
-    isMultilingual: hasArrayGotMultipleItems(contentLanguages.languages),
   };
 };
 
@@ -126,3 +123,5 @@ export type TPageTreeTarget = {
   listPath: string;
   isArchived: boolean;
 };
+
+export type TPageTreeViewTarget = TPageTreeTarget & { hasLanguages: boolean };
