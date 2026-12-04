@@ -10950,6 +10950,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.post_test_send_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_TEST_SEND_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.post_summary_write_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED",

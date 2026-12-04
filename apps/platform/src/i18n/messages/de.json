@@ -6842,7 +6842,15 @@
     "confirmTitle": "Diesen Beitrag an {count, plural, one {# Abonnenten} other {# Abonnenten}} senden?",
     "confirmBody": "Das verbraucht {count, number} der {left, number} E-Mails, die diesen Monat noch übrig sind. Er wird einmal gesendet und kann nicht erneut gesendet werden.",
     "startedToast": "Wird an {count, plural, one {# Abonnenten} other {# Abonnenten}} gesendet.",
-    "refusedToast": "Dieser Beitrag kann gerade nicht gesendet werden."
+    "refusedToast": "Dieser Beitrag kann gerade nicht gesendet werden.",
+    "test": {
+      "send": "Test an mich senden",
+      "sending": "Wird gesendet…",
+      "needsTitleAndAddress": "Gib dem Beitrag zuerst einen Titel und eine Adresse.",
+      "sentToast": "Test an {email} gesendet – nur du hast ihn bekommen.",
+      "rateLimitedToast": "Du hast vorerst die maximale Anzahl an Tests gesendet. Versuch es um {time} noch einmal.",
+      "failedToast": "Der Test konnte nicht gesendet werden. Versuch es in einer Minute noch einmal."
+    }
   },
   "inPlaceDocument": {
     "loading": "Wird geöffnet…",

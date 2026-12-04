@@ -12,6 +12,7 @@ import {
 import {
   MOCK_CONTENT_REVISION,
   MOCK_POST_PREFIX,
+  MOCK_POST_ADDRESS,
   MOCK_POST_SLUG,
   mockPostDocument,
   mockPublishContent,
@@ -21,7 +22,7 @@ import {
   MOCK_POST_PREVIEW_HREF,
   mockPostEditorViewProps,
 } from '@platform/testing/content-editor/post-editor-view-fixtures';
-import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
+import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   act,
@@ -55,7 +56,7 @@ const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 const setup = (
   document: TContentDocument = mockPostDocument(),
   actions: Partial<TEditorDocumentActions> = {},
-  newsletter = mockUnsettledPostNewsletterActions(),
+  newsletter = mockUnsettledPostNewsletterSetup(),
 ) =>
   renderView({
     loaded: mockContentEditorDocument({
@@ -213,7 +214,7 @@ describe(`<${PostEditorView.name}/>`, () => {
   });
 
   it('reads the post’s send status again once it is published', async () => {
-    const newsletter = mockUnsettledPostNewsletterActions();
+    const newsletter = mockUnsettledPostNewsletterSetup();
     setup(mockPostDocument(), {}, newsletter);
     const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
 
@@ -233,15 +234,16 @@ describe(`<${PostEditorView.name}/>`, () => {
   });
 
   it('shows the full web address and a reading time that follows the body', () => {
-    setup({
-      ...mockPostDocument(),
-      [POST_FIELD.SLUG]: { _type: POST_FIELD.SLUG, current: MOCK_POST_SLUG },
-      [POST_FIELD.CONTENT]: [
-        mockTextBlock({
-          text: postEditorFaker.lorem.words(MOCK_BODY_WORD_COUNT),
-        }),
-      ],
-    });
+    setup(
+      mockPostDocument({
+        [POST_FIELD.SLUG]: MOCK_POST_ADDRESS,
+        [POST_FIELD.CONTENT]: [
+          mockTextBlock({
+            text: postEditorFaker.lorem.words(MOCK_BODY_WORD_COUNT),
+          }),
+        ],
+      }),
+    );
 
     const postPanel = screen.getByRole('tabpanel', {
       name: messages.viewTabs.postTab,

@@ -3,7 +3,10 @@ import { requireContentEditor } from '@platform/server/auth/require-content-edit
 import { readPostSendRequest } from '@platform/server/newsletter-post-send/read-post-send-request';
 import { startNewsletterPostSendNow } from '@platform/server/newsletter-post-send/start-newsletter-post-send-now';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
-import { mockPostSendRequest } from '@platform/testing/content-editor/post-newsletter-fixtures';
+import {
+  MOCK_SEND_ERROR,
+  mockPostSendRequest,
+} from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
@@ -28,7 +31,6 @@ vi.mock('@platform/server/newsletter-post-send/read-post-send-request');
 vi.mock('@platform/server/newsletter-post-send/start-newsletter-post-send-now');
 
 const MOCK_REQUEST = mockPostSendRequest();
-const MOCK_SEND_ERROR = new Error('send failed');
 
 const refused = (reason: TNewsletterSendNowRefusal) => ({
   outcome: ACTION_OUTCOME.REFUSED,

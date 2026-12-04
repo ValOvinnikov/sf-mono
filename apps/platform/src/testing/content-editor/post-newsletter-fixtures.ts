@@ -1,7 +1,9 @@
-import type { TPostNewsletterActions } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
+import type { TPostNewsletterSetup } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import type { TReadPostSendStatus } from '@platform/server/content/read-post-send-status-action';
 import type { TSendPostNow } from '@platform/server/content/send-post-now-action';
+import type { TSendPostTest } from '@platform/server/content/send-post-test-action';
 import type { TNewsletterPostSendRequest } from '@platform/server/newsletter-post-send/read-newsletter-post-send';
+import { MOCK_SIGN_IN_EMAIL } from '@platform/testing/auth/fixtures';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { makeEnMarkupLine } from '@platform/testing/en-translator';
 import {
@@ -11,6 +13,8 @@ import {
 import { mockNewsletterPostSendStatus } from '@shinefold/config/testing/newsletter-post-send-status';
 
 export const newsletterLine = makeEnMarkupLine('postNewsletter');
+
+export const MOCK_SEND_ERROR = new Error('send failed');
 
 export const mockPostSendRequest = (
   overrides: Partial<TNewsletterPostSendRequest> = {},
@@ -27,15 +31,26 @@ export const mockReadPostSendStatus = (
 const mockSendPostNow = () =>
   vi.fn<TSendPostNow>().mockResolvedValue({ outcome: ACTION_OUTCOME.SUCCESS });
 
-export const mockUnsettledPostNewsletterActions =
-  (): TPostNewsletterActions => ({
-    readStatus: vi.fn<TReadPostSendStatus>(() => new Promise(() => {})),
-    sendNow: mockSendPostNow(),
+const mockSendPostTest = () =>
+  vi.fn<TSendPostTest>().mockResolvedValue({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    recipient: MOCK_SIGN_IN_EMAIL,
   });
 
-export const mockPostNewsletterActions = (
+export const mockUnsettledPostNewsletterSetup = (): TPostNewsletterSetup => ({
+  readStatus: vi.fn<TReadPostSendStatus>(() => new Promise(() => {})),
+  sendNow: mockSendPostNow(),
+  sendTest: mockSendPostTest(),
+  isNewsletterInPlan: true,
+});
+
+export const mockPostNewsletterSetup = (
   status?: TNewsletterPostSendStatus,
-): TPostNewsletterActions => ({
+  overrides: Partial<TPostNewsletterSetup> = {},
+): TPostNewsletterSetup => ({
   readStatus: mockReadPostSendStatus(status),
   sendNow: mockSendPostNow(),
+  sendTest: mockSendPostTest(),
+  isNewsletterInPlan: true,
+  ...overrides,
 });
