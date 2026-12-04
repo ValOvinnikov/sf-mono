@@ -1,14 +1,9 @@
 import { adminRoutes } from '@platform/utils/routes/routes';
-import type { Page } from '@playwright/test';
 
 import { expectPageRenders } from './helpers/expect-page-renders';
-import {
-  findTenant,
-  manageLinkByDomain,
-  type TFoundTenant,
-} from './helpers/find-tenant';
+import { findScratchTenant, type TFoundTenant } from './helpers/find-tenant';
 import { messages } from './helpers/messages';
-import { qaScratchOwner, qaOperatorSessionToken } from './helpers/qa-env';
+import { qaOperatorSessionToken } from './helpers/qa-env';
 import { test } from './helpers/test';
 
 const { pageMetadata: PAGE } = messages;
@@ -78,19 +73,6 @@ const TENANT_PAGES = [
     heading: () => messages.tenantDangerPage.title,
   },
 ];
-
-const findScratchTenant = async (page: Page): Promise<TFoundTenant> => {
-  const { domain } = qaScratchOwner();
-  const tenant = await findTenant(
-    page,
-    domain,
-    manageLinkByDomain(page, domain),
-  );
-  if (!tenant) {
-    throw new Error(`No tenant serves ${domain}.`);
-  }
-  return tenant;
-};
 
 test.beforeEach(async ({ signIn }) => {
   await signIn(qaOperatorSessionToken());

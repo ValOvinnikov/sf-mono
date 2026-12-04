@@ -73,6 +73,7 @@ test('an operator blocks a sign-up domain and removes the block', async ({
     .click();
 
   await expectToast(page, tAddDomain('domainBlocked'));
+  await page.reload();
   await expect(blockedDomainRow(page)).toBeVisible();
 
   await removeBlock(page);

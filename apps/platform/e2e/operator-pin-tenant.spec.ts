@@ -1,12 +1,10 @@
-import { makeEnTranslator } from '@platform/testing/en-translator';
+import { pinLabelsFor } from '@platform/testing/pinned-tenants/pin-labels';
 import { expect, type Locator, type Page } from '@playwright/test';
 
-import { findTenant, manageLinkByDomain } from './helpers/find-tenant';
+import { findScratchTenant, tenantRowByDomain } from './helpers/find-tenant';
 import { qaAdminSessionToken, qaScratchOwner } from './helpers/qa-env';
 import { nextPostResponse } from './helpers/server-action';
 import { test } from './helpers/test';
-
-const tPinned = makeEnTranslator('pinnedTenants');
 
 const savePinToggle = async (page: Page, toggle: Locator) => {
   const saved = nextPostResponse(page);
@@ -20,23 +18,13 @@ test('an admin pins a tenant from the tenants list and unpins it', async ({
 }) => {
   const { domain } = qaScratchOwner();
   await signIn(qaAdminSessionToken());
-  const tenant = await findTenant(
-    page,
-    domain,
-    manageLinkByDomain(page, domain),
-  );
-  if (!tenant) {
-    throw new Error(`No tenant serves ${domain}.`);
-  }
+  const { name } = await findScratchTenant(page);
 
-  const { name } = tenant;
-  const row = page.getByRole('row').filter({ hasText: domain });
-  const pinToggle = row.getByRole('button', {
-    name: tPinned('pinAriaLabel', { name }),
-    exact: true,
-  });
+  const { pinLabel, unpinLabel } = pinLabelsFor(name);
+  const row = tenantRowByDomain(page, domain);
+  const pinToggle = row.getByRole('button', { name: pinLabel, exact: true });
   const unpinToggle = row.getByRole('button', {
-    name: tPinned('unpinAriaLabel', { name }),
+    name: unpinLabel,
     exact: true,
   });
   const pinnedTile = page.getByRole('listitem').filter({ hasText: domain });
