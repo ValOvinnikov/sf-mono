@@ -48,6 +48,7 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 
 import { SLASH } from './components/insert-control/slash-query';
+import { offeredRichTextInserts } from './inserts/registry';
 import { RichTextField } from './rich-text-field';
 import { readRichTextShape } from './to-editor-schema';
 
@@ -97,7 +98,7 @@ const SECTION_SHAPE = fieldShape(
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
-const { COOKIE_LIST, CODE } = PORTABLE_TEXT_BLOCK_TYPE;
+const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => mockBlockObject(COOKIE_LIST);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
@@ -105,6 +106,8 @@ const keysOf = (value: readonly { _key?: unknown }[]) =>
 const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
 const ARTICLE_KIND = 'an article';
 const SECTION_KIND = 'an expandable section';
+const ARTICLE_INSERTS = offeredRichTextInserts(ARTICLE_SHAPE.embeds);
+const PLACED_AT_ONCE = ARTICLE_INSERTS.findIndex(({ Chooser }) => !Chooser);
 
 const mockLinkRef = (linkId = faker.string.uuid()) => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
@@ -504,7 +507,9 @@ describe(`<${RichTextField.name}/>`, () => {
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
 
-        expect(option).toHaveTextContent(insertCopy.kinds.bodyImage.name);
+        expect(option).toHaveTextContent(
+          tInsert(`kinds.${ARTICLE_INSERTS[0]?.type}.name`),
+        );
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -525,14 +530,18 @@ describe(`<${RichTextField.name}/>`, () => {
 
       describe('on Enter', () => {
         beforeEach(async () => {
-          await userEvent.keyboard(USER_EVENT_KEY.ARROW_DOWN);
+          await userEvent.keyboard(
+            USER_EVENT_KEY.ARROW_DOWN.repeat(PLACED_AT_ONCE),
+          );
           await userEvent.keyboard(USER_EVENT_KEY.ENTER);
         });
 
         it('inserts the highlighted option in place of the /', async () => {
           await waitFor(() => {
             expect(onChange).toHaveBeenLastCalledWith([
-              expect.objectContaining({ _type: CODE }),
+              expect.objectContaining({
+                _type: ARTICLE_INSERTS[PLACED_AT_ONCE]?.type,
+              }),
             ]);
           });
         });
