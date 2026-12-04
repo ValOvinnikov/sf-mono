@@ -50,7 +50,7 @@ export const dashboardNavSections = (
       items: [
         {
           label: t('overview'),
-          icon: ICONS.HOUSE,
+          icon: ICONS.DASHBOARD,
           href: adminRoutes.dashboard(),
         },
       ],
