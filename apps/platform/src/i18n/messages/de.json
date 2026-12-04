@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Fett",
     "italic": "Kursiv",
-    "heading": "Überschrift",
+    "headingToggle": "Überschrift",
     "paragraph": "Absatz",
     "heading2": "Überschrift 2",
     "heading3": "Überschrift 3",
@@ -1428,6 +1428,7 @@
     "quote": "Zitat",
     "textStyle": "Textstil",
     "bulletList": "Aufzählung",
+    "listToggle": "Liste",
     "numberedList": "Nummerierte Liste",
     "link": "Link",
     "removeLink": "Link entfernen",
@@ -3633,6 +3634,9 @@
     "reference": {
       "choose": "{type} wählen",
       "add": "{type} hinzufügen",
+      "addOne": {
+        "blog_tag": "Schlagwort hinzufügen"
+      },
       "remove": "{title} entfernen",
       "removeDeleted": "Gelöschtes Element entfernen",
       "clear": "Leeren",
@@ -4288,7 +4292,7 @@
           "help": "Wird oben im Beitrag und beim Teilen gezeigt."
         },
         "content": {
-          "label": "Inhalt",
+          "label": "Text",
           "help": "Der Text des Beitrags."
         },
         "featured": {
