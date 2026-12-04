@@ -7,3 +7,6 @@ export const PORTABLE_TEXT_FIELD_TYPE = {
 } as const;
 
 export const EDITABLE_ROOT_SELECTOR = '[contenteditable="true"]';
+
+// The full row of controls, gaps and padding needs about 530px at the 28px desktop toggle size.
+export const TOOLBAR_FULL_ROW_MIN_WIDTH = 540;

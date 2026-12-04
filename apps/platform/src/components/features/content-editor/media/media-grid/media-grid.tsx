@@ -1,7 +1,7 @@
 'use client';
 
+import { Card } from '@platform/components/shared/card';
 import { Pagination } from '@platform/components/shared/pagination';
-import { Text } from '@platform/components/shared/text';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { MEDIA_PAGE_SIZE, MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
@@ -14,6 +14,7 @@ import { useTranslations } from 'next-intl';
 
 import { MediaChoiceTiles } from './components/media-choice-tiles';
 import { MediaDropTile } from './components/media-drop-tile';
+import { MediaGridEmpty } from './components/media-grid-empty';
 import { MediaGridSkeleton } from './components/media-grid-skeleton';
 import { MediaGridToolbar } from './components/media-grid-toolbar';
 import { MediaImageTile } from './components/media-image-tile';
@@ -31,6 +32,7 @@ export type TMediaGridProps = {
   totalPages: number;
   listQuery: TMediaListQuery;
   upload?: TMediaGridUpload;
+  hasCard?: boolean;
 } & TMediaGridMode;
 
 export const MediaGrid = ({
@@ -39,6 +41,7 @@ export const MediaGrid = ({
   totalPages,
   listQuery,
   upload,
+  hasCard = false,
   ...mode
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
@@ -52,8 +55,6 @@ export const MediaGrid = ({
     dropArea,
     tiles: tilesClass,
     grid,
-    empty,
-    emptyTitle,
     footer,
   } = mediaGridVariants({ isDragging, isChoosing: Boolean(choice) });
   const inFlight =
@@ -66,28 +67,9 @@ export const MediaGrid = ({
     total,
   });
 
-  return (
+  const body = (
     <div className={root()}>
-      <MediaGridToolbar
-        key={search}
-        search={search}
-        sort={sort}
-        isPending={isPending}
-        onSearch={onSearch}
-        onSort={onSort}
-      />
-      {total === 0 && (
-        <div className={empty()}>
-          {search ? (
-            <Text variant="supporting">{t('noMatches', { search })}</Text>
-          ) : (
-            <>
-              <Text className={emptyTitle()}>{t('emptyTitle')}</Text>
-              <Text variant="supporting">{t('emptyDescription')}</Text>
-            </>
-          )}
-        </div>
-      )}
+      {total === 0 && <MediaGridEmpty search={search} />}
       <div className={dropArea()} {...dropHandlers}>
         <div className={tilesClass()}>
           <ul role={ARIA_ROLE.LIST} className={grid()}>
@@ -142,6 +124,26 @@ export const MediaGrid = ({
           <span>{t('showing', range)}</span>
           <Pagination page={page} totalPages={totalPages} {...pageTarget} />
         </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className={root()}>
+      <MediaGridToolbar
+        key={search}
+        search={search}
+        sort={sort}
+        isPending={isPending}
+        onSearch={onSearch}
+        onSort={onSort}
+      />
+      {hasCard ? (
+        <Card>
+          <Card.Body>{body}</Card.Body>
+        </Card>
+      ) : (
+        body
       )}
     </div>
   );

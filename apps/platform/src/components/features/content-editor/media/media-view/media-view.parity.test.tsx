@@ -167,7 +167,24 @@ const renderMedia = (device: TPreviewDevice, panel?: ReactNode) =>
     device,
   );
 
+const widthOf = (locator: ReturnType<typeof page.getByRole>) =>
+  locator.element().getBoundingClientRect().width;
+
 describe(`<${MediaView.name}/> against the Media board`, () => {
+  it.each([PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE])(
+    'makes the drop tile as wide as an image tile at the %s width',
+    async (device) => {
+      await renderMedia(device);
+
+      const dropTile = page
+        .getByRole('button')
+        .filter({ hasText: t('dropTitle') });
+      const imageTile = page.getByRole('link', { name: OTHER_FILENAME });
+
+      expect(widthOf(dropTile)).toBeCloseTo(widthOf(imageTile), 0);
+    },
+  );
+
   it('matches the board at the desktop width', async () => {
     await renderMedia(PREVIEW_DEVICE.DESKTOP);
 

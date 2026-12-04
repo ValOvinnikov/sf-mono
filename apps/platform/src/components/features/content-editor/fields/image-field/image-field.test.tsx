@@ -116,8 +116,8 @@ describe(`<${ImageField.name}/>`, () => {
       });
     });
 
-    it('says so and offers Choose, named for the field', () => {
-      const note = screen.getByText(t('noImage'));
+    it('names the empty placeholder and offers Choose for the field', () => {
+      const note = screen.getByRole('img', { name: t('noImage') });
       const choose = screen.getByRole('button', {
         name: t('chooseNamed', FIELD),
       });
@@ -185,7 +185,7 @@ describe(`<${ImageField.name}/>`, () => {
         });
         await user.click(cancel);
         await act(async () => recording.resolve(MOCK_RECORDED));
-        const note = screen.getByText(t('noImage'));
+        const note = screen.getByRole('img', { name: t('noImage') });
 
         expect(note).toBeVisible();
         expect(getFieldImagesAction).not.toHaveBeenCalled();

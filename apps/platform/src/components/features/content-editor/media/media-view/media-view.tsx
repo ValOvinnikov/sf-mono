@@ -6,7 +6,6 @@ import { useMediaGridUpload } from '@platform/components/features/content-editor
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { Button } from '@platform/components/shared/button';
-import { Card } from '@platform/components/shared/card';
 import { Icon } from '@platform/components/shared/icon';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
@@ -93,18 +92,15 @@ export const MediaView = ({
       />
       <div className={columns()}>
         <div className={gridColumn()}>
-          <Card>
-            <Card.Body>
-              <MediaGrid
-                tiles={tiles}
-                total={total}
-                totalPages={totalPages}
-                listQuery={listQuery}
-                basePath={basePath}
-                upload={gridUpload}
-              />
-            </Card.Body>
-          </Card>
+          <MediaGrid
+            tiles={tiles}
+            total={total}
+            totalPages={totalPages}
+            listQuery={listQuery}
+            basePath={basePath}
+            upload={gridUpload}
+            hasCard={true}
+          />
         </div>
         {hasPanel && (
           <div className={panelColumn()}>

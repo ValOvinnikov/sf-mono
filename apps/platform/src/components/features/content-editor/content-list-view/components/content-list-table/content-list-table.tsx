@@ -24,6 +24,7 @@ import { toPageRange } from '@platform/utils/pagination/pagination';
 import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
+import { contentListTableVariants } from './content-list-table-variants';
 import { useContentListColumns } from './use-content-list-columns';
 
 export type TContentListTableProps = {
@@ -46,6 +47,8 @@ export const ContentListTable = ({
   const { rows, counts, total, sectionTotal, page, totalPages } = list;
   const { search } = query;
   const { section, listPath } = target;
+  const isPaged = totalPages > 1;
+  const { footerEnd } = contentListTableVariants();
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
   const columns = useContentListColumns(section);
   const range = toPageRange({
@@ -91,12 +94,12 @@ export const ContentListTable = ({
         />
       </DataTableShell.Toolbar>
       <DataTableShell.Footer>
-        <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
-          {t('trashLink', { count: trash.count })}
-        </TextLink>
-        {totalPages > 1 && (
-          <>
-            <span>{t('showing', range)}</span>
+        {isPaged && <span>{t('showing', range)}</span>}
+        <div className={footerEnd()}>
+          <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
+            {t('trashLink', { count: trash.count })}
+          </TextLink>
+          {isPaged && (
             <Pagination
               page={page}
               totalPages={totalPages}
@@ -104,8 +107,8 @@ export const ContentListTable = ({
                 contentListHref(listPath, { ...query, page: target })
               }
             />
-          </>
-        )}
+          )}
+        </div>
       </DataTableShell.Footer>
     </DataTableShell>
   );

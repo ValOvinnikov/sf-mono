@@ -56,7 +56,7 @@ vi.mock('@platform/i18n/base-navigation');
 
 const t = makeEnTranslator('postEditor.summary');
 const TITLE = t('title');
-const TO_REVIEW_BADGE = t('toReview');
+const NOT_PUBLISHED_BADGE = t('notPublished');
 const SAVE = t('dialog.save');
 const EDIT = t('edit');
 const WRITING = t('writing');
@@ -190,7 +190,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
     const card = summaryCard();
     const review = cardButton(t('review'));
 
-    expect(card).toHaveTextContent(TO_REVIEW_BADGE);
+    expect(card).toHaveTextContent(NOT_PUBLISHED_BADGE);
     expect(card).toHaveTextContent(t('notes.TO_REVIEW'));
     expect(review).toBeVisible();
   });
@@ -276,7 +276,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
       it('shows it to review', async () => {
         await waitFor(() => {
-          expect(summaryCard()).toHaveTextContent(TO_REVIEW_BADGE);
+          expect(summaryCard()).toHaveTextContent(NOT_PUBLISHED_BADGE);
         });
       });
 
@@ -409,7 +409,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
         expect(summary.writeAgain).toHaveBeenCalledOnce();
         expect(written).toBeVisible();
-        expect(card).toHaveTextContent(TO_REVIEW_BADGE);
+        expect(card).toHaveTextContent(NOT_PUBLISHED_BADGE);
         expect(card).toHaveTextContent(
           t('allowance', MOCK_REWRITTEN.allowance),
         );
@@ -457,7 +457,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       await user.click(writeOne);
 
       await waitFor(() => {
-        expect(summaryCard()).toHaveTextContent(TO_REVIEW_BADGE);
+        expect(summaryCard()).toHaveTextContent(NOT_PUBLISHED_BADGE);
       });
       const confirm = screen.queryByRole('alertdialog');
 

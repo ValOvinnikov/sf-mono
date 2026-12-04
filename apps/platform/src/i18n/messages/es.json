@@ -4193,7 +4193,8 @@
           "label": "Página superior"
         },
         "slug": {
-          "label": "Dirección"
+          "label": "URL",
+          "help": "La última parte de la dirección web de esta página, creada a partir de su título."
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -4248,8 +4249,8 @@
           "label": "Título"
         },
         "slug": {
-          "label": "Dirección",
-          "help": "Dónde vive la entrada en tu sitio, creada a partir de su título."
+          "label": "URL",
+          "help": "La última parte de la dirección web de esta entrada, creada a partir de su título."
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -6793,7 +6794,7 @@
       "LEGAL": "Legal"
     },
     "columnPage": "Página",
-    "columnAddress": "Dirección",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Inicio",
       "page_postIndex": "Blog",
@@ -6873,11 +6874,11 @@
     "layout": "Diseño",
     "summary": {
       "title": "Resumen",
-      "toReview": "Por revisar",
+      "notPublished": "Sin publicar",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "Se escribe un resumen para ti cuando publicas por primera vez.",
         "WAITING_TO_GO_LIVE": "Se escribe un resumen cuando esta entrada se publica.",
-        "TO_REVIEW": "Se ha escrito un resumen a partir de esta entrada. Revísalo antes de que lo vean los lectores: al publicar, lo apruebas.",
+        "TO_REVIEW": "Los lectores aún no ven este resumen. Publica la entrada para mostrarlo.",
         "NO_SUMMARY": "Aún no hay resumen."
       },
       "writing": "Escribiendo un resumen…",

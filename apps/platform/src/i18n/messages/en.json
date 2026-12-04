@@ -4193,7 +4193,8 @@
           "label": "Parent page"
         },
         "slug": {
-          "label": "Address"
+          "label": "URL",
+          "help": "The last part of this page's web address, made from its title."
         },
         "headingBlock": {
           "label": "Heading"
@@ -4248,8 +4249,8 @@
           "label": "Title"
         },
         "slug": {
-          "label": "Address",
-          "help": "Where the post lives on your site, made from its title."
+          "label": "URL",
+          "help": "The last part of this post's web address, made from its title."
         },
         "headingBlock": {
           "label": "Heading"
@@ -6793,7 +6794,7 @@
       "LEGAL": "Legal"
     },
     "columnPage": "Page",
-    "columnAddress": "Address",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",
@@ -6873,11 +6874,11 @@
     "layout": "Layout",
     "summary": {
       "title": "Summary",
-      "toReview": "To review",
+      "notPublished": "Not published",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "A summary is written for you when you first publish.",
         "WAITING_TO_GO_LIVE": "A summary is written when this post goes live.",
-        "TO_REVIEW": "A summary was written from this post. Check it before readers see it — publishing approves it.",
+        "TO_REVIEW": "Readers don't see this summary yet. Publish the post to show it.",
         "NO_SUMMARY": "No summary yet."
       },
       "writing": "Writing a summary…",

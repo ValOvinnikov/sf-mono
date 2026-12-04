@@ -96,7 +96,8 @@ rest of epic #8390.
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
-  same way after the tenant's name.
+  same way after the tenant's name. The Site details editor's title is the
+  section's name, "Site details".
 
 ## The content language
 
@@ -194,8 +195,9 @@ rest of epic #8390.
   redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
-  filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
+  filter beside it when there is room and under it when there is not. A
+  filter that scrolls sideways fades at the edge that has more.
+- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images, at its right beside the paging; "Showing" sits at its left.
 - Below 768px a row's title link and the "Trash ({count})" link take a 44px
   tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
@@ -308,14 +310,15 @@ as a row across the card (an `h2` that names the group for screen readers):
 Each row links to the page's editor and shows its address, its child count,
 its languages and its status;
 each value carries its column's name for screen readers. A row with children
-has a show/hide toggle, and a row without keeps the toggle's empty slot, so
-titles at one depth line up; a sub-page is indented 32px per level at every
+has a show/hide toggle, and a row without keeps the toggle's empty slot; from
+`md` a row with no grip keeps the grip's slot too, so titles at one depth line
+up; a sub-page is indented 32px per level at every
 width.
 
 The layout follows the tree's own width, not the window's. Once the tree is
-at least 46rem wide, the column headings Page, Address, Languages and Status
+at least 46rem wide, the column headings Page, URL, Languages and Status
 sit above the first group and each value sits under its heading; the title
-column takes the indent, so a deep title wraps rather than reach Address.
+column takes the indent, so a deep title wraps rather than reach URL.
 Narrower, the headings are hidden and a row is two lines: the title, with the
 row's actions (Move up, Move down and the menu) at its right, then the address,
 child count, languages and status, wrapping, starting at the title's left
@@ -478,13 +481,17 @@ and Publish as the standard view, laid out in two columns.
   starter post, then the save status, "Preview" (a secondary link opening the
   platform's draft preview page for the post in a new tab), More actions and
   Publish. The topbar crumb still reads the post's title.
-- The writing column is one card: a borderless "Title" input at the
-  page-title size bound to `headingBlock.heading`, which also keeps the
-  internal `title` equal to it on every change; a borderless auto-growing
-  "Introduction" (`headingBlock.supportingText`, placeholder "Add an
-  introduction"); a meta line with the post's full web address in mono and
-  "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
-  the body through `ContentField`. An empty `sections-card/` sits under it.
+- The page header's muted description line holds the post's full web
+  address in mono and "{n} min read" from
+  `toReadingTimeMinutes(countBlockWords(content))`.
+- The writing column is one card: a labelled "Title" input at the page-title
+  size bound to `headingBlock.heading`, which also keeps the internal `title`
+  equal to it on every change; a labelled auto-growing "Introduction"
+  (`headingBlock.supportingText`, placeholder "Add an introduction"); and the
+  body through `ContentField`, whose "Content" label and hint are for screen
+  readers only. Title and Introduction are outlined in `platform-line` at
+  rest, the field border on hover and the focus ring on focus. From `lg` the
+  column is sticky under the topbar. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
@@ -504,7 +511,8 @@ and Publish as the standard view, laid out in two columns.
   ahead; after the first publish of a live post with none it shows "Writing
   a summary…" and re-reads every 10 seconds, six times, then falls to "No
   summary yet."; a draft summary whose `generatedAt` differs from the
-  published copy's is "To review" with Review, any other is "{n} words" with
+  published copy's shows the pill "Not published" and the line "Readers don't
+  see this summary yet. Publish the post to show it." with Review, any other is "{n} words" with
   Edit, and every state without one offers "Write it yourself". A summary
   arriving is announced in the form's polite live region. On an archived site
   it shows the word count and no buttons.
@@ -518,7 +526,7 @@ and Publish as the standard view, laid out in two columns.
   `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
   which runs `validateContentValue`; the action also refuses an archived site
   and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
-  so an edited generated summary stays To review until the post is published.
+  so an edited generated summary stays Not published until the post is published.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
 - The card also asks for a new summary (`write-summary-control/`): "Write
@@ -529,7 +537,7 @@ and Publish as the standard view, laid out in two columns.
   replaces the current summary, including your edits, and uses 1 of the
   {left} left this month."); Write one does not ask. Either reads "Writing…"
   while it waits, then says "New summary written.", turns the post Changed
-  and re-reads the card, which shows To review with one fewer left; a failure
+  and re-reads the card, which shows Not published with one fewer left; a failure
   says "Couldn't write a summary. Try again." and leaves the summary as it
   was. The button is locked (`isAriaDisabled`) with "Available once the post
   is live." on an unpublished or scheduled post, and with "You've used this
@@ -1006,13 +1014,17 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   post summary, a table cell), with `to-editor-schema.ts`, and renders the
   shared `PortableTextEditor`. Its toolbar offers only what the description
   allows: Bold, Italic, Underline, Code and Highlight as toggles; subscript,
-  superscript and strike-through in a More formatting menu; the lists. A
+  superscript and strike-through in a More formatting menu; Bullet list and
+  Numbered list as icon toggles with their names as tooltips. A
   type with more styles than paragraph and H2 (`articleText`,
   `expandableSectionText`) puts a style menu first, labelled with the current
   block's style ("Paragraph ▾") and offering the paragraph, H2, H3, H4 and
   Quote styles it allows; the email editor keeps its single Heading toggle.
-  Below `md` that toolbar keeps the style menu, Bold, Italic, Link and Insert
-  and moves Underline, Code and the lists into More formatting. The editor's
+  Below `md`, or wherever the toolbar is narrower than
+  `TOOLBAR_FULL_ROW_MIN_WIDTH`, that toolbar keeps the style menu, Bold,
+  Italic, Link and Insert (its icon alone, with a tooltip) and moves
+  Underline, Code, Highlight and the lists into More formatting, so it is one
+  row from 1024px and at most two below. The editor's
   own shortcuts (Bold, Italic, Underline, Code), the shared editor's
   `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
   `⌘⇧X` for strike-through; `Ctrl` off a Mac, matched on the typed digit so
@@ -1148,7 +1160,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - A field path may step into an array member by its `_key`
   (`['socialLinks', { _key }, 'platform']`), so a member's fields render
   through `ContentField` like any other.
-- The address field (`content-editor/fields/address-field/`) tidies what is
+- The address field (`content-editor/fields/address-field/`), labelled "URL"
+  on posts and pages ("URL" is not translated), tidies what is
   typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
   with the source's label in sentence case (German keeps it as written, since
   its nouns are capitalised; a leading acronym is left alone) when the slug names a `source` (the source field's default-language value),
@@ -1291,9 +1304,11 @@ grid or the panel.
   (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
   current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
-  `ListSearch` box and the sort `Select` navigate through `useListNavigation`
+  `ListSearch` box and the sort `Select` sit above the card (`hasCard`; the
+  picker has no card) and navigate through `useListNavigation`
   with the `Spinner`, the tiles
-  showing the twelve-tile skeleton meanwhile. The drop tile comes first and
+  showing the twelve-tile skeleton meanwhile. The drop tile, as wide as an
+  image tile, comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
   first; a refused or failed one stays until dismissed. A polite live region
