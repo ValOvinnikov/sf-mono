@@ -53,6 +53,16 @@ describe(reorderSectionPagesAction, () => {
     await expect(reorder()).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
   });
 
+  it('refuses the top level without touching it', async () => {
+    await expect(
+      reorderSectionPagesAction(MOCK_TENANT_ID, {
+        ...MOCK_INPUT,
+        parentId: null,
+      } as never),
+    ).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
+    expect(rankSectionPages).not.toHaveBeenCalled();
+  });
+
   it('refuses an empty list without touching the section', async () => {
     await expect(
       reorderSectionPagesAction(MOCK_TENANT_ID, { ...MOCK_INPUT, pageIds: [] }),

@@ -9,6 +9,16 @@ export type TPageTreeInput = Omit<TPageTreeRow, 'address' | 'children'> & {
 
 export type TLandingPathRow = Pick<TPageTreeInput, 'id' | 'parentId' | 'slug'>;
 
+export const sortPagesByTitle = <
+  T extends Pick<TPageTreeRow, 'title' | 'language'>,
+>(
+  rows: readonly T[],
+): T[] => {
+  const { compare } = new Intl.Collator(rows[0]?.language);
+
+  return rows.toSorted((a, b) => compare(a.title ?? '', b.title ?? ''));
+};
+
 const isInParentLoop = (
   row: TLandingPathRow,
   rowsById: Record<string, TLandingPathRow>,
@@ -55,13 +65,19 @@ export const buildAddedForest = (
     landing,
     (row) => placedParentId(row, rowsById) ?? '',
   );
-  const build = (parentKey: string): TPageTreeRow[] =>
-    sortBy(
-      childrenOf[parentKey] ?? [],
+  const inOrder = (parentKey: string): TPageTreeInput[] => {
+    const rows = childrenOf[parentKey] ?? [];
+    if (!parentKey) return sortPagesByTitle(rows);
+
+    return sortBy(
+      rows,
       [({ id }) => (isDefined(orderRanks[id]) ? 0 : 1), 'asc'],
       [({ id }) => orderRanks[id] ?? '', 'asc'],
       [({ title }) => title ?? '', 'asc'],
-    ).map((row) => {
+    );
+  };
+  const build = (parentKey: string): TPageTreeRow[] =>
+    inOrder(parentKey).map((row) => {
       const path = landingPath(row, rowsById);
 
       return {

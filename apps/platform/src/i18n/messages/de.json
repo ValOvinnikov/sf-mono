@@ -6917,7 +6917,7 @@
     "movingHere": "Hierher verschieben",
     "showChildren": "Unterseiten von {title} anzeigen",
     "hideChildren": "Unterseiten von {title} ausblenden",
-    "note": "Startseite, Blog, Themen, Schlagwörter und die rechtlichen Seiten gibt es einmal pro Sprache; sie können nicht hinzugefügt oder gelöscht werden. Ziehe eine von dir hinzugefügte Seite, um sie neu anzuordnen oder unter eine andere zu verschieben.",
+    "note": "Startseite, Blog, Themen, Schlagwörter und die rechtlichen Seiten gibt es einmal pro Sprache; sie können nicht hinzugefügt oder gelöscht werden. Ziehe eine Unterseite, um sie neu anzuordnen, unter die Seite darüber zu verschieben oder eine Ebene höher zu setzen. Um eine Seite unter eine beliebige andere zu setzen, wähle ihre übergeordnete Seite.",
     "movedUnder": "{title} unter {parent} verschoben.",
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",

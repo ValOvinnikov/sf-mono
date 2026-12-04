@@ -403,8 +403,10 @@ as a row across the card (an `h2` that names the group for screen readers):
 - **Your site** — Home, Blog, Topics (its topic pages beneath) and Tags (its tag
   pages beneath).
 - **Pages you added** — every `page_landing`, nested by its `parent` up to
-  `LANDING_PAGE_MAX_DEPTH` levels and ordered by `orderRank` (unranked last,
-  then by title). A page whose parent chain
+  `LANDING_PAGE_MAX_DEPTH` levels. Top-level pages are listed by title, A to
+  Z, in the list's language, and any `orderRank` on them is ignored: the site
+  reads page order only among pages that share a parent. Sub-pages are ordered
+  by `orderRank` (unranked last, then by title). A page whose parent chain
   loops back to it shows at the top level.
 - **Legal** — Privacy and Legal (their documents beneath) and the cookie
   statement, which reads Locked and "kept up to date for you".
@@ -428,21 +430,28 @@ edge. When a deep title leaves too little room, the actions drop to their own
 line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
-Added pages reorder within their sibling group with the shared
+Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
-and Move down buttons (no grip below `md`). A page moves under the sibling
+and Move down buttons (no grip below `md`). A top-level row, a guide included,
+has no grip and no Move up or Move down; it becomes a sub-page from its
+"Parent page" field in the page editor. A sub-page moves under the sibling
 above it with the right arrow while held, or by dragging it 32px to the right
 over that sibling ("Moving here"), and out to its grandparent with the left
-arrow or a drag to the left. The tree updates at once and the change is
-announced; a refused save puts it back and shows a toast.
+arrow or a drag to the left; moved out to the top level, it lands at its place
+by title. Dragging never moves a page under a different top-level page, and a
+top-level row is not a drop target: any other placement is set with the page's
+"Parent page" field. The tree updates at once and the change is announced; a refused
+save puts it back and shows a toast.
 
-- `reorderSectionPagesAction` ranks a sibling group through `@shinefold/db`'s
-  `reorderSectionPages`, which refuses a list that is not exactly the group's
-  pages, and revalidates each changed published page.
+- `reorderSectionPagesAction` ranks the sub-pages of one parent through
+  `@shinefold/db`'s `reorderSectionPages`, which refuses a list that is not
+  exactly the group's pages, and revalidates each changed published page. It
+  refuses the top level.
 - `movePageAction` checks the move with `canPlaceUnder` (same language, not
   under itself or a descendant, within the depth limit), saves the draft's new
   `parent` at the row's revision, then ranks the page last among its new
-  siblings. A stale revision answers "changed elsewhere".
+  siblings; a page moved to the top level keeps no `orderRank`. A stale
+  revision answers "changed elsewhere".
 - `createSubPageAction` saves a new `page_landing` in the parent's language
   under it, ranks it last and opens its editor.
 - A guide (a landing page with `sectionNavigation` on, `utils/guide/`) is one

@@ -1,4 +1,5 @@
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { sortPagesByTitle } from '@platform/utils/page-tree-forest/page-tree-forest';
 import { findPageRow } from '@platform/utils/page-tree-placement/page-tree-placement';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { indexBy, isDefined } from 'remeda';
@@ -46,8 +47,8 @@ export const movePageUnder = (
   const row = findPageRow(forest, id);
   if (!row) return [...forest];
 
-  return mapChildren(withoutPage(forest, id), parentId, (children) => [
-    ...children,
-    { ...row, parentId },
-  ]);
+  return mapChildren(withoutPage(forest, id), parentId, (children) => {
+    const placed = [...children, { ...row, parentId }];
+    return parentId ? placed : sortPagesByTitle(placed);
+  });
 };

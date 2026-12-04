@@ -6917,7 +6917,7 @@
     "movingHere": "Moving here",
     "showChildren": "Show sub-pages of {title}",
     "hideChildren": "Hide sub-pages of {title}",
-    "note": "Home, Blog, Topics, Tags and the legal pages exist once per language and can’t be added or deleted. Drag a page you added to reorder it or move it under another.",
+    "note": "Home, Blog, Topics, Tags and the legal pages exist once per language and can’t be added or deleted. Drag a sub-page to reorder it, move it under the page above or move it out a level. To put a page under any other page, set its Parent page.",
     "movedUnder": "{title} moved under {parent}.",
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
