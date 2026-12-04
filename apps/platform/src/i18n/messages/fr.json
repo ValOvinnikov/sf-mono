@@ -6986,6 +6986,8 @@
     "defaultLanguage": "Langue par défaut",
     "keptTitle": "{language} n'est pas en ligne avec votre formule",
     "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut.",
+    "untranslatedDestination": "Non traduit en {language}. Les lecteurs en {language} arrivent sur la page en {defaultLanguage}.",
+    "unpublishedDestination": "La version en {language} n'est pas encore publiée. Les lecteurs en {language} arrivent sur la page en {defaultLanguage}.",
     "fieldsNotTranslated": "{count, plural, one {# champ non traduit} other {# champs non traduits}}"
   },
   "postNewsletter": {

@@ -16,6 +16,7 @@ code:
   - apps/platform/src/utils/use-content-language-tag-param/**
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
+  - apps/platform/src/utils/link-page-languages/**
   - apps/platform/src/utils/localized-field-value/**
   - apps/platform/src/utils/localized-field-notes/**
   - apps/platform/src/utils/untranslated-field-counts/**
@@ -1377,6 +1378,19 @@ for an array whose every member type is an object.
   {type} it pointed to was deleted" in `platform-bad`.
 - `{type}` in the field's copy is the referenced type's title when the field
   points to one type, and the field's label when it points to several.
+- A saved link's destination page (`link.internalReference`) shows, under the
+  field in `Text variant="meta"`, one line per offered language other than
+  the default that the page has no version in: "Not translated into
+  {language}. {language} readers go to the {defaultLanguage} page." A version
+  in the trash counts as none; a version that has never been published reads
+  "The {language} version isn't published yet. {language} readers go to the
+  {defaultLanguage} page." instead. The page's versions come from
+  `listContentDocumentTranslations` through `listPageLanguages`
+  (`server/content/`): loaded on the server with the link
+  (`load-link-page-languages.ts`), and again through `listPageLanguagesAction`
+  each time another destination is picked (`link-page-languages-note/`). A
+  post, a web address and a site with one language show no line, and make no
+  query.
 
 ### Copy
 
