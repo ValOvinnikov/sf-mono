@@ -1,22 +1,16 @@
 'use server';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
-import {
-  ADDED_PAGE_TYPE,
-  SUB_PAGE_BATCH_MAX,
-} from '@platform/constants/page-tree';
+import { SUB_PAGE_BATCH_MAX } from '@platform/constants/page-tree';
 import {
   canAddSubPage,
   findPageRow,
 } from '@platform/utils/page-tree-placement/page-tree-placement';
 import { isOutcomeSuccess } from '@shinefold/config';
-import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
-  findContentType,
   LANDING_PARENT_FIELD,
   LANGUAGE_FIELD,
   SLUG_FIELD,
@@ -32,9 +26,9 @@ import { toSlug } from '@shinefold/utils/slug';
 import { z } from 'zod';
 
 import { loadAddedPageForest } from './added-page-forest';
+import { admitAddedPageCreation } from './admit-added-page-creation';
 import { buildNewKindDocument } from './build-new-kind-document';
 import {
-  admitContentDocumentAction,
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
@@ -59,21 +53,16 @@ export const createSubPageAction = async (
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
   }
 
-  const access = await admitContentDocumentAction(
-    tenantId,
-    CONTENT_SECTION.PAGES,
-  );
+  const access = await admitAddedPageCreation(tenantId);
   if (!access.isAdmitted) return access.refusal;
 
-  const { tenant, membership } = access.context;
-  const type = findContentType(ADDED_PAGE_TYPE);
+  const {
+    context: { tenant, membership },
+    type,
+  } = access;
   const forest = await loadAddedPageForest(tenant, parentId);
   const parent = findPageRow(forest, parentId);
-  if (
-    !parent ||
-    !canAddSubPage(forest, parentId) ||
-    type?.kind !== CONTENT_TYPE_KIND.DOCUMENT
-  ) {
+  if (!parent || !canAddSubPage(forest, parentId)) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
   }
 

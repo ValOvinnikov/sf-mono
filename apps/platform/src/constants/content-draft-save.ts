@@ -1,3 +1,4 @@
+import { CONTENT_PERMISSION_REFUSAL } from '@platform/constants/content-permissions';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_DRAFT_SAVE_REFUSAL = {
@@ -7,6 +8,7 @@ export const CONTENT_DRAFT_SAVE_REFUSAL = {
   CHANGED_ELSEWHERE: 'CHANGED_ELSEWHERE',
   READ_ONLY: 'READ_ONLY',
   NESTED_GUIDE: 'NESTED_GUIDE',
+  OWNER_ONLY: CONTENT_PERMISSION_REFUSAL.OWNER_ONLY,
 } as const;
 
 export type TContentDraftSaveRefusal = TValueOf<

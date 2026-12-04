@@ -1,3 +1,4 @@
+import { NAVIGATION_TYPE } from '@platform/constants/content-permissions';
 import {
   MOCK_BIO_FIELD,
   MOCK_REFERRER_ID,
@@ -21,7 +22,6 @@ import {
 import { documentInUsePlaces } from './document-in-use-places';
 
 const PROFILE_PAGE_FIELD = 'profilePage';
-const NAVIGATION_TYPE = 'settings_navigation';
 
 const mockBioLinking = () => [
   {

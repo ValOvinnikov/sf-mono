@@ -2,6 +2,7 @@ import {
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import { CONTENT_REVERT_REFUSAL } from '@platform/constants/content-revert';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -10,7 +11,10 @@ import {
   mockSiteDetailsDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
+import {
+  mockEditorMembershipContext,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
@@ -34,9 +38,8 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const MOCK_EDITOR_CONTEXT = mockEditorMembershipContext(
-  mockReadyTenant({ id: MOCK_TENANT_ID }),
-);
+const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
+const MOCK_OWNER_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const { getContentDocument, discardContentDocumentDraft } = vi.mocked(
   queries.contentDocuments,
 );
@@ -51,7 +54,7 @@ const discard = () =>
 
 describe(discardContentChangesAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_EDITOR_CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_OWNER_CONTEXT);
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: mockSiteDetailsDocument() }),
     );
@@ -69,8 +72,20 @@ describe(discardContentChangesAction, () => {
       MOCK_TENANT_ID,
       MOCK_CONTENT_DOCUMENT_ID,
       MOCK_CONTENT_REVISION,
-      MOCK_EDITOR_CONTEXT.membership.userId,
+      MOCK_OWNER_CONTEXT.membership.userId,
     );
+  });
+
+  it('refuses an editor’s discard of the site details', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockEditorMembershipContext(MOCK_TENANT),
+    );
+
+    await expect(discard()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_REVERT_REFUSAL.OWNER_ONLY,
+    });
+    expect(discardContentDocumentDraft).not.toHaveBeenCalled();
   });
 
   it('logs a failed discard under its own event', async () => {

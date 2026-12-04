@@ -4,6 +4,7 @@ import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { contentDocumentSchema } from '@platform/utils/content-document-schema/content-document-schema';
 import { duplicateContentDocument } from '@platform/utils/duplicate-content-document/duplicate-content-document';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
@@ -37,7 +38,10 @@ export const createContentDocumentAction = async (
   const { context, types } = access;
   const type = findContentType(typeName);
   const parsedEdits = edits && contentDocumentSchema.safeParse(edits);
-  const typeRefusal = documentTypeRefusal(types, typeName);
+  const typeRefusal = documentTypeRefusal(types, typeName, {
+    viewer: context.viewer,
+    action: CONTENT_ACTION.CREATE,
+  });
   if (typeRefusal) return refusedNewDocument(typeRefusal);
   if (
     type?.kind !== CONTENT_TYPE_KIND.DOCUMENT ||

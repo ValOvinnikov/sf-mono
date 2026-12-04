@@ -3563,7 +3563,8 @@
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
+      "OWNER_ONLY": "Only the site owner can do this."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -3714,7 +3715,8 @@
     "refusal": {
       "NOT_FOUND": "This section can’t be added here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "LOCKED": "Your site can’t use this kind of section right now."
+      "LOCKED": "Your site can’t use this kind of section right now.",
+      "OWNER_ONLY": "Only the site owner can do this."
     }
   },
   "pageEditor": {

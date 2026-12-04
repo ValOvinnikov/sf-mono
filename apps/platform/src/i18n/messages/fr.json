@@ -3563,7 +3563,8 @@
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté.",
-      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté."
+      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté.",
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     },
     "kinds": {
       "block_faq": "Question fréquente",
@@ -3714,7 +3715,8 @@
     "refusal": {
       "NOT_FOUND": "Cette section ne peut pas être ajoutée ici. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé, rien ne peut donc être ajouté.",
-      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment."
+      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment.",
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     }
   },
   "pageEditor": {

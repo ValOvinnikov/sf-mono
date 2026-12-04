@@ -16,6 +16,7 @@ import {
   mockPersonDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SERVER_ERROR,
@@ -146,6 +147,18 @@ describe(moveContentDocumentToTrashAction, () => {
 
     await expect(moveToTrash(CONTENT_SECTION.PAGES)).resolves.toEqual(
       mockTrashRefusal(CONTENT_TRASH_REFUSAL.PERMANENT),
+    );
+    expect(findDocumentInUse).not.toHaveBeenCalled();
+    expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
+  });
+
+  it('refuses an editor’s delete of a page without looking for its uses', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockLandingPageDocument() }),
+    );
+
+    await expect(moveToTrash(CONTENT_SECTION.PAGES)).resolves.toEqual(
+      mockTrashRefusal(CONTENT_TRASH_REFUSAL.OWNER_ONLY),
     );
     expect(findDocumentInUse).not.toHaveBeenCalled();
     expect(moveContentDocumentToTrash).not.toHaveBeenCalled();

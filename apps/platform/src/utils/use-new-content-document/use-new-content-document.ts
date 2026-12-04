@@ -21,6 +21,7 @@ export const REFUSAL_KEYS = {
   [CONTENT_DOCUMENT_REFUSAL.NOT_FOUND]: 'refusal.NOT_FOUND',
   [CONTENT_DOCUMENT_REFUSAL.ARCHIVED]: 'refusal.ARCHIVED',
   [CONTENT_DOCUMENT_REFUSAL.PERMANENT]: 'refusal.PERMANENT',
+  [CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY]: 'refusal.OWNER_ONLY',
 } as const satisfies Record<TContentDocumentRefusal, string>;
 
 export type TNewContentFailureKey =
