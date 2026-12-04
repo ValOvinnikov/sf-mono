@@ -6,7 +6,7 @@ import { useRichTextInsertsContext } from '@platform/components/features/content
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { BlockObjectRenderProps } from '@portabletext/editor';
-import { useId, useRef } from 'react';
+import { Suspense, useId, useRef } from 'react';
 
 import { richTextBlockCardVariants } from './rich-text-block-card-variants';
 import { useBlockCard } from './use-block-card';
@@ -60,11 +60,13 @@ export const RichTextBlockCard = ({
           )}
         </div>
         {Preview && (
-          <Preview
-            member={node}
-            isReadOnly={isReadOnly}
-            onChange={(next) => (next ? card.replace(next) : card.remove())}
-          />
+          <Suspense>
+            <Preview
+              member={node}
+              isReadOnly={isReadOnly}
+              onChange={(next) => (next ? card.replace(next) : card.remove())}
+            />
+          </Suspense>
         )}
         {message && <p className={slots.message()}>{message}</p>}
         {isOpen && Form && (

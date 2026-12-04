@@ -2,14 +2,25 @@ import type { TRichTextInsert } from '@platform/components/features/content-edit
 import { ICONS } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import type { BodyImage } from '@shinefold/config/content-model/generated/content-types';
+import { lazy } from 'react';
 
 import { readBodyImageAlt } from './body-image-field';
-import { ImageInsertChooser } from './image-insert-chooser';
 import { IMAGE_INSERT_COPY_KEY } from './image-insert-copy';
 import { ImageInsertForm } from './image-insert-form';
-import { ImageInsertPreview } from './image-insert-preview';
 
 const { BODY_IMAGE } = PORTABLE_TEXT_BLOCK_TYPE;
+
+// Lazy so the registry, which pure utils import, never loads the media server actions.
+const ImageInsertChooser = lazy(() =>
+  import('./image-insert-chooser').then(({ ImageInsertChooser: Chooser }) => ({
+    default: Chooser,
+  })),
+);
+const ImageInsertPreview = lazy(() =>
+  import('./image-insert-preview').then(({ ImageInsertPreview: Preview }) => ({
+    default: Preview,
+  })),
+);
 
 export const imageInsert = {
   type: BODY_IMAGE,

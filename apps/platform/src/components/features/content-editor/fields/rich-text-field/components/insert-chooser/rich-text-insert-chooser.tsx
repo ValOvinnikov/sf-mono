@@ -3,6 +3,7 @@
 import { usePlaceBlock } from '@platform/components/features/content-editor/fields/rich-text-field/components/insert-control/use-insert-block';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import { useEditor } from '@portabletext/editor';
+import { Suspense } from 'react';
 
 export const RichTextInsertChooser = () => {
   const editor = useEditor();
@@ -13,15 +14,17 @@ export const RichTextInsertChooser = () => {
   if (!choice || !Chooser) return null;
 
   return (
-    <Chooser
-      onChoose={(fields) => {
-        setChoice(undefined);
-        placeBlock(choice, fields);
-      }}
-      onClose={() => {
-        setChoice(undefined);
-        editor.send({ type: 'focus' });
-      }}
-    />
+    <Suspense>
+      <Chooser
+        onChoose={(fields) => {
+          setChoice(undefined);
+          placeBlock(choice, fields);
+        }}
+        onClose={() => {
+          setChoice(undefined);
+          editor.send({ type: 'focus' });
+        }}
+      />
+    </Suspense>
   );
 };
