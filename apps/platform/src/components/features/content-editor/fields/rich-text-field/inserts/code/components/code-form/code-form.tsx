@@ -1,5 +1,6 @@
 'use client';
 
+import { toStoredText } from '@platform/components/features/content-editor/content-document-form/field-kinds/stored-text';
 import { readCodeFields } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/code/code-fields';
 import { CodeLanguageSelect } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/code/components/code-language-select/code-language-select';
 import { HighlightedLinesField } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/code/components/highlighted-lines-field/highlighted-lines-field';
@@ -14,20 +15,13 @@ import { codeFormVariants } from './code-form-variants';
 
 const MIN_CODE_ROWS = 4;
 
-const orUnset = (value: string) => (hasLength(value) ? value : undefined);
-
 export const CodeForm = ({
   member,
   firstFieldId,
   onChange,
 }: TRichTextInsertFormProps) => {
   const t = useTranslations('contentEditor.richText.code');
-  const {
-    language,
-    filename = '',
-    code = '',
-    highlightedLines = [],
-  } = readCodeFields(member);
+  const { language, filename, code, highlightedLines } = readCodeFields(member);
   const slots = codeFormVariants();
 
   return (
@@ -43,7 +37,7 @@ export const CodeForm = ({
         <FormField label={t('filenameLabel')}>
           <TextInput
             value={filename}
-            onChange={(next) => onChange({ filename: orUnset(next) })}
+            onChange={(next) => onChange({ filename: toStoredText(next) })}
           />
         </FormField>
       </div>
@@ -51,7 +45,7 @@ export const CodeForm = ({
         <Textarea
           value={code}
           rows={Math.max(MIN_CODE_ROWS, code.split('\n').length)}
-          onChange={(next) => onChange({ code: orUnset(next) })}
+          onChange={(next) => onChange({ code: toStoredText(next) })}
           className={slots.code()}
         />
       </FormField>

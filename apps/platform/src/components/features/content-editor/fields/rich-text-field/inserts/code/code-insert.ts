@@ -9,7 +9,7 @@ import { CodeForm } from './components/code-form/code-form';
 
 const { CODE } = PORTABLE_TEXT_BLOCK_TYPE;
 
-const firstLineOf = (code = '') =>
+const firstLineOf = (code: string) =>
   code
     .split('\n')
     .map((line) => line.trim())
@@ -21,13 +21,13 @@ export const codeInsert = {
   build: (): Code => ({ _type: CODE }),
   summary: (member, t) => {
     const { language, filename, code } = readCodeFields(member);
-    const languageName = language && codeLanguageName(language, t);
 
-    if (hasLength(filename) && hasLength(languageName)) {
-      return t('code.summary', { filename, language: languageName });
-    }
-
-    return filename || languageName || firstLineOf(code);
+    return hasLength(filename) && hasLength(language)
+      ? t('code.summary', {
+          filename,
+          language: codeLanguageName(language, t),
+        })
+      : firstLineOf(code);
   },
   Form: CodeForm,
 } satisfies TRichTextInsert;

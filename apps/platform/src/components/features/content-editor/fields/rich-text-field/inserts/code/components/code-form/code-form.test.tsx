@@ -3,6 +3,11 @@ import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CODE_LANGUAGE } from '@platform/constants/code-language';
 import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen } from '@platform/testing/custom-render';
+import { mockBlockObject } from '@platform/testing/portable-text-editor/fixtures';
+import {
+  MOCK_HIGHLIGHTED_LINES,
+  MOCK_HIGHLIGHTED_LINES_ENTRY,
+} from '@platform/testing/portable-text-editor/highlighted-lines-fixtures';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -13,15 +18,10 @@ faker.seed(8439);
 const codeCopy = messages.contentEditor.richText.code;
 const MOCK_FILENAME = faker.system.fileName();
 const MOCK_CODE = `if (ready) {\n\treturn  true;\n\n}\n`;
-const MOCK_LINES = [3, 5, 6, 7];
-const MOCK_LINES_ENTRY = '3, 5–7';
 const onChange = vi.fn();
 
-const mockCode = (fields: Record<string, unknown> = {}) => ({
-  _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
-  _key: faker.string.alphanumeric(8),
-  ...fields,
-});
+const mockCode = (fields: Record<string, unknown> = {}) =>
+  mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.CODE, fields);
 
 const setup = customRender(CodeForm, {
   member: mockCode(),
@@ -44,7 +44,7 @@ describe(`<${CodeForm.name}/>`, () => {
         language: CODE_LANGUAGE.TYPESCRIPT,
         filename: MOCK_FILENAME,
         code: MOCK_CODE,
-        highlightedLines: MOCK_LINES,
+        highlightedLines: MOCK_HIGHLIGHTED_LINES,
       }),
     });
     const language = screen.getByRole('combobox', {
@@ -61,7 +61,7 @@ describe(`<${CodeForm.name}/>`, () => {
     expect(language).toHaveTextContent(codeCopy.languages.typescript);
     expect(filename).toHaveValue(MOCK_FILENAME);
     expect(code).toHaveValue(MOCK_CODE);
-    expect(lines).toHaveValue(MOCK_LINES_ENTRY);
+    expect(lines).toHaveValue(MOCK_HIGHLIGHTED_LINES_ENTRY);
   });
 
   it('unsets an emptied filename', async () => {
@@ -75,7 +75,7 @@ describe(`<${CodeForm.name}/>`, () => {
   });
 
   it('names an entry that is not line numbers as a problem and keeps the lines', async () => {
-    setup({ member: mockCode({ highlightedLines: MOCK_LINES }) });
+    setup({ member: mockCode({ highlightedLines: MOCK_HIGHLIGHTED_LINES }) });
     const lines = screen.getByRole('textbox', {
       name: codeCopy.highlightedLinesLabel,
     });
@@ -85,6 +85,28 @@ describe(`<${CodeForm.name}/>`, () => {
     expect(problem).toBeVisible();
     expect(lines).toHaveAttribute(ARIA_ATTRIBUTE.INVALID, String(true));
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('shows the lines a block comes back with, as after an undo', () => {
+    const props = {
+      path: [],
+      firstFieldId: faker.string.alpha(8),
+      onChange,
+    };
+    const { rerender } = setup({
+      member: mockCode({ highlightedLines: [MOCK_HIGHLIGHTED_LINES[0]] }),
+    });
+    rerender(
+      <CodeForm
+        {...props}
+        member={mockCode({ highlightedLines: MOCK_HIGHLIGHTED_LINES })}
+      />,
+    );
+    const lines = screen.getByRole('textbox', {
+      name: codeCopy.highlightedLinesLabel,
+    });
+
+    expect(lines).toHaveValue(MOCK_HIGHLIGHTED_LINES_ENTRY);
   });
 
   describe('for a new block', () => {
@@ -125,11 +147,11 @@ describe(`<${CodeForm.name}/>`, () => {
       const lines = screen.getByRole('textbox', {
         name: codeCopy.highlightedLinesLabel,
       });
-      await user.type(lines, MOCK_LINES_ENTRY);
+      await user.type(lines, MOCK_HIGHLIGHTED_LINES_ENTRY);
       const problem = screen.queryByText(codeCopy.highlightedLinesInvalid);
 
       expect(onChange).toHaveBeenLastCalledWith({
-        highlightedLines: MOCK_LINES,
+        highlightedLines: MOCK_HIGHLIGHTED_LINES,
       });
       expect(problem).not.toBeInTheDocument();
     });

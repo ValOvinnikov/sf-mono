@@ -20,8 +20,18 @@ export const HighlightedLinesField = ({
   onChange,
 }: THighlightedLinesFieldProps) => {
   const t = useTranslations('contentEditor.richText.code');
-  const [draft, setDraft] = useState(() => formatHighlightedLines(lines));
-  const isUnreadable = isNull(parseHighlightedLines(draft));
+  const entry = formatHighlightedLines(lines);
+  const [draft, setDraft] = useState(entry);
+  const [shownEntry, setShownEntry] = useState(entry);
+  const drafted = parseHighlightedLines(draft);
+  const isUnreadable = isNull(drafted);
+
+  if (entry !== shownEntry) {
+    setShownEntry(entry);
+    if (isUnreadable || formatHighlightedLines(drafted) !== entry) {
+      setDraft(entry);
+    }
+  }
 
   return (
     <FormField

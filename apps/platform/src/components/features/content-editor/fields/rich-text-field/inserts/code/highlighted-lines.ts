@@ -12,7 +12,9 @@ import {
 } from '@shinefold/utils/primitives';
 import * as R from 'remeda';
 
-const LINE_OR_RANGE = /^(\d+)(?:\s*[-–]\s*(\d+))?$/;
+const LINE_OR_RANGE = new RegExp(
+  String.raw`^(\d+)(?:\s*[-${HIGHLIGHTED_LINE_RANGE_DASH}]\s*(\d+))?$`,
+);
 
 const toRun = (part: string): TMaybeNull<number[]> => {
   const match = LINE_OR_RANGE.exec(part);

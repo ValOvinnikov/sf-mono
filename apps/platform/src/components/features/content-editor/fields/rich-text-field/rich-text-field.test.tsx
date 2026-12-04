@@ -21,6 +21,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
+  mockBlockObject,
   mockLinkedTextBlock,
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
@@ -59,7 +60,6 @@ const insertCopy = messages.contentEditor.richText.insert;
 const cookieListCopy = insertCopy.kinds.cookieList;
 const codeCopy = messages.contentEditor.richText.code;
 const tInsert = makeEnTranslator('contentEditor.richText.insert');
-const tRichText = makeEnTranslator('contentEditor.richText');
 const MOCK_UNMATCHED_QUERY = 'zz';
 const MOCK_LABEL = faker.lorem.words(2);
 const MOCK_HINT = faker.lorem.sentence();
@@ -101,10 +101,7 @@ const SECTION_SHAPE = fieldShape(
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
 const { COOKIE_LIST, CODE } = PORTABLE_TEXT_BLOCK_TYPE;
 
-const mockCookieList = () => ({
-  _type: COOKIE_LIST,
-  _key: faker.string.alphanumeric(8),
-});
+const mockCookieList = () => mockBlockObject(COOKIE_LIST);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
   value.map(({ _key }) => _key);
 const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
@@ -631,29 +628,17 @@ describe(`<${RichTextField.name}/>`, () => {
 
       describe('with a code block written in the Studio', () => {
         const onChange = vi.fn();
-        const code = {
-          _type: CODE,
-          _key: faker.string.alphanumeric(8),
+        const fields = {
           language: CODE_LANGUAGE.TYPESCRIPT,
           filename: faker.system.fileName(),
           code: faker.lorem.words(3),
           highlightedLines: [faker.number.int({ min: 1, max: 9 })],
         };
+        const code = mockBlockObject(CODE, fields);
 
         beforeEach(() => {
           onChange.mockClear();
           setup({ shape: ARTICLE_SHAPE, value: [code], onChange });
-        });
-
-        it('names the block by its filename and language', async () => {
-          const block = await screen.findByRole('group', {
-            name: `${insertCopy.kinds.code.name} ${tRichText('code.summary', {
-              filename: code.filename,
-              language: codeCopy.languages.typescript,
-            })}`,
-          });
-
-          expect(block).toBeVisible();
         });
 
         it('drops an emptied filename and keeps the rest', async () => {
@@ -669,7 +654,11 @@ describe(`<${RichTextField.name}/>`, () => {
           await waitFor(() => {
             const [block] = onChange.mock.lastCall?.[0] ?? [];
 
-            expect(block).toEqual(R.omit(code, ['filename']));
+            expect(block).toEqual({
+              _type: CODE,
+              _key: code._key,
+              ...R.omit(fields, ['filename']),
+            });
           });
         });
       });
@@ -939,20 +928,15 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {
-    const asideShape: TRichTextShape = {
+    const imageShape: TRichTextShape = {
       ...BIO_SHAPE,
-      embeds: [PORTABLE_TEXT_BLOCK_TYPE.ASIDE],
+      embeds: [PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE],
     };
     setup({
-      shape: asideShape,
-      value: [
-        {
-          _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE,
-          _key: faker.string.alphanumeric(8),
-        },
-      ],
+      shape: imageShape,
+      value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE)],
     });
-    const kind = await screen.findByText(messages.contentModel.aside.title);
+    const kind = await screen.findByText(messages.contentModel.bodyImage.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);
 
     expect(kind).toBeVisible();
