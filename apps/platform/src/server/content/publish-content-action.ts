@@ -22,9 +22,9 @@ import {
   findSectionDocument,
   type TContentRevisionInput,
 } from './admit-content-revision-action';
+import { blockingContentProblems } from './blocking-content-problems';
 import { changedElsewhereValues } from './changed-elsewhere-values';
 import type { TPublishContentResult } from './publish-content-result';
-import { readPublishDraftProblems } from './publish-draft-problems';
 import { revalidateContent } from './revalidate-content';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -74,14 +74,18 @@ export const publishContentAction = async (
       return refuse(CONTENT_PUBLISH_REFUSAL.READ_ONLY);
     }
 
-    const problems = await readPublishDraftProblems(
-      tenant,
+    const isCurrent = entry.revision === revision;
+    const draft = await queries.contentDocuments.getContentDocumentDraft(
+      tenant.id,
       documentId,
-      revision,
     );
-    if (!problems) {
+    if (!draft && isCurrent) {
       return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
     }
+    const problems =
+      draft && isCurrent
+        ? await blockingContentProblems(tenant, draft.document)
+        : [];
     if (hasLength(problems)) {
       return { outcome: ACTION_OUTCOME.INVALID, problems };
     }

@@ -160,6 +160,27 @@ describe(publishContentAction, () => {
     expect(publishContentDocument).not.toHaveBeenCalled();
   });
 
+  it('says the document changed elsewhere when another publish cleared the draft', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ revision: MOCK_NEXT_CONTENT_REVISION }),
+    );
+    getContentDocumentDraft.mockResolvedValueOnce(undefined);
+    publishContentDocument.mockResolvedValueOnce(
+      errorResult({
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        updatedAt: MOCK_STORED_AT,
+        updatedByName: MOCK_PERSON_NAME,
+      }),
+    );
+
+    await expect(publish()).resolves.toEqual(
+      expect.objectContaining({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
+      }),
+    );
+  });
+
   it('validates the draft', async () => {
     const draft = mockLinkDocument({ title: publishFaker.lorem.words() });
     getContentDocumentDraft.mockResolvedValueOnce(
