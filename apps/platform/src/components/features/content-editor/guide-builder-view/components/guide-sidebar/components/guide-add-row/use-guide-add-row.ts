@@ -79,7 +79,7 @@ export const useGuideAddRow = (parentId: string) => {
       if (!LINE_BREAK.test(text)) return;
 
       event.preventDefault();
-      add(typedLines(text));
+      if (!isAdding) add(typedLines(text));
     },
   };
 };

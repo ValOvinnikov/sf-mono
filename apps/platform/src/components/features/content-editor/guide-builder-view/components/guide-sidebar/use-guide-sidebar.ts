@@ -7,11 +7,12 @@ import type {
 import { useNewContentFailureToast } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { usePageForestEdit } from '@platform/utils/use-page-forest-edit/use-page-forest-edit';
 import { isOutcomeSuccess } from '@shinefold/config';
-import { useMemo, useTransition } from 'react';
+import { useTransition } from 'react';
 
-import type { TGuideSidebarContext } from './guide-sidebar-context';
-
-type TGuideSidebarChoice = Pick<TGuideSidebarContext, 'chosenId' | 'onChoose'>;
+import type {
+  TGuideSidebarChoice,
+  TGuideSidebarContext,
+} from './guide-sidebar-context';
 
 export const useGuideSidebar = (
   guide: TPageTreeRow,
@@ -21,11 +22,7 @@ export const useGuideSidebar = (
   const router = useRouter();
   const showFailure = useNewContentFailureToast();
   const [isAdding, startAdding] = useTransition();
-  // A fresh array each render would reset the edited forest on every render.
-  const loadedForest = useMemo(() => [guide], [guide]);
-  const { forest, ...edit } = usePageForestEdit(loadedForest, tenantId, {
-    rootId: guide.id,
-  });
+  const { forest, ...edit } = usePageForestEdit(guide, tenantId);
 
   const addPages = (parentId: string, titles: readonly string[]) =>
     startAdding(async () => {

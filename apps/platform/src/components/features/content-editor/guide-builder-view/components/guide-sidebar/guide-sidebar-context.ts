@@ -2,13 +2,17 @@ import type { TPageSiblingEdit } from '@platform/utils/use-page-forest-edit/use-
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
 
-export type TGuideSidebarContext = TPageSiblingEdit & {
-  canEdit: boolean;
+export type TGuideSidebarChoice = {
   chosenId: string;
   onChoose: (id: string) => void;
-  addPages: (parentId: string, titles: readonly string[]) => void;
-  isAdding: boolean;
 };
+
+export type TGuideSidebarContext = TPageSiblingEdit &
+  TGuideSidebarChoice & {
+    canEdit: boolean;
+    addPages: (parentId: string, titles: readonly string[]) => void;
+    isAdding: boolean;
+  };
 
 export const GuideSidebarContext =
   createContext<TMaybeUndefined<TGuideSidebarContext>>(undefined);

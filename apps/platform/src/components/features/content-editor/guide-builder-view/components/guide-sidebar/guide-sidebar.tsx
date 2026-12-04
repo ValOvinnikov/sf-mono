@@ -1,6 +1,5 @@
-'use client';
-
 import { GuideSidebarTree } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-tree/guide-sidebar-tree';
+import type { TGuideSidebarChoice } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
 import { Card } from '@platform/components/shared/card';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type {
@@ -12,16 +11,10 @@ import { useTranslations } from 'next-intl';
 export type TGuideSidebarProps = {
   guide: TPageTreeRow;
   target: TPageTreeTarget;
-  chosenId: string;
-  onChoose: (id: string) => void;
+  choice: TGuideSidebarChoice;
 };
 
-export const GuideSidebar = ({
-  guide,
-  target,
-  chosenId,
-  onChoose,
-}: TGuideSidebarProps) => {
+export const GuideSidebar = ({ guide, target, choice }: TGuideSidebarProps) => {
   const t = useTranslations('guide');
 
   return (
@@ -32,12 +25,7 @@ export const GuideSidebar = ({
       />
       <Card.Body>
         <LiveRegionProvider>
-          <GuideSidebarTree
-            guide={guide}
-            target={target}
-            chosenId={chosenId}
-            onChoose={onChoose}
-          />
+          <GuideSidebarTree guide={guide} target={target} choice={choice} />
         </LiveRegionProvider>
       </Card.Body>
     </Card>

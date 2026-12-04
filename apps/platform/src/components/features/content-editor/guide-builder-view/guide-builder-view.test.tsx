@@ -5,7 +5,10 @@ import { createSubPageAction } from '@platform/server/content/create-sub-page-ac
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
-import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
+import {
+  arrangePageTreeActions,
+  pickUpRow,
+} from '@platform/testing/content-editor/arrange-page-tree-actions';
 import {
   MOCK_GUIDE_PAGE_TITLE,
   MOCK_SUB_PAGE_TITLE,
@@ -22,7 +25,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { ACTION_OUTCOME, COLOR_MODE } from '@shinefold/config';
+import { COLOR_MODE } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -44,7 +47,6 @@ const tTree = makeEnTranslator('pageTree');
 const tEditor = makeEnTranslator('contentEditor');
 const tPreview = makeEnTranslator('contentPreview');
 const tRows = makeEnTranslator('sortableRows');
-const MOCK_SUCCESS = { outcome: ACTION_OUTCOME.SUCCESS };
 const MOCK_CHAPTER_TITLE = guideFaker.lorem.words(2);
 const MOCK_SECOND_CHAPTER_TITLE = guideFaker.lorem.words(3);
 const MOCK_SECOND_PAGE_TITLE = guideFaker.lorem.words(4);
@@ -109,13 +111,6 @@ const MOCK_ADD_LABELS = [
   t('addPageTo', { title: MOCK_SECOND_CHAPTER_TITLE }),
 ];
 
-const pickUp = async (user: UserEvent, title: string) => {
-  sidebar()
-    .getByRole('button', { name: tRows('reorder', { title }) })
-    .focus();
-  await user.keyboard(USER_EVENT_KEY.ENTER);
-};
-
 const openAddRow = async (user: UserEvent, name: string) => {
   await user.click(sidebar().getByRole('button', { name }));
   return sidebar().getByRole('textbox');
@@ -131,12 +126,7 @@ let restoreResizeObserver: () => void;
 
 beforeEach(() => {
   restoreResizeObserver = stubResizeObserver(() => MOCK_STAGE_SIZE);
-  vi.mocked(createSubPageAction).mockResolvedValue({
-    ...MOCK_SUCCESS,
-    id: MOCK_NEW_DOCUMENT_ID,
-  });
-  vi.mocked(movePageAction).mockResolvedValue(MOCK_SUCCESS);
-  vi.mocked(reorderSectionPagesAction).mockResolvedValue(MOCK_SUCCESS);
+  arrangePageTreeActions();
   vi.mocked(resolveContentPreviewAction).mockResolvedValue(
     mockReadyDraftPreview(),
   );
@@ -287,6 +277,20 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         expect(input).toHaveValue('');
       });
 
+      it('ignores a pasted list while the last add is still saving', async () => {
+        vi.mocked(createSubPageAction).mockReturnValueOnce(
+          new Promise(() => undefined),
+        );
+
+        await user.type(
+          input,
+          `${MOCK_PASTED_TITLES[0]}${USER_EVENT_KEY.ENTER}`,
+        );
+        await user.paste(MOCK_PASTED_TITLES.join('\n'));
+
+        expect(createSubPageAction).toHaveBeenCalledOnce();
+      });
+
       it('adds none and says why when more lines are pasted than allowed', async () => {
         await user.paste(
           guideFaker.helpers
@@ -328,7 +332,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     });
 
     it('saves a keyboard reorder of a chapter’s pages', async () => {
-      await pickUp(user, MOCK_SUB_PAGE_TITLE);
+      await pickUpRow(user, MOCK_SUB_PAGE_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_DOWN);
       await user.keyboard(USER_EVENT_KEY.ENTER);
 
@@ -359,7 +363,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     });
 
     it('moves a chapter with no pages into the chapter above', async () => {
-      await pickUp(user, MOCK_SECOND_CHAPTER_TITLE);
+      await pickUpRow(user, MOCK_SECOND_CHAPTER_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
 
       expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
@@ -370,7 +374,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     });
 
     it('moves a page out of its chapter, but not under another page', async () => {
-      await pickUp(user, MOCK_SECOND_PAGE_TITLE);
+      await pickUpRow(user, MOCK_SECOND_PAGE_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
       await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
 
@@ -382,7 +386,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     });
 
     it('keeps a chapter inside the guide', async () => {
-      await pickUp(user, MOCK_CHAPTER_TITLE);
+      await pickUpRow(user, MOCK_CHAPTER_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
 
       expect(movePageAction).not.toHaveBeenCalled();

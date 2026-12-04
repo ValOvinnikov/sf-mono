@@ -35,27 +35,30 @@ export type TPageSiblingEdit = {
 };
 
 type TPageForestEditOptions = {
-  rootId?: string;
   onMovedUnder?: (parentId: string) => void;
 };
 
+const asForest = (loaded: TPageTreeRow | TPageTreeRow[]): TPageTreeRow[] =>
+  Array.isArray(loaded) ? loaded : [loaded];
+
 export const usePageForestEdit = (
-  initialForest: TPageTreeRow[],
+  loaded: TPageTreeRow | TPageTreeRow[],
   tenantId: string,
-  { rootId, onMovedUnder }: TPageForestEditOptions = {},
+  { onMovedUnder }: TPageForestEditOptions = {},
 ): TPageSiblingEdit & { forest: TPageTreeRow[] } => {
   const t = useTranslations('pageTree');
   const announce = useAnnounce();
   const rowTitle = usePageTreeTitle();
-  const [forest, setForest] = useState(initialForest);
-  const [loadedForest, setLoadedForest] = useState(initialForest);
+  const [forest, setForest] = useState(() => asForest(loaded));
+  const [shownLoaded, setShownLoaded] = useState(loaded);
+  const rootId = Array.isArray(loaded) ? undefined : loaded.id;
 
-  if (loadedForest !== initialForest) {
-    setLoadedForest(initialForest);
-    setForest(initialForest);
+  if (shownLoaded !== loaded) {
+    setShownLoaded(loaded);
+    setForest(asForest(loaded));
   }
 
-  const change = usePageTreeChange(() => setForest(initialForest));
+  const change = usePageTreeChange(() => setForest(asForest(loaded)));
   const rowOf = (id: string) => findPageRow(forest, id);
   const titleOf = (id: string) => {
     const row = rowOf(id);

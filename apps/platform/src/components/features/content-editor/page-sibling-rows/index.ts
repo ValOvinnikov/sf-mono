@@ -1,2 +1,2 @@
 export { PageSiblingRows } from './page-sibling-rows';
-export { pageSiblingRowVariants } from './page-sibling-row-variants';
+export { usePageSiblingRow } from './use-page-sibling-row';

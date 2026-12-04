@@ -64,8 +64,7 @@ export const GuideBuilderView = ({
         <GuideSidebar
           guide={guide}
           target={target}
-          chosenId={chosen.id}
-          onChoose={choose}
+          choice={{ chosenId: chosen.id, onChoose: choose }}
         />
         <GuidePagePreview
           tenantId={target.tenantId}

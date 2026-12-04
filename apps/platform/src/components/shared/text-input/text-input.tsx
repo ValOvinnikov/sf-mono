@@ -3,6 +3,7 @@
 import { Input } from '@base-ui/react/input';
 import { useFormFieldControl } from '@platform/components/shared/form-field';
 import type { TControlAria } from '@shinefold/config';
+import type { IWithClassName } from '@shinefold/config/types';
 import type { ClipboardEvent, KeyboardEvent, Ref } from 'react';
 
 import {
@@ -10,7 +11,7 @@ import {
   type TTextInputVariants,
 } from './text-input-variants';
 
-export type TTextInputProps = {
+export type TTextInputProps = IWithClassName & {
   value: string;
   onChange: (value: string) => void;
   onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
@@ -19,7 +20,6 @@ export type TTextInputProps = {
   placeholder?: string;
   isReadOnly?: TTextInputVariants['isReadOnly'];
   aria?: Pick<TControlAria, 'label'>;
-  className?: string;
   ref?: Ref<HTMLInputElement>;
 };
 

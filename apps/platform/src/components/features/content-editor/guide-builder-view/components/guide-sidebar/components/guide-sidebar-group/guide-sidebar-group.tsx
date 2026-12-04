@@ -1,5 +1,3 @@
-'use client';
-
 import { GuideAddRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-add-row/guide-add-row';
 import { GuideSidebarItem } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-item/guide-sidebar-item';
 import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';

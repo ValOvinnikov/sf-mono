@@ -1,5 +1,3 @@
-'use client';
-
 import { Button } from '@platform/components/shared/button';
 import { FormField } from '@platform/components/shared/form-field';
 import { Icon } from '@platform/components/shared/icon';

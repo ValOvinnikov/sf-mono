@@ -1,8 +1,9 @@
-'use client';
-
 import { GuideSidebarGroup } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-group/guide-sidebar-group';
 import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
-import { GuideSidebarContext } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
+import {
+  GuideSidebarContext,
+  type TGuideSidebarChoice,
+} from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
 import { guideSidebarVariants } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-variants';
 import { useGuideSidebar } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/use-guide-sidebar';
 import { GUIDE_ROW_KIND } from '@platform/constants/guide';
@@ -14,20 +15,16 @@ import type {
 export type TGuideSidebarTreeProps = {
   guide: TPageTreeRow;
   target: TPageTreeTarget;
-  chosenId: string;
-  onChoose: (id: string) => void;
+  choice: TGuideSidebarChoice;
 };
 
 export const GuideSidebarTree = ({
   guide,
   target,
-  chosenId,
-  onChoose,
+  choice,
 }: TGuideSidebarTreeProps) => {
-  const { root, context } = useGuideSidebar(guide, target, {
-    chosenId,
-    onChoose,
-  });
+  const { root, context } = useGuideSidebar(guide, target, choice);
+  const { chosenId, onChoose } = choice;
   const { list } = guideSidebarVariants();
 
   return (
