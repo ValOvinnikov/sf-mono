@@ -1,12 +1,16 @@
 import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
+import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
 import { TENANT_REFUSAL } from '@platform/constants/tenant';
 import type { TValueOf } from '@shinefold/config/utils';
+import { CONTENT_ASSET_TRASH_REFUSAL } from '@shinefold/db/constants';
 
 export const CONTENT_TRASH_REFUSAL = {
   NOT_FOUND: TENANT_REFUSAL.NOT_FOUND,
   ARCHIVED: TENANT_REFUSAL.ARCHIVED,
   NOT_ALLOWED: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+  PERMANENT: CONTENT_DOCUMENT_REFUSAL.PERMANENT,
+  IN_USE: CONTENT_ASSET_TRASH_REFUSAL.IN_USE,
 } as const;
 
 export type TContentTrashRefusal = TValueOf<typeof CONTENT_TRASH_REFUSAL>;

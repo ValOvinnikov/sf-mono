@@ -4,6 +4,7 @@ import {
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
+import { mockDocumentInUseRefusal } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   mockChangedElsewhere,
@@ -21,6 +22,7 @@ import {
   mockSiteDetailsDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -31,6 +33,7 @@ vi.mock('@platform/i18n/base-navigation');
 
 const { UNPUBLISH, DISCARD } = messages.contentEditor.revert;
 const STATUS = messages.contentEditor.status;
+const tInUse = makeEnTranslator('contentEditor.inUse');
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const UNPUBLISH_NAME = { name: UNPUBLISH.action };
 const DISCARD_NAME = { name: DISCARD.action };
@@ -197,6 +200,23 @@ describe(`<${MoreActions.name}/>`, () => {
     );
 
     expect(notice).toBeVisible();
+  });
+
+  it('lists where a published document still links to it and keeps it published', async () => {
+    unpublish.mockResolvedValueOnce(mockDocumentInUseRefusal());
+    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+
+    await confirm(UNPUBLISH_NAME);
+    const stillLinked = await screen.findByRole('alertdialog', {
+      name: tInUse('title', { title: MOCK_LINK_TITLE }),
+    });
+
+    expect(stillLinked).toHaveAccessibleDescription(
+      tInUse('description.UNPUBLISH'),
+    );
+    const failure = screen.queryByText(UNPUBLISH.failed);
+
+    expect(failure).not.toBeInTheDocument();
   });
 
   it('says it couldn’t unpublish when the request fails', async () => {

@@ -3415,7 +3415,16 @@
         "reloadFailed": "Modifications annulées, mais la page n’a pas pu se recharger. Actualisez-la pour voir ce que voient les lecteurs."
       }
     },
-    "openPreview": "Ouvrir l’aperçu"
+    "openPreview": "Ouvrir l’aperçu",
+    "inUse": {
+      "title": "« {title} » est encore lié",
+      "description": {
+        "DELETE": "Retirez d’abord ces liens, puis supprimez-le.",
+        "UNPUBLISH": "Retirez d’abord ces liens, puis dépubliez-le."
+      },
+      "place": "{where} · {field}",
+      "close": "Fermer"
+    }
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3448,7 +3457,8 @@
     "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
-      "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté."
+      "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté.",
+      "PERMANENT": "Cette page fait toujours partie de votre site : elle ne peut pas être copiée ni ajoutée."
     },
     "kinds": {
       "block_faq": "Question fréquente",

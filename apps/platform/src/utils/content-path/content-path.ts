@@ -6,6 +6,10 @@ type TContentPathSegment = TContentPath[number];
 
 type TMemberSegment = Extract<TContentPathSegment, { _key: string }>;
 
+const PATH_KEY_SEPARATOR = '.';
+
+const MEMBER_SEGMENT_KEY = /^\[(.+)\]$/;
+
 export const isMemberSegment = (
   segment: TContentPathSegment,
 ): segment is TMemberSegment => !isString(segment) && !isNumber(segment);
@@ -14,7 +18,14 @@ const toSegmentKey = (segment: TContentPathSegment): string =>
   isMemberSegment(segment) ? `[${segment._key}]` : String(segment);
 
 export const toContentPathKey = (path: TContentPath): string =>
-  path.map(toSegmentKey).join('.');
+  path.map(toSegmentKey).join(PATH_KEY_SEPARATOR);
+
+export const fromContentPathKey = (key: string): TContentPath =>
+  key.split(PATH_KEY_SEPARATOR).map((segment) => {
+    const memberKey = MEMBER_SEGMENT_KEY.exec(segment)?.[1];
+
+    return memberKey ? { _key: memberKey } : segment;
+  });
 
 export const startsWithContentPath = (
   path: TContentPath,

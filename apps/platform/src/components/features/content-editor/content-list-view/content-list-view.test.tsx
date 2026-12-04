@@ -9,6 +9,7 @@ import {
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
+import { mockDocumentInUseRefusal } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
@@ -206,6 +207,26 @@ describe(`<${ContentListView.name}/>`, () => {
         );
         expect(toast).toBeVisible();
         expect(refresh).toHaveBeenCalledOnce();
+      });
+
+      it('lists where it is still linked and deletes nothing', async () => {
+        vi.mocked(moveContentDocumentToTrashAction).mockResolvedValueOnce(
+          mockDocumentInUseRefusal(),
+        );
+
+        const confirm = screen.getByRole('button', { name: MOCK_DELETE });
+        await user.click(confirm);
+        const stillLinked = await screen.findByRole('alertdialog', {
+          name: tEditor('inUse.title', { title: MOCK_LINK_TITLE }),
+        });
+
+        expect(stillLinked).toHaveAccessibleDescription(
+          tEditor('inUse.description.DELETE'),
+        );
+        const movedToast = screen.queryByText(tSharedTrash('moved'));
+
+        expect(movedToast).not.toBeInTheDocument();
+        expect(refresh).not.toHaveBeenCalled();
       });
 
       it('keeps the row and says so when the delete fails', async () => {

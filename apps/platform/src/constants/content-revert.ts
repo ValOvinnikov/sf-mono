@@ -1,5 +1,6 @@
 import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
+import { CONTENT_TRASH_REFUSAL } from '@platform/constants/content-trash';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_REVERT_REFUSAL = {
@@ -7,6 +8,7 @@ export const CONTENT_REVERT_REFUSAL = {
   NOT_FOUND: CONTENT_DOCUMENT_REFUSAL.NOT_FOUND,
   CHANGED_ELSEWHERE: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
   ALWAYS_PUBLISHED: 'ALWAYS_PUBLISHED',
+  IN_USE: CONTENT_TRASH_REFUSAL.IN_USE,
 } as const;
 
 export type TContentRevertRefusal = TValueOf<typeof CONTENT_REVERT_REFUSAL>;
@@ -17,3 +19,10 @@ export const CONTENT_REVERT = {
 } as const;
 
 export type TContentRevert = TValueOf<typeof CONTENT_REVERT>;
+
+export const DOCUMENT_IN_USE_ACTION = {
+  DELETE: 'DELETE',
+  UNPUBLISH: CONTENT_REVERT.UNPUBLISH,
+} as const;
+
+export type TDocumentInUseAction = TValueOf<typeof DOCUMENT_IN_USE_ACTION>;

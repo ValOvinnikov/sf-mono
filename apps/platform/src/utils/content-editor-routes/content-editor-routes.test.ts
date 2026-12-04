@@ -1,0 +1,67 @@
+import {
+  CONTENT_EDITOR_SEARCH_PARAM,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+
+import {
+  contentEditorRoutes,
+  contentFieldHref,
+  contentSectionPathOf,
+} from './content-editor-routes';
+
+const MOCK_DOCUMENT_ID = 'about-page';
+const MOCK_FIELD_PATH = 'items.[menu-item].page';
+
+describe(contentSectionPathOf, () => {
+  it.each([
+    {
+      where: 'the dashboard',
+      pathname: contentEditorRoutes.dashboardContentDocument(
+        CONTENT_SECTION.PAGES,
+        MOCK_DOCUMENT_ID,
+      ),
+      expected: contentEditorRoutes.dashboardContent(CONTENT_SECTION.PEOPLE),
+    },
+    {
+      where: 'a tenant',
+      pathname: contentEditorRoutes.tenantContent(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.PAGES,
+      ),
+      expected: contentEditorRoutes.tenantContent(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.PEOPLE,
+      ),
+    },
+  ])(
+    'points another section at $where it is read from',
+    ({ pathname, expected }) => {
+      expect(contentSectionPathOf(pathname)(CONTENT_SECTION.PEOPLE)).toBe(
+        expected,
+      );
+    },
+  );
+});
+
+describe(contentFieldHref, () => {
+  const editorHref = contentEditorRoutes.dashboardContentDocument(
+    CONTENT_SECTION.PAGES,
+    MOCK_DOCUMENT_ID,
+  );
+
+  it('carries the field to reveal', () => {
+    const [path, query] = contentFieldHref(editorHref, MOCK_FIELD_PATH).split(
+      '?',
+    );
+
+    expect(path).toBe(editorHref);
+    expect(
+      new URLSearchParams(query).get(CONTENT_EDITOR_SEARCH_PARAM.FIELD),
+    ).toBe(MOCK_FIELD_PATH);
+  });
+
+  it('leaves the editor address alone when there is no field', () => {
+    expect(contentFieldHref(editorHref, '')).toBe(editorHref);
+  });
+});

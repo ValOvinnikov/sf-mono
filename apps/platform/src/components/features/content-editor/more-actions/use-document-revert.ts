@@ -9,7 +9,9 @@ import {
   type TContentRevert,
 } from '@platform/constants/content-revert';
 import { useToast } from '@platform/context/toast-provider';
+import type { TDocumentInUsePlace } from '@platform/server/content/document-in-use/document-in-use-places';
 import type { TRevertContentResult } from '@platform/server/content/revert-content-result';
+import { isDocumentInUseRefusal } from '@platform/utils/document-in-use-refusal/document-in-use-refusal';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { okResult } from '@shinefold/utils/result';
@@ -27,6 +29,9 @@ export const useDocumentRevert = ({
   const [revert, setRevert] = useState<TContentRevert>(
     CONTENT_REVERT.UNPUBLISH,
   );
+  const [inUsePlaces, setInUsePlaces] = useState<
+    readonly TDocumentInUsePlace[]
+  >([]);
 
   const finishUnpublish = (revision: number) => {
     draftSave.adoptRevision(revision);
@@ -42,7 +47,9 @@ export const useDocumentRevert = ({
 
   const fail = (result: TRevertContentResult) => {
     draftSave.resumeSaving();
-    if (
+    if (isDocumentInUseRefusal(result)) {
+      setInUsePlaces(result.places);
+    } else if (
       isOutcomeRefused(result) &&
       result.reason === CONTENT_REVERT_REFUSAL.CHANGED_ELSEWHERE
     ) {
@@ -54,6 +61,8 @@ export const useDocumentRevert = ({
 
   return {
     revert,
+    inUsePlaces,
+    clearInUsePlaces: () => setInUsePlaces([]),
     choose: setRevert,
     confirm: async () => {
       const isUnpublish = revert === CONTENT_REVERT.UNPUBLISH;

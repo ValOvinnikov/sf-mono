@@ -4,10 +4,14 @@ import {
   type TDocumentRevertActions,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
+import { DocumentInUseDialog } from '@platform/components/features/content-editor/document-in-use-dialog';
 import { DocumentActionsMenu } from '@platform/components/features/content-editor/more-actions/components/document-actions-menu/document-actions-menu';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { CONTENT_REVERT } from '@platform/constants/content-revert';
+import {
+  CONTENT_REVERT,
+  DOCUMENT_IN_USE_ACTION,
+} from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -34,7 +38,8 @@ export const MoreActions = ({
   const router = useRouter();
   const { document, language, status } = useContentDocumentForm();
   const title = useContentDocumentTitle(document, language);
-  const { revert, choose, confirm } = useDocumentRevert(revertActions);
+  const { revert, inUsePlaces, clearInUsePlaces, choose, confirm } =
+    useDocumentRevert(revertActions);
   const isPermanent = isPermanentContentType(document._type);
   const reverts = [
     !isPermanent &&
@@ -50,19 +55,27 @@ export const MoreActions = ({
   if (!deletion && !hasLength(reverts)) return null;
 
   return (
-    <ConfirmDialog onConfirm={confirm}>
-      <DocumentActionsMenu
-        label={t('moreActions')}
-        deletion={deletion}
-        reverts={reverts}
-        onChoose={choose}
+    <>
+      <ConfirmDialog onConfirm={confirm}>
+        <DocumentActionsMenu
+          label={t('moreActions')}
+          deletion={deletion}
+          reverts={reverts}
+          onChoose={choose}
+        />
+        <ConfirmDialog.Content
+          title={tRevert(`${revert}.title`, { title })}
+          description={tRevert(`${revert}.description`)}
+          confirmButtonLabel={tRevert(`${revert}.action`)}
+          confirmingButtonLabel={tRevert(`${revert}.pending`)}
+        />
+      </ConfirmDialog>
+      <DocumentInUseDialog
+        title={title}
+        action={DOCUMENT_IN_USE_ACTION.UNPUBLISH}
+        places={inUsePlaces}
+        onClose={clearInUsePlaces}
       />
-      <ConfirmDialog.Content
-        title={tRevert(`${revert}.title`, { title })}
-        description={tRevert(`${revert}.description`)}
-        confirmButtonLabel={tRevert(`${revert}.action`)}
-        confirmingButtonLabel={tRevert(`${revert}.pending`)}
-      />
-    </ConfirmDialog>
+    </>
   );
 };

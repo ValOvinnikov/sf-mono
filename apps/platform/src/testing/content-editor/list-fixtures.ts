@@ -45,6 +45,11 @@ export const MOCK_CONTENT_NOT_FOUND_RESULT = {
   reason: CONTENT_DOCUMENT_REFUSAL.NOT_FOUND,
 };
 
+export const MOCK_CONTENT_PERMANENT_RESULT = {
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason: CONTENT_DOCUMENT_REFUSAL.PERMANENT,
+};
+
 export const mockContentListTarget = (
   overrides: Partial<TContentListTarget> = {},
 ): TContentListTarget => ({

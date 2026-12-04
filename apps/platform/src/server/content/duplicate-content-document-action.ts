@@ -10,7 +10,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 
 import {
   admitContentDocumentAction,
-  isNewDocumentType,
+  documentTypeRefusal,
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
@@ -30,8 +30,9 @@ export const duplicateContentDocumentAction = async (
     documentId,
     CONTENT_COPY.DRAFT,
   );
-  if (!entry || !isNewDocumentType(types, entry.document._type)) {
-    return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+  const refusal = documentTypeRefusal(types, entry?.document._type);
+  if (!entry || refusal) {
+    return refusedNewDocument(refusal ?? CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
   }
 
   return saveNewContentDocument({

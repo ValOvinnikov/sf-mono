@@ -2,9 +2,13 @@ import {
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
-import { CONTENT_REVERT_REFUSAL } from '@platform/constants/content-revert';
+import {
+  CONTENT_REVERT_REFUSAL,
+  DOCUMENT_IN_USE_ACTION,
+} from '@platform/constants/content-revert';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { mockDocumentInUsePlace } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -25,6 +29,8 @@ import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { documentInUseRefusal } from './content-trash-access';
+import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { revalidateContent } from './revalidate-content';
 import { unpublishContentAction } from './unpublish-content-action';
 
@@ -32,6 +38,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('./document-in-use/find-document-in-use');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -66,6 +73,21 @@ describe(unpublishContentAction, () => {
         revision: MOCK_NEXT_CONTENT_REVISION,
       }),
     );
+    vi.mocked(findDocumentInUse).mockResolvedValue([]);
+  });
+
+  it('refuses, listing where, while a published document links to it', async () => {
+    const places = [mockDocumentInUsePlace()];
+    vi.mocked(findDocumentInUse).mockResolvedValueOnce(places);
+
+    await expect(unpublish()).resolves.toEqual(documentInUseRefusal(places));
+    expect(findDocumentInUse).toHaveBeenCalledExactlyOnceWith({
+      tenantId: MOCK_TENANT_ID,
+      defaultLanguage: MOCK_EDITOR_CONTEXT.tenant.locale,
+      documentId: MOCK_CONTENT_DOCUMENT_ID,
+      action: DOCUMENT_IN_USE_ACTION.UNPUBLISH,
+    });
+    expect(unpublishContentDocument).not.toHaveBeenCalled();
   });
 
   it('unpublishes as the editor at the revision the editor read', async () => {

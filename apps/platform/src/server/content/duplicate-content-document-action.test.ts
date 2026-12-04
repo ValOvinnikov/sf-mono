@@ -2,6 +2,7 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
+import { mockHomePageDocument } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
@@ -11,6 +12,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
+  MOCK_CONTENT_PERMANENT_RESULT,
   MOCK_COPY_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
@@ -117,6 +119,15 @@ describe(duplicateContentDocumentAction, () => {
     getContentDocument.mockResolvedValueOnce(undefined);
 
     await expect(duplicate()).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
+  it('refuses a page that always exists', async () => {
+    arrangeSource(mockHomePageDocument());
+
+    await expect(duplicate(CONTENT_SECTION.PAGES)).resolves.toEqual(
+      MOCK_CONTENT_PERMANENT_RESULT,
+    );
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
