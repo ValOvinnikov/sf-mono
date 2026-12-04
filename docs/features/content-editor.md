@@ -1172,9 +1172,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
   sortable list for an array of objects, the address field for a slug, the
-  reference pickers, rich text, the image field and the table grid (an
-  array of `row` objects, `CONTENT_FIELD_KIND.TABLE`,
-  `field-kinds/table-kind/`). Code shows locked with
+  reference pickers, rich text, the image field, and three kinds an insert
+  owns, each resolved from that one field of its content type
+  (`utils/content-field-kind/insert-field-kind.ts`): the table grid (the
+  table's `rows`, `CONTENT_FIELD_KIND.TABLE`, `field-kinds/table-kind/`), the
+  code block's language picker (`CODE_LANGUAGE`, `field-kinds/code-language-kind/`)
+  and its line entry (`HIGHLIGHTED_LINES`,
+  `field-kinds/highlighted-lines-kind/`). Code shows locked with
   "You can edit this here soon." until its own ticket.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
@@ -1237,10 +1241,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   highlight ("For example 3, 5–7"), read and written as the stored line
   numbers (`3, 5–7` is `[3, 5, 6, 7]`), an unreadable entry showing "Enter
   line numbers, like 3, 5–7." under the field and leaving the stored lines
-  as they were. Filename and Code are drawn by `renderField`; Language and
-  Lines to highlight read the stored `member` and write through `setField`,
-  which goes through the same `ContentFieldWriteContext`. An emptied value is
-  unset, not stored empty. Closed, it reads "{filename} · {language}" when
+  as they were. All four are drawn by `renderField`; Language and Lines to
+  highlight through their own field kinds (above). An insert's form receives
+  only `firstFieldId` and `renderField`, never the member or a setter, so
+  every field it shows is a content field. An emptied value is unset, not
+  stored empty. Closed, it reads "{filename} · {language}" when
   both are set, otherwise its first line of code. The aside (`inserts/aside/`,
   `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
   no kind chosen; its form is Kind (the six aside kinds, named by the
