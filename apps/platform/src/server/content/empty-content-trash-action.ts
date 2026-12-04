@@ -26,7 +26,7 @@ export const emptyContentTrashAction = async (
     logContext: { tenantId: tenant.id },
     write: async () => {
       await queries.contentDocuments.emptyContentTrash(tenant.id);
-      const fileUrls = await queries.contentAssets.emptyContentAssetTrash(
+      const { fileUrls } = await queries.contentAssets.emptyContentAssetTrash(
         tenant.id,
       );
       await deleteTrashedFiles(tenant.id, fileUrls);

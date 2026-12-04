@@ -51,6 +51,7 @@ const MOCK_UNKNOWN_TRASH_ITEM_KIND = createMockFaker(
 ).lorem.word() as TContentTrashItemKind;
 const { restoreContentDocument } = vi.mocked(queries.contentDocuments);
 const { restoreContentAsset } = vi.mocked(queries.contentAssets);
+const MOCK_LINK = mockLinkDocument();
 
 const restoreDocument = () =>
   restoreContentTrashItemAction(
@@ -72,7 +73,7 @@ describe(restoreContentTrashItemAction, () => {
       mockEditorMembershipContext(mockReadyTenant({ id: MOCK_TENANT_ID })),
     );
     restoreContentDocument.mockResolvedValue(
-      okResult({ published: undefined }),
+      okResult({ type: MOCK_LINK._type, published: undefined }),
     );
     restoreContentAsset.mockResolvedValue(true);
   });
@@ -89,8 +90,9 @@ describe(restoreContentTrashItemAction, () => {
   });
 
   it('puts a published document back on the site', async () => {
-    const published = mockLinkDocument();
-    restoreContentDocument.mockResolvedValueOnce(okResult({ published }));
+    restoreContentDocument.mockResolvedValueOnce(
+      okResult({ type: MOCK_LINK._type, published: MOCK_LINK }),
+    );
 
     await restoreDocument();
 
@@ -98,7 +100,7 @@ describe(restoreContentTrashItemAction, () => {
       tenantId: MOCK_TENANT_ID,
       operation: SANITY_WEBHOOK_OPERATION.CREATE,
       before: null,
-      after: published,
+      after: MOCK_LINK,
     });
   });
 

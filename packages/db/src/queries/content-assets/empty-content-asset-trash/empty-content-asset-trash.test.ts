@@ -14,7 +14,7 @@ vi.mock('@shinefold/db/client');
 const { db, tenant } = useContentAssetTestDb();
 
 describe(emptyContentAssetTrash, () => {
-  it('deletes every trashed image of the tenant and returns their files’ URLs', async () => {
+  it('deletes the tenant’s trashed images, returning their count and file URLs', async () => {
     const first = await insertTestContentAsset(
       db(),
       tenant().id,
@@ -31,12 +31,11 @@ describe(emptyContentAssetTrash, () => {
     });
     const live = await insertTestContentAsset(db(), tenant().id);
 
-    const deletedUrls = await emptyContentAssetTrash(tenant().id);
+    const { count, fileUrls } = await emptyContentAssetTrash(tenant().id);
 
-    expect(deletedUrls).toEqual(
-      expect.arrayContaining([first.url, second.url]),
-    );
-    expect(deletedUrls).toHaveLength(2);
+    expect(count).toBe(3);
+    expect(fileUrls).toEqual(expect.arrayContaining([first.url, second.url]));
+    expect(fileUrls).toHaveLength(2);
     const remaining = await readTestContentAssets(db(), tenant().id);
     expect(remaining.map(({ id }) => id)).toEqual([live.id]);
   });
@@ -45,7 +44,10 @@ describe(emptyContentAssetTrash, () => {
     const { id: otherTenantId } = await insertTestTenant(db());
     await insertTestContentAsset(db(), otherTenantId, MOCK_TRASHED_ASSET_STATE);
 
-    await expect(emptyContentAssetTrash(tenant().id)).resolves.toEqual([]);
+    await expect(emptyContentAssetTrash(tenant().id)).resolves.toEqual({
+      count: 0,
+      fileUrls: [],
+    });
     await expect(
       readTestContentAssets(db(), otherTenantId),
     ).resolves.toHaveLength(1);
