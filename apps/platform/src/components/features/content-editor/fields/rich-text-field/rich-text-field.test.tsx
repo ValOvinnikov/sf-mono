@@ -253,7 +253,7 @@ describe(`<${RichTextField.name}/>`, () => {
       return screen.findAllByRole('menuitemradio');
     };
 
-    it('offers the style menu first and every mark toggle on a wide screen', () => {
+    it('lays out style, marks and link, then List and Quote, on a wide screen', () => {
       stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
       setup({ shape: ARTICLE_SHAPE });
 
@@ -265,10 +265,10 @@ describe(`<${RichTextField.name}/>`, () => {
         toolbarCopy.italic,
         toolbarCopy.underlined,
         toolbarCopy.inlineCode,
-        toolbarCopy.moreFormatting,
-        toolbarCopy.bulletList,
-        toolbarCopy.numberedList,
         linkCopy.link,
+        toolbarCopy.moreFormatting,
+        toolbarCopy.listToggle,
+        toolbarCopy.quote,
         insertCopy.insert,
       ]);
     });
@@ -289,8 +289,9 @@ describe(`<${RichTextField.name}/>`, () => {
           toolbarCopy.paragraph,
           toolbarCopy.bold,
           toolbarCopy.italic,
-          toolbarCopy.moreFormatting,
           linkCopy.link,
+          toolbarCopy.moreFormatting,
+          toolbarCopy.quote,
           insertCopy.insert,
         ]);
         expect(items.map((item) => item.textContent)).toEqual([
@@ -366,6 +367,19 @@ describe(`<${RichTextField.name}/>`, () => {
 
         expect(paragraph).toBeChecked();
         expect(heading).not.toBeChecked();
+      });
+
+      it('quotes the block with Quote and presses it', async () => {
+        const quote = screen.getByRole('button', { name: toolbarCopy.quote });
+
+        await userEvent.click(quote);
+
+        await waitFor(() => {
+          expect(onChange).toHaveBeenLastCalledWith([
+            expect.objectContaining({ style: RICH_TEXT_STYLE.BLOCKQUOTE }),
+          ]);
+        });
+        expect(quote).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, String(true));
       });
 
       it('makes the block a level 4 heading from the style menu', async () => {

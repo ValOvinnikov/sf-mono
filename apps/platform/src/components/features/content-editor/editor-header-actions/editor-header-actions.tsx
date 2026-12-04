@@ -30,8 +30,8 @@ export const EditorHeaderActions = ({
   return (
     <>
       <DraftSaveStatus />
-      {preview}
       <LanguageSwitcher />
+      {preview}
       {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
         <MoreActions
           moveToTrash={moveToTrash}

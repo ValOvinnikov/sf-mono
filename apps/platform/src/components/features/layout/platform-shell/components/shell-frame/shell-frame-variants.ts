@@ -23,7 +23,7 @@ export const shellFrameVariants = tv({
         content: ['min-h-0 overflow-hidden'],
       },
       false: {
-        content: [contentColumnClasses()],
+        content: [contentColumnClasses(), 'flex flex-col'],
       },
     },
   },

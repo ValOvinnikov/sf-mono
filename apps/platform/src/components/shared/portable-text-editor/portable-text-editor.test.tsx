@@ -63,7 +63,7 @@ describe(`<${PortableTextEditor.name}/>`, () => {
       expect(field).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
     });
 
-    it.each([t('bold'), t('heading'), t('bulletList')])(
+    it.each([t('bold'), t('headingToggle'), t('bulletList')])(
       'offers the %s control',
       (name) => {
         const control = screen.getByRole('button', { name });
@@ -73,7 +73,9 @@ describe(`<${PortableTextEditor.name}/>`, () => {
     );
 
     it('keeps the single heading toggle and offers no style menu', () => {
-      const headingToggle = screen.getByRole('button', { name: t('heading') });
+      const headingToggle = screen.getByRole('button', {
+        name: t('headingToggle'),
+      });
       const styleMenu = screen.queryByRole('button', {
         name: t('paragraph'),
       });

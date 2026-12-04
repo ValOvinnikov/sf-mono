@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Bold",
     "italic": "Italic",
-    "heading": "Heading",
+    "headingToggle": "Heading",
     "paragraph": "Paragraph",
     "heading2": "Heading 2",
     "heading3": "Heading 3",
@@ -1428,6 +1428,7 @@
     "quote": "Quote",
     "textStyle": "Text style",
     "bulletList": "Bullet list",
+    "listToggle": "List",
     "numberedList": "Numbered list",
     "link": "Link",
     "removeLink": "Remove link",
@@ -3633,6 +3634,9 @@
     "reference": {
       "choose": "Choose {type}",
       "add": "Add {type}",
+      "addOne": {
+        "blog_tag": "Add a tag"
+      },
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
@@ -4288,7 +4292,7 @@
           "help": "Shown at the top of the post and when it’s shared."
         },
         "content": {
-          "label": "Content",
+          "label": "Text",
           "help": "The body of the post."
         },
         "featured": {
