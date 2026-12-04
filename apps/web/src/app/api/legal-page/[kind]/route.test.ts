@@ -13,7 +13,7 @@ import {
   MOCK_TENANT_SANITY_CONTEXT,
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { logger } from '@web/utils/logger/logger';
 
 import { GET } from './route';
 
@@ -130,8 +130,11 @@ describe(GET, () => {
     expect(response.status).toBe(HTTP_STATUS.INTERNAL_SERVER_ERROR);
     expect(logger.error).toHaveBeenCalledWith(
       SECTION_DOCUMENT_LOG.BY_KIND_FETCH_FAILED,
-      { kind: LEGAL_PAGE_KIND.TERMS, error: MOCK_ERROR },
+      {
+        tenantId: MOCK_TENANT_ID,
+        kind: LEGAL_PAGE_KIND.TERMS,
+        error: MOCK_ERROR,
+      },
     );
-    expect(vi.mocked(tenantLogger)).toHaveBeenCalledWith(MOCK_TENANT_ID);
   });
 });

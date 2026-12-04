@@ -5,7 +5,7 @@ import type { TNotFoundContext } from '@web/server/request-context/to-not-found-
 import { isValidTenantId } from '@web/utils/is-tenant-shaped-path-segment';
 import { cache } from 'react';
 
-export type TRequestedRoute = {
+type TRequestedRoute = {
   tenantId: TMaybeUndefined<string>;
   locale: string;
 };

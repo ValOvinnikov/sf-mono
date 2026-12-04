@@ -25,7 +25,7 @@ import {
   MOCK_TENANT_NAME,
   MOCK_TENANT_SANITY_CONTEXT,
 } from '@web/testing/shared/tenant/fixtures';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { logger } from '@web/utils/logger/logger';
 
 import { GET } from './route';
 
@@ -211,9 +211,8 @@ describe(GET, () => {
 
       expect(logger.error).toHaveBeenCalledWith(
         RSS_LOG.NAVIGATION_FETCH_FAILED,
-        { error: MOCK_ERROR },
+        { tenantId: MOCK_TENANT_ID, error: MOCK_ERROR },
       );
-      expect(vi.mocked(tenantLogger)).toHaveBeenCalledWith(MOCK_TENANT_ID);
     });
   });
 

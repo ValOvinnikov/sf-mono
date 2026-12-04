@@ -10,6 +10,7 @@ import {
   routes,
 } from '@shinefold/config';
 import { errorResult, okResult } from '@shinefold/utils';
+import { RSS_LOG } from '@web/constants/rss';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_FEED_POST_SLUG,
@@ -26,7 +27,7 @@ import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
 } from '@web/testing/shared/tenant/fixtures';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { logger } from '@web/utils/logger/logger';
 import { notFound } from 'next/navigation';
 
 import { GET } from './route';
@@ -173,7 +174,10 @@ describe(GET, () => {
     );
 
     expect(vi.mocked(notFound)).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(tenantLogger)).toHaveBeenCalledWith(MOCK_TENANT_ID);
+    expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
+      RSS_LOG.TAG_POSTS_FETCH_FAILED,
+      { tenantId: MOCK_TENANT_ID, slug: MOCK_TAG_SLUG, error: MOCK_ERROR },
+    );
   });
 
   it('does not log when the tag does not exist', async () => {

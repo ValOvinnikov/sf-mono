@@ -1,18 +1,9 @@
 import type { TMaybeUndefined } from '@shinefold/config';
-import {
-  createLogger,
-  type ILogger,
-  type TLogContext,
-} from '@shinefold/insight';
+import { createLogger, type ILogger } from '@shinefold/insight';
 import { peekEnteredTenantId } from '@web/server/request-context/request-context-store/request-context-store';
+import { withTenant } from '@web/utils/logger/with-tenant/with-tenant';
 
 const serviceLogger = createLogger({ service: 'web' });
-
-const withTenant = (
-  tenantId: TMaybeUndefined<string>,
-  context?: TLogContext,
-): TMaybeUndefined<TLogContext> =>
-  tenantId ? { tenantId, ...context } : context;
 
 const bindTenant = (readTenantId: () => TMaybeUndefined<string>): ILogger => ({
   error: (event, context) =>
