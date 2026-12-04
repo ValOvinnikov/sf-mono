@@ -1,5 +1,6 @@
 export * from './account-control';
 export * from './action-outcome';
+export * from './ai-assistance';
 export * from './alert';
 export * from './analytics-provider';
 export * from './audit';

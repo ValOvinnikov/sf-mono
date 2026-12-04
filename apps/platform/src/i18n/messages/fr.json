@@ -4414,6 +4414,9 @@
         },
         "seo": {
           "label": "SEO et partage sur les réseaux sociaux"
+        },
+        "aiSuggestedFields": {
+          "label": "Champs suggérés"
         }
       }
     },
@@ -6848,6 +6851,9 @@
         "alt": {
           "label": "Texte alternatif",
           "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        },
+        "isAltSuggested": {
+          "label": "Texte alternatif suggéré"
         }
       }
     }
