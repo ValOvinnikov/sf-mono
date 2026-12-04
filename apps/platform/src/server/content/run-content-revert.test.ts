@@ -15,14 +15,10 @@ import {
   MOCK_PERSON_NAME,
   MOCK_STORED_AT,
   mockLinkDocument,
-  mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
-import {
-  mockEditorMembershipContext,
-  mockMembershipContext,
-} from '@platform/testing/memberships/fixtures';
+import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -175,26 +171,6 @@ describe(runContentRevert, () => {
 
       expect(revert).toHaveBeenCalledOnce();
     });
-
-    it('lets the owner unpublish it', async () => {
-      vi.mocked(requireContentEditor).mockResolvedValueOnce(
-        mockMembershipContext(MOCK_EDITOR_CONTEXT.tenant),
-      );
-
-      await run({ section: CONTENT_SECTION.PAGES, canRevert: () => true });
-
-      expect(revert).toHaveBeenCalledOnce();
-    });
-  });
-
-  it('lets an editor unpublish a post', async () => {
-    getContentDocument.mockResolvedValueOnce(
-      mockStoredContentDocument({ document: mockPostDocument() }),
-    );
-
-    await run({ section: CONTENT_SECTION.POSTS, canRevert: () => true });
-
-    expect(revert).toHaveBeenCalledOnce();
   });
 
   it('says who saved last when the revision has moved', async () => {

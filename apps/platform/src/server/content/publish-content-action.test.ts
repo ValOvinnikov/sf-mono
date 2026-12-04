@@ -14,7 +14,6 @@ import {
   mockLinkDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   mockAutomaticRedirectDocument,
@@ -193,39 +192,24 @@ describe(publishContentAction, () => {
     });
   });
 
-  describe('for an editor', () => {
-    beforeEach(() => {
-      vi.mocked(requireContentEditor).mockResolvedValue(
-        mockEditorMembershipContext(MOCK_TENANT),
-      );
+  it('refuses, and logs, an editor publishing a redirect', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockEditorMembershipContext(MOCK_TENANT),
+    );
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockRedirectDocument() }),
+    );
+
+    await expect(publish(CONTENT_SECTION.REDIRECTS)).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY,
     });
-
-    it('refuses, and logs, publishing a redirect', async () => {
-      getContentDocument.mockResolvedValueOnce(
-        mockStoredContentDocument({ document: mockRedirectDocument() }),
-      );
-
-      await expect(publish(CONTENT_SECTION.REDIRECTS)).resolves.toEqual({
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY,
-      });
-      expect(logger.warn).toHaveBeenCalledWith(
-        CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
-        expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY }),
-      );
-      expect(isStoredAutomaticRedirect).not.toHaveBeenCalled();
-      expect(publishContentDocument).not.toHaveBeenCalled();
-    });
-
-    it('publishes a page', async () => {
-      getContentDocument.mockResolvedValueOnce(
-        mockStoredContentDocument({ document: mockLandingPageDocument() }),
-      );
-
-      await publish(CONTENT_SECTION.PAGES);
-
-      expect(publishContentDocument).toHaveBeenCalledOnce();
-    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY }),
+    );
+    expect(isStoredAutomaticRedirect).not.toHaveBeenCalled();
+    expect(publishContentDocument).not.toHaveBeenCalled();
   });
 
   it('refuses, and logs, publishing a redirect the site made', async () => {

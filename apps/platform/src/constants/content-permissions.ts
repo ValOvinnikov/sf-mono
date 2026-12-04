@@ -1,9 +1,5 @@
-import {
-  CONTENT_SECTION,
-  REDIRECT_TYPE,
-  SITE_DETAILS_TYPE,
-  type TContentSection,
-} from '@platform/constants/content-editor';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { TEMPLATE_TYPE_PREFIX } from '@shinefold/config/constants';
 import { contentTypes } from '@shinefold/config/content-model';
 import type { TValueOf } from '@shinefold/config/utils';
@@ -12,15 +8,28 @@ export const NAVIGATION_TYPE = 'settings_navigation';
 
 export const FOOTER_TYPE = 'settings_footer';
 
+export const OWNER_ONLY_SECTION = {
+  TEMPLATES: 'templates',
+  NAVIGATION: 'navigation',
+  FOOTER: 'footer',
+  REDIRECTS: CONTENT_SECTION.REDIRECTS,
+  SITE_DETAILS: CONTENT_SECTION.SITE_DETAILS,
+} as const;
+
 export const OWNER_ONLY_SECTION_TYPES = {
-  [CONTENT_SECTION.TEMPLATES]: contentTypes
+  [OWNER_ONLY_SECTION.TEMPLATES]: contentTypes
     .map(({ name }) => name)
     .filter((name) => name.startsWith(TEMPLATE_TYPE_PREFIX)),
-  [CONTENT_SECTION.NAVIGATION]: [NAVIGATION_TYPE],
-  [CONTENT_SECTION.FOOTER]: [FOOTER_TYPE],
-  [CONTENT_SECTION.REDIRECTS]: [REDIRECT_TYPE],
-  [CONTENT_SECTION.SITE_DETAILS]: [SITE_DETAILS_TYPE],
-} as const satisfies Partial<Record<TContentSection, readonly string[]>>;
+  [OWNER_ONLY_SECTION.NAVIGATION]: [NAVIGATION_TYPE],
+  [OWNER_ONLY_SECTION.FOOTER]: [FOOTER_TYPE],
+  [OWNER_ONLY_SECTION.REDIRECTS]:
+    CONTENT_SECTION_EDITORS[CONTENT_SECTION.REDIRECTS].types,
+  [OWNER_ONLY_SECTION.SITE_DETAILS]:
+    CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types,
+} as const satisfies Record<
+  TValueOf<typeof OWNER_ONLY_SECTION>,
+  readonly string[]
+>;
 
 export const CONTENT_ACTION = {
   CREATE: 'CREATE',

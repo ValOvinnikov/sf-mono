@@ -191,20 +191,15 @@ describe(createContentDocumentAction, () => {
     );
   });
 
-  it('refuses an editor a new redirect', async () => {
+  it.each([
+    { case: 'a new redirect', edits: undefined },
+    {
+      case: 'a copy of a redirect kept from a changed draft',
+      edits: mockRedirectDocument(),
+    },
+  ])('refuses an editor $case', async ({ edits }) => {
     await expect(
-      create(CONTENT_SECTION.REDIRECTS, MOCK_REDIRECT_TYPE_NAME),
-    ).resolves.toEqual(MOCK_CONTENT_OWNER_ONLY_RESULT);
-    expect(saveDraft).not.toHaveBeenCalled();
-  });
-
-  it('refuses an editor a copy of a redirect kept from a changed draft', async () => {
-    await expect(
-      create(
-        CONTENT_SECTION.REDIRECTS,
-        MOCK_REDIRECT_TYPE_NAME,
-        mockRedirectDocument(),
-      ),
+      create(CONTENT_SECTION.REDIRECTS, MOCK_REDIRECT_TYPE_NAME, edits),
     ).resolves.toEqual(MOCK_CONTENT_OWNER_ONLY_RESULT);
     expect(saveDraft).not.toHaveBeenCalled();
   });
