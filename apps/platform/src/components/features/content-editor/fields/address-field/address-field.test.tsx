@@ -15,8 +15,8 @@ const MOCK_SOURCE_NAME = 'Title';
 const MOCK_ERROR = 'Enter an address.';
 const GENERATE_NAME = {
   name: messages.contentDocumentForm.generateFrom.replace(
-    '{source}',
-    MOCK_SOURCE_NAME,
+    '{lowerSource}',
+    'title',
   ),
 };
 

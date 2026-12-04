@@ -3614,7 +3614,7 @@
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
-    "generateFrom": "Genereren uit {source}",
+    "generateFrom": "Genereren uit {lowerSource}",
     "dateLabel": "Datum",
     "timeLabel": "Tijd",
     "clear": "Wissen",

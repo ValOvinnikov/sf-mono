@@ -84,8 +84,10 @@ const RowAccordion = () => {
       >
         <Accordion.Item value={FIRST}>
           <Accordion.Trigger
-            summary={MOCK_SUMMARY}
-            summaryMark={<span data-testid={SUMMARY_MARK_TEST_ID} />}
+            summary={{
+              text: MOCK_SUMMARY,
+              mark: <span data-testid={SUMMARY_MARK_TEST_ID} />,
+            }}
             trailing={MOCK_TRAILING}
           >
             {MOCK_FIRST_ROW}
@@ -123,8 +125,14 @@ describe(`<${Accordion.name}/>`, () => {
     it('reports the open row through aria-expanded', () => {
       const firstBody = screen.getByText(MOCK_FIRST_BODY);
 
-      expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
-      expect(secondTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'false');
+      expect(firstTrigger).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(true),
+      );
+      expect(secondTrigger).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(false),
+      );
       expect(firstBody).toBeVisible();
     });
 
@@ -133,15 +141,24 @@ describe(`<${Accordion.name}/>`, () => {
 
       const secondBody = screen.getByText(MOCK_SECOND_BODY);
 
-      expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'false');
-      expect(secondTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+      expect(firstTrigger).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(false),
+      );
+      expect(secondTrigger).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(true),
+      );
       expect(secondBody).toBeVisible();
     });
 
     it('closes the open row from its own header', async () => {
       await user.click(firstTrigger);
 
-      expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'false');
+      expect(firstTrigger).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(false),
+      );
     });
   });
 
@@ -161,13 +178,19 @@ describe(`<${Accordion.name}/>`, () => {
       it('opens a row with the keyboard', async () => {
         await user.keyboard(USER_EVENT_KEY.ENTER);
 
-        expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+        expect(firstTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
       });
 
       it('opens a row with the Space key', async () => {
         await user.keyboard(KEY.SPACE);
 
-        expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+        expect(firstTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
       });
     });
 
@@ -249,9 +272,7 @@ describe(`<${Accordion.name}/>`, () => {
 
     beforeEach(() => {
       setupRows();
-      firstTrigger = screen.getByRole('button', {
-        name: new RegExp(MOCK_FIRST_ROW),
-      });
+      firstTrigger = screen.getByRole('button', { name: MOCK_FIRST_ROW });
       secondTrigger = screen.getByRole('button', { name: MOCK_SECOND_ROW });
     });
 
@@ -262,15 +283,27 @@ describe(`<${Accordion.name}/>`, () => {
       });
 
       it('opens every row the caller opens', () => {
-        expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
-        expect(secondTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+        expect(firstTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
+        expect(secondTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
       });
 
       it('folds only the row folded by hand', async () => {
         await user.click(firstTrigger);
 
-        expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'false');
-        expect(secondTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+        expect(firstTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(false),
+        );
+        expect(secondTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
       });
     });
 
@@ -282,8 +315,14 @@ describe(`<${Accordion.name}/>`, () => {
       it('keeps an open row open when another one opens', async () => {
         await user.click(secondTrigger);
 
-        expect(firstTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
-        expect(secondTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+        expect(firstTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
+        expect(secondTrigger).toHaveAttribute(
+          ARIA_ATTRIBUTE.EXPANDED,
+          String(true),
+        );
       });
 
       it('names the body a row button controls', () => {
@@ -314,6 +353,12 @@ describe(`<${Accordion.name}/>`, () => {
       expect(body).not.toBeVisible();
     });
 
+    it('describes a folded row by its summary and trailing node', () => {
+      expect(firstTrigger).toHaveAccessibleDescription(
+        `${MOCK_SUMMARY} ${MOCK_TRAILING}`,
+      );
+    });
+
     it('shows the summary, its mark and the trailing node while folded', () => {
       const mark = screen.getByTestId(SUMMARY_MARK_TEST_ID);
 
@@ -326,7 +371,10 @@ describe(`<${Accordion.name}/>`, () => {
       const jump = screen.getByRole('button', { name: JUMP_TO_SECOND });
       await user.click(jump);
 
-      expect(secondTrigger).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, 'true');
+      expect(secondTrigger).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(true),
+      );
       expect(secondTrigger).toHaveFocus();
     });
   });

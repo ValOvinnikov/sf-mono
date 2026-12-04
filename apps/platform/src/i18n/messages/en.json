@@ -3614,7 +3614,7 @@
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
-    "generateFrom": "Generate from {source}",
+    "generateFrom": "Generate from {lowerSource}",
     "dateLabel": "Date",
     "timeLabel": "Time",
     "clear": "Clear",
