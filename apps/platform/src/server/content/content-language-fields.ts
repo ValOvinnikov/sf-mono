@@ -1,6 +1,7 @@
 import 'server-only';
 
-import { readTenantContentLanguage } from '@platform/server/content/resolve-content-language-state';
+import { offeredContentLanguages } from '@platform/server/content/resolve-content-language-state';
+import { readContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { LANGUAGE_FIELD } from '@shinefold/config/content-model';
 import { z } from 'zod';
@@ -11,8 +12,8 @@ export const contentLanguageFields = (
   tenant: TPlatformTenant,
   language: unknown,
 ) => ({
-  [LANGUAGE_FIELD]: readTenantContentLanguage(
-    tenant,
+  [LANGUAGE_FIELD]: readContentLanguageParam(
     languageTagSchema.parse(language),
+    offeredContentLanguages(tenant),
   ),
 });
