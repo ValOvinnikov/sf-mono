@@ -3331,6 +3331,14 @@
       "roleDescription": "focuspunt",
       "valueText": "{x}% vanaf links, {y}% vanaf boven"
     },
+    "altText": {
+      "label": "Alt-tekst",
+      "labelInLanguage": "Alt-tekst · {language}",
+      "hint": "Beschrijft de afbeelding voor mensen die hem niet kunnen zien. Wordt overgenomen in elk nieuw gebruik.",
+      "notTranslated": "{language}: nog niet vertaald",
+      "translated": "{language}: {text}",
+      "tooLong": "Alt-tekst is maximaal 250 tekens."
+    },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
     "richText": {
       "link": {

@@ -85,6 +85,7 @@ export const mockMediaImageDetails = (
     sizeBytes: 2.5 * BYTES_PER_MB,
     createdAt: mediaFaker.date.past(),
     createdByName: MOCK_MEDIA_UPLOADER_NAME,
+    altText: {},
     ...overrides,
   };
 };

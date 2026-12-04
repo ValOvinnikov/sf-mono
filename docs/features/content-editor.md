@@ -909,15 +909,32 @@ grid or the panel.
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
-  holds `useAssetAutosave`, which saves a change one second
-  (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the last one, keeps one save in flight
+  holds `useAssetAutosave`, which keeps one pending change per kind
+  (`MEDIA_ASSET_CHANGE`: the focal point and the alt text, each with its own
+  action) and saves them one second (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the
+  last change, or at once when asked; it keeps one save in flight
   and sends a change made meanwhile once it returns, and retries a failure
   after 2, 5 and 15 seconds (`useDraftRetry`), then when the browser is back
   online. The card header shows the shared `SaveStatus`
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
-  another one starts fresh and a pending change is saved on the way out. Alt
-  text and Replace are empty slots for later tickets.
+  another one starts fresh and a pending change is saved on the way out.
+  Replace is an empty slot for a later ticket.
+- **Alt text** (`media-detail-panel/components/alt-text-section/`): one
+  description per language, the starting text each new use of the image
+  copies. A text input labelled "Alt text · {language}" (the site's default
+  language first), hinted "Describes the image for people who can't see it.
+  Copied into each new use."; under it, one `XS` ghost button per other live
+  language reads "{language}: not translated yet" or "{language}: {text}" and
+  switches the input to that language. A one-language site shows "Alt text"
+  and no language line. Leaving the field saves the whole map at once through
+  the panel's save status, unless nothing changed or any language is over 250
+  characters (`MEDIA_ALT_TEXT_MAX_LENGTH`), which shows "Alt text is at most
+  250 characters." under the field. `updateAssetAltTextAction` re-checks the
+  content-editor gate, refuses an archived site, over-long text or a missing
+  image, trims each value, drops the empty ones and saves the map with
+  `updateContentAssetAltText`. Nothing on the public site changes, so it
+  refreshes nothing. An archived site shows the input read-only.
 - **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
   `listAssetUsersAction` beside the image. It lists every live document whose
   draft or published copy refers to the image — a trashed one is left out —
@@ -1097,8 +1114,8 @@ dialog and the load action, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
-detail panel (its focal point's autosave) and list query, and the focal-point
-control, action and site refresh. `apps/platform` has no Storybook, so the
+detail panel (its focal point's and alt text's autosave) and list query, and the focal-point
+control, action and site refresh, and the alt-text action. `apps/platform` has no Storybook, so the
 pickers and the focal-point control have no stories; the Chromium parity
 project cannot load `next/image` yet, so the control has no parity test
 either.

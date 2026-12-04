@@ -3331,6 +3331,14 @@
       "roleDescription": "point focal",
       "valueText": "{x} % depuis la gauche, {y} % depuis le haut"
     },
+    "altText": {
+      "label": "Texte alternatif",
+      "labelInLanguage": "Texte alternatif · {language}",
+      "hint": "Décrit l’image pour les personnes qui ne peuvent pas la voir. Copié dans chaque nouvelle utilisation.",
+      "notTranslated": "{language} : pas encore traduit",
+      "translated": "{language} : {text}",
+      "tooLong": "Le texte alternatif fait au plus 250 caractères."
+    },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
     "richText": {
       "link": {

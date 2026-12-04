@@ -137,6 +137,7 @@ describe(loadMediaLibrary, () => {
         sizeBytes: MOCK_ASSET.sizeBytes,
         createdAt: MOCK_ASSET.createdAt,
         createdByName: MOCK_MEDIA_UPLOADER_NAME,
+        altText: {},
       },
       storage: {
         usedBytes: MOCK_ALLOWANCE.usedBytes,

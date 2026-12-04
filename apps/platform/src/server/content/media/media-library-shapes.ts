@@ -1,5 +1,9 @@
 import { MEDIA_TYPE } from '@shinefold/config/constants';
-import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
+import type {
+  TMaybeNull,
+  TMaybeUndefined,
+  TPartialByLocale,
+} from '@shinefold/config/types';
 import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset/get-content-asset';
 import type { TMediaContentAsset } from '@shinefold/db/queries/content-assets/list-content-assets-page/list-content-assets-page';
 import { isNull } from '@shinefold/utils/primitives';
@@ -24,6 +28,7 @@ export type TMediaImageDetails = Omit<TMediaTile, 'blurPlaceholder'> & {
   sizeBytes: number;
   createdAt: Date;
   createdByName: TMaybeUndefined<string>;
+  altText: TPartialByLocale<string>;
 };
 
 export type TMediaImageUse = {
@@ -73,6 +78,7 @@ export const toMediaImageDetails = ({
   sizeBytes,
   createdAt,
   createdByName,
+  altText,
 }: TContentAssetDetails): TMediaImageDetails => ({
   id,
   url,
@@ -84,4 +90,5 @@ export const toMediaImageDetails = ({
   sizeBytes,
   createdAt,
   createdByName,
+  altText: altText ?? {},
 });

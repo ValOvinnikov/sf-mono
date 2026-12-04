@@ -3,6 +3,7 @@
 import { FocalPointControl } from '@platform/components/features/content-editor/fields/focal-point-control';
 import { useAssetAutosaveContext } from '@platform/components/features/content-editor/media/media-detail-panel/asset-autosave-provider';
 import { FormField } from '@platform/components/shared/form-field';
+import { MEDIA_ASSET_CHANGE } from '@platform/constants/media';
 import type { TMediaImageDetails } from '@platform/server/content/media/media-library-shapes';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
@@ -37,7 +38,7 @@ export const FocalPointSection = ({
         focalPoint={focalPoint}
         onChange={(point) => {
           setFocalPoint(point);
-          noteChange(point);
+          noteChange(MEDIA_ASSET_CHANGE.FOCAL_POINT, point);
         }}
         isReadOnly={isReadOnly}
       />

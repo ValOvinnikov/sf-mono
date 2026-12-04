@@ -7,10 +7,12 @@ import {
 import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
 import { FOCAL_POINT_CENTRE } from '@platform/constants/focal-point';
 import {
+  MEDIA_ALT_TEXT_MAX_LENGTH,
   MEDIA_ASSET_REFUSAL,
   MEDIA_TRASH_REFUSAL,
 } from '@platform/constants/media';
 import { moveAssetToTrashAction } from '@platform/server/content/media/move-asset-to-trash-action';
+import { updateAssetAltTextAction } from '@platform/server/content/media/update-asset-alt-text-action';
 import { updateAssetFocalPointAction } from '@platform/server/content/media/update-asset-focal-point-action';
 import {
   act,
@@ -47,11 +49,16 @@ vi.mock(
     updateAssetFocalPointAction: vi.fn(),
   }),
 );
+vi.mock('@platform/server/content/media/update-asset-alt-text-action', () => ({
+  updateAssetAltTextAction: vi.fn(),
+}));
 
 const t = makeEnTranslator('contentEditor.media');
 const tFocalPoint = makeEnTranslator('contentEditor.focalPoint');
 const tSaveStatus = makeEnTranslator('contentEditor.saveStatus');
 const tTrash = makeEnTranslator('contentEditor.trash');
+const tAltText = makeEnTranslator('contentEditor.altText');
+const tLanguage = makeEnTranslator('languageNames');
 const MOCK_IMAGE = mockMediaImageDetails({ focalX: 0.2, focalY: 0.4 });
 const MOCK_SIZE = formatByteSize(MOCK_IMAGE.sizeBytes, LOCALE_ISO_CODES.EN);
 const MOCK_DATE = formatDate(MOCK_IMAGE.createdAt, LOCALE_ISO_CODES.EN);
@@ -68,6 +75,12 @@ const SAVED_AT_TIME = new Intl.DateTimeFormat(
   HOUR_MINUTE,
 ).format(MOCK_SAVE_TIME);
 const { ARROW_RIGHT, HOME } = USER_EVENT_KEY;
+const { EN, NL } = LOCALE_ISO_CODES;
+const ENGLISH = tLanguage(EN);
+const DUTCH = tLanguage(NL);
+const MOCK_ALT_TEXT_FAKER = createMockFaker(8452);
+const MOCK_ENGLISH_ALT_TEXT = MOCK_ALT_TEXT_FAKER.lorem.sentence();
+const MOCK_DUTCH_ALT_TEXT = MOCK_ALT_TEXT_FAKER.lorem.sentence();
 
 const setup = customRender(MediaDetailPanel, {
   tenantId: MOCK_TENANT_ID,
@@ -75,6 +88,8 @@ const setup = customRender(MediaDetailPanel, {
   uses: [],
   isArchived: false,
   gridHref: MOCK_MEDIA_BASE_PATH,
+  defaultLanguage: EN,
+  languages: [EN],
 });
 
 const theStatus = () => screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
@@ -82,6 +97,10 @@ const thePoint = () =>
   screen.getByRole('slider', { name: tFocalPoint('label') });
 const theRetry = () =>
   screen.getByRole('button', { name: tSaveStatus('retry') });
+const theAltText = (language = ENGLISH) =>
+  screen.getByRole('textbox', {
+    name: tAltText('labelInLanguage', { language }),
+  });
 const waitFor = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 describe(`<${MediaDetailPanel.name}/>`, () => {
@@ -299,6 +318,118 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
         ARIA_ATTRIBUTE.VALUETEXT,
         IMAGE_POINT_TEXT,
       );
+    });
+  });
+
+  describe('Alt text', () => {
+    let user: UserEvent;
+
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true, now: MOCK_SAVE_TIME });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      vi.mocked(updateAssetAltTextAction).mockResolvedValue({
+        outcome: ACTION_OUTCOME.SUCCESS,
+      });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    describe('on a one-language site', () => {
+      let input: HTMLElement;
+
+      beforeEach(() => {
+        setup();
+        input = screen.getByRole('textbox', { name: tAltText('label') });
+      });
+
+      it('is plain alt text, with no other language', () => {
+        const otherLanguage = screen.queryByRole('button', {
+          name: tAltText('notTranslated', { language: DUTCH }),
+        });
+
+        expect(input).toHaveAccessibleDescription(tAltText('hint'));
+        expect(otherLanguage).not.toBeInTheDocument();
+      });
+
+      it('saves what was typed once the field is left, with the save status', async () => {
+        await user.type(input, MOCK_ENGLISH_ALT_TEXT);
+        expect(updateAssetAltTextAction).not.toHaveBeenCalled();
+        await user.tab();
+
+        expect(updateAssetAltTextAction).toHaveBeenCalledExactlyOnceWith(
+          MOCK_TENANT_ID,
+          MOCK_IMAGE.id,
+          { [EN]: MOCK_ENGLISH_ALT_TEXT },
+        );
+        expect(theStatus()).toHaveTextContent(
+          tSaveStatus('savedChanges', { time: SAVED_AT_TIME }),
+        );
+      });
+
+      it('says text over the limit is too long, and does not save it', async () => {
+        await user.click(input);
+        await user.paste('a'.repeat(MEDIA_ALT_TEXT_MAX_LENGTH + 1));
+        await user.tab();
+        const tooLong = screen.getByText(tAltText('tooLong'));
+
+        expect(tooLong).toBeVisible();
+        expect(updateAssetAltTextAction).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('on a site with English and Dutch live', () => {
+      let notTranslated: HTMLElement;
+
+      beforeEach(() => {
+        setup({
+          image: { ...MOCK_IMAGE, altText: { [EN]: MOCK_ENGLISH_ALT_TEXT } },
+          languages: [EN, NL],
+        });
+        notTranslated = screen.getByRole('button', {
+          name: tAltText('notTranslated', { language: DUTCH }),
+        });
+      });
+
+      it('shows the English text and says Dutch is not translated yet', () => {
+        expect(theAltText()).toHaveValue(MOCK_ENGLISH_ALT_TEXT);
+        expect(notTranslated).toBeVisible();
+      });
+
+      it('switches to Dutch, and saves both languages once filled', async () => {
+        await user.click(notTranslated);
+        await user.type(theAltText(DUTCH), MOCK_DUTCH_ALT_TEXT);
+        await user.tab();
+        const english = screen.getByRole('button', {
+          name: tAltText('translated', {
+            language: ENGLISH,
+            text: MOCK_ENGLISH_ALT_TEXT,
+          }),
+        });
+
+        expect(english).toBeVisible();
+        expect(updateAssetAltTextAction).toHaveBeenCalledExactlyOnceWith(
+          MOCK_TENANT_ID,
+          MOCK_IMAGE.id,
+          { [EN]: MOCK_ENGLISH_ALT_TEXT, [NL]: MOCK_DUTCH_ALT_TEXT },
+        );
+      });
+
+      it('saves nothing when the field is left unchanged', async () => {
+        await user.click(theAltText());
+        await user.tab();
+
+        expect(updateAssetAltTextAction).not.toHaveBeenCalled();
+      });
+    });
+
+    it('is read-only on an archived site', () => {
+      setup({ isArchived: true });
+
+      const input = screen.getByRole('textbox', { name: tAltText('label') });
+
+      expect(input).toHaveAttribute('readonly');
     });
   });
 
