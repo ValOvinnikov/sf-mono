@@ -3333,6 +3333,16 @@
       "roleDescription": "focal point",
       "valueText": "{x}% from the left, {y}% from the top"
     },
+    "altText": {
+      "label": "Alt text",
+      "labelInLanguage": "Alt text · {language}",
+      "hint": "Describes the image for people who can't see it. Copied into each new use.",
+      "notTranslated": "{language}: not translated yet",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt text is at most 250 characters.",
+      "editLanguage": "Edit {language} alt text",
+      "tooLongInLanguage": "{language} alt text is at most 250 characters."
+    },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
     "richText": {
       "link": {
@@ -3554,10 +3564,6 @@
     "restoreFailed": "Couldn’t restore. Try again."
   },
   "contentDocumentForm": {
-    "show": "Show",
-    "hide": "Hide",
-    "showSection": "Show {title}",
-    "hideSection": "Hide {title}",
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
@@ -3598,7 +3604,7 @@
     "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
     "noSections": "This page has no sections of its own. It shows its template’s.",
     "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}",
-    "searchAndSharing": "Search and sharing"
+    "searchAndSharing": "SEO and social sharing"
   },
   "contentPreview": {
     "paneHeading": "Preview · draft",
@@ -4012,7 +4018,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4066,7 +4072,7 @@
           "label": "Show section navigation on this page"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4143,7 +4149,7 @@
           "help": "The short summary readers open from the post page."
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4173,7 +4179,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4209,7 +4215,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4239,7 +4245,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         },
         "taxonomyList": {
           "label": "Taxonomy list"
@@ -4278,7 +4284,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4308,7 +4314,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         },
         "taxonomyList": {
           "label": "Taxonomy list"
@@ -4341,7 +4347,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4378,7 +4384,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4408,7 +4414,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4446,7 +4452,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4473,7 +4479,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4510,34 +4516,34 @@
       }
     },
     "seo": {
-      "title": "Search and sharing",
+      "title": "SEO and social sharing",
       "fields": {
         "metaTitle": {
-          "label": "Search title",
+          "label": "Meta title",
           "help": "The title shown in search results and browser tabs."
         },
         "metaDescription": {
-          "label": "Search description",
+          "label": "Meta description",
           "help": "The summary shown beneath the title in search results. Aim for a sentence or two."
         },
         "openGraph": {
-          "label": "Sharing preview"
+          "label": "Social sharing (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Sharing preview",
+      "title": "Social sharing (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Sharing title",
+          "label": "Social title",
           "help": "The title shown when the page is shared on social media."
         },
         "ogDescription": {
-          "label": "Sharing description",
+          "label": "Social description",
           "help": "The description shown when the page is shared on social media."
         },
         "ogImage": {
-          "label": "Sharing image",
+          "label": "Social image",
           "help": "The image shown when the page is shared. 1200×630 px works best."
         }
       }
@@ -6683,7 +6689,7 @@
     "preview": "Preview",
     "publishing": "Publishing",
     "organise": "Organise",
-    "searchAndSharing": "Search and sharing",
+    "searchAndSharing": "SEO and social sharing",
     "layout": "Layout",
     "summary": {
       "title": "Summary",

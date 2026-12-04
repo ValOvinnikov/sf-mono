@@ -9,6 +9,7 @@
     "types": ["vitest/globals"],
     "paths": {
       "@platform/*": ["./src/*"],
+      "@shinefold/db/scripts/*": ["../../packages/db/scripts/*"],
       "@shinefold/db/*": ["../../packages/db/src/*"],
       "@shinefold/auth/*": ["../../packages/auth/src/*"],
       "@shinefold/insight/*": ["../../packages/insight/src/*"],

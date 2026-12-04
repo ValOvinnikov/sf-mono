@@ -37,6 +37,7 @@ import {
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { MODULE_PACK } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -61,7 +62,6 @@ const MOCK_FAQ = mockReferenceCandidate({
 const MOCK_PRICING_ID = mockPageId();
 const pageEditorCopy = makeEnTranslator('pageEditor');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
-const formCopy = makeEnTranslator('contentDocumentForm');
 const listCopy = makeEnTranslator('sortableListField');
 const landingFields = messages.contentModel.page_landing.fields;
 const headingCopy = messages.contentModel.pageHeadingBlock.fields;
@@ -192,7 +192,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
 
     it('shows the Page card’s fields without a way to fold it', () => {
       const foldPage = screen.queryByRole('button', {
-        name: formCopy('hideSection', { title: pageEditorCopy('pageCard') }),
+        name: pageEditorCopy('pageCard'),
       });
       const title = screen.getByRole('textbox', {
         name: landingFields.title.label,
@@ -412,35 +412,66 @@ describe(`<${PageEditorCards.name}/>`, () => {
       });
     });
 
-    describe('with Search and sharing', () => {
-      let showSearch: HTMLElement;
+    describe('with SEO and social sharing', () => {
+      let header: HTMLElement;
 
       beforeEach(() => {
-        showSearch = screen.getByRole('button', {
-          name: formCopy('showSection', {
-            title: pageEditorCopy('searchAndSharing'),
-          }),
+        header = screen.getByRole('button', {
+          name: pageEditorCopy('searchAndSharing'),
         });
       });
 
       it('starts folded', () => {
-        expect(showSearch).toHaveAttribute(
-          ARIA_ATTRIBUTE.EXPANDED,
-          String(false),
-        );
+        expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(false));
       });
 
-      it('shows no section navigation setting once opened', async () => {
-        await user.click(showSearch);
-        const sectionNavigation = screen.queryByText(
-          landingFields.sectionNavigation.label,
-        );
-        const showSectionNavigation = screen.queryByText(
-          landingFields.showSectionNavigation.label,
-        );
+      it.each([USER_EVENT_KEY.ENTER, USER_EVENT_KEY.SPACE])(
+        'opens and folds again from the keyboard on %s',
+        async (key) => {
+          header.focus();
+          await user.keyboard(key);
+          const openState = header.getAttribute(ARIA_ATTRIBUTE.EXPANDED);
+          await user.keyboard(key);
 
-        expect(sectionNavigation).not.toBeInTheDocument();
-        expect(showSectionNavigation).not.toBeInTheDocument();
+          expect(openState).toBe(String(true));
+          expect(header).toHaveAttribute(
+            ARIA_ATTRIBUTE.EXPANDED,
+            String(false),
+          );
+        },
+      );
+
+      describe('once opened', () => {
+        beforeEach(async () => {
+          await user.click(header);
+        });
+
+        it('titles the card once, with Meta title first under it', () => {
+          const [card] = screen.getAllByRole('region', {
+            name: pageEditorCopy('searchAndSharing'),
+          });
+          const titles = within(card!).getAllByText(
+            pageEditorCopy('searchAndSharing'),
+          );
+          const [firstField] = within(card!).getAllByRole('textbox');
+
+          expect(titles).toHaveLength(1);
+          expect(firstField).toHaveAccessibleName(
+            messages.contentModel.seo.fields.metaTitle.label,
+          );
+        });
+
+        it('shows no section navigation setting', () => {
+          const sectionNavigation = screen.queryByText(
+            landingFields.sectionNavigation.label,
+          );
+          const showSectionNavigation = screen.queryByText(
+            landingFields.showSectionNavigation.label,
+          );
+
+          expect(sectionNavigation).not.toBeInTheDocument();
+          expect(showSectionNavigation).not.toBeInTheDocument();
+        });
       });
     });
   });

@@ -26,7 +26,7 @@ export type TPostDetail = Omit<TPostCard, 'author' | 'topic'> & {
   postTakeaways: TMaybeUndefined<TPostTakeaways>;
   seo: TSeoResolved;
   author: TPostDetailAuthor;
-  topic: TTopic;
+  topic: TMaybeUndefined<TTopic>;
   tags: TTag[];
   hero: TMaybeUndefined<TModule<THeroModuleType>>;
   modules: TModule<TPagePostType>[];

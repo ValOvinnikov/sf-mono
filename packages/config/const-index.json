@@ -13204,6 +13204,20 @@
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
+      },
+      {
+        "ref": "MEDIA_ASSET_CHANGE.FOCAL_POINT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "ALT_TEXT": [
+      {
+        "ref": "MEDIA_ASSET_CHANGE.ALT_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "media.upload_refused": [
@@ -13249,6 +13263,22 @@
     "media.focal_point_failed": [
       {
         "ref": "MEDIA_LOG.FOCAL_POINT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.alt_text_refused": [
+      {
+        "ref": "MEDIA_LOG.ALT_TEXT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.alt_text_failed": [
+      {
+        "ref": "MEDIA_LOG.ALT_TEXT_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
@@ -13669,6 +13699,14 @@
     "crop-previews": [
       {
         "ref": "MEDIA_BOARD_PARITY_NAME.CROP_PREVIEWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "alt-text": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.ALT_TEXT",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

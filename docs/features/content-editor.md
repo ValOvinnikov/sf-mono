@@ -389,9 +389,9 @@ and Publish as the standard view, laid out in two columns.
   `ContentDocumentCard`: Publishing (publish date, address, featured),
   Organise (author, topic, tags, cover image), the Summary card, the
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
-  Send emails; `docs/features/newsletter.md`), then Search and sharing (`seo`)
-  and Layout
-  (`contentAlignment`), both folded until Show. `template` and `modules` are
+  Send emails; `docs/features/newsletter.md`), then SEO and social sharing
+  (`seo`) and Layout (`contentAlignment`), both folded until their header is
+  pressed. `template` and `modules` are
   not shown yet.
 - The Summary card (`summary-card/`) reads the post's summary with the page
   and after every publish, reload and summary save
@@ -432,7 +432,7 @@ and Publish as the standard view, laid out in two columns.
 - `PageEditorView` keeps the standard header and, for a page type with
   sections (`modules`), arranges four cards in one order on every such type,
   Home and the other once-only pages as a landing page: "Page", "From the
-  template", "Sections on this page", "Search and sharing"; a page in a
+  template", "Sections on this page", "SEO and social sharing"; a page in a
   guide adds `GuideCard` straight after "Page". A legal or cookie
   page has none and keeps the standard form. Below `lg` "Page" is first on
   the Edit tab.
@@ -498,8 +498,9 @@ and Publish as the standard view, laid out in two columns.
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
   preview at once and on the site after it is published.
-- "Search and sharing" starts folded behind Show and holds `seo`. A landing
-  page's five section settings are in no card — the Guide builder edits them.
+- "SEO and social sharing" starts folded and holds `seo`, labelled Meta
+  title, Meta description and Social sharing (Open Graph). A landing page's
+  five section settings are in no card — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
@@ -747,7 +748,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - `ContentDocumentForm` renders a document from its content-model description
   (`@shinefold/config/content-model`): one card titled by the type for the
   fields with no fieldset, then a card per fieldset in the order their fields
-  appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
+  appear. A folded card's whole header is one row-variant `Accordion`
+  trigger — a chevron that turns when open, then the title — and a publish
+  problem inside it opens it. A folded card whose only field is a group shows
+  that group's fields straight under the card's title, which names the
+  group; its problem or lock reason still heads the body. A type
   with groups shows a Content/Appearance switch above the cards. A nested
   object is a group of fields under an `h3`, its fields on the same left edge
   as the card's others: a hairline in the card's line colour sits above it and
@@ -1063,15 +1068,37 @@ grid or the panel.
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
-  holds `useAssetAutosave`, which saves a change one second
-  (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the last one, keeps one save in flight
+  holds `useAssetAutosave`, which keeps one pending change per kind
+  (`MEDIA_ASSET_CHANGE`: the focal point and the alt text, each with its own
+  action) and saves them one second (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the
+  last change, or at once when asked; it keeps one save in flight
   and sends a change made meanwhile once it returns, and retries a failure
   after 2, 5 and 15 seconds (`useDraftRetry`), then when the browser is back
   online. The card header shows the shared `SaveStatus`
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
-  another one starts fresh and a pending change is saved on the way out. Alt
-  text and Replace are empty slots for later tickets.
+  another one starts fresh and a pending change is saved on the way out.
+  Replace is an empty slot for a later ticket.
+- **Alt text** (`media-detail-panel/components/alt-text-section/`): one
+  description per language, the starting text each new use of the image
+  copies. A text input labelled "Alt text · {language}" (the site's default
+  language first), hinted "Describes the image for people who can't see it.
+  Copied into each new use." Under it, `AltTextLanguages` shows one `XS` ghost
+  toggle per live language (`aria-pressed` on the one being edited), named
+  "Edit {language} alt text" and reading "{language}: not translated yet" or
+  "{language}: {text}"; that preview is also its description, with the text
+  in the language's `lang`. Choosing one switches the input and keeps focus
+  on the toggle. A one-language site shows "Alt text" and no toggles. Leaving
+  the field saves every language that is within 250 characters
+  (`MEDIA_ALT_TEXT_MAX_LENGTH`) through the panel's save status, keeping a
+  longer one at its last saved text, and saves nothing when nothing changed.
+  A too-long text shows "Alt text is at most 250 characters." under the
+  field, or "{language} alt text is at most 250 characters." while another
+  language is shown. `updateAssetAltTextAction` re-checks the content-editor
+  gate, refuses an archived site, over-long text or a missing image, trims
+  each value, drops the empty ones and saves the map with
+  `updateContentAssetAltText`. Nothing on the public site changes, so it
+  refreshes nothing. An archived site shows the input read-only.
 - **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
   `listAssetUsersAction` beside the image. It lists every live document whose
   draft or published copy refers to the image — a trashed one is left out —
@@ -1295,8 +1322,8 @@ save actions, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
-detail panel (its focal point's autosave) and list query, and the focal-point
-control, action and site refresh, the image field with its picker and focal
+detail panel (its focal point's and alt text's autosave) and list query, the
+alt-text action, and the focal-point control, action and site refresh, the image field with its picker and focal
 point, its value helpers, and the list and field-image actions.
 `apps/platform` has no Storybook, so the pickers, the image field and the
 focal-point control have no stories; the Chromium parity
