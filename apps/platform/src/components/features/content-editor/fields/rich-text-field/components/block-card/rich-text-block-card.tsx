@@ -1,5 +1,6 @@
 'use client';
 
+import { ContentField } from '@platform/components/features/content-editor/content-document-form';
 import { RichTextBlockCardActions } from '@platform/components/features/content-editor/fields/rich-text-field/components/block-card-actions/rich-text-block-card-actions';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
@@ -71,6 +72,12 @@ export const RichTextBlockCard = ({
               path={memberPath}
               firstFieldId={firstFieldId}
               onChange={card.update}
+              renderField={(fieldName) => (
+                <ContentField
+                  path={[...memberPath, fieldName]}
+                  onChange={(value) => card.update({ [fieldName]: value })}
+                />
+              )}
             />
           </div>
         )}

@@ -3,7 +3,7 @@ import type { PortableTextObject } from '@portabletext/editor';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { useTranslations } from 'next-intl';
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 
 type TInsertTranslate = ReturnType<typeof useTranslations>;
 
@@ -12,6 +12,7 @@ export type TRichTextInsertFormProps = {
   path: TContentPath;
   firstFieldId: string;
   onChange: (props: Record<string, unknown>) => void;
+  renderField: (fieldName: string) => ReactNode;
 };
 
 export type TRichTextInsert = {

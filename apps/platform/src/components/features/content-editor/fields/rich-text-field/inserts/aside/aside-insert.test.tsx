@@ -39,15 +39,10 @@ const mockAside = (fields: Record<string, unknown>) => ({
   ...fields,
 });
 
-vi.hoisted(() => {
-  Object.defineProperty(InputEvent.prototype, 'getTargetRanges', {
-    configurable: true,
-    value: () => [],
-  });
-  Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
-    configurable: true,
-    value: () => new DOMRect(),
-  });
+await vi.hoisted(async () => {
+  const { stubEditorGeometry } =
+    await import('@platform/testing/portable-text-editor/stub-editor-geometry');
+  stubEditorGeometry();
 });
 
 vi.mock('@platform/server/content/resolve-rich-text-links-action');

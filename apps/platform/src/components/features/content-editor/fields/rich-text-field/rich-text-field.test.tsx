@@ -112,15 +112,10 @@ const mockLinkRef = (linkId = faker.string.uuid()) => ({
   [linkReferenceField().name]: reference(linkId),
 });
 
-vi.hoisted(() => {
-  Object.defineProperty(InputEvent.prototype, 'getTargetRanges', {
-    configurable: true,
-    value: () => [],
-  });
-  Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
-    configurable: true,
-    value: () => new DOMRect(),
-  });
+await vi.hoisted(async () => {
+  const { stubEditorGeometry } =
+    await import('@platform/testing/portable-text-editor/stub-editor-geometry');
+  stubEditorGeometry();
 });
 
 vi.mock('@platform/server/content/list-reference-candidates-action');
