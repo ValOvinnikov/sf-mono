@@ -274,6 +274,7 @@ describe(submitContactMessage, () => {
       {
         leadId: MOCK_LEAD_ID,
         error: MOCK_ERROR,
+        tenantId: MOCK_TENANT_ID,
       },
     );
   });
