@@ -44,7 +44,6 @@ type TDataTableShellProps<TItem> = Omit<
 > & {
   emptyMessage: string;
   isStacked?: boolean;
-  isLoading?: boolean;
   children?: TCompoundChildren<typeof DataTableShellSlots>;
 };
 
@@ -52,7 +51,6 @@ const DataTableShellRoot = <TItem,>({
   items,
   emptyMessage,
   isStacked = false,
-  isLoading = false,
   children,
   ...table
 }: TDataTableShellProps<TItem>) => {
@@ -84,7 +82,7 @@ const DataTableShellRoot = <TItem,>({
   );
 
   return (
-    <DataTableShellLoadingProvider isLoading={isLoading}>
+    <DataTableShellLoadingProvider>
       {slots.Toolbar ? (
         <div className={root()}>
           {slots.Toolbar}

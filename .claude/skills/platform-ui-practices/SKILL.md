@@ -565,11 +565,11 @@ tools you have are `loading.tsx`, `<Suspense>`, `cache`, `use`,
     again. Run it in `startTransition`, update the control immediately with
     `useOptimistic`, and show the wait while `isPending`. A list in
     `DataTableShell` shows it on its rows: a toolbar control's
-    `useListNavigation` runs in the shell's transition, and a parent pending
-    its own change passes `isLoading`. A list with a skeleton shows that.
-  - A spinner never moves the controls beside it: one that sits in a row of
-    controls is a `SpinnerSlot`, whose space is kept while idle, or comes after
-    them.
+    `useListNavigation` takes the shell's `startTransition`, and a column
+    sort runs in it. A list with a skeleton shows that, with a `LoadingStatus`.
+  - A spinner never moves the controls beside it: it sits in a slot whose
+    space is kept while idle (the content editor's `SpinnerSlot`), or comes
+    after them.
   - Never leave a region blank, and never let a control freeze without a signal.
 - **No waterfalls.** Start independent awaits together in one `Promise.all`.
   - A gate may run first. Work keyed only by route params starts alongside the

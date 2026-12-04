@@ -4,20 +4,11 @@ import { DataTableShellLoadingContext } from '@platform/components/shared/data-t
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTransition } from 'react';
 
-export type TDataTableShellLoadingProviderProps = IWithChildren & {
-  isLoading: boolean;
-};
-
-export const DataTableShellLoadingProvider = ({
-  isLoading,
-  children,
-}: TDataTableShellLoadingProviderProps) => {
-  const [isPending, startTransition] = useTransition();
+export const DataTableShellLoadingProvider = ({ children }: IWithChildren) => {
+  const [isLoading, startTransition] = useTransition();
 
   return (
-    <DataTableShellLoadingContext
-      value={{ isLoading: isLoading || isPending, startTransition }}
-    >
+    <DataTableShellLoadingContext value={{ isLoading, startTransition }}>
       {children}
     </DataTableShellLoadingContext>
   );

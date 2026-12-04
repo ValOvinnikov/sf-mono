@@ -1,8 +1,5 @@
-import {
-  customRender,
-  screen,
-  type RenderResult,
-} from '@platform/testing/custom-render';
+import { screen, type RenderResult } from '@platform/testing/custom-render';
+import { customRenderInDataTableShell } from '@platform/testing/data-table-shell/render-in-data-table-shell';
 import {
   CLEAR_SEARCH_LABEL,
   waitOutSearchDebounce,
@@ -22,7 +19,7 @@ vi.mock('@platform/i18n/navigation');
 
 const MOCK_SEARCH_LABEL = 'Search tenants';
 
-const setup = customRender(TenantsSearch, {
+const setup = customRenderInDataTableShell(TenantsSearch, {
   listQuery: mockTenantsListQuery(),
 });
 

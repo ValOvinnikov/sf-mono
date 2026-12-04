@@ -2,13 +2,15 @@ import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { DATA_TABLE_SHELL_ROWS_TEST_ID } from '@platform/constants/data-table';
-import { renderWithIntl, screen } from '@platform/testing/custom-render';
+import { act, renderWithIntl, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { holdNavigation } from '@platform/testing/held-navigation';
 import { SORT_DIRECTION } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 
 import { DataTableShell } from './data-table-shell';
+import { useDataTableShellLoading } from './data-table-shell-loading-context';
 
 faker.seed(5995);
 
@@ -44,6 +46,17 @@ const MOCK_STATUS_COLUMN = faker.string.alpha(8);
 const MOCK_ID_COLUMN = faker.string.alpha(8);
 const MOCK_ACTIONS_COLUMN = faker.string.alpha(8);
 const LOADING = makeEnTranslator('dataTableShell')('loading');
+const MOCK_LOAD_LABEL = faker.lorem.words(2);
+
+const ToolbarLoadControl = ({ onLoad }: { onLoad: () => void }) => {
+  const { startTransition } = useDataTableShellLoading();
+
+  return (
+    <button type="button" onClick={() => startTransition(onLoad)}>
+      {MOCK_LOAD_LABEL}
+    </button>
+  );
+};
 
 const ItemRow = ({ item }: { item: TItem }) => (
   <DataTableShell.Row>
@@ -67,10 +80,8 @@ const renderTable = (
   {
     sort,
     isStacked,
-    isLoading,
     children,
-  }: Pick<TColumn, 'sort'> &
-    Pick<TShellProps, 'isStacked' | 'isLoading' | 'children'> = {},
+  }: Pick<TColumn, 'sort'> & Pick<TShellProps, 'isStacked' | 'children'> = {},
 ) =>
   renderWithIntl(
     <DataTableShell
@@ -78,7 +89,6 @@ const renderTable = (
       emptyMessage={MOCK_EMPTY_MESSAGE}
       ariaLabel={MOCK_ARIA_LABEL}
       isStacked={isStacked}
-      isLoading={isLoading}
       columns={[
         { key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL, sort },
         { key: MOCK_STATUS_COLUMN, label: MOCK_STATUS_LABEL },
@@ -284,9 +294,28 @@ describe(`<${DataTableShell.name}/>`, () => {
   describe.each([
     ['items', MOCK_ITEMS],
     ['no items', []],
-  ])('loading with %s', (_case, items) => {
+  ])('while a toolbar control loads, with %s', (_case, items) => {
+    let user: UserEvent;
+    let arrive: () => Promise<void>;
+
+    beforeEach(async () => {
+      user = userEvent.setup();
+      const load = vi.fn();
+      const held = holdNavigation(load);
+      arrive = held.arrive;
+      renderTable(items, {
+        children: (
+          <DataTableShell.Toolbar>
+            <held.NavigationGate />
+            <ToolbarLoadControl onLoad={load} />
+          </DataTableShell.Toolbar>
+        ),
+      });
+      const control = screen.getByRole('button', { name: MOCK_LOAD_LABEL });
+      await act(() => user.click(control));
+    });
+
     it('marks the rows busy and says the list is loading', () => {
-      renderTable(items, { isLoading: true });
       const rows = screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
       const status = screen.getByRole('status');
 
@@ -294,17 +323,8 @@ describe(`<${DataTableShell.name}/>`, () => {
       expect(status).toHaveTextContent(LOADING);
     });
 
-    it('drops the busy mark and the announcement once the rows arrive', () => {
-      const { rerender } = renderTable(items, { isLoading: true });
-      rerender(
-        <DataTableShell
-          items={items}
-          emptyMessage={MOCK_EMPTY_MESSAGE}
-          ariaLabel={MOCK_ARIA_LABEL}
-          columns={[{ key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL }]}
-          renderRow={(item) => <ItemRow key={item.id} item={item} />}
-        />,
-      );
+    it('drops the busy mark and the announcement once the rows arrive', async () => {
+      await arrive();
       const rows = screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
       const status = screen.getByRole('status');
 

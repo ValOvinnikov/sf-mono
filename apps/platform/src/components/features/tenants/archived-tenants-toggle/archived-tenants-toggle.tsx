@@ -1,5 +1,6 @@
 'use client';
 
+import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
@@ -21,7 +22,8 @@ export const ArchivedTenantsToggle = ({
   listQuery,
 }: TArchivedTenantsToggleProps) => {
   const t = useTranslations('archivedTenantsToggle');
-  const { navigate } = useTenantsListNavigation(listQuery);
+  const { startTransition } = useDataTableShellLoading();
+  const { navigate } = useTenantsListNavigation(listQuery, startTransition);
   const [value, setOptimisticValue] = useOptimistic<TTenantVisibility>(
     listQuery.shouldShowArchived
       ? TENANT_VISIBILITY.ALL

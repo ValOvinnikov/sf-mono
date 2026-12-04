@@ -2,15 +2,15 @@
 
 import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { dataTableShellVariants } from '@platform/components/shared/data-table-shell/data-table-shell-variants';
-import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { LoadingStatus } from '@platform/components/shared/loading-status';
 import { DATA_TABLE_SHELL_ROWS_TEST_ID } from '@platform/constants/data-table';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
 
 export const DataTableShellRows = ({ children }: IWithChildren) => {
   const t = useTranslations('dataTableShell');
-  const isLoading = useDataTableShellLoading()?.isLoading ?? false;
-  const { rows, visuallyHidden } = dataTableShellVariants({ isLoading });
+  const { isLoading } = useDataTableShellLoading();
+  const { rows } = dataTableShellVariants({ isLoading });
 
   return (
     <>
@@ -21,9 +21,7 @@ export const DataTableShellRows = ({ children }: IWithChildren) => {
       >
         {children}
       </div>
-      <p role={ARIA_ROLE.STATUS} className={visuallyHidden()}>
-        {isLoading && t('loading')}
-      </p>
+      <LoadingStatus isLoading={isLoading} label={t('loading')} />
     </>
   );
 };

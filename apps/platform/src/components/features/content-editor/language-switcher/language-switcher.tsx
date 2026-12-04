@@ -2,13 +2,13 @@
 
 import { Menu } from '@base-ui/react/menu';
 import { LanguageSwitcherItem } from '@platform/components/features/content-editor/language-switcher/components/language-switcher-item/language-switcher-item';
+import { SpinnerSlot } from '@platform/components/features/content-editor/spinner-slot';
 import { buttonVariants } from '@platform/components/shared/button/button-variants';
 import { Icon } from '@platform/components/shared/icon';
 import {
   MENU_SIDE_OFFSET,
   menuSurfaceVariants,
 } from '@platform/components/shared/menu-surface';
-import { SpinnerSlot } from '@platform/components/shared/spinner-slot';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguage } from '@platform/context/content-language-provider';

@@ -1,3 +1,6 @@
+'use client';
+
+import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { dataTableShellVariants } from '@platform/components/shared/data-table-shell/data-table-shell-variants';
 import { Icon } from '@platform/components/shared/icon';
 import {
@@ -22,6 +25,7 @@ export const DataTableShellHeadCell = ({
   label,
   sort,
 }: TDataTableShellHeadCellProps) => {
+  const { startTransition } = useDataTableShellLoading();
   const { head, sortButton, sortIcon } = dataTableShellVariants();
 
   if (!sort) {
@@ -40,7 +44,11 @@ export const DataTableShellHeadCell = ({
       scope="col"
       aria-sort={direction}
     >
-      <button type="button" className={sortButton()} onClick={onSort}>
+      <button
+        type="button"
+        className={sortButton()}
+        onClick={() => startTransition(onSort)}
+      >
         {label}
         {direction && (
           <Icon

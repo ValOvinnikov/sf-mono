@@ -11,5 +11,10 @@ export type TDataTableShellLoading = {
 export const DataTableShellLoadingContext =
   createContext<TMaybeUndefined<TDataTableShellLoading>>(undefined);
 
-export const useDataTableShellLoading = () =>
-  useContext(DataTableShellLoadingContext);
+export const useDataTableShellLoading = () => {
+  const loading = useContext(DataTableShellLoadingContext);
+  if (!loading) {
+    throw new Error('useDataTableShellLoading is used inside DataTableShell.');
+  }
+  return loading;
+};

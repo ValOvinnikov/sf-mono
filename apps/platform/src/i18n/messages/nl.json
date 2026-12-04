@@ -3317,6 +3317,7 @@
       "emptyTitle": "Nog geen afbeeldingen.",
       "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
+      "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",

@@ -3317,6 +3317,7 @@
       "emptyTitle": "Noch keine Bilder.",
       "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
       "noMatches": "Keine Bilder passen zu „{search}“.",
+      "updating": "Bilder werden aktualisiert…",
       "detailsLabel": "Bilddetails",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",

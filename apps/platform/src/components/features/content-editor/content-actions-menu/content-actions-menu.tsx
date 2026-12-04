@@ -7,8 +7,8 @@ import {
 import { DeleteMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/delete-menu-item/delete-menu-item';
 import { DuplicateMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/duplicate-menu-item/duplicate-menu-item';
 import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
+import { SpinnerSlot } from '@platform/components/features/content-editor/spinner-slot';
 import { MoreActionsMenu } from '@platform/components/shared/more-actions-menu';
-import { SpinnerSlot } from '@platform/components/shared/spinner-slot';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';

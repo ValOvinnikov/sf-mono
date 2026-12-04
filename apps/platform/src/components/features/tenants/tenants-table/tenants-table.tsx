@@ -47,7 +47,7 @@ export const TenantsTable = ({
 }: TTenantsTableProps) => {
   const t = useTranslations('tenantsTable');
   const tView = useTranslations('tenantsView');
-  const { isPending, navigate } = useTenantsListNavigation(listQuery);
+  const { navigate } = useTenantsListNavigation(listQuery);
   const [sort, setOptimisticSort] = useOptimistic(listQuery.sort);
   const { page } = listQuery;
   const range = toPageRange({
@@ -72,7 +72,6 @@ export const TenantsTable = ({
       }
       ariaLabel={tView('title')}
       isStacked={true}
-      isLoading={isPending}
       columns={[
         ...Object.values(TENANT_SORT_COLUMN).map((column) => ({
           key: column,

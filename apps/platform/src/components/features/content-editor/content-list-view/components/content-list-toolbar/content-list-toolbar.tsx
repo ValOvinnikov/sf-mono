@@ -1,5 +1,6 @@
 'use client';
 
+import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { ListSearch } from '@platform/components/shared/list-search';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import {
@@ -33,8 +34,11 @@ export const ContentListToolbar = ({
   searchPlaceholder,
 }: TContentListToolbarProps) => {
   const t = useTranslations('contentList');
-  const { navigate, navigateInPlace } = useListNavigation(query, (next) =>
-    contentListHref(listPath, next),
+  const { startTransition } = useDataTableShellLoading();
+  const { navigate, navigateInPlace } = useListNavigation(
+    query,
+    (next) => contentListHref(listPath, next),
+    startTransition,
   );
   const [status, setOptimisticStatus] = useOptimistic(query.status);
   const { filter } = contentListToolbarVariants();

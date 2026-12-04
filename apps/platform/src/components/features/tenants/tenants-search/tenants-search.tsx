@@ -1,5 +1,6 @@
 'use client';
 
+import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { ListSearch } from '@platform/components/shared/list-search';
 import { TENANTS_SEARCH_INPUT_ID } from '@platform/constants/tenant';
 import type { TTenantsListQuery } from '@platform/utils/tenants-list-query/tenants-list-query';
@@ -12,7 +13,11 @@ export type TTenantsSearchProps = {
 
 export const TenantsSearch = ({ listQuery }: TTenantsSearchProps) => {
   const t = useTranslations('tenantsSearch');
-  const { navigateInPlace } = useTenantsListNavigation(listQuery);
+  const { startTransition } = useDataTableShellLoading();
+  const { navigateInPlace } = useTenantsListNavigation(
+    listQuery,
+    startTransition,
+  );
 
   return (
     <ListSearch
