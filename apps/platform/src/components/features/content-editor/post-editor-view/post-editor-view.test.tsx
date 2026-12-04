@@ -1,14 +1,12 @@
 import type { TEditorDocumentActions } from '@platform/components/features/content-editor/editor-document-provider';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
-import {
-  CONTENT_DOCUMENT_STATUS,
-  CONTENT_SECTION,
-} from '@platform/constants/content-editor';
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
   mockChangedElsewhere,
+  mockContentEditorDocument,
   mockContentEditorViewProps,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
@@ -19,8 +17,11 @@ import {
   mockPublishContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_POST_PREVIEW_HREF,
+  mockPostEditorViewProps,
+} from '@platform/testing/content-editor/post-editor-view-fixtures';
 import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
-import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   act,
@@ -30,7 +31,6 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
-import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { STARTER_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -48,28 +48,9 @@ const postEditorFaker = createMockFaker(8498);
 const MOCK_HEADING = postEditorFaker.lorem.words(3);
 const MOCK_BODY_WORD_COUNT = 250;
 const MOCK_BODY_READING_TIME = '2 min read';
-const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
-  postEditorFaker.string.uuid(),
-);
 const MOCK_SAMPLE_ID = `${STARTER_DOCUMENT_ID_PREFIX}${postEditorFaker.string.uuid()}`;
 
-const renderView = customRender(PostEditorView, {
-  ...mockContentEditorViewProps(),
-  loaded: {
-    document: mockPostDocument(),
-    revision: MOCK_CONTENT_REVISION,
-    status: CONTENT_DOCUMENT_STATUS.DRAFT,
-  },
-  links: {
-    back: {
-      href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
-      label: messages.contentEditor.sections.posts.name,
-    },
-    preview: MOCK_PREVIEW_HREF,
-  },
-  summary: mockPostSummarySetup(),
-  newsletter: mockUnsettledPostNewsletterActions(),
-});
+const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 
 const setup = (
   document: TContentDocument = mockPostDocument(),
@@ -77,11 +58,10 @@ const setup = (
   newsletter = mockUnsettledPostNewsletterActions(),
 ) =>
   renderView({
-    loaded: {
+    loaded: mockContentEditorDocument({
       document,
-      revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
-    },
+    }),
     actions: { ...mockContentEditorViewProps().actions, ...actions },
     newsletter,
   });
@@ -127,7 +107,7 @@ describe(`<${PostEditorView.name}/>`, () => {
         name: `${COPY.preview} ${messages.externalLink.newTabHint}`,
       });
 
-      expect(preview).toHaveAttribute('href', MOCK_PREVIEW_HREF);
+      expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
       expect(preview).toHaveAttribute('target', '_blank');
     });
 
