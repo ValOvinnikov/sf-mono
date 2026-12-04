@@ -3314,6 +3314,12 @@
         "NAME": "Nombre",
         "LARGEST": "Más grandes primero"
       },
+      "usageLabel": "Mostrar",
+      "usages": {
+        "ALL": "Todas las imágenes",
+        "USED": "En uso",
+        "UNUSED": "Sin usar"
+      },
       "dropTitle": "Suelta las imágenes aquí",
       "dropLimit": "Hasta {size} cada una",
       "dropToUpload": "Suelta para subir",
@@ -3326,6 +3332,9 @@
       "emptyTitle": "Aún no hay imágenes.",
       "emptyDescription": "Sube una para usarla en cualquier parte de tu sitio.",
       "noMatches": "Ninguna imagen coincide con «{search}».",
+      "allInUse": "Todas las imágenes están en uso.",
+      "noneInUse": "Aún no se usa ninguna imagen.",
+      "notUsed": "Sin usar",
       "updating": "Actualizando imágenes…",
       "detailsLabel": "Detalles de la imagen",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3350,7 +3359,7 @@
       "replaceFailed": "No se pudo reemplazar la imagen. Inténtalo de nuevo.",
       "replaceInProgress": "Se está subiendo un archivo nuevo.",
       "uploadingStatus": "Subiendo…",
-      "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
+      "inUse": "Se usa en {count, plural, one {# página, indicada} other {# páginas, indicadas}} en «Se usa en», así que no se puede eliminar.",
       "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },
     "focalPoint": {
@@ -3389,9 +3398,8 @@
     "richText": {
       "link": {
         "link": "Enlace",
+        "close": "Cerrar",
         "selectText": "Selecciona el texto que quieres enlazar",
-        "addTitle": "Añadir un enlace",
-        "editTitle": "Editar enlace",
         "linkTo": "Enlazar a",
         "targets": {
           "PAGE": "Página o entrada",
@@ -4405,6 +4413,9 @@
         },
         "seo": {
           "label": "SEO y redes sociales"
+        },
+        "aiSuggestedFields": {
+          "label": "Campos sugeridos"
         }
       }
     },
@@ -6839,6 +6850,9 @@
         "alt": {
           "label": "Texto alternativo",
           "help": "Describe la imagen para lectores de pantalla y buscadores."
+        },
+        "isAltSuggested": {
+          "label": "Texto alternativo sugerido"
         }
       }
     }

@@ -25,8 +25,8 @@ export const PUBLISHED_STATUS = tEditor('status.PUBLISHED');
 export const fieldByLabel = (scope: Page | Locator, label: string) =>
   scope.getByRole('textbox', { name: startsWith(label) });
 
-export const headingBlockField = (page: Page, blockLabel: string) =>
-  page
+export const headingBlockField = (scope: Page | Locator, blockLabel: string) =>
+  scope
     .getByRole('region', { name: blockLabel, exact: true })
     .first()
     .getByRole('textbox', {

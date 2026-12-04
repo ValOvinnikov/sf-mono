@@ -1,8 +1,6 @@
-import {
-  findMember,
-  type TContentValueStep,
-} from '@platform/utils/content-field-at/content-field-at';
+import type { TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import { isMemberSegment } from '@platform/utils/content-path/content-path';
+import { findMember } from '@platform/utils/find-member/find-member';
 import {
   readMembers,
   readObject,

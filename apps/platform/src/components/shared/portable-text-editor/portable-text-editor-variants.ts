@@ -19,7 +19,7 @@ export const portableTextEditorVariants = tv({
       '[&_:is(h2,h3,h4)]:relative [&_:is(h2,h3,h4)]:m-0 [&_:is(h2,h3,h4)]:font-semibold [&_:is(h2,h3,h4)]:font-platform [&_:is(h2,h3,h4)]:tracking-normal',
       '[&_h2]:text-platform-16 [&_h3]:text-platform-15 [&_h4]:text-platform-14',
       '[&_blockquote]:relative [&_blockquote]:m-0 [&_blockquote]:border-l-2 [&_blockquote]:border-platform-line [&_blockquote]:pl-3',
-      '[&_ul]:m-0 [&_ul]:pl-5 [&_ol]:m-0 [&_ol]:pl-5',
+      '[&_ul]:m-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:m-0 [&_ol]:list-decimal [&_ol]:pl-5',
     ],
     placeholder: ['text-platform-muted'],
     token: [

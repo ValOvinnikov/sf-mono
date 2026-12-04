@@ -47,7 +47,7 @@ export const ConfirmDialogContent = ({
     <AlertDialogShell
       title={title}
       description={description}
-      finalFocus={finalFocus}
+      popup={{ finalFocus }}
       actions={
         <>
           <AlertDialog.Close
