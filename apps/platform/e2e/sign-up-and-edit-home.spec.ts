@@ -8,12 +8,15 @@ import {
   publishDocument,
 } from './helpers/content-editor';
 import { createSiteThroughWizard } from './helpers/onboarding';
+import {
+  expectSiteToShow,
+  SITE_REVALIDATION_TIMEOUT_MS,
+} from './helpers/public-site';
 import { qaSiteUrl } from './helpers/qa-env';
 import { test } from './helpers/sign-up-site';
 import { readLiveSiteDomain, waitForSiteSetup } from './helpers/site-setup';
 
 const PROVISIONING_TIMEOUT_MS = 10 * 60_000;
-const SITE_REVALIDATION_TIMEOUT_MS = 60_000;
 const SPEC_TIMEOUT_MS =
   PROVISIONING_TIMEOUT_MS + SITE_REVALIDATION_TIMEOUT_MS + 2 * 60_000;
 
@@ -38,9 +41,7 @@ test('a new owner signs up and publishes a home page heading in one session', as
   await expectDraftSaved(page);
   await publishDocument(page);
 
-  const site = await context.newPage();
-  await expect(async () => {
-    await site.goto(qaSiteUrl(domain));
-    await expect(site.getByText(heading, { exact: true })).toBeVisible();
-  }).toPass({ timeout: SITE_REVALIDATION_TIMEOUT_MS });
+  await expectSiteToShow(context, qaSiteUrl(domain), (site) =>
+    expect(site.getByText(heading, { exact: true })).toBeVisible(),
+  );
 });

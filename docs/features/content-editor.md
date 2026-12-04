@@ -1721,6 +1721,18 @@ person and image for good when it ends, so runs repeat; a run costs two small
 Blob uploads and their deletes. Its shared steps are `e2e/helpers/media.ts`
 and `e2e/helpers/people.ts`.
 
+The flow spec `apps/platform/e2e/post-editor.spec.ts`, run the same way,
+writes a post as the owner: New post, a title, an introduction and a line of
+body, the seeded "Shinefold QA" author and "Getting started" topic (named in
+`e2e/helpers/qa-fixtures.ts`), and "Send to subscribers" switched off so a run
+emails no one, until "Draft saved". Publish shows "Published." and Published in
+Posts, and the site's blog index, reloaded for up to a minute, shows the title.
+A second post dated the next day shows Schedule and becomes Scheduled in Posts;
+its address answers 404 and the blog index does not list it. Each test deletes
+its post for good when it ends, so runs repeat. Its steps are in
+`e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
+and sign-up specs is `e2e/helpers/public-site.ts`.
+
 ## Related
 
 - [Embedded Studio](embedded-studio.md) — what a Sanity site has instead.
