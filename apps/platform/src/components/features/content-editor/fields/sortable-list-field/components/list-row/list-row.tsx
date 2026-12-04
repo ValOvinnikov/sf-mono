@@ -34,15 +34,19 @@ type TListRowRemove = {
   onRemove: () => void;
 };
 
+type TListRowMode = {
+  isReadOnly: boolean;
+  isPanelKeptMounted?: boolean;
+  isReorderable?: boolean;
+};
+
 type TListRowProps = IWithChildren & {
   member: TListRowMember;
   position: { index: number; total: number };
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   remove: TListRowRemove;
-  isReadOnly: boolean;
-  isPanelKeptMounted?: boolean;
-  isReorderable?: boolean;
+  mode: TListRowMode;
 };
 
 export const ListRow = ({
@@ -51,9 +55,7 @@ export const ListRow = ({
   isOpen,
   onOpenChange,
   remove: { label: removeLabel, onRemove },
-  isReadOnly,
-  isPanelKeptMounted,
-  isReorderable = true,
+  mode: { isReadOnly, isPanelKeptMounted, isReorderable = true },
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');

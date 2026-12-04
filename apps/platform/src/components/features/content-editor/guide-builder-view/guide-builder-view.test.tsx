@@ -73,9 +73,7 @@ vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/create-sub-page-action');
 vi.mock('@platform/server/content/move-page-action');
 vi.mock('@platform/server/content/reorder-section-pages-action');
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 vi.mock('@platform/server/content/save-content-draft-action', () => ({
   saveContentDraftAction: vi.fn(),
 }));

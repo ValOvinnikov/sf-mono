@@ -3,12 +3,14 @@ import type {
   TPublishSetInput,
 } from '@platform/server/content/publish-set/publish-set-types';
 import {
+  MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
+  MOCK_LANDING_TEMPLATE_TYPE,
   mockCtaModuleDocument,
   mockLandingPageDocument,
   mockModuleMember,
@@ -16,6 +18,7 @@ import {
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
+import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TContentDocumentUses } from '@shinefold/db/queries/content-documents';
 import { okResult } from '@shinefold/utils';
@@ -35,6 +38,11 @@ export const MOCK_SECTION_MEMBER = mockModuleMember(
 export const MOCK_SECTION_PAGE = mockLandingPageDocument({
   modules: [MOCK_SECTION_MEMBER],
 });
+export const MOCK_SECTION_TEMPLATE: TContentDocument = {
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: MOCK_LANDING_TEMPLATE_TYPE,
+  modules: [MOCK_SECTION_MEMBER],
+};
 export const MOCK_SECTION_DOCUMENT = mockCtaModuleDocument({
   _id: MOCK_SECTION_ID,
   title: MOCK_SECTION_TITLE,
@@ -65,6 +73,7 @@ type TPublishSetArrangement = {
   hasSectionDraft?: boolean;
   isSectionUntitled?: boolean;
   uses?: Record<string, TContentDocumentUses>;
+  root?: TContentDocument;
 };
 
 export const arrangePublishSetQueries = ({
@@ -72,10 +81,11 @@ export const arrangePublishSetQueries = ({
   hasSectionDraft = true,
   isSectionUntitled = false,
   uses = {},
+  root = MOCK_SECTION_PAGE,
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
   contentDocuments.getContentDocument.mockResolvedValue(
-    mockStoredContentDocument({ document: MOCK_SECTION_PAGE }),
+    mockStoredContentDocument({ document: root }),
   );
   contentDocuments.getContentDocuments.mockResolvedValue([
     mockStoredContentDocument({
@@ -85,7 +95,7 @@ export const arrangePublishSetQueries = ({
   ]);
   contentDocuments.listContentDocumentRows.mockResolvedValue([
     mockContentListRow({
-      type: MOCK_SECTION_PAGE._type,
+      type: root._type,
       hasDraft: hasPageDraft,
     }),
     mockContentListRow({
@@ -104,8 +114,7 @@ export const arrangePublishSetQueries = ({
           id,
           revision: revision + 1,
           before: undefined,
-          after:
-            id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : MOCK_SECTION_PAGE,
+          after: id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : root,
         })),
         redirects: [],
       }),

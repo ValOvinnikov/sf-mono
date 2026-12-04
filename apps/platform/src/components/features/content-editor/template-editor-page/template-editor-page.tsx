@@ -56,17 +56,22 @@ export const TemplateEditorPage = async ({
     );
   const [firstSample] = samplePages;
 
+  const { inPlaceActions, pickerActions } = bindSectionEditorActions(
+    id,
+    section,
+  );
+
   return (
     <ContentEditorView
       {...viewProps}
-      heading={{
-        title: t('title'),
-        description: t('description'),
-        crumb: t(`kinds.${kind}.name`),
-      }}
       hasPreviewPane={true}
       links={{
         ...links,
+        heading: {
+          title: t('title'),
+          description: t('description'),
+          crumb: t(`kinds.${kind}.name`),
+        },
         preview: firstSample ? previewHrefOf(firstSample.id) : links.preview,
       }}
       actions={{
@@ -97,10 +102,9 @@ export const TemplateEditorPage = async ({
           ...template,
           href: hrefOf(template.id),
         }))}
-        samplePages={samplePages}
         moduleUses={moduleUses}
-        siteColorMode={siteColorMode}
-        {...bindSectionEditorActions(id, section)}
+        preview={{ samplePages, siteColorMode }}
+        actions={{ inPlace: inPlaceActions, picker: pickerActions }}
       />
     </ContentEditorView>
   );

@@ -3780,6 +3780,7 @@
   },
   "templateSectionsCard": {
     "title": "Aus der Vorlage",
+    "editTemplate": "Vorlage bearbeiten",
     "hero": "Hero · {type}",
     "fixed": "Fest",
     "changed": "In der Vorlage geändert",

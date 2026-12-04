@@ -1,7 +1,7 @@
 'use client';
 
 import { useDocumentCrumb } from '@platform/components/features/content-editor/content-document-form';
-import type { TContentEditorHeading } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
+import type { TContentEditorHeading } from '@platform/components/features/content-editor/content-editor-view/content-editor-heading';
 
 export type TDocumentTitleProps = {
   listHref: string;

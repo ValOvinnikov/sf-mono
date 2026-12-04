@@ -32,13 +32,12 @@ vi.mock(
 );
 vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({}));
 vi.mock('@platform/server/content/save-rich-text-link-action', () => ({}));
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 
 const t = makeEnTranslator('templateEditor');
 const tTabs = makeEnTranslator('viewTabs');
-const POST_TEMPLATE_TYPE = 'template_post';
+const MOCK_POST_TEMPLATE_TYPE = 'template_post';
+const MOCK_SAMPLE_PAGE = { id: mockPageId(), type: 'page_post', title: '' };
 const PHONE_WIDTH = PREVIEW_DEVICE_WIDTH[PREVIEW_DEVICE.PHONE];
 
 describe(`<${TemplateEditorView.name}/> on a phone`, () => {
@@ -49,21 +48,25 @@ describe(`<${TemplateEditorView.name}/> on a phone`, () => {
     await renderScreen(
       inContentDocumentForm(
         <TemplateEditorView
-          kind={POST_TEMPLATE_TYPE}
+          kind={MOCK_POST_TEMPLATE_TYPE}
           tabs={TEMPLATE_KIND_TYPES.map((type) => ({ type, href: `/${type}` }))}
           templates={[
             { id: MOCK_CONTENT_DOCUMENT_ID, title: undefined, useCount: 1 },
           ].map((template) => ({ ...template, href: `/${template.id}` }))}
-          samplePages={[{ id: mockPageId(), type: 'page_post', title: '' }]}
           moduleUses={{}}
-          siteColorMode={COLOR_MODE.READER}
-          inPlaceActions={mockInPlaceActions()}
-          pickerActions={mockModulePickerActions()}
+          preview={{
+            samplePages: [MOCK_SAMPLE_PAGE],
+            siteColorMode: COLOR_MODE.READER,
+          }}
+          actions={{
+            inPlace: mockInPlaceActions(),
+            picker: mockModulePickerActions(),
+          }}
         />,
         {
           document: {
             _id: MOCK_CONTENT_DOCUMENT_ID,
-            _type: POST_TEMPLATE_TYPE,
+            _type: MOCK_POST_TEMPLATE_TYPE,
             modules: [],
           },
         },

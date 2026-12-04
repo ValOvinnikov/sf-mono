@@ -1,9 +1,6 @@
 import 'server-only';
 
-import {
-  TEMPLATE_KIND_TYPES,
-  type TTemplateKindType,
-} from '@platform/constants/content-section-editors';
+import { TEMPLATE_KIND_TYPES } from '@platform/constants/content-section-editors';
 import { representativePage } from '@platform/server/content/publish-set/find-shared-changes';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import {
@@ -16,6 +13,7 @@ import {
 } from '@platform/server/content-editor/load-module-section-uses';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TTemplateType } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -29,7 +27,7 @@ export type TTemplateChoice = {
 };
 
 type TTemplateKind = {
-  type: TTemplateKindType;
+  type: TTemplateType;
   templates: TTemplateChoice[];
 };
 

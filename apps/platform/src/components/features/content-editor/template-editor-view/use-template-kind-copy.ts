@@ -1,7 +1,7 @@
-import type { TTemplateKindType } from '@platform/constants/content-section-editors';
+import type { TTemplateType } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 
-export const useTemplateKindCopy = (kind: TTemplateKindType) => {
+export const useTemplateKindCopy = (kind: TTemplateType) => {
   const t = useTranslations('templateEditor');
   const kindPlural = t(`kinds.${kind}.other`);
 

@@ -8,16 +8,18 @@ import { TemplateHeroField } from '@platform/components/features/content-editor/
 import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
 import { Card } from '@platform/components/shared/card';
 import { Text } from '@platform/components/shared/text';
-import type { TTemplateKindType } from '@platform/constants/content-section-editors';
 import { readReferenceMembers } from '@platform/utils/reference-value/reference-value';
-import { MODULES_FIELD } from '@shinefold/config/content-model';
+import {
+  type TTemplateType,
+  MODULES_FIELD,
+} from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { templateEditorCardsVariants } from './template-editor-cards-variants';
 
 type TTemplateEditorCardsProps = {
-  kind: TTemplateKindType;
+  kind: TTemplateType;
   useCount: number;
   templateChoice?: ReactNode;
 };

@@ -14,6 +14,7 @@ import {
 } from '@platform/constants/preview';
 import { usePreviewColorScheme } from '@platform/utils/use-preview-color-scheme/use-preview-color-scheme';
 import type { TColorMode } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useRef, useState } from 'react';
 
@@ -23,16 +24,24 @@ import { usePreviewFrameMessages } from './use-preview-frame-messages';
 const CONTENT_PREVIEW_DEVICES = [PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE];
 const PAGE_FIT = { mode: DEVICE_FRAME_FIT.PAGE };
 
+export type TPreviewFocus = {
+  moduleId: TMaybeUndefined<string>;
+  keptModuleIds?: readonly string[];
+};
+
+type TPreviewFraming = {
+  heading: ReactNode;
+  note: string;
+};
+
 type TContentPreviewPaneProps = {
   tenantId: string;
   documentId: string;
   pageTitle: string;
   siteColorMode: TColorMode;
-  focusedModuleId?: string;
-  keptModuleIds?: readonly string[];
+  focus?: TPreviewFocus;
   savedAt?: Date;
-  heading?: ReactNode;
-  note?: string;
+  framing?: TPreviewFraming;
 };
 
 export const ContentPreviewPane = ({
@@ -40,11 +49,9 @@ export const ContentPreviewPane = ({
   documentId,
   pageTitle,
   siteColorMode,
-  focusedModuleId,
-  keptModuleIds,
+  focus,
   savedAt,
-  heading,
-  note,
+  framing,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
@@ -56,8 +63,8 @@ export const ContentPreviewPane = ({
     frameRef,
     siteOrigin: preview?.isReady ? new URL(preview.siteUrl).origin : undefined,
     colorMode: PREVIEW_MODE_COLOR_MODE[mode],
-    focusedModuleId,
-    keptModuleIds,
+    focusedModuleId: focus?.moduleId,
+    keptModuleIds: focus?.keptModuleIds,
     savedAt,
     fetchFrameUrl,
   });
@@ -66,7 +73,7 @@ export const ContentPreviewPane = ({
     <PreviewFrame
       ariaLabel={t('paneHeading')}
       controls={
-        heading ?? (
+        framing?.heading ?? (
           <Heading level={2} size="previewTitle">
             {t('paneHeading')}
           </Heading>
@@ -86,7 +93,7 @@ export const ContentPreviewPane = ({
       }
       notes={
         <>
-          {note && <p>{note}</p>}
+          {framing && <p>{framing.note}</p>}
           <p>{t('note')}</p>
         </>
       }

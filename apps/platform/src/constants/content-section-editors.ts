@@ -7,6 +7,7 @@ import {
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
 import { MODULE_PACK_BY_TYPE } from '@shinefold/config';
 import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import type { TTemplateType } from '@shinefold/config/content-model';
 import type { TValueOf } from '@shinefold/config/utils';
 import { flatMap, keys, values } from 'remeda';
 
@@ -30,9 +31,7 @@ export const TEMPLATE_KIND_TYPES = [
   'template_landing',
   'template_privacyIndex',
   'template_legalIndex',
-] as const satisfies readonly `template_${string}`[];
-
-export type TTemplateKindType = (typeof TEMPLATE_KIND_TYPES)[number];
+] as const satisfies readonly TTemplateType[];
 
 const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
 

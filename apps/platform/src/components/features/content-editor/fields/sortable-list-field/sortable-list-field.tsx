@@ -116,7 +116,7 @@ export const SortableListField = ({
                   label: t('remove'),
                   onRemove: () => remove(member.key),
                 }}
-                isReadOnly={isReadOnly}
+                mode={{ isReadOnly }}
               >
                 {member.fieldNames.map((name) => (
                   <ContentField key={name} path={[...member.path, name]} />

@@ -3,15 +3,15 @@
 import type { TTemplateOption } from '@platform/components/features/content-editor/template-editor-view/template-editor-types';
 import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
 import { OptionSelect } from '@platform/components/shared/option-select';
-import type { TTemplateKindType } from '@platform/constants/content-section-editors';
 import { useRouter } from '@platform/i18n/navigation';
 import { navigateTo } from '@platform/utils/navigate-to/navigate-to';
+import type { TTemplateType } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 
 import { templateChoiceSelectVariants } from './template-choice-select-variants';
 
 type TTemplateChoiceSelectProps = {
-  kind: TTemplateKindType;
+  kind: TTemplateType;
   currentId: string;
   templates: readonly TTemplateOption[];
 };

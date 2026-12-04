@@ -33,7 +33,6 @@ export default async function DashboardContentTemplatePage({
     listPath,
     listHref: listPath,
     language,
-    previewHref: adminRoutes.dashboardDraftPreview(documentId),
     previewHrefOf: adminRoutes.dashboardDraftPreview,
   });
 }

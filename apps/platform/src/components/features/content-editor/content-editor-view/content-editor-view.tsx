@@ -34,17 +34,13 @@ import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
+import type { TContentEditorHeading } from './content-editor-heading';
 import { contentEditorViewVariants } from './content-editor-view-variants';
-
-export type TContentEditorHeading = {
-  title: string;
-  description: string;
-  crumb: string;
-};
 
 type TContentEditorLinks = {
   back: { href: string; label: string };
   preview: string;
+  heading?: TContentEditorHeading;
 };
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
@@ -58,7 +54,6 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
-  heading?: TContentEditorHeading;
 };
 
 export const ContentEditorView = ({
@@ -69,9 +64,9 @@ export const ContentEditorView = ({
   links: {
     back: { href: listHref, label: backLabel },
     preview,
+    heading,
   },
   hasPreviewPane = false,
-  heading,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');

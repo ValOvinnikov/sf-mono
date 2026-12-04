@@ -3780,6 +3780,7 @@
   },
   "templateSectionsCard": {
     "title": "De la plantilla",
+    "editTemplate": "Editar plantilla",
     "hero": "Cabecera · {type}",
     "fixed": "Fija",
     "changed": "Cambiada en la plantilla",

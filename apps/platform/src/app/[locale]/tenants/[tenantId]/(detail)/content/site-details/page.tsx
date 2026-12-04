@@ -37,9 +37,6 @@ export default async function TenantSiteDetailsPage({
     documentId: SITE_DETAILS_DOCUMENT_ID,
     listPath,
     listHref: listPath,
-    previewHref: adminRoutes.tenantDraftPreview(
-      tenantId,
-      SITE_DETAILS_DOCUMENT_ID,
-    ),
+    previewHrefOf: (id) => adminRoutes.tenantDraftPreview(tenantId, id),
   });
 }

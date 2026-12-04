@@ -1,10 +1,18 @@
+import { ARIA_CURRENT } from '@platform/constants/aria-current';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_HERO_MODULE_TYPE,
+  mockCtaModuleDocument,
   mockInPlaceActions,
   mockModulePickerActions,
+  mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
+import {
+  mockContentReferences,
+  mockReferenceCandidate,
+} from '@platform/testing/content-editor/reference-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, within } from '@platform/testing/custom-render';
 import {
@@ -15,6 +23,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubLgUpWindow } from '@platform/testing/match-media';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { COLOR_MODE } from '@shinefold/config';
+import type { TContentValue } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
@@ -22,70 +31,92 @@ import type { ComponentProps } from 'react';
 import { TemplateEditorView } from './template-editor-view';
 
 vi.mock('@platform/i18n/navigation');
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 
 type TTemplateEditorViewProps = ComponentProps<typeof TemplateEditorView>;
 
 const templateFaker = createMockFaker(8487);
 const t = makeEnTranslator('templateEditor');
 const tPreview = makeEnTranslator('contentPreview');
-const POST_TEMPLATE_TYPE = 'template_post';
-const HOME_TEMPLATE_TYPE = 'template_home';
-const POST_COUNT = 24;
-const POST_HERO_COUNT = 3;
-const SAMPLE_PAGE = {
+const tList = makeEnTranslator('sortableListField');
+const MOCK_POST_TEMPLATE_TYPE = 'template_post';
+const MOCK_HOME_TEMPLATE_TYPE = 'template_home';
+const MOCK_POST_COUNT = 24;
+const POST_HERO_TYPE_COUNT = 3;
+const MOCK_SAMPLE_PAGE = {
   id: mockPageId(),
   type: 'page_post',
   title: templateFaker.lorem.words(3),
 };
-const TABS: TTemplateEditorViewProps['tabs'] = [
-  { type: HOME_TEMPLATE_TYPE, href: `/${HOME_TEMPLATE_TYPE}` },
-  { type: POST_TEMPLATE_TYPE, href: `/${POST_TEMPLATE_TYPE}` },
+const MOCK_TABS: TTemplateEditorViewProps['tabs'] = [
+  { type: MOCK_HOME_TEMPLATE_TYPE, href: `/${MOCK_HOME_TEMPLATE_TYPE}` },
+  { type: MOCK_POST_TEMPLATE_TYPE, href: `/${MOCK_POST_TEMPLATE_TYPE}` },
 ];
-const CURRENT_TEMPLATE = {
+const MOCK_CURRENT_TEMPLATE = {
   id: MOCK_CONTENT_DOCUMENT_ID,
   title: templateFaker.lorem.words(2),
-  useCount: POST_COUNT,
+  useCount: MOCK_POST_COUNT,
   href: `/${MOCK_CONTENT_DOCUMENT_ID}`,
 };
-const OTHER_TEMPLATE = {
+const MOCK_OTHER_TEMPLATE = {
   id: mockPageId(),
   title: templateFaker.lorem.words(2),
   useCount: 1,
-  href: `/${POST_TEMPLATE_TYPE}`,
+  href: `/${MOCK_POST_TEMPLATE_TYPE}`,
 };
+const MOCK_HERO_TITLE = templateFaker.lorem.words(2);
+const MOCK_HERO = mockReferenceCandidate({
+  type: MOCK_HERO_MODULE_TYPE,
+  title: MOCK_HERO_TITLE,
+});
+const MOCK_HERO_DOCUMENT = mockCtaModuleDocument({
+  _id: MOCK_HERO.id,
+  _type: MOCK_HERO_MODULE_TYPE,
+  title: MOCK_HERO_TITLE,
+});
+const FRAME_NAME = tPreview('frameTitle', { title: MOCK_SAMPLE_PAGE.title });
 
-const setup = async (templates: TTemplateEditorViewProps['templates']) => {
+let inPlace: ReturnType<typeof mockInPlaceActions>;
+
+const setup = async ({
+  templates = [MOCK_CURRENT_TEMPLATE],
+  hero,
+}: {
+  templates?: TTemplateEditorViewProps['templates'];
+  hero?: TContentValue;
+} = {}) => {
   renderInContentDocumentForm(
     <TemplateEditorView
-      kind={POST_TEMPLATE_TYPE}
-      tabs={TABS}
+      kind={MOCK_POST_TEMPLATE_TYPE}
+      tabs={MOCK_TABS}
       templates={templates}
-      samplePages={[SAMPLE_PAGE]}
       moduleUses={{}}
-      siteColorMode={COLOR_MODE.READER}
-      inPlaceActions={mockInPlaceActions()}
-      pickerActions={mockModulePickerActions()}
+      preview={{
+        samplePages: [MOCK_SAMPLE_PAGE],
+        siteColorMode: COLOR_MODE.READER,
+      }}
+      actions={{ inPlace, picker: mockModulePickerActions() }}
     />,
     {
       document: {
         _id: MOCK_CONTENT_DOCUMENT_ID,
-        _type: POST_TEMPLATE_TYPE,
-        title: CURRENT_TEMPLATE.title,
+        _type: MOCK_POST_TEMPLATE_TYPE,
+        title: MOCK_CURRENT_TEMPLATE.title,
+        hero,
         modules: [],
       },
+      references: mockContentReferences({ [MOCK_HERO.id]: MOCK_HERO }),
     },
   );
-  await screen.findByTitle(
-    tPreview('frameTitle', { title: SAMPLE_PAGE.title }),
-  );
+  await screen.findByTitle(FRAME_NAME);
 };
 
 let restoreResizeObserver: () => void;
+let user: UserEvent;
 
 beforeEach(() => {
+  user = userEvent.setup();
+  inPlace = mockInPlaceActions(MOCK_HERO_DOCUMENT);
   restoreResizeObserver = stubResizeObserver(() => MOCK_STAGE_SIZE);
   vi.mocked(resolveContentPreviewAction).mockResolvedValue(
     mockReadyDraftPreview(),
@@ -99,32 +130,31 @@ afterEach(() => {
 });
 
 describe(`<${TemplateEditorView.name}/>`, () => {
-  describe('with one template of the kind', () => {
-    let user: UserEvent;
-
+  describe('with one template of the kind and no hero', () => {
     beforeEach(async () => {
-      user = userEvent.setup();
-      await setup([CURRENT_TEMPLATE]);
+      await setup();
     });
 
     it('shows one tab per kind, marking the open one', () => {
       const tabList = screen.getByRole('navigation', { name: t('tabsLabel') });
-      const currentTab = within(tabList).getByRole('link', { current: true });
+      const currentTab = within(tabList).getByRole('link', {
+        current: ARIA_CURRENT.PAGE,
+      });
       const tabNames = within(tabList)
         .getAllByRole('link')
         .map(({ textContent }) => textContent);
 
       expect(tabNames).toEqual([
-        t(`kinds.${HOME_TEMPLATE_TYPE}.name`),
-        t(`kinds.${POST_TEMPLATE_TYPE}.name`),
+        t(`kinds.${MOCK_HOME_TEMPLATE_TYPE}.name`),
+        t(`kinds.${MOCK_POST_TEMPLATE_TYPE}.name`),
       ]);
       expect(currentTab).toHaveTextContent(
-        t(`kinds.${POST_TEMPLATE_TYPE}.name`),
+        t(`kinds.${MOCK_POST_TEMPLATE_TYPE}.name`),
       );
     });
 
     it('reads how many posts use the blog post template', () => {
-      const usedBy = screen.getByText(`Used by ${POST_COUNT} posts`);
+      const usedBy = screen.getByText(`Used by ${MOCK_POST_COUNT} posts`);
 
       expect(usedBy).toBeInTheDocument();
     });
@@ -136,13 +166,13 @@ describe(`<${TemplateEditorView.name}/>`, () => {
       const picker = await screen.findByRole('dialog');
       const tiles = within(picker).getAllByRole('radio');
 
-      expect(tiles).toHaveLength(POST_HERO_COUNT);
+      expect(tiles).toHaveLength(POST_HERO_TYPE_COUNT);
     });
 
     it('previews a sample post of the kind', () => {
       const heading = screen.getByRole('heading', {
         name: t('previewHeading', {
-          kind: t(`kinds.${POST_TEMPLATE_TYPE}.one`),
+          kind: t(`kinds.${MOCK_POST_TEMPLATE_TYPE}.one`),
         }),
       });
 
@@ -156,8 +186,33 @@ describe(`<${TemplateEditorView.name}/>`, () => {
     });
   });
 
+  describe('with a hero', () => {
+    beforeEach(async () => {
+      await setup({ hero: mockReference(MOCK_HERO.id) });
+      const editHero = screen.getByRole('button', {
+        name: tList('editItem', { title: MOCK_HERO_TITLE }),
+      });
+      await user.click(editHero);
+    });
+
+    it('opens the hero in place', () => {
+      expect(inPlace.loadDocument).toHaveBeenCalledWith(MOCK_HERO.id);
+    });
+
+    it('removes the hero, offering to choose one again', async () => {
+      const removeHero = screen.getByRole('button', { name: t('removeHero') });
+
+      await user.click(removeHero);
+      const chooseHero = await screen.findByRole('button', {
+        name: t('chooseHero'),
+      });
+
+      expect(chooseHero).toBeInTheDocument();
+    });
+  });
+
   it('offers a choice between two templates of one kind', async () => {
-    await setup([CURRENT_TEMPLATE, OTHER_TEMPLATE]);
+    await setup({ templates: [MOCK_CURRENT_TEMPLATE, MOCK_OTHER_TEMPLATE] });
     const choice = screen.getByRole('combobox', { name: t('template') });
 
     expect(choice).toBeInTheDocument();

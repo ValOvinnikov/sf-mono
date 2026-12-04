@@ -3780,6 +3780,7 @@
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",
+    "editTemplate": "Sjabloon bewerken",
     "hero": "Hero · {type}",
     "fixed": "Vast",
     "changed": "Gewijzigd in de sjabloon",

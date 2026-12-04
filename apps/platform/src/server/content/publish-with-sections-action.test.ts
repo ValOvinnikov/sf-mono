@@ -27,6 +27,7 @@ import {
   MOCK_SECTION_MEMBER,
   MOCK_SECTION_PAGE,
   MOCK_SECTION_REVISION,
+  MOCK_SECTION_TEMPLATE,
   MOCK_SECTION_TITLE,
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
@@ -113,6 +114,22 @@ describe(publishWithSectionsAction, () => {
       ],
       MOCK_CONTEXT.membership.userId,
     );
+  });
+
+  it('publishes a template with its changed section from the Templates section', async () => {
+    arrangePublishSetQueries({ root: MOCK_SECTION_TEMPLATE });
+
+    await expect(
+      publishWithSectionsAction(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.TEMPLATES,
+        MOCK_CONTENT_DOCUMENT_ID,
+        mockPublishSetInput(),
+      ),
+    ).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      published: [{ id: MOCK_CONTENT_DOCUMENT_ID }, { id: MOCK_SECTION_ID }],
+    });
   });
 
   it('tells the site once for each published document', async () => {

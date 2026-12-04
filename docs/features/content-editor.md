@@ -721,9 +721,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
-  the template's sections and a placement line, so the post editor can show
-  the same card; the link to edit the template arrives with the Templates
-  section): a fixed row for the hero ("Hero · {type}") and one per
+  the template's sections, a placement line and an optional edit link, so the
+  post editor can show the same card), with "Edit template" in its header
+  opening the template in the Templates section: a fixed row for the hero ("Hero · {type}") and one per
   template section, on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
@@ -861,13 +861,15 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - `TemplateEditorView` (`template-editor-view/`) leads with a row of kind tabs
   in `TEMPLATE_KIND_TYPES` order — Home, Blog post, Blog index, Topic, Topics
   index, Tag, Tags index, Page, Privacy, Legal — each linking to its kind's
-  most-used template and leaving out a kind with none; below `md` the row
-  scrolls sideways. A kind with several templates adds a "Template" select
+  most-used template and leaving out a kind with none, the open one marked
+  `aria-current="page"`; below `md` the row scrolls sideways. A kind with several templates adds a "Template" select
   above the cards, each option with its "Used by" count.
 - The first card names the kind with "Used by {count} {kindPlural}" and the
   placement line. "Hero" holds one row that opens in place, with Remove; a
   kind with none reads "No hero on {kindPlural}." with "Choose one", which
-  opens "Add a section" offering only the template's hero types. "Sections on
+  opens "Add a section" offering only the template's hero types. The hero is
+  a one-row `ModuleSectionsField` with no reordering, its add control
+  replaced by that line. "Sections on
   every {kind}" holds the `modules` field on the sortable list, as on a page.
 - Counts and sample pages come from `load-template-kinds.ts`: a template's
   pages are those that use it, a page in several languages once.

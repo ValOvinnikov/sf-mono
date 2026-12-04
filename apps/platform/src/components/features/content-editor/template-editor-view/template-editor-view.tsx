@@ -4,32 +4,26 @@ import {
   useContentDocumentForm,
   useEditorDraftSave,
 } from '@platform/components/features/content-editor/content-document-form';
-import {
-  InPlaceDocumentsContext,
-  type TInPlaceDocumentActions,
-} from '@platform/components/features/content-editor/fields/in-place-document';
+import { InPlaceDocumentsContext } from '@platform/components/features/content-editor/fields/in-place-document';
 import {
   ModuleSectionFocusContext,
   ModuleSectionUsesContext,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
-import {
-  ModulePickerActionsContext,
-  type TModulePickerActions,
-} from '@platform/components/features/content-editor/module-picker';
+import { ModulePickerActionsContext } from '@platform/components/features/content-editor/module-picker';
 import { TemplateChoiceSelect } from '@platform/components/features/content-editor/template-editor-view/components/template-choice-select/template-choice-select';
 import { TemplateEditorCards } from '@platform/components/features/content-editor/template-editor-view/components/template-editor-cards/template-editor-cards';
 import { TemplateKindTabs } from '@platform/components/features/content-editor/template-editor-view/components/template-kind-tabs/template-kind-tabs';
 import { TemplatePreviewPane } from '@platform/components/features/content-editor/template-editor-view/components/template-preview-pane/template-preview-pane';
 import type {
+  TTemplateEditorActions,
   TTemplateKindTab,
   TTemplateOption,
-  TTemplateSamplePage,
+  TTemplatePreview,
 } from '@platform/components/features/content-editor/template-editor-view/template-editor-types';
 import { ViewSplit } from '@platform/components/shared/view-split';
 import { useViewTabs } from '@platform/components/shared/view-tabs';
-import type { TTemplateKindType } from '@platform/constants/content-section-editors';
 import { sectionMembers } from '@platform/utils/section-members/section-members';
-import type { TColorMode } from '@shinefold/config';
+import type { TTemplateType } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useState } from 'react';
@@ -37,25 +31,21 @@ import { useState } from 'react';
 import { templateEditorViewVariants } from './template-editor-view-variants';
 
 type TTemplateEditorViewProps = {
-  kind: TTemplateKindType;
+  kind: TTemplateType;
   tabs: readonly TTemplateKindTab[];
   templates: readonly TTemplateOption[];
-  samplePages: readonly TTemplateSamplePage[];
   moduleUses: Record<string, number>;
-  siteColorMode: TColorMode;
-  inPlaceActions: TInPlaceDocumentActions;
-  pickerActions: TModulePickerActions;
+  preview: TTemplatePreview;
+  actions: TTemplateEditorActions;
 };
 
 export const TemplateEditorView = ({
   kind,
   tabs,
   templates,
-  samplePages,
   moduleUses,
-  siteColorMode,
-  inPlaceActions,
-  pickerActions,
+  preview,
+  actions,
 }: TTemplateEditorViewProps) => {
   const {
     document,
@@ -70,8 +60,8 @@ export const TemplateEditorView = ({
   const current = templates.find(({ id }) => id === document._id);
 
   return (
-    <InPlaceDocumentsContext value={inPlaceActions}>
-      <ModulePickerActionsContext value={pickerActions}>
+    <InPlaceDocumentsContext value={actions.inPlace}>
+      <ModulePickerActionsContext value={actions.picker}>
         <ModuleSectionUsesContext value={moduleUses}>
           <ModuleSectionFocusContext value={setFocusedModuleId}>
             <div className={templateEditorViewVariants()}>
@@ -81,7 +71,7 @@ export const TemplateEditorView = ({
                 edit={
                   <TemplateEditorCards
                     kind={kind}
-                    useCount={current?.useCount ?? samplePages.length}
+                    useCount={current?.useCount ?? preview.samplePages.length}
                     templateChoice={
                       hasArrayGotMultipleItems(templates) ? (
                         <TemplateChoiceSelect
@@ -97,10 +87,13 @@ export const TemplateEditorView = ({
                   <TemplatePreviewPane
                     kind={kind}
                     tenantId={tenantId}
-                    samplePages={samplePages}
-                    siteColorMode={siteColorMode}
-                    focusedModuleId={focusedModuleId}
-                    keptModuleIds={sectionMembers(document).map(({ id }) => id)}
+                    preview={preview}
+                    focus={{
+                      moduleId: focusedModuleId,
+                      keptModuleIds: sectionMembers(document).map(
+                        ({ id }) => id,
+                      ),
+                    }}
                     savedAt={savedAt}
                   />
                 }
