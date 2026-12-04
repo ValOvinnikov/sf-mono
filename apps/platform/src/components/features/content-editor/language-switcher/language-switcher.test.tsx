@@ -2,6 +2,10 @@ import {
   CONTENT_EDITOR_SEARCH_PARAM,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import {
+  CONTENT_LANGUAGE_SEARCH_PARAM,
+  TRANSLATION_STATE,
+} from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import {
@@ -22,7 +26,10 @@ import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { mockSearchParams } from '@platform/testing/search-params';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import {
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+} from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { LanguageSwitcher } from './language-switcher';
@@ -103,18 +110,59 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     expect(french).toHaveAccessibleDescription(languagesSettings.keptBadge);
   });
 
-  it('removes the parameter when the default language is chosen', async () => {
-    mockSearchParams(DUTCH_QUERY);
+  it('describes a language with no version, or one in the trash', async () => {
     renderInContentLanguage(
       <LanguageSwitcher />,
-      mockContentLanguageState({ current: NL }),
+      mockContentLanguageState({
+        offered: [EN, NL, FR],
+        live: [EN, NL, FR],
+        versionStates: {
+          [NL]: TRANSLATION_STATE.MISSING,
+          [FR]: TRANSLATION_STATE.IN_TRASH,
+        },
+      }),
     );
-    await openMenu(DUTCH_SWITCHER);
+    await openMenu(ENGLISH_SWITCHER);
 
-    const english = getItem(languageNames.EN);
-    await user.click(english);
+    const dutch = getItem(languageNames.NL);
+    const french = getItem(languageNames.FR);
 
-    expect(router.replace).toHaveBeenCalledExactlyOnceWith(LIST_PATH);
+    expect(dutch).toHaveAccessibleDescription(contentLanguage.notTranslated);
+    expect(french).toHaveAccessibleDescription(contentLanguage.inTrash);
+  });
+
+  describe('on a Dutch address', () => {
+    beforeEach(() => {
+      mockSearchParams(DUTCH_QUERY);
+    });
+
+    it('removes the parameter when the default language is chosen', async () => {
+      renderInContentLanguage(
+        <LanguageSwitcher />,
+        mockContentLanguageState({ current: NL }),
+      );
+      await openMenu(DUTCH_SWITCHER);
+
+      const english = getItem(languageNames.EN);
+      await user.click(english);
+
+      expect(router.replace).toHaveBeenCalledExactlyOnceWith(LIST_PATH);
+    });
+
+    it('names the default language when chosen on a page in another language', async () => {
+      renderInContentLanguage(
+        <LanguageSwitcher />,
+        mockContentLanguageState({ current: NL, pageLanguage: NL }),
+      );
+      await openMenu(DUTCH_SWITCHER);
+
+      const english = getItem(languageNames.EN);
+      await user.click(english);
+
+      expect(router.replace).toHaveBeenCalledExactlyOnceWith(
+        `${LIST_PATH}?${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.EN}`,
+      );
+    });
   });
 
   it('drops a field revealed earlier when switching language', async () => {

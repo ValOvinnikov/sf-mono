@@ -143,13 +143,44 @@ rest of epic #8390.
   chosen language; on a site with one language it shows no Languages column.
   New, a new guide and a new sub-page start in the chosen language, and every
   new document, a duplicate included, opens with `?language=`.
+- An editor of a page that exists once per language (`TRANSLATED_PAGES`)
+  shows the page in its own language when the address carries no
+  `?language=`, so a link that names none (Duplicate, "Used on", the in-use
+  dialog) opens the page it points at. Only a `?language=` naming another
+  language redirects to that language's version (found by type and language
+  for Home, the indexes and the cookie statement, and through the translation
+  group otherwise), carrying the parameter, or shows the no-version state in
+  place of the form. There the switcher always writes `?language=`, the
+  default included, and its Back link keeps the page's language. It
+  describes each language with no version "Not translated yet" and each whose
+  version is in the trash "In the trash".
+- The no-version state (`translation-missing/`) keeps the page header with the
+  open page's title and the switcher, and nothing else in it, above a card:
+  "There's no {language} version yet." / "Readers who choose {language} don't
+  see it." with a primary "Create {language} version" and its hint "It starts
+  as a copy of the {source} version and is saved as a draft."; for a version
+  in the trash "The {language} version is in the trash." / "Restore it from
+  Trash to keep working on it." with "Open Trash"; for the cookie statement,
+  which the worker writes per language, "The {language} cookie statement is
+  being added." / "It appears here a few minutes after the language is
+  added." with no action. An archived site shows no action.
+- "Create {language} version" (`create-translation-action.ts`, `CREATE` in
+  `canTakeContentAction`, so Owner and
+  Editors alike, refused on an archived site) copies the open version's draft,
+  else its published copy, under a new id with the chosen `language`, giving
+  each field marked `isCopiedToTranslation: false` its default and keeping the
+  address, and saves it as a draft linked into the page's translation group.
+  It then opens the new version's editor in that language. When someone
+  already created that language it opens theirs and writes nothing; when that
+  version is in the trash the screen shows the trash state. A failure toasts
+  "Couldn't create the {language} version." and logs
+  `content_editor.create_translation_failed`.
 - An editor of a shared document or a singleton shows and edits the chosen
   language's value of every per-language field ([Per-language
   fields](#per-language-fields)); every other field is shared by all
   languages. Its switcher describes each other language with a missing value
   "{count} fields not translated", counted by the content model's
-  `findMissingLocalizedPaths` (`utils/untranslated-field-counts/`). Which
-  documents a page editor shows for the chosen language is not built yet.
+  `findMissingLocalizedPaths` (`utils/untranslated-field-counts/`).
 
 ## The list
 
@@ -421,10 +452,12 @@ page's own language).
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
 - The header carries the language switcher, and a kept language shows the
-  not-live warning under it. The screen shows the guide's version in the
-  chosen language, found through its translation group, and its sidebar lists
-  that language's pages; a guide with no version in that language stays in
-  its own. "Edit page" and the editor's "Open guide" keep `?language=`.
+  not-live warning under it. With no `?language=` the screen shows the
+  opened guide in its own language; one naming another language shows the
+  guide's version in it, found through its translation group, and its sidebar lists
+  that language's pages; a guide with no version in that language shows the
+  no-version state, whose "Create {language} version" creates the guide's
+  version. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
   the top page, its own per language; empty shows the site's default
   heading). On a site with another language its label names the shown
@@ -1732,6 +1765,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
+- `apps/platform/src/server/content/create-translation-action.ts`,
+  `load-page-translations.ts` and `open-page-translation.ts`
+- `apps/platform/src/components/features/content-editor/translation-missing/`
 - `apps/platform/src/server/content/content-trash-access.ts`, the four
   trash actions beside it and `delete-trashed-files.ts`
 - `apps/platform/src/components/features/content-editor/content-trash-view/`

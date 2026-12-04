@@ -32,7 +32,7 @@ export const MOCK_PRICING_MODULE_TYPE = 'module_pricing';
 export const MOCK_HERO_MODULE_TYPE = 'module_heroStatement';
 export const MOCK_LANDING_TEMPLATE_TYPE = 'template_landing';
 export const MOCK_PARENT_PAGE_ADDRESS = '/about';
-const MOCK_PAGE_TITLE = pageEditorFaker.lorem.words(2);
+export const MOCK_PAGE_TITLE = pageEditorFaker.lorem.words(2);
 export const MOCK_MODULE_ID = mockPageId();
 
 export const mockModuleMember = (

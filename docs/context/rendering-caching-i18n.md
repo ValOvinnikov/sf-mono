@@ -253,6 +253,16 @@ detected`, and a re-export with `it mustn't be reexported`, so a wrong form
   `permanentRedirect`, never a navigation built from the static `routing`
   (its default is always English). `@web/i18n/navigation` exports only
   `usePathname`, which strips any locale prefix and so needs no tenant default.
+- **Page translations:** a page that exists once per language links its
+  versions through a `translation.metadata` group (published copy only). The
+  platform's content editor creates a translation as a draft copy of the open
+  version, in the chosen language with the same address, and writes the new
+  document, its group entry (or a new group holding both pages) and the
+  tenant's `content_version` raise in one statement
+  (`createContentDocumentTranslation`); the site sees nothing until that draft
+  is published. A version deleted for good leaves its group entry pointing at
+  nothing: the site's translation map drops a member that no longer exists,
+  and creating that language again replaces the entry.
 - **Root layout:** there is no `src/app/layout.tsx`. `[tenant]/[locale]/layout.tsx`
   is the root layout and renders the document shell through `DocumentShell`
   (`src/components/shared/document-shell/`: `<html>`/`<head>`/`<body>`,
