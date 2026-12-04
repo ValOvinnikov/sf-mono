@@ -39,7 +39,11 @@ export const findTenant = async (
   await expect(
     page.getByRole('heading', { level: 1, name: messages.tenantsView.title }),
   ).toBeVisible();
-  if (!(await manageLink.count())) {
+  const matches = await manageLink.count();
+  if (matches > 1) {
+    throw new Error(`${matches} tenants match "${search}"; expected one.`);
+  }
+  if (!matches) {
     return undefined;
   }
   const [href, label] = await Promise.all([

@@ -1,6 +1,6 @@
 import { adminRoutes } from '@platform/utils/routes/routes';
 
-import { ANY_HEADING, expectPageRenders } from './helpers/expect-page-renders';
+import { expectPageRenders } from './helpers/expect-page-renders';
 import { messages } from './helpers/messages';
 import { qaGrowthOwner } from './helpers/qa-env';
 import { test } from './helpers/test';
@@ -8,7 +8,6 @@ import { test } from './helpers/test';
 const { pageMetadata: PAGE } = messages;
 
 const OWNER_PAGES = [
-  { name: PAGE.ownerHome, path: adminRoutes.dashboard(), heading: ANY_HEADING },
   {
     name: PAGE.look,
     path: adminRoutes.dashboardLook(),
@@ -65,6 +64,19 @@ const OWNER_PAGES = [
     heading: messages.helpView.title,
   },
 ];
+
+test(`an owner's ${PAGE.ownerHome} page renders with no console errors`, async ({
+  page,
+  openOwnerDashboard,
+}) => {
+  await openOwnerDashboard(qaGrowthOwner());
+
+  await expectPageRenders(
+    page,
+    adminRoutes.dashboard(),
+    page.getByText(messages.ownerHomePage.description),
+  );
+});
 
 for (const { name, path, heading } of OWNER_PAGES) {
   test(`an owner's ${name} page renders with no console errors`, async ({
