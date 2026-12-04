@@ -18,12 +18,14 @@ import { useUntranslatedDescriptions } from './use-untranslated-descriptions';
 export type TEditorHeaderActionsProps = {
   actions: Pick<TMoreActionsProps, 'moveToTrash' | 'revert' | 'duplicate'>;
   listHref: string;
+  isViewOnly?: boolean;
   preview?: ReactNode;
 };
 
 export const EditorHeaderActions = ({
   actions: { moveToTrash, revert, duplicate },
   listHref,
+  isViewOnly = false,
   preview,
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
@@ -34,30 +36,35 @@ export const EditorHeaderActions = ({
 
   return (
     <div className={root()}>
-      <span className={status()}>
-        <DraftSaveStatus />
-        <span className={desktopOnly()}>
-          <PublishReason id={reasonId} />
+      {!isViewOnly && (
+        <span className={status()}>
+          <DraftSaveStatus />
+          <span className={desktopOnly()}>
+            <PublishReason id={reasonId} />
+          </span>
         </span>
-      </span>
+      )}
       <LanguageSwitcher
         className={language()}
         descriptions={untranslatedDescriptions}
       />
       <div className={desktopOnly()}>{preview}</div>
-      {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
-        <div className={more()}>
-          <MoreActions
-            moveToTrash={moveToTrash}
-            revert={revert}
-            duplicate={duplicate}
-            listHref={listHref}
-          />
+      {!isViewOnly &&
+        (!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
+          <div className={more()}>
+            <MoreActions
+              moveToTrash={moveToTrash}
+              revert={revert}
+              duplicate={duplicate}
+              listHref={listHref}
+            />
+          </div>
+        )}
+      {!isViewOnly && (
+        <div className={desktopOnly()}>
+          <PublishAction reasonId={reasonId} />
         </div>
       )}
-      <div className={desktopOnly()}>
-        <PublishAction reasonId={reasonId} />
-      </div>
     </div>
   );
 };

@@ -3364,6 +3364,17 @@
       "languages": "Taal van de alt-tekst"
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
+    "ownerOnly": {
+      "notice": "Alleen de eigenaar van de site kan {section} wijzigen.",
+      "pageNote": "Alleen de eigenaar van de site kan pagina’s verwijderen of de publicatie ervan intrekken.",
+      "sections": {
+        "TEMPLATES": "sjablonen",
+        "NAVIGATION": "het menu",
+        "FOOTER": "de footer",
+        "REDIRECTS": "doorverwijzingen",
+        "SITE_DETAILS": "de websitegegevens"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",

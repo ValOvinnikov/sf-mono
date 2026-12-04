@@ -1703,6 +1703,17 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   they write, and refuse with `REFUSED` `OWNER_ONLY` before any other read or
   write; create and duplicate show "Only the site owner can do this." Restore,
   the reference candidates and every read ask nothing more.
+- The screens ask the same function: the list, page tree and editor pages put
+  the viewer's `canManage` in `ContentViewerProvider`, and `viewOnlySectionOf`
+  names the owner-only section an Editor is looking at. On that section's list
+  (Redirects) an Editor gets no New and no row menu, and on its document
+  (a template, Navigation, Footer, a redirect, Site details) every control in
+  its read-only look, with no Publish, phone publish bar, More actions, save
+  status or "Add section", and no autosave. Both carry an info `Alert` under
+  the header: "Only the site owner can change {section}." On a page's editor
+  and in the page tree's row menu an Editor gets no Delete or Unpublish, and
+  More actions ends with "Only the site owner can delete or unpublish pages."
+  Posts, the sidebar, More and Trash are unchanged for an Editor.
 - The sidebar shows More only to a viewer the guard admits
   (`canEditContent`), so a reader never sees a link that 404s.
 - `requireDashboardContentEditor()` checks the dashboard's already resolved
@@ -1777,7 +1788,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
+view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and

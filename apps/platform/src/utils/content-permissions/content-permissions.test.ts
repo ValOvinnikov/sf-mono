@@ -6,6 +6,7 @@ import {
   CONTENT_ACTION,
   FOOTER_TYPE,
   NAVIGATION_TYPE,
+  OWNER_ONLY_SECTION,
   type TContentAction,
 } from '@platform/constants/content-permissions';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
@@ -19,7 +20,7 @@ import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { ADMIN_ROLE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { values } from 'remeda';
 
-import { canTakeContentAction } from './content-permissions';
+import { canTakeContentAction, viewOnlySectionOf } from './content-permissions';
 
 const EDITOR = mockViewer({
   membership: mockMembership({ role: MEMBERSHIP_ROLE.EDITOR }),
@@ -97,4 +98,30 @@ describe(canTakeContentAction, () => {
       expect(canTakeContentAction(EDITOR, type, action)).toBe(true);
     });
   });
+});
+
+describe(viewOnlySectionOf, () => {
+  it.each([
+    { type: 'template_post', section: OWNER_ONLY_SECTION.TEMPLATES },
+    { type: NAVIGATION_TYPE, section: OWNER_ONLY_SECTION.NAVIGATION },
+    { type: FOOTER_TYPE, section: OWNER_ONLY_SECTION.FOOTER },
+    { type: REDIRECT_TYPE, section: OWNER_ONLY_SECTION.REDIRECTS },
+    { type: SITE_DETAILS_TYPE, section: OWNER_ONLY_SECTION.SITE_DETAILS },
+  ])('names $section for an editor viewing $type', ({ type, section }) => {
+    expect(viewOnlySectionOf(EDITOR, type)).toBe(section);
+  });
+
+  it.each([...PAGE_TYPES, ...EDITOR_TYPES])(
+    'names no section for an editor viewing %s',
+    (type) => {
+      expect(viewOnlySectionOf(EDITOR, type)).toBeUndefined();
+    },
+  );
+
+  it.each(OWNER_ONLY_TYPES)(
+    'names no section for the owner viewing %s',
+    (type) => {
+      expect(viewOnlySectionOf(mockViewer(), type)).toBeUndefined();
+    },
+  );
 });

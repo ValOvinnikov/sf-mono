@@ -3364,6 +3364,17 @@
       "languages": "Alt text language"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "ownerOnly": {
+      "notice": "Only the site owner can change {section}.",
+      "pageNote": "Only the site owner can delete or unpublish pages.",
+      "sections": {
+        "TEMPLATES": "templates",
+        "NAVIGATION": "the menu",
+        "FOOTER": "the footer",
+        "REDIRECTS": "redirects",
+        "SITE_DETAILS": "site details"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",

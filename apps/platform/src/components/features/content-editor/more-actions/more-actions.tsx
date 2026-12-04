@@ -10,11 +10,13 @@ import { DocumentActionsMenu } from '@platform/components/features/content-edito
 import { usePublishDate } from '@platform/components/features/content-editor/publish-date';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import {
   CONTENT_REVERT,
   DOCUMENT_IN_USE_ACTION,
   type TContentRevert,
 } from '@platform/constants/content-revert';
+import { useCanTakeContentAction } from '@platform/context/content-viewer-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -45,6 +47,8 @@ export const MoreActions = ({
 }: TMoreActionsProps) => {
   const t = useTranslations('contentTrash');
   const tRevert = useTranslations('contentEditor.revert');
+  const tOwnerOnly = useTranslations('contentEditor.ownerOnly');
+  const can = useCanTakeContentAction();
   const router = useRouter();
   const triggerId = useId();
   const { document, language, status, publishedAt } = useContentDocumentForm();
@@ -56,22 +60,32 @@ export const MoreActions = ({
   const { revert, inUsePlaces, clearInUsePlaces, choose, confirm } =
     useDocumentRevert(revertActions, copyKeyOf);
   const copyKey = copyKeyOf(revert);
-  const isPermanent = isPermanentContentType(document._type);
+  const { _type: type } = document;
+  const isPermanent = isPermanentContentType(type);
   const isAutomatic = isAutomaticRedirectDocument(document);
+  const canUnpublish = can(type, CONTENT_ACTION.UNPUBLISH);
+  const canMoveToTrash = can(type, CONTENT_ACTION.MOVE_TO_TRASH);
   const reverts = isAutomatic
     ? []
     : [
         !isPermanent &&
+          canUnpublish &&
           status !== CONTENT_DOCUMENT_STATUS.DRAFT &&
           CONTENT_REVERT.UNPUBLISH,
-        status === CONTENT_DOCUMENT_STATUS.CHANGED && CONTENT_REVERT.DISCARD,
+        status === CONTENT_DOCUMENT_STATUS.CHANGED &&
+          can(type, CONTENT_ACTION.DISCARD) &&
+          CONTENT_REVERT.DISCARD,
       ].filter(isTruthy);
   const deletion =
-    moveToTrash && !isPermanent
+    moveToTrash && !isPermanent && canMoveToTrash
       ? { title, status, moveToTrash, onDeleted: () => router.push(listHref) }
       : undefined;
 
-  const duplication = isPermanent || isAutomatic ? undefined : duplicate;
+  const duplication =
+    isPermanent || isAutomatic || !can(type, CONTENT_ACTION.DUPLICATE)
+      ? undefined
+      : duplicate;
+  const isPageLimited = !isPermanent && !(canUnpublish && canMoveToTrash);
 
   if (!deletion && !duplication && !hasLength(reverts)) return null;
 
@@ -86,6 +100,7 @@ export const MoreActions = ({
           duplicate={duplication}
           copyKeyOf={copyKeyOf}
           onChoose={choose}
+          footnote={isPageLimited ? tOwnerOnly('pageNote') : undefined}
         />
         <ConfirmDialog.Content
           title={tRevert(`${copyKey}.title`, { title })}

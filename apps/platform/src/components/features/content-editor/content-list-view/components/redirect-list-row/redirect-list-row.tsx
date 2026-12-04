@@ -69,6 +69,7 @@ export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
           <ContentRowMenu
             target={target}
             documentId={id}
+            type={type}
             title={from}
             status={documentStatus}
           />

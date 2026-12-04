@@ -1,8 +1,10 @@
 import { ContentListHeader } from '@platform/components/features/content-editor/content-list-header';
 import { ContentListTable } from '@platform/components/features/content-editor/content-list-view/components/content-list-table/content-list-table';
 import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
+import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
+import type { TOwnerOnlySection } from '@platform/constants/content-permissions';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -21,6 +23,7 @@ export type TContentListViewProps = {
   personLink?: TPersonLink;
   trash: TContentTrashLink;
   moreHref?: string;
+  viewOnlySection?: TOwnerOnlySection;
 };
 
 export const ContentListView = ({
@@ -31,6 +34,7 @@ export const ContentListView = ({
   personLink,
   trash,
   moreHref,
+  viewOnlySection,
 }: TContentListViewProps) => {
   const t = useTranslations('navSections');
 
@@ -43,6 +47,7 @@ export const ContentListView = ({
           <NewContentAction target={target} authorPrompt={authorPrompt} />
         }
       />
+      {viewOnlySection && <OwnerOnlyNotice section={viewOnlySection} />}
       <ContentListTable
         target={target}
         query={query}
