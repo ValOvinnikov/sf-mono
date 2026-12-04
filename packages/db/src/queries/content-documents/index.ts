@@ -10,6 +10,7 @@ export type {
 export * from './copy-modules-for-page';
 export * from './content-draft-matches-published';
 export * from './count-content-documents';
+export * from './count-content-documents-by-type';
 export * from './count-pages-and-posts';
 export * from './count-pages-and-posts-per-tenant';
 export * from './count-template-pages';

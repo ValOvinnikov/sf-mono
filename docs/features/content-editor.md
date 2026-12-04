@@ -83,8 +83,14 @@ rest of epic #8390.
   each 64px row led by its icon in a 32px `platform-pill-neutral` tile
   (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
   `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
-  "The rest of your site's content, and what you deleted." Per-row item counts
-  are not shown yet.
+  "The rest of your site's content, and what you deleted." Each row but Site
+  details shows, right of its text and before the chevron, how many items its
+  section holds ("6 topics", "2 items"), in 12px `platform-muted`: Topics,
+  Tags, People, Reusable blocks, Links and Redirects count their live
+  (not trashed) documents in one grouped query per page load
+  (`countContentDocumentsByType`), and Trash counts its documents and images
+  as the lists' trash link does (`loadContentTrashCount`); a section with none
+  shows 0.
 - The lists under More (Topics, Tags, People, Reusable blocks, Links,
   Redirects) carry a back link, "← More", above their header, on the
   dashboard and operator routes alike; Pages, Posts and Media do not.
