@@ -3552,10 +3552,6 @@
     "restoreFailed": "Terugzetten mislukt. Probeer het opnieuw."
   },
   "contentDocumentForm": {
-    "show": "Tonen",
-    "hide": "Verbergen",
-    "showSection": "{title} tonen",
-    "hideSection": "{title} verbergen",
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
@@ -3596,7 +3592,7 @@
     "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",
     "noSections": "Deze pagina heeft geen eigen secties. Ze toont die van haar sjabloon.",
     "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
-    "searchAndSharing": "Zoeken en delen"
+    "searchAndSharing": "SEO en delen op sociale media"
   },
   "contentPreview": {
     "paneHeading": "Voorbeeld · concept",
@@ -4010,7 +4006,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4064,7 +4060,7 @@
           "label": "Sectienavigatie op deze pagina tonen"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4141,7 +4137,7 @@
           "help": "De korte samenvatting die lezers openen vanaf de berichtpagina."
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4171,7 +4167,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4207,7 +4203,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4237,7 +4233,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         },
         "taxonomyList": {
           "label": "Taxonomielijst"
@@ -4276,7 +4272,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4306,7 +4302,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         },
         "taxonomyList": {
           "label": "Taxonomielijst"
@@ -4339,7 +4335,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4376,7 +4372,7 @@
           "label": "Inhoud"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4406,7 +4402,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4444,7 +4440,7 @@
           "label": "Inhoud"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4471,7 +4467,7 @@
           "label": "Inhoud"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4508,34 +4504,34 @@
       }
     },
     "seo": {
-      "title": "Zoeken en delen",
+      "title": "SEO en delen op sociale media",
       "fields": {
         "metaTitle": {
-          "label": "Zoektitel",
+          "label": "Meta-titel",
           "help": "De titel in zoekresultaten en browsertabbladen."
         },
         "metaDescription": {
-          "label": "Zoekomschrijving",
+          "label": "Meta-omschrijving",
           "help": "De samenvatting onder de titel in zoekresultaten. Mik op een of twee zinnen."
         },
         "openGraph": {
-          "label": "Voorbeeld bij delen"
+          "label": "Delen op sociale media (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Voorbeeld bij delen",
+      "title": "Delen op sociale media (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titel bij delen",
+          "label": "Titel voor sociale media",
           "help": "De titel als de pagina op sociale media wordt gedeeld."
         },
         "ogDescription": {
-          "label": "Omschrijving bij delen",
+          "label": "Omschrijving voor sociale media",
           "help": "De omschrijving als de pagina op sociale media wordt gedeeld."
         },
         "ogImage": {
-          "label": "Afbeelding bij delen",
+          "label": "Afbeelding voor sociale media",
           "help": "De afbeelding als de pagina wordt gedeeld. 1200×630 px werkt het best."
         }
       }
@@ -6681,7 +6677,7 @@
     "preview": "Voorbeeld",
     "publishing": "Publiceren",
     "organise": "Ordenen",
-    "searchAndSharing": "Zoeken en delen",
+    "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
     "summary": {
       "title": "Samenvatting",

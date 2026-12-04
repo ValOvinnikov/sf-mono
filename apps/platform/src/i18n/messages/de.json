@@ -3552,10 +3552,6 @@
     "restoreFailed": "Wiederherstellen fehlgeschlagen. Versuch es noch einmal."
   },
   "contentDocumentForm": {
-    "show": "Anzeigen",
-    "hide": "Ausblenden",
-    "showSection": "{title} anzeigen",
-    "hideSection": "{title} ausblenden",
     "switchOn": "An",
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
@@ -3596,7 +3592,7 @@
     "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
     "noSections": "Diese Seite hat keine eigenen Abschnitte. Sie zeigt die ihrer Vorlage.",
     "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
-    "searchAndSharing": "Suche und Teilen"
+    "searchAndSharing": "SEO und Teilen in sozialen Medien"
   },
   "contentPreview": {
     "paneHeading": "Vorschau · Entwurf",
@@ -4010,7 +4006,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4064,7 +4060,7 @@
           "label": "Bereichsnavigation auf dieser Seite anzeigen"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4141,7 +4137,7 @@
           "help": "Die kurze Zusammenfassung, die Leser auf der Beitragsseite öffnen."
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4171,7 +4167,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4207,7 +4203,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4237,7 +4233,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         },
         "taxonomyList": {
           "label": "Taxonomieliste"
@@ -4276,7 +4272,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4306,7 +4302,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         },
         "taxonomyList": {
           "label": "Taxonomieliste"
@@ -4339,7 +4335,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4376,7 +4372,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4406,7 +4402,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4444,7 +4440,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4471,7 +4467,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4508,34 +4504,34 @@
       }
     },
     "seo": {
-      "title": "Suche und Teilen",
+      "title": "SEO und Teilen in sozialen Medien",
       "fields": {
         "metaTitle": {
-          "label": "Suchtitel",
+          "label": "Meta-Titel",
           "help": "Der Titel in Suchergebnissen und Browser-Tabs."
         },
         "metaDescription": {
-          "label": "Suchbeschreibung",
+          "label": "Meta-Beschreibung",
           "help": "Die Zusammenfassung unter dem Titel in Suchergebnissen. Ein oder zwei Sätze sind ideal."
         },
         "openGraph": {
-          "label": "Vorschau beim Teilen"
+          "label": "Teilen in sozialen Medien (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Vorschau beim Teilen",
+      "title": "Teilen in sozialen Medien (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titel beim Teilen",
+          "label": "Titel für soziale Medien",
           "help": "Der Titel, wenn die Seite in sozialen Medien geteilt wird."
         },
         "ogDescription": {
-          "label": "Beschreibung beim Teilen",
+          "label": "Beschreibung für soziale Medien",
           "help": "Die Beschreibung, wenn die Seite in sozialen Medien geteilt wird."
         },
         "ogImage": {
-          "label": "Bild beim Teilen",
+          "label": "Bild für soziale Medien",
           "help": "Das Bild beim Teilen der Seite. 1200×630 px eignet sich am besten."
         }
       }
@@ -6681,7 +6677,7 @@
     "preview": "Vorschau",
     "publishing": "Veröffentlichung",
     "organise": "Einordnen",
-    "searchAndSharing": "Suche und Teilen",
+    "searchAndSharing": "SEO und Teilen in sozialen Medien",
     "layout": "Layout",
     "summary": {
       "title": "Zusammenfassung",
