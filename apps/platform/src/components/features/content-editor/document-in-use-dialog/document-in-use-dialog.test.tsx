@@ -10,26 +10,30 @@ import {
 } from '@platform/testing/content-editor/document-in-use-fixtures';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen, waitFor } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   contentEditorRoutes,
   contentFieldHref,
 } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
-import { createTranslator } from 'next-intl';
+import { type ComponentProps, useState } from 'react';
+import type { Mock } from 'vitest';
 
 import { DocumentInUseDialog } from './document-in-use-dialog';
 
 vi.mock('@platform/i18n/base-navigation');
 
-const t = createTranslator({ locale: LOCALE_ISO_CODES.EN, messages });
+const t = makeEnTranslator('contentEditor.inUse');
 const IN_USE = messages.contentEditor.inUse;
 const SITE_SETTINGS_TYPE = 'settings_site';
 
-const MOCK_DIALOG_NAME = t('contentEditor.inUse.title', {
+const MOCK_RETURN_FOCUS_ID = 'more-actions-trigger';
+const MOCK_RETURN_FOCUS_LABEL = 'More actions';
+
+const MOCK_DIALOG_NAME = t('title', {
   title: MOCK_LINK_TITLE,
 });
-const MOCK_PLACE_NAME = t('contentEditor.inUse.place', {
+const MOCK_PLACE_NAME = t('place', {
   where: MOCK_REFERRER_NAME,
   field: messages.contentModel.person.fields.bio.label,
 });
@@ -41,10 +45,41 @@ const MOCK_PLACE_HREF = contentFieldHref(
   MOCK_BIO_FIELD,
 );
 
-const renderDialog = customRender(DocumentInUseDialog, {
+const DocumentInUseDialogHarness = ({
+  places: initialPlaces,
+  onClose,
+  ...props
+}: ComponentProps<typeof DocumentInUseDialog>) => {
+  const [places, setPlaces] = useState(initialPlaces);
+
+  return (
+    <>
+      <button type="button" id={MOCK_RETURN_FOCUS_ID}>
+        {MOCK_RETURN_FOCUS_LABEL}
+      </button>
+      <DocumentInUseDialog
+        {...props}
+        places={places}
+        onClose={() => {
+          setPlaces([]);
+          onClose();
+        }}
+      />
+    </>
+  );
+};
+
+const waitForDialogToClose = () =>
+  waitFor(() => {
+    const dialog = screen.queryByRole('alertdialog');
+    expect(dialog).not.toBeInTheDocument();
+  });
+
+const renderDialog = customRender(DocumentInUseDialogHarness, {
   title: MOCK_LINK_TITLE,
   action: DOCUMENT_IN_USE_ACTION.DELETE,
   places: [mockDocumentInUsePlace()],
+  returnFocusId: MOCK_RETURN_FOCUS_ID,
   onClose: vi.fn(),
 });
 
@@ -61,14 +96,53 @@ describe(`<${DocumentInUseDialog.name}/>`, () => {
     );
   });
 
-  it('names the document and links each place to its field', () => {
-    renderDialog();
+  describe('with a place', () => {
+    let onClose: Mock;
+    let place: HTMLElement;
 
-    const dialog = screen.getByRole('alertdialog', { name: MOCK_DIALOG_NAME });
-    const place = screen.getByRole('link', { name: MOCK_PLACE_NAME });
+    beforeEach(() => {
+      onClose = vi.fn();
+      renderDialog({ onClose });
+      place = screen.getByRole('link', { name: MOCK_PLACE_NAME });
+    });
 
-    expect(dialog).toHaveAccessibleDescription(IN_USE.description.DELETE);
-    expect(place).toHaveAttribute('href', MOCK_PLACE_HREF);
+    it('names the document and links each place to its field', () => {
+      const dialog = screen.getByRole('alertdialog', {
+        name: MOCK_DIALOG_NAME,
+      });
+
+      expect(dialog).toHaveAccessibleDescription(IN_USE.description.DELETE);
+      expect(place).toHaveAttribute('href', MOCK_PLACE_HREF);
+    });
+
+    it('takes focus, then hands it back to the menu button on Escape', async () => {
+      await waitFor(() => {
+        expect(place).toHaveFocus();
+      });
+      await user.keyboard('{Escape}');
+      const trigger = await screen.findByRole('button', {
+        name: MOCK_RETURN_FOCUS_LABEL,
+      });
+
+      await waitFor(() => {
+        expect(trigger).toHaveFocus();
+      });
+    });
+
+    it('closes with Close', async () => {
+      const close = screen.getByRole('button', { name: IN_USE.close });
+      await user.click(close);
+
+      expect(onClose).toHaveBeenCalledOnce();
+      await waitForDialogToClose();
+    });
+
+    it('closes when a place link is followed', async () => {
+      await user.click(place);
+
+      expect(onClose).toHaveBeenCalledOnce();
+      await waitForDialogToClose();
+    });
   });
 
   it('uses the unpublish wording', () => {
@@ -95,21 +169,6 @@ describe(`<${DocumentInUseDialog.name}/>`, () => {
 
     expect(where).toBeVisible();
     expect(link).not.toBeInTheDocument();
-  });
-
-  it('takes focus and closes with Close or Escape', async () => {
-    const onClose = vi.fn();
-    renderDialog({ onClose });
-
-    const place = screen.getByRole('link', { name: MOCK_PLACE_NAME });
-    const close = screen.getByRole('button', { name: IN_USE.close });
-    await waitFor(() => {
-      expect(place).toHaveFocus();
-    });
-    await user.keyboard('{Escape}');
-    await user.click(close);
-
-    expect(onClose).toHaveBeenCalledTimes(2);
   });
 
   it('stays closed with no places', () => {

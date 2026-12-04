@@ -6,10 +6,11 @@ import { textLinkVariants } from './text-link-variants';
 export type TTextLinkProps = {
   href: string;
   children: ReactNode;
+  onNavigate?: () => void;
 };
 
-export const TextLink = ({ href, children }: TTextLinkProps) => (
-  <Link href={href} className={textLinkVariants()}>
+export const TextLink = ({ href, children, onNavigate }: TTextLinkProps) => (
+  <Link href={href} className={textLinkVariants()} onNavigate={onNavigate}>
     {children}
   </Link>
 );

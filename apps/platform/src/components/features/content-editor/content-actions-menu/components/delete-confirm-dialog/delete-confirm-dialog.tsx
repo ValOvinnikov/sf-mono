@@ -26,11 +26,13 @@ export type TContentDeletion = {
 
 type TDeleteConfirmDialogProps = {
   deletion: TContentDeletion;
+  returnFocusId: string;
   children: JSX.Element;
 };
 
 export const DeleteConfirmDialog = ({
   deletion: { title, status, moveToTrash, onDeleted },
+  returnFocusId,
   children,
 }: TDeleteConfirmDialogProps) => {
   const t = useTranslations('contentTrash');
@@ -74,6 +76,7 @@ export const DeleteConfirmDialog = ({
         title={title}
         action={DOCUMENT_IN_USE_ACTION.DELETE}
         places={places}
+        returnFocusId={returnFocusId}
         onClose={() => setPlaces([])}
       />
     </>

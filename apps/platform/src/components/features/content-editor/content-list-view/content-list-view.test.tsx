@@ -79,6 +79,11 @@ const openRowDelete = async (user: UserEvent) => {
   await user.click(deleteItem);
 };
 
+const confirmDelete = async (user: UserEvent) => {
+  const confirm = screen.getByRole('button', { name: MOCK_DELETE });
+  await user.click(confirm);
+};
+
 const setup = customRender(ContentListView, {
   target: mockContentListTarget(),
   query: mockContentListQuery(),
@@ -194,8 +199,7 @@ describe(`<${ContentListView.name}/>`, () => {
       });
 
       it('moves it to the trash once confirmed and refreshes the list', async () => {
-        const confirm = screen.getByRole('button', { name: MOCK_DELETE });
-        await user.click(confirm);
+        await confirmDelete(user);
         const toast = await screen.findByText(tSharedTrash('moved'));
 
         expect(
@@ -214,8 +218,7 @@ describe(`<${ContentListView.name}/>`, () => {
           mockDocumentInUseRefusal(),
         );
 
-        const confirm = screen.getByRole('button', { name: MOCK_DELETE });
-        await user.click(confirm);
+        await confirmDelete(user);
         const stillLinked = await screen.findByRole('alertdialog', {
           name: tEditor('inUse.title', { title: MOCK_LINK_TITLE }),
         });
@@ -234,8 +237,7 @@ describe(`<${ContentListView.name}/>`, () => {
           MOCK_TRASH_SERVER_ERROR,
         );
 
-        const confirm = screen.getByRole('button', { name: MOCK_DELETE });
-        await user.click(confirm);
+        await confirmDelete(user);
         const failure = await screen.findByText(tSharedTrash('deleteFailed'));
 
         expect(failure).toBeVisible();

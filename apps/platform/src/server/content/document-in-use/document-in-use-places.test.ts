@@ -1,6 +1,5 @@
 import {
   MOCK_BIO_FIELD,
-  mockDocumentReference,
   MOCK_REFERRER_ID,
   MOCK_REFERRER_NAME,
   mockDocumentInUsePlace,
@@ -11,6 +10,7 @@ import {
   MOCK_OTHER_MEMBER_KEY,
   mockPersonDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import {
   LOCALE_ISO_CODES,
@@ -35,7 +35,7 @@ const mockBioLinking = () => [
           {
             _key: MOCK_OTHER_MEMBER_KEY,
             _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-            link: mockDocumentReference(),
+            link: mockReference(MOCK_CONTENT_DOCUMENT_ID),
           },
         ],
       },
@@ -62,7 +62,7 @@ describe(documentInUsePlaces, () => {
 
   it('lists each field once when the draft and published copies share it', () => {
     const copy = mockReferrer({
-      [PROFILE_PAGE_FIELD]: mockDocumentReference(),
+      [PROFILE_PAGE_FIELD]: mockReference(MOCK_CONTENT_DOCUMENT_ID),
     });
 
     expect(placesIn(copy, copy)).toEqual([
@@ -77,7 +77,10 @@ describe(documentInUsePlaces, () => {
     expect(
       placesIn(
         mockReferrer({
-          [PROFILE_PAGE_FIELD]: mockDocumentReference({ _weak: true }),
+          [PROFILE_PAGE_FIELD]: {
+            ...mockReference(MOCK_CONTENT_DOCUMENT_ID),
+            _weak: true,
+          },
         }),
       ),
     ).toEqual([]);
@@ -89,7 +92,7 @@ describe(documentInUsePlaces, () => {
         {
           _id: MOCK_REFERRER_ID,
           _type: NAVIGATION_TYPE,
-          headerAction: mockDocumentReference(),
+          headerAction: mockReference(MOCK_CONTENT_DOCUMENT_ID),
         },
       ],
       MOCK_CONTENT_DOCUMENT_ID,

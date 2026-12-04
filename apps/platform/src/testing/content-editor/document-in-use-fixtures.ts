@@ -1,11 +1,7 @@
-import {
-  CONTENT_SECTION,
-  SANITY_BUILT_IN_TYPE,
-} from '@platform/constants/content-editor';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_TRASH_REFUSAL } from '@platform/constants/content-trash';
 import type { TDocumentInUseRefusal } from '@platform/server/content/content-trash-access';
 import type { TDocumentInUsePlace } from '@platform/server/content/document-in-use/document-in-use-places';
-import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { PERSON_TYPE } from '@shinefold/config/constants';
@@ -18,14 +14,6 @@ export const MOCK_REFERRER_ID = documentInUseFaker.string.uuid();
 export const MOCK_REFERRER_NAME = documentInUseFaker.person.fullName();
 export const MOCK_BIO_FIELD = 'bio';
 const MOCK_BIO_COPY_KEY = contentFieldCopyKey(PERSON_TYPE, MOCK_BIO_FIELD);
-
-export const mockDocumentReference = (
-  overrides: Record<string, unknown> = {},
-) => ({
-  _type: SANITY_BUILT_IN_TYPE.REFERENCE,
-  _ref: MOCK_CONTENT_DOCUMENT_ID,
-  ...overrides,
-});
 
 export const mockDocumentInUsePlace = (
   overrides: Partial<TDocumentInUsePlace> = {},

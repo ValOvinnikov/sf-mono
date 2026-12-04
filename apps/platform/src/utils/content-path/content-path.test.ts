@@ -43,7 +43,10 @@ describe(countMemberSegments, () => {
 });
 
 describe(fromContentPathKey, () => {
-  it('reads back the path its key was made from', () => {
-    expect(fromContentPathKey(toContentPathKey(MOCK_PATH))).toEqual(MOCK_PATH);
+  it.each([
+    { case: 'a keyed member', path: MOCK_PATH },
+    { case: 'an unkeyed member', path: ['labels', 0, 'link'] },
+  ])('reads back a path through $case', ({ path }) => {
+    expect(fromContentPathKey(toContentPathKey(path))).toEqual(path);
   });
 });

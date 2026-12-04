@@ -218,19 +218,24 @@ describe(createContentDocumentAction, () => {
       type: MOCK_LINK_TYPE_NAME,
       edits: mockLinkDocument({ _type: TOPIC_TYPE_NAME }),
     },
-  ])('refuses $case', async ({ section, type, edits }) => {
-    await expect(create(section, type, edits)).resolves.toEqual(
-      MOCK_CONTENT_NOT_FOUND_RESULT,
-    );
-    expect(saveDraft).not.toHaveBeenCalled();
-  });
-
-  it('refuses a page that always exists', async () => {
-    await expect(
-      create(CONTENT_SECTION.PAGES, mockHomePageDocument()._type),
-    ).resolves.toEqual(MOCK_CONTENT_PERMANENT_RESULT);
-    expect(saveDraft).not.toHaveBeenCalled();
-  });
+    {
+      case: 'a page that always exists',
+      section: CONTENT_SECTION.PAGES,
+      type: mockHomePageDocument()._type,
+      expected: MOCK_CONTENT_PERMANENT_RESULT,
+    },
+  ])(
+    'refuses $case',
+    async ({
+      section,
+      type,
+      edits,
+      expected = MOCK_CONTENT_NOT_FOUND_RESULT,
+    }) => {
+      await expect(create(section, type, edits)).resolves.toEqual(expected);
+      expect(saveDraft).not.toHaveBeenCalled();
+    },
+  );
 
   it('refuses on an archived site', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(

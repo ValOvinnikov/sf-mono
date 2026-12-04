@@ -2,7 +2,12 @@ import {
   CONTENT_EDITOR_SEARCH_PARAM,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_MEMBER_KEY,
+} from '@platform/testing/content-editor/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { toContentPathKey } from '@platform/utils/content-path/content-path';
 
 import {
   contentEditorRoutes,
@@ -10,8 +15,11 @@ import {
   contentSectionPathOf,
 } from './content-editor-routes';
 
-const MOCK_DOCUMENT_ID = 'about-page';
-const MOCK_FIELD_PATH = 'items.[menu-item].page';
+const MOCK_FIELD_PATH = toContentPathKey([
+  'items',
+  { _key: MOCK_MEMBER_KEY },
+  'headerAction',
+]);
 
 describe(contentSectionPathOf, () => {
   it.each([
@@ -19,7 +27,7 @@ describe(contentSectionPathOf, () => {
       where: 'the dashboard',
       pathname: contentEditorRoutes.dashboardContentDocument(
         CONTENT_SECTION.PAGES,
-        MOCK_DOCUMENT_ID,
+        MOCK_CONTENT_DOCUMENT_ID,
       ),
       expected: contentEditorRoutes.dashboardContent(CONTENT_SECTION.PEOPLE),
     },
@@ -47,7 +55,7 @@ describe(contentSectionPathOf, () => {
 describe(contentFieldHref, () => {
   const editorHref = contentEditorRoutes.dashboardContentDocument(
     CONTENT_SECTION.PAGES,
-    MOCK_DOCUMENT_ID,
+    MOCK_CONTENT_DOCUMENT_ID,
   );
 
   it('carries the field to reveal', () => {

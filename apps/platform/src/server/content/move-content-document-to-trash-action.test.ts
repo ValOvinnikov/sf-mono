@@ -7,6 +7,7 @@ import {
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   mockDocumentInUsePlace,
+  mockDocumentInUseRefusal,
   mockHomePageDocument,
 } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
@@ -39,7 +40,6 @@ import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE, CONTENT_COPY } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { documentInUseRefusal } from './content-trash-access';
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { moveContentDocumentToTrashAction } from './move-content-document-to-trash-action';
 import { revalidateContent } from './revalidate-content';
@@ -126,17 +126,14 @@ describe(moveContentDocumentToTrashAction, () => {
     },
   );
 
-  it('refuses a document of another section', async () => {
-    getContentDocument.mockResolvedValueOnce(
-      mockStoredContentDocument({ document: mockPersonDocument() }),
-    );
-
-    await expect(moveToTrash()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
-    expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
-  });
-
-  it('refuses a document that is gone', async () => {
-    getContentDocument.mockResolvedValueOnce(undefined);
+  it.each([
+    {
+      case: 'a document of another section',
+      entry: mockStoredContentDocument({ document: mockPersonDocument() }),
+    },
+    { case: 'a document that is gone', entry: undefined },
+  ])('refuses $case', async ({ entry }) => {
+    getContentDocument.mockResolvedValueOnce(entry);
 
     await expect(moveToTrash()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
     expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
@@ -158,7 +155,9 @@ describe(moveContentDocumentToTrashAction, () => {
     const places = [mockDocumentInUsePlace()];
     vi.mocked(findDocumentInUse).mockResolvedValueOnce(places);
 
-    await expect(moveToTrash()).resolves.toEqual(documentInUseRefusal(places));
+    await expect(moveToTrash()).resolves.toEqual(
+      mockDocumentInUseRefusal(places),
+    );
     expect(findDocumentInUse).toHaveBeenCalledExactlyOnceWith({
       tenantId: MOCK_TENANT_ID,
       defaultLanguage: MOCK_EDITOR_CONTEXT.tenant.locale,

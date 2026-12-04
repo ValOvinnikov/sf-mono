@@ -236,12 +236,17 @@ document still links to the one being removed.
 - `findDocumentInUse` (`server/content/document-in-use/`) takes the referrers
   from `listContentDocumentUses` — both copies for a delete, the published copy
   only for an unpublish; it already leaves out the trash, the document itself
-  and `translation.metadata`. It reads each referrer's same copies with
-  `getContentDocument`, and `strongReferencePaths` walks their JSON for the
-  reference; a weak reference (`_weak: true`) never counts. Each place carries
-  the referrer's id, type, section, preview title, the field's catalogue key
-  and its path (`revealedFieldPath`, so a link inside rich text names the
-  rich-text field). There is no second referrer lookup.
+  and `translation.metadata`. A page section (a module, one of the Pages
+  editor's `inPlaceTypes`) is never a place itself: it counts only while a live
+  page uses it — a published one, for an unpublish — directly or through the
+  page's template, and the place is that page, at its sections field or its
+  template. A section on a trashed page, or on no page, does not hold the
+  document. The referrers' copies are read in one `getContentDocuments` query
+  per copy, and `strongReferencePaths` walks their JSON for the reference; a
+  weak reference (`_weak: true`) never counts. Each place carries the
+  referrer's id, type, section, preview title, the field's catalogue key and
+  its path (`revealedFieldPath`, so a link inside rich text names the
+  rich-text field).
 - `moveContentDocumentToTrashAction` and `unpublishContentAction` (through
   `runContentRevert`'s `inUseAction`) refuse with `REFUSED` `IN_USE` and the
   places (`documentInUseRefusal`). The check and the write are separate
@@ -255,8 +260,12 @@ document still links to the one being removed.
   Each place is a `TextLink` "{where} · {field}": `{where}` is the preview
   title, the type's name for a singleton, or "Untitled {type}"; `{field}` the
   field's catalogue label. The link opens that document's editor with
-  `?field=<path>` (`contentFieldHref`), which `useRevealTarget` reads to reveal
-  the field. A place whose type no section edits is plain text. Copy is
+  `?field=<path>` (`contentFieldHref`); `useRevealTarget` reveals the field
+  whenever the parameter appears, the same document included, then drops it
+  from the address so a reload does not reveal it again. Following a link
+  closes the dialog and leaves focus to the reveal; Close or Escape returns
+  focus to the More actions button that opened it. A place whose document has
+  no editor yet (the menu, until Navigation exists) is plain text. Copy is
   `contentEditor.inUse`.
 
 ## Pages

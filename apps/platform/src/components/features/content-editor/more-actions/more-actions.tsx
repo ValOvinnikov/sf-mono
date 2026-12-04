@@ -21,6 +21,7 @@ import {
 } from '@shinefold/config/content-model';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { useId } from 'react';
 import { isTruthy } from 'remeda';
 
 import { useDocumentRevert } from './use-document-revert';
@@ -39,6 +40,7 @@ export const MoreActions = ({
   const t = useTranslations('contentTrash');
   const tRevert = useTranslations('contentEditor.revert');
   const router = useRouter();
+  const triggerId = useId();
   const { document, language, status } = useContentDocumentForm();
   const title = useContentDocumentTitle(document, language);
   const { revert, inUsePlaces, clearInUsePlaces, choose, confirm } =
@@ -64,6 +66,7 @@ export const MoreActions = ({
       <ConfirmDialog onConfirm={confirm}>
         <DocumentActionsMenu
           label={t('moreActions')}
+          triggerId={triggerId}
           deletion={deletion}
           reverts={reverts}
           onChoose={choose}
@@ -79,6 +82,7 @@ export const MoreActions = ({
         title={title}
         action={DOCUMENT_IN_USE_ACTION.UNPUBLISH}
         places={inUsePlaces}
+        returnFocusId={triggerId}
         onClose={clearInUsePlaces}
       />
     </>

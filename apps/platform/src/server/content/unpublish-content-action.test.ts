@@ -8,7 +8,10 @@ import {
 } from '@platform/constants/content-revert';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { mockDocumentInUsePlace } from '@platform/testing/content-editor/document-in-use-fixtures';
+import {
+  mockDocumentInUsePlace,
+  mockDocumentInUseRefusal,
+} from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -29,7 +32,6 @@ import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { documentInUseRefusal } from './content-trash-access';
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { revalidateContent } from './revalidate-content';
 import { unpublishContentAction } from './unpublish-content-action';
@@ -80,7 +82,9 @@ describe(unpublishContentAction, () => {
     const places = [mockDocumentInUsePlace()];
     vi.mocked(findDocumentInUse).mockResolvedValueOnce(places);
 
-    await expect(unpublish()).resolves.toEqual(documentInUseRefusal(places));
+    await expect(unpublish()).resolves.toEqual(
+      mockDocumentInUseRefusal(places),
+    );
     expect(findDocumentInUse).toHaveBeenCalledExactlyOnceWith({
       tenantId: MOCK_TENANT_ID,
       defaultLanguage: MOCK_EDITOR_CONTEXT.tenant.locale,

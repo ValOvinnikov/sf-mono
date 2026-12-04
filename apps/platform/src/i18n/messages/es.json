@@ -3485,7 +3485,7 @@
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
-      "PERMANENT": "Esta página siempre forma parte de tu sitio, así que no se puede copiar ni añadir."
+      "PERMANENT": "Siempre forma parte de tu sitio, así que no se puede copiar ni añadir."
     },
     "kinds": {
       "block_faq": "Pregunta frecuente",

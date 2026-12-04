@@ -3485,7 +3485,7 @@
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
-      "PERMANENT": "Deze pagina hoort altijd bij je site, dus je kunt hem niet kopiëren of toevoegen."
+      "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen."
     },
     "kinds": {
       "block_faq": "Veelgestelde vraag",

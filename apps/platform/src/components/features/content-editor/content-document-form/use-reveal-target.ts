@@ -11,7 +11,7 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export type TRevealTarget = { fieldPath: TContentPath };
 
@@ -26,12 +26,28 @@ const revealTargetOf = (
 };
 
 export const useRevealTarget = (document: TContentDocument) => {
-  const linkedField = useSearchParams()?.get(CONTENT_EDITOR_SEARCH_PARAM.FIELD);
-  const [revealTarget, setRevealTarget] = useState(() =>
-    linkedField
-      ? revealTargetOf(document, fromContentPathKey(linkedField))
-      : undefined,
-  );
+  const linkedField =
+    useSearchParams()?.get(CONTENT_EDITOR_SEARCH_PARAM.FIELD) ?? undefined;
+  const [handledField, setHandledField] =
+    useState<TMaybeUndefined<string>>(undefined);
+  const [revealTarget, setRevealTarget] =
+    useState<TMaybeUndefined<TRevealTarget>>(undefined);
+
+  if (linkedField !== handledField) {
+    setHandledField(linkedField);
+    if (linkedField) {
+      setRevealTarget(
+        revealTargetOf(document, fromContentPathKey(linkedField)),
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (!linkedField) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete(CONTENT_EDITOR_SEARCH_PARAM.FIELD);
+    window.history.replaceState(null, '', url);
+  }, [linkedField]);
 
   return {
     revealTarget,

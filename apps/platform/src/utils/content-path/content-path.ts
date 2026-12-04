@@ -10,6 +10,8 @@ const PATH_KEY_SEPARATOR = '.';
 
 const MEMBER_SEGMENT_KEY = /^\[(.+)\]$/;
 
+const INDEX_SEGMENT_KEY = /^\d+$/;
+
 export const isMemberSegment = (
   segment: TContentPathSegment,
 ): segment is TMemberSegment => !isString(segment) && !isNumber(segment);
@@ -24,7 +26,9 @@ export const fromContentPathKey = (key: string): TContentPath =>
   key.split(PATH_KEY_SEPARATOR).map((segment) => {
     const memberKey = MEMBER_SEGMENT_KEY.exec(segment)?.[1];
 
-    return memberKey ? { _key: memberKey } : segment;
+    if (memberKey) return { _key: memberKey };
+
+    return INDEX_SEGMENT_KEY.test(segment) ? Number(segment) : segment;
   });
 
 export const startsWithContentPath = (

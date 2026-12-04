@@ -125,19 +125,23 @@ describe(duplicateContentDocumentAction, () => {
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
-  it('refuses a page that always exists', async () => {
-    arrangeSource(mockHomePageDocument());
+  it.each([
+    {
+      case: 'a page that always exists',
+      document: mockHomePageDocument(),
+      section: CONTENT_SECTION.PAGES,
+      expected: MOCK_CONTENT_PERMANENT_RESULT,
+    },
+    {
+      case: 'a document of another section',
+      document: mockPersonDocument(),
+      section: undefined,
+      expected: MOCK_CONTENT_NOT_FOUND_RESULT,
+    },
+  ])('refuses $case', async ({ document, section, expected }) => {
+    arrangeSource(document);
 
-    await expect(duplicate(CONTENT_SECTION.PAGES)).resolves.toEqual(
-      MOCK_CONTENT_PERMANENT_RESULT,
-    );
-    expect(saveDraft).not.toHaveBeenCalled();
-  });
-
-  it('refuses a document of another section', async () => {
-    arrangeSource(mockPersonDocument());
-
-    await expect(duplicate()).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
+    await expect(duplicate(section)).resolves.toEqual(expected);
     expect(saveDraft).not.toHaveBeenCalled();
   });
 

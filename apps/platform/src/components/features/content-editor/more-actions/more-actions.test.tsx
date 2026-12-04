@@ -83,6 +83,14 @@ describe(`<${MoreActions.name}/>`, () => {
     await user.click(confirmButton);
   };
 
+  const unpublishWith = async (
+    result: Awaited<ReturnType<typeof unpublish>>,
+  ) => {
+    unpublish.mockResolvedValueOnce(result);
+    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+    await confirm(UNPUBLISH_NAME);
+  };
+
   beforeEach(() => {
     user = userEvent.setup();
     unpublish = mockRevertContent();
@@ -191,10 +199,7 @@ describe(`<${MoreActions.name}/>`, () => {
   });
 
   it('opens the changed elsewhere dialog when someone saved first', async () => {
-    unpublish.mockResolvedValueOnce(mockChangedElsewhere());
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
-
-    await confirm(UNPUBLISH_NAME);
+    await unpublishWith(mockChangedElsewhere());
     const notice = await screen.findByText(
       messages.contentEditor.changedElsewhere.description,
     );
@@ -203,10 +208,7 @@ describe(`<${MoreActions.name}/>`, () => {
   });
 
   it('lists where a published document still links to it and keeps it published', async () => {
-    unpublish.mockResolvedValueOnce(mockDocumentInUseRefusal());
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
-
-    await confirm(UNPUBLISH_NAME);
+    await unpublishWith(mockDocumentInUseRefusal());
     const stillLinked = await screen.findByRole('alertdialog', {
       name: tInUse('title', { title: MOCK_LINK_TITLE }),
     });
@@ -220,10 +222,7 @@ describe(`<${MoreActions.name}/>`, () => {
   });
 
   it('says it couldn’t unpublish when the request fails', async () => {
-    unpublish.mockResolvedValueOnce({ outcome: ACTION_OUTCOME.SERVER_ERROR });
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
-
-    await confirm(UNPUBLISH_NAME);
+    await unpublishWith({ outcome: ACTION_OUTCOME.SERVER_ERROR });
     const toast = await screen.findByText(UNPUBLISH.failed);
 
     expect(toast).toBeVisible();
