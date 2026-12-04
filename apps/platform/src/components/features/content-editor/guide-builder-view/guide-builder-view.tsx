@@ -5,36 +5,72 @@ import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
+import { useRouter } from '@platform/i18n/navigation';
+import type { TGuidePage } from '@platform/server/content-editor/load-guide-page';
 import { guideStatus } from '@platform/utils/guide/guide';
+import { latestDate } from '@platform/utils/latest-date/latest-date';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TColorMode } from '@shinefold/config';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import { SECTION_NAVIGATION_TITLE_FIELD } from '@shinefold/config/content-model/fields';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { useState, useTransition } from 'react';
 
+import { GuideDraftConflict } from './components/guide-draft-conflict/guide-draft-conflict';
 import { GuidePagePreview } from './components/guide-page-preview/guide-page-preview';
+import { GuideReadersCard } from './components/guide-readers-card/guide-readers-card';
 import { GuideSidebar } from './components/guide-sidebar/guide-sidebar';
+import { GuideSidebarTitle } from './components/guide-sidebar-title/guide-sidebar-title';
 import { guideBuilderViewVariants } from './guide-builder-view-variants';
 import { useGuideChoice } from './use-guide-choice';
+import { useGuidePageDraft } from './use-guide-page-draft';
+import { useGuideSwitches } from './use-guide-switches';
+
+type TGuideLanguages = {
+  defaultLanguage: TLocaleIsoCode;
+  shown: TMaybeUndefined<TLocaleIsoCode>;
+};
 
 export type TGuideBuilderViewProps = {
   tenantId: string;
   guide: TPageTreeRow;
+  top: TGuidePage;
   chosenPageId: TMaybeUndefined<string>;
   siteColorMode: TColorMode;
+  languages: TGuideLanguages;
+  isReadOnly: boolean;
 };
 
 export const GuideBuilderView = ({
   tenantId,
   guide,
+  top: { loaded, defaultLanguagePage },
   chosenPageId,
   siteColorMode,
+  languages: { defaultLanguage, shown },
+  isReadOnly,
 }: TGuideBuilderViewProps) => {
   const t = useTranslations('guide');
   const tTree = useTranslations('pageTree');
-  const title = usePageTreeTitle()(guide);
+  const pageTitle = usePageTreeTitle();
+  const title = pageTitle(guide);
+  const router = useRouter();
+  const [isReloading, startReloading] = useTransition();
   const { chosen, choose } = useGuideChoice(guide, chosenPageId);
-  const { address, columns } = guideBuilderViewVariants();
+  const draft = useGuidePageDraft(tenantId, loaded, !isReadOnly);
+  const topPage = { draft, defaultLanguagePage };
+  const switches = useGuideSwitches({
+    tenantId,
+    defaultLanguage,
+    isMultilingual: Boolean(shown),
+    isReadOnly,
+  });
+  const [chosenSavedAt, setChosenSavedAt] = useState<Date>();
+  const sidebarTitle = draft.document[SECTION_NAVIGATION_TITLE_FIELD];
+  const { address, columns, stack } = guideBuilderViewVariants();
 
   return (
     <PageStack>
@@ -58,13 +94,41 @@ export const GuideBuilderView = ({
         }
       />
       <div className={columns()}>
-        <GuideSidebar guide={guide} chosenId={chosen.id} onChoose={choose} />
-        <GuidePagePreview
-          tenantId={tenantId}
-          page={chosen}
-          siteColorMode={siteColorMode}
+        <GuideSidebar
+          guide={guide}
+          chosenId={chosen.id}
+          onChoose={choose}
+          titleField={
+            <GuideSidebarTitle
+              value={isString(sidebarTitle) ? sidebarTitle : ''}
+              onChange={(value) =>
+                draft.setField(SECTION_NAVIGATION_TITLE_FIELD, value)
+              }
+              language={shown}
+              isReadOnly={isReadOnly}
+            />
+          }
         />
+        <div className={stack()}>
+          <GuidePagePreview
+            tenantId={tenantId}
+            page={chosen}
+            siteColorMode={siteColorMode}
+            savedAt={latestDate([draft.draftSave.savedAt, chosenSavedAt])}
+          />
+          <GuideReadersCard
+            switches={switches}
+            top={topPage}
+            chosen={{ id: chosen.id, title: pageTitle(chosen) }}
+            onChosenSaved={setChosenSavedAt}
+          />
+        </div>
       </div>
+      <GuideDraftConflict
+        draft={draft}
+        isLoading={isReloading}
+        onLoadTheirs={() => startReloading(() => router.refresh())}
+      />
     </PageStack>
   );
 };

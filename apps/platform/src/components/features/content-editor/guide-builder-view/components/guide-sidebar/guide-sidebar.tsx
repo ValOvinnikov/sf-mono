@@ -4,6 +4,7 @@ import { GUIDE_ROW_KIND } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { guideSidebarVariants } from './guide-sidebar-variants';
 
@@ -11,20 +12,23 @@ export type TGuideSidebarProps = {
   guide: TPageTreeRow;
   chosenId: string;
   onChoose: (id: string) => void;
+  titleField: ReactNode;
 };
 
 export const GuideSidebar = ({
   guide,
   chosenId,
   onChoose,
+  titleField,
 }: TGuideSidebarProps) => {
   const t = useTranslations('guide');
-  const { list, chapter } = guideSidebarVariants();
+  const { body, list, chapter } = guideSidebarVariants();
 
   return (
     <Card>
       <Card.Header title={t('sidebar')} />
-      <Card.Body>
+      <Card.Body className={body()}>
+        {titleField}
         <ul className={list()}>
           <li>
             <GuideSidebarRow

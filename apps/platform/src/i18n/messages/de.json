@@ -6674,7 +6674,19 @@
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",
     "topOf": "Diese Seite ist die oberste Seite von {title}.",
-    "partOf": "Diese Seite gehört zu {title}."
+    "partOf": "Diese Seite gehört zu {title}.",
+    "sidebarTitle": "Titel der Seitenleiste",
+    "sidebarTitleInLanguage": "Titel der Seitenleiste · {language}",
+    "readersTitle": "Was Leser sehen",
+    "readersDescription": "Jede Auswahl erscheint in der Vorschau, sobald du sie umschaltest.",
+    "previousNext": "Links zu vorheriger und nächster Seite",
+    "previousNextHint": "Unter jeder Seite dieses Leitfadens, in der Reihenfolge der Seitenleiste.",
+    "subPages": "Seiten unter ihrem Kapitel auflisten",
+    "subPagesHint": "Aus zeigt nur die Kapitel in der Seitenleiste.",
+    "fullWidth": "Volle Breite für {title}",
+    "fullWidthHint": "Blendet Seitenleiste und Brotkrumen auf dieser einen Seite aus.",
+    "setOnLanguage": "Wird auf der Seite in {language} festgelegt.",
+    "translationsFailed": "Das ließ sich auf den Seiten der anderen Sprachen nicht ändern. Schalte es erneut um, um es noch einmal zu versuchen."
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

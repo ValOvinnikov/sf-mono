@@ -305,6 +305,27 @@ page's own language).
 - Beside it a card titled with the chosen page holds the page editor's
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
+- The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
+  the top page, its own per language; empty shows the site's default
+  heading). On a site with another language its label names the shown
+  language, "Sidebar title · {language}", as Media's alt text does.
+- Under the preview, "What readers get" ("Each choice shows in the preview as
+  you switch it.") holds three switches: "Previous and next links"
+  (`showPreviousNextLinks`) and "List pages under their chapter"
+  (`showSubPagesInNavigation`) on the top page, and "Full width for {title}"
+  on the chosen page, on when its `showSectionNavigation` is off. The chosen
+  page's draft loads with `loadGuidePageAction`.
+- Each change saves its page's draft through the editor's autosave
+  (`useDraftAutosave` with `saveContentDraftAction`), and the preview refreshes
+  after the save. A save someone else beat opens the changed-elsewhere dialog
+  with "Load their version" only (`ChangedElsewhereAlert`); for the top page
+  it reloads the screen, for the chosen page that page's draft.
+- On a page whose language is not the site's default the three switches show
+  the default-language page's values, locked, with "Set on the {language}
+  page." (`server/content-editor/load-guide-page.ts`). On the default language
+  each switch also writes its value to every translation's draft
+  (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
+  failure there shows a toast to switch it again.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -319,8 +340,8 @@ page's own language).
   In Pages, `canPlaceUnder` refuses moving a guide, or a page holding one,
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
-- Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the language switcher, which
+- Not built yet: adding and reordering pages here, Publish for the whole
+  guide, and the language switcher, which
   arrives with the content language switcher; until then a guide shows its
   top page's language.
 
