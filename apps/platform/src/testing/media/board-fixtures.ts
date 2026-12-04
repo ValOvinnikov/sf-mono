@@ -2,7 +2,7 @@ import { MEDIA_BOARD_PARITY_NAME } from '@platform/constants/parity';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
   mockMediaLibrary,
-  mockMediaTile,
+  mockMediaGridTile,
 } from '@platform/testing/media/fixtures';
 import {
   MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
@@ -26,7 +26,7 @@ export const MOCK_MEDIA_BOARD_ALT_TEXT = 'Three plans compared side by side';
 export const MOCK_MEDIA_BOARD_UPLOAD_LIMIT_BYTES = 5 * BYTES_PER_MB;
 
 export const MOCK_MEDIA_BOARD_TILES = MOCK_MEDIA_BOARD_FILENAMES.map(
-  (filename) => mockMediaTile({ filename }),
+  (filename) => mockMediaGridTile({ filename }),
 );
 
 export const mockMediaBoardLibrary = (

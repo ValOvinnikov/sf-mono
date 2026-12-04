@@ -7,9 +7,7 @@ import { PageEditorView } from '@platform/components/features/content-editor/pag
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
-import { copySectionsForPageAction } from '@platform/server/content/copy-sections-for-page-action';
-import { publishWithSectionsAction } from '@platform/server/content/publish-with-sections-action';
-import { bindSectionEditorActions } from '@platform/server/content-editor/bind-section-editor-actions';
+import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import {
   contentDocumentHref,
@@ -39,8 +37,9 @@ export const PageEditorPage = async ({
   languageTag,
   viewProps,
 }: TPageEditorPageProps) => {
-  const { id } = tenant;
   const { setup } = viewProps;
+  const { publishSet, inPlaceActions, pickerActions } =
+    bindModuleSectionActions(tenant.id, section, documentId);
   const [
     {
       moduleUses,
@@ -63,15 +62,7 @@ export const PageEditorPage = async ({
       hasPreviewPane={true}
       actions={{
         ...viewProps.actions,
-        publishSet: {
-          publish: publishWithSectionsAction.bind(
-            null,
-            id,
-            section,
-            documentId,
-          ),
-          copyForThisPage: copySectionsForPageAction.bind(null, id, documentId),
-        },
+        publishSet,
       }}
     >
       <PageEditorView
@@ -90,7 +81,8 @@ export const PageEditorPage = async ({
             />
           )
         }
-        {...bindSectionEditorActions(id, section)}
+        inPlaceActions={inPlaceActions}
+        pickerActions={pickerActions}
         templateSections={
           templateId && (
             <TemplateSectionsCard

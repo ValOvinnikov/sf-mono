@@ -5,6 +5,7 @@ import type {
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
+  mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
@@ -38,6 +39,9 @@ export const MOCK_SECTION_MEMBER = mockModuleMember(
 export const MOCK_SECTION_PAGE = mockLandingPageDocument({
   modules: [MOCK_SECTION_MEMBER],
 });
+export const MOCK_SECTION_POST = mockPostDocument({
+  modules: [MOCK_SECTION_MEMBER],
+});
 export const MOCK_SECTION_TEMPLATE: TContentDocument = {
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: MOCK_LANDING_TEMPLATE_TYPE,
@@ -69,19 +73,19 @@ export const mockPublishSetInput = (
 });
 
 type TPublishSetArrangement = {
+  root?: TContentDocument;
   hasPageDraft?: boolean;
   hasSectionDraft?: boolean;
   isSectionUntitled?: boolean;
   uses?: Record<string, TContentDocumentUses>;
-  root?: TContentDocument;
 };
 
 export const arrangePublishSetQueries = ({
+  root = MOCK_SECTION_PAGE,
   hasPageDraft = true,
   hasSectionDraft = true,
   isSectionUntitled = false,
   uses = {},
-  root = MOCK_SECTION_PAGE,
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
   contentDocuments.getContentDocument.mockResolvedValue(

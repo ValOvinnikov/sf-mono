@@ -1,4 +1,5 @@
 import {
+  altSuggestedField,
   dropdownField,
   imageAltField,
 } from '@shinefold/config/content-model/fields';
@@ -20,7 +21,7 @@ export const imageWithAltType = contentType({
   name: 'imageWithAlt',
   kind: CONTENT_TYPE_KIND.OBJECT,
   isImage: true,
-  fields: [imageAltField()],
+  fields: [imageAltField(), altSuggestedField()],
 });
 
 export const localizedImageWithAltType = contentType({
@@ -38,5 +39,9 @@ export const bodyImageType = contentType({
   name: PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE,
   kind: CONTENT_TYPE_KIND.OBJECT,
   isImage: true,
-  fields: [imageAltField(), dropdownField(IMAGE_LAYOUT_FIELD, IMAGE_LAYOUT)],
+  fields: [
+    imageAltField(),
+    altSuggestedField(),
+    dropdownField(IMAGE_LAYOUT_FIELD, IMAGE_LAYOUT),
+  ],
 });

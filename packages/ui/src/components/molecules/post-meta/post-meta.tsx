@@ -14,7 +14,7 @@ import { postMetaVariants } from './post-meta-variants';
 
 export type TPostMetaProps = IWithClassName &
   IWithDataTestId & {
-    author: {
+    author?: {
       name: string;
       imageUrl?: string;
       imageFocalPoint?: TImageFocalPoint;
@@ -41,24 +41,28 @@ export const PostMeta = ({
   dataTestId,
 }: TPostMetaProps) => (
   <div className={s.root({ class: className })} data-testid={dataTestId}>
-    <span className={s.author()}>
-      <Avatar
-        name={author.name}
-        alt=""
-        src={author.imageUrl}
-        focalPoint={author.imageFocalPoint}
-        size={SIZE.SM}
-      />
-      <TextLink
-        href={author.href}
-        as={linkAs}
-        appearance="quiet"
-        className={s.authorName()}
-      >
-        {author.name}
-      </TextLink>
-    </span>
-    <MetaSeparator />
+    {author && (
+      <>
+        <span className={s.author()}>
+          <Avatar
+            name={author.name}
+            alt=""
+            src={author.imageUrl}
+            focalPoint={author.imageFocalPoint}
+            size={SIZE.SM}
+          />
+          <TextLink
+            href={author.href}
+            as={linkAs}
+            appearance="quiet"
+            className={s.authorName()}
+          >
+            {author.name}
+          </TextLink>
+        </span>
+        <MetaSeparator />
+      </>
+    )}
     <time dateTime={publishedAt}>{formattedDate}</time>
     {readingTime && (
       <>

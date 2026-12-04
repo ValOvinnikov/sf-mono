@@ -3,6 +3,7 @@ import {
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -26,6 +27,7 @@ import {
   MOCK_SECTION_ID,
   MOCK_SECTION_MEMBER,
   MOCK_SECTION_PAGE,
+  MOCK_SECTION_POST,
   MOCK_SECTION_REVISION,
   MOCK_SECTION_TEMPLATE,
   MOCK_SECTION_TITLE,
@@ -77,10 +79,13 @@ const MOCK_TEMPLATE_ID = mockPageId();
 
 const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
 
-const publish = (isEverywhere = false) =>
+const publish = (
+  isEverywhere = false,
+  section: TEditableContentSection = CONTENT_SECTION.PAGES,
+) =>
   publishWithSectionsAction(
     MOCK_TENANT_ID,
-    CONTENT_SECTION.PAGES,
+    section,
     MOCK_CONTENT_DOCUMENT_ID,
     mockPublishSetInput({ isEverywhere }),
   );
@@ -120,12 +125,7 @@ describe(publishWithSectionsAction, () => {
     arrangePublishSetQueries({ root: MOCK_SECTION_TEMPLATE });
 
     await expect(
-      publishWithSectionsAction(
-        MOCK_TENANT_ID,
-        CONTENT_SECTION.TEMPLATES,
-        MOCK_CONTENT_DOCUMENT_ID,
-        mockPublishSetInput(),
-      ),
+      publish(false, CONTENT_SECTION.TEMPLATES),
     ).resolves.toMatchObject({
       outcome: ACTION_OUTCOME.SUCCESS,
       published: [{ id: MOCK_CONTENT_DOCUMENT_ID }, { id: MOCK_SECTION_ID }],
@@ -136,6 +136,23 @@ describe(publishWithSectionsAction, () => {
     await publish();
 
     expect(revalidateContent).toHaveBeenCalledTimes(2);
+  });
+
+  it('publishes a post and its changed section together', async () => {
+    arrangePublishSetQueries({ root: MOCK_SECTION_POST });
+
+    await expect(publish(false, CONTENT_SECTION.POSTS)).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      published: [{ id: MOCK_CONTENT_DOCUMENT_ID }, { id: MOCK_SECTION_ID }],
+    });
+  });
+
+  it('refuses a page published from the Posts section', async () => {
+    await expect(publish(false, CONTENT_SECTION.POSTS)).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
+    });
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('publishes only the section when the page itself has no draft', async () => {

@@ -271,7 +271,7 @@
     "billing": "Facturering",
     "releases": "Releases",
     "studioAccessLine": {
-      "INVITE_SENT": "Uitnodiging verstuurd — controleer uw e-mail",
+      "INVITE_SENT": "Uitnodiging verstuurd — controleer je e-mail",
       "ACTIVATING": "Wordt ingesteld…",
       "STALLED": "Vraagt aandacht"
     },
@@ -297,7 +297,7 @@
   },
   "dashboardTenantPicker": {
     "heading": "Kies een werkruimte",
-    "description": "U hebt toegang tot meer dan één werkruimte. Kies er een om verder te gaan.",
+    "description": "Je hebt toegang tot meer dan één werkruimte. Kies er een om verder te gaan.",
     "filterLabel": "Werkruimtes filteren",
     "visibleCount": "{count, plural, one {# werkruimte} other {# werkruimtes}}",
     "noMatch": "Geen werkruimtes komen overeen met ‘{query}’",
@@ -414,23 +414,23 @@
     "CONTENT_CEILING_APPROACHING": "Contentplafond bijna bereikt"
   },
   "ownerHomePage": {
-    "description": "Uw site in één oogopslag. Alles hier is live.",
+    "description": "Je site in één oogopslag. Alles hier is live.",
     "trialTitle": "{plan}-proefperiode",
-    "trialDescription": "Uw site heeft tot <time>{date}</time> alle {plan}-functies. U hebt geen kaart nodig; na de proefperiode gaat de site naar {freePlan}.",
+    "trialDescription": "Je site heeft tot <time>{date}</time> alle {plan}-functies. Je hebt geen kaart nodig; na de proefperiode gaat de site naar {freePlan}.",
     "trialEndedTitle": "{plan}-proefperiode afgelopen",
-    "trialEndedDescription": "Uw proefperiode is op <time>{date}</time> geëindigd. De site gaat binnenkort naar {freePlan}.",
-    "yourSiteCardTitle": "Uw site",
+    "trialEndedDescription": "Je proefperiode is op <time>{date}</time> geëindigd. De site gaat binnenkort naar {freePlan}.",
+    "yourSiteCardTitle": "Je site",
     "nameLabel": "Naam",
     "publicDomainLabel": "Openbaar domein",
     "planLabel": "Abonnement",
     "localeLabel": "Taal",
-    "readOnlyHint": "Moet een van deze waarden worden gewijzigd? Vraag het uw contactpersoon bij het platform — deze waarden zijn gekoppeld aan de hosting van uw site.",
+    "readOnlyHint": "Moet een van deze waarden worden gewijzigd? Vraag het je contactpersoon bij het platform — deze waarden zijn gekoppeld aan de hosting van je site.",
     "makeItYoursCardTitle": "Maak het eigen",
     "makeItYoursSupportingText": "wijzigingen zijn direct live",
     "lookTileTitle": "Uiterlijk",
     "lookTileDescription": "Kleuren, lettertypen, logo, dichtheid",
     "voiceTileTitle": "Toon",
-    "voiceTileDescription": "De woorden die uw site gebruikt",
+    "voiceTileDescription": "De woorden die je site gebruikt",
     "featuresTileTitle": "Functies",
     "featuresTileDescription": "Bladwijzers, nieuwsbrief, analyse",
     "siteSetupCardTitle": "Je site wordt ingericht",
@@ -637,10 +637,10 @@
   },
   "tenantDomainPage": {
     "pageTitle": "Domein",
-    "subCopy": "Het enige onderdeel van de inrichting dat u echt zelf moet afronden.",
+    "subCopy": "Het enige onderdeel van de inrichting dat je echt zelf moet afronden.",
     "cardTitle": "Je domein",
     "checkedHint": "Zojuist gecontroleerd",
-    "bodyCopy": "Voeg deze records toe bij uw DNS-provider. Verificatie is meestal binnen een uur voltooid.",
+    "bodyCopy": "Voeg deze records toe bij je DNS-provider. Verificatie is meestal binnen een uur voltooid.",
     "columnType": "Type",
     "columnName": "Naam",
     "columnValue": "Waarde",
@@ -995,14 +995,14 @@
     "shapeHeading": "Vormen en ruimte",
     "shapeDescription": "Hoe rond hoeken zijn, welke vorm knoppen en kaarten hebben en hoeveel ruimte er rond elementen zit, op de hele site.",
     "headerHeading": "Koptekst",
-    "headerDescription": "Hoe de bovenbalk van uw site is ingedeeld en hoe de submenu’s openen.",
+    "headerDescription": "Hoe de bovenbalk van je site is ingedeeld en hoe de submenu’s openen.",
     "headerLayoutHeading": "Indeling",
     "headerLinksHeading": "Links",
     "headerButtonsHeading": "Knoppen",
     "headerActionHeading": "Actieknop",
     "headerAccountHeading": "Account",
     "headerLayoutLabel": "Indeling",
-    "headerLayoutDescription": "Waar logo, links en knoppen op brede schermen staan. Op telefoons krijgt u altijd de balk met een menuknop.",
+    "headerLayoutDescription": "Waar logo, links en knoppen op brede schermen staan. Op telefoons krijg je altijd de balk met een menuknop.",
     "headerPreviewDeviceNote": {
       "PHONE": "De voorbeeldweergave staat op Telefoon, dus die toont de balk met een menuknop.",
       "TABLET": "De voorbeeldweergave staat op Tablet, dus die toont de balk met een menuknop."
@@ -1026,7 +1026,7 @@
     "headerBarStyleDescription": "Of de balk de hele pagina beslaat of als kaart erboven zweeft.",
     "headerBackgroundLabel": "Achtergrond",
     "headerBackgroundDescription": "De kleur van de kop en van de menu’s en panelen die daaruit openen. Elke kleur volgt het lichte of donkere thema van de lezer.",
-    "headerBackgroundDarkLogoNote": "Inkt maakt de kop donker, dus uw logo heeft een versie voor de donkere modus nodig. Voeg die toe bij Merk.",
+    "headerBackgroundDarkLogoNote": "Inkt maakt de kop donker, dus je logo heeft een versie voor de donkere modus nodig. Voeg die toe bij Merk.",
     "breadcrumbBackgroundLabel": "Achtergrond kruimelpad",
     "breadcrumbBackgroundDescription": "De kleur van het kruimelpad onder de kop, op berichten, tags, onderwerpen en landingspagina’s. Het verschijnt alleen op tablets en bredere schermen, niet op telefoons. Elke kleur volgt het lichte of donkere thema van de lezer.",
     "headerBarStyleOptionLabel": {
@@ -1092,7 +1092,7 @@
       "EDGE": "Voortgangsrand"
     },
     "spinnerStyleLabel": "Laadspinner",
-    "spinnerStyleDescription": "De spinner op de knoppen en laadstatussen van uw site.",
+    "spinnerStyleDescription": "De spinner op de knoppen en laadstatussen van je site.",
     "spinnerEdgeNote": "Bezige knoppen tonen in deze stijl geen spinner. Meldingen en laadstatussen gebruiken hem nog wel.",
     "spinnerStyleOptionLabel": {
       "BRAILLE": "Braille",
@@ -1324,13 +1324,13 @@
   },
   "brandAssetField": {
     "logo": {
-      "pickAgain": "Uw herstelde concept bevatte een nieuw logo dat niet bewaard kon worden — kies het opnieuw."
+      "pickAgain": "Je herstelde concept bevatte een nieuw logo dat niet bewaard kon worden — kies het opnieuw."
     },
     "logoDark": {
-      "pickAgain": "Uw herstelde concept bevatte een nieuw logo voor donkere modus dat niet bewaard kon worden — kies het opnieuw."
+      "pickAgain": "Je herstelde concept bevatte een nieuw logo voor donkere modus dat niet bewaard kon worden — kies het opnieuw."
     },
     "favicon": {
-      "pickAgain": "Uw herstelde concept bevatte een nieuwe favicon die niet bewaard kon worden — kies deze opnieuw."
+      "pickAgain": "Je herstelde concept bevatte een nieuwe favicon die niet bewaard kon worden — kies deze opnieuw."
     },
     "unsupportedType": "Kies een PNG-, JPEG-, WebP- of SVG-afbeelding.",
     "tooLarge": "Dat bestand is te groot — de limiet is {limit}."
@@ -1645,7 +1645,7 @@
       "UNKNOWN": {
         "headline": "Deze stap is mislukt",
         "body": "De inrichting liep tegen een fout aan die nog niet wordt herkend. De technische details hieronder kunnen helpen bij de diagnose.",
-        "nextStep": "Probeer het opnieuw, of bekijk de technische details voordat u om hulp vraagt."
+        "nextStep": "Probeer het opnieuw, of bekijk de technische details voordat je om hulp vraagt."
       }
     },
     "technicalDetailsToggle": "Technische details",
@@ -1683,7 +1683,7 @@
       "UNKNOWN": {
         "headline": "Deze stap is mislukt",
         "body": "De ontmanteling liep tegen een fout aan die nog niet wordt herkend. De technische details hieronder kunnen helpen bij de diagnose.",
-        "nextStep": "Start de ontmanteling opnieuw, of bekijk de technische details voordat u om hulp vraagt."
+        "nextStep": "Start de ontmanteling opnieuw, of bekijk de technische details voordat je om hulp vraagt."
       }
     },
     "technicalDetailsToggle": "Technische details"
@@ -1997,15 +1997,15 @@
     "defaultHeading": "Standaardtaal",
     "defaultDescription": "Elke pagina wordt eerst in deze taal geschreven.",
     "additionalHeading": "Extra talen",
-    "allowance": "{used} van {allowed} extra talen in gebruik binnen uw abonnement.",
+    "allowance": "{used} van {allowed} extra talen in gebruik binnen je abonnement.",
     "noticeTitle": "Abonnementslimiet",
-    "upgradeNotice": "Uw abonnement publiceert alleen de standaardtaal. Upgrade om meer talen toe te voegen.",
-    "atLimitNotice": "Uw abonnement publiceert {allowed, plural, one {# extra taal} other {# extra talen}}, en ze zijn allemaal in gebruik.",
-    "downgradeNotice": "Uw abonnement publiceert {allowed, plural, one {# extra taal} other {# extra talen}}, maar er zijn er {stored} opgeslagen. De eerste {allowed} blijven live; de andere worden bewaard en er wordt niets verwijderd.",
-    "keptBadge": "Bewaard, niet live binnen uw abonnement",
-    "planLockedBadge": "Niet in uw abonnement",
+    "upgradeNotice": "Je abonnement publiceert alleen de standaardtaal. Upgrade om meer talen toe te voegen.",
+    "atLimitNotice": "Je abonnement publiceert {allowed, plural, one {# extra taal} other {# extra talen}}, en ze zijn allemaal in gebruik.",
+    "downgradeNotice": "Je abonnement publiceert {allowed, plural, one {# extra taal} other {# extra talen}}, maar er zijn er {stored} opgeslagen. De eerste {allowed} blijven live; de andere worden bewaard en er wordt niets verwijderd.",
+    "keptBadge": "Bewaard, niet live binnen je abonnement",
+    "planLockedBadge": "Niet in je abonnement",
     "atLimitLockedReason": "Zet er een uit om deze aan te zetten",
-    "overLimitLockedReason": "Upgrade uw abonnement om dit te wijzigen",
+    "overLimitLockedReason": "Upgrade je abonnement om dit te wijzigen",
     "allowanceGranted": "{used} van {allowed} extra talen in gebruik."
   },
   "saveBar": {
@@ -2017,8 +2017,8 @@
     "fieldsNeedAttention": "{count, plural, one {# veld vraagt aandacht} other {# velden vragen aandacht}}",
     "goToFirstField": "Naar het eerste veld",
     "notSaved": "Niet opgeslagen",
-    "notInPlan": "Uw site gebruikt het abonnement {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {huidige}}, dat {items} niet bevat. Er is niets opgeslagen.",
-    "languagesNotInPlan": "Uw site gebruikt het abonnement {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {huidige}}, dat {limit, plural, one {# taal} other {# talen}} toestaat. {count, plural, one {{items} is niet toegevoegd} other {{items} zijn niet toegevoegd}}.",
+    "notInPlan": "Je site gebruikt het abonnement {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {huidige}}, dat {items} niet bevat. Er is niets opgeslagen.",
+    "languagesNotInPlan": "Je site gebruikt het abonnement {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {huidige}}, dat {limit, plural, one {# taal} other {# talen}} toestaat. {count, plural, one {{items} is niet toegevoegd} other {{items} zijn niet toegevoegd}}.",
     "shortcut": "⌘S / Ctrl+S",
     "discard": "Verwerpen",
     "save": "Opslaan",
@@ -2637,7 +2637,7 @@
       "detail": "Tot {ceiling, number}",
       "narrowUnder": "Nog {left, number} tot de schijf van {next, number}.",
       "notes": {
-        "UNDER": "Nog {left, number} voordat u de schijf van {next, number} nodig hebt.",
+        "UNDER": "Nog {left, number} voordat je de schijf van {next, number} nodig hebt.",
         "UNDER_LARGEST": "Nog {left, number} tot de limiet van de grootste schijf.",
         "NEAR": "{percent}% gebruikt — nog {left, number} over",
         "PAUSED": "Verzenden gepauzeerd — {over, number} te veel"
@@ -2649,17 +2649,17 @@
       "detail": "Wordt op {date} gereset",
       "narrowDetail": "Reset op {date}",
       "notes": {
-        "UNDER": "Genoeg voor {posts, plural, one {nog # bericht} other {nog # berichten}} aan uw huidige lijst.",
+        "UNDER": "Genoeg voor {posts, plural, one {nog # bericht} other {nog # berichten}} aan je huidige lijst.",
         "NEAR": "{percent}% gebruikt — nog {left, number} over",
         "PAUSED": "Verzenden gepauzeerd — volgend bericht heeft er {count, number} nodig"
       }
     },
     "sending": {
       "label": "Nieuwe berichten mailen naar abonnees",
-      "description": "Zet dit uit als u uw nieuwsbrief met een andere tool verstuurt. Lezers kunnen zich nog steeds aanmelden.",
+      "description": "Zet dit uit als je je nieuwsbrief met een andere tool verstuurt. Lezers kunnen zich nog steeds aanmelden.",
       "on": "Aan",
       "off": "Uit",
-      "offNote": "Zolang dit uit staat, worden berichten niet gemaild. Zodra het weer aan staat, kunt u een bericht dat intussen is gepubliceerd versturen met E-mails versturen in de Studio. Exporteer de lijst om die in uw eigen tool te gebruiken.",
+      "offNote": "Zolang dit uit staat, worden berichten niet gemaild. Zodra het weer aan staat, kun je een bericht dat intussen is gepubliceerd versturen met E-mails versturen in de Studio. Exporteer de lijst om die in je eigen tool te gebruiken.",
       "saveFailed": "De instelling kon niet worden opgeslagen. Probeer het opnieuw."
     },
     "list": {
@@ -2676,19 +2676,19 @@
       "trigger": "{email} verwijderen",
       "triggerUnknown": "Deze abonnee verwijderen",
       "title": "Deze abonnee verwijderen?",
-      "description": "Deze persoon krijgt uw berichten meteen niet meer. Aanmelden kan opnieuw via uw site.",
+      "description": "Deze persoon krijgt je berichten meteen niet meer. Aanmelden kan opnieuw via je site.",
       "confirm": "Verwijderen",
       "confirming": "Bezig met verwijderen…",
       "failed": "De abonnee kon niet worden verwijderd. Probeer het opnieuw.",
       "alreadyRemoved": "Deze abonnee is al verwijderd."
     },
     "empty": {
-      "title": "Uw eerste abonnees verschijnen hier",
-      "description": "Lezers melden zich aan via het formulier op uw site en verschijnen hier zodra ze per e-mail bevestigen. Elk nieuw bericht wordt hun daarna gemaild.",
+      "title": "Je eerste abonnees verschijnen hier",
+      "description": "Lezers melden zich aan via het formulier op je site en verschijnen hier zodra ze per e-mail bevestigen. Elk nieuw bericht wordt hun daarna gemaild.",
       "action": "Een aanmeldformulier aan een pagina toevoegen"
     },
     "notices": {
-      "largestBand": "U zit in de grootste schijf.",
+      "largestBand": "Je zit in de grootste schijf.",
       "operatorPause": {
         "title": "Berichtmails zijn gepauzeerd voor deze site",
         "description": "Shinefold heeft het mailen van berichten op {date} gepauzeerd omdat te veel e-mails niet zijn aangekomen of als spam zijn gemarkeerd. Neem contact op met support om het te hervatten.",
@@ -2696,27 +2696,27 @@
       },
       "bandPaused": {
         "title": "Nieuwe berichten worden niet gemaild",
-        "description": "U hebt {count, number} abonnees en uw schijf is {ceiling, number}. ‘{title}’ ({date}) is gepubliceerd maar niet gemaild. Zodra u weer binnen uw schijf zit, verstuurt u het met E-mails versturen bij het bericht in de Studio. Berichten worden nog steeds gepubliceerd en lezers kunnen zich nog steeds aanmelden.",
-        "descriptionNoPost": "U hebt {count, number} abonnees en uw schijf is {ceiling, number}. Berichten worden nog steeds gepubliceerd en lezers kunnen zich nog steeds aanmelden.",
-        "note": "Of verwijder abonnees tot u op {ceiling, number} zit."
+        "description": "Je hebt {count, number} abonnees en je schijf is {ceiling, number}. ‘{title}’ ({date}) is gepubliceerd maar niet gemaild. Zodra je weer binnen je schijf zit, verstuur je het met E-mails versturen bij het bericht in de Studio. Berichten worden nog steeds gepubliceerd en lezers kunnen zich nog steeds aanmelden.",
+        "descriptionNoPost": "Je hebt {count, number} abonnees en je schijf is {ceiling, number}. Berichten worden nog steeds gepubliceerd en lezers kunnen zich nog steeds aanmelden.",
+        "note": "Of verwijder abonnees tot je op {ceiling, number} zit."
       },
       "emailsPaused": {
         "title": "Nieuwe berichten worden tot {date} niet gemaild",
-        "description": "‘{title}’ had {needed, number} e-mails nodig en er waren deze maand nog {left, number} over, dus het is niet gemaild — berichten gaan in hun geheel of helemaal niet. Verzenden begint weer op {resetsOn}; zodra het tegoed het dekt, verstuurt u het met E-mails versturen bij het bericht in de Studio.",
-        "descriptionNoPost": "Uw volgende bericht heeft {count, number} e-mails nodig, en berichten gaan in hun geheel of helemaal niet. Verzenden begint weer op {resetsOn}.",
+        "description": "‘{title}’ had {needed, number} e-mails nodig en er waren deze maand nog {left, number} over, dus het is niet gemaild — berichten gaan in hun geheel of helemaal niet. Verzenden begint weer op {resetsOn}; zodra het tegoed het dekt, verstuur je het met E-mails versturen bij het bericht in de Studio.",
+        "descriptionNoPost": "Je volgende bericht heeft {count, number} e-mails nodig, en berichten gaan in hun geheel of helemaal niet. Verzenden begint weer op {resetsOn}.",
         "note": "{allowance, number} e-mails per maand, vanaf nu. Of wacht tot {date}."
       },
       "bandNear": {
-        "title": "U zit dicht bij uw abonneeschijf",
-        "description": "{count, number} van {ceiling, number} abonnees. Bij {ceiling, number} worden nieuwe berichten niet meer gemaild tot u een schijf hoger gaat of de lijst kleiner wordt. Berichten worden nog steeds gepubliceerd en lezers kunnen zich nog steeds aanmelden.",
+        "title": "Je zit dicht bij je abonneeschijf",
+        "description": "{count, number} van {ceiling, number} abonnees. Bij {ceiling, number} worden nieuwe berichten niet meer gemaild tot je een schijf hoger gaat of de lijst kleiner wordt. Berichten worden nog steeds gepubliceerd en lezers kunnen zich nog steeds aanmelden.",
         "note": "Of doe niets — zonder deze klik wordt er nooit iets in rekening gebracht."
       },
       "emailsNear": {
-        "title": "U hebt de meeste e-mails van deze maand gebruikt",
-        "description": "{sent, number} van {allowance, number} verzonden. Een bericht gaat alleen uit als het in zijn geheel past — uw volgende heeft er {count, number} nodig en er zijn nog {left, number} over, dus {fit, plural, =0 {past er geen meer} =1 {past er nog één} =2 {passen er nog twee} =3 {passen er nog drie} =4 {passen er nog vier} =5 {passen er nog vijf} =6 {passen er nog zes} =7 {passen er nog zeven} =8 {passen er nog acht} =9 {passen er nog negen} other {passen er nog #}}. Het tegoed wordt op {date} gereset.",
+        "title": "Je hebt de meeste e-mails van deze maand gebruikt",
+        "description": "{sent, number} van {allowance, number} verzonden. Een bericht gaat alleen uit als het in zijn geheel past — je volgende heeft er {count, number} nodig en er zijn nog {left, number} over, dus {fit, plural, =0 {past er geen meer} =1 {past er nog één} =2 {passen er nog twee} =3 {passen er nog drie} =4 {passen er nog vier} =5 {passen er nog vijf} =6 {passen er nog zes} =7 {passen er nog zeven} =8 {passen er nog acht} =9 {passen er nog negen} other {passen er nog #}}. Het tegoed wordt op {date} gereset.",
         "note": "{allowance, number} e-mails per maand. Of doe niets."
       },
-      "movedUp": "<lead>U zit nu in de schijf van {ceiling, number}.</lead> Tot {ceiling, number} abonnees en {allowance, number} e-mails per maand, vanaf nu. Uw volgende bericht wordt gemaild."
+      "movedUp": "<lead>Je zit nu in de schijf van {ceiling, number}.</lead> Tot {ceiling, number} abonnees en {allowance, number} e-mails per maand, vanaf nu. Je volgende bericht wordt gemaild."
     }
   },
   "helpView": {
@@ -2878,7 +2878,7 @@
   },
   "usageCard": {
     "title": "Gebruik",
-    "description": "Wat uw abonnement bevat en hoeveel ervan gebruikt is.",
+    "description": "Wat je abonnement bevat en hoeveel ervan gebruikt is.",
     "labels": {
       "TAKEAWAYS": "AI-kernpunten deze maand",
       "EMAILS": "Deze maand verzonden e-mails",
@@ -2896,7 +2896,7 @@
     "byteValue": "<count>{used}</count> van {allowance}",
     "failed": "Dit aantal kon niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
     "footer": {
-      "limits": "Uw abonnement bepaalt deze limieten.",
+      "limits": "Je abonnement bepaalt deze limieten.",
       "plansLink": "Bekijk wat elk abonnement bevat"
     },
     "notes": {
@@ -2916,7 +2916,7 @@
         "FULL": "Alle plaatsen bezet. Verwijder iemand om een ander uit te nodigen."
       },
       "LANGUAGES": {
-        "UNDER": "Uw standaardtaal telt niet mee.",
+        "UNDER": "Je standaardtaal telt niet mee.",
         "NEAR": "{left, plural, one {Nog # taal over.} other {Nog # talen over.}}",
         "FULL": "Alle in gebruik. Verwijder er een om een andere toe te voegen."
       },
@@ -3320,6 +3320,12 @@
         "NAME": "Naam",
         "LARGEST": "Grootste eerst"
       },
+      "usageLabel": "Tonen",
+      "usages": {
+        "ALL": "Alle afbeeldingen",
+        "USED": "In gebruik",
+        "UNUSED": "Niet gebruikt"
+      },
       "dropTitle": "Zet afbeeldingen hier neer",
       "dropLimit": "Tot {size} per stuk",
       "dropToUpload": "Neerzetten om te uploaden",
@@ -3332,6 +3338,9 @@
       "emptyTitle": "Nog geen afbeeldingen.",
       "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
+      "allInUse": "Elke afbeelding is in gebruik.",
+      "noneInUse": "Nog geen enkele afbeelding in gebruik.",
+      "notUsed": "Niet gebruikt",
       "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3356,7 +3365,7 @@
       "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
       "replaceInProgress": "Er wordt een nieuw bestand geüpload.",
       "uploadingStatus": "Uploaden…",
-      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, vermeld onder ‘Gebruikt op’, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
     "focalPoint": {
@@ -3395,9 +3404,8 @@
     "richText": {
       "link": {
         "link": "Link",
+        "close": "Sluiten",
         "selectText": "Selecteer de tekst die je wilt linken",
-        "addTitle": "Link toevoegen",
-        "editTitle": "Link bewerken",
         "linkTo": "Linken naar",
         "targets": {
           "PAGE": "Pagina of bericht",
@@ -3770,8 +3778,10 @@
     "sections": "Secties op deze pagina",
     "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",
     "noSections": "Deze pagina heeft geen eigen secties. Ze toont die van haar sjabloon.",
-    "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
     "searchAndSharing": "SEO en delen op sociale media"
+  },
+  "moduleSectionsCard": {
+    "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}"
   },
   "contentPreview": {
     "paneHeading": "Voorbeeld · concept",
@@ -4484,6 +4494,9 @@
         },
         "seo": {
           "label": "SEO en delen op sociale media"
+        },
+        "aiSuggestedFields": {
+          "label": "Voorgestelde velden"
         }
       }
     },
@@ -7028,6 +7041,9 @@
         "alt": {
           "label": "Alternatieve tekst",
           "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        },
+        "isAltSuggested": {
+          "label": "Alternatieve tekst voorgesteld"
         }
       }
     }
@@ -7161,6 +7177,8 @@
     "organise": "Ordenen",
     "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
+    "templatePlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
+    "noTemplate": "Dit bericht heeft nog geen sjabloon.",
     "summary": {
       "title": "Samenvatting",
       "notPublished": "Niet gepubliceerd",
@@ -7203,8 +7221,8 @@
   "contentLanguage": {
     "switcherLabel": "Taal: {language}",
     "defaultLanguage": "Standaardtaal",
-    "keptTitle": "{language} is niet live binnen uw abonnement",
-    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat.",
+    "keptTitle": "{language} is niet live binnen je abonnement",
+    "keptDescription": "Lezers zien niet wat je in het {language} schrijft. Het wordt bewaard en gaat weer live zodra je abonnement het omvat.",
     "notTranslated": "Nog niet vertaald",
     "inTrash": "In de prullenbak",
     "missingTitle": "Er is nog geen versie in het {language}.",

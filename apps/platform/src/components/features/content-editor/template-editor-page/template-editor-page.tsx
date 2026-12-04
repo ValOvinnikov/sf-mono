@@ -7,8 +7,7 @@ import {
   TEMPLATE_KIND_TYPES,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
-import { publishWithSectionsAction } from '@platform/server/content/publish-with-sections-action';
-import { bindSectionEditorActions } from '@platform/server/content-editor/bind-section-editor-actions';
+import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadTemplateEditor } from '@platform/server/content-editor/load-template-editor';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
@@ -56,10 +55,11 @@ export const TemplateEditorPage = async ({
     );
   const [firstSample] = samplePages;
 
-  const { inPlaceActions, pickerActions } = bindSectionEditorActions(
-    id,
-    section,
-  );
+  const {
+    publishSet: { publish },
+    inPlaceActions,
+    pickerActions,
+  } = bindModuleSectionActions(id, section, documentId);
 
   return (
     <ContentEditorView
@@ -76,14 +76,7 @@ export const TemplateEditorPage = async ({
       }}
       actions={{
         ...viewProps.actions,
-        publishSet: {
-          publish: publishWithSectionsAction.bind(
-            null,
-            id,
-            section,
-            documentId,
-          ),
-        },
+        publishSet: { publish },
       }}
     >
       <TemplateEditorView
@@ -102,9 +95,8 @@ export const TemplateEditorPage = async ({
           ...template,
           href: hrefOf(template.id),
         }))}
-        moduleUses={moduleUses}
         preview={{ samplePages, siteColorMode }}
-        actions={{ inPlace: inPlaceActions, picker: pickerActions }}
+        sections={{ moduleUses, inPlaceActions, pickerActions }}
       />
     </ContentEditorView>
   );

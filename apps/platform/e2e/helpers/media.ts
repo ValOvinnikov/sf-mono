@@ -5,7 +5,6 @@ import { MEDIA_LIST_SEARCH_PARAM } from '@platform/constants/media';
 import { IMAGE_CONTENT_TYPE } from '@platform/constants/upload';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Locator, type Page } from '@playwright/test';
-import { HTTP_METHOD } from '@shinefold/config/constants';
 
 import {
   confirmDialog,
@@ -14,6 +13,7 @@ import {
   expectToast,
 } from './content-editor';
 import { deleteForeverIfTrashed } from './content-trash';
+import { nextPostResponse } from './server-action';
 import { openSidebarPage } from './test';
 
 const tEditor = makeEnTranslator('contentEditor');
@@ -91,9 +91,7 @@ export const expectImageChangesSaved = (page: Page) =>
   expectSaveStatus(page, CHANGES_SAVED);
 
 export const leaveAltTextField = async (page: Page, field: Locator) => {
-  const saveResponse = page.waitForResponse(
-    (response) => response.request().method() === HTTP_METHOD.POST,
-  );
+  const saveResponse = nextPostResponse(page);
   await field.blur();
   await saveResponse;
   await expectImageChangesSaved(page);

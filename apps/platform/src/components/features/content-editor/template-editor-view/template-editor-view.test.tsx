@@ -90,12 +90,15 @@ const setup = async ({
       kind={MOCK_POST_TEMPLATE_TYPE}
       tabs={MOCK_TABS}
       templates={templates}
-      moduleUses={{}}
       preview={{
         samplePages: [MOCK_SAMPLE_PAGE],
         siteColorMode: COLOR_MODE.READER,
       }}
-      actions={{ inPlace, picker: mockModulePickerActions() }}
+      sections={{
+        moduleUses: {},
+        inPlaceActions: inPlace,
+        pickerActions: mockModulePickerActions(),
+      }}
     />,
     {
       document: {

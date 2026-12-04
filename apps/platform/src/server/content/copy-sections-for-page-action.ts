@@ -1,6 +1,5 @@
 'use server';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { hasLength } from '@shinefold/utils/primitives';
 
@@ -19,11 +18,12 @@ import { runPagePublishSet } from './publish-set/run-page-publish-set';
 
 export const copySectionsForPageAction = async (
   tenantId: string,
+  section: string,
   documentId: string,
   input: TPublishSetInput,
 ): Promise<TPublishSetResult> =>
   runPagePublishSet(
-    { tenantId, section: CONTENT_SECTION.PAGES, documentId },
+    { tenantId, section, documentId },
     input,
     async ({ tenant, userId, context, set }) => {
       const problems = documentSetProblems(set, context);

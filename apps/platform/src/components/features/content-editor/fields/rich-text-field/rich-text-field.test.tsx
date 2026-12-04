@@ -52,6 +52,25 @@ faker.seed(8434);
 const toolbarCopy = messages.portableTextEditorToolbar;
 const linkCopy = messages.contentEditor.richText.link;
 const insertCopy = messages.contentEditor.richText.insert;
+
+const COMPACT_TOOLBAR_NAMES = [
+  toolbarCopy.paragraph,
+  toolbarCopy.bold,
+  toolbarCopy.italic,
+  linkCopy.link,
+  toolbarCopy.moreFormatting,
+  toolbarCopy.quote,
+  insertCopy.insert,
+];
+const COMPACT_MORE_FORMATTING_ITEMS = [
+  toolbarCopy.underlined,
+  toolbarCopy.inlineCode,
+  toolbarCopy.subscript,
+  toolbarCopy.superscript,
+  toolbarCopy.strikeThrough,
+  toolbarCopy.bulletList,
+  toolbarCopy.numberedList,
+];
 const cookieListCopy = insertCopy.kinds.cookieList;
 const tInsert = makeEnTranslator('contentEditor.richText.insert');
 const MOCK_UNMATCHED_QUERY = 'zz';
@@ -260,24 +279,10 @@ describe(`<${RichTextField.name}/>`, () => {
         await userEvent.click(moreFormatting);
         const items = await screen.findAllByRole('menuitemcheckbox');
 
-        expect(names).toEqual([
-          toolbarCopy.paragraph,
-          toolbarCopy.bold,
-          toolbarCopy.italic,
-          linkCopy.link,
-          toolbarCopy.moreFormatting,
-          toolbarCopy.quote,
-          insertCopy.insert,
-        ]);
-        expect(items.map((item) => item.textContent)).toEqual([
-          toolbarCopy.underlined,
-          toolbarCopy.inlineCode,
-          toolbarCopy.subscript,
-          toolbarCopy.superscript,
-          toolbarCopy.strikeThrough,
-          toolbarCopy.bulletList,
-          toolbarCopy.numberedList,
-        ]);
+        expect(names).toEqual(COMPACT_TOOLBAR_NAMES);
+        expect(items.map((item) => item.textContent)).toEqual(
+          COMPACT_MORE_FORMATTING_ITEMS,
+        );
       });
 
       it('keeps Insert named while it shows its icon alone', () => {
@@ -299,24 +304,10 @@ describe(`<${RichTextField.name}/>`, () => {
         await userEvent.click(moreFormatting);
         const items = await screen.findAllByRole('menuitemcheckbox');
 
-        expect(names).toEqual([
-          toolbarCopy.paragraph,
-          toolbarCopy.bold,
-          toolbarCopy.italic,
-          linkCopy.link,
-          toolbarCopy.moreFormatting,
-          toolbarCopy.quote,
-          insertCopy.insert,
-        ]);
-        expect(items.map((item) => item.textContent)).toEqual([
-          toolbarCopy.underlined,
-          toolbarCopy.inlineCode,
-          toolbarCopy.subscript,
-          toolbarCopy.superscript,
-          toolbarCopy.strikeThrough,
-          toolbarCopy.bulletList,
-          toolbarCopy.numberedList,
-        ]);
+        expect(names).toEqual(COMPACT_TOOLBAR_NAMES);
+        expect(items.map((item) => item.textContent)).toEqual(
+          COMPACT_MORE_FORMATTING_ITEMS,
+        );
       });
 
       it('invites a /', () => {

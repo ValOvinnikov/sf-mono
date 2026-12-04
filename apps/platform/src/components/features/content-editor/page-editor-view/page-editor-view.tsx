@@ -6,17 +6,10 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import { ContentPreviewPane } from '@platform/components/features/content-editor/content-preview-pane';
 import {
-  InPlaceDocumentsContext,
-  type TInPlaceDocumentActions,
-} from '@platform/components/features/content-editor/fields/in-place-document';
-import {
   ModuleSectionFocusContext,
-  ModuleSectionUsesContext,
+  ModuleSectionsProvider,
+  type TModuleSectionsSetup,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
-import {
-  ModulePickerActionsContext,
-  type TModulePickerActions,
-} from '@platform/components/features/content-editor/module-picker';
 import { ViewSplit } from '@platform/components/shared/view-split';
 import { useViewTabs } from '@platform/components/shared/view-tabs';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -26,14 +19,11 @@ import { type ReactNode, useState } from 'react';
 
 import { PageEditorCards } from './components/page-editor-cards/page-editor-cards';
 
-type TPageEditorViewProps = {
+type TPageEditorViewProps = TModuleSectionsSetup & {
   guideCard?: ReactNode;
   templateSections: ReactNode;
   hasTemplateHero: boolean;
-  moduleUses: Record<string, number>;
   siteColorMode: TColorMode;
-  inPlaceActions: TInPlaceDocumentActions;
-  pickerActions: TModulePickerActions;
 };
 
 export const PageEditorView = ({
@@ -59,34 +49,34 @@ export const PageEditorView = ({
     useState<TMaybeUndefined<string>>();
 
   return (
-    <InPlaceDocumentsContext value={inPlaceActions}>
-      <ModulePickerActionsContext value={pickerActions}>
-        <ModuleSectionUsesContext value={moduleUses}>
-          <ModuleSectionFocusContext value={setFocusedModuleId}>
-            <ViewSplit
-              tabs={tabs}
-              edit={
-                <PageEditorCards
-                  guideCard={guideCard}
-                  templateSections={templateSections}
-                  hasTemplateHero={hasTemplateHero}
-                />
-              }
-              preview={
-                <ContentPreviewPane
-                  tenantId={tenantId}
-                  documentId={document._id}
-                  pageTitle={pageTitle}
-                  siteColorMode={siteColorMode}
-                  focus={{ moduleId: focusedModuleId }}
-                  savedAt={savedAt}
-                />
-              }
-              isPreviewSticky={true}
+    <ModuleSectionsProvider
+      moduleUses={moduleUses}
+      inPlaceActions={inPlaceActions}
+      pickerActions={pickerActions}
+    >
+      <ModuleSectionFocusContext value={setFocusedModuleId}>
+        <ViewSplit
+          tabs={tabs}
+          edit={
+            <PageEditorCards
+              guideCard={guideCard}
+              templateSections={templateSections}
+              hasTemplateHero={hasTemplateHero}
             />
-          </ModuleSectionFocusContext>
-        </ModuleSectionUsesContext>
-      </ModulePickerActionsContext>
-    </InPlaceDocumentsContext>
+          }
+          preview={
+            <ContentPreviewPane
+              tenantId={tenantId}
+              documentId={document._id}
+              pageTitle={pageTitle}
+              siteColorMode={siteColorMode}
+              focus={{ moduleId: focusedModuleId }}
+              savedAt={savedAt}
+            />
+          }
+          isPreviewSticky={true}
+        />
+      </ModuleSectionFocusContext>
+    </ModuleSectionsProvider>
   );
 };

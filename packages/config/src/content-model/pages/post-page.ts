@@ -1,4 +1,5 @@
 import {
+  aiSuggestedFieldsField,
   articleContentField,
   HERO_IMAGE_FIELD,
   languageField,
@@ -62,5 +63,6 @@ export const postPage = contentType({
     field.boolean('sendToSubscribers', { default: true }),
     field.named('postTakeaways'),
     seoField(),
+    aiSuggestedFieldsField(),
   ],
 });

@@ -53,14 +53,14 @@ describe(`<${TemplateEditorView.name}/> on a phone`, () => {
           templates={[
             { id: MOCK_CONTENT_DOCUMENT_ID, title: undefined, useCount: 1 },
           ].map((template) => ({ ...template, href: `/${template.id}` }))}
-          moduleUses={{}}
           preview={{
             samplePages: [MOCK_SAMPLE_PAGE],
             siteColorMode: COLOR_MODE.READER,
           }}
-          actions={{
-            inPlace: mockInPlaceActions(),
-            picker: mockModulePickerActions(),
+          sections={{
+            moduleUses: {},
+            inPlaceActions: mockInPlaceActions(),
+            pickerActions: mockModulePickerActions(),
           }}
         />,
         {

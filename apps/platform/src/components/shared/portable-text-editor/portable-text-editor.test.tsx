@@ -102,6 +102,27 @@ describe(`<${PortableTextEditor.name}/>`, () => {
       expect(boldButton).toHaveFocus();
     });
 
+    it('jumps to the first and last toolbar control with Home and End', async () => {
+      const linkButton = screen.getByRole('button', { name: t('link') });
+      const boldButton = screen.getByRole('button', { name: t('bold') });
+
+      await user.tab();
+      await user.keyboard(USER_EVENT_KEY.END);
+      expect(linkButton).toHaveFocus();
+
+      await user.keyboard(USER_EVENT_KEY.HOME);
+      expect(boldButton).toHaveFocus();
+    });
+
+    it('returns focus to the text with Escape', async () => {
+      const field = screen.getByRole('textbox', { name: MOCK_LABEL });
+
+      await user.tab();
+      await user.keyboard(USER_EVENT_KEY.ESCAPE);
+
+      await vi.waitFor(() => expect(field).toHaveFocus());
+    });
+
     it.each([t('bold'), t('italic')])(
       'announces %s as not pressed while its format is inactive',
       (name) => {

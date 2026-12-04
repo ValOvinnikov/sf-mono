@@ -33,14 +33,14 @@ export const TEMPLATE_KIND_TYPES = [
   'template_legalIndex',
 ] as const satisfies readonly TTemplateType[];
 
-const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
-
 export type TContentSectionEditor = {
   types: readonly string[];
   inPlaceTypes?: readonly string[];
   view: TContentEditorView;
   hasListValues?: boolean;
 };
+
+export const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
 
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
@@ -50,6 +50,7 @@ export const CONTENT_SECTION_EDITORS = {
   },
   [CONTENT_SECTION.POSTS]: {
     types: [POST_PAGE_TYPE],
+    inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.POST,
   },
   [CONTENT_SECTION.TEMPLATES]: {

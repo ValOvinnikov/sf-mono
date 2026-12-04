@@ -2,6 +2,7 @@
 
 import { CONTROL_MODE } from '@platform/constants/control-mode';
 import { EMAIL_PORTABLE_TEXT_SCHEMA } from '@platform/utils/portable-text-schema/portable-text-schema';
+import { useIsHydrated } from '@platform/utils/use-is-hydrated/use-is-hydrated';
 import {
   EditorProvider,
   PortableTextEditable,
@@ -22,11 +23,11 @@ import { PortableTextEditorTokenDecorations } from './components/token-decoratio
 import { hasStyleMenu } from './components/toolbar/get-schema-formats';
 import { PortableTextEditorToolbar } from './components/toolbar/portable-text-editor-toolbar';
 import { editorFocusRingClasses } from './editor-focus-ring-classes';
-import { FORMAT_SHORTCUT_BEHAVIORS } from './format-shortcut-behaviors';
 import type { TPortableTextEditorProps } from './portable-text-editor-types';
 import { portableTextEditorVariants } from './portable-text-editor-variants';
 import { toEditorNodes } from './to-editor-nodes';
 import { toNonEditableFieldProps } from './to-non-editable-field-props';
+import { useEditorBehaviors } from './use-editor-behaviors';
 
 export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   initialValue,
@@ -75,76 +76,73 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     [schema, renderAnnotation, renderBlockObject],
   );
 
-  const allBehaviors = useMemo(
-    () => [
-      ...(hasStyleMenu(schema) ? FORMAT_SHORTCUT_BEHAVIORS : []),
-      ...(behaviors ?? []),
-    ],
-    [schema, behaviors],
-  );
-
-  const nonEditableFieldProps = toNonEditableFieldProps(mode);
+  const allBehaviors = useEditorBehaviors(schema, behaviors);
+  const isHydrated = useIsHydrated();
 
   return (
     <div
       className={root({ class: editorFocusRingClasses(insetFocusRingGround) })}
     >
-      <EditorProvider
-        initialConfig={{
-          schemaDefinition,
-          initialValue: hasLength(initialValue)
-            ? (initialValue as PortableTextBlock[])
-            : undefined,
-          readOnly: !isEditable,
-        }}
-      >
-        {isOneLine && <OneLinePlugin />}
-        {hasArrayGotItems(allBehaviors) && (
-          <BehaviorPlugin behaviors={allBehaviors} />
-        )}
-        <NodePlugin nodes={nodes} />
-        <EventListenerPlugin
-          on={(event) => {
-            if (event.type === 'mutation') {
-              onChange((event.value ?? []) as TBlock[]);
-            }
+      {!isHydrated ? (
+        <div className={editable()} />
+      ) : (
+        <EditorProvider
+          initialConfig={{
+            schemaDefinition,
+            initialValue: hasLength(initialValue)
+              ? (initialValue as PortableTextBlock[])
+              : undefined,
+            readOnly: !isEditable,
           }}
-        />
-        {hasArrayGotItems(tokens) && (
-          <PortableTextEditorTokenDecorations
-            tokens={tokens}
-            className={token()}
+        >
+          {isOneLine && <OneLinePlugin />}
+          {hasArrayGotItems(allBehaviors) && (
+            <BehaviorPlugin behaviors={allBehaviors} />
+          )}
+          <NodePlugin nodes={nodes} />
+          <EventListenerPlugin
+            on={(event) => {
+              if (event.type === 'mutation') {
+                onChange((event.value ?? []) as TBlock[]);
+              }
+            }}
           />
-        )}
-        {isEditable && (
-          <PortableTextEditorToolbar
-            schema={schemaDefinition}
-            size={appliedSize}
-            linkControl={linkControl}
-            endControls={toolbarEnd}
+          {hasArrayGotItems(tokens) && (
+            <PortableTextEditorTokenDecorations
+              tokens={tokens}
+              className={token()}
+            />
+          )}
+          {isEditable && (
+            <PortableTextEditorToolbar
+              schema={schemaDefinition}
+              size={appliedSize}
+              linkControl={linkControl}
+              endControls={toolbarEnd}
+            />
+          )}
+          <PortableTextEditable
+            id={id}
+            aria-label={label}
+            aria-describedby={describedBy}
+            lang={lang}
+            aria-haspopup={listbox && 'listbox'}
+            aria-expanded={listbox?.isOpen}
+            aria-controls={listbox?.isOpen ? listbox.id : undefined}
+            aria-activedescendant={listbox?.activeDescendant}
+            aria-invalid={isInvalid || undefined}
+            aria-multiline={!isOneLine}
+            data-invalid={isInvalid || undefined}
+            renderPlaceholder={
+              placeholder
+                ? () => <span className={placeholderSlot()}>{placeholder}</span>
+                : undefined
+            }
+            {...toNonEditableFieldProps(mode)}
+            className={editable()}
           />
-        )}
-        <PortableTextEditable
-          id={id}
-          aria-label={label}
-          aria-describedby={describedBy}
-          lang={lang}
-          aria-haspopup={listbox && 'listbox'}
-          aria-expanded={listbox?.isOpen}
-          aria-controls={listbox?.isOpen ? listbox.id : undefined}
-          aria-activedescendant={listbox?.activeDescendant}
-          aria-invalid={isInvalid || undefined}
-          aria-multiline={!isOneLine}
-          data-invalid={isInvalid || undefined}
-          renderPlaceholder={
-            placeholder
-              ? () => <span className={placeholderSlot()}>{placeholder}</span>
-              : undefined
-          }
-          {...nonEditableFieldProps}
-          className={editable()}
-        />
-      </EditorProvider>
+        </EditorProvider>
+      )}
     </div>
   );
 };

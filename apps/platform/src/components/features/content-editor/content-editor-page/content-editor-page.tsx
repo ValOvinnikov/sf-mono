@@ -1,5 +1,5 @@
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
-import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
+import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
 import { TemplateEditorPage } from '@platform/components/features/content-editor/template-editor-page';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
@@ -60,7 +60,7 @@ export const ContentEditorPage = async ({
     siteCurrency,
     tNavSections,
     tContentEditor,
-    postSetup,
+    post,
   ] = await Promise.all([
     loadEditorDocument(tenant, section, documentId),
     buildContentModelContext(tenant),
@@ -116,8 +116,15 @@ export const ContentEditorPage = async ({
   });
   if (translationMissing) return inLanguage(translationMissing);
 
-  if (postSetup) {
-    return inLanguage(<PostEditorView {...viewProps} {...postSetup} />);
+  if (post) {
+    return inLanguage(
+      <PostEditorPage
+        tenant={tenant}
+        listPath={listPath}
+        viewProps={viewProps}
+        post={post}
+      />,
+    );
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {

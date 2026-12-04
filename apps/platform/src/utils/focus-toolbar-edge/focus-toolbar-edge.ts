@@ -1,3 +1,4 @@
+import { HTML_TAG } from '@platform/constants/html-tag';
 import { KEY } from '@platform/constants/keyboard';
 import type { KeyboardEvent } from 'react';
 
@@ -6,7 +7,10 @@ export const focusToolbarEdge = (event: KeyboardEvent<HTMLElement>) => {
   if (!isHome && event.key !== KEY.END) {
     return;
   }
-  if (!(event.target instanceof Element) || !event.target.closest('button')) {
+  if (
+    !(event.target instanceof Element) ||
+    !event.target.closest(HTML_TAG.BUTTON)
+  ) {
     return;
   }
   const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>(

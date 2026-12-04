@@ -5,26 +5,26 @@ import {
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
-  mockPublishContent,
   mockRevertContent,
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/action-fixtures';
-import {
-  mockContentEditorDocument,
-  mockContentEditorViewProps,
-} from '@platform/testing/content-editor/editor-view-fixtures';
+import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_BEFORE_SCHEDULED_AT,
   MOCK_CONTENT_REVISION,
   MOCK_SCHEDULED_AT,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
+import {
+  mockPostEditorActions,
+  mockPostEditorViewProps,
+} from '@platform/testing/content-editor/post-editor-view-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   formatMockPublishDate,
   formatMockScheduledOnDate,
 } from '@platform/testing/content-editor/publish-date-fixtures';
+import { mockPublishSetActions } from '@platform/testing/content-editor/publish-set-fixtures';
 import {
   customRender,
   screen,
@@ -80,7 +80,7 @@ const setup = ({
       status,
       ...(publishedAt && { publishedAt }),
     }),
-    actions: { ...mockContentEditorViewProps().actions, ...actions },
+    actions: mockPostEditorActions(actions),
   });
 
 const headerButton = (name: string) =>
@@ -109,15 +109,15 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
 
   describe('publishing a post with no publish date', () => {
     let saveDraft: ReturnType<typeof mockSaveContentDraft>;
-    let publishContent: ReturnType<typeof mockPublishContent>;
+    let publishSet: ReturnType<typeof mockPublishSetActions>;
 
     beforeEach(() => {
       saveDraft = mockSaveContentDraft();
-      publishContent = mockPublishContent();
+      publishSet = mockPublishSetActions();
     });
 
     it('saves the moment of publishing as its date before it publishes', async () => {
-      setup({ actions: { saveDraft, publishContent } });
+      setup({ actions: { saveDraft, publishSet } });
 
       await user.click(headerButton(PUBLISH.publishAction));
       const toast = await screen.findByText(PUBLISH.publishedToast);
@@ -129,11 +129,11 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
     });
 
     it('dates a publish refused and then fixed at the moment it finally publishes', async () => {
-      publishContent.mockResolvedValueOnce({
+      publishSet.publish.mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.INVALID,
         problems: [mockContentProblem([POST_FIELD.AUTHOR])],
       });
-      setup({ actions: { saveDraft, publishContent } });
+      setup({ actions: { saveDraft, publishSet } });
 
       await user.click(headerButton(PUBLISH.publishAction));
       const backToEditing = await screen.findByRole('button', {
@@ -144,7 +144,7 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
       await user.click(headerButton(PUBLISH.publishAction));
       await screen.findByText(PUBLISH.publishedToast);
 
-      expect(publishContent).toHaveBeenCalledTimes(2);
+      expect(publishSet.publish).toHaveBeenCalledTimes(2);
       expect(savedPublishDates(saveDraft).at(-1)).toBe(
         MOCK_FIXED_AT.toISOString(),
       );

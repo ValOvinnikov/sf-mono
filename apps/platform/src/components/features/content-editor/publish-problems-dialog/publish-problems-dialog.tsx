@@ -60,7 +60,7 @@ export const PublishProblemsDialog = ({
     >
       <AlertDialogShell
         title={t('problemsTitle', { count: problems.length })}
-        finalFocus={!isRevealing}
+        popup={{ finalFocus: !isRevealing }}
         actions={
           <AlertDialog.Close
             render={<Button type="button" variant={BUTTON_VARIANT.SECONDARY} />}

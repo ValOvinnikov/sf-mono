@@ -41,9 +41,17 @@ export const viewTabsVariants = tv({
         root: [
           'sticky top-platform-topbar z-21',
           '[html:has(&)]:scroll-pt-[calc(var(--platform-topbar)+var(--platform-view-tabs))]!',
+          '[html:has(&)]:[--platform-sticky-view-tabs:var(--platform-view-tabs)]',
         ],
       },
     },
   },
+  compoundVariants: [
+    {
+      isSticky: true,
+      isLgHidden: true,
+      class: { root: ['[html:has(&)]:lg:[--platform-sticky-view-tabs:0px]'] },
+    },
+  ],
   defaultVariants: { variant: VIEW_TABS_VARIANT.SEGMENTED },
 });
