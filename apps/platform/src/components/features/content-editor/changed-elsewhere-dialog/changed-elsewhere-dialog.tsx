@@ -1,8 +1,8 @@
 'use client';
 
+import { ChangedElsewhereAlert } from '@platform/components/features/content-editor/changed-elsewhere-alert';
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 
-import { ChangedElsewhereAlert } from './components/changed-elsewhere-alert/changed-elsewhere-alert';
 import {
   type TChangedElsewhereChoice,
   useChangedElsewhereChoice,

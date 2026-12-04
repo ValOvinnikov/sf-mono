@@ -1,6 +1,6 @@
 'use client';
 
-import { ChangedElsewhereAlert } from '@platform/components/features/content-editor/changed-elsewhere-dialog';
+import { ChangedElsewhereAlert } from '@platform/components/features/content-editor/changed-elsewhere-alert';
 import type { TGuidePageDraft } from '@platform/components/features/content-editor/guide-builder-view/use-guide-page-draft';
 
 export type TGuideDraftConflictProps = {

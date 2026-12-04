@@ -1,3 +1,4 @@
+import { mockContentDocumentTranslation } from '@platform/testing/content-editor/guide-fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
   MOCK_LANDING_TEMPLATE_TYPE,
@@ -61,13 +62,7 @@ describe(loadModuleSectionUses, () => {
     vi.mocked(
       queries.contentDocuments.listContentDocumentTranslations,
     ).mockResolvedValueOnce([
-      {
-        id: MOCK_TRANSLATION_ID,
-        language: undefined,
-        hasDraft: true,
-        hasPublished: false,
-        isInTrash: false,
-      },
+      mockContentDocumentTranslation({ id: MOCK_TRANSLATION_ID }),
     ]);
 
     expect(await loadModuleSectionUses(MOCK_TENANT_ID, MOCK_PAGE)).toEqual({

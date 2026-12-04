@@ -8,8 +8,8 @@ import { loadGuidePageAction } from '@platform/server/content/load-guide-page-ac
 import { matchGuideSettingAction } from '@platform/server/content/match-guide-setting-action';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
-import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
 import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
+import { mockGuidePage } from '@platform/testing/content-editor/guide-fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_GUIDE_PAGE_TITLE,
@@ -92,23 +92,15 @@ const MOCK_TOP_DOCUMENT = mockLandingPageDocument({
 });
 const MOCK_PAGE_DOCUMENT = mockLandingPageDocument({ _id: MOCK_PAGE.id });
 
-const mockGuidePage = (
-  document: TContentDocument,
-  defaultLanguagePage?: TContentDocument,
-) => ({
-  loaded: mockContentEditorDocument({ document }),
-  defaultLanguagePage,
-});
-
-const ENGLISH_ONLY = {
+const MOCK_ENGLISH_ONLY = {
   defaultLanguage: LOCALE_ISO_CODES.EN,
   shown: undefined,
 };
-const SHOWN_IN_DUTCH = {
+const MOCK_SHOWN_IN_DUTCH = {
   defaultLanguage: LOCALE_ISO_CODES.EN,
   shown: LOCALE_ISO_CODES.NL,
 };
-const SHOWN_IN_ENGLISH = {
+const MOCK_SHOWN_IN_ENGLISH = {
   defaultLanguage: LOCALE_ISO_CODES.EN,
   shown: LOCALE_ISO_CODES.EN,
 };
@@ -119,7 +111,7 @@ const render = customRender(GuideBuilderView, {
   top: mockGuidePage(MOCK_TOP_DOCUMENT),
   chosenPageId: undefined,
   siteColorMode: COLOR_MODE.READER,
-  languages: ENGLISH_ONLY,
+  languages: MOCK_ENGLISH_ONLY,
   isReadOnly: false,
 });
 
@@ -342,10 +334,13 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         ...MOCK_PAGE_DOCUMENT,
         [SHOW_SECTION_NAVIGATION_FIELD]: false,
       });
+      await vi.waitFor(() => {
+        expect(resolveContentPreviewAction).toHaveBeenCalledTimes(2);
+      });
     });
 
     it("names the sidebar title's language and matches other languages", async () => {
-      await setup({ languages: SHOWN_IN_ENGLISH });
+      await setup({ languages: MOCK_SHOWN_IN_ENGLISH });
       const title = sidebar().getByRole('textbox', {
         name: t('sidebarTitleInLanguage', {
           language: tLanguage(LOCALE_ISO_CODES.EN),
@@ -366,7 +361,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     describe('on a language other than the default', () => {
       beforeEach(async () => {
         await setup({
-          languages: SHOWN_IN_DUTCH,
+          languages: MOCK_SHOWN_IN_DUTCH,
           top: mockGuidePage(
             MOCK_TOP_DOCUMENT,
             mockLandingPageDocument({

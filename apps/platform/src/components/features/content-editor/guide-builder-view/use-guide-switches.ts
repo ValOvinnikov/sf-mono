@@ -9,6 +9,7 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
+import { useRef } from 'react';
 
 import type { TGuidePageDraft } from './use-guide-page-draft';
 
@@ -20,19 +21,22 @@ export type TGuideDraftPage = {
 type TGuideSwitchesOptions = {
   tenantId: string;
   defaultLanguage: TLocaleIsoCode;
-  isMultilingual: boolean;
+  isMatchingTranslations: boolean;
   isReadOnly: boolean;
 };
 
 export const useGuideSwitches = ({
   tenantId,
   defaultLanguage,
-  isMultilingual,
+  isMatchingTranslations,
   isReadOnly,
 }: TGuideSwitchesOptions) => {
   const t = useTranslations('guide');
   const tLanguage = useTranslations('languageNames');
   const toast = useToast();
+  const matchingRef = useRef<Partial<Record<TGuideSwitchField, Promise<void>>>>(
+    {},
+  );
 
   const matchTranslations = async (
     pageId: string,
@@ -67,9 +71,11 @@ export const useGuideSwitches = ({
       value: boolean,
     ) => {
       draft.setField(field, value);
-      if (isMultilingual) {
-        void matchTranslations(draft.document._id, field, value);
-      }
+      if (!isMatchingTranslations) return;
+      const previous = matchingRef.current[field] ?? Promise.resolve();
+      matchingRef.current[field] = previous.then(() =>
+        matchTranslations(draft.document._id, field, value),
+      );
     },
   };
 };

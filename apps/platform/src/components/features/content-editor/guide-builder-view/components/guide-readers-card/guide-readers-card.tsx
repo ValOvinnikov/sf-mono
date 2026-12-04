@@ -14,20 +14,21 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
-import { GuideChosenPageRow } from './components/guide-chosen-page-row/guide-chosen-page-row';
+type TGuideFullWidth = {
+  page: TGuideDraftPage;
+  title: string;
+};
 
 export type TGuideReadersCardProps = {
   switches: TGuideSwitches;
   top: TGuideDraftPage;
-  chosen: { id: string; title: string };
-  onChosenSaved: (savedAt: TMaybeUndefined<Date>) => void;
+  fullWidth: TMaybeUndefined<TGuideFullWidth>;
 };
 
 export const GuideReadersCard = ({
   switches,
   top,
-  chosen,
-  onChosenSaved,
+  fullWidth,
 }: TGuideReadersCardProps) => {
   const t = useTranslations('guide');
 
@@ -52,19 +53,11 @@ export const GuideReadersCard = ({
           label={t('subPages')}
           hint={t('subPagesHint')}
         />
-        {chosen.id === top.draft.document._id ? (
+        {fullWidth && (
           <GuideFullWidthRow
             switches={switches}
-            page={top}
-            title={chosen.title}
-          />
-        ) : (
-          <GuideChosenPageRow
-            key={chosen.id}
-            switches={switches}
-            pageId={chosen.id}
-            title={chosen.title}
-            onSaved={onChosenSaved}
+            page={fullWidth.page}
+            title={fullWidth.title}
           />
         )}
       </Card.Body>

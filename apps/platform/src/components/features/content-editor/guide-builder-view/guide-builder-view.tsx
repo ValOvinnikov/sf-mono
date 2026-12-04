@@ -8,7 +8,6 @@ import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TGuidePage } from '@platform/server/content-editor/load-guide-page';
 import { guideStatus } from '@platform/utils/guide/guide';
-import { latestDate } from '@platform/utils/latest-date/latest-date';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TColorMode } from '@shinefold/config';
@@ -17,11 +16,11 @@ import { SECTION_NAVIGATION_TITLE_FIELD } from '@shinefold/config/content-model/
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useState, useTransition } from 'react';
+import { useTransition } from 'react';
 
+import { GuideChosenPageColumn } from './components/guide-chosen-page-column/guide-chosen-page-column';
 import { GuideDraftConflict } from './components/guide-draft-conflict/guide-draft-conflict';
-import { GuidePagePreview } from './components/guide-page-preview/guide-page-preview';
-import { GuideReadersCard } from './components/guide-readers-card/guide-readers-card';
+import { GuidePreviewStack } from './components/guide-preview-stack/guide-preview-stack';
 import { GuideSidebar } from './components/guide-sidebar/guide-sidebar';
 import { GuideSidebarTitle } from './components/guide-sidebar-title/guide-sidebar-title';
 import { guideBuilderViewVariants } from './guide-builder-view-variants';
@@ -55,8 +54,7 @@ export const GuideBuilderView = ({
 }: TGuideBuilderViewProps) => {
   const t = useTranslations('guide');
   const tTree = useTranslations('pageTree');
-  const pageTitle = usePageTreeTitle();
-  const title = pageTitle(guide);
+  const title = usePageTreeTitle()(guide);
   const router = useRouter();
   const [isReloading, startReloading] = useTransition();
   const { chosen, choose } = useGuideChoice(guide, chosenPageId);
@@ -65,12 +63,12 @@ export const GuideBuilderView = ({
   const switches = useGuideSwitches({
     tenantId,
     defaultLanguage,
-    isMultilingual: Boolean(shown),
+    isMatchingTranslations: shown === defaultLanguage,
     isReadOnly,
   });
-  const [chosenSavedAt, setChosenSavedAt] = useState<Date>();
+  const column = { switches, top: topPage, chosen, siteColorMode };
   const sidebarTitle = draft.document[SECTION_NAVIGATION_TITLE_FIELD];
-  const { address, columns, stack } = guideBuilderViewVariants();
+  const { address, columns } = guideBuilderViewVariants();
 
   return (
     <PageStack>
@@ -109,20 +107,15 @@ export const GuideBuilderView = ({
             />
           }
         />
-        <div className={stack()}>
-          <GuidePagePreview
-            tenantId={tenantId}
-            page={chosen}
-            siteColorMode={siteColorMode}
-            savedAt={latestDate([draft.draftSave.savedAt, chosenSavedAt])}
+        {chosen.id === guide.id ? (
+          <GuidePreviewStack
+            {...column}
+            chosenPage={topPage}
+            savedAt={draft.draftSave.savedAt}
           />
-          <GuideReadersCard
-            switches={switches}
-            top={topPage}
-            chosen={{ id: chosen.id, title: pageTitle(chosen) }}
-            onChosenSaved={setChosenSavedAt}
-          />
-        </div>
+        ) : (
+          <GuideChosenPageColumn key={chosen.id} {...column} />
+        )}
       </div>
       <GuideDraftConflict
         draft={draft}

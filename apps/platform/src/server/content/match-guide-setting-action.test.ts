@@ -2,6 +2,7 @@ import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-sa
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import { mockStoredContentDocument } from '@platform/testing/content-editor/fixtures';
+import { mockContentDocumentTranslation } from '@platform/testing/content-editor/guide-fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
@@ -22,7 +23,6 @@ import {
 } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import type { TContentDocumentTranslation } from '@shinefold/db/queries/content-documents/list-content-document-translations';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { matchGuideSettingAction } from './match-guide-setting-action';
@@ -61,19 +61,10 @@ const MOCK_FRENCH_DOCUMENT = mockLandingPageDocument({
 });
 const MOCK_DUTCH_REVISION = 7;
 
-const mockTranslation = (
-  id: string,
-  language: string,
-  isInTrash = false,
-): TContentDocumentTranslation => ({
-  id,
-  language,
-  hasDraft: true,
-  hasPublished: true,
-  isInTrash,
-});
+const mockTranslation = (id: string, language: string, isInTrash = false) =>
+  mockContentDocumentTranslation({ id, language, isInTrash });
 
-const DOCUMENTS: Record<string, TContentDocument> = {
+const MOCK_DOCUMENTS: Record<string, TContentDocument> = {
   [MOCK_DUTCH_ID]: MOCK_DUTCH_DOCUMENT,
   [MOCK_FRENCH_ID]: MOCK_FRENCH_DOCUMENT,
 };
@@ -93,11 +84,13 @@ describe(matchGuideSettingAction, () => {
     ]);
     getContentDocument.mockImplementation(async (_tenantId, id) =>
       mockStoredContentDocument({
-        document: DOCUMENTS[id],
+        document: MOCK_DOCUMENTS[id],
         revision: MOCK_DUTCH_REVISION,
       }),
     );
-    saveContentDocumentDraft.mockResolvedValue(okResult({ revision: 8 }));
+    saveContentDocumentDraft.mockResolvedValue(
+      okResult({ revision: MOCK_DUTCH_REVISION + 1 }),
+    );
   });
 
   it("writes the value to each translation's draft that differs", async () => {
@@ -125,46 +118,44 @@ describe(matchGuideSettingAction, () => {
 
   it.each([
     [
-      'refuses a field that is not a guide switch',
+      'a field that is not a guide switch',
       () => match(SECTION_NAVIGATION_TITLE_FIELD),
       CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
     ],
     [
-      'refuses a page that is not in the default language',
+      'a page that is not in the default language',
       () => match(SHOW_PREVIOUS_NEXT_LINKS_FIELD, MOCK_DUTCH_ID),
       CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
     ],
-  ])('%s', async (_, run, reason) => {
+    [
+      'a change on an archived site',
+      () => {
+        vi.mocked(findContentEditor).mockResolvedValue(
+          mockMembershipContext(
+            mockReadyTenant({
+              id: MOCK_TENANT_ID,
+              deprovisionedAt: MOCK_ARCHIVED_AT,
+            }),
+          ),
+        );
+        return match();
+      },
+      CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED,
+    ],
+    [
+      'someone no longer allowed to edit',
+      () => {
+        vi.mocked(findContentEditor).mockResolvedValue(undefined);
+        return match();
+      },
+      CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
+    ],
+  ])('refuses %s', async (_, run, reason) => {
     await expect(run()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason,
     });
     expect(saveContentDocumentDraft).not.toHaveBeenCalled();
-  });
-
-  it('refuses on an archived site', async () => {
-    vi.mocked(findContentEditor).mockResolvedValue(
-      mockMembershipContext(
-        mockReadyTenant({
-          id: MOCK_TENANT_ID,
-          deprovisionedAt: MOCK_ARCHIVED_AT,
-        }),
-      ),
-    );
-
-    await expect(match()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.REFUSED,
-      reason: CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED,
-    });
-  });
-
-  it('refuses someone no longer allowed to edit', async () => {
-    vi.mocked(findContentEditor).mockResolvedValue(undefined);
-
-    await expect(match()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.REFUSED,
-      reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
-    });
   });
 
   it('fails, and logs it, when a translation changed elsewhere', async () => {

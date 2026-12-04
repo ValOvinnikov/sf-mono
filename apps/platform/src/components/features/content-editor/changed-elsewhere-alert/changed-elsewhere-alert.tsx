@@ -8,7 +8,7 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TMaybeUndefined, TReasonValues } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
-type TChangedElsewhereChoiceButton = {
+export type TChangedElsewhereChoiceButton = {
   isPending: boolean;
   isAriaDisabled?: boolean;
   onClick: () => void;
