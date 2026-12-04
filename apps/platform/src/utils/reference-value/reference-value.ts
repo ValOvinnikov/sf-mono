@@ -54,7 +54,7 @@ export const toChosenReferences = (
     isString(key) && isString(id) ? [{ key, id }] : [],
   );
 
-export const toReferenceMember = (
+const toReferenceMember = (
   id: string,
   memberField: TReferenceField,
 ): TContentValue => ({
