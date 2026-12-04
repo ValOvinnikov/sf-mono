@@ -26,12 +26,17 @@ import { isDefined } from 'remeda';
 
 import { ContentFieldControl } from './components/content-field-control/content-field-control';
 
+type TContentFieldCallerCopy = {
+  hint?: string;
+  notes?: Readonly<Record<string, string>>;
+  isScreenReaderOnly?: boolean;
+};
+
 export type TContentFieldProps = {
   path: TContentPath;
   isUnderItsSwitch?: boolean;
   group?: TGroupHeading;
-  hint?: string;
-  notes?: Readonly<Record<string, string>>;
+  copy?: TContentFieldCallerCopy;
   lockReason?: TMaybeUndefined<string>;
   titleId?: string;
   after?: ReactNode;
@@ -41,8 +46,7 @@ export const ContentField = ({
   path,
   isUnderItsSwitch = false,
   group,
-  hint,
-  notes,
+  copy: { hint, notes, isScreenReaderOnly = false } = {},
   lockReason: callerLockReason,
   titleId,
   after,
@@ -89,7 +93,7 @@ export const ContentField = ({
               key={name}
               path={[...path, name]}
               group={heading}
-              notes={notes}
+              copy={{ notes }}
             />
           ))}
         </ContentFieldGroup>
@@ -112,7 +116,9 @@ export const ContentField = ({
         copy={{
           ...copy,
           hint: fieldHint,
-          isLabelHidden: isFieldLabelHidden(copy.label, group),
+          isLabelHidden:
+            isScreenReaderOnly || isFieldLabelHidden(copy.label, group),
+          isHintHidden: isScreenReaderOnly,
         }}
         lockReason={lockReason}
         dependentFields={

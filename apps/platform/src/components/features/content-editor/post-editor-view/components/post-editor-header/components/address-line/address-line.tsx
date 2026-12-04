@@ -31,7 +31,7 @@ export const AddressLine = () => {
   });
 
   return (
-    <Text variant="meta">
+    <Text as="span" variant="meta">
       {address
         ? t.rich('addressLine', {
             address,

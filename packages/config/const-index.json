@@ -13214,6 +13214,22 @@
         "file": "apps/platform/src/constants/icon.ts"
       }
     ],
+    "LIST_BULLET": [
+      {
+        "ref": "PLATFORM_ICONS.LIST_BULLET",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      }
+    ],
+    "LIST_NUMBERED": [
+      {
+        "ref": "PLATFORM_ICONS.LIST_NUMBERED",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      }
+    ],
     "DATE": [
       {
         "ref": "INVOICES_COLUMN.DATE",
