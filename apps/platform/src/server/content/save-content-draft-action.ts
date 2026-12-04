@@ -15,11 +15,7 @@ import { canTakeContentAction } from '@platform/utils/content-permissions/conten
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import {
-  ACTION_OUTCOME,
-  type TActionResult,
-  type TOutcome,
-} from '@shinefold/config';
+import { ACTION_OUTCOME } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { toOutcome } from '@shinefold/utils/to-outcome';
@@ -30,30 +26,9 @@ import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
 } from './save-content-draft-input';
+import type { TSaveContentDraftResult } from './save-content-draft-result';
 import { settleSavedDraft } from './settle-saved-draft';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
-
-type TSaveContentDraftFailure = Exclude<
-  TActionResult<
-    typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
-    never,
-    never,
-    TContentDraftSaveRefusal
-  >,
-  TOutcome<typeof ACTION_OUTCOME.SUCCESS>
->;
-
-export type TSaveContentDraftResult =
-  | {
-      outcome: typeof ACTION_OUTCOME.SUCCESS;
-      revision: number;
-      matchesPublished: boolean;
-    }
-  | TSaveContentDraftFailure;
-
-export type TSaveContentDraft = (
-  input: TSaveContentDraftInput,
-) => Promise<TSaveContentDraftResult>;
 
 export const saveContentDraftAction = async (
   tenantId: string,

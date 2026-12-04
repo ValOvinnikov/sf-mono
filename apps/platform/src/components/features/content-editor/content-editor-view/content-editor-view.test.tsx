@@ -22,7 +22,7 @@ import type {
 import type {
   TSaveContentDraft,
   TSaveContentDraftResult,
-} from '@platform/server/content/save-content-draft-action';
+} from '@platform/server/content/save-content-draft-result';
 import {
   MOCK_DRAFT_SAVED,
   mockPublishContent,
