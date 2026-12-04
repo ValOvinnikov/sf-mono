@@ -92,8 +92,8 @@ rest of epic #8390.
 
 ## The content language
 
-- On a site with an additional language, every content list, the Pages tree
-  and every editor show a language switcher in their header: a secondary
+- On a site with an additional language, every content list, the Pages tree,
+  the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
   save status, before More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
@@ -305,6 +305,11 @@ page's own language).
 - Beside it a card titled with the chosen page holds the page editor's
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
+- The header carries the language switcher, and a kept language shows the
+  not-live warning under it. The screen shows the guide's version in the
+  chosen language, found through its translation group, and its sidebar lists
+  that language's pages; a guide with no version in that language stays in
+  its own. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -320,9 +325,8 @@ page's own language).
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
 - Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the language switcher, which
-  arrives with the content language switcher; until then a guide shows its
-  top page's language.
+  switches, Publish for the whole guide, and the "no version yet" state for a
+  language the guide has no version in.
 
 ## The editor
 
