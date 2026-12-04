@@ -9,10 +9,11 @@ import { SECTION_DOCUMENT_LOG } from '@web/constants/section-document';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
 import { getHostTenantSanityContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import {
+  MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 
 import { GET } from './route';
 
@@ -131,5 +132,6 @@ describe(GET, () => {
       SECTION_DOCUMENT_LOG.BY_KIND_FETCH_FAILED,
       { kind: LEGAL_PAGE_KIND.TERMS, error: MOCK_ERROR },
     );
+    expect(vi.mocked(tenantLogger)).toHaveBeenCalledWith(MOCK_TENANT_ID);
   });
 });

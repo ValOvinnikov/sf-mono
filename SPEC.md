@@ -2883,7 +2883,12 @@ zero-dependency package at the base of the graph alongside `utils`.
 Each app owns **one** shared logger at `src/utils/logger/logger.ts`
 (`createLogger({ service: 'web' | 'platform' })`) and imports it; modules never
 call `createLogger` themselves, because the `service` field is what separates
-the two apps' lines downstream. Output is single-line structured JSON to
+the two apps' lines downstream. `apps/web`'s logger also names the tenant:
+inside a `[tenant]/[locale]` render it adds `tenantId` from the request-context
+store (the validated `[tenant]` segment, read synchronously, so logging never
+makes a page dynamic), and code outside a render that knows its tenant logs
+through `tenantLogger(tenantId)`. A `tenantId` the call site passes wins, and
+the id never comes from a request header. Output is single-line structured JSON to
 stdout — stdout is the transport, so there is no logging framework.
 
 `service`, `db`, and `auth` **never log**. They return the failure to the

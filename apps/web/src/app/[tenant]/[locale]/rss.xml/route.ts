@@ -9,7 +9,7 @@ import { getFeedContext } from '@web/server/feed/get-feed-context/get-feed-conte
 import { getBrandName } from '@web/server/site-config/get-brand-name/get-brand-name';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
 import { buildRssFeed } from '@web/utils/build-rss-feed';
-import { logger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 import { NextResponse } from 'next/server';
 import { getTranslations } from 'next-intl/server';
 
@@ -33,6 +33,7 @@ export async function GET(
   const { tenant, language, toLocalizedUrl, toRssItem } = feed;
 
   const hostTenant = await resolveRequestTenant();
+  const logger = tenantLogger(hostTenant?.id);
   const [postsResult, brandName, indexPageResult, navResult, t] =
     await Promise.all([
       service.entities.posts.v1.getAllPublishedPosts(tenant),

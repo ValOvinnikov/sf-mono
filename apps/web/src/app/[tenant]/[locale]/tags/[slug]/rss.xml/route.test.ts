@@ -26,7 +26,7 @@ import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
 } from '@web/testing/shared/tenant/fixtures';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 import { notFound } from 'next/navigation';
 
 import { GET } from './route';
@@ -62,6 +62,8 @@ vi.mock(
 );
 
 vi.mock('@web/server/tenant/tenant-base-url/tenant-base-url');
+
+vi.mock('@web/server/tenant/request-tenant/request-tenant');
 
 const { EN, NL } = LOCALE_ISO_CODES;
 
@@ -163,7 +165,7 @@ describe(GET, () => {
     },
   );
 
-  it('calls notFound() when the posts fetch fails', async () => {
+  it('logs for the host tenant and calls notFound() when the posts fetch fails', async () => {
     getPublishedPostsByTagMock.mockResolvedValue(errorResult(MOCK_ERROR));
 
     await expect(getFeed()).rejects.toThrow(
@@ -171,6 +173,7 @@ describe(GET, () => {
     );
 
     expect(vi.mocked(notFound)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(tenantLogger)).toHaveBeenCalledWith(MOCK_TENANT_ID);
   });
 
   it('does not log when the tag does not exist', async () => {
