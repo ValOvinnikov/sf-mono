@@ -21,7 +21,10 @@ export const REPLACED_FILE_COLUMNS = {
   updatedAt: contentAssets.updatedAt,
 };
 
-type TReplacedFile = Pick<TContentAssetRow, keyof typeof REPLACED_FILE_COLUMNS>;
+export type TReplacedFile = Pick<
+  TContentAssetRow,
+  keyof typeof REPLACED_FILE_COLUMNS
+>;
 
 const TAKEN_BACK_ASSET_CTE = 'taken_back_asset';
 

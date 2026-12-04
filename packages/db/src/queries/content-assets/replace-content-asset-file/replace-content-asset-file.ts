@@ -12,20 +12,20 @@ import { and, eq, exists, sql } from 'drizzle-orm';
 
 import {
   REPLACED_FILE_COLUMNS,
-  takeBackReplacedFile,
+  type TReplacedFile,
 } from './take-back-replaced-file';
 
 export type TContentAssetFile = Omit<TContentAssetUpload, 'createdBy'>;
 
 const PREVIOUS_ASSET_CTE = 'previous_asset';
 
-// The locked row is read inside the UPDATE so that two overlapping replaces each return the URL they overwrote, never the same one.
+// The locked row is read inside the UPDATE so that two overlapping replaces each return the file they overwrote; a racing write can still pass the limit, which `takeBackReplacedFile` checks afterwards.
 export async function replaceContentAssetFile(
   tenantId: string,
   id: string,
   file: TContentAssetFile,
   storageLimitBytes: number,
-): Promise<TResult<string, TErrorCode>> {
+): Promise<TResult<TReplacedFile, TErrorCode>> {
   const db = getDb();
   const previous = db.$with(PREVIOUS_ASSET_CTE).as(
     db
@@ -74,9 +74,6 @@ export async function replaceContentAssetFile(
   if (!row) return errorResult(ERROR_CODE.DB_NOT_FOUND);
   const { replacedId, ...previousFile } = row;
   if (!replacedId) return errorResult(ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED);
-  if (await takeBackReplacedFile(previousFile, file.url, storageLimitBytes)) {
-    return errorResult(ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED);
-  }
 
-  return okResult(previousFile.url);
+  return okResult(previousFile);
 }

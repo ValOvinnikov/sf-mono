@@ -1384,12 +1384,16 @@ refused (with its catalogue line) or failed.
   `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
   and focal point. It passes the plan's `storageLimitBytes`, and the swap
   happens only when the stored total, the old file counted out and the new
-  one in, stays within it; a fresh total taken after the swap puts the old
-  file back when a racing replace or upload filled the space, so two at once
-  may both be refused, never both kept. A refusal is `STORAGE_FULL`, as for
-  an upload, and deletes only the new file. On success the action deletes the
-  old file with `deleteBlobBestEffort` unless it is a placeholder's static
-  path, and tells the site through `revalidateAssetUsers` after the response.
+  one in, stays within it, so a site already over its limit (a downgraded
+  plan) cannot replace even with a smaller file. `takeBackReplacedFile` then
+  takes a fresh total and puts the old file back when a racing replace or
+  upload filled the space, so two at once may both be refused, never both
+  kept. A refusal is `STORAGE_FULL`, as for an upload, and deletes only the
+  new file. When that recheck throws, the swap has already committed: the
+  new file is kept and `media.replace_limit_recheck_failed` logged. On
+  success the action deletes the old file with `deleteBlobBestEffort` unless
+  it is a placeholder's static path, and tells the site through
+  `revalidateAssetUsers` after the response.
   An image trashed meanwhile is refused as `UPLOAD_NOT_OURS` and the new file
   deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map

@@ -90,12 +90,17 @@ export const recordMediaUploadAction = async (
     if (stored.data.url !== blob.url) await storedFiles.discard(blob.url);
     storedFiles.add(stored.data.url);
 
-    const saved = await saveMediaUpload(allowance, {
-      ...stored.data,
-      originalFilename:
-        toMediaFilename(input.data.filename) || toMediaFilename(blob.pathname),
-      createdBy: allowance.userId,
-    });
+    const saved = await saveMediaUpload(
+      allowance,
+      {
+        ...stored.data,
+        originalFilename:
+          toMediaFilename(input.data.filename) ||
+          toMediaFilename(blob.pathname),
+        createdBy: allowance.userId,
+      },
+      logContext,
+    );
     if (!saved.ok) {
       const { failure, isStoredFileTaken } = saved.error;
       return await refuse(

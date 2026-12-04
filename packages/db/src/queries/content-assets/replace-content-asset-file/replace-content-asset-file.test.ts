@@ -47,13 +47,14 @@ async function replaceWithinLimit(
   id: string,
   file: TContentAssetFile,
 ) {
-  return unwrapOk(
+  const { url } = unwrapOk(
     await replaceContentAssetFile(tenantId, id, file, MOCK_STORAGE_LIMIT_BYTES),
   );
+  return url;
 }
 
 describe(replaceContentAssetFile, () => {
-  it('swaps the file under the same image and returns the previous URL', async () => {
+  it('swaps the file under the same image and returns the previous file', async () => {
     const original = await insertTestContentAsset(db(), tenant().id, {
       altText: MOCK_ALT_TEXT,
       focalX: MOCK_FOCAL_POINT.x,
@@ -61,14 +62,21 @@ describe(replaceContentAssetFile, () => {
       updatedAt: MOCK_EARLIER_CREATED_AT,
     });
 
-    const previousUrl = await replaceWithinLimit(
+    const previous = await replaceContentAssetFile(
       tenant().id,
       original.id,
       newFile,
+      MOCK_STORAGE_LIMIT_BYTES,
     );
 
     const stored = await readTestContentAssets(db(), tenant().id);
-    expect(previousUrl).toBe(original.url);
+    expect(unwrapOk(previous)).toMatchObject({
+      tenantId: tenant().id,
+      id: original.id,
+      url: original.url,
+      sizeBytes: original.sizeBytes,
+      updatedAt: MOCK_EARLIER_CREATED_AT,
+    });
     expect(stored).toEqual([
       expect.objectContaining({
         ...newFile,
@@ -171,7 +179,7 @@ describe(replaceContentAssetFile, () => {
 
       await expect(
         replaceContentAssetFile(tenant().id, original.id, newFile, limit),
-      ).resolves.toEqual({ ok: true, data: original.url });
+      ).resolves.toMatchObject({ ok: true, data: { url: original.url } });
       await expect(sumContentAssetStorageBytes(tenant().id)).resolves.toBe(
         limit,
       );
@@ -209,29 +217,6 @@ describe(replaceContentAssetFile, () => {
       );
 
       expect(result).toEqual(STORAGE_FULL);
-    });
-
-    it('never lets two replaces at once together exceed it', async () => {
-      const usedBytes = await sumContentAssetStorageBytes(tenant().id);
-      const limit = usedBytes + 1;
-      function growByOneByte(asset: TNewContentAsset) {
-        return replaceContentAssetFile(
-          tenant().id,
-          asset.id,
-          buildTestContentAssetFile({ sizeBytes: asset.sizeBytes + 1 }),
-          limit,
-        );
-      }
-
-      const results = await Promise.all([
-        growByOneByte(kept),
-        growByOneByte(original),
-      ]);
-
-      expect(results).toContainEqual(STORAGE_FULL);
-      await expect(
-        sumContentAssetStorageBytes(tenant().id),
-      ).resolves.toBeLessThanOrEqual(limit);
     });
   });
 });

@@ -4,11 +4,14 @@ import { MEDIA_LOG } from '@platform/constants/media';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { deleteBlobBestEffort } from '@platform/server/blob/delete-blob-best-effort';
 import type { TUploadFailure } from '@platform/server/uploads/upload-error';
+import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
+import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ERROR_CODE, type TErrorCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TContentAssetUpload } from '@shinefold/db/queries/content-assets/record-content-asset';
+import type { TReplacedFile } from '@shinefold/db/queries/content-assets/replace-content-asset-file';
 import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 import type { TLogContext } from '@shinefold/insight';
@@ -38,10 +41,32 @@ const toSaveRefusal = (error: TErrorCode): TMediaSaveRefusal => ({
   isStoredFileTaken: error === ERROR_CODE.DB_URL_ALREADY_RECORDED,
 });
 
+const isTakenBackOverLimit = async (
+  previous: TReplacedFile,
+  newUrl: string,
+  storageLimitBytes: number,
+  logContext: TLogContext,
+): Promise<boolean> => {
+  try {
+    return await queries.contentAssets.takeBackReplacedFile(
+      previous,
+      newUrl,
+      storageLimitBytes,
+    );
+  } catch (error) {
+    logger.error(MEDIA_LOG.REPLACE_LIMIT_RECHECK_FAILED, {
+      ...logContext,
+      ...toLoggableError(error),
+    });
+    return false;
+  }
+};
+
 const replaceMediaFile = async (
   { tenantId, storageLimitBytes }: TMediaUploadAllowance,
   assetId: string,
   upload: TContentAssetUpload,
+  logContext: TLogContext,
 ): Promise<TResult<TSavedMediaUpload, TMediaSaveRefusal>> => {
   const file = omit(upload, ['createdBy']);
   const replaced = await queries.contentAssets.replaceContentAssetFile(
@@ -51,20 +76,31 @@ const replaceMediaFile = async (
     storageLimitBytes,
   );
   if (!replaced.ok) return errorResult(toSaveRefusal(replaced.error));
+  if (
+    await isTakenBackOverLimit(
+      replaced.data,
+      file.url,
+      storageLimitBytes,
+      logContext,
+    )
+  ) {
+    return errorResult(toSaveRefusal(ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED));
+  }
 
   return okResult({
     asset: { id: assetId, url: file.url },
-    replacedUrl: replaced.data,
+    replacedUrl: replaced.data.url,
   });
 };
 
 export const saveMediaUpload = async (
   allowance: TMediaUploadAllowance,
   upload: TContentAssetUpload,
+  logContext: TLogContext,
 ): Promise<TResult<TSavedMediaUpload, TMediaSaveRefusal>> => {
   const { tenantId, storageLimitBytes, replacedAsset } = allowance;
   if (replacedAsset) {
-    return replaceMediaFile(allowance, replacedAsset.id, upload);
+    return replaceMediaFile(allowance, replacedAsset.id, upload, logContext);
   }
 
   const recorded = await queries.contentAssets.recordContentAsset(
