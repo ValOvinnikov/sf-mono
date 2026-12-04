@@ -1,10 +1,13 @@
 import { expect, type Page } from '@playwright/test';
 import { HTTP_STATUS } from '@shinefold/config/constants';
 
+// A page titled with the tenant's own name, which no QA variable carries.
+export const ANY_HEADING = /\S/;
+
 export const expectPageRenders = async (
   page: Page,
   path: string,
-  heading: string,
+  heading: string | RegExp,
 ): Promise<void> => {
   const consoleErrors: string[] = [];
   page.on('console', (message) => {

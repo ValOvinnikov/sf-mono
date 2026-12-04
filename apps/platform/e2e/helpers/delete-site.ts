@@ -1,44 +1,16 @@
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { expect, type Browser, type Page } from '@playwright/test';
-import type { TMaybeUndefined } from '@shinefold/config';
 
 import { confirmDialog } from './content-editor';
+import { findTenant, manageLinkByName } from './find-tenant';
 import { qaOperatorSessionToken } from './qa-env';
 import { addSessionCookie, passVercelProtection } from './test';
 
 const tControl = makeEnTranslator('deprovisionTenantControl');
 const tConfirm = makeEnTranslator('confirmDialog');
-const tTable = makeEnTranslator('tenantsTable');
-const TENANT_ID_IN_HREF = new RegExp(
-  `^${adminRoutes.tenantOverview('([^/?#]+)')}`,
-);
 // The Danger page stops polling a deprovisioning run after about five minutes.
 export const DEPROVISION_TIMEOUT_MS = 5 * 60_000;
-
-const findTenantId = async (
-  page: Page,
-  siteName: string,
-): Promise<TMaybeUndefined<string>> => {
-  await page.goto(
-    adminRoutes.tenants({ shouldShowArchived: true, search: siteName }),
-  );
-  await expect(
-    page.getByRole('heading', {
-      level: 1,
-      name: makeEnTranslator('tenantsView')('title'),
-    }),
-  ).toBeVisible();
-  const manage = page.getByRole('link', {
-    name: tTable('manageAriaLabel', { tenantName: siteName }),
-    exact: true,
-  });
-  if (!(await manage.count())) {
-    return undefined;
-  }
-  const href = await manage.getAttribute('href');
-  return href?.match(TENANT_ID_IN_HREF)?.[1];
-};
 
 const confirmByName = async (
   page: Page,
@@ -105,9 +77,13 @@ export const deleteSiteAsOperator = async (
     await passVercelProtection(context, baseURL);
     await addSessionCookie(context, baseURL, qaOperatorSessionToken());
     const page = await context.newPage();
-    const tenantId = await findTenantId(page, siteName);
-    if (tenantId) {
-      await deleteThroughDangerPage(page, tenantId, siteName);
+    const tenant = await findTenant(
+      page,
+      siteName,
+      manageLinkByName(page, siteName),
+    );
+    if (tenant) {
+      await deleteThroughDangerPage(page, tenant.id, siteName);
     }
   } finally {
     await context.close();
