@@ -6,9 +6,11 @@ import { useMediaGridUpload } from '@platform/components/features/content-editor
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { Button } from '@platform/components/shared/button';
+import { Card } from '@platform/components/shared/card';
 import { Icon } from '@platform/components/shared/icon';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
+import { Text } from '@platform/components/shared/text';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
@@ -92,14 +94,26 @@ export const MediaView = ({
       />
       <div className={columns()}>
         <div className={gridColumn()}>
-          <MediaGrid
-            tiles={tiles}
-            total={total}
-            totalPages={totalPages}
-            listQuery={listQuery}
-            basePath={basePath}
-            upload={gridUpload}
-          />
+          <Card>
+            <Card.Header
+              title={t('imagesTitle')}
+              actions={
+                <Text variant="meta" as="span">
+                  {t('imageCount', { count: total })}
+                </Text>
+              }
+            />
+            <Card.Body>
+              <MediaGrid
+                tiles={tiles}
+                total={total}
+                totalPages={totalPages}
+                listQuery={listQuery}
+                basePath={basePath}
+                upload={gridUpload}
+              />
+            </Card.Body>
+          </Card>
         </div>
         {hasPanel && (
           <div className={panelColumn()}>

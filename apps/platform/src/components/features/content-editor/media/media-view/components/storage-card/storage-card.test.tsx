@@ -31,22 +31,36 @@ const renderWithUsed = (usedBytes: number, canUpgrade = true) => {
 };
 
 describe(`<${StorageCard.name}/>`, () => {
-  it('shows the storage used of the allowance on a meter named Storage', () => {
-    renderWithUsed(MOCK_MEDIA_STORAGE_USED_BYTES);
+  describe('under the allowance', () => {
+    beforeEach(() => {
+      renderWithUsed(MOCK_MEDIA_STORAGE_USED_BYTES);
+    });
 
-    const value = screen.getByText(
-      t('value', {
-        used: formatByteSize(MOCK_MEDIA_STORAGE_USED_BYTES),
-        allowance: formatByteSize(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES),
-      }),
-    );
-    const meter = screen.getByRole('meter', { name: t('title') });
+    it('shows the storage used of the allowance on a meter named Storage', () => {
+      const value = screen.getByText(
+        t('value', {
+          used: formatByteSize(MOCK_MEDIA_STORAGE_USED_BYTES),
+          allowance: formatByteSize(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES),
+        }),
+      );
+      const meter = screen.getByRole('meter', { name: t('title') });
 
-    expect(value).toBeVisible();
-    expect(meter).toHaveAttribute(
-      ARIA_ATTRIBUTE.VALUENOW,
-      String(MOCK_MEDIA_STORAGE_USED_BYTES),
-    );
+      expect(value).toBeVisible();
+      expect(meter).toHaveAttribute(
+        ARIA_ATTRIBUTE.VALUENOW,
+        String(MOCK_MEDIA_STORAGE_USED_BYTES),
+      );
+    });
+
+    it('states what the plan holds', () => {
+      const allowance = screen.getByText(
+        t('allowance', {
+          size: formatByteSize(MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES),
+        }),
+      );
+
+      expect(allowance).toBeVisible();
+    });
   });
 
   it.each([
