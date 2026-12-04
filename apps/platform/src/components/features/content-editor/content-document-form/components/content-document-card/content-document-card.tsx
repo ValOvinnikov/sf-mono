@@ -13,7 +13,7 @@ import { type ReactNode, useId, useState } from 'react';
 
 import { contentDocumentCardVariants } from './content-document-card-variants';
 
-type TContentDocumentCardProps = {
+export type TContentDocumentCardProps = {
   title: string;
   fieldNames: readonly string[];
   notes?: Readonly<Record<string, string>>;

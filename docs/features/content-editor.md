@@ -16,6 +16,7 @@ code:
   - apps/platform/src/utils/use-content-language-tag-param/**
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
+  - apps/platform/src/utils/link-page-languages/**
   - apps/platform/src/utils/localized-field-value/**
   - apps/platform/src/server/content-editor/**
   - apps/platform/src/server/content/**

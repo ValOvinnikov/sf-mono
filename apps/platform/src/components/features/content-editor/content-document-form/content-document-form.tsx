@@ -1,6 +1,9 @@
 'use client';
 
-import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
+import {
+  ContentDocumentCard,
+  type TContentDocumentCardProps,
+} from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
@@ -16,15 +19,16 @@ import {
 } from '@shinefold/config/content-model';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 
 import { useContentDocumentForm } from './content-document-form-provider';
 import { contentDocumentFormVariants } from './content-document-form-variants';
 import { useRevealOpen } from './use-reveal-open';
 
-export type TContentDocumentFormProps = {
-  afterField?: Readonly<Record<string, ReactNode>>;
-};
+export type TContentDocumentFormProps = Pick<
+  TContentDocumentCardProps,
+  'afterField'
+>;
 
 export const ContentDocumentForm = ({
   afterField,
