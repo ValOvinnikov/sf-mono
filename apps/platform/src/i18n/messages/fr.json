@@ -3567,7 +3567,8 @@
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté.",
       "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté.",
-      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela.",
+      "AT_CEILING": "Ce site contient autant de pages et d’articles qu’il le peut. Supprimez-en pour libérer de la place, ou contactez l’assistance."
     },
     "kinds": {
       "block_faq": "Question fréquente",

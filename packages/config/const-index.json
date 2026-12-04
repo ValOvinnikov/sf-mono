@@ -11534,6 +11534,14 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "AT_CEILING": [
+      {
+        "ref": "CONTENT_DOCUMENT_REFUSAL.AT_CEILING",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "content.create_failed": [
       {
         "ref": "CONTENT_DOCUMENT_LOG.CREATE_FAILED",

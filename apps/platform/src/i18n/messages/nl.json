@@ -3567,7 +3567,8 @@
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
       "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen.",
-      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
+      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen.",
+      "AT_CEILING": "Deze site bevat zoveel pagina’s en berichten als hij kan. Verwijder er een paar om ruimte te maken, of neem contact op met ondersteuning."
     },
     "kinds": {
       "block_faq": "Veelgestelde vraag",
