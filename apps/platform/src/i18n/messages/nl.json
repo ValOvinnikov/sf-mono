@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Vet",
     "italic": "Cursief",
-    "heading": "Kop",
+    "headingToggle": "Kop",
     "paragraph": "Alinea",
     "heading2": "Kop 2",
     "heading3": "Kop 3",
@@ -1428,6 +1428,7 @@
     "quote": "Citaat",
     "textStyle": "Tekststijl",
     "bulletList": "Opsommingslijst",
+    "listToggle": "Lijst",
     "numberedList": "Genummerde lijst",
     "link": "Link",
     "removeLink": "Link verwijderen",
@@ -3633,6 +3634,9 @@
     "reference": {
       "choose": "{type} kiezen",
       "add": "{type} toevoegen",
+      "addOne": {
+        "blog_tag": "Een tag toevoegen"
+      },
       "remove": "{title} verwijderen",
       "removeDeleted": "Verwijderd item weghalen",
       "clear": "Wissen",
@@ -4289,7 +4293,7 @@
           "help": "Staat boven aan het bericht en wordt getoond als het wordt gedeeld."
         },
         "content": {
-          "label": "Inhoud",
+          "label": "Tekst",
           "help": "De tekst van het bericht."
         },
         "featured": {
@@ -6873,7 +6877,10 @@
     "addHint": "Enter voegt haar toe als concept. Plak een lijst om er meerdere toe te voegen.",
     "newPageIn": "Nieuwe pagina in {title}",
     "newChapter": "Nieuw hoofdstuk",
-    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen."
+    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen.",
+    "moveToChapter": "Naar hoofdstuk verplaatsen…",
+    "moveToChapterLabel": "Hoofdstukken waarnaar je {title} kunt verplaatsen",
+    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

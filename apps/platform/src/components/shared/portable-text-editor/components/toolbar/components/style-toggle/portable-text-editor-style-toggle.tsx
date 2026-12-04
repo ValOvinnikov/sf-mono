@@ -2,28 +2,28 @@ import { PortableTextEditorToggleButton } from '@platform/components/shared/port
 import { useToolbarCommands } from '@platform/components/shared/portable-text-editor/components/toolbar/use-toolbar-commands';
 import type { TPortableTextEditorSize } from '@platform/components/shared/portable-text-editor/portable-text-editor-variants';
 import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
-import { useTranslations } from 'next-intl';
 
-export type TPortableTextEditorHeadingToggleProps = {
+export type TPortableTextEditorStyleToggleProps = {
+  style: string;
+  label: string;
   isActive: boolean;
   size: TPortableTextEditorSize;
 };
 
-export const PortableTextEditorHeadingToggle = ({
+export const PortableTextEditorStyleToggle = ({
+  style,
+  label,
   isActive,
   size,
-}: TPortableTextEditorHeadingToggleProps) => {
-  const t = useTranslations('portableTextEditorToolbar');
+}: TPortableTextEditorStyleToggleProps) => {
   const { toggleStyle } = useToolbarCommands();
 
   return (
     <PortableTextEditorToggleButton
       size={size}
-      label={t('heading')}
+      label={label}
       isActive={isActive}
-      onToggle={() =>
-        toggleStyle(isActive ? RICH_TEXT_STYLE.NORMAL : RICH_TEXT_STYLE.H2)
-      }
+      onToggle={() => toggleStyle(isActive ? RICH_TEXT_STYLE.NORMAL : style)}
     />
   );
 };

@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Fett",
     "italic": "Kursiv",
-    "heading": "Überschrift",
+    "headingToggle": "Überschrift",
     "paragraph": "Absatz",
     "heading2": "Überschrift 2",
     "heading3": "Überschrift 3",
@@ -1428,6 +1428,7 @@
     "quote": "Zitat",
     "textStyle": "Textstil",
     "bulletList": "Aufzählung",
+    "listToggle": "Liste",
     "numberedList": "Nummerierte Liste",
     "link": "Link",
     "removeLink": "Link entfernen",
@@ -3633,6 +3634,9 @@
     "reference": {
       "choose": "{type} wählen",
       "add": "{type} hinzufügen",
+      "addOne": {
+        "blog_tag": "Schlagwort hinzufügen"
+      },
       "remove": "{title} entfernen",
       "removeDeleted": "Gelöschtes Element entfernen",
       "clear": "Leeren",
@@ -4289,7 +4293,7 @@
           "help": "Wird oben im Beitrag und beim Teilen gezeigt."
         },
         "content": {
-          "label": "Inhalt",
+          "label": "Text",
           "help": "Der Text des Beitrags."
         },
         "featured": {
@@ -6873,7 +6877,10 @@
     "addHint": "Enter fügt sie als Entwurf hinzu. Füge eine Liste ein, um mehrere hinzuzufügen.",
     "newPageIn": "Neue Seite in {title}",
     "newChapter": "Neues Kapitel",
-    "tooManyPages": "Du kannst bis zu {count} Seiten auf einmal hinzufügen."
+    "tooManyPages": "Du kannst bis zu {count} Seiten auf einmal hinzufügen.",
+    "moveToChapter": "In Kapitel verschieben…",
+    "moveToChapterLabel": "Kapitel, in die {title} verschoben werden kann",
+    "noOtherChapter": "Füge ein weiteres Kapitel hinzu, um Seiten zwischen Kapiteln zu verschieben."
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

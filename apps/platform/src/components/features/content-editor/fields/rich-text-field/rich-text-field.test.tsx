@@ -261,7 +261,7 @@ describe(`<${RichTextField.name}/>`, () => {
         setup({ shape: ARTICLE_SHAPE });
       });
 
-      it('offers the style menu first and every mark toggle', () => {
+      it('lays out style, marks and link, then List and Quote', () => {
         const names = toolbarButtonNames();
 
         expect(names).toEqual([
@@ -270,22 +270,21 @@ describe(`<${RichTextField.name}/>`, () => {
           toolbarCopy.italic,
           toolbarCopy.underlined,
           toolbarCopy.inlineCode,
-          toolbarCopy.moreFormatting,
-          toolbarCopy.bulletList,
-          toolbarCopy.numberedList,
           linkCopy.link,
+          toolbarCopy.moreFormatting,
+          toolbarCopy.listToggle,
+          toolbarCopy.quote,
           insertCopy.insert,
         ]);
       });
 
-      it.each([toolbarCopy.bulletList, toolbarCopy.numberedList])(
-        'shows %s as an icon toggle named by its tooltip',
-        (name) => {
-          const list = screen.getByRole('button', { name });
+      it('shows List as an icon toggle named by its tooltip', () => {
+        const list = screen.getByRole('button', {
+          name: toolbarCopy.listToggle,
+        });
 
-          expect(list).not.toHaveTextContent(name);
-        },
-      );
+        expect(list).not.toHaveTextContent(toolbarCopy.listToggle);
+      });
     });
 
     describe('in a toolbar too narrow for one row on a wide screen', () => {
@@ -302,7 +301,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
       afterEach(() => restoreResizeObserver());
 
-      it('moves underline, code and the lists under more formatting', async () => {
+      it('moves underline, code and both lists under more formatting', async () => {
         const names = toolbarButtonNames();
         const moreFormatting = screen.getByRole('button', {
           name: toolbarCopy.moreFormatting,
@@ -315,8 +314,9 @@ describe(`<${RichTextField.name}/>`, () => {
           toolbarCopy.paragraph,
           toolbarCopy.bold,
           toolbarCopy.italic,
-          toolbarCopy.moreFormatting,
           linkCopy.link,
+          toolbarCopy.moreFormatting,
+          toolbarCopy.quote,
           insertCopy.insert,
         ]);
         expect(items.map((item) => item.textContent)).toEqual([
@@ -353,8 +353,9 @@ describe(`<${RichTextField.name}/>`, () => {
           toolbarCopy.paragraph,
           toolbarCopy.bold,
           toolbarCopy.italic,
-          toolbarCopy.moreFormatting,
           linkCopy.link,
+          toolbarCopy.moreFormatting,
+          toolbarCopy.quote,
           insertCopy.insert,
         ]);
         expect(items.map((item) => item.textContent)).toEqual([
@@ -430,6 +431,19 @@ describe(`<${RichTextField.name}/>`, () => {
 
         expect(paragraph).toBeChecked();
         expect(heading).not.toBeChecked();
+      });
+
+      it('quotes the block with Quote and presses it', async () => {
+        const quote = screen.getByRole('button', { name: toolbarCopy.quote });
+
+        await userEvent.click(quote);
+
+        await waitFor(() => {
+          expect(onChange).toHaveBeenLastCalledWith([
+            expect.objectContaining({ style: RICH_TEXT_STYLE.BLOCKQUOTE }),
+          ]);
+        });
+        expect(quote).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, String(true));
       });
 
       it('makes the block a level 4 heading from the style menu', async () => {

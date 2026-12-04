@@ -6,11 +6,15 @@ export const TOOLBAR_LISTS = [
     listItem: RICH_TEXT_LIST.BULLET,
     labelKey: 'bulletList',
     icon: PLATFORM_ICONS.LIST_BULLET,
+    longFormRowLabelKey: 'listToggle',
+    isInLongFormMoreMenu: false,
   },
   {
     listItem: RICH_TEXT_LIST.NUMBER,
     labelKey: 'numberedList',
     icon: PLATFORM_ICONS.LIST_NUMBERED,
+    longFormRowLabelKey: 'numberedList',
+    isInLongFormMoreMenu: true,
   },
 ] as const;
 

@@ -10,10 +10,11 @@ import { writingCardVariants } from './writing-card-variants';
 
 export const WritingCard = () => {
   const t = useTranslations('postEditor');
+  const { root, body } = writingCardVariants();
 
   return (
-    <Card>
-      <Card.Body className={writingCardVariants()}>
+    <Card className={root()}>
+      <Card.Body className={body()}>
         <HeadingTextField
           name={POST_FIELD.HEADING}
           label={t('titleLabel')}

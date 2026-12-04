@@ -32,6 +32,9 @@ export const getSchemaFormats = (schema: SchemaDefinition) => {
     hasStyleMenu: isStyleMenuShown,
     hasHeading:
       !isStyleMenuShown && hasNamedEntry(schema.styles, RICH_TEXT_STYLE.H2),
+    hasQuote:
+      isStyleMenuShown &&
+      hasNamedEntry(schema.styles, RICH_TEXT_STYLE.BLOCKQUOTE),
     hasLink: hasNamedEntry(schema.annotations, WEB_ADDRESS_LINK_ANNOTATION),
   };
 };

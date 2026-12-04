@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Gras",
     "italic": "Italique",
-    "heading": "Titre",
+    "headingToggle": "Titre",
     "paragraph": "Paragraphe",
     "heading2": "Titre 2",
     "heading3": "Titre 3",
@@ -1428,6 +1428,7 @@
     "quote": "Citation",
     "textStyle": "Style de texte",
     "bulletList": "Liste à puces",
+    "listToggle": "Liste",
     "numberedList": "Liste numérotée",
     "link": "Lien",
     "removeLink": "Supprimer le lien",
@@ -3633,6 +3634,9 @@
     "reference": {
       "choose": "Choisir : {type}",
       "add": "Ajouter : {type}",
+      "addOne": {
+        "blog_tag": "Ajouter un mot-clé"
+      },
       "remove": "Retirer {title}",
       "removeDeleted": "Retirer l’élément supprimé",
       "clear": "Effacer",
@@ -4289,7 +4293,7 @@
           "help": "Affichée en haut de l’article et lorsqu’il est partagé."
         },
         "content": {
-          "label": "Contenu",
+          "label": "Texte",
           "help": "Le corps de l’article."
         },
         "featured": {
@@ -6873,7 +6877,10 @@
     "addHint": "Entrée l’ajoute comme brouillon. Collez une liste pour en ajouter plusieurs.",
     "newPageIn": "Nouvelle page dans {title}",
     "newChapter": "Nouveau chapitre",
-    "tooManyPages": "Vous pouvez ajouter jusqu’à {count} pages à la fois."
+    "tooManyPages": "Vous pouvez ajouter jusqu’à {count} pages à la fois.",
+    "moveToChapter": "Déplacer vers le chapitre…",
+    "moveToChapterLabel": "Chapitres où déplacer {title}",
+    "noOtherChapter": "Ajoutez un autre chapitre pour déplacer des pages entre eux."
   },
   "postEditor": {
     "editPost": "Modifier l’article",
