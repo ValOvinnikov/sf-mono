@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { HTTP_STATUS } from '@shinefold/config/constants';
 import { routes } from '@shinefold/config/routes';
 
 import {
@@ -13,22 +14,22 @@ import {
   createPost,
   datePublishTomorrow,
   openPosts,
+  readPostAddress,
   SCHEDULED_STATUS,
   scheduleDocument,
 } from './helpers/posts';
 import { expectSiteToShow } from './helpers/public-site';
 import { qaPostgresOwner, qaSiteUrl, type TQaOwner } from './helpers/qa-env';
-import { test } from './helpers/test';
+import { test, type TQaFixtures } from './helpers/test';
 
-const blogIndexUrl = (domain: string) =>
-  new URL(routes.blogIndex(), qaSiteUrl(domain)).href;
+const siteUrl = (domain: string, path: string) =>
+  new URL(path, qaSiteUrl(domain)).href;
 
 const postOnIndex = (site: Page, title: string) =>
   site.getByRole('main').getByText(title, { exact: true });
 
-type TPostEditorFixtures = {
+type TPostEditorFixtures = Pick<TQaFixtures, 'openOwnerDashboard'> & {
   page: Page;
-  openOwnerDashboard: (owner: TQaOwner) => Promise<void>;
 };
 
 const withNewPost = async (
@@ -59,8 +60,10 @@ test('an owner writes and publishes a post that reaches the blog index', ({
     await openPosts(page);
     await expect(contentRow(page, title)).toContainText(PUBLISHED_STATUS);
 
-    await expectSiteToShow(context, blogIndexUrl(domain), (site) =>
-      expect(postOnIndex(site, title).first()).toBeVisible(),
+    await expectSiteToShow(
+      context,
+      siteUrl(domain, routes.blogIndex()),
+      (site) => expect(postOnIndex(site, title).first()).toBeVisible(),
     );
   }));
 
@@ -72,11 +75,14 @@ test('an owner schedules a post a day ahead and it stays off the blog index', ({
   withNewPost({ page, openOwnerDashboard }, async ({ title }, { domain }) => {
     await datePublishTomorrow(page);
     await scheduleDocument(page);
+    const address = await readPostAddress(page);
     await openPosts(page);
     await expect(contentRow(page, title)).toContainText(SCHEDULED_STATUS);
 
     const site = await context.newPage();
-    await site.goto(blogIndexUrl(domain));
+    const postResponse = await site.goto(siteUrl(domain, routes.post(address)));
+    expect(postResponse?.status()).toBe(HTTP_STATUS.NOT_FOUND);
+    await site.goto(siteUrl(domain, routes.blogIndex()));
     await expect(site.getByRole('main')).toBeVisible();
     await expect(postOnIndex(site, title)).toHaveCount(0);
   }));

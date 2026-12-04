@@ -2,6 +2,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Page } from '@playwright/test';
 
 import { expectDraftSaved, fieldByLabel, tEditor } from './content-editor';
+import { QA_FIXTURE_AUTHOR, QA_FIXTURE_TOPIC } from './qa-fixtures';
 import { openSidebarPage } from './test';
 import { startsWith } from './text-match';
 
@@ -12,7 +13,7 @@ const POSTS_LABEL = makeEnTranslator('navSections')('contentSections.posts');
 const SCHEDULED_TOAST_PREFIX = tEditor('publish.scheduledToast', { date: '' })
   .replace(/\.$/, '')
   .trimEnd();
-// After 23:59 on the next calendar day, the date stays ahead in any time zone the site may use.
+// Tomorrow's UTC date at 23:59 is ahead of now in every time zone.
 const LATE_TIME = '23:59';
 
 export const SCHEDULED_STATUS = tEditor('status.SCHEDULED');
@@ -42,9 +43,13 @@ export const openPosts = async (page: Page) => {
   ).toBeVisible();
 };
 
-const chooseFirstCandidate = async (page: Page, label: string) => {
+const chooseCandidate = async (page: Page, label: string, title: string) => {
   await page.getByRole('combobox', { name: startsWith(label) }).click();
-  await page.getByRole('listbox').getByRole('option').first().click();
+  await page
+    .getByRole('listbox')
+    .getByRole('option')
+    .filter({ has: page.getByText(title, { exact: true }) })
+    .click();
 };
 
 const keepFromSubscribers = async (page: Page) => {
@@ -69,8 +74,8 @@ export const createPost = async (
   await fieldByLabel(page, tPostEditor('introduction')).fill(introduction);
   await fieldByLabel(page, tPostFields('content.label')).click();
   await page.keyboard.type(body);
-  await chooseFirstCandidate(page, tPostFields('author.label'));
-  await chooseFirstCandidate(page, tPostFields('topic.label'));
+  await chooseCandidate(page, tPostFields('author.label'), QA_FIXTURE_AUTHOR);
+  await chooseCandidate(page, tPostFields('topic.label'), QA_FIXTURE_TOPIC);
   await keepFromSubscribers(page);
   await expectDraftSaved(page);
 };
@@ -86,6 +91,9 @@ export const datePublishTomorrow = async (page: Page) => {
   await page.getByLabel(tForm('timeLabel'), { exact: true }).fill(LATE_TIME);
   await expectDraftSaved(page);
 };
+
+export const readPostAddress = (page: Page) =>
+  fieldByLabel(page, tPostFields('slug.label')).inputValue();
 
 export const scheduleDocument = async (page: Page) => {
   await page
