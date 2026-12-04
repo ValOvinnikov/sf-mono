@@ -80,8 +80,11 @@ rest of epic #8390.
   sections and their editors, where the section's own row is current.
 - The More page lists Topics, Tags, People, Reusable blocks, Links,
   Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`),
-  each row led by its icon (`MORE_CONTENT_SECTION_ICONS`: `LAYERS`, `PIN`,
-  `USERS`, `GRID`, `LINK`, `ARROW`, `SETTINGS`, `TRASH`).
+  each 64px row led by its icon in a 32px `platform-pill-neutral` tile
+  (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
+  `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
+  "The rest of your site's content, and what you deleted." Per-row item counts
+  are not shown yet.
 - The lists under More (Topics, Tags, People, Reusable blocks, Links,
   Redirects) carry a back link, "← More", above their header, on the
   dashboard and operator routes alike; Pages, Posts and Media do not.
@@ -210,10 +213,12 @@ rest of epic #8390.
   recently deleted first (`loadContentTrash`; each row carries its
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
-  ("By {name}, {time}", the account's email address when it has no name) and Kept
+  ("By {name}", the account's email address when it has no name, over how long
+  ago it was deleted, "2 days ago") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
   stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
-  manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
+  manage, Delete forever, each named with the row's title for a screen reader; the card header shows the item count beside Empty trash, which carries the
+  `TRASH` icon. Both delete
   actions confirm first and say they cannot be undone.
 - `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
   take the item's kind and id; an unknown kind is a not-found refusal.
@@ -650,9 +655,13 @@ publishes a document together with others can pass its own.
 
 ### Unpublishing and discarding
 
-The editor's More actions menu (`content-editor/more-actions/`) offers
-"Unpublish" when the document has a published copy (Published, Changed or
-Scheduled) and "Discard changes" when it is Changed. A permanent type
+The editor's More actions menu (`content-editor/more-actions/`), behind
+vertical dots, offers "Unpublish" when the document has a published copy
+(Published, Changed or Scheduled) and "Discard changes" when it is Changed,
+then a separator, Duplicate (not on a permanent type or an automatic redirect)
+and Delete. Each item carries its icon through the shared `IconMenuItem`
+(`EYE_OFF`, `UNDO`, `COPY`, `TRASH`), Delete in `platform-bad`; list row menus
+keep horizontal dots and show the same Duplicate and Delete icons. A permanent type
 (`isPermanentContentType`) never offers Unpublish; Discard changes works on it
 as on any document. A Draft permanent document shows no menu, and a read-only
 editor (an archived site, an automatic redirect) shows none.
@@ -1003,6 +1012,9 @@ Every label, help line, option name and problem message comes from the
 - `….options.<VALUE>` for a choice, except currencies, which take the
   browser's currency names;
 - `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
+  `MIN` and `MAX` name their unit from the finding's `measure` param
+  (`RULE_MEASURE`: characters for text, items for a list, none for a number):
+  "This needs at least 30 characters."
 
 A test walks every type reachable from `CONTENT_SECTION_EDITORS`, its
 `inPlaceTypes` included, and every
