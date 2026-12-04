@@ -100,9 +100,12 @@ export const test = base.extend<TQaFixtures>({
   },
 });
 
+export const sidebar = (page: Page) =>
+  page.getByRole('complementary', { name: messages.sidebar.ariaLabel });
+
+export const sidebarLink = (page: Page, label: string) =>
+  sidebar(page).getByRole('link', { name: label, exact: true });
+
 export const openSidebarPage = async (page: Page, label: string) => {
-  await page
-    .getByRole('complementary', { name: messages.sidebar.ariaLabel })
-    .getByRole('link', { name: label, exact: true })
-    .click();
+  await sidebarLink(page, label).click();
 };
