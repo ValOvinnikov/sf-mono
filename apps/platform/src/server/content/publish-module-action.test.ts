@@ -8,9 +8,9 @@ import {
   MOCK_SECTION_DOCUMENT,
   MOCK_SECTION_ID,
   MOCK_SECTION_REVISION,
-  MOCK_SECTION_TITLE,
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
+import { mockSectionSharedChangeRefusal } from '@platform/testing/content-editor/section-shared-change-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
@@ -88,24 +88,9 @@ describe(publishModuleAction, () => {
     });
 
     it('returns the pages it is live on, and publishes nothing', async () => {
-      await expect(publish()).resolves.toEqual({
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
-        sharedChanges: [
-          {
-            id: MOCK_SECTION_ID,
-            type: MOCK_SECTION_DOCUMENT._type,
-            title: MOCK_SECTION_TITLE,
-            pages: [
-              {
-                id: MOCK_OTHER_PAGE.id,
-                type: MOCK_OTHER_PAGE.type,
-                title: MOCK_OTHER_PAGE.title,
-              },
-            ],
-          },
-        ],
-      });
+      await expect(publish()).resolves.toEqual(
+        mockSectionSharedChangeRefusal(MOCK_OTHER_PAGE),
+      );
       expect(publishContentDocuments).not.toHaveBeenCalled();
     });
 
