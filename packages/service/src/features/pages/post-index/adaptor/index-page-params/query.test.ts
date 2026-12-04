@@ -1,9 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
-import {
-  mockIndexPageDocument,
-  mockListModuleRefs,
-} from '@shinefold/service/testing/pages/fixtures';
+import { mockIndexPageDocument } from '@shinefold/service/testing/pages/fixtures';
+import { mockListModuleRefs } from '@shinefold/service/testing/pages/list-module';
 import { evaluateGroqInLocale } from '@shinefold/service/testing/shared/groq';
 
 import { indexPageParamsQuery } from './query';

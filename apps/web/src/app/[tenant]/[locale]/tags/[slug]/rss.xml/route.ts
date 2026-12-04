@@ -1,5 +1,6 @@
 import { type ITenantLocalizedParams, routes } from '@shinefold/config';
 import { HTTP_STATUS } from '@shinefold/config/constants';
+import type { ILogger } from '@shinefold/insight';
 import {
   service,
   type TFeedPost,
@@ -7,8 +8,9 @@ import {
 } from '@shinefold/service';
 import { RSS_LOG } from '@web/constants/rss';
 import { getFeedContext } from '@web/server/feed/get-feed-context/get-feed-context';
+import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
 import { buildRssFeed } from '@web/utils/build-rss-feed';
-import { logger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 import { notFound } from 'next/navigation';
 import { NextResponse } from 'next/server';
 
@@ -27,6 +29,7 @@ type TTagFeed = {
 const getAllTagPosts = async (
   slug: string,
   tenant: TTenantContentContext,
+  logger: ILogger,
 ): Promise<TTagFeed | null> => {
   const tagResult = await service.pages.tag.v1.getTagPage(slug, tenant);
   if (!tagResult.ok) {
@@ -71,7 +74,12 @@ export async function GET(
   }
   const { tenant, language, toLocalizedUrl, toRssItem } = feed;
 
-  const result = await getAllTagPosts(slug, tenant);
+  const hostTenant = await resolveRequestTenant();
+  const result = await getAllTagPosts(
+    slug,
+    tenant,
+    tenantLogger(hostTenant?.id),
+  );
 
   if (!result) {
     notFound();

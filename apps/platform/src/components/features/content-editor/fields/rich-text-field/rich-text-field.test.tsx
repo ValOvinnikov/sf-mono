@@ -20,6 +20,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
+  mockBlockObject,
   mockLinkedTextBlock,
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
@@ -36,6 +37,7 @@ import {
   RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
+  BODY_FIELD,
   findContentType,
   type TRichTextShape,
 } from '@shinefold/config/content-model';
@@ -88,19 +90,16 @@ const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
 const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
 const HEADING_SHAPE = fieldShape('moduleHeadingBlock', POST_FIELD.HEADING);
 const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
-const ARTICLE_SHAPE = fieldShape('module_content', 'body');
+const ARTICLE_SHAPE = fieldShape('module_content', BODY_FIELD);
 const SECTION_SHAPE = fieldShape(
   PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
-  'body',
+  BODY_FIELD,
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
 const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
 
-const mockCookieList = () => ({
-  _type: COOKIE_LIST,
-  _key: faker.string.alphanumeric(8),
-});
+const mockCookieList = () => mockBlockObject(COOKIE_LIST);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
   value.map(({ _key }) => _key);
 const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
@@ -112,15 +111,10 @@ const mockLinkRef = (linkId = faker.string.uuid()) => ({
   [linkReferenceField().name]: reference(linkId),
 });
 
-vi.hoisted(() => {
-  Object.defineProperty(InputEvent.prototype, 'getTargetRanges', {
-    configurable: true,
-    value: () => [],
-  });
-  Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
-    configurable: true,
-    value: () => new DOMRect(),
-  });
+await vi.hoisted(async () => {
+  const { stubEditorGeometry } =
+    await import('@platform/testing/portable-text-editor/stub-editor-geometry');
+  stubEditorGeometry();
 });
 
 vi.mock('@platform/server/content/list-reference-candidates-action');
@@ -151,10 +145,6 @@ const toolbarButtonNames = () =>
 
 describe(`<${RichTextField.name}/>`, () => {
   beforeEach(() => {
-    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [],
-    });
     vi.mocked(listSavedLinksAction).mockResolvedValue({
       isLoaded: true,
       links: [],
@@ -514,7 +504,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
 
-        expect(option).toHaveTextContent(cookieListCopy.name);
+        expect(option).toHaveTextContent(insertCopy.kinds.aside.name);
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -526,8 +516,11 @@ describe(`<${RichTextField.name}/>`, () => {
 
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
+        const options = within(listbox).getAllByRole('option');
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 1 }));
+        expect(status).toHaveTextContent(
+          tInsert('matches', { count: options.length }),
+        );
       });
 
       it('inserts the selected option in place of the / on Enter', async () => {
@@ -535,7 +528,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
         await waitFor(() => {
           expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: COOKIE_LIST }),
+            expect.objectContaining({ _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE }),
           ]);
         });
       });

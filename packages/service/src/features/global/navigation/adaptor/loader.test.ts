@@ -14,7 +14,7 @@ import {
   mockLinkView,
   mockRawExternalLinkDocument,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getNavigation } from './loader';
 import { navigationQuery } from './query';
@@ -30,7 +30,6 @@ const MOCK_SUB_LINKS = Array.from({ length: 2 }, () => ({
   url: faker.internet.url(),
 }));
 const MOCK_TAGLINE_ITEMS = [faker.lorem.word(), faker.lorem.word()];
-const MOCK_TENANT = mockTenant();
 
 function mockRawLinkRef(label: string, url: string) {
   return {

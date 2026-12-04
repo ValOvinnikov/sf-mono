@@ -3,24 +3,27 @@ import { expect } from '@playwright/test';
 
 import {
   contentRow,
-  createTopic,
   moveOpenDocumentToTrash,
   moveRowToTrash,
-  openTopics,
   publishDocument,
-  topicDescriptionField,
-  topicTitleField,
-  type TQaTopic,
+  PUBLISHED_STATUS,
 } from './helpers/content-editor';
 import {
   deleteForever,
   openTrash,
-  removeTopicForGood,
+  removeDocumentForGood,
   restoreButton,
   restoreFromTrash,
 } from './helpers/content-trash';
 import { qaPostgresEditor, qaPostgresOwner } from './helpers/qa-env';
 import { test } from './helpers/test';
+import {
+  createTopic,
+  openTopics,
+  topicDescriptionField,
+  topicTitleField,
+  type TQaTopic,
+} from './helpers/topics';
 
 const tTrash = makeEnTranslator('contentTrash');
 
@@ -49,9 +52,7 @@ test('an owner saves, publishes, trashes, restores and deletes a topic for good'
 
     await publishDocument(page);
     await openTopics(page);
-    await expect(contentRow(page, title)).toContainText(
-      makeEnTranslator('contentEditor')('status.PUBLISHED'),
-    );
+    await expect(contentRow(page, title)).toContainText(PUBLISHED_STATUS);
 
     await moveRowToTrash(page, title);
     await openTrash(page);
@@ -62,7 +63,7 @@ test('an owner saves, publishes, trashes, restores and deletes a topic for good'
     await deleteForever(page, title);
     await expect(contentRow(page, title)).toHaveCount(0);
   } finally {
-    await removeTopicForGood(page, title);
+    await removeDocumentForGood(page, openTopics, title);
   }
 });
 
@@ -90,6 +91,6 @@ test('an editor can restore from Trash but not delete for good', async ({
     ).toHaveCount(0);
   } finally {
     await openOwnerDashboard(qaPostgresOwner());
-    await removeTopicForGood(page, title);
+    await removeDocumentForGood(page, openTopics, title);
   }
 });
