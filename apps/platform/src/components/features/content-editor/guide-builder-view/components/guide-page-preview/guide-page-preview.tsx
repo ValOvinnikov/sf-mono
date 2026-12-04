@@ -6,18 +6,21 @@ import { useContentLanguageHref } from '@platform/context/content-language-provi
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { SIZE, type TColorMode } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
 export type TGuidePagePreviewProps = {
   tenantId: string;
   page: TPageTreeRow;
   siteColorMode: TColorMode;
+  savedAt: TMaybeUndefined<Date>;
 };
 
 export const GuidePagePreview = ({
   tenantId,
   page,
   siteColorMode,
+  savedAt,
 }: TGuidePagePreviewProps) => {
   const t = useTranslations('guide');
   const title = usePageTreeTitle()(page);
@@ -42,6 +45,7 @@ export const GuidePagePreview = ({
           documentId={page.id}
           pageTitle={title}
           siteColorMode={siteColorMode}
+          savedAt={savedAt}
         />
       </Card.Body>
     </Card>
