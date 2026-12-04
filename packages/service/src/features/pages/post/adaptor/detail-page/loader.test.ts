@@ -31,11 +31,11 @@ import {
   MOCK_POST_SLUG,
   mockRawBodyImageBlock,
   mockRawHeadingBlock,
-  mockRawParagraphTextBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
 import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
+import { MOCK_TENANT, mockTenant } from '@shinefold/service/testing/tenant';
 
 import { getPost } from './loader';
 import { postPageQuery } from './query';
@@ -67,11 +67,9 @@ const MODULE_REFS: TRawPostDetail['modules'] = [
   { _id: MOCK_NEWSLETTER_MODULE_ID, _type: 'module_newsletter' },
 ];
 
-const tenant = mockTenant();
-
 async function loadPost(overrides: Partial<TRawPostDetail> = {}) {
   mockRun.mockResolvedValueOnce(mockRawPostDetail(overrides));
-  const result = await getPost(MOCK_POST_SLUG, tenant);
+  const result = await getPost(MOCK_POST_SLUG, MOCK_TENANT);
   if (!result) throw new Error('expected a post detail');
 
   return result;
@@ -81,7 +79,7 @@ describe(getPost, () => {
   it('resolves undefined when no post matches the slug', async () => {
     mockRun.mockResolvedValueOnce(null);
 
-    const result = await getPost(MOCK_MISSING_SLUG, tenant);
+    const result = await getPost(MOCK_MISSING_SLUG, MOCK_TENANT);
 
     expect(result).toBeUndefined();
   });
@@ -227,11 +225,11 @@ describe(getPost, () => {
     });
 
     it('queries the slug for the tenant and scopes its tags to it', async () => {
-      await getPost(MOCK_POST_SLUG, tenant);
+      await getPost(MOCK_POST_SLUG, MOCK_TENANT);
 
       expect(mockRun).toHaveBeenCalledWith(postPageQuery, {
         parameters: { slug: MOCK_POST_SLUG, isDraftPreview: false },
-        tenant,
+        tenant: MOCK_TENANT,
         next: {
           revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
           tags: [

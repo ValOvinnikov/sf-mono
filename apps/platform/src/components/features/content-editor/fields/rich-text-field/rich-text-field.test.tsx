@@ -37,6 +37,7 @@ import {
   RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
+  BODY_FIELD,
   findContentType,
   type TRichTextShape,
 } from '@shinefold/config/content-model';
@@ -89,10 +90,10 @@ const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
 const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
 const HEADING_SHAPE = fieldShape('moduleHeadingBlock', POST_FIELD.HEADING);
 const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
-const ARTICLE_SHAPE = fieldShape('module_content', 'body');
+const ARTICLE_SHAPE = fieldShape('module_content', BODY_FIELD);
 const SECTION_SHAPE = fieldShape(
   PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
-  'body',
+  BODY_FIELD,
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
@@ -144,10 +145,6 @@ const toolbarButtonNames = () =>
 
 describe(`<${RichTextField.name}/>`, () => {
   beforeEach(() => {
-    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [],
-    });
     vi.mocked(listSavedLinksAction).mockResolvedValue({
       isLoaded: true,
       links: [],
@@ -519,8 +516,11 @@ describe(`<${RichTextField.name}/>`, () => {
 
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
+        const options = within(listbox).getAllByRole('option');
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 3 }));
+        expect(status).toHaveTextContent(
+          tInsert('matches', { count: options.length }),
+        );
       });
 
       it('inserts the highlighted option in place of the / on Enter', async () => {

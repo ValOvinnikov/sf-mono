@@ -57,7 +57,7 @@ A tenant's site is published in one or more languages from a curated list — En
 ## Configuration
 
 - **Owner or member:** chooses additional languages on the Languages page, within the plan limit. **Operator:** sets the default language in the tenant details form, and opens the Languages page for any tenant whatever its plan; additional languages stay capped by the plan for operators too.
-- **Editors:** on a Sanity site, translate in the embedded Studio, which receives the default and live languages from the platform mount; on a Postgres site, the content editor's language switcher offers the default and every stored additional language, a kept one included; editing per language is not built yet, so every language still opens the default language's document.
+- **Editors:** on a Sanity site, translate in the embedded Studio, which receives the default and live languages from the platform mount; on a Postgres site, the content editor's language switcher offers the default and every stored additional language, a kept one included; editing per language is not built yet, so every editor still opens the default language's document; the guide screen alone lists the chosen language's version of a guide.
 - **Look:** the switcher style control appears only with more than one live language; with one, its card shows a note instead. **Voice:** overrides are kept per live language (./voice.md).
 
 ## Constraints and invariants

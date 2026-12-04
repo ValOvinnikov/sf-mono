@@ -1,11 +1,9 @@
 import { faker } from '@faker-js/faker';
 import { getWriteClient } from '@shinefold/service/sanity/write-client/write-client';
 import { MOCK_SKIM_SUMMARY } from '@shinefold/service/testing/editorial/fixtures';
-import {
-  MOCK_POST_ID,
-  mockRawParagraphTextBlock,
-} from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_POST_ID } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { hasPostTakeaways } from './loader';
 
@@ -16,7 +14,6 @@ vi.mock('@shinefold/service/sanity/write-client/write-client', () => ({
 faker.seed(1027);
 
 const MOCK_DRAFT_ID = `drafts.${MOCK_POST_ID}`;
-const MOCK_TENANT = mockTenant();
 const MOCK_WITH_TAKEAWAYS = {
   postTakeaways: { _type: 'postTakeaways', summary: MOCK_SKIM_SUMMARY },
 };

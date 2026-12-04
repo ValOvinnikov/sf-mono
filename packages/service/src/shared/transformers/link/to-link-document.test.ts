@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { routes } from '@shinefold/config';
+import { TYPESCRIPT_TYPE } from '@shinefold/config/constants';
 import {
   MOCK_TAG_SLUG,
   MOCK_TOPIC_SLUG,
@@ -64,7 +65,7 @@ describe(toLinkDocument, () => {
   );
 
   it.each([
-    { input: 'null', raw: null },
+    { input: TYPESCRIPT_TYPE.NULL, raw: null },
     { input: 'undefined', raw: undefined },
     {
       input: 'an external link with no url',

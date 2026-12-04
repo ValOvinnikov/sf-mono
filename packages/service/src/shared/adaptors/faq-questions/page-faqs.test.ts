@@ -4,7 +4,7 @@ import {
   mockRawFaqModuleQuestions,
 } from '@shinefold/service/testing/modules/fixtures';
 import { mockCtaSlotView } from '@shinefold/service/testing/pages/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getFaqQuestions } from './loader';
 import { getPageFaqs } from './page-faqs';
@@ -15,7 +15,6 @@ faker.seed(6021);
 
 const MOCK_FIRST_FAQ_MODULE_ID = faker.string.uuid();
 const MOCK_SECOND_FAQ_MODULE_ID = faker.string.uuid();
-const MOCK_TENANT = mockTenant();
 
 describe(getPageFaqs, () => {
   it('builds the faqs from the FAQ modules in page order in one request', async () => {

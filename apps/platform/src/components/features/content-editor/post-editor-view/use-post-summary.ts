@@ -9,6 +9,7 @@ import {
 import type { TPostSummaryRead } from '@platform/server/content/load-post-summary';
 import type { TReadPostSummary } from '@platform/server/content/read-post-summary-action';
 import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
+import type { TWritePostSummaryAgain } from '@platform/server/content/write-post-summary-again-action';
 import { usePolledValue } from '@platform/utils/use-polled-value/use-polled-value';
 import { hasBlockText } from '@shinefold/utils/portable-text';
 import { useState } from 'react';
@@ -17,6 +18,7 @@ export type TPostSummarySetup = {
   loaded: TPostSummaryRead;
   read: TReadPostSummary;
   save: TSavePostSummary;
+  writeAgain: TWritePostSummaryAgain;
 };
 
 const toSummaryState = (
@@ -39,7 +41,7 @@ const toSummaryState = (
 };
 
 export const usePostSummary = (
-  { loaded, read, save }: TPostSummarySetup,
+  { loaded, read, save, writeAgain }: TPostSummarySetup,
   postId: string,
 ) => {
   const [isWriting, setIsWriting] = useState(false);
@@ -65,6 +67,7 @@ export const usePostSummary = (
     current: value,
     state: toSummaryState(value, isStillWriting),
     save,
+    writeAgain,
     reload,
     reloadAfterPublish: async () => {
       const wasUnpublished = value.publication === POST_PUBLICATION.UNPUBLISHED;
