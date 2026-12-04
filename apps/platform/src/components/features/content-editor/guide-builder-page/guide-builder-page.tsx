@@ -47,7 +47,11 @@ export const GuideBuilderPage = async ({
     <ContentLanguageProvider value={languageState}>
       <GuideBuilderView
         key={`${guide.id}:${top.loaded.revision}`}
-        tenantId={tenantId}
+        target={{
+          tenantId,
+          listPath: pagesPath,
+          isArchived,
+        }}
         guide={guide}
         top={top}
         chosenPageId={firstSearchParam(search[GUIDE_SEARCH_PARAM.PAGE])}
@@ -59,7 +63,6 @@ export const GuideBuilderPage = async ({
               ? language
               : undefined,
         }}
-        isReadOnly={isArchived}
       />
     </ContentLanguageProvider>
   );

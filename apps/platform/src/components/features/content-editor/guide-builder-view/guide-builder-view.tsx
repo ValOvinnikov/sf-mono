@@ -10,7 +10,10 @@ import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TGuidePage } from '@platform/server/content-editor/load-guide-page';
 import { guideStatus } from '@platform/utils/guide/guide';
-import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import type {
+  TPageTreeRow,
+  TPageTreeTarget,
+} from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TColorMode } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
@@ -37,24 +40,23 @@ type TGuideLanguages = {
 };
 
 export type TGuideBuilderViewProps = {
-  tenantId: string;
+  target: TPageTreeTarget;
   guide: TPageTreeRow;
   top: TGuidePage;
   chosenPageId: TMaybeUndefined<string>;
   siteColorMode: TColorMode;
   languages: TGuideLanguages;
-  isReadOnly: boolean;
 };
 
 export const GuideBuilderView = ({
-  tenantId,
+  target,
   guide,
   top: { loaded, defaultLanguagePage },
   chosenPageId,
   siteColorMode,
   languages: { defaultLanguage, shown },
-  isReadOnly,
 }: TGuideBuilderViewProps) => {
+  const { tenantId, isArchived: isReadOnly } = target;
   const t = useTranslations('guide');
   const tTree = useTranslations('pageTree');
   const title = usePageTreeTitle()(guide);
@@ -98,8 +100,8 @@ export const GuideBuilderView = ({
       <div className={columns()}>
         <GuideSidebar
           guide={guide}
-          chosenId={chosen.id}
-          onChoose={choose}
+          target={target}
+          choice={{ chosenId: chosen.id, onChoose: choose }}
           titleField={
             <GuideSidebarTitle
               value={isString(sidebarTitle) ? sidebarTitle : ''}

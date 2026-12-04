@@ -6800,7 +6800,14 @@
     "fullWidth": "Ancho completo para {title}",
     "fullWidthHint": "Oculta la barra lateral y las migas de pan en esta página.",
     "setOnLanguage": "Se define en la página en {language}.",
-    "translationsFailed": "No se pudo cambiar en las páginas de los otros idiomas. Vuelve a cambiarlo para intentarlo de nuevo."
+    "translationsFailed": "No se pudo cambiar en las páginas de los otros idiomas. Vuelve a cambiarlo para intentarlo de nuevo.",
+    "sidebarHint": "Escribe para añadir; arrastra para reordenar o mover entre capítulos.",
+    "addPageTo": "Añadir una página a {title}",
+    "addChapter": "Añadir un capítulo",
+    "addHint": "Enter la añade como borrador. Pega una lista para añadir varias.",
+    "newPageIn": "Nueva página en {title}",
+    "newChapter": "Nuevo capítulo",
+    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez."
   },
   "postEditor": {
     "editPost": "Editar entrada",
