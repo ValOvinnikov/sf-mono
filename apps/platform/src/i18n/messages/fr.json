@@ -2878,7 +2878,7 @@
     "title": "Utilisation",
     "description": "Ce que comprend votre offre et ce qui est utilisé.",
     "labels": {
-      "TAKEAWAYS": "Points clés IA ce mois-ci",
+      "AI_ASSISTS": "Assistances IA ce mois-ci",
       "EMAILS": "E-mails envoyés ce mois-ci",
       "SEATS": "Places de l'équipe",
       "LANGUAGES": "Langues supplémentaires",
@@ -2898,10 +2898,10 @@
       "plansLink": "Voir ce que comprend chaque offre"
     },
     "notes": {
-      "TAKEAWAYS": {
+      "AI_ASSISTS": {
         "UNDER": "Réinitialisation le {date}",
         "NEAR": "{percent} % utilisés — il en reste {left, number}<separator>·</separator><reset>Réinitialisation le {date}</reset>",
-        "FULL": "Tout est utilisé. Les nouveaux articles n'auront pas de points clés avant le {date}."
+        "FULL": "Tout est utilisé. Les assistances IA reprennent le {date}."
       },
       "EMAILS": {
         "UNDER": "Réinitialisation le {date}",

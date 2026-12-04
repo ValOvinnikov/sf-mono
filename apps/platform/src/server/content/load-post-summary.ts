@@ -54,7 +54,7 @@ const publicationOf = (
 };
 
 export const loadPostSummary = async (
-  { id, entitlements: { takeawaysPerMonth } }: TPlatformTenant,
+  { id, entitlements: { aiAssistsPerMonth } }: TPlatformTenant,
   postId: string,
 ): Promise<TPostSummaryRead> => {
   const [draft, published, used] = await Promise.all([
@@ -64,7 +64,7 @@ export const loadPostSummary = async (
       postId,
       CONTENT_COPY.PUBLISHED,
     ),
-    queries.takeawayGenerations.countTakeawayGenerationsThisMonth(id),
+    queries.aiAssists.countAiAssistsThisMonth(id),
   ]);
   const takeaways = readStoredTakeaways(draft?.document);
   const summary = takeaways?.summary ?? [];
@@ -79,8 +79,8 @@ export const loadPostSummary = async (
       generatedAt !== readStoredTakeaways(published?.document)?.generatedAt,
     publication: publicationOf(published?.document),
     allowance: {
-      left: Math.max(takeawaysPerMonth - used, 0),
-      total: takeawaysPerMonth,
+      left: Math.max(aiAssistsPerMonth - used, 0),
+      total: aiAssistsPerMonth,
     },
   };
 };

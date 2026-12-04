@@ -1,5 +1,6 @@
 export * from './admin-invites';
 export * from './admins';
+export * from './ai-assist-counts';
 export * from './audit-events';
 export * from './auth';
 export * from './blocked-signup-identities';
@@ -24,7 +25,6 @@ export * from './site-config-enums';
 export * from './stripe-catalogue';
 export * from './stripe-webhook-events';
 export * from './subscribers';
-export * from './takeaway-generation-counts';
 export * from './tenant-analytics';
 export * from './tenant-domains';
 export * from './tenant-entitlement-grants';

@@ -44,7 +44,7 @@ export const meterSources = (
 ): TUsageMeterSource[] => {
   const { id, entitlements, grantedEntitlements, contentSource } = tenant;
   const {
-    takeawaysPerMonth,
+    aiAssistsPerMonth,
     seats,
     capabilities,
     localeLimit,
@@ -53,14 +53,14 @@ export const meterSources = (
 
   return [
     {
-      meter: USAGE_METER.TAKEAWAYS,
+      meter: USAGE_METER.AI_ASSISTS,
       isMonthly: true,
       href: undefined,
       grant: undefined,
       read: () =>
         countedMeter(
-          queries.takeawayGenerations.countTakeawayGenerationsThisMonth(id),
-          takeawaysPerMonth,
+          queries.aiAssists.countAiAssistsThisMonth(id),
+          aiAssistsPerMonth,
         ),
     },
     ...(capabilities.includes(CAPABILITY.NEWSLETTER)
