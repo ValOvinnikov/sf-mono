@@ -6889,7 +6889,7 @@
     "movingHere": "Mover aquí",
     "showChildren": "Mostrar las subpáginas de {title}",
     "hideChildren": "Ocultar las subpáginas de {title}",
-    "note": "Inicio, Blog, Temas, Etiquetas y las páginas legales existen una vez por idioma y no se pueden añadir ni eliminar. Arrastra una subpágina para reordenarla o moverla bajo otra página.",
+    "note": "Inicio, Blog, Temas, Etiquetas y las páginas legales existen una vez por idioma y no se pueden añadir ni eliminar. Arrastra una subpágina para reordenarla, moverla bajo la página de arriba o subirla un nivel. Para ponerla bajo cualquier otra página, elige su página superior.",
     "movedUnder": "{title} movida bajo {parent}.",
     "movedToTopLevel": "{title} movida al nivel superior.",
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",

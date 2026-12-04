@@ -6889,7 +6889,7 @@
     "movingHere": "Hierheen verplaatsen",
     "showChildren": "Subpagina’s van {title} tonen",
     "hideChildren": "Subpagina’s van {title} verbergen",
-    "note": "Home, Blog, Onderwerpen, Tags en de juridische pagina’s bestaan één keer per taal en kunnen niet worden toegevoegd of verwijderd. Sleep een subpagina om de volgorde te wijzigen of haar onder een andere pagina te plaatsen.",
+    "note": "Home, Blog, Onderwerpen, Tags en de juridische pagina’s bestaan één keer per taal en kunnen niet worden toegevoegd of verwijderd. Sleep een subpagina om de volgorde te wijzigen, haar onder de pagina erboven te plaatsen of een niveau hoger te zetten. Kies de bovenliggende pagina om haar onder een andere pagina te plaatsen.",
     "movedUnder": "{title} verplaatst onder {parent}.",
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",

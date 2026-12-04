@@ -1,16 +1,21 @@
-import { mockPageTreeRow } from '@platform/testing/content-editor/page-tree-fixtures';
+import {
+  MOCK_TITLE_CAPITAL_SECOND,
+  MOCK_TITLE_LOWERCASE_FIRST,
+  MOCK_TITLE_THIRD,
+  mockPageTreeRow,
+} from '@platform/testing/content-editor/page-tree-fixtures';
 import {
   movePageUnder,
   reorderPageSiblings,
 } from '@platform/utils/page-tree-edit/page-tree-edit';
 
-const MOCK_FIRST_CHILD = mockPageTreeRow({ title: 'Beta' });
+const MOCK_FIRST_CHILD = mockPageTreeRow({ title: MOCK_TITLE_CAPITAL_SECOND });
 const MOCK_SECOND_CHILD = mockPageTreeRow();
 const MOCK_PARENT = mockPageTreeRow({
-  title: 'alpha',
+  title: MOCK_TITLE_LOWERCASE_FIRST,
   children: [MOCK_FIRST_CHILD, MOCK_SECOND_CHILD],
 });
-const MOCK_SIBLING = mockPageTreeRow({ title: 'Gamma' });
+const MOCK_SIBLING = mockPageTreeRow({ title: MOCK_TITLE_THIRD });
 const MOCK_FOREST = [MOCK_PARENT, MOCK_SIBLING];
 
 const ids = (rows: readonly { id: string }[]) => rows.map(({ id }) => id);

@@ -1,5 +1,8 @@
 import {
   MOCK_CONTENT_LANGUAGES,
+  MOCK_TITLE_CAPITAL_SECOND,
+  MOCK_TITLE_LOWERCASE_FIRST,
+  MOCK_TITLE_THIRD,
   mockPageHref,
   mockPageListRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -10,8 +13,8 @@ import { sortBy } from 'remeda';
 const { NL } = LOCALE_ISO_CODES;
 
 const MOCK_TOPIC_INDEX = mockPageListRow({ type: 'page_topicIndex' });
-const MOCK_TITLE_A = 'alpha';
-const MOCK_TITLE_B = 'Beta';
+const MOCK_TITLE_A = MOCK_TITLE_LOWERCASE_FIRST;
+const MOCK_TITLE_B = MOCK_TITLE_CAPITAL_SECOND;
 const MOCK_RANK_FIRST = '0|a';
 const MOCK_RANK_SECOND = '0|b';
 
@@ -26,7 +29,7 @@ const MOCK_TOPIC_A = mockPageListRow({
 const MOCK_COOKIES = mockPageListRow({ type: 'page_cookieStatement' });
 const MOCK_PARENT = mockPageListRow({
   slug: 'about',
-  title: 'Gamma',
+  title: MOCK_TITLE_THIRD,
   orderRank: MOCK_RANK_FIRST,
 });
 const MOCK_RANKED = mockPageListRow({

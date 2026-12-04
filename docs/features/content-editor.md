@@ -411,7 +411,9 @@ has no grip and no Move up or Move down; it becomes a sub-page from its
 above it with the right arrow while held, or by dragging it 32px to the right
 over that sibling ("Moving here"), and out to its grandparent with the left
 arrow or a drag to the left; moved out to the top level, it lands at its place
-by title. The tree updates at once and the change is announced; a refused
+by title. Dragging never moves a page under a different top-level page, and a
+top-level row is not a drop target: any other placement is set with the page's
+"Parent page" field. The tree updates at once and the change is announced; a refused
 save puts it back and shows a toast.
 
 - `reorderSectionPagesAction` ranks the sub-pages of one parent through

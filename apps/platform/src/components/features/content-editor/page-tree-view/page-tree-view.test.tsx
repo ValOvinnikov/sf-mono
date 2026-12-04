@@ -272,15 +272,25 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
   });
 
-  it('offers no reordering or new page on an archived site', () => {
-    setup({ target: mockPageTreeViewTarget({ isArchived: true }) });
+  it('offers no reordering or new page on an archived site', async () => {
+    setup({
+      target: mockPageTreeViewTarget({ isArchived: true }),
+      tree: { site: [], added: [MOCK_SECTION], legal: [] },
+    });
+    await user.click(
+      button(t('showChildren', { title: MOCK_ADDED_PAGE_TITLE })),
+    );
 
     const grip = screen.queryByRole('button', {
-      name: tRows('reorder', { title: MOCK_ADDED_PAGE_TITLE }),
+      name: tRows('reorder', { title: MOCK_SUB_PAGE_TITLE }),
+    });
+    const moveDown = screen.queryByRole('button', {
+      name: tRows('moveDown', { title: MOCK_SUB_PAGE_TITLE }),
     });
     const newPage = screen.queryByRole('button', { name: MOCK_NEW_PAGE });
 
     expect(grip).not.toBeInTheDocument();
+    expect(moveDown).not.toBeInTheDocument();
     expect(newPage).not.toBeInTheDocument();
   });
 
