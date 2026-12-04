@@ -6,6 +6,7 @@ export type TExternalLinkProps = IWithClassName & {
   href: string;
   children?: ReactNode;
   ariaLabel?: string;
+  ariaDescribedBy?: string;
   title?: string;
 };
 
@@ -14,6 +15,7 @@ export const ExternalLink = ({
   children,
   className,
   ariaLabel,
+  ariaDescribedBy,
   title,
 }: TExternalLinkProps) => (
   <a
@@ -22,6 +24,7 @@ export const ExternalLink = ({
     rel="noopener noreferrer"
     className={className}
     aria-label={ariaLabel}
+    aria-describedby={ariaDescribedBy}
     title={title}
   >
     {children} <NewTabHint />

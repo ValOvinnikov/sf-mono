@@ -8,12 +8,17 @@ import {
 } from '@platform/utils/content-field-reveal/content-field-reveal';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { toContentPathKey } from '@platform/utils/content-path/content-path';
-import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
+import { contentProblemLanguage } from '@platform/utils/content-problem-language/content-problem-language';
+import {
+  CONTENT_TYPE_KIND,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import {
   findContentType,
   type TContentPath,
   type TContentProblem,
 } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
 import {
@@ -26,6 +31,7 @@ export type TPublishProblemLink = {
   label: string;
   message: string;
   path: TContentPath;
+  language: TMaybeUndefined<TLocaleIsoCode>;
 };
 
 export const usePublishProblemLinks = (
@@ -35,6 +41,7 @@ export const usePublishProblemLinks = (
   const tPublish = useTranslations('contentEditor.publish');
   const {
     document,
+    context,
     references: { documents },
   } = useContentDocumentForm();
   const type = findContentType(document._type);
@@ -58,6 +65,7 @@ export const usePublishProblemLinks = (
       }),
       message: contentProblemMessage(t, copyKey, problem),
       path,
+      language: contentProblemLanguage({}, problem, context.defaultLanguage),
     };
   };
 
@@ -89,6 +97,11 @@ export const usePublishProblemLinks = (
         : cardTitle,
       message: contentProblemMessage(t, copyKey, problem),
       path,
+      language: contentProblemLanguage(
+        document,
+        problem,
+        context.defaultLanguage,
+      ),
     };
   });
 };

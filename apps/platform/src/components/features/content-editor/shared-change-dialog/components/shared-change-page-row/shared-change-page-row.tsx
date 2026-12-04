@@ -1,6 +1,7 @@
 'use client';
 
-import { TextLink } from '@platform/components/shared/text-link';
+import { ExternalLink } from '@platform/components/shared/external-link';
+import { textLinkVariants } from '@platform/components/shared/text-link/text-link-variants';
 import { usePathname } from '@platform/i18n/navigation';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import {
@@ -35,13 +36,13 @@ export const SharedChangePageRow = ({
         {title ?? untitledContentTitle(tEditor, tModel, type)}
       </span>
       {section && (
-        <TextLink
+        <ExternalLink
           href={contentEditorHref(sectionPath, section, id)}
-          isNewTab={true}
+          className={textLinkVariants()}
           ariaDescribedBy={titleId}
         >
           {t('view')}
-        </TextLink>
+        </ExternalLink>
       )}
     </li>
   );

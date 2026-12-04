@@ -5,9 +5,11 @@ import {
   type TContentDraftSaveRefusal,
 } from '@platform/constants/content-draft-save';
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { GUIDE_SWITCH_FIELDS } from '@platform/constants/guide';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
 import { guideSettingValue } from '@platform/utils/guide-setting/guide-setting';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
@@ -65,8 +67,11 @@ export const matchGuideSettingAction = async (
     return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   }
 
-  const { tenant, membership } = editor;
+  const { tenant, membership, viewer } = editor;
   if (tenant.isArchived) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
+  if (!canTakeContentAction(viewer, ADDED_PAGE_TYPE, CONTENT_ACTION.EDIT)) {
+    return refuse(CONTENT_DRAFT_SAVE_REFUSAL.OWNER_ONLY);
+  }
 
   try {
     const translations =

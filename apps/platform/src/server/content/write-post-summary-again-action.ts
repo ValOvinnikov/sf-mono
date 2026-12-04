@@ -1,6 +1,7 @@
 'use server';
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import {
   POST_PUBLICATION,
   POST_SUMMARY_REFUSAL,
@@ -9,6 +10,7 @@ import {
 } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { postToWebApp } from '@platform/server/web-request/post-to-web-app';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -19,6 +21,7 @@ import {
   HTTP_STATUS,
   type TActionResult,
 } from '@shinefold/config';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
@@ -91,8 +94,11 @@ export const writePostSummaryAgainAction = async (
   const parsed = writeAgainInputSchema.safeParse({ tenantId, postId });
   if (!parsed.success) return refusedOutcome(POST_SUMMARY_REFUSAL.NOT_FOUND);
 
-  const { tenant } = await requireContentEditor(parsed.data.tenantId);
+  const { tenant, viewer } = await requireContentEditor(parsed.data.tenantId);
   if (tenant.isArchived) return refusedOutcome(POST_SUMMARY_REFUSAL.ARCHIVED);
+  if (!canTakeContentAction(viewer, POST_PAGE_TYPE, CONTENT_ACTION.EDIT)) {
+    return refusedOutcome(POST_SUMMARY_REFUSAL.OWNER_ONLY);
+  }
 
   try {
     const refusal = refusalOf(await loadPostSummary(tenant, postId));

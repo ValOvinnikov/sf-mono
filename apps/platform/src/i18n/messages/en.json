@@ -3163,6 +3163,7 @@
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
+        "count": "{count, plural, one {# topic} other {# topics}}",
         "newAction": "New topic",
         "empty": "No topics yet.",
         "noMatches": "No topics match “{search}”.",
@@ -3171,6 +3172,7 @@
       "tags": {
         "name": "Tags",
         "description": "Label posts with keywords.",
+        "count": "{count, plural, one {# tag} other {# tags}}",
         "newAction": "New tag",
         "empty": "No tags yet.",
         "noMatches": "No tags match “{search}”.",
@@ -3179,6 +3181,7 @@
       "people": {
         "name": "People",
         "description": "Authors and team members.",
+        "count": "{count, plural, one {# person} other {# people}}",
         "newAction": "New person",
         "empty": "No people yet.",
         "noMatches": "No people match “{search}”.",
@@ -3187,6 +3190,7 @@
       "reusable-blocks": {
         "name": "Reusable blocks",
         "description": "FAQ entries, testimonials and features used by modules.",
+        "count": "{count, plural, one {# block} other {# blocks}}",
         "newAction": "New block",
         "empty": "No reusable blocks yet.",
         "noMatches": "No reusable blocks match “{search}”.",
@@ -3195,6 +3199,7 @@
       "links": {
         "name": "Links",
         "description": "Saved links used in menus and buttons.",
+        "count": "{count, plural, one {# link} other {# links}}",
         "newAction": "New link",
         "empty": "No links yet.",
         "noMatches": "No links match “{search}”.",
@@ -3203,6 +3208,7 @@
       "redirects": {
         "name": "Redirects",
         "description": "Old addresses and where they send readers.",
+        "count": "{count, plural, one {# redirect} other {# redirects}}",
         "newAction": "New redirect",
         "empty": "No redirects yet.",
         "noMatches": "No redirects match “{search}”.",
@@ -3214,7 +3220,8 @@
       },
       "trash": {
         "name": "Trash",
-        "description": "Deleted items, kept for 30 days."
+        "description": "Deleted items, kept for 30 days.",
+        "count": "{count, plural, one {# item} other {# items}}"
       }
     },
     "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {typeInSentence}}}",
@@ -3565,7 +3572,8 @@
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
+      "OWNER_ONLY": "Only the site owner can do this."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -3674,6 +3682,11 @@
       "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>not translated yet</link>",
+      "missingInLinkLabel": "{language}: not translated yet, {field}",
+      "fallback": "Not translated yet. Readers see the {defaultLanguage} text: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3716,7 +3729,8 @@
     "refusal": {
       "NOT_FOUND": "This section can’t be added here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "LOCKED": "Your site can’t use this kind of section right now."
+      "LOCKED": "Your site can’t use this kind of section right now.",
+      "OWNER_ONLY": "Only the site owner can do this."
     }
   },
   "pageEditor": {
@@ -6978,7 +6992,8 @@
     "switcherLabel": "Language: {language}",
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
-    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "fieldsNotTranslated": "{count, plural, one {# field not translated} other {# fields not translated}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

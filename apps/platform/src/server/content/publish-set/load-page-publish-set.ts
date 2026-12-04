@@ -71,7 +71,12 @@ export const loadPagePublishSet = async (
 
   const set = await gatherPublishSet({
     tenant,
-    root: { id: documentId, revision, document: entry.document },
+    root: {
+      id: documentId,
+      revision,
+      document: entry.document,
+      stored: { revision: entry.revision, updatedAt: entry.updatedAt },
+    },
     members: sectionMembers(entry.document),
     memberTypes: inPlaceTypesOf(CONTENT_SECTION.PAGES),
     memberRevisions,

@@ -6,6 +6,7 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
+import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents';
 import { z } from 'zod';
 
 export const publishSetInputSchema = z.object({
@@ -20,6 +21,7 @@ export type TPublishSetDocument = {
   id: string;
   revision: number;
   document: TContentDocument;
+  stored: Pick<TContentDocumentEntry, 'revision' | 'updatedAt'>;
 };
 
 export type TPublishSetMember = TPublishSetDocument &

@@ -58,6 +58,7 @@ export const gatherPublishSet = async ({
           ...member,
           document: draft.document,
           revision: memberRevisions[member.id] ?? draft.revision,
+          stored: { revision: draft.revision, updatedAt: draft.updatedAt },
           title: contentTitleText(row.title, tenant.locale),
         },
       ];

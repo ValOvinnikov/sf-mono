@@ -3163,6 +3163,7 @@
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
+        "count": "{count, plural, one {# Thema} other {# Themen}}",
         "newAction": "Neues Thema",
         "empty": "Noch keine Themen.",
         "noMatches": "Keine Themen passen zu „{search}“.",
@@ -3171,6 +3172,7 @@
       "tags": {
         "name": "Schlagwörter",
         "description": "Beiträge mit Schlagwörtern versehen.",
+        "count": "{count, plural, one {# Schlagwort} other {# Schlagwörter}}",
         "newAction": "Neues Schlagwort",
         "empty": "Noch keine Schlagwörter.",
         "noMatches": "Keine Schlagwörter passen zu „{search}“.",
@@ -3179,6 +3181,7 @@
       "people": {
         "name": "Personen",
         "description": "Autorinnen, Autoren und Teammitglieder.",
+        "count": "{count, plural, one {# Person} other {# Personen}}",
         "newAction": "Neue Person",
         "empty": "Noch keine Personen.",
         "noMatches": "Keine Personen passen zu „{search}“.",
@@ -3187,6 +3190,7 @@
       "reusable-blocks": {
         "name": "Wiederverwendbare Blöcke",
         "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden.",
+        "count": "{count, plural, one {# Block} other {# Blöcke}}",
         "newAction": "Neuer Baustein",
         "empty": "Noch keine wiederverwendbaren Bausteine.",
         "noMatches": "Keine Bausteine passen zu „{search}“.",
@@ -3195,6 +3199,7 @@
       "links": {
         "name": "Links",
         "description": "Gespeicherte Links für Menüs und Schaltflächen.",
+        "count": "{count, plural, one {# Link} other {# Links}}",
         "newAction": "Neuer Link",
         "empty": "Noch keine Links.",
         "noMatches": "Keine Links passen zu „{search}“.",
@@ -3203,6 +3208,7 @@
       "redirects": {
         "name": "Weiterleitungen",
         "description": "Alte Adressen und wohin sie Leser schicken.",
+        "count": "{count, plural, one {# Weiterleitung} other {# Weiterleitungen}}",
         "newAction": "Neue Weiterleitung",
         "empty": "Noch keine Weiterleitungen.",
         "noMatches": "Keine Weiterleitungen passen zu „{search}“.",
@@ -3214,7 +3220,8 @@
       },
       "trash": {
         "name": "Papierkorb",
-        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt."
+        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt.",
+        "count": "{count, plural, one {# Eintrag} other {# Einträge}}"
       }
     },
     "untitled": "{typeName, select, page_post {Beitrag ohne Titel} other {{type} ohne Titel}}",
@@ -3565,7 +3572,8 @@
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
-      "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden."
+      "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden.",
+      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
     },
     "kinds": {
       "block_faq": "FAQ-Eintrag",
@@ -3674,6 +3682,11 @@
       "loadFailed": "Die Liste konnte nicht geladen werden. Schließen und erneut versuchen.",
       "deleted": "Das verknüpfte Element ({type}) wurde gelöscht",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>noch nicht übersetzt</link>",
+      "missingInLinkLabel": "{language}: noch nicht übersetzt, {field}",
+      "fallback": "Noch nicht übersetzt. Leser sehen den Text auf {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3716,7 +3729,8 @@
     "refusal": {
       "NOT_FOUND": "Dieser Abschnitt kann hier nicht hinzugefügt werden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
-      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden."
+      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden.",
+      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
     }
   },
   "pageEditor": {
@@ -6978,7 +6992,8 @@
     "switcherLabel": "Sprache: {language}",
     "defaultLanguage": "Standardsprache",
     "keptTitle": "{language} ist in Ihrem Tarif nicht live",
-    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst."
+    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst.",
+    "fieldsNotTranslated": "{count, plural, one {# Feld nicht übersetzt} other {# Felder nicht übersetzt}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

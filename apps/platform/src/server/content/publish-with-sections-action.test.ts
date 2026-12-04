@@ -32,6 +32,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   MODULES_FIELD,
@@ -50,6 +51,13 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock(
+  '@platform/utils/content-permissions/content-permissions',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    canTakeContentAction: vi.fn(),
+  }),
+);
 vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
   ...(await importOriginal()),
   validateContentDocument: vi.fn(),
@@ -90,6 +98,7 @@ describe(publishWithSectionsAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
+    vi.mocked(canTakeContentAction).mockReturnValue(true);
     arrangePublishSetQueries();
   });
 
@@ -259,6 +268,35 @@ describe(publishWithSectionsAction, () => {
         documentId: MOCK_SECTION_ID,
       },
     });
+  });
+
+  it('refuses, writing nothing, when the viewer may not publish a section', async () => {
+    vi.mocked(canTakeContentAction).mockImplementation(
+      (_viewer, type) => type !== MOCK_SECTION_DOCUMENT._type,
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY,
+    });
+    expect(publishContentDocuments).not.toHaveBeenCalled();
+  });
+
+  it('leaves a section that changed elsewhere to the write to refuse', async () => {
+    vi.mocked(validateContentDocument).mockReturnValue([
+      mockContentProblem([TITLE_FIELD]),
+    ]);
+    vi.mocked(validateContentDocument).mockReturnValueOnce([]);
+
+    await publishWithSectionsAction(
+      MOCK_TENANT_ID,
+      MOCK_CONTENT_DOCUMENT_ID,
+      mockPublishSetInput({
+        memberRevisions: { [MOCK_SECTION_ID]: MOCK_SECTION_REVISION + 1 },
+      }),
+    );
+
+    expect(publishContentDocuments).toHaveBeenCalledOnce();
   });
 
   it('refuses on an archived site', async () => {

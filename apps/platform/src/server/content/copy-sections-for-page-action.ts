@@ -8,6 +8,7 @@ import { findSharedChanges } from './publish-set/find-shared-changes';
 import {
   documentSetProblems,
   publishDocumentSet,
+  staleDocumentRefusal,
 } from './publish-set/publish-document-set';
 import type {
   TPublishSetInput,
@@ -28,6 +29,8 @@ export const copySectionsForPageAction = async (
       if (hasLength(problems)) {
         return { outcome: ACTION_OUTCOME.INVALID, problems };
       }
+      const stale = staleDocumentRefusal(set);
+      if (stale) return stale;
 
       const sharedChanges = await findSharedChanges({ tenant, set });
       const copied = await copySharedMembers({

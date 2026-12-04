@@ -44,12 +44,12 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   actions: TEditorDocumentActions & {
     revert: TDocumentRevertActions;
     duplicate?: TDocumentDuplicate;
+    publishSet?: TPublishSetActions;
   };
   setup: TContentDocumentSetup;
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
-  publishSet?: TPublishSetActions;
 };
 
 export const ContentEditorView = ({
@@ -62,7 +62,6 @@ export const ContentEditorView = ({
     preview,
   },
   hasPreviewPane = false,
-  publishSet,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
@@ -84,7 +83,7 @@ export const ContentEditorView = ({
       readOnlyNoticeId={readOnlyNoticeId}
       listHref={listHref}
     >
-      <PublishSetContext value={publishSet}>
+      <PublishSetContext value={actions.publishSet}>
         <PageStack className={root()}>
           <BackLink href={listHref}>{backLabel}</BackLink>
           <PageHeader

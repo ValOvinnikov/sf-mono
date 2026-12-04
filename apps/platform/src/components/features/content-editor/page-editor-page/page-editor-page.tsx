@@ -59,9 +59,12 @@ export const PageEditorPage = async ({
       {...viewProps}
       setup={{ ...setup, site: { ...setup.site, ...pageSite } }}
       hasPreviewPane={true}
-      publishSet={{
-        publish: publishWithSectionsAction.bind(null, id, documentId),
-        copyForThisPage: copySectionsForPageAction.bind(null, id, documentId),
+      actions={{
+        ...viewProps.actions,
+        publishSet: {
+          publish: publishWithSectionsAction.bind(null, id, documentId),
+          copyForThisPage: copySectionsForPageAction.bind(null, id, documentId),
+        },
       }}
     >
       <PageEditorView

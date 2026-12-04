@@ -1,19 +1,20 @@
-import type { TPublishSetInput } from '@platform/server/content/publish-set/publish-set-types';
+import type {
+  TPublishSetActions,
+  TPublishSetInput,
+} from '@platform/server/content/publish-set/publish-set-types';
 import {
-  MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
   mockCtaModuleDocument,
   mockLandingPageDocument,
   mockModuleMember,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import {
-  mockPageId,
-  mockPageListRow,
-} from '@platform/testing/content-editor/page-tree-fixtures';
+import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
+import { ACTION_OUTCOME } from '@shinefold/config';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import type { TContentDocumentUses } from '@shinefold/db/queries/content-documents';
@@ -37,6 +38,17 @@ export const MOCK_SECTION_PAGE = mockLandingPageDocument({
 export const MOCK_SECTION_DOCUMENT = mockCtaModuleDocument({
   _id: MOCK_SECTION_ID,
   title: MOCK_SECTION_TITLE,
+});
+
+const publishedSet = async ({ revision }: TPublishSetInput) => ({
+  outcome: ACTION_OUTCOME.SUCCESS,
+  revision: revision + 1,
+  published: [],
+});
+
+export const mockPublishSetActions = () => ({
+  publish: vi.fn<TPublishSetActions['publish']>(publishedSet),
+  copyForThisPage: vi.fn<TPublishSetActions['copyForThisPage']>(publishedSet),
 });
 
 export const mockPublishSetInput = (
@@ -69,28 +81,18 @@ export const arrangePublishSetQueries = ({
       revision: MOCK_SECTION_REVISION,
     }),
   ]);
-  contentDocuments.listContentDocumentRows.mockResolvedValue(
-    [
-      {
-        ...mockPageListRow({ id: MOCK_CONTENT_DOCUMENT_ID }),
-        hasDraft: hasPageDraft,
-      },
-      {
-        ...mockPageListRow({
-          id: MOCK_SECTION_ID,
-          type: MOCK_CTA_MODULE_TYPE,
-          title: MOCK_SECTION_TITLE,
-        }),
-        hasDraft: hasSectionDraft,
-      },
-    ].map((row) => ({
-      ...row,
-      createdAt: row.updatedAt,
-      updatedByName: undefined,
-      values: undefined,
-      missingLanguages: undefined,
-    })),
-  );
+  contentDocuments.listContentDocumentRows.mockResolvedValue([
+    mockContentListRow({
+      type: MOCK_SECTION_PAGE._type,
+      hasDraft: hasPageDraft,
+    }),
+    mockContentListRow({
+      id: MOCK_SECTION_ID,
+      type: MOCK_CTA_MODULE_TYPE,
+      title: MOCK_SECTION_TITLE,
+      hasDraft: hasSectionDraft,
+    }),
+  ]);
   contentDocuments.listContentDocumentUses.mockResolvedValue(uses);
   contentDocuments.listContentDocumentTranslations.mockResolvedValue([]);
   contentDocuments.publishContentDocuments.mockImplementation(

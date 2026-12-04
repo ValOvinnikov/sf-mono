@@ -1,5 +1,6 @@
 'use server';
 
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { DOCUMENT_IN_USE_ACTION } from '@platform/constants/content-revert';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import {
@@ -38,7 +39,7 @@ export const moveContentDocumentToTrashAction = async (
   });
   if (!access.isAdmitted) return access.refusal;
 
-  const { tenant, membership } = access.context;
+  const { tenant, membership, viewer } = access.context;
 
   return runContentTrashWrite({
     failureEvent: CONTENT_TRASH_LOG.MOVE_FAILED,
@@ -52,6 +53,7 @@ export const moveContentDocumentToTrashAction = async (
       const typeRefusal = documentTypeRefusal(
         CONTENT_SECTION_EDITORS[section].types,
         entry?.document._type,
+        { viewer, action: CONTENT_ACTION.MOVE_TO_TRASH },
       );
       if (typeRefusal) return contentTrashRefusal(typeRefusal);
 

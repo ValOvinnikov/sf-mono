@@ -5,7 +5,9 @@ import {
   type TContentDraftSaveRefusal,
 } from '@platform/constants/content-draft-save';
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import {
@@ -56,7 +58,7 @@ export const movePageAction = async (
     return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
   }
 
-  const { tenant, membership } = await requireContentEditor(
+  const { tenant, membership, viewer } = await requireContentEditor(
     parsedTenantId.data,
   );
   if (tenant.isArchived) {
@@ -77,6 +79,11 @@ export const movePageAction = async (
     const page = findPageRow(forest, pageId);
     if (!entry || !page || !canPlaceUnder(forest, pageId, parentId)) {
       return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+    }
+    if (
+      !canTakeContentAction(viewer, entry.document._type, CONTENT_ACTION.EDIT)
+    ) {
+      return refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.OWNER_ONLY);
     }
 
     const saved = await queries.contentDocuments.saveContentDocumentDraft(

@@ -1,3 +1,4 @@
+import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -16,6 +17,7 @@ import {
   MOCK_SECTION_TITLE,
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
@@ -58,6 +60,7 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
+const t = makeEnTranslator('contentEditor.publish');
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
 const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const MOCK_COPY_REVISION = MOCK_SECTION_REVISION + MOCK_CONTENT_REVISION;
@@ -114,7 +117,7 @@ describe(copySectionsForPageAction, () => {
       expect(copiedModule()).toEqual({
         ...MOCK_SECTION_DOCUMENT,
         _id: expect.not.stringMatching(MOCK_SECTION_ID),
-        [TITLE_FIELD]: `${MOCK_SECTION_TITLE} (copy)`,
+        [TITLE_FIELD]: t('copyTitle', { title: MOCK_SECTION_TITLE }),
       });
     });
 
@@ -151,6 +154,23 @@ describe(copySectionsForPageAction, () => {
 
     await expect(copy()).resolves.toMatchObject({
       outcome: ACTION_OUTCOME.INVALID,
+    });
+    expect(copyModulesForPage).not.toHaveBeenCalled();
+  });
+
+  it('copies nothing when a section changed since the editor read it', async () => {
+    await expect(
+      copySectionsForPageAction(
+        MOCK_TENANT_ID,
+        MOCK_CONTENT_DOCUMENT_ID,
+        mockPublishSetInput({
+          memberRevisions: { [MOCK_SECTION_ID]: MOCK_SECTION_REVISION + 1 },
+        }),
+      ),
+    ).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
+      values: { revision: MOCK_SECTION_REVISION, documentId: MOCK_SECTION_ID },
     });
     expect(copyModulesForPage).not.toHaveBeenCalled();
   });

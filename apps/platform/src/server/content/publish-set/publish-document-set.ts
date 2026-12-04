@@ -20,6 +20,7 @@ import { isDefined } from 'remeda';
 
 import type {
   TPublishDocumentSet,
+  TPublishSetDocument,
   TPublishSetResult,
 } from './publish-set-types';
 
@@ -35,19 +36,39 @@ type TDocumentSetPublish = {
   checks?: readonly TPublishSetCheck[];
 };
 
+const isCurrent = ({ revision, stored }: TPublishSetDocument) =>
+  revision === stored.revision;
+
 export const documentSetProblems = (
   { root, members }: TPublishDocumentSet,
   context: TContentModelContext,
 ): TContentProblem[] =>
   [
-    ...(root.hasDraft ? validateContentDocument(root.document, context) : []),
-    ...members.flatMap(({ document, prefix }) =>
+    ...(root.hasDraft && isCurrent(root)
+      ? validateContentDocument(root.document, context)
+      : []),
+    ...members.filter(isCurrent).flatMap(({ document, prefix }) =>
       validateContentDocument(document, context).map((problem) => ({
         ...problem,
         path: [...prefix, ...problem.path],
       })),
     ),
   ].filter(isErrorProblem);
+
+export const staleDocumentRefusal = ({
+  root,
+  members,
+}: TPublishDocumentSet): TMaybeUndefined<TPublishSetResult> => {
+  const stale = [root, ...members].find((document) => !isCurrent(document));
+
+  return (
+    stale &&
+    refusedOutcome(CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE, {
+      ...changedElsewhereValues({ ...stale.stored, updatedByName: undefined }),
+      documentId: stale.id,
+    })
+  );
+};
 
 const listedDocuments = ({ root, members }: TPublishDocumentSet) =>
   [...(root.hasDraft ? [root] : []), ...members].map(({ id, revision }) => ({

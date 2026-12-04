@@ -14,6 +14,7 @@ import DashboardContentMorePage from './page';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content/resolve-content-language-state');
+vi.mock('@platform/server/content-editor/load-more-section-counts');
 
 const setup = customRenderAsync(DashboardContentMorePage, {
   searchParams: Promise.resolve({}),

@@ -17,6 +17,9 @@ code:
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
+  - apps/platform/src/utils/localized-field-notes/**
+  - apps/platform/src/utils/untranslated-field-counts/**
+  - apps/platform/src/utils/text-excerpt/**
   - apps/platform/src/server/content-editor/**
   - apps/platform/src/server/content/**
   - apps/platform/src/constants/content-list.ts
@@ -83,8 +86,14 @@ rest of epic #8390.
   each 64px row led by its icon in a 32px `platform-pill-neutral` tile
   (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
   `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
-  "The rest of your site's content, and what you deleted." Per-row item counts
-  are not shown yet.
+  "The rest of your site's content, and what you deleted." Each row but Site
+  details shows, right of its text and before the chevron, how many items its
+  section holds ("6 topics", "2 items"), in 12px `platform-muted`: Topics,
+  Tags, People, Reusable blocks, Links and Redirects count their live
+  (not trashed) documents in one grouped query per page load
+  (`countContentDocumentsByType`), and Trash counts its documents and images
+  as the lists' trash link does (`loadContentTrashCount`); a section with none
+  shows 0.
 - The lists under More (Topics, Tags, People, Reusable blocks, Links,
   Redirects) carry a back link, "← More", above their header, on the
   dashboard and operator routes alike; Pages, Posts and Media do not.
@@ -126,8 +135,14 @@ rest of epic #8390.
 - While a kept language is chosen, a warning sits under the header, announced
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
-- Which documents and values a screen shows for the chosen language is not
-  built yet: every screen still shows the default language.
+- An editor of a shared document or a singleton shows and edits the chosen
+  language's value of every per-language field ([Per-language
+  fields](#per-language-fields)); every other field is shared by all
+  languages. Its switcher describes each other language with a missing value
+  "{count} fields not translated", counted by the content model's
+  `findMissingLocalizedPaths` (`utils/untranslated-field-counts/`). Which
+  documents a list or a page editor shows for the chosen language is not
+  built yet.
 
 ## The list
 
@@ -615,9 +630,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
   module's title and, on the right, its type name, or "Used on {count}
-  pages" in `brand` when other pages use it, draft-or-published, through
-  templates too, leaving out this page and its translations
-  (`load-module-section-uses.ts`). A section with a problem — one outside
+  pages" in `brand` when other pages or posts use it, draft-or-published,
+  through templates too, leaving out this page and its translations and
+  counting a page in several languages once (`load-module-section-uses.ts`,
+  whose holder filter and own-ids step the publish's shared changes reuse). A section with a problem — one outside
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
@@ -820,7 +836,13 @@ publishes a document together with others can pass its own.
   {field}" over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
-- Choosing a problem closes the dialog and calls the form's `revealField`
+- A problem in one language's value (`[…, { _key }, 'value']` on a
+  per-language field) and every problem of the default-language rule
+  (`DEFAULT_LANGUAGE_FILLED`) name a language (`utils/content-problem-language/`).
+  When it is not the form's, choosing the problem closes the dialog and
+  replaces the address with that language and `?field=<path>`, so the
+  editor reopens in it and reveals the field.
+- Choosing any other problem closes the dialog and calls the form's `revealField`
   with the problem's full path. It trims the path to the deepest field the
   form renders (`utils/content-field-reveal/`), so a member of a list
   (`['content', { _key }, 'kind']`) or a field inside a rich-text member
@@ -834,21 +856,25 @@ publishes a document together with others can pass its own.
 ### Publishing a page with its sections
 
 A page's sections are their own module documents, so the page editor hands
-`PublishAction` a publish set (`publishSet` on `ContentEditorView`, read
+`PublishAction` a publish set (`actions.publishSet` on `ContentEditorView`, read
 through `PublishSetContext`): `publishWithSectionsAction` and
 `copySectionsForPageAction` (`server/content/`).
 
 - Publish is pressable while the page or any of its sections has a draft — an
   open section's own status, else its stored one.
 - Pressing it flushes every open section's save as well as the page's and
-  sends each section's revision. Both actions re-check the editor and refuse
-  an archived site, then gather the set (`server/content/publish-set/`): the
+  sends each section's revision; a section that can't save holds the
+  publish. Both actions re-check the editor and refuse an archived site,
+  refuse `OWNER_ONLY` unless the viewer may publish the page and every
+  gathered section (`canTakeContentAction`), then gather the set (`server/content/publish-set/`): the
   page when it has a draft, and each module its own `modules` and `hero`
   refer to that has a draft (`utils/section-members/`), never its template or
   the template's modules. Gathering, validation and the publish are one
   server function, `publishDocumentSet`, which takes the checks to run before
   the write; templates, Navigation, Footer and posts reuse it.
-- Each document is validated with `validateContentDocument`; a section's
+- Each document still at the revision the editor sent is validated with
+  `validateContentDocument` (a stale one is left to the write to refuse); a
+  section's
   problem path is prefixed with the section's place on the page, so
   `PublishProblemsDialog` names it "{section title} · {field}", and choosing
   it opens that section in place at the field (`RevealInPlace`).
@@ -871,12 +897,50 @@ through `PublishSetContext`): `publishWithSectionsAction` and
   document's id; an open section shows it as its own "changed elsewhere".
   Success is "Published.": the badge turns Published and each published
   section's row and open form turn Published at the new revision.
-- "Make a copy for this page" writes, in one statement at the page's revision
+- "Make a copy for this page" first refuses `CHANGED_ELSEWHERE`, writing
+  nothing, when the page or any gathered section moved past the revision the
+  editor sent; otherwise it writes, in one statement at the page's revision
   (`copyModulesForPage`), a new module from each shared module's draft titled
   "{title} (copy)" and the page's draft pointing those sections at the
   copies, keeping their keys; then publishes as above with the copies in
   place. The originals and their drafts are untouched. The editor reloads
   the page and shows "Made a copy for this page and published."
+
+### Per-language fields
+
+- The form's language (`use-form-language.ts`) is the chosen language on a
+  shared document or a singleton, the document's own `language` on a
+  per-language document, and, for a document edited in place inside another
+  (a page's modules), the enclosing form's, so a page's sections follow the
+  page.
+- `ContentField` wraps a `LOCALIZED` field's control in `LocalizedField`
+  (`content-document-form/localized-field/`). The control is keyed by the
+  language, so an editor that keeps its own state (rich text) starts again
+  on a switch, and carries `lang` with the language's BCP 47 tag through
+  `FormField`'s `control.lang` (`TextInput`, `Textarea`, the rich-text
+  editor). Image alt text is the image field's own `alt` subfield, so it is
+  wrapped the same way.
+- Typing into a language with no entry adds
+  `{ _key, _type, language, value }`; clearing a value, or emptying a rich
+  text, removes that language's entry in any language
+  (`utils/localized-field-value/`), because the site shows a stored empty
+  value instead of falling back.
+- Under the control, in `Text variant="meta"` (`utils/localized-field-notes/`;
+  presence is the content model's `hasLocalizedValue`): with the default
+  language chosen and its value present, one line per other offered language
+  missing it, "{language}: not translated yet", the last words a `TextLink`
+  named "{language}: not translated yet, {field}" to the same address with
+  that language and `?field=<path>`; with another language chosen, its value
+  absent and the default's present, "Not translated yet. Readers see the
+  {defaultLanguage} text: {text}", the text cut to 120 characters (rich text
+  as plain text) and marked with the default language's `lang`. A field
+  empty in every language, and a site with one language, show no line. A
+  read-only or locked field shows the lines, and its link only switches the
+  language.
+- The `?field=` reveal is taken only by a form whose document has that field.
+  A field inside a module edited in place on a page links to the page's
+  other language, which is another document, so the field is not focused
+  there.
 
 ### Scheduling a post
 
@@ -1057,8 +1121,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   the fields' values, and a locked or read-only switch leaves them as they
   are. A field whose named type is a module the plan leaves out,
   or whose feature is off, is locked with that reason.
-- A `LOCALIZED` field reads and writes the default language's value, through
-  `useContentField`, which takes the language from the provider.
+- A `LOCALIZED` field reads and writes one language's value, through
+  `useContentField`, which takes the language from the provider
+  ([Per-language fields](#per-language-fields)).
 - `validateContentDocument` runs on every change. A field's problem shows under
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
@@ -1183,7 +1248,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   field, showing every problem under its fields. On a read-only text a card
   shows its summary and no actions. A member with no registry entry stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
-  `LOCALIZED` rich-text field writes its default-language entry as
+  `LOCALIZED` rich-text field writes the form language's entry as
   `internationalizedArray<Type>Value`.
 - The table (`inserts/table/`, `ICONS.TABLE`, "Up to 6 columns") stores the
   generated `Table`: a new one is three columns by three rows with
@@ -1617,6 +1682,22 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   `notFound()`.
 - Both content layouts call the guard, and so does every content page, since
   client-side navigation keeps a layout without re-running it.
+- The guard admits an Editor; what the Editor may then do is
+  `canTakeContentAction(viewer, type, action)`, for create, duplicate, edit,
+  publish, unpublish, discard and move to trash. A viewer who can manage the
+  site (the owner or an operator) may do all of them. An Editor may do none of
+  them on a type of an owner-only section (`OWNER_ONLY_SECTION_TYPES`:
+  templates, navigation, footer, redirects, site details), and may not
+  unpublish or move to trash a type of the Pages section; posts are not in it.
+  It never reads `membership.role` or `viewer.isOwner`.
+- Create (keep mine as a copy included), New sub-page, New guide, a new
+  section from the module picker, duplicate,
+  save draft, the guide setting matched across languages, move page, reorder
+  pages, publish, unpublish, discard, move to
+  trash, save summary and write again ask it after the guard, for the document
+  they write, and refuse with `REFUSED` `OWNER_ONLY` before any other read or
+  write; create and duplicate show "Only the site owner can do this." Restore,
+  the reference candidates and every read ask nothing more.
 - The sidebar shows More only to a viewer the guard admits
   (`canEditContent`), so a reader never sees a link that 404s.
 - `requireDashboardContentEditor()` checks the dashboard's already resolved
@@ -1745,6 +1826,18 @@ deleted forever from Trash. A second test uploads
 person and image for good when it ends, so runs repeat; a run costs two small
 Blob uploads and their deletes. Its shared steps are `e2e/helpers/media.ts`
 and `e2e/helpers/people.ts`.
+
+The flow spec `apps/platform/e2e/post-editor.spec.ts`, run the same way,
+writes a post as the owner: New post, a title, an introduction and a line of
+body, the seeded "Shinefold QA" author and "Getting started" topic (named in
+`e2e/helpers/qa-fixtures.ts`), and "Send to subscribers" switched off so a run
+emails no one, until "Draft saved". Publish shows "Published." and Published in
+Posts, and the site's blog index, reloaded for up to a minute, shows the title.
+A second post dated the next day shows Schedule and becomes Scheduled in Posts;
+its address answers 404 and the blog index does not list it. Each test deletes
+its post for good when it ends, so runs repeat. Its steps are in
+`e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
+and sign-up specs is `e2e/helpers/public-site.ts`.
 
 ## Related
 

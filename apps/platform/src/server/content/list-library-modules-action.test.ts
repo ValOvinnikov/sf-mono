@@ -15,7 +15,10 @@ import {
   MOCK_FAQ_MODULE_TYPE,
   MOCK_PRICING_MODULE_TYPE,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
+import {
+  mockPageId,
+  mockPageListRow,
+} from '@platform/testing/content-editor/page-tree-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockTenant } from '@platform/testing/tenants/mock-tenant';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
@@ -70,7 +73,7 @@ describe(listLibraryModulesAction, () => {
     ]);
     vi.mocked(listModuleUses).mockResolvedValueOnce({
       [MOCK_CTA_ID]: {
-        referrers: [mockContentListRow({ id: MOCK_PAGE_ID })],
+        referrers: [mockPageListRow({ id: MOCK_PAGE_ID })],
         templatePages: [],
       },
     });

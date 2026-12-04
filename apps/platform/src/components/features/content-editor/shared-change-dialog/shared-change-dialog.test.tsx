@@ -1,13 +1,14 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { usePathname } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
-import type { TSharedChange } from '@platform/server/content/publish-set/publish-set-types';
-import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
   MOCK_SECTION_ID,
   MOCK_SECTION_TITLE,
 } from '@platform/testing/content-editor/publish-set-fixtures';
+import {
+  mockSharedChange,
+  mockSharedChangePage,
+} from '@platform/testing/content-editor/shared-change-fixtures';
 import { customRender, screen, waitFor } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
@@ -20,18 +21,9 @@ vi.mock('@platform/i18n/base-navigation');
 const t = makeEnTranslator('contentEditor.publish');
 const PUBLISH = messages.contentEditor.publish;
 const MOCK_DIALOG_TITLE = t('sharedTitle', { count: 2 });
-const MOCK_ABOUT = { id: mockPageId(), type: ADDED_PAGE_TYPE, title: 'About' };
-const MOCK_PRICING = {
-  id: mockPageId(),
-  type: ADDED_PAGE_TYPE,
-  title: 'Pricing',
-};
-const MOCK_CHANGE: TSharedChange = {
-  id: MOCK_SECTION_ID,
-  type: ADDED_PAGE_TYPE,
-  title: MOCK_SECTION_TITLE,
-  pages: [MOCK_ABOUT, MOCK_PRICING],
-};
+const MOCK_ABOUT = mockSharedChangePage();
+const MOCK_PRICING = mockSharedChangePage();
+const MOCK_CHANGE = mockSharedChange({ pages: [MOCK_ABOUT, MOCK_PRICING] });
 const MOCK_CHANGE_LINE = t('sharedUsedOn', { title: MOCK_SECTION_TITLE });
 const MOCK_VIEW_NAME = `${PUBLISH.view} ${messages.externalLink.newTabHint}`;
 

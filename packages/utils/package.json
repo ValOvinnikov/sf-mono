@@ -23,6 +23,7 @@
     "./primitives": "./src/primitives/index.ts",
     "./reading-time": "./src/reading-time/index.ts",
     "./result": "./src/result/index.ts",
+    "./sanitize-href": "./src/sanitize-href/index.ts",
     "./sanity-document-id": "./src/sanity-document-id/index.ts",
     "./shinefold-logo": "./src/shinefold-logo/index.ts",
     "./slug": "./src/slug/index.ts",

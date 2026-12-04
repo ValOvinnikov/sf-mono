@@ -2,6 +2,7 @@ import {
   CONTENT_SECTION,
   type TContentSection,
 } from '@platform/constants/content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { ICONS, type TIconName } from '@shinefold/config';
 
 export const CONTENT_NAV_SECTIONS = [
@@ -20,6 +21,15 @@ export const MORE_CONTENT_SECTIONS = [
   CONTENT_SECTION.SITE_DETAILS,
   CONTENT_SECTION.TRASH,
 ] as const satisfies readonly TContentSection[];
+
+export const MORE_COUNTED_CONTENT_SECTIONS = [
+  CONTENT_SECTION.TOPICS,
+  CONTENT_SECTION.TAGS,
+  CONTENT_SECTION.PEOPLE,
+  CONTENT_SECTION.REUSABLE_BLOCKS,
+  CONTENT_SECTION.LINKS,
+  CONTENT_SECTION.REDIRECTS,
+] as const satisfies readonly TEditableContentSection[];
 
 export const MORE_CONTENT_SECTION_ICONS = {
   [CONTENT_SECTION.TOPICS]: ICONS.HASH,

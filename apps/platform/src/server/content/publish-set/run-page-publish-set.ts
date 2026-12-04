@@ -1,8 +1,10 @@
 import 'server-only';
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -31,7 +33,7 @@ export const runPagePublishSet = async (
   if (!access.isAdmitted) return access.refusal;
 
   const { context: membershipContext, input: admitted } = access;
-  const { tenant, membership } = membershipContext;
+  const { tenant, membership, viewer } = membershipContext;
   try {
     const loaded = await loadPagePublishSet(
       membershipContext,
@@ -39,6 +41,11 @@ export const runPagePublishSet = async (
       admitted,
     );
     if (!loaded) return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
+    const { root, members } = loaded.set;
+    const isPermitted = [root, ...members].every(({ document }) =>
+      canTakeContentAction(viewer, document._type, CONTENT_ACTION.PUBLISH),
+    );
+    if (!isPermitted) return refusedOutcome(CONTENT_PUBLISH_REFUSAL.OWNER_ONLY);
 
     return await run({
       ...loaded,

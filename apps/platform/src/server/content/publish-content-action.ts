@@ -1,13 +1,12 @@
 'use server';
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
-import {
-  CONTENT_PUBLISH_REFUSAL,
-  type TContentPublishRefusal,
-} from '@platform/constants/content-publish';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
+import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -23,7 +22,10 @@ import {
   type TContentRevisionInput,
 } from './admit-content-revision-action';
 import { changedElsewhereValues } from './changed-elsewhere-values';
-import type { TPublishContentResult } from './publish-content-result';
+import type {
+  TPublishContentRefusal,
+  TPublishContentResult,
+} from './publish-content-result';
 import { revalidatePublished } from './revalidate-published';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -33,7 +35,7 @@ export const publishContentAction = async (
   documentId: string,
   input: TContentRevisionInput,
 ): Promise<TPublishContentResult> => {
-  const refuse = (reason: TContentPublishRefusal) => {
+  const refuse = (reason: TPublishContentRefusal) => {
     logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REFUSED, {
       tenantId,
       documentId,
@@ -46,17 +48,27 @@ export const publishContentAction = async (
   if (!access.isAdmitted) return refuse(access.reason);
 
   const {
-    context: { tenant, membership },
+    context: { tenant, membership, viewer },
     section: admittedSection,
     revision,
   } = access;
 
   try {
-    const [entry, context] = await Promise.all([
-      findSectionDocument(tenant.id, admittedSection, documentId),
-      buildContentModelContext(tenant),
-    ]);
+    const entry = await findSectionDocument(
+      tenant.id,
+      admittedSection,
+      documentId,
+    );
     if (!entry) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
+    if (
+      !canTakeContentAction(
+        viewer,
+        entry.document._type,
+        CONTENT_ACTION.PUBLISH,
+      )
+    ) {
+      return refuse(CONTENT_PUBLISH_REFUSAL.OWNER_ONLY);
+    }
     if (
       await isStoredAutomaticRedirect(tenant.id, admittedSection, documentId)
     ) {
@@ -65,9 +77,10 @@ export const publishContentAction = async (
 
     const problems =
       entry.revision === revision
-        ? validateContentDocument(entry.document, context).filter(
-            isErrorProblem,
-          )
+        ? validateContentDocument(
+            entry.document,
+            await buildContentModelContext(tenant),
+          ).filter(isErrorProblem)
         : [];
     if (hasLength(problems)) {
       return { outcome: ACTION_OUTCOME.INVALID, problems };

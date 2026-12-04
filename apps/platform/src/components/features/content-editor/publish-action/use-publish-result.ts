@@ -75,7 +75,7 @@ export const usePublishResult = ({
       } else if (result && isOutcomeInvalid(result)) {
         revealProblemsUnder([]);
         showProblems(result.problems);
-      } else if (refusal && 'sharedChanges' in refusal) {
+      } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES) {
         showSharedChanges(refusal.sharedChanges);
       } else if (
         refusal?.reason === CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE
