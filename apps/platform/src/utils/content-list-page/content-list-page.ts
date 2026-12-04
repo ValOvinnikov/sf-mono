@@ -22,7 +22,7 @@ export type TContentListPage = TPageSlice<TContentListRow> & {
   isMultilingual: boolean;
 };
 
-export type TContentListShownLanguage = {
+type TContentListShownLanguage = {
   defaultLanguage: TLocaleIsoCode;
   shownLanguage: TLocaleIsoCode;
 };
