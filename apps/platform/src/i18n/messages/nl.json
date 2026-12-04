@@ -3314,6 +3314,12 @@
         "NAME": "Naam",
         "LARGEST": "Grootste eerst"
       },
+      "usageLabel": "Tonen",
+      "usages": {
+        "ALL": "Alle afbeeldingen",
+        "USED": "In gebruik",
+        "UNUSED": "Niet gebruikt"
+      },
       "dropTitle": "Zet afbeeldingen hier neer",
       "dropLimit": "Tot {size} per stuk",
       "dropToUpload": "Neerzetten om te uploaden",
@@ -3326,6 +3332,9 @@
       "emptyTitle": "Nog geen afbeeldingen.",
       "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
+      "allInUse": "Elke afbeelding is in gebruik.",
+      "noneInUse": "Nog geen enkele afbeelding in gebruik.",
+      "notUsed": "Niet gebruikt",
       "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3350,7 +3359,7 @@
       "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
       "replaceInProgress": "Er wordt een nieuw bestand geüpload.",
       "uploadingStatus": "Uploaden…",
-      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, vermeld onder ‘Gebruikt op’, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
     "focalPoint": {

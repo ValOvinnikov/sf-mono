@@ -43,7 +43,7 @@ describe(`<${TenantMediaPage.name}/>`, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(loadMediaLibrary).mockResolvedValue(
-      mockMediaLibrary({ tiles: [], total: 0 }),
+      mockMediaLibrary({ tiles: [], total: 0, isLibraryEmpty: true }),
     );
   });
 

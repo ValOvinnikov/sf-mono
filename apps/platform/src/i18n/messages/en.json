@@ -3314,6 +3314,12 @@
         "NAME": "Name",
         "LARGEST": "Largest first"
       },
+      "usageLabel": "Show",
+      "usages": {
+        "ALL": "All images",
+        "USED": "In use",
+        "UNUSED": "Not used"
+      },
       "dropTitle": "Drop images here",
       "dropLimit": "Up to {size} each",
       "dropToUpload": "Drop to upload",
@@ -3326,6 +3332,9 @@
       "emptyTitle": "No images yet.",
       "emptyDescription": "Upload one to use it anywhere on your site.",
       "noMatches": "No images match \"{search}\".",
+      "allInUse": "Every image is in use.",
+      "noneInUse": "No image is in use yet.",
+      "notUsed": "Not used",
       "updating": "Updating images…",
       "detailsLabel": "Image details",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3350,7 +3359,7 @@
       "replaceFailed": "Couldn't replace the image. Try again.",
       "replaceInProgress": "A new file is being uploaded.",
       "uploadingStatus": "Uploading…",
-      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, listed under Used on, so it can’t be deleted.",
       "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
     "focalPoint": {

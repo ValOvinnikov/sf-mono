@@ -13720,6 +13720,14 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "usage": [
+      {
+        "ref": "MEDIA_LIST_SEARCH_PARAM.USAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
     "UPLOADING": [
       {
         "ref": "MEDIA_UPLOAD_PHASE.UPLOADING",

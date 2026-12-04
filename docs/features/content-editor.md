@@ -1605,7 +1605,8 @@ with its uploader's name, and the storage used with the upload allowance in one
 `Promise.all` (`server/content/media/load-media-library.ts`); the storage used
 is one `sumContentAssetStorageBytes` read, also on an archived site. The address carries the list:
 `?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
-default), `?page=` and `?image=`; `mediaListHref` builds it and
+default), `?usage=` (`MEDIA_USAGE`, every image by default), `?page=` and
+`?image=`; `mediaListHref` builds it and
 `parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
 end redirects to the last one. A starter placeholder's relative URL, which
 only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
@@ -1627,16 +1628,25 @@ grid or the panel.
   current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
   card whose header reads "{count} images" (the list's total): the shared
-  `ListSearch` box and the sort `Select` navigate through `useListNavigation`
-  with no spinner, the tiles showing the twelve-tile skeleton meanwhile, so
-  nothing in the toolbar moves. The drop tile, as wide as an
+  `ListSearch` box, the Sort `Select` and the Show `Select` ("All images", "In
+  use", "Not used") navigate through `useListNavigation`, each back to the
+  first page, with no spinner, the tiles showing the twelve-tile skeleton
+  meanwhile, so nothing in the toolbar moves. The drop tile, as wide as an
   image tile, comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
   first; a refused or failed one stays until dismissed. A polite live region
   announces each uploaded or refused file, and the page refreshes once a file
   is recorded. "No images yet." keeps the drop tile; a search with no match
-  says so.
+  says so. A Show choice that finds nothing in a library with images reads
+  "Every image is in use." (Not used) or "No image is in use yet." (In use);
+  "No images yet." is kept for an empty library, which `isMediaLibraryEmpty`
+  checks with one unfiltered count only when a filtered list comes back empty.
+  Show narrows the list and its total by the rule the trash refusal uses
+  (`listContentAssetsPage`'s `usage`), so an image used only by a trashed
+  document counts as not used. Under every choice an image nothing uses
+  carries a neutral "Not used" `StatusBadge` over its tile
+  (`media-image-tile/`); a used one carries none. The picker has no Show.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
   grid from `lg`, titled by the filename with "{width} × {height} · {size}"
   under it ("SVG · {size}" for an SVG; `formatByteSize`, in the locale's
@@ -1701,15 +1711,16 @@ grid or the panel.
   An archived site offers no Replace.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
-  `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
-  under the actions as its description; while the uses could not be read it
+  `isAriaDisabled`, with "In use on {count} pages, listed under Used on, so
+  it can't be deleted." under the actions as its description, pointing at
+  the linked list above it; while the uses could not be read it
   is disabled the same way, described "Couldn't check where this image is
   used. Reload to try again." Otherwise `ConfirmDialog` asks
   "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
   `moveAssetToTrashAction` (the content gate; refuses an archived site;
-  `REFUSED` with the count when the image came into use meanwhile) moves it
-  to the trash. Success returns to the grid with "Moved to Trash."; anything
-  else is a `toast.error` and a refresh. The trash copy lives in
+  `REFUSED` with the count when the image came into use meanwhile, shown in
+  the same words) moves it to the trash. Success returns to the grid with
+  "Moved to Trash."; anything else is a `toast.error` and a refresh. The trash copy lives in
   `contentEditor.trash` for the document trash to reuse.
 - **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
   nothing editable in the panel.
