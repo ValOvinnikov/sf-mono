@@ -18,7 +18,7 @@
     "./worker": "./worker.js"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node run-tests.mjs"
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
