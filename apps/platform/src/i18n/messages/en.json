@@ -3461,6 +3461,15 @@
       }
     },
     "openPreview": "Open preview",
+    "inUse": {
+      "title": "“{title}” is still linked",
+      "description": {
+        "DELETE": "Remove these links first, then delete it.",
+        "UNPUBLISH": "Remove these links first, then unpublish it."
+      },
+      "place": "{where} · {field}",
+      "close": "Close"
+    },
     "imageField": {
       "choose": "Choose",
       "replace": "Replace",
@@ -3519,7 +3528,8 @@
     "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
-      "ARCHIVED": "This site is archived, so nothing can be added."
+      "ARCHIVED": "This site is archived, so nothing can be added.",
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -6819,7 +6829,26 @@
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",
     "topOf": "This page is the top of {title}.",
-    "partOf": "This page is part of {title}."
+    "partOf": "This page is part of {title}.",
+    "sidebarTitle": "Sidebar title",
+    "sidebarTitleInLanguage": "Sidebar title · {language}",
+    "readersTitle": "What readers get",
+    "readersDescription": "Each choice shows in the preview as you switch it.",
+    "previousNext": "Previous and next links",
+    "previousNextHint": "Under every page of this guide, in sidebar order.",
+    "subPages": "List pages under their chapter",
+    "subPagesHint": "Off shows only the chapters in the sidebar.",
+    "fullWidth": "Full width for {title}",
+    "fullWidthHint": "Hides the sidebar and breadcrumbs on this one page.",
+    "setOnLanguage": "Set on the {language} page.",
+    "translationsFailed": "Couldn’t change this on the other languages’ pages. Switch it again to retry.",
+    "sidebarHint": "Type to add, drag to reorder or move between chapters.",
+    "addPageTo": "Add a page to {title}",
+    "addChapter": "Add a chapter",
+    "addHint": "Enter adds it as a draft. Paste a list to add several.",
+    "newPageIn": "New page in {title}",
+    "newChapter": "New chapter",
+    "tooManyPages": "You can add up to {count} pages at once."
   },
   "postEditor": {
     "editPost": "Edit post",

@@ -1,6 +1,6 @@
 import { tv } from '@platform/utils/tv/tv';
 
-export const addedPageItemVariants = tv({
+export const pageSiblingRowVariants = tv({
   slots: {
     item: ['relative bg-platform-surface'],
     movingHere: [

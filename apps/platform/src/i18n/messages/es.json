@@ -3461,6 +3461,15 @@
       }
     },
     "openPreview": "Abrir vista previa",
+    "inUse": {
+      "title": "«{title}» sigue enlazado",
+      "description": {
+        "DELETE": "Quita primero estos enlaces y luego elimínalo.",
+        "UNPUBLISH": "Quita primero estos enlaces y luego despublícalo."
+      },
+      "place": "{where} · {field}",
+      "close": "Cerrar"
+    },
     "imageField": {
       "choose": "Elegir",
       "replace": "Reemplazar",
@@ -3519,7 +3528,8 @@
     "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
-      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada."
+      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
+      "PERMANENT": "Siempre forma parte de tu sitio, así que no se puede copiar ni añadir."
     },
     "kinds": {
       "block_faq": "Pregunta frecuente",
@@ -6819,7 +6829,26 @@
     "pageCount": "{count, plural, one {# página} other {# páginas}}",
     "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",
     "topOf": "Esta página es la principal de {title}.",
-    "partOf": "Esta página forma parte de {title}."
+    "partOf": "Esta página forma parte de {title}.",
+    "sidebarTitle": "Título de la barra lateral",
+    "sidebarTitleInLanguage": "Título de la barra lateral · {language}",
+    "readersTitle": "Lo que ven los lectores",
+    "readersDescription": "Cada opción se muestra en la vista previa al cambiarla.",
+    "previousNext": "Enlaces a la página anterior y siguiente",
+    "previousNextHint": "Debajo de cada página de esta guía, en el orden de la barra lateral.",
+    "subPages": "Mostrar las páginas bajo su capítulo",
+    "subPagesHint": "Desactivado muestra solo los capítulos en la barra lateral.",
+    "fullWidth": "Ancho completo para {title}",
+    "fullWidthHint": "Oculta la barra lateral y las migas de pan en esta página.",
+    "setOnLanguage": "Se define en la página en {language}.",
+    "translationsFailed": "No se pudo cambiar en las páginas de los otros idiomas. Vuelve a cambiarlo para intentarlo de nuevo.",
+    "sidebarHint": "Escribe para añadir; arrastra para reordenar o mover entre capítulos.",
+    "addPageTo": "Añadir una página a {title}",
+    "addChapter": "Añadir un capítulo",
+    "addHint": "Enter la añade como borrador. Pega una lista para añadir varias.",
+    "newPageIn": "Nueva página en {title}",
+    "newChapter": "Nuevo capítulo",
+    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez."
   },
   "postEditor": {
     "editPost": "Editar entrada",

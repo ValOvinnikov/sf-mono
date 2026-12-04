@@ -15,6 +15,7 @@ import { useTranslations } from 'next-intl';
 
 type TDocumentActionsMenuProps = {
   label: string;
+  triggerId: string;
   deletion?: TContentDeletion;
   reverts: readonly TContentRevert[];
   copyKeyOf: (revert: TContentRevert) => TContentRevertCopy;
@@ -23,6 +24,7 @@ type TDocumentActionsMenuProps = {
 
 export const DocumentActionsMenu = ({
   label,
+  triggerId,
   deletion,
   reverts,
   copyKeyOf,
@@ -33,7 +35,7 @@ export const DocumentActionsMenu = ({
   const { item } = menuSurfaceVariants();
 
   return (
-    <ContentActionsMenu label={label} deletion={deletion}>
+    <ContentActionsMenu label={label} deletion={deletion} triggerId={triggerId}>
       {reverts.map((revert) => (
         <Menu.Item
           key={revert}
