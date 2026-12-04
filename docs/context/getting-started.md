@@ -202,6 +202,7 @@ dev; no CI job runs them.
 | `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good                                                         |
 | `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                                                                        |
 | `media.spec.ts`                 | the Postgres owner            | an uploaded image's focal point and alt text save, the picker fills a person's image, an image in use cannot be deleted, and a renamed text file is refused |
+| `content-languages.spec.ts`     | the Postgres owner            | a page translated into Dutch shows its Dutch heading at `/nl/{address}` and its English one at `/{address}`                                                 |
 | `post-editor.spec.ts`           | the Postgres owner            | a published post reaches the blog index; a post scheduled a day ahead shows Scheduled and stays off it                                                      |
 | `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site                                                         |
 
