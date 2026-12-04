@@ -1,4 +1,8 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  usePublishDate,
+  usePublishDateStamp,
+} from '@platform/components/features/content-editor/publish-date';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { useToast } from '@platform/context/toast-provider';
 import type {
@@ -28,15 +32,29 @@ export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
   const toast = useToast();
   const { draftSave, markPublished, revealProblemsUnder } =
     useContentDocumentForm();
+  const { formatDate } = usePublishDate();
+  const { stamp, unstamp } = usePublishDateStamp();
   const [isPending, setIsPending] = useState(false);
   const [problems, setProblems] = useState(NO_PROBLEMS);
 
-  const show = (result: TMaybeUndefined<TPublishContentResult>) => {
+  const showPublished = (publishedAt: TMaybeUndefined<Date>) => {
+    markPublished(publishedAt);
+    toast.success({
+      message:
+        publishedAt && publishedAt > new Date()
+          ? t('scheduledToast', { date: formatDate(publishedAt) })
+          : t('publishedToast'),
+    });
+  };
+
+  const show = (
+    result: TMaybeUndefined<TPublishContentResult>,
+    publishedAt: TMaybeUndefined<Date>,
+  ) => {
     const refusal = refusalOf(result);
 
     if (result && isOutcomeSuccess(result)) {
-      markPublished();
-      toast.success({ message: t('publishedToast') });
+      showPublished(publishedAt);
     } else if (result && isOutcomeInvalid(result)) {
       revealProblemsUnder([]);
       setProblems(result.problems);
@@ -55,12 +73,17 @@ export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
     closeProblems: () => setProblems(NO_PROBLEMS),
     start: async () => {
       setIsPending(true);
-      const result = await draftSave.publishHeld({
-        publish: async (revision) =>
-          publish?.({ revision }).catch(() => undefined),
-        publishedRevision,
-      });
-      show(result);
+      const { publishedAt, stamped } = stamp();
+      const result = await draftSave.publishHeld(
+        {
+          publish: async (revision) =>
+            publish?.({ revision }).catch(() => undefined),
+          publishedRevision,
+        },
+        stamped,
+      );
+      if (stamped && !(result && isOutcomeSuccess(result))) unstamp();
+      show(result, publishedAt);
       setIsPending(false);
     },
   };

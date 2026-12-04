@@ -11,8 +11,6 @@ export const ASIDE_KIND = {
 
 export const ASIDE_KIND_FIELD = 'kind';
 
-export const ASIDE_BODY_FIELD = 'body';
-
 export const ASIDE_SUMMARY_WORD_COUNT = 12;
 
 export type TAsideKind = TValueOf<typeof ASIDE_KIND>;

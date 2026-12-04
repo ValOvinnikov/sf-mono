@@ -139,6 +139,8 @@ rest of epic #8390.
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
+  The editor's badge reads the same: `loadContentEditorDocument` reads the
+  published copy's `publishedAt` with the row and hands it to the form.
 - A post's Topic is its topic's title (from the draft, else the published
   copy), read by one more `listContentDocumentRows` call over `blog_topic`;
   "None yet" in `platform-muted` when it has none. The extra row values a
@@ -379,7 +381,8 @@ and Publish as the standard view, laid out in two columns.
   "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
-  `ContentDocumentCard`: Publishing (publish date, address, featured),
+  `ContentDocumentCard`: Publishing (publish date, address, featured; its
+  scheduling hints are under [Scheduling a post](#scheduling-a-post)),
   Organise (author, topic, tags, cover image), the Summary card, the
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
   Send emails; `docs/features/newsletter.md`), then SEO and social sharing
@@ -652,7 +655,10 @@ publishes a document together with others can pass its own.
   `READ_ONLY` show "Couldn't publish. Try again." and are logged as
   `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
-  the save status clears; the next save shows Changed.
+  the save status clears; the next save shows Changed. A document whose
+  publish date is ahead reads "Schedule" and "Scheduling…" instead, and
+  success shows "Scheduled for {date}." and the Scheduled badge ([Scheduling
+  a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
   {field}" over its message on `platform-bad-weak`, with "Back to editing".
@@ -669,6 +675,40 @@ publishes a document together with others can pass its own.
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
 
+### Scheduling a post
+
+A type with a publish date (`PUBLISH_DATE_FIELD_BY_TYPE`, a post's
+`publishedAt`) can be published for later; `usePublishDate`
+(`content-editor/publish-date/`) reads the draft's date, whether it is ahead of
+now (compared at render and re-rendered each minute by `useRelativeTimeTick`),
+and formats a date as day, month and time in the person's locale and time
+zone.
+
+- Pressing Publish with the date empty first writes the current time to the
+  form (`writeFieldValueNow`) and hands that document to `publishHeld`, so the
+  flushed save carries it and the post goes live dated the moment it was
+  published. A publish that does not succeed (refused, invalid, a failed flush
+  or changed elsewhere) clears that date again, so a later publish is dated
+  then (`usePublishDateStamp`).
+- With the draft's date ahead, Publish reads "Schedule" ("Scheduling…" while
+  pending) in the header and the phone publish bar; success shows
+  `toast.success` "Scheduled for {date}." and the badge turns "Scheduled ·
+  {date}". A Scheduled document with nothing unsaved reads "Nothing to
+  publish", as a Published one does.
+- The Publishing card's publish date adds "Leave empty to use the moment you
+  publish." to its hint when empty and "In the future, so it publishes then."
+  when ahead. Under a date ahead an `XS` ghost "Publish now instead" sets it
+  to the current time and moves focus to the date; under a Changed post whose
+  published copy is still ahead, "Goes live {date}." (`publish-date-follow-up/`,
+  rendered inside the field's block through `ContentDocumentCard`'s
+  `afterField`).
+- The header badge re-derives Scheduled each minute, so a post left open past
+  its date reads Published without a reload (`useDocumentStatusNow`).
+- A date that has passed shows Publish, Published and none of these hints.
+- The site, the scheduled-post purge and the newsletter follow the published
+  date ([posts](./posts.md)); moving the date and scheduling again starts a
+  run for the new time, and the old run ends on finding the date changed.
+
 ### Unpublishing and discarding
 
 The editor's More actions menu (`content-editor/more-actions/`) offers
@@ -682,6 +722,13 @@ editor (an archived site, an automatic redirect) shows none.
   stop seeing it now. It stays here as a draft.", and "Discard your changes to
   “{title}”?" / "It goes back to what readers see now. This can't be undone."
   Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- For a document whose published copy is dated ahead (Scheduled, or Changed
+  while still waiting) Unpublish reads "Cancel schedule" and confirms with
+  "Cancel the schedule for “{title}”?" / "It won't go live on {date}. It stays
+  here as a draft."; success shows "Schedule cancelled.", failure "Couldn't
+  cancel the schedule. Try again." (`revertCopyKey`,
+  `contentEditor.revert.CANCEL_SCHEDULE`). It is the same unpublish, so the
+  post never goes live and no newsletter is sent.
 - Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
   pending automatic save, waits for one in flight, and calls the action at the
   revision the editor read.
@@ -837,16 +884,25 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the aside and the cookie list. The aside (`inserts/aside/`,
+  holds the aside, the cookie list and the expandable section. The aside (`inserts/aside/`,
   `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
   no kind chosen; its form is Kind (the six aside kinds, named by the
   catalogue's `contentModel.aside.fields.kind.options`, which repeat the
   site's names) and Text (a nested paragraph-text field: bold, italic,
-  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path, its writes sent through the editor rather than the form by the `ContentFieldWriteContext` around the form, so an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path; the `ContentFieldWriteContext` around the form sends its writes to the editor as well as to the form at once, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
   `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
   (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
   `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
-  sets, filled in automatically."; the site renders both as before. Where
+  sets, filled in automatically.". The expandable section
+  (`inserts/expandable-section/`, `ICONS.UNFOLD`, "Hidden until a reader
+  opens it") stores an `ExpandableSection` with no title or content; its
+  form is Title (a text input) and Content (a nested expandable-section-text
+  field with its own toolbar and insert menu: paragraphs, Heading 4, quotes,
+  both lists, the seven marks and links, and the inserts the registry holds
+  among image, code block, aside and cookie list — never another expandable
+  section or a table). Its blocks are cards inside the section's form, moved,
+  opened and removed as in the article. Its summary is its title, or
+  "Untitled section". The site renders all three as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -879,8 +935,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
   shows its summary and no actions. A member with no registry entry (image,
-  code block, expandable
-  section and table today) stays a locked card naming its kind with "You can
+  code block and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.

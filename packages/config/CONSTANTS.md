@@ -664,6 +664,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_REVERT_REFUSAL**: `ALWAYS_PUBLISHED`
 - **CONTENT_REVERT**: `UNPUBLISH`, `DISCARD`
+- **CONTENT_REVERT_COPY**: `CANCEL_SCHEDULE`
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 

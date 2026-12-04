@@ -1,9 +1,10 @@
-import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
-import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
-import { storedMoment } from '@platform/utils/local-date-time/local-date-time';
+import {
+  contentRowStatus,
+  type TContentRowStatus,
+} from '@platform/utils/content-row-status/content-row-status';
 import {
   LOCALE_ISO_CODES,
   type TLocaleIsoCode,
@@ -23,13 +24,12 @@ export type TContentListRow = {
   id: string;
   type: string;
   title: TMaybeUndefined<string>;
-  status: TContentDocumentStatus;
   languages: TLocaleIsoCode[];
   updatedAt: Date;
   href: string;
-  publishedAt?: Date;
   topicTitle?: string;
-} & Partial<TListDetails>;
+} & TContentRowStatus &
+  Partial<TListDetails>;
 
 export type TContentListLanguages = {
   defaultLanguage: TLocaleIsoCode;
@@ -73,9 +73,6 @@ export const toContentListRows = (
         row.language,
         contentLanguages.defaultLanguage,
       );
-      const publishedAt = storedMoment(
-        row.values?.[CONTENT_LIST_VALUE.PUBLISHED_AT],
-      );
       const topicId = row.values?.[CONTENT_LIST_VALUE.TOPIC_ID];
       const topicTitle = isString(topicId)
         ? contentTitleText(topicTitles[topicId], language)
@@ -85,7 +82,7 @@ export const toContentListRows = (
         id: row.id,
         type: row.type,
         title: contentTitleText(row.title, language),
-        status: contentDocumentStatus({ ...row, publishedAt }),
+        ...contentRowStatus(row),
         languages: rowLanguages(
           row,
           row.translationGroupId
@@ -98,7 +95,6 @@ export const toContentListRows = (
         updatedByName: row.updatedByName,
         values: row.values,
         href: documentHref(row.id),
-        ...(publishedAt && { publishedAt }),
         ...(topicTitle && { topicTitle }),
       };
     }),

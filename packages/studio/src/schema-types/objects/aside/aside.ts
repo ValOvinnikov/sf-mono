@@ -1,10 +1,10 @@
 import {
-  ASIDE_BODY_FIELD,
   ASIDE_KIND,
   ASIDE_KIND_FIELD,
   ASIDE_SUMMARY_WORD_COUNT,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
+import { BODY_FIELD } from '@shinefold/config/content-model';
 import { SITE_MESSAGES } from '@shinefold/config/voice';
 import { paragraphTextSchema } from '@shinefold/studio/schema-types/portable-text/paragraph-text/paragraph-text';
 import { toPlainText } from '@shinefold/studio/schema-types/portable-text/to-plain-text/to-plain-text';
@@ -37,7 +37,7 @@ export const asideSchema = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: ASIDE_BODY_FIELD,
+      name: BODY_FIELD,
       title: 'Body',
       type: paragraphTextSchema.name,
       description: 'The side note content.',
@@ -45,7 +45,7 @@ export const asideSchema = defineType({
     }),
   ],
   preview: {
-    select: { kind: ASIDE_KIND_FIELD, body: ASIDE_BODY_FIELD },
+    select: { kind: ASIDE_KIND_FIELD, body: BODY_FIELD },
     prepare({ kind, body }: { kind?: string; body?: TTextBlock[] }) {
       return {
         title: isOneOf(Object.values(ASIDE_KIND), kind)

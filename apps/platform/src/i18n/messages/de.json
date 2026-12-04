@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Veröffentlichen",
+      "scheduleAction": "Planen",
       "publishing": "Wird veröffentlicht…",
+      "scheduling": "Wird geplant…",
       "nothingToPublish": "Nichts zu veröffentlichen",
       "problemsTitle": "Vor dem Veröffentlichen {count, plural, one {# Sache} other {# Sachen}} beheben",
       "problemLink": "{card} · {field}",
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
+      "scheduledToast": "Geplant für {date}.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
     },
     "changedElsewhere": {
@@ -3406,6 +3409,11 @@
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
             "summary": "Die Cookies, die deine Website setzt, automatisch ausgefüllt."
+          },
+          "expandableSection": {
+            "name": "Aufklappbarer Abschnitt",
+            "hint": "Verborgen, bis ein Leser ihn öffnet",
+            "summary": "Unbenannter Abschnitt"
           }
         }
       }
@@ -3425,6 +3433,14 @@
         "description": "Leser sehen es ab sofort nicht mehr. Es bleibt hier als Entwurf.",
         "done": "Veröffentlichung aufgehoben.",
         "failed": "Veröffentlichung konnte nicht aufgehoben werden. Versuche es erneut."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Planung abbrechen",
+        "pending": "Wird abgebrochen…",
+        "title": "Planung für „{title}“ abbrechen?",
+        "description": "Es geht am {date} nicht online. Es bleibt hier als Entwurf.",
+        "done": "Planung abgebrochen.",
+        "failed": "Planung konnte nicht abgebrochen werden. Versuche es erneut."
       },
       "DISCARD": {
         "action": "Änderungen verwerfen",
@@ -4013,7 +4029,17 @@
       "title": "Cookie-Liste"
     },
     "expandableSection": {
-      "title": "Aufklappbarer Abschnitt"
+      "title": "Aufklappbarer Abschnitt",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Eine kurze Überschrift, die nennt, was der Abschnitt enthält – Leser sehen sie, bevor sie ihn öffnen."
+        },
+        "body": {
+          "label": "Inhalt",
+          "help": "Die Details, die Leser sehen, sobald sie den Abschnitt öffnen."
+        }
+      }
     },
     "table": {
       "title": "Tabelle"
@@ -6714,6 +6740,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Vorschau",
     "publishing": "Veröffentlichung",
+    "publishDate": {
+      "empty": "Leer lassen, um den Zeitpunkt der Veröffentlichung zu verwenden.",
+      "ahead": "Liegt in der Zukunft, also wird es dann veröffentlicht.",
+      "publishNow": "Stattdessen jetzt veröffentlichen",
+      "goesLive": "Geht am {date} online."
+    },
     "organise": "Einordnen",
     "searchAndSharing": "SEO und Teilen in sozialen Medien",
     "layout": "Layout",

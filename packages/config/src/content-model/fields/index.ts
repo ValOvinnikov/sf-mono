@@ -1,6 +1,7 @@
 export * from './alignment-fields';
 export * from './appearance-fields';
 export * from './article-content-field';
+export * from './body-field';
 export * from './brand-variant-field';
 export * from './card-alignment-field';
 export * from './card-fields';

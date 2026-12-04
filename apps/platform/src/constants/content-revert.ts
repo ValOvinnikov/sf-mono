@@ -17,3 +17,10 @@ export const CONTENT_REVERT = {
 } as const;
 
 export type TContentRevert = TValueOf<typeof CONTENT_REVERT>;
+
+export const CONTENT_REVERT_COPY = {
+  ...CONTENT_REVERT,
+  CANCEL_SCHEDULE: 'CANCEL_SCHEDULE',
+} as const;
+
+export type TContentRevertCopy = TValueOf<typeof CONTENT_REVERT_COPY>;
