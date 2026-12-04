@@ -1,7 +1,7 @@
 'use client';
 
+import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
 import { Button } from '@platform/components/shared/button';
-import { Text } from '@platform/components/shared/text';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
@@ -24,11 +24,7 @@ export const GuidePublishButton = ({
 
   return (
     <>
-      {!changeCount && (
-        <Text as="span" variant="meta" id={reasonId}>
-          {tPublish('nothingToPublish')}
-        </Text>
-      )}
+      <PublishReason id={reasonId} isShown={!changeCount} />
       <Button
         variant={BUTTON_VARIANT.PRIMARY}
         size={SIZE.LG}

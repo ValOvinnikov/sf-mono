@@ -6956,7 +6956,8 @@
     "publishChanges": "Publier {count, plural, one {# modification} other {# modifications}}",
     "publishedPages": "{count, plural, one {# page publiée} other {# pages publiées}}.",
     "unpublishedTitle": "{count, plural, one {# page n’a pas été publiée} other {# pages n’ont pas été publiées}}",
-    "unpublishedPage": "{title} : {count, plural, one {# point à corriger} other {# points à corriger}}"
+    "unpublishedPage": "{title} : {count, plural, one {# point à corriger} other {# points à corriger}}",
+    "unpublishedShared": "{title} : modifie aussi {count, plural, one {# autre page} other {# autres pages}}"
   },
   "postEditor": {
     "editPost": "Modifier l’article",

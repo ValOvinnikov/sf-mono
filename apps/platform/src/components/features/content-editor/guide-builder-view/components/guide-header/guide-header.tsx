@@ -3,8 +3,6 @@
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { GuidePublishButton } from '@platform/components/features/content-editor/guide-builder-view/components/guide-publish-button/guide-publish-button';
 import { GuideUnpublishedPages } from '@platform/components/features/content-editor/guide-builder-view/components/guide-unpublished-pages/guide-unpublished-pages';
-import { guideChangeCount } from '@platform/components/features/content-editor/guide-builder-view/guide-change-count';
-import type { TGuidePageDraft } from '@platform/components/features/content-editor/guide-builder-view/use-guide-page-draft';
 import { useGuidePublish } from '@platform/components/features/content-editor/guide-builder-view/use-guide-publish';
 import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
 import { LanguageSwitcher } from '@platform/components/features/content-editor/language-switcher';
@@ -21,24 +19,18 @@ import { guideHeaderVariants } from './guide-header-variants';
 export type TGuideHeaderProps = {
   tenantId: string;
   guide: TPageTreeRow;
-  draft: TGuidePageDraft;
   isReadOnly: boolean;
 };
 
 export const GuideHeader = ({
   tenantId,
   guide,
-  draft,
   isReadOnly,
 }: TGuideHeaderProps) => {
   const t = useTranslations('guide');
   const tTree = useTranslations('pageTree');
   const title = usePageTreeTitle()(guide);
-  const { isPending, publish } = useGuidePublish({
-    tenantId,
-    guideId: guide.id,
-    flush: draft.draftSave.flush,
-  });
+  const { changeCount, isPending, publish } = useGuidePublish(tenantId, guide);
   const { address } = guideHeaderVariants();
 
   return (
@@ -66,7 +58,7 @@ export const GuideHeader = ({
             <LanguageSwitcher />
             {!isReadOnly && (
               <GuidePublishButton
-                changeCount={guideChangeCount(guide, draft)}
+                changeCount={changeCount}
                 isPending={isPending}
                 onPublish={publish}
               />

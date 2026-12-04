@@ -55,7 +55,7 @@ export const documentSetProblems = (
 export const staleDocumentRefusal = ({
   root,
   members,
-}: TPublishDocumentSet): TMaybeUndefined<TPublishSetResult> => {
+}: TPublishDocumentSet) => {
   const stale = [root, ...members].find((document) => !isCurrent(document));
 
   return (

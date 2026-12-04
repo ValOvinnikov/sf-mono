@@ -6956,7 +6956,8 @@
     "publishChanges": "{count, plural, one {# wijziging} other {# wijzigingen}} publiceren",
     "publishedPages": "{count, plural, one {# pagina} other {# pagina’s}} gepubliceerd.",
     "unpublishedTitle": "{count, plural, one {# pagina is} other {# pagina’s zijn}} niet gepubliceerd",
-    "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op"
+    "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
+    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}"
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

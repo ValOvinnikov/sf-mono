@@ -65,12 +65,7 @@ export const GuideBuilderView = ({
 
   return (
     <PageStack>
-      <GuideHeader
-        tenantId={tenantId}
-        guide={guide}
-        draft={draft}
-        isReadOnly={isReadOnly}
-      />
+      <GuideHeader tenantId={tenantId} guide={guide} isReadOnly={isReadOnly} />
       <div className={columns()}>
         <GuideSidebar
           guide={guide}

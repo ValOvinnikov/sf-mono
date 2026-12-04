@@ -6956,7 +6956,8 @@
     "publishChanges": "{count, plural, one {# Änderung} other {# Änderungen}} veröffentlichen",
     "publishedPages": "{count, plural, one {# Seite} other {# Seiten}} veröffentlicht.",
     "unpublishedTitle": "{count, plural, one {# Seite wurde} other {# Seiten wurden}} nicht veröffentlicht",
-    "unpublishedPage": "{title}: {count, plural, one {# Sache} other {# Dinge}} beheben"
+    "unpublishedPage": "{title}: {count, plural, one {# Sache} other {# Dinge}} beheben",
+    "unpublishedShared": "{title}: ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}"
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

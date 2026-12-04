@@ -4,7 +4,10 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
-import { GUIDE_SEARCH_PARAM } from '@platform/constants/guide';
+import {
+  GUIDE_PUBLISH_HOLD,
+  GUIDE_SEARCH_PARAM,
+} from '@platform/constants/guide';
 import { SUB_PAGE_BATCH_MAX } from '@platform/constants/page-tree';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { loadGuidePageAction } from '@platform/server/content/load-guide-page-action';
@@ -226,6 +229,9 @@ const openMoveToChapter = async (user: UserEvent, title: string) => {
   });
 };
 
+const readersCard = () =>
+  within(screen.getByRole('region', { name: t('readersTitle') }));
+
 const previewCard = (title: string) =>
   within(screen.getByRole('region', { name: title }));
 
@@ -359,9 +365,6 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
     const waitForSave = () =>
       act(() => vi.advanceTimersByTimeAsync(CONTENT_DRAFT_SAVE_DELAY_MS));
-
-    const readersCard = () =>
-      within(screen.getByRole('region', { name: t('readersTitle') }));
 
     const switchNamed = (name: string) =>
       readersCard().getByRole('switch', { name });
@@ -795,6 +798,39 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       );
     });
 
+    it('counts and saves a change to the chosen page before publishing it', async () => {
+      vi.mocked(loadGuidePageAction).mockResolvedValue({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        ...mockGuidePage(mockLandingPageDocument({ _id: MOCK_SECOND_PAGE.id })),
+      });
+      await setup(
+        { chosenPageId: MOCK_SECOND_PAGE.id },
+        MOCK_SECOND_PAGE_TITLE,
+      );
+      const fullWidth = await readersCard().findByRole('switch', {
+        name: t('fullWidth', { title: MOCK_SECOND_PAGE_TITLE }),
+      });
+
+      await user.click(fullWidth);
+      await user.click(publishButton(2));
+
+      await vi.waitFor(() => {
+        expect(publishGuideAction).toHaveBeenCalledWith(
+          MOCK_TENANT_ID,
+          MOCK_GUIDE_ID,
+          {
+            revisions: {
+              [MOCK_PAGE.id]: MOCK_PAGE.revision,
+              [MOCK_SECOND_PAGE.id]: MOCK_CONTENT_REVISION + 1,
+            },
+          },
+        );
+      });
+      expect(saveContentDraftAction).toHaveBeenCalledBefore(
+        vi.mocked(publishGuideAction),
+      );
+    });
+
     describe('with a changed page', () => {
       beforeEach(async () => {
         await setup();
@@ -813,27 +849,42 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         expect(publishGuideAction).toHaveBeenCalledExactlyOnceWith(
           MOCK_TENANT_ID,
           MOCK_GUIDE_ID,
+          { revisions: { [MOCK_PAGE.id]: MOCK_PAGE.revision } },
         );
         expect(toast).toBeVisible();
       });
 
-      it('lists a page left as a draft, linking to its editor', async () => {
+      it('lists each page left as a draft, linking to its editor', async () => {
         vi.mocked(publishGuideAction).mockResolvedValue({
           outcome: ACTION_OUTCOME.SUCCESS,
           publishedCount: 0,
-          unpublished: [{ id: MOCK_PAGE.id, problemCount: 2 }],
+          unpublished: [
+            { id: MOCK_PAGE.id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
+            {
+              id: MOCK_SECOND_PAGE.id,
+              hold: GUIDE_PUBLISH_HOLD.SHARED_CHANGES,
+              count: 3,
+            },
+          ],
         });
 
         await user.click(publishButton());
         const notice = await screen.findByText(
-          t('unpublishedTitle', { count: 1 }),
+          t('unpublishedTitle', { count: 2 }),
         );
-        const link = screen.getByRole('link', {
+        const problems = screen.getByRole('link', {
           name: t('unpublishedPage', { title: MOCK_SUB_PAGE_TITLE, count: 2 }),
+        });
+        const shared = screen.getByRole('link', {
+          name: t('unpublishedShared', {
+            title: MOCK_SECOND_PAGE_TITLE,
+            count: 3,
+          }),
         });
 
         expect(notice).toBeVisible();
-        expect(link).toHaveAttribute('href', MOCK_PAGE.href);
+        expect(problems).toHaveAttribute('href', MOCK_PAGE.href);
+        expect(shared).toHaveAttribute('href', MOCK_SECOND_PAGE.href);
       });
 
       it('says so when the publish fails', async () => {

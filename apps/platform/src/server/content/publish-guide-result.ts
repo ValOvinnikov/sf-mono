@@ -1,10 +1,19 @@
+import type { TGuidePublishHold } from '@platform/constants/guide';
 import type { ACTION_OUTCOME } from '@shinefold/config';
+import { z } from 'zod';
 
 import type { TPublishContentResult } from './publish-content-result';
 
+export const publishGuideInputSchema = z.object({
+  revisions: z.record(z.string(), z.number().int().nonnegative()),
+});
+
+export type TPublishGuideInput = z.infer<typeof publishGuideInputSchema>;
+
 export type TUnpublishedGuidePage = {
   id: string;
-  problemCount: number;
+  hold: TGuidePublishHold;
+  count: number;
 };
 
 export type TPublishGuideResult =

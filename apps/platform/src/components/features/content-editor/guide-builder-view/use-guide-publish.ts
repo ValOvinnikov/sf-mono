@@ -2,38 +2,40 @@ import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import { publishGuideAction } from '@platform/server/content/publish-guide-action';
+import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
+import { fromEntries } from 'remeda';
 
-import { useGuidePublishState } from './guide-publish-context';
+import { useGuidePublishContext } from './guide-publish-context';
+import { guidePublishPages } from './guide-publish-pages';
 
-type TGuidePublishOptions = {
-  tenantId: string;
-  guideId: string;
-  flush: () => Promise<unknown>;
-};
-
-export const useGuidePublish = ({
-  tenantId,
-  guideId,
-  flush,
-}: TGuidePublishOptions) => {
+export const useGuidePublish = (tenantId: string, guide: TPageTreeRow) => {
   const t = useTranslations('guide');
   const tPublish = useTranslations('contentEditor.publish');
   const toast = useToast();
   const router = useRouter();
-  const { setUnpublished } = useGuidePublishState();
+  const { saves, clearUnpublished, settlePublish, flushAll } =
+    useGuidePublishContext();
+  const pages = guidePublishPages(guide, saves);
   const [isPending, startPublishing] = useTransition();
 
   const publish = async () => {
-    await flush();
-    const result = await publishGuideAction(tenantId, guideId).catch(
-      () => undefined,
-    );
+    const flushed = await flushAll();
+    const result =
+      flushed &&
+      (await publishGuideAction(tenantId, guide.id, {
+        revisions: fromEntries(
+          pages.map(({ id, revision }) => [
+            id,
+            flushed[id] ?? saves[id]?.revision ?? revision,
+          ]),
+        ),
+      }).catch(() => undefined));
     if (result && isOutcomeSuccess(result)) {
       const { publishedCount, unpublished } = result;
-      setUnpublished(unpublished);
+      settlePublish(unpublished);
       if (publishedCount) {
         toast.success({
           message: t('publishedPages', { count: publishedCount }),
@@ -52,9 +54,10 @@ export const useGuidePublish = ({
   };
 
   return {
+    changeCount: pages.length,
     isPending,
     publish: () => {
-      setUnpublished([]);
+      clearUnpublished();
       startPublishing(publish);
     },
   };

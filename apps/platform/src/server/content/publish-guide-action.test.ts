@@ -1,5 +1,6 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import { GUIDE_PUBLISH_HOLD } from '@platform/constants/guide';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadGuide } from '@platform/server/content-editor/load-guide';
 import {
@@ -16,6 +17,7 @@ import {
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   mockPageId,
+  mockPageListRow,
   mockPageTreeRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
@@ -80,7 +82,10 @@ const MOCK_GUIDE = mockPageTreeRow({
   ],
 });
 
-const STORED: Record<string, ReturnType<typeof mockStoredContentDocument>> = {
+const MOCK_STORED_DOCUMENTS: Record<
+  string,
+  ReturnType<typeof mockStoredContentDocument>
+> = {
   [MOCK_TOP._id]: mockStoredContentDocument({ document: MOCK_TOP }),
   [MOCK_PAGE._id]: mockStoredContentDocument({ document: MOCK_PAGE }),
   [MOCK_SECTION_ID]: mockStoredContentDocument({
@@ -100,7 +105,13 @@ const failValidationOf = (failing: TContentDocument) =>
         : [],
     );
 
-const publish = () => publishGuideAction(MOCK_TENANT_ID, MOCK_TOP._id);
+const MOCK_REVISIONS = {
+  [MOCK_TOP._id]: MOCK_CONTENT_REVISION,
+  [MOCK_PAGE._id]: MOCK_CONTENT_REVISION,
+};
+
+const publish = (revisions: Record<string, number> = MOCK_REVISIONS) =>
+  publishGuideAction(MOCK_TENANT_ID, MOCK_TOP._id, { revisions });
 
 describe(publishGuideAction, () => {
   beforeEach(() => {
@@ -109,8 +120,11 @@ describe(publishGuideAction, () => {
     vi.mocked(validateContentDocument).mockReturnValue([]);
     vi.mocked(canTakeContentAction).mockReturnValue(true);
     contentDocuments.getContentDocuments.mockImplementation(
-      async (_tenantId, ids) => ids.flatMap((id) => STORED[id] ?? []),
+      async (_tenantId, ids) =>
+        ids.flatMap((id) => MOCK_STORED_DOCUMENTS[id] ?? []),
     );
+    contentDocuments.listContentDocumentUses.mockResolvedValue({});
+    contentDocuments.listContentDocumentTranslations.mockResolvedValue([]);
     contentDocuments.listContentDocumentRows.mockResolvedValue([
       mockContentListRow({ id: MOCK_TOP._id, type: MOCK_TOP._type }),
       mockContentListRow({ id: MOCK_PAGE._id, type: MOCK_PAGE._type }),
@@ -123,7 +137,7 @@ describe(publishGuideAction, () => {
             id,
             revision: revision + 1,
             before: undefined,
-            after: STORED[id]?.document ?? MOCK_TOP,
+            after: MOCK_STORED_DOCUMENTS[id]?.document ?? MOCK_TOP,
           })),
           redirects: [],
         }),
@@ -161,7 +175,9 @@ describe(publishGuideAction, () => {
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       publishedCount: 1,
-      unpublished: [{ id: MOCK_PAGE._id, problemCount: 2 }],
+      unpublished: [
+        { id: MOCK_PAGE._id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
+      ],
     });
     expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
       MOCK_TENANT_ID,
@@ -170,11 +186,63 @@ describe(publishGuideAction, () => {
     );
   });
 
+  it('holds back a page whose section other pages use, publishing the rest', async () => {
+    contentDocuments.listContentDocumentUses.mockResolvedValue({
+      [MOCK_SECTION_ID]: {
+        referrers: [mockPageListRow(), mockPageListRow()],
+        templatePages: [],
+      },
+    });
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      publishedCount: 1,
+      unpublished: [
+        {
+          id: MOCK_PAGE._id,
+          hold: GUIDE_PUBLISH_HOLD.SHARED_CHANGES,
+          count: 2,
+        },
+      ],
+    });
+    expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [{ id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION }],
+      MOCK_CONTEXT.membership.userId,
+    );
+  });
+
+  it('publishes only the pages the editor counted', async () => {
+    await publish({ [MOCK_TOP._id]: MOCK_CONTENT_REVISION });
+
+    expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [{ id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION }],
+      MOCK_CONTEXT.membership.userId,
+    );
+  });
+
+  it('writes nothing when a page moved past the revision the editor saw', async () => {
+    await expect(
+      publish({
+        ...MOCK_REVISIONS,
+        [MOCK_PAGE._id]: MOCK_CONTENT_REVISION - 1,
+      }),
+    ).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
+      values: { documentId: MOCK_PAGE._id },
+    });
+    expect(contentDocuments.publishContentDocuments).not.toHaveBeenCalled();
+  });
+
   it('counts a problem in a section against its page', async () => {
     failValidationOf(MOCK_SECTION);
 
     await expect(publish()).resolves.toMatchObject({
-      unpublished: [{ id: MOCK_PAGE._id, problemCount: 2 }],
+      unpublished: [
+        { id: MOCK_PAGE._id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
+      ],
     });
   });
 

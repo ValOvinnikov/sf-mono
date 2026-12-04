@@ -11830,6 +11830,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-publish",
         "file": "apps/platform/src/constants/content-publish.ts"
+      },
+      {
+        "ref": "GUIDE_PUBLISH_HOLD.SHARED_CHANGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "ASK": [
@@ -13315,6 +13321,14 @@
     "CHAPTER": [
       {
         "ref": "GUIDE_ROW_KIND.CHAPTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
+      }
+    ],
+    "PROBLEMS": [
+      {
+        "ref": "GUIDE_PUBLISH_HOLD.PROBLEMS",
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"

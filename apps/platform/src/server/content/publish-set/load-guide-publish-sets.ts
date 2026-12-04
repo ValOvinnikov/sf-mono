@@ -15,6 +15,7 @@ import type { TPublishDocumentSet } from './publish-set-types';
 export const loadGuidePublishSets = async (
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>,
   pages: readonly TPageTreeRow[],
+  revisions: Readonly<Record<string, number>>,
 ): Promise<TPublishDocumentSet[]> => {
   const entries = indexBy(
     await queries.contentDocuments.getContentDocuments(
@@ -30,10 +31,15 @@ export const loadGuidePublishSets = async (
     roots: pages.flatMap(({ id }) => {
       const entry = entries[id];
       if (!entry) return [];
-      const { document, revision, updatedAt } = entry;
+      const { document, revision: storedRevision, updatedAt } = entry;
       return [
         {
-          root: { id, revision, document, stored: { revision, updatedAt } },
+          root: {
+            id,
+            revision: revisions[id] ?? storedRevision,
+            document,
+            stored: { revision: storedRevision, updatedAt },
+          },
           members: sectionMembers(document),
         },
       ];

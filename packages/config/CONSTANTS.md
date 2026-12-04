@@ -843,6 +843,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/guide` — `apps/platform/src/constants/guide.ts`
 
 - **GUIDE_ROW_KIND**: `GUIDE`, `CHAPTER`, `PAGE`
+- **GUIDE_PUBLISH_HOLD**: `PROBLEMS`, `SHARED_CHANGES`
 
 ### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
 
