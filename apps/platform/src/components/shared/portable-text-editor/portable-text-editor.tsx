@@ -35,7 +35,6 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   schema = EMAIL_PORTABLE_TEXT_SCHEMA,
   mode = CONTROL_MODE.EDITABLE,
   size = SIZE.MD,
-  insetFocusRingGround,
   extensions = {},
 }: TPortableTextEditorProps<TBlock>) => {
   const {
@@ -46,6 +45,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     listbox,
     tokens,
     placeholder,
+    insetFocusRingGround,
   } = field;
   const { isOneLine = false, ...schemaDefinition } = schema;
   const {

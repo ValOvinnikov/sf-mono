@@ -25,6 +25,7 @@ type TPortableTextEditorField = {
   listbox?: TPortableTextEditorListbox;
   tokens?: readonly string[];
   placeholder?: string;
+  insetFocusRingGround?: TFocusRingGround;
 };
 
 export type TPortableTextEditorSchema = SchemaDefinition & {
@@ -46,6 +47,5 @@ export type TPortableTextEditorProps<TBlock = TEmailTemplateBlock> = {
   schema?: TPortableTextEditorSchema;
   mode?: TControlMode;
   size?: TPortableTextEditorSize;
-  insetFocusRingGround?: TFocusRingGround;
   extensions?: TPortableTextEditorExtensions;
 };

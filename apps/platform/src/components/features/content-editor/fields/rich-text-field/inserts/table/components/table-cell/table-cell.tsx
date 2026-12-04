@@ -59,14 +59,17 @@ export const TableCell = ({
           <RichTextField
             formField={{
               label,
-              control: { id: editorId, isLabelHidden: true },
+              control: {
+                id: editorId,
+                isLabelHidden: true,
+                insetFocusRingGround: FOCUS_RING_GROUND.SURFACE,
+              },
             }}
             shape={TABLE_CELL_SHAPE}
             path={path}
             value={cell.value}
             onChange={(value) => table.setCell(position, value)}
             isReadOnly={table.isReadOnly}
-            insetFocusRingGround={FOCUS_RING_GROUND.SELECTED_TINT}
           />
         </div>
       ) : (

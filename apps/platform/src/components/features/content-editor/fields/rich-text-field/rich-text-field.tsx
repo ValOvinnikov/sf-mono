@@ -6,7 +6,6 @@ import {
 } from '@platform/components/shared/form-field';
 import { PortableTextEditor } from '@platform/components/shared/portable-text-editor';
 import { CONTROL_MODE } from '@platform/constants/control-mode';
-import type { TFocusRingGround } from '@platform/constants/focus-ring';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { AnnotationRender, BlockObjectRender } from '@portabletext/editor';
 import { SIZE } from '@shinefold/config';
@@ -41,7 +40,6 @@ export type TRichTextFieldProps = {
   onChange: (value: unknown[]) => void;
   isReadOnly: boolean;
   isLocalized?: boolean;
-  insetFocusRingGround?: TFocusRingGround;
 };
 
 const renderAnnotation: AnnotationRender = (props) => (
@@ -59,7 +57,6 @@ export const RichTextField = ({
   value,
   onChange,
   isReadOnly,
-  insetFocusRingGround,
   isLocalized = false,
 }: TRichTextFieldProps) => {
   const t = useTranslations('contentEditor.richText.insert');
@@ -94,6 +91,7 @@ export const RichTextField = ({
             field={{
               label,
               id: control?.id,
+              insetFocusRingGround: control?.insetFocusRingGround,
               isInvalid: Boolean(error),
               describedBy: joinIds(
                 hint ? hintId : undefined,
@@ -113,7 +111,6 @@ export const RichTextField = ({
             schema={schema}
             mode={isReadOnly ? CONTROL_MODE.READ_ONLY : CONTROL_MODE.EDITABLE}
             size={shape.isOneLine ? SIZE.SM : SIZE.MD}
-            insetFocusRingGround={insetFocusRingGround}
             extensions={{
               linkControl: hasLink && <RichTextLinkControl />,
               toolbarEnd: <RichTextInsertControl />,
