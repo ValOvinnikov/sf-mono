@@ -1,4 +1,5 @@
 import {
+  BODY_FIELD,
   dropdownField,
   linkReferenceField,
   markerField,
@@ -14,11 +15,9 @@ import { expandableSectionTextType } from '@shinefold/config/content-model/rich-
 import { paragraphTextType } from '@shinefold/config/content-model/rich-text/listed-text';
 
 import {
-  ASIDE_BODY_FIELD,
   ASIDE_KIND,
   ASIDE_KIND_FIELD,
   CONTENT_TYPE_KIND,
-  EXPANDABLE_SECTION_BODY_FIELD,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 
@@ -32,7 +31,7 @@ export const asideType = contentType({
   preview: { title: asideKindField.name },
   fields: [
     asideKindField,
-    field.richText(ASIDE_BODY_FIELD, {
+    field.richText(BODY_FIELD, {
       type: paragraphTextType.name,
       rules: [rule.required()],
     }),
@@ -63,7 +62,7 @@ export const expandableSectionType = contentType({
   preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
-    field.richText(EXPANDABLE_SECTION_BODY_FIELD, {
+    field.richText(BODY_FIELD, {
       type: expandableSectionTextType.name,
       rules: [rule.required()],
     }),

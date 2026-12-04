@@ -1,7 +1,5 @@
-import {
-  EXPANDABLE_SECTION_BODY_FIELD,
-  PORTABLE_TEXT_BLOCK_TYPE,
-} from '@shinefold/config/constants';
+import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import { BODY_FIELD } from '@shinefold/config/content-model';
 import { expandableSectionTextSchema } from '@shinefold/studio/schema-types/portable-text/expandable-section-text/expandable-section-text';
 import { ListCollapse } from 'lucide-react';
 import { defineField, defineType } from 'sanity';
@@ -23,7 +21,7 @@ export const expandableSectionSchema = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: EXPANDABLE_SECTION_BODY_FIELD,
+      name: BODY_FIELD,
       title: 'Content',
       type: expandableSectionTextSchema.name,
       description: 'The detail readers see once they open the section.',

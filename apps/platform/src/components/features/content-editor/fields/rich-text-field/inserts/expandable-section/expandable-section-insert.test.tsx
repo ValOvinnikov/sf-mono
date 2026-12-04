@@ -1,28 +1,17 @@
 import { faker } from '@faker-js/faker';
-import {
-  ContentField,
-  useContentDocumentForm,
-} from '@platform/components/features/content-editor/content-document-form';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
-import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
-import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
-import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { renderPostContent } from '@platform/testing/content-editor/render-post-content';
 import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
   mockBlockObject,
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
-import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
-import {
-  EXPANDABLE_SECTION_BODY_FIELD,
-  PORTABLE_TEXT_BLOCK_TYPE,
-} from '@shinefold/config/constants';
-import { TITLE_FIELD } from '@shinefold/config/content-model';
+import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import { BODY_FIELD, TITLE_FIELD } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent from '@testing-library/user-event';
 import { useEffect } from 'react';
@@ -31,6 +20,7 @@ faker.seed(8440);
 
 const insertCopy = messages.contentEditor.richText.insert;
 const sectionCopy = insertCopy.kinds.expandableSection;
+const cookieListCopy = insertCopy.kinds.cookieList;
 const fieldsCopy = messages.contentModel.expandableSection.fields;
 const tInsert = makeEnTranslator('contentEditor.richText.insert');
 const MOCK_PARAGRAPH = faker.lorem.words(4);
@@ -43,16 +33,8 @@ const mockSection = (fields: Record<string, unknown> = {}) =>
 const mockFilledSection = () =>
   mockSection({
     [TITLE_FIELD]: MOCK_SECTION_TITLE,
-    [EXPANDABLE_SECTION_BODY_FIELD]: [
-      mockTextBlock({ text: MOCK_SECTION_TEXT }),
-    ],
+    [BODY_FIELD]: [mockTextBlock({ text: MOCK_SECTION_TEXT })],
   });
-
-await vi.hoisted(async () => {
-  const { stubEditorGeometry } =
-    await import('@platform/testing/portable-text-editor/stub-editor-geometry');
-  stubEditorGeometry();
-});
 
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
 
@@ -70,18 +52,6 @@ const DocumentProbe = ({
   return null;
 };
 
-const setup = (
-  content: readonly unknown[],
-  onDocument: (document: TContentDocument) => void = vi.fn(),
-) =>
-  renderInContentDocumentForm(
-    <>
-      <ContentField path={[POST_FIELD.CONTENT]} />
-      <DocumentProbe onDocument={onDocument} />
-    </>,
-    { document: { ...mockPostDocument(), [POST_FIELD.CONTENT]: content } },
-  );
-
 const openForm = async () => {
   const edit = await screen.findByRole('button', { name: insertCopy.edit });
   await userEvent.click(edit);
@@ -90,17 +60,8 @@ const openForm = async () => {
 };
 
 describe('the expandable section insert', () => {
-  beforeEach(() => {
-    stubIsContentEditable();
-    stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
-    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [],
-    });
-  });
-
   it('shows its title when closed', async () => {
-    setup([mockFilledSection()]);
+    renderPostContent([mockFilledSection()]);
     const block = await screen.findByRole('group', {
       name: `${sectionCopy.name} ${MOCK_SECTION_TITLE}`,
     });
@@ -109,7 +70,7 @@ describe('the expandable section insert', () => {
   });
 
   it('reads as untitled when closed without a title', async () => {
-    setup([mockSection()]);
+    renderPostContent([mockSection()]);
     const block = await screen.findByRole('group', {
       name: `${sectionCopy.name} ${sectionCopy.summary}`,
     });
@@ -118,17 +79,14 @@ describe('the expandable section insert', () => {
   });
 
   describe('with a section written in the Studio, once opened', () => {
-    let onDocument: ReturnType<
-      typeof vi.fn<(document: TContentDocument) => void>
-    >;
+    const onDocument = vi.fn<(document: TContentDocument) => void>();
     let content: readonly unknown[];
     let form: HTMLElement;
     let title: HTMLElement;
 
     beforeEach(async () => {
-      onDocument = vi.fn();
       content = [mockTextBlock({ text: MOCK_PARAGRAPH }), mockFilledSection()];
-      setup(content, onDocument);
+      renderPostContent(content, <DocumentProbe onDocument={onDocument} />);
       form = await openForm();
       title = within(form).getByRole('textbox', {
         name: fieldsCopy.title.label,
@@ -167,8 +125,6 @@ describe('the expandable section insert', () => {
     });
 
     describe('its own insert menu', () => {
-      let items: HTMLElement[];
-
       beforeEach(async () => {
         const sectionText = within(form).getByText(MOCK_SECTION_TEXT);
         await userEvent.click(sectionText);
@@ -176,32 +132,46 @@ describe('the expandable section insert', () => {
           name: insertCopy.insert,
         });
         await userEvent.click(insert);
-        items = await screen.findAllByRole('menuitem');
       });
 
-      it('offers the aside and the cookie list but no expandable section', () => {
+      it('offers the aside and the cookie list', async () => {
+        const aside = await screen.findByRole('menuitem', {
+          name: new RegExp(insertCopy.kinds.aside.name),
+        });
+        const cookieList = screen.getByRole('menuitem', {
+          name: new RegExp(cookieListCopy.name),
+        });
+
+        expect(aside).toBeVisible();
+        expect(cookieList).toBeVisible();
+      });
+
+      it('offers no expandable section or table', async () => {
+        const items = await screen.findAllByRole('menuitem');
         const names = items.map(({ textContent }) => textContent);
 
-        expect(names).toEqual([
-          expect.stringContaining(insertCopy.kinds.aside.name),
-          expect.stringContaining(insertCopy.kinds.cookieList.name),
-        ]);
+        expect(names).not.toContainEqual(
+          expect.stringContaining(sectionCopy.name),
+        );
+        expect(names).not.toContainEqual(
+          expect.stringContaining(messages.contentModel.table.title),
+        );
       });
 
       it('inserts a block into the section and announces it by name', async () => {
-        const cookieList = items.find(({ textContent }) =>
-          textContent?.includes(insertCopy.kinds.cookieList.name),
-        );
-        await userEvent.click(cookieList as HTMLElement);
+        const cookieList = await screen.findByRole('menuitem', {
+          name: new RegExp(cookieListCopy.name),
+        });
+        await userEvent.click(cookieList);
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
         await waitFor(() => {
           expect(status).toHaveTextContent(
-            tInsert('inserted', { kind: insertCopy.kinds.cookieList.name }),
+            tInsert('inserted', { kind: cookieListCopy.name }),
           );
         });
         const block = within(form).getByRole('group', {
-          name: `${insertCopy.kinds.cookieList.name} ${insertCopy.kinds.cookieList.summary}`,
+          name: `${cookieListCopy.name} ${cookieListCopy.summary}`,
         });
 
         expect(block).toBeVisible();
@@ -214,9 +184,7 @@ describe('the expandable section insert', () => {
       missing: fieldsCopy.title.label,
       section: () =>
         mockSection({
-          [EXPANDABLE_SECTION_BODY_FIELD]: [
-            mockTextBlock({ text: MOCK_SECTION_TEXT }),
-          ],
+          [BODY_FIELD]: [mockTextBlock({ text: MOCK_SECTION_TEXT })],
         }),
     },
     {
@@ -226,7 +194,7 @@ describe('the expandable section insert', () => {
   ])(
     'opens on Fix with the message under its $missing field',
     async ({ section }) => {
-      setup([section()]);
+      renderPostContent([section()]);
       const fix = await screen.findByRole('button', { name: insertCopy.fix });
       await userEvent.click(fix);
       const form = await screen.findByRole('group', { name: sectionCopy.name });
@@ -239,7 +207,7 @@ describe('the expandable section insert', () => {
   );
 
   it('is offered with its hint and opens on Title once inserted', async () => {
-    setup([mockTextBlock({ text: MOCK_PARAGRAPH })]);
+    renderPostContent([mockTextBlock({ text: MOCK_PARAGRAPH })]);
     const paragraph = await screen.findByText(MOCK_PARAGRAPH);
     await userEvent.click(paragraph);
     const insert = screen.getByRole('button', { name: insertCopy.insert });
