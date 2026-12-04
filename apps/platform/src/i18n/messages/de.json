@@ -47,11 +47,11 @@
   },
   "signInPage": {
     "heading": "Anmelden",
-    "description": "Verwenden Sie das Konto, mit dem Sie sich registriert haben oder eingeladen wurden.",
+    "description": "Verwende das Konto, mit dem du dich registriert hast oder eingeladen wurdest.",
     "accountNotLinkedTitle": "Wir konnten diese E-Mail-Adresse nicht bestätigen",
-    "accountNotLinkedDescription": "Google oder GitHub hat diese E-Mail-Adresse nicht verifiziert. Verifizieren Sie sie dort und versuchen Sie es erneut, oder melden Sie sich mit einem Anmeldelink per E-Mail an.",
+    "accountNotLinkedDescription": "Google oder GitHub hat diese E-Mail-Adresse nicht verifiziert. Verifiziere sie dort und versuche es erneut, oder melde dich mit einem Anmeldelink per E-Mail an.",
     "signInFailedTitle": "Anmeldung fehlgeschlagen",
-    "signInFailedDescription": "Bei der Anmeldung ist etwas schiefgelaufen. Versuchen Sie es erneut oder wählen Sie eine andere Anmeldemethode.",
+    "signInFailedDescription": "Bei der Anmeldung ist etwas schiefgelaufen. Versuche es erneut oder wähle eine andere Anmeldemethode.",
     "signUpPrompt": "Neu hier? <link>Konto erstellen</link>"
   },
   "signUpPage": {
@@ -110,7 +110,7 @@
       "siteAddressInvalid": "Verwende nur Kleinbuchstaben, Ziffern und Bindestriche, höchstens 63 Zeichen, nicht mit einem Bindestrich am Anfang oder Ende.",
       "siteAddressReserved": "Diese Adresse ist reserviert. Wähle eine andere.",
       "siteAddressTaken": "Diese Adresse ist vergeben. Wähle eine andere.",
-      "accentHueInaccessible": "Mit diesem Farbton bleibt Fließtext auf seinen getönten Flächen nicht lesbar, daher würde die Website ihn ersetzen. Wählen Sie einen anderen Farbton.",
+      "accentHueInaccessible": "Mit diesem Farbton bleibt Fließtext auf seinen getönten Flächen nicht lesbar, daher würde die Website ihn ersetzen. Wähle einen anderen Farbton.",
       "termsNotAccepted": "Akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung, um fortzufahren."
     },
     "steps": {
@@ -128,7 +128,7 @@
     "continue": "Weiter",
     "edit": "Bearbeiten",
     "editField": "{field} bearbeiten",
-    "editorInviteNote": "Sie erhalten eine E-Mail von Sanity, unserem Editor. Nehmen Sie die Einladung mit dem Konto an, mit dem Sie sich registriert haben."
+    "editorInviteNote": "Du erhältst eine E-Mail von Sanity, unserem Editor. Nimm die Einladung mit dem Konto an, mit dem du dich registriert hast."
   },
   "providerSignInButton": {
     "continueWithGithub": "Weiter mit GitHub",
@@ -137,23 +137,23 @@
   },
   "emailSignInForm": {
     "emailLabel": "E-Mail-Adresse",
-    "emailHint": "Wir senden Ihnen einen Link, mit dem Sie sich anmelden.",
+    "emailHint": "Wir senden dir einen Link, mit dem du dich anmeldest.",
     "emailPlaceholder": "sie@beispiel.de",
     "sendLink": "Anmeldelink per E-Mail senden",
     "sending": "Wird gesendet…",
-    "sendFailedTitle": "Wir konnten Ihren Anmeldelink nicht senden",
-    "sendFailedDescription": "Versuchen Sie es in ein paar Minuten erneut.",
+    "sendFailedTitle": "Wir konnten deinen Anmeldelink nicht senden",
+    "sendFailedDescription": "Versuche es in ein paar Minuten erneut.",
     "sendLimitedTitle": "Für diese Adresse wurden zu viele Anmeldelinks angefordert",
-    "sendLimitedDescription": "Versuchen Sie es in einer Stunde erneut.",
-    "linkSentTitle": "Prüfen Sie Ihre E-Mails",
+    "sendLimitedDescription": "Versuche es in einer Stunde erneut.",
+    "linkSentTitle": "Prüfe deine E-Mails",
     "linkSentDescription": "Wir haben einen Anmeldelink an {email} gesendet. Er funktioniert nur einmal und läuft nach einiger Zeit ab."
   },
   "signInErrorPage": {
     "linkSpentHeading": "Dieser Anmeldelink funktioniert nicht mehr",
-    "linkSpentDescription": "Jeder Anmeldelink funktioniert nur einmal und läuft nach einiger Zeit ab. Dieser wurde bereits verwendet oder ist abgelaufen. Fordern Sie einen neuen an, um sich anzumelden.",
+    "linkSpentDescription": "Jeder Anmeldelink funktioniert nur einmal und läuft nach einiger Zeit ab. Dieser wurde bereits verwendet oder ist abgelaufen. Fordere einen neuen an, um dich anzumelden.",
     "requestNewLink": "Neuen Anmeldelink anfordern",
     "heading": "Anmeldung fehlgeschlagen",
-    "description": "Bei der Anmeldung ist etwas schiefgelaufen. Kehren Sie zur Anmeldung zurück und versuchen Sie es erneut.",
+    "description": "Bei der Anmeldung ist etwas schiefgelaufen. Kehre zur Anmeldung zurück und versuche es erneut.",
     "backToSignIn": "Zurück zur Anmeldung",
     "badge": "Anmeldung"
   },
@@ -174,12 +174,12 @@
   },
   "notFoundPage": {
     "heading": "Seite nicht gefunden",
-    "description": "Diese Seite existiert nicht, oder Sie haben keinen Zugriff darauf.",
+    "description": "Diese Seite existiert nicht, oder du hast keinen Zugriff darauf.",
     "badge": "404"
   },
   "errorPage": {
     "heading": "Etwas ist schiefgelaufen",
-    "description": "Diese Seite konnte nicht geladen werden. Versuchen Sie es erneut, und falls das Problem bleibt, kommen Sie in ein paar Minuten wieder.",
+    "description": "Diese Seite konnte nicht geladen werden. Versuche es erneut, und falls das Problem bleibt, komm in ein paar Minuten wieder.",
     "retry": "Erneut versuchen",
     "badge": "Fehler 500",
     "homeLink": "Zur Startseite"
@@ -231,7 +231,7 @@
     "themeLight": "Hell",
     "themeDark": "Dunkel",
     "themeSystem": "System",
-    "themeSystemHint": "System folgt der Einstellung Ihres Geräts."
+    "themeSystemHint": "System folgt der Einstellung deines Geräts."
   },
   "roleLabel": {
     "SUPERADMIN": "Superadmin",
@@ -295,7 +295,7 @@
   },
   "dashboardTenantPicker": {
     "heading": "Arbeitsbereich wählen",
-    "description": "Sie haben Zugriff auf mehr als einen Arbeitsbereich. Wählen Sie einen aus, um fortzufahren.",
+    "description": "Du hast Zugriff auf mehr als einen Arbeitsbereich. Wähle einen aus, um fortzufahren.",
     "filterLabel": "Arbeitsbereiche filtern",
     "visibleCount": "{count, plural, one {# Arbeitsbereich} other {# Arbeitsbereiche}}",
     "noMatch": "Keine Arbeitsbereiche passen zu „{query}“",
@@ -308,7 +308,7 @@
   },
   "emailAlertsBanner": {
     "title": "E-Mail-Benachrichtigungen nicht eingerichtet",
-    "description": "RESEND_PLATFORM_API_KEY ist nicht gesetzt, daher erhalten Operatoren keine E-Mail, wenn ein Mandant Aufmerksamkeit benötigt — prüfen Sie diese Seite manuell."
+    "description": "RESEND_PLATFORM_API_KEY ist nicht gesetzt, daher erhalten Operatoren keine E-Mail, wenn ein Mandant Aufmerksamkeit benötigt — prüfe diese Seite manuell."
   },
   "tenantsTable": {
     "empty": "Noch keine Mandanten.",
@@ -340,7 +340,7 @@
     "unpinAriaLabel": "Anheftung von {name} aufheben",
     "pinnedAnnouncement": "{name} angeheftet",
     "unpinnedAnnouncement": "Anheftung von {name} aufgehoben",
-    "saveFailed": "Die Anheftung von {name} konnte nicht gespeichert werden. Versuchen Sie es erneut."
+    "saveFailed": "Die Anheftung von {name} konnte nicht gespeichert werden. Versuche es erneut."
   },
   "tenantsSearch": {
     "label": "Mandanten suchen",
@@ -412,53 +412,53 @@
     "CONTENT_CEILING_APPROACHING": "Inhaltsobergrenze bald erreicht"
   },
   "ownerHomePage": {
-    "description": "Ihre Website auf einen Blick. Alles hier ist live.",
+    "description": "Deine Website auf einen Blick. Alles hier ist live.",
     "trialTitle": "{plan}-Testphase",
-    "trialDescription": "Ihre Website hat bis <time>{date}</time> alle {plan}-Funktionen. Sie brauchen keine Karte; nach der Testphase wechselt die Website zu {freePlan}.",
+    "trialDescription": "Deine Website hat bis <time>{date}</time> alle {plan}-Funktionen. Du brauchst keine Karte; nach der Testphase wechselt die Website zu {freePlan}.",
     "trialEndedTitle": "{plan}-Testphase beendet",
-    "trialEndedDescription": "Ihre Testphase endete am <time>{date}</time>. Die Website wechselt in Kürze zu {freePlan}.",
-    "yourSiteCardTitle": "Ihre Website",
+    "trialEndedDescription": "Deine Testphase endete am <time>{date}</time>. Die Website wechselt in Kürze zu {freePlan}.",
+    "yourSiteCardTitle": "Deine Website",
     "nameLabel": "Name",
     "publicDomainLabel": "Öffentliche Domain",
     "planLabel": "Tarif",
     "localeLabel": "Sprache",
-    "readOnlyHint": "Soll einer dieser Werte geändert werden? Wenden Sie sich an Ihren Plattform-Ansprechpartner — diese Werte sind fest im Hosting Ihrer Website hinterlegt.",
-    "makeItYoursCardTitle": "Passen Sie sie an",
+    "readOnlyHint": "Soll einer dieser Werte geändert werden? Wende dich an deinen Plattform-Ansprechpartner — diese Werte sind fest im Hosting deiner Website hinterlegt.",
+    "makeItYoursCardTitle": "Pass sie an",
     "makeItYoursSupportingText": "Änderungen sind sofort live",
     "lookTileTitle": "Erscheinungsbild",
     "lookTileDescription": "Farben, Schriften, Logo, Dichte",
     "voiceTileTitle": "Tonalität",
-    "voiceTileDescription": "Die Formulierungen Ihrer Website",
+    "voiceTileDescription": "Die Formulierungen deiner Website",
     "featuresTileTitle": "Funktionen",
     "featuresTileDescription": "Lesezeichen, Newsletter, Analytics",
-    "siteSetupCardTitle": "Ihre Website wird eingerichtet",
-    "siteSetupFailedTitle": "Die Einrichtung Ihrer Website wurde angehalten",
-    "siteSetupFailedDescription": "Bei einem der Schritte ist ein Problem aufgetreten. Versuchen Sie es erneut – bereits Eingerichtetes bleibt erhalten.",
-    "siteSetupFailedContactDescription": "Bei einem der Schritte ist ein Problem aufgetreten. Bitten Sie Ihren Plattform-Kontakt, sie neu zu starten.",
+    "siteSetupCardTitle": "Deine Website wird eingerichtet",
+    "siteSetupFailedTitle": "Die Einrichtung deiner Website wurde angehalten",
+    "siteSetupFailedDescription": "Bei einem der Schritte ist ein Problem aufgetreten. Versuche es erneut – bereits Eingerichtetes bleibt erhalten.",
+    "siteSetupFailedContactDescription": "Bei einem der Schritte ist ein Problem aufgetreten. Bitte deinen Plattform-Kontakt, sie neu zu starten.",
     "siteSetupRetry": "Erneut versuchen",
     "siteSetupRetrying": "Wird neu gestartet…",
-    "siteSetupRetryFailed": "Die Einrichtung konnte nicht neu gestartet werden – versuchen Sie es erneut.",
-    "siteSetupRetryRefused": "Die Einrichtung konnte nicht neu gestartet werden – laden Sie die Seite neu und versuchen Sie es erneut.",
-    "siteSetupNotStartedTitle": "Die Einrichtung Ihrer Website hat noch nicht begonnen",
-    "siteSetupNotStartedDescription": "Wir konnten die Einrichtung Ihrer Website nicht starten. Starten Sie sie jetzt – es geht nichts verloren.",
-    "siteSetupNotStartedContactDescription": "Wir konnten die Einrichtung Ihrer Website nicht starten. Bitten Sie Ihren Plattform-Kontakt, sie zu starten.",
+    "siteSetupRetryFailed": "Die Einrichtung konnte nicht neu gestartet werden – versuche es erneut.",
+    "siteSetupRetryRefused": "Die Einrichtung konnte nicht neu gestartet werden – lade die Seite neu und versuche es erneut.",
+    "siteSetupNotStartedTitle": "Die Einrichtung deiner Website hat noch nicht begonnen",
+    "siteSetupNotStartedDescription": "Wir konnten die Einrichtung deiner Website nicht starten. Starte sie jetzt – es geht nichts verloren.",
+    "siteSetupNotStartedContactDescription": "Wir konnten die Einrichtung deiner Website nicht starten. Bitte deinen Plattform-Kontakt, sie zu starten.",
     "siteSetupStart": "Einrichtung starten",
     "siteSetupStarting": "Wird gestartet…",
     "trialUpgrade": "Tarif wählen",
     "sampleContent": {
       "title": "Beispielinhalte",
-      "supportingText": "Ihre Website wurde mit Beispielseiten, -abschnitten und -links angelegt. Entfernen Sie die, die Sie nicht geändert haben.",
+      "supportingText": "Deine Website wurde mit Beispielseiten, -abschnitten und -links angelegt. Entferne die, die du nicht geändert hast.",
       "trigger": "Beispielinhalte entfernen",
-      "notWritable": "Beispielinhalte können nicht entfernt werden, solange Ihre Website gesperrt oder archiviert ist.",
+      "notWritable": "Beispielinhalte können nicht entfernt werden, solange deine Website gesperrt oder archiviert ist.",
       "dialogTitle": "Beispielinhalte entfernen?",
-      "dialogDescription": "Beispiele, die Sie nicht bearbeitet haben, werden von Ihrer Website gelöscht. Beispiele, die Sie bearbeitet haben oder die Ihre anderen Inhalte verwenden, bleiben erhalten. Das lässt sich nicht rückgängig machen.",
+      "dialogDescription": "Beispiele, die du nicht bearbeitet hast, werden von deiner Website gelöscht. Beispiele, die du bearbeitet hast oder die deine anderen Inhalte verwenden, bleiben erhalten. Das lässt sich nicht rückgängig machen.",
       "keep": "Beispiele behalten",
       "confirm": "Beispiele entfernen",
       "confirming": "Beispiele werden entfernt…",
-      "failed": "Die Beispiele konnten nicht entfernt werden. Versuchen Sie es erneut.",
+      "failed": "Die Beispiele konnten nicht entfernt werden. Versuche es erneut.",
       "done": "{count, plural, =0 {Es mussten keine Beispiele entfernt werden.} one {# Beispiel entfernt.} other {# Beispiele entfernt.}}",
       "nothingKept": "Es wurden keine Beispiele behalten.",
-      "keptEditedTitle": "Behalten, weil Sie sie bearbeitet haben",
+      "keptEditedTitle": "Behalten, weil du sie bearbeitet hast",
       "keptReferencedTitle": "Behalten, weil andere Inhalte sie verwenden",
       "kind": {
         "section": "Abschnitt",
@@ -474,9 +474,9 @@
   },
   "getStartedCard": {
     "title": "Erste Schritte",
-    "supportingText": "{total, plural, =3 {Drei Schritte zu einer Website, die ganz Ihnen gehört} =4 {Vier Schritte zu einer Website, die ganz Ihnen gehört} other {# Schritte zu einer Website, die ganz Ihnen gehört}}",
+    "supportingText": "{total, plural, =3 {Drei Schritte zu einer Website, die ganz dir gehört} =4 {Vier Schritte zu einer Website, die ganz dir gehört} other {# Schritte zu einer Website, die ganz dir gehört}}",
     "doneCount": "{done} von {total} erledigt",
-    "liveTitle": "Ihre Website ist online",
+    "liveTitle": "Deine Website ist online",
     "copyAddress": "Adresse kopieren",
     "openSite": "Website öffnen",
     "stepDone": "{step}: erledigt",
@@ -487,12 +487,12 @@
       "EDITOR_INVITE": "Editor-Einladung annehmen",
       "FIRST_POST": "Ersten Beitrag schreiben"
     },
-    "lookDescription": "Farben, Schriften und Ihr Logo",
-    "voiceDescription": "Die Texte Ihrer Website",
-    "editorInviteDescription": "Wir haben sie Ihnen von Sanity, unserem Editor, geschickt. Nehmen Sie sie mit dem Konto an, mit dem Sie sich registriert haben.",
-    "firstPostLocked": "Verfügbar, sobald Sie die Editor-Einladung angenommen haben",
-    "firstPostActivating": "Verfügbar, sobald Ihr Editor-Zugang eingerichtet ist – meist innerhalb einer Minute",
-    "firstPostReady": "Ihr Editor ist bereit",
+    "lookDescription": "Farben, Schriften und dein Logo",
+    "voiceDescription": "Die Texte deiner Website",
+    "editorInviteDescription": "Wir haben sie dir von Sanity, unserem Editor, geschickt. Nimm sie mit dem Konto an, mit dem du dich registriert hast.",
+    "firstPostLocked": "Verfügbar, sobald du die Editor-Einladung angenommen hast",
+    "firstPostActivating": "Verfügbar, sobald dein Editor-Zugang eingerichtet ist – meist innerhalb einer Minute",
+    "firstPostReady": "Dein Editor ist bereit",
     "openLook": "Erscheinungsbild öffnen",
     "openVoice": "Tonalität öffnen",
     "openStudio": "Studio öffnen",
@@ -506,14 +506,14 @@
     "runningDescription": "Diese Seite aktualisiert sich automatisch.",
     "failedTitle": "Bereitstellung bei Schritt {step} von {total} fehlgeschlagen",
     "failedDescription": "{step} — {reason}",
-    "failedDescriptionFallback": "Dieser Schritt ist fehlgeschlagen — öffnen Sie die Schritte, um ihn erneut auszuführen.",
+    "failedDescriptionFallback": "Dieser Schritt ist fehlgeschlagen — öffne die Schritte, um ihn erneut auszuführen.",
     "ownerElevationBadge": {
       "STALLED": "Inhabereinladung ausstehend",
       "AMBIGUOUS_MEMBERSHIP": "Inhabermitgliedschaft unklar"
     },
     "ownerElevationDescription": {
       "STALLED": "Der Inhaber hat die Einladung noch nicht angenommen — nichts ist fehlgeschlagen, aber bis dahin kann er seine eigenen Inhalte nicht bearbeiten.",
-      "AMBIGUOUS_MEMBERSHIP": "Mehr als eine Mitgliedschaft passt zum Inhaber dieses Mandanten — klären Sie das manuell in Sanity Manage."
+      "AMBIGUOUS_MEMBERSHIP": "Mehr als eine Mitgliedschaft passt zum Inhaber dieses Mandanten — kläre das manuell in Sanity Manage."
     }
   },
   "tenantOverviewPage": {
@@ -635,10 +635,10 @@
   },
   "tenantDomainPage": {
     "pageTitle": "Domain",
-    "subCopy": "Der einzige Teil der Einrichtung, den Sie selbst abschließen müssen.",
-    "cardTitle": "Ihre Domain",
+    "subCopy": "Der einzige Teil der Einrichtung, den du selbst abschließen musst.",
+    "cardTitle": "Deine Domain",
     "checkedHint": "Gerade eben geprüft",
-    "bodyCopy": "Fügen Sie diese Einträge bei Ihrem DNS-Anbieter hinzu. Die Verifizierung ist in der Regel innerhalb einer Stunde abgeschlossen.",
+    "bodyCopy": "Füge diese Einträge bei deinem DNS-Anbieter hinzu. Die Verifizierung ist in der Regel innerhalb einer Stunde abgeschlossen.",
     "columnType": "Typ",
     "columnName": "Name",
     "columnValue": "Wert",
@@ -696,8 +696,8 @@
         "claimPending": "Diese Website hat bereits eine Domain, die auf die Bestätigung wartet.",
         "noPendingClaim": "Es wartet keine Domain auf die Bestätigung.",
         "recordNotFound": "Der TXT-Eintrag ist noch nicht sichtbar. DNS-Änderungen können einige Minuten dauern.",
-        "connectUnavailable": "Wir haben Ihre Domain verifiziert, konnten sie aber nicht verbinden, weil unser Einrichtungsdienst nicht erreichbar ist. Klicken Sie erneut auf Prüfen; Ihr DNS-Eintrag bleibt bestehen.",
-        "connectConflict": "Wir haben Ihre Domain verifiziert, konnten sie aber nicht verbinden, weil die Website oder Domain noch nicht bereit ist. Klicken Sie erneut auf Prüfen; Ihr DNS-Eintrag bleibt bestehen.",
+        "connectUnavailable": "Wir haben deine Domain verifiziert, konnten sie aber nicht verbinden, weil unser Einrichtungsdienst nicht erreichbar ist. Klicke erneut auf Prüfen; dein DNS-Eintrag bleibt bestehen.",
+        "connectConflict": "Wir haben deine Domain verifiziert, konnten sie aber nicht verbinden, weil die Website oder Domain noch nicht bereit ist. Klicke erneut auf Prüfen; dein DNS-Eintrag bleibt bestehen.",
         "notVerified": "Diese Domain ist noch nicht verifiziert. Versuche es erneut, sobald sie es ist.",
         "addressNotFound": "Diese Adresse gehört nicht zu dieser Website.",
         "alreadyMainAddress": "Diese Adresse ist bereits die Hauptadresse."
@@ -849,7 +849,7 @@
     "presetDescription": "Eine Vorlage legt den Startwert der meisten Optionen auf dieser Seite fest.",
     "accentHueLabel": "Akzentfarbe",
     "accentHueDescription": "Färbt Links, Schaltflächen und Hervorhebungen auf der ganzen Website.",
-    "accentHueInaccessible": "Mit diesem Farbton bleibt Fließtext auf seinen getönten Flächen nicht lesbar, daher würde die Website ihn ersetzen. Wählen Sie einen anderen Farbton.",
+    "accentHueInaccessible": "Mit diesem Farbton bleibt Fließtext auf seinen getönten Flächen nicht lesbar, daher würde die Website ihn ersetzen. Wähle einen anderen Farbton.",
     "logoHueLabel": "Logo-Farbe",
     "logoHueDescription": "Färbt die Wortmarke. Folgt der Akzentfarbe, solange keine andere gewählt ist.",
     "colorModeLabel": "Hell- und Dunkelmodus",
@@ -859,17 +859,17 @@
       "LIGHT": "Immer hell",
       "DARK": "Immer dunkel"
     },
-    "brandImagesDescription": "Bilder werden so gezeigt, wie Sie sie hochladen. Schneiden Sie sie also vorher zu und passen Sie die Größe an.",
+    "brandImagesDescription": "Bilder werden so gezeigt, wie du sie hochlädst. Schneide sie also vorher zu und passe die Größe an.",
     "brandNameLabel": "Markenname",
-    "brandNameHint": "Wird in Header, Fußzeile und E-Mails angezeigt. Leer bleibt der Name, mit dem Sie sich registriert haben.",
-    "brandNameTooLong": "Verwenden Sie höchstens {max} Zeichen.",
+    "brandNameHint": "Wird in Header, Fußzeile und E-Mails angezeigt. Leer bleibt der Name, mit dem du dich registriert hast.",
+    "brandNameTooLong": "Verwende höchstens {max} Zeichen.",
     "brandNameUnset": "Kontoname",
     "logoFieldLabel": "Logo",
-    "logoFieldHint": "PNG, JPEG, WebP oder SVG. Ohne Logo zeigt Ihre Website ihren Anfangsbuchstaben und Namen.",
+    "logoFieldHint": "PNG, JPEG, WebP oder SVG. Ohne Logo zeigt deine Website ihren Anfangsbuchstaben und Namen.",
     "logoDarkFieldLabel": "Logo für den Dunkelmodus",
     "logoDarkFieldHint": "Wird im Dunkelmodus angezeigt. Ohne dieses Logo wird das Hauptlogo verwendet.",
     "faviconFieldLabel": "Favicon",
-    "faviconFieldHint": "Ein quadratisches Bild, das im Browser-Tab erscheint. Ohne Favicon zeigt der Tab Ihren Anfangsbuchstaben auf einer Kachel in Ihrer Logo-Farbe.",
+    "faviconFieldHint": "Ein quadratisches Bild, das im Browser-Tab erscheint. Ohne Favicon zeigt der Tab deinen Anfangsbuchstaben auf einer Kachel in deiner Logo-Farbe.",
     "fieldUnsavedLabel": "Ungespeicherte Änderung",
     "headingFontLabel": "Überschriftenschrift",
     "bodyFontLabel": "Fließtextschrift",
@@ -972,8 +972,8 @@
     },
     "languageSwitcherStyleLabel": "Stil des Sprachwechslers",
     "languageSwitcherDescription": "Wie die Sprachauswahl auf dem Desktop in Kopf- und Fußzeile aussieht.",
-    "languageSwitcherSingleLanguage": "Fügen Sie unter Sprachen eine weitere Sprache hinzu, um einen Stil für den Sprachwechsler zu wählen.",
-    "languageSwitcherFreeDescription": "Ihr Tarif veröffentlicht eine Sprache. Mit einem Upgrade können Sie Sprachen hinzufügen und einen Stil für die Sprachauswahl wählen.",
+    "languageSwitcherSingleLanguage": "Füge unter Sprachen eine weitere Sprache hinzu, um einen Stil für den Sprachwechsler zu wählen.",
+    "languageSwitcherFreeDescription": "Dein Tarif veröffentlicht eine Sprache. Mit einem Upgrade kannst du Sprachen hinzufügen und einen Stil für die Sprachauswahl wählen.",
     "lockLineGrowthFields": "Mit Growth markierte Felder behalten den Wert der Vorlage {preset}.",
     "lockLineTypeFonts": "In diesem Tarif behält Text die Schriften und den Überschriftenstil der Vorlage {preset}. Eine andere Vorlage ändert sie.",
     "languageSwitcherOptionLabel": {
@@ -987,13 +987,13 @@
       "CODES": "Sprachcodes nebeneinander, für wenige Sprachen"
     },
     "colourHeading": "Farben",
-    "colourDescription": "Ihre Akzentfarbe, die Schaltflächenfarben und ob Leser zwischen hell und dunkel wählen. Text bleibt in beiden Fällen lesbar.",
+    "colourDescription": "Deine Akzentfarbe, die Schaltflächenfarben und ob Leser zwischen hell und dunkel wählen. Text bleibt in beiden Fällen lesbar.",
     "typeHeading": "Text",
     "typeDescription": "Jede Schrift wird in ihrem eigenen Schnitt gezeigt.",
     "shapeHeading": "Formen und Abstände",
     "shapeDescription": "Wie rund Ecken sind, welche Form Schaltflächen und Karten haben und wie viel Raum die Elemente auf der ganzen Website umgibt.",
     "headerHeading": "Header",
-    "headerDescription": "Wie die obere Leiste Ihrer Website aufgebaut ist und wie sich ihre Untermenüs öffnen.",
+    "headerDescription": "Wie die obere Leiste deiner Website aufgebaut ist und wie sich ihre Untermenüs öffnen.",
     "headerLayoutHeading": "Layout",
     "headerLinksHeading": "Links",
     "headerButtonsHeading": "Schaltflächen",
@@ -1024,7 +1024,7 @@
     "headerBarStyleDescription": "Ob die Leiste die ganze Seite überspannt oder als Karte darüber schwebt.",
     "headerBackgroundLabel": "Hintergrund",
     "headerBackgroundDescription": "Die Farbe der Kopfzeile und der Menüs und Bereiche, die sich daraus öffnen. Jede folgt dem hellen oder dunklen Design der Leser.",
-    "headerBackgroundDarkLogoNote": "Tinte stellt die Kopfzeile dunkel dar, daher braucht Ihr Logo eine Version für den dunklen Modus. Fügen Sie sie unter Marke hinzu.",
+    "headerBackgroundDarkLogoNote": "Tinte stellt die Kopfzeile dunkel dar, daher braucht dein Logo eine Version für den dunklen Modus. Füge sie unter Marke hinzu.",
     "breadcrumbBackgroundLabel": "Hintergrund der Brotkrumen",
     "breadcrumbBackgroundDescription": "Die Farbe der Brotkrumenleiste unter der Kopfzeile, auf Beiträgen, Schlagwörtern, Themen und Landingpages. Sie erscheint nur auf Tablets und breiteren Bildschirmen, nicht auf Telefonen. Jede folgt dem hellen oder dunklen Design der Leser.",
     "headerBarStyleOptionLabel": {
@@ -1079,7 +1079,7 @@
     "buttonColorDarkLabel": "Schaltflächenfarbe auf dunklem Hintergrund",
     "buttonColorDarkDescription": "Gilt auf dunklen Bändern und im dunklen Modus. Folgt sie, wird sie aus der Schaltflächenfarbe abgeleitet.",
     "buttonColorDarkFollow": "Folgt der Schaltflächenfarbe",
-    "buttonColorInvalid": "Geben Sie eine Hex-Farbe ein, etwa #1a73e8.",
+    "buttonColorInvalid": "Gib eine Hex-Farbe ein, etwa #1a73e8.",
     "buttonColorFaint": "Schaltflächen sind auf {grounds} blass, Leser übersehen sie dort leicht.",
     "buttonColorFaintGround": "{skin} im {scheme, select, DARK {dunklen Modus} other {hellen Modus}}",
     "busyButtonStyleLabel": "Schaltfläche beim Speichern",
@@ -1090,7 +1090,7 @@
       "EDGE": "Fortschrittskante"
     },
     "spinnerStyleLabel": "Ladeanzeige",
-    "spinnerStyleDescription": "Der Spinner auf den Schaltflächen und Ladezuständen Ihrer Website.",
+    "spinnerStyleDescription": "Der Spinner auf den Schaltflächen und Ladezuständen deiner Website.",
     "spinnerEdgeNote": "Beschäftigte Schaltflächen zeigen in diesem Stil keinen Spinner. Toasts und Ladezustände nutzen ihn weiterhin.",
     "spinnerStyleOptionLabel": {
       "BRAILLE": "Braille",
@@ -1100,8 +1100,8 @@
     },
     "footerHeading": "Fußzeile",
     "detailsHeading": "Kleine Details",
-    "footerDescription": "Wie der untere Bereich Ihrer Website aufgebaut ist, sein Hintergrund und seine Breite.",
-    "detailsDescription": "Wie Ihre Website zeigt, dass sie arbeitet, die Breadcrumb-Zeile und wie Leser die Cookie-Einstellungen wieder öffnen.",
+    "footerDescription": "Wie der untere Bereich deiner Website aufgebaut ist, sein Hintergrund und seine Breite.",
+    "detailsDescription": "Wie deine Website zeigt, dass sie arbeitet, die Breadcrumb-Zeile und wie Leser die Cookie-Einstellungen wieder öffnen.",
     "footerLayoutLabel": "Layout",
     "footerLayoutDescription": "Wo Marke, Linkgruppen und Kleingedrucktes stehen. Kompakt zeigt keine Gruppen, keinen Info-Text und keine Adresse.",
     "footerLayoutOptionLabel": {
@@ -1131,7 +1131,7 @@
       "ONLY": "Schwebende Schaltfläche",
       "SHOWN": "Beides"
     },
-    "cookieSettingsButtonBannerOff": "Das Cookie-Banner ist aus, daher sehen Leser weder den Link noch die Schaltfläche. Schalten Sie das Banner unter Funktionen ein, um zu wählen.",
+    "cookieSettingsButtonBannerOff": "Das Cookie-Banner ist aus, daher sehen Leser weder den Link noch die Schaltfläche. Schalte das Banner unter Funktionen ein, um zu wählen.",
     "footerPoweredByNote": "Kostenlose Websites zeigen „Bereitgestellt von {productName}“ am Ende des Footers. Mit den Tarifen Starter und Growth entfällt der Hinweis.",
     "brandHeading": "Marke",
     "brandImagePicked": "Neues Bild, noch nicht hochgeladen",
@@ -1224,9 +1224,9 @@
     "accountHeading": "Konto",
     "accountMenuAriaLabel": "Kontomenü",
     "myBookmarks": "Meine Lesezeichen",
-    "myBookmarksDescription": "Beiträge, die Sie für später gespeichert haben",
+    "myBookmarksDescription": "Beiträge, die du für später gespeichert hast",
     "accountSettings": "Kontoeinstellungen",
-    "accountSettingsDescription": "Name, Anmeldemethoden, Ihre Daten",
+    "accountSettingsDescription": "Name, Anmeldemethoden, deine Daten",
     "signOut": "Abmelden",
     "footerAbout": "Notizen über Gezeiten, Häfen und die Küste dazwischen.",
     "footerGroupsAriaLabel": "Fußzeile",
@@ -1302,40 +1302,40 @@
   },
   "uploadErrors": {
     "uploadsNotConfigured": "Datei-Uploads sind für diese Umgebung noch nicht eingerichtet.",
-    "fileMissing": "Wählen Sie eine Datei zum Hochladen.",
+    "fileMissing": "Wähle eine Datei zum Hochladen.",
     "fileTooLarge": "Diese Datei ist zu groß — die Grenze liegt bei {limit}.",
     "unreadableImage": "Diese Datei ist kein lesbares Bild.",
     "unrecognizedTarget": "Unbekanntes Upload-Ziel.",
-    "brandImageTypeUnsupported": "Wählen Sie ein PNG-, JPEG-, WebP- oder SVG-Bild.",
+    "brandImageTypeUnsupported": "Wähle ein PNG-, JPEG-, WebP- oder SVG-Bild.",
     "imageTooSmall": "Das Bild ist zu klein — mindestens {size}×{size} px.",
     "imageTooLarge": "Das Bild ist zu groß — höchstens {size}×{size} px.",
-    "faviconNotSquare": "Das Favicon muss quadratisch sein — dieses ist {width}×{height} px. Schneiden Sie es vor dem Hochladen quadratisch zu.",
-    "svgFaviconNotSquare": "Das Favicon muss quadratisch sein — dieses ist {width}×{height} px (laut viewBox/width/height). Schneiden Sie es vor dem Hochladen quadratisch zu.",
+    "faviconNotSquare": "Das Favicon muss quadratisch sein — dieses ist {width}×{height} px. Schneide es vor dem Hochladen quadratisch zu.",
+    "svgFaviconNotSquare": "Das Favicon muss quadratisch sein — dieses ist {width}×{height} px (laut viewBox/width/height). Schneide es vor dem Hochladen quadratisch zu.",
     "emailLogoSvg": "SVG-Logos werden nicht unterstützt — Gmail, Outlook und Yahoo stellen SVG in E-Mails nicht dar, sodass das Logo als fehlendes Bild ankäme.",
     "emailLogoWebp": "WebP-Logos werden nicht unterstützt — zu viele E-Mail-Programme stellen WebP nicht zuverlässig dar.",
-    "emailLogoTypeUnsupported": "Wählen Sie ein PNG-, JPEG- oder GIF-Bild.",
-    "mediaTypeUnsupported": "Wählen Sie ein JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Bild.",
-    "storageFull": "Ihr Speicher ist voll. Löschen Sie Bilder, die Sie nicht verwenden, oder wechseln Sie zu einem größeren Tarif.",
-    "uploadNotOurs": "Dieser Upload wurde nicht gefunden. Versuchen Sie es erneut.",
+    "emailLogoTypeUnsupported": "Wähle ein PNG-, JPEG- oder GIF-Bild.",
+    "mediaTypeUnsupported": "Wähle ein JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Bild.",
+    "storageFull": "Dein Speicher ist voll. Lösche Bilder, die du nicht verwendest, oder wechsle zu einem größeren Tarif.",
+    "uploadNotOurs": "Dieser Upload wurde nicht gefunden. Versuche es erneut.",
     "uploadFailed": "{kind, select, favicon {Das Favicon} logoDark {Das Logo für den Dunkelmodus} other {Das Logo}} konnte nicht hochgeladen werden — bitte erneut versuchen.",
     "removeFailed": "{kind, select, favicon {Das Favicon} logoDark {Das Logo für den Dunkelmodus} other {Das Logo}} konnte nicht entfernt werden — bitte erneut versuchen."
   },
   "brandAssetField": {
     "logo": {
-      "pickAgain": "Ihr wiederhergestellter Entwurf enthielt ein neues Logo, das nicht erhalten blieb — bitte wählen Sie es erneut aus."
+      "pickAgain": "Dein wiederhergestellter Entwurf enthielt ein neues Logo, das nicht erhalten blieb — bitte wähle es erneut aus."
     },
     "logoDark": {
-      "pickAgain": "Ihr wiederhergestellter Entwurf enthielt ein neues Logo für den Dunkelmodus, das nicht erhalten blieb — bitte wählen Sie es erneut aus."
+      "pickAgain": "Dein wiederhergestellter Entwurf enthielt ein neues Logo für den Dunkelmodus, das nicht erhalten blieb — bitte wähle es erneut aus."
     },
     "favicon": {
-      "pickAgain": "Ihr wiederhergestellter Entwurf enthielt ein neues Favicon, das nicht erhalten blieb — bitte wählen Sie es erneut aus."
+      "pickAgain": "Dein wiederhergestellter Entwurf enthielt ein neues Favicon, das nicht erhalten blieb — bitte wähle es erneut aus."
     },
-    "unsupportedType": "Wählen Sie ein PNG-, JPEG-, WebP- oder SVG-Bild.",
+    "unsupportedType": "Wähle ein PNG-, JPEG-, WebP- oder SVG-Bild.",
     "tooLarge": "Diese Datei ist zu groß — die Grenze liegt bei {limit}."
   },
   "emailForm": {
     "pageHeading": "E-Mail",
-    "pageSubtitle": "Die E-Mails, die Ihre Leser und Ihr Team erhalten. Lassen Sie ein Feld leer, um den Standard zu verwenden.",
+    "pageSubtitle": "Die E-Mails, die deine Leser und dein Team erhalten. Lass ein Feld leer, um den Standard zu verwenden.",
     "alertSuccess": "E-Mail-Einstellungen gespeichert.",
     "alertError": "Nicht alle Änderungen konnten gespeichert werden — was noch als „Nicht gespeichert“ markiert ist, wurde nicht gespeichert. Bitte erneut versuchen.",
     "senderItemLabel": "Absender & Fußzeile",
@@ -1371,32 +1371,32 @@
     "sendTest": "Test an mich senden",
     "sendingTest": "Wird gesendet…",
     "testSent": "Test an {email} gesendet.",
-    "testRateLimited": "Sie haben vorerst die maximale Anzahl an Tests gesendet. Versuchen Sie es um {time} erneut.",
-    "testInvalid": "Füllen Sie Betreff und Nachricht aus, bevor Sie einen Test senden.",
+    "testRateLimited": "Du hast vorerst die maximale Anzahl an Tests gesendet. Versuche es um {time} erneut.",
+    "testInvalid": "Fülle Betreff und Nachricht aus, bevor du einen Test sendest.",
     "testFailed": "Der Test konnte nicht gesendet werden — bitte erneut versuchen.",
     "testSubject": "[Test] {subject}",
-    "postTestBanner": "Test-E-Mail — nur Sie haben sie erhalten. Ihre Abonnenten erhalten sie, wenn der Beitrag zum ersten Mal veröffentlicht wird.",
+    "postTestBanner": "Test-E-Mail — nur du hast sie erhalten. Deine Abonnenten erhalten sie, wenn der Beitrag zum ersten Mal veröffentlicht wird.",
     "unsavedLogoNote": "Ein noch nicht gespeichertes Logo ist im Test nicht enthalten."
   },
   "emailSettingsForm": {
     "senderNameLabel": "Absendername",
     "senderNameHint": "Der Anzeigename der Absenderadresse — unabhängig vom Website-Titel.",
     "replyToLabel": "Antwortadresse",
-    "replyToHint": "Wohin Antworten auf die E-Mails Ihrer Website gehen.",
+    "replyToHint": "Wohin Antworten auf die E-Mails deiner Website gehen.",
     "footerAddressLabel": "Postanschrift in der Fußzeile",
-    "footerAddressHint": "Für Massen-E-Mails gesetzlich vorgeschrieben — wird in der Fußzeile jeder E-Mail Ihrer Website angezeigt.",
+    "footerAddressHint": "Für Massen-E-Mails gesetzlich vorgeschrieben — wird in der Fußzeile jeder E-Mail deiner Website angezeigt.",
     "logoLabel": "E-Mail-Logo",
     "logoHint": "Wird in jeder E-Mail und jeder Sprache verwendet. Eine Vorlage kann es mit einem eigenen Logo überschreiben.",
     "errors": {
-      "senderNameInvalid": "Das ist der Name, den Empfänger sehen, keine E-Mail-Adresse. Geben Sie einen Namen wie Acme Co ein, ohne < > \" , ; oder @.",
-      "contactRecipientInvalid": "Geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer."
+      "senderNameInvalid": "Das ist der Name, den Empfänger sehen, keine E-Mail-Adresse. Gib einen Namen wie Acme Co ein, ohne < > \" , ; oder @.",
+      "contactRecipientInvalid": "Gib eine gültige E-Mail-Adresse ein oder lass das Feld leer."
     },
     "contactRecipientLabel": "Kontaktnachrichten senden an",
-    "contactRecipientHint": "Wohin Nachrichten aus dem Kontaktformular Ihrer Website per E-Mail gehen. Leer lassen, um die Anmelde-E-Mail des Inhabers zu verwenden.",
+    "contactRecipientHint": "Wohin Nachrichten aus dem Kontaktformular deiner Website per E-Mail gehen. Leer lassen, um die Anmelde-E-Mail des Inhabers zu verwenden.",
     "contactRecipientPlaceholder": "Anmelde-E-Mail des Inhabers"
   },
   "emailLogoField": {
-    "unsupportedType": "Wählen Sie ein PNG-, JPEG- oder GIF-Bild — SVG und WebP werden von gängigen E-Mail-Programmen nicht unterstützt.",
+    "unsupportedType": "Wähle ein PNG-, JPEG- oder GIF-Bild — SVG und WebP werden von gängigen E-Mail-Programmen nicht unterstützt.",
     "tooLarge": "Diese Datei ist zu groß — die Grenze liegt bei {limit}."
   },
   "emailTemplateEditor": {
@@ -1412,8 +1412,8 @@
       "NEWSLETTER_CONFIRMATION": "Newsletter-Bestätigung"
     },
     "templateTypeDescription": {
-      "MAGIC_LINK": "Wird gesendet, wenn sich jemand auf Ihrer Website anmeldet.",
-      "TENANT_INVITE": "Wird gesendet, wenn jemand in Ihr Team eingeladen wird.",
+      "MAGIC_LINK": "Wird gesendet, wenn sich jemand auf deiner Website anmeldet.",
+      "TENANT_INVITE": "Wird gesendet, wenn jemand in dein Team eingeladen wird.",
       "NEWSLETTER_CONFIRMATION": "Wird gesendet, um ein Newsletter-Abonnement zu bestätigen."
     }
   },
@@ -1450,9 +1450,9 @@
   },
   "voiceSettings": {
     "heading": "Tonalität",
-    "description": "Formulieren Sie die seitenweiten Hinweise der Website um. Jedes Feld hat einen Standardtext – ändern Sie nur, was nach Ihnen klingen soll.",
-    "fixedCopyNote": "Schaltflächen, Menüs und Beschriftungen werden für Sie übersetzt und sind auf jeder Website gleich, deshalb sind sie hier nicht aufgeführt.",
-    "editingLanguageNote": "Sie bearbeiten <strong>{language}</strong> — andere Sprachen behalten ihren eigenen Text.",
+    "description": "Formuliere die seitenweiten Hinweise der Website um. Jedes Feld hat einen Standardtext – ändere nur, was nach dir klingen soll.",
+    "fixedCopyNote": "Schaltflächen, Menüs und Beschriftungen werden für dich übersetzt und sind auf jeder Website gleich, deshalb sind sie hier nicht aufgeführt.",
+    "editingLanguageNote": "Du bearbeitest <strong>{language}</strong> — andere Sprachen behalten ihren eigenen Text.",
     "surfaceSummary": "{count} · {status}",
     "surfaceCount": "{unit, select, LISTS {{total, plural, one {# Liste} other {# Listen}}} other {{total, plural, one {# Feld} other {# Felder}}}}",
     "customisedStatus": "{count, plural, =0 {alles Standard} other {# angepasst}}",
@@ -1471,13 +1471,13 @@
     "listRoute": "Angezeigt unter {path}",
     "previewLabel": "{hasField, select, true {Vorschau · {field}} other {Vorschau}}",
     "fieldError": {
-      "NOT_A_STRING": "Geben Sie in diesem Feld Text ein.",
-      "NOT_RICH_TEXT": "Geben Sie in diesem Feld Text ein.",
-      "LINE_BREAK": "Schreiben Sie diesen Text in eine Zeile.",
-      "TOO_LONG": "Verwenden Sie höchstens {max} Zeichen.",
+      "NOT_A_STRING": "Gib in diesem Feld Text ein.",
+      "NOT_RICH_TEXT": "Gib in diesem Feld Text ein.",
+      "LINE_BREAK": "Schreibe diesen Text in eine Zeile.",
+      "TOO_LONG": "Verwende höchstens {max} Zeichen.",
       "MISSING_PLACEHOLDER": "Platzhalter {placeholders} beibehalten — die Website setzt den Wert ein.",
       "UNKNOWN_PLACEHOLDER": "{count, plural, one {Unbekannten Platzhalter} other {Unbekannte Platzhalter}} {placeholders} entfernen.",
-      "DISALLOWED_CONTENT": "Entfernen Sie Formatierungen, die dieses Feld nicht unterstützt.",
+      "DISALLOWED_CONTENT": "Entferne Formatierungen, die dieses Feld nicht unterstützt.",
       "INVALID_LINK_URL": "Der Link {url} ist keine gültige Webadresse."
     }
   },
@@ -1494,13 +1494,13 @@
   "voiceSurfaceDescriptions": {
     "NOT_FOUND": "Erscheint unter jeder Adresse, die es nicht gibt",
     "ERROR": "Erscheint, wenn eine Seite nicht geladen werden kann",
-    "ARCHIVE": "Erscheint, solange eine Liste noch leer ist. Wählen Sie eine aus, um sie zu bearbeiten.",
+    "ARCHIVE": "Erscheint, solange eine Liste noch leer ist. Wähle eine aus, um sie zu bearbeiten.",
     "BOOKMARKS": "Die gemerkten Beiträge eines Lesers, bevor er welche merkt"
   },
   "voiceSurfaceNotes": {
-    "NOT_FOUND": "Die Zurück-Schaltfläche ist fest und wird für Sie übersetzt.",
-    "ERROR": "Die Schaltflächen sind fest und werden für Sie übersetzt.",
-    "ARCHIVE": "Die Überschrift kommt aus Studio; nur die Nachricht gehört hier Ihnen.",
+    "NOT_FOUND": "Die Zurück-Schaltfläche ist fest und wird für dich übersetzt.",
+    "ERROR": "Die Schaltflächen sind fest und werden für dich übersetzt.",
+    "ARCHIVE": "Die Überschrift kommt aus Studio; nur die Nachricht gehört hier dir.",
     "BOOKMARKS": "Seitentitel und Bereichsüberschrift sind fest."
   },
   "voiceSpecimen": {
@@ -1616,7 +1616,7 @@
     "retryButton": "Bereitstellung erneut versuchen",
     "startButton": "Bereitstellung starten",
     "startError": "Die Bereitstellung konnte nicht gestartet werden — bitte erneut versuchen.",
-    "startErrorNotFound": "Dieser Mandant wurde nicht gefunden — laden Sie die Seite neu und versuchen Sie es erneut.",
+    "startErrorNotFound": "Dieser Mandant wurde nicht gefunden — lade die Seite neu und versuche es erneut.",
     "startErrorArchived": "Dieser Mandant ist archiviert; die Bereitstellung kann nicht gestartet werden.",
     "startErrorDeprovisionUnderway": "Dieser Mandant wird deprovisioniert; die Bereitstellung kann nicht gestartet werden.",
     "startNoticeAlreadyInProgress": "Für diesen Mandanten läuft bereits eine Bereitstellung — diese Seite aktualisiert sich automatisch, sobald sie abgeschlossen ist.",
@@ -1628,22 +1628,22 @@
       "PERMISSION": {
         "headline": "Fehlende Berechtigung für diesen Schritt",
         "body": "Die Zugangsdaten für die Bereitstellung dürfen nicht ausführen, was dieser Schritt benötigt — häufig das Einladen eines Projektmitglieds oder das Erteilen von Zugriff. Eventuell muss er manuell in Sanity Manage oder im Vercel-Dashboard abgeschlossen werden.",
-        "nextStep": "Erteilen Sie die fehlende Berechtigung und versuchen Sie es dann erneut."
+        "nextStep": "Erteile die fehlende Berechtigung und versuche es dann erneut."
       },
       "DUPLICATE": {
         "headline": "Bereits von einem anderen Mandanten verwendet",
         "body": "Etwas, das dieser Schritt anlegen möchte — ein Projekt-Handle, eine E-Mail-Einladung oder eine Domain — ist bereits anderweitig vergeben.",
-        "nextStep": "Lösen Sie den Konflikt und versuchen Sie es dann erneut."
+        "nextStep": "Löse den Konflikt und versuche es dann erneut."
       },
       "NETWORK": {
         "headline": "Bereitstellungsdienst nicht erreichbar",
         "body": "Die Anfrage an Sanity oder Vercel hat das Zeitlimit überschritten oder die Verbindung wurde vorzeitig getrennt. Das ist oft nur vorübergehend.",
-        "nextStep": "Warten Sie einen Moment und versuchen Sie es dann erneut."
+        "nextStep": "Warte einen Moment und versuche es dann erneut."
       },
       "UNKNOWN": {
         "headline": "Dieser Schritt ist fehlgeschlagen",
         "body": "Bei der Bereitstellung ist ein noch unbekannter Fehler aufgetreten. Die technischen Details unten können bei der Diagnose helfen.",
-        "nextStep": "Versuchen Sie es erneut oder prüfen Sie die technischen Details, bevor Sie um Hilfe bitten."
+        "nextStep": "Versuche es erneut oder prüfe die technischen Details, bevor du um Hilfe bittest."
       }
     },
     "technicalDetailsToggle": "Technische Details",
@@ -1666,22 +1666,22 @@
       "PERMISSION": {
         "headline": "Fehlende Berechtigung für diesen Schritt",
         "body": "Die Zugangsdaten für den Rückbau dürfen nicht ausführen, was dieser Schritt benötigt — häufig das Widerrufen eines Tokens oder das Entfernen eines Projektmitglieds. Eventuell muss er manuell in Sanity Manage oder im Vercel-Dashboard abgeschlossen werden.",
-        "nextStep": "Erteilen Sie die fehlende Berechtigung und starten Sie den Rückbau dann erneut."
+        "nextStep": "Erteile die fehlende Berechtigung und starte den Rückbau dann erneut."
       },
       "DUPLICATE": {
         "headline": "Bereits anderweitig in Verwendung",
         "body": "Etwas, das dieser Schritt entfernen oder neu zuweisen möchte — eine Domain-Zuordnung, ein Token — ist bereits anderweitig vergeben oder referenziert.",
-        "nextStep": "Lösen Sie den Konflikt und starten Sie den Rückbau dann erneut."
+        "nextStep": "Löse den Konflikt und starte den Rückbau dann erneut."
       },
       "NETWORK": {
         "headline": "Rückbaudienst nicht erreichbar",
         "body": "Die Anfrage an Sanity oder Vercel hat das Zeitlimit überschritten oder die Verbindung wurde vorzeitig getrennt. Das ist oft nur vorübergehend.",
-        "nextStep": "Warten Sie einen Moment und starten Sie den Rückbau dann erneut."
+        "nextStep": "Warte einen Moment und starte den Rückbau dann erneut."
       },
       "UNKNOWN": {
         "headline": "Dieser Schritt ist fehlgeschlagen",
         "body": "Beim Rückbau ist ein noch unbekannter Fehler aufgetreten. Die technischen Details unten können bei der Diagnose helfen.",
-        "nextStep": "Starten Sie den Rückbau erneut oder prüfen Sie die technischen Details, bevor Sie um Hilfe bitten."
+        "nextStep": "Starte den Rückbau erneut oder prüfe die technischen Details, bevor du um Hilfe bittest."
       }
     },
     "technicalDetailsToggle": "Technische Details"
@@ -1718,28 +1718,28 @@
   "studioPage": {
     "title": "Studio",
     "notProvisionedTitle": "Studio ist noch nicht bereit",
-    "notProvisionedDescription": "Das Sanity-Projekt dieser Website ist noch nicht fertig eingerichtet. Versuchen Sie es in ein paar Minuten erneut.",
+    "notProvisionedDescription": "Das Sanity-Projekt dieser Website ist noch nicht fertig eingerichtet. Versuche es in ein paar Minuten erneut.",
     "loading": "Studio wird geladen"
   },
   "ownerStudioAccess": {
     "title": {
-      "INVITE_SENT": "Nehmen Sie Ihre Studio-Einladung an",
-      "ACTIVATING": "Ihr Studio-Zugang wird eingerichtet",
-      "STALLED": "Ihre Studio-Einladung wurde nicht angenommen"
+      "INVITE_SENT": "Nimm deine Studio-Einladung an",
+      "ACTIVATING": "Dein Studio-Zugang wird eingerichtet",
+      "STALLED": "Deine Studio-Einladung wurde nicht angenommen"
     },
     "description": {
-      "INVITE_SENT": "Studio basiert auf Sanity, daher brauchen Sie zum Bearbeiten ein kostenloses Sanity-Konto. Wir haben Ihnen eine Studio-Einladung geschickt: Nehmen Sie sie an – Studio öffnet sich hier, sobald Ihr Zugang bestätigt ist.",
-      "ACTIVATING": "Sie haben die Einladung angenommen. Wir geben Ihrem Konto Bearbeitungsrechte; das dauert meist eine Minute.",
-      "STALLED": "Die Einladung wurde vor mehr als drei Tagen gesendet und nicht angenommen, daher prüfen wir nicht mehr. Senden Sie eine neue oder prüfen Sie jetzt, falls Sie sie gerade angenommen haben."
+      "INVITE_SENT": "Studio basiert auf Sanity, daher brauchst du zum Bearbeiten ein kostenloses Sanity-Konto. Wir haben dir eine Studio-Einladung geschickt: Nimm sie an – Studio öffnet sich hier, sobald dein Zugang bestätigt ist.",
+      "ACTIVATING": "Du hast die Einladung angenommen. Wir geben deinem Konto Bearbeitungsrechte; das dauert meist eine Minute.",
+      "STALLED": "Die Einladung wurde vor mehr als drei Tagen gesendet und nicht angenommen, daher prüfen wir nicht mehr. Sende eine neue oder prüfe jetzt, falls du sie gerade angenommen hast."
     },
     "checkNow": "Jetzt prüfen",
     "checking": "Wird geprüft…",
     "resendInvite": "Einladung erneut senden",
     "resending": "Wird gesendet…",
-    "checkStarted": "Ihr Zugang wird jetzt geprüft. Laden Sie die Seite in einer Minute neu, um das Ergebnis zu sehen.",
-    "inviteResent": "Eine neue Einladung ist auf dem Weg in Ihr Postfach.",
-    "requestFailed": "Der Einrichtungsdienst war nicht erreichbar – versuchen Sie es erneut.",
-    "checkStartedFor": "Der Studio-Zugang von {email} wird jetzt geprüft. Aktualisieren Sie in einer Minute, um das Ergebnis zu sehen.",
+    "checkStarted": "Dein Zugang wird jetzt geprüft. Lade die Seite in einer Minute neu, um das Ergebnis zu sehen.",
+    "inviteResent": "Eine neue Einladung ist auf dem Weg in dein Postfach.",
+    "requestFailed": "Der Einrichtungsdienst war nicht erreichbar – versuche es erneut.",
+    "checkStartedFor": "Der Studio-Zugang von {email} wird jetzt geprüft. Aktualisiere in einer Minute, um das Ergebnis zu sehen.",
     "inviteResentTo": "Eine neue Studio-Einladung ist an {email} unterwegs.",
     "checkNowAriaLabel": "Jetzt prüfen für {email}",
     "resendInviteAriaLabel": "Einladung erneut senden an {email}"
@@ -1758,7 +1758,7 @@
     "alertSavedStudioInviteUnsent": "Mandantendetails gespeichert, aber die Studio-Einladung an den neuen Inhaber wurde nicht gesendet.",
     "resendStudioInvite": "Einladung erneut senden",
     "studioInviteResent": "Eine neue Studio-Einladung ist an den Inhaber unterwegs.",
-    "studioInviteResendFailed": "Der Einrichtungsdienst war nicht erreichbar – versuchen Sie es erneut.",
+    "studioInviteResendFailed": "Der Einrichtungsdienst war nicht erreichbar – versuche es erneut.",
     "studioInviteUnsentNotice": "Die Studio-Einladung an den neuen Inhaber wurde noch nicht gesendet.",
     "lockedAnnouncement": "Einige Felder der Mandantendetails sind jetzt gesperrt.",
     "unlockedAnnouncement": "Weitere Felder der Mandantendetails sind jetzt bearbeitbar.",
@@ -1769,28 +1769,28 @@
     "errors": {
       "notFound": "Mandant nicht gefunden.",
       "archived": "Dieser Mandant ist archiviert; seine Details können nicht mehr bearbeitet werden.",
-      "localeIsAdditional": "Diese Sprache ist bereits eine zusätzliche Sprache. Entfernen Sie sie zuerst dort.",
+      "localeIsAdditional": "Diese Sprache ist bereits eine zusätzliche Sprache. Entferne sie zuerst dort.",
       "provisioningStarted": "Die Bereitstellung dieses Mandanten hat bereits begonnen; seine Details können nicht mehr bearbeitet werden.",
       "ownerAlreadyJoined": "Der Inhaber dieses Mandanten hat sich bereits angemeldet, daher kann seine E-Mail-Adresse hier nicht mehr korrigiert werden — dies würde stattdessen die Inhaberschaft übertragen.",
-      "ownerHasFreeTenant": "Dieser Inhaber hat bereits eine kostenlose Website. Archivieren Sie sie oder belassen Sie diese Website in ihrem aktuellen Tarif.",
-      "planFollowsSubscription": "Diese Website hat ein aktives Abonnement, daher folgt ihr Tarif Stripe. Ändern Sie ihn auf der Abrechnungsseite des Inhabers oder im Stripe-Dashboard.",
+      "ownerHasFreeTenant": "Dieser Inhaber hat bereits eine kostenlose Website. Archiviere sie oder belasse diese Website in ihrem aktuellen Tarif.",
+      "planFollowsSubscription": "Diese Website hat ein aktives Abonnement, daher folgt ihr Tarif Stripe. Ändere ihn auf der Abrechnungsseite des Inhabers oder im Stripe-Dashboard.",
       "saveFailed": "Die Mandantendaten konnten nicht gespeichert werden — bitte erneut versuchen."
     },
     "fieldLockedReasonCustomMainDomain": "Gesperrt — die Hauptadresse ist die eigene Domain. Wechsle zum Bearbeiten auf der Domain-Seite zurück zur Subdomain.",
-    "fieldLockedReasonSubscribed": "Gesperrt — diese Website hat ein aktives Abonnement, daher folgt ihr Tarif Stripe. Ändern Sie ihn auf der Abrechnungsseite des Inhabers oder im Stripe-Dashboard."
+    "fieldLockedReasonSubscribed": "Gesperrt — diese Website hat ein aktives Abonnement, daher folgt ihr Tarif Stripe. Ändere ihn auf der Abrechnungsseite des Inhabers oder im Stripe-Dashboard."
   },
   "tenantFieldErrors": {
-    "nameRequired": "Geben Sie einen Mandantennamen ein.",
-    "domainInvalid": "Geben Sie eine gültige Domain ein.",
+    "nameRequired": "Gib einen Mandantennamen ein.",
+    "domainInvalid": "Gib eine gültige Domain ein.",
     "domainTaken": "Diese Domain wird bereits verwendet.",
-    "domainAttachedElsewhere": "Diese Domain ist bereits mit einem anderen Vercel-Projekt verknüpft — geben Sie sie dort frei oder verwenden Sie eine andere Domain.",
-    "slugRequired": "Geben Sie die Adresse der Website ein.",
+    "domainAttachedElsewhere": "Diese Domain ist bereits mit einem anderen Vercel-Projekt verknüpft — gib sie dort frei oder verwende eine andere Domain.",
+    "slugRequired": "Gib die Adresse der Website ein.",
     "slugInvalid": "Eine Subdomain darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten, höchstens 63 Zeichen lang sein und nicht mit einem Bindestrich beginnen oder enden.",
-    "slugReserved": "Diese Subdomain ist für die Plattform reserviert. Wählen Sie eine andere.",
+    "slugReserved": "Diese Subdomain ist für die Plattform reserviert. Wähle eine andere.",
     "slugTaken": "Ein anderer Mandant verwendet diese Subdomain bereits.",
-    "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
-    "planUnsupported": "Wählen Sie einen unterstützten Tarif.",
-    "localeUnsupported": "Wählen Sie eine unterstützte Sprache.",
+    "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+    "planUnsupported": "Wähle einen unterstützten Tarif.",
+    "localeUnsupported": "Wähle eine unterstützte Sprache.",
     "ownerEmailTaken": "Für diese E-Mail-Adresse gibt es bei diesem Mandanten bereits eine ausstehende Einladung.",
     "domainCustomMain": "Die Hauptadresse dieser Website ist ihre eigene Domain. Wechsle zuerst auf ihrer Domain-Seite zurück zur Subdomain."
   },
@@ -1821,22 +1821,22 @@
     "triggerButton": "Deprovisionieren",
     "inProgressHint": "Für diesen Mandanten läuft bereits eine Deprovisionierung.",
     "dialogTitle": "{name} deprovisionieren",
-    "dialogDescription": "Dies startet die Deprovisionierung, die jede bereitgestellte Ressource dieses Mandanten abbaut. Geben Sie zur Bestätigung den Namen des Mandanten ein.",
+    "dialogDescription": "Dies startet die Deprovisionierung, die jede bereitgestellte Ressource dieses Mandanten abbaut. Gib zur Bestätigung den Namen des Mandanten ein.",
     "confirmButton": "Deprovisionieren",
     "confirmingButton": "Wird gestartet…",
     "deleteDescription": "Entfernt diesen Mandanten und jeden abhängigen Eintrag (Mitgliedschaften, Abonnenten, Lesezeichen, Domains, Website-Konfiguration) endgültig aus der Datenbank. Dies kann nicht rückgängig gemacht werden und gibt die Domain zur erneuten Verwendung frei.",
     "deleteTriggerButton": "Mandant endgültig löschen",
     "deleteDialogTitle": "{name} löschen",
-    "deleteDialogDescription": "Dies löscht den Mandanteneintrag und alles, was davon abhängt, endgültig. Geben Sie zur Bestätigung den Namen des Mandanten ein.",
+    "deleteDialogDescription": "Dies löscht den Mandanteneintrag und alles, was davon abhängt, endgültig. Gib zur Bestätigung den Namen des Mandanten ein.",
     "deleteConfirmButton": "Löschen",
     "deleteConfirmingButton": "Wird gelöscht…"
   },
   "reactivateTenantControl": {
     "cardTitle": "Diesen Mandanten reaktivieren",
-    "description": "Bringt einen archivierten Mandanten wieder online, indem die Bereitstellung erneut ausgeführt wird: Der Mandanteneintrag und sein Sanity-Projekt werden aus dem Archiv geholt, die eigene Domain wird neu zugeordnet und der Revalidierungs-Webhook neu erstellt. Verwenden Sie dies, statt einen versehentlich deprovisionierten Mandanten zu löschen.",
+    "description": "Bringt einen archivierten Mandanten wieder online, indem die Bereitstellung erneut ausgeführt wird: Der Mandanteneintrag und sein Sanity-Projekt werden aus dem Archiv geholt, die eigene Domain wird neu zugeordnet und der Revalidierungs-Webhook neu erstellt. Verwende dies, statt einen versehentlich deprovisionierten Mandanten zu löschen.",
     "triggerButton": "Mandant reaktivieren",
     "dialogTitle": "{name} reaktivieren",
-    "dialogDescription": "Dies startet die Bereitstellung erneut, die jede bereitgestellte Ressource dieses Mandanten wiederherstellt. Geben Sie zur Bestätigung den Namen des Mandanten ein.",
+    "dialogDescription": "Dies startet die Bereitstellung erneut, die jede bereitgestellte Ressource dieses Mandanten wiederherstellt. Gib zur Bestätigung den Namen des Mandanten ein.",
     "confirmButton": "Reaktivieren",
     "confirmingButton": "Wird gestartet…"
   },
@@ -1846,7 +1846,7 @@
       "description": "Pausiert die Aktionen der Leser auf der Live-Website, etwa Formulare, Anmeldungen und gemerkte Inhalte, während ihre Seiten online bleiben. Eine Reaktivierung ist jederzeit möglich.",
       "triggerButton": "Mandanten sperren",
       "dialogTitle": "{name} sperren",
-      "dialogDescription": "Die Website bleibt online, aber die Aktionen ihrer Leser sind ab dem nächsten Seitenaufruf abgeschaltet, bis Sie sie reaktivieren.",
+      "dialogDescription": "Die Website bleibt online, aber die Aktionen ihrer Leser sind ab dem nächsten Seitenaufruf abgeschaltet, bis du sie reaktivierst.",
       "confirmButton": "Sperren",
       "confirmingButton": "Wird gesperrt…"
     },
@@ -1881,7 +1881,7 @@
     }
   },
   "tenantLifecycleErrors": {
-    "confirmRequired": "Geben Sie zur Bestätigung den Namen des Mandanten ein.",
+    "confirmRequired": "Gib zur Bestätigung den Namen des Mandanten ein.",
     "notFound": "Mandant nicht gefunden.",
     "archived": "Dieser Mandant ist archiviert.",
     "nameMismatch": "Stimmt nicht mit dem Namen des Mandanten überein.",
@@ -1900,22 +1900,22 @@
     "ownerEmailUnknown": "Für den Inhaber dieses Mandanten ist noch keine E-Mail-Adresse hinterlegt, daher kann sie nicht gesperrt werden.",
     "subscriptionCancelFailed": "Das Stripe-Abo der Website konnte nicht gekündigt werden, deshalb wurde sie nicht archiviert. Versuche es erneut oder kündige es zuerst in Stripe.",
     "subscriptionLive": "Stripe rechnet diese Website noch ab. Kündige ihr Abo, bevor du sie löschst.",
-    "invalidInput": "Prüfen Sie die Angaben und versuchen Sie es erneut."
+    "invalidInput": "Prüfe die Angaben und versuche es erneut."
   },
   "featuresSettings": {
     "heading": "Funktionen",
-    "description": "Schalten Sie Funktionen Ihrer Website ein oder aus. Ein gesperrter Schalter nennt den Tarif, der ihn enthält.",
+    "description": "Schalte Funktionen deiner Website ein oder aus. Ein gesperrter Schalter nennt den Tarif, der ihn enthält.",
     "alertSuccess": "Funktionen gespeichert.",
     "alertError": "Speichern fehlgeschlagen — bitte erneut versuchen.",
     "planLockedBadge": "{plan, select, FREE {Free-Tarif} STARTER {Starter-Tarif} other {Growth-Tarif}}",
     "consentBannerRequiredNote": "Für Google Analytics nötig, das Besucher um Zustimmung bittet.",
-    "consentBannerRequiredError": "Google Analytics ist eingerichtet, daher muss das Cookie-Einwilligungsbanner aktiv bleiben. Entfernen Sie zuerst die Mess-ID oder wechseln Sie zu Plausible.",
-    "parentOffReason": "Schalten Sie zuerst {parent} ein.",
+    "consentBannerRequiredError": "Google Analytics ist eingerichtet, daher muss das Cookie-Einwilligungsbanner aktiv bleiben. Entferne zuerst die Mess-ID oder wechsle zu Plausible.",
+    "parentOffReason": "Schalte zuerst {parent} ein.",
     "comingSoonBadge": "Demnächst",
     "switchOn": "An",
     "switchOff": "Aus",
     "capabilitiesHeading": "Verfügbare Funktionen",
-    "readerAccountNote": "Leserkonten sind deaktiviert, daher kann sich niemand neu auf Ihrer Website anmelden. Bereits angemeldete Leser können ihre Kontoseite weiterhin öffnen, um ihre Daten herunterzuladen oder zu löschen, bis ihre Sitzung endet.",
+    "readerAccountNote": "Leserkonten sind deaktiviert, daher kann sich niemand neu auf deiner Website anmelden. Bereits angemeldete Leser können ihre Kontoseite weiterhin öffnen, um ihre Daten herunterzuladen oder zu löschen, bis ihre Sitzung endet.",
     "toggleLabel": {
       "READER_ACCOUNTS": "Leserkonten",
       "COMMENTS": "Kommentare",
@@ -1927,7 +1927,7 @@
       "CONTACT_FORM": "Kontaktformular"
     },
     "toggleDescription": {
-      "READER_ACCOUNTS": "Leser können sich auf Ihrer Website anmelden. Lesezeichen setzen das voraus.",
+      "READER_ACCOUNTS": "Leser können sich auf deiner Website anmelden. Lesezeichen setzen das voraus.",
       "COMMENTS": "Leser können Beiträge kommentieren.",
       "RATINGS": "Leser können Beiträge bewerten.",
       "BOOKMARKS": "Leser können Beiträge für später merken.",
@@ -1987,7 +1987,7 @@
   },
   "languagesSettings": {
     "heading": "Sprachen",
-    "description": "Wählen Sie, in welchen Sprachen die Website neben ihrer Standardsprache veröffentlicht wird.",
+    "description": "Wähle, in welchen Sprachen die Website neben ihrer Standardsprache veröffentlicht wird.",
     "alertSuccess": "Sprachen gespeichert.",
     "alertError": "Speichern fehlgeschlagen — bitte erneut versuchen.",
     "switchOn": "An",
@@ -1995,15 +1995,15 @@
     "defaultHeading": "Standardsprache",
     "defaultDescription": "Jede Seite wird zuerst in dieser Sprache verfasst.",
     "additionalHeading": "Zusätzliche Sprachen",
-    "allowance": "{used} von {allowed} zusätzlichen Sprachen Ihres Tarifs in Verwendung.",
+    "allowance": "{used} von {allowed} zusätzlichen Sprachen deines Tarifs in Verwendung.",
     "noticeTitle": "Tarifgrenze",
-    "upgradeNotice": "Ihr Tarif veröffentlicht nur die Standardsprache. Führen Sie ein Upgrade durch, um weitere Sprachen hinzuzufügen.",
-    "atLimitNotice": "Ihr Tarif veröffentlicht {allowed, plural, one {# zusätzliche Sprache} other {# zusätzliche Sprachen}}, und alle sind in Verwendung.",
-    "downgradeNotice": "Ihr Tarif veröffentlicht {allowed, plural, one {# zusätzliche Sprache} other {# zusätzliche Sprachen}}, gespeichert sind jedoch {stored}. Die ersten {allowed} bleiben live; die anderen bleiben erhalten, und nichts wird gelöscht.",
-    "keptBadge": "Erhalten, in Ihrem Tarif nicht live",
-    "planLockedBadge": "Nicht in Ihrem Tarif",
-    "atLimitLockedReason": "Schalten Sie eine aus, um diese einzuschalten",
-    "overLimitLockedReason": "Führen Sie ein Tarif-Upgrade durch, um dies zu ändern",
+    "upgradeNotice": "Dein Tarif veröffentlicht nur die Standardsprache. Führe ein Upgrade durch, um weitere Sprachen hinzuzufügen.",
+    "atLimitNotice": "Dein Tarif veröffentlicht {allowed, plural, one {# zusätzliche Sprache} other {# zusätzliche Sprachen}}, und alle sind in Verwendung.",
+    "downgradeNotice": "Dein Tarif veröffentlicht {allowed, plural, one {# zusätzliche Sprache} other {# zusätzliche Sprachen}}, gespeichert sind jedoch {stored}. Die ersten {allowed} bleiben live; die anderen bleiben erhalten, und nichts wird gelöscht.",
+    "keptBadge": "Erhalten, in deinem Tarif nicht live",
+    "planLockedBadge": "Nicht in deinem Tarif",
+    "atLimitLockedReason": "Schalte eine aus, um diese einzuschalten",
+    "overLimitLockedReason": "Führe ein Tarif-Upgrade durch, um dies zu ändern",
     "allowanceGranted": "{used} von {allowed} zusätzlichen Sprachen in Verwendung."
   },
   "saveBar": {
@@ -2015,8 +2015,8 @@
     "fieldsNeedAttention": "{count, plural, one {# Feld braucht Aufmerksamkeit} other {# Felder brauchen Aufmerksamkeit}}",
     "goToFirstField": "Zum ersten Feld",
     "notSaved": "Nicht gespeichert",
-    "notInPlan": "Ihre Website nutzt den Tarif {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {aktuellen}}, der {items} nicht enthält. Es wurde nichts gespeichert.",
-    "languagesNotInPlan": "Ihre Website nutzt den Tarif {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {aktuellen}}, der {limit, plural, one {# Sprache} other {# Sprachen}} erlaubt. {count, plural, one {{items} wurde nicht hinzugefügt} other {{items} wurden nicht hinzugefügt}}.",
+    "notInPlan": "Deine Website nutzt den Tarif {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {aktuellen}}, der {items} nicht enthält. Es wurde nichts gespeichert.",
+    "languagesNotInPlan": "Deine Website nutzt den Tarif {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {aktuellen}}, der {limit, plural, one {# Sprache} other {# Sprachen}} erlaubt. {count, plural, one {{items} wurde nicht hinzugefügt} other {{items} wurden nicht hinzugefügt}}.",
     "shortcut": "⌘S / Strg+S",
     "discard": "Verwerfen",
     "save": "Speichern",
@@ -2058,19 +2058,19 @@
   },
   "leadsView": {
     "title": "Anfragen",
-    "description": "Nachrichten aus dem Kontaktformular Ihrer Website, die neuesten zuerst. Jede Nachricht wurde bei Eingang auch per E-Mail an Sie gesendet.",
+    "description": "Nachrichten aus dem Kontaktformular deiner Website, die neuesten zuerst. Jede Nachricht wurde bei Eingang auch per E-Mail an dich gesendet.",
     "downgradedTitle": "Kontaktformular nicht im Tarif enthalten",
-    "downgradedDescription": "Das Kontaktformular gehört zu den Tarifen Starter und Growth, daher kommen keine neuen Nachrichten mehr an. Bereits eingegangene Nachrichten bleiben hier erhalten, und Sie können jede davon weiterhin löschen."
+    "downgradedDescription": "Das Kontaktformular gehört zu den Tarifen Starter und Growth, daher kommen keine neuen Nachrichten mehr an. Bereits eingegangene Nachrichten bleiben hier erhalten, und du kannst jede davon weiterhin löschen."
   },
   "leadsInbox": {
-    "empty": "Noch keine Nachrichten. Sobald jemand Ihr Kontaktformular nutzt, erscheint die Nachricht hier.",
+    "empty": "Noch keine Nachrichten. Sobald jemand dein Kontaktformular nutzt, erscheint die Nachricht hier.",
     "unread": "Ungelesen",
     "unreadGroup": "Ungelesen · {count}",
     "earlierGroup": "Früher",
     "yesterday": "Gestern",
     "loadingMore": "Weitere Nachrichten werden geladen…",
     "loadMoreFailed": "Weitere Nachrichten konnten nicht geladen werden. Erneut versuchen",
-    "noSelection": "Wählen Sie eine Nachricht aus, um sie zu lesen.",
+    "noSelection": "Wähle eine Nachricht aus, um sie zu lesen.",
     "back": "Zurück zu den Nachrichten",
     "reply": "Antworten",
     "markUnread": "Als ungelesen markieren",
@@ -2079,7 +2079,7 @@
     "page": "Seite",
     "messageHeading": "Nachricht",
     "homePage": "Startseite",
-    "readStateFailed": "Die Nachricht konnte nicht aktualisiert werden. Versuchen Sie es erneut."
+    "readStateFailed": "Die Nachricht konnte nicht aktualisiert werden. Versuche es erneut."
   },
   "pagination": {
     "ariaLabel": "Seitennavigation",
@@ -2096,7 +2096,7 @@
     "confirmingButton": "Wird gelöscht…",
     "errors": {
       "notFound": "Diese Nachricht wurde bereits gelöscht.",
-      "failed": "Die Nachricht konnte nicht gelöscht werden. Versuchen Sie es erneut."
+      "failed": "Die Nachricht konnte nicht gelöscht werden. Versuche es erneut."
     }
   },
   "releasesView": {
@@ -2286,7 +2286,7 @@
     "confirmingButton": "Wird entfernt…",
     "openDialogButton": "Entfernen",
     "alreadyRemoved": "Diese Sperre wurde bereits entfernt.",
-    "removalFailed": "Die Sperre konnte nicht entfernt werden – versuchen Sie es erneut."
+    "removalFailed": "Die Sperre konnte nicht entfernt werden – versuche es erneut."
   },
   "newsletterPauseCard": {
     "title": "Newsletter pausiert",
@@ -2307,11 +2307,11 @@
     "domainPlaceholder": "example.com",
     "reasonLabel": "Grund",
     "submitting": "Wird gesperrt…",
-    "reasonRequired": "Geben Sie einen Grund ein.",
-    "domainFormatInvalid": "Geben Sie eine gültige Domain ein, zum Beispiel example.com.",
+    "reasonRequired": "Gib einen Grund ein.",
+    "domainFormatInvalid": "Gib eine gültige Domain ein, zum Beispiel example.com.",
     "domainAlreadyBlocked": "Diese Domain ist bereits gesperrt.",
     "domainBlocked": "Domain gesperrt.",
-    "domainBlockFailed": "Die Domain konnte nicht gesperrt werden – versuchen Sie es erneut.",
+    "domainBlockFailed": "Die Domain konnte nicht gesperrt werden – versuche es erneut.",
     "blockSubmit": "Domain sperren"
   },
   "dataRequestView": {
@@ -2446,28 +2446,28 @@
     }
   },
   "ownerReceiptEmail": {
-    "subject": "Ihre Zahlungsbestätigung für {siteName}",
+    "subject": "Deine Zahlungsbestätigung für {siteName}",
     "previewText": "Wir haben {amount} für {siteName} erhalten.",
-    "thanks": "Vielen Dank. Wir haben Ihre Zahlung für {siteName} erhalten.",
+    "thanks": "Vielen Dank. Wir haben deine Zahlung für {siteName} erhalten.",
     "amountLabel": "Gezahlter Betrag",
     "dateLabel": "Datum",
     "planLabel": "Tarif",
     "actionLabel": "Rechnung ansehen"
   },
   "ownerPaymentFailedEmail": {
-    "subject": "Ihre Zahlung für {siteName} ist fehlgeschlagen",
+    "subject": "Deine Zahlung für {siteName} ist fehlgeschlagen",
     "previewText": "Wir konnten {amount} für {siteName} nicht einziehen.",
-    "failed": "Wir konnten Ihre Zahlung für {siteName} nicht einziehen.",
-    "payInvoice": "Bezahlen Sie die offene Rechnung auf ihrer Zahlungsseite, um Ihren Tarif zu behalten. Dort können Sie eine andere Karte verwenden oder die Zahlung bei Ihrer Bank bestätigen.",
+    "failed": "Wir konnten deine Zahlung für {siteName} nicht einziehen.",
+    "payInvoice": "Bezahle die offene Rechnung auf ihrer Zahlungsseite, um deinen Tarif zu behalten. Dort kannst du eine andere Karte verwenden oder die Zahlung bei deiner Bank bestätigen.",
     "amountLabel": "Fälliger Betrag",
     "planLabel": "Tarif",
     "nextRetryLabel": "Nächster Versuch",
-    "planEnding": "Wir versuchen es nicht erneut. Ihr Tarif endet, wenn Sie die Rechnung nicht bezahlen.",
+    "planEnding": "Wir versuchen es nicht erneut. Dein Tarif endet, wenn du die Rechnung nicht bezahlst.",
     "actionLabel": "Rechnung bezahlen",
-    "authenticationSubject": "Bestätigen Sie Ihre Zahlung für {siteName}",
-    "authenticationPreviewText": "Ihre Bank möchte, dass Sie {amount} für {siteName} bestätigen.",
-    "authenticationRequired": "Ihre Bank möchte, dass Sie Ihre Zahlung für {siteName} bestätigen, bevor wir sie einziehen können.",
-    "confirmPayment": "Öffnen Sie die Zahlungsseite der Rechnung und bestätigen Sie die Zahlung bei Ihrer Bank, um Ihren Tarif zu behalten.",
+    "authenticationSubject": "Bestätige deine Zahlung für {siteName}",
+    "authenticationPreviewText": "Deine Bank möchte, dass du {amount} für {siteName} bestätigst.",
+    "authenticationRequired": "Deine Bank möchte, dass du deine Zahlung für {siteName} bestätigst, bevor wir sie einziehen können.",
+    "confirmPayment": "Öffne die Zahlungsseite der Rechnung und bestätige die Zahlung bei deiner Bank, um deinen Tarif zu behalten.",
     "confirmActionLabel": "Zahlung bestätigen"
   },
   "suspensionCategory": {
@@ -2513,14 +2513,14 @@
   },
   "billingPage": {
     "title": "Abrechnung",
-    "description": "Ihr Tarif, Ihre nächste Zahlung und Ihre Rechnungen.",
+    "description": "Dein Tarif, deine nächste Zahlung und deine Rechnungen.",
     "operatorDescription": "Tarif, nächste Zahlung und Rechnungen eines Mandanten, nur lesend.",
     "manage": "Abrechnung verwalten",
     "managePending": "Wird geöffnet…",
-    "manageFailed": "Die Abrechnung konnte nicht geöffnet werden. Versuchen Sie es gleich noch einmal.",
-    "noCustomer": "Ihre Website hat noch kein Abrechnungskonto.",
+    "manageFailed": "Die Abrechnung konnte nicht geöffnet werden. Versuche es gleich noch einmal.",
+    "noCustomer": "Deine Website hat noch kein Abrechnungskonto.",
     "planTitle": "Tarif",
-    "planDescription": "Welchen Tarif Ihre Website hat und wann sie als Nächstes belastet wird.",
+    "planDescription": "Welchen Tarif deine Website hat und wann sie als Nächstes belastet wird.",
     "planLabel": "Tarif",
     "nextPaymentLabel": "Nächste Zahlung",
     "nextPayment": "{amount} am <time>{date}</time>",
@@ -2528,8 +2528,8 @@
     "amountOverdueLabel": "Überfälliger Betrag",
     "amountOverdueRetry": "{amount}, neuer Versuch am <time>{date}</time>",
     "amountOverdueNoRetry": "{amount}, kein automatischer neuer Versuch",
-    "planEnds": "Ihr Tarif endet am <time>{date}</time>.",
-    "noPayments": "Für Ihre Website gibt es noch keine Zahlungen.",
+    "planEnds": "Dein Tarif endet am <time>{date}</time>.",
+    "noPayments": "Für deine Website gibt es noch keine Zahlungen.",
     "invoicesTitle": "Rechnungen",
     "invoicesEmpty": "Noch keine Rechnungen.",
     "columnDate": "Datum",
@@ -2544,7 +2544,7 @@
       "void": "Storniert"
     },
     "unavailableTitle": "Zahlungen und Rechnungen nicht verfügbar",
-    "unavailableDescription": "Sie konnten gerade nicht geladen werden. Laden Sie die Seite gleich neu.",
+    "unavailableDescription": "Sie konnten gerade nicht geladen werden. Lade die Seite gleich neu.",
     "upgrade": "Upgraden",
     "changePlan": "Tarif ändern"
   },
@@ -2626,7 +2626,7 @@
     "leadEmpty": "Noch keine bestätigten Abonnenten.",
     "export": "Als CSV exportieren",
     "exporting": "Wird exportiert …",
-    "exportFailed": "Der Export konnte nicht erstellt werden. Versuchen Sie es erneut.",
+    "exportFailed": "Der Export konnte nicht erstellt werden. Versuche es erneut.",
     "limitsHeading": "Limits",
     "limitValue": "<count>{used, number}</count> von {limit, number}",
     "band": {
@@ -2635,7 +2635,7 @@
       "detail": "Bis {ceiling, number}",
       "narrowUnder": "Noch {left, number} bis zur Stufe {next, number}.",
       "notes": {
-        "UNDER": "Noch {left, number}, bevor Sie die Stufe {next, number} brauchen.",
+        "UNDER": "Noch {left, number}, bevor du die Stufe {next, number} brauchst.",
         "UNDER_LARGEST": "Noch {left, number} bis zum Limit der größten Stufe.",
         "NEAR": "{percent} % genutzt — noch {left, number}",
         "PAUSED": "Versand pausiert — {over, number} darüber"
@@ -2647,18 +2647,18 @@
       "detail": "Wird am {date} zurückgesetzt",
       "narrowDetail": "Reset am {date}",
       "notes": {
-        "UNDER": "Reicht für {posts, plural, one {# weiteren Beitrag} other {# weitere Beiträge}} an Ihre aktuelle Liste.",
+        "UNDER": "Reicht für {posts, plural, one {# weiteren Beitrag} other {# weitere Beiträge}} an deine aktuelle Liste.",
         "NEAR": "{percent} % genutzt — noch {left, number}",
         "PAUSED": "Versand pausiert — der nächste Beitrag braucht {count, number}"
       }
     },
     "sending": {
       "label": "Neue Beiträge per E-Mail an Abonnenten senden",
-      "description": "Schalten Sie dies aus, wenn Sie Ihren Newsletter mit einem anderen Tool versenden. Leser können sich weiterhin anmelden.",
+      "description": "Schalte dies aus, wenn du deinen Newsletter mit einem anderen Tool versendest. Leser können sich weiterhin anmelden.",
       "on": "An",
       "off": "Aus",
-      "offNote": "Solange dies aus ist, werden Beiträge nicht gemailt. Sobald es wieder an ist, können Sie einen in der Zwischenzeit veröffentlichten Beitrag im Studio mit „E-Mails senden“ verschicken. Exportieren Sie die Liste, um sie in Ihrem eigenen Tool zu nutzen.",
-      "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Versuchen Sie es erneut."
+      "offNote": "Solange dies aus ist, werden Beiträge nicht gemailt. Sobald es wieder an ist, kannst du einen in der Zwischenzeit veröffentlichten Beitrag im Studio mit „E-Mails senden“ verschicken. Exportiere die Liste, um sie in deinem eigenen Tool zu nutzen.",
+      "saveFailed": "Die Einstellung konnte nicht gespeichert werden. Versuche es erneut."
     },
     "list": {
       "title": "Bestätigte Abonnenten",
@@ -2674,47 +2674,47 @@
       "trigger": "{email} entfernen",
       "triggerUnknown": "Diesen Abonnenten entfernen",
       "title": "Diesen Abonnenten entfernen?",
-      "description": "Die Person erhält Ihre Beiträge ab sofort nicht mehr. Sie kann sich auf Ihrer Website erneut anmelden.",
+      "description": "Die Person erhält deine Beiträge ab sofort nicht mehr. Sie kann sich auf deiner Website erneut anmelden.",
       "confirm": "Entfernen",
       "confirming": "Wird entfernt …",
-      "failed": "Der Abonnent konnte nicht entfernt werden. Versuchen Sie es erneut.",
+      "failed": "Der Abonnent konnte nicht entfernt werden. Versuche es erneut.",
       "alreadyRemoved": "Dieser Abonnent wurde bereits entfernt."
     },
     "empty": {
-      "title": "Hier erscheinen Ihre ersten Abonnenten",
-      "description": "Leser melden sich über das Anmeldeformular auf Ihrer Website an und erscheinen hier, sobald sie per E-Mail bestätigt haben. Jeder neue Beitrag wird ihnen dann gemailt.",
+      "title": "Hier erscheinen deine ersten Abonnenten",
+      "description": "Leser melden sich über das Anmeldeformular auf deiner Website an und erscheinen hier, sobald sie per E-Mail bestätigt haben. Jeder neue Beitrag wird ihnen dann gemailt.",
       "action": "Anmeldeformular zu einer Seite hinzufügen"
     },
     "notices": {
-      "largestBand": "Sie sind in der größten Stufe.",
+      "largestBand": "Du bist in der größten Stufe.",
       "operatorPause": {
         "title": "Beitrags-E-Mails sind für diese Website pausiert",
-        "description": "Shinefold hat den E-Mail-Versand von Beiträgen am {date} pausiert, weil zu viele E-Mails unzustellbar waren oder als Spam markiert wurden. Wenden Sie sich an den Support, um ihn fortzusetzen.",
-        "descriptionUndated": "Shinefold hat den E-Mail-Versand von Beiträgen für diese Website pausiert, weil zu viele E-Mails unzustellbar waren oder als Spam markiert wurden. Wenden Sie sich an den Support, um ihn fortzusetzen."
+        "description": "Shinefold hat den E-Mail-Versand von Beiträgen am {date} pausiert, weil zu viele E-Mails unzustellbar waren oder als Spam markiert wurden. Wende dich an den Support, um ihn fortzusetzen.",
+        "descriptionUndated": "Shinefold hat den E-Mail-Versand von Beiträgen für diese Website pausiert, weil zu viele E-Mails unzustellbar waren oder als Spam markiert wurden. Wende dich an den Support, um ihn fortzusetzen."
       },
       "bandPaused": {
         "title": "Neue Beiträge werden nicht gemailt",
-        "description": "Sie haben {count, number} Abonnenten, und Ihre Stufe ist {ceiling, number}. „{title}“ ({date}) wurde veröffentlicht, aber nicht gemailt. Sobald Sie wieder innerhalb Ihrer Stufe sind, senden Sie ihn im Studio mit „E-Mails senden“ am Beitrag. Beiträge werden weiterhin veröffentlicht, und Leser können sich weiterhin anmelden.",
-        "descriptionNoPost": "Sie haben {count, number} Abonnenten, und Ihre Stufe ist {ceiling, number}. Beiträge werden weiterhin veröffentlicht, und Leser können sich weiterhin anmelden.",
-        "note": "Oder entfernen Sie Abonnenten, bis Sie bei {ceiling, number} sind."
+        "description": "Du hast {count, number} Abonnenten, und deine Stufe ist {ceiling, number}. „{title}“ ({date}) wurde veröffentlicht, aber nicht gemailt. Sobald du wieder innerhalb deiner Stufe bist, sende ihn im Studio mit „E-Mails senden“ am Beitrag. Beiträge werden weiterhin veröffentlicht, und Leser können sich weiterhin anmelden.",
+        "descriptionNoPost": "Du hast {count, number} Abonnenten, und deine Stufe ist {ceiling, number}. Beiträge werden weiterhin veröffentlicht, und Leser können sich weiterhin anmelden.",
+        "note": "Oder entferne Abonnenten, bis du bei {ceiling, number} bist."
       },
       "emailsPaused": {
         "title": "Neue Beiträge werden bis zum {date} nicht gemailt",
-        "description": "„{title}“ brauchte {needed, number} E-Mails, und diesen Monat waren nur noch {left, number} übrig, daher wurde er nicht gemailt — Beiträge werden ganz oder gar nicht gesendet. Der Versand beginnt am {resetsOn} wieder; sobald das Kontingent reicht, senden Sie ihn im Studio mit „E-Mails senden“ am Beitrag.",
-        "descriptionNoPost": "Ihr nächster Beitrag braucht {count, number} E-Mails, und Beiträge werden ganz oder gar nicht gesendet. Der Versand beginnt am {resetsOn} wieder.",
-        "note": "{allowance, number} E-Mails pro Monat, ab sofort. Oder warten Sie bis zum {date}."
+        "description": "„{title}“ brauchte {needed, number} E-Mails, und diesen Monat waren nur noch {left, number} übrig, daher wurde er nicht gemailt — Beiträge werden ganz oder gar nicht gesendet. Der Versand beginnt am {resetsOn} wieder; sobald das Kontingent reicht, sende ihn im Studio mit „E-Mails senden“ am Beitrag.",
+        "descriptionNoPost": "Dein nächster Beitrag braucht {count, number} E-Mails, und Beiträge werden ganz oder gar nicht gesendet. Der Versand beginnt am {resetsOn} wieder.",
+        "note": "{allowance, number} E-Mails pro Monat, ab sofort. Oder warte bis zum {date}."
       },
       "bandNear": {
-        "title": "Sie sind nah an Ihrer Abonnentenstufe",
-        "description": "{count, number} von {ceiling, number} Abonnenten. Bei {ceiling, number} werden neue Beiträge nicht mehr gemailt, bis Sie aufsteigen oder die Liste kleiner wird. Beiträge werden weiterhin veröffentlicht, und Leser können sich weiterhin anmelden.",
-        "note": "Oder tun Sie nichts — ohne diesen Klick wird Ihnen nie etwas berechnet."
+        "title": "Du bist nah an deiner Abonnentenstufe",
+        "description": "{count, number} von {ceiling, number} Abonnenten. Bei {ceiling, number} werden neue Beiträge nicht mehr gemailt, bis du aufsteigst oder die Liste kleiner wird. Beiträge werden weiterhin veröffentlicht, und Leser können sich weiterhin anmelden.",
+        "note": "Oder tu nichts — ohne diesen Klick wird dir nie etwas berechnet."
       },
       "emailsNear": {
-        "title": "Sie haben die meisten E-Mails dieses Monats genutzt",
-        "description": "{sent, number} von {allowance, number} gesendet. Ein Beitrag geht nur raus, wenn er ganz passt — Ihr nächster braucht {count, number} und es sind noch {left, number} übrig, also {fit, plural, =0 {passt keiner mehr} =1 {passt noch einer} =2 {passen noch zwei} =3 {passen noch drei} =4 {passen noch vier} =5 {passen noch fünf} =6 {passen noch sechs} =7 {passen noch sieben} =8 {passen noch acht} =9 {passen noch neun} other {passen noch #}}. Das Kontingent wird am {date} zurückgesetzt.",
-        "note": "{allowance, number} E-Mails pro Monat. Oder tun Sie nichts."
+        "title": "Du hast die meisten E-Mails dieses Monats genutzt",
+        "description": "{sent, number} von {allowance, number} gesendet. Ein Beitrag geht nur raus, wenn er ganz passt — dein nächster braucht {count, number} und es sind noch {left, number} übrig, also {fit, plural, =0 {passt keiner mehr} =1 {passt noch einer} =2 {passen noch zwei} =3 {passen noch drei} =4 {passen noch vier} =5 {passen noch fünf} =6 {passen noch sechs} =7 {passen noch sieben} =8 {passen noch acht} =9 {passen noch neun} other {passen noch #}}. Das Kontingent wird am {date} zurückgesetzt.",
+        "note": "{allowance, number} E-Mails pro Monat. Oder tu nichts."
       },
-      "movedUp": "<lead>Sie sind jetzt in der Stufe {ceiling, number}.</lead> Bis zu {ceiling, number} Abonnenten und {allowance, number} E-Mails pro Monat, ab sofort. Ihr nächster Beitrag wird gemailt."
+      "movedUp": "<lead>Du bist jetzt in der Stufe {ceiling, number}.</lead> Bis zu {ceiling, number} Abonnenten und {allowance, number} E-Mails pro Monat, ab sofort. Dein nächster Beitrag wird gemailt."
     }
   },
   "helpView": {
@@ -2794,8 +2794,8 @@
   "grantLanguages": {
     "trigger": "Weitere Sprachen gewähren",
     "title": "Weitere Sprachen für {tenant} gewähren",
-    "description": "Der Tarif {plan} veröffentlicht nur die Standardsprache. Wählen Sie, wie viele weitere Sprachen {tenant} veröffentlichen darf. Es entstehen keine Kosten.",
-    "descriptionWithAllowance": "Der Tarif {plan} veröffentlicht {n, plural, one {# zusätzliche Sprache} other {# zusätzliche Sprachen}}. Wählen Sie, wie viele weitere Sprachen {tenant} veröffentlichen darf. Es entstehen keine Kosten.",
+    "description": "Der Tarif {plan} veröffentlicht nur die Standardsprache. Wähle, wie viele weitere Sprachen {tenant} veröffentlichen darf. Es entstehen keine Kosten.",
+    "descriptionWithAllowance": "Der Tarif {plan} veröffentlicht {n, plural, one {# zusätzliche Sprache} other {# zusätzliche Sprachen}}. Wähle, wie viele weitere Sprachen {tenant} veröffentlichen darf. Es entstehen keine Kosten.",
     "countLabel": "Zusätzliche Sprachen",
     "countHint": "Erlaubt der Tarif später mehr, gilt die höhere Zahl."
   },
@@ -2876,7 +2876,7 @@
   },
   "usageCard": {
     "title": "Nutzung",
-    "description": "Was Ihr Tarif enthält und wie viel davon genutzt ist.",
+    "description": "Was dein Tarif enthält und wie viel davon genutzt ist.",
     "labels": {
       "TAKEAWAYS": "KI-Kernaussagen diesen Monat",
       "EMAILS": "Diesen Monat gesendete E-Mails",
@@ -2892,10 +2892,10 @@
     },
     "value": "<count>{used, number}</count> von {allowance, number}",
     "byteValue": "<count>{used}</count> von {allowance}",
-    "failed": "Dieser Wert konnte nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+    "failed": "Dieser Wert konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
     "footer": {
-      "limits": "Ihr Tarif legt diese Grenzen fest.",
-      "plansLink": "Sehen Sie sich an, was jeder Tarif enthält"
+      "limits": "Dein Tarif legt diese Grenzen fest.",
+      "plansLink": "Sieh dir an, was jeder Tarif enthält"
     },
     "notes": {
       "TAKEAWAYS": {
@@ -2911,17 +2911,17 @@
       "SEATS": {
         "UNDER": "Zählt Inhaber, Mitglieder und offene Einladungen.",
         "NEAR": "{left, plural, one {Noch # Platz frei.} other {Noch # Plätze frei.}}",
-        "FULL": "Alle Plätze belegt. Entfernen Sie jemanden, um eine weitere Person einzuladen."
+        "FULL": "Alle Plätze belegt. Entferne jemanden, um eine weitere Person einzuladen."
       },
       "LANGUAGES": {
-        "UNDER": "Ihre Standardsprache wird nicht mitgezählt.",
+        "UNDER": "Deine Standardsprache wird nicht mitgezählt.",
         "NEAR": "{left, plural, one {Noch # Sprache frei.} other {Noch # Sprachen frei.}}",
-        "FULL": "Alle belegt. Entfernen Sie eine, um eine weitere hinzuzufügen."
+        "FULL": "Alle belegt. Entferne eine, um eine weitere hinzuzufügen."
       },
       "STORAGE": {
         "UNDER": "Bilder im Papierkorb zählen, bis sie endgültig gelöscht sind.",
         "NEAR": "Fast voll.",
-        "FULL": "Speicher voll. Löschen Sie Bilder, die Sie nicht nutzen, oder wechseln Sie zu einem größeren Tarif."
+        "FULL": "Speicher voll. Lösche Bilder, die du nicht nutzt, oder wechsle zu einem größeren Tarif."
       },
       "paused": "Versand pausiert — der nächste Beitrag braucht {count, number}. Wird am {date} zurückgesetzt."
     }
@@ -2959,19 +2959,19 @@
   },
   "teamPage": {
     "title": "Team",
-    "description": "Die Personen, die die Inhalte dieser Website gemeinsam mit Ihnen in Studio schreiben und veröffentlichen.",
+    "description": "Die Personen, die die Inhalte dieser Website gemeinsam mit dir in Studio schreiben und veröffentlichen.",
     "seatsUsed": "{used} von {seats, plural, one {# Platz} other {# Plätzen}} belegt",
     "inviteEditor": "Redakteur einladen",
     "seatLimitTitle": "Alle Plätze sind belegt",
-    "seatLimitBody": "{plan} umfasst {seats, plural, one {# Platz} other {# Plätze}}. Entfernen Sie ein Mitglied oder ziehen Sie eine Einladung zurück, um jemand anderen einzuladen.",
-    "overSeatsTitle": "{count, plural, one {Entfernen Sie # Person, damit es zu {plan} passt} other {Entfernen Sie # Personen, damit es zu {plan} passt}}",
-    "overSeatsBody": "{plan} umfasst {seats, plural, one {# Platz} other {# Plätze}}, und jedes Mitglied und jede offene Einladung belegt einen. Entfernen Sie Mitglieder oder ziehen Sie Einladungen zurück, bis die Website passt. Danach können Sie wieder einladen.",
+    "seatLimitBody": "{plan} umfasst {seats, plural, one {# Platz} other {# Plätze}}. Entferne ein Mitglied oder zieh eine Einladung zurück, um jemand anderen einzuladen.",
+    "overSeatsTitle": "{count, plural, one {Entferne # Person, damit es zu {plan} passt} other {Entferne # Personen, damit es zu {plan} passt}}",
+    "overSeatsBody": "{plan} umfasst {seats, plural, one {# Platz} other {# Plätze}}, und jedes Mitglied und jede offene Einladung belegt einen. Entferne Mitglieder oder zieh Einladungen zurück, bis die Website passt. Danach kannst du wieder einladen.",
     "overSeatsDeadline": "Wer am <time>{date}</time> noch über den Plätzen liegt, verliert den Zugang zu Studio, und Einladungen, die nicht passen, werden zurückgezogen.",
     "overSeatsLosing": "Wenn sich bis zum <time>{date}</time> nichts ändert, {count, plural, one {verliert} other {verlieren}} {names} den Zugang zu Studio, und Einladungen, die nicht passen, werden zurückgezogen.",
-    "overSeatsKeep": "Oder führen Sie ein Upgrade durch, um alle zu behalten.",
+    "overSeatsKeep": "Oder führe ein Upgrade durch, um alle zu behalten.",
     "lockedTitle": "{count, plural, one {# Mitglied ist gesperrt} other {# Mitglieder sind gesperrt}}",
     "lockedBody": "{plan} umfasst {seats, plural, one {# Platz} other {# Plätze}}, daher können die Mitglieder darüber hinaus weder den Adminbereich dieser Website noch Studio erreichen.",
-    "lockedRestore": "Wechseln Sie zu einem Plan mit genug Plätzen, dann erhalten sie ihren Zugang zurück.",
+    "lockedRestore": "Wechsle zu einem Plan mit genug Plätzen, dann erhalten sie ihren Zugang zurück.",
     "lockedRestoreAskOwner": "Die Inhaberin oder der Inhaber der Website kann zu einem Plan mit genug Plätzen wechseln, damit sie ihren Zugang zurückerhalten.",
     "upgrade": "Upgrade",
     "thisMember": "dieses Mitglied",
@@ -2983,16 +2983,16 @@
       "title": "Mitglieder",
       "count": "{count, plural, one {# Person} other {# Personen}}",
       "empty": "Dieser Website ist noch niemand beigetreten.",
-      "you": "(Sie)",
+      "you": "(du)",
       "noEmail": "Keine E-Mail-Adresse hinterlegt",
       "joined": "Beigetreten am <time>{date}</time>",
       "joinedToday": "<time>Heute</time> beigetreten",
       "noEditorsNoFreeSeats": "Noch keine Redakteure. Jeder freie Platz ist durch eine offene Einladung belegt.",
-      "noEditors": "Noch keine Redakteure. Laden Sie bis zu {free, plural, one {# Person} other {# Personen}} ein, die mit Ihnen in Studio schreiben und veröffentlichen."
+      "noEditors": "Noch keine Redakteure. Lade bis zu {free, plural, one {# Person} other {# Personen}} ein, die mit dir in Studio schreiben und veröffentlichen."
     },
     "invites": {
       "title": "Offene Einladungen",
-      "supportingText": "Jede belegt einen Platz, bis die Person beitritt oder Sie die Einladung zurückziehen.",
+      "supportingText": "Jede belegt einen Platz, bis die Person beitritt oder du die Einladung zurückziehst.",
       "count": "{count, plural, one {# Einladung} other {# Einladungen}}",
       "invited": "Eingeladen am <time>{date}</time> · noch nicht beigetreten",
       "invitedToday": "<time>Heute</time> eingeladen · noch nicht beigetreten",
@@ -3010,7 +3010,7 @@
         "INVITE_SENT": "Wartet darauf, dass die Studio-Einladung angenommen wird",
         "ACTIVATING": "Angenommen – Bearbeitungsrechte dauern meist eine Minute",
         "STALLED": "Seit 3 Tagen nicht angenommen, daher prüfen wir nicht mehr",
-        "LOCKED": "Über den Plätzen Ihres Tarifs"
+        "LOCKED": "Über den Plätzen deines Tarifs"
       },
       "noAccess": "Kein Studio-Zugang"
     },
@@ -3024,9 +3024,9 @@
       "send": "Einladung senden",
       "sending": "Wird gesendet…",
       "sent": "Einladung an {email} gesendet.",
-      "failed": "Die Einladung konnte nicht gesendet werden – versuchen Sie es erneut.",
+      "failed": "Die Einladung konnte nicht gesendet werden – versuche es erneut.",
       "fieldError": {
-        "EMAIL_INVALID": "Geben Sie eine E-Mail-Adresse ein, z. B. name@example.com.",
+        "EMAIL_INVALID": "Gib eine E-Mail-Adresse ein, z. B. name@example.com.",
         "ALREADY_MEMBER": "{email} gehört bereits zum Team.",
         "ALREADY_INVITED": "{email} hat bereits eine offene Einladung.",
         "SEAT_LIMIT": "Alle Plätze im Tarif {plan} sind belegt."
@@ -3042,21 +3042,21 @@
       "confirming": "Wird entfernt…",
       "done": "{email} wurde entfernt. Der Studio-Zugang wird entzogen.",
       "gone": "{email} gehört nicht mehr zum Team.",
-      "failed": "{email} konnte nicht entfernt werden – versuchen Sie es erneut.",
-      "self": "Sie können sich nicht selbst aus dem Team entfernen.",
+      "failed": "{email} konnte nicht entfernt werden – versuche es erneut.",
+      "self": "Du kannst dich nicht selbst aus dem Team entfernen.",
       "lastOwner": "Eine Website behält immer einen Inhaber, daher kann {email} nicht entfernt werden."
     },
     "cancelInvite": {
       "trigger": "Einladung zurückziehen",
       "triggerAriaLabel": "Einladung zurückziehen für {email}",
       "title": "Einladung an {email} zurückziehen?",
-      "description": "Der Link in der E-Mail funktioniert dann nicht mehr, und der Platz wird frei. Sie können die Person später erneut einladen.",
+      "description": "Der Link in der E-Mail funktioniert dann nicht mehr, und der Platz wird frei. Du kannst die Person später erneut einladen.",
       "keep": "Einladung behalten",
       "confirm": "Einladung zurückziehen",
       "confirming": "Wird zurückgezogen…",
       "done": "Die Einladung an {email} wurde zurückgezogen.",
       "gone": "Diese Einladung ist nicht mehr offen.",
-      "failed": "Die Einladung konnte nicht zurückgezogen werden – versuchen Sie es erneut."
+      "failed": "Die Einladung konnte nicht zurückgezogen werden – versuche es erneut."
     }
   },
   "adminsView": {
@@ -3143,7 +3143,7 @@
   },
   "contentEditor": {
     "moreTitle": "Mehr",
-    "moreDescription": "Die übrigen Inhalte Ihrer Website und was Sie gelöscht haben.",
+    "moreDescription": "Die übrigen Inhalte deiner Website und was du gelöscht hast.",
     "sections": {
       "posts": {
         "name": "Beiträge",
@@ -3364,7 +3364,7 @@
     },
     "focalPoint": {
       "label": "Fokuspunkt",
-      "hint": "Ziehen Sie den Punkt oder bewegen Sie ihn mit den Pfeiltasten auf das, was beim Zuschneiden sichtbar bleiben muss. Mit gedrückter Umschalttaste springt er weiter; Pos1 zentriert ihn.",
+      "hint": "Zieh den Punkt oder beweg ihn mit den Pfeiltasten auf das, was beim Zuschneiden sichtbar bleiben muss. Mit gedrückter Umschalttaste springt er weiter; Pos1 zentriert ihn.",
       "howItCrops": "So wird zugeschnitten",
       "previews": {
         "WIDE": "Breit",
@@ -3629,23 +3629,23 @@
     },
     "trashLink": "Papierkorb ({count})",
     "authorLink": {
-      "title": "Wer sind Sie auf dieser Website?",
-      "description": "Beiträge, die Sie beginnen, werden dieser Person zugeschrieben. Den Autor können Sie bei jedem Beitrag ändern.",
+      "title": "Wer bist du auf dieser Website?",
+      "description": "Beiträge, die du beginnst, werden dieser Person zugeschrieben. Den Autor kannst du bei jedem Beitrag ändern.",
       "addMe": "Mich hinzufügen als",
-      "nameLabel": "Ihr Name",
+      "nameLabel": "Dein Name",
       "continue": "Weiter",
       "notNow": "Nicht jetzt",
       "fieldError": {
-        "NAME_REQUIRED": "Geben Sie den Namen ein, der bei Ihren Beiträgen erscheinen soll."
+        "NAME_REQUIRED": "Gib den Namen ein, der bei deinen Beiträgen erscheinen soll."
       }
     },
     "personLink": {
-      "you": "Sie",
+      "you": "Du",
       "isMe": "Das bin ich",
       "notMe": "Das bin nicht ich",
-      "linked": "Neue Beiträge, die Sie beginnen, werden {name} zugeschrieben.",
-      "unlinked": "Bei neuen Beiträgen, die Sie beginnen, werden Sie gefragt, wer Sie sind.",
-      "changeFailed": "Das konnte nicht geändert werden. Versuchen Sie es erneut."
+      "linked": "Neue Beiträge, die du beginnst, werden {name} zugeschrieben.",
+      "unlinked": "Bei neuen Beiträgen, die du beginnst, wirst du gefragt, wer du bist.",
+      "changeFailed": "Das konnte nicht geändert werden. Versuche es erneut."
     },
     "languageMissing": "{language} fehlt"
   },
@@ -3778,7 +3778,7 @@
   "contentPreview": {
     "paneHeading": "Vorschau · Entwurf",
     "frameTitle": "Vorschau von {title}",
-    "note": "Die echte Website mit Ihrem Entwurf. Leser sehen ihn, sobald Sie veröffentlichen."
+    "note": "Die echte Website mit deinem Entwurf. Leser sehen ihn, sobald du veröffentlichst."
   },
   "templateSectionsCard": {
     "title": "Aus der Vorlage",
@@ -7028,8 +7028,8 @@
   "contentLanguage": {
     "switcherLabel": "Sprache: {language}",
     "defaultLanguage": "Standardsprache",
-    "keptTitle": "{language} ist in Ihrem Tarif nicht live",
-    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst.",
+    "keptTitle": "{language} ist in deinem Tarif nicht live",
+    "keptDescription": "Leser sehen nicht, was du auf {language} schreibst. Es bleibt erhalten und geht wieder live, sobald dein Tarif es umfasst.",
     "notTranslated": "Noch nicht übersetzt",
     "inTrash": "Im Papierkorb",
     "missingTitle": "Es gibt noch keine Version auf {language}.",
@@ -7037,7 +7037,7 @@
     "createVersion": "Version auf {language} erstellen",
     "createHint": "Sie beginnt als Kopie der Version auf {source} und wird als Entwurf gespeichert.",
     "trashTitle": "Die Version auf {language} ist im Papierkorb.",
-    "trashDescription": "Stellen Sie sie aus dem Papierkorb wieder her, um weiter daran zu arbeiten.",
+    "trashDescription": "Stell sie aus dem Papierkorb wieder her, um weiter daran zu arbeiten.",
     "openTrash": "Papierkorb öffnen",
     "beingAddedTitle": "Die Cookie-Erklärung auf {language} wird hinzugefügt.",
     "beingAddedDescription": "Sie erscheint hier einige Minuten, nachdem die Sprache hinzugefügt wurde.",
