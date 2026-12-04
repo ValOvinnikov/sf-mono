@@ -3416,7 +3416,33 @@
         "reloadFailed": "Änderungen verworfen, aber die Seite konnte nicht neu geladen werden. Aktualisiere sie, um zu sehen, was Leser sehen."
       }
     },
-    "openPreview": "Vorschau öffnen"
+    "openPreview": "Vorschau öffnen",
+    "imageField": {
+      "choose": "Auswählen",
+      "replace": "Ersetzen",
+      "focalPoint": "Fokuspunkt",
+      "remove": "Entfernen",
+      "chooseNamed": "{field} auswählen",
+      "replaceNamed": "{field} ersetzen",
+      "focalPointNamed": "Fokuspunkt für {field}",
+      "removeNamed": "{field} entfernen",
+      "deleted": "Dieses Bild wurde aus Medien gelöscht. Wähle ein anderes aus oder entferne es.",
+      "noImage": "Kein Bild ausgewählt.",
+      "focalPointTitle": "Fokuspunkt für diese Verwendung",
+      "useImageFocalPoint": "Fokuspunkt des Bildes verwenden",
+      "done": "Fertig",
+      "loadFailed": "Dieses Bild konnte nicht geladen werden.",
+      "retry": "Erneut versuchen"
+    },
+    "mediaPicker": {
+      "title": "Bild auswählen",
+      "cancel": "Abbrechen",
+      "choose": "Auswählen",
+      "loading": "Bilder werden geladen…",
+      "loadFailed": "Die Bilder konnten nicht geladen werden. Versuche es erneut.",
+      "retry": "Erneut versuchen",
+      "uploadNotChosen": "Hochgeladen, konnte aber nicht ausgewählt werden. Wähle es aus der Liste."
+    }
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -6537,6 +6563,15 @@
       "fields": {
         "text": {
           "label": "Text"
+        }
+      }
+    },
+    "imageWithAlt": {
+      "title": "Bild",
+      "fields": {
+        "alt": {
+          "label": "Alternativtext",
+          "help": "Beschreibe das Bild für Screenreader und Suchmaschinen."
         }
       }
     }

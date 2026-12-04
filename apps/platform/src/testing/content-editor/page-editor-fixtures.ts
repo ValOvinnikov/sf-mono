@@ -1,4 +1,5 @@
 import type { TInPlaceDocumentActions } from '@platform/components/features/content-editor/fields/in-place-document';
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -36,7 +37,7 @@ export const mockModuleMember = (
 });
 
 export const mockReference = (id: string): TContentValue => ({
-  _type: 'reference',
+  _type: SANITY_BUILT_IN_TYPE.REFERENCE,
   _ref: id,
 });
 

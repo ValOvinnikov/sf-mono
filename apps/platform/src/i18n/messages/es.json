@@ -3416,7 +3416,33 @@
         "reloadFailed": "Cambios descartados, pero la página no se pudo recargar. Actualízala para ver lo que ven los lectores."
       }
     },
-    "openPreview": "Abrir vista previa"
+    "openPreview": "Abrir vista previa",
+    "imageField": {
+      "choose": "Elegir",
+      "replace": "Reemplazar",
+      "focalPoint": "Punto focal",
+      "remove": "Quitar",
+      "chooseNamed": "Elegir {field}",
+      "replaceNamed": "Reemplazar {field}",
+      "focalPointNamed": "Punto focal de {field}",
+      "removeNamed": "Quitar {field}",
+      "deleted": "Esta imagen se eliminó de Multimedia. Elige otra o quítala.",
+      "noImage": "No hay ninguna imagen elegida.",
+      "focalPointTitle": "Punto focal para este uso",
+      "useImageFocalPoint": "Usar el punto focal de la imagen",
+      "done": "Listo",
+      "loadFailed": "No se pudo cargar esta imagen.",
+      "retry": "Reintentar"
+    },
+    "mediaPicker": {
+      "title": "Elegir una imagen",
+      "cancel": "Cancelar",
+      "choose": "Elegir",
+      "loading": "Cargando imágenes…",
+      "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -6537,6 +6563,15 @@
       "fields": {
         "text": {
           "label": "Texto"
+        }
+      }
+    },
+    "imageWithAlt": {
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
         }
       }
     }

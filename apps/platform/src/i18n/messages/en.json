@@ -3416,7 +3416,33 @@
         "reloadFailed": "Changes discarded, but the page couldn’t reload. Refresh to see what readers see."
       }
     },
-    "openPreview": "Open preview"
+    "openPreview": "Open preview",
+    "imageField": {
+      "choose": "Choose",
+      "replace": "Replace",
+      "focalPoint": "Focal point",
+      "remove": "Remove",
+      "chooseNamed": "Choose {field}",
+      "replaceNamed": "Replace {field}",
+      "focalPointNamed": "Focal point for {field}",
+      "removeNamed": "Remove {field}",
+      "deleted": "This image was deleted from Media. Choose another or remove it.",
+      "noImage": "No image chosen.",
+      "focalPointTitle": "Focal point for this use",
+      "useImageFocalPoint": "Use the image's focal point",
+      "done": "Done",
+      "loadFailed": "This image couldn't load.",
+      "retry": "Try again"
+    },
+    "mediaPicker": {
+      "title": "Choose an image",
+      "cancel": "Cancel",
+      "choose": "Choose",
+      "loading": "Loading images…",
+      "loadFailed": "Images couldn't load. Try again.",
+      "retry": "Try again",
+      "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."
+    }
   },
   "contentList": {
     "searchLabel": "Search",
@@ -6537,6 +6563,15 @@
       "fields": {
         "text": {
           "label": "Text"
+        }
+      }
+    },
+    "imageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Alternative text",
+          "help": "Describe the image for screen readers and search engines."
         }
       }
     }

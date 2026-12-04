@@ -1,11 +1,11 @@
 'use client';
 
+import { EditorImagesProvider } from '@platform/components/features/content-editor/media/editor-images-provider';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
 import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
-import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
@@ -20,7 +20,6 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { createContext, useContext, useMemo, useState } from 'react';
-import { indexBy } from 'remeda';
 
 import { DraftLeaveProtection } from './components/draft-leave-protection/draft-leave-protection';
 import type {
@@ -33,12 +32,11 @@ import { useDocumentStatus } from './use-document-status';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftSaveGroup } from './use-draft-save-group';
 import { useLeftFields } from './use-left-fields';
+import { useReferencedDocuments } from './use-referenced-documents';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
 
-type TContentDocumentFormContext = {
+type TContentDocumentFormContext = ReturnType<typeof useReferencedDocuments> & {
   document: TContentDocument;
-  references: TContentReferences;
-  rememberReferences: (candidates: readonly TReferenceCandidate[]) => void;
   context: TContentModelContext;
   language: TLocaleIsoCode;
   site: TContentEditorSite;
@@ -76,14 +74,14 @@ export const ContentDocumentFormProvider = ({
   loaded: { document: initialDocument, revision, status: loadedStatus },
   actions: { saveDraft, publishContent },
   context,
-  references: { tenantId, documents: initialReferences },
+  references: initialReferences,
   site,
   readOnlyNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
   const [document, setDocument] = useState(initialDocument);
-  const [referencedDocuments, setReferencedDocuments] =
-    useState(initialReferences);
+  const { references, rememberReferences } =
+    useReferencedDocuments(initialReferences);
   const language = context.defaultLanguage;
   const draftSave = useDraftAutosave({
     document,
@@ -107,12 +105,8 @@ export const ContentDocumentFormProvider = ({
 
   const value: TContentDocumentFormContext = {
     document,
-    references: { tenantId, documents: referencedDocuments },
-    rememberReferences: (candidates) =>
-      setReferencedDocuments((current) => ({
-        ...current,
-        ...indexBy(candidates, ({ id }) => id),
-      })),
+    references,
+    rememberReferences,
     context,
     language,
     site,
@@ -142,7 +136,12 @@ export const ContentDocumentFormProvider = ({
         {isRoot && (
           <DraftLeaveProtection save={group.combined} pageTitle={pageTitle} />
         )}
-        <LiveRegionProvider>{children}</LiveRegionProvider>
+        <EditorImagesProvider
+          tenantId={references.tenantId}
+          initialDocument={initialDocument}
+        >
+          <LiveRegionProvider>{children}</LiveRegionProvider>
+        </EditorImagesProvider>
       </DraftSaveGroupContext>
     </ContentDocumentFormContext>
   );
