@@ -812,7 +812,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   no kind chosen; its form is Kind (the six aside kinds, named by the
   catalogue's `contentModel.aside.fields.kind.options`, which repeat the
   site's names) and Text (a nested paragraph-text field: bold, italic,
-  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path whose writes reach the form at once and the editor too, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path; the `ContentFieldWriteContext` around the form sends its writes to the editor as well as to the form at once, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
   `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
   (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
   `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
