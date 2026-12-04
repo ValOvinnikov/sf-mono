@@ -5,23 +5,29 @@ import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import {
   customRender,
   fireEvent,
+  type RenderResult,
   screen,
+  within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MOCK_MEDIA_BASE_PATH,
   MOCK_MEDIA_FILENAME,
   MOCK_MEDIA_SEARCH,
+  mockMediaGridTile,
   mockMediaListQuery,
-  mockMediaTile,
 } from '@platform/testing/media/fixtures';
 import { MOCK_STORAGE_NOTE_ID } from '@platform/testing/media/storage';
 import { mockLocaleRouterPush } from '@platform/testing/mock-locale-router';
 import { mediaListHref } from '@platform/utils/media-list-query/media-list-query';
-import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
+import {
+  BYTES_PER_MB,
+  MEDIA_SORT,
+  MEDIA_USAGE,
+} from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { MediaGrid } from './media-grid';
+import { MediaGrid, type TMediaGridProps } from './media-grid';
 import type { TMediaGridUpload } from './media-grid-upload';
 
 vi.mock('@platform/i18n/navigation');
@@ -32,7 +38,15 @@ const MOCK_FILES_DRAG = { files: [], types: ['Files'] };
 const MOCK_REFUSAL = makeEnTranslator('uploadErrors')('storageFull');
 const DROP_TILE_NAME = new RegExp(t('dropTitle'));
 const MOCK_LIST_QUERY = mockMediaListQuery();
-const MOCK_TILES = [mockMediaTile(), mockMediaTile()];
+const MOCK_TILES = [mockMediaGridTile(), mockMediaGridTile()];
+const MOCK_UNUSED_TILE = mockMediaGridTile({ isUsed: false });
+const MOCK_LISTING = {
+  tiles: MOCK_TILES,
+  total: MOCK_TILES.length,
+  totalPages: 1,
+  isLibraryEmpty: false,
+};
+const MOCK_EMPTY_LISTING = { ...MOCK_LISTING, tiles: [], total: 0 };
 const SEE_PLANS = t('storage.seePlans');
 const [MOCK_OPEN_TILE, MOCK_CLOSED_TILE] = MOCK_TILES;
 
@@ -60,14 +74,14 @@ const mockUpload = (
   ...overrides,
 });
 
-const setup = customRender(MediaGrid, {
-  tiles: MOCK_TILES,
-  total: MOCK_TILES.length,
-  totalPages: 1,
+const MOCK_GRID_PROPS: TMediaGridProps = {
+  listing: MOCK_LISTING,
   listQuery: MOCK_LIST_QUERY,
   basePath: MOCK_MEDIA_BASE_PATH,
   upload: mockUpload(),
-});
+};
+
+const setup = customRender(MediaGrid, MOCK_GRID_PROPS);
 
 describe(`<${MediaGrid.name}/>`, () => {
   let user: UserEvent;
@@ -133,25 +147,44 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   describe('navigating the list', () => {
     let push: ReturnType<typeof mockLocaleRouterPush>;
+    let view: RenderResult;
 
     beforeEach(() => {
       push = mockLocaleRouterPush();
-      setup();
+      view = setup();
     });
 
-    it('searches from the first page', async () => {
-      const searchBox = screen.getByRole('searchbox', {
-        name: t('searchLabel'),
+    describe('after a search is submitted', () => {
+      let searchBox: HTMLElement;
+
+      beforeEach(async () => {
+        searchBox = screen.getByRole('searchbox', { name: t('searchLabel') });
+        await user.type(searchBox, `${MOCK_MEDIA_SEARCH}{Enter}`);
       });
 
-      await user.type(searchBox, `${MOCK_MEDIA_SEARCH}{Enter}`);
+      it('searches from the first page', () => {
+        expect(push).toHaveBeenCalledWith(
+          mediaListHref(MOCK_MEDIA_BASE_PATH, {
+            ...MOCK_LIST_QUERY,
+            search: MOCK_MEDIA_SEARCH,
+          }),
+        );
+      });
 
-      expect(push).toHaveBeenCalledWith(
-        mediaListHref(MOCK_MEDIA_BASE_PATH, {
-          ...MOCK_LIST_QUERY,
-          search: MOCK_MEDIA_SEARCH,
-        }),
-      );
+      it('keeps the search box focused and typing once the results arrive', async () => {
+        view.rerender(
+          <MediaGrid
+            {...MOCK_GRID_PROPS}
+            listQuery={{ ...MOCK_LIST_QUERY, search: MOCK_MEDIA_SEARCH }}
+          />,
+        );
+        await user.keyboard(MOCK_MEDIA_SEARCH);
+
+        expect(searchBox).toHaveFocus();
+        expect(searchBox).toHaveValue(
+          `${MOCK_MEDIA_SEARCH}${MOCK_MEDIA_SEARCH}`,
+        );
+      });
     });
 
     it('sorts by the chosen order', async () => {
@@ -170,6 +203,41 @@ describe(`<${MediaGrid.name}/>`, () => {
         }),
       );
     });
+  });
+
+  it('goes back to the first page when Show changes', async () => {
+    const push = mockLocaleRouterPush();
+    setup({ listQuery: { ...MOCK_LIST_QUERY, page: 2 } });
+    const showSelect = screen.getByRole('combobox', {
+      name: t('usageLabel'),
+    });
+
+    await user.click(showSelect);
+    const notUsedOption = await screen.findByRole('option', {
+      name: t(`usages.${MEDIA_USAGE.UNUSED}`),
+    });
+    await user.click(notUsedOption);
+
+    expect(push).toHaveBeenCalledWith(
+      mediaListHref(MOCK_MEDIA_BASE_PATH, {
+        ...MOCK_LIST_QUERY,
+        usage: MEDIA_USAGE.UNUSED,
+        page: 1,
+      }),
+    );
+  });
+
+  it('marks only the images nothing uses as not used', () => {
+    setup({
+      listing: { ...MOCK_LISTING, tiles: [MOCK_OPEN_TILE!, MOCK_UNUSED_TILE] },
+    });
+
+    const [usedLink, unusedLink] = screen.getAllByRole('link');
+    const unusedBadge = within(unusedLink!).getByText(t('notUsed'));
+    const usedBadge = within(usedLink!).queryByText(t('notUsed'));
+
+    expect(unusedBadge).toBeVisible();
+    expect(usedBadge).not.toBeInTheDocument();
   });
 
   it('marks only the open image as current', () => {
@@ -304,7 +372,7 @@ describe(`<${MediaGrid.name}/>`, () => {
   });
 
   it('says the library is empty and keeps the drop tile', () => {
-    setup({ tiles: [], total: 0 });
+    setup({ listing: { ...MOCK_EMPTY_LISTING, isLibraryEmpty: true } });
 
     const emptyTitle = screen.getByText(t('emptyTitle'));
     const emptyDescription = screen.getByText(t('emptyDescription'));
@@ -317,8 +385,7 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   it('says when no image matches the search', () => {
     setup({
-      tiles: [],
-      total: 0,
+      listing: MOCK_EMPTY_LISTING,
       listQuery: { ...MOCK_LIST_QUERY, search: MOCK_MEDIA_SEARCH },
     });
 
@@ -327,6 +394,38 @@ describe(`<${MediaGrid.name}/>`, () => {
     );
 
     expect(noMatches).toBeVisible();
+  });
+
+  it.each([
+    { usage: MEDIA_USAGE.UNUSED, note: t('allInUse') },
+    { usage: MEDIA_USAGE.USED, note: t('noneInUse') },
+  ])(
+    'says so when $usage finds none in a library with images',
+    ({ usage, note }) => {
+      setup({
+        listing: MOCK_EMPTY_LISTING,
+        listQuery: { ...MOCK_LIST_QUERY, usage },
+      });
+
+      const filteredNote = screen.getByText(note);
+      const emptyTitle = screen.queryByText(t('emptyTitle'));
+
+      expect(filteredNote).toBeVisible();
+      expect(emptyTitle).not.toBeInTheDocument();
+    },
+  );
+
+  it('says the library is empty under any usage once it holds no image', () => {
+    setup({
+      listing: { ...MOCK_EMPTY_LISTING, isLibraryEmpty: true },
+      listQuery: { ...MOCK_LIST_QUERY, usage: MEDIA_USAGE.UNUSED },
+    });
+
+    const emptyTitle = screen.getByText(t('emptyTitle'));
+    const allInUse = screen.queryByText(t('allInUse'));
+
+    expect(emptyTitle).toBeVisible();
+    expect(allInUse).not.toBeInTheDocument();
   });
 
   it('offers no upload when none is allowed', () => {
@@ -339,7 +438,7 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   it('pages through a long library', () => {
     const total = MEDIA_PAGE_SIZE + 1;
-    setup({ total, totalPages: 2 });
+    setup({ listing: { ...MOCK_LISTING, total, totalPages: 2 } });
 
     const showing = screen.getByText(
       t('showing', { from: 1, to: MOCK_TILES.length, count: total }),

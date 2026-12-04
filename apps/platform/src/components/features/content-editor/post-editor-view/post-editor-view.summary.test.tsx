@@ -9,15 +9,8 @@ import {
   POST_SUMMARY_REFUSAL,
 } from '@platform/constants/post-summary';
 import messages from '@platform/i18n/messages/en.json';
-import { mockPublishContent } from '@platform/testing/content-editor/action-fixtures';
-import {
-  mockContentEditorDocument,
-  mockContentEditorViewProps,
-} from '@platform/testing/content-editor/editor-view-fixtures';
-import {
-  MOCK_CONTENT_REVISION,
-  mockPostDocument,
-} from '@platform/testing/content-editor/fixtures';
+import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
+import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
 import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
@@ -111,7 +104,7 @@ const setup = (
 ) =>
   renderView({
     loaded: mockContentEditorDocument({ document: mockPostDocument(), status }),
-    summary,
+    post: { ...mockPostEditorViewProps().post, summary },
     ...overrides,
   });
 
@@ -249,15 +242,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       summary.read.mockReset();
       summary.read.mockResolvedValue(MOCK_LIVE_EMPTY);
-      const publishContent = mockPublishContent();
-      publishContent.mockResolvedValue({
-        outcome: ACTION_OUTCOME.SUCCESS,
-        revision: MOCK_CONTENT_REVISION,
-        problems: [],
-      });
-      setup(summary, CONTENT_DOCUMENT_STATUS.DRAFT, {
-        actions: { ...mockContentEditorViewProps().actions, publishContent },
-      });
+      setup(summary, CONTENT_DOCUMENT_STATUS.DRAFT);
       const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
       await user.click(publish!);
       await screen.findByRole('status', { name: WRITING });

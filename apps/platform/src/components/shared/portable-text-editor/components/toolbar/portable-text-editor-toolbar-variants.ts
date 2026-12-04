@@ -25,7 +25,11 @@ export const portableTextEditorToolbarVariants = tv({
       },
     },
     isLongForm: {
-      true: { root: ['sticky top-platform-topbar z-3'] },
+      true: {
+        root: [
+          'sticky top-[calc(var(--spacing-platform-topbar)+var(--platform-sticky-view-tabs,0px))] z-3',
+        ],
+      },
       false: {},
     },
   },

@@ -42,6 +42,7 @@ export const MEDIA_LIST_SEARCH_PARAM = {
   SORT: 'sort',
   PAGE: CONTENT_LIST_SEARCH_PARAM.PAGE,
   IMAGE: 'image',
+  USAGE: 'usage',
 } as const;
 
 export const MEDIA_UPLOAD_INPUT_TEST_ID = 'media-upload-input';

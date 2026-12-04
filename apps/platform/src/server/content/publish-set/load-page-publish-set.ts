@@ -1,7 +1,7 @@
 import 'server-only';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import {
   admitContentRevisionAction,
@@ -25,6 +25,7 @@ type TPagePublishAccess =
   | {
       isAdmitted: true;
       context: TTenantMembershipContext;
+      section: TEditableContentSection;
       input: TPublishSetInput;
     }
   | { isAdmitted: false; reason: TPublishContentRefusal };
@@ -36,14 +37,11 @@ export type TPagePublishSet = {
 
 export const admitPagePublish = async (
   tenantId: string,
+  section: string,
   input: TPublishSetInput,
 ): Promise<TPagePublishAccess> => {
   const parsed = publishSetInputSchema.safeParse(input);
-  const access = await admitContentRevisionAction(
-    tenantId,
-    CONTENT_SECTION.PAGES,
-    input,
-  );
+  const access = await admitContentRevisionAction(tenantId, section, input);
   if (!access.isAdmitted) {
     return { isAdmitted: false, reason: access.reason };
   }
@@ -51,16 +49,22 @@ export const admitPagePublish = async (
     return { isAdmitted: false, reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND };
   }
 
-  return { isAdmitted: true, context: access.context, input: parsed.data };
+  return {
+    isAdmitted: true,
+    context: access.context,
+    section: access.section,
+    input: parsed.data,
+  };
 };
 
 export const loadPagePublishSet = async (
   { tenant }: TTenantMembershipContext,
+  section: TEditableContentSection,
   documentId: string,
   { revision, memberRevisions }: TPublishSetInput,
 ): Promise<TMaybeUndefined<TPagePublishSet>> => {
   const [entry, context] = await Promise.all([
-    findSectionDocument(tenant.id, CONTENT_SECTION.PAGES, documentId),
+    findSectionDocument(tenant.id, section, documentId),
     buildContentModelContext(tenant),
   ]);
   if (!entry) return undefined;
@@ -74,7 +78,7 @@ export const loadPagePublishSet = async (
       stored: { revision: entry.revision, updatedAt: entry.updatedAt },
     },
     members: sectionMembers(entry.document),
-    memberTypes: inPlaceTypesOf(CONTENT_SECTION.PAGES),
+    memberTypes: inPlaceTypesOf(section),
     memberRevisions,
   });
 

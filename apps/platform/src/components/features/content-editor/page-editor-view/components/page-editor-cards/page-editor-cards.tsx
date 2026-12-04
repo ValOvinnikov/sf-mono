@@ -3,13 +3,10 @@
 import {
   ContentDocumentCard,
   ContentDocumentForm,
-  ContentField,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
-import { Card } from '@platform/components/shared/card';
-import { Text } from '@platform/components/shared/text';
+import { ModuleSectionsCard } from '@platform/components/features/content-editor/module-sections-card';
 import { contentTypeFields } from '@platform/utils/content-type-fields/content-type-fields';
-import { readReferenceMembers } from '@platform/utils/reference-value/reference-value';
 import {
   HEADING_BLOCK_HEADING_FIELD,
   LANDING_SECTION_SETTINGS,
@@ -19,7 +16,6 @@ import {
   TEMPLATE_FIELD,
   TITLE_FIELD,
 } from '@shinefold/config/content-model';
-import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
@@ -52,8 +48,6 @@ export const PageEditorCards = ({
     return <ContentDocumentForm />;
   }
 
-  const sections = readReferenceMembers(document[MODULES_FIELD]);
-
   return (
     <div className={pageEditorCardsVariants()}>
       <ContentDocumentCard
@@ -70,23 +64,11 @@ export const PageEditorCards = ({
       />
       {guideCard}
       {templateSections}
-      <Card>
-        <Card.Header
-          title={t('sections')}
-          supportingText={t('sectionsOptional')}
-          actions={
-            <Text variant="meta" as="span">
-              {t('sectionCount', { count: sections.length })}
-            </Text>
-          }
-        />
-        <Card.Body>
-          {!hasLength(sections) && (
-            <Text variant="meta">{t('noSections')}</Text>
-          )}
-          <ContentField path={[MODULES_FIELD]} />
-        </Card.Body>
-      </Card>
+      <ModuleSectionsCard
+        title={t('sections')}
+        supportingText={t('sectionsOptional')}
+        emptyNote={t('noSections')}
+      />
       <ContentDocumentCard
         title={t('searchAndSharing')}
         fieldNames={[SEO_FIELD]}

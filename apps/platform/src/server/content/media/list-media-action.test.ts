@@ -68,10 +68,12 @@ describe(listMediaAction, () => {
           id: MOCK_ROW.id,
           filename: MOCK_MEDIA_FILENAME,
           sizeBytes: MOCK_ROW.sizeBytes,
+          isUsed: MOCK_ROW.isUsed,
         }),
       ],
       total: MOCK_TOTAL,
       totalPages: 2,
+      isLibraryEmpty: false,
       canUpgrade: false,
       ...MOCK_STORAGE_STATE,
     });

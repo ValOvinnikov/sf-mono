@@ -1,3 +1,4 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
@@ -64,6 +65,7 @@ const { copyModulesForPage, getContentDocuments, publishContentDocuments } =
 const copy = () =>
   copySectionsForPageAction(
     MOCK_TENANT_ID,
+    CONTENT_SECTION.PAGES,
     MOCK_CONTENT_DOCUMENT_ID,
     mockPublishSetInput(),
   );
@@ -189,6 +191,7 @@ describe(copySectionsForPageAction, () => {
     await expect(
       copySectionsForPageAction(
         MOCK_TENANT_ID,
+        CONTENT_SECTION.PAGES,
         MOCK_CONTENT_DOCUMENT_ID,
         mockPublishSetInput({
           memberRevisions: { [MOCK_SECTION_ID]: MOCK_SECTION_REVISION + 1 },

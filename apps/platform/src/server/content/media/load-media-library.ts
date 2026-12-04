@@ -2,10 +2,10 @@ import 'server-only';
 
 import { MEDIA_PAGE_SIZE } from '@platform/constants/media';
 import {
+  toMediaGridTile,
   toMediaImageDetails,
-  toMediaTile,
+  type TMediaGridTile,
   type TMediaImageDetails,
-  type TMediaTile,
 } from '@platform/server/content/media/media-library-shapes';
 import { resolveTotalPages } from '@platform/server/pagination/resolve-total-pages';
 import {
@@ -16,6 +16,7 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
+import { isMediaLibraryEmpty } from './is-media-library-empty';
 import {
   loadMediaStorageState,
   type TMediaStorageState,
@@ -23,9 +24,10 @@ import {
 import { onWebOrigin } from './media-web-origin';
 
 export type TMediaLibrary = {
-  tiles: TMediaTile[];
+  tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
+  isLibraryEmpty: boolean;
   openImage: TMaybeUndefined<TMediaImageDetails>;
 } & TMediaStorageState;
 
@@ -40,17 +42,24 @@ export const loadMediaLibrary = async ({
   listQuery,
   basePath,
 }: TLoadMediaLibraryInput): Promise<TMediaLibrary> => {
-  const { search, sort, page, image } = listQuery;
+  const { search, sort, usage, page, image } = listQuery;
   const [{ rows, total }, openAsset, storageState] = await Promise.all([
     queries.contentAssets.listContentAssetsPage(tenant.id, {
       search,
       sort,
+      usage,
       page,
       pageSize: MEDIA_PAGE_SIZE,
     }),
     image ? queries.contentAssets.getContentAsset(tenant.id, image) : undefined,
     loadMediaStorageState(tenant),
   ]);
+  const isLibraryEmpty = await isMediaLibraryEmpty({
+    tenantId: tenant.id,
+    search,
+    usage,
+    total,
+  });
   const totalPages = resolveTotalPages({
     page,
     total,
@@ -60,9 +69,10 @@ export const loadMediaLibrary = async ({
   });
 
   return {
-    tiles: rows.map((row) => toMediaTile(onWebOrigin(row))),
+    tiles: rows.map((row) => toMediaGridTile(onWebOrigin(row))),
     total,
     totalPages,
+    isLibraryEmpty,
     openImage: openAsset && toMediaImageDetails(onWebOrigin(openAsset)),
     ...storageState,
   };

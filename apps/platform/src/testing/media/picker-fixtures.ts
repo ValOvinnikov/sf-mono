@@ -3,6 +3,7 @@ import type { TListMediaResult } from '@platform/server/content/media/list-media
 import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
 import {
   MOCK_MEDIA_ALT_TEXT,
+  mockMediaGridTile,
   mockMediaLibrary,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
@@ -24,7 +25,11 @@ export const mockFieldImagesResult = ({
 export const mockPickerListing = (tiles: TMediaTile[]): TListMediaResult => ({
   isLoaded: true,
   canUpgrade: false,
-  ...omit(mockMediaLibrary({ tiles, uploadLimits: mockMediaUploadLimits() }), [
-    'openImage',
-  ]),
+  ...omit(
+    mockMediaLibrary({
+      tiles: tiles.map((tile) => mockMediaGridTile(tile)),
+      uploadLimits: mockMediaUploadLimits(),
+    }),
+    ['openImage'],
+  ),
 });

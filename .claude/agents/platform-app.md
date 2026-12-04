@@ -176,6 +176,10 @@ if (!result.ok) {
   catalogues, `src/i18n/messages/{en,de,es,fr,nl}.json`, read with
   `useTranslations`, or with `getTranslations` (`next-intl/server`) where the
   hook cannot run (`generateMetadata`, a route handler).
+- **Each catalogue addresses the user one way:** German `du` (lower case:
+  du, dein, dir, dich), Spanish `tú`, French `vous`, Dutch `je`/`jouw`. A
+  new or reworded string keeps its language's register, never `Sie`,
+  `usted` or `u`/`uw`.
 - **A Server Action never returns display text.** Its failures, field errors
   and confirmations, and those of the server helpers it calls, are reason
   codes (with ICU values where the message needs them) that the client

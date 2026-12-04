@@ -3315,6 +3315,12 @@
         "NAME": "Name",
         "LARGEST": "Largest first"
       },
+      "usageLabel": "Show",
+      "usages": {
+        "ALL": "All images",
+        "USED": "In use",
+        "UNUSED": "Not used"
+      },
       "dropTitle": "Drop images here",
       "dropLimit": "Up to {size} each",
       "dropToUpload": "Drop to upload",
@@ -3327,6 +3333,9 @@
       "emptyTitle": "No images yet.",
       "emptyDescription": "Upload one to use it anywhere on your site.",
       "noMatches": "No images match \"{search}\".",
+      "allInUse": "Every image is in use.",
+      "noneInUse": "No image is in use yet.",
+      "notUsed": "Not used",
       "updating": "Updating images…",
       "detailsLabel": "Image details",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3351,7 +3360,7 @@
       "replaceFailed": "Couldn't replace the image. Try again.",
       "replaceInProgress": "A new file is being uploaded.",
       "uploadingStatus": "Uploading…",
-      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, listed under Used on, so it can’t be deleted.",
       "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
     "focalPoint": {
@@ -3390,9 +3399,8 @@
     "richText": {
       "link": {
         "link": "Link",
+        "close": "Close",
         "selectText": "Select the text to link",
-        "addTitle": "Add a link",
-        "editTitle": "Edit link",
         "linkTo": "Link to",
         "targets": {
           "PAGE": "Page or post",
@@ -3765,8 +3773,10 @@
     "sections": "Sections on this page",
     "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
     "noSections": "This page has no sections of its own. It shows its template’s.",
-    "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}",
     "searchAndSharing": "SEO and social sharing"
+  },
+  "moduleSectionsCard": {
+    "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}"
   },
   "contentPreview": {
     "paneHeading": "Preview · draft",
@@ -4412,6 +4422,9 @@
         },
         "seo": {
           "label": "SEO and social sharing"
+        },
+        "aiSuggestedFields": {
+          "label": "Suggested fields"
         }
       }
     },
@@ -6869,6 +6882,9 @@
         "alt": {
           "label": "Alternative text",
           "help": "Describe the image for screen readers and search engines."
+        },
+        "isAltSuggested": {
+          "label": "Alternative text suggested"
         }
       }
     }
@@ -7002,6 +7018,8 @@
     "organise": "Organise",
     "searchAndSharing": "SEO and social sharing",
     "layout": "Layout",
+    "templatePlacement": "Each post’s own title and body always come first. These sections follow them on every post.",
+    "noTemplate": "This post has no template yet.",
     "summary": {
       "title": "Summary",
       "notPublished": "Not published",
