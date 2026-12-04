@@ -3526,7 +3526,6 @@
       "title": "Elegir una imagen",
       "cancel": "Cancelar",
       "choose": "Elegir",
-      "loading": "Cargando imágenes…",
       "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
       "retry": "Reintentar",
       "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."

@@ -8,11 +8,14 @@ import {
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
 
+export const MOCK_POST_UPDATED_AT = '2026-01-20T00:00:00Z';
+
 export function mockRawPostDetail(
   overrides: Partial<TRawPostDetail> = {},
 ): TRawPostDetail {
   return {
     ...mockRawPostSummary(),
+    _updatedAt: MOCK_POST_UPDATED_AT,
     body: [],
     postTakeaways: null,
     seo: mockRawSeo(),

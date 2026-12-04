@@ -29,7 +29,7 @@ const FOCUS_GROUNDS = [
 ] as const satisfies TFocusRingGround[];
 
 const PHONE_TAP_FACE =
-  'h-11 justify-center px-3.5 py-0 text-platform-13-5 leading-4 font-semibold';
+  'h-11 px-3.5 py-0 text-platform-13-5 leading-4 font-semibold';
 
 const FACE = [
   'col-start-1 row-start-1 inline-flex items-center justify-center gap-[7px]',
@@ -110,7 +110,7 @@ export const buttonVariants = tv({
       variant: STYLED_VARIANTS,
       class: {
         root: [
-          'inline-flex items-center gap-[7px]',
+          'inline-flex items-center justify-center gap-[7px]',
           'rounded-platform-control border font-medium no-underline',
           'cursor-pointer aria-busy:cursor-progress',
           'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-[.45]',
@@ -158,7 +158,7 @@ export const buttonVariants = tv({
       size: SIZE.XL,
       class: {
         root: [
-          'h-platform-control justify-center px-5 text-platform-14 font-semibold shadow-none',
+          'h-platform-control px-5 text-platform-14 font-semibold shadow-none',
         ],
       },
     },

@@ -20,7 +20,11 @@ export const alertDialogShellVariants = tv({
   variants: {
     isWide: {
       true: {
-        popup: ['top-4 overflow-y-hidden', 'md:max-h-[80dvh] md:max-w-3xl'],
+        popup: [
+          'right-0 bottom-0 left-0 max-h-[85dvh] overflow-y-hidden',
+          'rounded-t-platform-12 rounded-b-none border-x-0 border-b-0 shadow-platform-sheet',
+          'md:max-h-[80dvh] md:max-w-3xl md:rounded-platform md:border md:shadow-platform-lg',
+        ],
         body: ['block min-h-0 flex-1 overflow-y-auto'],
       },
     },

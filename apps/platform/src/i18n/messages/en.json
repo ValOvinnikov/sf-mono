@@ -3526,7 +3526,6 @@
       "title": "Choose an image",
       "cancel": "Cancel",
       "choose": "Choose",
-      "loading": "Loading images…",
       "loadFailed": "Images couldn't load. Try again.",
       "retry": "Try again",
       "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."

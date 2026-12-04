@@ -3526,7 +3526,6 @@
       "title": "Een afbeelding kiezen",
       "cancel": "Annuleren",
       "choose": "Kiezen",
-      "loading": "Afbeeldingen laden…",
       "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
       "retry": "Opnieuw proberen",
       "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
