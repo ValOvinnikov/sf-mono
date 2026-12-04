@@ -22,16 +22,19 @@ export const RichTextLinkAnnotation = (props: AnnotationRenderProps) => {
     annotation._type === PORTABLE_TEXT_BLOCK_TYPE.LINK_REF &&
     healthOf(readReferenceId(annotation.link)) !== RICH_TEXT_LINK_HEALTH.LIVE;
   const description = isBroken ? t('destinationDeleted') : undefined;
+  const { root, description: descriptionText } = richTextLinkAnnotationVariants(
+    { isBroken },
+  );
 
   return (
     <span
       {...cardTrigger}
-      className={richTextLinkAnnotationVariants({ isBroken })}
+      className={root()}
       data-testid={RICH_TEXT_LINK_TEST_ID}
     >
       {children}
       {description && (
-        <span contentEditable={false} className="sr-only">
+        <span contentEditable={false} className={descriptionText()}>
           {description}
         </span>
       )}

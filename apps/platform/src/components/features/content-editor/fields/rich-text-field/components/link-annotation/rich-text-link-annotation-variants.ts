@@ -1,11 +1,14 @@
 import { tv } from '@platform/utils/tv/tv';
 
 export const richTextLinkAnnotationVariants = tv({
-  base: ['underline underline-offset-2'],
+  slots: {
+    root: ['underline underline-offset-2'],
+    description: ['sr-only'],
+  },
   variants: {
     isBroken: {
-      true: ['decoration-platform-bad decoration-dotted'],
-      false: ['decoration-platform-muted'],
+      true: { root: ['decoration-platform-bad decoration-dotted'] },
+      false: { root: ['decoration-platform-muted'] },
     },
   },
   defaultVariants: {

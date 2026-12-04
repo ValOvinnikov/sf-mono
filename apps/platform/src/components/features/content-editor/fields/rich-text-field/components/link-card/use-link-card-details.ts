@@ -46,8 +46,8 @@ export const useLinkCardDetails = ({
   const isLive = health === RICH_TEXT_LINK_HEALTH.LIVE;
   const isExternal = link?.linkType === LINK_TYPE.EXTERNAL;
   const address = isExternal ? link.url : link?.page?.address;
-  const notPublished =
-    link && !link.isPublished ? t('card.notPublished') : undefined;
+  const isPageDraft = link?.page?.isPublished === false;
+  const notPublished = isPageDraft ? t('card.notPublished') : undefined;
   const siteHref = isExternal
     ? address
     : `${tenantSiteUrl(siteAddress)}${address}`;
@@ -55,7 +55,7 @@ export const useLinkCardDetails = ({
   return {
     name: link && (link.title ?? link.page?.title),
     address,
-    href: isLive && address ? siteHref : undefined,
+    href: isLive && !isPageDraft && address ? siteHref : undefined,
     opensInNewTab: Boolean(link?.openInNewTab),
     warning: isLive ? notPublished : t(`broken.${health}`),
   };

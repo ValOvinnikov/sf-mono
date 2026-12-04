@@ -16,6 +16,7 @@ import { useTranslations } from 'next-intl';
 
 import { RichTextLinkCardAddress } from './components/card-address/rich-text-link-card-address';
 import { richTextLinkCardVariants } from './rich-text-link-card-variants';
+import { useLinkCardActions } from './use-link-card-actions';
 import { useLinkCardDetails } from './use-link-card-details';
 
 type TRichTextLinkCardProps = {
@@ -33,40 +34,20 @@ export const RichTextLinkCard = ({
   target,
   container,
 }: TRichTextLinkCardProps) => {
-  const t = useTranslations('contentEditor.richText.link.card');
-  const { openDialog, holdCard, pointAway, dismissCard } = useRichTextLinks();
+  const t = useTranslations('contentEditor.richText.link');
+  const { holdCard, pointAway } = useRichTextLinks();
   const { name, address, href, opensInNewTab, warning } =
     useLinkCardDetails(target);
-  const { element, editor, annotation, isReadOnly, hoveredPath } = target;
+  const { popupRef, edit, close } = useLinkCardActions(target);
   const { positioner, popup: surface } = menuSurfaceVariants();
   const styles = richTextLinkCardVariants();
-
-  const edit = () => {
-    dismissCard();
-    openDialog(
-      hoveredPath
-        ? {
-            editor,
-            clickedTarget: {
-              selection: {
-                anchor: { path: hoveredPath, offset: 0 },
-                focus: { path: hoveredPath, offset: 0 },
-              },
-              blockPath: hoveredPath.slice(0, -2),
-              annotation,
-            },
-          }
-        : { editor },
-    );
-  };
+  const { element, isReadOnly } = target;
 
   return (
     <Popover.Root
       open={true}
       onOpenChange={(isOpen, { event }) => {
-        const isOnLink =
-          event.target instanceof Node && element.contains(event.target);
-        if (!isOpen && !isOnLink) dismissCard();
+        if (!isOpen) close(event);
       }}
     >
       <Popover.Portal container={container}>
@@ -79,6 +60,8 @@ export const RichTextLinkCard = ({
           className={positioner()}
         >
           <Popover.Popup
+            ref={popupRef}
+            aria-label={name ? undefined : t('link')}
             initialFocus={false}
             finalFocus={false}
             onPointerEnter={holdCard}
@@ -92,18 +75,18 @@ export const RichTextLinkCard = ({
             )}
             {address && <RichTextLinkCardAddress address={address} />}
             {opensInNewTab && (
-              <span className={styles.note()}>{t('opensInNewTab')}</span>
+              <span className={styles.note()}>{t('card.opensInNewTab')}</span>
             )}
             {warning && <span className={styles.warning()}>{warning}</span>}
             <span className={styles.actions()}>
               {href && (
                 <ExternalLinkButton href={href} {...ACTION_STYLE}>
-                  {t('openDestination')}
+                  {t('card.openDestination')}
                 </ExternalLinkButton>
               )}
               {!isReadOnly && (
                 <Button onClick={edit} {...ACTION_STYLE}>
-                  {t('editLink')}
+                  {t('card.editLink')}
                 </Button>
               )}
             </span>

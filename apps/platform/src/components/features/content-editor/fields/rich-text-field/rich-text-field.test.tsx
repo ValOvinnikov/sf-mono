@@ -120,6 +120,7 @@ const MOCK_LINKED_PAGE = {
   id: faker.string.uuid(),
   title: faker.lorem.words(3),
   address: `/${faker.lorem.slug()}`,
+  isPublished: true,
 };
 const openCopy = new RegExp(`^${linkCopy.card.openDestination}`);
 
@@ -925,13 +926,28 @@ describe(`<${RichTextField.name}/>`, () => {
           expect(dialog).not.toBeInTheDocument();
         });
 
-        it('reaches the card actions with Tab from the text', async () => {
-          await userEvent.tab();
-          const edit = within(card).getByRole('button', {
-            name: linkCopy.card.editLink,
+        describe('after Tab from the text', () => {
+          beforeEach(async () => {
+            await userEvent.tab();
           });
 
-          expect(edit).toHaveFocus();
+          it('focuses the card actions', () => {
+            const edit = within(card).getByRole('button', {
+              name: linkCopy.card.editLink,
+            });
+
+            expect(edit).toHaveFocus();
+          });
+
+          it('returns focus to the text on Escape', async () => {
+            await userEvent.keyboard(USER_EVENT_KEY.ESCAPE);
+            const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+
+            await waitFor(() => {
+              expect(card).not.toBeInTheDocument();
+            });
+            expect(text).toHaveFocus();
+          });
         });
       });
 
@@ -990,11 +1006,25 @@ describe(`<${RichTextField.name}/>`, () => {
       expect(open).toHaveAttribute('href', MOCK_ADDRESS);
     });
 
-    it('says when the link is not published yet', async () => {
-      setupLink({ isPublished: false });
+    it('says a page is not published yet and offers no Open', async () => {
+      setupLink({ page: { ...MOCK_LINKED_PAGE, isPublished: false } });
       const card = await hoverLinkedText(MOCK_LINK_TITLE);
+      const open = within(card).queryByRole('link', { name: openCopy });
 
       expect(card).toHaveTextContent(linkCopy.card.notPublished);
+      expect(open).not.toBeInTheDocument();
+    });
+
+    it('names the card Link while the link resolves', async () => {
+      vi.mocked(resolveRichTextLinksAction).mockReturnValue(
+        new Promise(() => {}),
+      );
+      setup({
+        value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())],
+      });
+      const card = await hoverLinkedText(linkCopy.link);
+
+      expect(card).toBeVisible();
     });
 
     it('offers Open and no Edit when the field cannot be edited', async () => {
