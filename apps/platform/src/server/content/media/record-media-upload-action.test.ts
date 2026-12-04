@@ -8,6 +8,7 @@ import { mockMediaHeadResult } from '@platform/testing/media/blob-head';
 import {
   MOCK_DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_FILENAME,
+  MOCK_MEDIA_SAVE_ERROR_MESSAGE,
   MOCK_REWRITTEN_FILENAME,
   MOCK_SAME_LENGTH_SCRIPTED_SVG,
   MOCK_SVG_VIEWBOX_HEIGHT,
@@ -205,7 +206,7 @@ describe(recordMediaUploadAction, () => {
 
     it('deletes it and reports a server error when recording fails', async () => {
       recordContentAssetMock.mockRejectedValueOnce(
-        new Error(MOCK_MEDIA_FILENAME),
+        new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
       );
 
       const result = await recordUpload(url);
@@ -247,7 +248,7 @@ describe(recordMediaUploadAction, () => {
 
     it('deletes both copies when recording fails', async () => {
       recordContentAssetMock.mockRejectedValueOnce(
-        new Error(MOCK_MEDIA_FILENAME),
+        new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
       );
 
       await recordUpload(url);
@@ -385,7 +386,7 @@ describe(recordMediaUploadAction, () => {
 
     it('keeps the file when the lookup fails', async () => {
       listUnrecordedContentAssetUrlsMock.mockRejectedValueOnce(
-        new Error(MOCK_MEDIA_FILENAME),
+        new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
       );
       const { url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG);
 
@@ -615,9 +616,9 @@ describe(recordMediaUploadAction, () => {
           expect(revalidateAssetUsers).not.toHaveBeenCalled();
         });
 
-        it('keeps the new file and logs when the storage recheck fails', async () => {
+        it('keeps both files and logs when the storage recheck fails', async () => {
           takeBackReplacedFileMock.mockRejectedValue(
-            new Error(MOCK_MEDIA_FILENAME),
+            new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
           );
 
           const result = await replaceWith(url);
@@ -626,9 +627,7 @@ describe(recordMediaUploadAction, () => {
             outcome: ACTION_OUTCOME.SUCCESS,
             asset: { id: replaced.id, url },
           });
-          expect(del).toHaveBeenCalledExactlyOnceWith(replaced.url, {
-            token: MOCK_BLOB_TOKEN,
-          });
+          expect(del).not.toHaveBeenCalled();
           expect(
             vi.mocked(logger).error.mock.calls.map(([event]) => event),
           ).toEqual([MEDIA_LOG.REPLACE_LIMIT_RECHECK_FAILED]);

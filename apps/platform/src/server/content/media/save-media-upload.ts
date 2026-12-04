@@ -16,6 +16,7 @@ import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/store
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 import type { TLogContext } from '@shinefold/insight';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { after } from 'next/server';
 import { omit } from 'remeda';
 
@@ -41,12 +42,13 @@ const toSaveRefusal = (error: TErrorCode): TMediaSaveRefusal => ({
   isStoredFileTaken: error === ERROR_CODE.DB_URL_ALREADY_RECORDED,
 });
 
+// A throw may still have committed the take-back, so `undefined` means unknown and neither file is deleted.
 const isTakenBackOverLimit = async (
   previous: TReplacedFile,
   newUrl: string,
   storageLimitBytes: number,
   logContext: TLogContext,
-): Promise<boolean> => {
+): Promise<TMaybeUndefined<boolean>> => {
   try {
     return await queries.contentAssets.takeBackReplacedFile(
       previous,
@@ -58,7 +60,7 @@ const isTakenBackOverLimit = async (
       ...logContext,
       ...toLoggableError(error),
     });
-    return false;
+    return undefined;
   }
 };
 
@@ -76,20 +78,19 @@ const replaceMediaFile = async (
     storageLimitBytes,
   );
   if (!replaced.ok) return errorResult(toSaveRefusal(replaced.error));
-  if (
-    await isTakenBackOverLimit(
-      replaced.data,
-      file.url,
-      storageLimitBytes,
-      logContext,
-    )
-  ) {
+  const isTakenBack = await isTakenBackOverLimit(
+    replaced.data,
+    file.url,
+    storageLimitBytes,
+    logContext,
+  );
+  if (isTakenBack) {
     return errorResult(toSaveRefusal(ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED));
   }
 
   return okResult({
     asset: { id: assetId, url: file.url },
-    replacedUrl: replaced.data.url,
+    replacedUrl: isUndefined(isTakenBack) ? undefined : replaced.data.url,
   });
 };
 
