@@ -118,8 +118,36 @@ rest of epic #8390.
 - While a kept language is chosen, a warning sits under the header, announced
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
-- Which documents and values a screen shows for the chosen language is not
-  built yet: every screen still shows the default language.
+- An editor of a page that exists once per language (`TRANSLATED_PAGES`)
+  shows the page in its own language. When the address names another language
+  — `?language=`, or none, meaning the default — it redirects to that
+  language's version (found by type and language for Home, the indexes and the
+  cookie statement, and through the translation group otherwise), carrying the
+  parameter, or shows the no-version state in place of the form. The switcher
+  describes each language with no version "Not translated yet" and each whose
+  version is in the trash "In the trash".
+- The no-version state (`translation-missing/`) keeps the page header with the
+  open page's title and the switcher, and nothing else in it, above a card:
+  "There's no {language} version yet." / "Readers who choose {language} don't
+  see it." with a primary "Create {language} version" and its hint "It starts
+  as a copy of the {source} version and is saved as a draft."; for a version
+  in the trash "The {language} version is in the trash." / "Restore it from
+  Trash to keep working on it." with "Open Trash"; for the cookie statement,
+  which the worker writes per language, "The {language} cookie statement is
+  being added." / "It appears here a few minutes after the language is
+  added." with no action. An archived site shows no action.
+- "Create {language} version" (`create-translation-action.ts`, Owner and
+  Editors alike, refused on an archived site) copies the open version's draft,
+  else its published copy, under a new id with the chosen `language`, giving
+  each field marked `isCopiedToTranslation: false` its default and keeping the
+  address, and saves it as a draft linked into the page's translation group.
+  It then opens the new version's editor in that language. When someone
+  already created that language it opens theirs and writes nothing; when that
+  version is in the trash the screen shows the trash state. A failure toasts
+  "Couldn't create the {language} version." and logs
+  `content_editor.create_translation_failed`.
+- Which values a shared document's per-language fields show for the chosen
+  language is not built yet: those fields still show the default language.
 
 ## The list
 
@@ -361,8 +389,9 @@ page's own language).
 - The header carries the language switcher, and a kept language shows the
   not-live warning under it. The screen shows the guide's version in the
   chosen language, found through its translation group, and its sidebar lists
-  that language's pages; a guide with no version in that language stays in
-  its own. "Edit page" and the editor's "Open guide" keep `?language=`.
+  that language's pages; a guide with no version in that language shows the
+  no-version state, whose "Create {language} version" creates the guide's
+  version. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -1434,6 +1463,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/create-sub-page-action.ts`
 - `apps/platform/src/server/content/create-content-document-action.ts`
 - `apps/platform/src/server/content/duplicate-content-document-action.ts`
+- `apps/platform/src/server/content/create-translation-action.ts`,
+  `load-page-translations.ts` and `open-page-translation.ts`
+- `apps/platform/src/components/features/content-editor/translation-missing/`
 - `apps/platform/src/server/content/content-trash-access.ts`, the four
   trash actions beside it and `delete-trashed-files.ts`
 - `apps/platform/src/components/features/content-editor/content-trash-view/`

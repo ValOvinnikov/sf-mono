@@ -6852,7 +6852,19 @@
     "switcherLabel": "Language: {language}",
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
-    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "notTranslated": "Not translated yet",
+    "inTrash": "In the trash",
+    "missingTitle": "There's no {language} version yet.",
+    "missingDescription": "Readers who choose {language} don't see it.",
+    "createVersion": "Create {language} version",
+    "createHint": "It starts as a copy of the {source} version and is saved as a draft.",
+    "trashTitle": "The {language} version is in the trash.",
+    "trashDescription": "Restore it from Trash to keep working on it.",
+    "openTrash": "Open Trash",
+    "beingAddedTitle": "The {language} cookie statement is being added.",
+    "beingAddedDescription": "It appears here a few minutes after the language is added.",
+    "createFailed": "Couldn't create the {language} version."
   },
   "postNewsletter": {
     "title": "Newsletter",

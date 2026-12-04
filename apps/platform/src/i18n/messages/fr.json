@@ -6852,7 +6852,19 @@
     "switcherLabel": "Langue : {language}",
     "defaultLanguage": "Langue par défaut",
     "keptTitle": "{language} n'est pas en ligne avec votre formule",
-    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut."
+    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut.",
+    "notTranslated": "Pas encore traduit",
+    "inTrash": "Dans la corbeille",
+    "missingTitle": "Il n'existe pas encore de version en {language}.",
+    "missingDescription": "Les lecteurs qui choisissent la langue {language} ne la voient pas.",
+    "createVersion": "Créer la version en {language}",
+    "createHint": "Elle commence comme une copie de la version en {source} et est enregistrée comme brouillon.",
+    "trashTitle": "La version en {language} est dans la corbeille.",
+    "trashDescription": "Restaurez-la depuis la corbeille pour continuer à y travailler.",
+    "openTrash": "Ouvrir la corbeille",
+    "beingAddedTitle": "La déclaration relative aux cookies en {language} est en cours d'ajout.",
+    "beingAddedDescription": "Elle apparaît ici quelques minutes après l'ajout de la langue.",
+    "createFailed": "Impossible de créer la version en {language}."
   },
   "postNewsletter": {
     "title": "Newsletter",

@@ -5902,6 +5902,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/link.ts"
+      },
+      {
+        "ref": "TRANSLATION_STATE.MISSING",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
     "NETWORK_LIMIT": [
@@ -8586,6 +8592,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
+      },
+      {
+        "ref": "TRANSLATION_STATE.IN_TRASH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
     "ID_TAKEN": [
@@ -11186,6 +11198,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.create_translation_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.CREATE_TRANSLATION_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -11315,6 +11335,14 @@
     "language": [
       {
         "ref": "CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
+      }
+    ],
+    "BEING_ADDED": [
+      {
+        "ref": "TRANSLATION_STATE.BEING_ADDED",
         "scope": "app:platform",
         "from": "@platform/constants/content-language",
         "file": "apps/platform/src/constants/content-language.ts"

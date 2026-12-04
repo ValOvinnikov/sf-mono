@@ -1,4 +1,5 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { TRANSLATION_STATE } from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import {
@@ -97,6 +98,27 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     );
     expect(dutch).toHaveAccessibleDescription(MOCK_EXTRA_DESCRIPTION);
     expect(french).toHaveAccessibleDescription(languagesSettings.keptBadge);
+  });
+
+  it('describes a language with no version, or one in the trash', async () => {
+    renderInContentLanguage(
+      <LanguageSwitcher />,
+      mockContentLanguageState({
+        offered: [EN, NL, FR],
+        live: [EN, NL, FR],
+        versionStates: {
+          [NL]: TRANSLATION_STATE.MISSING,
+          [FR]: TRANSLATION_STATE.IN_TRASH,
+        },
+      }),
+    );
+    await openMenu(ENGLISH_SWITCHER);
+
+    const dutch = getItem(languageNames.NL);
+    const french = getItem(languageNames.FR);
+
+    expect(dutch).toHaveAccessibleDescription(contentLanguage.notTranslated);
+    expect(french).toHaveAccessibleDescription(contentLanguage.inTrash);
   });
 
   it('removes the parameter when the default language is chosen', async () => {

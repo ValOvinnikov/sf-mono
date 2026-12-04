@@ -6852,7 +6852,19 @@
     "switcherLabel": "Sprache: {language}",
     "defaultLanguage": "Standardsprache",
     "keptTitle": "{language} ist in Ihrem Tarif nicht live",
-    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst."
+    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst.",
+    "notTranslated": "Noch nicht übersetzt",
+    "inTrash": "Im Papierkorb",
+    "missingTitle": "Es gibt noch keine Version auf {language}.",
+    "missingDescription": "Leser, die {language} wählen, sehen sie nicht.",
+    "createVersion": "Version auf {language} erstellen",
+    "createHint": "Sie beginnt als Kopie der Version auf {source} und wird als Entwurf gespeichert.",
+    "trashTitle": "Die Version auf {language} ist im Papierkorb.",
+    "trashDescription": "Stellen Sie sie aus dem Papierkorb wieder her, um weiter daran zu arbeiten.",
+    "openTrash": "Papierkorb öffnen",
+    "beingAddedTitle": "Die Cookie-Erklärung auf {language} wird hinzugefügt.",
+    "beingAddedDescription": "Sie erscheint hier einige Minuten, nachdem die Sprache hinzugefügt wurde.",
+    "createFailed": "Die Version auf {language} konnte nicht erstellt werden."
   },
   "postNewsletter": {
     "title": "Newsletter",
