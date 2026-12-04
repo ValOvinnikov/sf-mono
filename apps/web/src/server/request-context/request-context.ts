@@ -1,4 +1,4 @@
-import type { TLocaleIsoCode, TMaybeUndefined } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { REQUEST_CONTEXT_LOG } from '@web/constants/request-context';
@@ -9,6 +9,10 @@ import {
   type TRequestContext,
 } from '@web/server/request-context/build-request-context/build-request-context';
 import {
+  getRequestContextStore,
+  type TRequestContextStore,
+} from '@web/server/request-context/request-context-store/request-context-store';
+import {
   type TNotFoundContext,
   toNotFoundContext,
 } from '@web/server/request-context/to-not-found-context/to-not-found-context';
@@ -17,29 +21,8 @@ import { logger } from '@web/utils/logger/logger';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import { cache } from 'react';
 
 type TRouteParams = { tenant: string; locale: string };
-
-type TRequestedRoute = { tenantId: TMaybeUndefined<string>; locale: string };
-
-type TRequestContextStore = {
-  requestedRoute: Promise<TRequestedRoute>;
-  recordRequestedRoute: (route: TRequestedRoute) => void;
-  tenantRow?: Promise<TMaybeUndefined<TTenant>>;
-  entry?: { tenantId: TMaybeUndefined<string>; locale: TLocaleIsoCode };
-  context?: Promise<TRequestContext>;
-  notFoundContext?: Promise<TNotFoundContext>;
-};
-
-const getStore = cache((): TRequestContextStore => {
-  let recordRequestedRoute: (route: TRequestedRoute) => void = () => {};
-  const requestedRoute = new Promise<TRequestedRoute>((resolve) => {
-    recordRequestedRoute = resolve;
-  });
-
-  return { requestedRoute, recordRequestedRoute };
-});
 
 const loadTenantRow = async (
   tenantId: TMaybeUndefined<string>,
@@ -61,7 +44,7 @@ export const enterRequestContext = async (
 ): Promise<void> => {
   const { tenant, locale } = await params;
   const { tenantId, isDraftPreview } = parseTenantSegment(tenant);
-  const store = getStore();
+  const store = getRequestContextStore();
   store.recordRequestedRoute({ tenantId, locale });
 
   if (!hasLocale(routing.locales, locale)) {
@@ -92,7 +75,7 @@ export const enterRequestContext = async (
 };
 
 export const getRequestContext = (): Promise<TRequestContext> => {
-  const { context } = getStore();
+  const { context } = getRequestContextStore();
   if (!context) {
     throw new Error(
       'The request context was read before enterRequestContext() ran for this request.',
@@ -123,7 +106,7 @@ const buildNotFoundContext = async (
 };
 
 export const getNotFoundContext = (): Promise<TNotFoundContext> => {
-  const store = getStore();
+  const store = getRequestContextStore();
   return (store.notFoundContext ??= buildNotFoundContext(store));
 };
 
@@ -133,7 +116,7 @@ export const getNotFoundContext = (): Promise<TNotFoundContext> => {
  * `global-not-found` and `global-error` never block on it.
  */
 export const peekVoiceTenant = async (): Promise<TMaybeUndefined<string>> => {
-  const { context, notFoundContext } = getStore();
+  const { context, notFoundContext } = getRequestContextStore();
   const entered = await context?.then(
     (resolved) => resolved,
     () => undefined,

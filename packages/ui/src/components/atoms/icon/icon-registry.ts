@@ -49,6 +49,8 @@ import CpuComponent from '@shinefold/ui/assets/icons/cpu.svg';
 import CpuUrl from '@shinefold/ui/assets/icons/cpu.svg?url';
 import CrosshairComponent from '@shinefold/ui/assets/icons/crosshair.svg';
 import CrosshairUrl from '@shinefold/ui/assets/icons/crosshair.svg?url';
+import DashboardComponent from '@shinefold/ui/assets/icons/dashboard.svg';
+import DashboardUrl from '@shinefold/ui/assets/icons/dashboard.svg?url';
 import ErrorComponent from '@shinefold/ui/assets/icons/error.svg';
 import ErrorUrl from '@shinefold/ui/assets/icons/error.svg?url';
 import ExternalLinkComponent from '@shinefold/ui/assets/icons/external-link.svg';
@@ -319,6 +321,7 @@ export const ICON_REGISTRY: Record<TIconName, TIconRegistryEntry> = {
   },
   [ICONS.SUBSCRIPT]: { component: SubscriptComponent, url: SubscriptUrl },
   [ICONS.SUPERSCRIPT]: { component: SuperscriptComponent, url: SuperscriptUrl },
+  [ICONS.DASHBOARD]: { component: DashboardComponent, url: DashboardUrl },
   [ICONS.TABLE]: { component: TableComponent, url: TableUrl },
   [ICONS.UNDERLINE]: { component: UnderlineComponent, url: UnderlineUrl },
 };

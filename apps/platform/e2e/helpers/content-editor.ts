@@ -6,9 +6,8 @@ import { openSidebarPage } from './test';
 import { startsWith } from './text-match';
 
 export const tEditor = makeEnTranslator('contentEditor');
-const tList = makeEnTranslator('contentList');
+export const tList = makeEnTranslator('contentList');
 const tTrash = makeEnTranslator('contentTrash');
-const tTopicFields = makeEnTranslator('contentModel.blog_topic.fields');
 const tHomeFields = makeEnTranslator('contentModel.page_home.fields');
 const tHeadingBlockFields = makeEnTranslator(
   'contentModel.pageHeadingBlock.fields',
@@ -21,19 +20,7 @@ const SHOW_PAGE_DETAILS_LABEL = makeEnTranslator('contentDocumentForm')(
 const PAGES_LABEL = makeEnTranslator('navSections')('contentSections.pages');
 export const DELETE_LABEL = tEditor('trash.deleteButton');
 const DRAFT_SAVED = tEditor('saveStatus.SAVED', { time: '' }).trim();
-
-export type TQaTopic = {
-  title: string;
-  description: string;
-};
-
-export const topicTitleField = (page: Page) =>
-  page.getByRole('textbox', { name: startsWith(tTopicFields('title.label')) });
-
-export const topicDescriptionField = (page: Page) =>
-  page.getByRole('textbox', {
-    name: startsWith(tTopicFields('description.label')),
-  });
+export const PUBLISHED_STATUS = tEditor('status.PUBLISHED');
 
 export const fieldByLabel = (scope: Page | Locator, label: string) =>
   scope.getByRole('textbox', { name: startsWith(label) });
@@ -50,7 +37,9 @@ export const homeHeadingField = (page: Page) =>
     });
 
 export const contentRow = (page: Page, title: string) =>
-  page.getByRole('row').filter({ hasText: title });
+  page
+    .getByRole('row')
+    .filter({ has: page.getByRole('link', { name: title, exact: true }) });
 
 export const expectToast = async (page: Page, message: string) => {
   await expect(page.getByText(message, { exact: true })).toBeVisible();
@@ -78,9 +67,6 @@ export const openMoreSection = async (page: Page, sectionName: string) => {
   ).toBeVisible();
 };
 
-export const openTopics = (page: Page) =>
-  openMoreSection(page, tEditor('sections.topics.name'));
-
 export const expectSaveStatus = async (page: Page, prefix: string) => {
   await expect(page.getByTestId(CONTENT_SAVE_STATUS_TEST_ID)).toHaveText(
     startsWith(prefix),
@@ -89,18 +75,6 @@ export const expectSaveStatus = async (page: Page, prefix: string) => {
 
 export const expectDraftSaved = (page: Page) =>
   expectSaveStatus(page, DRAFT_SAVED);
-
-export const createTopic = async (
-  page: Page,
-  { title, description }: TQaTopic,
-) => {
-  await page
-    .getByRole('button', { name: tEditor('sections.topics.newAction') })
-    .click();
-  await topicTitleField(page).fill(title);
-  await topicDescriptionField(page).fill(description);
-  await expectDraftSaved(page);
-};
 
 export const openHomePage = async (page: Page) => {
   await openSidebarPage(page, PAGES_LABEL);

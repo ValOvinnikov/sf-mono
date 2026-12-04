@@ -1,6 +1,7 @@
 import { MEDIA_LOG, MEDIA_MAX_DIMENSION_PX } from '@platform/constants/media';
 import { IMAGE_CONTENT_TYPE, UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { requireTenantMembership } from '@platform/server/auth/require-tenant-membership';
+import { revalidateAssetUsers } from '@platform/server/content/media/revalidate-asset-users';
 import { MOCK_BLOB_TOKEN } from '@platform/testing/blob/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
 import { mockMediaHeadResult } from '@platform/testing/media/blob-head';
@@ -29,7 +30,10 @@ import {
   ERROR_CODE,
   NEXT_NAVIGATION_ERROR,
 } from '@shinefold/config';
-import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
+import {
+  MOCK_STARTER_IMAGE_URL,
+  mockContentAssetRow,
+} from '@shinefold/db/testing/content-assets/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 import { BlobNotFoundError, del, head, put } from '@vercel/blob';
 
@@ -39,21 +43,29 @@ const {
   sumStorageBytesMock,
   recordContentAssetMock,
   listUnrecordedContentAssetUrlsMock,
+  getContentAssetMock,
+  replaceContentAssetFileMock,
 } = vi.hoisted(() => ({
   sumStorageBytesMock: vi.fn(),
   recordContentAssetMock: vi.fn(),
   listUnrecordedContentAssetUrlsMock: vi.fn(),
+  getContentAssetMock: vi.fn(),
+  replaceContentAssetFileMock: vi.fn(),
 }));
 
 vi.mock('@platform/server/auth/require-tenant-membership');
 vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 vi.mock('@platform/utils/env/env');
+vi.mock('@platform/server/content/media/revalidate-asset-users');
+vi.mock('next/server');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentAssets: {
       sumContentAssetStorageBytes: sumStorageBytesMock,
       recordContentAsset: recordContentAssetMock,
       listUnrecordedContentAssetUrls: listUnrecordedContentAssetUrlsMock,
+      getContentAsset: getContentAssetMock,
+      replaceContentAssetFile: replaceContentAssetFileMock,
     },
   },
 }));
@@ -430,6 +442,123 @@ describe(recordMediaUploadAction, () => {
       expect(recordContentAssetMock).not.toHaveBeenCalled();
     },
   );
+
+  describe('when it replaces an image', () => {
+    let url: string;
+    let replaced: ReturnType<typeof mockContentAssetRow>;
+
+    const replaceWith = (blobUrl: string) =>
+      recordMediaUploadAction(
+        MOCK_TENANT_ID,
+        blobUrl,
+        MOCK_MEDIA_FILENAME,
+        replaced.id,
+      );
+
+    const replaceImage = (overrides: Partial<typeof replaced> = {}) => {
+      replaced = mockContentAssetRow(MOCK_TENANT_ID, overrides);
+      getContentAssetMock.mockResolvedValue(replaced);
+      replaceContentAssetFileMock.mockResolvedValue(replaced.url);
+      return replaceWith(url);
+    };
+
+    beforeEach(() => {
+      ({ url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG));
+      replaced = mockContentAssetRow(MOCK_TENANT_ID);
+    });
+
+    it('swaps the image’s file and records no new image', async () => {
+      const result = await replaceImage();
+
+      const [[tenantId, id, file] = []] =
+        replaceContentAssetFileMock.mock.calls;
+      expect([tenantId, id]).toEqual([MOCK_TENANT_ID, replaced.id]);
+      expect(file).toMatchObject({
+        url,
+        mediaType: IMAGE_CONTENT_TYPE.JPEG,
+        sizeBytes: jpeg.byteLength,
+        width: MOCK_JPEG_WIDTH,
+        height: MOCK_JPEG_HEIGHT,
+        originalFilename: MOCK_MEDIA_FILENAME,
+      });
+      expect(file).not.toHaveProperty('createdBy');
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+      expect(result).toEqual({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        asset: { id: replaced.id, url },
+      });
+    });
+
+    describe('once replaced', () => {
+      beforeEach(async () => {
+        await replaceImage();
+      });
+
+      it('deletes the old file and keeps the new one', () => {
+        expect(del).toHaveBeenCalledExactlyOnceWith(replaced.url, {
+          token: MOCK_BLOB_TOKEN,
+        });
+      });
+
+      it('tells the site about the pages that use the image', () => {
+        expect(revalidateAssetUsers).toHaveBeenCalledExactlyOnceWith(
+          MOCK_TENANT_ID,
+          replaced.id,
+        );
+      });
+    });
+
+    it('leaves a starter placeholder’s static file in place', async () => {
+      const result = await replaceImage({ url: MOCK_STARTER_IMAGE_URL });
+
+      expect(result).toMatchObject({ outcome: ACTION_OUTCOME.SUCCESS });
+      expect(del).not.toHaveBeenCalled();
+    });
+
+    describe('at the storage limit', () => {
+      beforeEach(() => {
+        sumStorageBytesMock.mockResolvedValue(mediaStorageBytes);
+      });
+
+      it('accepts a file that fits only once the old file is gone', async () => {
+        const result = await replaceImage({ sizeBytes: jpeg.byteLength });
+
+        expect(result).toMatchObject({ outcome: ACTION_OUTCOME.SUCCESS });
+      });
+
+      it('refuses a file that does not fit even once the old file is gone', async () => {
+        const result = await replaceImage({ sizeBytes: jpeg.byteLength - 1 });
+
+        expect(result).toEqual({
+          outcome: ACTION_OUTCOME.REFUSED,
+          reason: UPLOAD_REFUSAL.STORAGE_FULL,
+        });
+        expect(replaceContentAssetFileMock).not.toHaveBeenCalled();
+      });
+    });
+
+    it('refuses, storing nothing, when the image is gone', async () => {
+      getContentAssetMock.mockResolvedValue(undefined);
+
+      const result = await replaceWith(url);
+
+      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+      expect(replaceContentAssetFileMock).not.toHaveBeenCalled();
+    });
+
+    it('refuses and deletes the new file when the image goes meanwhile', async () => {
+      getContentAssetMock.mockResolvedValue(replaced);
+      replaceContentAssetFileMock.mockResolvedValue(undefined);
+
+      const result = await replaceWith(url);
+
+      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+      expect(del).toHaveBeenCalledExactlyOnceWith(url, {
+        token: MOCK_BLOB_TOKEN,
+      });
+      expect(revalidateAssetUsers).not.toHaveBeenCalled();
+    });
+  });
 
   it('passes on the failure of the sign-in gate', async () => {
     vi.mocked(requireTenantMembership).mockRejectedValueOnce(

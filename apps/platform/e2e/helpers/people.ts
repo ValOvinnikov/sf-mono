@@ -10,6 +10,7 @@ import {
 
 const tPersonFields = makeEnTranslator('contentModel.person.fields');
 
+export const PERSON_BIO_LABEL = tPersonFields('bio.label');
 export const PERSON_IMAGE_LABEL = tPersonFields('image.label');
 
 export const openPeople = (page: Page) =>

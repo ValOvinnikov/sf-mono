@@ -10,7 +10,10 @@ import { loadContentDocumentAction } from '@platform/server/content/load-content
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getTranslations } from 'next-intl/server';
 
 type TPageEditorPageProps = {
@@ -18,6 +21,7 @@ type TPageEditorPageProps = {
   section: TEditableContentSection;
   documentId: string;
   listPath: string;
+  languageTag: TMaybeUndefined<TLocaleBcp47Tag>;
   viewProps: TContentEditorViewProps;
 };
 
@@ -26,6 +30,7 @@ export const PageEditorPage = async ({
   section,
   documentId,
   listPath,
+  languageTag,
   viewProps,
 }: TPageEditorPageProps) => {
   const { id } = tenant;
@@ -60,7 +65,10 @@ export const PageEditorPage = async ({
             <GuideCard
               guide={guide}
               isTop={guide.id === documentId}
-              href={guideHref(listPath, guide.id, documentId)}
+              href={withContentLanguageParam(
+                guideHref(listPath, guide.id, documentId),
+                languageTag,
+              )}
             />
           )
         }

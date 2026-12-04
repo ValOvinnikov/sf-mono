@@ -16,6 +16,7 @@ export type TRichTextInsertsContext = {
   inserts: readonly TRichTextInsert[];
   fieldPath: TContentPath;
   isReadOnly: boolean;
+  canOpenForms: boolean;
   openKey: TMaybeUndefined<string>;
   setOpenKey: (key: TMaybeUndefined<string>) => void;
   slashMenu: TMaybeUndefined<TSlashMenu>;

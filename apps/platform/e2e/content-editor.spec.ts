@@ -3,14 +3,10 @@ import { expect } from '@playwright/test';
 
 import {
   contentRow,
-  createTopic,
   moveOpenDocumentToTrash,
   moveRowToTrash,
-  openTopics,
   publishDocument,
-  topicDescriptionField,
-  topicTitleField,
-  type TQaTopic,
+  PUBLISHED_STATUS,
 } from './helpers/content-editor';
 import {
   deleteForever,
@@ -21,6 +17,13 @@ import {
 } from './helpers/content-trash';
 import { qaPostgresEditor, qaPostgresOwner } from './helpers/qa-env';
 import { test } from './helpers/test';
+import {
+  createTopic,
+  openTopics,
+  topicDescriptionField,
+  topicTitleField,
+  type TQaTopic,
+} from './helpers/topics';
 
 const tTrash = makeEnTranslator('contentTrash');
 
@@ -49,9 +52,7 @@ test('an owner saves, publishes, trashes, restores and deletes a topic for good'
 
     await publishDocument(page);
     await openTopics(page);
-    await expect(contentRow(page, title)).toContainText(
-      makeEnTranslator('contentEditor')('status.PUBLISHED'),
-    );
+    await expect(contentRow(page, title)).toContainText(PUBLISHED_STATUS);
 
     await moveRowToTrash(page, title);
     await openTrash(page);
