@@ -807,9 +807,10 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
-  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
-  site sets, filled in automatically."; the site renders it as before. Where
+  holds the table (below) and the cookie list (`inserts/cookie-list/`,
+  `ICONS.COOKIE`), which stores `{ _type: 'cookieList' }`, has no form and
+  reads "The cookies your site sets, filled in automatically."; the site
+  renders it as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -822,8 +823,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   text), Enter inserts, Escape closes and leaves the `/`, Backspace past the
   `/` closes it. Inserting puts the member after the
   current paragraph (replacing it when empty, `/` alone, or the `/` command)
-  with a new `_key`, selects it, opens its form and announces "{kind}
-  inserted." in the form's polite live region.
+  with a new `_key`, selects it, opens its form (which takes focus) and
+  announces "{kind} inserted." in the form's polite live region.
 - A member with a registry entry is a block card: `platform-surface-2`,
   `platform-line`, `rounded-platform-control`, a head with its kind and
   summary, a group named by both, selected (a `platform-selected-edge` ring)
@@ -841,11 +842,36 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field. On a read-only text a card shows its summary and no actions. A
-  member with no registry entry (image, code block, aside, expandable
-  section and table today) stays a locked card naming its kind with "You can
+  member with no registry entry (image, code block, aside and expandable
+  section today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
+- The table (`inserts/table/`, `ICONS.TABLE`, "Up to 6 columns") stores the
+  generated `Table`: a new one is three columns by three rows with
+  `headerRows: 1`, and new rows and cells carry `_key` and the `row` and
+  `cell` types. Its card reads "{columns} columns, {rows} rows". Its form is
+  the grid: a `table` with `platform-line` borders whose header rows
+  (`headerRows`) are `th scope="col"` on `platform-surface-2`. Only the
+  selected cell (`platform-selected-tint`, a `platform-selected-edge`
+  outline) runs an editor: a one-line `RichTextField` of the cell's
+  description (bold, italic, links through the link dialog) named "Row
+  {row}, column {column}"; the others show their formatted text and select
+  on click. The first cell is selected and focused when the form opens. Tab
+  and Shift+Tab move between cells row by row; Tab in the last cell leaves
+  the table. Above it a Base UI `Toolbar` (`XS` buttons, 44px below `md`,
+  wrapping) holds Row above, Row below, Column left, Column right, Delete
+  row and Delete column (`BUTTON_VARIANT.DANGER`), disabled with "Select a
+  cell first" without a selection; the column pair is disabled at six
+  columns (`RICH_TEXT_TABLE_MAX_COLUMNS`) with the limit as its description,
+  and the last row or column cannot be deleted. Below it, "First row is a
+  header" writes `headerRows` 1 or 0 (a stored value above 1 shows checked
+  and is kept until unchecked); at the limit "{count} of {max} columns. A
+  table can't be wider." in `platform-warn`; from five columns the
+  `TABLE_COLUMN_COUNT` warning ("Readers on phones will scroll this table
+  sideways…"); and "A cell takes bold, italic and links, nothing else." The
+  grid scrolls sideways inside the card. A Studio table wider than six
+  columns opens whole, with adding columns disabled.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text

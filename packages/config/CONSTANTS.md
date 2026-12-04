@@ -1008,6 +1008,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **RICH_TEXT_LINK_TARGET**: `PAGE`, `SAVED`, `ADDRESS`
 - **RICH_TEXT_LINK_HEALTH**: `LIVE`, `LINK_DELETED`, `PAGE_DELETED`
 
+### `@platform/constants/rich-text-table` — `apps/platform/src/constants/rich-text-table.ts`
+
+- **RICH_TEXT_TABLE_FIELD**: `HEADER_ROWS`=`"headerRows"`, `ROWS`=`"rows"`, `CELLS`=`"cells"`, `VALUE`=`"value"`
+- **RICH_TEXT_TABLE_MEMBER_TYPE**: `ROW`=`"row"`, `CELL`=`"cell"`
+
 ### `@platform/constants/sample-content` — `apps/platform/src/constants/sample-content.ts`
 
 - **SAMPLE_CONTENT_PATH**: `REMOVE`=`"/api/sample-content/remove"`

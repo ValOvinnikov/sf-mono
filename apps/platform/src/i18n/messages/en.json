@@ -3396,8 +3396,26 @@
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
+          },
+          "table": {
+            "name": "Table",
+            "hint": "Up to {max} columns",
+            "summary": "{columns, plural, one {# column} other {# columns}}, {rows, plural, one {# row} other {# rows}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Row above",
+        "rowBelow": "Row below",
+        "columnLeft": "Column left",
+        "columnRight": "Column right",
+        "deleteRow": "Delete row",
+        "deleteColumn": "Delete column",
+        "selectCellFirst": "Select a cell first",
+        "firstRowHeader": "First row is a header",
+        "columnLimit": "{count} of {max} columns. A table can’t be wider.",
+        "cellHelp": "A cell takes bold, italic and links, nothing else.",
+        "cellName": "Row {row}, column {column}"
       }
     },
     "trash": {
@@ -4574,7 +4592,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Highlight one plan at most.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choose how often this plan is billed.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Enter how the price reads.",
-      "TABLE_COLUMN_COUNT": "Give every row the same number of columns.",
+      "TABLE_COLUMN_COUNT": "Readers on phones will scroll this table sideways. Consider fewer columns, or splitting it into two tables.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "A side-by-side timeline holds fewer steps. Remove some or stack them.",
       "TIMELINE_MARKER_REQUIRED": "Give each step a marker.",
       "CTA_ACTION_VARIANT_UNIQUE": "Give each button a different style.",

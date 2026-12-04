@@ -7,7 +7,7 @@ import type { ComponentType } from 'react';
 
 type TInsertTranslate = ReturnType<typeof useTranslations>;
 
-type TRichTextInsertFormProps = {
+export type TRichTextInsertFormProps = {
   member: PortableTextObject;
   path: TContentPath;
   firstFieldId: string;
@@ -17,6 +17,7 @@ type TRichTextInsertFormProps = {
 export type TRichTextInsert = {
   type: string;
   icon: TRegisteredIconName;
+  hintValues?: Record<string, number>;
   build: () => { _type: string };
   summary: (member: PortableTextObject, t: TInsertTranslate) => string;
   failureOf?: (

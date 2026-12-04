@@ -53,7 +53,7 @@ export const RichTextSlashMenu = () => {
             onClick={() => insertBlock(insert, { isSlashCommand: true })}
             className={item({ class: insertItem() })}
           >
-            <RichTextInsertMenuItem type={insert.type} icon={insert.icon} />
+            <RichTextInsertMenuItem insert={insert} />
           </div>
         ))}
       </div>
