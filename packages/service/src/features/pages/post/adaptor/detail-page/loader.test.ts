@@ -103,7 +103,7 @@ describe(getPost, () => {
     });
   });
 
-  it('maps the required author onto the post detail', async () => {
+  it('maps the author onto the post detail', async () => {
     const { author } = await loadPost({
       author: mockRawAuthor({
         _id: MOCK_AUTHOR_DOCUMENT_ID,
@@ -111,12 +111,18 @@ describe(getPost, () => {
       }),
     });
 
-    const { id, role } = author;
+    expect(author).toEqual(
+      expect.objectContaining({
+        id: MOCK_AUTHOR_DOCUMENT_ID,
+        role: MOCK_AUTHOR_ROLE,
+      }),
+    );
+  });
 
-    expect({ id, role }).toEqual({
-      id: MOCK_AUTHOR_DOCUMENT_ID,
-      role: MOCK_AUTHOR_ROLE,
-    });
+  it('maps a draft with only a title to no author and an empty body', async () => {
+    const { author, body } = await loadPost({ author: null, body: null });
+
+    expect({ author, body }).toEqual({ author: undefined, body: [] });
   });
 
   it('maps a post whose topic document is gone to an undefined topic', async () => {

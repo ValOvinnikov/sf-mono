@@ -1,5 +1,9 @@
 import { RICH_TEXT_LIST } from '@shinefold/config/constants';
-import type { TPostDetail, TPostTakeaways } from '@shinefold/service';
+import type {
+  TPostDetail,
+  TPostDetailAuthor,
+  TPostTakeaways,
+} from '@shinefold/service';
 import { createMockFaker } from '@web/testing/mock-faker';
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixtures';
@@ -48,6 +52,16 @@ export const MOCK_POST_DETAIL_TOPIC = mockTopic({
   description: undefined,
 });
 
+export const MOCK_POST_DETAIL_AUTHOR: TPostDetailAuthor = {
+  id: mockFaker.string.uuid(),
+  name: MOCK_AUTHOR_NAME,
+  profileUrl: `/${mockFaker.lorem.slug(2)}`,
+  image: MOCK_POST_DETAIL_AUTHOR_IMAGE,
+  role: mockFaker.person.jobTitle(),
+  bio: [mockPortableTextBlock(mockFaker.lorem.sentence())],
+  socialLinks: [],
+};
+
 export const MOCK_POST_DETAIL: TPostDetail = {
   id: mockFaker.string.uuid(),
   title: MOCK_POST_TITLE,
@@ -67,15 +81,7 @@ export const MOCK_POST_DETAIL: TPostDetail = {
     ogDescription: MOCK_POST_EXCERPT,
     ogImage: mockSanityImage({ alt: MOCK_HERO_IMAGE_ALT }),
   }),
-  author: {
-    id: mockFaker.string.uuid(),
-    name: MOCK_AUTHOR_NAME,
-    profileUrl: `/${mockFaker.lorem.slug(2)}`,
-    image: MOCK_POST_DETAIL_AUTHOR_IMAGE,
-    role: mockFaker.person.jobTitle(),
-    bio: [mockPortableTextBlock(mockFaker.lorem.sentence())],
-    socialLinks: [],
-  },
+  author: MOCK_POST_DETAIL_AUTHOR,
   topic: MOCK_POST_DETAIL_TOPIC,
   tags: [],
   readingTimeMinutes: mockFaker.number.int({ min: 2, max: 20 }),

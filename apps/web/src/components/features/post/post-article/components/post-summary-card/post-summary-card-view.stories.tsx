@@ -6,6 +6,7 @@ import { PostSummaryButton } from '@web/components/features/post/post-article/co
 import { PostSummaryProvider } from '@web/context/post-summary-provider';
 import {
   MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_AUTHOR,
   MOCK_POST_DETAIL_BODY_TEXT,
   MOCK_POST_TAKEAWAYS,
 } from '@web/testing/pages/blog-post-page/fixtures';
@@ -14,8 +15,7 @@ import { userEvent, within } from 'storybook/test';
 
 import { PostSummaryCardView } from './post-summary-card-view';
 
-const { title, excerpt, author, publishedAt, readingTimeMinutes } =
-  MOCK_POST_DETAIL;
+const { title, excerpt, publishedAt, readingTimeMinutes } = MOCK_POST_DETAIL;
 const {
   button: summaryLabel,
   title: summaryTitle,
@@ -48,7 +48,7 @@ const meta = {
           title={title}
           lead={excerpt}
           meta={{
-            author: { name: author.name },
+            author: { name: MOCK_POST_DETAIL_AUTHOR.name },
             publishedAt,
             formattedDate: MOCK_FORMATTED_DATE,
             readingTime: `${readingTimeMinutes} min read`,

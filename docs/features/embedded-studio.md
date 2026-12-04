@@ -249,7 +249,9 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   none. `apps/web` has a draft render for every page type at that path
   (home, landing page, post, the blog, topics, tags, privacy and legal
   indexes, a topic, a tag, a privacy or legal document, the cookie
-  statement); a paginated index or archive previews its first page. It then signs
+  statement); a paginated index or archive previews its first page. A post
+  draft with only a title previews too: with no author its byline is left
+  out, and with no content its body is empty. It then signs
   `{ tenantId, path, expiresAt }` with `@shinefold/utils/preview-token` under
   `PREVIEW_LINK_SECRET`, valid for five minutes. The frame's address is the
   tenant's main address (`siteUrl`, a custom domain when that is the primary

@@ -5,6 +5,7 @@ import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import {
   customRender,
   fireEvent,
+  type RenderResult,
   screen,
   within,
 } from '@platform/testing/custom-render';
@@ -26,7 +27,7 @@ import {
 } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { MediaGrid } from './media-grid';
+import { MediaGrid, type TMediaGridProps } from './media-grid';
 import type { TMediaGridUpload } from './media-grid-upload';
 
 vi.mock('@platform/i18n/navigation');
@@ -73,12 +74,14 @@ const mockUpload = (
   ...overrides,
 });
 
-const setup = customRender(MediaGrid, {
+const MOCK_GRID_PROPS: TMediaGridProps = {
   listing: MOCK_LISTING,
   listQuery: MOCK_LIST_QUERY,
   basePath: MOCK_MEDIA_BASE_PATH,
   upload: mockUpload(),
-});
+};
+
+const setup = customRender(MediaGrid, MOCK_GRID_PROPS);
 
 describe(`<${MediaGrid.name}/>`, () => {
   let user: UserEvent;
@@ -144,25 +147,44 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   describe('navigating the list', () => {
     let push: ReturnType<typeof mockLocaleRouterPush>;
+    let view: RenderResult;
 
     beforeEach(() => {
       push = mockLocaleRouterPush();
-      setup();
+      view = setup();
     });
 
-    it('searches from the first page', async () => {
-      const searchBox = screen.getByRole('searchbox', {
-        name: t('searchLabel'),
+    describe('after a search is submitted', () => {
+      let searchBox: HTMLElement;
+
+      beforeEach(async () => {
+        searchBox = screen.getByRole('searchbox', { name: t('searchLabel') });
+        await user.type(searchBox, `${MOCK_MEDIA_SEARCH}{Enter}`);
       });
 
-      await user.type(searchBox, `${MOCK_MEDIA_SEARCH}{Enter}`);
+      it('searches from the first page', () => {
+        expect(push).toHaveBeenCalledWith(
+          mediaListHref(MOCK_MEDIA_BASE_PATH, {
+            ...MOCK_LIST_QUERY,
+            search: MOCK_MEDIA_SEARCH,
+          }),
+        );
+      });
 
-      expect(push).toHaveBeenCalledWith(
-        mediaListHref(MOCK_MEDIA_BASE_PATH, {
-          ...MOCK_LIST_QUERY,
-          search: MOCK_MEDIA_SEARCH,
-        }),
-      );
+      it('keeps the search box focused and typing once the results arrive', async () => {
+        view.rerender(
+          <MediaGrid
+            {...MOCK_GRID_PROPS}
+            listQuery={{ ...MOCK_LIST_QUERY, search: MOCK_MEDIA_SEARCH }}
+          />,
+        );
+        await user.keyboard(MOCK_MEDIA_SEARCH);
+
+        expect(searchBox).toHaveFocus();
+        expect(searchBox).toHaveValue(
+          `${MOCK_MEDIA_SEARCH}${MOCK_MEDIA_SEARCH}`,
+        );
+      });
     });
 
     it('sorts by the chosen order', async () => {
