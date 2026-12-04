@@ -12,12 +12,13 @@ export const PERSON_IMAGE_LABEL = tPersonFields('image.label');
 export const openPeople = (page: Page) =>
   openMoreSection(page, tEditor('sections.people.name'));
 
+const fillField = (page: Page, label: string, value: string) =>
+  page.getByRole('textbox', { name: startsWith(label) }).fill(value);
+
 export const createPerson = async (page: Page, name: string) => {
   await page
     .getByRole('button', { name: tEditor('sections.people.newAction') })
     .click();
-  await page
-    .getByRole('textbox', { name: startsWith(tPersonFields('name.label')) })
-    .fill(name);
+  await fillField(page, tPersonFields('name.label'), name);
   await expectDraftSaved(page);
 };

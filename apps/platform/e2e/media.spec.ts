@@ -4,9 +4,14 @@ import { expect } from '@playwright/test';
 
 import { expectDraftSaved, publishDocument } from './helpers/content-editor';
 import {
+  createPerson,
+  openPeople,
+  PERSON_IMAGE_LABEL,
+} from './helpers/content-sections';
+import {
   deleteForever,
   openTrash,
-  removeDocumentForGood,
+  removeForGood,
 } from './helpers/content-trash';
 import {
   altTextField,
@@ -15,6 +20,7 @@ import {
   expectImageChangesSaved,
   expectMediaTile,
   imageDetails,
+  leaveAltTextField,
   NOT_AN_IMAGE_FIXTURE,
   openImage,
   openMedia,
@@ -24,7 +30,6 @@ import {
   removeImageFromField,
   uploadFixture,
 } from './helpers/media';
-import { createPerson, openPeople, PERSON_IMAGE_LABEL } from './helpers/people';
 import { qaPostgresOwner } from './helpers/qa-env';
 import { test } from './helpers/test';
 
@@ -55,13 +60,11 @@ test('an owner uploads an image, uses it on a person and deletes it once unused'
     await expectImageChangesSaved(page);
     const mediaAltText = altTextField(imageDetails(page), ALT_TEXT_LABEL);
     await mediaAltText.fill(altText);
-    await mediaAltText.blur();
-    await expect(async () => {
-      await page.reload();
-      await expect(
-        altTextField(imageDetails(page), ALT_TEXT_LABEL),
-      ).toHaveValue(altText);
-    }).toPass();
+    await leaveAltTextField(page, mediaAltText);
+    await page.reload();
+    await expect(altTextField(imageDetails(page), ALT_TEXT_LABEL)).toHaveValue(
+      altText,
+    );
 
     await openPeople(page);
     await createPerson(page, personName);
@@ -92,7 +95,7 @@ test('an owner uploads an image, uses it on a person and deletes it once unused'
     await openTrash(page);
     await deleteForever(page, filename);
   } finally {
-    await removeDocumentForGood(page, openPeople, personName);
+    await removeForGood(page, openPeople, personName);
     await removeImageForGood(page, filename);
   }
 });

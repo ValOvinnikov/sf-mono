@@ -19,7 +19,7 @@ const SHOW_PAGE_DETAILS_LABEL = makeEnTranslator('contentDocumentForm')(
   { title: makeEnTranslator('pageEditor')('details') },
 );
 const PAGES_LABEL = makeEnTranslator('navSections')('contentSections.pages');
-const DELETE_LABEL = tEditor('trash.deleteButton');
+export const DELETE_LABEL = tEditor('trash.deleteButton');
 const DRAFT_SAVED = tEditor('saveStatus.SAVED', { time: '' }).trim();
 
 export type TQaTopic = {
@@ -78,11 +78,14 @@ export const openMoreSection = async (page: Page, sectionName: string) => {
 export const openTopics = (page: Page) =>
   openMoreSection(page, tEditor('sections.topics.name'));
 
-export const expectDraftSaved = async (page: Page) => {
+export const expectSaveStatus = async (page: Page, prefix: string) => {
   await expect(page.getByTestId(CONTENT_SAVE_STATUS_TEST_ID)).toHaveText(
-    startsWith(DRAFT_SAVED),
+    startsWith(prefix),
   );
 };
+
+export const expectDraftSaved = (page: Page) =>
+  expectSaveStatus(page, DRAFT_SAVED);
 
 export const createTopic = async (
   page: Page,

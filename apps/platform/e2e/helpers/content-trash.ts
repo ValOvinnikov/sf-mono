@@ -49,12 +49,12 @@ export const deleteForeverIfTrashed = async (page: Page, title: string) => {
   }
 };
 
-export const removeDocumentForGood = async (
+export const removeForGood = async (
   page: Page,
-  openList: (page: Page) => Promise<void>,
+  openSection: (page: Page) => Promise<void>,
   title: string,
 ) => {
-  await openList(page);
+  await openSection(page);
   if (await contentRow(page, title).count()) {
     await moveRowToTrash(page, title);
   }
