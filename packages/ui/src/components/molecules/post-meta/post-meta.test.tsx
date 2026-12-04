@@ -72,6 +72,15 @@ describe(`<${PostMeta.name}/>`, () => {
     });
   });
 
+  it('leaves out the byline when there is no author', () => {
+    setup({ author: undefined });
+    const authorName = screen.queryByText(author.name);
+    const dateText = screen.getByText(MOCK_FORMATTED_DATE);
+
+    expect(authorName).not.toBeInTheDocument();
+    expect(dateText).toBeVisible();
+  });
+
   it('renders reading time when provided', () => {
     setup({ readingTime });
     const readingTimeText = screen.getByText(readingTime);

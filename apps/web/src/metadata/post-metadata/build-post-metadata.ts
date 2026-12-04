@@ -29,7 +29,7 @@ export const buildPostMetadata = async (slug: string): Promise<Metadata> => {
     ogType: OG_TYPE.ARTICLE,
     article: {
       publishedTime: publishedAt,
-      authors: [author.name],
+      authors: author && [author.name],
     },
   });
 };

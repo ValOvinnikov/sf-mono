@@ -1,18 +1,13 @@
-import type { TEditorDocumentActions } from '@platform/components/features/content-editor/editor-document-provider';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
-import {
-  mockPublishContent,
-  mockSaveContentDraft,
-} from '@platform/testing/content-editor/action-fixtures';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import { ENGLISH_SWITCHER } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   mockChangedElsewhere,
   mockContentEditorDocument,
-  mockContentEditorViewProps,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_REVISION,
@@ -23,10 +18,12 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_POST_PREVIEW_HREF,
+  mockPostEditorActions,
   mockPostEditorViewProps,
 } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import { mockPublishSetActions } from '@platform/testing/content-editor/publish-set-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import {
   act,
@@ -43,7 +40,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { PostEditorView } from './post-editor-view';
+import { PostEditorView, type TPostEditorViewProps } from './post-editor-view';
 
 vi.mock('@platform/i18n/base-navigation');
 
@@ -62,7 +59,7 @@ const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 
 const setup = (
   document: TContentDocument = mockPostDocument(),
-  actions: Partial<TEditorDocumentActions> = {},
+  actions: Partial<TPostEditorViewProps['actions']> = {},
   newsletter = mockUnsettledPostNewsletterSetup(),
 ) =>
   renderView({
@@ -70,8 +67,8 @@ const setup = (
       document,
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
     }),
-    actions: { ...mockContentEditorViewProps().actions, ...actions },
-    newsletter,
+    actions: mockPostEditorActions(actions),
+    post: { ...mockPostEditorViewProps().post, newsletter },
   });
 
 const inDocumentOrder = (elements: readonly Element[]) =>
@@ -82,12 +79,12 @@ const inDocumentOrder = (elements: readonly Element[]) =>
   );
 
 const chooseProblem = async (user: UserEvent, field: string, label: string) => {
-  const publishContent = mockPublishContent();
-  publishContent.mockResolvedValueOnce({
+  const publishSet = mockPublishSetActions();
+  publishSet.publish.mockResolvedValueOnce({
     outcome: ACTION_OUTCOME.INVALID,
     problems: [mockContentProblem([field])],
   });
-  setup(mockPostDocument(), { publishContent });
+  setup(mockPostDocument(), { publishSet });
   const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
   await user.click(publish!);
   const problem = screen.getByRole('button', { name: new RegExp(label) });
@@ -225,9 +222,9 @@ describe(`<${PostEditorView.name}/>`, () => {
   });
 
   it('asks what to keep when someone else saved first', async () => {
-    const publishContent = mockPublishContent();
-    publishContent.mockResolvedValueOnce(mockChangedElsewhere());
-    setup(mockPostDocument(), { publishContent });
+    const publishSet = mockPublishSetActions();
+    publishSet.publish.mockResolvedValueOnce(mockChangedElsewhere());
+    setup(mockPostDocument(), { publishSet });
     const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
 
     await user.click(publish!);

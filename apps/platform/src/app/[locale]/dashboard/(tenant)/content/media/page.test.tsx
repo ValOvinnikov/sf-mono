@@ -8,7 +8,7 @@ import {
   mockMediaImageDetails,
   mockMediaLibrary,
   mockMediaListQuery,
-  mockMediaTile,
+  mockMediaGridTile,
 } from '@platform/testing/media/fixtures';
 import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
@@ -31,7 +31,7 @@ vi.mock('@platform/server/content/media/list-asset-users-action', () => ({
 
 const { title, detailsLabel } = messages.contentEditor.media;
 const MOCK_CONTEXT = mockContentEditorContext();
-const MOCK_TILE = mockMediaTile();
+const MOCK_TILE = mockMediaGridTile();
 const MOCK_OPEN_IMAGE = mockMediaImageDetails({ id: MOCK_TILE.id });
 const MOCK_LIBRARY = mockMediaLibrary({ tiles: [MOCK_TILE] });
 const MOCK_USE = mockMediaImageUse();

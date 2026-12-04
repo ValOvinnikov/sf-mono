@@ -4,21 +4,17 @@ import {
   DOCUMENT_IN_USE_ACTION,
   type TDocumentInUseAction,
 } from '@platform/constants/content-revert';
+import { MODULE_TYPES } from '@platform/constants/content-section-editors';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
+import { hasArrayGotItems, isOneOf } from '@shinefold/utils/primitives';
 import { unique, uniqueBy } from 'remeda';
 
 import {
   documentInUsePlaces,
   type TDocumentInUsePlace,
 } from './document-in-use-places';
-import {
-  documentsUsingModules,
-  listUses,
-  MODULE_TYPES,
-  readCopies,
-} from './document-uses';
+import { documentsUsingModules, listUses, readCopies } from './document-uses';
 import { strongReferencePaths } from './strong-reference-paths';
 
 type TDocumentInUseQuery = {
@@ -48,7 +44,7 @@ export const findDocumentInUse = async ({
     unique(directUses.map(({ id }) => id)),
     copies,
   );
-  const isModule = (type: string) => MODULE_TYPES.includes(type);
+  const isModule = (type: string) => isOneOf(MODULE_TYPES, type);
   const moduleIds = unique(
     directUses.filter(({ type }) => isModule(type)).map(({ id }) => id),
   ).filter((id) =>

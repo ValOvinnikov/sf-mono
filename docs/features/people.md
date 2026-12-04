@@ -25,7 +25,7 @@ A person is one reusable record for someone the site credits or introduces: an a
 
 - **Studio** — the People sidebar section, a single flat list of `person` documents.
 - **Public** — no route of its own. A person appears as:
-  - the post byline (name, avatar, link to the profile page) and the post's `author` in metadata and `BlogPosting` JSON-LD (name only) — see [posts](./posts.md);
+  - the post byline (name, avatar, link to the profile page) and the post's `author` in metadata and `BlogPosting` JSON-LD (name only), all left out for a draft with no author — see [posts](./posts.md);
   - `module_heroProfile` (photo, with switchable role, bio and social links) — see [heroes](./heroes.md);
   - `module_team` members (photo, name, role, optional bio and social links) — see [team-module](./team-module.md).
 - No platform surface.

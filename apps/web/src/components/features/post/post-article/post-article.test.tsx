@@ -20,6 +20,7 @@ import {
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import {
   MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_AUTHOR,
   MOCK_POST_DETAIL_AUTHOR_IMAGE,
   MOCK_POST_SUMMARY_ITEMS,
   MOCK_POST_SUMMARY_PARAGRAPH,
@@ -80,7 +81,6 @@ vi.mock('next-auth/react', () => ({ useSession: vi.fn() }));
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
 const MOCK_BODY_TEXT = faker.lorem.sentence();
-const MOCK_AUTHOR_PROFILE_URL = `/${faker.lorem.slug()}`;
 const MOCK_TYPESCRIPT_TAG = mockTag();
 const MOCK_OTHER_TAG_SLUG = faker.lorem.slug();
 const MOCK_OTHER_TAG = mockTag({
@@ -104,7 +104,8 @@ const READING_TIME_TEXT = `${MOCK_POST_DETAIL.readingTimeMinutes} min read`;
 const HEADER_TEST_ID = 'post-article-header';
 const ARTICLE_BODY_TEST_ID = 'article-body-focus-target';
 
-const { author, topic } = MOCK_POST;
+const { topic } = MOCK_POST;
+const author = MOCK_POST_DETAIL_AUTHOR;
 const { saveAriaLabel } = SITE_MESSAGES.bookmarkButton;
 const { label: contentsLabel } = SITE_MESSAGES.contentsRail;
 const shareButtonName = SITE_MESSAGES.postShare.shareAriaLabel.replace(
@@ -192,19 +193,21 @@ describe(`<${PostArticle.name}/>`, () => {
     expect(topicText).not.toBeInTheDocument();
   });
 
-  it('links the author to the profile URL the service resolved', async () => {
+  it('renders a post with no author and no body, leaving out the byline', async () => {
     getPostMock.mockResolvedValueOnce(
-      okResult({
-        ...MOCK_POST,
-        author: { ...author, profileUrl: MOCK_AUTHOR_PROFILE_URL },
-      }),
+      okResult({ ...MOCK_POST, author: undefined, body: [] }),
     );
 
     await setup();
 
-    const authorLink = screen.getByRole('link', { name: author.name });
+    const titleHeading = screen.getByRole('heading', {
+      level: 1,
+      name: MOCK_POST_DETAIL.title,
+    });
+    const authorText = screen.queryByText(author.name);
 
-    expect(authorLink).toHaveAttribute('href', MOCK_AUTHOR_PROFILE_URL);
+    expect(titleHeading).toBeVisible();
+    expect(authorText).not.toBeInTheDocument();
   });
 
   it('renders the hero image with its own alt text', async () => {
