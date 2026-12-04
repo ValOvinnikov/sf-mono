@@ -4,16 +4,17 @@ import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { TOOLBAR_FULL_ROW_MIN_WIDTH } from '@platform/constants/portable-text';
 import { POST_FIELD } from '@platform/constants/post-editor';
-import { RICH_TEXT_LINK_TEST_ID } from '@platform/constants/rich-text-link';
 import messages from '@platform/i18n/messages/en.json';
-import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
-import { listSavedLinksAction } from '@platform/server/content/list-saved-links-action';
-import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
-import type { TRichTextLink } from '@platform/server/content/rich-text-link-result';
-import { saveRichTextLinkAction } from '@platform/server/content/save-rich-text-link-action';
-import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { mockRichTextLink } from '@platform/testing/content-editor/rich-text-link-fixtures';
+import {
+  BIO_SHAPE,
+  MOCK_LINKED_TEXT,
+  MOCK_RICH_TEXT_HINT,
+  MOCK_RICH_TEXT_LABEL,
+  mockLinkRef,
+  mockRichTextFieldActions,
+  renderRichTextField,
+  richTextShapeOf,
+} from '@platform/testing/content-editor/render-rich-text-field';
 import {
   fireEvent,
   screen,
@@ -31,33 +32,20 @@ import {
 import { pastePortableText } from '@platform/testing/portable-text-editor/paste-portable-text';
 import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
-import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
-import { tenantSiteUrl } from '@platform/utils/routes/routes';
-import { ACTION_OUTCOME } from '@shinefold/config';
 import {
-  CONTENT_RULE,
-  FIELD_KIND,
-  LINK_TYPE,
-  PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
   RICH_TEXT_DECORATOR,
   RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   BODY_FIELD,
-  findContentType,
   type TRichTextShape,
 } from '@shinefold/config/content-model';
-import { linkReferenceField } from '@shinefold/config/content-model/fields';
-import { reference } from '@shinefold/config/starter-content/starter-fields';
-import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent from '@testing-library/user-event';
-import type { ComponentProps } from 'react';
 
 import { SLASH } from './components/insert-control/slash-query';
 import { offeredRichTextInserts } from './inserts/registry';
 import { RichTextField } from './rich-text-field';
-import { readRichTextShape } from './to-editor-schema';
 
 faker.seed(8434);
 
@@ -67,24 +55,6 @@ const insertCopy = messages.contentEditor.richText.insert;
 const cookieListCopy = insertCopy.kinds.cookieList;
 const tInsert = makeEnTranslator('contentEditor.richText.insert');
 const MOCK_UNMATCHED_QUERY = 'zz';
-const MOCK_LABEL = faker.lorem.words(2);
-const MOCK_HINT = faker.lorem.sentence();
-const MOCK_LINKED_TEXT = faker.lorem.words(2);
-const MOCK_ADDRESS = faker.internet.url();
-
-const fieldShape = (typeName: string, fieldName: string): TRichTextShape => {
-  const type = findContentType(typeName);
-  const field =
-    type && 'fields' in type
-      ? type.fields.find(({ name }) => name === fieldName)
-      : undefined;
-  const valueField = field?.kind === FIELD_KIND.LOCALIZED ? field.of : field;
-  const shape = valueField && readRichTextShape(valueField);
-
-  if (!shape) throw new Error(`${typeName}.${fieldName} is not rich text`);
-
-  return shape;
-};
 
 const ALT_GR_DIGIT_0 = {
   code: 'Digit0',
@@ -94,17 +64,15 @@ const ALT_GR_DIGIT_0 = {
 };
 const MOCK_PARAGRAPH = faker.lorem.words(4);
 
-const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
-const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
-const HEADING_SHAPE = fieldShape('moduleHeadingBlock', POST_FIELD.HEADING);
-const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
-const ARTICLE_SHAPE = fieldShape('module_content', BODY_FIELD);
-const SECTION_SHAPE = fieldShape(
+const ANSWER_SHAPE = richTextShapeOf('block_faq', 'answer');
+const HEADING_SHAPE = richTextShapeOf('moduleHeadingBlock', POST_FIELD.HEADING);
+const SUMMARY_SHAPE = richTextShapeOf('postTakeaways', 'summary');
+const ARTICLE_SHAPE = richTextShapeOf('module_content', BODY_FIELD);
+const SECTION_SHAPE = richTextShapeOf(
   PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
   BODY_FIELD,
 );
 
-const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
 const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => mockBlockObject(COOKIE_LIST);
@@ -115,26 +83,6 @@ const ARTICLE_KIND = 'an article';
 const SECTION_KIND = 'an expandable section';
 const ARTICLE_INSERTS = offeredRichTextInserts(ARTICLE_SHAPE.embeds);
 const PLACED_AT_ONCE = ARTICLE_INSERTS.findIndex(({ Chooser }) => !Chooser);
-
-const MOCK_LINKED_PAGE = {
-  id: faker.string.uuid(),
-  title: faker.lorem.words(3),
-  address: `/${faker.lorem.slug()}`,
-  isPublished: true,
-};
-const openCopy = new RegExp(`^${linkCopy.card.openDestination}`);
-
-const hoverLinkedText = async (name?: string) => {
-  const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
-  await userEvent.hover(linkedText);
-
-  return screen.findByRole('dialog', name ? { name } : undefined);
-};
-
-const mockLinkRef = (linkId = faker.string.uuid()) => ({
-  _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-  [linkReferenceField().name]: reference(linkId),
-});
 
 await vi.hoisted(async () => {
   const { stubEditorGeometry } =
@@ -147,18 +95,7 @@ vi.mock('@platform/server/content/list-saved-links-action');
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
 vi.mock('@platform/server/content/save-rich-text-link-action');
 
-const setup = (overrides: Partial<ComponentProps<typeof RichTextField>> = {}) =>
-  renderInContentDocumentForm(
-    <RichTextField
-      formField={{ label: MOCK_LABEL, hint: MOCK_HINT }}
-      shape={BIO_SHAPE}
-      path={MOCK_FIELD_PATH}
-      value={[]}
-      onChange={vi.fn()}
-      isReadOnly={false}
-      {...overrides}
-    />,
-  );
+const setup = renderRichTextField;
 
 const toolbarButtonNames = () =>
   screen
@@ -170,14 +107,7 @@ const toolbarButtonNames = () =>
 
 describe(`<${RichTextField.name}/>`, () => {
   beforeEach(() => {
-    vi.mocked(listSavedLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [],
-    });
-    vi.mocked(listReferenceCandidatesAction).mockResolvedValue({
-      isLoaded: true,
-      candidates: [],
-    });
+    mockRichTextFieldActions();
   });
 
   describe('for a bio', () => {
@@ -186,9 +116,9 @@ describe(`<${RichTextField.name}/>`, () => {
     });
 
     it('names the text by its label and describes it with its help', () => {
-      const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+      const text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
 
-      expect(text).toHaveAccessibleDescription(MOCK_HINT);
+      expect(text).toHaveAccessibleDescription(MOCK_RICH_TEXT_HINT);
     });
 
     it('puts subscript and superscript, and no strike-through, under more formatting', async () => {
@@ -553,7 +483,7 @@ describe(`<${RichTextField.name}/>`, () => {
         ],
       });
       await placeCaretIn(MOCK_PARAGRAPH);
-      const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+      const text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
 
       const isTyped = fireEvent.keyDown(text, ALT_GR_DIGIT_0);
       const heading = screen.getByRole('heading', {
@@ -594,7 +524,7 @@ describe(`<${RichTextField.name}/>`, () => {
       beforeEach(async () => {
         onChange.mockClear();
         setup({ shape: ARTICLE_SHAPE, onChange });
-        text = screen.getByRole('textbox', { name: MOCK_LABEL });
+        text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
         await userEvent.click(text);
         await userEvent.keyboard(SLASH);
         listbox = await screen.findByRole('listbox', {
@@ -783,7 +713,9 @@ describe(`<${RichTextField.name}/>`, () => {
           });
 
           it('keeps focus in the text', async () => {
-            const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+            const text = screen.getByRole('textbox', {
+              name: MOCK_RICH_TEXT_LABEL,
+            });
 
             await waitFor(() => {
               expect(text).toHaveFocus();
@@ -850,7 +782,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
   it('offers a heading the highlight alone, on a single line', () => {
     setup({ shape: HEADING_SHAPE });
-    const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+    const text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
     const names = toolbarButtonNames();
 
     expect(names).toEqual([toolbarCopy.highlight]);
@@ -861,7 +793,7 @@ describe(`<${RichTextField.name}/>`, () => {
     const onChange = vi.fn();
     const linkRef = mockLinkRef();
     setup({ onChange });
-    const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+    const text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
 
     await pastePortableText(text, [
       mockLinkedTextBlock(MOCK_LINKED_TEXT, linkRef),
@@ -873,263 +805,6 @@ describe(`<${RichTextField.name}/>`, () => {
           markDefs: [expect.objectContaining(linkRef)],
         }),
       ]);
-    });
-  });
-
-  describe('with a linked text whose link exists', () => {
-    const setupLink = (
-      overrides: Partial<TRichTextLink> = {},
-      fieldOverrides: Partial<ComponentProps<typeof RichTextField>> = {},
-    ) => {
-      const linkId = faker.string.uuid();
-      vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-        isLoaded: true,
-        links: [mockRichTextLink(linkId, overrides)],
-      });
-      setup({
-        value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef(linkId))],
-        ...fieldOverrides,
-      });
-    };
-
-    describe('as a saved link', () => {
-      beforeEach(async () => {
-        setupLink();
-        await waitFor(() => {
-          expect(resolveRichTextLinksAction).toHaveBeenCalled();
-        });
-      });
-
-      it('leaves it unmarked', async () => {
-        const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
-        const deletedMark = screen.queryByText(linkCopy.destinationDeleted);
-
-        expect(deletedMark).not.toBeInTheDocument();
-        expect(linkedText).toBeVisible();
-      });
-
-      describe('once its text is clicked', () => {
-        let card: HTMLElement;
-
-        beforeEach(async () => {
-          const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
-          await userEvent.click(linkedText);
-          card = await screen.findByRole('dialog', { name: MOCK_LINK_TITLE });
-        });
-
-        it('keeps the Edit link dialog closed', () => {
-          const dialog = screen.queryByRole('dialog', {
-            name: linkCopy.editTitle,
-          });
-
-          expect(card).toBeVisible();
-          expect(dialog).not.toBeInTheDocument();
-        });
-
-        describe('after Tab from the text', () => {
-          beforeEach(async () => {
-            await userEvent.tab();
-          });
-
-          it('focuses the card actions', () => {
-            const edit = within(card).getByRole('button', {
-              name: linkCopy.card.editLink,
-            });
-
-            expect(edit).toHaveFocus();
-          });
-
-          it('returns focus to the text on Escape', async () => {
-            await userEvent.keyboard(USER_EVENT_KEY.ESCAPE);
-            const text = screen.getByRole('textbox', { name: MOCK_LABEL });
-
-            await waitFor(() => {
-              expect(card).not.toBeInTheDocument();
-            });
-            expect(text).toHaveFocus();
-          });
-        });
-      });
-
-      describe('once hovered', () => {
-        let card: HTMLElement;
-
-        beforeEach(async () => {
-          card = await hoverLinkedText(MOCK_LINK_TITLE);
-        });
-
-        it('opens the Edit link dialog from Edit', async () => {
-          const edit = within(card).getByRole('button', {
-            name: linkCopy.card.editLink,
-          });
-          await userEvent.click(edit);
-          const dialog = await screen.findByRole('dialog', {
-            name: linkCopy.editTitle,
-          });
-
-          expect(dialog).toBeVisible();
-        });
-
-        it('closes on Escape', async () => {
-          await userEvent.keyboard(USER_EVENT_KEY.ESCAPE);
-
-          await waitFor(() => {
-            expect(card).not.toBeInTheDocument();
-          });
-        });
-      });
-    });
-
-    it('shows the page it goes to and its address on hover', async () => {
-      setupLink({ title: undefined, page: MOCK_LINKED_PAGE });
-      const card = await hoverLinkedText(MOCK_LINKED_PAGE.title);
-      const open = within(card).getByRole('link', { name: openCopy });
-
-      expect(card).toHaveTextContent(MOCK_LINKED_PAGE.address);
-      expect(open).toHaveAttribute(
-        'href',
-        `${tenantSiteUrl(MOCK_TENANT_DOMAIN)}${MOCK_LINKED_PAGE.address}`,
-      );
-    });
-
-    it('shows a web address in full, opening in a new tab', async () => {
-      setupLink({
-        linkType: LINK_TYPE.EXTERNAL,
-        url: MOCK_ADDRESS,
-        openInNewTab: true,
-      });
-      const card = await hoverLinkedText(MOCK_LINK_TITLE);
-      const open = within(card).getByRole('link', { name: openCopy });
-
-      expect(card).toHaveTextContent(MOCK_ADDRESS);
-      expect(card).toHaveTextContent(linkCopy.card.opensInNewTab);
-      expect(open).toHaveAttribute('href', MOCK_ADDRESS);
-    });
-
-    it('says a page is not published yet and offers no Open', async () => {
-      setupLink({ page: { ...MOCK_LINKED_PAGE, isPublished: false } });
-      const card = await hoverLinkedText(MOCK_LINK_TITLE);
-      const open = within(card).queryByRole('link', { name: openCopy });
-
-      expect(card).toHaveTextContent(linkCopy.card.notPublished);
-      expect(open).not.toBeInTheDocument();
-    });
-
-    it('names the card Link while the link resolves', async () => {
-      vi.mocked(resolveRichTextLinksAction).mockReturnValue(
-        new Promise(() => {}),
-      );
-      setup({
-        value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())],
-      });
-      const card = await hoverLinkedText(linkCopy.link);
-
-      expect(card).toBeVisible();
-    });
-
-    it('offers Open and no Edit when the field cannot be edited', async () => {
-      setupLink({ page: MOCK_LINKED_PAGE }, { isReadOnly: true });
-      const card = await hoverLinkedText(MOCK_LINK_TITLE);
-      const buttons = within(card).queryAllByRole('button');
-      const links = within(card).queryAllByRole('link');
-
-      expect(buttons).toEqual([]);
-      expect(links).toHaveLength(1);
-    });
-  });
-
-  describe('with a linked text whose link was deleted', () => {
-    beforeEach(async () => {
-      setup({ value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())] });
-      await screen.findByText(linkCopy.destinationDeleted);
-    });
-
-    it('shows the linked text without dropping it', () => {
-      const linkedText = screen.getByText(MOCK_LINKED_TEXT);
-
-      expect(linkedText).toBeVisible();
-    });
-
-    it('marks it as pointing at a deleted destination', () => {
-      const link = screen.getByTestId(RICH_TEXT_LINK_TEST_ID);
-
-      expect(link).toHaveTextContent(
-        `${MOCK_LINKED_TEXT}${linkCopy.destinationDeleted}`,
-      );
-    });
-
-    it('says on hover that the link was deleted, with no Open', async () => {
-      const card = await hoverLinkedText();
-      const open = within(card).queryByRole('link', { name: openCopy });
-
-      expect(card).toHaveTextContent(linkCopy.broken.LINK_DELETED);
-      expect(open).not.toBeInTheDocument();
-    });
-
-    describe('with its dialog open', () => {
-      const saveAddress = async () => {
-        const addressTab = screen.getByRole('button', {
-          name: linkCopy.targets.ADDRESS,
-        });
-        await userEvent.click(addressTab);
-        const address = screen.getByRole('textbox', {
-          name: linkCopy.targets.ADDRESS,
-        });
-        await userEvent.type(address, MOCK_ADDRESS);
-        const save = screen.getByRole('button', { name: linkCopy.save });
-        await userEvent.click(save);
-
-        return address;
-      };
-
-      beforeEach(async () => {
-        const card = await hoverLinkedText();
-        const edit = within(card).getByRole('button', {
-          name: linkCopy.card.editLink,
-        });
-        await userEvent.click(edit);
-      });
-
-      it('says the link it pointed to was deleted', async () => {
-        const dialog = await screen.findByRole('dialog', {
-          name: linkCopy.editTitle,
-        });
-
-        expect(dialog).toHaveTextContent(linkCopy.broken.LINK_DELETED);
-      });
-
-      it('shows the rule message when a web address is refused', async () => {
-        vi.mocked(saveRichTextLinkAction).mockResolvedValue({
-          outcome: ACTION_OUTCOME.INVALID,
-          fieldErrors: { url: { reason: CONTENT_RULE.LINK_ADDRESS } },
-        });
-        const address = await saveAddress();
-
-        await waitFor(() => {
-          expect(address).toHaveAccessibleDescription(
-            `${linkCopy.addressHint} ${messages.contentModel.rules.LINK_ADDRESS}`,
-          );
-        });
-        expect(saveRichTextLinkAction).toHaveBeenCalledWith(
-          expect.objectContaining({
-            destination: {
-              linkType: LINK_TYPE.EXTERNAL,
-              url: MOCK_ADDRESS,
-              openInNewTab: false,
-            },
-          }),
-        );
-      });
-
-      it('says the link could not be saved when saving fails', async () => {
-        vi.mocked(saveRichTextLinkAction).mockResolvedValue(
-          toOutcome(ACTION_OUTCOME.SERVER_ERROR),
-        );
-        await saveAddress();
-        const alert = await screen.findByText(linkCopy.saveFailed);
-
-        expect(alert).toBeVisible();
-      });
     });
   });
 
@@ -1152,7 +827,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
   it('is read-only with no toolbar when the field cannot be edited', () => {
     setup({ isReadOnly: true });
-    const text = screen.getByRole('textbox', { name: MOCK_LABEL });
+    const text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
     const buttons = screen.queryAllByRole('button');
 
     expect(text).toHaveAttribute(ARIA_ATTRIBUTE.READONLY, String(true));
