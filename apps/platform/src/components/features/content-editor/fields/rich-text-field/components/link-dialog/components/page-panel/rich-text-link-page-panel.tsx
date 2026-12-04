@@ -1,8 +1,8 @@
 'use client';
 
-import { ReferenceCandidateOption } from '@platform/components/features/content-editor/fields/reference-candidate-option';
 import { useReferenceCandidates } from '@platform/components/features/content-editor/fields/reference-combobox';
 import { RichTextLinkSearch } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-dialog/components/link-search/rich-text-link-search';
+import { RichTextLinkResultOption } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-dialog/components/result-option/rich-text-link-result-option';
 import { linkPageReferenceField } from '@platform/utils/link-document-type/link-document-type';
 import { toReferenceSource } from '@platform/utils/reference-value/reference-value';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
@@ -20,7 +20,7 @@ export const RichTextLinkPagePanel = ({
   onChoose,
 }: TRichTextLinkPagePanelProps) => {
   const t = useTranslations('contentEditor.richText.link');
-  const { titleOf } = useReferenceCopy();
+  const { titleOf, detailOf } = useReferenceCopy();
   const source = useMemo(() => {
     const field = linkPageReferenceField();
 
@@ -41,7 +41,11 @@ export const RichTextLinkPagePanel = ({
       onChange={(candidate) => onChoose(candidate?.id)}
       toLabel={titleOf}
       renderItem={(candidate) => (
-        <ReferenceCandidateOption candidate={candidate} />
+        <RichTextLinkResultOption
+          title={titleOf(candidate)}
+          address={candidate.address}
+          kind={detailOf(candidate)}
+        />
       )}
       copy={{
         placeholder: t('findPage'),

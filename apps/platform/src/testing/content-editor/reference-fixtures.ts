@@ -17,5 +17,6 @@ export const mockReferenceCandidate = (
   type: 'page_landing',
   title: referenceFixtureFaker.lorem.words(2),
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  address: undefined,
   ...overrides,
 });

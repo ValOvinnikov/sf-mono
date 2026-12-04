@@ -9,18 +9,25 @@ import { useTranslations } from 'next-intl';
 type TReferenceCopy = {
   kindOf: (type: string) => string;
   titleOf: (candidate: TReferenceCandidate) => string;
+  detailOf: (candidate: TReferenceCandidate) => string;
   targetName: (types: readonly string[], label: string) => string;
 };
 
 export const useReferenceCopy = (): TReferenceCopy => {
   const tModel = useTranslations('contentModel');
   const tEditor = useTranslations('contentEditor');
+  const tReference = useTranslations('contentDocumentForm.reference');
   const kindOf = (type: string) => tModel(contentModelCopy.typeTitle(type));
 
   return {
     kindOf,
     titleOf: ({ title, type }) =>
       title ?? untitledContentTitle(tEditor, tModel, type),
+    detailOf: ({ type, status }) =>
+      tReference('kindAndStatus', {
+        kind: kindOf(type),
+        status: tEditor(`status.${status}`),
+      }),
     targetName: (types, label) =>
       !hasArrayGotMultipleItems(types) && types[0] ? kindOf(types[0]) : label,
   };

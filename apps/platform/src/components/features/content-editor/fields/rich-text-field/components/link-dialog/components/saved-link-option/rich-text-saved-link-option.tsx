@@ -1,6 +1,6 @@
 'use client';
 
-import { referenceCandidateOptionVariants } from '@platform/components/features/content-editor/fields/reference-candidate-option';
+import { RichTextLinkResultOption } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-dialog/components/result-option/rich-text-link-result-option';
 import { RICH_TEXT_LINK_TARGET } from '@platform/constants/rich-text-link';
 import type { TRichTextLink } from '@platform/server/content/rich-text-link-result';
 import { LINK_TYPE } from '@shinefold/config/constants';
@@ -17,22 +17,16 @@ export const RichTextSavedLinkOption = ({
   link,
 }: TRichTextSavedLinkOptionProps) => {
   const t = useTranslations('contentEditor.richText.link');
-  const { root, title, meta } = referenceCandidateOptionVariants();
   const { linkType, page, url } = link;
   const isExternal = linkType === LINK_TYPE.EXTERNAL;
 
   return (
-    <span className={root()}>
-      <span className={title()}>{savedLinkTitle(link)}</span>
-      <span className={meta()}>
-        {t('savedLinkMeta', {
-          kind: t(
-            `targets.${isExternal ? RICH_TEXT_LINK_TARGET.ADDRESS : RICH_TEXT_LINK_TARGET.PAGE}`,
-          ),
-          destination:
-            (isExternal ? url : (page?.address ?? page?.title)) ?? '',
-        })}
-      </span>
-    </span>
+    <RichTextLinkResultOption
+      title={savedLinkTitle(link)}
+      address={isExternal ? url : page?.address}
+      kind={t(
+        `targets.${isExternal ? RICH_TEXT_LINK_TARGET.ADDRESS : RICH_TEXT_LINK_TARGET.PAGE}`,
+      )}
+    />
   );
 };

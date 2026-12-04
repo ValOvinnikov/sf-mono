@@ -704,7 +704,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
-- **CONTENT_LIST_VALUE**: `PUBLISHED_AT`, `TOPIC_ID`
+- **CONTENT_LIST_VALUE**: `PUBLISHED_AT`, `TOPIC_ID`, `SLUG`
 
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`
 

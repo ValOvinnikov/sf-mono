@@ -3410,7 +3410,6 @@
         "findSavedLink": "Trouver un lien enregistré",
         "noPageMatch": "Aucune page ni aucun article ne correspond à « {search} ».",
         "noSavedLinkMatch": "Aucun lien enregistré ne correspond à « {search} ».",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Incluez https://",
         "openInNewTab": "Ouvrir dans un nouvel onglet",
         "cookieInstead": "Lier plutôt aux réglages des cookies",

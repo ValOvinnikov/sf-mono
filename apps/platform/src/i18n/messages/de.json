@@ -3410,7 +3410,6 @@
         "findSavedLink": "Gespeicherten Link suchen",
         "noPageMatch": "Keine Seite und kein Beitrag passt zu „{search}“.",
         "noSavedLinkMatch": "Kein gespeicherter Link passt zu „{search}“.",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Mit https:// am Anfang",
         "openInNewTab": "In neuem Tab öffnen",
         "cookieInstead": "Stattdessen auf die Cookie-Einstellungen verlinken",
