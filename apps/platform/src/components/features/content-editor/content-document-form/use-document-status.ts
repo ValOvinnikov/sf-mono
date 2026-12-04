@@ -22,6 +22,12 @@ export const useDocumentStatus = (
       setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED);
       setPublishCount((count) => count + 1);
     },
+    markChanged: () =>
+      setStatus((current) =>
+        current === CONTENT_DOCUMENT_STATUS.DRAFT
+          ? current
+          : CONTENT_DOCUMENT_STATUS.CHANGED,
+      ),
     markUnpublished: () => setStatus(CONTENT_DOCUMENT_STATUS.DRAFT),
   };
 };

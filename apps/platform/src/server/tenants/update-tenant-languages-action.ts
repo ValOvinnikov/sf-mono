@@ -9,12 +9,14 @@ import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireTenantManager } from '@platform/server/auth/require-tenant-manager';
 import { enqueueCookieStatementSeed } from '@platform/server/cookie-statement/enqueue-cookie-statement-seed';
 import { revalidateSiteConfig } from '@platform/server/site-config/revalidate-site-config';
+import { invalidOutcome } from '@platform/utils/invalid-outcome/invalid-outcome';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import {
   toNotInPlanRefusal,
   type TNotInPlanRefusal,
 } from '@platform/utils/plan-refusal/plan-refusal';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import {
   ACTION_OUTCOME,
   AUDIT_ACTION,
@@ -40,17 +42,12 @@ export type TUpdateTenantLanguagesResult =
     >
   | TNotInPlanRefusal;
 
-const INVALID_LANGUAGES = {
-  outcome: ACTION_OUTCOME.INVALID,
-  fieldErrors: {},
-} as const satisfies TUpdateTenantLanguagesResult;
-
 export const updateTenantLanguagesAction = async (
   tenantId: string,
   additionalLocales: string[],
 ): Promise<TUpdateTenantLanguagesResult> => {
   const parsed = updateTenantLanguagesInputSchema.safeParse(additionalLocales);
-  if (!parsed.success) return INVALID_LANGUAGES;
+  if (!parsed.success) return invalidOutcome();
 
   const { tenant } = await requireTenantManager(tenantId);
 
@@ -62,10 +59,7 @@ export const updateTenantLanguagesAction = async (
 
     if (!result.ok) {
       if (result.error === ERROR_CODE.DB_NOT_FOUND) {
-        return {
-          outcome: ACTION_OUTCOME.REFUSED,
-          reason: SETTINGS_REFUSAL.NOT_FOUND,
-        };
+        return refusedOutcome(SETTINGS_REFUSAL.NOT_FOUND);
       }
       logger.warn(TENANT_LOG.UPDATE_LANGUAGES_REJECTED, {
         tenantId: tenant.id,
@@ -80,7 +74,7 @@ export const updateTenantLanguagesAction = async (
             ),
             tenant.entitlements.localeLimit,
           )
-        : INVALID_LANGUAGES;
+        : invalidOutcome();
     }
 
     await revalidateSiteConfig(tenant.id);

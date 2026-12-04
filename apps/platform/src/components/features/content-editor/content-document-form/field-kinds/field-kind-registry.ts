@@ -9,6 +9,7 @@ import { ChoiceTilesField } from '@platform/components/features/content-editor/c
 import { ComingSoonField } from '@platform/components/features/content-editor/content-document-form/field-kinds/coming-soon-field/coming-soon-field';
 import { DateTimeField } from '@platform/components/features/content-editor/content-document-form/field-kinds/date-time-field/date-time-field';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
+import { ImageKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/image-kind/image-kind';
 import { NumberField } from '@platform/components/features/content-editor/content-document-form/field-kinds/number-field/number-field';
 import { ReferenceKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/reference-kind/reference-kind';
 import { RichTextKindField } from '@platform/components/features/content-editor/content-document-form/field-kinds/rich-text-kind-field/rich-text-kind-field';
@@ -38,7 +39,7 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES]: ArrayOfReferencesKind,
   [CONTENT_FIELD_KIND.ARRAY_OF_MODULES]: ArrayOfModulesKind,
   [CONTENT_FIELD_KIND.ARRAY_OF_OBJECTS]: ArrayOfObjectsField,
-  [CONTENT_FIELD_KIND.IMAGE]: ComingSoonField,
+  [CONTENT_FIELD_KIND.IMAGE]: ImageKind,
   [CONTENT_FIELD_KIND.RICH_TEXT]: RichTextKindField,
   [CONTENT_FIELD_KIND.CODE]: ComingSoonField,
 } as const satisfies Record<

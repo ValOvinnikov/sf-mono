@@ -46,6 +46,8 @@ export const MEDIA_LIST_SEARCH_PARAM = {
 
 export const MEDIA_UPLOAD_INPUT_TEST_ID = 'media-upload-input';
 
+export const IMAGE_FIELD_THUMBNAIL_TEST_ID = 'image-field-thumbnail';
+
 export const MEDIA_UPLOAD_PHASE = {
   UPLOADING: 'UPLOADING',
   PROCESSING: 'PROCESSING',
@@ -55,6 +57,20 @@ export const MEDIA_UPLOAD_PHASE = {
 } as const;
 
 export type TMediaUploadPhase = TValueOf<typeof MEDIA_UPLOAD_PHASE>;
+
+export const FIELD_IMAGE_STATUS = {
+  LOADING: 'LOADING',
+  FOUND: 'FOUND',
+  DELETED: 'DELETED',
+  FAILED: 'FAILED',
+} as const;
+
+export const IMAGE_FIELD_DIALOG = {
+  PICKER: 'PICKER',
+  FOCAL_POINT: 'FOCAL_POINT',
+} as const;
+
+export type TImageFieldDialog = TValueOf<typeof IMAGE_FIELD_DIALOG>;
 
 export const MEDIA_ASSET_REFUSAL = {
   NOT_ALLOWED: CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED,
@@ -81,6 +97,8 @@ export const MEDIA_LOG = {
   USERS_REVALIDATE_FAILED: 'media.users_revalidate_failed',
   USES_FAILED: 'media.uses_failed',
   TRASH_FAILED: 'media.trash_failed',
+  LIST_FAILED: 'media.list_failed',
+  FIELD_IMAGES_FAILED: 'media.field_images_failed',
 } as const;
 
 export const MEDIA_TRASH_REFUSAL = {

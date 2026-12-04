@@ -13,9 +13,11 @@ import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import TenantContentMorePage from './page';
 
 vi.mock('@platform/server/auth/require-content-editor');
+vi.mock('@platform/server/content/resolve-content-language-state');
 
 const setup = customRenderAsync(TenantContentMorePage, {
   params: Promise.resolve({ tenantId: MOCK_OTHER_TENANT_ID }),
+  searchParams: Promise.resolve({}),
 });
 
 describe(`<${TenantContentMorePage.name}/>`, () => {

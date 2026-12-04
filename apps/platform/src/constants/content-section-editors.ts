@@ -1,5 +1,6 @@
 import {
   CONTENT_SECTION,
+  REDIRECT_TYPE,
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
@@ -54,7 +55,7 @@ export const CONTENT_SECTION_EDITORS = {
     view: CONTENT_EDITOR_VIEW.STANDARD,
   },
   [CONTENT_SECTION.REDIRECTS]: {
-    types: ['redirect'],
+    types: [REDIRECT_TYPE],
     view: CONTENT_EDITOR_VIEW.STANDARD,
     hasListValues: true,
   },

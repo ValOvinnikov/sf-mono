@@ -84,8 +84,8 @@ export const TenantsTableRow = ({ tenant }: TTenantsTableRowProps) => {
           {!isArchivedTenant(tenant) && <PinTenantToggle tenant={tenant} />}
           <LinkButton
             href={tenantManageHref(tenant)}
-            variant={BUTTON_VARIANT.SECONDARY}
-            size={SIZE.SM}
+            buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
+
             ariaLabel={t('manageAriaLabel', { tenantName })}
             hasArrow={true}
           >

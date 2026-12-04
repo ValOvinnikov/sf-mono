@@ -11,6 +11,7 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
+import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { useStartNewDocument } from '@platform/utils/use-start-new-document/use-start-new-document';
@@ -18,6 +19,7 @@ import { ICONS } from '@shinefold/config';
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { Fragment } from 'react';
 
 export type TNewContentActionProps = {
   target: TContentListTarget;
@@ -30,8 +32,9 @@ export const NewContentAction = ({
 }: TNewContentActionProps) => {
   const { section } = target;
   const t = useTranslations('contentList');
+  const tTree = useTranslations('pageTree');
   const tEditor = useTranslations('contentEditor');
-  const { isPending, start, authorDialog } = useStartNewDocument(
+  const { isPending, start, startGuide, authorDialog } = useStartNewDocument(
     target,
     authorPrompt,
   );
@@ -83,13 +86,16 @@ export const NewContentAction = ({
         >
           <Menu.Popup aria-label={t('newKindLabel')} className={popup()}>
             {newTypes.map((type) => (
-              <Menu.Item
-                key={type}
-                className={item()}
-                onClick={() => start(type)}
-              >
-                {t(`kinds.${type}`)}
-              </Menu.Item>
+              <Fragment key={type}>
+                <Menu.Item className={item()} onClick={() => start(type)}>
+                  {t(`kinds.${type}`)}
+                </Menu.Item>
+                {type === ADDED_PAGE_TYPE && (
+                  <Menu.Item className={item()} onClick={startGuide}>
+                    {tTree('guide')}
+                  </Menu.Item>
+                )}
+              </Fragment>
             ))}
           </Menu.Popup>
         </Menu.Positioner>

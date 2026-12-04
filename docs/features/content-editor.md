@@ -11,6 +11,9 @@ code:
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
   - apps/platform/src/context/document-crumb-provider/**
+  - apps/platform/src/context/content-language-provider/**
+  - apps/platform/src/constants/content-language.ts
+  - apps/platform/src/utils/use-content-language-tag-param/**
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
@@ -39,7 +42,7 @@ code:
   - apps/platform/src/utils/draft-save-state/**
   - apps/platform/src/utils/use-draft-retry/**
   - apps/platform/src/constants/focusable.ts
-epics: [8390, 8392]
+epics: [8390, 8392, 8395]
 ---
 
 # Content editor
@@ -59,6 +62,7 @@ rest of epic #8390.
 | `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
 | `/dashboard/content/pages`                  | The site's pages as a tree                              |
+| `/dashboard/content/pages/guides/<id>`      | A guide: its sidebar, with the chosen page previewed    |
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
@@ -85,6 +89,37 @@ rest of epic #8390.
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
   same way after the tenant's name.
+
+## The content language
+
+- On a site with an additional language, every content list, the Pages tree
+  and every editor show a language switcher in their header: a secondary
+  button with the current language's name, before New on a list and after the
+  save status, before More actions and Publish, in an editor. Below `md` it
+  stays in the header. A site storing no additional language shows none and
+  ignores the parameter below.
+- The menu lists the offered languages — the default, then the stored
+  additional ones in their order — each a radio item checked when current,
+  described "Default language" or, past the plan's limit, "Kept, not live on
+  your plan". A screen can add a further description per language.
+- The choice lives in the address as `?language=<tag>`, the BCP 47 tag
+  (`?language=nl`); the default language is never written, and an unknown or
+  not offered tag reads as the default. Choosing replaces the address without
+  a history entry, marks the trigger busy and shows a spinner until the page
+  has re-rendered. The page reads the parameter on the server
+  (`resolveContentLanguageState`), so the first render is already in that
+  language, and hands the current, default, offered and live languages to the
+  screen through `ContentLanguageProvider`.
+- Every link a content screen builds keeps the parameter: list row titles, the
+  list's status filter, search and paging, the Pages tree's titles, the More
+  hub's section links, an editor's Back link and the redirects after Move to
+  trash or a trashed changed-elsewhere draft, and the topbar's content crumbs.
+  Sidebar items do not, so they open in the default language.
+- While a kept language is chosen, a warning sits under the header, announced
+  as a status: "{language} isn't live on your plan", with See plans for the
+  Owner.
+- Which documents and values a screen shows for the chosen language is not
+  built yet: every screen still shows the default language.
 
 ## The list
 
@@ -116,7 +151,8 @@ rest of epic #8390.
   there is one) with a new id and every address (slug) field dropped, then
   opens it. A post's copy also drops `publishedAt` and `postTakeaways`
   (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
-  the actions refuse it, as they refuse on an archived site.
+  the actions refuse it, as they refuse on an archived site. Duplicate also
+  refuses (`NOT_FOUND`) an automatic redirect.
 - The toolbar's status filter (All, Published, Drafts, Changed, and
   Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
@@ -205,7 +241,7 @@ as a row across the card (an `h2` that names the group for screen readers):
   statement, which reads Locked and "kept up to date for you".
 
 Each row links to the page's editor and shows its address, its child count,
-a Guide badge when it has section navigation, its languages and its status;
+its languages and its status;
 each value carries its column's name for screen readers. A row with children
 has a show/hide toggle, and a row without keeps the toggle's empty slot, so
 titles at one depth line up; a sub-page is indented 32px per level at every
@@ -239,9 +275,54 @@ announced; a refused save puts it back and shows a toast.
   siblings. A stale revision answers "changed elsewhere".
 - `createSubPageAction` saves a new `page_landing` in the parent's language
   under it, ranks it last and opens its editor.
+- A guide (a landing page with `sectionNavigation` on, `utils/guide/`) is one
+  row that never expands: a neutral Guide badge, "{count} pages" (its
+  chapters and their pages), Changed while any page in it has a draft, and
+  "Open guide"; its title opens the guide too, and its menu offers no "Add a
+  sub-page". New page offers Guide after Page: `createGuideAction` saves a
+  landing page draft with `sectionNavigation` on through the same save as
+  New page, then opens the guide.
 - New page, sub-page and post drafts get the template most of their kind's
   published pages use (`server/content/kind-template.ts`).
 - An archived site shows the tree with no grip, moves, menu or New page.
+
+### Guides
+
+`/content/pages/guides/<id>` (dashboard and operator, `requireContentEditor`)
+opens a guide's top page as `GuideBuilderView`
+(`components/features/content-editor/guide-builder-view/`); any other page is
+a 404 (`server/content-editor/load-guide.ts`, from the page rows in the top
+page's own language).
+
+- The header shows the guide's title, a neutral Guide badge, its status as in
+  Pages, and "A guide: a set of pages with a sidebar, such as documentation or
+  a handbook." with its address.
+- The "Sidebar" card lists the top page, then each chapter (a page directly
+  under it) and that chapter's pages, in the site's order, each with its
+  status. Choosing a row marks it and keeps it in the address as `?page=`
+  (`history.replaceState`, no reload); with none, or one outside the guide,
+  the top page is chosen.
+- Beside it a card titled with the chosen page holds the page editor's
+  preview pane on that page's draft, with "Edit page" opening its editor.
+  Below `md` the Sidebar card sits above it.
+- The guide routes are framing routes like the page editor, so every link
+  loads one as a whole document.
+- A landing page that is a guide's top page or sits inside one shows a Guide
+  card first in its editor: "This page is the top of {title}." or "This page
+  is part of {title}.", with "Open guide".
+- A guide never sits inside another, because the site takes the outermost one,
+  and a page's guide is that outermost one. A page inside a guide has no
+  section-navigation switch (`loadPageEditor` names it in the form's
+  `hiddenFieldNames`). Guide is offered only as a new top-level page, and
+  `saveContentDraftAction` refuses with `NESTED_GUIDE` a draft that turns the
+  switch on under a guide or moves a guide under one (`makesNestedGuide`).
+  In Pages, `canPlaceUnder` refuses moving a guide, or a page holding one,
+  under a guide, so the tree offers no such move and `movePageAction`
+  refuses it.
+- Not built yet: adding and reordering pages here, the "What readers get"
+  switches, Publish for the whole guide, and the language switcher, which
+  arrives with the content language switcher; until then a guide shows its
+  top page's language.
 
 ## The editor
 
@@ -265,14 +346,16 @@ announced; a refused save puts it back and shows a toast.
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then
-  More actions (Unpublishing and discarding, Trash), then Publish. Below `md`
-  Publish moves into a sticky bar at the foot of the screen.
+  copy) or Changed (both). Its actions row holds the save status, then the
+  language switcher, then More actions (Unpublishing and discarding, Trash),
+  then Publish. Below `md` Publish moves into a sticky bar at the foot of the
+  screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
-  never saves a draft. Keeping Delete for it is part of the Delete action,
-  which is not built yet.
+  never saves a draft. Its More actions keeps Delete (not on an archived
+  site), so an owner can remove a redirect no longer wanted, and offers no
+  Unpublish or Discard.
 - A language field's options read as language names.
 
 ### The post editor
@@ -293,12 +376,39 @@ and Publish as the standard view, laid out in two columns.
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured),
-  Organise (author, topic, tags, cover image), the Summary card (empty for
-  now), the Newsletter card (the `sendToSubscribers` switch, the post's send
-  status and Send emails; `docs/features/newsletter.md`), then Search and
-  sharing (`seo`) and Layout
+  Organise (author, topic, tags, cover image), the Summary card, the
+  Newsletter card (the `sendToSubscribers` switch, the post's send status and
+  Send emails; `docs/features/newsletter.md`), then Search and sharing (`seo`)
+  and Layout
   (`contentAlignment`), both folded until Show. `template` and `modules` are
   not shown yet.
+- The Summary card (`summary-card/`) reads the post's summary with the page
+  and after every publish, reload and summary save
+  (`read-post-summary-action.ts`: the draft's summary, its word count, the
+  post as unpublished, scheduled or live from its published copy, and
+  "{left} of {total} left this month" from
+  `countTakeawayGenerationsThisMonth` and `takeawaysPerMonth`). It says a
+  summary comes with the first publish, or at go-live for a post dated
+  ahead; after the first publish of a live post with none it shows "Writing
+  a summary…" and re-reads every 10 seconds, six times, then falls to "No
+  summary yet."; a draft summary whose `generatedAt` differs from the
+  published copy's is "To review" with Review, any other is "{n} words" with
+  Edit, and every state without one offers "Write it yourself". A summary
+  arriving is announced in the form's polite live region. On an archived site
+  it shows the word count and no buttons.
+- Review, Edit and Write it yourself open `summary-dialog/` on the shared
+  `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
+  opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
+  bold, italic), "{count} of 100 words" as the dialog's description, Cancel
+  and "Save summary". Empty, or breaking a rule `postTakeawaysType` declares
+  (`POST_SUMMARY_MAX_WORDS` words, `POST_SUMMARY_MAX_BLOCKS` blocks), Save is
+  refused and the rule's message shows under the field. The dialog and
+  `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
+  which runs `validateContentValue`; the action also refuses an archived site
+  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  so an edited generated summary stays To review until the post is published.
+  A save says "Summary saved." and turns a Published post Changed, and so does
+  a generated summary arriving, so Publish can approve it.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -309,8 +419,22 @@ and Publish as the standard view, laid out in two columns.
 ### The page editor
 
 - `PageEditorView` keeps the standard header and, for a page type with
-  sections (`modules`), arranges four cards; a legal or cookie page has none
-  and keeps the standard form.
+  sections (`modules`), arranges four cards in one order on every such type,
+  Home and the other once-only pages as a landing page: "Page", "From the
+  template", "Sections on this page", "Search and sharing"; a page in a
+  guide adds `GuideCard` straight after "Page". A legal or cookie
+  page has none and keeps the standard form. Below `lg` "Page" is first on
+  the Edit tab.
+- "Page" is open and never folds, so the fields that block publishing are in
+  view on a new page. It holds every field the other cards do not, in the
+  type's order — title, parent, address, heading, supporting text, heading
+  alignment, as the type has them. Title's hint reads "The name of this page
+  in your Pages list. Readers never see it." When the page's template has a
+  hero (`templateSections.hero`, the data "From the template" shows), Heading
+  adds "This page's template has a hero, so readers see that instead of this
+  heading.", since the site shows the page heading only on a template with
+  no hero. The lines reach the fields through `ContentDocumentCard`'s and
+  `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
   the template's sections and a placement line, so the post editor can show
   the same card; the link to edit the template arrives with the Templates
@@ -324,7 +448,11 @@ and Publish as the standard view, laid out in two columns.
   alongside the page's other loads (`load-page-editor.ts`). The
   page's `template` is never a field here; a new page gets its template when
   it is created.
-- "Sections on this page" with "{count} sections" in its header: the
+- "Sections on this page" with "{count} sections" in its header ("No
+  sections" at none) and "Optional. Only this page shows these, after the
+  template's." under its title. With none of its own it reads "This page has
+  no sections of its own. It shows its template's." and still publishes. The
+  card holds the
   `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
@@ -359,10 +487,8 @@ and Publish as the standard view, laid out in two columns.
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
   preview at once and on the site after it is published.
-- "Page details" and "Search and sharing" start folded behind Show. Details
-  holds every other field (title, address, parent, heading, alignment);
-  Search and sharing holds `seo`. A landing page's five section settings are
-  in neither — the Guide builder edits them.
+- "Search and sharing" starts folded behind Show and holds `seo`. A landing
+  page's five section settings are in no card — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
@@ -398,14 +524,15 @@ and Publish as the standard view, laid out in two columns.
   `md` and `lg`, and in the phone publish bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
   `content-editor/open-preview-button/`, is the post editor's Preview too.
-- The page editor routes, dashboard and operator, are in
+- The page editor and guide routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
   to a full page load: every way into a page editor loads the whole
-  document — `TextLink` renders a plain anchor for a route
-  `isFramingRoute` matches, and a new or duplicated page opens through
-  `loadDocument`, never `router.push`. Each refresh signs a token and makes one uncached draft
+  document — the app's `Link` (`GuardedLink`) and every navigation the
+  unsaved-changes guard or a new or duplicated page makes go through
+  `navigateTo`, which loads a route `isFramingRoute` matches with
+  `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 
@@ -420,7 +547,10 @@ Drafts save themselves; Publish is the only explicit act.
 - Each save sends the whole draft and the revision the editor last read to
   `saveContentDraftAction` (`server/content/save-content-draft-action.ts`),
   which checks the draft's `_id` is the route's and its `_type` belongs to the
-  section, refuses an archived site, and writes only at that revision. The
+  section, refuses an archived site, refuses (`READ_ONLY`) a redirect whose
+  stored draft or published copy is automatic (`isStoredAutomaticRedirect`,
+  `server/content/stored-automatic-redirect.ts`), whatever the request sends,
+  and writes only at that revision. The
   content rules are not checked on save: an invalid draft is a fine draft.
 - Fields another writer owns are kept: `KEPT_DRAFT_FIELDS`
   (`constants/content-editor.ts`) names them per type, and the save keeps the
@@ -432,8 +562,8 @@ Drafts save themselves; Publish is the only explicit act.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
   Retry, the next change, or the browser's `online` event.
-- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`
-  or `ARCHIVED` cannot succeed, so it is never retried and later changes do
+- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`,
+  `ARCHIVED` or `READ_ONLY` cannot succeed, so it is never retried and later changes do
   not save until Retry; the action logs each one as
   `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
   The refusals live in `constants/content-draft-save.ts`.
@@ -476,7 +606,8 @@ publishes a document together with others can pass its own.
   revision the publish returned, even if the editor has closed meanwhile.
   `saveNow` during a publish waits for that save.
 - The action re-checks the editor (`requireContentEditor`), refuses an
-  archived site, reads the stored draft and runs `validateContentDocument`
+  archived site, refuses (`READ_ONLY`) an automatic redirect as the save
+  does, reads the stored draft and runs `validateContentDocument`
   with the tenant's context. Errors return `INVALID` with the problems;
   warnings never block. Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
@@ -486,9 +617,9 @@ publishes a document together with others can pass its own.
   `CHANGED_ELSEWHERE` carries the last save as the save action's does and
   opens the "changed elsewhere" dialog, as does a flush refused that way, with
   no "Couldn't publish" toast; `NOTHING_TO_PUBLISH`
-  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
-  "Couldn't publish. Try again." `NOT_FOUND`
-  and `ARCHIVED` are logged as `content_editor.publish_refused`.
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND`, `ARCHIVED` and
+  `READ_ONLY` show "Couldn't publish. Try again." and are logged as
+  `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
   the save status clears; the next save shows Changed.
 - With errors, every field's problem shows, and `PublishProblemsDialog`
@@ -637,8 +768,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
   sortable list for an array of objects, the address field for a slug, the
-  reference pickers and rich text. Image and code show locked with "You can
-  edit this here soon." until their own tickets.
+  reference pickers, rich text and the image field. Code shows locked with
+  "You can edit this here soon." until its own ticket.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
   (`paragraphText`, `listedText`, `headingText`, …) or inline on an object (a
@@ -989,6 +1120,39 @@ call is logged and never reaches the editor: the point stays saved. The
 panel retries a failed save by itself, but never a refused one, which only
 Retry sends again.
 
+### Image fields
+
+`ImageField` (`fields/image-field/`) is the image kind's component. Empty, it
+shows a 3:2 frame, "No image chosen." and an `SM` Choose. Chosen, it shows the
+thumbnail at this use's focal point (else the image's), the filename and size,
+and `XS` Replace and Focal point, plus a ghost Remove when the field is
+optional; each button's name carries the field's ("Replace cover image"). Alt
+text sits below as the field's own `alt` subfield, through the form's
+per-language handling, once an image is chosen. An image deleted from Media
+shows a `platform-bad-weak` note with Choose and Remove; an image that failed to
+load says so with Retry. Choosing or removing keeps focus on the field's Choose
+or Replace button. Read-only or locked,
+no button shows.
+
+`EditorImagesProvider` (`media/editor-images-provider/`), inside the form
+provider, calls `getFieldImagesAction` once with the distinct image asset ids the
+opened document refers to (none, no call); an id it does not return is a deleted image. The picker's
+listing is kept there too, so it loads once per editor.
+
+`MediaPicker` (`media/media-picker/`) is the wide "Choose an image" dialog: the
+Media grid in choosing mode (a radio group of tiles) with search, sort, pages
+and the drop tile, loaded through `listMediaAction` on first open, with focus
+in the search box. Enter or a double-click on a tile chooses it; Choose stays
+disabled until one is picked. A file uploaded there is chosen once it is
+recorded, only while that picker is still open with nothing else chosen, and
+only the first of several; the rest stay in Media. Its arrival is announced from
+outside the dialog, and one that cannot be read back says so in the picker.
+Paging, searching or sorting clears the pick. Choosing writes `{_type, asset}`, keeps the alt text, fills each
+empty language's alt text from the image's, and drops this use's hotspot;
+Remove clears the field. "Focal point for this use" writes
+`hotspot {x, y, width: 1, height: 1}` on Done, and "Use the image's focal
+point" removes it.
+
 ### Media upload
 
 An image goes from the browser straight to the Blob store, because a function
@@ -1072,6 +1236,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-more-view/`
 - `apps/platform/src/components/features/content-editor/content-list-view/`
 - `apps/platform/src/components/features/content-editor/page-tree-page/`
+- `apps/platform/src/components/features/content-editor/guide-builder-page/`
 - `apps/platform/src/server/content/reorder-section-pages-action.ts`
 - `apps/platform/src/server/content/move-page-action.ts`
 - `apps/platform/src/server/content/create-sub-page-action.ts`
@@ -1094,6 +1259,12 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/server/content/read-post-summary-action.ts`,
+  `load-post-summary.ts`, `load-post-editor-setup.ts` and
+  `save-post-summary-action.ts`
+- `apps/platform/src/components/features/content-editor/post-editor-view/`
+  (`use-post-summary.ts`, `components/summary-card/`,
+  `components/summary-dialog/`)
 - `apps/platform/src/server/content/load-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
@@ -1104,6 +1275,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/media/load-media-library.ts`
 - `apps/platform/src/server/content/media/update-asset-focal-point-action.ts`
 - `apps/platform/src/server/content/media/revalidate-asset-users.ts`
+- `apps/platform/src/server/content/media/list-media-action.ts`
+- `apps/platform/src/server/content/media/get-field-images-action.ts`
+- `apps/platform/src/components/features/content-editor/media/media-picker/`
 - `apps/platform/src/components/features/content-editor/media/media-detail-panel/use-asset-autosave.ts`
 - `apps/platform/src/components/features/content-editor/save-status/`
 
@@ -1115,13 +1289,16 @@ filtering and New/Duplicate/Delete actions, the trash actions, view and days-lef
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
-dialog and the load action, the reference pickers, their
+dialog and the load action, the post's Summary card, dialog and its read and
+save actions, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
-detail panel (its focal point's and alt text's autosave) and list query, and the focal-point
-control, action and site refresh, and the alt-text action. `apps/platform` has no Storybook, so the
-pickers and the focal-point control have no stories; the Chromium parity
+detail panel (its focal point's and alt text's autosave) and list query, the
+alt-text action, and the focal-point control, action and site refresh, the image field with its picker and focal
+point, its value helpers, and the list and field-image actions.
+`apps/platform` has no Storybook, so the pickers, the image field and the
+focal-point control have no stories; the Chromium parity
 project cannot load `next/image` yet, so the control has no parity test
 either.
 
