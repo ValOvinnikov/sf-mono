@@ -1697,10 +1697,21 @@ refused (with its catalogue line) or failed.
   nothing), and an image no longer live is refused as
   `UPLOAD_NOT_OURS`. The record action then writes the file through
   `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
-  and focal point; deletes the old file with `deleteBlobBestEffort` unless it
-  is a placeholder's static path; and tells the site through
-  `revalidateAssetUsers` after the response. An image trashed meanwhile is
-  refused the same way and the new file deleted.
+  and focal point. It passes the plan's `storageLimitBytes`, and the swap
+  happens only when the stored total, the old file counted out and the new
+  one in, stays within it, so a site already over its limit (a downgraded
+  plan) cannot replace even with a smaller file. `takeBackReplacedFile` then
+  takes a fresh total and puts the old file back when a racing replace or
+  upload filled the space, so two at once may both be refused, never both
+  kept. A refusal is `STORAGE_FULL`, as for an upload, and deletes only the
+  new file. When that recheck throws, it may or may not have put the old
+  file back, so the old file is kept and
+  `media.replace_limit_recheck_failed` is logged. Otherwise, on success the
+  action deletes the old file with `deleteBlobBestEffort` unless it is a
+  placeholder's static path. Every replace that committed tells the site
+  through `revalidateAssetUsers` after the response.
+  An image trashed meanwhile is refused as `UPLOAD_NOT_OURS` and the new file
+  deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
   `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path

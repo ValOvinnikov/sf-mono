@@ -8,6 +8,7 @@ import { mockMediaHeadResult } from '@platform/testing/media/blob-head';
 import {
   MOCK_DENIED_MEDIA_UPLOADER_CASES,
   MOCK_MEDIA_FILENAME,
+  MOCK_MEDIA_SAVE_ERROR_MESSAGE,
   MOCK_REWRITTEN_FILENAME,
   MOCK_SAME_LENGTH_SCRIPTED_SVG,
   MOCK_SVG_VIEWBOX_HEIGHT,
@@ -45,12 +46,14 @@ const {
   listUnrecordedContentAssetUrlsMock,
   getContentAssetMock,
   replaceContentAssetFileMock,
+  takeBackReplacedFileMock,
 } = vi.hoisted(() => ({
   sumStorageBytesMock: vi.fn(),
   recordContentAssetMock: vi.fn(),
   listUnrecordedContentAssetUrlsMock: vi.fn(),
   getContentAssetMock: vi.fn(),
   replaceContentAssetFileMock: vi.fn(),
+  takeBackReplacedFileMock: vi.fn(),
 }));
 
 vi.mock('@platform/server/auth/require-tenant-membership');
@@ -66,6 +69,7 @@ vi.mock('@shinefold/db', () => ({
       listUnrecordedContentAssetUrls: listUnrecordedContentAssetUrlsMock,
       getContentAsset: getContentAssetMock,
       replaceContentAssetFile: replaceContentAssetFileMock,
+      takeBackReplacedFile: takeBackReplacedFileMock,
     },
   },
 }));
@@ -202,7 +206,7 @@ describe(recordMediaUploadAction, () => {
 
     it('deletes it and reports a server error when recording fails', async () => {
       recordContentAssetMock.mockRejectedValueOnce(
-        new Error(MOCK_MEDIA_FILENAME),
+        new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
       );
 
       const result = await recordUpload(url);
@@ -244,7 +248,7 @@ describe(recordMediaUploadAction, () => {
 
     it('deletes both copies when recording fails', async () => {
       recordContentAssetMock.mockRejectedValueOnce(
-        new Error(MOCK_MEDIA_FILENAME),
+        new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
       );
 
       await recordUpload(url);
@@ -382,7 +386,7 @@ describe(recordMediaUploadAction, () => {
 
     it('keeps the file when the lookup fails', async () => {
       listUnrecordedContentAssetUrlsMock.mockRejectedValueOnce(
-        new Error(MOCK_MEDIA_FILENAME),
+        new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
       );
       const { url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG);
 
@@ -458,21 +462,26 @@ describe(recordMediaUploadAction, () => {
     const replaceImage = (overrides: Partial<typeof replaced> = {}) => {
       replaced = mockContentAssetRow(MOCK_TENANT_ID, overrides);
       getContentAssetMock.mockResolvedValue(replaced);
-      replaceContentAssetFileMock.mockResolvedValue(replaced.url);
+      replaceContentAssetFileMock.mockResolvedValue(okResult(replaced));
       return replaceWith(url);
     };
 
     beforeEach(() => {
       ({ url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG));
       replaced = mockContentAssetRow(MOCK_TENANT_ID);
+      takeBackReplacedFileMock.mockResolvedValue(false);
     });
 
     it('swaps the image’s file and records no new image', async () => {
       const result = await replaceImage();
 
-      const [[tenantId, id, file] = []] =
+      const [[tenantId, id, file, storageLimitBytes] = []] =
         replaceContentAssetFileMock.mock.calls;
-      expect([tenantId, id]).toEqual([MOCK_TENANT_ID, replaced.id]);
+      expect([tenantId, id, storageLimitBytes]).toEqual([
+        MOCK_TENANT_ID,
+        replaced.id,
+        mediaStorageBytes,
+      ]);
       expect(file).toMatchObject({
         url,
         mediaType: IMAGE_CONTENT_TYPE.JPEG,
@@ -546,17 +555,88 @@ describe(recordMediaUploadAction, () => {
       expect(replaceContentAssetFileMock).not.toHaveBeenCalled();
     });
 
-    it('refuses and deletes the new file when the image goes meanwhile', async () => {
-      getContentAssetMock.mockResolvedValue(replaced);
-      replaceContentAssetFileMock.mockResolvedValue(undefined);
-
-      const result = await replaceWith(url);
-
-      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
-      expect(del).toHaveBeenCalledExactlyOnceWith(url, {
-        token: MOCK_BLOB_TOKEN,
+    describe('once the image is found', () => {
+      beforeEach(() => {
+        getContentAssetMock.mockResolvedValue(replaced);
       });
-      expect(revalidateAssetUsers).not.toHaveBeenCalled();
+
+      it('refuses and deletes only the new file when the storage fills meanwhile', async () => {
+        replaceContentAssetFileMock.mockResolvedValue(
+          MOCK_STORAGE_LIMIT_EXCEEDED,
+        );
+
+        const result = await replaceWith(url);
+
+        expect(result).toEqual({
+          outcome: ACTION_OUTCOME.REFUSED,
+          reason: UPLOAD_REFUSAL.STORAGE_FULL,
+        });
+        expect(del).toHaveBeenCalledExactlyOnceWith(url, {
+          token: MOCK_BLOB_TOKEN,
+        });
+        expect(revalidateAssetUsers).not.toHaveBeenCalled();
+      });
+
+      it('refuses and deletes the new file when the image goes meanwhile', async () => {
+        replaceContentAssetFileMock.mockResolvedValue(
+          errorResult(ERROR_CODE.DB_NOT_FOUND),
+        );
+
+        const result = await replaceWith(url);
+
+        expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+        expect(del).toHaveBeenCalledExactlyOnceWith(url, {
+          token: MOCK_BLOB_TOKEN,
+        });
+        expect(revalidateAssetUsers).not.toHaveBeenCalled();
+      });
+
+      describe('once the file is swapped', () => {
+        beforeEach(() => {
+          replaceContentAssetFileMock.mockResolvedValue(okResult(replaced));
+        });
+
+        it('refuses and deletes only the new file when a racing write took the storage over', async () => {
+          takeBackReplacedFileMock.mockResolvedValue(true);
+
+          const result = await replaceWith(url);
+
+          expect(takeBackReplacedFileMock).toHaveBeenCalledExactlyOnceWith(
+            replaced,
+            url,
+            mediaStorageBytes,
+          );
+          expect(result).toEqual({
+            outcome: ACTION_OUTCOME.REFUSED,
+            reason: UPLOAD_REFUSAL.STORAGE_FULL,
+          });
+          expect(del).toHaveBeenCalledExactlyOnceWith(url, {
+            token: MOCK_BLOB_TOKEN,
+          });
+          expect(revalidateAssetUsers).not.toHaveBeenCalled();
+        });
+
+        it('keeps both files, tells the site and logs when the storage recheck fails', async () => {
+          takeBackReplacedFileMock.mockRejectedValue(
+            new Error(MOCK_MEDIA_SAVE_ERROR_MESSAGE),
+          );
+
+          const result = await replaceWith(url);
+
+          expect(result).toEqual({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            asset: { id: replaced.id, url },
+          });
+          expect(del).not.toHaveBeenCalled();
+          expect(revalidateAssetUsers).toHaveBeenCalledExactlyOnceWith(
+            MOCK_TENANT_ID,
+            replaced.id,
+          );
+          expect(
+            vi.mocked(logger).error.mock.calls.map(([event]) => event),
+          ).toEqual([MEDIA_LOG.REPLACE_LIMIT_RECHECK_FAILED]);
+        });
+      });
     });
   });
 

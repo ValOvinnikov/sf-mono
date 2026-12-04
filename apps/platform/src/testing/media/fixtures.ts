@@ -27,6 +27,7 @@ export const MOCK_MEDIA_FILENAME = mediaFaker.system.commonFileName(
 export const MOCK_REWRITTEN_FILENAME = mediaFaker.system.commonFileName(
   DETECTED_IMAGE_TYPE.SVG,
 );
+export const MOCK_MEDIA_SAVE_ERROR_MESSAGE = mediaFaker.lorem.sentence();
 export const MOCK_BLOB_SUFFIX = mediaFaker.string.alphanumeric(30);
 export const MOCK_SVG_VIEWBOX_WIDTH = 120;
 export const MOCK_SVG_VIEWBOX_HEIGHT = 80;

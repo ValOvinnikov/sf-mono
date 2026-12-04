@@ -13700,6 +13700,14 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "media.replace_limit_recheck_failed": [
+      {
+        "ref": "MEDIA_LOG.REPLACE_LIMIT_RECHECK_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
     "media.upload_failed": [
       {
         "ref": "MEDIA_LOG.UPLOAD_FAILED",
