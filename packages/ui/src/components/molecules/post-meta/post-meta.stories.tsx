@@ -39,6 +39,10 @@ export const WithReadingTime: TStory = {
 
 export const WithoutReadingTime: TStory = {};
 
+export const WithoutAuthor: TStory = {
+  args: { author: undefined },
+};
+
 export const WithoutAvatar: TStory = {
   args: { author: { name: faker.person.fullName() } },
 };

@@ -3411,9 +3411,8 @@
     "richText": {
       "link": {
         "link": "Link",
+        "close": "Close",
         "selectText": "Select the text to link",
-        "addTitle": "Add a link",
-        "editTitle": "Edit link",
         "linkTo": "Link to",
         "targets": {
           "PAGE": "Page or post",

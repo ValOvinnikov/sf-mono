@@ -49,7 +49,7 @@ export const SharedChangeDialog = ({
     >
       <AlertDialogShell
         title={title}
-        initialFocus={publishRef}
+        popup={{ initialFocus: publishRef }}
         actions={
           <>
             <AlertDialog.Close

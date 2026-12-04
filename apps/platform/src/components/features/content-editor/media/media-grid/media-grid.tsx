@@ -70,7 +70,6 @@ export const MediaGrid = ({
   return (
     <div className={root()}>
       <MediaGridToolbar
-        key={search}
         search={search}
         sort={sort}
         usageFilter={usageFilter}

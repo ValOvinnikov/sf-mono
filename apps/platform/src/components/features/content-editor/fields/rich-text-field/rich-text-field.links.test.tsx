@@ -96,9 +96,9 @@ describe(`<${RichTextField.name}/> links`, () => {
           card = await screen.findByRole('dialog', { name: MOCK_LINK_TITLE });
         });
 
-        it('keeps the Edit link dialog closed', () => {
+        it('keeps the Link dialog closed', () => {
           const dialog = screen.queryByRole('dialog', {
-            name: linkCopy.editTitle,
+            name: linkCopy.link,
           });
 
           expect(card).toBeVisible();
@@ -139,13 +139,13 @@ describe(`<${RichTextField.name}/> links`, () => {
           card = await hoverLinkedText(MOCK_LINK_TITLE);
         });
 
-        it('opens the Edit link dialog from Edit', async () => {
+        it('opens the Link dialog from Edit', async () => {
           const edit = within(card).getByRole('button', {
             name: linkCopy.card.editLink,
           });
           await userEvent.click(edit);
           const dialog = await screen.findByRole('dialog', {
-            name: linkCopy.editTitle,
+            name: linkCopy.link,
           });
 
           expect(dialog).toBeVisible();
@@ -275,7 +275,7 @@ describe(`<${RichTextField.name}/> links`, () => {
 
       it('says the link it pointed to was deleted', async () => {
         const dialog = await screen.findByRole('dialog', {
-          name: linkCopy.editTitle,
+          name: linkCopy.link,
         });
 
         expect(dialog).toHaveTextContent(linkCopy.broken.LINK_DELETED);

@@ -992,7 +992,8 @@ publishes a document together with others can pass its own.
   a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
-  {field}" over its message on `platform-bad-weak`, with "Back to editing".
+  {field}" (a problem inside an article block names the block, "Aside ·
+  Kind") over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
 - A problem in one language's value (`[…, { _key }, 'value']` on a
@@ -1340,10 +1341,17 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   be written. Article and expandable-section text set at reading width
   (`max-w-prose`), body `text-platform-16` with relaxed leading, H2/H3/H4 at
   `text-platform-20`/`16`/`15` semibold, quotes indented behind a
-  `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
+  `platform-line` rule, with the toolbar sticky under the top bar and, below
+  `lg`, under any sticky view tabs (the post's Post/Details tabs publish their height as
+  `--platform-sticky-view-tabs`). Lists show their bullets and numbers. In
+  the toolbar the arrow keys move between controls, Home and End jump to the
+  first and last, and Escape returns to the text at its selection. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
-  height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. On an archived site the text
+  height, its highlight on `platform-brand-weak`; pasting into it takes the
+  plain text and joins its lines with a space (`one-line-paste-behaviors.ts`).
+  The others use the full shell. The editor mounts once the page has
+  hydrated, because `@portabletext/editor` reads its store without a server
+  snapshot. Emptying a text stores an empty list. On an archived site the text
   is read-only with no toolbar.
 - Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
   between its paragraphs. Each entry names its `_type`, icon, catalogue
@@ -1464,8 +1472,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
-  to link", until text is selected or the caret is in a link. The dialog ("Add a link" / "Edit link", a bottom
-  sheet below `md`) offers Page or post, Saved link and Web address in a
+  to link", until text is selected or the caret is in a link. The dialog ("Link",
+  with a Close button by its title, and a bottom sheet below `md`: the shared
+  `Dialog`'s `popup.isPhoneSheet`) offers Page or post, Saved link and Web address in a
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
   Saved link lists the site's published `link` documents
@@ -1499,7 +1508,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   While a link resolves the card is named "Link". A cookie settings link shows
   "Opens cookie settings". "Open" opens the address on the site in a new tab
   and is absent for a deleted, unpublished or unresolved one; "Edit"
-  opens the Edit link dialog and is absent when the field is read-only. The
+  opens the Link dialog and is absent when the field is read-only. The
   card never takes focus; it renders straight after the field, so Tab from
   the text reaches its actions, and Escape from them returns focus to the
   text. Escape, a press outside the link and card, or the cursor leaving the
@@ -2096,6 +2105,23 @@ its address answers 404 and the blog index does not list it. Each test deletes
 its post for good when it ends, so runs repeat. Its steps are in
 `e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
 and sign-up specs is `e2e/helpers/public-site.ts`.
+
+The flow spec `apps/platform/e2e/pages-and-modules.spec.ts`, run the same way,
+builds pages from modules as the owner. It publishes a QA link to a web
+address, since a call-to-action button takes its label from a saved link, then
+creates a landing page and adds a new Call to action from "Add section". In
+the section it types a heading, a line of text with one word made bold with the
+shortcut, and a button choosing that link; it waits for "Draft saved", finds
+the heading in the preview frame, reloads, publishes, and finds the heading, the
+bold word and the button's label on the page's address on the site. A second
+test publishes a Call to action on one new page, adds it from the library to
+another, changes its heading, chooses "Make a copy for this page" when Publish
+reads "This also changes 1 other page", and finds the new heading on the second
+page and the first heading on the first. Each test deletes its pages for
+good when it ends, and the first also takes the button off its module and
+deletes its link, so runs repeat; the modules a run creates stay in the
+library, unused. Its shared steps are `e2e/helpers/module-picker.ts` and
+`e2e/helpers/module-sections.ts`.
 
 The flow spec `apps/platform/e2e/content-languages.spec.ts`, run the same way
 on the Postgres QA site, which stores English as its default and Dutch as a

@@ -7328,6 +7328,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/sanity-webhook-operation.ts"
+      },
+      {
+        "ref": "PORTABLE_TEXT_EVENT.DELETE",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "published": [
