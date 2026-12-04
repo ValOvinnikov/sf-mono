@@ -1,6 +1,9 @@
 'use client';
 
-import { useEditorDraftSave } from '@platform/components/features/content-editor/content-document-form';
+import {
+  useEditorDraftSave,
+  useRevealOpen,
+} from '@platform/components/features/content-editor/content-document-form';
 import { InPlaceDocument } from '@platform/components/features/content-editor/fields/in-place-document';
 import {
   ListRow,
@@ -10,6 +13,11 @@ import type { TModulePickerChoice } from '@platform/components/features/content-
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
+import {
+  isMemberSegment,
+  toContentPathKey,
+} from '@platform/utils/content-path/content-path';
+import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -24,7 +32,10 @@ import { ModuleSectionFocusContext } from './module-section-focus-context';
 import { moduleSectionRowMember } from './module-section-row-member';
 import { moduleSectionsFieldVariants } from './module-sections-field-variants';
 
+type TRevealedSection = { key: string; path: TContentPath };
+
 type TModuleSectionsFieldProps = {
+  path: TContentPath;
   label: string;
   sections: readonly TModuleSection[];
   onMove: (from: number, to: number) => void;
@@ -36,6 +47,7 @@ type TModuleSectionsFieldProps = {
 };
 
 export const ModuleSectionsField = ({
+  path,
   label,
   sections,
   onMove,
@@ -48,6 +60,7 @@ export const ModuleSectionsField = ({
   const focusModule = useContext(ModuleSectionFocusContext);
   const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
   const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
+  const [revealed, setRevealed] = useState<TMaybeUndefined<TRevealedSection>>();
   const { root, list } = moduleSectionsFieldVariants();
 
   const titleOf = (key: string) =>
@@ -62,6 +75,20 @@ export const ModuleSectionsField = ({
       setOpenedKeys([...openedKeys, section.key]);
     }
   };
+
+  useRevealOpen((fieldPath, innerPath) => {
+    const [member, ...inner] = innerPath;
+    const isOwnMember =
+      member &&
+      isMemberSegment(member) &&
+      toContentPathKey(fieldPath) === toContentPathKey(path);
+    const section = isOwnMember
+      ? sections.find(({ key }) => member._key === key)
+      : undefined;
+    if (!section) return;
+    open(section);
+    setRevealed({ key: section.key, path: inner });
+  });
 
   const removeSection = async ({ key }: TModuleSection) => {
     const isSaved = combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED;
@@ -104,7 +131,12 @@ export const ModuleSectionsField = ({
                 isPanelKeptMounted={true}
               >
                 {openedKeys.includes(section.key) && (
-                  <InPlaceDocument documentId={section.id} />
+                  <InPlaceDocument
+                    documentId={section.id}
+                    revealPath={
+                      revealed?.key === section.key ? revealed.path : undefined
+                    }
+                  />
                 )}
               </ListRow>
             ))}

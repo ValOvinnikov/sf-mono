@@ -3254,7 +3254,16 @@
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
       "scheduledToast": "Ingepland voor {date}.",
-      "failed": "Publiceren is mislukt. Probeer het opnieuw."
+      "failed": "Publiceren is mislukt. Probeer het opnieuw.",
+      "sharedTitle": "Dit wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
+      "sharedUsedOn": "“{title}” wordt op meer pagina’s dan deze gebruikt.",
+      "updatesEverywhere": "Publiceren werkt het overal bij.",
+      "view": "Bekijken",
+      "publishEverywhere": "Overal publiceren",
+      "copyForThisPage": "Kopie maken voor deze pagina",
+      "copyTitle": "{title} (kopie)",
+      "copiedToast": "Kopie gemaakt voor deze pagina en gepubliceerd.",
+      "cancel": "Annuleren"
     },
     "changedElsewhere": {
       "savedBy": "{name} heeft {thing} {time} opgeslagen",

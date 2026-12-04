@@ -1,89 +1,88 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { usePublishDateStamp } from '@platform/components/features/content-editor/publish-date';
 import {
-  usePublishDate,
-  usePublishDateStamp,
-} from '@platform/components/features/content-editor/publish-date';
-import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
-import { useToast } from '@platform/context/toast-provider';
+  PUBLISH_SET_CHOICE,
+  type TPublishSetChoice,
+} from '@platform/constants/content-publish';
+import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type {
-  TPublishContent,
-  TPublishContentResult,
-} from '@platform/server/content/publish-content-result';
-import {
-  isOutcomeInvalid,
-  isOutcomeRefused,
-  isOutcomeSuccess,
-} from '@shinefold/config';
+  TPublishSetActions,
+  TPublishSetResult,
+  TSharedChange,
+} from '@platform/server/content/publish-set/publish-set-types';
+import { isOutcomeSuccess } from '@shinefold/config';
 import type { TContentProblem } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+
+import { usePublishResult } from './use-publish-result';
 
 const NO_PROBLEMS: readonly TContentProblem[] = [];
 
-const publishedRevision = (result: TMaybeUndefined<TPublishContentResult>) =>
+const NO_SHARED_CHANGES: readonly TSharedChange[] = [];
+
+const publishedRevision = (result: TMaybeUndefined<TPublishSetResult>) =>
   result && isOutcomeSuccess(result) ? result.revision : undefined;
 
-const refusalOf = (result: TMaybeUndefined<TPublishContentResult>) =>
-  result && isOutcomeRefused(result) ? result : undefined;
-
-export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
-  const t = useTranslations('contentEditor.publish');
-  const toast = useToast();
-  const { draftSave, markPublished, revealProblemsUnder } =
-    useContentDocumentForm();
-  const { formatDate } = usePublishDate();
+export const usePublish = (
+  publish: TMaybeUndefined<TPublishContent>,
+  publishSet: TMaybeUndefined<TPublishSetActions>,
+) => {
+  const { draftSave } = useContentDocumentForm();
   const { stamp, unstamp } = usePublishDateStamp();
   const [isPending, setIsPending] = useState(false);
   const [problems, setProblems] = useState(NO_PROBLEMS);
+  const [sharedChanges, setSharedChanges] = useState(NO_SHARED_CHANGES);
+  const { show, flushSections } = usePublishResult({
+    showProblems: setProblems,
+    showSharedChanges: setSharedChanges,
+  });
 
-  const showPublished = (publishedAt: TMaybeUndefined<Date>) => {
-    markPublished(publishedAt);
-    toast.success({
-      message:
-        publishedAt && publishedAt > new Date()
-          ? t('scheduledToast', { date: formatDate(publishedAt) })
-          : t('publishedToast'),
-    });
-  };
-
-  const show = (
-    result: TMaybeUndefined<TPublishContentResult>,
-    publishedAt: TMaybeUndefined<Date>,
-  ) => {
-    const refusal = refusalOf(result);
-
-    if (result && isOutcomeSuccess(result)) {
-      showPublished(publishedAt);
-    } else if (result && isOutcomeInvalid(result)) {
-      revealProblemsUnder([]);
-      setProblems(result.problems);
-    } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE) {
-      draftSave.noteChangedElsewhere(refusal.values ?? {});
-    } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH) {
-      toast.info({ message: t('nothingToPublish') });
-    } else if (!draftSave.hasChangedElsewhere()) {
-      toast.error({ message: t('failed') });
+  const request = async (
+    revision: number,
+    choice: TPublishSetChoice,
+  ): Promise<TMaybeUndefined<TPublishSetResult>> => {
+    if (!publishSet) {
+      const result = await publish?.({ revision });
+      return result && isOutcomeSuccess(result)
+        ? { ...result, published: [] }
+        : result;
     }
+
+    const memberRevisions = await flushSections();
+    if (!memberRevisions) return undefined;
+    const action =
+      choice === PUBLISH_SET_CHOICE.COPY
+        ? publishSet.copyForThisPage
+        : publishSet.publish;
+
+    return action({
+      revision,
+      memberRevisions,
+      isEverywhere: choice !== PUBLISH_SET_CHOICE.ASK,
+    });
   };
 
   return {
     isPending,
     problems,
     closeProblems: () => setProblems(NO_PROBLEMS),
-    start: async () => {
+    sharedChanges,
+    closeSharedChanges: () => setSharedChanges(NO_SHARED_CHANGES),
+    start: async (choice: TPublishSetChoice = PUBLISH_SET_CHOICE.ASK) => {
+      setSharedChanges(NO_SHARED_CHANGES);
       setIsPending(true);
       const { publishedAt, stamped } = stamp();
       const result = await draftSave.publishHeld(
         {
           publish: async (revision) =>
-            publish?.({ revision }).catch(() => undefined),
+            request(revision, choice).catch(() => undefined),
           publishedRevision,
         },
         stamped,
       );
       if (stamped && !(result && isOutcomeSuccess(result))) unstamp();
-      show(result, publishedAt);
+      await show(result, publishedAt, choice);
       setIsPending(false);
     },
   };

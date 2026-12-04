@@ -732,9 +732,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
   module's title and, on the right, its type name, or "Used on {count}
-  pages" in `brand` when other pages use it, draft-or-published, through
-  templates too, leaving out this page and its translations
-  (`load-module-section-uses.ts`). A section with a problem — one outside
+  pages" in `brand` when other pages or posts use it, draft-or-published,
+  through templates too, leaving out this page and its translations and
+  counting a page in several languages once (`load-module-section-uses.ts`,
+  whose holder filter and own-ids step the publish's shared changes reuse). A section with a problem — one outside
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
@@ -956,6 +957,62 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+
+### Publishing a page with its sections
+
+A page's sections are their own module documents, so the page editor hands
+`PublishAction` a publish set (`actions.publishSet` on `ContentEditorView`, read
+through `PublishSetContext`): `publishWithSectionsAction` and
+`copySectionsForPageAction` (`server/content/`).
+
+- Publish is pressable while the page or any of its sections has a draft — an
+  open section's own status, else its stored one.
+- Pressing it flushes every open section's save as well as the page's and
+  sends each section's revision; a section that can't save holds the
+  publish. Both actions re-check the editor and refuse an archived site,
+  refuse `OWNER_ONLY` unless the viewer may publish the page and every
+  gathered section (`canTakeContentAction`), then gather the set (`server/content/publish-set/`): the
+  page when it has a draft, and each module its own `modules` and `hero`
+  refer to that has a draft (`utils/section-members/`), never its template or
+  the template's modules. `gatherPublishSet` gathers the set, and
+  `publishDocumentSet` validates it and writes it, taking the checks to run
+  before the write; both actions call them through `runPagePublishSet`, which
+  logs each refusal it makes before the write as `PUBLISH_REFUSED`.
+- Each document still at the revision the editor sent is validated with
+  `validateContentDocument` (a stale one is left to the write to refuse); a
+  section's
+  problem path is prefixed with the section's place on the page, so
+  `PublishProblemsDialog` names it "{section title} · {field}", and choosing
+  it opens that section in place at the field (`RevealInPlace`).
+- Unless told "publish everywhere", the publish asks first: for each changed
+  module, its other pages from `listContentDocumentUses` over published
+  copies (pages and posts, directly or through a template), leaving out this
+  page and its translations and counting a translated page once by its
+  default-language title. Any there returns `REFUSED` `SHARED_CHANGES` with
+  them, and `SharedChangeDialog` (`content-editor/shared-change-dialog/`, on
+  `AlertDialogShell`) shows "This also changes {count} other pages", per
+  module "“{title}” is used on more than this page." and "Publishing updates
+  it everywhere.", its pages with a new-tab "View" each, and "Publish
+  everywhere" (primary, focused), "Make a copy for this page" and "Cancel".
+  On a phone it is a bottom sheet with the buttons stacked, Publish
+  everywhere on top. Its title line and each module's line are props, so
+  every caller words its own. An untitled module or page is named by
+  `untitledContentTitle` ("Untitled {type}") here, in a problem's label and
+  in a copy's title.
+- The set is published in one statement (`publishContentDocuments`) at the
+  revisions the editor read, and the site is told once per published
+  document. A revision that moved returns `CHANGED_ELSEWHERE` with the
+  document's id; an open section shows it as its own "changed elsewhere".
+  Success is "Published.": the badge turns Published and each published
+  section's row and open form turn Published at the new revision.
+- "Make a copy for this page" first refuses `CHANGED_ELSEWHERE`, writing
+  nothing, when the page or any gathered section moved past the revision the
+  editor sent; otherwise it writes, in one statement at the page's revision
+  (`copyModulesForPage`), a new module from each shared module's draft titled
+  "{title} (copy)" and the page's draft pointing those sections at the
+  copies, keeping their keys; then publishes as above with the copies in
+  place. The originals and their drafts are untouched. The editor reloads
+  the page and shows "Made a copy for this page and published."
 
 ### Per-language fields
 

@@ -83,6 +83,7 @@ export const ArrayOfModulesKind = ({
 
   return (
     <ModuleSectionsField
+      path={path}
       label={copy.label}
       sections={sections}
       onMove={(from, to) => onChange(arrayMove(members, from, to))}

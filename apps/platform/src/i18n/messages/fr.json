@@ -3254,7 +3254,16 @@
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
       "scheduledToast": "Planifié pour le {date}.",
-      "failed": "Impossible de publier. Réessayez."
+      "failed": "Impossible de publier. Réessayez.",
+      "sharedTitle": "Cela modifie aussi {count, plural, one {# autre page} other {# autres pages}}",
+      "sharedUsedOn": "« {title} » est utilisée sur d’autres pages que celle-ci.",
+      "updatesEverywhere": "La publier la met à jour partout.",
+      "view": "Voir",
+      "publishEverywhere": "Publier partout",
+      "copyForThisPage": "Créer une copie pour cette page",
+      "copyTitle": "{title} (copie)",
+      "copiedToast": "Copie créée pour cette page et publiée.",
+      "cancel": "Annuler"
     },
     "changedElsewhere": {
       "savedBy": "{name} a enregistré {thing} {time}",

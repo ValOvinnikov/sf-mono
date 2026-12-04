@@ -6,9 +6,11 @@ import { GuideCard } from '@platform/components/features/content-editor/guide-ca
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import { copySectionsForPageAction } from '@platform/server/content/copy-sections-for-page-action';
 import { createModuleAction } from '@platform/server/content/create-module-action';
 import { listLibraryModulesAction } from '@platform/server/content/list-library-modules-action';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
+import { publishWithSectionsAction } from '@platform/server/content/publish-with-sections-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
@@ -57,6 +59,13 @@ export const PageEditorPage = async ({
       {...viewProps}
       setup={{ ...setup, site: { ...setup.site, ...pageSite } }}
       hasPreviewPane={true}
+      actions={{
+        ...viewProps.actions,
+        publishSet: {
+          publish: publishWithSectionsAction.bind(null, id, documentId),
+          copyForThisPage: copySectionsForPageAction.bind(null, id, documentId),
+        },
+      }}
     >
       <PageEditorView
         hasTemplateHero={Boolean(templateSections?.hero)}
