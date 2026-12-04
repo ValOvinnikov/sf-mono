@@ -6732,6 +6732,20 @@
       "edit": "Editar",
       "writeYourself": "Escribirlo tú",
       "allowance": "Quedan {left} de {total} este mes",
+      "write": {
+        "again": "Volver a escribir",
+        "one": "Escribir uno",
+        "writing": "Escribiendo…",
+        "hint": "Se escribe a partir de la entrada publicada.",
+        "confirmTitle": "¿Volver a escribir el resumen?",
+        "confirmBody": "{left, plural, one {Esto sustituye el resumen actual, incluidos tus cambios, y usa el último que queda este mes.} other {Esto sustituye el resumen actual, incluidos tus cambios, y usa 1 de los # que quedan este mes.}}",
+        "written": "Nuevo resumen escrito.",
+        "failed": "No se ha podido escribir un resumen. Inténtalo de nuevo.",
+        "locked": {
+          "notLive": "Disponible cuando la entrada esté publicada.",
+          "allowanceUsed": "Has usado los {total} resúmenes de este mes. Habrá más el {date}."
+        }
+      },
       "dialog": {
         "loading": "Cargando el resumen…",
         "wordCount": "{count} de {max} palabras",

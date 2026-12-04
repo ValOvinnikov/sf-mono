@@ -2,6 +2,7 @@ import { POST_PUBLICATION } from '@platform/constants/post-summary';
 import type { TPostSummaryRead } from '@platform/server/content/load-post-summary';
 import type { TReadPostSummary } from '@platform/server/content/read-post-summary-action';
 import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
+import type { TWritePostSummaryAgain } from '@platform/server/content/write-post-summary-again-action';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
@@ -39,6 +40,9 @@ export const mockPostSummarySetup = (loaded = mockPostSummaryRead()) => ({
   loaded,
   read: vi.fn<TReadPostSummary>(async () => loaded),
   save: vi.fn<TSavePostSummary>(async () => toOutcome(ACTION_OUTCOME.SUCCESS)),
+  writeAgain: vi.fn<TWritePostSummaryAgain>(async () =>
+    toOutcome(ACTION_OUTCOME.SUCCESS),
+  ),
 });
 
 export const mockGeneratedPostTakeaways = (): TPostTakeaways => ({

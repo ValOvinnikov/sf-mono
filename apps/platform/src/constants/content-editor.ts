@@ -100,4 +100,6 @@ export const CONTENT_EDITOR_LOG = {
   RICH_TEXT_LINK_SAVE_FAILED: 'content_editor.rich_text_link_save_failed',
   POST_SEND_STATUS_FAILED: 'content_editor.post_send_status_failed',
   POST_SEND_NOW_FAILED: 'content_editor.post_send_now_failed',
+  POST_SUMMARY_WRITE_FAILED: 'content_editor.post_summary_write_failed',
+  POST_SUMMARY_WRITE_SKIPPED: 'content_editor.post_summary_write_skipped',
 } as const;

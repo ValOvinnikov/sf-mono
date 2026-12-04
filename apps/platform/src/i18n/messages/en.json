@@ -6732,6 +6732,20 @@
       "edit": "Edit",
       "writeYourself": "Write it yourself",
       "allowance": "{left} of {total} left this month",
+      "write": {
+        "again": "Write again",
+        "one": "Write one",
+        "writing": "Writing…",
+        "hint": "Written from the published post.",
+        "confirmTitle": "Write the summary again?",
+        "confirmBody": "{left, plural, one {This replaces the current summary, including your edits, and uses the last one left this month.} other {This replaces the current summary, including your edits, and uses 1 of the # left this month.}}",
+        "written": "New summary written.",
+        "failed": "Couldn't write a summary. Try again.",
+        "locked": {
+          "notLive": "Available once the post is live.",
+          "allowanceUsed": "You've used this month's {total} summaries. More on {date}."
+        }
+      },
       "dialog": {
         "loading": "Loading the summary…",
         "wordCount": "{count} of {max} words",
