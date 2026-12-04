@@ -7,6 +7,8 @@ import type {
   TGuideSwitches,
 } from '@platform/components/features/content-editor/guide-builder-view/use-guide-switches';
 import { Card } from '@platform/components/shared/card';
+import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import {
   SHOW_PREVIOUS_NEXT_LINKS_FIELD,
   SHOW_SUB_PAGES_IN_NAVIGATION_FIELD,
@@ -14,23 +16,21 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
-type TGuideFullWidth = {
-  page: TGuideDraftPage;
-  title: string;
-};
-
 export type TGuideReadersCardProps = {
   switches: TGuideSwitches;
   top: TGuideDraftPage;
-  fullWidth: TMaybeUndefined<TGuideFullWidth>;
+  chosen: TPageTreeRow;
+  chosenPage: TMaybeUndefined<TGuideDraftPage>;
 };
 
 export const GuideReadersCard = ({
   switches,
   top,
-  fullWidth,
+  chosen,
+  chosenPage,
 }: TGuideReadersCardProps) => {
   const t = useTranslations('guide');
+  const title = usePageTreeTitle()(chosen);
 
   return (
     <Card>
@@ -53,11 +53,11 @@ export const GuideReadersCard = ({
           label={t('subPages')}
           hint={t('subPagesHint')}
         />
-        {fullWidth && (
+        {chosenPage && (
           <GuideFullWidthRow
             switches={switches}
-            page={fullWidth.page}
-            title={fullWidth.title}
+            page={chosenPage}
+            title={title}
           />
         )}
       </Card.Body>

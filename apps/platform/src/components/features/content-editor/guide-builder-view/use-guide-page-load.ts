@@ -42,7 +42,6 @@ export const useGuidePageLoad = (
   }, [tenantId, pageId]);
 
   return {
-    isLoading: !load,
     page: load?.page,
     isReloading,
     reload: () =>

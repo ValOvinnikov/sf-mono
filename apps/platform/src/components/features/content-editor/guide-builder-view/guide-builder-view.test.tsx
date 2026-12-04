@@ -352,6 +352,51 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       });
     });
 
+    it.each([
+      ['still loading', () => new Promise<never>(() => {})],
+      ['failed to load', () => Promise.reject(new Error())],
+    ])('previews a chosen page whose draft has %s', async (_, load) => {
+      vi.mocked(loadGuidePageAction).mockImplementation(load);
+
+      await setup({ chosenPageId: MOCK_PAGE.id }, MOCK_SUB_PAGE_TITLE);
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      const fullWidth = readersCard().queryByRole('switch', {
+        name: t('fullWidth', { title: MOCK_SUB_PAGE_TITLE }),
+      });
+
+      expect(switchNamed(t('previousNext'))).toBeVisible();
+      expect(fullWidth).not.toBeInTheDocument();
+      expect(resolveContentPreviewAction).toHaveBeenCalledOnce();
+    });
+
+    it('matches one switch flipped twice in order', async () => {
+      let finishFirst = () => {};
+      vi.mocked(matchGuideSettingAction).mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finishFirst = () => resolve({ outcome: ACTION_OUTCOME.SUCCESS });
+          }),
+      );
+      await setup({ languages: MOCK_SHOWN_IN_ENGLISH });
+      const previousNext = switchNamed(t('previousNext'));
+
+      await user.click(previousNext);
+      await user.click(previousNext);
+      const callsWhileFirstRuns = vi.mocked(matchGuideSettingAction).mock.calls
+        .length;
+      finishFirst();
+
+      await vi.waitFor(() => {
+        expect(matchGuideSettingAction).toHaveBeenCalledTimes(2);
+      });
+      expect(callsWhileFirstRuns).toBe(1);
+      expect(
+        vi
+          .mocked(matchGuideSettingAction)
+          .mock.calls.map(([, , , value]) => value),
+      ).toEqual([false, true]);
+    });
+
     it("names the sidebar title's language and matches other languages", async () => {
       await setup({ languages: MOCK_SHOWN_IN_ENGLISH });
       const title = sidebar().getByRole('textbox', {

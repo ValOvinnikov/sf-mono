@@ -23,6 +23,7 @@ import { useTransition } from 'react';
 import { GuideChosenPageColumn } from './components/guide-chosen-page-column/guide-chosen-page-column';
 import { GuideDraftConflict } from './components/guide-draft-conflict/guide-draft-conflict';
 import { GuidePreviewStack } from './components/guide-preview-stack/guide-preview-stack';
+import { GuideReadersCard } from './components/guide-readers-card/guide-readers-card';
 import { GuideSidebar } from './components/guide-sidebar/guide-sidebar';
 import { GuideSidebarTitle } from './components/guide-sidebar-title/guide-sidebar-title';
 import { guideBuilderViewVariants } from './guide-builder-view-variants';
@@ -68,7 +69,6 @@ export const GuideBuilderView = ({
     isMatchingTranslations: shown === defaultLanguage,
     isReadOnly,
   });
-  const column = { switches, top: topPage, chosen, siteColorMode };
   const sidebarTitle = draft.document[SECTION_NAVIGATION_TITLE_FIELD];
   const { address, columns } = guideBuilderViewVariants();
 
@@ -113,12 +113,26 @@ export const GuideBuilderView = ({
         />
         {chosen.id === guide.id ? (
           <GuidePreviewStack
-            {...column}
-            chosenPage={topPage}
+            tenantId={tenantId}
+            chosen={chosen}
+            siteColorMode={siteColorMode}
             savedAt={draft.draftSave.savedAt}
-          />
+          >
+            <GuideReadersCard
+              switches={switches}
+              top={topPage}
+              chosen={chosen}
+              chosenPage={topPage}
+            />
+          </GuidePreviewStack>
         ) : (
-          <GuideChosenPageColumn key={chosen.id} {...column} />
+          <GuideChosenPageColumn
+            key={chosen.id}
+            switches={switches}
+            top={topPage}
+            chosen={chosen}
+            siteColorMode={siteColorMode}
+          />
         )}
       </div>
       <GuideDraftConflict
