@@ -3320,6 +3320,11 @@
       "usedOn": "Verwendet auf",
       "notUsedYet": "Noch nicht verwendet.",
       "deleteTitle": "„{filename}“ löschen?",
+      "replace": "Ersetzen",
+      "replaced": "Bild ersetzt.",
+      "replaceFailed": "Das Bild konnte nicht ersetzt werden. Versuche es erneut.",
+      "replaceInProgress": "Eine neue Datei wird hochgeladen.",
+      "uploadingStatus": "Wird hochgeladen…",
       "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden.",
       "usesUnavailable": "Wo dieses Bild verwendet wird, konnte nicht geprüft werden. Lade die Seite neu, um es noch einmal zu versuchen."
     },
@@ -3395,6 +3400,11 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "aside": {
+            "name": "Infokasten",
+            "hint": "Eine Notiz abseits des Textes",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
@@ -3990,7 +4000,25 @@
       "title": "Codeblock"
     },
     "aside": {
-      "title": "Infokasten"
+      "title": "Infokasten",
+      "fields": {
+        "kind": {
+          "label": "Art",
+          "help": "Wähle die Art, die zur Notiz passt: ein Tipp für eine nützliche Abkürzung, ein Hinweis für Wissenswertes, eine Warnung für etwas, das schiefgehen kann, „Warum nicht X“ für eine Option, gegen die du dich entschieden hast, ein Exkurs für ein verwandtes Thema und Kontext für Hintergrundwissen, das Lesende brauchen könnten.",
+          "options": {
+            "WHY_NOT": "Warum nicht X",
+            "DIGRESSION": "Exkurs",
+            "CONTEXT": "Kontext",
+            "TIP": "Tipp",
+            "NOTE": "Hinweis",
+            "WARNING": "Warnung"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "Der Inhalt des Infokastens."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie-Liste"

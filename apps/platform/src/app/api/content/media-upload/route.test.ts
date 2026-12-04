@@ -21,12 +21,14 @@ import {
   NEXT_NAVIGATION_ERROR,
 } from '@shinefold/config';
 import { HTTP_METHOD } from '@shinefold/config/constants';
+import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
 import { handleUpload } from '@vercel/blob/client';
 
 import { POST } from './route';
 
-const { sumStorageBytesMock } = vi.hoisted(() => ({
+const { sumStorageBytesMock, getContentAssetMock } = vi.hoisted(() => ({
   sumStorageBytesMock: vi.fn(),
+  getContentAssetMock: vi.fn(),
 }));
 
 vi.mock('@platform/server/auth/require-tenant-membership');
@@ -34,7 +36,10 @@ vi.mock('@platform/server/auth/resolve-dashboard-tenant');
 vi.mock('@platform/utils/env/env');
 vi.mock('@shinefold/db', () => ({
   queries: {
-    contentAssets: { sumContentAssetStorageBytes: sumStorageBytesMock },
+    contentAssets: {
+      sumContentAssetStorageBytes: sumStorageBytesMock,
+      getContentAsset: getContentAssetMock,
+    },
   },
 }));
 vi.mock('@vercel/blob/client', () => ({ handleUpload: vi.fn() }));
@@ -52,7 +57,13 @@ const requestToken = ({
   pathname = MOCK_PATHNAME,
   sizeBytes = 1,
   type = BLOB_UPLOAD_EVENT.GENERATE_CLIENT_TOKEN,
-}: { pathname?: string; sizeBytes?: number; type?: string } = {}) =>
+  replacedAssetId,
+}: {
+  pathname?: string;
+  sizeBytes?: number;
+  type?: string;
+  replacedAssetId?: string;
+} = {}) =>
   POST(
     new Request(new URL(adminRoutes.mediaUpload(), MOCK_PLATFORM_ORIGIN), {
       method: HTTP_METHOD.POST,
@@ -64,6 +75,7 @@ const requestToken = ({
           clientPayload: serializeMediaUploadPayload({
             tenantId: MOCK_TENANT_ID,
             sizeBytes,
+            replacedAssetId,
           }),
         },
       }),
@@ -182,5 +194,37 @@ describe(POST, () => {
     const response = await requestToken();
 
     expect(response.status).toBe(HTTP_STATUS.SERVICE_UNAVAILABLE);
+  });
+  describe('for a replacement', () => {
+    const replaced = mockContentAssetRow(MOCK_TENANT_ID, { sizeBytes: 2 });
+
+    it('counts the storage as if the old file were gone', async () => {
+      getContentAssetMock.mockResolvedValueOnce(replaced);
+      sumStorageBytesMock.mockResolvedValueOnce(mediaStorageBytes);
+
+      const response = await requestToken({
+        sizeBytes: 2,
+        replacedAssetId: replaced.id,
+      });
+
+      expect(response.status).toBe(HTTP_STATUS.OK);
+      expect(getContentAssetMock).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        replaced.id,
+      );
+    });
+
+    it('refuses an image that is gone', async () => {
+      getContentAssetMock.mockResolvedValueOnce(undefined);
+
+      const response = await requestToken({ replacedAssetId: replaced.id });
+
+      expect(response.status).toBe(HTTP_STATUS.BAD_REQUEST);
+      await expect(response.json()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.UPLOAD_NOT_OURS,
+      });
+      expect(handleUpload).not.toHaveBeenCalled();
+    });
   });
 });

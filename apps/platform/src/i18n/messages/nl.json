@@ -3320,6 +3320,11 @@
       "usedOn": "Gebruikt op",
       "notUsedYet": "Nog niet gebruikt.",
       "deleteTitle": "\"{filename}\" verwijderen?",
+      "replace": "Vervangen",
+      "replaced": "Afbeelding vervangen.",
+      "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
+      "replaceInProgress": "Er wordt een nieuw bestand geüpload.",
+      "uploadingStatus": "Uploaden…",
       "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
@@ -3395,6 +3400,11 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "aside": {
+            "name": "Kader",
+            "hint": "Een notitie los van de tekst",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
@@ -3990,7 +4000,25 @@
       "title": "Codeblok"
     },
     "aside": {
-      "title": "Kader"
+      "title": "Kader",
+      "fields": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies de soort die bij de notitie past: een tip voor een handige snelkoppeling, een opmerking voor iets wat de moeite waard is om te weten, een waarschuwing voor iets wat mis kan gaan, waarom niet voor een optie waar je bewust niet voor koos, een uitweiding voor een zijpad, en context voor achtergrond die de lezer misschien nodig heeft.",
+          "options": {
+            "WHY_NOT": "Waarom niet X",
+            "DIGRESSION": "Uitweiding",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Opmerking",
+            "WARNING": "Waarschuwing"
+          }
+        },
+        "body": {
+          "label": "Tekst",
+          "help": "De inhoud van het kader."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookielijst"

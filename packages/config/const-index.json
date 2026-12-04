@@ -5462,6 +5462,14 @@
         "file": "apps/platform/src/constants/avatar.ts"
       }
     ],
+    "DASHBOARD": [
+      {
+        "ref": "ICONS.DASHBOARD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",
@@ -13163,6 +13171,14 @@
     "media.upload_recorded": [
       {
         "ref": "MEDIA_LOG.UPLOAD_RECORDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.file_replaced": [
+      {
+        "ref": "MEDIA_LOG.FILE_REPLACED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
