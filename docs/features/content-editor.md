@@ -1519,6 +1519,17 @@ on the site is left in place. Its steps are in `e2e/helpers/rich-text.ts`,
 `people.ts`, `faq.ts` and `links.ts`, and the linked text in the field carries
 the `RICH_TEXT_LINK_TEST_ID` test id.
 
+The flow spec `apps/platform/e2e/post-editor.spec.ts`, run the same way,
+writes a post as the owner: New post, a title, an introduction and a line of
+body, the first author and topic the pickers offer, and "Send to subscribers"
+switched off so a run emails no one, until "Draft saved". Publish shows
+"Published." and Published in Posts, and the site's blog index, reloaded for up
+to a minute, shows the title. A second post dated the next day shows Schedule,
+becomes Scheduled in Posts and is absent from the blog index. Each test deletes
+its post for good when it ends, so runs repeat. Its steps are in
+`e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
+and sign-up specs is `e2e/helpers/public-site.ts`.
+
 ## Related
 
 - [Embedded Studio](embedded-studio.md) — what a Sanity site has instead.

@@ -2,13 +2,12 @@ import { expect } from '@playwright/test';
 
 import { openLookRow, saveLook } from './helpers/look';
 import { messages } from './helpers/messages';
+import { expectSiteToShow } from './helpers/public-site';
 import { qaScratchOwner, qaSiteUrl } from './helpers/qa-env';
 import { openSidebarPage, test } from './helpers/test';
 import { startsWith } from './helpers/text-match';
 
 const { lookForm: LOOK_FORM } = messages;
-
-const SITE_REVALIDATION_TIMEOUT_MS = 30_000;
 
 test('a saved brand name reaches the site header', async ({
   page,
@@ -29,11 +28,9 @@ test('a saved brand name reaches the site header', async ({
     await brandNameInput.fill(brandName);
     await saveLook(page);
 
-    const site = await context.newPage();
-    await expect(async () => {
-      await site.goto(qaSiteUrl(owner.domain));
-      await expect(site.getByRole('banner')).toContainText(brandName);
-    }).toPass({ timeout: SITE_REVALIDATION_TIMEOUT_MS });
+    await expectSiteToShow(context, qaSiteUrl(owner.domain), (site) =>
+      expect(site.getByRole('banner')).toContainText(brandName),
+    );
   } finally {
     if ((await brandNameInput.inputValue()) !== savedBrandName) {
       await brandNameInput.fill(savedBrandName);
