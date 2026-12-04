@@ -2,7 +2,7 @@ import type { TNewContentDocumentResult } from '@platform/server/content/content
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TRevertContent } from '@platform/server/content/revert-content-result';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-result';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
 import type { TCurrency } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';

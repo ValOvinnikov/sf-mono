@@ -44,7 +44,7 @@ export const ContentDocumentCard = ({
         <ContentField
           key={name}
           path={[name]}
-          notes={notes}
+          copy={{ notes }}
           titleId={isTitlingItsOnlyField ? titleId : undefined}
           after={afterField?.[name]}
         />

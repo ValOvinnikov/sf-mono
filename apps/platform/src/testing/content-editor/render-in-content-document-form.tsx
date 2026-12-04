@@ -7,7 +7,7 @@ import {
   ContentLanguageProvider,
   type TContentLanguageState,
 } from '@platform/context/content-language-provider';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-result';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
   mockPublishContent,
   mockSaveContentDraft,

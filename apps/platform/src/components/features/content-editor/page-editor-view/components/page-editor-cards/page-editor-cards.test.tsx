@@ -10,7 +10,7 @@ import {
   CONTENT_SAVE_STATUS_TEST_ID,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
-import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-result';
+import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
 import {
   MOCK_DRAFT_SAVED,
   mockSaveContentDraft,

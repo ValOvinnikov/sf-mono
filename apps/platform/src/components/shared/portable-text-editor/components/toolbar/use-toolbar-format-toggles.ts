@@ -22,7 +22,7 @@ type TToolbarFormatToggleSource = {
   decorators: readonly TToolbarDecorator[];
   lists: readonly TToolbarList[];
   isLongForm: boolean;
-  isPhoneLayout: boolean;
+  isCompact: boolean;
 };
 
 const isInMoreMenu = ({ isInMoreMenu }: TToolbarToggle) => isInMoreMenu;
@@ -31,7 +31,7 @@ export const useToolbarFormatToggles = ({
   decorators,
   lists,
   isLongForm,
-  isPhoneLayout,
+  isCompact,
 }: TToolbarFormatToggleSource) => {
   const t = useTranslations('portableTextEditorToolbar');
   const { toggleDecorator, toggleListItem } = useToolbarCommands();
@@ -51,18 +51,18 @@ export const useToolbarFormatToggles = ({
     shortcutKey: 'shortcutKey' in entry ? entry.shortcutKey : undefined,
     isActive: activeDecorators.includes(entry.decorator),
     isInMoreMenu:
-      entry.isInMoreMenu || (isPhoneLayout && entry.isInPhoneMoreMenu),
+      entry.isInMoreMenu || (isCompact && entry.isInCompactMoreMenu),
     onToggle: () => toggleDecorator(entry.decorator),
   }));
   const listToggles = lists.map((entry): TToolbarToggle => {
-    const isInMore =
-      isPhoneLayout || (isLongForm && entry.isInLongFormMoreMenu);
+    const isInMore = isCompact || (isLongForm && entry.isInLongFormMoreMenu);
 
     return {
       key: entry.listItem,
       label: t(
         isLongForm && !isInMore ? entry.longFormRowLabelKey : entry.labelKey,
       ),
+      icon: entry.icon,
       isActive: activeLists.includes(entry.listItem),
       isInMoreMenu: isInMore,
       onToggle: () => toggleListItem(entry.listItem),

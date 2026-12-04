@@ -5,8 +5,6 @@ import type {
   TOutcome,
 } from '@shinefold/config';
 
-import type { TSaveContentDraftInput } from './save-content-draft-input';
-
 type TSaveContentDraftFailure = Exclude<
   TActionResult<
     typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
@@ -24,7 +22,3 @@ export type TSaveContentDraftResult =
       matchesPublished: boolean;
     }
   | TSaveContentDraftFailure;
-
-export type TSaveContentDraft = (
-  input: TSaveContentDraftInput,
-) => Promise<TSaveContentDraftResult>;

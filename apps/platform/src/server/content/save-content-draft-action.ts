@@ -30,6 +30,12 @@ import type { TSaveContentDraftResult } from './save-content-draft-result';
 import { settleSavedDraft } from './settle-saved-draft';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
+export type { TSaveContentDraftResult };
+
+export type TSaveContentDraft = (
+  input: TSaveContentDraftInput,
+) => Promise<TSaveContentDraftResult>;
+
 export const saveContentDraftAction = async (
   tenantId: string,
   section: TEditableContentSection,
