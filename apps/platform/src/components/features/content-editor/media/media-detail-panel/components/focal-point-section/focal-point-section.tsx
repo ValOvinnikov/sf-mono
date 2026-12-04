@@ -3,10 +3,9 @@
 import { FocalPointControl } from '@platform/components/features/content-editor/fields/focal-point-control';
 import { useAssetAutosaveContext } from '@platform/components/features/content-editor/media/media-detail-panel/asset-autosave-provider';
 import { FormField } from '@platform/components/shared/form-field';
+import { MEDIA_ASSET_CHANGE } from '@platform/constants/media';
 import type { TMediaImageDetails } from '@platform/server/content/media/media-library-shapes';
-import type { TMaybeUndefined } from '@shinefold/config/types';
-import type { TFocalPoint } from '@shinefold/db/queries/content-assets';
-import { isNull } from '@shinefold/utils/primitives';
+import { mediaFocalPoint } from '@platform/utils/media-focal-point/media-focal-point';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -21,10 +20,7 @@ export const FocalPointSection = ({
 }: TFocalPointSectionProps) => {
   const t = useTranslations('contentEditor.focalPoint');
   const { noteChange } = useAssetAutosaveContext();
-  const { focalX, focalY } = image;
-  const [focalPoint, setFocalPoint] = useState<TMaybeUndefined<TFocalPoint>>(
-    isNull(focalX) || isNull(focalY) ? undefined : { x: focalX, y: focalY },
-  );
+  const [focalPoint, setFocalPoint] = useState(() => mediaFocalPoint(image));
 
   return (
     <FormField
@@ -37,7 +33,7 @@ export const FocalPointSection = ({
         focalPoint={focalPoint}
         onChange={(point) => {
           setFocalPoint(point);
-          noteChange(point);
+          noteChange(MEDIA_ASSET_CHANGE.FOCAL_POINT, point);
         }}
         isReadOnly={isReadOnly}
       />

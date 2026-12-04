@@ -19,15 +19,19 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import {
   hasArrayGotMultipleItems,
   hasLength,
+  isString,
 } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { isDefined } from 'remeda';
 
 export type TContentFieldProps = {
   path: TContentPath;
   isUnderItsSwitch?: boolean;
   group?: TGroupHeading;
   hint?: string;
+  notes?: Readonly<Record<string, string>>;
   lockReason?: TMaybeUndefined<string>;
+  titleId?: string;
 };
 
 export const ContentField = ({
@@ -35,7 +39,9 @@ export const ContentField = ({
   isUnderItsSwitch = false,
   group,
   hint,
+  notes,
   lockReason: callerLockReason,
+  titleId,
 }: TContentFieldProps) => {
   const state = useContentField(path);
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
@@ -72,10 +78,16 @@ export const ContentField = ({
           copy={copy}
           lockReason={lockReason}
           onLeave={leave}
+          titleId={titleId}
           isNested={hasArrayGotMultipleItems(path)}
         >
           {fields.map(({ name }) => (
-            <ContentField key={name} path={[...path, name]} group={heading} />
+            <ContentField
+              key={name}
+              path={[...path, name]}
+              group={heading}
+              notes={notes}
+            />
           ))}
         </ContentFieldGroup>
       </div>
@@ -83,6 +95,12 @@ export const ContentField = ({
   }
 
   const KindComponent = FIELD_KIND_COMPONENTS[kind];
+  const fieldName = path.at(-1);
+  const note = isString(fieldName) ? notes?.[fieldName] : undefined;
+  const ownHint = hint ?? copy.hint;
+  const fieldHint = note
+    ? [ownHint, note].filter(isDefined).join(' ')
+    : ownHint;
 
   return (
     <div id={revealId} onBlur={leave}>
@@ -93,7 +111,7 @@ export const ContentField = ({
         onChange={setValue}
         copy={{
           ...copy,
-          hint: hint ?? copy.hint,
+          hint: fieldHint,
           isLabelHidden: isFieldLabelHidden(copy.label, group),
         }}
         access={{ isReadOnly, lockReason, describedBy: readOnlyNoticeId }}

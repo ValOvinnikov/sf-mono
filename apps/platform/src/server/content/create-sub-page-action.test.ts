@@ -1,6 +1,7 @@
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { arrangeNewDocumentSave } from '@platform/testing/content-editor/arrange-new-document-save';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
@@ -20,7 +21,6 @@ import {
 } from '@shinefold/config/content-model';
 import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { queries } from '@shinefold/db';
-import { okResult } from '@shinefold/utils';
 
 import { loadAddedPageForest } from './added-page-forest';
 import { createSubPageAction } from './create-sub-page-action';
@@ -52,12 +52,8 @@ const saveDraft = vi.mocked(queries.contentDocuments.saveContentDocumentDraft);
 
 describe(createSubPageAction, () => {
   beforeEach(() => {
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue(
-      MOCK_NEW_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
-    );
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    arrangeNewDocumentSave(CONTEXT);
     vi.mocked(loadAddedPageForest).mockResolvedValue([MOCK_PARENT, MOCK_TOP]);
-    saveDraft.mockResolvedValue(okResult({ revision: 1 }));
   });
 
   it('saves a new page under the parent in its language, ranked last', async () => {

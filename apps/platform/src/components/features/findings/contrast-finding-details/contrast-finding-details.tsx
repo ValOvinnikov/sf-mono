@@ -52,8 +52,7 @@ export const ContrastFindingDetails = ({
         </ExternalLinkButton>
         <LinkButton
           href={adminRoutes.releases()}
-          variant={BUTTON_VARIANT.SECONDARY}
-          size={SIZE.SM}
+          buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
         >
           {t('openReleases')}
         </LinkButton>

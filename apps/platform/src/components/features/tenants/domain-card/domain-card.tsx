@@ -41,8 +41,8 @@ export const DomainCard = ({
         actions={
           <LinkButton
             href={dnsHref}
-            variant={BUTTON_VARIANT.GHOST}
-            size={SIZE.SM}
+            buttonStyle={{ variant: BUTTON_VARIANT.GHOST, size: SIZE.SM }}
+
             hasArrow={true}
           >
             {t('dnsLinkButton')}

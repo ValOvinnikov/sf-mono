@@ -35,6 +35,7 @@ const setup = async () => {
   renderInContentDocumentForm(
     <PageEditorView
       templateSections={undefined}
+      hasTemplateHero={false}
       moduleUses={{}}
       siteColorMode={COLOR_MODE.READER}
       inPlaceActions={mockInPlaceActions()}

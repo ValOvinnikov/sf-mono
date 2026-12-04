@@ -1,8 +1,18 @@
 import { MEDIA_TYPE } from '@shinefold/config/constants';
-import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
+import type {
+  TMaybeNull,
+  TMaybeUndefined,
+  TPartialByLocale,
+} from '@shinefold/config/types';
 import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset/get-content-asset';
 import type { TMediaContentAsset } from '@shinefold/db/queries/content-assets/list-content-assets-page/list-content-assets-page';
 import { isNull } from '@shinefold/utils/primitives';
+import { omit } from 'remeda';
+
+type TMediaImageDimensions = {
+  width: number;
+  height: number;
+};
 
 export type TMediaTile = {
   id: string;
@@ -12,16 +22,12 @@ export type TMediaTile = {
   blurPlaceholder: TMaybeNull<string>;
   focalX: TMaybeNull<number>;
   focalY: TMaybeNull<number>;
-};
-
-type TMediaImageDimensions = {
-  width: number;
-  height: number;
+  dimensions: TMaybeUndefined<TMediaImageDimensions>;
+  sizeBytes: number;
+  altText: TPartialByLocale<string>;
 };
 
 export type TMediaImageDetails = Omit<TMediaTile, 'blurPlaceholder'> & {
-  dimensions: TMaybeUndefined<TMediaImageDimensions>;
-  sizeBytes: number;
   createdAt: Date;
   createdByName: TMaybeUndefined<string>;
 };
@@ -51,6 +57,10 @@ export const toMediaTile = ({
   blurPlaceholder,
   focalX,
   focalY,
+  width,
+  height,
+  sizeBytes,
+  altText,
 }: TMediaContentAsset): TMediaTile => ({
   id,
   url,
@@ -59,29 +69,15 @@ export const toMediaTile = ({
   blurPlaceholder,
   focalX,
   focalY,
-});
-
-export const toMediaImageDetails = ({
-  id,
-  url,
-  mediaType,
-  originalFilename,
-  focalX,
-  focalY,
-  width,
-  height,
-  sizeBytes,
-  createdAt,
-  createdByName,
-}: TContentAssetDetails): TMediaImageDetails => ({
-  id,
-  url,
-  filename: originalFilename,
-  isSvg: mediaType === MEDIA_TYPE.SVG,
-  focalX,
-  focalY,
   dimensions: isNull(width) || isNull(height) ? undefined : { width, height },
   sizeBytes,
-  createdAt,
-  createdByName,
+  altText: altText ?? {},
+});
+
+export const toMediaImageDetails = (
+  asset: TContentAssetDetails,
+): TMediaImageDetails => ({
+  ...omit(toMediaTile(asset), ['blurPlaceholder']),
+  createdAt: asset.createdAt,
+  createdByName: asset.createdByName,
 });

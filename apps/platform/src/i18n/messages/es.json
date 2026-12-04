@@ -38,6 +38,7 @@
     "subscribers": "Suscriptores",
     "contentMore": "Más contenido",
     "contentEditor": "Editar contenido",
+    "contentGuide": "Guía",
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
@@ -3331,6 +3332,16 @@
       "roleDescription": "punto focal",
       "valueText": "{x} % desde la izquierda, {y} % desde arriba"
     },
+    "altText": {
+      "label": "Texto alternativo",
+      "labelInLanguage": "Texto alternativo · {language}",
+      "hint": "Describe la imagen para quienes no pueden verla. Se copia en cada nuevo uso.",
+      "notTranslated": "{language}: aún sin traducir",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "El texto alternativo tiene como máximo 250 caracteres.",
+      "editLanguage": "Editar el texto alternativo en {language}",
+      "tooLongInLanguage": "El texto alternativo en {language} tiene como máximo 250 caracteres."
+    },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
     "richText": {
       "link": {
@@ -3415,7 +3426,33 @@
         "reloadFailed": "Cambios descartados, pero la página no se pudo recargar. Actualízala para ver lo que ven los lectores."
       }
     },
-    "openPreview": "Abrir vista previa"
+    "openPreview": "Abrir vista previa",
+    "imageField": {
+      "choose": "Elegir",
+      "replace": "Reemplazar",
+      "focalPoint": "Punto focal",
+      "remove": "Quitar",
+      "chooseNamed": "Elegir {field}",
+      "replaceNamed": "Reemplazar {field}",
+      "focalPointNamed": "Punto focal de {field}",
+      "removeNamed": "Quitar {field}",
+      "deleted": "Esta imagen se eliminó de Multimedia. Elige otra o quítala.",
+      "noImage": "No hay ninguna imagen elegida.",
+      "focalPointTitle": "Punto focal para este uso",
+      "useImageFocalPoint": "Usar el punto focal de la imagen",
+      "done": "Listo",
+      "loadFailed": "No se pudo cargar esta imagen.",
+      "retry": "Reintentar"
+    },
+    "mediaPicker": {
+      "title": "Elegir una imagen",
+      "cancel": "Cancelar",
+      "choose": "Elegir",
+      "loading": "Cargando imágenes…",
+      "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3525,10 +3562,6 @@
     "restoreFailed": "No se pudo restaurar. Inténtalo de nuevo."
   },
   "contentDocumentForm": {
-    "show": "Mostrar",
-    "hide": "Ocultar",
-    "showSection": "Mostrar {title}",
-    "hideSection": "Ocultar {title}",
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
@@ -3562,10 +3595,14 @@
   },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
+    "pageCard": "Página",
+    "titleHint": "El nombre de esta página en tu lista de páginas. Los lectores nunca lo ven.",
+    "headingCoveredByHero": "La plantilla de esta página tiene una cabecera, así que los lectores ven eso en lugar de este encabezado.",
     "sections": "Secciones de esta página",
-    "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
-    "details": "Detalles de la página",
-    "searchAndSharing": "Búsqueda y compartir"
+    "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
+    "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
+    "searchAndSharing": "SEO y redes sociales"
   },
   "contentPreview": {
     "paneHeading": "Vista previa · borrador",
@@ -3979,7 +4016,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4033,7 +4070,7 @@
           "label": "Mostrar la navegación de la sección en esta página"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4110,7 +4147,7 @@
           "help": "El breve resumen que los lectores abren desde la página de la entrada."
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4140,7 +4177,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4176,7 +4213,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4206,7 +4243,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         },
         "taxonomyList": {
           "label": "Lista de taxonomía"
@@ -4245,7 +4282,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4275,7 +4312,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         },
         "taxonomyList": {
           "label": "Lista de taxonomía"
@@ -4308,7 +4345,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4345,7 +4382,7 @@
           "label": "Contenido"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4375,7 +4412,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4413,7 +4450,7 @@
           "label": "Contenido"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4440,7 +4477,7 @@
           "label": "Contenido"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4477,34 +4514,34 @@
       }
     },
     "seo": {
-      "title": "Búsqueda y compartir",
+      "title": "SEO y redes sociales",
       "fields": {
         "metaTitle": {
-          "label": "Título en buscadores",
+          "label": "Título Meta",
           "help": "El título que aparece en los resultados de búsqueda y las pestañas del navegador."
         },
         "metaDescription": {
-          "label": "Descripción en buscadores",
+          "label": "Descripción Meta",
           "help": "El resumen bajo el título en los resultados de búsqueda. Intenta escribir una o dos frases."
         },
         "openGraph": {
-          "label": "Vista previa al compartir"
+          "label": "Compartir en redes sociales (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Vista previa al compartir",
+      "title": "Compartir en redes sociales (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Título al compartir",
+          "label": "Título para redes sociales",
           "help": "El título que aparece al compartir la página en redes sociales."
         },
         "ogDescription": {
-          "label": "Descripción al compartir",
+          "label": "Descripción para redes sociales",
           "help": "La descripción que aparece al compartir la página en redes sociales."
         },
         "ogImage": {
-          "label": "Imagen al compartir",
+          "label": "Imagen para redes sociales",
           "help": "La imagen que aparece al compartir la página. Lo ideal es 1200×630 px."
         }
       }
@@ -6538,6 +6575,15 @@
           "label": "Texto"
         }
       }
+    },
+    "imageWithAlt": {
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6620,6 +6666,16 @@
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
     "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
   },
+  "guide": {
+    "sidebar": "Barra lateral",
+    "openGuide": "Abrir guía",
+    "openGuideAriaLabel": "Abrir guía {title}",
+    "editPage": "Editar página",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",
+    "topOf": "Esta página es la principal de {title}.",
+    "partOf": "Esta página forma parte de {title}."
+  },
   "postEditor": {
     "editPost": "Editar entrada",
     "tabsLabel": "Entrada o detalles",
@@ -6631,7 +6687,7 @@
     "preview": "Vista previa",
     "publishing": "Publicación",
     "organise": "Organizar",
-    "searchAndSharing": "Búsqueda y compartir",
+    "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
     "summary": {
       "title": "Resumen",

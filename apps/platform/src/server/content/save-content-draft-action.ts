@@ -23,6 +23,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
 import { changedElsewhereValues } from './changed-elsewhere-values';
+import { makesNestedGuide } from './makes-nested-guide';
 import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
@@ -84,6 +85,9 @@ export const saveContentDraftAction = async (
     }
     if (await isStoredAutomaticRedirect(tenant.id, section, documentId)) {
       return refuse(CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY);
+    }
+    if (await makesNestedGuide(tenant.id, stored.document, document)) {
+      return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NESTED_GUIDE);
     }
 
     const saved = await queries.contentDocuments.saveContentDocumentDraft(

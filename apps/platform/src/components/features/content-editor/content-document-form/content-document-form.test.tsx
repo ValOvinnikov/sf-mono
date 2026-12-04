@@ -14,12 +14,14 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, within } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentDocumentForm } from './content-document-form';
 import { ContentField } from './content-field/content-field';
 
 const { link: linkCopy } = messages.contentModel;
+const tImageField = makeEnTranslator('contentEditor.imageField');
 const { REQUIRED: REQUIRED_MESSAGE } = messages.contentModel.rules;
 const MOCK_TITLE_PATH = ['title'];
 const TITLE_NAME = { name: linkCopy.fields.title.label };
@@ -100,12 +102,14 @@ describe(`<${ContentDocumentForm.name}/>`, () => {
       });
     });
 
-    it('locks the fields it cannot edit yet', () => {
-      const lockedNotes = screen.getAllByText(
-        messages.contentDocumentForm.comingSoon,
-      );
+    it('offers to choose an image for the person', () => {
+      const choose = screen.getByRole('button', {
+        name: tImageField('chooseNamed', {
+          field: messages.contentModel.person.fields.image.label,
+        }),
+      });
 
-      expect(lockedNotes).toHaveLength(1);
+      expect(choose).toBeVisible();
     });
 
     it('edits a person’s bio as rich text', () => {

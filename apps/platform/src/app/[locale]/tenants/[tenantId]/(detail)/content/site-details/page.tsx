@@ -28,12 +28,15 @@ export default async function TenantSiteDetailsPage({
   ]);
   const context = await requireContentEditor(tenantId);
 
+  const listPath = adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE);
+
   return ContentEditorPage({
     context,
     language,
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
-    listHref: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
+    listPath,
+    listHref: listPath,
     previewHref: adminRoutes.tenantDraftPreview(
       tenantId,
       SITE_DETAILS_DOCUMENT_ID,

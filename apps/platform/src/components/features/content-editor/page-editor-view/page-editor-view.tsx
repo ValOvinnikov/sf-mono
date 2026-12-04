@@ -1,6 +1,9 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  useContentDocumentForm,
+  useEditorDraftSave,
+} from '@platform/components/features/content-editor/content-document-form';
 import { ContentPreviewPane } from '@platform/components/features/content-editor/content-preview-pane';
 import {
   InPlaceDocumentsContext,
@@ -20,19 +23,30 @@ import { type ReactNode, useState } from 'react';
 import { PageEditorCards } from './components/page-editor-cards/page-editor-cards';
 
 type TPageEditorViewProps = {
+  guideCard?: ReactNode;
   templateSections: ReactNode;
+  hasTemplateHero: boolean;
   moduleUses: Record<string, number>;
   siteColorMode: TColorMode;
   inPlaceActions: TInPlaceDocumentActions;
 };
 
 export const PageEditorView = ({
+  guideCard,
   templateSections,
+  hasTemplateHero,
   moduleUses,
   siteColorMode,
   inPlaceActions,
 }: TPageEditorViewProps) => {
-  const { document, language } = useContentDocumentForm();
+  const {
+    document,
+    language,
+    references: { tenantId },
+  } = useContentDocumentForm();
+  const {
+    combined: { savedAt },
+  } = useEditorDraftSave();
   const pageTitle = useContentDocumentTitle(document, language);
   const tabs = useViewTabs();
   const [focusedModuleId, setFocusedModuleId] =
@@ -44,13 +58,21 @@ export const PageEditorView = ({
         <ModuleSectionFocusContext value={setFocusedModuleId}>
           <ViewSplit
             tabs={tabs}
-            edit={<PageEditorCards templateSections={templateSections} />}
+            edit={
+              <PageEditorCards
+                guideCard={guideCard}
+                templateSections={templateSections}
+                hasTemplateHero={hasTemplateHero}
+              />
+            }
             preview={
               <ContentPreviewPane
+                tenantId={tenantId}
                 documentId={document._id}
                 pageTitle={pageTitle}
                 siteColorMode={siteColorMode}
                 focusedModuleId={focusedModuleId}
+                savedAt={savedAt}
               />
             }
             isPreviewSticky={true}

@@ -12,6 +12,8 @@ import {
   DATA_REQUEST_MATCH_COLUMN,
   type TDataRequestMatchColumn,
 } from '@platform/constants/data-request';
+import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import type { TDataRequestMatch } from '@platform/server/data-requests/to-data-request-matches';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { useLocale, useTranslations } from 'next-intl';
@@ -68,6 +70,7 @@ export const DataRequestMatchesTable = ({
         items={pageRows}
         emptyMessage={t('noResults')}
         ariaLabel={t('regionLabel')}
+        isStacked={true}
         columns={Object.values(DATA_REQUEST_MATCH_COLUMN).map((column) => ({
           key: column,
           label: t(COLUMN_LABEL_KEYS[column]),
@@ -75,23 +78,27 @@ export const DataRequestMatchesTable = ({
             direction: sort.column === column ? sort.direction : undefined,
             onSort: () => sortBy(column),
           },
+          phoneRole:
+            column === DATA_REQUEST_MATCH_COLUMN.EMAIL
+              ? DATA_TABLE_PHONE_ROLE.TITLE
+              : DATA_TABLE_PHONE_ROLE.DETAIL,
         }))}
         renderRow={({ key, kind, siteName, email, recordedAt }) => (
           <DataTableShell.Row key={key}>
-            <DataTableShell.Cell>
+            <DataTableShell.Cell column={DATA_REQUEST_MATCH_COLUMN.KIND}>
               <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
                 {tKind(kind)}
               </StatusBadge>
             </DataTableShell.Cell>
-            <DataTableShell.Cell>
+            <DataTableShell.Cell column={DATA_REQUEST_MATCH_COLUMN.SITE}>
               {siteName ?? (
                 <span className={secondary()}>{t('platformWide')}</span>
               )}
             </DataTableShell.Cell>
-            <DataTableShell.Cell>
+            <DataTableShell.Cell column={DATA_REQUEST_MATCH_COLUMN.EMAIL}>
               {email ?? <span className={secondary()}>{t('emailHashed')}</span>}
             </DataTableShell.Cell>
-            <DataTableShell.Cell>
+            <DataTableShell.Cell column={DATA_REQUEST_MATCH_COLUMN.RECORDED}>
               {recordedAt ? (
                 <time dateTime={recordedAt.toISOString()}>
                   {formatDate(recordedAt, locale)}
@@ -106,7 +113,11 @@ export const DataRequestMatchesTable = ({
         <DataTableShell.Toolbar>
           <div className={searchField()}>
             <FormField label={t('searchLabel')}>
-              <TextInput type="search" value={query} onChange={changeQuery} />
+              <TextInput
+                type={TEXT_INPUT_TYPE.SEARCH}
+                value={query}
+                onChange={changeQuery}
+              />
             </FormField>
           </div>
           <div className={kindField()}>

@@ -70,7 +70,7 @@ export const AddedPageGroup = ({
             depth={depth}
             position={{ index, total: rows.length }}
           >
-            {hasArrayGotItems(row.children) && (
+            {!row.isGuide && hasArrayGotItems(row.children) && (
               <AddedPageGroup
                 parentId={row.id}
                 rows={row.children}

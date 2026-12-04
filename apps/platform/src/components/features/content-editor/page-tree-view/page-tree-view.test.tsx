@@ -1,3 +1,4 @@
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
@@ -5,6 +6,8 @@ import { MOCK_TOPIC_TITLE } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_ADDED_PAGE_TITLE,
+  MOCK_GUIDE_PAGE_TITLE,
+  MOCK_PAGE_TREE_PATH,
   MOCK_SECOND_ADDED_PAGE_TITLE,
   mockPageHref,
   mockPageTreeRow,
@@ -14,6 +17,7 @@ import { customRender, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { loadDocument } from '@platform/utils/load-document/load-document';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
@@ -32,6 +36,7 @@ vi.mock('@platform/server/content/move-page-action');
 vi.mock('@platform/server/content/reorder-section-pages-action');
 
 const t = makeEnTranslator('pageTree');
+const tGuide = makeEnTranslator('guide');
 const tRows = makeEnTranslator('sortableRows');
 const tEditor = makeEnTranslator('contentEditor');
 const tList = makeEnTranslator('contentList');
@@ -45,9 +50,15 @@ const MOCK_TOPIC_INDEX = mockPageTreeRow({
   children: [MOCK_TOPIC],
 });
 const MOCK_COOKIES = mockPageTreeRow({ type: 'page_cookieStatement' });
-const MOCK_ABOUT = mockPageTreeRow({
-  title: MOCK_ADDED_PAGE_TITLE,
+const MOCK_ABOUT = mockPageTreeRow({ title: MOCK_ADDED_PAGE_TITLE });
+const MOCK_GUIDE_CHAPTER = mockPageTreeRow({
+  status: CONTENT_DOCUMENT_STATUS.DRAFT,
+  children: [mockPageTreeRow()],
+});
+const MOCK_GUIDE = mockPageTreeRow({
+  title: MOCK_GUIDE_PAGE_TITLE,
   isGuide: true,
+  children: [MOCK_GUIDE_CHAPTER],
 });
 const MOCK_CONTACT = mockPageTreeRow({ title: MOCK_SECOND_ADDED_PAGE_TITLE });
 const MOCK_TOPICS_TITLE = t('fixedTitles.page_topicIndex');
@@ -104,13 +115,11 @@ describe(`<${PageTreeView.name}/>`, () => {
       const addedGroup = screen.getByText(t('groups.ADDED'));
       const legalGroup = screen.getByText(t('groups.LEGAL'));
       const lockedBadge = screen.getByText(t('locked'));
-      const guideBadge = screen.getByText(t('guide'));
 
       expect(topicsLink).toBeVisible();
       expect(addedGroup).toBeVisible();
       expect(legalGroup).toBeVisible();
       expect(lockedBadge).toBeVisible();
-      expect(guideBadge).toBeVisible();
     });
 
     it('expands an index to show its child pages', async () => {
@@ -221,6 +230,38 @@ describe(`<${PageTreeView.name}/>`, () => {
 
     expect(grip).not.toBeInTheDocument();
     expect(newPage).not.toBeInTheDocument();
+  });
+
+  describe('with a guide', () => {
+    const MOCK_GUIDE_HREF = guideHref(MOCK_PAGE_TREE_PATH, MOCK_GUIDE.id);
+
+    beforeEach(() => {
+      setup({ tree: { site: [], added: [MOCK_GUIDE], legal: [] } });
+    });
+
+    it('is one Changed row with its badge and page count', () => {
+      const badge = screen.getByText(t('guide'));
+      const count = screen.getByText(tGuide('pageCount', { count: 2 }));
+      const changed = screen.getByText(tEditor('status.CHANGED'));
+      const toggle = screen.queryByRole('button', {
+        name: t('showChildren', { title: MOCK_GUIDE_PAGE_TITLE }),
+      });
+
+      expect(badge).toBeVisible();
+      expect(count).toBeVisible();
+      expect(changed).toBeVisible();
+      expect(toggle).not.toBeInTheDocument();
+    });
+
+    it('opens the guide from its title and from its named Open guide', () => {
+      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
+      const open = screen.getByRole('link', {
+        name: tGuide('openGuideAriaLabel', { title: MOCK_GUIDE_PAGE_TITLE }),
+      });
+
+      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
+      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    });
   });
 
   it('marks starter pages, and only them, as samples', () => {
