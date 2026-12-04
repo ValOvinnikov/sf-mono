@@ -6872,7 +6872,10 @@
     "addHint": "Enter la añade como borrador. Pega una lista para añadir varias.",
     "newPageIn": "Nueva página en {title}",
     "newChapter": "Nuevo capítulo",
-    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez."
+    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez.",
+    "moveToChapter": "Mover al capítulo…",
+    "moveToChapterLabel": "Capítulos a los que mover {title}",
+    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos."
   },
   "postEditor": {
     "editPost": "Editar entrada",

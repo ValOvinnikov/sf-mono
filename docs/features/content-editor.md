@@ -427,7 +427,13 @@ page's own language).
   to another chapter (Left takes it out to the chapters, Right puts a row
   under the one above) is saved by `movePageAction` and changes its address
   on Publish. A page is never placed under a page, and a chapter never leaves
-  the guide. An archived site shows no grip, moves or add rows. Both actions
+  the guide. A page row (not a chapter or the top page) also has an "Actions
+  for {title}" menu, on phones too, whose "Move to chapter…" lists the
+  guide's other chapters; choosing one moves the page there, last, in one
+  step through the same `movePageAction`, and keeps focus on that page's
+  menu. With no other chapter the item is disabled with "Add another chapter
+  to move pages between them." An archived site shows no grip, moves, menu
+  or add rows. Both actions
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
