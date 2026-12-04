@@ -109,7 +109,7 @@ describe(movePageAction, () => {
     });
   });
 
-  it('drops the parent when moving to the top level', async () => {
+  it('drops the parent and the rank when moving to the top level', async () => {
     await move(null);
 
     expect(saveDraft).toHaveBeenCalledWith(
@@ -118,6 +118,7 @@ describe(movePageAction, () => {
       MOCK_PAGE_REVISION,
       CONTEXT.membership.userId,
     );
+    expect(rankAfterWrite).not.toHaveBeenCalled();
   });
 
   it('refuses a placement the tree does not allow', async () => {

@@ -4,12 +4,13 @@ import {
   reorderPageSiblings,
 } from '@platform/utils/page-tree-edit/page-tree-edit';
 
-const MOCK_FIRST_CHILD = mockPageTreeRow();
+const MOCK_FIRST_CHILD = mockPageTreeRow({ title: 'Beta' });
 const MOCK_SECOND_CHILD = mockPageTreeRow();
 const MOCK_PARENT = mockPageTreeRow({
+  title: 'alpha',
   children: [MOCK_FIRST_CHILD, MOCK_SECOND_CHILD],
 });
-const MOCK_SIBLING = mockPageTreeRow();
+const MOCK_SIBLING = mockPageTreeRow({ title: 'Gamma' });
 const MOCK_FOREST = [MOCK_PARENT, MOCK_SIBLING];
 
 const ids = (rows: readonly { id: string }[]) => rows.map(({ id }) => id);
@@ -53,13 +54,13 @@ describe('movePageUnder', () => {
     });
   });
 
-  it('moves a sub-page to the end of the top level', () => {
+  it('moves a sub-page to its place by title on the top level', () => {
     const forest = movePageUnder(MOCK_FOREST, MOCK_FIRST_CHILD.id, null);
 
     expect(ids(forest)).toEqual([
       MOCK_PARENT.id,
-      MOCK_SIBLING.id,
       MOCK_FIRST_CHILD.id,
+      MOCK_SIBLING.id,
     ]);
     expect(ids(forest[0]?.children ?? [])).toEqual([MOCK_SECOND_CHILD.id]);
   });

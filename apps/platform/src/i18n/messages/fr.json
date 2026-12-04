@@ -6889,7 +6889,7 @@
     "movingHere": "Déplacer ici",
     "showChildren": "Afficher les sous-pages de {title}",
     "hideChildren": "Masquer les sous-pages de {title}",
-    "note": "Accueil, Blog, Sujets, Mots-clés et les pages juridiques existent une fois par langue et ne peuvent être ni ajoutés ni supprimés. Faites glisser une page que vous avez ajoutée pour la réordonner ou la placer sous une autre.",
+    "note": "Accueil, Blog, Sujets, Mots-clés et les pages juridiques existent une fois par langue et ne peuvent être ni ajoutés ni supprimés. Faites glisser une sous-page pour la réordonner ou la placer sous une autre page.",
     "movedUnder": "{title} déplacée sous {parent}.",
     "movedToTopLevel": "{title} déplacée au premier niveau.",
     "moveFailed": "Le déplacement a échoué. Réessayez.",

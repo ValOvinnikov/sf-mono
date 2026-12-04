@@ -29,7 +29,7 @@ export type TPageTreeChangeResult = TActionResult<
 const documentIdSchema = z.string().min(1);
 
 const reorderInputSchema = z.object({
-  parentId: documentIdSchema.nullable(),
+  parentId: documentIdSchema,
   language: z.string().min(1),
   pageIds: z.array(documentIdSchema).min(1),
 });

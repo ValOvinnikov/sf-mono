@@ -42,7 +42,8 @@ export const AddedPageItem = ({
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
   const { tenantId, listPath, isArchived, hasLanguages } = target;
-  const { id, isGuide } = row;
+  const { id, isGuide, parentId } = row;
+  const canMove = !isArchived && Boolean(parentId);
   const shownRow = isGuide ? asGuideRow(row, listPath) : row;
   const { status, href, children: subPages } = shownRow;
   const hasSubPages = hasArrayGotItems(subPages);
@@ -66,11 +67,7 @@ export const AddedPageItem = ({
           detail={detail}
           leading={
             <>
-              {isArchived ? (
-                <PageTreeGripSpacer />
-              ) : (
-                <SortableRowGrip {...grip} />
-              )}
+              {canMove ? <SortableRowGrip {...grip} /> : <PageTreeGripSpacer />}
               <PageTreeToggle
                 title={title}
                 isOpen={isExpanded}
@@ -86,7 +83,9 @@ export const AddedPageItem = ({
           actions={
             !isArchived && (
               <>
-                <SortableRowMoves id={id} title={title} position={position} />
+                {canMove && (
+                  <SortableRowMoves id={id} title={title} position={position} />
+                )}
                 <ContentRowMenu
                   target={{
                     tenantId,
