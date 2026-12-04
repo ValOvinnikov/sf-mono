@@ -1,4 +1,4 @@
-import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
+import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-result';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import type {
   TContentDocument,

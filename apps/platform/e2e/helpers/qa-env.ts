@@ -44,3 +44,6 @@ export const qaPostgresEditor = (): TQaOwner => ({
 });
 
 export const qaSiteUrl = (domain: string) => `https://${domain}/`;
+
+export const qaSitePageUrl = (domain: string, path: string) =>
+  new URL(path, qaSiteUrl(domain)).href;

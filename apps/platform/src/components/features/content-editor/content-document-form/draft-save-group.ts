@@ -4,7 +4,7 @@ import {
 } from '@platform/constants/content-draft-save';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import { latestDate } from '@platform/utils/latest-date/latest-date';
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import type { TMaybeUndefined, TReasonValues } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
 import { sumBy } from 'remeda';
 
@@ -16,13 +16,21 @@ export type TGroupedDraftSave = {
   saveNow: () => Promise<boolean>;
 };
 
+export type TGroupedDocument = {
+  flush: () => Promise<TMaybeUndefined<number>>;
+  settlePublished: (revision: number) => void;
+  noteChangedElsewhere: (values: TReasonValues) => void;
+};
+
 export type TDraftSaveGroup = {
   combined: TGroupedDraftSave;
   statuses: Readonly<Record<string, TContentDocumentStatus>>;
+  documents: Readonly<Record<string, TGroupedDocument>>;
   report: (
     id: string,
     save: TGroupedDraftSave,
     status: TContentDocumentStatus,
+    document: TGroupedDocument,
   ) => void;
   leave: (id: string) => void;
 };

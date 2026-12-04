@@ -8,7 +8,7 @@ import {
 import messages from '@platform/i18n/messages/en.json';
 import type { TCreateContentDocument } from '@platform/server/content/create-content-document-action';
 import type { TLoadContentDraft } from '@platform/server/content/load-content-draft-action';
-import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-action';
+import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-result';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { screen } from '@platform/testing/custom-render';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';

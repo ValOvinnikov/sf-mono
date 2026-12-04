@@ -69,4 +69,26 @@ describe(loadModuleSectionUses, () => {
       [MOCK_MODULE_ID]: 2,
     });
   });
+
+  it('counts a page in several languages once', async () => {
+    const translationGroupId = mockPageId();
+    vi.mocked(
+      queries.contentDocuments.listContentDocumentUses,
+    ).mockResolvedValueOnce({
+      [MOCK_MODULE_ID]: {
+        referrers: [
+          mockPageListRow({ translationGroupId }),
+          mockPageListRow({ translationGroupId }),
+        ],
+        templatePages: [],
+      },
+    });
+    vi.mocked(
+      queries.contentDocuments.listContentDocumentTranslations,
+    ).mockResolvedValueOnce([]);
+
+    expect(await loadModuleSectionUses(MOCK_TENANT_ID, MOCK_PAGE)).toEqual({
+      [MOCK_MODULE_ID]: 1,
+    });
+  });
 });

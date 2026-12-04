@@ -2,17 +2,13 @@
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
-import {
-  CONTENT_PUBLISH_REFUSAL,
-  type TContentPublishRefusal,
-} from '@platform/constants/content-publish';
+import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
@@ -24,8 +20,11 @@ import {
 } from './admit-content-revision-action';
 import { blockingContentProblems } from './blocking-content-problems';
 import { changedElsewhereValues } from './changed-elsewhere-values';
-import type { TPublishContentResult } from './publish-content-result';
-import { revalidateContent } from './revalidate-content';
+import type {
+  TPublishContentRefusal,
+  TPublishContentResult,
+} from './publish-content-result';
+import { revalidatePublished } from './revalidate-published';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 export const publishContentAction = async (
@@ -34,7 +33,7 @@ export const publishContentAction = async (
   documentId: string,
   input: TContentRevisionInput,
 ): Promise<TPublishContentResult> => {
-  const refuse = (reason: TContentPublishRefusal) => {
+  const refuse = (reason: TPublishContentRefusal) => {
     logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REFUSED, {
       tenantId,
       documentId,
@@ -105,15 +104,7 @@ export const publishContentAction = async (
         : refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
     }
 
-    const { before, after } = published.data;
-    await revalidateContent({
-      tenantId: tenant.id,
-      operation: before
-        ? SANITY_WEBHOOK_OPERATION.UPDATE
-        : SANITY_WEBHOOK_OPERATION.CREATE,
-      before: before ?? null,
-      after,
-    });
+    await revalidatePublished(tenant.id, published.data);
 
     return {
       outcome: ACTION_OUTCOME.SUCCESS,

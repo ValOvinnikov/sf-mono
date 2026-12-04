@@ -56,6 +56,7 @@ vi.mock('@shinefold/db', () => ({
       getContentDocument: vi.fn(),
       createContentDocumentTranslation: vi.fn(),
     },
+    contentRules: { getDefaultLanguagePage: vi.fn() },
   },
 }));
 
@@ -66,6 +67,7 @@ const {
   getContentDocument,
   createContentDocumentTranslation: createTranslation,
 } = vi.mocked(queries.contentDocuments);
+const { getDefaultLanguagePage } = vi.mocked(queries.contentRules);
 const MOCK_SOURCE = mockLandingPageDocument({
   [TEMPLATE_FIELD]: mockReference(MOCK_CONTENT_DOCUMENT_ID),
 });
@@ -99,7 +101,7 @@ describe(createTranslationAction, () => {
       arrangeSource(MOCK_SOURCE);
     });
 
-    it('copies the content into the chosen language, minus uncopied fields', async () => {
+    it('copies the content and its template into the chosen language', async () => {
       const result = await translate();
 
       expect(getContentDocument).toHaveBeenCalledExactlyOnceWith(
@@ -107,20 +109,37 @@ describe(createTranslationAction, () => {
         MOCK_CONTENT_DOCUMENT_ID,
         CONTENT_COPY.DRAFT,
       );
+      expect(getDefaultLanguagePage).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT.id,
+        MOCK_SOURCE,
+        MOCK_TENANT.locale,
+      );
       expect(createTranslation).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT.id,
         MOCK_CONTENT_DOCUMENT_ID,
-        {
-          ...omit(MOCK_SOURCE, [TEMPLATE_FIELD]),
-          _id: MOCK_COPY_DOCUMENT_ID,
-          language: NL,
-        },
+        { ...MOCK_SOURCE, _id: MOCK_COPY_DOCUMENT_ID, language: NL },
         MOCK_CONTEXT.membership.userId,
       );
       expect(result).toEqual({
         outcome: ACTION_OUTCOME.SUCCESS,
         id: MOCK_COPY_DOCUMENT_ID,
       });
+    });
+
+    it('gives the new version the template of the default-language page', async () => {
+      const defaultTemplate = mockReference(MOCK_COPY_DOCUMENT_ID);
+      getDefaultLanguagePage.mockResolvedValueOnce(
+        mockLandingPageDocument({ [TEMPLATE_FIELD]: defaultTemplate }),
+      );
+
+      await translate();
+
+      expect(createTranslation).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT.id,
+        MOCK_CONTENT_DOCUMENT_ID,
+        expect.objectContaining({ [TEMPLATE_FIELD]: defaultTemplate }),
+        MOCK_CONTEXT.membership.userId,
+      );
     });
 
     it.each([
@@ -188,6 +207,19 @@ describe(createTranslationAction, () => {
         expect.objectContaining({ tenantId: MOCK_TENANT.id, language: NL }),
       );
     });
+  });
+
+  it('leaves a page without a template without one', async () => {
+    arrangeSource(omit(MOCK_SOURCE, [TEMPLATE_FIELD]));
+
+    await translate();
+
+    expect(createTranslation).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT.id,
+      MOCK_CONTENT_DOCUMENT_ID,
+      expect.not.objectContaining({ [TEMPLATE_FIELD]: expect.anything() }),
+      MOCK_CONTEXT.membership.userId,
+    );
   });
 
   it('refuses on an archived site before reading', async () => {

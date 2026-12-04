@@ -4720,6 +4720,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "PUBLISH_SET_CHOICE.COPY",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
       }
     ],
     "CHECK": [
@@ -11813,6 +11819,30 @@
     "NOTHING_TO_PUBLISH": [
       {
         "ref": "CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "SHARED_CHANGES": [
+      {
+        "ref": "CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "ASK": [
+      {
+        "ref": "PUBLISH_SET_CHOICE.ASK",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "EVERYWHERE": [
+      {
+        "ref": "PUBLISH_SET_CHOICE.EVERYWHERE",
         "scope": "app:platform",
         "from": "@platform/constants/content-publish",
         "file": "apps/platform/src/constants/content-publish.ts"
