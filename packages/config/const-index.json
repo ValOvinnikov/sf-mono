@@ -14026,6 +14026,14 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
+    "missing-translation-note": [
+      {
+        "ref": "PAGE_EDITOR_BOARD_PARITY_NAME.MISSING_TRANSLATION_NOTE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "PRESENT": [
       {
         "ref": "PARITY_PRESENCE.PRESENT",

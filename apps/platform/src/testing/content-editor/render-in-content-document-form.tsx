@@ -25,7 +25,7 @@ import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
-export const renderInContentDocumentForm = (
+export const inContentDocumentForm = (
   ui: ReactNode,
   {
     document = mockLinkDocument(),
@@ -71,13 +71,15 @@ export const renderInContentDocumentForm = (
     </ContentDocumentFormProvider>
   );
 
-  return renderWithIntl(
-    languageState ? (
-      <ContentLanguageProvider value={languageState}>
-        {form}
-      </ContentLanguageProvider>
-    ) : (
-      form
-    ),
+  return languageState ? (
+    <ContentLanguageProvider value={languageState}>
+      {form}
+    </ContentLanguageProvider>
+  ) : (
+    form
   );
 };
+
+export const renderInContentDocumentForm = (
+  ...args: Parameters<typeof inContentDocumentForm>
+) => renderWithIntl(inContentDocumentForm(...args));
