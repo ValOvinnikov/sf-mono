@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Tenant visibility",
     "activeOption": "Active",
-    "allOption": "All",
-    "loading": "Loading tenants…"
+    "allOption": "All"
+  },
+  "dataTableShell": {
+    "loading": "Loading"
   },
   "confirmDialog": {
     "confirmLabel": "Type \"{name}\" to confirm",
@@ -3567,7 +3569,6 @@
     "duplicateAction": "Duplicate",
     "rowActionsLabel": "Actions for {title}",
     "showing": "Showing {from, number}–{to, number} of {count, number}",
-    "loading": "Updating the list",
     "creating": "Creating",
     "duplicating": "Duplicating",
     "newKindLabel": "Choose what to create",

@@ -1,7 +1,7 @@
 'use client';
 
+import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
-import { Spinner } from '@platform/components/shared/spinner';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   TENANT_VISIBILITY,
@@ -9,7 +9,6 @@ import {
 } from '@platform/constants/tenant';
 import type { TTenantsListQuery } from '@platform/utils/tenants-list-query/tenants-list-query';
 import { useTenantsListNavigation } from '@platform/utils/use-tenants-list-navigation/use-tenants-list-navigation';
-import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useOptimistic } from 'react';
 
@@ -23,7 +22,8 @@ export const ArchivedTenantsToggle = ({
   listQuery,
 }: TArchivedTenantsToggleProps) => {
   const t = useTranslations('archivedTenantsToggle');
-  const { isPending, navigate } = useTenantsListNavigation(listQuery);
+  const { startTransition } = useDataTableShellLoading();
+  const { navigate } = useTenantsListNavigation(listQuery, startTransition);
   const [value, setOptimisticValue] = useOptimistic<TTenantVisibility>(
     listQuery.shouldShowArchived
       ? TENANT_VISIBILITY.ALL
@@ -39,7 +39,6 @@ export const ArchivedTenantsToggle = ({
 
   return (
     <div className={root()}>
-      {isPending && <Spinner label={t('loading')} size={SIZE.SM} />}
       <SegmentedControl<TTenantVisibility>
         aria={{ label: t('ariaLabel') }}
         options={[

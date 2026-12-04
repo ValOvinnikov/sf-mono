@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Sichtbarkeit der Mandanten",
     "activeOption": "Aktiv",
-    "allOption": "Alle",
-    "loading": "Mandanten werden geladen…"
+    "allOption": "Alle"
+  },
+  "dataTableShell": {
+    "loading": "Wird geladen"
   },
   "confirmDialog": {
     "confirmLabel": "Zur Bestätigung „{name}“ eingeben",
@@ -3567,7 +3569,6 @@
     "duplicateAction": "Duplizieren",
     "rowActionsLabel": "Aktionen für {title}",
     "showing": "{from, number}–{to, number} von {count, number}",
-    "loading": "Liste wird aktualisiert",
     "creating": "Wird erstellt",
     "duplicating": "Wird dupliziert",
     "newKindLabel": "Auswählen, was erstellt wird",

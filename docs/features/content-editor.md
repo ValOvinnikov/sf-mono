@@ -124,8 +124,9 @@ rest of epic #8390.
 - The choice lives in the address as `?language=<tag>`, the BCP 47 tag
   (`?language=nl`); the default language is never written, and an unknown or
   not offered tag reads as the default. Choosing replaces the address without
-  a history entry, marks the trigger busy and shows a spinner until the page
-  has re-rendered. The page reads the parameter on the server
+  a history entry, marks the trigger busy and shows a spinner beside it until
+  the page has re-rendered; the spinner's space is kept while idle, so nothing
+  beside the trigger moves. The page reads the parameter on the server
   (`resolveContentLanguageState`), so the first render is already in that
   language, and hands the current, default, offered and live languages to the
   screen through `ContentLanguageProvider`.
@@ -226,6 +227,10 @@ rest of epic #8390.
   Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
   counts follow the search; the filter then narrows the rows.
+- A status change or a search highlights the choice at once and leaves the
+  toolbar where and as wide as it was; until the new rows arrive the current
+  ones stay, dimmed and marked busy, with one polite "Loading" announcement
+  (`DataTableShell`'s loading state, which its toolbar controls share).
 - With a language other than the default chosen, on a site with more than one
   language, the filter ends with "Not translated {count}"
   (`?status=UNTRANSLATED`): for a per-language type, the default language's
@@ -1536,8 +1541,8 @@ grid or the panel.
 - **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
   card whose header reads "{count} images" (the list's total): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
-  with the `Spinner`, the tiles
-  showing the twelve-tile skeleton meanwhile. The drop tile, as wide as an
+  with no spinner, the tiles showing the twelve-tile skeleton meanwhile, so
+  nothing in the toolbar moves. The drop tile, as wide as an
   image tile, comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles

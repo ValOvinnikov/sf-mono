@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Visibilité des locataires",
     "activeOption": "Actifs",
-    "allOption": "Tous",
-    "loading": "Chargement des locataires…"
+    "allOption": "Tous"
+  },
+  "dataTableShell": {
+    "loading": "Chargement"
   },
   "confirmDialog": {
     "confirmLabel": "Saisissez « {name} » pour confirmer",
@@ -3567,7 +3569,6 @@
     "duplicateAction": "Dupliquer",
     "rowActionsLabel": "Actions pour {title}",
     "showing": "{from, number}–{to, number} sur {count, number}",
-    "loading": "Mise à jour de la liste",
     "creating": "Création",
     "duplicating": "Duplication",
     "newKindLabel": "Choisir quoi créer",

@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Zichtbaarheid tenants",
     "activeOption": "Actief",
-    "allOption": "Alle",
-    "loading": "Tenants worden geladen…"
+    "allOption": "Alle"
+  },
+  "dataTableShell": {
+    "loading": "Laden"
   },
   "confirmDialog": {
     "confirmLabel": "Typ \"{name}\" om te bevestigen",
@@ -3567,7 +3569,6 @@
     "duplicateAction": "Dupliceren",
     "rowActionsLabel": "Acties voor {title}",
     "showing": "{from, number}–{to, number} van {count, number}",
-    "loading": "Lijst wordt bijgewerkt",
     "creating": "Wordt gemaakt",
     "duplicating": "Wordt gedupliceerd",
     "newKindLabel": "Kies wat je wilt maken",

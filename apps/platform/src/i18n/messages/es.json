@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Visibilidad de clientes",
     "activeOption": "Activos",
-    "allOption": "Todos",
-    "loading": "Cargando clientes…"
+    "allOption": "Todos"
+  },
+  "dataTableShell": {
+    "loading": "Cargando"
   },
   "confirmDialog": {
     "confirmLabel": "Escriba «{name}» para confirmar",
@@ -3567,7 +3569,6 @@
     "duplicateAction": "Duplicar",
     "rowActionsLabel": "Acciones de {title}",
     "showing": "Mostrando {from, number}–{to, number} de {count, number}",
-    "loading": "Actualizando la lista",
     "creating": "Creando",
     "duplicating": "Duplicando",
     "newKindLabel": "Elige qué crear",

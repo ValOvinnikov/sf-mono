@@ -1,12 +1,16 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { renderWithIntl, screen } from '@platform/testing/custom-render';
+import { DATA_TABLE_SHELL_ROWS_TEST_ID } from '@platform/constants/data-table';
+import { act, renderWithIntl, screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import { holdNavigation } from '@platform/testing/held-navigation';
 import { SORT_DIRECTION } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 
 import { DataTableShell } from './data-table-shell';
+import { useDataTableShellLoading } from './data-table-shell-loading-context';
 
 faker.seed(5995);
 
@@ -41,6 +45,18 @@ const MOCK_NAME_COLUMN = faker.string.alpha(8);
 const MOCK_STATUS_COLUMN = faker.string.alpha(8);
 const MOCK_ID_COLUMN = faker.string.alpha(8);
 const MOCK_ACTIONS_COLUMN = faker.string.alpha(8);
+const LOADING = makeEnTranslator('dataTableShell')('loading');
+const MOCK_LOAD_LABEL = faker.lorem.words(2);
+
+const ToolbarLoadControl = ({ onLoad }: { onLoad: () => void }) => {
+  const { startTransition } = useDataTableShellLoading();
+
+  return (
+    <button type="button" onClick={() => startTransition(onLoad)}>
+      {MOCK_LOAD_LABEL}
+    </button>
+  );
+};
 
 const ItemRow = ({ item }: { item: TItem }) => (
   <DataTableShell.Row>
@@ -272,6 +288,48 @@ describe(`<${DataTableShell.name}/>`, () => {
 
       expect(toolbarControl).toBeVisible();
       expect(card).not.toContainElement(toolbarControl);
+    });
+  });
+
+  describe.each([
+    ['items', MOCK_ITEMS],
+    ['no items', []],
+  ])('while a toolbar control loads, with %s', (_case, items) => {
+    let user: UserEvent;
+    let arrive: () => Promise<void>;
+
+    beforeEach(async () => {
+      user = userEvent.setup();
+      const load = vi.fn();
+      const held = holdNavigation(load);
+      arrive = held.arrive;
+      renderTable(items, {
+        children: (
+          <DataTableShell.Toolbar>
+            <held.NavigationGate />
+            <ToolbarLoadControl onLoad={load} />
+          </DataTableShell.Toolbar>
+        ),
+      });
+      const control = screen.getByRole('button', { name: MOCK_LOAD_LABEL });
+      await act(() => user.click(control));
+    });
+
+    it('marks the rows busy and says the list is loading', () => {
+      const rows = screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
+      const status = screen.getByRole('status');
+
+      expect(rows).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, String(true));
+      expect(status).toHaveTextContent(LOADING);
+    });
+
+    it('drops the busy mark and the announcement once the rows arrive', async () => {
+      await arrive();
+      const rows = screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
+      const status = screen.getByRole('status');
+
+      expect(rows).not.toHaveAttribute(ARIA_ATTRIBUTE.BUSY);
+      expect(status).toBeEmptyDOMElement();
     });
   });
 });
