@@ -69,7 +69,7 @@ export const movePageAction = async (
 
   try {
     const [forest, entry] = await Promise.all([
-      loadAddedPageForest(tenant),
+      loadAddedPageForest(tenant, pageId),
       queries.contentDocuments.getContentDocument(
         tenant.id,
         pageId,

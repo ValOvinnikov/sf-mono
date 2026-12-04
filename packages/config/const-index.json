@@ -11142,6 +11142,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.match_setting_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MATCH_SETTING_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.match_setting_refused": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MATCH_SETTING_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.page_reorder_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.PAGE_REORDER_FAILED",

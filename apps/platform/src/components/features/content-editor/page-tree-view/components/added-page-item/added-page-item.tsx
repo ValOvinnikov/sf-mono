@@ -3,6 +3,7 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Menu } from '@base-ui/react/menu';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
+import { usePageSiblingRow } from '@platform/components/features/content-editor/page-sibling-rows';
 import { useAddedPagesContext } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages-context';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
@@ -11,25 +12,21 @@ import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import {
   SortableRowGrip,
   SortableRowMoves,
-  useSortableRow,
-  useSortableRows,
+  type TSortableRowPosition,
 } from '@platform/components/shared/sortable-rows';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { asGuideRow, guidePages } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { SIZE } from '@shinefold/config';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-import { addedPageItemVariants } from './added-page-item-variants';
-
 export type TAddedPageItemProps = {
   row: TPageTreeRow;
   depth: number;
-  position: { index: number; total: number };
+  position: TSortableRowPosition;
   children?: ReactNode;
 };
 
@@ -43,17 +40,8 @@ export const AddedPageItem = ({
   const tGuide = useTranslations('guide');
   const { target, canAddSubPage, isOpen, setIsOpen, addSubPage, isAdding } =
     useAddedPagesContext();
-  const { nestTargetId } = useSortableRows();
-  const {
-    rowRef,
-    rowStyle,
-    isPlaceholder,
-    isHeld,
-    gripRef,
-    gripListeners,
-    onGripKeyDown,
-  } = useSortableRow(row.id);
-  const title = usePageTreeTitle()(row);
+  const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
+    usePageSiblingRow(row);
   const { tenantId, listPath, isArchived } = target;
   const { id, isGuide } = row;
   const shownRow = isGuide ? asGuideRow(row, listPath) : row;
@@ -64,13 +52,7 @@ export const AddedPageItem = ({
     : hasSubPages
       ? t('childCounts.page_landing', { count: subPages.length })
       : undefined;
-  const isMovingHere = nestTargetId === id;
   const isExpanded = isOpen(id);
-  const classes = addedPageItemVariants({
-    isPlaceholder,
-    isHeld,
-    isMovingHere,
-  });
 
   return (
     <li ref={rowRef} style={rowStyle} className={classes.item()}>
@@ -84,15 +66,7 @@ export const AddedPageItem = ({
           detail={detail}
           leading={
             <>
-              {!isArchived && (
-                <SortableRowGrip
-                  title={title}
-                  isHeld={isHeld}
-                  gripRef={gripRef}
-                  gripListeners={gripListeners}
-                  onGripKeyDown={onGripKeyDown}
-                />
-              )}
+              {!isArchived && <SortableRowGrip {...grip} />}
               <PageTreeToggle
                 title={title}
                 isOpen={isExpanded}

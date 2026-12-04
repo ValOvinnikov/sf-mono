@@ -7,7 +7,7 @@ import { tv } from '@platform/utils/tv/tv';
 export const guideSidebarRowVariants = tv({
   slots: {
     root: [
-      'flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-platform-control px-3 py-2 text-start md:min-h-9',
+      'flex min-h-11 w-full min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-platform-control px-3 py-2 text-start md:min-h-9',
       'text-platform-13-5 text-platform-text',
       'hover:bg-platform-hover-tint',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
@@ -20,7 +20,7 @@ export const guideSidebarRowVariants = tv({
         root: ['font-semibold text-platform-text-strong'],
       },
       [GUIDE_ROW_KIND.CHAPTER]: { root: ['font-semibold'] },
-      [GUIDE_ROW_KIND.PAGE]: { root: ['ps-7'] },
+      [GUIDE_ROW_KIND.PAGE]: {},
     },
     isChosen: {
       true: { root: SELECTED_ROW_CLASSES },

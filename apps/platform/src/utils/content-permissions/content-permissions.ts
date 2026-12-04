@@ -1,8 +1,6 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
-  CONTENT_SECTION,
   OWNER_ONLY_SECTION_TYPES,
-} from '@platform/constants/content-editor';
-import {
   PAGE_OWNER_ONLY_ACTIONS,
   type TContentAction,
 } from '@platform/constants/content-permissions';
