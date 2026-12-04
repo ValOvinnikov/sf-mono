@@ -3400,6 +3400,12 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "code": {
+            "name": "Codeblock",
+            "hint": "Mit Sprache und Dateiname",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Gib Zeilennummern ein, etwa 3, 5–7."
+          },
           "aside": {
             "name": "Infokasten",
             "hint": "Eine Notiz abseits des Textes",
@@ -4005,7 +4011,48 @@
       "title": "Bild"
     },
     "code": {
-      "title": "Codeblock"
+      "title": "Codeblock",
+      "fields": {
+        "language": {
+          "label": "Sprache",
+          "options": {
+            "batchfile": "Batchdatei",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Nur Text",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Dateiname"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Hervorzuhebende Zeilen",
+          "help": "Zum Beispiel 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Infokasten",

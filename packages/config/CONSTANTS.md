@@ -626,6 +626,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **COPY_STATUS**: `IDLE`, `COPIED`, `FAILED`
 
+### `@platform/constants/code-language` — `apps/platform/src/constants/code-language.ts`
+
+- **CODE_LANGUAGE**: `BATCHFILE`=`"batchfile"`, `CSHARP`=`"csharp"`, `CSS`=`"css"`, `GOLANG`=`"golang"`, `GROQ`=`"groq"`, `HTML`=`"html"`, `JAVA`=`"java"`, `JAVASCRIPT`=`"javascript"`, `JSON`=`"json"`, `JSX`=`"jsx"`, `MARKDOWN`=`"markdown"`, `MYSQL`=`"mysql"`, `PHP`=`"php"`, `TEXT`=`"text"`, `PYTHON`=`"python"`, `RUBY`=`"ruby"`, `SASS`=`"sass"`, `SCSS`=`"scss"`, `SH`=`"sh"`, `SQL`=`"sql"`, `TSX`=`"tsx"`, `TYPESCRIPT`=`"typescript"`, `XML`=`"xml"`, `YAML`=`"yaml"`
+
 ### `@platform/constants/content-draft-save` — `apps/platform/src/constants/content-draft-save.ts`
 
 - **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`, `READ_ONLY`, `NESTED_GUIDE`

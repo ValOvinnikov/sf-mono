@@ -3400,6 +3400,12 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "code": {
+            "name": "Codeblok",
+            "hint": "Met een taal en bestandsnaam",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Vul regelnummers in, zoals 3, 5–7."
+          },
           "aside": {
             "name": "Kader",
             "hint": "Een notitie los van de tekst",
@@ -4005,7 +4011,48 @@
       "title": "Afbeelding"
     },
     "code": {
-      "title": "Codeblok"
+      "title": "Codeblok",
+      "fields": {
+        "language": {
+          "label": "Taal",
+          "options": {
+            "batchfile": "Batchbestand",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Platte tekst",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Bestandsnaam"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Regels om te markeren",
+          "help": "Bijvoorbeeld 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Kader",

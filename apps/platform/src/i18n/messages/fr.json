@@ -3400,6 +3400,12 @@
         "movedDown": "{kind} descendu.",
         "removed": "{kind} retiré.",
         "kinds": {
+          "code": {
+            "name": "Bloc de code",
+            "hint": "Avec un langage et un nom de fichier",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Saisissez des numéros de ligne, comme 3, 5–7."
+          },
           "aside": {
             "name": "Encadré",
             "hint": "Une note mise à part du texte",
@@ -4005,7 +4011,48 @@
       "title": "Image"
     },
     "code": {
-      "title": "Bloc de code"
+      "title": "Bloc de code",
+      "fields": {
+        "language": {
+          "label": "Langage",
+          "options": {
+            "batchfile": "Fichier batch",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Texte brut",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Nom de fichier"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Lignes à surligner",
+          "help": "Par exemple 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Encadré",

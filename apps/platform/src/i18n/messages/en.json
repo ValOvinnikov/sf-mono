@@ -3400,6 +3400,12 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "code": {
+            "name": "Code block",
+            "hint": "With a language and filename",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Enter line numbers, like 3, 5–7."
+          },
           "aside": {
             "name": "Aside",
             "hint": "A note set apart from the text",
@@ -4005,7 +4011,48 @@
       "title": "Image"
     },
     "code": {
-      "title": "Code block"
+      "title": "Code block",
+      "fields": {
+        "language": {
+          "label": "Language",
+          "options": {
+            "batchfile": "Batch file",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Plain text",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Filename"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Lines to highlight",
+          "help": "For example 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Aside",

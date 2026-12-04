@@ -25,6 +25,7 @@ import { useTranslations } from 'next-intl';
 import { type RefObject, useEffect, useId, useRef } from 'react';
 
 import { endOfBlockBefore } from './end-of-block-before';
+import { sendBlockUpdate } from './send-block-update';
 
 type TBlockCardScope = {
   member: PortableTextObject;
@@ -117,7 +118,7 @@ export const useBlockCard = ({
       if (problem) revealField(problem.path);
     },
     update: (props: Record<string, unknown>) =>
-      editor.send({ type: 'block.set', at: path, props }),
+      sendBlockUpdate(editor, path, props),
   };
 };
 

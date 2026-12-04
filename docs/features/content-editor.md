@@ -890,7 +890,23 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the aside, the cookie list and the expandable section. The aside (`inserts/aside/`,
+  holds the code block, the aside, the cookie list and the expandable
+  section. The code block
+  (`inserts/code/`, `ICONS.CODE`, "With a language and filename") stores the
+  generated `Code` shape. Its form opens on Language (the languages the
+  Studio's code input offers, `CODE_LANGUAGE`, named by
+  `contentModel.code.fields.language.options`; no language shows as Plain
+  text, as in the Studio), with Filename beside it from `md` and stacked
+  below; then Code, in `font-platform-mono` on `platform-surface-2`, keeping
+  every space, tab and blank line and scrolling sideways; then Lines to
+  highlight ("For example 3, 5–7"), read and written as the stored line
+  numbers (`3, 5–7` is `[3, 5, 6, 7]`), an unreadable entry showing "Enter
+  line numbers, like 3, 5–7." under the field and leaving the stored lines
+  as they were. Filename and Code are drawn by `renderField`; Language and
+  Lines to highlight read the stored `member` and write through `setField`,
+  which goes through the same `ContentFieldWriteContext`. An emptied value is
+  unset, not stored empty. Closed, it reads "{filename} · {language}" when
+  both are set, otherwise its first line of code. The aside (`inserts/aside/`,
   `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
   no kind chosen; its form is Kind (the six aside kinds, named by the
   catalogue's `contentModel.aside.fields.kind.options`, which repeat the
@@ -941,7 +957,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
   shows its summary and no actions. A member with no registry entry (image,
-  code block and table today) stays a locked card naming its kind with "You can
+  image and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
