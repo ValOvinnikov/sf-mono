@@ -28,6 +28,7 @@ import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
 } from './save-content-draft-input';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 type TSaveContentDraftFailure = Exclude<
   TActionResult<
@@ -81,6 +82,9 @@ export const saveContentDraftAction = async (
     );
     if (stored?.document._type !== document._type) {
       return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
+    }
+    if (await isStoredAutomaticRedirect(tenant.id, section, documentId)) {
+      return refuse(CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY);
     }
     if (await makesNestedGuide(tenant.id, stored.document, document)) {
       return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NESTED_GUIDE);
