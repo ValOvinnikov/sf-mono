@@ -18,6 +18,8 @@ export type TAccordionTriggerProps = {
   summary?: ReactNode;
   summaryMark?: ReactNode;
   trailing?: ReactNode;
+  isTitleFitted?: boolean;
+  'aria-labelledby'?: AriaAttributes['aria-labelledby'];
   'aria-describedby'?: AriaAttributes['aria-describedby'];
   className?: string;
 };
@@ -28,6 +30,8 @@ export const AccordionTrigger = ({
   summary,
   summaryMark,
   trailing,
+  isTitleFitted = false,
+  'aria-labelledby': ariaLabelledBy,
   'aria-describedby': ariaDescribedBy,
   className,
 }: TAccordionTriggerProps) => {
@@ -49,6 +53,7 @@ export const AccordionTrigger = ({
     <BaseAccordion.Header render={<HeadingTag />} className={header()}>
       <BaseAccordion.Trigger
         ref={(button) => registerButton(value, button)}
+        aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
         className={trigger({ class: className })}
       >
@@ -60,6 +65,7 @@ export const AccordionTrigger = ({
               summary={summary}
               summaryMark={summaryMark}
               isOpen={isOpen}
+              isTitleFitted={isTitleFitted}
             />
             {trailing && <span className={rowTrailing()}>{trailing}</span>}
           </>

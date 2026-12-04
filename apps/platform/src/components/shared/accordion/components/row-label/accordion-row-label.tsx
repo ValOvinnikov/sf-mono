@@ -7,6 +7,7 @@ export type TAccordionRowLabelProps = {
   summary: ReactNode;
   summaryMark: ReactNode;
   isOpen: boolean;
+  isTitleFitted: boolean;
 };
 
 export const AccordionRowLabel = ({
@@ -14,9 +15,10 @@ export const AccordionRowLabel = ({
   summary,
   summaryMark,
   isOpen,
+  isTitleFitted,
 }: TAccordionRowLabelProps) => {
   const { rowLabel, rowTitle, rowSummary, rowSummaryMark, rowSummaryText } =
-    accordionVariants({ variant: ACCORDION_VARIANT.ROW });
+    accordionVariants({ variant: ACCORDION_VARIANT.ROW, isTitleFitted });
   const hasSummary = !isOpen && Boolean(summary);
 
   return (
@@ -25,7 +27,7 @@ export const AccordionRowLabel = ({
       {hasSummary && (
         <span className={rowSummary()}>
           {summaryMark && (
-            <span aria-hidden="true" className={rowSummaryMark()}>
+            <span aria-hidden={true} className={rowSummaryMark()}>
               {summaryMark}
             </span>
           )}

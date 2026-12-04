@@ -733,8 +733,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   (`@shinefold/config/content-model`): one card titled by the type for the
   fields with no fieldset, then a card per fieldset in the order their fields
   appear. A folded card's whole header is one row-variant `Accordion`
-  trigger — a chevron that turns when open, then the title — and a publish
-  problem inside it opens it. A folded card whose only field is a group shows
+  trigger — a chevron that turns when open, then the title at its own width,
+  wrapping only when it does not fit — and a publish problem inside it opens
+  it. While folded, the header shows the first line of its first filled
+  written-text field (string or text, nested groups in field order; choices,
+  images and references are skipped) beside the title, cut short with an
+  ellipsis, and nothing when none is filled. The button is named by the title
+  alone and described by that summary. A folded card whose only field is a group shows
   that group's fields straight under the card's title, which names the
   group; its problem or lock reason still heads the body. A type
   with groups shows a Content/Appearance switch above the cards. A nested
@@ -905,7 +910,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   through `ContentField` like any other.
 - The address field (`content-editor/fields/address-field/`) tidies what is
   typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
-  when the slug names a `source` (the source field's default-language value),
+  with the source's label in sentence case (German keeps it as written, since
+  its nouns are capitalised; a leading acronym is left alone) when the slug names a `source` (the source field's default-language value),
   and describes the input with the full web address: the tenant's primary
   domain, the path prefix for the slug's `urlPreview` page kind
   (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`), and the slug. An empty
