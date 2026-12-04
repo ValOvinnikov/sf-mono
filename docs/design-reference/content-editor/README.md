@@ -1,32 +1,41 @@
 # Content editor boards
 
-Static exports of the 14 boards on the content editor canvas,
+Static exports of the 18 boards on the content editor canvas,
 https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. The canvas is where a design
 is agreed; these files are what a session and a script read. Each opens from
 the repo in a browser with no network: styles and the Inter font are inline,
 and nothing loads the canvas runtime. Open a board at its width to see what the
 canvas shows; a 1280 px board is a fluid page and also reflows narrower.
 
-| Board                                 | Screen                                                             | Width  | Built by                                    |
-| ------------------------------------- | ------------------------------------------------------------------ | ------ | ------------------------------------------- |
-| [Main](Main.html)                     | The Posts list                                                     | 1280px | [#8390], [#8394], [#8395]                   |
-| [Modules](Modules.html)               | The Modules library                                                | 1280px | [#8393], [#8395]                            |
-| [Media](Media.html)                   | Media: the image grid, focal point and detail panel                | 1280px | [#8392], [#8395]                            |
-| [More](More.html)                     | The More page and the lists behind it                              | 1280px | [#8390]                                     |
-| [PageEditor](PageEditor.html)         | The page editor: sections and preview                              | 1280px | [#8390], [#8393], [#8395]                   |
-| [PostEditor](PostEditor.html)         | The post editor                                                    | 1280px | [#8390], [#8391], [#8392], [#8394], [#8395] |
-| [ModulePicker](ModulePicker.html)     | Add section: module glyphs, the picker and the publish dialogs     | 1280px | [#8390], [#8393], [#8396]                   |
-| [PagePhone](PagePhone.html)           | The page editor on a phone                                         | 390px  | [#8390], [#8393], [#8394]                   |
-| [Pages](Pages.html)                   | The Pages tree                                                     | 1280px | [#8393], [#8395]                            |
-| [Templates](Templates.html)           | The template editor                                                | 1280px | [#8393], [#8396]                            |
-| [SiteParts](SiteParts.html)           | Navigation, Redirects, Trash, the delete dialogs and locked fields | 1280px | [#8390], [#8392], [#8393], [#8396]          |
-| [ArticleDialogs](ArticleDialogs.html) | The article editor's link dialog, insert menu and table            | 1280px | [#8391], [#8392]                            |
-| [SectionNav](SectionNav.html)         | A guide in New page, in the Pages tree and in the page editor      | 1280px | [#8393]                                     |
-| [SectionBuilder](SectionBuilder.html) | The Guide builder                                                  | 1280px | [#8393]                                     |
+| Board                                 | Screen                                                                   | Width  | Built by                                    |
+| ------------------------------------- | ------------------------------------------------------------------------ | ------ | ------------------------------------------- |
+| [Main](Main.html)                     | The Posts list                                                           | 1280px | [#8390], [#8394], [#8395]                   |
+| [Modules](Modules.html)               | The Modules library                                                      | 1280px | [#8393], [#8395]                            |
+| [Media](Media.html)                   | Media: the image grid, focal point and detail panel                      | 1280px | [#8392], [#8395]                            |
+| [More](More.html)                     | The More page and the lists behind it                                    | 1280px | [#8390]                                     |
+| [PageEditor](PageEditor.html)         | The page editor: sections and preview                                    | 1280px | [#8390], [#8393], [#8395]                   |
+| [PostEditor](PostEditor.html)         | The post editor                                                          | 1280px | [#8390], [#8391], [#8392], [#8394], [#8395] |
+| [ModulePicker](ModulePicker.html)     | Add section: module glyphs, the picker and the publish dialogs           | 1280px | [#8390], [#8393], [#8396]                   |
+| [PagePhone](PagePhone.html)           | The page editor on a phone                                               | 390px  | [#8390], [#8393], [#8394]                   |
+| [Pages](Pages.html)                   | The Pages tree                                                           | 1280px | [#8393], [#8395]                            |
+| [Templates](Templates.html)           | The template editor                                                      | 1280px | [#8393], [#8396]                            |
+| [SiteParts](SiteParts.html)           | Navigation, Redirects, Trash, the delete dialogs and locked fields       | 1280px | [#8390], [#8392], [#8393], [#8396]          |
+| [ArticleDialogs](ArticleDialogs.html) | The article editor's link dialog, insert menu and table                  | 1280px | [#8391], [#8392]                            |
+| [SectionNav](SectionNav.html)         | A guide in New page, in the Pages tree and in the page editor            | 1280px | [#8393]                                     |
+| [SectionBuilder](SectionBuilder.html) | The Guide builder                                                        | 1280px | [#8393]                                     |
+| [AiField](AiField.html)               | AI assistance: a post field state by state, the SEO card, topic and tags | 1280px | [#8908], [#8909]                            |
+| [AiPublish](AiPublish.html)           | AI assistance: the setting, the publish dialog, the review and alt text  | 1280px | [#8907], [#8910], [#8911]                   |
+| [AiPhone](AiPhone.html)               | AI assistance: a post field on a phone                                   | 390px  | [#8908]                                     |
+| [AiMark](AiMark.html)                 | The AI mark and the AI spinner                                           | 1280px | [#8906]                                     |
 
 "Built by" names the epic; its sub-issues are the tickets, and the epic's
 design page under `docs/superpowers/specs/2026-12-01-own-cms-*-design.md` says
 which part of a board each one builds.
+
+The four AI boards are the exception: "Built by" names the tickets of epic
+[#8901] themselves, and
+`docs/superpowers/specs/2026-12-04-ai-assistance-design.md` maps every named
+element to one of them. The three 1280px ones are sheets of states, not whole screens: each named state sits in its own cell, marked `data-parity-anchor`.
 
 ## Keeping them current
 
@@ -50,3 +59,10 @@ To re-export one:
 [#8394]: https://github.com/ValOvinnikov/sf-mono/issues/8394
 [#8395]: https://github.com/ValOvinnikov/sf-mono/issues/8395
 [#8396]: https://github.com/ValOvinnikov/sf-mono/issues/8396
+[#8901]: https://github.com/ValOvinnikov/sf-mono/issues/8901
+[#8906]: https://github.com/ValOvinnikov/sf-mono/issues/8906
+[#8907]: https://github.com/ValOvinnikov/sf-mono/issues/8907
+[#8908]: https://github.com/ValOvinnikov/sf-mono/issues/8908
+[#8909]: https://github.com/ValOvinnikov/sf-mono/issues/8909
+[#8910]: https://github.com/ValOvinnikov/sf-mono/issues/8910
+[#8911]: https://github.com/ValOvinnikov/sf-mono/issues/8911
