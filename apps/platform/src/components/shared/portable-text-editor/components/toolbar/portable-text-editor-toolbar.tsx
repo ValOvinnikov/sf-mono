@@ -3,8 +3,6 @@
 import { Toolbar } from '@base-ui/react/toolbar';
 import type { TPortableTextEditorSize } from '@platform/components/shared/portable-text-editor/portable-text-editor-variants';
 import { Tooltip } from '@platform/components/shared/tooltip';
-import { MEDIA_QUERY } from '@platform/constants/media-query';
-import { useMediaQuery } from '@platform/utils/use-media-query/use-media-query';
 import type { SchemaDefinition } from '@portabletext/editor';
 import { ICONS, SIZE } from '@shinefold/config';
 import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
@@ -21,8 +19,10 @@ import { PortableTextEditorStyleToggle } from './components/style-toggle/portabl
 import { PortableTextEditorToggleButton } from './components/toggle-button/portable-text-editor-toggle-button';
 import { getSchemaFormats } from './get-schema-formats';
 import { portableTextEditorToolbarVariants } from './portable-text-editor-toolbar-variants';
+import { ToolbarLayoutProvider } from './toolbar-layout-context';
 import { useToolbarActiveFormats } from './use-toolbar-active-formats';
 import { useToolbarCommands } from './use-toolbar-commands';
+import { useToolbarCompact } from './use-toolbar-compact';
 import { useToolbarFormatToggles } from './use-toolbar-format-toggles';
 import { useWebLinkControl } from './use-web-link-control';
 
@@ -42,7 +42,6 @@ export const PortableTextEditorToolbar = ({
 }: TPortableTextEditorToolbarProps) => {
   const t = useTranslations('portableTextEditorToolbar');
   const { setStyle } = useToolbarCommands();
-  const isMdUp = useMediaQuery(MEDIA_QUERY.MD_UP);
   const { isHeadingActive, activeStyle, isLinkActive, activeLinkHref } =
     useToolbarActiveFormats();
   const webLink = useWebLinkControl(isLinkActive);
@@ -55,11 +54,12 @@ export const PortableTextEditorToolbar = ({
     hasQuote,
     hasLink,
   } = getSchemaFormats(schema);
+  const { rootRef, isCompact } = useToolbarCompact(hasStyleMenu);
   const { rowMarks, rowLists, moreItems } = useToolbarFormatToggles({
     decorators,
     lists,
     isLongForm: hasStyleMenu,
-    isPhoneLayout: hasStyleMenu && !isMdUp,
+    isCompact,
   });
   const { root, bar, divider } = portableTextEditorToolbarVariants({
     size,
@@ -89,63 +89,65 @@ export const PortableTextEditorToolbar = ({
 
   return (
     <Tooltip.Provider>
-      <div className={root()}>
-        <Toolbar.Root aria-label={t('formatting')} className={bar()}>
-          {hasStyleMenu && (
-            <>
-              <PortableTextEditorStyleMenu
-                styles={styles}
-                activeStyle={activeStyle}
-                onStyleChange={setStyle}
+      <ToolbarLayoutProvider value={{ isCompact }}>
+        <div ref={rootRef} className={root()}>
+          <Toolbar.Root aria-label={t('formatting')} className={bar()}>
+            {hasStyleMenu && (
+              <>
+                <PortableTextEditorStyleMenu
+                  styles={styles}
+                  activeStyle={activeStyle}
+                  onStyleChange={setStyle}
+                  size={size}
+                />
+                <Toolbar.Separator className={divider()} />
+              </>
+            )}
+            <PortableTextEditorFormatToggles toggles={rowMarks} size={size} />
+            {hasStyleMenu && links}
+            {hasLength(moreItems) && (
+              <PortableTextEditorMoreFormattingMenu
+                items={moreItems}
                 size={size}
               />
-              <Toolbar.Separator className={divider()} />
-            </>
-          )}
-          <PortableTextEditorFormatToggles toggles={rowMarks} size={size} />
-          {hasStyleMenu && links}
-          {hasLength(moreItems) && (
-            <PortableTextEditorMoreFormattingMenu
-              items={moreItems}
+            )}
+            {hasHeading && (
+              <>
+                <Toolbar.Separator className={divider()} />
+                <PortableTextEditorStyleToggle
+                  style={RICH_TEXT_STYLE.H2}
+                  label={t('headingToggle')}
+                  isActive={isHeadingActive}
+                  size={size}
+                />
+              </>
+            )}
+            <PortableTextEditorBlockToggles
+              lists={rowLists}
+              hasQuote={hasQuote}
+              activeStyle={activeStyle}
               size={size}
             />
+            {!hasStyleMenu && (
+              <>
+                {hasLink && <Toolbar.Separator className={divider()} />}
+                {links}
+              </>
+            )}
+            {endControls}
+          </Toolbar.Root>
+          {webLink.isOpen && (
+            <PortableTextEditorLinkControl
+              id={webLink.id}
+              initialHref={activeLinkHref}
+              hasExistingLink={isLinkActive}
+              onApply={webLink.apply}
+              onRemove={webLink.remove}
+              onCancel={webLink.close}
+            />
           )}
-          {hasHeading && (
-            <>
-              <Toolbar.Separator className={divider()} />
-              <PortableTextEditorStyleToggle
-                style={RICH_TEXT_STYLE.H2}
-                label={t('headingToggle')}
-                isActive={isHeadingActive}
-                size={size}
-              />
-            </>
-          )}
-          <PortableTextEditorBlockToggles
-            lists={rowLists}
-            hasQuote={hasQuote}
-            activeStyle={activeStyle}
-            size={size}
-          />
-          {!hasStyleMenu && (
-            <>
-              {hasLink && <Toolbar.Separator className={divider()} />}
-              {links}
-            </>
-          )}
-          {endControls}
-        </Toolbar.Root>
-        {webLink.isOpen && (
-          <PortableTextEditorLinkControl
-            id={webLink.id}
-            initialHref={activeLinkHref}
-            hasExistingLink={isLinkActive}
-            onApply={webLink.apply}
-            onRemove={webLink.remove}
-            onCancel={webLink.close}
-          />
-        )}
-      </div>
+        </div>
+      </ToolbarLayoutProvider>
     </Tooltip.Provider>
   );
 };

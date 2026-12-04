@@ -55,7 +55,7 @@ const MOCK_TREE = {
 };
 const COLUMN_NAMES = [
   t('columnPage'),
-  t('columnAddress'),
+  t('columnUrl'),
   tList('columnLanguages'),
   tList('columnStatus'),
 ];
@@ -151,14 +151,25 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
     },
   );
 
+  it.each([PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE])(
+    'lines up fixed, added and legal page titles at the %s width',
+    async (device) => {
+      await renderTree(device);
+      const homeLeft = linkBox(MOCK_HOME_TITLE).left;
+
+      expect(linkBox(MOCK_GUIDE_PAGE_TITLE).left).toBe(homeLeft);
+      expect(linkBox(MOCK_COOKIES_TITLE).left).toBe(homeLeft);
+    },
+  );
+
   describe('on a tablet', () => {
     beforeEach(async () => {
       await renderTree(PREVIEW_DEVICE.TABLET);
     });
 
-    it('ends a deep page’s title before the Address column', () => {
+    it('ends a deep page’s title before the URL column', () => {
       expect(linkBox(MOCK_DEEP_PAGE_TITLE).right).toBeLessThanOrEqual(
-        boxOf(t('columnAddress')).left,
+        boxOf(t('columnUrl')).left,
       );
     });
   });
@@ -168,8 +179,8 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
       await renderTree(PREVIEW_DEVICE.DESKTOP);
     });
 
-    it('puts each row’s address under the Address column', async () => {
-      const addressHeading = boxOf(t('columnAddress'));
+    it('puts each row’s address under the URL column', async () => {
+      const addressHeading = boxOf(t('columnUrl'));
 
       for (const name of COLUMN_NAMES) {
         await expect

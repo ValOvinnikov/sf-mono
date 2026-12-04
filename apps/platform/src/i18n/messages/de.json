@@ -4261,7 +4261,8 @@
           "label": "Übergeordnete Seite"
         },
         "slug": {
-          "label": "Adresse"
+          "label": "URL",
+          "help": "Der letzte Teil der Webadresse dieser Seite, aus ihrem Titel erstellt."
         },
         "headingBlock": {
           "label": "Überschrift"
@@ -4316,8 +4317,8 @@
           "label": "Titel"
         },
         "slug": {
-          "label": "Adresse",
-          "help": "Wo der Beitrag auf deiner Website liegt, aus seinem Titel erstellt."
+          "label": "URL",
+          "help": "Der letzte Teil der Webadresse dieses Beitrags, aus seinem Titel erstellt."
         },
         "headingBlock": {
           "label": "Überschrift"
@@ -6861,7 +6862,7 @@
       "LEGAL": "Rechtliches"
     },
     "columnPage": "Seite",
-    "columnAddress": "Adresse",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Startseite",
       "page_postIndex": "Blog",
@@ -6943,11 +6944,11 @@
     "layout": "Layout",
     "summary": {
       "title": "Zusammenfassung",
-      "toReview": "Zu prüfen",
+      "notPublished": "Nicht veröffentlicht",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "Beim ersten Veröffentlichen wird eine Zusammenfassung für dich geschrieben.",
         "WAITING_TO_GO_LIVE": "Eine Zusammenfassung wird geschrieben, sobald dieser Beitrag online geht.",
-        "TO_REVIEW": "Aus diesem Beitrag wurde eine Zusammenfassung geschrieben. Prüfe sie, bevor Leser sie sehen – mit dem Veröffentlichen gibst du sie frei.",
+        "TO_REVIEW": "Leser sehen diese Zusammenfassung noch nicht. Veröffentliche den Beitrag, um sie anzuzeigen.",
         "NO_SUMMARY": "Noch keine Zusammenfassung."
       },
       "writing": "Zusammenfassung wird geschrieben…",

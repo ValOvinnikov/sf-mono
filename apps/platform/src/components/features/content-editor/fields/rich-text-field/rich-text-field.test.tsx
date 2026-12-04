@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
+import { TOOLBAR_FULL_ROW_MIN_WIDTH } from '@platform/constants/portable-text';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
@@ -26,6 +27,7 @@ import {
 } from '@platform/testing/portable-text-editor/fixtures';
 import { pastePortableText } from '@platform/testing/portable-text-editor/paste-portable-text';
 import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
+import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   CONTENT_RULE,
@@ -253,24 +255,86 @@ describe(`<${RichTextField.name}/>`, () => {
       return screen.findAllByRole('menuitemradio');
     };
 
-    it('lays out style, marks and link, then List and Quote, on a wide screen', () => {
-      stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
-      setup({ shape: ARTICLE_SHAPE });
+    describe('with a full toolbar row on a wide screen', () => {
+      beforeEach(() => {
+        stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+        setup({ shape: ARTICLE_SHAPE });
+      });
 
-      const names = toolbarButtonNames();
+      it('lays out style, marks and link, then List and Quote', () => {
+        const names = toolbarButtonNames();
 
-      expect(names).toEqual([
-        toolbarCopy.paragraph,
-        toolbarCopy.bold,
-        toolbarCopy.italic,
-        toolbarCopy.underlined,
-        toolbarCopy.inlineCode,
-        linkCopy.link,
-        toolbarCopy.moreFormatting,
-        toolbarCopy.listToggle,
-        toolbarCopy.quote,
-        insertCopy.insert,
-      ]);
+        expect(names).toEqual([
+          toolbarCopy.paragraph,
+          toolbarCopy.bold,
+          toolbarCopy.italic,
+          toolbarCopy.underlined,
+          toolbarCopy.inlineCode,
+          linkCopy.link,
+          toolbarCopy.moreFormatting,
+          toolbarCopy.listToggle,
+          toolbarCopy.quote,
+          insertCopy.insert,
+        ]);
+      });
+
+      it('shows List as an icon toggle named by its tooltip', () => {
+        const list = screen.getByRole('button', {
+          name: toolbarCopy.listToggle,
+        });
+
+        expect(list).not.toHaveTextContent(toolbarCopy.listToggle);
+      });
+    });
+
+    describe('in a toolbar too narrow for one row on a wide screen', () => {
+      let restoreResizeObserver: () => void;
+
+      beforeEach(() => {
+        stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+        restoreResizeObserver = stubResizeObserver(() => ({
+          width: TOOLBAR_FULL_ROW_MIN_WIDTH - 1,
+          height: 0,
+        }));
+        setup({ shape: ARTICLE_SHAPE });
+      });
+
+      afterEach(() => restoreResizeObserver());
+
+      it('moves underline, code and both lists under more formatting', async () => {
+        const names = toolbarButtonNames();
+        const moreFormatting = screen.getByRole('button', {
+          name: toolbarCopy.moreFormatting,
+        });
+
+        await userEvent.click(moreFormatting);
+        const items = await screen.findAllByRole('menuitemcheckbox');
+
+        expect(names).toEqual([
+          toolbarCopy.paragraph,
+          toolbarCopy.bold,
+          toolbarCopy.italic,
+          linkCopy.link,
+          toolbarCopy.moreFormatting,
+          toolbarCopy.quote,
+          insertCopy.insert,
+        ]);
+        expect(items.map((item) => item.textContent)).toEqual([
+          toolbarCopy.underlined,
+          toolbarCopy.inlineCode,
+          toolbarCopy.subscript,
+          toolbarCopy.superscript,
+          toolbarCopy.strikeThrough,
+          toolbarCopy.bulletList,
+          toolbarCopy.numberedList,
+        ]);
+      });
+
+      it('keeps Insert named while it shows its icon alone', () => {
+        const insert = screen.getByRole('button', { name: insertCopy.insert });
+
+        expect(insert).toBeVisible();
+      });
     });
 
     describe('when empty', () => {
