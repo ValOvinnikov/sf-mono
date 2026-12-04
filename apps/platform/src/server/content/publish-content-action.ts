@@ -7,15 +7,12 @@ import {
   type TContentPublishRefusal,
 } from '@platform/constants/content-publish';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
-import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
-import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
-import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
@@ -27,6 +24,7 @@ import {
 } from './admit-content-revision-action';
 import { changedElsewhereValues } from './changed-elsewhere-values';
 import type { TPublishContentResult } from './publish-content-result';
+import { readPublishDraftProblems } from './publish-draft-problems';
 import { revalidateContent } from './revalidate-content';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -76,13 +74,14 @@ export const publishContentAction = async (
       return refuse(CONTENT_PUBLISH_REFUSAL.READ_ONLY);
     }
 
-    const problems =
-      entry.revision === revision
-        ? validateContentDocument(
-            entry.document,
-            await buildContentModelContext(tenant),
-          ).filter(isErrorProblem)
-        : [];
+    const problems = await readPublishDraftProblems(
+      tenant,
+      documentId,
+      revision,
+    );
+    if (!problems) {
+      return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
+    }
     if (hasLength(problems)) {
       return { outcome: ACTION_OUTCOME.INVALID, problems };
     }
