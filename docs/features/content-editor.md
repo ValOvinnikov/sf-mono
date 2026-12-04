@@ -150,7 +150,8 @@ rest of epic #8390.
   there is one) with a new id and every address (slug) field dropped, then
   opens it. A post's copy also drops `publishedAt` and `postTakeaways`
   (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
-  the actions refuse it, as they refuse on an archived site.
+  the actions refuse it, as they refuse on an archived site. Duplicate also
+  refuses (`NOT_FOUND`) an automatic redirect.
 - The toolbar's status filter (All, Published, Drafts, Changed, and
   Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
@@ -306,8 +307,9 @@ announced; a refused save puts it back and shows a toast.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
-  never saves a draft. Keeping Delete for it is part of the Delete action,
-  which is not built yet.
+  never saves a draft. Its More actions keeps Delete (not on an archived
+  site), so an owner can remove a redirect no longer wanted, and offers no
+  Unpublish or Discard.
 - A language field's options read as language names.
 
 ### The post editor
@@ -328,12 +330,39 @@ and Publish as the standard view, laid out in two columns.
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured),
-  Organise (author, topic, tags, cover image), the Summary card (empty for
-  now), the Newsletter card (the `sendToSubscribers` switch, the post's send
-  status and Send emails; `docs/features/newsletter.md`), then Search and
-  sharing (`seo`) and Layout
+  Organise (author, topic, tags, cover image), the Summary card, the
+  Newsletter card (the `sendToSubscribers` switch, the post's send status and
+  Send emails; `docs/features/newsletter.md`), then Search and sharing (`seo`)
+  and Layout
   (`contentAlignment`), both folded until Show. `template` and `modules` are
   not shown yet.
+- The Summary card (`summary-card/`) reads the post's summary with the page
+  and after every publish, reload and summary save
+  (`read-post-summary-action.ts`: the draft's summary, its word count, the
+  post as unpublished, scheduled or live from its published copy, and
+  "{left} of {total} left this month" from
+  `countTakeawayGenerationsThisMonth` and `takeawaysPerMonth`). It says a
+  summary comes with the first publish, or at go-live for a post dated
+  ahead; after the first publish of a live post with none it shows "Writing
+  a summary…" and re-reads every 10 seconds, six times, then falls to "No
+  summary yet."; a draft summary whose `generatedAt` differs from the
+  published copy's is "To review" with Review, any other is "{n} words" with
+  Edit, and every state without one offers "Write it yourself". A summary
+  arriving is announced in the form's polite live region. On an archived site
+  it shows the word count and no buttons.
+- Review, Edit and Write it yourself open `summary-dialog/` on the shared
+  `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
+  opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
+  bold, italic), "{count} of 100 words" as the dialog's description, Cancel
+  and "Save summary". Empty, or breaking a rule `postTakeawaysType` declares
+  (`POST_SUMMARY_MAX_WORDS` words, `POST_SUMMARY_MAX_BLOCKS` blocks), Save is
+  refused and the rule's message shows under the field. The dialog and
+  `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
+  which runs `validateContentValue`; the action also refuses an archived site
+  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  so an edited generated summary stays To review until the post is published.
+  A save says "Summary saved." and turns a Published post Changed, and so does
+  a generated summary arriving, so Publish can approve it.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -470,7 +499,10 @@ Drafts save themselves; Publish is the only explicit act.
 - Each save sends the whole draft and the revision the editor last read to
   `saveContentDraftAction` (`server/content/save-content-draft-action.ts`),
   which checks the draft's `_id` is the route's and its `_type` belongs to the
-  section, refuses an archived site, and writes only at that revision. The
+  section, refuses an archived site, refuses (`READ_ONLY`) a redirect whose
+  stored draft or published copy is automatic (`isStoredAutomaticRedirect`,
+  `server/content/stored-automatic-redirect.ts`), whatever the request sends,
+  and writes only at that revision. The
   content rules are not checked on save: an invalid draft is a fine draft.
 - Fields another writer owns are kept: `KEPT_DRAFT_FIELDS`
   (`constants/content-editor.ts`) names them per type, and the save keeps the
@@ -482,8 +514,8 @@ Drafts save themselves; Publish is the only explicit act.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
   Retry, the next change, or the browser's `online` event.
-- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`
-  or `ARCHIVED` cannot succeed, so it is never retried and later changes do
+- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`,
+  `ARCHIVED` or `READ_ONLY` cannot succeed, so it is never retried and later changes do
   not save until Retry; the action logs each one as
   `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
   The refusals live in `constants/content-draft-save.ts`.
@@ -526,7 +558,8 @@ publishes a document together with others can pass its own.
   revision the publish returned, even if the editor has closed meanwhile.
   `saveNow` during a publish waits for that save.
 - The action re-checks the editor (`requireContentEditor`), refuses an
-  archived site, reads the stored draft and runs `validateContentDocument`
+  archived site, refuses (`READ_ONLY`) an automatic redirect as the save
+  does, reads the stored draft and runs `validateContentDocument`
   with the tenant's context. Errors return `INVALID` with the problems;
   warnings never block. Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
@@ -536,9 +569,9 @@ publishes a document together with others can pass its own.
   `CHANGED_ELSEWHERE` carries the last save as the save action's does and
   opens the "changed elsewhere" dialog, as does a flush refused that way, with
   no "Couldn't publish" toast; `NOTHING_TO_PUBLISH`
-  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
-  "Couldn't publish. Try again." `NOT_FOUND`
-  and `ARCHIVED` are logged as `content_editor.publish_refused`.
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND`, `ARCHIVED` and
+  `READ_ONLY` show "Couldn't publish. Try again." and are logged as
+  `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
   the save status clears; the next save shows Changed.
 - With errors, every field's problem shows, and `PublishProblemsDialog`
@@ -1122,6 +1155,12 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/server/content/read-post-summary-action.ts`,
+  `load-post-summary.ts`, `load-post-editor-setup.ts` and
+  `save-post-summary-action.ts`
+- `apps/platform/src/components/features/content-editor/post-editor-view/`
+  (`use-post-summary.ts`, `components/summary-card/`,
+  `components/summary-dialog/`)
 - `apps/platform/src/server/content/load-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
@@ -1143,7 +1182,8 @@ filtering and New/Duplicate/Delete actions, the trash actions, view and days-lef
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
-dialog and the load action, the reference pickers, their
+dialog and the load action, the post's Summary card, dialog and its read and
+save actions, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,

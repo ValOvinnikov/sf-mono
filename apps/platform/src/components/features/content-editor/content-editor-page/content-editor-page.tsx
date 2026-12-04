@@ -11,10 +11,9 @@ import {
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
-import { readPostSendStatusAction } from '@platform/server/content/read-post-send-status-action';
+import { loadPostEditorSetup } from '@platform/server/content/load-post-editor-setup';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
-import { sendPostNowAction } from '@platform/server/content/send-post-now-action';
 import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -49,12 +48,15 @@ export const ContentEditorPage = async ({
 }: TContentEditorPageProps) => {
   const { tenant } = membership;
   const { id, primaryDomain, archivedAt } = tenant;
+  const { view } = CONTENT_SECTION_EDITORS[section];
+  const isPost = view === CONTENT_EDITOR_VIEW.POST;
   const [
     { loaded, referencedDocuments },
     context,
     siteCurrency,
     tNavSections,
     tContentEditor,
+    postSetup,
   ] = await Promise.all([
     loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
       loaded: entry,
@@ -67,6 +69,7 @@ export const ContentEditorPage = async ({
     loadSiteCurrency(id),
     getTranslations('navSections'),
     getTranslations('contentEditor'),
+    isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const languageState = resolveContentLanguageState(membership, language);
   const setup = {
@@ -93,23 +96,14 @@ export const ContentEditorPage = async ({
       preview: previewHref,
     },
   };
-  const { view } = CONTENT_SECTION_EDITORS[section];
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>
       {editor}
     </ContentLanguageProvider>
   );
 
-  if (view === CONTENT_EDITOR_VIEW.POST) {
-    return inLanguage(
-      <PostEditorView
-        {...viewProps}
-        newsletter={{
-          readStatus: readPostSendStatusAction.bind(null, id, documentId),
-          sendNow: sendPostNowAction.bind(null, id, documentId),
-        }}
-      />,
-    );
+  if (postSetup) {
+    return inLanguage(<PostEditorView {...viewProps} {...postSetup} />);
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {

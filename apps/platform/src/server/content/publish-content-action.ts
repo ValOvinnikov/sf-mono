@@ -26,6 +26,7 @@ import {
 import { changedElsewhereValues } from './changed-elsewhere-values';
 import type { TPublishContentResult } from './publish-content-result';
 import { revalidateContent } from './revalidate-content';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 export const publishContentAction = async (
   tenantId: string,
@@ -57,6 +58,11 @@ export const publishContentAction = async (
       buildContentModelContext(tenant),
     ]);
     if (!entry) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
+    if (
+      await isStoredAutomaticRedirect(tenant.id, admittedSection, documentId)
+    ) {
+      return refuse(CONTENT_PUBLISH_REFUSAL.READ_ONLY);
+    }
 
     const problems =
       entry.revision === revision

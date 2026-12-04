@@ -1,7 +1,9 @@
+import { REDIRECT_TYPE } from '@platform/constants/content-editor';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import {
   POST_PUBLISHED_AT_FIELD,
   POST_TAKEAWAYS_FIELD,
+  REDIRECT_IS_AUTOMATIC_FIELD,
   TOPIC_FIELD,
 } from '@shinefold/config/content-model';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -31,4 +33,5 @@ export const DUPLICATE_CLEARED_FIELDS_BY_TYPE: Readonly<
   Record<string, readonly string[]>
 > = {
   [POST_PAGE_TYPE]: [POST_PUBLISHED_AT_FIELD, POST_TAKEAWAYS_FIELD],
+  [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
 };

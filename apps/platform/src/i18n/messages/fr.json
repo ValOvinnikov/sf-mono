@@ -4466,7 +4466,11 @@
       "fields": {
         "summary": {
           "label": "Contenu",
-          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère."
+          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère.",
+          "problems": {
+            "MAX_WORDS": "{limit} mots au maximum.",
+            "MAX": "{limit} paragraphes ou éléments de liste au maximum."
+          }
         },
         "generatedAt": {
           "label": "Généré le"
@@ -6632,7 +6636,31 @@
     "publishing": "Publication",
     "organise": "Organiser",
     "searchAndSharing": "Recherche et partage",
-    "layout": "Mise en page"
+    "layout": "Mise en page",
+    "summary": {
+      "title": "Résumé",
+      "toReview": "À relire",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "Un résumé est rédigé pour vous lors de la première publication.",
+        "WAITING_TO_GO_LIVE": "Un résumé est rédigé quand cet article est mis en ligne.",
+        "TO_REVIEW": "Un résumé a été rédigé à partir de cet article. Relisez-le avant que les lecteurs le voient : publier l’approuve.",
+        "NO_SUMMARY": "Pas encore de résumé."
+      },
+      "writing": "Rédaction d’un résumé…",
+      "wordCount": "{count, plural, one {# mot} other {# mots}}",
+      "review": "Relire",
+      "edit": "Modifier",
+      "writeYourself": "L’écrire vous-même",
+      "allowance": "{left} sur {total} restants ce mois-ci",
+      "dialog": {
+        "loading": "Chargement du résumé…",
+        "wordCount": "{count} mots sur {max}",
+        "save": "Enregistrer le résumé",
+        "cancel": "Annuler",
+        "saved": "Résumé enregistré.",
+        "saveFailed": "Impossible d’enregistrer le résumé. Réessayez."
+      }
+    }
   },
   "contentLanguage": {
     "switcherLabel": "Langue : {language}",

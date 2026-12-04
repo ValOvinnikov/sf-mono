@@ -41,9 +41,14 @@ export const mockRedirectListEntry = (
     ...overrides,
   });
 
-export const mockAutomaticRedirectDocument = (): TContentDocument => ({
+export const mockRedirectDocument = (
+  values: Record<string, unknown> = {},
+): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: MOCK_REDIRECT_TYPE_NAME,
   language: LOCALE_ISO_CODES.EN,
-  ...mockRedirectValues({ [REDIRECT_IS_AUTOMATIC_FIELD]: true }),
+  ...mockRedirectValues(values),
 });
+
+export const mockAutomaticRedirectDocument = (): TContentDocument =>
+  mockRedirectDocument({ [REDIRECT_IS_AUTOMATIC_FIELD]: true });

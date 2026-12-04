@@ -56,6 +56,7 @@ type TContentDocumentFormContext = {
   publishCount: number;
   publishContent: TMaybeUndefined<TPublishContent>;
   markPublished: () => void;
+  markChanged: () => void;
   markUnpublished: () => void;
 };
 

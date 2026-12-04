@@ -11,6 +11,7 @@ import {
   CONTENT_SAVE_STATUS_TEST_ID,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
+import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
@@ -250,8 +251,25 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
     });
 
-    it('offers none on an archived site', () => {
-      setup({ moveToTrash, archivedAt: new Date(0) });
+    it('keeps Delete for a redirect the site made', async () => {
+      setup({ moveToTrash, document: mockAutomaticRedirectDocument() });
+      const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
+
+      await user.click(moreActions);
+      const deleteItem = await screen.findByRole('menuitem', DELETE_NAME);
+      const unpublish = screen.queryByRole('menuitem', {
+        name: messages.contentEditor.revert[CONTENT_REVERT.UNPUBLISH].action,
+      });
+
+      expect(deleteItem).toBeInTheDocument();
+      expect(unpublish).not.toBeInTheDocument();
+    });
+
+    it.each([
+      ['a document', mockLinkDocument()],
+      ['a redirect the site made', mockAutomaticRedirectDocument()],
+    ])('offers none for %s on an archived site', (_, document) => {
+      setup({ moveToTrash, document, archivedAt: new Date(0) });
       const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
 
       expect(moreActions).not.toBeInTheDocument();
