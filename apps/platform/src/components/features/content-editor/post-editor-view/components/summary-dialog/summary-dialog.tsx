@@ -14,13 +14,18 @@ import {
 } from '@platform/utils/content-model-copy/content-model-copy';
 import { ALERT_TYPE } from '@shinefold/config';
 import { POST_SUMMARY_MAX_WORDS } from '@shinefold/config/constants';
-import { POST_TAKEAWAYS_SUMMARY_FIELD } from '@shinefold/config/content-model';
+import {
+  POST_TAKEAWAYS_FIELD,
+  POST_TAKEAWAYS_SUMMARY_FIELD,
+} from '@shinefold/config/content-model';
 import { postTakeawaysType } from '@shinefold/config/content-model/objects/post-takeaways';
 import type { TMaybeUndefined, TPostSummary } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
 import { SUMMARY_SHAPE } from './summary-shape';
 import { useSummaryDialog } from './use-summary-dialog';
+
+const SUMMARY_PATH = [POST_TAKEAWAYS_FIELD, POST_TAKEAWAYS_SUMMARY_FIELD];
 
 const SUMMARY_COPY_KEY = contentFieldCopyKey(
   postTakeawaysType.name,
@@ -90,6 +95,7 @@ export const SummaryDialog = ({
             control: { isLabelHidden: true },
           }}
           shape={SUMMARY_SHAPE}
+          path={SUMMARY_PATH}
           value={dialog.summary}
           onChange={dialog.change}
           isReadOnly={false}

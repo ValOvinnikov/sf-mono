@@ -1,5 +1,5 @@
 import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { draftSaveState } from './draft-save-state';
 

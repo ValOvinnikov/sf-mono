@@ -41,6 +41,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     id,
     isInvalid = false,
     describedBy,
+    listbox,
     tokens,
     placeholder,
   } = field;
@@ -122,6 +123,10 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
           id={id}
           aria-label={label}
           aria-describedby={describedBy}
+          aria-haspopup={listbox && 'listbox'}
+          aria-expanded={listbox?.isOpen}
+          aria-controls={listbox?.isOpen ? listbox.id : undefined}
+          aria-activedescendant={listbox?.activeDescendant}
           aria-invalid={isInvalid || undefined}
           aria-multiline={!isOneLine}
           data-invalid={isInvalid || undefined}

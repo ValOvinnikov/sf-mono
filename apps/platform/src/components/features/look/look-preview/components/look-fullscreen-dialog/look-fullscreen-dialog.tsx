@@ -4,6 +4,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { DeviceFrame } from '@platform/components/shared/device-frame';
 import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
 import { previewFrameVariants } from '@platform/components/shared/preview-frame/preview-frame-variants';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { DEVICE_FRAME_FIT } from '@platform/constants/device-frame';
 import { KEY } from '@platform/constants/keyboard';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
@@ -81,7 +82,7 @@ export const LookFullscreenDialog = ({
     <Dialog.Root handle={handle}>
       <Dialog.Portal>
         <Dialog.Popup
-          aria-modal="true"
+          aria-modal={true}
           initialFocus={focusPressedDevice}
           finalFocus={finalFocus}
           onKeyDownCapture={closeOnEscape}
@@ -92,7 +93,7 @@ export const LookFullscreenDialog = ({
               {tMode('livePreviewHeading')}
             </Dialog.Title>
             <span
-              role="status"
+              role={ARIA_ROLE.STATUS}
               className={readout({ class: readoutPlacement() })}
             >
               {tDevice(
@@ -103,7 +104,7 @@ export const LookFullscreenDialog = ({
             <div ref={toolbarRef} className={toolbarSlot()}>
               {toolbar}
             </div>
-            <span aria-hidden="true" className={rule()} />
+            <span aria-hidden={true} className={rule()} />
             <span className={close()}>
               <IconSoloControl
                 control={<Dialog.Close />}
@@ -111,11 +112,12 @@ export const LookFullscreenDialog = ({
                 tooltip={t('close')}
                 icon={ICONS.X}
                 isTooltipEndAligned={true}
+                isInBar={true}
               />
             </span>
           </div>
           <div
-            role="region"
+            role={ARIA_ROLE.REGION}
             tabIndex={0}
             aria-label={tDevice('sampleAtWidth', { width })}
             className={stage()}

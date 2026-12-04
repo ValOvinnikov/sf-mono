@@ -2,13 +2,13 @@ import { POST_PUBLICATION } from '@platform/constants/post-summary';
 import type { TPostSummaryRead } from '@platform/server/content/load-post-summary';
 import type { TReadPostSummary } from '@platform/server/content/read-post-summary-action';
 import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   POST_SUMMARY_MAX_BLOCKS,
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TPostSummary, TPostTakeaways } from '@shinefold/config/types';
 import { buildTestPostTakeaways } from '@shinefold/db/testing/content-documents/post-fixtures';
 import { toOutcome } from '@shinefold/utils/to-outcome';

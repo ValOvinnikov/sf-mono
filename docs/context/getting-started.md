@@ -133,6 +133,16 @@ again. A run that finds such a site also needs that tool's variables
 `TENANT_ROOT_DOMAIN`, `WEB_APP_URL` and `SITE_CONFIG_REVALIDATE_SECRET`), and
 stops before seeding anyone else if a teardown fails.
 
+`--siteless-only` resets the siteless user alone — removes any site it owns and
+issues a fresh platform token — and leaves every other QA user's session as it
+is. A flow spec calls the same reset as `resetSitelessQaUser()`
+(`packages/db/scripts/seed-qa-users/reset-siteless-qa-user.ts`), which returns
+the token without printing it.
+
+```bash
+DEVELOPMENT_DB_HOST=<dev Neon host> pnpm --filter @shinefold/db db:seed-qa-users -- --siteless-only
+```
+
 Each QA owner becomes its site's only owner: the run removes every other
 account's owner membership on a QA site, and leaves that account's sessions
 and its other sites alone.

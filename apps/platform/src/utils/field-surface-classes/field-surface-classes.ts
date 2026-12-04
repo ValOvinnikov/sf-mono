@@ -6,6 +6,8 @@ import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-
 
 export const FIELD_INPUT_PADDING_CLASSES = 'px-[11px] py-[9px]';
 
+export const FIELD_INPUT_LINE_HEIGHT_CLASSES = 'leading-6 md:leading-5';
+
 export const FIELD_SURFACE_CLASSES = `rounded-platform-control border ${FIELD_INPUT_PADDING_CLASSES} text-platform-16 md:text-platform-13-5 text-platform-text bg-platform-surface border-platform-control-line`;
 
 export const FIELD_FOCUS_CLASSES = focusRingClasses(FOCUS_RING_GROUND.SURFACE);

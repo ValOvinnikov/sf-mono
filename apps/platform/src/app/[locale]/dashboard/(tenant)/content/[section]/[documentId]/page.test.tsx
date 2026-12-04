@@ -17,10 +17,10 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import DashboardContentDocumentPage from './page';
 

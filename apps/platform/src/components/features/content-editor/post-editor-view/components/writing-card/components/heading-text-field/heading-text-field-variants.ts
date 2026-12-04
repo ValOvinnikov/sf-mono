@@ -6,7 +6,7 @@ export const headingTextFieldVariants = tv({
     root: ['flex flex-col gap-1'],
     label: ['sr-only'],
     control: [
-      'rounded-none border-0 bg-transparent px-0 py-0.5 shadow-none',
+      'h-auto rounded-none border-0 bg-transparent px-0 py-0.5 shadow-none',
       'placeholder:text-platform-muted',
     ],
     problem: ['text-platform-11-5 text-platform-bad'],

@@ -2,6 +2,7 @@
 
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
 import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
+import type { TPostNewsletterActions } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
 import { SummaryCard } from '@platform/components/features/content-editor/post-editor-view/components/summary-card/summary-card';
@@ -20,6 +21,7 @@ export type TPostEditorViewProps = Omit<
   'children' | 'hasPreviewPane'
 > & {
   summary: TPostSummarySetup;
+  newsletter: TPostNewsletterActions;
 };
 
 export const PostEditorView = ({
@@ -29,6 +31,7 @@ export const PostEditorView = ({
   archivedAt,
   links,
   summary,
+  newsletter,
 }: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
   const postSummary = usePostSummary(summary, loaded.document._id);
@@ -78,6 +81,7 @@ export const PostEditorView = ({
               isArchived={Boolean(archivedAt)}
             />
           }
+          newsletter={newsletter}
         />
         <PublishBar />
       </PageStack>

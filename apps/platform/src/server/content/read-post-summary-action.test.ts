@@ -10,7 +10,6 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { mockGeneratedPostTakeaways } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
@@ -21,6 +20,7 @@ import {
   POST_PUBLISHED_AT_FIELD,
   POST_TAKEAWAYS_FIELD,
 } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument, TPostTakeaways } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';

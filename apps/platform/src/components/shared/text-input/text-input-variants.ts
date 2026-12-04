@@ -2,6 +2,7 @@ import { FIELD_APPEARANCE } from '@platform/constants/field-appearance';
 import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import {
   FIELD_FOCUS_CLASSES,
+  FIELD_INPUT_LINE_HEIGHT_CLASSES,
   FIELD_SURFACE_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
 import { INVALID_SURFACE_CLASSES } from '@platform/utils/invalid-state-classes/invalid-state-classes';
@@ -18,7 +19,11 @@ export const textInputVariants = tv({
   variants: {
     appearance: {
       [FIELD_APPEARANCE.DEFAULT]: '',
-      [FIELD_APPEARANCE.WIZARD]: 'md:h-10 md:px-3 md:py-0 md:text-platform-14',
+      [FIELD_APPEARANCE.WIZARD]: 'md:px-3 md:py-0 md:text-platform-14',
+    },
+    isMultiline: {
+      true: '',
+      false: `h-platform-control ${FIELD_INPUT_LINE_HEIGHT_CLASSES}`,
     },
     isDisabled: {
       true: `${DISABLED_READONLY_SURFACE_CLASSES} text-platform-muted cursor-not-allowed`,
@@ -26,6 +31,9 @@ export const textInputVariants = tv({
     isReadOnly: {
       true: `${DISABLED_READONLY_SURFACE_CLASSES} text-platform-muted`,
     },
+  },
+  defaultVariants: {
+    isMultiline: false,
   },
 });
 

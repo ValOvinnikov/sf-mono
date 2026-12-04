@@ -1,4 +1,4 @@
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 const mockFaker = createMockFaker(8061);
 

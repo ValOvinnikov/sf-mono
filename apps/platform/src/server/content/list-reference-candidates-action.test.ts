@@ -10,11 +10,11 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockTenant } from '@platform/testing/tenants/mock-tenant';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 import { logger } from '@platform/utils/logger/logger';
 import { POST_PAGE_TYPE, REFERENCE_FILTER } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { listReferenceCandidatesAction } from './list-reference-candidates-action';
 

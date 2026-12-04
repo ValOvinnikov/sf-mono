@@ -16,7 +16,7 @@ export const dataTableShellVariants = tv({
     tbody: [],
     head: [
       'border-b border-platform-line-2 px-platform-cell-inset py-2.5',
-      'text-left text-platform-11 font-bold text-platform-muted uppercase tracking-platform-caps',
+      'text-left text-platform-11 leading-4 font-bold text-platform-muted uppercase tracking-platform-caps',
       '@3xl/data-table:group-data-has-widths/table:px-2 @3xl/data-table:group-data-has-widths/table:first:pl-platform-cell-inset @3xl/data-table:group-data-has-widths/table:last:pr-platform-cell-inset',
     ],
     sortButton: [

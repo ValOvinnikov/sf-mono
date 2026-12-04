@@ -12,6 +12,7 @@ import ChevronUp from '@platform/assets/icons/chevron-up.svg';
 import Clock from '@platform/assets/icons/clock.svg';
 import Code from '@platform/assets/icons/code.svg';
 import Comment from '@platform/assets/icons/comment.svg';
+import Cookie from '@platform/assets/icons/cookie.svg';
 import Copy from '@platform/assets/icons/copy.svg';
 import Crosshair from '@platform/assets/icons/crosshair.svg';
 import ErrorExclamation from '@platform/assets/icons/error-exclamation.svg';
@@ -91,6 +92,7 @@ export const ICON_REGISTRY = {
   [ICONS.CLOSE]: ErrorCircle,
   [ICONS.CODE]: Code,
   [ICONS.COMMENT]: Comment,
+  [ICONS.COOKIE]: Cookie,
   [ICONS.COPY]: Copy,
   [ICONS.CROSSHAIR]: Crosshair,
   [ICONS.ERROR]: ErrorExclamation,

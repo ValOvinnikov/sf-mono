@@ -17,6 +17,7 @@ import {
   mockPostDocument,
   mockPublishContent,
 } from '@platform/testing/content-editor/fixtures';
+import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
@@ -32,7 +33,6 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -41,6 +41,7 @@ import {
   POST_SUMMARY_MAX_BLOCKS,
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TPostSummary } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -76,6 +77,7 @@ const MOCK_TO_REVIEW = { ...MOCK_WRITTEN, isToReview: true };
 const renderView = customRender(PostEditorView, {
   ...mockContentEditorViewProps(),
   summary: mockPostSummarySetup(),
+  newsletter: mockUnsettledPostNewsletterActions(),
 });
 
 const setup = (

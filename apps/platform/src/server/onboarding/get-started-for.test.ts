@@ -37,6 +37,13 @@ const owner = mockViewer();
 const MOCK_SAVED_AT = faker.date.recent();
 const MOCK_SANITY_USER_ID = faker.string.uuid();
 
+const WITH_LOOK_AND_VOICE_SAVED = 'with Look and Voice saved';
+
+const saveLookAndVoice = () =>
+  getSiteConfigMock.mockResolvedValue(
+    mockSiteConfig({ lookSavedAt: MOCK_SAVED_AT, voiceSavedAt: MOCK_SAVED_AT }),
+  );
+
 const justInvited = () =>
   mockReadyTenant({ ownerInviteSentAt: faker.date.recent() });
 
@@ -60,6 +67,7 @@ describe(getStartedFor, () => {
         [GET_STARTED_STEP.FIRST_POST]: false,
       },
       studioAccess: STUDIO_ACCESS.INVITE_SENT,
+      isPostgresContent: false,
     });
   });
 
@@ -91,15 +99,8 @@ describe(getStartedFor, () => {
     expect(getStarted?.doneSteps[GET_STARTED_STEP.FIRST_POST]).toBe(true);
   });
 
-  describe('with Look and Voice saved', () => {
-    beforeEach(() => {
-      getSiteConfigMock.mockResolvedValue(
-        mockSiteConfig({
-          lookSavedAt: MOCK_SAVED_AT,
-          voiceSavedAt: MOCK_SAVED_AT,
-        }),
-      );
-    });
+  describe(WITH_LOOK_AND_VOICE_SAVED, () => {
+    beforeEach(saveLookAndVoice);
 
     it('marks Look and Voice done', async () => {
       const getStarted = await getStartedFor(justInvited(), owner);
@@ -119,29 +120,40 @@ describe(getStartedFor, () => {
     });
   });
 
-  it('shows a Postgres site only Look and Voice', async () => {
-    const tenant = mockReadyTenant(MOCK_POSTGRES_CONTENT_SOURCE);
+  describe('on a Postgres site', () => {
+    const postgresTenant = mockReadyTenant(MOCK_POSTGRES_CONTENT_SOURCE);
 
-    const getStarted = await getStartedFor(tenant, owner);
+    it('shows Look, Voice and the first post, with no editor invite', async () => {
+      const getStarted = await getStartedFor(postgresTenant, owner);
 
-    expect(getStarted?.doneSteps).toEqual({
-      [GET_STARTED_STEP.LOOK]: false,
-      [GET_STARTED_STEP.VOICE]: false,
+      expect(getStarted?.doneSteps).toEqual({
+        [GET_STARTED_STEP.LOOK]: false,
+        [GET_STARTED_STEP.VOICE]: false,
+        [GET_STARTED_STEP.FIRST_POST]: false,
+      });
+      expect(getStarted?.isPostgresContent).toBe(true);
     });
-  });
 
-  it('shows a Postgres site nothing once Look and Voice are saved', async () => {
-    getSiteConfigMock.mockResolvedValue(
-      mockSiteConfig({
-        lookSavedAt: MOCK_SAVED_AT,
-        voiceSavedAt: MOCK_SAVED_AT,
-      }),
-    );
-    const tenant = mockReadyTenant(MOCK_POSTGRES_CONTENT_SOURCE);
+    describe(WITH_LOOK_AND_VOICE_SAVED, () => {
+      beforeEach(saveLookAndVoice);
 
-    const getStarted = await getStartedFor(tenant, owner);
+      it('still shows the first post until one is published', async () => {
+        const getStarted = await getStartedFor(postgresTenant, owner);
 
-    expect(getStarted).toBeUndefined();
+        expect(getStarted?.doneSteps[GET_STARTED_STEP.FIRST_POST]).toBe(false);
+      });
+
+      it('shows nothing once the first post is published', async () => {
+        const tenant = mockReadyTenant({
+          ...MOCK_POSTGRES_CONTENT_SOURCE,
+          firstPostPublishedAt: MOCK_SAVED_AT,
+        });
+
+        const getStarted = await getStartedFor(tenant, owner);
+
+        expect(getStarted).toBeUndefined();
+      });
+    });
   });
 
   it.each([

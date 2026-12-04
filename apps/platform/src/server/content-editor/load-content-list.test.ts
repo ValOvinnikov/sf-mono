@@ -12,10 +12,10 @@ import {
   mockContentListRow,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { TITLE_FIELD } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 
 import { loadContentList } from './load-content-list';

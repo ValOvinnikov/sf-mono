@@ -1,6 +1,6 @@
 import { MOCK_LINK_TYPE_NAME } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { PERSON_TYPE, TRANSLATED_PAGES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { referencedIds, referenceTargetTypes } from './reference-targets';
 

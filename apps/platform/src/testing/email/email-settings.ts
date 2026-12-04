@@ -9,7 +9,6 @@ import {
   MOCK_EMAIL_DRAFT_LIVE_LOCALES,
 } from '@platform/testing/email-draft';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { stubStagedImageUrl } from '@platform/testing/staged-image';
 import { MOCK_TENANT_EMAIL_BRAND } from '@platform/testing/tenant-email-brand';
@@ -18,6 +17,7 @@ import {
   mockTenant,
 } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES, type TLocaleIsoCode } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent from '@testing-library/user-event';
 
 const { EN, FR } = LOCALE_ISO_CODES;

@@ -12,7 +12,7 @@ import { createContentDocumentAction } from '@platform/server/content/create-con
 import { discardContentChangesAction } from '@platform/server/content/discard-content-changes-action';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { loadContentDraftAction } from '@platform/server/content/load-content-draft-action';
-import { loadPostSummarySetup } from '@platform/server/content/load-post-summary-setup';
+import { loadPostEditorSetup } from '@platform/server/content/load-post-editor-setup';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import { publishContentAction } from '@platform/server/content/publish-content-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
@@ -50,7 +50,7 @@ export const ContentEditorPage = async ({
     siteCurrency,
     tNavSections,
     tContentEditor,
-    summarySetup,
+    postSetup,
   ] = await Promise.all([
     loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
       loaded: entry,
@@ -63,7 +63,7 @@ export const ContentEditorPage = async ({
     loadSiteCurrency(id),
     getTranslations('navSections'),
     getTranslations('contentEditor'),
-    isPost ? loadPostSummarySetup(tenant, documentId) : undefined,
+    isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const setup = {
     context,
@@ -107,8 +107,8 @@ export const ContentEditorPage = async ({
     },
   };
 
-  if (summarySetup) {
-    return <PostEditorView {...viewProps} summary={summarySetup} />;
+  if (postSetup) {
+    return <PostEditorView {...viewProps} {...postSetup} />;
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
