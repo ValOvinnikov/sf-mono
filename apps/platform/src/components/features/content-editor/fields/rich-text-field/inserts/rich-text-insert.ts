@@ -1,14 +1,14 @@
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
+import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type { PortableTextObject } from '@portabletext/editor';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import type { useTranslations } from 'next-intl';
 import type { ComponentType, ReactNode } from 'react';
 
-type TInsertTranslate = ReturnType<typeof useTranslations>;
-
 export type TRichTextInsertFormProps = {
+  member: PortableTextObject;
   firstFieldId: string;
   renderField: (fieldName: string) => ReactNode;
+  setField: (fieldName: string, value: unknown) => void;
 };
 
 export type TRichTextInsert = {
@@ -18,12 +18,12 @@ export type TRichTextInsert = {
   build: () => { _type: string };
   summary: (
     member: PortableTextObject,
-    t: TInsertTranslate,
-    tModel: TInsertTranslate,
+    t: TLooseTranslator,
+    tModel: TLooseTranslator,
   ) => string;
   failureOf?: (
     member: PortableTextObject,
-    t: TInsertTranslate,
+    t: TLooseTranslator,
   ) => TMaybeUndefined<string>;
   Form?: ComponentType<TRichTextInsertFormProps>;
 };

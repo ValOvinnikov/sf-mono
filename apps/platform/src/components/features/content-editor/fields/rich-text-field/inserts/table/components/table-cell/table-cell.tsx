@@ -9,6 +9,7 @@ import {
 } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/table-rows';
 import type { TTableEditing } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/use-table-editing';
 import { RichTextField } from '@platform/components/features/content-editor/fields/rich-text-field/rich-text-field';
+import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { KEY } from '@platform/constants/keyboard';
 import type { TContentPath } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
@@ -64,7 +65,8 @@ export const TableCell = ({
             path={path}
             value={cell.value}
             onChange={(value) => table.setCell(position, value)}
-            isReadOnly={false}
+            isReadOnly={table.isReadOnly}
+            insetFocusRingGround={FOCUS_RING_GROUND.SELECTED_TINT}
           />
         </div>
       ) : (

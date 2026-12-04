@@ -1,9 +1,15 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { DOCUMENT_IN_USE_ACTION } from '@platform/constants/content-revert';
 import {
   CONTENT_TRASH_LOG,
   CONTENT_TRASH_REFUSAL,
 } from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import {
+  mockDocumentInUsePlace,
+  mockDocumentInUseRefusal,
+  mockHomePageDocument,
+} from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
@@ -34,6 +40,7 @@ import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE, CONTENT_COPY } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { moveContentDocumentToTrashAction } from './move-content-document-to-trash-action';
 import { revalidateContent } from './revalidate-content';
 
@@ -41,6 +48,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('./document-in-use/find-document-in-use');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -75,6 +83,7 @@ describe(moveContentDocumentToTrashAction, () => {
     moveContentDocumentToTrash.mockResolvedValue(
       okResult({ published: undefined }),
     );
+    vi.mocked(findDocumentInUse).mockResolvedValue([]);
   });
 
   it('moves a draft to the trash in the editor’s name, telling no reader', async () => {
@@ -117,19 +126,44 @@ describe(moveContentDocumentToTrashAction, () => {
     },
   );
 
-  it('refuses a document of another section', async () => {
-    getContentDocument.mockResolvedValueOnce(
-      mockStoredContentDocument({ document: mockPersonDocument() }),
-    );
+  it.each([
+    {
+      case: 'a document of another section',
+      entry: mockStoredContentDocument({ document: mockPersonDocument() }),
+    },
+    { case: 'a document that is gone', entry: undefined },
+  ])('refuses $case', async ({ entry }) => {
+    getContentDocument.mockResolvedValueOnce(entry);
 
     await expect(moveToTrash()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
     expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
   });
 
-  it('refuses a document that is gone', async () => {
-    getContentDocument.mockResolvedValueOnce(undefined);
+  it('refuses a page that always exists without looking for its uses', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockHomePageDocument() }),
+    );
 
-    await expect(moveToTrash()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+    await expect(moveToTrash(CONTENT_SECTION.PAGES)).resolves.toEqual(
+      mockTrashRefusal(CONTENT_TRASH_REFUSAL.PERMANENT),
+    );
+    expect(findDocumentInUse).not.toHaveBeenCalled();
+    expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
+  });
+
+  it('refuses, listing where, while another document links to it', async () => {
+    const places = [mockDocumentInUsePlace()];
+    vi.mocked(findDocumentInUse).mockResolvedValueOnce(places);
+
+    await expect(moveToTrash()).resolves.toEqual(
+      mockDocumentInUseRefusal(places),
+    );
+    expect(findDocumentInUse).toHaveBeenCalledExactlyOnceWith({
+      tenantId: MOCK_TENANT_ID,
+      defaultLanguage: MOCK_EDITOR_CONTEXT.tenant.locale,
+      documentId: MOCK_CONTENT_DOCUMENT_ID,
+      action: DOCUMENT_IN_USE_ACTION.DELETE,
+    });
     expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
   });
 

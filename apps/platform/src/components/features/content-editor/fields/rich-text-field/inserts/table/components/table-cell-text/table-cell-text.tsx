@@ -16,17 +16,20 @@ export const TableCellText = ({ value }: TTableCellTextProps) =>
         .map(readObject)
         .map(({ _key, text, marks }) => {
           const markNames = readMembers(marks).filter(isString);
+          const isStrong = markNames.includes(RICH_TEXT_DECORATOR.STRONG);
+          const isEmphasis = markNames.includes(RICH_TEXT_DECORATOR.EM);
+          const shown = isEmphasis ? <em>{readText(text)}</em> : readText(text);
 
           return (
             <span
               key={readText(_key)}
               className={tableCellTextVariants({
-                isStrong: markNames.includes(RICH_TEXT_DECORATOR.STRONG),
-                isEmphasis: markNames.includes(RICH_TEXT_DECORATOR.EM),
+                isStrong,
+                isEmphasis,
                 isLink: markNames.some((mark) => !isOneOf(DECORATORS, mark)),
               })}
             >
-              {readText(text)}
+              {isStrong ? <strong>{shown}</strong> : shown}
             </span>
           );
         })}

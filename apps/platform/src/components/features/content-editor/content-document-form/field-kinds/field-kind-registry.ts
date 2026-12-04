@@ -15,9 +15,9 @@ import { ReferenceKind } from '@platform/components/features/content-editor/cont
 import { RichTextKindField } from '@platform/components/features/content-editor/content-document-form/field-kinds/rich-text-kind-field/rich-text-kind-field';
 import { SlugField } from '@platform/components/features/content-editor/content-document-form/field-kinds/slug-field/slug-field';
 import { StringField } from '@platform/components/features/content-editor/content-document-form/field-kinds/string-field/string-field';
+import { TableKind } from '@platform/components/features/content-editor/content-document-form/field-kinds/table-kind/table-kind';
 import { TextField } from '@platform/components/features/content-editor/content-document-form/field-kinds/text-field/text-field';
 import { UrlField } from '@platform/components/features/content-editor/content-document-form/field-kinds/url-field/url-field';
-import { TableField } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/table-field';
 import {
   CONTENT_FIELD_KIND,
   type TContentFieldKind,
@@ -43,7 +43,7 @@ export const FIELD_KIND_COMPONENTS = {
   [CONTENT_FIELD_KIND.IMAGE]: ImageKind,
   [CONTENT_FIELD_KIND.RICH_TEXT]: RichTextKindField,
   [CONTENT_FIELD_KIND.CODE]: ComingSoonField,
-  [CONTENT_FIELD_KIND.TABLE]: TableField,
+  [CONTENT_FIELD_KIND.TABLE]: TableKind,
 } as const satisfies Record<
   Exclude<TContentFieldKind, typeof CONTENT_FIELD_KIND.GROUP>,
   ComponentType<TFieldKindProps>

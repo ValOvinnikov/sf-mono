@@ -9,6 +9,7 @@ import {
   type TSegmentedLayout,
 } from '@platform/constants/segmented-control';
 import { singleSelectToggleGroupProps } from '@platform/utils/single-select-toggle-group/single-select-toggle-group';
+import { useLockedArrowFocus } from '@platform/utils/use-locked-arrow-focus/use-locked-arrow-focus';
 import { useTrackScroll } from '@platform/utils/use-track-scroll/use-track-scroll';
 import type { TControlAria, TControlLock, TMaybeNull } from '@shinefold/config';
 import type { IWithClassName } from '@shinefold/config/types';
@@ -20,7 +21,6 @@ import {
   TrackFades,
 } from './components/track-fades/track-fades';
 import { segmentedControlVariants } from './segmented-control-variants';
-import { useLockedArrowFocus } from './use-locked-arrow-focus';
 import { useSelectedDescription } from './use-selected-description';
 
 type TSegmentedControlOption<TValue extends string> = {
@@ -50,7 +50,9 @@ export const SegmentedControl = <TValue extends string>({
 }: TSegmentedControlProps<TValue>) => {
   const { isDisabled = false, isLocked = false } = lock;
   const { label: ariaLabel, labelledBy, describedBy } = aria;
-  const { setOptionRef, onKeyDown } = useLockedArrowFocus(isLocked);
+  const { setOptionRef, onKeyDown } = useLockedArrowFocus(isLocked, {
+    optionCount: options.length,
+  });
   const { trackRef, setItemRef, onScroll, hasMoreStart, hasMoreEnd } =
     useTrackScroll<HTMLDivElement, HTMLButtonElement>({
       selectedIndex: options.findIndex(

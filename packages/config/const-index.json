@@ -4648,6 +4648,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/http-methods.ts"
+      },
+      {
+        "ref": "DOCUMENT_IN_USE_ACTION.DELETE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
       }
     ],
     "SUN": [
@@ -6858,6 +6864,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/redirect.ts"
+      },
+      {
+        "ref": "CONTENT_DOCUMENT_REFUSAL.PERMANENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
     "TEMPORARY": [
@@ -9840,6 +9852,14 @@
         "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
+    "radio": [
+      {
+        "ref": "ARIA_ROLE.RADIO",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      }
+    ],
     "FRAMED": [
       {
         "ref": "ASSET_UPLOAD_LAYOUT.FRAMED",
@@ -10528,6 +10548,198 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       }
     ],
+    "batchfile": [
+      {
+        "ref": "CODE_LANGUAGE.BATCHFILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "csharp": [
+      {
+        "ref": "CODE_LANGUAGE.CSHARP",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "css": [
+      {
+        "ref": "CODE_LANGUAGE.CSS",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "golang": [
+      {
+        "ref": "CODE_LANGUAGE.GOLANG",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "groq": [
+      {
+        "ref": "CODE_LANGUAGE.GROQ",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "html": [
+      {
+        "ref": "CODE_LANGUAGE.HTML",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "java": [
+      {
+        "ref": "CODE_LANGUAGE.JAVA",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "javascript": [
+      {
+        "ref": "CODE_LANGUAGE.JAVASCRIPT",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "json": [
+      {
+        "ref": "CODE_LANGUAGE.JSON",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "jsx": [
+      {
+        "ref": "CODE_LANGUAGE.JSX",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "markdown": [
+      {
+        "ref": "CODE_LANGUAGE.MARKDOWN",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "mysql": [
+      {
+        "ref": "CODE_LANGUAGE.MYSQL",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "php": [
+      {
+        "ref": "CODE_LANGUAGE.PHP",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "text": [
+      {
+        "ref": "CODE_LANGUAGE.TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "python": [
+      {
+        "ref": "CODE_LANGUAGE.PYTHON",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "ruby": [
+      {
+        "ref": "CODE_LANGUAGE.RUBY",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "sass": [
+      {
+        "ref": "CODE_LANGUAGE.SASS",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "scss": [
+      {
+        "ref": "CODE_LANGUAGE.SCSS",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "sh": [
+      {
+        "ref": "CODE_LANGUAGE.SH",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "sql": [
+      {
+        "ref": "CODE_LANGUAGE.SQL",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "tsx": [
+      {
+        "ref": "CODE_LANGUAGE.TSX",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "typescript": [
+      {
+        "ref": "CODE_LANGUAGE.TYPESCRIPT",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "xml": [
+      {
+        "ref": "CODE_LANGUAGE.XML",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "yaml": [
+      {
+        "ref": "CODE_LANGUAGE.YAML",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
     "NOT_ALLOWED": [
       {
         "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED",
@@ -10824,6 +11036,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "field": [
+      {
+        "ref": "CONTENT_EDITOR_SEARCH_PARAM.FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.publish_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.PUBLISH_FAILED",
@@ -10888,6 +11108,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.module_library_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MODULE_LIBRARY_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.load_draft_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.LOAD_DRAFT_FAILED",
@@ -10907,6 +11135,22 @@
     "content_editor.save_draft_refused": [
       {
         "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.match_setting_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MATCH_SETTING_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.match_setting_refused": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MATCH_SETTING_REFUSED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -13348,6 +13592,20 @@
         "scope": "app:platform",
         "from": "@platform/constants/meter",
         "file": "apps/platform/src/constants/meter.ts"
+      }
+    ],
+    "LOCKED": [
+      {
+        "ref": "MODULE_PICKER_REFUSAL.LOCKED",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-picker",
+        "file": "apps/platform/src/constants/module-picker.ts"
+      },
+      {
+        "ref": "TEAM_ROW_ACCESS.LOCKED",
+        "scope": "app:platform",
+        "from": "@platform/constants/team-access",
+        "file": "apps/platform/src/constants/team-access.ts"
       }
     ],
     "TILE": [
@@ -15821,14 +16079,6 @@
     "team_access.access_request_failed": [
       {
         "ref": "TEAM_ACCESS_LOG.ACCESS_REQUEST_FAILED",
-        "scope": "app:platform",
-        "from": "@platform/constants/team-access",
-        "file": "apps/platform/src/constants/team-access.ts"
-      }
-    ],
-    "LOCKED": [
-      {
-        "ref": "TEAM_ROW_ACCESS.LOCKED",
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"

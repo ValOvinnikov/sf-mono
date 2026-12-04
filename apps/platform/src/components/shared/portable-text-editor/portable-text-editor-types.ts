@@ -1,4 +1,5 @@
 import type { TControlMode } from '@platform/constants/control-mode';
+import type { TFocusRingGround } from '@platform/constants/focus-ring';
 import type {
   AnnotationRender,
   BlockObjectRender,
@@ -45,5 +46,6 @@ export type TPortableTextEditorProps<TBlock = TEmailTemplateBlock> = {
   schema?: TPortableTextEditorSchema;
   mode?: TControlMode;
   size?: TPortableTextEditorSize;
+  insetFocusRingGround?: TFocusRingGround;
   extensions?: TPortableTextEditorExtensions;
 };

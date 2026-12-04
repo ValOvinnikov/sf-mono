@@ -15,7 +15,7 @@ export type TUseConfirmDialogArgs = {
 };
 
 // Base UI moves focus into a non-tabbable target's first tabbable child, so the main region is focused here.
-const focusAfterConfirm = (returnFocusId: string) => {
+export const focusAfterConfirm = (returnFocusId: string) => {
   const returnTarget = document.getElementById(returnFocusId);
   if (returnTarget) return returnTarget;
 

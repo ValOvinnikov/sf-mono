@@ -5,6 +5,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
+import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
 import { contentTitlePathsByType } from '@platform/utils/content-document-title/content-document-title';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import {
@@ -47,13 +48,7 @@ export const loadContentList = async (
   { section, listPath }: TContentListTarget,
   query: TContentListQuery,
 ): Promise<TContentListPage> => {
-  const contentLanguages = {
-    defaultLanguage: tenant.locale,
-    languages: queries.tenants.selectLiveLocalesWithin(
-      tenant,
-      tenant.entitlements,
-    ),
-  };
+  const contentLanguages = tenantContentLanguages(tenant);
   const [rows, topicTitles, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,

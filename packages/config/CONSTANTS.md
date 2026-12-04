@@ -575,7 +575,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
-- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`
+- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`, `RADIO`=`"radio"`
 
 ### `@platform/constants/asset-upload` — `apps/platform/src/constants/asset-upload.ts`
 
@@ -626,6 +626,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **COPY_STATUS**: `IDLE`, `COPIED`, `FAILED`
 
+### `@platform/constants/code-language` — `apps/platform/src/constants/code-language.ts`
+
+- **CODE_LANGUAGE**: `BATCHFILE`=`"batchfile"`, `CSHARP`=`"csharp"`, `CSS`=`"css"`, `GOLANG`=`"golang"`, `GROQ`=`"groq"`, `HTML`=`"html"`, `JAVA`=`"java"`, `JAVASCRIPT`=`"javascript"`, `JSON`=`"json"`, `JSX`=`"jsx"`, `MARKDOWN`=`"markdown"`, `MYSQL`=`"mysql"`, `PHP`=`"php"`, `TEXT`=`"text"`, `PYTHON`=`"python"`, `RUBY`=`"ruby"`, `SASS`=`"sass"`, `SCSS`=`"scss"`, `SH`=`"sh"`, `SQL`=`"sql"`, `TSX`=`"tsx"`, `TYPESCRIPT`=`"typescript"`, `XML`=`"xml"`, `YAML`=`"yaml"`
+
 ### `@platform/constants/content-draft-save` — `apps/platform/src/constants/content-draft-save.ts`
 
 - **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`, `READ_ONLY`, `NESTED_GUIDE`
@@ -638,7 +642,8 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `TABLE`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **SANITY_BUILT_IN_TYPE**: `IMAGE`=`"image"`, `REFERENCE`=`"reference"`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_TEST_SEND_FAILED`=`"content_editor.post_test_send_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`
+- **CONTENT_EDITOR_SEARCH_PARAM**: `FIELD`=`"field"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `MODULE_LIBRARY_FAILED`=`"content_editor.module_library_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `MATCH_SETTING_FAILED`=`"content_editor.match_setting_failed"`, `MATCH_SETTING_REFUSED`=`"content_editor.match_setting_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_TEST_SEND_FAILED`=`"content_editor.post_test_send_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -653,6 +658,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
+- **CONTENT_DOCUMENT_REFUSAL**: `PERMANENT`
 - **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`
 - **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `LANGUAGES`, `UPDATED`
 
@@ -664,6 +670,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_REVERT_REFUSAL**: `ALWAYS_PUBLISHED`
 - **CONTENT_REVERT**: `UNPUBLISH`, `DISCARD`
+- **DOCUMENT_IN_USE_ACTION**: `DELETE`
 - **CONTENT_REVERT_COPY**: `CANCEL_SCHEDULE`
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
@@ -897,6 +904,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/meter` — `apps/platform/src/constants/meter.ts`
 
 - **METER_TONE**: `BRAND`, `WARN`, `BAD`
+
+### `@platform/constants/module-picker` — `apps/platform/src/constants/module-picker.ts`
+
+- **MODULE_PICKER_REFUSAL**: `LOCKED`
 
 ### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
 

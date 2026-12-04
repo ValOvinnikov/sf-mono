@@ -8,16 +8,17 @@ export const tableCellVariants = tv({
       'min-w-32 border border-platform-line p-0 align-top',
       'text-left text-platform-13-5 text-platform-text',
     ],
-    view: [
-      'block min-h-9 w-full cursor-text px-2.5 py-2 text-left',
-      insetFocusRingClasses(FOCUS_RING_GROUND.SURFACE),
-    ],
+    view: ['block min-h-9 w-full cursor-text px-2.5 py-2 text-left'],
     name: ['sr-only'],
     editor: ['p-1'],
   },
   variants: {
     isHeader: {
-      true: { cell: ['bg-platform-surface-2 font-semibold'] },
+      true: {
+        cell: ['bg-platform-surface-2 font-semibold'],
+        view: [insetFocusRingClasses(FOCUS_RING_GROUND.SURFACE_2)],
+      },
+      false: { view: [insetFocusRingClasses(FOCUS_RING_GROUND.SURFACE)] },
     },
     isSelected: {
       true: {

@@ -1,5 +1,8 @@
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
-import { RICH_TEXT_TABLE_FIELD } from '@platform/constants/rich-text-table';
+import {
+  RICH_TEXT_TABLE_FIELD,
+  RICH_TEXT_TABLE_MEMBER_TYPE,
+} from '@platform/constants/rich-text-table';
 import {
   MOCK_LINK_TYPE_NAME,
   MOCK_SOCIAL_LINKS,
@@ -38,5 +41,17 @@ describe(toContentFieldKind, () => {
         : undefined;
 
     expect(rows && toContentFieldKind(rows)).toBe(CONTENT_FIELD_KIND.TABLE);
+  });
+
+  it.each([
+    { case: 'no members', of: [] },
+    {
+      case: 'members named like table rows',
+      of: [field.object(RICH_TEXT_TABLE_MEMBER_TYPE.ROW, { fields: [] })],
+    },
+  ])('does not treat an array of $case as a table', ({ of }) => {
+    const list = field.array(RICH_TEXT_TABLE_FIELD.ROWS, { of });
+
+    expect(toContentFieldKind(list)).not.toBe(CONTENT_FIELD_KIND.TABLE);
   });
 });

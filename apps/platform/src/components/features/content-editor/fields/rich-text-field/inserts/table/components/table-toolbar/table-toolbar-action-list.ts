@@ -28,7 +28,8 @@ export const tableToolbarActions = (
   table: TTableEditing,
   t: TTableTranslate,
 ): Record<TTableToolbarActionId, TTableToolbarAction> => {
-  const { selected, canAddColumn, canDeleteRow, canDeleteColumn } = table;
+  const { selected, isReadOnly, canAddColumn, canDeleteRow, canDeleteColumn } =
+    table;
   const noSelection = selected ? undefined : t('selectCellFirst');
   const limit = canAddColumn
     ? undefined
@@ -44,7 +45,7 @@ export const tableToolbarActions = (
     label: t(id),
     onSelect: table[id],
     disabledReason: reason,
-    isDisabled: Boolean(reason),
+    isDisabled: isReadOnly || Boolean(reason),
     isDeleting: false,
   });
   const remove = (
@@ -52,7 +53,7 @@ export const tableToolbarActions = (
     isAllowed: boolean,
   ): TTableToolbarAction => ({
     ...add(id, noSelection),
-    isDisabled: Boolean(noSelection) || !isAllowed,
+    isDisabled: isReadOnly || Boolean(noSelection) || !isAllowed,
     isDeleting: true,
   });
 

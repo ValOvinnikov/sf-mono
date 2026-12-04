@@ -3,9 +3,10 @@ import {
   type TContentDraftSaveState,
 } from '@platform/constants/content-draft-save';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
+import { latestDate } from '@platform/utils/latest-date/latest-date';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
-import { firstBy, sumBy } from 'remeda';
+import { sumBy } from 'remeda';
 
 export type TGroupedDraftSave = {
   state: TContentDraftSaveState;
@@ -39,10 +40,7 @@ export const combineDraftSaves = (
     STATE_PRECEDENCE.find((state) =>
       saves.some((save) => save.state === state),
     ) ?? CONTENT_DRAFT_SAVE_STATE.SAVED,
-  savedAt: firstBy(
-    saves.flatMap(({ savedAt }) => (savedAt ? [savedAt] : [])),
-    [(savedAt) => savedAt.getTime(), 'desc'],
-  ),
+  savedAt: latestDate(saves.map(({ savedAt }) => savedAt)),
   changeCount: sumBy(saves, ({ changeCount }) => changeCount),
   isStuck: saves.some(({ isStuck }) => isStuck),
   saveNow: async () =>

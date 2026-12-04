@@ -530,13 +530,17 @@ describe(`<${RichTextField.name}/>`, () => {
         );
       });
 
-      it('inserts the selected option in place of the / on Enter', async () => {
-        await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+      describe('on Enter', () => {
+        beforeEach(async () => {
+          await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+        });
 
-        await waitFor(() => {
-          expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: ARTICLE_INSERTS[0]?.type }),
-          ]);
+        it('inserts the selected option in place of the /', async () => {
+          await waitFor(() => {
+            expect(onChange).toHaveBeenLastCalledWith([
+              expect.objectContaining({ _type: ARTICLE_INSERTS[0]?.type }),
+            ]);
+          });
         });
       });
 
@@ -875,19 +879,15 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {
-    const codeShape: TRichTextShape = {
+    const imageShape: TRichTextShape = {
       ...BIO_SHAPE,
-      embeds: [PORTABLE_TEXT_BLOCK_TYPE.CODE],
+      embeds: [PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE],
     };
     setup({
-      shape: codeShape,
-      value: [
-        mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.CODE, {
-          code: faker.lorem.word(),
-        }),
-      ],
+      shape: imageShape,
+      value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE)],
     });
-    const kind = await screen.findByText(messages.contentModel.code.title);
+    const kind = await screen.findByText(messages.contentModel.bodyImage.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);
 
     expect(kind).toBeVisible();

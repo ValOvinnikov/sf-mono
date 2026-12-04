@@ -29,6 +29,7 @@ export const TableFooter = ({ table, path }: TTableFooterProps) => {
         <Checkbox
           isChecked={headerRows > 0}
           onCheckedChange={table.setHasHeader}
+          isDisabled={table.isReadOnly}
           label={t('firstRowHeader')}
         />
         {!canAddColumn && (

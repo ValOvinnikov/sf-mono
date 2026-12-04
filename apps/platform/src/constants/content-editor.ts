@@ -86,6 +86,10 @@ export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 
+export const CONTENT_EDITOR_SEARCH_PARAM = {
+  FIELD: 'field',
+} as const;
+
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
   PUBLISH_REFUSED: 'content_editor.publish_refused',
@@ -95,9 +99,12 @@ export const CONTENT_EDITOR_LOG = {
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
   REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
+  MODULE_LIBRARY_FAILED: 'content_editor.module_library_failed',
   LOAD_DRAFT_FAILED: 'content_editor.load_draft_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
+  MATCH_SETTING_FAILED: 'content_editor.match_setting_failed',
+  MATCH_SETTING_REFUSED: 'content_editor.match_setting_refused',
   PAGE_REORDER_FAILED: 'content_editor.page_reorder_failed',
   PAGE_MOVE_FAILED: 'content_editor.page_move_failed',
   PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',

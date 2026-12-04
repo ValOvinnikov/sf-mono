@@ -6,7 +6,6 @@ import {
   hasArrayGotItems,
   hasArrayGotMultipleItems,
 } from '@shinefold/utils/primitives';
-import { useEffect, useRef, useState } from 'react';
 
 import { readHeaderRows, readTableRows } from './table-read';
 import {
@@ -21,11 +20,13 @@ import {
   type TTableCellPosition,
   type TTableRow,
 } from './table-rows';
+import { useTableSelection } from './use-table-selection';
 
 type TTableEditingScope = {
   value: unknown;
   headerValue: unknown;
   editorId: string;
+  isReadOnly: boolean;
   setRows: (rows: TTableRow[]) => void;
   setHeaderRows: (headerRows: number) => void;
 };
@@ -34,32 +35,19 @@ export const useTableEditing = ({
   value,
   headerValue,
   editorId,
+  isReadOnly,
   setRows,
   setHeaderRows,
 }: TTableEditingScope) => {
   const rows = readTableRows(value);
   const headerRows = readHeaderRows(headerValue);
   const positions = cellPositionsOf(rows);
-  const [chosen, setSelected] = useState<TMaybeUndefined<TTableCellPosition>>(
-    positions[0],
+  const { selected, select, setSelected } = useTableSelection(
+    positions,
+    editorId,
   );
-  const selected = positions.find(
-    (position) => chosen && isSamePosition(position, chosen),
-  );
-  const shouldFocusRef = useRef(true);
   const columnCount = columnCountOf(rows);
   const canAddColumn = columnCount < RICH_TEXT_TABLE_MAX_COLUMNS;
-
-  useEffect(() => {
-    if (!shouldFocusRef.current || !selected) return;
-    shouldFocusRef.current = false;
-    document.getElementById(editorId)?.focus();
-  }, [selected, editorId]);
-
-  const select = (position: TTableCellPosition) => {
-    shouldFocusRef.current = true;
-    setSelected(position);
-  };
 
   const write = (
     next: TTableRow[],
@@ -81,6 +69,7 @@ export const useTableEditing = ({
 
   return {
     editorId,
+    isReadOnly,
     rows,
     headerRows,
     columnCount,

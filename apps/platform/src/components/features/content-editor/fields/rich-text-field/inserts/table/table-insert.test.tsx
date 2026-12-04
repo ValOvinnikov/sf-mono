@@ -1,15 +1,11 @@
 import { faker } from '@faker-js/faker';
-import { ContentField } from '@platform/components/features/content-editor/content-document-form';
 import { richTextInsertCopyKey } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { KEY } from '@platform/constants/keyboard';
-import { MEDIA_QUERY } from '@platform/constants/media-query';
-import { POST_FIELD } from '@platform/constants/post-editor';
 import { RICH_TEXT_TABLE_MAX_COLUMNS } from '@platform/constants/rich-text-table';
 import messages from '@platform/i18n/messages/en.json';
 import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
-import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { renderPostContent } from '@platform/testing/content-editor/render-post-content';
 import {
   mockTable,
   mockTableCell,
@@ -22,9 +18,7 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
-import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
 import {
   CONTENT_RULE,
   PORTABLE_TEXT_BLOCK_TYPE,
@@ -65,18 +59,13 @@ await vi.hoisted(async () => {
 
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
 
-const setup = (content: readonly unknown[]) =>
-  renderInContentDocumentForm(<ContentField path={[POST_FIELD.CONTENT]} />, {
-    document: { ...mockPostDocument(), [POST_FIELD.CONTENT]: content },
-  });
-
 const findCard = (columns: number, rows: number) =>
   screen.findByRole('group', {
     name: `${kindCopy.name} ${summaryOf(columns, rows)}`,
   });
 
 const openTable = async (content: readonly unknown[]) => {
-  setup(content);
+  renderPostContent(content);
   const edit = await screen.findByRole('button', { name: insertCopy.edit });
   await userEvent.click(edit);
   return screen.findByRole('group', { name: kindCopy.name });
@@ -98,8 +87,6 @@ const selectCell = async (row: number, column: number) => {
 
 describe('the table insert', () => {
   beforeEach(() => {
-    stubIsContentEditable();
-    stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
     vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
       isLoaded: true,
       links: [],
@@ -110,7 +97,7 @@ describe('the table insert', () => {
     let item: HTMLElement;
 
     beforeEach(async () => {
-      setup([mockTextBlock({ text: MOCK_PARAGRAPH })]);
+      renderPostContent([mockTextBlock({ text: MOCK_PARAGRAPH })]);
       const paragraph = await screen.findByText(MOCK_PARAGRAPH);
       await userEvent.click(paragraph);
       const insert = screen.getByRole('button', { name: insertCopy.insert });

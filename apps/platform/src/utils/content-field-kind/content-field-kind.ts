@@ -2,11 +2,12 @@ import {
   CONTENT_FIELD_KIND,
   type TContentFieldKind,
 } from '@platform/constants/content-editor';
-import { RICH_TEXT_TABLE_MEMBER_TYPE } from '@platform/constants/rich-text-table';
+import { RICH_TEXT_TABLE_FIELD } from '@platform/constants/rich-text-table';
 import {
   CONTENT_TYPE_KIND,
   FIELD_DISPLAY,
   FIELD_KIND,
+  PORTABLE_TEXT_BLOCK_TYPE,
   REFERENCE_FILTER,
   type TFieldDisplay,
 } from '@shinefold/config/constants';
@@ -45,15 +46,17 @@ const isModuleMember = (member: TField): boolean =>
   member.kind === FIELD_KIND.REFERENCE &&
   member.filter === REFERENCE_FILTER.ENTITLED_MODULE;
 
-const isTableRow = (member: TField): boolean =>
-  member.kind === FIELD_KIND.OBJECT &&
-  member.name === RICH_TEXT_TABLE_MEMBER_TYPE.ROW;
+const readTableRowsField = (): TMaybeUndefined<TField> => {
+  const table = findContentType(PORTABLE_TEXT_BLOCK_TYPE.TABLE);
+
+  return table?.kind === CONTENT_TYPE_KIND.OBJECT
+    ? table.fields.find(({ name }) => name === RICH_TEXT_TABLE_FIELD.ROWS)
+    : undefined;
+};
+
+const TABLE_ROWS_FIELD = readTableRowsField();
 
 const toArrayKind = (members: readonly TField[]): TContentFieldKind => {
-  if (members.every(isTableRow)) {
-    return CONTENT_FIELD_KIND.TABLE;
-  }
-
   if (members.every(isModuleMember)) {
     return CONTENT_FIELD_KIND.ARRAY_OF_MODULES;
   }
@@ -70,7 +73,9 @@ export const toContentFieldKind = (field: TField): TContentFieldKind => {
         ? KIND_BY_DISPLAY[field.display]
         : CONTENT_FIELD_KIND.STRING;
     case FIELD_KIND.ARRAY:
-      return toArrayKind(field.of);
+      return field === TABLE_ROWS_FIELD
+        ? CONTENT_FIELD_KIND.TABLE
+        : toArrayKind(field.of);
     case FIELD_KIND.OBJECT:
       return CONTENT_FIELD_KIND.GROUP;
     case FIELD_KIND.NAMED:

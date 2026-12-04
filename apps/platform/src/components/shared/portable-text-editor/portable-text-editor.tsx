@@ -21,6 +21,7 @@ import { useMemo } from 'react';
 import { PortableTextEditorTokenDecorations } from './components/token-decorations/portable-text-editor-token-decorations';
 import { hasStyleMenu } from './components/toolbar/get-schema-formats';
 import { PortableTextEditorToolbar } from './components/toolbar/portable-text-editor-toolbar';
+import { editorFocusRingClasses } from './editor-focus-ring-classes';
 import { FORMAT_SHORTCUT_BEHAVIORS } from './format-shortcut-behaviors';
 import type { TPortableTextEditorProps } from './portable-text-editor-types';
 import { portableTextEditorVariants } from './portable-text-editor-variants';
@@ -34,6 +35,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   schema = EMAIL_PORTABLE_TEXT_SCHEMA,
   mode = CONTROL_MODE.EDITABLE,
   size = SIZE.MD,
+  insetFocusRingGround,
   extensions = {},
 }: TPortableTextEditorProps<TBlock>) => {
   const {
@@ -83,7 +85,9 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   const nonEditableFieldProps = toNonEditableFieldProps(mode);
 
   return (
-    <div className={root()}>
+    <div
+      className={root({ class: editorFocusRingClasses(insetFocusRingGround) })}
+    >
       <EditorProvider
         initialConfig={{
           schemaDefinition,
