@@ -39,7 +39,7 @@ export const SharedChangePageRow = ({
         <ExternalLink
           href={contentEditorHref(sectionPath, section, id)}
           className={textLinkVariants()}
-          ariaDescribedBy={titleId}
+          aria={{ describedBy: titleId }}
         >
           {t('view')}
         </ExternalLink>

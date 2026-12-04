@@ -1,8 +1,8 @@
 import 'server-only';
 
-import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { duplicateContentDocument } from '@platform/utils/duplicate-content-document/duplicate-content-document';
 import { repointSections } from '@platform/utils/section-members/section-members';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { TITLE_FIELD } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -25,8 +25,9 @@ type TSharedMembersCopy = {
 };
 
 const buildCopies = async (members: readonly TPublishSetMember[]) => {
-  const [t, tModel] = await Promise.all([
+  const [t, tEditor, tModel] = await Promise.all([
     getTranslations('contentEditor.publish'),
+    getTranslations('contentEditor'),
     getTranslations('contentModel'),
   ]);
 
@@ -34,7 +35,7 @@ const buildCopies = async (members: readonly TPublishSetMember[]) => {
     const id = crypto.randomUUID();
     const { document, title } = member;
     const copyTitle = t('copyTitle', {
-      title: title ?? tModel(contentModelCopy.typeTitle(document._type)),
+      title: title ?? untitledContentTitle(tEditor, tModel, document._type),
     });
 
     return {

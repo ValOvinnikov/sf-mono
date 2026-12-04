@@ -8,8 +8,8 @@ import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { PUBLISH_SET_CHOICE } from '@platform/constants/content-publish';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
-import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
@@ -26,6 +26,7 @@ export type TPublishActionProps = {
 export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
   const { readOnlyNoticeId, publishContent } = useContentDocumentForm();
   const t = useTranslations('contentEditor.publish');
+  const tEditor = useTranslations('contentEditor');
   const tModel = useTranslations('contentModel');
   const publishSet = usePublishSet();
   const {
@@ -65,7 +66,7 @@ export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
           changes={sharedChanges}
           describeChange={({ title, type }) =>
             t('sharedUsedOn', {
-              title: title ?? tModel(contentModelCopy.typeTitle(type)),
+              title: title ?? untitledContentTitle(tEditor, tModel, type),
             })
           }
           onPublishEverywhere={() => void start(PUBLISH_SET_CHOICE.EVERYWHERE)}

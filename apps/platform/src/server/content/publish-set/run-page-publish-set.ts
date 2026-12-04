@@ -18,6 +18,10 @@ import {
 } from './load-page-publish-set';
 import type { TPublishSetInput, TPublishSetResult } from './publish-set-types';
 
+type TPagePublishRefusal =
+  | typeof CONTENT_PUBLISH_REFUSAL.NOT_FOUND
+  | typeof CONTENT_PUBLISH_REFUSAL.OWNER_ONLY;
+
 type TPagePublishRun = TPagePublishSet & {
   tenant: TTenantMembershipContext['tenant'];
   userId: string;
@@ -34,18 +38,26 @@ export const runPagePublishSet = async (
 
   const { context: membershipContext, input: admitted } = access;
   const { tenant, membership, viewer } = membershipContext;
+  const refuse = (reason: TPagePublishRefusal) => {
+    logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REFUSED, {
+      tenantId: tenant.id,
+      documentId,
+      reason,
+    });
+    return refusedOutcome(reason);
+  };
   try {
     const loaded = await loadPagePublishSet(
       membershipContext,
       documentId,
       admitted,
     );
-    if (!loaded) return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
+    if (!loaded) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
     const { root, members } = loaded.set;
     const isPermitted = [root, ...members].every(({ document }) =>
       canTakeContentAction(viewer, document._type, CONTENT_ACTION.PUBLISH),
     );
-    if (!isPermitted) return refusedOutcome(CONTENT_PUBLISH_REFUSAL.OWNER_ONLY);
+    if (!isPermitted) return refuse(CONTENT_PUBLISH_REFUSAL.OWNER_ONLY);
 
     return await run({
       ...loaded,

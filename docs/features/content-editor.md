@@ -903,9 +903,10 @@ through `PublishSetContext`): `publishWithSectionsAction` and
   gathered section (`canTakeContentAction`), then gather the set (`server/content/publish-set/`): the
   page when it has a draft, and each module its own `modules` and `hero`
   refer to that has a draft (`utils/section-members/`), never its template or
-  the template's modules. Gathering, validation and the publish are one
-  server function, `publishDocumentSet`, which takes the checks to run before
-  the write; templates, Navigation, Footer and posts reuse it.
+  the template's modules. `gatherPublishSet` gathers the set, and
+  `publishDocumentSet` validates it and writes it, taking the checks to run
+  before the write; both actions call them through `runPagePublishSet`, which
+  logs each refusal as `PUBLISH_REFUSED`.
 - Each document still at the revision the editor sent is validated with
   `validateContentDocument` (a stale one is left to the write to refuse); a
   section's
@@ -923,8 +924,10 @@ through `PublishSetContext`): `publishWithSectionsAction` and
   it everywhere.", its pages with a new-tab "View" each, and "Publish
   everywhere" (primary, focused), "Make a copy for this page" and "Cancel".
   On a phone it is a bottom sheet with the buttons stacked, Publish
-  everywhere on top. Its title line and each module's line are props, so a
-  module, a template, Navigation and Footer can show their own.
+  everywhere on top. Its title line and each module's line are props, so
+  every caller words its own. An untitled module or page is named by
+  `untitledContentTitle` ("Untitled {type}") here, in a problem's label and
+  in a copy's title.
 - The set is published in one statement (`publishContentDocuments`) at the
   revisions the editor read, and the site is told once per published
   document. A revision that moved returns `CHANGED_ELSEWHERE` with the

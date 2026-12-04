@@ -1,3 +1,4 @@
+import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
@@ -33,6 +34,7 @@ import {
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
+import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   MODULES_FIELD,
@@ -279,6 +281,10 @@ describe(publishWithSectionsAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY,
     });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY }),
+    );
     expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
