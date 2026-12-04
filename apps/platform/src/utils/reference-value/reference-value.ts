@@ -1,4 +1,5 @@
 import type { TChosenReference } from '@platform/components/features/content-editor/fields/reference-list-field';
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import type { TReferenceSource } from '@platform/utils/reference-candidate/reference-candidate';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
@@ -13,8 +14,6 @@ import { unique } from 'remeda';
 
 type TReferenceField = TFieldOf<typeof FIELD_KIND.REFERENCE>;
 
-const REFERENCE_TYPE = 'reference';
-
 export const isReferenceField = (field: TField): field is TReferenceField =>
   field.kind === FIELD_KIND.REFERENCE;
 
@@ -28,9 +27,14 @@ export const toReferenceValue = (
   id: string,
   { isWeak }: TReferenceField,
 ): TContentValue => ({
-  _type: REFERENCE_TYPE,
+  _type: SANITY_BUILT_IN_TYPE.REFERENCE,
   _ref: id,
   ...(isWeak && { _weak: true }),
+});
+
+export const toAssetReference = (assetId: string): TContentValue => ({
+  _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+  _ref: assetId,
 });
 
 export const toReferenceSource = (
@@ -56,5 +60,5 @@ export const toReferenceMember = (
 ): TContentValue => ({
   ...toReferenceValue(id, memberField),
   _key: crypto.randomUUID(),
-  _type: memberField.name ?? REFERENCE_TYPE,
+  _type: memberField.name ?? SANITY_BUILT_IN_TYPE.REFERENCE,
 });

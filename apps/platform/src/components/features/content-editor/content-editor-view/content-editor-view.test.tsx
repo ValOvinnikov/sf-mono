@@ -46,13 +46,13 @@ import {
   MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
   mockPersonDocument,
-  mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   MOCK_REDIRECT_SOURCE,
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
+import { mockSocialProfile } from '@platform/testing/content-editor/social-profile-fixtures';
 import { MOCK_TRASH_SUCCESS } from '@platform/testing/content-editor/trash-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {

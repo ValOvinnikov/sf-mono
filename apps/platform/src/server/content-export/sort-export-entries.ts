@@ -1,3 +1,4 @@
+import { toAssetReference } from '@platform/utils/reference-value/reference-value';
 import { SANITY_SYSTEM_FIELD } from '@shinefold/config/constants';
 import type { TContentDocument } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
@@ -43,7 +44,7 @@ const restoreObjectAssetReferences = (
 
   return {
     ...omit(fields, [EXPORT_ASSET_FIELD]),
-    asset: { _type: 'reference', _ref: assetId },
+    asset: toAssetReference(assetId),
   };
 };
 

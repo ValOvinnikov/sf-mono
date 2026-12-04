@@ -29,7 +29,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { discardDraftMatchingPublished } from './discard-draft-matching-published';
+import { settleSavedDraft } from './discard-draft-matching-published';
 import { saveContentDraftAction } from './save-content-draft-action';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -78,6 +78,10 @@ const saveRedirect = () =>
 describe(saveContentDraftAction, () => {
   beforeEach(() => {
     vi.mocked(findContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(settleSavedDraft).mockImplementation(async ({ revision }) => ({
+      revision,
+      matchesPublished: false,
+    }));
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: MOCK_DOCUMENT }),
     );
@@ -102,16 +106,17 @@ describe(saveContentDraftAction, () => {
   });
 
   it('reports a draft matching its published copy at the discarding revision', async () => {
-    vi.mocked(discardDraftMatchingPublished).mockResolvedValueOnce(
-      DISCARDED_REVISION,
-    );
+    vi.mocked(settleSavedDraft).mockResolvedValueOnce({
+      revision: DISCARDED_REVISION,
+      matchesPublished: true,
+    });
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       revision: DISCARDED_REVISION,
       matchesPublished: true,
     });
-    expect(discardDraftMatchingPublished).toHaveBeenCalledExactlyOnceWith({
+    expect(settleSavedDraft).toHaveBeenCalledExactlyOnceWith({
       tenantId: MOCK_TENANT_ID,
       documentId: MOCK_CONTENT_DOCUMENT_ID,
       revision: NEXT_REVISION,

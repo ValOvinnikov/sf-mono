@@ -3,6 +3,7 @@ import 'server-only';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { isDeepEqual } from 'remeda';
 
 type TSavedDraft = {
@@ -12,7 +13,7 @@ type TSavedDraft = {
   userId: string;
 };
 
-export const discardDraftMatchingPublished = async ({
+const discardDraftMatchingPublished = async ({
   tenantId,
   documentId,
   revision,
@@ -41,4 +42,13 @@ export const discardDraftMatchingPublished = async ({
   );
 
   return discarded.ok ? discarded.data.revision : undefined;
+};
+
+export const settleSavedDraft = async (saved: TSavedDraft) => {
+  const discardedRevision = await discardDraftMatchingPublished(saved);
+
+  return {
+    revision: discardedRevision ?? saved.revision,
+    matchesPublished: !isUndefined(discardedRevision),
+  };
 };

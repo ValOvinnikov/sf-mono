@@ -1,7 +1,6 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
-import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
+import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
-import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
@@ -10,14 +9,11 @@ import {
 } from '@platform/constants/content-section-editors';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
-import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { loadPostEditorSetup } from '@platform/server/content/load-post-editor-setup';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
-import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
-import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
 import {
@@ -33,6 +29,7 @@ export type TContentEditorPageProps = {
   context: TTenantMembershipContext;
   section: TEditableContentSection;
   documentId: string;
+  listPath: string;
   listHref: string;
   previewHref: string;
   language: TSearchParam;
@@ -42,6 +39,7 @@ export const ContentEditorPage = async ({
   context: membership,
   section,
   documentId,
+  listPath,
   listHref,
   previewHref,
   language,
@@ -110,36 +108,13 @@ export const ContentEditorPage = async ({
     return inLanguage(<ContentEditorView {...viewProps} />);
   }
 
-  const [
-    { moduleUses, pageAddresses, hasTemplate, templateSections, siteColorMode },
-    t,
-  ] = await Promise.all([
-    loadPageEditor(tenant, loaded.document),
-    getTranslations('pageEditor'),
-  ]);
-
   return inLanguage(
-    <ContentEditorView
-      {...viewProps}
-      setup={{ ...setup, site: { ...setup.site, pageAddresses } }}
-      hasPreviewPane={true}
-    >
-      <PageEditorView
-        moduleUses={moduleUses}
-        siteColorMode={siteColorMode}
-        inPlaceActions={{
-          loadDocument: loadContentDocumentAction.bind(null, id, section),
-          saveDraft: saveContentDraftAction.bind(null, id, section),
-        }}
-        templateSections={
-          hasTemplate && (
-            <TemplateSectionsCard
-              sections={templateSections}
-              placement={t('templatePlacement')}
-            />
-          )
-        }
-      />
-    </ContentEditorView>,
+    <PageEditorPage
+      tenant={tenant}
+      section={section}
+      documentId={documentId}
+      listPath={listPath}
+      viewProps={viewProps}
+    />,
   );
 };

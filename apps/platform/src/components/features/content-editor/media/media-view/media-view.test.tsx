@@ -15,11 +15,9 @@ import {
 import {
   MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
   mockMediaStorage,
+  mockMediaUploadLimits,
 } from '@platform/testing/media/storage';
-import {
-  MOCK_ARCHIVED_AT,
-  MOCK_TENANT_ID,
-} from '@platform/testing/tenants/fixtures';
+import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
 import { mediaListHref } from '@platform/utils/media-list-query/media-list-query';
 import { MEDIA_SORT } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -44,11 +42,10 @@ const uploadFiles = vi.fn();
 
 const MOCK_LIBRARY = mockMediaLibrary({
   tiles: [MOCK_TILE],
-  uploadLimits: {
-    tenantId: MOCK_TENANT_ID,
+  uploadLimits: mockMediaUploadLimits({
     uploadLimitBytes: 1000,
     remainingBytes: 5000,
-  },
+  }),
 });
 
 const setup = customRender(MediaView, {

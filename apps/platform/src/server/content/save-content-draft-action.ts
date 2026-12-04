@@ -20,11 +20,11 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { isUndefined } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
 import { changedElsewhereValues } from './changed-elsewhere-values';
-import { discardDraftMatchingPublished } from './discard-draft-matching-published';
+import { settleSavedDraft } from './discard-draft-matching-published';
+import { makesNestedGuide } from './makes-nested-guide';
 import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
@@ -91,6 +91,9 @@ export const saveContentDraftAction = async (
     if (await isStoredAutomaticRedirect(tenant.id, section, documentId)) {
       return refuse(CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY);
     }
+    if (await makesNestedGuide(tenant.id, stored.document, document)) {
+      return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NESTED_GUIDE);
+    }
 
     const saved = await queries.contentDocuments.saveContentDocumentDraft(
       tenant.id,
@@ -100,17 +103,14 @@ export const saveContentDraftAction = async (
       KEPT_DRAFT_FIELDS[document._type] ?? [],
     );
     if (saved.ok) {
-      const discardedRevision = await discardDraftMatchingPublished({
-        tenantId: tenant.id,
-        documentId,
-        revision: saved.data.revision,
-        userId: membership.userId,
-      });
-
       return {
         outcome: ACTION_OUTCOME.SUCCESS,
-        revision: discardedRevision ?? saved.data.revision,
-        matchesPublished: !isUndefined(discardedRevision),
+        ...(await settleSavedDraft({
+          tenantId: tenant.id,
+          documentId,
+          revision: saved.data.revision,
+          userId: membership.userId,
+        })),
       };
     }
 

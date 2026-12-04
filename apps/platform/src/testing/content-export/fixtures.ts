@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import {
   SANITY_EXPORT_ASSET_KIND,
   SANITY_EXPORT_FILE,
@@ -47,7 +48,7 @@ export const mockExportImageField = () => ({
 
 export const mockExportImageReference = () => ({
   _type: SANITY_EXPORT_ASSET_KIND.IMAGE,
-  asset: { _type: 'reference', _ref: MOCK_EXPORT_IMAGE_ID },
+  asset: { _type: SANITY_BUILT_IN_TYPE.REFERENCE, _ref: MOCK_EXPORT_IMAGE_ID },
 });
 
 export const mockExportDocument = (

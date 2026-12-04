@@ -38,6 +38,7 @@
     "subscribers": "Abonnenten",
     "contentMore": "Weitere Inhalte",
     "contentEditor": "Inhalt bearbeiten",
+    "contentGuide": "Leitfaden",
     "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentPages": "Seiten",
@@ -3416,7 +3417,33 @@
         "reloadFailed": "Änderungen verworfen, aber die Seite konnte nicht neu geladen werden. Aktualisiere sie, um zu sehen, was Leser sehen."
       }
     },
-    "openPreview": "Vorschau öffnen"
+    "openPreview": "Vorschau öffnen",
+    "imageField": {
+      "choose": "Auswählen",
+      "replace": "Ersetzen",
+      "focalPoint": "Fokuspunkt",
+      "remove": "Entfernen",
+      "chooseNamed": "{field} auswählen",
+      "replaceNamed": "{field} ersetzen",
+      "focalPointNamed": "Fokuspunkt für {field}",
+      "removeNamed": "{field} entfernen",
+      "deleted": "Dieses Bild wurde aus Medien gelöscht. Wähle ein anderes aus oder entferne es.",
+      "noImage": "Kein Bild ausgewählt.",
+      "focalPointTitle": "Fokuspunkt für diese Verwendung",
+      "useImageFocalPoint": "Fokuspunkt des Bildes verwenden",
+      "done": "Fertig",
+      "loadFailed": "Dieses Bild konnte nicht geladen werden.",
+      "retry": "Erneut versuchen"
+    },
+    "mediaPicker": {
+      "title": "Bild auswählen",
+      "cancel": "Abbrechen",
+      "choose": "Auswählen",
+      "loading": "Bilder werden geladen…",
+      "loadFailed": "Die Bilder konnten nicht geladen werden. Versuche es erneut.",
+      "retry": "Erneut versuchen",
+      "uploadNotChosen": "Hochgeladen, konnte aber nicht ausgewählt werden. Wähle es aus der Liste."
+    }
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -3564,9 +3591,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
+    "pageCard": "Seite",
+    "titleHint": "Der Name dieser Seite in deiner Seitenliste. Leser sehen ihn nie.",
+    "headingCoveredByHero": "Die Vorlage dieser Seite hat einen Hero, daher sehen Leser diesen statt dieser Überschrift.",
     "sections": "Abschnitte auf dieser Seite",
-    "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
-    "details": "Seitendetails",
+    "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
+    "noSections": "Diese Seite hat keine eigenen Abschnitte. Sie zeigt die ihrer Vorlage.",
+    "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
     "searchAndSharing": "Suche und Teilen"
   },
   "contentPreview": {
@@ -6540,6 +6571,15 @@
           "label": "Text"
         }
       }
+    },
+    "imageWithAlt": {
+      "title": "Bild",
+      "fields": {
+        "alt": {
+          "label": "Alternativtext",
+          "help": "Beschreibe das Bild für Screenreader und Suchmaschinen."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6621,6 +6661,16 @@
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
     "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
+  },
+  "guide": {
+    "sidebar": "Seitenleiste",
+    "openGuide": "Leitfaden öffnen",
+    "openGuideAriaLabel": "Leitfaden öffnen: {title}",
+    "editPage": "Seite bearbeiten",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",
+    "topOf": "Diese Seite ist die oberste Seite von {title}.",
+    "partOf": "Diese Seite gehört zu {title}."
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

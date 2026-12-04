@@ -12,7 +12,7 @@ import { queries } from '@shinefold/db';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { discardDraftMatchingPublished } from './discard-draft-matching-published';
+import { settleSavedDraft } from './discard-draft-matching-published';
 
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -34,6 +34,8 @@ const SAVED_DRAFT = {
   userId: MOCK_USER_ID,
 };
 
+const MOCK_KEPT = { revision: MOCK_CONTENT_REVISION, matchesPublished: false };
+
 const { getContentDocument, discardContentDocumentDraft } = vi.mocked(
   queries.contentDocuments,
 );
@@ -51,16 +53,17 @@ beforeEach(() => {
   );
 });
 
-describe(discardDraftMatchingPublished, () => {
-  it('discards a draft equal to the published copy and returns the new revision', async () => {
+describe(settleSavedDraft, () => {
+  it('discards a draft equal to the published copy and settles at the new revision', async () => {
     storeCopies({
       [CONTENT_COPY.DRAFT]: { ...MOCK_PUBLISHED },
       [CONTENT_COPY.PUBLISHED]: MOCK_PUBLISHED,
     });
 
-    await expect(discardDraftMatchingPublished(SAVED_DRAFT)).resolves.toBe(
-      MOCK_NEXT_CONTENT_REVISION,
-    );
+    await expect(settleSavedDraft(SAVED_DRAFT)).resolves.toEqual({
+      revision: MOCK_NEXT_CONTENT_REVISION,
+      matchesPublished: true,
+    });
     expect(discardContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       MOCK_CONTENT_DOCUMENT_ID,
@@ -75,18 +78,14 @@ describe(discardDraftMatchingPublished, () => {
       [CONTENT_COPY.PUBLISHED]: MOCK_PUBLISHED,
     });
 
-    await expect(
-      discardDraftMatchingPublished(SAVED_DRAFT),
-    ).resolves.toBeUndefined();
+    await expect(settleSavedDraft(SAVED_DRAFT)).resolves.toEqual(MOCK_KEPT);
     expect(discardContentDocumentDraft).not.toHaveBeenCalled();
   });
 
   it('keeps the draft of a document never published', async () => {
     storeCopies({ [CONTENT_COPY.DRAFT]: MOCK_PUBLISHED });
 
-    await expect(
-      discardDraftMatchingPublished(SAVED_DRAFT),
-    ).resolves.toBeUndefined();
+    await expect(settleSavedDraft(SAVED_DRAFT)).resolves.toEqual(MOCK_KEPT);
     expect(discardContentDocumentDraft).not.toHaveBeenCalled();
   });
 
@@ -97,8 +96,6 @@ describe(discardDraftMatchingPublished, () => {
     });
     discardContentDocumentDraft.mockResolvedValueOnce(errorResult(undefined));
 
-    await expect(
-      discardDraftMatchingPublished(SAVED_DRAFT),
-    ).resolves.toBeUndefined();
+    await expect(settleSavedDraft(SAVED_DRAFT)).resolves.toEqual(MOCK_KEPT);
   });
 });

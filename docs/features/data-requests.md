@@ -39,7 +39,10 @@ page (#5090). The page serves either answer.
   newest first; a column header sorts by that column (again to reverse it), a
   search box narrows the rows to those whose shown values contain the text,
   and a kind filter offers each kind the lookup found. All of it runs in the
-  browser over the lookup's results.
+  browser over the lookup's results. When its card is narrower than 768px the
+  table takes the shared phone row: the stored email first, then the kind,
+  site and recorded date on the line below; it keeps the chosen sort, and
+  sorting is offered only while the table keeps its columns.
 - With no matches the result card says "No data held for this address." and
   keeps both downloads, so the operator can save the empty result as the
   answer to an access request; it shows no table and no "Erase".

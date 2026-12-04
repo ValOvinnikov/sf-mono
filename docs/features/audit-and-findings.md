@@ -48,7 +48,10 @@ platform-wide Findings page. Tenant owners see neither.
   `lastSeenAt` first, with tenant (linking to `/tenants/{id}`, or marked
   platform-wide), source, kind, severity and last-seen date. A contrast
   finding also shows its short commit SHA, its tag once released, the failure
-  count, a link to the workflow run and a link to `/releases`.
+  count, a link to the workflow run and a link to `/releases`. When its card
+  is narrower than 768px each finding is a phone row: the tenant link, then
+  source, kind, severity and last-seen date, then the contrast details and
+  their two links on a line of their own.
 - `/tenants/{id}` overview: the Findings card (OPEN findings, with a
   disclosure that loads `details` on open) and the Recent activity card (the
   last five `TENANT` audit events: action, actor, relative time), with a

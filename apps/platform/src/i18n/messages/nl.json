@@ -38,6 +38,7 @@
     "subscribers": "Abonnees",
     "contentMore": "Meer content",
     "contentEditor": "Inhoud bewerken",
+    "contentGuide": "Gids",
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
@@ -3416,7 +3417,33 @@
         "reloadFailed": "Wijzigingen verworpen, maar de pagina kon niet opnieuw laden. Vernieuw om te zien wat lezers zien."
       }
     },
-    "openPreview": "Voorbeeld openen"
+    "openPreview": "Voorbeeld openen",
+    "imageField": {
+      "choose": "Kiezen",
+      "replace": "Vervangen",
+      "focalPoint": "Focuspunt",
+      "remove": "Verwijderen",
+      "chooseNamed": "{field} kiezen",
+      "replaceNamed": "{field} vervangen",
+      "focalPointNamed": "Focuspunt voor {field}",
+      "removeNamed": "{field} verwijderen",
+      "deleted": "Deze afbeelding is uit Media verwijderd. Kies een andere of verwijder hem.",
+      "noImage": "Geen afbeelding gekozen.",
+      "focalPointTitle": "Focuspunt voor dit gebruik",
+      "useImageFocalPoint": "Focuspunt van de afbeelding gebruiken",
+      "done": "Klaar",
+      "loadFailed": "Deze afbeelding kon niet worden geladen.",
+      "retry": "Opnieuw proberen"
+    },
+    "mediaPicker": {
+      "title": "Een afbeelding kiezen",
+      "cancel": "Annuleren",
+      "choose": "Kiezen",
+      "loading": "Afbeeldingen laden…",
+      "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
+      "retry": "Opnieuw proberen",
+      "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
+    }
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3564,9 +3591,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
+    "pageCard": "Pagina",
+    "titleHint": "De naam van deze pagina in je lijst met pagina’s. Lezers zien hem nooit.",
+    "headingCoveredByHero": "De sjabloon van deze pagina heeft een hero, dus lezers zien die in plaats van deze kop.",
     "sections": "Secties op deze pagina",
-    "sectionCount": "{count, plural, one {# sectie} other {# secties}}",
-    "details": "Paginagegevens",
+    "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",
+    "noSections": "Deze pagina heeft geen eigen secties. Ze toont die van haar sjabloon.",
+    "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
     "searchAndSharing": "Zoeken en delen"
   },
   "contentPreview": {
@@ -6540,6 +6571,15 @@
           "label": "Tekst"
         }
       }
+    },
+    "imageWithAlt": {
+      "title": "Afbeelding",
+      "fields": {
+        "alt": {
+          "label": "Alternatieve tekst",
+          "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6621,6 +6661,16 @@
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
     "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
+  },
+  "guide": {
+    "sidebar": "Zijbalk",
+    "openGuide": "Gids openen",
+    "openGuideAriaLabel": "Gids openen: {title}",
+    "editPage": "Pagina bewerken",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",
+    "topOf": "Deze pagina is de bovenste pagina van {title}.",
+    "partOf": "Deze pagina hoort bij {title}."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

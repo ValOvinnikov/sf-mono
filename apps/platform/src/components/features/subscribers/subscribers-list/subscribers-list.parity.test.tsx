@@ -5,6 +5,7 @@ import {
 import messages from '@platform/i18n/messages/en.json';
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
+import { rowWithText } from '@platform/testing/parity/table-row';
 import {
   MOCK_SUBSCRIBER_EMAIL,
   mockSubscribersPageData,
@@ -35,8 +36,7 @@ const renderList = (device: TPreviewDevice) =>
     device,
   );
 
-const subscriberRow = () =>
-  page.getByRole('row').filter({ hasText: MOCK_SUBSCRIBER_EMAIL });
+const subscriberRow = () => rowWithText(MOCK_SUBSCRIBER_EMAIL);
 
 const confirmedLabel = () =>
   subscriberRow().getByRole('time').getByText(CONFIRMED_LABEL, { exact: true });
