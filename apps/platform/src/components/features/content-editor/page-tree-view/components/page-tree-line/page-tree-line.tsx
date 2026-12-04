@@ -65,9 +65,7 @@ export const PageTreeLine = ({
             <span className={classes.place()}>
               {address && (
                 <>
-                  <span className={classes.columnName()}>
-                    {t('columnAddress')}
-                  </span>
+                  <span className={classes.columnName()}>{t('columnUrl')}</span>
                   <Text as="span" variant="meta" className={classes.address()}>
                     {address}
                   </Text>

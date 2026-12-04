@@ -30,6 +30,9 @@ const formFieldVariants = tv({
     isHeaderHidden: {
       true: { header: ['sr-only'] },
     },
+    isHintHidden: {
+      true: { hint: ['sr-only'] },
+    },
     appearance: {
       [FIELD_APPEARANCE.DEFAULT]: {
         root: ['gap-[5px]'],
@@ -56,6 +59,7 @@ type TFormFieldControl = {
   describedBy?: string;
   hasOwnAccessibleName?: boolean;
   isLabelHidden?: boolean;
+  isHintHidden?: boolean;
   appearance?: TFieldAppearance;
   insetFocusRingGround?: TFocusRingGround;
   lang?: TLocaleBcp47Tag;
@@ -87,6 +91,7 @@ export const FormField = ({
     describedBy,
     hasOwnAccessibleName,
     isLabelHidden = false,
+    isHintHidden = false,
     appearance = FIELD_APPEARANCE.DEFAULT,
     lang,
   } = control;
@@ -99,6 +104,7 @@ export const FormField = ({
   } = formFieldVariants({
     appearance,
     isLabelHidden,
+    isHintHidden,
     isHeaderHidden: isLabelHidden && !actions,
   });
   const isHintBelow = appearance === FIELD_APPEARANCE.WIZARD;

@@ -13,7 +13,7 @@ export const PageTreeColumns = ({ hasLanguages }: TPageTreeColumnsProps) => {
     <div className={frame()} aria-hidden={true}>
       <div className={root()}>
         <span className={page()}>{t('columnPage')}</span>
-        <span>{t('columnAddress')}</span>
+        <span>{t('columnUrl')}</span>
         {hasLanguages && <span>{tList('columnLanguages')}</span>}
         <span>{tList('columnStatus')}</span>
       </div>

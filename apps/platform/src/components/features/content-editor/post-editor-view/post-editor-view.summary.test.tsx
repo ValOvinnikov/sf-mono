@@ -56,7 +56,7 @@ vi.mock('@platform/i18n/base-navigation');
 
 const t = makeEnTranslator('postEditor.summary');
 const TITLE = t('title');
-const TO_REVIEW_BADGE = t('toReview');
+const NOT_PUBLISHED_BADGE = t('notPublished');
 const SAVE = t('dialog.save');
 const EDIT = t('edit');
 const WRITING = t('writing');
@@ -185,12 +185,12 @@ describe(`<${PostEditorView.name}/> summary`, () => {
     expect(card).toHaveTextContent(t('allowance', MOCK_SUMMARY_ALLOWANCE));
   });
 
-  it('marks a written summary to review and offers Review', () => {
+  it('marks a written summary not published and offers Review', () => {
     setup(mockPostSummarySetup(MOCK_TO_REVIEW));
     const card = summaryCard();
     const review = cardButton(t('review'));
 
-    expect(card).toHaveTextContent(TO_REVIEW_BADGE);
+    expect(card).toHaveTextContent(NOT_PUBLISHED_BADGE);
     expect(card).toHaveTextContent(t('notes.TO_REVIEW'));
     expect(review).toBeVisible();
   });
@@ -274,9 +274,9 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         );
       });
 
-      it('shows it to review', async () => {
+      it('shows it as not published', async () => {
         await waitFor(() => {
-          expect(summaryCard()).toHaveTextContent(TO_REVIEW_BADGE);
+          expect(summaryCard()).toHaveTextContent(NOT_PUBLISHED_BADGE);
         });
       });
 
@@ -402,14 +402,14 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         );
       });
 
-      it('once confirmed, replaces the summary and shows it to review', async () => {
+      it('once confirmed, replaces the summary and shows it as not published', async () => {
         await confirmWriteAgain(user, await openWriteAgain(user));
         const written = await screen.findByText(tWrite('written'));
         const card = summaryCard();
 
         expect(summary.writeAgain).toHaveBeenCalledOnce();
         expect(written).toBeVisible();
-        expect(card).toHaveTextContent(TO_REVIEW_BADGE);
+        expect(card).toHaveTextContent(NOT_PUBLISHED_BADGE);
         expect(card).toHaveTextContent(
           t('allowance', MOCK_REWRITTEN.allowance),
         );
@@ -457,7 +457,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       await user.click(writeOne);
 
       await waitFor(() => {
-        expect(summaryCard()).toHaveTextContent(TO_REVIEW_BADGE);
+        expect(summaryCard()).toHaveTextContent(NOT_PUBLISHED_BADGE);
       });
       const confirm = screen.queryByRole('alertdialog');
 

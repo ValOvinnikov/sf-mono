@@ -65,9 +65,11 @@ export const NewsletterCard = ({
         {hasSwitch && (
           <ContentField
             path={SEND_FIELD_PATH}
-            hint={t('switchDescription', {
-              count: status?.confirmedCount ?? 0,
-            })}
+            copy={{
+              hint: t('switchDescription', {
+                count: status?.confirmedCount ?? 0,
+              }),
+            }}
             lockReason={offCause && t(`lock.${offCause}`)}
           />
         )}

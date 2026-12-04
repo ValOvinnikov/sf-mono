@@ -35,6 +35,8 @@ import Italic from '@platform/assets/icons/italic.svg';
 import Layers from '@platform/assets/icons/layers.svg';
 import LayoutDashboard from '@platform/assets/icons/layout-dashboard.svg';
 import Link from '@platform/assets/icons/link.svg';
+import ListBullet from '@platform/assets/icons/list-bullet.svg';
+import ListNumbered from '@platform/assets/icons/list-numbered.svg';
 import Lock from '@platform/assets/icons/lock.svg';
 import Mail from '@platform/assets/icons/mail.svg';
 import Maximize from '@platform/assets/icons/maximize.svg';
@@ -79,8 +81,12 @@ import Users from '@platform/assets/icons/users.svg';
 import Warning from '@platform/assets/icons/warning.svg';
 import X from '@platform/assets/icons/x.svg';
 import Zap from '@platform/assets/icons/zap.svg';
+import { PLATFORM_ICONS } from '@platform/constants/icon';
 import { ICONS, type TIconName } from '@shinefold/config';
+import type { TValueOf } from '@shinefold/config/utils';
 import type { FC, SVGProps } from 'react';
+
+type TPlatformIconName = TValueOf<typeof PLATFORM_ICONS>;
 
 export type TGlyph = FC<SVGProps<SVGSVGElement>>;
 
@@ -122,6 +128,8 @@ export const ICON_REGISTRY = {
   [ICONS.ITALIC]: Italic,
   [ICONS.LAYERS]: Layers,
   [ICONS.LINK]: Link,
+  [PLATFORM_ICONS.LIST_BULLET]: ListBullet,
+  [PLATFORM_ICONS.LIST_NUMBERED]: ListNumbered,
   [ICONS.LOCK]: Lock,
   [ICONS.MAIL]: Mail,
   [ICONS.MAXIMIZE]: Maximize,
@@ -167,6 +175,6 @@ export const ICON_REGISTRY = {
   [ICONS.WARNING]: Warning,
   [ICONS.X]: X,
   [ICONS.ZAP]: Zap,
-} as const satisfies Partial<Record<TIconName, TGlyph>>;
+} as const satisfies Partial<Record<TIconName | TPlatformIconName, TGlyph>>;
 
 export type TRegisteredIconName = keyof typeof ICON_REGISTRY;

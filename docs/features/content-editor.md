@@ -105,7 +105,8 @@ rest of epic #8390.
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
-  same way after the tenant's name.
+  same way after the tenant's name. The Site details editor's title is the
+  section's name, "Site details".
 
 ## The content language
 
@@ -234,7 +235,8 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too, with the placeholder "Search by title" (Redirects has none). It and the
   status filter sit above the list's card, search first, the
-  filter beside it when there is room and under it when there is not.
+  filter beside it when there is room and under it when there is not. A
+  filter that scrolls sideways fades at the edge that has more.
 - Every list's footer reads "Showing {from}–{to} of {count}" on the left
   when it has rows, and on the right "Trash ({count})", counting deleted
   documents and images, then Previous and Next when there is more than one
@@ -351,14 +353,15 @@ as a row across the card (an `h2` that names the group for screen readers):
 Each row links to the page's editor and shows its address, its child count,
 its languages and its status;
 each value carries its column's name for screen readers. A row with children
-has a show/hide toggle, and a row without keeps the toggle's empty slot, so
-titles at one depth line up; a sub-page is indented 32px per level at every
+has a show/hide toggle, and a row without keeps the toggle's empty slot; from
+`md` a row with no grip keeps the grip's slot too, so titles at one depth line
+up; a sub-page is indented 32px per level at every
 width.
 
 The layout follows the tree's own width, not the window's. Once the tree is
-at least 46rem wide, the column headings Page, Address, Languages and Status
+at least 46rem wide, the column headings Page, URL, Languages and Status
 sit above the first group and each value sits under its heading; the title
-column takes the indent, so a deep title wraps rather than reach Address.
+column takes the indent, so a deep title wraps rather than reach URL.
 Narrower, the headings are hidden and a row is two lines: the title, with the
 row's actions (Move up, Move down and the menu) at its right, then the address,
 child count, languages and status, wrapping, starting at the title's left
@@ -531,16 +534,20 @@ and Publish as the standard view, laid out in two columns.
   secondary link opening the platform's draft preview page for the post in a
   new tab), More actions and Publish. The topbar crumb still reads the post's
   title.
-- The writing column is one card: a borderless "Title" input at the
-  page-title size bound to `headingBlock.heading`, which also keeps the
-  internal `title` equal to it on every change; a borderless auto-growing
-  "Introduction" (`headingBlock.supportingText`, placeholder "Add an
-  introduction"); a meta line with the post's full web address in mono and
-  "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
-  the body, labelled "Text", through `ContentField`. An empty `sections-card/`
-  sits under it. From `lg` the card stretches to the column's full height —
-  at least to the bottom of the viewport, since the shell's content column is
-  a flex column the page fills — and the body editor grows with it.
+- The page header's muted description line holds the post's full web
+  address in mono and "{n} min read" from
+  `toReadingTimeMinutes(countBlockWords(content))`.
+- The writing column is one card: a labelled "Title" input in 20px semibold
+  bound to `headingBlock.heading`, which also keeps the internal `title`
+  equal to it on every change; a labelled auto-growing "Introduction"
+  (`headingBlock.supportingText`, placeholder "Add an introduction"); and the
+  body through `ContentField`, whose "Text" label and hint are for screen
+  readers only. Title and Introduction are outlined in `platform-line` at
+  rest, the field border on hover and the focus ring on focus. An empty
+  `sections-card/` sits under it. From `lg` the card stretches to the
+  column's full height — at least to the bottom of the viewport, since the
+  shell's content column is a flex column the page fills — and the body
+  editor grows with it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
@@ -560,7 +567,8 @@ and Publish as the standard view, laid out in two columns.
   ahead; after the first publish of a live post with none it shows "Writing
   a summary…" and re-reads every 10 seconds, six times, then falls to "No
   summary yet."; a draft summary whose `generatedAt` differs from the
-  published copy's is "To review" with Review, any other is "{n} words" with
+  published copy's shows the pill "Not published" and the line "Readers don't
+  see this summary yet. Publish the post to show it." with Review, any other is "{n} words" with
   Edit, and every state without one offers "Write it yourself". A summary
   arriving is announced in the form's polite live region. On an archived site
   it shows the word count and no buttons.
@@ -574,7 +582,7 @@ and Publish as the standard view, laid out in two columns.
   `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
   which runs `validateContentValue`; the action also refuses an archived site
   and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
-  so an edited generated summary stays To review until the post is published.
+  so an edited generated summary stays Not published until the post is published.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
 - The card also asks for a new summary (`write-summary-control/`): "Write
@@ -585,7 +593,7 @@ and Publish as the standard view, laid out in two columns.
   replaces the current summary, including your edits, and uses 1 of the
   {left} left this month."); Write one does not ask. Either reads "Writing…"
   while it waits, then says "New summary written.", turns the post Changed
-  and re-reads the card, which shows To review with one fewer left; a failure
+  and re-reads the card, which shows Not published with one fewer left; a failure
   says "Couldn't write a summary. Try again." and leaves the summary as it
   was. The button is locked (`isAriaDisabled`) with "Available once the post
   is live." on an unpublished or scheduled post, and with "You've used this
@@ -1107,16 +1115,19 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   post summary, a table cell), with `to-editor-schema.ts`, and renders the
   shared `PortableTextEditor`. Its toolbar offers only what the description
   allows: Bold, Italic, Underline, Code and Highlight as toggles; subscript,
-  superscript and strike-through in a More formatting menu; the lists. A
+  superscript and strike-through in a More formatting menu; Bullet list and
+  Numbered list as icon toggles with their names as tooltips. A
   type with more styles than paragraph and H2 (`articleText`,
   `expandableSectionText`) puts a style menu first, labelled with the current
   block's style ("Paragraph ▾") and offering the paragraph, H2, H3, H4 and
   Quote styles it allows; the email editor keeps its single Heading toggle.
   That long-form toolbar reads style menu · the marks · Link · More
-  formatting · "List" (the bulleted list) · Quote · Insert in one row, with
-  the numbered list in More formatting. Below `md` it keeps the style menu,
-  Bold, Italic, Link, Quote and Insert and moves Underline, Code and both
-  lists into More formatting. The editor's
+  formatting · "List" (the bulleted list, an icon toggle named by its
+  tooltip) · Quote · Insert in one row, with the numbered list in More
+  formatting. Below `md`, or wherever the toolbar is narrower than
+  `TOOLBAR_FULL_ROW_MIN_WIDTH`, it keeps the style menu, Bold, Italic, Link,
+  Quote and Insert (its icon alone, with a tooltip) and moves Underline, Code
+  and both lists into More formatting. The editor's
   own shortcuts (Bold, Italic, Underline, Code), the shared editor's
   `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
   `⌘⇧X` for strike-through; `Ctrl` off a Mac, matched on the typed digit so
@@ -1291,7 +1302,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - A field path may step into an array member by its `_key`
   (`['socialLinks', { _key }, 'platform']`), so a member's fields render
   through `ContentField` like any other.
-- The address field (`content-editor/fields/address-field/`) tidies what is
+- The address field (`content-editor/fields/address-field/`), labelled "URL"
+  on posts and pages ("URL" is not translated), tidies what is
   typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
   with the source's label in sentence case (German keeps it as written, since
   its nouns are capitalised; a leading acronym is left alone) when the slug names a `source` (the source field's default-language value),
@@ -1425,9 +1437,10 @@ grid or the panel.
 - **Storage card** (`media/media-view/components/storage-card/`): a `Card`
   under the header, "Storage" with "{used} of {allowance}"
   (`formatByteSize`, capped at the allowance by `toUsageSummary`) and the
-  shared `UsageMeter` in `usageMeterTone`'s colour. From `USAGE_NEAR_PERCENT`
-  it says "Nearly full." in `platform-warn`; at the allowance "Storage full.
-  Delete images you don't use, or move to a bigger plan." in `platform-bad`.
+  shared `UsageMeter` in `usageMeterTone`'s colour. Under the title it always
+  says "Your plan holds {size}.", led from `USAGE_NEAR_PERCENT` by "Nearly
+  full." in `platform-warn`, and at the allowance by "Storage full. Delete
+  images you don't use, or move to a bigger plan." in `platform-bad`.
   Near or at the limit the real owner gets "See plans" (`UpgradeLinkButton`,
   shown when `canOfferUpgrade`); an editor and an operator do not. Below `md`
   the text stacks above the bar. At the allowance, Upload and the drop tile
@@ -1435,10 +1448,12 @@ grid or the panel.
   by that note; a dropped file is still taken and refused on its own tile
   (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
   current total, so the bar and the block follow what is stored.
-- **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
+- **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
+  card whose header reads "{count} images" (the list's total): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
   with the `Spinner`, the tiles
-  showing the twelve-tile skeleton meanwhile. The drop tile comes first and
+  showing the twelve-tile skeleton meanwhile. The drop tile, as wide as an
+  image tile, comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
   first; a refused or failed one stays until dismissed. A polite live region
@@ -1446,9 +1461,10 @@ grid or the panel.
   is recorded. "No images yet." keeps the drop tile; a search with no match
   says so.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
-  grid from `lg`, titled by the filename, with the focal-point control (below),
-  its size (`formatByteSize`, in the locale's units) and when and by whom it
-  was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
+  grid from `lg`, titled by the filename with "{width} × {height} · {size}"
+  under it ("SVG · {size}" for an SVG; `formatByteSize`, in the locale's
+  units), then the focal-point control (below) and when and by whom it was
+  uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
   holds `useAssetAutosave`, which keeps one pending change per kind
@@ -1465,12 +1481,14 @@ grid or the panel.
   description per language, the starting text each new use of the image
   copies. A text input labelled "Alt text · {language}" (the site's default
   language first), hinted "Describes the image for people who can't see it.
-  Copied into each new use." Under it, `AltTextLanguages` shows one `XS` ghost
-  toggle per live language (`aria-pressed` on the one being edited), named
-  "Edit {language} alt text" and reading "{language}: not translated yet" or
-  "{language}: {text}"; that preview is also its description, with the text
-  in the language's `lang`. Choosing one switches the input and keeps focus
-  on the toggle. A one-language site shows "Alt text" and no toggles. Leaving
+  Copied into each new use." Under the field, outside it, `AltTextLanguages`
+  is a `SegmentedRadioGroup` named "Alt text language": one radio per live
+  language, named by the language, the one being edited checked. A language
+  with no text that is not being edited carries a small "Not translated"
+  marker as its description; the one being edited never does, and no
+  language's text is read out on the choice. Choosing one switches the input
+  and keeps focus on the radio. A one-language site shows "Alt text" and no
+  choice. Leaving
   the field saves every language that is within 250 characters
   (`MEDIA_ALT_TEXT_MAX_LENGTH`) through the panel's save status, keeping a
   longer one at its last saved text, and saves nothing when nothing changed.
@@ -1530,7 +1548,9 @@ touch target below `md`). The point is a `slider` with `aria-roledescription`
 `aria-valuenow`/`-valuemin`/`-valuemax` on the horizontal axis;
 the arrow keys move it 1%, Shift with an arrow 10%, and Home centres it. Every
 position is a whole percent, clamped to the image. Under it, Wide (16:9),
-Square (1:1) and Tall (4:5) previews cover their box at the point, as
+Square (1:1) and Tall (4:5) previews, each 54px high and centred in a third
+of the row so all three stay inside the panel at any width, cover their box
+at the point, as
 `next/image` does on the site, and follow it while it moves; they are hidden
 from screen readers. Read-only (an archived site), the point shows and nothing
 moves it.

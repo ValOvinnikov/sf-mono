@@ -256,7 +256,7 @@ describe(`<${PostEditorView.name}/>`, () => {
     expect(sample).toBeInTheDocument();
   });
 
-  it('shows the full web address and a reading time that follows the body', () => {
+  it('shows the address and reading time under the page title', () => {
     setup(
       mockPostDocument({
         [POST_FIELD.SLUG]: MOCK_POST_ADDRESS,
@@ -271,15 +271,26 @@ describe(`<${PostEditorView.name}/>`, () => {
     const postPanel = screen.getByRole('tabpanel', {
       name: messages.viewTabs.postTab,
     });
-    const address = within(postPanel).getByText(
-      `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
-    );
-    const readingTime = within(postPanel).getByText(
+    const readingTime = screen.getByText(new RegExp(MOCK_BODY_READING_TIME));
+    const cardReadingTime = within(postPanel).queryByText(
       new RegExp(MOCK_BODY_READING_TIME),
     );
 
-    expect(address).toBeInTheDocument();
-    expect(readingTime).toBeInTheDocument();
+    expect(readingTime).toHaveTextContent(
+      `${MOCK_POST_PREFIX}${MOCK_POST_SLUG}`,
+    );
+    expect(readingTime).toBeVisible();
+    expect(cardReadingTime).not.toBeInTheDocument();
+  });
+
+  it('still names the body by its label', () => {
+    setup();
+
+    const body = screen.getByRole('textbox', {
+      name: POST_FIELDS.content.label,
+    });
+
+    expect(body).toBeVisible();
   });
 
   describe('typing the title', () => {

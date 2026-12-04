@@ -3293,6 +3293,8 @@
       "title": "Médias",
       "description": "Des images à utiliser partout sur votre site.",
       "upload": "Importer",
+      "imagesTitle": "Images",
+      "imageCount": "{count, plural, one {# image} other {# images}}",
       "searchLabel": "Rechercher",
       "sortLabel": "Trier",
       "sorts": {
@@ -3315,7 +3317,6 @@
       "noMatches": "Aucune image ne correspond à « {search} ».",
       "updating": "Mise à jour des images…",
       "detailsLabel": "Détails de l’image",
-      "size": "Taille",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Importée",
@@ -3327,7 +3328,8 @@
         "value": "{used} sur {allowance}",
         "nearlyFull": "Presque plein.",
         "full": "Stockage plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
-        "seePlans": "Voir les offres"
+        "seePlans": "Voir les offres",
+        "allowance": "Votre offre comprend {size}."
       },
       "usedOn": "Utilisée sur",
       "notUsedYet": "Pas encore utilisée.",
@@ -3356,11 +3358,10 @@
       "label": "Texte alternatif",
       "labelInLanguage": "Texte alternatif · {language}",
       "hint": "Décrit l’image pour les personnes qui ne peuvent pas la voir. Copié dans chaque nouvelle utilisation.",
-      "notTranslated": "{language} : pas encore traduit",
-      "translated": "{language} : <preview>{text}</preview>",
+      "notTranslated": "Non traduit",
       "tooLong": "Le texte alternatif fait au plus 250 caractères.",
-      "editLanguage": "Modifier le texte alternatif en {language}",
-      "tooLongInLanguage": "Le texte alternatif en {language} fait au plus 250 caractères."
+      "tooLongInLanguage": "Le texte alternatif en {language} fait au plus 250 caractères.",
+      "languages": "Langue du texte alternatif"
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
     "richText": {
@@ -4264,7 +4265,8 @@
           "label": "Page parente"
         },
         "slug": {
-          "label": "Adresse"
+          "label": "URL",
+          "help": "La dernière partie de l’adresse web de cette page, créée à partir de son titre."
         },
         "headingBlock": {
           "label": "Titre"
@@ -4319,8 +4321,8 @@
           "label": "Titre"
         },
         "slug": {
-          "label": "Adresse",
-          "help": "L’endroit où l’article se trouve sur votre site, créé à partir de son titre."
+          "label": "URL",
+          "help": "La dernière partie de l’adresse web de cet article, créée à partir de son titre."
         },
         "headingBlock": {
           "label": "Titre"
@@ -6864,7 +6866,7 @@
       "LEGAL": "Mentions légales"
     },
     "columnPage": "Page",
-    "columnAddress": "Adresse",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Accueil",
       "page_postIndex": "Blog",
@@ -6946,11 +6948,11 @@
     "layout": "Mise en page",
     "summary": {
       "title": "Résumé",
-      "toReview": "À relire",
+      "notPublished": "Non publié",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "Un résumé est rédigé pour vous lors de la première publication.",
         "WAITING_TO_GO_LIVE": "Un résumé est rédigé quand cet article est mis en ligne.",
-        "TO_REVIEW": "Un résumé a été rédigé à partir de cet article. Relisez-le avant que les lecteurs le voient : publier l’approuve.",
+        "TO_REVIEW": "Les lecteurs ne voient pas encore ce résumé. Publiez l’article pour l’afficher.",
         "NO_SUMMARY": "Pas encore de résumé."
       },
       "writing": "Rédaction d’un résumé…",

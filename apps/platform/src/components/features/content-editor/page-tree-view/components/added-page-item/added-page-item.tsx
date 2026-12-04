@@ -5,6 +5,7 @@ import { Menu } from '@base-ui/react/menu';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { usePageSiblingRow } from '@platform/components/features/content-editor/page-sibling-rows';
 import { useAddedPagesContext } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages-context';
+import { PageTreeGripSpacer } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-grip-spacer/page-tree-grip-spacer';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
@@ -65,7 +66,11 @@ export const AddedPageItem = ({
           detail={detail}
           leading={
             <>
-              {!isArchived && <SortableRowGrip {...grip} />}
+              {isArchived ? (
+                <PageTreeGripSpacer />
+              ) : (
+                <SortableRowGrip {...grip} />
+              )}
               <PageTreeToggle
                 title={title}
                 isOpen={isExpanded}
