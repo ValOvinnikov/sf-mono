@@ -3618,6 +3618,7 @@
     "addSection": "Añadir sección",
     "adding": "Añadiendo…",
     "moduleTitle": "{type} para {page}",
+    "alreadyOnPage": "Ya está en esta página.",
     "notUsed": "Sin usar",
     "libraryEmpty": "Todavía no hay módulos para añadir.",
     "noMatches": "Ningún módulo coincide con «{search}».",

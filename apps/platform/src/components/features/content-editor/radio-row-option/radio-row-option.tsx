@@ -1,6 +1,7 @@
 import { Radio } from '@base-ui/react/radio';
 import { DecorativeGlyph } from '@platform/components/shared/decorative-glyph';
-import { type ReactNode, useId } from 'react';
+import type { TMaybeNull } from '@shinefold/config';
+import { type ReactNode, type Ref, useId } from 'react';
 
 import { radioRowOptionVariants } from './radio-row-option-variants';
 
@@ -10,7 +11,9 @@ export type TRadioRowOptionProps = {
   detail?: ReactNode;
   glyph?: ReactNode;
   describedBy?: string;
+  lockReason?: string;
   isSelected: boolean;
+  ref?: Ref<TMaybeNull<HTMLButtonElement>>;
 };
 
 export const RadioRowOption = ({
@@ -19,7 +22,9 @@ export const RadioRowOption = ({
   detail,
   glyph,
   describedBy,
+  lockReason,
   isSelected,
+  ref,
 }: TRadioRowOptionProps) => {
   const labelId = useId();
   const detailId = useId();
@@ -31,13 +36,17 @@ export const RadioRowOption = ({
     text,
     label: labelSlot,
     detail: detailSlot,
-  } = radioRowOptionVariants({ isSelected });
+    lockReason: lockReasonSlot,
+  } = radioRowOptionVariants({ isSelected, isLocked: Boolean(lockReason) });
+  const hasDescription = Boolean(detail || lockReason);
 
   return (
     <Radio.Root
+      ref={ref}
       value={value}
       aria-labelledby={labelId}
-      aria-describedby={detail ? detailId : describedBy}
+      aria-describedby={hasDescription ? detailId : describedBy}
+      aria-disabled={lockReason ? true : undefined}
       className={root()}
     >
       <span aria-hidden={true} className={dot()}>
@@ -48,9 +57,12 @@ export const RadioRowOption = ({
         <span id={labelId} className={labelSlot()}>
           {label}
         </span>
-        {detail && (
+        {hasDescription && (
           <span id={detailId} className={detailSlot()}>
             {detail}
+            {lockReason && (
+              <span className={lockReasonSlot()}>{lockReason}</span>
+            )}
           </span>
         )}
       </span>

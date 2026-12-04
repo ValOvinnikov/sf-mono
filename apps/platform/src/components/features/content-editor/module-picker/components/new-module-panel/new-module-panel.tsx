@@ -25,12 +25,14 @@ import { newModulePanelVariants } from './new-module-panel-variants';
 type TNewModulePanelProps = {
   acceptedTypes: readonly string[];
   pickedType: TMaybeUndefined<TModuleType>;
+  placedOnceTypes: ReadonlySet<string>;
   onPick: (type: TModuleType) => void;
 };
 
 export const NewModulePanel = ({
   acceptedTypes,
   pickedType,
+  placedOnceTypes,
   onPick,
 }: TNewModulePanelProps) => {
   const t = useTranslations('modulePicker');
@@ -61,6 +63,7 @@ export const NewModulePanel = ({
           group={group}
           locks={locks}
           pickedType={pickedType}
+          placedOnceTypes={placedOnceTypes}
           onPick={onPick}
         />
       ))}

@@ -3618,6 +3618,7 @@
     "addSection": "Add section",
     "adding": "Adding…",
     "moduleTitle": "{type} for {page}",
+    "alreadyOnPage": "Already on this page.",
     "notUsed": "Not used",
     "libraryEmpty": "No modules to add yet.",
     "noMatches": "No module matches “{search}”.",

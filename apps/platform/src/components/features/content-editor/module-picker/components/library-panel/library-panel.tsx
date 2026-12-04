@@ -11,6 +11,7 @@ import { Text } from '@platform/components/shared/text';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
 import { matchesTitleSearch } from '@platform/utils/title-search/title-search';
+import { useLockedArrowFocus } from '@platform/utils/use-locked-arrow-focus/use-locked-arrow-focus';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import { ALERT_TYPE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -23,12 +24,14 @@ import { libraryPanelVariants } from './library-panel-variants';
 type TLibraryPanelProps = {
   library: TLibraryModules;
   pickedId: TMaybeUndefined<string>;
+  placedOnceTypes: ReadonlySet<string>;
   onPick: (libraryModule: TLibraryModule) => void;
 };
 
 export const LibraryPanel = ({
   library: { modules, hasFailed, retry },
   pickedId,
+  placedOnceTypes,
   onPick,
 }: TLibraryPanelProps) => {
   const t = useTranslations('modulePicker');
@@ -37,6 +40,18 @@ export const LibraryPanel = ({
   const searchId = useId();
   const [search, setSearch] = useState('');
   const { root, status, list } = libraryPanelVariants();
+  const shown = (modules ?? []).filter((libraryModule) =>
+    matchesTitleSearch(titleOf(libraryModule), search, locale),
+  );
+  const lockedIndices = new Set(
+    shown.flatMap(({ type }, index) =>
+      placedOnceTypes.has(type) ? [index] : [],
+    ),
+  );
+  const { setOptionRef, onKeyDown } = useLockedArrowFocus(false, {
+    hasVerticalArrows: true,
+    lockedIndices,
+  });
 
   if (hasFailed) {
     return (
@@ -64,10 +79,6 @@ export const LibraryPanel = ({
     return <Text variant="meta">{t('libraryEmpty')}</Text>;
   }
 
-  const shown = modules.filter((libraryModule) =>
-    matchesTitleSearch(titleOf(libraryModule), search, locale),
-  );
-
   return (
     <div className={root()}>
       <ListSearch
@@ -82,14 +93,21 @@ export const LibraryPanel = ({
           value={pickedId ?? ''}
           onValueChange={(id) => {
             const picked = shown.find((candidate) => candidate.id === id);
-            if (picked) onPick(picked);
+            if (picked && !placedOnceTypes.has(picked.type)) onPick(picked);
           }}
+          onKeyDownCapture={onKeyDown}
           className={list()}
         >
-          {shown.map((libraryModule) => (
+          {shown.map((libraryModule, index) => (
             <LibraryModuleOption
               key={libraryModule.id}
+              ref={setOptionRef(index)}
               libraryModule={libraryModule}
+              lockReason={
+                placedOnceTypes.has(libraryModule.type)
+                  ? t('alreadyOnPage')
+                  : undefined
+              }
               isSelected={libraryModule.id === pickedId}
             />
           ))}

@@ -474,8 +474,11 @@ and Publish as the standard view, laid out in two columns.
   lock reads) is greyed with the Growth badge (Starter for a Starter-pack
   type), described "On the Growth plan", and the panel's foot carries one
   "See what Growth adds" upgrade link; a type whose feature is off reads
-  "Turn on {feature} in Features", linked to the Features page. A locked
-  tile stays focusable and can never be chosen. "From the library ·
+  "Turn on {feature} in Features", linked to the Features page. A type
+  the field allows once per page (`CONTENT_RULE.MODULE_ONCE_PER_PAGE`) that
+  is already on the page reads "Already on this page." in both tabs. A
+  locked tile or row is announced disabled, stays reachable by Tab and the
+  arrow keys, and can never be chosen. "From the library ·
   {count}" (`listLibraryModulesAction`) lists the tenant's modules of an
   unlocked type, not in the trash and not already on the page, each with its glyph, title,
   type, languages and "Used on {count} pages" or "Not used", with a search

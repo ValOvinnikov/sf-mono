@@ -29,7 +29,7 @@ type TModuleSectionsFieldProps = {
   sections: readonly TModuleSection[];
   onMove: (from: number, to: number) => void;
   onRemove: (key: string) => void;
-  add: Pick<TModuleSectionAddProps, 'types'> & {
+  add: Pick<TModuleSectionAddProps, 'types' | 'placedOnceTypes'> & {
     onAdd: (choice: TModulePickerChoice) => TMaybeUndefined<string>;
   };
   isReadOnly: boolean;
@@ -114,6 +114,7 @@ export const ModuleSectionsField = ({
       {!isReadOnly && (
         <ModuleSectionAdd
           types={add.types}
+          placedOnceTypes={add.placedOnceTypes}
           excludedIds={new Set(sections.map(({ id }) => id))}
           onAdd={addSection}
         />

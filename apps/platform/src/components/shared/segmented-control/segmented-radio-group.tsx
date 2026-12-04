@@ -5,6 +5,7 @@ import {
   SEGMENTED_RADIO_LAYOUT,
   type TSegmentedRadioLayout,
 } from '@platform/constants/segmented-control';
+import { useLockedArrowFocus } from '@platform/utils/use-locked-arrow-focus/use-locked-arrow-focus';
 import { useTrackScroll } from '@platform/utils/use-track-scroll/use-track-scroll';
 import type {
   TControlLock,
@@ -24,7 +25,6 @@ import {
   TrackFades,
 } from './components/track-fades/track-fades';
 import { segmentedRadioGroupVariants } from './segmented-radio-group-variants';
-import { useLockedArrowFocus } from './use-locked-arrow-focus';
 import { useSelectedDescription } from './use-selected-description';
 
 type TSegmentedRadioGroupProps<TValue extends string> = IWithClassName & {

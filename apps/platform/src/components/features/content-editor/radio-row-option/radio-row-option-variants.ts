@@ -23,6 +23,7 @@ export const radioRowOptionVariants = tv({
     text: ['flex min-w-0 flex-col gap-0.5'],
     label: [RADIO_CARD_NAME_CLASSES],
     detail: ['flex flex-wrap gap-x-3 text-platform-12-5 text-platform-muted'],
+    lockReason: ['basis-full'],
   },
   variants: {
     isSelected: {
@@ -33,10 +34,16 @@ export const radioRowOptionVariants = tv({
       false: {
         root: [
           ...UNSELECTED_CHOICE_CLASSES,
-          'border-platform-line not-data-[disabled]:hover:bg-platform-hover-tint',
+          'border-platform-line not-data-[disabled]:not-aria-disabled:hover:bg-platform-hover-tint',
         ],
         dot: ['border-platform-control-line'],
       },
+    },
+    isLocked: {
+      true: {
+        root: ['cursor-not-allowed opacity-(--platform-locked-fade)'],
+      },
+      false: {},
     },
   },
 });

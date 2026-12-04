@@ -25,6 +25,7 @@ export type TModulePickerProps = {
   onClose: () => void;
   acceptedTypes: readonly string[];
   excludedIds: ReadonlySet<string>;
+  placedOnceTypes: ReadonlySet<string>;
   onAdd: (choice: TModulePickerChoice) => void;
 };
 
@@ -33,6 +34,7 @@ export const ModulePicker = ({
   onClose,
   acceptedTypes,
   excludedIds,
+  placedOnceTypes,
   onAdd,
 }: TModulePickerProps) => {
   const t = useTranslations('modulePicker');
@@ -98,12 +100,14 @@ export const ModulePicker = ({
           <LibraryPanel
             library={library}
             pickedId={picked.moduleId}
+            placedOnceTypes={placedOnceTypes}
             onPick={picker.pickModule}
           />
         ) : (
           <NewModulePanel
             acceptedTypes={acceptedTypes}
             pickedType={picked.type}
+            placedOnceTypes={placedOnceTypes}
             onPick={picker.pickType}
           />
         )}

@@ -13,12 +13,14 @@ import { useContext, useState } from 'react';
 export type TModuleSectionAddProps = {
   types: readonly string[];
   excludedIds: ReadonlySet<string>;
+  placedOnceTypes: ReadonlySet<string>;
   onAdd: (choice: TModulePickerChoice) => void;
 };
 
 export const ModuleSectionAdd = ({
   types,
   excludedIds,
+  placedOnceTypes,
   onAdd,
 }: TModuleSectionAddProps) => {
   const t = useTranslations('moduleSectionsField');
@@ -43,6 +45,7 @@ export const ModuleSectionAdd = ({
         onClose={() => setIsOpen(false)}
         acceptedTypes={types}
         excludedIds={excludedIds}
+        placedOnceTypes={placedOnceTypes}
         onAdd={onAdd}
       />
     </>

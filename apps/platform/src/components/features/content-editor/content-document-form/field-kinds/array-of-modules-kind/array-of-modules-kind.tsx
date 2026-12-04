@@ -13,6 +13,7 @@ import {
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { placedOncePerPageTypes } from '@platform/utils/placed-once-per-page-types/placed-once-per-page-types';
 import {
   readReferenceMemberFields,
   readReferenceMembers,
@@ -88,7 +89,11 @@ export const ArrayOfModulesKind = ({
       onRemove={(key) =>
         onChange(members.filter(({ _key: memberKey }) => memberKey !== key))
       }
-      add={{ types: acceptedTypes, onAdd: addMember }}
+      add={{
+        types: acceptedTypes,
+        placedOnceTypes: placedOncePerPageTypes(memberFields, members),
+        onAdd: addMember,
+      }}
       isReadOnly={access.isReadOnly}
     />
   );

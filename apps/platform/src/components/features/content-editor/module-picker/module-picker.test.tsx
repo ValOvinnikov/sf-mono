@@ -12,7 +12,7 @@ import {
   mockModulePickerActions,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { screen } from '@platform/testing/custom-render';
+import { screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -54,7 +54,7 @@ let actions: TModulePickerActions;
 let handleAdd: Mock<(choice: TModulePickerChoice) => void>;
 let handleClose: Mock<() => void>;
 
-const renderPicker = () =>
+const renderPicker = (placedOnceTypes: ReadonlySet<string> = new Set()) =>
   renderInContentDocumentForm(
     <ModulePickerActionsContext value={actions}>
       <ModulePicker
@@ -62,6 +62,7 @@ const renderPicker = () =>
         onClose={handleClose}
         acceptedTypes={MOCK_ACCEPTED_TYPES}
         excludedIds={new Set([MOCK_PLACED_MODULE.id])}
+        placedOnceTypes={placedOnceTypes}
         onAdd={handleAdd}
       />
     </ModulePickerActionsContext>,
@@ -232,6 +233,43 @@ describe(`<${ModulePicker.name}/>`, () => {
 
       const noMatches = screen.getByText(t('noMatches', { search: unmatched }));
       expect(noMatches).toBeVisible();
+    });
+  });
+
+  describe('with a once-per-page type already on the page', () => {
+    beforeEach(async () => {
+      renderPicker(new Set([MOCK_FAQ_MODULE_TYPE]));
+      await findLoadedLibraryTab();
+    });
+
+    it('locks its new module tile and says why', async () => {
+      const faq = tile(FAQ_NAME);
+
+      await user.click(faq);
+
+      const add = addButton(t('addSection'));
+      expect(faq).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(faq).toHaveAccessibleDescription(t('alreadyOnPage'));
+      expect(add).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+    });
+
+    it('locks its library modules and says why', async () => {
+      const libraryTab = await findLoadedLibraryTab();
+      await user.click(libraryTab);
+      const libraryModule = screen.getByRole('radio', {
+        name: MOCK_LIBRARY_TITLE,
+      });
+
+      await user.click(libraryModule);
+
+      const add = addButton(t('addSection'));
+      const reason = within(libraryModule).getByText(t('alreadyOnPage'));
+      expect(reason).toBeVisible();
+      expect(libraryModule).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
+      expect(add).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
     });
   });
 

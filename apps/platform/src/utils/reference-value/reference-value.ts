@@ -12,7 +12,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
 import { unique } from 'remeda';
 
-type TReferenceField = TFieldOf<typeof FIELD_KIND.REFERENCE>;
+export type TReferenceField = TFieldOf<typeof FIELD_KIND.REFERENCE>;
 
 export const isReferenceField = (field: TField): field is TReferenceField =>
   field.kind === FIELD_KIND.REFERENCE;

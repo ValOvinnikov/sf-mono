@@ -32,6 +32,7 @@ type TModuleKindTilesProps = {
   group: TModuleKindGroup;
   locks: TModuleTileLocks;
   pickedType: TMaybeUndefined<TModuleType>;
+  placedOnceTypes: ReadonlySet<string>;
   onPick: (type: TModuleType) => void;
 };
 
@@ -39,6 +40,7 @@ export const ModuleKindTiles = ({
   group: { kind, types },
   locks,
   pickedType,
+  placedOnceTypes,
   onPick,
 }: TModuleKindTilesProps) => {
   const t = useTranslations('modulePicker');
@@ -57,7 +59,7 @@ export const ModuleKindTiles = ({
       case CONTENT_FIELD_LOCK.FEATURE_OFF:
         return capability && t('featureOff', { feature: tFeature(capability) });
       default:
-        return undefined;
+        return placedOnceTypes.has(type) ? t('alreadyOnPage') : undefined;
     }
   };
 
