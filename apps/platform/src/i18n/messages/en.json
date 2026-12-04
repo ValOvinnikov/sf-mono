@@ -6852,7 +6852,8 @@
     "switcherLabel": "Language: {language}",
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
-    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "untranslatedDestination": "Not translated into {language}. {language} readers go to the {defaultLanguage} page."
   },
   "postNewsletter": {
     "title": "Newsletter",

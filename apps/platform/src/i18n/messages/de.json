@@ -6852,7 +6852,8 @@
     "switcherLabel": "Sprache: {language}",
     "defaultLanguage": "Standardsprache",
     "keptTitle": "{language} ist in Ihrem Tarif nicht live",
-    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst."
+    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst.",
+    "untranslatedDestination": "Nicht auf {language} übersetzt. Leser auf {language} gelangen zur Seite auf {defaultLanguage}."
   },
   "postNewsletter": {
     "title": "Newsletter",

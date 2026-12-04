@@ -16,13 +16,19 @@ import {
 } from '@shinefold/config/content-model';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import { useContentDocumentForm } from './content-document-form-provider';
 import { contentDocumentFormVariants } from './content-document-form-variants';
 import { useRevealOpen } from './use-reveal-open';
 
-export const ContentDocumentForm = () => {
+export type TContentDocumentFormProps = {
+  afterField?: Readonly<Record<string, ReactNode>>;
+};
+
+export const ContentDocumentForm = ({
+  afterField,
+}: TContentDocumentFormProps) => {
   const { document, context } = useContentDocumentForm();
   const t = useTranslations('contentModel');
   const type = findContentType(document._type);
@@ -63,6 +69,7 @@ export const ContentDocumentForm = () => {
           title={t(contentCardTitleKey(type.name, card))}
           fieldNames={card.fieldNames}
           isCollapsible={card.fieldset?.isCollapsed}
+          afterField={afterField}
         />
       ))}
     </div>

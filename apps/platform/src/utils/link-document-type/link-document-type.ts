@@ -9,7 +9,9 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 
 export const LINK_DOCUMENT_TYPE: Link['_type'] = 'link';
 
-const INTERNAL_REFERENCE_FIELD: keyof Link = 'internalReference';
+export const INTERNAL_REFERENCE_FIELD: keyof Link = 'internalReference';
+
+export const LINK_TYPE_FIELD: keyof Link = 'linkType';
 
 export const linkDocumentFields = (): readonly TField[] => {
   const type = findContentType(LINK_DOCUMENT_TYPE);
