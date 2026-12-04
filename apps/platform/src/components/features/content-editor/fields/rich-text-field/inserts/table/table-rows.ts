@@ -5,21 +5,34 @@ import {
 } from '@platform/constants/rich-text-table';
 import { keyGenerator } from '@portabletext/editor';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import type { TContentValue } from '@shinefold/config/content-model';
 import type { Table } from '@shinefold/config/content-model/generated/content-types';
 import { splice, times } from 'remeda';
 
-export type TTableRow = NonNullable<Table['rows']>[number];
+export type TTableCell = TContentValue & {
+  _key: string;
+  value: readonly unknown[];
+};
 
-export type TTableCell = NonNullable<TTableRow['cells']>[number];
+export type TTableRow = TContentValue & {
+  _key: string;
+  cells: readonly TTableCell[];
+};
 
 export type TTableCellPosition = { row: number; column: number };
 
-const newCell = (): TTableCell => ({
+export const isSamePosition = (
+  a: TTableCellPosition,
+  b: TTableCellPosition,
+): boolean => a.row === b.row && a.column === b.column;
+
+export const newCell = () => ({
   _type: RICH_TEXT_TABLE_MEMBER_TYPE.CELL,
   _key: keyGenerator(),
+  value: [],
 });
 
-const newRow = (columns: number): TTableRow => ({
+const newRow = (columns: number) => ({
   _type: RICH_TEXT_TABLE_MEMBER_TYPE.ROW,
   _key: keyGenerator(),
   cells: times(columns, newCell),
@@ -34,12 +47,13 @@ export const buildTable = (): Table => ({
 });
 
 export const columnCountOf = (rows: readonly TTableRow[]): number =>
-  Math.max(0, ...rows.map(({ cells }) => cells?.length ?? 0));
+  Math.max(0, ...rows.map(({ cells }) => cells.length));
 
 export const insertRow = (
   rows: readonly TTableRow[],
   index: number,
-): TTableRow[] => splice(rows, index, 0, [newRow(columnCountOf(rows))]);
+): TTableRow[] =>
+  splice(rows, index, 0, [newRow(Math.max(1, columnCountOf(rows)))]);
 
 export const insertColumn = (
   rows: readonly TTableRow[],
@@ -47,7 +61,7 @@ export const insertColumn = (
 ): TTableRow[] =>
   rows.map((row) => ({
     ...row,
-    cells: splice(row.cells ?? [], index, 0, [newCell()]),
+    cells: splice(row.cells, index, 0, [newCell()]),
   }));
 
 export const deleteRow = (
@@ -59,33 +73,25 @@ export const deleteColumn = (
   rows: readonly TTableRow[],
   index: number,
 ): TTableRow[] =>
-  rows.map((row) => ({ ...row, cells: splice(row.cells ?? [], index, 1, []) }));
+  rows.map((row) => ({ ...row, cells: splice(row.cells, index, 1, []) }));
 
 export const setCellValue = (
   rows: readonly TTableRow[],
   { row, column }: TTableCellPosition,
-  value: TTableCell['value'],
+  value: readonly unknown[],
 ): TTableRow[] =>
   rows.map((current, rowIndex) =>
     rowIndex === row
       ? {
           ...current,
-          cells: (current.cells ?? []).map((cell, columnIndex) =>
+          cells: current.cells.map((cell, columnIndex) =>
             columnIndex === column ? { ...cell, value } : cell,
           ),
         }
       : current,
   );
 
-export const readTable = (member: Record<string, unknown>) => {
-  const { headerRows, rows } = member as Table;
-
-  return { headerRows: headerRows ?? 0, rows: rows ?? [] };
-};
-
 export const cellPositionsOf = (
   rows: readonly TTableRow[],
 ): TTableCellPosition[] =>
-  rows.flatMap(({ cells }, row) =>
-    (cells ?? []).map((_, column) => ({ row, column })),
-  );
+  rows.flatMap(({ cells }, row) => cells.map((_, column) => ({ row, column })));

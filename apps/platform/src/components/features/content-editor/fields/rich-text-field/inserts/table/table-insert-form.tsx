@@ -18,7 +18,7 @@ export const TableInsertForm = ({
   return (
     <>
       <TableToolbar table={table} />
-      <TableGrid table={table} path={path} editorId={firstFieldId} />
+      <TableGrid table={table} path={path} />
       <TableFooter table={table} path={path} />
     </>
   );

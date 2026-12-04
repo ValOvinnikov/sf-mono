@@ -8,7 +8,7 @@ import { ICON_SIZE } from '@platform/constants/icon';
 import { ICONS } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 
 import {
   TABLE_TOOLBAR_GROUPS,
@@ -22,6 +22,7 @@ export const TableToolbar = ({ table }: TTableToolbarProps) => {
   const t = useTranslations('contentEditor.richText.table');
   const nameOf = useRichTextInsertName();
   const actions = tableToolbarActions(table, t);
+  const reasonIdPrefix = useId();
   const { bar, divider, button } = tableToolbarVariants();
 
   return (
@@ -35,18 +36,27 @@ export const TableToolbar = ({ table }: TTableToolbarProps) => {
           {group.map((id) => {
             const { label, onSelect, disabledReason, isDisabled, isDeleting } =
               actions[id];
+            const reasonId = `${reasonIdPrefix}-${id}`;
 
             return (
-              <Toolbar.Button
-                key={id}
-                disabled={isDisabled}
-                aria-description={disabledReason}
-                onClick={onSelect}
-                className={button({ isDeleting })}
-              >
-                {!isDeleting && <Icon name={ICONS.PLUS} size={ICON_SIZE.XS} />}
-                {label}
-              </Toolbar.Button>
+              <Fragment key={id}>
+                <Toolbar.Button
+                  disabled={isDisabled}
+                  aria-describedby={disabledReason && reasonId}
+                  onClick={onSelect}
+                  className={button({ isDeleting })}
+                >
+                  {!isDeleting && (
+                    <Icon name={ICONS.PLUS} size={ICON_SIZE.XS} />
+                  )}
+                  {label}
+                </Toolbar.Button>
+                {disabledReason && (
+                  <span id={reasonId} hidden={true}>
+                    {disabledReason}
+                  </span>
+                )}
+              </Fragment>
             );
           })}
         </Fragment>

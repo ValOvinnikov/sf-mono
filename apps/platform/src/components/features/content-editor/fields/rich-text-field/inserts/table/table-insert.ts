@@ -7,7 +7,8 @@ import { ICONS } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 
 import { TableInsertForm } from './table-insert-form';
-import { buildTable, columnCountOf, readTable } from './table-rows';
+import { readTable } from './table-read';
+import { buildTable, columnCountOf } from './table-rows';
 
 const { TABLE } = PORTABLE_TEXT_BLOCK_TYPE;
 

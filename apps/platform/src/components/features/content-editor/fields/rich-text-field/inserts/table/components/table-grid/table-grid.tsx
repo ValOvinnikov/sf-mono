@@ -12,12 +12,11 @@ import { tableGridVariants } from './table-grid-variants';
 type TTableGridProps = {
   table: TTableEditing;
   path: TContentPath;
-  editorId: string;
 };
 
 const { ROWS, CELLS, VALUE } = RICH_TEXT_TABLE_FIELD;
 
-export const TableGrid = ({ table, path, editorId }: TTableGridProps) => {
+export const TableGrid = ({ table, path }: TTableGridProps) => {
   const { rows, headerRows } = table;
   const { scroller, grid } = tableGridVariants();
   const header = rows.slice(0, headerRows);
@@ -39,7 +38,6 @@ export const TableGrid = ({ table, path, editorId }: TTableGridProps) => {
             { _key: cell._key },
             VALUE,
           ]}
-          editorId={editorId}
           table={table}
         />
       ))}

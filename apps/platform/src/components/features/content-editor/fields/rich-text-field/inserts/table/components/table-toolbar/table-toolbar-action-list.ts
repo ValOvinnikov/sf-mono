@@ -58,7 +58,7 @@ export const tableToolbarActions = (
 
   return {
     rowAbove: add('rowAbove', noSelection),
-    rowBelow: add('rowBelow', noSelection),
+    rowBelow: add('rowBelow', undefined),
     columnLeft: add('columnLeft', noSelection ?? limit),
     columnRight: add('columnRight', noSelection ?? limit),
     deleteRow: remove('deleteRow', canDeleteRow),

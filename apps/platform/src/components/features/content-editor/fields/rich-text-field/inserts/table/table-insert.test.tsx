@@ -46,6 +46,7 @@ const SUMMARY_KEY = richTextInsertCopyKey.summary(TABLE);
 const HINT = tInsert(richTextInsertCopyKey.hint(TABLE), {
   max: RICH_TEXT_TABLE_MAX_COLUMNS,
 });
+const HIDDEN_TEXT = 'script, style, [hidden]';
 const PHONE_WARNING =
   messages.contentModel.rules[CONTENT_RULE.TABLE_COLUMN_COUNT];
 
@@ -236,7 +237,7 @@ describe('the table insert', () => {
 
       it('opens it whole and says it is at the limit', () => {
         const headers = screen.getAllByRole('columnheader');
-        const note = screen.getByText(limit);
+        const note = screen.getByText(limit, { ignore: HIDDEN_TEXT });
 
         expect(headers).toHaveLength(columns);
         expect(note).toBeVisible();
@@ -261,12 +262,47 @@ describe('the table insert', () => {
     expect(warning).toBeVisible();
   });
 
-  it('acts on nothing until a cell is selected', async () => {
-    await openTable([mockTable(0, 0)]);
-    const rowBelow = toolbarButton(tableCopy.rowBelow);
+  describe('with a table of no cells', () => {
+    beforeEach(async () => {
+      await openTable([mockTable(0, 0)]);
+    });
 
-    expect(rowBelow).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
-    expect(rowBelow).toHaveAccessibleDescription(tableCopy.selectCellFirst);
+    it('acts on nothing else until a cell is selected', () => {
+      const rowAbove = toolbarButton(tableCopy.rowAbove);
+
+      expect(rowAbove).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(rowAbove).toHaveAccessibleDescription(tableCopy.selectCellFirst);
+    });
+
+    it('adds a row below with nothing selected', async () => {
+      const rowBelow = toolbarButton(tableCopy.rowBelow);
+      await userEvent.click(rowBelow);
+      const card = await findCard(1, 1);
+
+      expect(card).toBeVisible();
+    });
+  });
+
+  it('fills the short rows of a ragged table to the widest one', async () => {
+    await openTable([mockTable(3, 2, 1, [mockTableRow(3), mockTableRow(1)])]);
+    const cells = screen.getAllByRole('cell');
+
+    expect(cells).toHaveLength(3);
+  });
+
+  it('keeps the text typed into a cell once another cell is selected', async () => {
+    await openTable([mockTable(2, 2, 0, [mockTableRow(2), mockTableRow(2)])]);
+    const cell = await screen.findByRole('textbox', { name: cellName(1, 1) });
+    await userEvent.click(cell);
+    await userEvent.keyboard(MOCK_PARAGRAPH);
+    await selectCell(2, 2);
+    const view = await screen.findByRole('button', {
+      name: new RegExp(cellName(1, 1)),
+    });
+
+    await waitFor(() => {
+      expect(view).toHaveTextContent(MOCK_PARAGRAPH);
+    });
   });
 
   it('shows the formatted text of the cells it is not editing', async () => {

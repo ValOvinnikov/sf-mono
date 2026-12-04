@@ -2,9 +2,10 @@
 
 import { TableCellText } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/components/table-cell-text/table-cell-text';
 import { TABLE_CELL_SHAPE } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/table-cell-shape';
-import type {
-  TTableCell,
-  TTableCellPosition,
+import {
+  isSamePosition,
+  type TTableCell,
+  type TTableCellPosition,
 } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/table-rows';
 import type { TTableEditing } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/table/use-table-editing';
 import { RichTextField } from '@platform/components/features/content-editor/fields/rich-text-field/rich-text-field';
@@ -20,7 +21,6 @@ type TTableCellProps = {
   position: TTableCellPosition;
   isHeader: boolean;
   path: TContentPath;
-  editorId: string;
   table: TTableEditing;
 };
 
@@ -29,13 +29,11 @@ export const TableCell = ({
   position,
   isHeader,
   path,
-  editorId,
   table,
 }: TTableCellProps) => {
   const t = useTranslations('contentEditor.richText.table');
-  const { selected } = table;
-  const isSelected =
-    selected?.row === position.row && selected.column === position.column;
+  const { selected, editorId } = table;
+  const isSelected = Boolean(selected && isSamePosition(selected, position));
   const label = t('cellName', {
     row: position.row + 1,
     column: position.column + 1,
@@ -64,10 +62,8 @@ export const TableCell = ({
             }}
             shape={TABLE_CELL_SHAPE}
             path={path}
-            value={cell.value ?? []}
-            onChange={(value) =>
-              table.setCell(position, value as TTableCell['value'])
-            }
+            value={cell.value}
+            onChange={(value) => table.setCell(position, value)}
             isReadOnly={false}
           />
         </div>

@@ -12,6 +12,7 @@ import {
 } from '@shinefold/utils/primitives';
 import { useEffect, useRef, useState } from 'react';
 
+import { readTable } from './table-read';
 import {
   cellPositionsOf,
   columnCountOf,
@@ -19,9 +20,8 @@ import {
   deleteRow,
   insertColumn,
   insertRow,
-  readTable,
+  isSamePosition,
   setCellValue,
-  type TTableCell,
   type TTableCellPosition,
   type TTableRow,
 } from './table-rows';
@@ -32,9 +32,6 @@ type TTableEditingScope = Pick<
   TRichTextInsertFormProps,
   'member' | 'firstFieldId' | 'onChange'
 >;
-
-const isSamePosition = (a: TTableCellPosition, b: TTableCellPosition) =>
-  a.row === b.row && a.column === b.column;
 
 export const useTableEditing = ({
   member,
@@ -83,6 +80,7 @@ export const useTableEditing = ({
     };
 
   return {
+    editorId: firstFieldId,
     rows,
     headerRows,
     columnCount,
@@ -101,7 +99,7 @@ export const useTableEditing = ({
 
       return Boolean(next);
     },
-    setCell: (position: TTableCellPosition, value: TTableCell['value']) =>
+    setCell: (position: TTableCellPosition, value: readonly unknown[]) =>
       onChange({ [ROWS]: setCellValue(rows, position, value) }),
     setHasHeader: (hasHeader: boolean) =>
       onChange({ [HEADER_ROWS]: hasHeader ? 1 : 0 }),
@@ -109,7 +107,10 @@ export const useTableEditing = ({
       insertRow(rows, row),
       { row: row + 1, column },
     ]),
-    rowBelow: edit((position) => [insertRow(rows, position.row + 1), position]),
+    rowBelow: () =>
+      selected
+        ? write(insertRow(rows, selected.row + 1), selected)
+        : write(insertRow(rows, rows.length), { row: rows.length, column: 0 }),
     columnLeft: edit(({ row, column }) => [
       insertColumn(rows, column),
       { row, column: column + 1 },

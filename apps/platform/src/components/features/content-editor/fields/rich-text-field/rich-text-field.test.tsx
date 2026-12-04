@@ -47,6 +47,8 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 
 import { SLASH } from './components/insert-control/slash-query';
+import { offeredRichTextInserts } from './inserts/registry';
+import { richTextInsertCopyKey } from './inserts/rich-text-insert';
 import { RichTextField } from './rich-text-field';
 import { readRichTextShape } from './to-editor-schema';
 
@@ -99,6 +101,8 @@ const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
 const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => mockBlockObject(COOKIE_LIST);
+
+const ARTICLE_INSERTS = offeredRichTextInserts(ARTICLE_SHAPE.embeds);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
   value.map(({ _key }) => _key);
 const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
@@ -506,8 +510,11 @@ describe(`<${RichTextField.name}/>`, () => {
 
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
+        const [first] = ARTICLE_INSERTS;
 
-        expect(option).toHaveTextContent(insertCopy.kinds.table.name);
+        expect(option).toHaveTextContent(
+          tInsert(richTextInsertCopyKey.name(first?.type ?? '')),
+        );
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -520,7 +527,9 @@ describe(`<${RichTextField.name}/>`, () => {
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
+        expect(status).toHaveTextContent(
+          tInsert('matches', { count: ARTICLE_INSERTS.length }),
+        );
       });
 
       it('inserts the selected option in place of the / on Enter', async () => {
@@ -528,7 +537,7 @@ describe(`<${RichTextField.name}/>`, () => {
 
         await waitFor(() => {
           expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: PORTABLE_TEXT_BLOCK_TYPE.TABLE }),
+            expect.objectContaining({ _type: ARTICLE_INSERTS[0]?.type }),
           ]);
         });
       });
@@ -875,11 +884,9 @@ describe(`<${RichTextField.name}/>`, () => {
     setup({
       shape: codeShape,
       value: [
-        {
-          _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
-          _key: faker.string.alphanumeric(8),
+        mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.CODE, {
           code: faker.lorem.word(),
-        },
+        }),
       ],
     });
     const kind = await screen.findByText(messages.contentModel.code.title);

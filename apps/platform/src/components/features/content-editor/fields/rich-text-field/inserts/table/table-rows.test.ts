@@ -1,5 +1,9 @@
-import { mockTableRow } from '@platform/testing/content-editor/rich-text-table-fixtures';
+import {
+  mockTable,
+  mockTableRow,
+} from '@platform/testing/content-editor/rich-text-table-fixtures';
 
+import { readTable } from './table-read';
 import {
   buildTable,
   cellPositionsOf,
@@ -9,24 +13,23 @@ import {
   insertColumn,
   insertRow,
   setCellValue,
-  type TTableCell,
-  type TTableRow,
 } from './table-rows';
 
-const mockRow = (columns: number) => mockTableRow(columns) as TTableRow;
+const rowsOf = (columns: number, rows: number) =>
+  readTable(mockTable(columns, rows)).rows;
 
 const keysOf = (items: readonly { _key: string }[] = []) =>
   items.map(({ _key }) => _key);
 
 describe('table rows', () => {
-  const rows = [mockRow(2), mockRow(2)];
+  const rows = rowsOf(2, 2);
   const [first, second] = rows;
 
   it('builds three columns by three rows with a header row', () => {
     const table = buildTable();
 
     expect(table.headerRows).toBe(1);
-    expect(columnCountOf(table.rows ?? [])).toBe(3);
+    expect(columnCountOf(readTable(table).rows)).toBe(3);
     expect(table.rows).toHaveLength(3);
   });
 
@@ -56,8 +59,10 @@ describe('table rows', () => {
     );
   });
 
-  it('counts the widest row and steps through the cells row by row', () => {
-    const ragged = [mockRow(3), mockRow(1)];
+  it('fills short rows to the widest and steps through the cells row by row', () => {
+    const ragged = readTable(
+      mockTable(3, 2, 1, [mockTableRow(3), mockTableRow(1)]),
+    ).rows;
 
     expect(columnCountOf(ragged)).toBe(3);
     expect(cellPositionsOf(ragged)).toEqual([
@@ -65,11 +70,13 @@ describe('table rows', () => {
       { row: 0, column: 1 },
       { row: 0, column: 2 },
       { row: 1, column: 0 },
+      { row: 1, column: 1 },
+      { row: 1, column: 2 },
     ]);
   });
 
   it('writes a value into one cell only', () => {
-    const value: TTableCell['value'] = [];
+    const value: unknown[] = [];
     const next = setCellValue(rows, { row: 1, column: 0 }, value);
 
     expect(next[1]?.cells?.[0]?.value).toBe(value);

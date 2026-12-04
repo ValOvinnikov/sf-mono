@@ -1,3 +1,5 @@
+import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
+import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 export const tableCellVariants = tv({
@@ -8,7 +10,7 @@ export const tableCellVariants = tv({
     ],
     view: [
       'block min-h-9 w-full cursor-text px-2.5 py-2 text-left',
-      'outline-hidden focus-visible:bg-platform-selected-tint',
+      focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],
     name: ['sr-only'],
     editor: ['p-1'],

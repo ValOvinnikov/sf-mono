@@ -1,16 +1,13 @@
 'use client';
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { useRichTextInsertName } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/use-rich-text-insert-name';
 import { useAnnounce } from '@platform/components/shared/live-region';
 import { EDITABLE_ROOT_SELECTOR } from '@platform/constants/portable-text';
 import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
-import {
-  contentModelCopy,
-  toRuleMessageValues,
-} from '@platform/utils/content-model-copy/content-model-copy';
 import {
   useEditor,
   useEditorSelector,
@@ -60,11 +57,7 @@ export const useBlockCard = ({
   const problem = findMemberProblem(problems, memberPath);
   const message =
     insert.failureOf?.(member, t) ??
-    (problem &&
-      tModel(
-        contentModelCopy.rule(problem.code),
-        toRuleMessageValues(problem.params),
-      ));
+    (problem && contentProblemMessage(tModel, insert.type, problem));
 
   useEffect(() => {
     if (isOpen) document.getElementById(firstFieldId)?.focus();

@@ -861,8 +861,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   and Shift+Tab move between cells row by row; Tab in the last cell leaves
   the table. Above it a Base UI `Toolbar` (`XS` buttons, 44px below `md`,
   wrapping) holds Row above, Row below, Column left, Column right, Delete
-  row and Delete column (`BUTTON_VARIANT.DANGER`), disabled with "Select a
-  cell first" without a selection; the column pair is disabled at six
+  row and Delete column (`BUTTON_VARIANT.DANGER`); without a selection Row
+  below adds a row at the end and the rest are disabled with "Select a cell
+  first", each disabled reason its button's `aria-describedby`; the column pair is disabled at six
   columns (`RICH_TEXT_TABLE_MAX_COLUMNS`) with the limit as its description,
   and the last row or column cannot be deleted. Below it, "First row is a
   header" writes `headerRows` 1 or 0 (a stored value above 1 shows checked
@@ -871,7 +872,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `TABLE_COLUMN_COUNT` warning ("Readers on phones will scroll this table
   sideways…"); and "A cell takes bold, italic and links, nothing else." The
   grid scrolls sideways inside the card. A Studio table wider than six
-  columns opens whole, with adding columns disabled.
+  columns opens whole, with adding columns disabled; a ragged one has its
+  short rows filled with empty cells to the widest row.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
