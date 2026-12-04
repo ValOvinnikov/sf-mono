@@ -2,6 +2,7 @@ import { SIGN_IN_PATH } from '@platform/utils/routes/routes';
 import { expect, type Page } from '@playwright/test';
 
 import { messages } from './messages';
+import { sidebar, sidebarLink } from './test';
 
 const pageHeading = (page: Page, name: string) =>
   page.getByRole('heading', { level: 1, name, exact: true });
@@ -28,14 +29,8 @@ export const expectSidebarOmits = async (
   page: Page,
   labels: readonly string[],
 ) => {
-  const sidebar = page.getByRole('complementary', {
-    name: messages.sidebar.ariaLabel,
-  });
-
-  await expect(sidebar).toBeVisible();
+  await expect(sidebar(page)).toBeVisible();
   for (const label of labels) {
-    await expect(
-      sidebar.getByRole('link', { name: label, exact: true }),
-    ).toHaveCount(0);
+    await expect(sidebarLink(page, label)).toHaveCount(0);
   }
 };
