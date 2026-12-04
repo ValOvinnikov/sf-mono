@@ -2,14 +2,12 @@ import { faker } from '@faker-js/faker';
 import { SANITY_CONTENT_REVALIDATE_SECONDS } from '@shinefold/config';
 import { MOCK_TAG_ID } from '@shinefold/service/testing/entities/fixtures';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
-import {
-  MOCK_POST_LIST_PAGE_SIZE,
-  MOCK_RECENT_POSTS_HEADING,
-} from '@shinefold/service/testing/modules/fixtures';
+import { MOCK_RECENT_POSTS_HEADING } from '@shinefold/service/testing/modules/fixtures';
 import {
   MOCK_POST_LIST_TOTAL_PAGES,
   MOCK_POST_LIST_TOTAL_POSTS,
   mockRawPostListModule,
+  MOCK_POST_LIST_PAGE_SIZE,
 } from '@shinefold/service/testing/modules/post-list/fixtures';
 import { mockRawPostCard } from '@shinefold/service/testing/pages/fixtures';
 import {

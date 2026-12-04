@@ -44,14 +44,11 @@ describe('env', () => {
       vi.restoreAllMocks();
     });
 
-    it('throws when NEXT_PUBLIC_SANITY_PROJECT_ID is missing', async () => {
-      vi.stubEnv('NEXT_PUBLIC_SANITY_PROJECT_ID', undefined);
-
-      await expect(importEnv()).rejects.toThrow();
-    });
-
-    it('throws when NEXT_PUBLIC_SANITY_DATASET is empty', async () => {
-      vi.stubEnv('NEXT_PUBLIC_SANITY_DATASET', '');
+    it.each([
+      ['NEXT_PUBLIC_SANITY_PROJECT_ID', undefined],
+      ['NEXT_PUBLIC_SANITY_DATASET', ''],
+    ] as const)('throws when %s is %o', async (key, value) => {
+      vi.stubEnv(key, value);
 
       await expect(importEnv()).rejects.toThrow();
     });

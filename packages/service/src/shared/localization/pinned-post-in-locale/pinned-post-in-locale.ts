@@ -1,6 +1,6 @@
 import type { Page_postReference } from '@shinefold/config';
 import type { TSchemaConfig } from '@shinefold/service/sanity/query/query';
-import { POST_IN_LOCALE_FILTER } from '@shinefold/service/shared/expressions/post/post-in-locale';
+import { LANGUAGE_IS_LOCALE_FILTER } from '@shinefold/service/shared/expressions/localization/language-is-locale';
 import { PUBLISHED_POST_FILTER } from '@shinefold/service/shared/expressions/post/published-post';
 import { postCardFragment } from '@shinefold/service/shared/fragments/post/post';
 import type { TLocaleQueryConfig } from '@shinefold/service/shared/localization/get-localized-field/get-localized-field';
@@ -38,7 +38,7 @@ export function pinnedPostInLocale(
         .filterBy('references(^._id)')
         .slice(0)
         .field('translations[]')
-        .filterBy(POST_IN_LOCALE_FILTER)
+        .filterBy(LANGUAGE_IS_LOCALE_FILTER)
         .slice(0)
         .field('value')
         .deref(),
@@ -47,8 +47,8 @@ export function pinnedPostInLocale(
 
   // groqd's select takes raw GROQ conditions, so the published check cannot use filterBy.
   const ownKey = publishedOnly
-    ? `${POST_IN_LOCALE_FILTER} && ${PUBLISHED_POST_FILTER}`
-    : POST_IN_LOCALE_FILTER;
+    ? `${LANGUAGE_IS_LOCALE_FILTER} && ${PUBLISHED_POST_FILTER}`
+    : LANGUAGE_IS_LOCALE_FILTER;
 
   return scope
     .coalesce(

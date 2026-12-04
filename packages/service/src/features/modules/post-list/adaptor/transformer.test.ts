@@ -4,14 +4,12 @@ import {
   CONTENT_ALIGNMENT,
   GRID_COLUMNS,
 } from '@shinefold/config/constants';
-import {
-  MOCK_POST_LIST_PAGE_SIZE,
-  MOCK_RECENT_POSTS_HEADING,
-} from '@shinefold/service/testing/modules/fixtures';
+import { MOCK_RECENT_POSTS_HEADING } from '@shinefold/service/testing/modules/fixtures';
 import {
   MOCK_POST_LIST_TOTAL_PAGES,
   MOCK_POST_LIST_TOTAL_POSTS,
   mockRawPostListModule,
+  MOCK_POST_LIST_PAGE_SIZE,
 } from '@shinefold/service/testing/modules/post-list/fixtures';
 import { mockRawPostCard } from '@shinefold/service/testing/pages/fixtures';
 import {

@@ -1,9 +1,9 @@
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
+import { MOCK_HERO_MODULE_ID } from '@shinefold/service/testing/pages/fixtures';
 import {
-  MOCK_HERO_MODULE_ID,
   MOCK_LIST_MODULE_ID,
   mockListModulePageSize,
-} from '@shinefold/service/testing/pages/fixtures';
+} from '@shinefold/service/testing/pages/list-module';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 
 import { createBlogService } from './service';

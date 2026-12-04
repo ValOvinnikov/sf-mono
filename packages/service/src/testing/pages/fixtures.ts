@@ -27,7 +27,6 @@ import {
   MOCK_CONTENT_MODULE_ID,
   MOCK_CTA_MODULE_ID,
   MOCK_FAQ_MODULE_ID,
-  MOCK_POST_LIST_PAGE_SIZE,
   MOCK_TAXONOMY_LIST_MODULE_ID,
 } from '@shinefold/service/testing/modules/fixtures';
 import {
@@ -43,7 +42,6 @@ import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 import { mockTranslationLink } from '@shinefold/service/testing/shared/localized';
 
 export const MOCK_HOME_PAGE_ID = 'home-1';
-export const MOCK_LIST_MODULE_ID = 'list-1';
 export const MOCK_HERO_MODULE_ID = 'hero-1';
 export const MOCK_POST_LATEST_MODULE_ID = 'post-latest-1';
 export const MOCK_TOPIC_INDEX_HEADING = 'Browse by topic';
@@ -97,14 +95,6 @@ export function mockContentSlotView(): TModule {
   const { _id: id, _type: type } = mockRawContentRef();
 
   return { id, type };
-}
-
-export function mockListModuleRefs() {
-  return [{ _ref: MOCK_LIST_MODULE_ID }];
-}
-
-export function mockListModulePageSize() {
-  return { _id: MOCK_LIST_MODULE_ID, pageSize: MOCK_POST_LIST_PAGE_SIZE };
 }
 
 export function mockRawPostLatestRef() {

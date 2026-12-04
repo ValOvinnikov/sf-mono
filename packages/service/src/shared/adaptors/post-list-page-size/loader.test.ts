@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { SANITY_CONTENT_REVALIDATE_SECONDS } from '@shinefold/config';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
-import { MOCK_LIST_MODULE_ID } from '@shinefold/service/testing/pages/fixtures';
+import { MOCK_LIST_MODULE_ID } from '@shinefold/service/testing/pages/list-module';
 import { MOCK_MODULES_POST_LIST_CACHE_TAG } from '@shinefold/service/testing/sanity/query/cache-tags';
 import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 

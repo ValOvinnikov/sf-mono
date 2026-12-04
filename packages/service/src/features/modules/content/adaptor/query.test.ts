@@ -5,6 +5,7 @@ import {
   PORTABLE_TEXT_BLOCK_TYPE,
   RICH_TEXT_DECORATOR,
   RICH_TEXT_LIST,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   MOCK_CONTENT_MODULE_ID,
@@ -68,7 +69,7 @@ describe('contentModuleQuery', () => {
     const richBlock = {
       _type: 'block',
       _key: faker.string.uuid(),
-      style: 'h2',
+      style: RICH_TEXT_STYLE.H2,
       listItem: RICH_TEXT_LIST.BULLET,
       level: 1,
       markDefs: [

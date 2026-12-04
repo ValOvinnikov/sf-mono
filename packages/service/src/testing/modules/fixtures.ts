@@ -62,7 +62,6 @@ export const MOCK_SECOND_FAQ_QUESTION_ID = 'block-faq-2';
 export const MOCK_COOKIE_SETTINGS_HEADING = 'Your cookie choices';
 const MOCK_NEWSLETTER_HEADING = 'Stay in the loop';
 export const MOCK_RECENT_POSTS_HEADING = 'Recent writing';
-export const MOCK_POST_LIST_PAGE_SIZE = 9;
 
 const FAQ_QUESTION = 'How long does onboarding take?';
 const FAQ_ANSWER = 'Most teams are live within a week.';

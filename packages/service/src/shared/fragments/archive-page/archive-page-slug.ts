@@ -1,5 +1,5 @@
 import { q } from '@shinefold/service/sanity/query/query';
-import { POST_IN_LOCALE_FILTER } from '@shinefold/service/shared/expressions/post/post-in-locale';
+import { LANGUAGE_IS_LOCALE_FILTER } from '@shinefold/service/shared/expressions/localization/language-is-locale';
 import type { TLocaleQueryParams } from '@shinefold/service/shared/localization/locale-query-params/locale-query-params';
 import { z } from 'zod';
 
@@ -11,7 +11,7 @@ export const tagArchivePageSlugFragment = q
   .star.filterByType('page_tag')
   // groqd's typed filterBy rejects a reference's `_ref` path
   .filterRaw('tag._ref == ^._id')
-  .filterBy(POST_IN_LOCALE_FILTER)
+  .filterBy(LANGUAGE_IS_LOCALE_FILTER)
   .slice(0)
   .field(SLUG_PATH)
   .validate(slugParser);
@@ -21,7 +21,7 @@ export const topicArchivePageSlugFragment = q
   .star.filterByType('page_topic')
   // groqd's typed filterBy rejects a reference's `_ref` path
   .filterRaw('topic._ref == ^._id')
-  .filterBy(POST_IN_LOCALE_FILTER)
+  .filterBy(LANGUAGE_IS_LOCALE_FILTER)
   .slice(0)
   .field(SLUG_PATH)
   .validate(slugParser);
