@@ -4,7 +4,7 @@ import { NewContentAction } from '@platform/components/features/content-editor/n
 import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
-import type { TOwnerOnlySection } from '@platform/constants/content-permissions';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -23,7 +23,6 @@ export type TContentListViewProps = {
   personLink?: TPersonLink;
   trash: TContentTrashLink;
   moreHref?: string;
-  viewOnlySection?: TOwnerOnlySection;
 };
 
 export const ContentListView = ({
@@ -34,9 +33,9 @@ export const ContentListView = ({
   personLink,
   trash,
   moreHref,
-  viewOnlySection,
 }: TContentListViewProps) => {
   const t = useTranslations('navSections');
+  const [sectionType] = CONTENT_SECTION_EDITORS[target.section].types;
 
   return (
     <PageStack>
@@ -47,7 +46,7 @@ export const ContentListView = ({
           <NewContentAction target={target} authorPrompt={authorPrompt} />
         }
       />
-      {viewOnlySection && <OwnerOnlyNotice section={viewOnlySection} />}
+      <OwnerOnlyNotice type={sectionType} />
       <ContentListTable
         target={target}
         query={query}

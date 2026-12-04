@@ -1,15 +1,20 @@
+'use client';
+
 import { Alert } from '@platform/components/shared/alert';
-import type { TOwnerOnlySection } from '@platform/constants/content-permissions';
+import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
 
 type TOwnerOnlyNoticeProps = {
-  section: TOwnerOnlySection;
+  type: string;
   id?: string;
 };
 
-export const OwnerOnlyNotice = ({ section, id }: TOwnerOnlyNoticeProps) => {
+export const OwnerOnlyNotice = ({ type, id }: TOwnerOnlyNoticeProps) => {
   const t = useTranslations('contentEditor.ownerOnly');
+  const section = useViewOnlySection(type);
+
+  if (!section) return null;
 
   return (
     <Alert

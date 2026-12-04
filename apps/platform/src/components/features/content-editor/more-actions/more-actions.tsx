@@ -47,7 +47,6 @@ export const MoreActions = ({
 }: TMoreActionsProps) => {
   const t = useTranslations('contentTrash');
   const tRevert = useTranslations('contentEditor.revert');
-  const tOwnerOnly = useTranslations('contentEditor.ownerOnly');
   const can = useCanTakeContentAction();
   const router = useRouter();
   const triggerId = useId();
@@ -85,7 +84,6 @@ export const MoreActions = ({
     isPermanent || isAutomatic || !can(type, CONTENT_ACTION.DUPLICATE)
       ? undefined
       : duplicate;
-  const isPageLimited = !isPermanent && !(canUnpublish && canMoveToTrash);
 
   if (!deletion && !duplication && !hasLength(reverts)) return null;
 
@@ -100,7 +98,6 @@ export const MoreActions = ({
           duplicate={duplication}
           copyKeyOf={copyKeyOf}
           onChoose={choose}
-          footnote={isPageLimited ? tOwnerOnly('pageNote') : undefined}
         />
         <ConfirmDialog.Content
           title={tRevert(`${copyKey}.title`, { title })}

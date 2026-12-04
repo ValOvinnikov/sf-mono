@@ -6,10 +6,10 @@ import {
   type TContentDeletion,
 } from '@platform/components/features/content-editor/content-actions-menu';
 import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
+import { PageOwnerOnlyNote } from '@platform/components/features/content-editor/more-actions/components/page-owner-only-note/page-owner-only-note';
 import { useConfirmDialogContext } from '@platform/components/shared/confirm-dialog';
 import { IconMenuItem } from '@platform/components/shared/icon-menu-item';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
-import { Text } from '@platform/components/shared/text';
 import {
   CONTENT_REVERT_ICON,
   type TContentRevert,
@@ -26,7 +26,6 @@ type TDocumentActionsMenuProps = {
   duplicate?: TDocumentDuplicate;
   copyKeyOf: (revert: TContentRevert) => TContentRevertCopy;
   onChoose: (revert: TContentRevert) => void;
-  footnote?: string;
 };
 
 export const DocumentActionsMenu = ({
@@ -37,11 +36,10 @@ export const DocumentActionsMenu = ({
   duplicate,
   copyKeyOf,
   onChoose,
-  footnote,
 }: TDocumentActionsMenuProps) => {
   const t = useTranslations('contentEditor.revert');
   const { requestOpenChange } = useConfirmDialogContext();
-  const { separator, note } = menuSurfaceVariants();
+  const { separator } = menuSurfaceVariants();
 
   return (
     <ContentActionsMenu
@@ -70,14 +68,7 @@ export const DocumentActionsMenu = ({
         </>
       }
     >
-      {footnote && (
-        <>
-          <Menu.Separator className={separator()} />
-          <Text variant="meta" className={note()}>
-            {footnote}
-          </Text>
-        </>
-      )}
+      <PageOwnerOnlyNote />
     </ContentActionsMenu>
   );
 };

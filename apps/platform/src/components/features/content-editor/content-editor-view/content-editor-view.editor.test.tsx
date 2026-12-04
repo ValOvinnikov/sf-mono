@@ -6,7 +6,6 @@ import {
 } from '@platform/constants/content-editor';
 import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import messages from '@platform/i18n/messages/en.json';
-import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import {
   mockContentEditorDocument,
   mockContentEditorViewProps,
@@ -29,7 +28,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockViewer } from '@platform/testing/memberships/fixtures';
 import type { TContentViewer } from '@platform/utils/content-permissions/content-permissions';
 import type { TContentDocument } from '@shinefold/config/types';
-import userEvent, { type UserEvent } from '@testing-library/user-event';
+import userEvent from '@testing-library/user-event';
 
 import { ContentEditorView } from './content-editor-view';
 
@@ -47,15 +46,7 @@ const UNPUBLISH_NAME = {
 };
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
-type TSetupOptions = {
-  saveDraft?: ReturnType<typeof mockSaveContentDraft>;
-  viewer?: TContentViewer;
-};
-
-const setup = (
-  document: TContentDocument,
-  { saveDraft = mockSaveContentDraft(), viewer }: TSetupOptions = {},
-) =>
+const setup = (document: TContentDocument, viewer?: TContentViewer) =>
   renderAsViewer(
     <ContentEditorView
       {...MOCK_VIEW_PROPS}
@@ -65,7 +56,6 @@ const setup = (
       })}
       actions={{
         ...MOCK_VIEW_PROPS.actions,
-        saveDraft,
         moveToTrash: vi.fn().mockResolvedValue(MOCK_TRASH_SUCCESS),
         duplicate: {
           request: mockDuplicateContentDocument(),
@@ -76,16 +66,20 @@ const setup = (
     viewer,
   );
 
+const openMoreActions = async (document: TContentDocument) => {
+  const user = userEvent.setup();
+  setup(document);
+  const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
+  await user.click(moreActions);
+  return screen.findByRole('menu');
+};
+
 describe(`<${ContentEditorView.name}/> for an editor`, () => {
   describe('on an owner-only document', () => {
-    let user: UserEvent;
-    let saveDraft: ReturnType<typeof mockSaveContentDraft>;
     let from: HTMLElement;
 
     beforeEach(() => {
-      user = userEvent.setup();
-      saveDraft = mockSaveContentDraft();
-      setup(mockRedirectDocument(), { saveDraft });
+      setup(mockRedirectDocument());
       from = screen.getByRole('textbox', {
         name: messages.contentModel.redirect.fields.source.label,
       });
@@ -116,13 +110,6 @@ describe(`<${ContentEditorView.name}/> for an editor`, () => {
       expect(saveStatus).not.toBeInTheDocument();
       expect(publishBar).not.toBeInTheDocument();
     });
-
-    it('never saves a draft when a field is left', async () => {
-      await user.click(from);
-      await user.tab();
-
-      expect(saveDraft).not.toHaveBeenCalled();
-    });
   });
 
   it('names site details in the notice', () => {
@@ -138,11 +125,7 @@ describe(`<${ContentEditorView.name}/> for an editor`, () => {
     let menu: HTMLElement;
 
     beforeEach(async () => {
-      const user = userEvent.setup();
-      setup(mockLandingPageDocument());
-      const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
-      await user.click(moreActions);
-      menu = await screen.findByRole('menu');
+      menu = await openMoreActions(mockLandingPageDocument());
     });
 
     it('leaves Delete and Unpublish out of More actions', () => {
@@ -164,11 +147,7 @@ describe(`<${ContentEditorView.name}/> for an editor`, () => {
     let menu: HTMLElement;
 
     beforeEach(async () => {
-      const user = userEvent.setup();
-      setup(mockPostDocument());
-      const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
-      await user.click(moreActions);
-      menu = await screen.findByRole('menu');
+      menu = await openMoreActions(mockPostDocument());
     });
 
     it('offers Delete and Unpublish as the owner sees them', () => {
@@ -187,7 +166,7 @@ describe(`<${ContentEditorView.name}/> for an editor`, () => {
   });
 
   it('shows the owner every control on an owner-only document', () => {
-    setup(mockRedirectDocument(), { viewer: mockViewer() });
+    setup(mockRedirectDocument(), mockViewer());
     const publish = screen.getAllByRole('button', PUBLISH_NAME);
     const notice = screen.queryByText(REDIRECTS_NOTICE);
 

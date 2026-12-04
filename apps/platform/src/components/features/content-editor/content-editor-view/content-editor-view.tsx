@@ -97,7 +97,6 @@ export const ContentEditorView = ({
                 archivedAt ? { ...actions, moveToTrash: undefined } : actions
               }
               listHref={listHref}
-              isViewOnly={Boolean(viewOnlySection)}
               preview={
                 hasPreviewPane && (
                   <OpenPreviewButton href={preview}>
@@ -109,9 +108,7 @@ export const ContentEditorView = ({
           }
         />
         <KeptLanguageNotice />
-        {viewOnlySection && (
-          <OwnerOnlyNotice id={ownerOnlyNoticeId} section={viewOnlySection} />
-        )}
+        <OwnerOnlyNotice id={ownerOnlyNoticeId} type={document._type} />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}

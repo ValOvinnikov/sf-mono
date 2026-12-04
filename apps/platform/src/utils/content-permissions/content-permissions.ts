@@ -33,7 +33,7 @@ export const canTakeContentAction = (
   action: TContentAction,
 ): boolean => {
   if (viewer.canManage) return true;
-  if (viewOnlySectionOf(viewer, type)) return false;
+  if (ownerOnlySectionOf(type)) return false;
 
   return !(
     isOneOf(PAGE_TYPES, type) && isOneOf(PAGE_OWNER_ONLY_ACTIONS, action)

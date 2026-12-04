@@ -10,6 +10,7 @@ import {
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { renderAsViewer } from '@platform/testing/content-editor/render-as-viewer';
+import { rowMenuName } from '@platform/testing/content-editor/row-menu-name';
 import { screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -26,9 +27,6 @@ vi.mock('@platform/server/content/reorder-section-pages-action');
 
 const tList = makeEnTranslator('contentList');
 const tEditor = makeEnTranslator('contentEditor');
-const rowMenuName = (title: string) => ({
-  name: tList('rowActionsLabel', { title }),
-});
 
 describe(`<${PageTreeView.name}/> for an editor`, () => {
   let user: UserEvent;

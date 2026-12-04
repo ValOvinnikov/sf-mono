@@ -12,19 +12,17 @@ import {
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { MOCK_LINK_TYPE_NAME } from '@platform/testing/content-editor/fixtures';
 import {
-  mockMembership,
+  mockEditorViewer,
   mockOperatorViewer,
   mockViewer,
 } from '@platform/testing/memberships/fixtures';
 import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { ADMIN_ROLE, MEMBERSHIP_ROLE } from '@shinefold/db/constants';
+import { ADMIN_ROLE } from '@shinefold/db/constants';
 import { values } from 'remeda';
 
 import { canTakeContentAction, viewOnlySectionOf } from './content-permissions';
 
-const EDITOR = mockViewer({
-  membership: mockMembership({ role: MEMBERSHIP_ROLE.EDITOR }),
-});
+const EDITOR = mockEditorViewer();
 const EVERY_ACTION = values(CONTENT_ACTION);
 const OWNER_ONLY_TYPES = [
   'template_post',

@@ -8,6 +8,7 @@ import {
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
 import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
+import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
 import { type ReactNode, useId } from 'react';
 
@@ -18,17 +19,16 @@ import { useUntranslatedDescriptions } from './use-untranslated-descriptions';
 export type TEditorHeaderActionsProps = {
   actions: Pick<TMoreActionsProps, 'moveToTrash' | 'revert' | 'duplicate'>;
   listHref: string;
-  isViewOnly?: boolean;
   preview?: ReactNode;
 };
 
 export const EditorHeaderActions = ({
   actions: { moveToTrash, revert, duplicate },
   listHref,
-  isViewOnly = false,
   preview,
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
+  const isViewOnly = Boolean(useViewOnlySection(document._type));
   const untranslatedDescriptions = useUntranslatedDescriptions();
   const reasonId = useId();
   const { root, status, language, more, desktopOnly } =

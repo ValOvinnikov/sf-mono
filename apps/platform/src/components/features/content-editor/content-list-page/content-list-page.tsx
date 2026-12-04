@@ -1,6 +1,5 @@
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
 import { MORE_CONTENT_SECTIONS } from '@platform/constants/content-nav';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
@@ -17,7 +16,6 @@ import type {
   TContentListQuery,
   TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
-import { viewOnlySectionOf } from '@platform/utils/content-permissions/content-permissions';
 import type { TSearchParam } from '@shinefold/config/types';
 import { isOneOf } from '@shinefold/utils/primitives';
 
@@ -42,7 +40,6 @@ export const ContentListPage = async ({
     tenant,
     viewer: { canManage },
   } = context;
-  const [sectionType] = CONTENT_SECTION_EDITORS[target.section].types;
   const languageState = resolveContentLanguageState(context, language);
   const [list, trashCount, authorPrompt, personLink] = await Promise.all([
     loadContentList(tenant, target, query, languageState.current),
@@ -72,7 +69,6 @@ export const ContentListPage = async ({
               ? withContentLanguageParam(morePath, languageTag)
               : undefined
           }
-          viewOnlySection={viewOnlySectionOf({ canManage }, sectionType)}
         />
       </ContentViewerProvider>
     </ContentLanguageProvider>

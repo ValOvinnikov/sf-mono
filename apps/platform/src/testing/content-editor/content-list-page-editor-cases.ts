@@ -7,14 +7,11 @@ import {
   MOCK_REDIRECT_SOURCE,
   mockRedirectListEntry,
 } from '@platform/testing/content-editor/redirect-fixtures';
+import { rowMenuName } from '@platform/testing/content-editor/row-menu-name';
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import {
-  mockMembership,
-  mockMembershipContext,
-} from '@platform/testing/memberships/fixtures';
+import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { Mock } from 'vitest';
 
 type TContentListPageEditorCases = {
@@ -24,10 +21,6 @@ type TContentListPageEditorCases = {
 };
 
 const tEditor = makeEnTranslator('contentEditor');
-const tList = makeEnTranslator('contentList');
-const rowMenuName = (title: string) => ({
-  name: tList('rowActionsLabel', { title }),
-});
 
 export const contentListPageEditorCases = ({
   gate,
@@ -36,15 +29,7 @@ export const contentListPageEditorCases = ({
 }: TContentListPageEditorCases) => {
   describe('for an editor', () => {
     beforeEach(() => {
-      gate.mockResolvedValue(
-        mockMembershipContext(
-          tenant,
-          mockMembership({
-            tenantId: tenant.id,
-            role: MEMBERSHIP_ROLE.EDITOR,
-          }),
-        ),
-      );
+      gate.mockResolvedValue(mockEditorMembershipContext(tenant));
     });
 
     it('says only the owner can change redirects, with no New or row menu', async () => {

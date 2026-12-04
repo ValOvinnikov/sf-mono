@@ -1706,10 +1706,11 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - The screens ask the same function: the list, page tree and editor pages put
   the viewer's `canManage` in `ContentViewerProvider`, and `viewOnlySectionOf`
   names the owner-only section an Editor is looking at. On that section's list
-  (Redirects) an Editor gets no New and no row menu, and on its document
-  (a template, Navigation, Footer, a redirect, Site details) every control in
-  its read-only look, with no Publish, phone publish bar, More actions, save
-  status or "Add section", and no autosave. Both carry an info `Alert` under
+  (Redirects) an Editor gets no New and no row menu, and on its document (a
+  redirect, Site details) every control in its read-only look, with no Publish,
+  phone publish bar, More actions, save status or "Add section", and no
+  autosave. Templates, Navigation, Footer and the template page have no editor
+  screen yet; they follow on the same provider. Both carry an info `Alert` under
   the header: "Only the site owner can change {section}." On a page's editor
   and in the page tree's row menu an Editor gets no Delete or Unpublish, and
   More actions ends with "Only the site owner can delete or unpublish pages."
