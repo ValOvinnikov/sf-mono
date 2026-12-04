@@ -3,7 +3,6 @@ import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadContentList } from '@platform/server/content-editor/load-content-list';
 import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
-import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_COUNT,
@@ -66,10 +65,7 @@ export const contentListPageCases = ({
         listPath,
       },
       mockContentListQuery({ status: CONTENT_LIST_STATUS.DRAFT }),
-      mockContentLanguageState({
-        offered: [MOCK_LIST_TENANT.locale],
-        live: [MOCK_LIST_TENANT.locale],
-      }),
+      MOCK_LIST_TENANT.locale,
     );
     expect(row).toBeInTheDocument();
   });

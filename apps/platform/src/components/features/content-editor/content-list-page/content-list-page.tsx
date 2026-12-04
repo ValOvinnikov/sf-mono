@@ -31,7 +31,7 @@ export const ContentListPage = async ({
   const { tenant } = context;
   const languageState = resolveContentLanguageState(context, language);
   const [list, trashCount, authorPrompt, personLink] = await Promise.all([
-    loadContentList(tenant, target, query, languageState),
+    loadContentList(tenant, target, query, languageState.current),
     loadContentTrashCount(tenant.id),
     loadAuthorPrompt(context, target),
     loadPersonLink(context, target),

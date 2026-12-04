@@ -381,6 +381,27 @@ page's own language).
   chosen language, found through its translation group, and its sidebar lists
   that language's pages; a guide with no version in that language stays in
   its own. "Edit page" and the editor's "Open guide" keep `?language=`.
+- The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
+  the top page, its own per language; empty shows the site's default
+  heading). On a site with another language its label names the shown
+  language, "Sidebar title · {language}", as Media's alt text does.
+- Under the preview, "What readers get" ("Each choice shows in the preview as
+  you switch it.") holds three switches: "Previous and next links"
+  (`showPreviousNextLinks`) and "List pages under their chapter"
+  (`showSubPagesInNavigation`) on the top page, and "Full width for {title}"
+  on the chosen page, on when its `showSectionNavigation` is off. The chosen
+  page's draft loads with `loadGuidePageAction`.
+- Each change saves its page's draft through the editor's autosave
+  (`useDraftAutosave` with `saveContentDraftAction`), and the preview refreshes
+  after the save. A save someone else beat opens the changed-elsewhere dialog
+  with "Load their version" only (`ChangedElsewhereAlert`); for the top page
+  it reloads the screen, for the chosen page that page's draft.
+- On a page whose language is not the site's default the three switches show
+  the default-language page's values, locked, with "Set on the {language}
+  page." (`server/content-editor/load-guide-page.ts`). On the default language
+  each switch also writes its value to every translation's draft
+  (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
+  failure there shows a toast to switch it again.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -395,9 +416,30 @@ page's own language).
   In Pages, `canPlaceUnder` refuses moving a guide, or a page holding one,
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
-- Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the "no version yet" state for a
-  language the guide has no version in.
+- The Sidebar card is also where a guide is built, with "Type to add, drag to
+  reorder or move between chapters." under its title. "Add a page to {title}"
+  under each chapter and "Add a chapter" at the end open an input in place;
+  Enter adds the typed title as a landing page draft under that parent, its
+  address made from the title (`toSlug`), its kind's template and an
+  `orderRank` after its siblings, and keeps the input open; Escape closes it.
+  Pasting several lines adds one draft per non-empty line, in order, up to
+  `SUB_PAGE_BATCH_MAX` (50); more adds none and says "You can add up to 50
+  pages at once." Both go through `createSubPageAction` with the titles; a
+  list pasted while an add is saving lands in the input as typed text.
+- Pages reorder within a chapter, and chapters within the guide, on the
+  foundation's sortable list as in Pages (drag, keyboard, and "Move {title}
+  up/down" below `md`), with the shared `usePageForestEdit`
+  (`utils/use-page-forest-edit/`). A reorder goes live at once; a page moved
+  to another chapter (Left takes it out to the chapters, Right puts a row
+  under the one above) is saved by `movePageAction` and changes its address
+  on Publish. A page is never placed under a page, and a chapter never leaves
+  the guide. An archived site shows no grip, moves or add rows. Both actions
+  check the move against the pages in the language of the page they act on
+  (`loadAddedPageForest`), so a guide shown in another language builds and
+  moves the same way.
+- Not built yet: Publish for the whole
+  guide, and the "no version yet" state for a language the guide has no
+  version in.
 
 ## The editor
 
@@ -566,7 +608,33 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
   Changed beside its title, from the module's stored status until its
-  section saves. No add row yet.
+  section saves.
+- "+ Add section" under the rows opens "Add a section"
+  (`module-picker/`, the shared `Dialog` wide; a bottom sheet with tiles two
+  per row below `md`), with Close and two tabs. "New module" groups the
+  field's accepted types as `ModuleTypeGlyph` tiles under Heroes,
+  Explainers, Proof, Conversion and Posts, leaving out an empty kind. A type
+  outside the plan (`moduleTypeLock`, the same rule the form's named-field
+  lock reads) is greyed with the Growth badge (Starter for a Starter-pack
+  type), described "On the Growth plan", and the panel's foot carries one
+  "See what Growth adds" upgrade link; a type whose feature is off reads
+  "Turn on {feature} in Features", linked to the Features page. A type
+  the field allows once per page (`CONTENT_RULE.MODULE_ONCE_PER_PAGE`) that
+  is already on the page reads "Already on this page." in both tabs. A
+  locked tile or row is announced disabled, stays reachable by Tab and the
+  arrow keys, and can never be chosen. "From the library ·
+  {count}" (`listLibraryModulesAction`) lists the tenant's modules of an
+  unlocked type, not in the trash and not already on the page, each with its glyph, title,
+  type, languages and "Used on {count} pages" or "Not used", with a search
+  ("No module matches "{search}"." / "No modules to add yet."). The footer's
+  Add button reads "Add {type}" or "Add {title}" and is disabled until a
+  choice; a failed request shows "The section couldn't be added." or the
+  library's Try again. A new module goes through `createModuleAction`
+  (`requireContentEditor`, refusing a locked type, a non-module type and an
+  archived site), which saves a draft with the type's defaults titled
+  "{type} for {page title}"; a library module is added as a reference only,
+  never copied. Either way the reference is appended to the page's own
+  draft, which autosaves, and the new row opens in place.
 - Edit opens a section in place, pushing the rows below down; Close (or ×
   below `md`) folds it, and one section is open at a time. Each toggle is
   named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the
@@ -1536,6 +1604,21 @@ it created for good when it ends; a page link that reused a saved link already
 on the site is left in place. Its steps are in `e2e/helpers/rich-text.ts`,
 `people.ts`, `faq.ts` and `links.ts`, and the linked text in the field carries
 the `RICH_TEXT_LINK_TEST_ID` test id.
+
+The flow spec `apps/platform/e2e/media.spec.ts`, run the same way as the
+owner, uploads `e2e/fixtures/media/qa-image.png` under a name unique to the run
+with Upload and sees its tile; opens it, moves the focal point with the arrow
+key until "Saved", and types alt text that a reload still shows. It then
+creates a QA person, chooses the image in the picker and sees the alt text
+filled, and publishes. Back in Media the person is linked under Used on and
+Delete is unavailable, described "In use on 1 page". Removing the image from
+the person and publishing leaves it "Not used yet."; it is deleted, then
+deleted forever from Trash. A second test uploads
+`e2e/fixtures/media/not-an-image.png`, a text file, and sees it refused with
+"Choose a JPEG, PNG, WebP, AVIF, GIF or SVG image.". Each run deletes its
+person and image for good when it ends, so runs repeat; a run costs two small
+Blob uploads and their deletes. Its shared steps are `e2e/helpers/media.ts`
+and `e2e/helpers/people.ts`.
 
 ## Related
 

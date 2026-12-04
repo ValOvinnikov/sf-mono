@@ -1966,7 +1966,9 @@
     "editTab": "Bewerken",
     "previewTab": "Voorbeeld",
     "postTab": "Bericht",
-    "detailsTab": "Details"
+    "detailsTab": "Details",
+    "moduleTab": "Nieuwe module",
+    "libraryTab": "Uit de bibliotheek"
   },
   "languageNames": {
     "EN": "Engels",
@@ -3640,7 +3642,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}",
-    "remove": "Van pagina verwijderen"
+    "remove": "Van pagina verwijderen",
+    "add": "Sectie toevoegen"
+  },
+  "modulePicker": {
+    "title": "Een sectie toevoegen",
+    "close": "Sluiten",
+    "source": "Waar de sectie vandaan komt",
+    "libraryTab": "Uit de bibliotheek · {count}",
+    "kind": {
+      "HEROES": "Heroes",
+      "EXPLAINERS": "Uitleg",
+      "PROOF": "Bewijs",
+      "CONVERSION": "Conversie",
+      "POSTS": "Berichten"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "In het Growth-abonnement",
+    "onStarterPlan": "In het Starter-abonnement",
+    "featureOff": "Zet {feature} aan bij Functies",
+    "seeGrowth": "Bekijk wat Growth toevoegt",
+    "cancel": "Annuleren",
+    "add": "{name} toevoegen",
+    "addSection": "Sectie toevoegen",
+    "adding": "Bezig met toevoegen…",
+    "moduleTitle": "{type} voor {page}",
+    "alreadyOnPage": "Staat al op deze pagina.",
+    "notUsed": "Niet gebruikt",
+    "libraryEmpty": "Nog geen modules om toe te voegen.",
+    "noMatches": "Geen module komt overeen met ‘{search}’.",
+    "searchLabel": "Modules zoeken",
+    "libraryLabel": "Modules in je bibliotheek",
+    "libraryLoading": "Je modules worden geladen…",
+    "libraryFailed": "Je modules konden niet worden geladen. Probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "addFailed": "De sectie kon niet worden toegevoegd. Probeer het opnieuw.",
+    "refusal": {
+      "NOT_FOUND": "Deze sectie kan hier niet worden toegevoegd. Laad de pagina opnieuw.",
+      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
+      "LOCKED": "Je site kan dit soort sectie nu niet gebruiken."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
@@ -6792,7 +6833,26 @@
     "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
     "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",
     "topOf": "Deze pagina is de bovenste pagina van {title}.",
-    "partOf": "Deze pagina hoort bij {title}."
+    "partOf": "Deze pagina hoort bij {title}.",
+    "sidebarTitle": "Titel van de zijbalk",
+    "sidebarTitleInLanguage": "Titel van de zijbalk · {language}",
+    "readersTitle": "Wat lezers krijgen",
+    "readersDescription": "Elke keuze verschijnt in het voorbeeld zodra je hem omzet.",
+    "previousNext": "Links naar vorige en volgende pagina",
+    "previousNextHint": "Onder elke pagina van deze gids, in de volgorde van de zijbalk.",
+    "subPages": "Pagina’s onder hun hoofdstuk tonen",
+    "subPagesHint": "Uit toont alleen de hoofdstukken in de zijbalk.",
+    "fullWidth": "Volle breedte voor {title}",
+    "fullWidthHint": "Verbergt de zijbalk en het kruimelpad op deze ene pagina.",
+    "setOnLanguage": "In te stellen op de {language} pagina.",
+    "translationsFailed": "Dit kon niet worden gewijzigd op de pagina’s in de andere talen. Zet het opnieuw om om het nog eens te proberen.",
+    "sidebarHint": "Typ om toe te voegen; sleep om de volgorde te wijzigen of tussen hoofdstukken te verplaatsen.",
+    "addPageTo": "Pagina toevoegen aan {title}",
+    "addChapter": "Hoofdstuk toevoegen",
+    "addHint": "Enter voegt haar toe als concept. Plak een lijst om er meerdere toe te voegen.",
+    "newPageIn": "Nieuwe pagina in {title}",
+    "newChapter": "Nieuw hoofdstuk",
+    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

@@ -5,7 +5,7 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
-import type { TContentLanguageState } from '@platform/context/content-language-provider';
+import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
 import { contentTitlePathsByType } from '@platform/utils/content-document-title/content-document-title';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import {
@@ -21,6 +21,7 @@ import { toContentListRows } from '@platform/utils/content-list-row/content-list
 import { contentListValuesByType } from '@platform/utils/content-list-values/content-list-values';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -44,18 +45,14 @@ const loadTopicTitles = async (
   return mapToObj(topics, ({ id, title }) => [id, title]);
 };
 
-type TContentListLanguageState = Pick<
-  TContentLanguageState,
-  'defaultLanguage' | 'offered' | 'current'
->;
-
 export const loadContentList = async (
   tenant: TPlatformTenant,
   { section, listPath }: TContentListTarget,
   query: TContentListQuery,
-  { defaultLanguage, offered, current }: TContentListLanguageState,
+  shownLanguage: TLocaleIsoCode,
 ): Promise<TContentListPage> => {
-  const contentLanguages = { defaultLanguage, languages: offered };
+  const contentLanguages = tenantContentLanguages(tenant);
+  const { defaultLanguage, languages } = contentLanguages;
   const [rows, topicTitles, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
@@ -72,7 +69,7 @@ export const loadContentList = async (
   return toContentListPage(
     toContentListRows(
       rows,
-      { ...contentLanguages, shownLanguage: current },
+      { ...contentLanguages, shownLanguage },
       (id) => contentListHref(contentDocumentHref(listPath, id), query),
       topicTitles,
     ),
@@ -81,8 +78,8 @@ export const loadContentList = async (
       locale,
       untitledTitle: (type) => untitledContentTitle(tEditor, tModel, type),
       defaultLanguage,
-      shownLanguage: current,
-      isMultilingual: hasArrayGotMultipleItems(offered),
+      shownLanguage,
+      isMultilingual: hasArrayGotMultipleItems(languages),
     },
   );
 };

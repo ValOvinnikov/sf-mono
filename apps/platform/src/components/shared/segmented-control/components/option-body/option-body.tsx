@@ -14,6 +14,7 @@ type TOptionBodyProps = {
   label: string;
   description?: string;
   glyph?: ReactNode;
+  badge?: ReactNode;
   classNames: TOptionBodyClassNames;
 };
 
@@ -30,6 +31,7 @@ export const OptionBody = ({
   label,
   description,
   glyph,
+  badge,
   classNames,
 }: TOptionBodyProps) => (
   <>
@@ -37,6 +39,7 @@ export const OptionBody = ({
     <span id={labelId} className={classNames.label}>
       {label}
     </span>
+    {badge}
     {description && (
       <span id={descriptionId} className={classNames.description}>
         {description}

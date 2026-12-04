@@ -2,7 +2,6 @@ import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
-import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
@@ -25,8 +24,8 @@ vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { listContentDocumentRows: vi.fn() } },
 }));
 
-const TENANT = mockReadyTenant();
-const MOCK_LANGUAGE_STATE = mockContentLanguageState();
+const { EN, NL } = LOCALE_ISO_CODES;
+const TENANT = mockReadyTenant({ locale: EN, additionalLocales: [NL] });
 const loadListFaker = createMockFaker(8738);
 const MOCK_PAGE = loadListFaker.number.int({ min: 2, max: 9 });
 
@@ -42,7 +41,7 @@ describe(loadContentList, () => {
       TENANT,
       mockContentListTarget(),
       mockContentListQuery(),
-      MOCK_LANGUAGE_STATE,
+      EN,
     );
     const [row] = list.rows;
 
@@ -52,22 +51,19 @@ describe(loadContentList, () => {
       TENANT.id,
       { [MOCK_LINK_TYPE_NAME]: TITLE_FIELD },
       {},
-      {
-        defaultLanguage: MOCK_LANGUAGE_STATE.defaultLanguage,
-        languages: MOCK_LANGUAGE_STATE.offered,
-      },
+      { defaultLanguage: EN, languages: [EN, NL] },
     );
-    expect(row?.languages).toEqual(MOCK_LANGUAGE_STATE.offered);
+    expect(row?.languages).toEqual([EN, NL]);
     expect(row?.href).toBe(mockContentDocumentHref());
     expect(list.isMultilingual).toBe(true);
   });
 
   it('marks a one-language site', async () => {
     const list = await loadContentList(
-      TENANT,
+      mockReadyTenant(),
       mockContentListTarget(),
       mockContentListQuery(),
-      mockContentLanguageState({ offered: [LOCALE_ISO_CODES.EN] }),
+      EN,
     );
 
     expect(list.isMultilingual).toBe(false);
@@ -82,7 +78,7 @@ describe(loadContentList, () => {
         search: MOCK_LINK_TITLE,
         page: MOCK_PAGE,
       }),
-      MOCK_LANGUAGE_STATE,
+      EN,
     );
     const [row] = list.rows;
     const listState = new URLSearchParams({

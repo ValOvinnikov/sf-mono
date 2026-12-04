@@ -42,7 +42,7 @@ export const deleteForever = async (page: Page, title: string) => {
   await expectToast(page, tTrash('deletedForeverToast'));
 };
 
-const deleteForeverIfTrashed = async (page: Page, title: string) => {
+export const deleteForeverIfTrashed = async (page: Page, title: string) => {
   await openTrash(page);
   if (await deleteForeverButton(page, title).count()) {
     await deleteForever(page, title);

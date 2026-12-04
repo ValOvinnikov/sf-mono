@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import {
   buildPageTree,
@@ -18,13 +19,7 @@ export const buildTenantPageTree = (
 ): TPageTree =>
   buildPageTree(
     pageRows,
-    {
-      defaultLanguage: tenant.locale,
-      languages: queries.tenants.selectLiveLocalesWithin(
-        tenant,
-        tenant.entitlements,
-      ),
-    },
+    tenantContentLanguages(tenant),
     (id) => contentDocumentHref(listPath, id),
     shownLanguage,
   );
