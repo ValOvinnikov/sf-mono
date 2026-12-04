@@ -1,7 +1,7 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-result';
 import { MOCK_SIGN_IN_EMAIL } from '@platform/testing/auth/fixtures';
 import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import {
