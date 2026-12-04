@@ -12,6 +12,7 @@ import {
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
+import { loadPostEditorSetup } from '@platform/server/content/load-post-editor-setup';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
@@ -57,18 +58,21 @@ export const ContentEditorPage = async ({
   } = membership;
   const { id, primaryDomain, archivedAt } = tenant;
   const { view } = CONTENT_SECTION_EDITORS[section];
+  const isPost = view === CONTENT_EDITOR_VIEW.POST;
   const [
     { loaded, referencedDocuments, translations, linkPageLanguages },
     context,
     siteCurrency,
     tNavSections,
     tContentEditor,
+    post,
   ] = await Promise.all([
     loadEditorDocument(tenant, section, documentId),
     buildContentModelContext(tenant),
     loadSiteCurrency(id),
     getTranslations('navSections'),
     getTranslations('contentEditor'),
+    isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const languageState = {
     ...resolveContentLanguageState(
@@ -117,14 +121,9 @@ export const ContentEditorPage = async ({
   });
   if (translationMissing) return inLanguage(translationMissing);
 
-  if (view === CONTENT_EDITOR_VIEW.POST) {
+  if (post) {
     return inLanguage(
-      <PostEditorPage
-        tenant={tenant}
-        section={section}
-        documentId={documentId}
-        viewProps={viewProps}
-      />,
+      <PostEditorPage tenant={tenant} viewProps={viewProps} post={post} />,
     );
   }
 

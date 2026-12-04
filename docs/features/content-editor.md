@@ -569,13 +569,14 @@ page's own language).
   section opens the standard view, `ContentEditorView`, and a later section
   adds its own view by naming it there. For a page, `ContentEditorPage`
   renders `PageEditorPage`, which renders `ContentEditorView` and passes
-  `PageEditorView` in as its children; for a post it renders `PostEditorPage`,
-  which loads the post's summary, newsletter, template sections and section
-  use counts and renders `PostEditorView`. Both bind the section actions
-  (in-place load and save, the module picker, publish with sections) for
-  their section with `bindModuleSectionActions`, and Pages and Posts both
-  list the module types as `inPlaceTypes`, the types a section opened in
-  place may be.
+  `PageEditorView` in as its children; for a post it loads the post's summary
+  and newsletter setup alongside the document and renders `PostEditorPage`,
+  which loads the template sections and section use counts and renders
+  `PostEditorView` (the post setup as its `post` prop, the sections as
+  `sections`). Both bind the section actions (in-place load and save, the
+  module picker, publish with sections) for their section with
+  `bindModuleSectionActions`, and Pages and Posts both list `MODULE_TYPES`
+  as `inPlaceTypes`, the types a section opened in place may be.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.

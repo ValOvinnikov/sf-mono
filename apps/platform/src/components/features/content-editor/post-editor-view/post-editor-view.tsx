@@ -10,6 +10,7 @@ import { KeptLanguageNotice } from '@platform/components/features/content-editor
 import type { TPostNewsletterSetup } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
+import { SectionsCard } from '@platform/components/features/content-editor/post-editor-view/components/sections-card/sections-card';
 import { SummaryCard } from '@platform/components/features/content-editor/post-editor-view/components/summary-card/summary-card';
 import { PublishSetContext } from '@platform/components/features/content-editor/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
@@ -28,8 +29,7 @@ export type TPostEditorViewProps = Omit<
   TContentEditorViewProps,
   'children' | 'hasPreviewPane'
 > & {
-  summary: TPostSummarySetup;
-  newsletter: TPostNewsletterSetup;
+  post: { summary: TPostSummarySetup; newsletter: TPostNewsletterSetup };
   sections: TModuleSectionsSetup & { template: ReactNode };
 };
 
@@ -39,8 +39,7 @@ export const PostEditorView = ({
   setup,
   archivedAt,
   links,
-  summary,
-  newsletter,
+  post: { summary, newsletter },
   sections: { template, ...sectionsSetup },
 }: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
@@ -110,7 +109,7 @@ export const PostEditorView = ({
                 />
               }
               newsletter={newsletter}
-              templateSections={template}
+              sectionsCard={<SectionsCard templateSections={template} />}
             />
             <PublishBar previewHref={links.preview} />
           </PageStack>

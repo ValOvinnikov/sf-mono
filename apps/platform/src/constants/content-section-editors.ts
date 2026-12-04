@@ -25,7 +25,7 @@ export type TContentSectionEditor = {
   hasListValues?: boolean;
 };
 
-const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
+export const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
 
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
