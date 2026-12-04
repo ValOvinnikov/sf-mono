@@ -15,7 +15,7 @@ import {
 import { usePreviewColorScheme } from '@platform/utils/use-preview-color-scheme/use-preview-color-scheme';
 import type { TColorMode } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 
 import { useContentPreview } from './use-content-preview';
 import { usePreviewFrameMessages } from './use-preview-frame-messages';
@@ -30,6 +30,7 @@ type TContentPreviewPaneProps = {
   siteColorMode: TColorMode;
   focusedModuleId?: string;
   savedAt?: Date;
+  controls?: ReactNode;
 };
 
 export const ContentPreviewPane = ({
@@ -39,6 +40,7 @@ export const ContentPreviewPane = ({
   siteColorMode,
   focusedModuleId,
   savedAt,
+  controls,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
@@ -59,9 +61,11 @@ export const ContentPreviewPane = ({
     <PreviewFrame
       ariaLabel={t('paneHeading')}
       controls={
-        <Heading level={2} size="previewTitle">
-          {t('paneHeading')}
-        </Heading>
+        controls ?? (
+          <Heading level={2} size="previewTitle">
+            {t('paneHeading')}
+          </Heading>
+        )
       }
       actions={
         <PreviewFrame.Toolbar

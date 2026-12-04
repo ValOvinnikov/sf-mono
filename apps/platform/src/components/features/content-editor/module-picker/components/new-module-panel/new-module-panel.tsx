@@ -1,6 +1,5 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import {
   ModuleKindTiles,
   type TModuleTileLocks,
@@ -15,6 +14,7 @@ import {
   getModuleCapability,
   type TModuleType,
 } from '@shinefold/config/constants';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -23,6 +23,7 @@ import { isDefined, mapToObj, unique } from 'remeda';
 import { newModulePanelVariants } from './new-module-panel-variants';
 
 type TNewModulePanelProps = {
+  context: TContentModelContext;
   acceptedTypes: readonly string[];
   pickedType: TMaybeUndefined<TModuleType>;
   placedOnceTypes: ReadonlySet<string>;
@@ -30,6 +31,7 @@ type TNewModulePanelProps = {
 };
 
 export const NewModulePanel = ({
+  context,
   acceptedTypes,
   pickedType,
   placedOnceTypes,
@@ -37,7 +39,6 @@ export const NewModulePanel = ({
 }: TNewModulePanelProps) => {
   const t = useTranslations('modulePicker');
   const tFeature = useTranslations('featuresSettings.toggleLabel');
-  const { context } = useContentDocumentForm();
   const groups = groupModuleTypesByKind(acceptedTypes);
   const types = groups.flatMap((group) => group.types);
   const locks: TModuleTileLocks = mapToObj(types, (type) => [

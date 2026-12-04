@@ -7,6 +7,7 @@ import { PageEditorCards } from '@platform/components/features/content-editor/pa
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import messages from '@platform/i18n/messages/en.json';
+import type { TPublishSetActions } from '@platform/server/content/publish-set/publish-set-types';
 import {
   mockContentEditorDocument,
   mockContentEditorViewProps,
@@ -16,6 +17,7 @@ import {
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
 } from '@platform/testing/content-editor/fixtures';
+import { mockUsePages } from '@platform/testing/content-editor/module-row-fixtures';
 import {
   mockInPlaceActions,
   mockLandingPageDocument,
@@ -75,10 +77,14 @@ let loadDraft: ReturnType<typeof mockLoadContentDraft>;
 
 const renderView = customRender(ContentEditorView, MOCK_VIEW_PROPS);
 
-const setup = () =>
+const setup = (publishActions: TPublishSetActions = publishSet) =>
   renderView({
     loaded: mockContentEditorDocument({ document: MOCK_PAGE }),
-    actions: { ...MOCK_VIEW_PROPS.actions, loadDraft, publishSet },
+    actions: {
+      ...MOCK_VIEW_PROPS.actions,
+      loadDraft,
+      publishSet: publishActions,
+    },
     setup: {
       ...MOCK_VIEW_PROPS.setup,
       context: {
@@ -205,6 +211,46 @@ describe(`<${ContentEditorView.name}/> publishing a page with its sections`, () 
       expect(publishSet.copyForThisPage).toHaveBeenCalledOnce();
       expect(toast).toBeVisible();
       expect(loadDraft).toHaveBeenCalledOnce();
+    });
+  });
+
+  describe('when a section with no copy option is live on other pages', () => {
+    beforeEach(async () => {
+      publishSet.publish.mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
+        sharedChanges: [mockSharedChange({ pages: mockUsePages(2) })],
+      });
+      setup({ publish: publishSet.publish });
+      await pressPublish();
+    });
+
+    it('counts the pages it changes', () => {
+      const dialog = screen.getByRole('alertdialog', {
+        name: t('sharedEverywhereTitle', { count: 2 }),
+      });
+
+      expect(dialog).toBeVisible();
+    });
+
+    it('offers no copy for this page', () => {
+      const copy = screen.queryByRole('button', {
+        name: t('copyForThisPage'),
+      });
+
+      expect(copy).not.toBeInTheDocument();
+    });
+
+    it('publishes the section everywhere once confirmed', async () => {
+      const everywhere = screen.getByRole('button', {
+        name: t('publishEverywhere'),
+      });
+
+      await user.click(everywhere);
+
+      expect(publishSet.publish).toHaveBeenLastCalledWith(
+        expect.objectContaining({ isEverywhere: true }),
+      );
     });
   });
 

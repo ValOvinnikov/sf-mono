@@ -42,6 +42,7 @@
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
+    "contentModules": "Módulos",
     "contentMedia": "Multimedia",
     "contentTrash": "Papelera"
   },
@@ -283,6 +284,7 @@
     "contentSections": {
       "pages": "Páginas",
       "posts": "Entradas",
+      "modules": "Módulos",
       "media": "Multimedia"
     },
     "contentMore": "Más"
@@ -3159,6 +3161,14 @@
         "description": "Las páginas fijas de tu sitio y las páginas que añades.",
         "newAction": "Nueva página"
       },
+      "modules": {
+        "name": "Módulos",
+        "description": "Escribe una sección una vez, tradúcela una vez y añádela a cualquier página.",
+        "newAction": "Nuevo módulo",
+        "empty": "Todavía no hay módulos.",
+        "noMatches": "Ningún módulo coincide con «{search}».",
+        "noFilterMatches": "Ningún módulo coincide con este filtro."
+      },
       "media": {
         "name": "Multimedia",
         "description": "Imágenes que puedes usar en cualquier parte de tu sitio."
@@ -3256,6 +3266,7 @@
       "scheduledToast": "Programada para el {date}.",
       "failed": "No se pudo publicar. Inténtalo de nuevo.",
       "sharedTitle": "Esto también cambia {count, plural, one {# página más} other {# páginas más}}",
+      "sharedEverywhereTitle": "Esto cambia {count, plural, one {# página} other {# páginas}}",
       "sharedUsedOn": "“{title}” se usa en más páginas además de esta.",
       "updatesEverywhere": "Al publicarla, se actualiza en todas partes.",
       "view": "Ver",
@@ -3276,6 +3287,7 @@
       "things": {
         "pages": "esta página",
         "posts": "esta entrada",
+        "modules": "esta sección",
         "topics": "este tema",
         "tags": "esta etiqueta",
         "people": "esta persona",
@@ -3289,6 +3301,7 @@
       "trashed": {
         "pages": "Esta página se movió a la papelera.",
         "posts": "Esta entrada se movió a la papelera.",
+        "modules": "Esta sección se movió a la papelera.",
         "topics": "Este tema se movió a la papelera.",
         "tags": "Esta etiqueta se movió a la papelera.",
         "people": "Esta persona se movió a la papelera.",
@@ -3719,6 +3732,7 @@
   },
   "modulePicker": {
     "title": "Añadir una sección",
+    "newModuleTitle": "Nuevo módulo",
     "close": "Cerrar",
     "source": "De dónde viene la sección",
     "libraryTab": "De la biblioteca · {count}",
@@ -3755,6 +3769,24 @@
       "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo.",
       "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto."
     }
+  },
+  "moduleList": {
+    "usage": {
+      "ALL": "Todos {count}",
+      "SEVERAL": "En varias páginas {count}",
+      "ONE": "En una página {count}",
+      "NONE": "Sin usar {count}"
+    },
+    "columnName": "Nombre",
+    "columnType": "Tipo",
+    "columnUsedOn": "Se usa en",
+    "usedOnTemplate": "Plantilla: {title}",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "notUsed": "Sin usar"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Todavía no se usa en ninguna página.",
+    "previewOn": "Vista previa en"
   },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",

@@ -42,6 +42,7 @@
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
+    "contentModules": "Modules",
     "contentMedia": "Media",
     "contentTrash": "Trash"
   },
@@ -283,6 +284,7 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Posts",
+      "modules": "Modules",
       "media": "Media"
     },
     "contentMore": "More"
@@ -3159,6 +3161,14 @@
         "description": "Your site’s fixed pages, and the pages you add.",
         "newAction": "New page"
       },
+      "modules": {
+        "name": "Modules",
+        "description": "Write a section once, translate it once, and add it to any page.",
+        "newAction": "New module",
+        "empty": "No modules yet.",
+        "noMatches": "No module matches “{search}”.",
+        "noFilterMatches": "No modules match this filter."
+      },
       "media": {
         "name": "Media",
         "description": "Images you can use anywhere on your site."
@@ -3256,6 +3266,7 @@
       "scheduledToast": "Scheduled for {date}.",
       "failed": "Couldn’t publish. Try again.",
       "sharedTitle": "This also changes {count, plural, one {# other page} other {# other pages}}",
+      "sharedEverywhereTitle": "This changes {count, plural, one {# page} other {# pages}}",
       "sharedUsedOn": "“{title}” is used on more than this page.",
       "updatesEverywhere": "Publishing updates it everywhere.",
       "view": "View",
@@ -3276,6 +3287,7 @@
       "things": {
         "pages": "this page",
         "posts": "this post",
+        "modules": "this section",
         "topics": "this topic",
         "tags": "this tag",
         "people": "this person",
@@ -3289,6 +3301,7 @@
       "trashed": {
         "pages": "This page was moved to the trash.",
         "posts": "This post was moved to the trash.",
+        "modules": "This section was moved to the trash.",
         "topics": "This topic was moved to the trash.",
         "tags": "This tag was moved to the trash.",
         "people": "This person was moved to the trash.",
@@ -3719,6 +3732,7 @@
   },
   "modulePicker": {
     "title": "Add a section",
+    "newModuleTitle": "New module",
     "close": "Close",
     "source": "Where the section comes from",
     "libraryTab": "From the library · {count}",
@@ -3755,6 +3769,24 @@
       "LOCKED": "Your site can’t use this kind of section right now.",
       "OWNER_ONLY": "Only the site owner can do this."
     }
+  },
+  "moduleList": {
+    "usage": {
+      "ALL": "All {count}",
+      "SEVERAL": "On several pages {count}",
+      "ONE": "On one page {count}",
+      "NONE": "Not used {count}"
+    },
+    "columnName": "Name",
+    "columnType": "Type",
+    "columnUsedOn": "Used on",
+    "usedOnTemplate": "Template: {title}",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "notUsed": "Not used"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Not used on any page yet.",
+    "previewOn": "Preview on"
   },
   "pageEditor": {
     "templatePlacement": "Shared by every page that uses this template.",

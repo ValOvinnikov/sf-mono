@@ -29,7 +29,8 @@ const createModuleInputSchema = z.object({
     .string()
     .trim()
     .min(1)
-    .transform((title) => title.slice(0, MAX_PAGE_TITLE_LENGTH)),
+    .transform((title) => title.slice(0, MAX_PAGE_TITLE_LENGTH))
+    .optional(),
 });
 
 type TCreateModuleInput = z.input<typeof createModuleInputSchema>;
@@ -80,10 +81,11 @@ export const createModuleAction = async (
     return refused(MODULE_PICKER_REFUSAL.LOCKED);
   }
 
-  const title = t('moduleTitle', {
-    type: tModel(contentModelCopy.typeTitle(type.name)),
-    page: parsed.data.pageTitle,
-  });
+  const typeTitle = tModel(contentModelCopy.typeTitle(type.name));
+  const { pageTitle } = parsed.data;
+  const title = pageTitle
+    ? t('moduleTitle', { type: typeTitle, page: pageTitle })
+    : typeTitle;
 
   return saveNewContentDocument({
     tenantId: tenant.id,

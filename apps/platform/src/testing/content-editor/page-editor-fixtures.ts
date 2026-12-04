@@ -99,7 +99,7 @@ export const mockLibraryModule = (
 
 export const mockModulePickerActions = (
   modules: TLibraryModule[] = [],
-): TModulePickerActions => ({
+): Required<TModulePickerActions> => ({
   createModule: vi.fn<TCreateModule>(async () => ({
     outcome: ACTION_OUTCOME.SUCCESS,
     id: MOCK_NEW_MODULE_ID,

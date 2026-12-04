@@ -7,44 +7,19 @@ import {
   otherPageGroups,
   SECTION_HOLDER_TYPES,
 } from '@platform/server/content-editor/load-module-section-uses';
-import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
+import { toUsePage } from '@platform/server/content-editor/module-uses';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import type { TContentDocumentListRow } from '@shinefold/db/queries/content-documents';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { sortBy } from 'remeda';
 
 import type { TPublishSetCheck } from './publish-document-set';
-import type {
-  TPublishDocumentSet,
-  TSharedChange,
-  TSharedChangePage,
-} from './publish-set-types';
+import type { TPublishDocumentSet, TSharedChange } from './publish-set-types';
 
 type TSharedChangeLookup = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
   set: TPublishDocumentSet;
-};
-
-const toPage = (
-  rows: readonly TContentDocumentListRow[],
-  { locale }: TSharedChangeLookup['tenant'],
-): TSharedChangePage[] => {
-  const [row] = sortBy(rows, ({ language }) =>
-    !language || language === locale ? 0 : 1,
-  );
-
-  return row
-    ? [
-        {
-          id: row.id,
-          type: row.type,
-          title: contentTitleText(row.title, locale),
-        },
-      ]
-    : [];
 };
 
 export const findSharedChanges = async ({
@@ -66,7 +41,9 @@ export const findSharedChanges = async ({
   return members.flatMap(({ id, title, document: { _type: type } }) => {
     const use = uses[id];
     const pages = use
-      ? otherPageGroups(use, ownIds).flatMap((group) => toPage(group, tenant))
+      ? otherPageGroups(use, ownIds).flatMap((group) =>
+          toUsePage(group, tenant.locale),
+        )
       : [];
 
     return hasArrayGotItems(pages) ? [{ id, type, title, pages }] : [];

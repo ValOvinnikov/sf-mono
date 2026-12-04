@@ -47,6 +47,8 @@ const MOCK_ID_COLUMN = faker.string.alpha(8);
 const MOCK_ACTIONS_COLUMN = faker.string.alpha(8);
 const LOADING = makeEnTranslator('dataTableShell')('loading');
 const MOCK_LOAD_LABEL = faker.lorem.words(2);
+const MOCK_GROUP_LABEL = faker.lorem.word();
+const MOCK_COLUMN_COUNT = 4;
 
 const ToolbarLoadControl = ({ onLoad }: { onLoad: () => void }) => {
   const { startTransition } = useDataTableShellLoading();
@@ -192,6 +194,45 @@ describe(`<${DataTableShell.name}/>`, () => {
       });
 
       expect(actionsLabels).toEqual([actionsHeader]);
+    });
+  });
+
+  describe.each([
+    { layout: 'in a table', isStacked: false },
+    { layout: 'stacked', isStacked: true },
+  ])('with a group row $layout', ({ isStacked }) => {
+    beforeEach(() => {
+      renderWithIntl(
+        <DataTableShell
+          items={MOCK_ITEMS}
+          emptyMessage={MOCK_EMPTY_MESSAGE}
+          ariaLabel={MOCK_ARIA_LABEL}
+          isStacked={isStacked}
+          columns={[
+            { key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL },
+            { key: MOCK_STATUS_COLUMN, label: MOCK_STATUS_LABEL },
+            { key: MOCK_ID_COLUMN, label: MOCK_ID_LABEL },
+            { key: MOCK_ACTIONS_COLUMN, label: MOCK_ACTIONS_LABEL },
+          ]}
+          renderRow={(item) =>
+            item === MOCK_FIRST_ITEM ? (
+              <DataTableShell.GroupRow key={item.id}>
+                {MOCK_GROUP_LABEL}
+              </DataTableShell.GroupRow>
+            ) : (
+              <ItemRow key={item.id} item={item} />
+            )
+          }
+        />,
+      );
+    });
+
+    it('heads the rows under it across every column', () => {
+      const groupHeader = screen.getByRole(ARIA_ROLE.ROWHEADER, {
+        name: MOCK_GROUP_LABEL,
+      });
+
+      expect(groupHeader).toHaveAttribute('colspan', String(MOCK_COLUMN_COUNT));
     });
   });
 

@@ -77,6 +77,17 @@ describe(createModuleAction, () => {
     );
   });
 
+  it('titles a module made outside a page by its type alone', async () => {
+    await createModuleAction(MOCK_TENANT_ID, CONTENT_SECTION.MODULES, {
+      type: MOCK_CTA_MODULE_TYPE,
+    });
+
+    const [[, document] = []] = saveDraft.mock.calls;
+    expect(document?.[TITLE_FIELD]).toBe(
+      messages.contentModel.module_cta.title,
+    );
+  });
+
   it.each([
     { name: 'a type that is not a module', type: 'page_home' },
     { name: 'an unknown type', type: 'module_unknown' },

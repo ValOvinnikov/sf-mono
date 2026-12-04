@@ -90,7 +90,11 @@ export const DataTableShellTable = <TItem,>({
         </thead>
         <tbody className={tbody()} role={stackedRole(ARIA_ROLE.ROWGROUP)}>
           <DataTableShellStackedProvider
-            stacked={{ columns: stackedColumns, hasPhoneTitle }}
+            stacked={{
+              columns: stackedColumns,
+              hasPhoneTitle,
+              columnCount: columns.length,
+            }}
           >
             {items.map(renderRow)}
           </DataTableShellStackedProvider>

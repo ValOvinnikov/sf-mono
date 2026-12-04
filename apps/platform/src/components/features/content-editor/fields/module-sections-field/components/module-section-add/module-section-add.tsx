@@ -1,11 +1,13 @@
 'use client';
 
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { ListAdd } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import {
   ModulePicker,
   ModulePickerActionsContext,
   type TModulePickerChoice,
 } from '@platform/components/features/content-editor/module-picker';
+import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import { MODULES_FIELD } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 import { useContext, useState } from 'react';
@@ -25,6 +27,9 @@ export const ModuleSectionAdd = ({
 }: TModuleSectionAddProps) => {
   const t = useTranslations('moduleSectionsField');
   const pickerActions = useContext(ModulePickerActionsContext);
+  const { document, language, context, rememberReferences } =
+    useContentDocumentForm();
+  const pageTitle = useContentDocumentTitle(document, language);
   const [isOpen, setIsOpen] = useState(false);
 
   if (!pickerActions) {
@@ -44,8 +49,8 @@ export const ModuleSectionAdd = ({
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         acceptedTypes={types}
-        excludedIds={excludedIds}
-        placedOnceTypes={placedOnceTypes}
+        library={{ excludedIds }}
+        scope={{ context, pageTitle, placedOnceTypes, rememberReferences }}
         onAdd={onAdd}
       />
     </>

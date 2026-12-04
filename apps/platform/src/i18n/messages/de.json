@@ -42,6 +42,7 @@
     "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentPages": "Seiten",
+    "contentModules": "Module",
     "contentMedia": "Medien",
     "contentTrash": "Papierkorb"
   },
@@ -283,6 +284,7 @@
     "contentSections": {
       "pages": "Seiten",
       "posts": "Beiträge",
+      "modules": "Module",
       "media": "Medien"
     },
     "contentMore": "Mehr"
@@ -3159,6 +3161,14 @@
         "description": "Die festen Seiten deiner Website und die Seiten, die du hinzufügst.",
         "newAction": "Neue Seite"
       },
+      "modules": {
+        "name": "Module",
+        "description": "Schreib einen Abschnitt einmal, übersetze ihn einmal und füge ihn jeder Seite hinzu.",
+        "newAction": "Neues Modul",
+        "empty": "Noch keine Module.",
+        "noMatches": "Kein Modul passt zu „{search}“.",
+        "noFilterMatches": "Keine Module passen zu diesem Filter."
+      },
       "media": {
         "name": "Medien",
         "description": "Bilder, die du überall auf deiner Website verwenden kannst."
@@ -3256,6 +3266,7 @@
       "scheduledToast": "Geplant für {date}.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen.",
       "sharedTitle": "Das ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
+      "sharedEverywhereTitle": "Das ändert {count, plural, one {# Seite} other {# Seiten}}",
       "sharedUsedOn": "„{title}“ wird nicht nur auf dieser Seite verwendet.",
       "updatesEverywhere": "Beim Veröffentlichen ändert es sich überall.",
       "view": "Ansehen",
@@ -3276,6 +3287,7 @@
       "things": {
         "pages": "diese Seite",
         "posts": "diesen Beitrag",
+        "modules": "diesen Abschnitt",
         "topics": "dieses Thema",
         "tags": "dieses Schlagwort",
         "people": "diese Person",
@@ -3289,6 +3301,7 @@
       "trashed": {
         "pages": "Diese Seite wurde in den Papierkorb verschoben.",
         "posts": "Dieser Beitrag wurde in den Papierkorb verschoben.",
+        "modules": "Dieser Abschnitt wurde in den Papierkorb verschoben.",
         "topics": "Dieses Thema wurde in den Papierkorb verschoben.",
         "tags": "Dieses Schlagwort wurde in den Papierkorb verschoben.",
         "people": "Diese Person wurde in den Papierkorb verschoben.",
@@ -3719,6 +3732,7 @@
   },
   "modulePicker": {
     "title": "Abschnitt hinzufügen",
+    "newModuleTitle": "Neues Modul",
     "close": "Schließen",
     "source": "Woher der Abschnitt kommt",
     "libraryTab": "Aus der Bibliothek · {count}",
@@ -3755,6 +3769,24 @@
       "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden.",
       "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
     }
+  },
+  "moduleList": {
+    "usage": {
+      "ALL": "Alle {count}",
+      "SEVERAL": "Auf mehreren Seiten {count}",
+      "ONE": "Auf einer Seite {count}",
+      "NONE": "Nicht verwendet {count}"
+    },
+    "columnName": "Name",
+    "columnType": "Typ",
+    "columnUsedOn": "Verwendet auf",
+    "usedOnTemplate": "Vorlage: {title}",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "notUsed": "Nicht verwendet"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Noch auf keiner Seite verwendet.",
+    "previewOn": "Vorschau auf"
   },
   "pageEditor": {
     "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",

@@ -1,4 +1,8 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import {
+  OWNER_ONLY_SECTION,
+  OWNER_ONLY_SECTION_TYPES,
+} from '@platform/constants/content-permissions';
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
@@ -19,10 +23,11 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const CONTEXT = mockContentEditorContext();
-const MOCK_MODULE_TYPE = 'module_cta';
+const [MOCK_TEMPLATE_TYPE = ''] =
+  OWNER_ONLY_SECTION_TYPES[OWNER_ONLY_SECTION.TEMPLATES];
 const MOCK_POST_USE = mockContentAssetUse();
-const MOCK_MODULE_USE = mockContentAssetUse({
-  type: MOCK_MODULE_TYPE,
+const MOCK_TEMPLATE_USE = mockContentAssetUse({
+  type: MOCK_TEMPLATE_TYPE,
   title: null,
   isUsedByPublishedCopy: false,
 });
@@ -35,7 +40,7 @@ const listUsers = () =>
 describe(listAssetUsersAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_MODULE_USE]);
+    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_TEMPLATE_USE]);
   });
 
   it('lists each document using the image, with its section where it has one', async () => {
@@ -46,8 +51,8 @@ describe(listAssetUsersAction, () => {
         section: CONTENT_SECTION.POSTS,
       },
       {
-        id: MOCK_MODULE_USE.id,
-        title: mockUntitledTitle(MOCK_MODULE_TYPE),
+        id: MOCK_TEMPLATE_USE.id,
+        title: mockUntitledTitle(MOCK_TEMPLATE_TYPE),
         section: undefined,
       },
     ]);

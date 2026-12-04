@@ -42,6 +42,7 @@
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
+    "contentModules": "Modules",
     "contentMedia": "Media",
     "contentTrash": "Prullenbak"
   },
@@ -283,6 +284,7 @@
     "contentSections": {
       "pages": "Pagina’s",
       "posts": "Berichten",
+      "modules": "Modules",
       "media": "Media"
     },
     "contentMore": "Meer"
@@ -3159,6 +3161,14 @@
         "description": "De vaste pagina’s van je site, en de pagina’s die je toevoegt.",
         "newAction": "Nieuwe pagina"
       },
+      "modules": {
+        "name": "Modules",
+        "description": "Schrijf een sectie één keer, vertaal haar één keer en voeg haar aan elke pagina toe.",
+        "newAction": "Nieuwe module",
+        "empty": "Nog geen modules.",
+        "noMatches": "Geen module komt overeen met ‘{search}’.",
+        "noFilterMatches": "Geen modules komen overeen met dit filter."
+      },
       "media": {
         "name": "Media",
         "description": "Afbeeldingen die je overal op je site kunt gebruiken."
@@ -3256,6 +3266,7 @@
       "scheduledToast": "Ingepland voor {date}.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw.",
       "sharedTitle": "Dit wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
+      "sharedEverywhereTitle": "Dit wijzigt {count, plural, one {# pagina} other {# pagina’s}}",
       "sharedUsedOn": "“{title}” wordt op meer pagina’s dan deze gebruikt.",
       "updatesEverywhere": "Publiceren werkt het overal bij.",
       "view": "Bekijken",
@@ -3276,6 +3287,7 @@
       "things": {
         "pages": "deze pagina",
         "posts": "dit bericht",
+        "modules": "deze sectie",
         "topics": "dit onderwerp",
         "tags": "deze tag",
         "people": "deze persoon",
@@ -3289,6 +3301,7 @@
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
         "posts": "Dit bericht is naar de prullenbak verplaatst.",
+        "modules": "Deze sectie is naar de prullenbak verplaatst.",
         "topics": "Dit onderwerp is naar de prullenbak verplaatst.",
         "tags": "Deze tag is naar de prullenbak verplaatst.",
         "people": "Deze persoon is naar de prullenbak verplaatst.",
@@ -3719,6 +3732,7 @@
   },
   "modulePicker": {
     "title": "Een sectie toevoegen",
+    "newModuleTitle": "Nieuwe module",
     "close": "Sluiten",
     "source": "Waar de sectie vandaan komt",
     "libraryTab": "Uit de bibliotheek · {count}",
@@ -3755,6 +3769,24 @@
       "LOCKED": "Je site kan dit soort sectie nu niet gebruiken.",
       "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
     }
+  },
+  "moduleList": {
+    "usage": {
+      "ALL": "Alle {count}",
+      "SEVERAL": "Op meerdere pagina’s {count}",
+      "ONE": "Op één pagina {count}",
+      "NONE": "Niet gebruikt {count}"
+    },
+    "columnName": "Naam",
+    "columnType": "Type",
+    "columnUsedOn": "Gebruikt op",
+    "usedOnTemplate": "Sjabloon: {title}",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "notUsed": "Niet gebruikt"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Nog op geen enkele pagina gebruikt.",
+    "previewOn": "Voorbeeld op"
   },
   "pageEditor": {
     "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",

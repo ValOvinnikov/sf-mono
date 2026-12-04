@@ -34,6 +34,6 @@ export default async function DashboardSiteDetailsPage({
     documentId: SITE_DETAILS_DOCUMENT_ID,
     listPath,
     listHref: listPath,
-    previewHref: adminRoutes.dashboardDraftPreview(SITE_DETAILS_DOCUMENT_ID),
+    previewHref: adminRoutes.dashboardDraftPreview,
   });
 }

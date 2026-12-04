@@ -13,6 +13,7 @@ export const SITE_DETAILS_TYPE = 'settings_site';
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
+  MODULES: 'modules',
   MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',

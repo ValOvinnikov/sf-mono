@@ -14,6 +14,7 @@ export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
   PAGE: 'PAGE',
   POST: 'POST',
+  MODULE: 'MODULE',
 } as const;
 
 type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
@@ -34,6 +35,10 @@ export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.POSTS]: {
     types: [POST_PAGE_TYPE],
     view: CONTENT_EDITOR_VIEW.POST,
+  },
+  [CONTENT_SECTION.MODULES]: {
+    types: keys(MODULE_PACK_BY_TYPE),
+    view: CONTENT_EDITOR_VIEW.MODULE,
   },
   [CONTENT_SECTION.TOPICS]: {
     types: ['blog_topic'],

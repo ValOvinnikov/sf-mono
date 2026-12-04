@@ -14,3 +14,7 @@ export const DATA_TABLE_PHONE_ROLE = {
 export type TDataTablePhoneRole = TValueOf<typeof DATA_TABLE_PHONE_ROLE>;
 
 export const DATA_TABLE_SHELL_ROWS_TEST_ID = 'data-table-shell-rows';
+
+export const TABLE_HEADER_SCOPE = {
+  ROW: 'row',
+} as const;

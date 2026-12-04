@@ -16,16 +16,22 @@ import { useRef } from 'react';
 
 import { modulePickerVariants } from './module-picker-variants';
 import { useLibraryModules } from './use-library-modules';
-import { type TModulePickerChoice, useModulePicker } from './use-module-picker';
+import {
+  type TModulePickerChoice,
+  type TModulePickerScope,
+  useModulePicker,
+} from './use-module-picker';
 
 const [, LIBRARY_VIEW] = MODULE_PICKER_VIEWS;
+
+const NO_IDS: ReadonlySet<string> = new Set();
 
 export type TModulePickerProps = {
   isOpen: boolean;
   onClose: () => void;
   acceptedTypes: readonly string[];
-  excludedIds: ReadonlySet<string>;
-  placedOnceTypes: ReadonlySet<string>;
+  library?: { excludedIds: ReadonlySet<string> };
+  scope: TModulePickerScope;
   onAdd: (choice: TModulePickerChoice) => void;
 };
 
@@ -33,18 +39,19 @@ export const ModulePicker = ({
   isOpen,
   onClose,
   acceptedTypes,
-  excludedIds,
-  placedOnceTypes,
+  library: librarySource,
+  scope,
   onAdd,
 }: TModulePickerProps) => {
   const t = useTranslations('modulePicker');
   const panelRef = useRef<HTMLDivElement>(null);
   const { tabs, isLibrary, picked, failure, isPending, ...picker } =
-    useModulePicker({ onAdd, onClose });
-  const library = useLibraryModules(isOpen, {
+    useModulePicker({ onAdd, onClose, scope });
+  const library = useLibraryModules(isOpen && Boolean(librarySource), {
     types: acceptedTypes,
-    excludedIds,
+    excludedIds: librarySource?.excludedIds ?? NO_IDS,
   });
+  const placedOnceTypes = scope.placedOnceTypes ?? NO_IDS;
   const { closeButton, panel } = modulePickerVariants();
   const tabList = tabs.tabsProps.tabs.map((tab) =>
     tab.view === LIBRARY_VIEW && library.modules
@@ -57,7 +64,7 @@ export const ModulePicker = ({
       isOpen={isOpen}
       onOpenChange={(nextIsOpen) => !nextIsOpen && picker.close()}
       isPending={isPending}
-      heading={{ title: t('title') }}
+      heading={{ title: scope.pageTitle ? t('title') : t('newModuleTitle') }}
       popup={{
         isWide: true,
         initialFocus: () =>
@@ -93,9 +100,15 @@ export const ModulePicker = ({
         isDisabled={isPending}
         className={closeButton()}
       />
-      <ViewTabs {...tabs.tabsProps} tabs={tabList} ariaLabel={t('source')} />
+      {librarySource && (
+        <ViewTabs {...tabs.tabsProps} tabs={tabList} ariaLabel={t('source')} />
+      )}
       {failure && <Alert type={ALERT_TYPE.ERROR} description={failure} />}
-      <div ref={panelRef} {...tabs.panelProps(tabs.view)} className={panel()}>
+      <div
+        ref={panelRef}
+        {...(librarySource && tabs.panelProps(tabs.view))}
+        className={panel()}
+      >
         {isLibrary ? (
           <LibraryPanel
             library={library}
@@ -105,6 +118,7 @@ export const ModulePicker = ({
           />
         ) : (
           <NewModulePanel
+            context={scope.context}
             acceptedTypes={acceptedTypes}
             pickedType={picked.type}
             placedOnceTypes={placedOnceTypes}
