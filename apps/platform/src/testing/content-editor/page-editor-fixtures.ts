@@ -1,9 +1,19 @@
 import type { TInPlaceDocumentActions } from '@platform/components/features/content-editor/fields/in-place-document';
-import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
+import type { TModulePickerActions } from '@platform/components/features/content-editor/module-picker';
+import {
+  CONTENT_DOCUMENT_STATUS,
+  SANITY_BUILT_IN_TYPE,
+} from '@platform/constants/content-editor';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
+import type { TCreateModule } from '@platform/server/content/create-module-action';
+import type {
+  TLibraryModule,
+  TListLibraryModules,
+} from '@platform/server/content/list-library-modules-action';
 import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
+import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -16,8 +26,8 @@ import {
 
 const pageEditorFaker = createMockFaker(8480);
 
-export const MOCK_CTA_MODULE_TYPE = 'module_cta';
-export const MOCK_FAQ_MODULE_TYPE = 'module_faq';
+export const MOCK_CTA_MODULE_TYPE = 'module_cta' as const;
+export const MOCK_FAQ_MODULE_TYPE = 'module_faq' as const;
 export const MOCK_PRICING_MODULE_TYPE = 'module_pricing';
 export const MOCK_HERO_MODULE_TYPE = 'module_heroStatement';
 export const MOCK_LANDING_TEMPLATE_TYPE = 'template_landing';
@@ -71,3 +81,30 @@ export const mockInPlaceActions = (
     ),
   };
 };
+
+export const MOCK_NEW_MODULE_ID = mockPageId();
+
+export const mockLibraryModule = (
+  overrides: Partial<TLibraryModule> = {},
+): TLibraryModule => ({
+  id: mockPageId(),
+  type: MOCK_FAQ_MODULE_TYPE,
+  title: pageEditorFaker.lorem.words(2),
+  status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+  languages: [LOCALE_ISO_CODES.EN],
+  useCount: 0,
+  ...overrides,
+});
+
+export const mockModulePickerActions = (
+  modules: TLibraryModule[] = [],
+): TModulePickerActions => ({
+  createModule: vi.fn<TCreateModule>(async () => ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    id: MOCK_NEW_MODULE_ID,
+  })),
+  listLibraryModules: vi.fn<TListLibraryModules>(async () => ({
+    isLoaded: true,
+    modules,
+  })),
+});

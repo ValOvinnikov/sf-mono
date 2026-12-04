@@ -602,7 +602,33 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
   Changed beside its title, from the module's stored status until its
-  section saves. No add row yet.
+  section saves.
+- "+ Add section" under the rows opens "Add a section"
+  (`module-picker/`, the shared `Dialog` wide; a bottom sheet with tiles two
+  per row below `md`), with Close and two tabs. "New module" groups the
+  field's accepted types as `ModuleTypeGlyph` tiles under Heroes,
+  Explainers, Proof, Conversion and Posts, leaving out an empty kind. A type
+  outside the plan (`moduleTypeLock`, the same rule the form's named-field
+  lock reads) is greyed with the Growth badge (Starter for a Starter-pack
+  type), described "On the Growth plan", and the panel's foot carries one
+  "See what Growth adds" upgrade link; a type whose feature is off reads
+  "Turn on {feature} in Features", linked to the Features page. A type
+  the field allows once per page (`CONTENT_RULE.MODULE_ONCE_PER_PAGE`) that
+  is already on the page reads "Already on this page." in both tabs. A
+  locked tile or row is announced disabled, stays reachable by Tab and the
+  arrow keys, and can never be chosen. "From the library ·
+  {count}" (`listLibraryModulesAction`) lists the tenant's modules of an
+  unlocked type, not in the trash and not already on the page, each with its glyph, title,
+  type, languages and "Used on {count} pages" or "Not used", with a search
+  ("No module matches "{search}"." / "No modules to add yet."). The footer's
+  Add button reads "Add {type}" or "Add {title}" and is disabled until a
+  choice; a failed request shows "The section couldn't be added." or the
+  library's Try again. A new module goes through `createModuleAction`
+  (`requireContentEditor`, refusing a locked type, a non-module type and an
+  archived site), which saves a draft with the type's defaults titled
+  "{type} for {page title}"; a library module is added as a reference only,
+  never copied. Either way the reference is appended to the page's own
+  draft, which autosaves, and the new row opens in place.
 - Edit opens a section in place, pushing the rows below down; Close (or ×
   below `md`) folds it, and one section is open at a time. Each toggle is
   named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the

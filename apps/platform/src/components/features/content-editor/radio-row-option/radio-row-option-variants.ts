@@ -10,7 +10,7 @@ import {
 } from '@platform/utils/selected-choice-classes/selected-choice-classes';
 import { tv } from '@platform/utils/tv/tv';
 
-export const authorOptionVariants = tv({
+export const radioRowOptionVariants = tv({
   slots: {
     root: [
       'flex w-full min-w-0 cursor-pointer items-start gap-3 rounded-platform bg-platform-surface px-3 py-2.5 text-left',
@@ -19,9 +19,11 @@ export const authorOptionVariants = tv({
     ],
     dot: [RADIO_CARD_DOT_CLASSES, 'mt-px'],
     mark: ['size-2 rounded-full bg-current'],
+    glyph: ['flex shrink-0'],
     text: ['flex min-w-0 flex-col gap-0.5'],
     label: [RADIO_CARD_NAME_CLASSES],
-    detail: ['text-platform-12-5 text-platform-muted'],
+    detail: ['flex flex-wrap gap-x-3 text-platform-12-5 text-platform-muted'],
+    lockReason: ['basis-full'],
   },
   variants: {
     isSelected: {
@@ -32,10 +34,16 @@ export const authorOptionVariants = tv({
       false: {
         root: [
           ...UNSELECTED_CHOICE_CLASSES,
-          'border-platform-line not-data-[disabled]:hover:bg-platform-hover-tint',
+          'border-platform-line not-data-[disabled]:not-aria-disabled:hover:bg-platform-hover-tint',
         ],
         dot: ['border-platform-control-line'],
       },
+    },
+    isLocked: {
+      true: {
+        root: ['cursor-not-allowed opacity-(--platform-locked-fade)'],
+      },
+      false: {},
     },
   },
 });

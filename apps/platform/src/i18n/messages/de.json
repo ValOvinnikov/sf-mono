@@ -1966,7 +1966,9 @@
     "editTab": "Bearbeiten",
     "previewTab": "Vorschau",
     "postTab": "Beitrag",
-    "detailsTab": "Details"
+    "detailsTab": "Details",
+    "moduleTab": "Neues Modul",
+    "libraryTab": "Aus der Bibliothek"
   },
   "languageNames": {
     "EN": "Englisch",
@@ -3638,7 +3640,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Auf {count, plural, one {# Seite} other {# Seiten}} verwendet",
-    "remove": "Von der Seite entfernen"
+    "remove": "Von der Seite entfernen",
+    "add": "Abschnitt hinzufügen"
+  },
+  "modulePicker": {
+    "title": "Abschnitt hinzufügen",
+    "close": "Schließen",
+    "source": "Woher der Abschnitt kommt",
+    "libraryTab": "Aus der Bibliothek · {count}",
+    "kind": {
+      "HEROES": "Heroes",
+      "EXPLAINERS": "Erklärungen",
+      "PROOF": "Belege",
+      "CONVERSION": "Conversion",
+      "POSTS": "Beiträge"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "Im Growth-Tarif",
+    "onStarterPlan": "Im Starter-Tarif",
+    "featureOff": "{feature} unter Funktionen einschalten",
+    "seeGrowth": "Sieh dir an, was Growth bietet",
+    "cancel": "Abbrechen",
+    "add": "{name} hinzufügen",
+    "addSection": "Abschnitt hinzufügen",
+    "adding": "Wird hinzugefügt…",
+    "moduleTitle": "{type} für {page}",
+    "alreadyOnPage": "Bereits auf dieser Seite.",
+    "notUsed": "Nicht verwendet",
+    "libraryEmpty": "Noch keine Module zum Hinzufügen.",
+    "noMatches": "Kein Modul passt zu „{search}“.",
+    "searchLabel": "Module suchen",
+    "libraryLabel": "Module in deiner Bibliothek",
+    "libraryLoading": "Deine Module werden geladen…",
+    "libraryFailed": "Deine Module konnten nicht geladen werden. Versuch es noch einmal.",
+    "retry": "Erneut versuchen",
+    "addFailed": "Der Abschnitt konnte nicht hinzugefügt werden. Versuch es noch einmal.",
+    "refusal": {
+      "NOT_FOUND": "Dieser Abschnitt kann hier nicht hinzugefügt werden. Lade die Seite neu.",
+      "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
+      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
