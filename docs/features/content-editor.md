@@ -171,6 +171,10 @@ rest of epic #8390.
   else its published copy, under a new id with the chosen `language`, giving
   each field marked `isCopiedToTranslation: false` its default and keeping the
   address, and saves it as a draft linked into the page's translation group.
+  Templates have no language versions, so the new version takes the template
+  of the page's default-language version, or the open version's when there is
+  none, which keeps it publishable and clear of
+  `TEMPLATE_MATCHES_DEFAULT_LANGUAGE`.
   It then opens the new version's editor in that language. When someone
   already created that language it opens theirs and writes nothing; when that
   version is in the trash the screen shows the trash state. A failure toasts
