@@ -1,9 +1,6 @@
+import { contentTypeFields } from '@platform/utils/content-type-fields/content-type-fields';
 import { FIELD_KIND } from '@shinefold/config/constants';
-import {
-  findContentType,
-  type TField,
-  type TFieldOf,
-} from '@shinefold/config/content-model';
+import type { TField, TFieldOf } from '@shinefold/config/content-model';
 import type { Link } from '@shinefold/config/content-model/generated/content-types';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -13,11 +10,8 @@ export const INTERNAL_REFERENCE_FIELD: keyof Link = 'internalReference';
 
 export const LINK_TYPE_FIELD: keyof Link = 'linkType';
 
-export const linkDocumentFields = (): readonly TField[] => {
-  const type = findContentType(LINK_DOCUMENT_TYPE);
-
-  return type && 'fields' in type ? type.fields : [];
-};
+export const linkDocumentFields = (): readonly TField[] =>
+  contentTypeFields(LINK_DOCUMENT_TYPE);
 
 export const linkPageReferenceField = (): TMaybeUndefined<
   TFieldOf<typeof FIELD_KIND.REFERENCE>

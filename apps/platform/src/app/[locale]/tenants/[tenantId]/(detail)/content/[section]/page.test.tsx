@@ -26,6 +26,10 @@ describe(`<${TenantContentListPage.name}/>`, () => {
       MOCK_LIST_TENANT.id,
       CONTENT_SECTION.TRASH,
     ),
+    morePath: adminRoutes.tenantContent(
+      MOCK_LIST_TENANT.id,
+      CONTENT_SECTION.MORE,
+    ),
     setup: (section = CONTENT_SECTION.LINKS) =>
       customRenderAsync(TenantContentListPage, {
         params: Promise.resolve({ tenantId: MOCK_LIST_TENANT.id, section }),

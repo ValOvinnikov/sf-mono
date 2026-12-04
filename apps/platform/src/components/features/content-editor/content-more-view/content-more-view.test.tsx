@@ -1,5 +1,6 @@
 import type { TContentSection } from '@platform/constants/content-editor';
 import { MORE_CONTENT_SECTIONS } from '@platform/constants/content-nav';
+import { ICON_TEST_ID } from '@platform/constants/icon';
 import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
@@ -7,7 +8,7 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 
 import { ContentMoreView } from './content-more-view';
 
-const { moreTitle, sections } = messages.contentEditor;
+const { moreTitle, moreDescription, sections } = messages.contentEditor;
 
 const sectionHref = vi.fn((section: TContentSection) =>
   adminRoutes.tenantContent(MOCK_TENANT_ID, section),
@@ -20,10 +21,16 @@ describe(`<${ContentMoreView.name}/>`, () => {
     setup();
   });
 
-  it('titles the page More content', () => {
+  it('titles the page More', () => {
     const heading = screen.getByRole('heading', { level: 1, name: moreTitle });
 
     expect(heading).toBeVisible();
+  });
+
+  it('describes what the page holds', () => {
+    const description = screen.getByText(moreDescription);
+
+    expect(description).toBeVisible();
   });
 
   it('links every section in order to its own page', () => {
@@ -45,4 +52,14 @@ describe(`<${ContentMoreView.name}/>`, () => {
       expect(linkDescription).toBeVisible();
     },
   );
+
+  it('marks every section with an icon beside its chevron', () => {
+    const rows = screen.getAllByRole('listitem');
+
+    rows.forEach((row) => {
+      const icons = within(row).getAllByTestId(ICON_TEST_ID);
+
+      expect(icons).toHaveLength(2);
+    });
+  });
 });

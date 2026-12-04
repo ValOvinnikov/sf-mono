@@ -18,7 +18,9 @@ import { isDeepEqual, isNullish, isNumber, keys, omit } from 'remeda';
 import {
   CONTENT_RULE,
   FIELD_KIND,
+  RULE_MEASURE,
   type TFieldKind,
+  type TRuleMeasure,
 } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -54,20 +56,32 @@ const isMissing = (field: TField, value: unknown): boolean => {
     : keys(value).every((key) => key.startsWith('_'));
 };
 
-const toSize = (value: unknown): TMaybeUndefined<number> => {
+type TMeasuredSize = { size: number; measure: TRuleMeasure };
+
+const toMeasuredSize = (value: unknown): TMaybeUndefined<TMeasuredSize> => {
   if (isNumber(value)) {
-    return value;
+    return { size: value, measure: RULE_MEASURE.NUMBER };
   }
 
-  return isString(value) || Array.isArray(value) ? value.length : undefined;
+  if (isString(value)) {
+    return { size: value.length, measure: RULE_MEASURE.TEXT };
+  }
+
+  return Array.isArray(value)
+    ? { size: value.length, measure: RULE_MEASURE.ITEMS }
+    : undefined;
 };
 
 const isSizeBeyond =
   (isBeyond: (size: number, limit: number) => boolean): TBuiltInCheck =>
   (_field, value, limit) => {
-    const size = toSize(value);
+    const measured = toMeasuredSize(value);
+    if (!measured) return [];
 
-    return reportWhen(isNumber(size) && isBeyond(size, limit), { limit });
+    return reportWhen(isBeyond(measured.size, limit), {
+      limit,
+      measure: measured.measure,
+    });
   };
 
 const toDecimals = (value: number): number =>

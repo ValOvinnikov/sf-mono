@@ -75,6 +75,12 @@ export const accordionVariants = tv({
     isOpen: {
       true: {},
     },
+    isTitleFitted: {
+      true: {
+        rowLabel: ['max-lg:flex-row max-lg:items-center max-lg:gap-3'],
+        rowTitle: ['shrink lg:w-auto'],
+      },
+    },
   },
   compoundVariants: [
     {

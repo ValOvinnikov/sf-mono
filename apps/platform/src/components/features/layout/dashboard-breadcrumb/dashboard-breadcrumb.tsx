@@ -25,7 +25,7 @@ export const DashboardBreadcrumb = () => {
   const languageTag = useContentLanguageTagParam();
 
   const homeHref = adminRoutes.dashboard();
-  const home: TBreadcrumbItem = { label: t('dashboardLabel') };
+  const home: TBreadcrumbItem = { label: t('overview') };
 
   if (pathname === homeHref) {
     return (

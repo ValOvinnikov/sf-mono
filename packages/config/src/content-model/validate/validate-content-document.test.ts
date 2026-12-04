@@ -22,6 +22,7 @@ import {
   LOCALE_ISO_CODES,
   MODULE_PACK,
   RULE_LEVEL,
+  RULE_MEASURE,
 } from '@shinefold/config/constants';
 
 import {
@@ -289,7 +290,7 @@ describe(validateContentDocument, () => {
         path: ['body'],
         level: ERROR,
         code: CONTENT_RULE.MAX,
-        params: { limit: MOCK_BLOCK_LIMIT },
+        params: { limit: MOCK_BLOCK_LIMIT, measure: RULE_MEASURE.ITEMS },
       },
     ]);
   });

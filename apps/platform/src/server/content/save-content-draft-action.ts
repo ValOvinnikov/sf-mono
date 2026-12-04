@@ -28,6 +28,7 @@ import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
 } from './save-content-draft-input';
+import { settleSavedDraft } from './settle-saved-draft';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 type TSaveContentDraftFailure = Exclude<
@@ -41,7 +42,11 @@ type TSaveContentDraftFailure = Exclude<
 >;
 
 export type TSaveContentDraftResult =
-  | { outcome: typeof ACTION_OUTCOME.SUCCESS; revision: number }
+  | {
+      outcome: typeof ACTION_OUTCOME.SUCCESS;
+      revision: number;
+      matchesPublished: boolean;
+    }
   | TSaveContentDraftFailure;
 
 export type TSaveContentDraft = (
@@ -98,7 +103,15 @@ export const saveContentDraftAction = async (
       KEPT_DRAFT_FIELDS[document._type] ?? [],
     );
     if (saved.ok) {
-      return { outcome: ACTION_OUTCOME.SUCCESS, revision: saved.data.revision };
+      return {
+        outcome: ACTION_OUTCOME.SUCCESS,
+        ...(await settleSavedDraft({
+          tenantId: tenant.id,
+          documentId,
+          revision: saved.data.revision,
+          userId: membership.userId,
+        })),
+      };
     }
 
     return saved.error

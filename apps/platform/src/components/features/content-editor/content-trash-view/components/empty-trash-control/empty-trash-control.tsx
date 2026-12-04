@@ -5,7 +5,7 @@ import { CONTENT_TRASH_HEADING_ID } from '@platform/constants/content-trash';
 import { useToast } from '@platform/context/toast-provider';
 import { emptyContentTrashAction } from '@platform/server/content/empty-content-trash-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
-import { isOutcomeSuccess, SIZE } from '@shinefold/config';
+import { ICONS, isOutcomeSuccess, SIZE } from '@shinefold/config';
 import { errorResult, okResult } from '@shinefold/utils/result';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -38,7 +38,7 @@ export const EmptyTrashControl = ({
       }}
       returnFocusId={CONTENT_TRASH_HEADING_ID}
     >
-      <ConfirmDialog.Trigger size={SIZE.XS}>
+      <ConfirmDialog.Trigger size={SIZE.XS} icon={ICONS.TRASH}>
         {t('emptyTrash')}
       </ConfirmDialog.Trigger>
       <ConfirmDialog.Content

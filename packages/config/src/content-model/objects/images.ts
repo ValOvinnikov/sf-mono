@@ -12,6 +12,7 @@ import {
   CONTENT_RULE,
   CONTENT_TYPE_KIND,
   IMAGE_LAYOUT,
+  IMAGE_LAYOUT_FIELD,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 
@@ -37,5 +38,5 @@ export const bodyImageType = contentType({
   name: PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE,
   kind: CONTENT_TYPE_KIND.OBJECT,
   isImage: true,
-  fields: [imageAltField(), dropdownField('layout', IMAGE_LAYOUT)],
+  fields: [imageAltField(), dropdownField(IMAGE_LAYOUT_FIELD, IMAGE_LAYOUT)],
 });

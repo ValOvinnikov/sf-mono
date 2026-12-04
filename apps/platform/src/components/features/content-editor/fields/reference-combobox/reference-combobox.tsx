@@ -79,8 +79,11 @@ export const ReferenceCombobox = ({
           return;
         }
         setIsOpen(isOpening);
-        setQuery('');
-        if (isOpening) load();
+        if (isOpening) {
+          load();
+        } else {
+          setQuery('');
+        }
       }}
       inputValue={isOpen ? query : ((chosen && titleOf(chosen)) ?? '')}
       onInputValueChange={setQuery}

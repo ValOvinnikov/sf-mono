@@ -17,6 +17,7 @@ export const useSaveOutcome = (
   const [revision, setRevision] = useState(loadedRevision);
   const [savedDocument, setSavedDocument] = useState(loadedDocument);
   const [savedAt, setSavedAt] = useState<Date>();
+  const [matchesPublished, setMatchesPublished] = useState(false);
   const [failures, setFailures] = useState(0);
   const [changedElsewhere, setChangedElsewhere] = useState<TReasonValues>();
   const [isRefused, setIsRefused] = useState(false);
@@ -31,6 +32,7 @@ export const useSaveOutcome = (
     revision,
     savedDocument,
     savedAt,
+    matchesPublished,
     failures,
     changedElsewhere,
     isRefused,
@@ -42,6 +44,7 @@ export const useSaveOutcome = (
         setRevision(result.revision);
         setSavedDocument(saved);
         setSavedAt(new Date());
+        setMatchesPublished(result.matchesPublished);
         setFailures(0);
         return result.revision;
       }
@@ -59,6 +62,7 @@ export const useSaveOutcome = (
     adoptRevision: (publishedRevision: number) => {
       setRevision(publishedRevision);
       setSavedAt(undefined);
+      setMatchesPublished(false);
     },
     noteChangedElsewhere,
     hasChangedElsewhere: () => !isUndefined(latestChangedElsewhereRef.current),
