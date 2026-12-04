@@ -8,28 +8,15 @@ export const NAVIGATION_TYPE = 'settings_navigation';
 
 export const FOOTER_TYPE = 'settings_footer';
 
-export const OWNER_ONLY_SECTION = {
-  TEMPLATES: 'templates',
-  NAVIGATION: 'navigation',
-  FOOTER: 'footer',
-  REDIRECTS: CONTENT_SECTION.REDIRECTS,
-  SITE_DETAILS: CONTENT_SECTION.SITE_DETAILS,
-} as const;
-
 export const OWNER_ONLY_SECTION_TYPES = {
-  [OWNER_ONLY_SECTION.TEMPLATES]: contentTypes
+  TEMPLATES: contentTypes
     .map(({ name }) => name)
     .filter((name) => name.startsWith(TEMPLATE_TYPE_PREFIX)),
-  [OWNER_ONLY_SECTION.NAVIGATION]: [NAVIGATION_TYPE],
-  [OWNER_ONLY_SECTION.FOOTER]: [FOOTER_TYPE],
-  [OWNER_ONLY_SECTION.REDIRECTS]:
-    CONTENT_SECTION_EDITORS[CONTENT_SECTION.REDIRECTS].types,
-  [OWNER_ONLY_SECTION.SITE_DETAILS]:
-    CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types,
-} as const satisfies Record<
-  TValueOf<typeof OWNER_ONLY_SECTION>,
-  readonly string[]
->;
+  NAVIGATION: [NAVIGATION_TYPE],
+  FOOTER: [FOOTER_TYPE],
+  REDIRECTS: CONTENT_SECTION_EDITORS[CONTENT_SECTION.REDIRECTS].types,
+  SITE_DETAILS: CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types,
+} as const satisfies Record<string, readonly string[]>;
 
 export const CONTENT_ACTION = {
   CREATE: 'CREATE',

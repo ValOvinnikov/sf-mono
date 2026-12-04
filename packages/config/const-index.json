@@ -11492,36 +11492,6 @@
         "file": "apps/web/src/constants/pricing.ts"
       }
     ],
-    "templates": [
-      {
-        "ref": "OWNER_ONLY_SECTION.TEMPLATES",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-permissions",
-        "file": "apps/platform/src/constants/content-permissions.ts"
-      }
-    ],
-    "navigation": [
-      {
-        "ref": "OWNER_ONLY_SECTION.NAVIGATION",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-permissions",
-        "file": "apps/platform/src/constants/content-permissions.ts"
-      }
-    ],
-    "footer": [
-      {
-        "ref": "OWNER_ONLY_SECTION.FOOTER",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-permissions",
-        "file": "apps/platform/src/constants/content-permissions.ts"
-      },
-      {
-        "ref": "SAMPLE_PART.FOOTER",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-part",
-        "file": "apps/platform/src/constants/sample-part.ts"
-      }
-    ],
     "CREATE": [
       {
         "ref": "CONTENT_ACTION.CREATE",
@@ -15009,6 +14979,14 @@
     "header": [
       {
         "ref": "SAMPLE_PART.HEADER",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-part",
+        "file": "apps/platform/src/constants/sample-part.ts"
+      }
+    ],
+    "footer": [
+      {
+        "ref": "SAMPLE_PART.FOOTER",
         "scope": "app:platform",
         "from": "@platform/constants/sample-part",
         "file": "apps/platform/src/constants/sample-part.ts"
