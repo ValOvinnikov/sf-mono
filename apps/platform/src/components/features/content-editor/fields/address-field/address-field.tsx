@@ -9,10 +9,11 @@ import {
 import { textVariants } from '@platform/components/shared/text/text-variants';
 import { TextInput } from '@platform/components/shared/text-input';
 import { BUTTON_VARIANT } from '@platform/constants/button';
+import { lowerInitial } from '@platform/utils/lower-initial/lower-initial';
 import { SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { toSlug } from '@shinefold/utils/slug';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { addressFieldVariants } from './address-field-variants';
@@ -41,6 +42,7 @@ export const AddressField = ({
   isReadOnly,
 }: TAddressFieldProps) => {
   const t = useTranslations('contentDocumentForm');
+  const locale = useLocale();
   const [typed, setTyped] = useState<TMaybeUndefined<string>>(undefined);
   const { fullAddress } = addressFieldVariants();
   const fullAddressText = toFullAddress(slug);
@@ -60,7 +62,10 @@ export const AddressField = ({
         onChange(toSlug(source.text));
       }}
     >
-      {t('generateFrom', { source: source.name })}
+      {t('generateFrom', {
+        source: source.name,
+        lowerSource: lowerInitial(source.name, locale),
+      })}
     </Button>
   );
 

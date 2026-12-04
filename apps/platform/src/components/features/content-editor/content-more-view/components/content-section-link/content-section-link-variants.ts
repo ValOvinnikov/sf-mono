@@ -15,6 +15,7 @@ export const contentSectionLinkVariants = tv({
     text: ['flex min-w-0 flex-1 flex-col gap-0.5'],
     name: ['text-platform-14 leading-5 font-semibold text-platform-text'],
     description: ['text-platform-13 text-platform-muted'],
+    count: ['flex-none'],
     chevron: [
       'flex-none text-platform-faint transition-colors duration-base ease-smooth group-hover:text-platform-brand',
     ],

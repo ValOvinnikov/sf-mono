@@ -11,9 +11,21 @@ export type TRichTextInsertFormProps = {
   setField: (fieldName: string, value: unknown) => void;
 };
 
+export type TRichTextInsertChooserProps = {
+  onChoose: (fields: Record<string, unknown>) => void;
+  onClose: () => void;
+};
+
+export type TRichTextInsertPreviewProps = {
+  member: PortableTextObject;
+  isReadOnly: boolean;
+  onChange: (member: TMaybeUndefined<Record<string, unknown>>) => void;
+};
+
 export type TRichTextInsert = {
   type: string;
   icon: TRegisteredIconName;
+  hintValues?: Record<string, number>;
   build: () => { _type: string };
   summary: (
     member: PortableTextObject,
@@ -25,6 +37,8 @@ export type TRichTextInsert = {
     t: TLooseTranslator,
   ) => TMaybeUndefined<string>;
   Form?: ComponentType<TRichTextInsertFormProps>;
+  Chooser?: ComponentType<TRichTextInsertChooserProps>;
+  Preview?: ComponentType<TRichTextInsertPreviewProps>;
 };
 
 export const richTextInsertCopyKey = {

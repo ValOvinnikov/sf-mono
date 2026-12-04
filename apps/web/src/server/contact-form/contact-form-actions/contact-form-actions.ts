@@ -7,18 +7,18 @@ import {
   type TLocaleIsoCode,
   type TMaybeUndefined,
 } from '@shinefold/config';
-import { queries, type schema } from '@shinefold/db';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isString } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { CONTACT_FORM_LOG } from '@web/constants/contact-form';
 import type { TFieldErrorReason } from '@web/constants/field-error';
 import { sendContactNotification } from '@web/server/contact-form/contact-notification-send/contact-notification-send';
+import { storeLead } from '@web/server/contact-form/store-lead/store-lead';
 import { createPublicWriteGuard } from '@web/server/rate-limit/public-write-guard/public-write-guard';
 import { isCapabilityEnabledForTenant } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
 import { isTenantActive } from '@web/server/tenant/write-gate/write-gate';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 import {
   type TContactField,
   type TContactMessageFields,
@@ -70,17 +70,6 @@ const isContactFormOpen = async (tenant: TTenant): Promise<boolean> =>
   isTenantActive(tenant) &&
   isCapabilityEnabledForTenant(tenant.id, CAPABILITY.CONTACT_FORM);
 
-const storeLead = async (
-  input: queries.leads.TCreateLeadInput,
-): Promise<TMaybeUndefined<Pick<schema.TLead, 'id'>>> => {
-  try {
-    return await queries.leads.createLead(input);
-  } catch (error) {
-    logger.error(CONTACT_FORM_LOG.LEAD_STORE_FAILED, { error });
-    return undefined;
-  }
-};
-
 /** Only an inline Server Action may call this, so the browser never supplies `source`. */
 export const submitContactMessage = async (
   input: TContactMessageInput,
@@ -99,10 +88,11 @@ export const submitContactMessage = async (
     return SERVER_ERROR;
   }
 
+  const tenantLog = tenantLogger(tenant.id);
   if (await isRateLimited(tenant.id)) return BLOCKED;
 
   if (!(await isContactFormOpen(tenant))) {
-    logger.warn(CONTACT_FORM_LOG.SUBMIT_BLOCKED, { reason: 'unavailable' });
+    tenantLog.warn(CONTACT_FORM_LOG.SUBMIT_BLOCKED, { reason: 'unavailable' });
     return BLOCKED;
   }
 
@@ -131,7 +121,7 @@ export const submitContactMessage = async (
   try {
     await sendContactNotification(leadInput);
   } catch (error) {
-    logger.error(CONTACT_FORM_LOG.NOTIFICATION_SEND_FAILED, {
+    tenantLog.error(CONTACT_FORM_LOG.NOTIFICATION_SEND_FAILED, {
       leadId: lead.id,
       error,
     });

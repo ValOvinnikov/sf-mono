@@ -24,6 +24,7 @@ export type TContentListToolbarProps = {
   counts: Record<TContentListStatus, number>;
   statuses: readonly TContentListStatus[];
   listPath: string;
+  searchPlaceholder?: string;
 };
 
 export const ContentListToolbar = ({
@@ -31,6 +32,7 @@ export const ContentListToolbar = ({
   counts,
   statuses,
   listPath,
+  searchPlaceholder,
 }: TContentListToolbarProps) => {
   const t = useTranslations('contentList');
   const { isPending, navigate, navigateInPlace } = useListNavigation(
@@ -49,6 +51,7 @@ export const ContentListToolbar = ({
       <ListSearch
         inputId={CONTENT_LIST_SEARCH_INPUT_ID}
         label={t('searchLabel')}
+        placeholder={searchPlaceholder}
         search={query.search}
         onSearch={(search) => navigateInPlace({ search })}
       />

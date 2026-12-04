@@ -4,6 +4,7 @@ import {
 } from '@platform/constants/content-editor';
 import { TRANSLATION_STATE } from '@platform/constants/content-language';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { mockPageTranslation } from '@platform/testing/content-editor/content-language-fixtures';
@@ -14,6 +15,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
+  MOCK_CONTENT_OWNER_ONLY_RESULT,
   MOCK_COPY_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
 import {
@@ -26,6 +28,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
@@ -40,6 +43,9 @@ import { createTranslationAction } from './create-translation-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
+vi.mock('@platform/utils/content-permissions/content-permissions', () => ({
+  canTakeContentAction: vi.fn(() => true),
+}));
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -139,6 +145,20 @@ describe(createTranslationAction, () => {
       const result = await translate();
 
       expect(result).toEqual(expected);
+    });
+
+    it('refuses a viewer who may not create that page', async () => {
+      vi.mocked(canTakeContentAction).mockReturnValueOnce(false);
+
+      const result = await translate();
+
+      expect(result).toEqual(MOCK_CONTENT_OWNER_ONLY_RESULT);
+      expect(canTakeContentAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_CONTEXT.viewer,
+        MOCK_SOURCE._type,
+        CONTENT_ACTION.CREATE,
+      );
+      expect(createTranslation).not.toHaveBeenCalled();
     });
 
     it('logs a failed write and reports it', async () => {

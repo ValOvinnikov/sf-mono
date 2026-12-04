@@ -15,8 +15,14 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
-import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
-import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import {
+  mockAutomaticRedirectDocument,
+  mockRedirectDocument,
+} from '@platform/testing/content-editor/redirect-fixtures';
+import {
+  mockEditorMembershipContext,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -184,6 +190,26 @@ describe(publishContentAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
     });
+  });
+
+  it('refuses, and logs, an editor publishing a redirect', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockEditorMembershipContext(MOCK_TENANT),
+    );
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockRedirectDocument() }),
+    );
+
+    await expect(publish(CONTENT_SECTION.REDIRECTS)).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY,
+    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY }),
+    );
+    expect(isStoredAutomaticRedirect).not.toHaveBeenCalled();
+    expect(publishContentDocument).not.toHaveBeenCalled();
   });
 
   it('refuses, and logs, publishing a redirect the site made', async () => {

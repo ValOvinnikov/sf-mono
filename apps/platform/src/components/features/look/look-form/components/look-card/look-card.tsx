@@ -44,8 +44,7 @@ export const LookCard = ({
   return (
     <Accordion.Item value={card} id={toLookAnchorId(card)} className={item()}>
       <Accordion.Trigger
-        summary={summary}
-        summaryMark={summaryMark}
+        summary={{ text: summary, mark: summaryMark }}
         trailing={hasGrowthBadge && <FoldedGrowthBadge />}
       >
         <span id={titleId}>{t(LOOK_ROW_TITLE_KEY[card])}</span>

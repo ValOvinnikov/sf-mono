@@ -47,6 +47,7 @@ const MOCK_OTHER_SECRET = buildSecret();
 const MOCK_EVENT_ID = `msg_${faker.string.alphanumeric(24)}`;
 const MOCK_ROUTE_URL = `${faker.internet.url({ appendSlash: false })}/api/email-delivery-events`;
 const MOCK_SITE_TAGS = { [SITE_EMAIL_TAG_NAME]: MOCK_TENANT_ID };
+const MOCK_NON_UUID_SITE_TAG = faker.lorem.word();
 
 const eventBody = (
   type: string = RESEND_DELIVERY_EVENT_TYPE.DELIVERED,
@@ -170,7 +171,9 @@ describe(POST, () => {
 
   it('acknowledges an event whose site tag is not a site id, warning once', async () => {
     const response = await POST(
-      signedRequest(eventBody(undefined, { [SITE_EMAIL_TAG_NAME]: 'x' })),
+      signedRequest(
+        eventBody(undefined, { [SITE_EMAIL_TAG_NAME]: MOCK_NON_UUID_SITE_TAG }),
+      ),
     );
 
     expect(response.status).toBe(HTTP_STATUS.OK);
@@ -213,7 +216,10 @@ describe(POST, () => {
     expect(response.status).toBe(HTTP_STATUS.OK);
     expect(logger.warn).toHaveBeenCalledExactlyOnceWith(
       EMAIL_USAGE_LOG.WEBHOOK_SITE_UNKNOWN,
-      { eventId: MOCK_EVENT_ID, siteId: MOCK_TENANT_ID },
+      {
+        eventId: MOCK_EVENT_ID,
+        siteId: MOCK_TENANT_ID,
+      },
     );
   });
 

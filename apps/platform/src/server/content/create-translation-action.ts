@@ -3,7 +3,9 @@
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { TRANSLATION_STATE } from '@platform/constants/content-language';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -37,7 +39,7 @@ export const createTranslationAction = async (
   const access = await admitContentDocumentAction(tenantId, section);
   if (!access.isAdmitted) return access.refusal;
 
-  const { tenant, membership } = access.context;
+  const { tenant, membership, viewer } = access.context;
   const { offered } = offeredContentLanguages(tenant);
   const entry = await queries.contentDocuments.getContentDocument(
     tenant.id,
@@ -54,6 +56,9 @@ export const createTranslationAction = async (
     !isOneOf(offered, language)
   ) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+  }
+  if (!canTakeContentAction(viewer, type, CONTENT_ACTION.CREATE)) {
+    return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY);
   }
 
   const id = crypto.randomUUID();

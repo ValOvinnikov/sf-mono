@@ -1,6 +1,7 @@
 import { ContentMoreView } from '@platform/components/features/content-editor/content-more-view';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { resolveContentLanguageTag } from '@platform/server/content/resolve-content-language-state';
+import { loadMoreSectionCounts } from '@platform/server/content-editor/load-more-section-counts';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import {
   type TContentLanguageSearchParams,
@@ -30,9 +31,11 @@ export default async function TenantContentMorePage({
     await requireContentEditor(tenantId),
     language,
   );
+  const counts = await loadMoreSectionCounts(tenantId);
 
   return (
     <ContentMoreView
+      counts={counts}
       sectionHref={(section) =>
         withContentLanguageParam(
           adminRoutes.tenantContent(tenantId, section),

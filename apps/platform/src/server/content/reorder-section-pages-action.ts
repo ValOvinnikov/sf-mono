@@ -5,7 +5,10 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
+import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -43,9 +46,12 @@ export const reorderSectionPagesAction = async (
     return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
   }
 
-  const { tenant } = await requireContentEditor(parsedTenantId.data);
+  const { tenant, viewer } = await requireContentEditor(parsedTenantId.data);
   if (tenant.isArchived) {
     return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.ARCHIVED);
+  }
+  if (!canTakeContentAction(viewer, ADDED_PAGE_TYPE, CONTENT_ACTION.EDIT)) {
+    return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY);
   }
 
   try {

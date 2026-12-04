@@ -21,6 +21,7 @@ import { useMemo } from 'react';
 import { PortableTextEditorTokenDecorations } from './components/token-decorations/portable-text-editor-token-decorations';
 import { hasStyleMenu } from './components/toolbar/get-schema-formats';
 import { PortableTextEditorToolbar } from './components/toolbar/portable-text-editor-toolbar';
+import { editorFocusRingClasses } from './editor-focus-ring-classes';
 import { FORMAT_SHORTCUT_BEHAVIORS } from './format-shortcut-behaviors';
 import type { TPortableTextEditorProps } from './portable-text-editor-types';
 import { portableTextEditorVariants } from './portable-text-editor-variants';
@@ -41,9 +42,11 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     id,
     isInvalid = false,
     describedBy,
+    lang,
     listbox,
     tokens,
     placeholder,
+    insetFocusRingGround,
   } = field;
   const { isOneLine = false, ...schemaDefinition } = schema;
   const {
@@ -83,7 +86,9 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   const nonEditableFieldProps = toNonEditableFieldProps(mode);
 
   return (
-    <div className={root()}>
+    <div
+      className={root({ class: editorFocusRingClasses(insetFocusRingGround) })}
+    >
       <EditorProvider
         initialConfig={{
           schemaDefinition,
@@ -123,6 +128,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
           id={id}
           aria-label={label}
           aria-describedby={describedBy}
+          lang={lang}
           aria-haspopup={listbox && 'listbox'}
           aria-expanded={listbox?.isOpen}
           aria-controls={listbox?.isOpen ? listbox.id : undefined}

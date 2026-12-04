@@ -1,4 +1,7 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import {
+  CONTENT_EDITOR_SEARCH_PARAM,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
 import {
   CONTENT_LANGUAGE_SEARCH_PARAM,
   TRANSLATION_STATE,
@@ -12,6 +15,7 @@ import {
   mockContentLanguageState,
   STATUS_QUERY,
 } from '@platform/testing/content-editor/content-language-fixtures';
+import { MOCK_LINK_LABEL_FIELD } from '@platform/testing/content-editor/fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import {
   renderWithIntl,
@@ -159,6 +163,23 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
         `${LIST_PATH}?${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.EN}`,
       );
     });
+  });
+
+  it('drops a field revealed earlier when switching language', async () => {
+    mockSearchParams(
+      new URLSearchParams({
+        [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: MOCK_LINK_LABEL_FIELD,
+      }).toString(),
+    );
+    renderInContentLanguage(<LanguageSwitcher />);
+    await openMenu(ENGLISH_SWITCHER);
+
+    const dutch = getItem(languageNames.NL);
+    await user.click(dutch);
+
+    expect(router.replace).toHaveBeenCalledExactlyOnceWith(
+      `${LIST_PATH}?${DUTCH_QUERY}`,
+    );
   });
 
   describe('in the default language', () => {

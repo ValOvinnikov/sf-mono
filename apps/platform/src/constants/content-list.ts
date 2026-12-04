@@ -2,6 +2,7 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import { CONTENT_PERMISSION_REFUSAL } from '@platform/constants/content-permissions';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
 import { TENANT_REFUSAL, TENANT_VISIBILITY } from '@platform/constants/tenant';
@@ -45,6 +46,7 @@ export const CONTENT_DOCUMENT_REFUSAL = {
   NOT_FOUND: TENANT_REFUSAL.NOT_FOUND,
   ARCHIVED: TENANT_REFUSAL.ARCHIVED,
   PERMANENT: 'PERMANENT',
+  OWNER_ONLY: CONTENT_PERMISSION_REFUSAL.OWNER_ONLY,
 } as const;
 
 export type TContentDocumentRefusal = TValueOf<typeof CONTENT_DOCUMENT_REFUSAL>;

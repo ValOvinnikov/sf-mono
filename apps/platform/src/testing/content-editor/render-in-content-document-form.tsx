@@ -3,6 +3,10 @@ import {
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import {
+  ContentLanguageProvider,
+  type TContentLanguageState,
+} from '@platform/context/content-language-provider';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
   mockPublishContent,
@@ -21,7 +25,7 @@ import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
-export const renderInContentDocumentForm = (
+export const inContentDocumentForm = (
   ui: ReactNode,
   {
     document = mockLinkDocument(),
@@ -32,6 +36,7 @@ export const renderInContentDocumentForm = (
     context = MOCK_CONTENT_MODEL_CONTEXT,
     pageAddresses,
     hiddenFieldNames,
+    languageState,
   }: {
     document?: TContentDocument;
     readOnlyNoticeId?: string;
@@ -41,9 +46,10 @@ export const renderInContentDocumentForm = (
     context?: TContentModelContext;
     pageAddresses?: Record<string, string>;
     hiddenFieldNames?: readonly string[];
+    languageState?: TContentLanguageState;
   } = {},
-) =>
-  renderWithIntl(
+) => {
+  const form = (
     <ContentDocumentFormProvider
       loaded={{
         document,
@@ -62,5 +68,18 @@ export const renderInContentDocumentForm = (
       readOnlyNoticeId={readOnlyNoticeId}
     >
       {ui}
-    </ContentDocumentFormProvider>,
+    </ContentDocumentFormProvider>
   );
+
+  return languageState ? (
+    <ContentLanguageProvider value={languageState}>
+      {form}
+    </ContentLanguageProvider>
+  ) : (
+    form
+  );
+};
+
+export const renderInContentDocumentForm = (
+  ...args: Parameters<typeof inContentDocumentForm>
+) => renderWithIntl(inContentDocumentForm(...args));

@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Fett",
     "italic": "Kursiv",
-    "heading": "Überschrift",
+    "headingToggle": "Überschrift",
     "paragraph": "Absatz",
     "heading2": "Überschrift 2",
     "heading3": "Überschrift 3",
@@ -1428,6 +1428,7 @@
     "quote": "Zitat",
     "textStyle": "Textstil",
     "bulletList": "Aufzählung",
+    "listToggle": "Liste",
     "numberedList": "Nummerierte Liste",
     "link": "Link",
     "removeLink": "Link entfernen",
@@ -3162,6 +3163,7 @@
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
+        "count": "{count, plural, one {# Thema} other {# Themen}}",
         "newAction": "Neues Thema",
         "empty": "Noch keine Themen.",
         "noMatches": "Keine Themen passen zu „{search}“.",
@@ -3170,6 +3172,7 @@
       "tags": {
         "name": "Schlagwörter",
         "description": "Beiträge mit Schlagwörtern versehen.",
+        "count": "{count, plural, one {# Schlagwort} other {# Schlagwörter}}",
         "newAction": "Neues Schlagwort",
         "empty": "Noch keine Schlagwörter.",
         "noMatches": "Keine Schlagwörter passen zu „{search}“.",
@@ -3178,6 +3181,7 @@
       "people": {
         "name": "Personen",
         "description": "Autorinnen, Autoren und Teammitglieder.",
+        "count": "{count, plural, one {# Person} other {# Personen}}",
         "newAction": "Neue Person",
         "empty": "Noch keine Personen.",
         "noMatches": "Keine Personen passen zu „{search}“.",
@@ -3186,6 +3190,7 @@
       "reusable-blocks": {
         "name": "Wiederverwendbare Blöcke",
         "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden.",
+        "count": "{count, plural, one {# Block} other {# Blöcke}}",
         "newAction": "Neuer Baustein",
         "empty": "Noch keine wiederverwendbaren Bausteine.",
         "noMatches": "Keine Bausteine passen zu „{search}“.",
@@ -3194,6 +3199,7 @@
       "links": {
         "name": "Links",
         "description": "Gespeicherte Links für Menüs und Schaltflächen.",
+        "count": "{count, plural, one {# Link} other {# Links}}",
         "newAction": "Neuer Link",
         "empty": "Noch keine Links.",
         "noMatches": "Keine Links passen zu „{search}“.",
@@ -3202,6 +3208,7 @@
       "redirects": {
         "name": "Weiterleitungen",
         "description": "Alte Adressen und wohin sie Leser schicken.",
+        "count": "{count, plural, one {# Weiterleitung} other {# Weiterleitungen}}",
         "newAction": "Neue Weiterleitung",
         "empty": "Noch keine Weiterleitungen.",
         "noMatches": "Keine Weiterleitungen passen zu „{search}“.",
@@ -3213,7 +3220,8 @@
       },
       "trash": {
         "name": "Papierkorb",
-        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt."
+        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt.",
+        "count": "{count, plural, one {# Eintrag} other {# Einträge}}"
       }
     },
     "untitled": "{typeName, select, page_post {Beitrag ohne Titel} other {{type} ohne Titel}}",
@@ -3403,6 +3411,12 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "bodyImage": {
+            "name": "Bild",
+            "hint": "Aus Medien oder hochladen",
+            "altText": "Alternativtext: {alt}",
+            "noAltText": "Kein Alternativtext"
+          },
           "code": {
             "name": "Codeblock",
             "hint": "Mit Sprache und Dateiname",
@@ -3423,8 +3437,26 @@
             "name": "Aufklappbarer Abschnitt",
             "hint": "Verborgen, bis ein Leser ihn öffnet",
             "summary": "Unbenannter Abschnitt"
+          },
+          "table": {
+            "name": "Tabelle",
+            "hint": "Bis zu {max} Spalten",
+            "summary": "{columns, plural, one {# Spalte} other {# Spalten}}, {rows, plural, one {# Zeile} other {# Zeilen}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Zeile darüber",
+        "rowBelow": "Zeile darunter",
+        "columnLeft": "Spalte links",
+        "columnRight": "Spalte rechts",
+        "deleteRow": "Zeile löschen",
+        "deleteColumn": "Spalte löschen",
+        "selectCellFirst": "Wähl zuerst eine Zelle aus",
+        "firstRowHeader": "Erste Zeile ist Kopfzeile",
+        "columnLimit": "{count} von {max} Spalten. Breiter geht eine Tabelle nicht.",
+        "cellHelp": "Eine Zelle kann Fett, Kursiv und Links enthalten, sonst nichts.",
+        "cellName": "Zeile {row}, Spalte {column}"
       }
     },
     "trash": {
@@ -3500,6 +3532,7 @@
   },
   "contentList": {
     "searchLabel": "Suchen",
+    "searchPlaceholder": "Nach Titel suchen",
     "status": {
       "ALL": "Alle {count}",
       "PUBLISHED": "Veröffentlicht {count}",
@@ -3530,7 +3563,8 @@
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
-      "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden."
+      "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden.",
+      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
     },
     "kinds": {
       "block_faq": "FAQ-Eintrag",
@@ -3627,6 +3661,9 @@
     "reference": {
       "choose": "{type} wählen",
       "add": "{type} hinzufügen",
+      "addOne": {
+        "blog_tag": "Schlagwort hinzufügen"
+      },
       "remove": "{title} entfernen",
       "removeDeleted": "Gelöschtes Element entfernen",
       "clear": "Leeren",
@@ -3636,6 +3673,11 @@
       "loadFailed": "Die Liste konnte nicht geladen werden. Schließen und erneut versuchen.",
       "deleted": "Das verknüpfte Element ({type}) wurde gelöscht",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>noch nicht übersetzt</link>",
+      "missingInLinkLabel": "{language}: noch nicht übersetzt, {field}",
+      "fallback": "Noch nicht übersetzt. Leser sehen den Text auf {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3678,7 +3720,8 @@
     "refusal": {
       "NOT_FOUND": "Dieser Abschnitt kann hier nicht hinzugefügt werden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
-      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden."
+      "LOCKED": "Deine Website kann diese Art von Abschnitt gerade nicht verwenden.",
+      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
     }
   },
   "pageEditor": {
@@ -4061,7 +4104,23 @@
       }
     },
     "bodyImage": {
-      "title": "Bild"
+      "title": "Bild",
+      "fields": {
+        "alt": {
+          "label": "Alternativtext",
+          "help": "Beschreibe das Bild für Screenreader und Suchmaschinen."
+        },
+        "layout": {
+          "label": "Layout",
+          "help": "Wie das Bild im Text steht. Leer lassen, um es im Text zu zeigen.",
+          "options": {
+            "INLINE": "Im Text",
+            "FULL_BLEED": "Volle Breite",
+            "FLOAT_LEFT": "Links umflossen",
+            "FLOAT_RIGHT": "Rechts umflossen"
+          }
+        }
+      }
     },
     "code": {
       "title": "Codeblock",
@@ -4145,7 +4204,15 @@
       }
     },
     "table": {
-      "title": "Tabelle"
+      "title": "Tabelle",
+      "fields": {
+        "headerRows": {
+          "label": "Kopfzeilen"
+        },
+        "rows": {
+          "label": "Zeilen"
+        }
+      }
     },
     "page_home": {
       "title": "Startseite",
@@ -4266,7 +4333,7 @@
           "help": "Wird oben im Beitrag und beim Teilen gezeigt."
         },
         "content": {
-          "label": "Inhalt",
+          "label": "Text",
           "help": "Der Text des Beitrags."
         },
         "featured": {
@@ -4731,7 +4798,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Hebe höchstens einen Tarif hervor.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Wähle, wie oft dieser Tarif abgerechnet wird.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Gib an, wie der Preis lautet.",
-      "TABLE_COLUMN_COUNT": "Gib jeder Zeile gleich viele Spalten.",
+      "TABLE_COLUMN_COUNT": "Auf dem Handy muss man diese Tabelle seitlich scrollen. Nimm weniger Spalten oder teil sie in zwei Tabellen auf.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Eine nebeneinander angeordnete Zeitleiste fasst weniger Schritte. Entferne einige oder ordne sie untereinander an.",
       "TIMELINE_MARKER_REQUIRED": "Gib jedem Schritt eine Markierung.",
       "CTA_ACTION_VARIANT_UNIQUE": "Gib jedem Button einen anderen Stil.",
@@ -6826,7 +6893,6 @@
   "guide": {
     "sidebar": "Seitenleiste",
     "openGuide": "Leitfaden öffnen",
-    "openGuideAriaLabel": "Leitfaden öffnen: {title}",
     "editPage": "Seite bearbeiten",
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",
@@ -6850,7 +6916,10 @@
     "addHint": "Enter fügt sie als Entwurf hinzu. Füge eine Liste ein, um mehrere hinzuzufügen.",
     "newPageIn": "Neue Seite in {title}",
     "newChapter": "Neues Kapitel",
-    "tooManyPages": "Du kannst bis zu {count} Seiten auf einmal hinzufügen."
+    "tooManyPages": "Du kannst bis zu {count} Seiten auf einmal hinzufügen.",
+    "moveToChapter": "In Kapitel verschieben…",
+    "moveToChapterLabel": "Kapitel, in die {title} verschoben werden kann",
+    "noOtherChapter": "Füge ein weiteres Kapitel hinzu, um Seiten zwischen Kapiteln zu verschieben."
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",
@@ -6926,7 +6995,8 @@
     "openTrash": "Papierkorb öffnen",
     "beingAddedTitle": "Die Cookie-Erklärung auf {language} wird hinzugefügt.",
     "beingAddedDescription": "Sie erscheint hier einige Minuten, nachdem die Sprache hinzugefügt wurde.",
-    "createFailed": "Die Version auf {language} konnte nicht erstellt werden."
+    "createFailed": "Die Version auf {language} konnte nicht erstellt werden.",
+    "fieldsNotTranslated": "{count, plural, one {# Feld nicht übersetzt} other {# Felder nicht übersetzt}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

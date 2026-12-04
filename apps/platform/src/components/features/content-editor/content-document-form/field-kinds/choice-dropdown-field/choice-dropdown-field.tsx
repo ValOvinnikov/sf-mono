@@ -6,10 +6,9 @@ import {
 } from '@platform/components/features/content-editor/content-document-form/field-kinds/choice-options';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { toFormFieldProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
+import { useOptionName } from '@platform/components/features/content-editor/content-document-form/use-option-name';
 import { FormField } from '@platform/components/shared/form-field';
 import { OptionSelect } from '@platform/components/shared/option-select';
-
-import { useOptionName } from './use-option-name';
 
 export const ChoiceDropdownField = (props: TFieldKindProps) => {
   const { value, onChange, copy, access } = props;

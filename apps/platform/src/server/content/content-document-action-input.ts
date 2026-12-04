@@ -4,10 +4,13 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
+import type { TContentAction } from '@platform/constants/content-permissions';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import type { TPlatformViewer } from '@platform/server/auth/platform-viewer';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
 import { isPermanentContentType } from '@shinefold/config/content-model';
@@ -58,13 +61,20 @@ export const admitContentDocumentAction = async (
   };
 };
 
+type TContentActionAsk = {
+  viewer: TPlatformViewer;
+  action: TContentAction;
+};
+
 export const documentTypeRefusal = (
   types: readonly string[],
   type: TMaybeUndefined<string>,
+  { viewer, action }: TContentActionAsk,
 ): TMaybeUndefined<TContentDocumentRefusal> => {
   if (!type || !isOneOf(types, type)) return CONTENT_DOCUMENT_REFUSAL.NOT_FOUND;
+  if (isPermanentContentType(type)) return CONTENT_DOCUMENT_REFUSAL.PERMANENT;
 
-  return isPermanentContentType(type)
-    ? CONTENT_DOCUMENT_REFUSAL.PERMANENT
-    : undefined;
+  return canTakeContentAction(viewer, type, action)
+    ? undefined
+    : CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY;
 };

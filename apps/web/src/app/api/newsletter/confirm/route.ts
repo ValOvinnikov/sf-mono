@@ -2,12 +2,13 @@ import {
   SUBSCRIBER_OUTCOME,
   NEWSLETTER_RESULT,
   TENANT_WRITE_REFUSAL,
+  type TMaybeUndefined,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { NEWSLETTER_LOG } from '@web/constants/newsletter';
 import { redirectToNewsletterResult } from '@web/server/newsletter/newsletter-result-redirect/newsletter-result-redirect';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 import type { NextResponse } from 'next/server';
 
 export async function GET(request: Request): Promise<NextResponse> {
@@ -20,6 +21,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     );
   }
 
+  let tenantId: TMaybeUndefined<string>;
   try {
     const tenant = await resolveWritableTenant('newsletter.confirm');
     if (!tenant.ok) {
@@ -36,10 +38,9 @@ export async function GET(request: Request): Promise<NextResponse> {
       );
     }
 
-    const result = await queries.subscribers.confirmSubscriber(
-      tenant.data,
-      token,
-    );
+    tenantId = tenant.data;
+
+    const result = await queries.subscribers.confirmSubscriber(tenantId, token);
 
     return redirectToNewsletterResult(
       request,
@@ -48,7 +49,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         : NEWSLETTER_RESULT.CONFIRMED,
     );
   } catch (error) {
-    logger.error(NEWSLETTER_LOG.CONFIRM_FAILED, { error });
+    tenantLogger(tenantId).error(NEWSLETTER_LOG.CONFIRM_FAILED, { error });
     return redirectToNewsletterResult(
       request,
       NEWSLETTER_RESULT.CONFIRM_FAILED,

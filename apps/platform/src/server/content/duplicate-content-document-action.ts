@@ -4,6 +4,7 @@ import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { duplicateContentDocument } from '@platform/utils/duplicate-content-document/duplicate-content-document';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -31,7 +32,10 @@ export const duplicateContentDocumentAction = async (
     documentId,
     CONTENT_COPY.DRAFT,
   );
-  const refusal = documentTypeRefusal(types, entry?.document._type);
+  const refusal = documentTypeRefusal(types, entry?.document._type, {
+    viewer: context.viewer,
+    action: CONTENT_ACTION.DUPLICATE,
+  });
   if (refusal) return refusedNewDocument(refusal);
   if (
     !entry ||

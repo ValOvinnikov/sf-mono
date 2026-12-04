@@ -13,7 +13,7 @@ import { ICONS } from '@shinefold/config';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { ReferenceCandidatePopup } from './components/reference-candidate-popup/reference-candidate-popup';
 import { referenceComboboxVariants } from './reference-combobox-variants';
@@ -31,6 +31,7 @@ export type TReferenceComboboxProps = {
   onChoose: (candidate: TMaybeNull<TReferenceCandidate>) => void;
   copy: TReferenceComboboxCopy;
   access: TFieldKindProps['access'];
+  chips?: ReactNode;
 };
 
 export const ReferenceCombobox = ({
@@ -40,6 +41,7 @@ export const ReferenceCombobox = ({
   onChoose,
   copy: { placeholder, targetName },
   access: { isReadOnly, lockReason },
+  chips,
 }: TReferenceComboboxProps) => {
   const t = useTranslations('contentDocumentForm.reference');
   const { describedBy } = useFormFieldControl();
@@ -55,6 +57,7 @@ export const ReferenceCombobox = ({
   );
   const { group, input, kind, trigger } = referenceComboboxVariants({
     isInert,
+    hasChips: Boolean(chips),
   });
 
   const emptyMessage = () => {
@@ -90,6 +93,7 @@ export const ReferenceCombobox = ({
       readOnly={isInert}
     >
       <Combobox.InputGroup className={group()}>
+        {chips}
         <Combobox.Input
           placeholder={placeholder}
           aria-describedby={describedBy}

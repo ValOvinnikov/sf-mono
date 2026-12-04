@@ -12,6 +12,11 @@ export type TSlashMenu = {
   anchor: { top: number; left: number };
 };
 
+export type TInsertChoice = {
+  insert: TRichTextInsert;
+  isSlashCommand: boolean;
+};
+
 export type TRichTextInsertsContext = {
   inserts: readonly TRichTextInsert[];
   fieldPath: TContentPath;
@@ -22,6 +27,8 @@ export type TRichTextInsertsContext = {
   slashMenu: TMaybeUndefined<TSlashMenu>;
   setSlashMenu: (menu: TMaybeUndefined<TSlashMenu>) => void;
   slashMenuId: string;
+  choice: TMaybeUndefined<TInsertChoice>;
+  setChoice: (choice: TMaybeUndefined<TInsertChoice>) => void;
 };
 
 export const RichTextInsertsContext =

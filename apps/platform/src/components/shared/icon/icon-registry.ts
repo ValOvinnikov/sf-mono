@@ -29,9 +29,11 @@ import Grip from '@platform/assets/icons/grip.svg';
 import Hash from '@platform/assets/icons/hash.svg';
 import Highlight from '@platform/assets/icons/highlight.svg';
 import House from '@platform/assets/icons/house.svg';
+import ImageIcon from '@platform/assets/icons/image.svg';
 import Info from '@platform/assets/icons/info.svg';
 import Italic from '@platform/assets/icons/italic.svg';
 import Layers from '@platform/assets/icons/layers.svg';
+import LayoutDashboard from '@platform/assets/icons/layout-dashboard.svg';
 import Link from '@platform/assets/icons/link.svg';
 import Lock from '@platform/assets/icons/lock.svg';
 import Mail from '@platform/assets/icons/mail.svg';
@@ -62,6 +64,7 @@ import Studio from '@platform/assets/icons/studio.svg';
 import Subscript from '@platform/assets/icons/subscript.svg';
 import Sun from '@platform/assets/icons/sun.svg';
 import Superscript from '@platform/assets/icons/superscript.svg';
+import Table from '@platform/assets/icons/table.svg';
 import Tablet from '@platform/assets/icons/tablet.svg';
 import Tag from '@platform/assets/icons/tag.svg';
 import Tick from '@platform/assets/icons/tick.svg';
@@ -102,6 +105,7 @@ export const ICON_REGISTRY = {
   [ICONS.COOKIE]: Cookie,
   [ICONS.COPY]: Copy,
   [ICONS.CROSSHAIR]: Crosshair,
+  [ICONS.DASHBOARD]: LayoutDashboard,
   [ICONS.ERROR]: ErrorExclamation,
   [ICONS.EXTERNAL_LINK]: ExternalLink,
   [ICONS.EYE]: Eye,
@@ -113,6 +117,7 @@ export const ICON_REGISTRY = {
   [ICONS.GRIP]: Grip,
   [ICONS.HIGHLIGHT]: Highlight,
   [ICONS.HOUSE]: House,
+  [ICONS.IMAGE]: ImageIcon,
   [ICONS.INFO]: Info,
   [ICONS.ITALIC]: Italic,
   [ICONS.LAYERS]: Layers,
@@ -143,6 +148,7 @@ export const ICON_REGISTRY = {
   [ICONS.SUBSCRIPT]: Subscript,
   [ICONS.SUPERSCRIPT]: Superscript,
   [ICONS.SUN]: Sun,
+  [ICONS.TABLE]: Table,
   [ICONS.TABLET]: Tablet,
   [ICONS.TICK]: Tick,
   [ICONS.TRASH]: Trash,
