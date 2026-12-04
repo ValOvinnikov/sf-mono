@@ -5,10 +5,16 @@ import {
   type TDocumentRevertActions,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
+import { DocumentInUseDialog } from '@platform/components/features/content-editor/document-in-use-dialog';
 import { DocumentActionsMenu } from '@platform/components/features/content-editor/more-actions/components/document-actions-menu/document-actions-menu';
+import { usePublishDate } from '@platform/components/features/content-editor/publish-date';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { CONTENT_REVERT } from '@platform/constants/content-revert';
+import {
+  CONTENT_REVERT,
+  DOCUMENT_IN_USE_ACTION,
+  type TContentRevert,
+} from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -18,8 +24,10 @@ import {
 } from '@shinefold/config/content-model';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { useId } from 'react';
 import { isTruthy } from 'remeda';
 
+import { revertCopyKey } from './revert-copy-key';
 import { useDocumentRevert } from './use-document-revert';
 
 export type TMoreActionsProps = {
@@ -38,9 +46,16 @@ export const MoreActions = ({
   const t = useTranslations('contentTrash');
   const tRevert = useTranslations('contentEditor.revert');
   const router = useRouter();
-  const { document, language, status } = useContentDocumentForm();
+  const triggerId = useId();
+  const { document, language, status, publishedAt } = useContentDocumentForm();
+  const { isAheadOfNow, formatDate } = usePublishDate();
   const title = useContentDocumentTitle(document, language);
-  const { revert, choose, confirm } = useDocumentRevert(revertActions);
+  const isGoingLiveLater = Boolean(publishedAt && isAheadOfNow(publishedAt));
+  const copyKeyOf = (choice: TContentRevert) =>
+    revertCopyKey(choice, isGoingLiveLater);
+  const { revert, inUsePlaces, clearInUsePlaces, choose, confirm } =
+    useDocumentRevert(revertActions, copyKeyOf);
+  const copyKey = copyKeyOf(revert);
   const isPermanent = isPermanentContentType(document._type);
   const isAutomatic = isAutomaticRedirectDocument(document);
   const reverts = isAutomatic
@@ -61,20 +76,34 @@ export const MoreActions = ({
   if (!deletion && !duplication && !hasLength(reverts)) return null;
 
   return (
-    <ConfirmDialog onConfirm={confirm}>
-      <DocumentActionsMenu
-        label={t('moreActions')}
-        deletion={deletion}
-        reverts={reverts}
-        duplicate={duplication}
-        onChoose={choose}
+    <>
+      <ConfirmDialog onConfirm={confirm}>
+        <DocumentActionsMenu
+          label={t('moreActions')}
+          triggerId={triggerId}
+          deletion={deletion}
+          reverts={reverts}
+          duplicate={duplication}
+          copyKeyOf={copyKeyOf}
+          onChoose={choose}
+        />
+        <ConfirmDialog.Content
+          title={tRevert(`${copyKey}.title`, { title })}
+          description={tRevert(
+            `${copyKey}.description`,
+            publishedAt && { date: formatDate(publishedAt) },
+          )}
+          confirmButtonLabel={tRevert(`${copyKey}.action`)}
+          confirmingButtonLabel={tRevert(`${copyKey}.pending`)}
+        />
+      </ConfirmDialog>
+      <DocumentInUseDialog
+        title={title}
+        action={DOCUMENT_IN_USE_ACTION.UNPUBLISH}
+        places={inUsePlaces}
+        returnFocusId={triggerId}
+        onClose={clearInUsePlaces}
       />
-      <ConfirmDialog.Content
-        title={tRevert(`${revert}.title`, { title })}
-        description={tRevert(`${revert}.description`)}
-        confirmButtonLabel={tRevert(`${revert}.action`)}
-        confirmingButtonLabel={tRevert(`${revert}.pending`)}
-      />
-    </ConfirmDialog>
+    </>
   );
 };

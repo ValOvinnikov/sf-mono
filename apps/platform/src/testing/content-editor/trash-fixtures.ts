@@ -2,9 +2,11 @@ import {
   CONTENT_TRASH_ITEM_KIND,
   CONTENT_TRASH_REFUSAL,
   CONTENT_TRASH_WARNING_DAYS,
-  type TContentTrashRefusal,
 } from '@platform/constants/content-trash';
-import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
+import type {
+  TContentTrashResult,
+  TPlainTrashRefusal,
+} from '@platform/server/content/content-trash-access';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -33,7 +35,7 @@ export const MOCK_TRASH_SERVER_ERROR: TContentTrashResult = {
 };
 
 export const mockTrashRefusal = (
-  reason: TContentTrashRefusal,
+  reason: TPlainTrashRefusal,
 ): TContentTrashResult => ({ outcome: ACTION_OUTCOME.REFUSED, reason });
 
 export const MOCK_TRASH_NOT_FOUND = mockTrashRefusal(

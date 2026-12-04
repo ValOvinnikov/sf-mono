@@ -14,11 +14,13 @@ type TMoreActionsMenuProps = IWithChildren &
   IWithClassName & {
     label: string;
     isInBar?: boolean;
+    triggerId?: string;
   };
 
 export const MoreActionsMenu = ({
   label,
   isInBar,
+  triggerId,
   children,
   className,
 }: TMoreActionsMenuProps) => {
@@ -32,7 +34,7 @@ export const MoreActionsMenu = ({
         icon={isInBar ? ICONS.MORE_VERTICAL : ICONS.MORE}
         isTooltipEndAligned={true}
         isInBar={isInBar}
-        control={<Menu.Trigger />}
+        control={<Menu.Trigger id={triggerId} />}
         className={className}
       />
       <Menu.Portal>

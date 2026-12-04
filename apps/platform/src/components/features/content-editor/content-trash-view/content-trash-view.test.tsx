@@ -94,6 +94,14 @@ describe(`<${ContentTrashView.name}/>`, () => {
       expect(count).toBeVisible();
     });
 
+    it('words how long an item is kept on its own for the phone row', () => {
+      const keptFor = screen.getByText(
+        t('phoneKeptFor', { days: MOCK_TRASH_DAYS_LEFT }),
+      );
+
+      expect(keptFor).toBeInTheDocument();
+    });
+
     it('restores an item and refreshes the list', async () => {
       const restore = screen.getByRole('button', { name: RESTORE });
 

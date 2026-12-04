@@ -148,6 +148,8 @@ rest of epic #8390.
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
+  The editor's badge reads the same: `loadContentEditorDocument` reads the
+  published copy's `publishedAt` with the row and hands it to the form.
 - A post's Topic is its topic's title (from the draft, else the published
   copy), read by one more `listContentDocumentRows` call over `blog_topic`;
   "None yet" in `platform-muted` when it has none. The extra row values a
@@ -194,6 +196,8 @@ rest of epic #8390.
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
 - Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
+- Below 768px a row's title link and the "Trash ({count})" link take a 44px
+  tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
 ## Trash
 
@@ -202,7 +206,11 @@ rest of epic #8390.
   trash ("Moved to Trash."); from the editor it returns to the list, keeping
   its filters. A permanent type (`isPermanentContentType`: Site details, the
   Home page and other one-per-language pages) offers no Delete, and a
-  read-only editor shows no menu.
+  read-only editor shows no menu. `moveContentDocumentToTrashAction`,
+  `duplicateContentDocumentAction` and `createContentDocumentAction` refuse a
+  permanent type with `REFUSED` `PERMANENT` (`documentTypeRefusal`,
+  `content-document-action-input.ts`), for every role.
+- A document still in use is not deleted: see "A document in use" below.
 - Moving a published document to the trash revalidates the site as a
   `delete`; restoring one revalidates it as a `create`. A draft touches no
   reader.
@@ -215,10 +223,14 @@ rest of epic #8390.
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
   ("By {name}", the account's email address when it has no name, over how long
   ago it was deleted, "2 days ago") and Kept
-  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
-  manage, Delete forever, each named with the row's title for a screen reader; the card header shows the item count beside Empty trash, which carries the
-  `TRASH` icon. Both delete
+  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
+  When its card is narrower than 768px a row takes the shared phone row: the
+  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}", the
+  time again relative) and "Kept {n} more days" on one wrapped line, with
+  Restore and Delete forever on a line of their own below. Each row offers
+  Restore and, for a viewer who can manage, Delete forever, each named with the
+  row's title for a screen reader; the card header shows the item count beside
+  Empty trash, which carries the `TRASH` icon. Both delete
   actions confirm first and say they cannot be undone.
 - `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
   take the item's kind and id; an unknown kind is a not-found refusal.
@@ -234,6 +246,48 @@ rest of epic #8390.
   actions, and the four actions in `server/content/` refuse it.
 - The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
   with the worker's sweep below.
+
+### A document in use
+
+Delete and Unpublish are refused, before anything is written, while another
+document still links to the one being removed.
+
+- `findDocumentInUse` (`server/content/document-in-use/`) takes the referrers
+  from `listContentDocumentUses` — both copies for a delete, the published copy
+  only for an unpublish; it already leaves out the trash, the document itself
+  and `translation.metadata`. A section (a module, one of the Pages editor's
+  `inPlaceTypes`) is never a place itself: it counts only while its own
+  reference is strong and a live document that holds sections uses it — a page
+  or a post, published for an unpublish — directly or through a page's
+  template; the place is that document, at its sections field or its template.
+  A section on a trashed document, or on none, does not hold the document. The
+  copies are read with `getContentDocuments`, one query per copy for the
+  referrers and one for the documents holding their sections, and
+  `strongReferencePaths` walks their JSON for the reference; a weak reference
+  (`_weak: true`) never counts. Each place carries the
+  referrer's id, type, section, preview title, the field's catalogue key and
+  its path (`revealedFieldPath`, so a link inside rich text names the
+  rich-text field).
+- `moveContentDocumentToTrashAction` and `unpublishContentAction` (through
+  `runContentRevert`'s `inUseAction`) refuse with `REFUSED` `IN_USE` and the
+  places (`documentInUseRefusal`). The check and the write are separate
+  statements; a reference added between them leaves a dangling reference,
+  which the site treats as a missing document.
+- `DocumentInUseDialog` (`content-editor/document-in-use-dialog/`,
+  `AlertDialogShell`) opens on `IN_USE` from the row menu's Delete, More
+  actions' Delete and Unpublish, instead of a toast: "“{title}” is still
+  linked", "Remove these links first, then delete it." (or "…then unpublish
+  it."), a bordered list of places, and "Close". A bottom sheet below `md`.
+  Each place is a `TextLink` "{where} · {field}": `{where}` is the preview
+  title, the type's name for a singleton, or "Untitled {type}"; `{field}` the
+  field's catalogue label. The link opens that document's editor with
+  `?field=<path>` (`contentFieldHref`); `useRevealTarget` reveals the field
+  whenever the parameter appears, the same document included, then drops it
+  from the address so a reload does not reveal it again. Following a link
+  closes the dialog and leaves focus to the reveal; Close or Escape returns
+  focus to the More actions button that opened it. A place whose document has
+  no editor yet (the menu, until Navigation exists) is plain text. Copy is
+  `contentEditor.inUse`.
 
 ## Pages
 
@@ -390,7 +444,8 @@ and Publish as the standard view, laid out in two columns.
   "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
-  `ContentDocumentCard`: Publishing (publish date, address, featured),
+  `ContentDocumentCard`: Publishing (publish date, address, featured; its
+  scheduling hints are under [Scheduling a post](#scheduling-a-post)),
   Organise (author, topic, tags, cover image), the Summary card, the
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
   Send emails; `docs/features/newsletter.md`), then SEO and social sharing
@@ -641,8 +696,9 @@ it calls, defaulting to the form's `publishContent`, so an editor that
 publishes a document together with others can pass its own.
 
 - With nothing to publish (a Published document with nothing unsaved) it
-  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site or
-  an automatic redirect it is `isAriaDisabled` and described by that
+  keeps its "Publish" label, is `isAriaDisabled` and is described by a muted
+  "Nothing to publish" beside it, in the header and the phone publish bar; on
+  an archived site or an automatic redirect it is `isAriaDisabled` and described by that
   read-only notice.
 - Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
   holds autosave, flushes the pending save, shows "Publishing…", then calls
@@ -667,7 +723,10 @@ publishes a document together with others can pass its own.
   `READ_ONLY` show "Couldn't publish. Try again." and are logged as
   `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
-  the save status clears; the next save shows Changed.
+  the save status clears; the next save shows Changed. A document whose
+  publish date is ahead reads "Schedule" and "Scheduling…" instead, and
+  success shows "Scheduled for {date}." and the Scheduled badge ([Scheduling
+  a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
   {field}" over its message on `platform-bad-weak`, with "Back to editing".
@@ -683,6 +742,40 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+
+### Scheduling a post
+
+A type with a publish date (`PUBLISH_DATE_FIELD_BY_TYPE`, a post's
+`publishedAt`) can be published for later; `usePublishDate`
+(`content-editor/publish-date/`) reads the draft's date, whether it is ahead of
+now (compared at render and re-rendered each minute by `useRelativeTimeTick`),
+and formats a date as day, month and time in the person's locale and time
+zone.
+
+- Pressing Publish with the date empty first writes the current time to the
+  form (`writeFieldValueNow`) and hands that document to `publishHeld`, so the
+  flushed save carries it and the post goes live dated the moment it was
+  published. A publish that does not succeed (refused, invalid, a failed flush
+  or changed elsewhere) clears that date again, so a later publish is dated
+  then (`usePublishDateStamp`).
+- With the draft's date ahead, Publish reads "Schedule" ("Scheduling…" while
+  pending) in the header and the phone publish bar; success shows
+  `toast.success` "Scheduled for {date}." and the badge turns "Scheduled ·
+  {date}". A Scheduled document with nothing unsaved reads "Nothing to
+  publish", as a Published one does.
+- The Publishing card's publish date adds "Leave empty to use the moment you
+  publish." to its hint when empty and "In the future, so it publishes then."
+  when ahead. Under a date ahead an `XS` ghost "Publish now instead" sets it
+  to the current time and moves focus to the date; under a Changed post whose
+  published copy is still ahead, "Goes live {date}." (`publish-date-follow-up/`,
+  rendered inside the field's block through `ContentDocumentCard`'s
+  `afterField`).
+- The header badge re-derives Scheduled each minute, so a post left open past
+  its date reads Published without a reload (`useDocumentStatusNow`).
+- A date that has passed shows Publish, Published and none of these hints.
+- The site, the scheduled-post purge and the newsletter follow the published
+  date ([posts](./posts.md)); moving the date and scheduling again starts a
+  run for the new time, and the old run ends on finding the date changed.
 
 ### Unpublishing and discarding
 
@@ -701,6 +794,13 @@ editor (an archived site, an automatic redirect) shows none.
   stop seeing it now. It stays here as a draft.", and "Discard your changes to
   “{title}”?" / "It goes back to what readers see now. This can't be undone."
   Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- For a document whose published copy is dated ahead (Scheduled, or Changed
+  while still waiting) Unpublish reads "Cancel schedule" and confirms with
+  "Cancel the schedule for “{title}”?" / "It won't go live on {date}. It stays
+  here as a draft."; success shows "Schedule cancelled.", failure "Couldn't
+  cancel the schedule. Try again." (`revertCopyKey`,
+  `contentEditor.revert.CANCEL_SCHEDULE`). It is the same unpublish, so the
+  post never goes live and no newsletter is sent.
 - Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
   pending automatic save, waits for one in flight, and calls the action at the
   revision the editor read.
@@ -709,7 +809,8 @@ editor (an archived site, an automatic redirect) shows none.
   it admits through `admitContentRevisionAction` and `findSectionDocument`
   (`admit-content-revision-action.ts`): they re-check the editor, refuse an
   archived site and a document outside the section (`NOT_FOUND`); it also refuses,
-  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
+  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`) and a document a
+  published copy still links to (`IN_USE`, "A document in use" above), then call
   `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
   Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
   `CHANGED_ELSEWHERE` carries the last save and opens the "changed elsewhere"
@@ -857,16 +958,41 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the aside and the cookie list. The aside (`inserts/aside/`,
+  holds the code block, the aside, the cookie list and the expandable
+  section. The code block
+  (`inserts/code/`, `ICONS.CODE`, "With a language and filename") stores the
+  generated `Code` shape. Its form opens on Language (the languages the
+  Studio's code input offers, `CODE_LANGUAGE`, named by
+  `contentModel.code.fields.language.options`; no language shows as Plain
+  text, as in the Studio), with Filename beside it from `md` and stacked
+  below; then Code, in `font-platform-mono` on `platform-surface-2`, keeping
+  every space, tab and blank line and scrolling sideways; then Lines to
+  highlight ("For example 3, 5–7"), read and written as the stored line
+  numbers (`3, 5–7` is `[3, 5, 6, 7]`), an unreadable entry showing "Enter
+  line numbers, like 3, 5–7." under the field and leaving the stored lines
+  as they were. Filename and Code are drawn by `renderField`; Language and
+  Lines to highlight read the stored `member` and write through `setField`,
+  which goes through the same `ContentFieldWriteContext`. An emptied value is
+  unset, not stored empty. Closed, it reads "{filename} · {language}" when
+  both are set, otherwise its first line of code. The aside (`inserts/aside/`,
   `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
   no kind chosen; its form is Kind (the six aside kinds, named by the
   catalogue's `contentModel.aside.fields.kind.options`, which repeat the
   site's names) and Text (a nested paragraph-text field: bold, italic,
-  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path, its writes sent through the editor rather than the form by the `ContentFieldWriteContext` around the form, so an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path; the `ContentFieldWriteContext` around the form sends its writes to the editor as well as to the form at once, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
   `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
   (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
   `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
-  sets, filled in automatically."; the site renders both as before. Where
+  sets, filled in automatically.". The expandable section
+  (`inserts/expandable-section/`, `ICONS.UNFOLD`, "Hidden until a reader
+  opens it") stores an `ExpandableSection` with no title or content; its
+  form is Title (a text input) and Content (a nested expandable-section-text
+  field with its own toolbar and insert menu: paragraphs, Heading 4, quotes,
+  both lists, the seven marks and links, and the inserts the registry holds
+  among image, code block, aside and cookie list — never another expandable
+  section or a table). Its blocks are cards inside the section's form, moved,
+  opened and removed as in the article. Its summary is its title, or
+  "Untitled section". The site renders all three as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -899,8 +1025,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
   shows its summary and no actions. A member with no registry entry (image,
-  code block, expandable
-  section and table today) stays a locked card naming its kind with "You can
+  image and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.

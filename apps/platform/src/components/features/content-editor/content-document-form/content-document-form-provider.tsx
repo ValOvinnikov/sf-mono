@@ -5,7 +5,6 @@ import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { type TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
-import { writeContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
@@ -19,7 +18,7 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 
 import { DraftLeaveProtection } from './components/draft-leave-protection/draft-leave-protection';
 import type {
@@ -29,6 +28,7 @@ import type {
 } from './content-document-form-types';
 import { DraftSaveGroupContext } from './draft-save-group';
 import { useDocumentStatus } from './use-document-status';
+import { useDocumentWrites } from './use-document-writes';
 import { useDraftAutosave } from './use-draft-autosave';
 import { useDraftSaveGroup } from './use-draft-save-group';
 import { useLeftFields } from './use-left-fields';
@@ -43,6 +43,10 @@ type TContentDocumentFormContext = ReturnType<typeof useReferencedDocuments> & {
   problems: readonly TContentProblem[];
   readOnlyNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
+  writeFieldValueNow: (
+    steps: readonly TContentValueStep[],
+    value: unknown,
+  ) => TContentDocument;
   isFieldLeft: (path: TContentPath) => boolean;
   markFieldLeft: (path: TContentPath) => void;
   revealProblemsUnder: (path: TContentPath) => void;
@@ -51,9 +55,10 @@ type TContentDocumentFormContext = ReturnType<typeof useReferencedDocuments> & {
   endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
   status: TContentEditorDocument['status'];
+  publishedAt: TMaybeUndefined<Date>;
   publishCount: number;
   publishContent: TMaybeUndefined<TPublishContent>;
-  markPublished: () => void;
+  markPublished: (publishedAt?: Date) => void;
   markChanged: () => void;
   markUnpublished: () => void;
 };
@@ -71,7 +76,7 @@ type TContentDocumentFormProviderProps = IWithChildren & {
 };
 
 export const ContentDocumentFormProvider = ({
-  loaded: { document: initialDocument, revision, status: loadedStatus },
+  loaded,
   actions: { saveDraft, publishContent },
   context,
   references: initialReferences,
@@ -79,7 +84,8 @@ export const ContentDocumentFormProvider = ({
   readOnlyNoticeId,
   children,
 }: TContentDocumentFormProviderProps) => {
-  const [document, setDocument] = useState(initialDocument);
+  const { document: initialDocument, revision } = loaded;
+  const { document, write, writeNow } = useDocumentWrites(initialDocument);
   const { references, rememberReferences } =
     useReferencedDocuments(initialReferences);
   const language = context.defaultLanguage;
@@ -92,7 +98,7 @@ export const ContentDocumentFormProvider = ({
   const pageTitle = useContentDocumentTitle(document, language);
   const leftFields = useLeftFields(draftSave.saveNow);
   const reveal = useRevealTarget(document);
-  const documentStatus = useDocumentStatus(loadedStatus, draftSave);
+  const documentStatus = useDocumentStatus(loaded, draftSave);
   const { group, isRoot } = useDraftSaveGroup({
     draftSave,
     document,
@@ -113,16 +119,10 @@ export const ContentDocumentFormProvider = ({
     problems,
     readOnlyNoticeId,
     setFieldValue: (steps, fieldValue) => {
-      setDocument(
-        (current) =>
-          ({
-            ...writeContentValueAt(current, steps, fieldValue),
-            _id: current._id,
-            _type: current._type,
-          }) satisfies TContentDocument,
-      );
+      write(steps, fieldValue);
       draftSave.noteChange();
     },
+    writeFieldValueNow: writeNow,
     ...leftFields,
     ...reveal,
     draftSave,

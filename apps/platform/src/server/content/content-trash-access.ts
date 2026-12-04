@@ -9,6 +9,7 @@ import {
 } from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
+import type { TDocumentInUsePlace } from '@platform/server/content/document-in-use/document-in-use-places';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -19,9 +20,21 @@ import { isOneOf } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { values } from 'remeda';
 
+export type TDocumentInUseRefusal = {
+  outcome: typeof ACTION_OUTCOME.REFUSED;
+  reason: typeof CONTENT_TRASH_REFUSAL.IN_USE;
+  places: TDocumentInUsePlace[];
+};
+
+export type TPlainTrashRefusal = Exclude<
+  TContentTrashRefusal,
+  TDocumentInUseRefusal['reason']
+>;
+
 export type TContentTrashResult =
   | TOutcome<typeof ACTION_OUTCOME.SUCCESS>
-  | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TContentTrashRefusal }
+  | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TPlainTrashRefusal }
+  | TDocumentInUseRefusal
   | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
 
 type TContentTrashAccess =
@@ -34,7 +47,7 @@ type TContentTrashWrite = {
   write: () => Promise<TContentTrashResult>;
 };
 
-const refused = (reason: TContentTrashRefusal): TContentTrashAccess => ({
+const refused = (reason: TPlainTrashRefusal): TContentTrashAccess => ({
   isAdmitted: false,
   refusal: refusedOutcome(reason),
 });
@@ -43,8 +56,16 @@ export const contentTrashSuccess = (): TContentTrashResult =>
   toOutcome(ACTION_OUTCOME.SUCCESS);
 
 export const contentTrashRefusal = (
-  reason: TContentTrashRefusal,
+  reason: TPlainTrashRefusal,
 ): TContentTrashResult => refusedOutcome(reason);
+
+export const documentInUseRefusal = (
+  places: TDocumentInUsePlace[],
+): TDocumentInUseRefusal => ({
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason: CONTENT_TRASH_REFUSAL.IN_USE,
+  places,
+});
 
 export const isContentTrashItemKind = (
   kind: unknown,

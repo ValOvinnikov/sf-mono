@@ -3232,12 +3232,15 @@
     },
     "publish": {
       "publishAction": "Publish",
+      "scheduleAction": "Schedule",
       "publishing": "Publishing…",
+      "scheduling": "Scheduling…",
       "nothingToPublish": "Nothing to publish",
       "problemsTitle": "Fix {count, plural, one {# thing} other {# things}} before publishing",
       "problemLink": "{card} · {field}",
       "backToEditing": "Back to editing",
       "publishedToast": "Published.",
+      "scheduledToast": "Scheduled for {date}.",
       "failed": "Couldn’t publish. Try again."
     },
     "changedElsewhere": {
@@ -3398,6 +3401,12 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "code": {
+            "name": "Code block",
+            "hint": "With a language and filename",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Enter line numbers, like 3, 5–7."
+          },
           "aside": {
             "name": "Aside",
             "hint": "A note set apart from the text",
@@ -3407,6 +3416,11 @@
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
+          },
+          "expandableSection": {
+            "name": "Expandable section",
+            "hint": "Hidden until a reader opens it",
+            "summary": "Untitled section"
           }
         }
       }
@@ -3427,6 +3441,14 @@
         "done": "Unpublished.",
         "failed": "Couldn’t unpublish. Try again."
       },
+      "CANCEL_SCHEDULE": {
+        "action": "Cancel schedule",
+        "pending": "Cancelling…",
+        "title": "Cancel the schedule for “{title}”?",
+        "description": "It won’t go live on {date}. It stays here as a draft.",
+        "done": "Schedule cancelled.",
+        "failed": "Couldn’t cancel the schedule. Try again."
+      },
       "DISCARD": {
         "action": "Discard changes",
         "pending": "Discarding…",
@@ -3438,6 +3460,15 @@
       }
     },
     "openPreview": "Open preview",
+    "inUse": {
+      "title": "“{title}” is still linked",
+      "description": {
+        "DELETE": "Remove these links first, then delete it.",
+        "UNPUBLISH": "Remove these links first, then unpublish it."
+      },
+      "place": "{where} · {field}",
+      "close": "Close"
+    },
     "imageField": {
       "choose": "Choose",
       "replace": "Replace",
@@ -3496,7 +3527,8 @@
     "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
-      "ARCHIVED": "This site is archived, so nothing can be added."
+      "ARCHIVED": "This site is archived, so nothing can be added.",
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -3554,6 +3586,9 @@
     "columnActions": "Actions",
     "deletedBy": "By {name}",
     "keptFor": "{days, plural, one {# more day} other {# more days}}",
+    "phoneDeleted": "Deleted {time}",
+    "phoneDeletedBy": "Deleted by {name}, {time}",
+    "phoneKeptFor": "Kept {days, plural, one {# more day} other {# more days}}",
     "restore": "Restore",
     "restoreItem": "Restore {title}",
     "restoring": "Restoring…",
@@ -3988,7 +4023,48 @@
       "title": "Image"
     },
     "code": {
-      "title": "Code block"
+      "title": "Code block",
+      "fields": {
+        "language": {
+          "label": "Language",
+          "options": {
+            "batchfile": "Batch file",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Plain text",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Filename"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Lines to highlight",
+          "help": "For example 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Aside",
@@ -4015,7 +4091,17 @@
       "title": "Cookie list"
     },
     "expandableSection": {
-      "title": "Expandable section"
+      "title": "Expandable section",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A short heading naming what the section holds — readers see it before they open the section."
+        },
+        "body": {
+          "label": "Content",
+          "help": "The detail readers see once they open the section."
+        }
+      }
     },
     "table": {
       "title": "Table"
@@ -6716,6 +6802,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Preview",
     "publishing": "Publishing",
+    "publishDate": {
+      "empty": "Leave empty to use the moment you publish.",
+      "ahead": "In the future, so it publishes then.",
+      "publishNow": "Publish now instead",
+      "goesLive": "Goes live {date}."
+    },
     "organise": "Organise",
     "searchAndSharing": "SEO and social sharing",
     "layout": "Layout",
@@ -6809,7 +6901,15 @@
     "confirmTitle": "Email this post to {count, plural, one {# subscriber} other {# subscribers}}?",
     "confirmBody": "This uses {count, number} of the {left, number} emails left this month. It sends once and can’t be sent again.",
     "startedToast": "Sending to {count, plural, one {# subscriber} other {# subscribers}}.",
-    "refusedToast": "This post can’t be sent right now."
+    "refusedToast": "This post can’t be sent right now.",
+    "test": {
+      "send": "Send a test to me",
+      "sending": "Sending…",
+      "needsTitleAndAddress": "Give the post a title and an address first.",
+      "sentToast": "Test sent to {email} — only you got it.",
+      "rateLimitedToast": "You've sent the most tests for now. Try again at {time}.",
+      "failedToast": "The test couldn't be sent. Try again in a minute."
+    }
   },
   "inPlaceDocument": {
     "loading": "Opening…",

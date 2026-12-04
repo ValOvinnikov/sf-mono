@@ -11,6 +11,7 @@ import { isContentDocumentSection } from '@platform/utils/content-editor-section
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
 import { isPermanentContentType } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isOneOf } from '@shinefold/utils/primitives';
 
 export type TNewContentDocumentResult =
@@ -57,7 +58,13 @@ export const admitContentDocumentAction = async (
   };
 };
 
-export const isNewDocumentType = (
+export const documentTypeRefusal = (
   types: readonly string[],
-  type: string,
-): boolean => isOneOf(types, type) && !isPermanentContentType(type);
+  type: TMaybeUndefined<string>,
+): TMaybeUndefined<TContentDocumentRefusal> => {
+  if (!type || !isOneOf(types, type)) return CONTENT_DOCUMENT_REFUSAL.NOT_FOUND;
+
+  return isPermanentContentType(type)
+    ? CONTENT_DOCUMENT_REFUSAL.PERMANENT
+    : undefined;
+};

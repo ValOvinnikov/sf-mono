@@ -12,23 +12,28 @@ import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import {
   CONTENT_REVERT_ICON,
   type TContentRevert,
+  type TContentRevertCopy,
 } from '@platform/constants/content-revert';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 type TDocumentActionsMenuProps = {
   label: string;
+  triggerId: string;
   deletion?: TContentDeletion;
   reverts: readonly TContentRevert[];
   duplicate?: TDocumentDuplicate;
+  copyKeyOf: (revert: TContentRevert) => TContentRevertCopy;
   onChoose: (revert: TContentRevert) => void;
 };
 
 export const DocumentActionsMenu = ({
   label,
+  triggerId,
   deletion,
   reverts,
   duplicate,
+  copyKeyOf,
   onChoose,
 }: TDocumentActionsMenuProps) => {
   const t = useTranslations('contentEditor.revert');
@@ -38,6 +43,7 @@ export const DocumentActionsMenu = ({
   return (
     <ContentActionsMenu
       label={label}
+      triggerId={triggerId}
       deletion={deletion}
       duplicate={duplicate}
       isInBar={true}
@@ -52,7 +58,7 @@ export const DocumentActionsMenu = ({
                 requestOpenChange(true);
               }}
             >
-              {t(`${revert}.action`)}
+              {t(`${copyKeyOf(revert)}.action`)}
             </IconMenuItem>
           ))}
           {hasLength(reverts) && (duplicate || deletion) && (

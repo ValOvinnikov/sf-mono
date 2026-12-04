@@ -91,7 +91,7 @@ export const ContentListTable = ({
         />
       </DataTableShell.Toolbar>
       <DataTableShell.Footer>
-        <TextLink href={trash.href} icon={ICONS.TRASH}>
+        <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
           {t('trashLink', { count: trash.count })}
         </TextLink>
         {totalPages > 1 && (

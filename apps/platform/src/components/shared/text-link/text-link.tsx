@@ -11,10 +11,22 @@ import { textLinkIconVariants, textLinkVariants } from './text-link-variants';
 export type TTextLinkProps = IWithChildren & {
   href: string;
   icon?: TRegisteredIconName;
+  hasPhoneTapArea?: boolean;
+  onNavigate?: () => void;
 };
 
-export const TextLink = ({ href, icon, children }: TTextLinkProps) => (
-  <Link href={href} className={textLinkVariants()}>
+export const TextLink = ({
+  href,
+  icon,
+  hasPhoneTapArea = false,
+  children,
+  onNavigate,
+}: TTextLinkProps) => (
+  <Link
+    href={href}
+    className={textLinkVariants({ hasPhoneTapArea })}
+    onNavigate={onNavigate}
+  >
     {icon && (
       <Icon
         name={icon}

@@ -22,7 +22,7 @@ import {
   isString,
 } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useContext } from 'react';
+import { type ReactNode, useContext } from 'react';
 import { isDefined } from 'remeda';
 
 import { ContentFieldWriteContext } from './content-field-write-context';
@@ -35,6 +35,7 @@ export type TContentFieldProps = {
   notes?: Readonly<Record<string, string>>;
   lockReason?: TMaybeUndefined<string>;
   titleId?: string;
+  after?: ReactNode;
 };
 
 export const ContentField = ({
@@ -45,6 +46,7 @@ export const ContentField = ({
   notes,
   lockReason: callerLockReason,
   titleId,
+  after,
 }: TContentFieldProps) => {
   const state = useContentField(path);
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
@@ -112,7 +114,10 @@ export const ContentField = ({
         path={path}
         field={valueField}
         value={value}
-        onChange={write ? (value) => write(path, value) : setValue}
+        onChange={(next) => {
+          setValue(next);
+          write?.(path, next);
+        }}
         copy={{
           ...copy,
           hint: fieldHint,
@@ -131,6 +136,7 @@ export const ContentField = ({
             : undefined
         }
       />
+      {after}
     </div>
   );
 };

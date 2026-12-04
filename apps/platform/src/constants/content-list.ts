@@ -44,6 +44,7 @@ export const CONTENT_LIST_SEARCH_INPUT_ID = 'content-list-search-input';
 export const CONTENT_DOCUMENT_REFUSAL = {
   NOT_FOUND: TENANT_REFUSAL.NOT_FOUND,
   ARCHIVED: TENANT_REFUSAL.ARCHIVED,
+  PERMANENT: 'PERMANENT',
 } as const;
 
 export type TContentDocumentRefusal = TValueOf<typeof CONTENT_DOCUMENT_REFUSAL>;

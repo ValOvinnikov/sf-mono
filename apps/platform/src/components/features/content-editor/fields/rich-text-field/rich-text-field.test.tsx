@@ -37,6 +37,7 @@ import {
   RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
+  BODY_FIELD,
   findContentType,
   type TRichTextShape,
 } from '@shinefold/config/content-model';
@@ -89,14 +90,14 @@ const BIO_SHAPE = fieldShape(PERSON_TYPE, 'bio');
 const ANSWER_SHAPE = fieldShape('block_faq', 'answer');
 const HEADING_SHAPE = fieldShape('moduleHeadingBlock', POST_FIELD.HEADING);
 const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
-const ARTICLE_SHAPE = fieldShape('module_content', 'body');
+const ARTICLE_SHAPE = fieldShape('module_content', BODY_FIELD);
 const SECTION_SHAPE = fieldShape(
   PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
-  'body',
+  BODY_FIELD,
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
-const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
+const { COOKIE_LIST, CODE } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => mockBlockObject(COOKIE_LIST);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
@@ -144,10 +145,6 @@ const toolbarButtonNames = () =>
 
 describe(`<${RichTextField.name}/>`, () => {
   beforeEach(() => {
-    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [],
-    });
     vi.mocked(listSavedLinksAction).mockResolvedValue({
       isLoaded: true,
       links: [],
@@ -507,7 +504,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
 
-        expect(option).toHaveTextContent(insertCopy.kinds.aside.name);
+        expect(option).toHaveTextContent(insertCopy.kinds.code.name);
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -519,17 +516,24 @@ describe(`<${RichTextField.name}/>`, () => {
 
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
+        const options = within(listbox).getAllByRole('option');
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
+        expect(status).toHaveTextContent(
+          tInsert('matches', { count: options.length }),
+        );
       });
 
-      it('inserts the selected option in place of the / on Enter', async () => {
-        await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+      describe('on Enter', () => {
+        beforeEach(async () => {
+          await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+        });
 
-        await waitFor(() => {
-          expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE }),
-          ]);
+        it('inserts the selected option in place of the /', async () => {
+          await waitFor(() => {
+            expect(onChange).toHaveBeenLastCalledWith([
+              expect.objectContaining({ _type: CODE }),
+            ]);
+          });
         });
       });
 
@@ -868,21 +872,15 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {
-    const codeShape: TRichTextShape = {
+    const imageShape: TRichTextShape = {
       ...BIO_SHAPE,
-      embeds: [PORTABLE_TEXT_BLOCK_TYPE.CODE],
+      embeds: [PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE],
     };
     setup({
-      shape: codeShape,
-      value: [
-        {
-          _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
-          _key: faker.string.alphanumeric(8),
-          code: faker.lorem.word(),
-        },
-      ],
+      shape: imageShape,
+      value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE)],
     });
-    const kind = await screen.findByText(messages.contentModel.code.title);
+    const kind = await screen.findByText(messages.contentModel.bodyImage.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);
 
     expect(kind).toBeVisible();

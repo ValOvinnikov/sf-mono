@@ -6,6 +6,7 @@ import {
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { mockRevertContent } from '@platform/testing/content-editor/action-fixtures';
+import { mockDocumentInUseRefusal } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   mockChangedElsewhere,
@@ -15,16 +16,20 @@ import {
   mockLoadContentDraft,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
+  MOCK_BEFORE_SCHEDULED_AT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
+  MOCK_SCHEDULED_AT,
   mockLinkDocument,
   mockSiteDetailsDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_CONTENT_LIST_PATH } from '@platform/testing/content-editor/list-fixtures';
+import { formatMockPublishDate } from '@platform/testing/content-editor/publish-date-fixtures';
 import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import type { TContentDocument, TMaybeNull } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -33,12 +38,15 @@ import { MoreActions } from './more-actions';
 
 vi.mock('@platform/i18n/base-navigation');
 
-const { UNPUBLISH, DISCARD } = messages.contentEditor.revert;
+const { UNPUBLISH, DISCARD, CANCEL_SCHEDULE } = messages.contentEditor.revert;
+const tRevert = makeEnTranslator('contentEditor.revert');
 const STATUS = messages.contentEditor.status;
+const tInUse = makeEnTranslator('contentEditor.inUse');
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const UNPUBLISH_NAME = { name: UNPUBLISH.action };
 const DISCARD_NAME = { name: DISCARD.action };
 const DUPLICATE = messages.contentList.duplicateAction;
+const CANCEL_SCHEDULE_NAME = { name: CANCEL_SCHEDULE.action };
 const MOCK_READER_DOCUMENT = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
@@ -53,10 +61,17 @@ describe(`<${MoreActions.name}/>`, () => {
   const setup = (
     status: TContentDocumentStatus,
     document: TContentDocument = mockLinkDocument(),
-    duplicate?: TDocumentDuplicate,
+    {
+      duplicate,
+      publishedAt,
+    }: { duplicate?: TDocumentDuplicate; publishedAt?: Date } = {},
   ) =>
     renderView({
-      loaded: { document, revision: MOCK_CONTENT_REVISION, status },
+      loaded: mockContentEditorDocument({
+        document,
+        status,
+        ...(publishedAt && { publishedAt }),
+      }),
       actions: {
         ...MOCK_VIEW_PROPS.actions,
         loadDraft,
@@ -85,6 +100,14 @@ describe(`<${MoreActions.name}/>`, () => {
     const dialog = await choose(itemName);
     const confirmButton = within(dialog).getByRole('button', itemName);
     await user.click(confirmButton);
+  };
+
+  const unpublishWith = async (
+    result: Awaited<ReturnType<typeof unpublish>>,
+  ) => {
+    unpublish.mockResolvedValueOnce(result);
+    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+    await confirm(UNPUBLISH_NAME);
   };
 
   beforeEach(() => {
@@ -137,7 +160,9 @@ describe(`<${MoreActions.name}/>`, () => {
     });
 
     it('offers Duplicate below a separator after the reverts', async () => {
-      setup(CONTENT_DOCUMENT_STATUS.PUBLISHED, mockLinkDocument(), duplicate);
+      setup(CONTENT_DOCUMENT_STATUS.PUBLISHED, mockLinkDocument(), {
+        duplicate,
+      });
 
       const offered = await openMenu();
       const menu = within(screen.getByRole('menu'));
@@ -158,7 +183,7 @@ describe(`<${MoreActions.name}/>`, () => {
       let offered: TMaybeNull<string>[];
 
       beforeEach(async () => {
-        setup(CONTENT_DOCUMENT_STATUS.DRAFT, mockLinkDocument(), duplicate);
+        setup(CONTENT_DOCUMENT_STATUS.DRAFT, mockLinkDocument(), { duplicate });
         offered = await openMenu();
       });
 
@@ -176,11 +201,9 @@ describe(`<${MoreActions.name}/>`, () => {
     });
 
     it('leaves Duplicate out for a document that exists once', async () => {
-      setup(
-        CONTENT_DOCUMENT_STATUS.CHANGED,
-        mockSiteDetailsDocument(),
+      setup(CONTENT_DOCUMENT_STATUS.CHANGED, mockSiteDetailsDocument(), {
         duplicate,
-      );
+      });
 
       const offered = await openMenu();
 
@@ -191,7 +214,7 @@ describe(`<${MoreActions.name}/>`, () => {
       setup(
         CONTENT_DOCUMENT_STATUS.PUBLISHED,
         mockAutomaticRedirectDocument(),
-        duplicate,
+        { duplicate },
       );
       const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
 
@@ -268,10 +291,7 @@ describe(`<${MoreActions.name}/>`, () => {
   });
 
   it('opens the changed elsewhere dialog when someone saved first', async () => {
-    unpublish.mockResolvedValueOnce(mockChangedElsewhere());
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
-
-    await confirm(UNPUBLISH_NAME);
+    await unpublishWith(mockChangedElsewhere());
     const notice = await screen.findByText(
       messages.contentEditor.changedElsewhere.description,
     );
@@ -279,13 +299,94 @@ describe(`<${MoreActions.name}/>`, () => {
     expect(notice).toBeVisible();
   });
 
-  it('says it couldn’t unpublish when the request fails', async () => {
-    unpublish.mockResolvedValueOnce({ outcome: ACTION_OUTCOME.SERVER_ERROR });
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+  it('lists where a published document still links to it and keeps it published', async () => {
+    await unpublishWith(mockDocumentInUseRefusal());
+    const stillLinked = await screen.findByRole('alertdialog', {
+      name: tInUse('title', { title: MOCK_LINK_TITLE }),
+    });
 
-    await confirm(UNPUBLISH_NAME);
+    expect(stillLinked).toHaveAccessibleDescription(
+      tInUse('description.UNPUBLISH'),
+    );
+    const failure = screen.queryByText(UNPUBLISH.failed);
+
+    expect(failure).not.toBeInTheDocument();
+  });
+
+  it('says it couldn’t unpublish when the request fails', async () => {
+    await unpublishWith({ outcome: ACTION_OUTCOME.SERVER_ERROR });
     const toast = await screen.findByText(UNPUBLISH.failed);
 
     expect(toast).toBeVisible();
+  });
+
+  describe('a document published for a later date', () => {
+    const setupScheduled = (status: TContentDocumentStatus) =>
+      setup(status, mockLinkDocument(), {
+        publishedAt: MOCK_SCHEDULED_AT,
+      });
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'], now: MOCK_BEFORE_SCHEDULED_AT });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      [CONTENT_DOCUMENT_STATUS.SCHEDULED, [CANCEL_SCHEDULE.action]],
+      [
+        CONTENT_DOCUMENT_STATUS.CHANGED,
+        [CANCEL_SCHEDULE.action, DISCARD.action],
+      ],
+    ])('offers Cancel schedule when %s', async (status, items) => {
+      setupScheduled(status);
+
+      const offered = await openMenu();
+
+      expect(offered).toEqual(items);
+    });
+
+    describe('when Scheduled', () => {
+      beforeEach(() => {
+        setupScheduled(CONTENT_DOCUMENT_STATUS.SCHEDULED);
+      });
+
+      it('asks before cancelling, naming it and the date it would go live', async () => {
+        const dialog = await choose(CANCEL_SCHEDULE_NAME);
+
+        expect(dialog).toHaveAccessibleName(
+          tRevert('CANCEL_SCHEDULE.title', { title: MOCK_LINK_TITLE }),
+        );
+        expect(dialog).toHaveAccessibleDescription(
+          tRevert('CANCEL_SCHEDULE.description', {
+            date: formatMockPublishDate(MOCK_SCHEDULED_AT),
+          }),
+        );
+      });
+
+      it('cancels the schedule and shows the Draft badge', async () => {
+        await confirm(CANCEL_SCHEDULE_NAME);
+        const toast = await screen.findByText(CANCEL_SCHEDULE.done);
+        const badge = screen.getByText(STATUS.DRAFT);
+
+        expect(unpublish).toHaveBeenCalledExactlyOnceWith({
+          revision: MOCK_CONTENT_REVISION,
+        });
+        expect(toast).toBeVisible();
+        expect(badge).toBeInTheDocument();
+      });
+
+      it('says the schedule could not be cancelled when the request fails', async () => {
+        unpublish.mockResolvedValueOnce({
+          outcome: ACTION_OUTCOME.SERVER_ERROR,
+        });
+        await confirm(CANCEL_SCHEDULE_NAME);
+        const toast = await screen.findByText(CANCEL_SCHEDULE.failed);
+
+        expect(toast).toBeVisible();
+      });
+    });
   });
 });

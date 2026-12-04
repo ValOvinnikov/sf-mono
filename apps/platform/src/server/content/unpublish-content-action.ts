@@ -1,6 +1,7 @@
 'use server';
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { DOCUMENT_IN_USE_ACTION } from '@platform/constants/content-revert';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { isPermanentContentType } from '@shinefold/config/content-model';
@@ -24,6 +25,7 @@ export const unpublishContentAction = async (
     input,
     failureEvent: CONTENT_EDITOR_LOG.UNPUBLISH_FAILED,
     canRevert: (type) => !isPermanentContentType(type),
+    inUseAction: DOCUMENT_IN_USE_ACTION.UNPUBLISH,
     revert: async (target) => {
       const unpublished =
         await queries.contentDocuments.unpublishContentDocument(

@@ -3232,12 +3232,15 @@
     },
     "publish": {
       "publishAction": "Veröffentlichen",
+      "scheduleAction": "Planen",
       "publishing": "Wird veröffentlicht…",
+      "scheduling": "Wird geplant…",
       "nothingToPublish": "Nichts zu veröffentlichen",
       "problemsTitle": "Vor dem Veröffentlichen {count, plural, one {# Sache} other {# Sachen}} beheben",
       "problemLink": "{card} · {field}",
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
+      "scheduledToast": "Geplant für {date}.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
     },
     "changedElsewhere": {
@@ -3398,6 +3401,12 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "code": {
+            "name": "Codeblock",
+            "hint": "Mit Sprache und Dateiname",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Gib Zeilennummern ein, etwa 3, 5–7."
+          },
           "aside": {
             "name": "Infokasten",
             "hint": "Eine Notiz abseits des Textes",
@@ -3407,6 +3416,11 @@
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
             "summary": "Die Cookies, die deine Website setzt, automatisch ausgefüllt."
+          },
+          "expandableSection": {
+            "name": "Aufklappbarer Abschnitt",
+            "hint": "Verborgen, bis ein Leser ihn öffnet",
+            "summary": "Unbenannter Abschnitt"
           }
         }
       }
@@ -3427,6 +3441,14 @@
         "done": "Veröffentlichung aufgehoben.",
         "failed": "Veröffentlichung konnte nicht aufgehoben werden. Versuche es erneut."
       },
+      "CANCEL_SCHEDULE": {
+        "action": "Planung abbrechen",
+        "pending": "Wird abgebrochen…",
+        "title": "Planung für „{title}“ abbrechen?",
+        "description": "Es geht am {date} nicht online. Es bleibt hier als Entwurf.",
+        "done": "Planung abgebrochen.",
+        "failed": "Planung konnte nicht abgebrochen werden. Versuche es erneut."
+      },
       "DISCARD": {
         "action": "Änderungen verwerfen",
         "pending": "Wird verworfen…",
@@ -3438,6 +3460,15 @@
       }
     },
     "openPreview": "Vorschau öffnen",
+    "inUse": {
+      "title": "„{title}“ ist noch verlinkt",
+      "description": {
+        "DELETE": "Entferne zuerst diese Links und lösche es dann.",
+        "UNPUBLISH": "Entferne zuerst diese Links und hebe dann die Veröffentlichung auf."
+      },
+      "place": "{where} · {field}",
+      "close": "Schließen"
+    },
     "imageField": {
       "choose": "Auswählen",
       "replace": "Ersetzen",
@@ -3496,7 +3527,8 @@
     "startPostFailed": "Der Beitrag konnte nicht angelegt werden. Versuche es erneut.",
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
-      "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden."
+      "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
+      "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden."
     },
     "kinds": {
       "block_faq": "FAQ-Eintrag",
@@ -3554,6 +3586,9 @@
     "columnActions": "Aktionen",
     "deletedBy": "Von {name}",
     "keptFor": "{days, plural, one {noch # Tag} other {noch # Tage}}",
+    "phoneDeleted": "Gelöscht am {time}",
+    "phoneDeletedBy": "Gelöscht von {name}, {time}",
+    "phoneKeptFor": "Aufbewahrt {days, plural, one {noch # Tag} other {noch # Tage}}",
     "restore": "Wiederherstellen",
     "restoreItem": "{title} wiederherstellen",
     "restoring": "Wird wiederhergestellt…",
@@ -3988,7 +4023,48 @@
       "title": "Bild"
     },
     "code": {
-      "title": "Codeblock"
+      "title": "Codeblock",
+      "fields": {
+        "language": {
+          "label": "Sprache",
+          "options": {
+            "batchfile": "Batchdatei",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Nur Text",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Dateiname"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Hervorzuhebende Zeilen",
+          "help": "Zum Beispiel 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Infokasten",
@@ -4015,7 +4091,17 @@
       "title": "Cookie-Liste"
     },
     "expandableSection": {
-      "title": "Aufklappbarer Abschnitt"
+      "title": "Aufklappbarer Abschnitt",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Eine kurze Überschrift, die nennt, was der Abschnitt enthält – Leser sehen sie, bevor sie ihn öffnen."
+        },
+        "body": {
+          "label": "Inhalt",
+          "help": "Die Details, die Leser sehen, sobald sie den Abschnitt öffnen."
+        }
+      }
     },
     "table": {
       "title": "Tabelle"
@@ -6716,6 +6802,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Vorschau",
     "publishing": "Veröffentlichung",
+    "publishDate": {
+      "empty": "Leer lassen, um den Zeitpunkt der Veröffentlichung zu verwenden.",
+      "ahead": "Liegt in der Zukunft, also wird es dann veröffentlicht.",
+      "publishNow": "Stattdessen jetzt veröffentlichen",
+      "goesLive": "Geht am {date} online."
+    },
     "organise": "Einordnen",
     "searchAndSharing": "SEO und Teilen in sozialen Medien",
     "layout": "Layout",
@@ -6809,7 +6901,15 @@
     "confirmTitle": "Diesen Beitrag an {count, plural, one {# Abonnenten} other {# Abonnenten}} senden?",
     "confirmBody": "Das verbraucht {count, number} der {left, number} E-Mails, die diesen Monat noch übrig sind. Er wird einmal gesendet und kann nicht erneut gesendet werden.",
     "startedToast": "Wird an {count, plural, one {# Abonnenten} other {# Abonnenten}} gesendet.",
-    "refusedToast": "Dieser Beitrag kann gerade nicht gesendet werden."
+    "refusedToast": "Dieser Beitrag kann gerade nicht gesendet werden.",
+    "test": {
+      "send": "Test an mich senden",
+      "sending": "Wird gesendet…",
+      "needsTitleAndAddress": "Gib dem Beitrag zuerst einen Titel und eine Adresse.",
+      "sentToast": "Test an {email} gesendet – nur du hast ihn bekommen.",
+      "rateLimitedToast": "Du hast vorerst die maximale Anzahl an Tests gesendet. Versuch es um {time} noch einmal.",
+      "failedToast": "Der Test konnte nicht gesendet werden. Versuch es in einer Minute noch einmal."
+    }
   },
   "inPlaceDocument": {
     "loading": "Wird geöffnet…",

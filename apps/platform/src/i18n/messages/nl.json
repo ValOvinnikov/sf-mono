@@ -3232,12 +3232,15 @@
     },
     "publish": {
       "publishAction": "Publiceren",
+      "scheduleAction": "Inplannen",
       "publishing": "Bezig met publiceren…",
+      "scheduling": "Bezig met inplannen…",
       "nothingToPublish": "Niets te publiceren",
       "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
       "problemLink": "{card} · {field}",
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
+      "scheduledToast": "Ingepland voor {date}.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw."
     },
     "changedElsewhere": {
@@ -3398,6 +3401,12 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "code": {
+            "name": "Codeblok",
+            "hint": "Met een taal en bestandsnaam",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Vul regelnummers in, zoals 3, 5–7."
+          },
           "aside": {
             "name": "Kader",
             "hint": "Een notitie los van de tekst",
@@ -3407,6 +3416,11 @@
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
             "summary": "De cookies die je site plaatst, automatisch ingevuld."
+          },
+          "expandableSection": {
+            "name": "Uitklapbare sectie",
+            "hint": "Verborgen tot een lezer hem opent",
+            "summary": "Naamloze sectie"
           }
         }
       }
@@ -3427,6 +3441,14 @@
         "done": "Publicatie ingetrokken.",
         "failed": "Publicatie intrekken mislukt. Probeer het opnieuw."
       },
+      "CANCEL_SCHEDULE": {
+        "action": "Planning annuleren",
+        "pending": "Bezig met annuleren…",
+        "title": "Planning van ‘{title}’ annuleren?",
+        "description": "Het gaat niet live op {date}. Het blijft hier als concept.",
+        "done": "Planning geannuleerd.",
+        "failed": "Planning annuleren mislukt. Probeer het opnieuw."
+      },
       "DISCARD": {
         "action": "Wijzigingen verwerpen",
         "pending": "Bezig met verwerpen…",
@@ -3438,6 +3460,15 @@
       }
     },
     "openPreview": "Voorbeeld openen",
+    "inUse": {
+      "title": "‘{title}’ is nog gelinkt",
+      "description": {
+        "DELETE": "Verwijder eerst deze links en verwijder het daarna.",
+        "UNPUBLISH": "Verwijder eerst deze links en trek daarna de publicatie in."
+      },
+      "place": "{where} · {field}",
+      "close": "Sluiten"
+    },
     "imageField": {
       "choose": "Kiezen",
       "replace": "Vervangen",
@@ -3496,7 +3527,8 @@
     "startPostFailed": "Er kon geen bericht worden gestart. Probeer het opnieuw.",
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
-      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd."
+      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
+      "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen."
     },
     "kinds": {
       "block_faq": "Veelgestelde vraag",
@@ -3554,6 +3586,9 @@
     "columnActions": "Acties",
     "deletedBy": "Door {name}",
     "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
+    "phoneDeleted": "Verwijderd op {time}",
+    "phoneDeletedBy": "Verwijderd door {name}, {time}",
+    "phoneKeptFor": "Bewaard {days, plural, one {nog # dag} other {nog # dagen}}",
     "restore": "Terugzetten",
     "restoreItem": "{title} terugzetten",
     "restoring": "Terugzetten…",
@@ -3988,7 +4023,48 @@
       "title": "Afbeelding"
     },
     "code": {
-      "title": "Codeblok"
+      "title": "Codeblok",
+      "fields": {
+        "language": {
+          "label": "Taal",
+          "options": {
+            "batchfile": "Batchbestand",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Platte tekst",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Bestandsnaam"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Regels om te markeren",
+          "help": "Bijvoorbeeld 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Kader",
@@ -4015,7 +4091,17 @@
       "title": "Cookielijst"
     },
     "expandableSection": {
-      "title": "Uitklapbare sectie"
+      "title": "Uitklapbare sectie",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een korte kop die zegt wat de sectie bevat — lezers zien hem voordat ze de sectie openen."
+        },
+        "body": {
+          "label": "Inhoud",
+          "help": "De details die lezers zien zodra ze de sectie openen."
+        }
+      }
     },
     "table": {
       "title": "Tabel"
@@ -6716,6 +6802,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Voorbeeld",
     "publishing": "Publiceren",
+    "publishDate": {
+      "empty": "Laat leeg om het moment van publiceren te gebruiken.",
+      "ahead": "Ligt in de toekomst, dus het wordt dan gepubliceerd.",
+      "publishNow": "In plaats daarvan nu publiceren",
+      "goesLive": "Gaat live op {date}."
+    },
     "organise": "Ordenen",
     "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
@@ -6809,7 +6901,15 @@
     "confirmTitle": "Dit bericht mailen naar {count, plural, one {# abonnee} other {# abonnees}}?",
     "confirmBody": "Dit gebruikt {count, number} van de {left, number} e-mails die deze maand over zijn. Het wordt één keer verstuurd en kan niet opnieuw worden verstuurd.",
     "startedToast": "Versturen naar {count, plural, one {# abonnee} other {# abonnees}}.",
-    "refusedToast": "Dit bericht kan nu niet worden verstuurd."
+    "refusedToast": "Dit bericht kan nu niet worden verstuurd.",
+    "test": {
+      "send": "Stuur mij een test",
+      "sending": "Versturen…",
+      "needsTitleAndAddress": "Geef het bericht eerst een titel en een adres.",
+      "sentToast": "Test verstuurd naar {email} — alleen jij hebt hem gekregen.",
+      "rateLimitedToast": "Je hebt voorlopig het maximum aantal tests verstuurd. Probeer het om {time} opnieuw.",
+      "failedToast": "De test kon niet worden verstuurd. Probeer het over een minuut opnieuw."
+    }
   },
   "inPlaceDocument": {
     "loading": "Wordt geopend…",

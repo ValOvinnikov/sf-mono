@@ -13,7 +13,7 @@ import { useNewContentDocument } from '@platform/utils/use-new-content-document/
 import { SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { contentActionsMenuVariants } from './content-actions-menu-variants';
 
@@ -23,6 +23,7 @@ export type TContentActionsMenuProps = Partial<IWithChildren> & {
   deletion?: TContentDeletion;
   duplicate?: TDocumentDuplicate;
   isInBar?: boolean;
+  triggerId?: string;
 };
 
 export const ContentActionsMenu = ({
@@ -31,13 +32,16 @@ export const ContentActionsMenu = ({
   deletion,
   duplicate,
   isInBar,
+  triggerId,
   children,
 }: TContentActionsMenuProps) => {
   const t = useTranslations('contentList');
+  const ownTriggerId = useId();
+  const menuTriggerId = triggerId ?? ownTriggerId;
   const { isPending, open } = useNewContentDocument(duplicate?.listPath);
   const { root } = contentActionsMenuVariants();
   const menu = (
-    <MoreActionsMenu label={label} isInBar={isInBar}>
+    <MoreActionsMenu label={label} isInBar={isInBar} triggerId={menuTriggerId}>
       {leading}
       {duplicate && (
         <DuplicateMenuItem
@@ -54,7 +58,9 @@ export const ContentActionsMenu = ({
     <div className={root()}>
       {isPending && <Spinner label={t('duplicating')} size={SIZE.SM} />}
       {deletion ? (
-        <DeleteConfirmDialog deletion={deletion}>{menu}</DeleteConfirmDialog>
+        <DeleteConfirmDialog deletion={deletion} returnFocusId={menuTriggerId}>
+          {menu}
+        </DeleteConfirmDialog>
       ) : (
         menu
       )}

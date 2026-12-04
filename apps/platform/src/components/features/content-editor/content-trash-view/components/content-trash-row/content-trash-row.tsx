@@ -1,4 +1,5 @@
 import { TrashRowActions } from '@platform/components/features/content-editor/content-trash-view/components/trash-row-actions/trash-row-actions';
+import { TrashRowDetail } from '@platform/components/features/content-editor/content-trash-view/components/trash-row-detail/trash-row-detail';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import {
   CONTENT_TRASH_COLUMN,
@@ -26,6 +27,10 @@ export const ContentTrashRow = ({
   const format = useFormatter();
   const now = useNow();
   const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
+  const time = format.relativeTime(deletedAt, now);
+  const phoneDeleted = deletedByName
+    ? t('phoneDeletedBy', { name: deletedByName, time })
+    : t('phoneDeleted', { time });
   const {
     deleter,
     deletedAt: deletedAtSlot,
@@ -43,17 +48,23 @@ export const ContentTrashRow = ({
         {kind}
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.DELETED}>
-        {deletedByName && (
-          <span className={deleter()}>
-            {t('deletedBy', { name: deletedByName })}
-          </span>
-        )}
-        <time dateTime={deletedAt.toISOString()} className={deletedAtSlot()}>
-          {format.relativeTime(deletedAt, now)}
+        <time dateTime={deletedAt.toISOString()}>
+          <TrashRowDetail phoneText={phoneDeleted}>
+            {deletedByName && (
+              <span className={deleter()}>
+                {t('deletedBy', { name: deletedByName })}
+              </span>
+            )}
+            <span className={deletedAtSlot()}>{time}</span>
+          </TrashRowDetail>
         </time>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.KEPT_FOR}>
-        <span className={keptFor()}>{t('keptFor', { days: daysLeft })}</span>
+        <span className={keptFor()}>
+          <TrashRowDetail phoneText={t('phoneKeptFor', { days: daysLeft })}>
+            {t('keptFor', { days: daysLeft })}
+          </TrashRowDetail>
+        </span>
       </DataTableShell.Cell>
       {!isArchived && (
         <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.ACTIONS}>
