@@ -66,6 +66,7 @@ import Studio from '@platform/assets/icons/studio.svg';
 import Subscript from '@platform/assets/icons/subscript.svg';
 import Sun from '@platform/assets/icons/sun.svg';
 import Superscript from '@platform/assets/icons/superscript.svg';
+import Table from '@platform/assets/icons/table.svg';
 import Tablet from '@platform/assets/icons/tablet.svg';
 import Tag from '@platform/assets/icons/tag.svg';
 import Tick from '@platform/assets/icons/tick.svg';
@@ -155,6 +156,7 @@ export const ICON_REGISTRY = {
   [ICONS.SUBSCRIPT]: Subscript,
   [ICONS.SUPERSCRIPT]: Superscript,
   [ICONS.SUN]: Sun,
+  [ICONS.TABLE]: Table,
   [ICONS.TABLET]: Tablet,
   [ICONS.TICK]: Tick,
   [ICONS.TRASH]: Trash,

@@ -21,7 +21,7 @@ import {
 } from '@platform/utils/content-list-query/content-list-query';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { toPageRange } from '@platform/utils/pagination/pagination';
-import { ICONS } from '@shinefold/config';
+import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 import { contentListTableVariants } from './content-list-table-variants';
@@ -47,10 +47,9 @@ export const ContentListTable = ({
   const { rows, counts, total, sectionTotal, page, totalPages } = list;
   const { search } = query;
   const { section, listPath } = target;
-  const isPaged = totalPages > 1;
-  const { footerEnd } = contentListTableVariants();
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
   const columns = useContentListColumns(section);
+  const { footerEnd } = contentListTableVariants();
   const range = toPageRange({
     page,
     pageSize: CONTENT_LIST_PAGE_SIZE,
@@ -91,23 +90,23 @@ export const ContentListTable = ({
             CONTENT_LIST_FILTER_STATUSES
           }
           listPath={listPath}
+          searchPlaceholder={isRedirects ? undefined : t('searchPlaceholder')}
         />
       </DataTableShell.Toolbar>
       <DataTableShell.Footer>
-        {isPaged && <span>{t('showing', range)}</span>}
+        {hasLength(rows) && <span>{t('showing', range)}</span>}
         <div className={footerEnd()}>
-          <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
+          <TextLink href={trash.href} hasPhoneTapArea={true}>
             {t('trashLink', { count: trash.count })}
           </TextLink>
-          {isPaged && (
-            <Pagination
-              page={page}
-              totalPages={totalPages}
-              pageHref={(target) =>
-                contentListHref(listPath, { ...query, page: target })
-              }
-            />
-          )}
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            hasStatus={false}
+            pageHref={(target) =>
+              contentListHref(listPath, { ...query, page: target })
+            }
+          />
         </div>
       </DataTableShell.Footer>
     </DataTableShell>

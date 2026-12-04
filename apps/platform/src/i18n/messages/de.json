@@ -3430,8 +3430,26 @@
             "name": "Aufklappbarer Abschnitt",
             "hint": "Verborgen, bis ein Leser ihn öffnet",
             "summary": "Unbenannter Abschnitt"
+          },
+          "table": {
+            "name": "Tabelle",
+            "hint": "Bis zu {max} Spalten",
+            "summary": "{columns, plural, one {# Spalte} other {# Spalten}}, {rows, plural, one {# Zeile} other {# Zeilen}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Zeile darüber",
+        "rowBelow": "Zeile darunter",
+        "columnLeft": "Spalte links",
+        "columnRight": "Spalte rechts",
+        "deleteRow": "Zeile löschen",
+        "deleteColumn": "Spalte löschen",
+        "selectCellFirst": "Wähl zuerst eine Zelle aus",
+        "firstRowHeader": "Erste Zeile ist Kopfzeile",
+        "columnLimit": "{count} von {max} Spalten. Breiter geht eine Tabelle nicht.",
+        "cellHelp": "Eine Zelle kann Fett, Kursiv und Links enthalten, sonst nichts.",
+        "cellName": "Zeile {row}, Spalte {column}"
       }
     },
     "trash": {
@@ -3507,6 +3525,7 @@
   },
   "contentList": {
     "searchLabel": "Suchen",
+    "searchPlaceholder": "Nach Titel suchen",
     "status": {
       "ALL": "Alle {count}",
       "PUBLISHED": "Veröffentlicht {count}",
@@ -4171,7 +4190,15 @@
       }
     },
     "table": {
-      "title": "Tabelle"
+      "title": "Tabelle",
+      "fields": {
+        "headerRows": {
+          "label": "Kopfzeilen"
+        },
+        "rows": {
+          "label": "Zeilen"
+        }
+      }
     },
     "page_home": {
       "title": "Startseite",
@@ -4758,7 +4785,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Hebe höchstens einen Tarif hervor.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Wähle, wie oft dieser Tarif abgerechnet wird.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Gib an, wie der Preis lautet.",
-      "TABLE_COLUMN_COUNT": "Gib jeder Zeile gleich viele Spalten.",
+      "TABLE_COLUMN_COUNT": "Auf dem Handy muss man diese Tabelle seitlich scrollen. Nimm weniger Spalten oder teil sie in zwei Tabellen auf.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Eine nebeneinander angeordnete Zeitleiste fasst weniger Schritte. Entferne einige oder ordne sie untereinander an.",
       "TIMELINE_MARKER_REQUIRED": "Gib jedem Schritt eine Markierung.",
       "CTA_ACTION_VARIANT_UNIQUE": "Gib jedem Button einen anderen Stil.",
@@ -6853,7 +6880,6 @@
   "guide": {
     "sidebar": "Seitenleiste",
     "openGuide": "Leitfaden öffnen",
-    "openGuideAriaLabel": "Leitfaden öffnen: {title}",
     "editPage": "Seite bearbeiten",
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",

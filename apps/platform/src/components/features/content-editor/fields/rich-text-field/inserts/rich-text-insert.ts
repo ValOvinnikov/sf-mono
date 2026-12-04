@@ -25,6 +25,7 @@ export type TRichTextInsertPreviewProps = {
 export type TRichTextInsert = {
   type: string;
   icon: TRegisteredIconName;
+  hintValues?: Record<string, number>;
   build: () => { _type: string };
   summary: (
     member: PortableTextObject,

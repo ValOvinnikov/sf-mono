@@ -1,7 +1,6 @@
 import { CONTROL_MODE } from '@platform/constants/control-mode';
 import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import {
-  EDITABLE_SHELL_FOCUS_CLASSES,
   FIELD_INPUT_LINE_HEIGHT_CLASSES,
   FIELD_INPUT_PADDING_CLASSES,
   FIELD_SURFACE_CLASSES,
@@ -34,7 +33,6 @@ export const portableTextEditorVariants = tv({
         root: [
           'rounded-platform-control border border-platform-control-line bg-platform-surface',
           'has-[[contenteditable][data-invalid]]:border-platform-bad-line',
-          EDITABLE_SHELL_FOCUS_CLASSES,
         ],
         editable: [
           'min-h-18 px-2.5 py-2 outline-hidden',
@@ -43,7 +41,7 @@ export const portableTextEditorVariants = tv({
         ],
       },
       [SIZE.MD]: {
-        root: ['rounded-platform-control', EDITABLE_SHELL_FOCUS_CLASSES],
+        root: ['rounded-platform-control'],
         editable: [
           'min-h-[140px] outline-hidden',
           FIELD_SURFACE_CLASSES,

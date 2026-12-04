@@ -1,4 +1,7 @@
-import { startsWithContentPath } from '@platform/utils/content-path/content-path';
+import {
+  startsWithContentPath,
+  toContentPathKey,
+} from '@platform/utils/content-path/content-path';
 import { RULE_LEVEL } from '@shinefold/config/constants';
 import type {
   TContentPath,
@@ -38,4 +41,14 @@ export const findMemberProblem = (
     (problem) =>
       isErrorProblem(problem) &&
       startsWithContentPath(problem.path, memberPath),
+  );
+
+export const findMemberWarning = (
+  problems: readonly TContentProblem[],
+  memberPath: TContentPath,
+): TMaybeUndefined<TContentProblem> =>
+  problems.find(
+    ({ level, path }) =>
+      level === RULE_LEVEL.WARNING &&
+      toContentPathKey(path) === toContentPathKey(memberPath),
   );

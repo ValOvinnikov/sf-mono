@@ -5486,6 +5486,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/avatar",
         "file": "apps/platform/src/constants/avatar.ts"
+      },
+      {
+        "ref": "CONTENT_FIELD_KIND.TABLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
     "TRASH": [
@@ -9878,6 +9884,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/aria-role",
         "file": "apps/platform/src/constants/aria-role.ts"
+      },
+      {
+        "ref": "RICH_TEXT_TABLE_MEMBER_TYPE.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-table",
+        "file": "apps/platform/src/constants/rich-text-table.ts"
       }
     ],
     "cell": [
@@ -9886,6 +9898,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/aria-role",
         "file": "apps/platform/src/constants/aria-role.ts"
+      },
+      {
+        "ref": "RICH_TEXT_TABLE_MEMBER_TYPE.CELL",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-table",
+        "file": "apps/platform/src/constants/rich-text-table.ts"
       }
     ],
     "status": [
@@ -14972,6 +14990,38 @@
         "scope": "app:platform",
         "from": "@platform/constants/rich-text-link",
         "file": "apps/platform/src/constants/rich-text-link.ts"
+      }
+    ],
+    "headerRows": [
+      {
+        "ref": "RICH_TEXT_TABLE_FIELD.HEADER_ROWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-table",
+        "file": "apps/platform/src/constants/rich-text-table.ts"
+      }
+    ],
+    "rows": [
+      {
+        "ref": "RICH_TEXT_TABLE_FIELD.ROWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-table",
+        "file": "apps/platform/src/constants/rich-text-table.ts"
+      }
+    ],
+    "cells": [
+      {
+        "ref": "RICH_TEXT_TABLE_FIELD.CELLS",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-table",
+        "file": "apps/platform/src/constants/rich-text-table.ts"
+      }
+    ],
+    "value": [
+      {
+        "ref": "RICH_TEXT_TABLE_FIELD.VALUE",
+        "scope": "app:platform",
+        "from": "@platform/constants/rich-text-table",
+        "file": "apps/platform/src/constants/rich-text-table.ts"
       }
     ],
     "/api/sample-content/remove": [
