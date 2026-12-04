@@ -2,6 +2,10 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
+import {
+  arrangePageTreeActions,
+  pickUpRow,
+} from '@platform/testing/content-editor/arrange-page-tree-actions';
 import { MOCK_TOPIC_TITLE } from '@platform/testing/content-editor/fixtures';
 import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import {
@@ -40,7 +44,6 @@ const tGuide = makeEnTranslator('guide');
 const tRows = makeEnTranslator('sortableRows');
 const tEditor = makeEnTranslator('contentEditor');
 const tList = makeEnTranslator('contentList');
-const MOCK_SUCCESS = { outcome: ACTION_OUTCOME.SUCCESS };
 const MOCK_TOPIC = mockPageTreeRow({
   type: 'page_topic',
   title: MOCK_TOPIC_TITLE,
@@ -83,24 +86,12 @@ const addedPageTitles = () =>
     .map(({ textContent }) => textContent)
     .filter((text) => MOCK_ADDED_TITLES.includes(text ?? ''));
 
-const pickUp = async (user: UserEvent, title: string) => {
-  const grip = button(tRows('reorder', { title }));
-
-  grip.focus();
-  await user.keyboard(USER_EVENT_KEY.ENTER);
-};
-
 describe(`<${PageTreeView.name}/>`, () => {
   let user: UserEvent;
 
   beforeEach(() => {
     user = userEvent.setup();
-    vi.mocked(movePageAction).mockResolvedValue(MOCK_SUCCESS);
-    vi.mocked(reorderSectionPagesAction).mockResolvedValue(MOCK_SUCCESS);
-    vi.mocked(createSubPageAction).mockResolvedValue({
-      ...MOCK_SUCCESS,
-      id: MOCK_NEW_DOCUMENT_ID,
-    });
+    arrangePageTreeActions();
   });
 
   describe('on a live site', () => {
@@ -132,7 +123,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('saves the new order after a keyboard reorder', async () => {
-      await pickUp(user, MOCK_ADDED_PAGE_TITLE);
+      await pickUpRow(user, MOCK_ADDED_PAGE_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_DOWN);
       await user.keyboard(USER_EVENT_KEY.ENTER);
 
@@ -147,7 +138,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('moves a page under the one above with the right arrow', async () => {
-      await pickUp(user, MOCK_SECOND_ADDED_PAGE_TITLE);
+      await pickUpRow(user, MOCK_SECOND_ADDED_PAGE_TITLE);
       await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
 
       const subPageCount = screen.getByText(

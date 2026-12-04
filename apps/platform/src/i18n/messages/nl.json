@@ -6788,7 +6788,14 @@
     "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
     "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",
     "topOf": "Deze pagina is de bovenste pagina van {title}.",
-    "partOf": "Deze pagina hoort bij {title}."
+    "partOf": "Deze pagina hoort bij {title}.",
+    "sidebarHint": "Typ om toe te voegen; sleep om de volgorde te wijzigen of tussen hoofdstukken te verplaatsen.",
+    "addPageTo": "Pagina toevoegen aan {title}",
+    "addChapter": "Hoofdstuk toevoegen",
+    "addHint": "Enter voegt haar toe als concept. Plak een lijst om er meerdere toe te voegen.",
+    "newPageIn": "Nieuwe pagina in {title}",
+    "newChapter": "Nieuw hoofdstuk",
+    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

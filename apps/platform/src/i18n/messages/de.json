@@ -6788,7 +6788,14 @@
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",
     "topOf": "Diese Seite ist die oberste Seite von {title}.",
-    "partOf": "Diese Seite gehört zu {title}."
+    "partOf": "Diese Seite gehört zu {title}.",
+    "sidebarHint": "Tippe, um hinzuzufügen; ziehe, um neu anzuordnen oder zwischen Kapiteln zu verschieben.",
+    "addPageTo": "Seite zu {title} hinzufügen",
+    "addChapter": "Kapitel hinzufügen",
+    "addHint": "Enter fügt sie als Entwurf hinzu. Füge eine Liste ein, um mehrere hinzuzufügen.",
+    "newPageIn": "Neue Seite in {title}",
+    "newChapter": "Neues Kapitel",
+    "tooManyPages": "Du kannst bis zu {count} Seiten auf einmal hinzufügen."
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

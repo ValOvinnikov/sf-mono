@@ -9,10 +9,12 @@ import { useEffect, useRef, useState } from 'react';
 
 import { sortableRowMovesVariants } from './sortable-row-moves-variants';
 
+export type TSortableRowPosition = { index: number; total: number };
+
 type TSortableRowMovesProps = {
   id: string;
   title: string;
-  position: { index: number; total: number };
+  position: TSortableRowPosition;
 };
 
 type TMoveFocus = { isUp: boolean };
