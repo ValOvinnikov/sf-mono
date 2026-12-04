@@ -27,9 +27,10 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./kind-template');
-vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { saveContentDocumentDraft: vi.fn() } },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@platform/testing/content-editor/new-document-db'),
+);
 
 const MOCK_PAGE_TITLE = createMockFaker(84821).lorem.words(2);
 const CONTEXT = mockEditorMembershipContext(
