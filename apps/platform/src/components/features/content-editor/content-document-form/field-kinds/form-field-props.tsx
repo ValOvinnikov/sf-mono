@@ -4,7 +4,7 @@ import type { TFormFieldProps } from '@platform/components/shared/form-field';
 
 export const toFormFieldProps = (
   { label, isLabelHidden, hint, error, warning }: TFieldKindProps['copy'],
-  { lockReason, describedBy }: TFieldKindProps['access'],
+  { lockReason, describedBy, lang }: TFieldKindProps['access'],
   hasOwnAccessibleName?: boolean,
 ): Omit<TFormFieldProps, 'children'> => ({
   label,
@@ -15,6 +15,7 @@ export const toFormFieldProps = (
     isLocked: Boolean(lockReason),
     hasOwnAccessibleName,
     isLabelHidden,
+    lang,
   },
   footer: <FieldNotes warning={warning} lockReason={lockReason} />,
 });

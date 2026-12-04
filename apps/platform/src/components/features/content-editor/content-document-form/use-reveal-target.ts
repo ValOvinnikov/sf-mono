@@ -10,6 +10,7 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
+import { hasLength } from '@shinefold/utils/primitives';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -21,8 +22,9 @@ const revealTargetOf = (
 ): TMaybeUndefined<TRevealTarget> => {
   const type = findContentType(document._type);
   if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) return undefined;
+  const fieldPath = revealedFieldPath(type, document, path);
 
-  return { fieldPath: revealedFieldPath(type, document, path) };
+  return hasLength(fieldPath) ? { fieldPath } : undefined;
 };
 
 export const useRevealTarget = (document: TContentDocument) => {

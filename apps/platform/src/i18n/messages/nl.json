@@ -3632,6 +3632,11 @@
       "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",
       "deleted": "Het gekoppelde item ({type}) is verwijderd",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>nog niet vertaald</link>",
+      "missingInLinkLabel": "{language}: nog niet vertaald, {field}",
+      "fallback": "Nog niet vertaald. Lezers zien de tekst in het {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -6852,7 +6857,8 @@
     "switcherLabel": "Taal: {language}",
     "defaultLanguage": "Standaardtaal",
     "keptTitle": "{language} is niet live binnen uw abonnement",
-    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat."
+    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat.",
+    "fieldsNotTranslated": "{count, plural, one {# veld niet vertaald} other {# velden niet vertaald}}"
   },
   "postNewsletter": {
     "title": "Nieuwsbrief",

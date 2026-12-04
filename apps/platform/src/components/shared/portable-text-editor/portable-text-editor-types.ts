@@ -5,6 +5,7 @@ import type {
   SchemaDefinition,
 } from '@portabletext/editor';
 import type { Behavior } from '@portabletext/editor/behaviors';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
 import type { ReactNode } from 'react';
 
@@ -21,6 +22,7 @@ type TPortableTextEditorField = {
   id?: string;
   isInvalid?: boolean;
   describedBy?: string;
+  lang?: TLocaleBcp47Tag;
   listbox?: TPortableTextEditorListbox;
   tokens?: readonly string[];
   placeholder?: string;

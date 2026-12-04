@@ -3,6 +3,10 @@ import {
   type TContentReferences,
 } from '@platform/components/features/content-editor/content-document-form';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import {
+  ContentLanguageProvider,
+  type TContentLanguageState,
+} from '@platform/context/content-language-provider';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
@@ -30,6 +34,7 @@ export const renderInContentDocumentForm = (
     context = MOCK_CONTENT_MODEL_CONTEXT,
     pageAddresses,
     hiddenFieldNames,
+    languageState,
   }: {
     document?: TContentDocument;
     readOnlyNoticeId?: string;
@@ -39,9 +44,10 @@ export const renderInContentDocumentForm = (
     context?: TContentModelContext;
     pageAddresses?: Record<string, string>;
     hiddenFieldNames?: readonly string[];
+    languageState?: TContentLanguageState;
   } = {},
-) =>
-  renderWithIntl(
+) => {
+  const form = (
     <ContentDocumentFormProvider
       loaded={{
         document,
@@ -60,5 +66,16 @@ export const renderInContentDocumentForm = (
       readOnlyNoticeId={readOnlyNoticeId}
     >
       {ui}
-    </ContentDocumentFormProvider>,
+    </ContentDocumentFormProvider>
   );
+
+  return renderWithIntl(
+    languageState ? (
+      <ContentLanguageProvider value={languageState}>
+        {form}
+      </ContentLanguageProvider>
+    ) : (
+      form
+    ),
+  );
+};

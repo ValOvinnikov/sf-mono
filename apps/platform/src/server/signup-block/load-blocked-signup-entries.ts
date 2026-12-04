@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { toTextExcerpt } from '@platform/utils/text-excerpt/text-excerpt';
 import type { TMaybeNull } from '@shinefold/config';
 import {
   BLOCKED_IDENTITY_KIND,
@@ -25,7 +26,7 @@ export type TBlockedSignupEntry = {
 
 const toDisplayValue = ({ kind, value }: TBlockedIdentityListing): string =>
   kind === BLOCKED_IDENTITY_KIND.ADDRESS
-    ? `${value.slice(0, HASH_PREVIEW_LENGTH)}…`
+    ? toTextExcerpt(value, HASH_PREVIEW_LENGTH)
     : value;
 
 export const loadBlockedSignupEntries = async (): Promise<

@@ -3632,6 +3632,11 @@
       "loadFailed": "Die Liste konnte nicht geladen werden. Schließen und erneut versuchen.",
       "deleted": "Das verknüpfte Element ({type}) wurde gelöscht",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>noch nicht übersetzt</link>",
+      "missingInLinkLabel": "{language}: noch nicht übersetzt, {field}",
+      "fallback": "Noch nicht übersetzt. Leser sehen den Text auf {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -6852,7 +6857,8 @@
     "switcherLabel": "Sprache: {language}",
     "defaultLanguage": "Standardsprache",
     "keptTitle": "{language} ist in Ihrem Tarif nicht live",
-    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst."
+    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst.",
+    "fieldsNotTranslated": "{count, plural, one {# Feld nicht übersetzt} other {# Felder nicht übersetzt}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

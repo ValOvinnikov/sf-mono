@@ -90,6 +90,7 @@ export const RichTextField = ({
             onChange={(next) => onChange(toStoredRichText(next))}
             field={{
               label,
+              lang: control?.lang,
               isInvalid: Boolean(error),
               describedBy: joinIds(
                 hint ? hintId : undefined,
