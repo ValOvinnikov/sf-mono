@@ -151,7 +151,7 @@ describe(unsubscribeAction, () => {
     expect(result).toEqual(SERVER_ERROR);
     expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
       NEWSLETTER_LOG.UNSUBSCRIBE_FAILED,
-      { error: MOCK_ERROR },
+      { error: MOCK_ERROR, tenantId: MOCK_TENANT_ID },
     );
     expect(deleteCookieMock).not.toHaveBeenCalled();
   });
@@ -245,7 +245,7 @@ describe(resendConfirmationAction, () => {
     expect(result).toEqual(SERVER_ERROR);
     expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
       NEWSLETTER_LOG.CONFIRMATION_RESEND_FAILED,
-      { error: MOCK_ERROR },
+      { error: MOCK_ERROR, tenantId: MOCK_TENANT_ID },
     );
   });
 });

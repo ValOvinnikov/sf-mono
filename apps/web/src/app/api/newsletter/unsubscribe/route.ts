@@ -1,4 +1,8 @@
-import { NEWSLETTER_RESULT, SUBSCRIBER_OUTCOME } from '@shinefold/config';
+import {
+  NEWSLETTER_RESULT,
+  SUBSCRIBER_OUTCOME,
+  type TMaybeUndefined,
+} from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { NEWSLETTER_LOG } from '@web/constants/newsletter';
 import {
@@ -12,7 +16,7 @@ import {
   storeNewsletterUnsubscribeToken,
 } from '@web/server/newsletter/newsletter-unsubscribe-token-cookie/newsletter-unsubscribe-token-cookie';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 import type { NextResponse } from 'next/server';
 
 export async function GET(request: Request): Promise<NextResponse> {
@@ -42,6 +46,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
+  let tenantId: TMaybeUndefined<string>;
   try {
     const subscriberId = readNewsletterUnsubscribeSubscriberId(token);
     if (!subscriberId) {
@@ -60,8 +65,10 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
+    tenantId = tenant.id;
+
     const result = await queries.subscribers.unsubscribeById(
-      tenant.id,
+      tenantId,
       subscriberId,
     );
 
@@ -72,7 +79,9 @@ export async function POST(request: Request): Promise<NextResponse> {
         : NEWSLETTER_RESULT.UNSUBSCRIBED,
     );
   } catch (error) {
-    logger.error(NEWSLETTER_LOG.UNSUBSCRIBE_LINK_FAILED, { error });
+    tenantLogger(tenantId).error(NEWSLETTER_LOG.UNSUBSCRIBE_LINK_FAILED, {
+      error,
+    });
     return redirectToNewsletterResult(
       request,
       NEWSLETTER_RESULT.UNSUBSCRIBE_FAILED,
