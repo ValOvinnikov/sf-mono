@@ -2,6 +2,7 @@
 
 import type { TFieldAppearance } from '@platform/constants/field-appearance';
 import type { TMaybeUndefined } from '@shinefold/config';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 type TFormFieldControlContext = {
@@ -9,6 +10,7 @@ type TFormFieldControlContext = {
   describedBy?: string;
   appearance?: TFieldAppearance;
   isLocked?: boolean;
+  lang?: TLocaleBcp47Tag;
 };
 
 const FormFieldControlContext =
@@ -23,11 +25,12 @@ export const FormFieldControlProvider = ({
   describedBy,
   appearance,
   isLocked,
+  lang,
   children,
 }: TFormFieldControlProviderProps) => {
   const value = useMemo(
-    () => ({ id, describedBy, appearance, isLocked }),
-    [id, describedBy, appearance, isLocked],
+    () => ({ id, describedBy, appearance, isLocked, lang }),
+    [id, describedBy, appearance, isLocked, lang],
   );
 
   return (

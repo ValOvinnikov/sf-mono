@@ -3673,6 +3673,11 @@
       "loadFailed": "Impossible de charger la liste. Fermez-la et réessayez.",
       "deleted": "L’élément lié ({type}) a été supprimé",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language} : <link>pas encore traduit</link>",
+      "missingInLinkLabel": "{language} : pas encore traduit, {field}",
+      "fallback": "Pas encore traduit. Les lecteurs voient le texte en {defaultLanguage} : <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -6978,7 +6983,8 @@
     "switcherLabel": "Langue : {language}",
     "defaultLanguage": "Langue par défaut",
     "keptTitle": "{language} n'est pas en ligne avec votre formule",
-    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut."
+    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut.",
+    "fieldsNotTranslated": "{count, plural, one {# champ non traduit} other {# champs non traduits}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

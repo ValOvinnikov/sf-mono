@@ -24,7 +24,7 @@ export const Textarea = ({
   isReadOnly,
   className,
 }: TTextareaProps) => {
-  const { id, describedBy } = useFormFieldControl();
+  const { id, describedBy, lang } = useFormFieldControl();
 
   return (
     <Field.Control
@@ -34,6 +34,7 @@ export const Textarea = ({
       readOnly={Boolean(isReadOnly)}
       value={value}
       onValueChange={(nextValue) => onChange(nextValue)}
+      lang={lang}
       aria-describedby={describedBy}
       className={({ disabled }) =>
         textInputVariants({

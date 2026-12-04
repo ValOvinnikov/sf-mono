@@ -17,6 +17,9 @@ code:
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
+  - apps/platform/src/utils/localized-field-notes/**
+  - apps/platform/src/utils/untranslated-field-counts/**
+  - apps/platform/src/utils/text-excerpt/**
   - apps/platform/src/server/content-editor/**
   - apps/platform/src/server/content/**
   - apps/platform/src/constants/content-list.ts
@@ -132,8 +135,14 @@ rest of epic #8390.
 - While a kept language is chosen, a warning sits under the header, announced
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
-- Which documents and values a screen shows for the chosen language is not
-  built yet: every screen still shows the default language.
+- An editor of a shared document or a singleton shows and edits the chosen
+  language's value of every per-language field ([Per-language
+  fields](#per-language-fields)); every other field is shared by all
+  languages. Its switcher describes each other language with a missing value
+  "{count} fields not translated", counted by the content model's
+  `findMissingLocalizedPaths` (`utils/untranslated-field-counts/`). Which
+  documents a list or a page editor shows for the chosen language is not
+  built yet.
 
 ## The list
 
@@ -826,7 +835,13 @@ publishes a document together with others can pass its own.
   {field}" over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
-- Choosing a problem closes the dialog and calls the form's `revealField`
+- A problem in one language's value (`[…, { _key }, 'value']` on a
+  per-language field) and every problem of the default-language rule
+  (`DEFAULT_LANGUAGE_FILLED`) name a language (`utils/content-problem-language/`).
+  When it is not the form's, choosing the problem closes the dialog and
+  replaces the address with that language and `?field=<path>`, so the
+  editor reopens in it and reveals the field.
+- Choosing any other problem closes the dialog and calls the form's `revealField`
   with the problem's full path. It trims the path to the deepest field the
   form renders (`utils/content-field-reveal/`), so a member of a list
   (`['content', { _key }, 'kind']`) or a field inside a rich-text member
@@ -836,6 +851,42 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+
+### Per-language fields
+
+- The form's language (`use-form-language.ts`) is the chosen language on a
+  shared document or a singleton, the document's own `language` on a
+  per-language document, and, for a document edited in place inside another
+  (a page's modules), the enclosing form's, so a page's sections follow the
+  page.
+- `ContentField` wraps a `LOCALIZED` field's control in `LocalizedField`
+  (`content-document-form/localized-field/`). The control is keyed by the
+  language, so an editor that keeps its own state (rich text) starts again
+  on a switch, and carries `lang` with the language's BCP 47 tag through
+  `FormField`'s `control.lang` (`TextInput`, `Textarea`, the rich-text
+  editor). Image alt text is the image field's own `alt` subfield, so it is
+  wrapped the same way.
+- Typing into a language with no entry adds
+  `{ _key, _type, language, value }`; clearing a value, or emptying a rich
+  text, removes that language's entry in any language
+  (`utils/localized-field-value/`), because the site shows a stored empty
+  value instead of falling back.
+- Under the control, in `Text variant="meta"` (`utils/localized-field-notes/`;
+  presence is the content model's `hasLocalizedValue`): with the default
+  language chosen and its value present, one line per other offered language
+  missing it, "{language}: not translated yet", the last words a `TextLink`
+  named "{language}: not translated yet, {field}" to the same address with
+  that language and `?field=<path>`; with another language chosen, its value
+  absent and the default's present, "Not translated yet. Readers see the
+  {defaultLanguage} text: {text}", the text cut to 120 characters (rich text
+  as plain text) and marked with the default language's `lang`. A field
+  empty in every language, and a site with one language, show no line. A
+  read-only or locked field shows the lines, and its link only switches the
+  language.
+- The `?field=` reveal is taken only by a form whose document has that field.
+  A field inside a module edited in place on a page links to the page's
+  other language, which is another document, so the field is not focused
+  there.
 
 ### Scheduling a post
 
@@ -1016,8 +1067,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   the fields' values, and a locked or read-only switch leaves them as they
   are. A field whose named type is a module the plan leaves out,
   or whose feature is off, is locked with that reason.
-- A `LOCALIZED` field reads and writes the default language's value, through
-  `useContentField`, which takes the language from the provider.
+- A `LOCALIZED` field reads and writes one language's value, through
+  `useContentField`, which takes the language from the provider
+  ([Per-language fields](#per-language-fields)).
 - `validateContentDocument` runs on every change. A field's problem shows under
   it once the field has been left; a warning shows in `platform-warn`.
 - Each field kind maps to one component in
@@ -1142,7 +1194,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   field, showing every problem under its fields. On a read-only text a card
   shows its summary and no actions. A member with no registry entry stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
-  `LOCALIZED` rich-text field writes its default-language entry as
+  `LOCALIZED` rich-text field writes the form language's entry as
   `internationalizedArray<Type>Value`.
 - The table (`inserts/table/`, `ICONS.TABLE`, "Up to 6 columns") stores the
   generated `Table`: a new one is three columns by three rows with

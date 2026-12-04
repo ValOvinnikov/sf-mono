@@ -3673,6 +3673,11 @@
       "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>not translated yet</link>",
+      "missingInLinkLabel": "{language}: not translated yet, {field}",
+      "fallback": "Not translated yet. Readers see the {defaultLanguage} text: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -6978,7 +6983,8 @@
     "switcherLabel": "Language: {language}",
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
-    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "fieldsNotTranslated": "{count, plural, one {# field not translated} other {# fields not translated}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

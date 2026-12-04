@@ -4,6 +4,7 @@ import {
 } from '@platform/components/shared/icon';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { Link } from '@platform/i18n/navigation';
+import type { TControlAria } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 
 import { textLinkIconVariants, textLinkVariants } from './text-link-variants';
@@ -14,6 +15,7 @@ export type TTextLinkProps = IWithChildren & {
   hasPhoneTapArea?: boolean;
   isPlain?: boolean;
   onNavigate?: () => void;
+  aria?: Pick<TControlAria, 'label'>;
 };
 
 export const TextLink = ({
@@ -23,11 +25,13 @@ export const TextLink = ({
   isPlain = false,
   children,
   onNavigate,
+  aria,
 }: TTextLinkProps) => (
   <Link
     href={href}
     className={textLinkVariants({ hasPhoneTapArea, isPlain })}
     onNavigate={onNavigate}
+    aria-label={aria?.label}
   >
     {icon && (
       <Icon

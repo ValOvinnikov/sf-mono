@@ -3673,6 +3673,11 @@
       "loadFailed": "No se pudo cargar la lista. Ciérrala e inténtalo de nuevo.",
       "deleted": "El elemento enlazado ({type}) se eliminó",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>aún sin traducir</link>",
+      "missingInLinkLabel": "{language}: aún sin traducir, {field}",
+      "fallback": "Aún sin traducir. Los lectores ven el texto en {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -6978,7 +6983,8 @@
     "switcherLabel": "Idioma: {language}",
     "defaultLanguage": "Idioma predeterminado",
     "keptTitle": "{language} no está publicado en su plan",
-    "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya."
+    "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya.",
+    "fieldsNotTranslated": "{count, plural, one {# campo sin traducir} other {# campos sin traducir}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

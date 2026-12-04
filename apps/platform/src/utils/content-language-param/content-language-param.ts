@@ -1,4 +1,5 @@
 import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
+import { withHrefSearchParam } from '@platform/utils/href-search-param/href-search-param';
 import { firstSearchParam } from '@platform/utils/list-search-param/list-search-param';
 import {
   LOCALE_BCP47_TAGS,
@@ -12,8 +13,6 @@ import type {
 } from '@shinefold/config/types';
 import type { TValueOf } from '@shinefold/config/utils';
 import { isNull, isOneOf } from '@shinefold/utils/primitives';
-
-const FRAGMENT_SEPARATOR = '#';
 
 export type TContentLanguages = {
   defaultLanguage: TLocaleIsoCode;
@@ -55,22 +54,5 @@ export const knownContentLanguageTag = (
 export const withContentLanguageParam = (
   href: string,
   tag: TMaybeUndefined<TLocaleBcp47Tag>,
-): string => {
-  const [address = href, ...fragment] = href.split(FRAGMENT_SEPARATOR);
-  const [path = address, query] = address.split('?');
-  const params = new URLSearchParams(query);
-
-  if (tag) {
-    params.set(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE, tag);
-  } else if (params.has(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE)) {
-    params.delete(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE);
-  } else {
-    return href;
-  }
-
-  const search = params.toString();
-
-  return [search ? `${path}?${search}` : path, ...fragment].join(
-    FRAGMENT_SEPARATOR,
-  );
-};
+): string =>
+  withHrefSearchParam(href, CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE, tag);

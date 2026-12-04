@@ -35,7 +35,7 @@ export const TextInput = ({
   className,
   ref,
 }: TTextInputProps) => {
-  const { id, describedBy, appearance, isLocked } = useFormFieldControl();
+  const { id, describedBy, appearance, isLocked, lang } = useFormFieldControl();
   const isInert = Boolean(isReadOnly || isLocked);
 
   return (
@@ -50,6 +50,7 @@ export const TextInput = ({
       onKeyDown={onKeyDown}
       onPaste={onPaste}
       aria-label={aria?.label}
+      lang={lang}
       aria-describedby={describedBy}
       aria-disabled={isLocked || undefined}
       className={({ disabled }) =>
