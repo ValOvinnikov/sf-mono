@@ -26,11 +26,13 @@ export const isSamePosition = (
   b: TTableCellPosition,
 ): boolean => a.row === b.row && a.column === b.column;
 
-export const newCell = () => ({
+export const cellWithKey = (key: string) => ({
   _type: RICH_TEXT_TABLE_MEMBER_TYPE.CELL,
-  _key: keyGenerator(),
+  _key: key,
   value: [],
 });
+
+const newCell = () => cellWithKey(keyGenerator());
 
 const newRow = (columns: number) => ({
   _type: RICH_TEXT_TABLE_MEMBER_TYPE.ROW,

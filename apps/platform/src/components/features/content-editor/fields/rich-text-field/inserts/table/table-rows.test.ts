@@ -75,6 +75,12 @@ describe('table rows', () => {
     ]);
   });
 
+  it('gives the cells it fills in the same keys on every read', () => {
+    const table = mockTable(3, 2, 1, [mockTableRow(3), mockTableRow(1)]);
+
+    expect(readTable(table).rows).toEqual(readTable(table).rows);
+  });
+
   it('writes a value into one cell only', () => {
     const value: unknown[] = [];
     const next = setCellValue(rows, { row: 1, column: 0 }, value);

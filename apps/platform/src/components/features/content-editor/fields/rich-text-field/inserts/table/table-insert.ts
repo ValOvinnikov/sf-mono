@@ -12,7 +12,7 @@ import { buildTable, columnCountOf } from './table-rows';
 
 const { TABLE } = PORTABLE_TEXT_BLOCK_TYPE;
 
-// Lazy so the registry, which content-path utils import, stays clear of the editor and its server actions.
+// Lazy so the registry, which formed-member-type imports, stays clear of the editor and its server actions.
 const TableInsertForm = lazy(async () => {
   const { TableInsertForm: Form } = await import('./table-insert-form');
 

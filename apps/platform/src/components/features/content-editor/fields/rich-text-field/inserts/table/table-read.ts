@@ -5,7 +5,7 @@ import { isNumber, times } from 'remeda';
 
 import {
   columnCountOf,
-  newCell,
+  cellWithKey,
   type TTableCell,
   type TTableRow,
 } from './table-rows';
@@ -36,7 +36,9 @@ const padRow = (row: TTableRow, columns: number): TTableRow => ({
   ...row,
   cells: [
     ...row.cells,
-    ...times(Math.max(0, columns - row.cells.length), newCell),
+    ...times(Math.max(0, columns - row.cells.length), (index) =>
+      cellWithKey(`${row._key}-${row.cells.length + index}`),
+    ),
   ],
 });
 

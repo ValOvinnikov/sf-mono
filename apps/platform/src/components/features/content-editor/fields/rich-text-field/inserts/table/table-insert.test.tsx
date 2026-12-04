@@ -290,6 +290,19 @@ describe('the table insert', () => {
     expect(cells).toHaveLength(3);
   });
 
+  it('keeps a filled-in cell editing the same field across a re-render', async () => {
+    await openTable([mockTable(3, 2, 0, [mockTableRow(3), mockTableRow(1)])]);
+    const padded = await selectCell(2, 3);
+    const header = screen.getByRole('checkbox', {
+      name: tableCopy.firstRowHeader,
+    });
+    await userEvent.click(header);
+    await screen.findAllByRole('columnheader');
+    const after = screen.getByRole('textbox', { name: cellName(2, 3) });
+
+    expect(after).toBe(padded);
+  });
+
   it('keeps the text typed into a cell once another cell is selected', async () => {
     await openTable([mockTable(2, 2, 0, [mockTableRow(2), mockTableRow(2)])]);
     const cell = await screen.findByRole('textbox', { name: cellName(1, 1) });

@@ -24,7 +24,7 @@ export const TableGrid = ({ table, path }: TTableGridProps) => {
 
   const renderRow = (row: TTableRow, rowIndex: number) => (
     <tr key={row._key}>
-      {(row.cells ?? []).map((cell, column) => (
+      {row.cells.map((cell, column) => (
         <TableCell
           key={cell._key}
           cell={cell}
