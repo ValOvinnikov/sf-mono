@@ -3364,6 +3364,17 @@
       "languages": "Langue du texte alternatif"
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
+    "ownerOnly": {
+      "notice": "Seul le propriétaire du site peut modifier {section}.",
+      "pageNote": "Seul le propriétaire du site peut supprimer ou dépublier des pages.",
+      "sections": {
+        "TEMPLATES": "les modèles",
+        "NAVIGATION": "le menu",
+        "FOOTER": "le pied de page",
+        "REDIRECTS": "les redirections",
+        "SITE_DETAILS": "les détails du site"
+      }
+    },
     "richText": {
       "link": {
         "link": "Lien",

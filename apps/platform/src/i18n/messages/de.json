@@ -3364,6 +3364,17 @@
       "languages": "Sprache des Alt-Texts"
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "ownerOnly": {
+      "notice": "Nur die Inhaberin oder der Inhaber der Website kann {section} ändern.",
+      "pageNote": "Nur die Inhaberin oder der Inhaber der Website kann Seiten löschen oder ihre Veröffentlichung aufheben.",
+      "sections": {
+        "TEMPLATES": "Vorlagen",
+        "NAVIGATION": "das Menü",
+        "FOOTER": "den Footer",
+        "REDIRECTS": "Weiterleitungen",
+        "SITE_DETAILS": "die Website-Details"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",

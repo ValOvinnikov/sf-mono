@@ -3,6 +3,7 @@ import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadContentList } from '@platform/server/content-editor/load-content-list';
 import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
+import { contentListPageEditorCases } from '@platform/testing/content-editor/content-list-page-editor-cases';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_COUNT,
@@ -99,4 +100,6 @@ export const contentListPageCases = ({
 
     expect(back).not.toBeInTheDocument();
   });
+
+  contentListPageEditorCases({ gate, setup, tenant: MOCK_LIST_TENANT });
 };

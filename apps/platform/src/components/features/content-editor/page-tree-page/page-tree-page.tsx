@@ -1,5 +1,6 @@
 import { PageTreeView } from '@platform/components/features/content-editor/page-tree-view';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { loadContentTrashCount } from '@platform/server/content-editor/load-content-trash';
@@ -20,7 +21,10 @@ export const PageTreePage = async ({
   trashPath,
   language,
 }: TPageTreePageProps) => {
-  const { tenant } = context;
+  const {
+    tenant,
+    viewer: { canManage },
+  } = context;
   const languageState = resolveContentLanguageState(context, language);
   const [tree, trashCount] = await Promise.all([
     loadPageTree(tenant, listPath, languageState.current),
@@ -29,16 +33,18 @@ export const PageTreePage = async ({
 
   return (
     <ContentLanguageProvider value={languageState}>
-      <PageTreeView
-        target={{
-          tenantId: tenant.id,
-          listPath,
-          isArchived: tenant.isArchived,
-          hasLanguages: hasArrayGotMultipleItems(languageState.offered),
-        }}
-        tree={tree}
-        trash={{ count: trashCount, href: trashPath }}
-      />
+      <ContentViewerProvider value={{ canManage }}>
+        <PageTreeView
+          target={{
+            tenantId: tenant.id,
+            listPath,
+            isArchived: tenant.isArchived,
+            hasLanguages: hasArrayGotMultipleItems(languageState.offered),
+          }}
+          tree={tree}
+          trash={{ count: trashCount, href: trashPath }}
+        />
+      </ContentViewerProvider>
     </ContentLanguageProvider>
   );
 };

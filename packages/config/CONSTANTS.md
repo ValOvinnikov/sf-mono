@@ -671,6 +671,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-permissions` — `apps/platform/src/constants/content-permissions.ts`
 
+- **OWNER_ONLY_SECTION**: `TEMPLATES`, `NAVIGATION`, `FOOTER`, `REDIRECTS`, `SITE_DETAILS`
 - **CONTENT_ACTION**: `CREATE`, `DUPLICATE`, `EDIT`, `PUBLISH`, `UNPUBLISH`, `DISCARD`, `MOVE_TO_TRASH`
 - **CONTENT_PERMISSION_REFUSAL**: `OWNER_ONLY`
 
