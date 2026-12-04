@@ -41,22 +41,25 @@ export const DocumentActionsMenu = ({
       deletion={deletion}
       duplicate={duplicate}
       isInBar={true}
-    >
-      {reverts.map((revert) => (
-        <IconMenuItem
-          key={revert}
-          icon={CONTENT_REVERT_ICON[revert]}
-          onClick={() => {
-            onChoose(revert);
-            requestOpenChange(true);
-          }}
-        >
-          {t(`${revert}.action`)}
-        </IconMenuItem>
-      ))}
-      {hasLength(reverts) && (duplicate || deletion) && (
-        <Menu.Separator className={separator()} />
-      )}
-    </ContentActionsMenu>
+      leading={
+        <>
+          {reverts.map((revert) => (
+            <IconMenuItem
+              key={revert}
+              icon={CONTENT_REVERT_ICON[revert]}
+              onClick={() => {
+                onChoose(revert);
+                requestOpenChange(true);
+              }}
+            >
+              {t(`${revert}.action`)}
+            </IconMenuItem>
+          ))}
+          {hasLength(reverts) && (duplicate || deletion) && (
+            <Menu.Separator className={separator()} />
+          )}
+        </>
+      }
+    />
   );
 };

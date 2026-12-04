@@ -140,10 +140,18 @@ describe(`<${MoreActions.name}/>`, () => {
       setup(CONTENT_DOCUMENT_STATUS.PUBLISHED, mockLinkDocument(), duplicate);
 
       const offered = await openMenu();
-      const separator = within(screen.getByRole('menu')).getByRole('separator');
+      const menu = within(screen.getByRole('menu'));
+      const unpublishItem = menu.getByRole('menuitem', UNPUBLISH_NAME);
+      const separator = menu.getByRole('separator');
+      const duplicateItem = menu.getByRole('menuitem', { name: DUPLICATE });
 
       expect(offered).toEqual([UNPUBLISH.action, DUPLICATE]);
-      expect(separator).toBeInTheDocument();
+      expect(unpublishItem.compareDocumentPosition(separator)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      expect(separator.compareDocumentPosition(duplicateItem)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
     });
 
     describe('for a draft', () => {

@@ -13,11 +13,13 @@ import { useNewContentDocument } from '@platform/utils/use-new-content-document/
 import { SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { contentActionsMenuVariants } from './content-actions-menu-variants';
 
 export type TContentActionsMenuProps = Partial<IWithChildren> & {
   label: string;
+  leading?: ReactNode;
   deletion?: TContentDeletion;
   duplicate?: TDocumentDuplicate;
   isInBar?: boolean;
@@ -25,6 +27,7 @@ export type TContentActionsMenuProps = Partial<IWithChildren> & {
 
 export const ContentActionsMenu = ({
   label,
+  leading,
   deletion,
   duplicate,
   isInBar,
@@ -35,13 +38,14 @@ export const ContentActionsMenu = ({
   const { root } = contentActionsMenuVariants();
   const menu = (
     <MoreActionsMenu label={label} isInBar={isInBar}>
-      {children}
+      {leading}
       {duplicate && (
         <DuplicateMenuItem
           isPending={isPending}
           onDuplicate={() => open(duplicate.request, 'duplicateFailed')}
         />
       )}
+      {children}
       {deletion && <DeleteMenuItem />}
     </MoreActionsMenu>
   );
