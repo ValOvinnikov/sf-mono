@@ -1,8 +1,6 @@
 import type { TSaveSkimDraftInput } from '@shinefold/service/features/editorial/skim/adaptor/save-skim-draft/types';
-import {
-  MOCK_POST_ID,
-  mockRawParagraphTextBlock,
-} from '@shinefold/service/testing/shared/fixtures';
+import { MOCK_POST_ID } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 type TSummaryBlock = TSaveSkimDraftInput['summary'][number];
 

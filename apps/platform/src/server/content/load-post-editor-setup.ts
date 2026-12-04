@@ -6,6 +6,7 @@ import { readPostSummaryAction } from '@platform/server/content/read-post-summar
 import { savePostSummaryAction } from '@platform/server/content/save-post-summary-action';
 import { sendPostNowAction } from '@platform/server/content/send-post-now-action';
 import { sendPostTestAction } from '@platform/server/content/send-post-test-action';
+import { writePostSummaryAgainAction } from '@platform/server/content/write-post-summary-again-action';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { tenantHasNewsletter } from '@platform/utils/tenant-has-newsletter/tenant-has-newsletter';
 
@@ -19,6 +20,7 @@ export const loadPostEditorSetup = async (
     loaded: await loadPostSummary(tenant, postId),
     read: readPostSummaryAction.bind(null, tenant.id, postId),
     save: savePostSummaryAction.bind(null, tenant.id, postId),
+    writeAgain: writePostSummaryAgainAction.bind(null, tenant.id, postId),
   },
   newsletter: {
     readStatus: readPostSendStatusAction.bind(null, tenant.id, postId),

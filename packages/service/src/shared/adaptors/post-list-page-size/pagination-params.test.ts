@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getPaginationParamsWithPageSizes } from './pagination-params';
 
@@ -18,7 +18,6 @@ const MOCK_SLUG_B = faker.lorem.slug();
 const MOCK_SLUG_C = faker.lorem.slug();
 const MOCK_SLUG_D = faker.lorem.slug();
 const MOCK_UNPAGINATED_POST_COUNT = 50;
-const MOCK_TENANT = mockTenant();
 
 describe(getPaginationParamsWithPageSizes, () => {
   it('pairs each page with its own page size from one request', async () => {

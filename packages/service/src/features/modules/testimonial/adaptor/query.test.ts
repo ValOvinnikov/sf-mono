@@ -8,6 +8,7 @@ import {
   GRID_COLUMNS,
   LOCALE_ISO_CODES,
   RADIUS_SCALE,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   MOCK_TESTIMONIAL_MODULE_ID,
@@ -142,7 +143,7 @@ describe('testimonialModuleQuery', () => {
             {
               _type: 'block' as const,
               _key: faker.string.uuid(),
-              style: 'normal' as const,
+              style: RICH_TEXT_STYLE.NORMAL,
               children: [
                 {
                   _type: 'span' as const,

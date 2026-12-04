@@ -1,3 +1,4 @@
+import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const POST_PUBLICATION = {
@@ -29,3 +30,13 @@ export const POST_SUMMARY_LOG = {
   SAVE_FAILED: 'post_summary.save_failed',
   SAVE_REFUSED: 'post_summary.save_refused',
 } as const;
+
+export const POST_SUMMARY_REGENERATE_PATH = '/api/generate-skim/regenerate';
+
+export const POST_SUMMARY_REFUSAL = {
+  ...CONTENT_DOCUMENT_REFUSAL,
+  NOT_LIVE: 'NOT_LIVE',
+  ALLOWANCE_USED: 'ALLOWANCE_USED',
+} as const;
+
+export type TPostSummaryRefusal = TValueOf<typeof POST_SUMMARY_REFUSAL>;

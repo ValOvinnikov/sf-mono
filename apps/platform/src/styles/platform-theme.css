@@ -398,20 +398,20 @@
   --color-platform-fade-end-surface: var(--platform-fade-end-surface);
   --color-platform-preview-stage: var(--platform-preview-stage);
 
-  --text-platform-10-5: 10.5px;
-  --text-platform-11: 11px;
-  --text-platform-11-5: 11.5px;
-  --text-platform-12: 12px;
-  --text-platform-12-5: 12.5px;
-  --text-platform-13: 13px;
-  --text-platform-13-5: 13.5px;
-  --text-platform-14: 14px;
-  --text-platform-15: 15px;
-  --text-platform-16: 16px;
-  --text-platform-20: 20px;
-  --text-platform-22: 22px;
-  --text-platform-24: 24px;
-  --text-platform-28: 28px;
+  --text-platform-10-5: 0.65625rem;
+  --text-platform-11: 0.6875rem;
+  --text-platform-11-5: 0.71875rem;
+  --text-platform-12: 0.75rem;
+  --text-platform-12-5: 0.78125rem;
+  --text-platform-13: 0.8125rem;
+  --text-platform-13-5: 0.84375rem;
+  --text-platform-14: 0.875rem;
+  --text-platform-15: 0.9375rem;
+  --text-platform-16: 1rem;
+  --text-platform-20: 1.25rem;
+  --text-platform-22: 1.375rem;
+  --text-platform-24: 1.5rem;
+  --text-platform-28: 1.75rem;
 
   --tracking-platform-label: 0.09em;
   --tracking-platform-caps: 0.06em;

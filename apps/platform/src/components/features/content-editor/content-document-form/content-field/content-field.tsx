@@ -22,7 +22,10 @@ import {
   isString,
 } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import { useContext } from 'react';
 import { isDefined } from 'remeda';
+
+import { ContentFieldWriteContext } from './content-field-write-context';
 
 export type TContentFieldProps = {
   path: TContentPath;
@@ -49,6 +52,7 @@ export const ContentField = ({
   const t = useTranslations('contentDocumentForm');
   const { readOnlyNoticeId, document, context } = useContentDocumentForm();
   const revealId = useRevealFocus(path);
+  const write = useContext(ContentFieldWriteContext);
 
   if (
     !state ||
@@ -108,7 +112,7 @@ export const ContentField = ({
         path={path}
         field={valueField}
         value={value}
-        onChange={setValue}
+        onChange={write ? (value) => write(path, value) : setValue}
         copy={{
           ...copy,
           hint: fieldHint,

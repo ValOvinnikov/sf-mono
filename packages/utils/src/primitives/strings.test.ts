@@ -1,4 +1,4 @@
-import { countWords, isString, toInitial } from './strings';
+import { countWords, isString, toExcerpt, toInitial } from './strings';
 
 describe(isString, () => {
   it.each([['abc'], ['']])('accepts the string %j', (value) => {
@@ -37,5 +37,21 @@ describe(countWords, () => {
 
   it.each([[''], ['  — … ']])('counts no words in %j', (text) => {
     expect(countWords(text)).toBe(0);
+  });
+});
+
+describe(toExcerpt, () => {
+  it('keeps a text within the word count whole, with its spacing tidied', () => {
+    expect(toExcerpt('  Check   the logs ', 3)).toBe('Check the logs');
+  });
+
+  it('cuts a longer text at the word count and marks the cut', () => {
+    expect(toExcerpt('Check the logs before you deploy', 3)).toBe(
+      'Check the logs…',
+    );
+  });
+
+  it('gives an empty excerpt for a blank text', () => {
+    expect(toExcerpt('   ', 3)).toBe('');
   });
 });

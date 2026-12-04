@@ -1,5 +1,6 @@
 import {
   MOCK_PAGE_TREE_PATH,
+  mockPageId,
   mockPageListRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
@@ -16,18 +17,34 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_TENANT = mockReadyTenant();
+const { DE, EN, NL } = LOCALE_ISO_CODES;
+
 const MOCK_GUIDE = mockPageListRow({
-  language: LOCALE_ISO_CODES.DE,
+  language: DE,
   hasSectionNavigation: true,
 });
 const MOCK_CHAPTER = mockPageListRow({
-  language: LOCALE_ISO_CODES.DE,
+  language: DE,
   parentId: MOCK_GUIDE.id,
 });
 const MOCK_PLAIN_PAGE = mockPageListRow();
 const MOCK_HOME = mockPageListRow({
   type: 'page_home',
   hasSectionNavigation: true,
+});
+const MOCK_TRANSLATION_GROUP_ID = mockPageId();
+const MOCK_ENGLISH_GUIDE = mockPageListRow({
+  hasSectionNavigation: true,
+  translationGroupId: MOCK_TRANSLATION_GROUP_ID,
+});
+const MOCK_DUTCH_GUIDE = mockPageListRow({
+  language: NL,
+  hasSectionNavigation: true,
+  translationGroupId: MOCK_TRANSLATION_GROUP_ID,
+});
+const MOCK_DUTCH_CHAPTER = mockPageListRow({
+  language: NL,
+  parentId: MOCK_DUTCH_GUIDE.id,
 });
 
 describe(loadGuide, () => {
@@ -37,6 +54,9 @@ describe(loadGuide, () => {
       MOCK_CHAPTER,
       MOCK_PLAIN_PAGE,
       MOCK_HOME,
+      MOCK_ENGLISH_GUIDE,
+      MOCK_DUTCH_GUIDE,
+      MOCK_DUTCH_CHAPTER,
     ]);
   });
 
@@ -45,9 +65,24 @@ describe(loadGuide, () => {
       MOCK_TENANT,
       MOCK_GUIDE.id,
       MOCK_PAGE_TREE_PATH,
+      EN,
     );
 
     expect(guide?.children.map(({ id }) => id)).toEqual([MOCK_CHAPTER.id]);
+  });
+
+  it("reads the chosen language's version of the guide with its chapters", async () => {
+    const guide = await loadGuide(
+      MOCK_TENANT,
+      MOCK_ENGLISH_GUIDE.id,
+      MOCK_PAGE_TREE_PATH,
+      NL,
+    );
+
+    expect(guide?.id).toBe(MOCK_DUTCH_GUIDE.id);
+    expect(guide?.children.map(({ id }) => id)).toEqual([
+      MOCK_DUTCH_CHAPTER.id,
+    ]);
   });
 
   it.each([
@@ -56,7 +91,7 @@ describe(loadGuide, () => {
     ['a page that is not there', 'missing'],
   ])('finds no guide for %s', async (_, id) => {
     await expect(
-      loadGuide(MOCK_TENANT, id, MOCK_PAGE_TREE_PATH),
+      loadGuide(MOCK_TENANT, id, MOCK_PAGE_TREE_PATH, EN),
     ).resolves.toBeUndefined();
   });
 });

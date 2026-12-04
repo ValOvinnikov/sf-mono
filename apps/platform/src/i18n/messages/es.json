@@ -3317,6 +3317,11 @@
       "usedOn": "Se usa en",
       "notUsedYet": "Aún no se usa.",
       "deleteTitle": "¿Eliminar «{filename}»?",
+      "replace": "Reemplazar",
+      "replaced": "Imagen reemplazada.",
+      "replaceFailed": "No se pudo reemplazar la imagen. Inténtalo de nuevo.",
+      "replaceInProgress": "Se está subiendo un archivo nuevo.",
+      "uploadingStatus": "Subiendo…",
       "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
       "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },
@@ -3392,6 +3397,11 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "aside": {
+            "name": "Nota destacada",
+            "hint": "Una nota aparte del texto",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Lista de cookies",
             "hint": "Las cookies que usa tu sitio",
@@ -3979,7 +3989,25 @@
       "title": "Bloque de código"
     },
     "aside": {
-      "title": "Nota destacada"
+      "title": "Nota destacada",
+      "fields": {
+        "kind": {
+          "label": "Tipo",
+          "help": "Elige el tipo que encaje con la nota: un consejo para un atajo útil, una nota para algo que conviene saber, una advertencia para algo que puede salir mal, por qué no X para una opción que descartaste, una digresión para un tema relacionado y contexto para la información de fondo que el lector puede necesitar.",
+          "options": {
+            "WHY_NOT": "Por qué no X",
+            "DIGRESSION": "Digresión",
+            "CONTEXT": "Contexto",
+            "TIP": "Consejo",
+            "NOTE": "Nota",
+            "WARNING": "Advertencia"
+          }
+        },
+        "body": {
+          "label": "Texto",
+          "help": "El contenido de la nota destacada."
+        }
+      }
     },
     "cookieList": {
       "title": "Lista de cookies"
@@ -6704,6 +6732,20 @@
       "edit": "Editar",
       "writeYourself": "Escribirlo tú",
       "allowance": "Quedan {left} de {total} este mes",
+      "write": {
+        "again": "Volver a escribir",
+        "one": "Escribir uno",
+        "writing": "Escribiendo…",
+        "hint": "Se escribe a partir de la entrada publicada.",
+        "confirmTitle": "¿Volver a escribir el resumen?",
+        "confirmBody": "{left, plural, one {Esto sustituye el resumen actual, incluidos tus cambios, y usa el último que queda este mes.} other {Esto sustituye el resumen actual, incluidos tus cambios, y usa 1 de los # que quedan este mes.}}",
+        "written": "Nuevo resumen escrito.",
+        "failed": "No se ha podido escribir un resumen. Inténtalo de nuevo.",
+        "locked": {
+          "notLive": "Disponible cuando la entrada esté publicada.",
+          "allowanceUsed": "Has usado los {total} resúmenes de este mes. Habrá más el {date}."
+        }
+      },
       "dialog": {
         "loading": "Cargando el resumen…",
         "wordCount": "{count} de {max} palabras",

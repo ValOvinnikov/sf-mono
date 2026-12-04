@@ -4,7 +4,7 @@ import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import {
   MOCK_TIMELINE_MODULE_ID,
   mockRawTimelineModule,
-} from '@shinefold/service/testing/modules/fixtures';
+} from '@shinefold/service/testing/modules/timeline/fixtures';
 import {
   MOCK_LINK_TARGET_CACHE_TAGS,
   mockCacheTag,

@@ -6,9 +6,9 @@ import {
 } from '@shinefold/service/testing/entities/fixtures';
 import {
   mockLinkView,
-  mockRawPersonBioBlock,
   mockRawSocialProfile,
 } from '@shinefold/service/testing/shared/fixtures';
+import { mockRawPersonBioBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 import { toPersonProfile } from './to-person-profile';
 

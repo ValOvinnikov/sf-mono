@@ -101,4 +101,6 @@ export const CONTENT_EDITOR_LOG = {
   POST_SEND_STATUS_FAILED: 'content_editor.post_send_status_failed',
   POST_SEND_NOW_FAILED: 'content_editor.post_send_now_failed',
   POST_TEST_SEND_FAILED: 'content_editor.post_test_send_failed',
+  POST_SUMMARY_WRITE_FAILED: 'content_editor.post_summary_write_failed',
+  POST_SUMMARY_WRITE_SKIPPED: 'content_editor.post_summary_write_skipped',
 } as const;
