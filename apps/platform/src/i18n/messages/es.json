@@ -6640,6 +6640,12 @@
     "searchAndSharing": "Búsqueda y compartir",
     "layout": "Diseño"
   },
+  "contentLanguage": {
+    "switcherLabel": "Idioma: {language}",
+    "defaultLanguage": "Idioma predeterminado",
+    "keptTitle": "{language} no está publicado en su plan",
+    "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya."
+  },
   "postNewsletter": {
     "title": "Newsletter",
     "switchDescription": "Envía esta entrada a {count, plural, =0 {tus suscriptores confirmados} one {tu # suscriptor confirmado} other {tus # suscriptores confirmados}} cuando se publica por primera vez. Las ediciones posteriores no la vuelven a enviar.",

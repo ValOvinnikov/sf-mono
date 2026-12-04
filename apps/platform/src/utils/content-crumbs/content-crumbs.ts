@@ -5,9 +5,11 @@ import {
 } from '@platform/constants/content-editor';
 import { CONTENT_NAV_SECTIONS } from '@platform/constants/content-nav';
 import type { TDocumentCrumb } from '@platform/context/document-crumb-provider';
+import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type { TMaybeUndefined } from '@shinefold/config';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import { isOneOf, isUndefined } from '@shinefold/utils/primitives';
 
 const MORE_SUFFIX = `/${CONTENT_SEGMENT}/${CONTENT_SECTION.MORE}`;
@@ -42,6 +44,7 @@ type TContentCrumbsInput = {
   pathname: string;
   moreHref: string;
   document: TMaybeUndefined<TDocumentCrumb>;
+  languageTag: TMaybeUndefined<TLocaleBcp47Tag>;
   tNavSections: TLooseTranslator;
   tContentEditor: TLooseTranslator;
 };
@@ -50,6 +53,7 @@ export const contentCrumbs = ({
   pathname,
   moreHref,
   document,
+  languageTag,
   tNavSections,
   tContentEditor,
 }: TContentCrumbsInput): TMaybeUndefined<TBreadcrumbItem[]> => {
@@ -72,12 +76,24 @@ export const contentCrumbs = ({
     ? sectionTrail(
         contentSectionName(tContentEditor, section),
         document && documentId === encodeURIComponent(document.documentId)
-          ? document
+          ? {
+              ...document,
+              listHref: withContentLanguageParam(
+                document.listHref,
+                languageTag,
+              ),
+            }
           : undefined,
       )
     : [];
 
   return navSection
     ? sectionCrumbs
-    : [{ label: moreLabel, href: moreHref }, ...sectionCrumbs];
+    : [
+        {
+          label: moreLabel,
+          href: withContentLanguageParam(moreHref, languageTag),
+        },
+        ...sectionCrumbs,
+      ];
 };

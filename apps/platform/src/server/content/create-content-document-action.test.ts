@@ -20,6 +20,11 @@ import {
 } from '@platform/testing/content-editor/list-fixtures';
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
+  MOCK_REDIRECT_TYPE_NAME,
+  mockAutomaticRedirectDocument,
+  mockRedirectDocument,
+} from '@platform/testing/content-editor/redirect-fixtures';
+import {
   mockEditorMembershipContext,
   mockOperatorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
@@ -163,6 +168,21 @@ describe(createContentDocumentAction, () => {
     expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
       { ...post, _id: MOCK_NEW_DOCUMENT_ID },
+      undefined,
+      CONTEXT.membership.userId,
+    );
+  });
+
+  it('never creates a redirect the site made from the given edits', async () => {
+    await create(
+      CONTENT_SECTION.REDIRECTS,
+      MOCK_REDIRECT_TYPE_NAME,
+      mockAutomaticRedirectDocument(),
+    );
+
+    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      { ...mockRedirectDocument(), _id: MOCK_NEW_DOCUMENT_ID },
       undefined,
       CONTEXT.membership.userId,
     );

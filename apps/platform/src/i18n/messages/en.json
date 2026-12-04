@@ -6640,6 +6640,12 @@
     "searchAndSharing": "Search and sharing",
     "layout": "Layout"
   },
+  "contentLanguage": {
+    "switcherLabel": "Language: {language}",
+    "defaultLanguage": "Default language",
+    "keptTitle": "{language} isn't live on your plan",
+    "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it."
+  },
   "postNewsletter": {
     "title": "Newsletter",
     "switchDescription": "Emails this post to your {count, plural, =0 {confirmed subscribers} one {# confirmed subscriber} other {# confirmed subscribers}} when it’s first published. Later edits never send it again.",

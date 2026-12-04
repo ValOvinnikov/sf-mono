@@ -5,6 +5,7 @@ export const CONTENT_DRAFT_SAVE_REFUSAL = {
   NOT_ALLOWED: 'NOT_ALLOWED',
   NOT_FOUND: 'NOT_FOUND',
   CHANGED_ELSEWHERE: 'CHANGED_ELSEWHERE',
+  READ_ONLY: 'READ_ONLY',
 } as const;
 
 export type TContentDraftSaveRefusal = TValueOf<

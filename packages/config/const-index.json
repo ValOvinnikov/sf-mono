@@ -10470,6 +10470,26 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       }
     ],
+    "READ_ONLY": [
+      {
+        "ref": "CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-draft-save",
+        "file": "apps/platform/src/constants/content-draft-save.ts"
+      },
+      {
+        "ref": "CONTROL_MODE.READ_ONLY",
+        "scope": "app:platform",
+        "from": "@platform/constants/control-mode",
+        "file": "apps/platform/src/constants/control-mode.ts"
+      },
+      {
+        "ref": "SIGN_IN_APPS_MODE.READ_ONLY",
+        "scope": "app:platform",
+        "from": "@platform/constants/sign-in-apps",
+        "file": "apps/platform/src/constants/sign-in-apps.ts"
+      }
+    ],
     "SAVED": [
       {
         "ref": "CONTENT_DRAFT_SAVE_STATE.SAVED",
@@ -10986,6 +11006,14 @@
         "file": "apps/platform/src/constants/content-export.ts"
       }
     ],
+    "language": [
+      {
+        "ref": "CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
+      }
+    ],
     "page": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
@@ -11280,20 +11308,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/control-mode",
         "file": "apps/platform/src/constants/control-mode.ts"
-      }
-    ],
-    "READ_ONLY": [
-      {
-        "ref": "CONTROL_MODE.READ_ONLY",
-        "scope": "app:platform",
-        "from": "@platform/constants/control-mode",
-        "file": "apps/platform/src/constants/control-mode.ts"
-      },
-      {
-        "ref": "SIGN_IN_APPS_MODE.READ_ONLY",
-        "scope": "app:platform",
-        "from": "@platform/constants/sign-in-apps",
-        "file": "apps/platform/src/constants/sign-in-apps.ts"
       }
     ],
     "DISABLED": [

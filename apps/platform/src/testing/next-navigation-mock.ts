@@ -17,7 +17,7 @@ export const nextNavigationMock = () => ({
   unstable_rethrow: vi.fn(),
   useParams: vi.fn(() => ({})),
   usePathname: vi.fn(() => '/'),
-  useSearchParams: vi.fn(() => new URLSearchParams()),
   useSelectedLayoutSegment: vi.fn(() => null),
   useRouter: vi.fn(createRouterStub),
+  useSearchParams: vi.fn(() => new URLSearchParams()),
 });

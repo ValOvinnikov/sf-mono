@@ -2,11 +2,13 @@ import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import { DUTCH_QUERY } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_LIST_PATH,
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
+import { LOCALE_BCP47_TAGS } from '@shinefold/config/constants';
 
 import { contentListHref, parseContentListQuery } from './content-list-query';
 
@@ -64,5 +66,14 @@ describe(contentListHref, () => {
     expect(parseContentListQuery(Object.fromEntries(url.searchParams))).toEqual(
       query,
     );
+  });
+
+  it('keeps the chosen content language', () => {
+    expect(
+      contentListHref(
+        MOCK_CONTENT_LIST_PATH,
+        mockContentListQuery({ language: LOCALE_BCP47_TAGS.NL }),
+      ),
+    ).toBe(`${MOCK_CONTENT_LIST_PATH}?${DUTCH_QUERY}`);
   });
 });
