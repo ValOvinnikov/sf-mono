@@ -38,6 +38,7 @@
     "subscribers": "Subscribers",
     "contentMore": "More content",
     "contentEditor": "Edit content",
+    "contentGuide": "Guide",
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
@@ -6619,6 +6620,16 @@
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
     "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
+  },
+  "guide": {
+    "sidebar": "Sidebar",
+    "openGuide": "Open guide",
+    "openGuideAriaLabel": "Open guide {title}",
+    "editPage": "Edit page",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",
+    "topOf": "This page is the top of {title}.",
+    "partOf": "This page is part of {title}."
   },
   "postEditor": {
     "editPost": "Edit post",

@@ -31,7 +31,10 @@ export const SubscribersEmptyCard = ({
         <p className={description()}>{t('description')}</p>
         {studioPagesHref && (
           <span className={action()}>
-            <LinkButton href={studioPagesHref} variant={BUTTON_VARIANT.PRIMARY}>
+            <LinkButton
+              href={studioPagesHref}
+              buttonStyle={{ variant: BUTTON_VARIANT.PRIMARY }}
+            >
               {t('action')}
             </LinkButton>
           </span>

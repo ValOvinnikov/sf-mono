@@ -3,6 +3,7 @@
 import { DeadEndView } from '@platform/components/features/layout/dead-end-view';
 import { Button } from '@platform/components/shared/button';
 import { LinkButton } from '@platform/components/shared/link-button';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { useTranslations } from 'next-intl';
@@ -17,7 +18,8 @@ export default function ErrorPage({ error, retry }: TProps) {
 
   return (
     <DeadEndView
-      badge={{ label: t('badge'), tone: 'bad' }}
+      badge={{ label: t('badge'), tone: BADGE_TONE.BAD }}
+      // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD.HEADING
       title={t('heading')}
       description={t('description')}
       errorId={error.digest}
@@ -28,7 +30,7 @@ export default function ErrorPage({ error, retry }: TProps) {
           </Button>
           <LinkButton
             href={adminRoutes.home()}
-            variant={BUTTON_VARIANT.SECONDARY}
+            buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY }}
           >
             {t('homeLink')}
           </LinkButton>

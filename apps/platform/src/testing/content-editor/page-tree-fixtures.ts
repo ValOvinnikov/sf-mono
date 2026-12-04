@@ -19,7 +19,7 @@ export const MOCK_DEEP_PAGE_TITLE = pageTreeFaker.lorem.words(2);
 export const MOCK_FIXED_PAGE_ADDRESS = `/${pageTreeFaker.lorem.slug(1)}`;
 export const MOCK_INDEX_PAGE_ADDRESS = `/${pageTreeFaker.lorem.slug(2)}`;
 
-const MOCK_PAGE_TREE_PATH = '/dashboard/content/pages';
+export const MOCK_PAGE_TREE_PATH = '/dashboard/content/pages';
 export const MOCK_PAGE_REVISION = 3;
 
 export const mockPageId = () => pageTreeFaker.string.uuid();

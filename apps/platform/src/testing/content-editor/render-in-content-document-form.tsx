@@ -29,6 +29,7 @@ export const renderInContentDocumentForm = (
     siteCurrency,
     context = MOCK_CONTENT_MODEL_CONTEXT,
     pageAddresses,
+    hiddenFieldNames,
   }: {
     document?: TContentDocument;
     readOnlyNoticeId?: string;
@@ -37,6 +38,7 @@ export const renderInContentDocumentForm = (
     siteCurrency?: TCurrency;
     context?: TContentModelContext;
     pageAddresses?: Record<string, string>;
+    hiddenFieldNames?: readonly string[];
   } = {},
 ) =>
   renderWithIntl(
@@ -53,6 +55,7 @@ export const renderInContentDocumentForm = (
         address: MOCK_TENANT_DOMAIN,
         currency: siteCurrency,
         pageAddresses,
+        hiddenFieldNames,
       }}
       readOnlyNoticeId={readOnlyNoticeId}
     >

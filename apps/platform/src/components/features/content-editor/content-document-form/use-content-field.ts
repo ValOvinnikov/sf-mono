@@ -51,7 +51,7 @@ export const useContentField = (
   path: TContentPath,
 ): TMaybeUndefined<TContentFieldState> => {
   const form = useContentDocumentForm();
-  const { document, context, language, readOnlyNoticeId } = form;
+  const { document, context, language, readOnlyNoticeId, site } = form;
   const type = findContentType(document._type);
   const at =
     type && 'fields' in type ? contentFieldAt(type, path, document) : undefined;
@@ -87,7 +87,10 @@ export const useContentField = (
             )
           : value,
       ),
-    isHidden: isFieldHidden(field, scope),
+    isHidden:
+      isFieldHidden(field, scope) ||
+      (path.length === 1 &&
+        Boolean(site.hiddenFieldNames?.includes(field.name))),
     isReadOnly: Boolean(readOnlyNoticeId) || isFieldReadOnly(field, scope),
     lock: contentFieldLock(field, context),
     problem: form.isFieldLeft(path)

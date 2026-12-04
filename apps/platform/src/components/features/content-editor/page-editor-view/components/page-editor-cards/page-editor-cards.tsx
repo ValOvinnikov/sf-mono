@@ -31,10 +31,12 @@ const FIELDS_OUTSIDE_DETAILS: readonly string[] = [
 ];
 
 type TPageEditorCardsProps = {
+  guideCard?: ReactNode;
   templateSections: ReactNode;
 };
 
 export const PageEditorCards = ({
+  guideCard,
   templateSections,
 }: TPageEditorCardsProps) => {
   const t = useTranslations('pageEditor');
@@ -49,6 +51,7 @@ export const PageEditorCards = ({
 
   return (
     <div className={pageEditorCardsVariants()}>
+      {guideCard}
       {templateSections}
       <Card>
         <Card.Header

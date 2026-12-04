@@ -4,6 +4,7 @@ import {
   type TContentSection,
 } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
 
 const dashboardContent = (section: TContentSection) =>
   `/dashboard/${CONTENT_SEGMENT}/${section}`;
@@ -13,6 +14,18 @@ const tenantContent = (tenantId: string, section: TContentSection) =>
 
 export const contentDocumentHref = (listPath: string, documentId: string) =>
   `${listPath}/${encodeURIComponent(documentId)}`;
+
+export const guideHref = (
+  pagesPath: string,
+  guideId: string,
+  pageId?: string,
+) => {
+  const href = contentDocumentHref(`${pagesPath}/${GUIDE_SEGMENT}`, guideId);
+
+  return pageId
+    ? `${href}?${new URLSearchParams({ [GUIDE_SEARCH_PARAM.PAGE]: pageId })}`
+    : href;
+};
 
 export type TContentSectionPath = (section: TContentSection) => string;
 
