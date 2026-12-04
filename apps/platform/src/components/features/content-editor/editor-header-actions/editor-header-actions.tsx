@@ -27,7 +27,8 @@ export const EditorHeaderActions = ({
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
   const reasonId = useId();
-  const { root, status, language, desktopOnly } = editorHeaderActionsVariants();
+  const { root, status, language, more, desktopOnly } =
+    editorHeaderActionsVariants();
 
   return (
     <div className={root()}>
@@ -40,12 +41,14 @@ export const EditorHeaderActions = ({
       <LanguageSwitcher className={language()} />
       <div className={desktopOnly()}>{preview}</div>
       {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
-        <MoreActions
-          moveToTrash={moveToTrash}
-          revert={revert}
-          duplicate={duplicate}
-          listHref={listHref}
-        />
+        <div className={more()}>
+          <MoreActions
+            moveToTrash={moveToTrash}
+            revert={revert}
+            duplicate={duplicate}
+            listHref={listHref}
+          />
+        </div>
       )}
       <div className={desktopOnly()}>
         <PublishAction reasonId={reasonId} />

@@ -6882,7 +6882,6 @@
     "introductionPlaceholder": "Ajoutez une introduction",
     "readingTime": "{count, plural, one {# min de lecture} other {# min de lecture}}",
     "addressLine": "<mono>{address}</mono> · {readingTime}",
-    "preview": "Aperçu",
     "publishing": "Publication",
     "publishDate": {
       "empty": "Laissez vide pour utiliser le moment de la publication.",

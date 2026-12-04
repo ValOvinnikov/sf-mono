@@ -6,8 +6,9 @@ export const editorHeaderActionsVariants = tv({
       'flex items-center justify-end gap-2 whitespace-nowrap',
       'max-md:w-full max-md:flex-wrap max-md:justify-start',
     ],
-    status: ['flex items-center gap-2 max-md:mr-auto'],
-    language: ['max-md:order-last max-md:w-full'],
+    status: ['flex items-center gap-2'],
+    language: ['max-md:w-full'],
+    more: ['max-md:ml-auto'],
     desktopOnly: ['hidden md:contents'],
   },
 });

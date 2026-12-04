@@ -1,10 +1,7 @@
 import type { TEditorDocumentActions } from '@platform/components/features/content-editor/editor-document-provider';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
-import {
-  CONTENT_DOCUMENT_STATUS,
-  CONTENT_PUBLISH_BAR_TEST_ID,
-} from '@platform/constants/content-editor';
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
@@ -50,6 +47,7 @@ vi.mock('@platform/i18n/base-navigation');
 const COPY = messages.postEditor;
 const POST_FIELDS = messages.contentModel.page_post.fields;
 const PUBLISH_ACTION = messages.contentEditor.publish.publishAction;
+const OPEN_PREVIEW_NAME = `${messages.contentEditor.openPreview} ${messages.externalLink.newTabHint}`;
 const postEditorFaker = createMockFaker(8498);
 const MOCK_HEADING = postEditorFaker.lorem.words(3);
 const MOCK_BODY_WORD_COUNT = 250;
@@ -108,29 +106,20 @@ describe(`<${PostEditorView.name}/>`, () => {
       expect(status).toBeInTheDocument();
     });
 
-    it('opens the draft preview in a new tab', () => {
-      const preview = screen.getByRole('link', {
-        name: `${COPY.preview} ${messages.externalLink.newTabHint}`,
-      });
+    it('opens the draft preview in a new tab from the header and the phone publish bar', () => {
+      const previews = screen.getAllByRole('link', { name: OPEN_PREVIEW_NAME });
 
-      expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
-      expect(preview).toHaveAttribute('target', '_blank');
+      expect(previews).toHaveLength(2);
+      for (const preview of previews) {
+        expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
+        expect(preview).toHaveAttribute('target', '_blank');
+      }
     });
 
     it('offers Publish in the header', () => {
       const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
 
       expect(publish).toBeInTheDocument();
-    });
-
-    it('opens the draft preview from the phone publish bar', () => {
-      const publishBar = screen.getByTestId(CONTENT_PUBLISH_BAR_TEST_ID);
-
-      const preview = within(publishBar).getByRole('link', {
-        name: `${messages.contentEditor.openPreview} ${messages.externalLink.newTabHint}`,
-      });
-
-      expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
     });
 
     it('labels the introduction and invites one', () => {
