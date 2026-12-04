@@ -35,12 +35,8 @@ import { useLeftFields } from './use-left-fields';
 import { useReferencedDocuments } from './use-referenced-documents';
 import { type TRevealTarget, useRevealTarget } from './use-reveal-target';
 
-type TContentDocumentFormContext = {
+type TContentDocumentFormContext = ReturnType<typeof useReferencedDocuments> & {
   document: TContentDocument;
-  references: TContentReferences;
-  rememberReferences: ReturnType<
-    typeof useReferencedDocuments
-  >['rememberReferences'];
   context: TContentModelContext;
   language: TLocaleIsoCode;
   site: TContentEditorSite;
@@ -55,8 +51,11 @@ type TContentDocumentFormContext = {
   endReveal: () => void;
   draftSave: ReturnType<typeof useDraftAutosave>;
   status: TContentEditorDocument['status'];
+  publishCount: number;
   publishContent: TMaybeUndefined<TPublishContent>;
   markPublished: () => void;
+  markChanged: () => void;
+  markUnpublished: () => void;
 };
 
 const ContentDocumentFormContext =

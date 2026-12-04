@@ -33,6 +33,7 @@ export const EmailPreview = ({
 
   return (
     <PreviewFrame
+      // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD.HEADING
       ariaLabel={t('heading')}
       isNarrow={width === PREVIEW_WIDTH.MOBILE}
       widthControl={
@@ -44,7 +45,7 @@ export const EmailPreview = ({
           ]}
           value={width}
           onChange={setWidth}
-          layout={SEGMENTED_LAYOUT.STRIP}
+          layout={SEGMENTED_LAYOUT.COMPACT_STRIP}
         />
       }
       actions={actions}

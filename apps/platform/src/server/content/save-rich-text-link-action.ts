@@ -4,6 +4,7 @@ import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
+import { invalidOutcome } from '@platform/utils/invalid-outcome/invalid-outcome';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
@@ -35,21 +36,16 @@ const saveRichTextLinkInputSchema = z.object({
 
 type TSaveRichTextLinkInput = z.input<typeof saveRichTextLinkInputSchema>;
 
-const invalidInput = (): TSaveRichTextLinkResult => ({
-  outcome: ACTION_OUTCOME.INVALID,
-  fieldErrors: {},
-});
-
 export const saveRichTextLinkAction = async (
   input: TSaveRichTextLinkInput,
 ): Promise<TSaveRichTextLinkResult> => {
   const parsed = saveRichTextLinkInputSchema.safeParse(input);
-  if (!parsed.success) return invalidInput();
+  if (!parsed.success) return invalidOutcome();
 
   const { tenant, membership } = await requireContentEditor(
     parsed.data.tenantId,
   );
-  if (tenant.isArchived) return invalidInput();
+  if (tenant.isArchived) return invalidOutcome();
 
   const { destination } = parsed.data;
 
@@ -59,7 +55,7 @@ export const saveRichTextLinkAction = async (
       linkDocumentFor(tenant, destination),
       buildContentModelContext(tenant),
     ]);
-    if (!document) return invalidInput();
+    if (!document) return invalidOutcome();
 
     const urlProblem = validateContentDocument(document, context)
       .filter(isErrorProblem)

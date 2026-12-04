@@ -1,6 +1,7 @@
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import { MOCK_LINK_TYPE_NAME } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { PERSON_TYPE, TRANSLATED_PAGES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { referencedIds, referenceTargetTypes } from './reference-targets';
 
@@ -24,10 +25,21 @@ describe(referenceTargetTypes, () => {
 describe(referencedIds, () => {
   it('collects each document a value points to, however deep, once', () => {
     const value = {
-      profilePage: { _type: 'reference', _ref: MOCK_LINK_ID },
+      profilePage: {
+        _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+        _ref: MOCK_LINK_ID,
+      },
       tags: [
-        { _key: MOCK_TAG_ID, _type: 'reference', _ref: MOCK_TAG_ID },
-        { _key: MOCK_LINK_ID, _type: 'reference', _ref: MOCK_LINK_ID },
+        {
+          _key: MOCK_TAG_ID,
+          _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+          _ref: MOCK_TAG_ID,
+        },
+        {
+          _key: MOCK_LINK_ID,
+          _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+          _ref: MOCK_LINK_ID,
+        },
       ],
     };
 

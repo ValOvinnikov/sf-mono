@@ -11,6 +11,9 @@ code:
   - apps/platform/src/utils/content-editor-routes/**
   - apps/platform/src/utils/content-crumbs/**
   - apps/platform/src/context/document-crumb-provider/**
+  - apps/platform/src/context/content-language-provider/**
+  - apps/platform/src/constants/content-language.ts
+  - apps/platform/src/utils/use-content-language-tag-param/**
   - apps/platform/src/utils/content-section-copy/**
   - apps/platform/src/utils/content-*/**
   - apps/platform/src/utils/localized-field-value/**
@@ -39,7 +42,7 @@ code:
   - apps/platform/src/utils/draft-save-state/**
   - apps/platform/src/utils/use-draft-retry/**
   - apps/platform/src/constants/focusable.ts
-epics: [8390, 8392]
+epics: [8390, 8392, 8395]
 ---
 
 # Content editor
@@ -86,6 +89,37 @@ rest of epic #8390.
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
   same way after the tenant's name.
 
+## The content language
+
+- On a site with an additional language, every content list, the Pages tree
+  and every editor show a language switcher in their header: a secondary
+  button with the current language's name, before New on a list and after the
+  save status, before More actions and Publish, in an editor. Below `md` it
+  stays in the header. A site storing no additional language shows none and
+  ignores the parameter below.
+- The menu lists the offered languages — the default, then the stored
+  additional ones in their order — each a radio item checked when current,
+  described "Default language" or, past the plan's limit, "Kept, not live on
+  your plan". A screen can add a further description per language.
+- The choice lives in the address as `?language=<tag>`, the BCP 47 tag
+  (`?language=nl`); the default language is never written, and an unknown or
+  not offered tag reads as the default. Choosing replaces the address without
+  a history entry, marks the trigger busy and shows a spinner until the page
+  has re-rendered. The page reads the parameter on the server
+  (`resolveContentLanguageState`), so the first render is already in that
+  language, and hands the current, default, offered and live languages to the
+  screen through `ContentLanguageProvider`.
+- Every link a content screen builds keeps the parameter: list row titles, the
+  list's status filter, search and paging, the Pages tree's titles, the More
+  hub's section links, an editor's Back link and the redirects after Move to
+  trash or a trashed changed-elsewhere draft, and the topbar's content crumbs.
+  Sidebar items do not, so they open in the default language.
+- While a kept language is chosen, a warning sits under the header, announced
+  as a status: "{language} isn't live on your plan", with See plans for the
+  Owner.
+- Which documents and values a screen shows for the chosen language is not
+  built yet: every screen still shows the default language.
+
 ## The list
 
 - Posts, Topics, Tags, People, Reusable blocks and Links each list their
@@ -98,6 +132,9 @@ rest of epic #8390.
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+- In People, the member's linked person carries a `neutral` "You" badge after
+  its title, and the row menu adds "This is me" or "This is not me"
+  ([posts](./posts.md)).
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
@@ -113,7 +150,8 @@ rest of epic #8390.
   there is one) with a new id and every address (slug) field dropped, then
   opens it. A post's copy also drops `publishedAt` and `postTakeaways`
   (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
-  the actions refuse it, as they refuse on an archived site.
+  the actions refuse it, as they refuse on an archived site. Duplicate also
+  refuses (`NOT_FOUND`) an automatic redirect.
 - The toolbar's status filter (All, Published, Drafts, Changed, and
   Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
@@ -153,8 +191,8 @@ rest of epic #8390.
   "More actions" menu, asks to confirm and then moves the document to the
   trash ("Moved to Trash."); from the editor it returns to the list, keeping
   its filters. A permanent type (`isPermanentContentType`: Site details, the
-  Home page and other one-per-language pages) has no editor menu, and a
-  read-only editor shows none.
+  Home page and other one-per-language pages) offers no Delete, and a
+  read-only editor shows no menu.
 - Moving a published document to the trash revalidates the site as a
   `delete`; restoring one revalidates it as a `create`. A draft touches no
   reader.
@@ -262,14 +300,16 @@ announced; a refused save puts it back and shows a toast.
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then a
-  More actions slot that renders nothing yet, then Publish. Below `md`
-  Publish moves into a sticky bar at the foot of the screen.
+  copy) or Changed (both). Its actions row holds the save status, then the
+  language switcher, then More actions (Unpublishing and discarding, Trash),
+  then Publish. Below `md` Publish moves into a sticky bar at the foot of the
+  screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
-  never saves a draft. Keeping Delete for it is part of the Delete action,
-  which is not built yet.
+  never saves a draft. Its More actions keeps Delete (not on an archived
+  site), so an owner can remove a redirect no longer wanted, and offers no
+  Unpublish or Discard.
 - A language field's options read as language names.
 
 ### The post editor
@@ -290,10 +330,39 @@ and Publish as the standard view, laid out in two columns.
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured),
-  Organise (author, topic, tags, cover image), the Summary and Newsletter
-  cards (empty for now), then Search and sharing (`seo`) and Layout
+  Organise (author, topic, tags, cover image), the Summary card, the
+  Newsletter card (the `sendToSubscribers` switch, the post's send status and
+  Send emails; `docs/features/newsletter.md`), then Search and sharing (`seo`)
+  and Layout
   (`contentAlignment`), both folded until Show. `template` and `modules` are
   not shown yet.
+- The Summary card (`summary-card/`) reads the post's summary with the page
+  and after every publish, reload and summary save
+  (`read-post-summary-action.ts`: the draft's summary, its word count, the
+  post as unpublished, scheduled or live from its published copy, and
+  "{left} of {total} left this month" from
+  `countTakeawayGenerationsThisMonth` and `takeawaysPerMonth`). It says a
+  summary comes with the first publish, or at go-live for a post dated
+  ahead; after the first publish of a live post with none it shows "Writing
+  a summary…" and re-reads every 10 seconds, six times, then falls to "No
+  summary yet."; a draft summary whose `generatedAt` differs from the
+  published copy's is "To review" with Review, any other is "{n} words" with
+  Edit, and every state without one offers "Write it yourself". A summary
+  arriving is announced in the form's polite live region. On an archived site
+  it shows the word count and no buttons.
+- Review, Edit and Write it yourself open `summary-dialog/` on the shared
+  `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
+  opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
+  bold, italic), "{count} of 100 words" as the dialog's description, Cancel
+  and "Save summary". Empty, or breaking a rule `postTakeawaysType` declares
+  (`POST_SUMMARY_MAX_WORDS` words, `POST_SUMMARY_MAX_BLOCKS` blocks), Save is
+  refused and the rule's message shows under the field. The dialog and
+  `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
+  which runs `validateContentValue`; the action also refuses an archived site
+  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  so an edited generated summary stays To review until the post is published.
+  A save says "Summary saved." and turns a Published post Changed, and so does
+  a generated summary arriving, so Publish can approve it.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -415,7 +484,10 @@ Drafts save themselves; Publish is the only explicit act.
 - Each save sends the whole draft and the revision the editor last read to
   `saveContentDraftAction` (`server/content/save-content-draft-action.ts`),
   which checks the draft's `_id` is the route's and its `_type` belongs to the
-  section, refuses an archived site, and writes only at that revision. The
+  section, refuses an archived site, refuses (`READ_ONLY`) a redirect whose
+  stored draft or published copy is automatic (`isStoredAutomaticRedirect`,
+  `server/content/stored-automatic-redirect.ts`), whatever the request sends,
+  and writes only at that revision. The
   content rules are not checked on save: an invalid draft is a fine draft.
 - Fields another writer owns are kept: `KEPT_DRAFT_FIELDS`
   (`constants/content-editor.ts`) names them per type, and the save keeps the
@@ -427,8 +499,8 @@ Drafts save themselves; Publish is the only explicit act.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
   Retry, the next change, or the browser's `online` event.
-- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`
-  or `ARCHIVED` cannot succeed, so it is never retried and later changes do
+- A save refused as `NOT_ALLOWED` (the editor role was revoked), `NOT_FOUND`,
+  `ARCHIVED` or `READ_ONLY` cannot succeed, so it is never retried and later changes do
   not save until Retry; the action logs each one as
   `content_editor.save_draft_refused`, since "Couldn't save" hides the cause.
   The refusals live in `constants/content-draft-save.ts`.
@@ -471,7 +543,8 @@ publishes a document together with others can pass its own.
   revision the publish returned, even if the editor has closed meanwhile.
   `saveNow` during a publish waits for that save.
 - The action re-checks the editor (`requireContentEditor`), refuses an
-  archived site, reads the stored draft and runs `validateContentDocument`
+  archived site, refuses (`READ_ONLY`) an automatic redirect as the save
+  does, reads the stored draft and runs `validateContentDocument`
   with the tenant's context. Errors return `INVALID` with the problems;
   warnings never block. Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
@@ -481,9 +554,9 @@ publishes a document together with others can pass its own.
   `CHANGED_ELSEWHERE` carries the last save as the save action's does and
   opens the "changed elsewhere" dialog, as does a flush refused that way, with
   no "Couldn't publish" toast; `NOTHING_TO_PUBLISH`
-  shows `toast.info` "Nothing to publish"; `NOT_FOUND` and `ARCHIVED` show
-  "Couldn't publish. Try again." `NOT_FOUND`
-  and `ARCHIVED` are logged as `content_editor.publish_refused`.
+  shows `toast.info` "Nothing to publish"; `NOT_FOUND`, `ARCHIVED` and
+  `READ_ONLY` show "Couldn't publish. Try again." and are logged as
+  `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
   the save status clears; the next save shows Changed.
 - With errors, every field's problem shows, and `PublishProblemsDialog`
@@ -494,11 +567,53 @@ publishes a document together with others can pass its own.
 - Choosing a problem closes the dialog and calls the form's `revealField`
   with the problem's full path. It trims the path to the deepest field the
   form renders (`utils/content-field-reveal/`), so a member of a list
-  (`['content', { _key }, 'kind']`) or a value inside rich text lands on its
-  field. Each container opens itself when the revealed field lies under it
-  (`useRevealOpen`): the group tabs, a collapsed card and a list row; a later
-  container (a rich-text block) adds the same hook. The field then takes
-  focus (`useRevealFocus`).
+  (`['content', { _key }, 'kind']`) or a field inside a rich-text member
+  whose insert has a form (`contentFieldAt` walks it through its own type)
+  lands on its field; a problem inside any other rich-text member lands on
+  the rich-text field. Each container opens itself when the revealed field
+  lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
+  row and a rich-text block's form. The field then takes focus
+  (`useRevealFocus`).
+
+### Unpublishing and discarding
+
+The editor's More actions menu (`content-editor/more-actions/`) offers
+"Unpublish" when the document has a published copy (Published, Changed or
+Scheduled) and "Discard changes" when it is Changed. A permanent type
+(`isPermanentContentType`) never offers Unpublish; Discard changes works on it
+as on any document. A Draft permanent document shows no menu, and a read-only
+editor (an archived site, an automatic redirect) shows none.
+
+- Both confirm through one `ConfirmDialog`: "Unpublish “{title}”?" / "Readers
+  stop seeing it now. It stays here as a draft.", and "Discard your changes to
+  “{title}”?" / "It goes back to what readers see now. This can't be undone."
+  Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
+  pending automatic save, waits for one in flight, and calls the action at the
+  revision the editor read.
+- `unpublishContentAction` and `discardContentChangesAction`
+  (`server/content/`) share `runContentRevert`. Like `publishContentAction`,
+  it admits through `admitContentRevisionAction` and `findSectionDocument`
+  (`admit-content-revision-action.ts`): they re-check the editor, refuse an
+  archived site and a document outside the section (`NOT_FOUND`); it also refuses,
+  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
+  `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
+  Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
+  `CHANGED_ELSEWHERE` carries the last save and opens the "changed elsewhere"
+  dialog. A thrown write is logged as `content_editor.unpublish_failed` or
+  `content_editor.discard_draft_failed`.
+- Unpublish calls `revalidateContent` with `operation` `delete` and the copy it
+  removed. The badge turns Draft, the form keeps its content, and an edit
+  whose save was cancelled saves at the revision unpublishing returned.
+  `toast.success` "Unpublished."
+- Discard reloads the document (`loadContentDraftAction`, through the editor
+  provider's `useReloadEditorDocument`), so the form shows the published
+  content under the Published badge. `toast.success` "Changes discarded."; if
+  the reload fails, `toast.error` says the changes were discarded and asks for a
+  refresh.
+- A revert that does not succeed resumes the cancelled save. Any other failure
+  closes the dialog with `toast.error` "Couldn't unpublish.
+  Try again." or "Couldn't discard your changes. Try again."
 
 ### Changed elsewhere
 
@@ -565,7 +680,12 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   handler; `useContentDocumentForm` reads them. `ContentField` renders one
   field by its path, with its label, help, problem, hidden, read-only and lock
   rules, and the form renders every field through it, so a view that places
-  fields itself behaves the same.
+  fields itself behaves the same. A view that knows more than the content
+  model may pass `hint` and `lockReason`, which replace the model's help and
+  come before its lock (the post's Newsletter card does, with the subscriber
+  count and the reason sending is off). The provider also counts the
+  document's publishes in this session (`publishCount`) for a card that
+  re-reads what a publish starts.
 - `isHidden` and `isReadOnly` are evaluated on every change; a hidden field
   keeps its value.
 - A switch reveals the fields that depend on it: a sibling in the same card
@@ -612,11 +732,50 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
   height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. Any embedded block shows as a
-  locked card naming its kind (the type's `contentModel.<type>.title`) with
-  "You can edit this here soon." and is kept as it is through editing and
-  saving. The insert control is an empty slot until the insert menu lands.
-  On an archived site the text is read-only with no toolbar. A
+  shell. Emptying a text stores an empty list. On an archived site the text
+  is read-only with no toolbar.
+- Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
+  between its paragraphs. Each entry names its `_type`, icon, catalogue
+  name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
+  its new value, its summary, and its form; an insert is offered where the
+  type's description allows it and the registry holds it. Today the registry
+  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
+  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
+  site sets, filled in automatically."; the site renders it as before. Where
+  a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
+  `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
+  its name and hint, and the text's placeholder reads "Write, or press / to
+  insert…". Typing `/` at the start of an empty paragraph opens the same
+  items at the caret as a listbox with focus kept in the text, which carries
+  `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls` and
+  `aria-activedescendant` on the selected option (`aria-selected`); the
+  match count is announced ("1 block matches"). Typing filters by name and
+  closes it when nothing matches, Up/Down move (Home and End stay with the
+  text), Enter inserts, Escape closes and leaves the `/`, Backspace past the
+  `/` closes it. Inserting puts the member after the
+  current paragraph (replacing it when empty, `/` alone, or the `/` command)
+  with a new `_key`, selects it, opens its form and announces "{kind}
+  inserted." in the form's polite live region.
+- A member with a registry entry is a block card: `platform-surface-2`,
+  `platform-line`, `rounded-platform-control`, a head with its kind and
+  summary, a group named by both, selected (a `platform-selected-edge` ring)
+  by click or by the text cursor. Its `XS` actions are Edit (Close when
+  open; only for an insert with a form, with `aria-expanded` and
+  `aria-controls` on its form), Move up, Move down and Remove, in a
+  `MoreActionsMenu` (`components/shared/more-actions-menu/`, shared with the
+  document's actions) below `md`; Move up is disabled on the first member and
+  Move down on the last. Moves and removals go through the editor, so Undo
+  restores them, and are announced ("{kind} moved up.", "… moved down.",
+  "… removed."); Remove moves focus to the end of the block before, or to
+  the text. Enter on a selected card opens its form in place under the
+  head, focus moving to its first field; Close returns focus to Edit; one
+  form is open at a time. A member with a validator error, or one its insert
+  reports it cannot show, carries `platform-bad-weak` and
+  `platform-bad-line` with its message, and "Fix" opens its form at the
+  field. On a read-only text a card shows its summary and no actions. A
+  member with no registry entry (image, code block, aside, expandable
+  section and table today) stays a locked card naming its kind with "You can
+  edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
@@ -1014,6 +1173,12 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/server/content/read-post-summary-action.ts`,
+  `load-post-summary.ts`, `load-post-editor-setup.ts` and
+  `save-post-summary-action.ts`
+- `apps/platform/src/components/features/content-editor/post-editor-view/`
+  (`use-post-summary.ts`, `components/summary-card/`,
+  `components/summary-dialog/`)
 - `apps/platform/src/server/content/load-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
@@ -1038,7 +1203,8 @@ filtering and New/Duplicate/Delete actions, the trash actions, view and days-lef
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
-dialog and the load action, the reference pickers, their
+dialog and the load action, the post's Summary card, dialog and its read and
+save actions, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,

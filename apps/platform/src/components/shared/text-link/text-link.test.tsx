@@ -2,8 +2,8 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { Link } from '@platform/i18n/navigation';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { adminRoutes } from '@platform/utils/routes/routes';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { TextLink } from './text-link';
 

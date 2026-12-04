@@ -6,6 +6,10 @@ import { resolveOperatorAlertFromAddress } from '@platform/server/email/resolve-
 import { takeTestEmailSend } from '@platform/server/email/take-test-email-send';
 import { studioProjectSchema } from '@platform/server/newsletter-post-send/studio-route-request';
 import {
+  TEXT_INPUT_MAX_LENGTH,
+  summaryBlockSchema,
+} from '@platform/utils/post-summary-schema/post-summary-schema';
+import {
   ACTION_OUTCOME,
   LOCALE_ISO_CODES,
   NEWSLETTER_TEST_SEND_REFUSAL,
@@ -23,41 +27,14 @@ import {
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 
-const TEXT_MAX_LENGTH = 2_000;
-const KEY_MAX_LENGTH = 64;
 const TAKEAWAY_BLOCKS_MAX = 20;
-const SPANS_PER_BLOCK_MAX = 50;
-
-const takeawaySpanSchema = z.object({
-  _type: z.literal('span'),
-  _key: z.string().max(KEY_MAX_LENGTH),
-  text: z.string().max(TEXT_MAX_LENGTH).optional(),
-  marks: z
-    .array(z.string().max(KEY_MAX_LENGTH))
-    .max(SPANS_PER_BLOCK_MAX)
-    .optional(),
-});
-
-const takeawayBlockSchema = z.object({
-  _type: z.literal('block'),
-  _key: z.string().max(KEY_MAX_LENGTH),
-  style: z.literal('normal').optional(),
-  listItem: z.enum(['bullet', 'number']).optional(),
-  level: z.number().int().positive().optional(),
-  // Sanity stores an edited block's empty mark definitions as `[]`; the summary type spells them `null`.
-  markDefs: z
-    .union([z.null(), z.array(z.never()).length(0)])
-    .optional()
-    .transform(() => undefined),
-  children: z.array(takeawaySpanSchema).max(SPANS_PER_BLOCK_MAX).optional(),
-});
 
 export const newsletterPostTestSendSchema = studioProjectSchema.extend({
-  title: z.string().trim().min(1).max(TEXT_MAX_LENGTH),
-  excerpt: z.string().trim().max(TEXT_MAX_LENGTH),
-  takeaways: z.array(takeawayBlockSchema).max(TAKEAWAY_BLOCKS_MAX).default([]),
+  title: z.string().trim().min(1).max(TEXT_INPUT_MAX_LENGTH),
+  excerpt: z.string().trim().max(TEXT_INPUT_MAX_LENGTH),
+  takeaways: z.array(summaryBlockSchema).max(TAKEAWAY_BLOCKS_MAX).default([]),
   coverImageUrl: z.url({ protocol: /^https$/ }).optional(),
-  slug: z.string().trim().min(1).max(TEXT_MAX_LENGTH),
+  slug: z.string().trim().min(1).max(TEXT_INPUT_MAX_LENGTH),
   locale: z.enum(LOCALE_ISO_CODES),
 });
 

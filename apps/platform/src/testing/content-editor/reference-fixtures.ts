@@ -1,8 +1,8 @@
 import type { TContentReferences } from '@platform/components/features/content-editor/content-document-form';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 const referenceFixtureFaker = createMockFaker(8425);
 

@@ -39,7 +39,7 @@ export const VoiceSectionBarActions = ({
     <>
       <div className={textButtons()}>
         <Button
-          size={SIZE.XS}
+          size={SIZE.LG}
           variant={BUTTON_VARIANT.SECONDARY}
           focusGround={FOCUS_RING_GROUND.SURFACE}
           aria-controls={SECTION_BODY_IDS}
@@ -48,7 +48,7 @@ export const VoiceSectionBarActions = ({
           {t('expandAll')}
         </Button>
         <Button
-          size={SIZE.XS}
+          size={SIZE.LG}
           variant={BUTTON_VARIANT.SECONDARY}
           focusGround={FOCUS_RING_GROUND.SURFACE}
           aria-controls={SECTION_BODY_IDS}
@@ -57,7 +57,7 @@ export const VoiceSectionBarActions = ({
           {t('collapseAll')}
         </Button>
       </div>
-      <span aria-hidden="true" className={divider()} />
+      <span aria-hidden={true} className={divider()} />
       <IconSoloControl
         ariaLabel={name}
         tooltip={name}

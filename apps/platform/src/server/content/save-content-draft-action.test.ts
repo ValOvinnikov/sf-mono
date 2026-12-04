@@ -3,6 +3,7 @@ import {
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
 import {
@@ -14,8 +15,8 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockCtaModuleDocument } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -23,15 +24,19 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { REDIRECT_IS_AUTOMATIC_FIELD } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { saveContentDraftAction } from './save-content-draft-action';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor', () => ({
   findContentEditor: vi.fn(),
 }));
 
+vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -55,21 +60,17 @@ const { getContentDocument, saveContentDocumentDraft } = vi.mocked(
 );
 const MOCK_SECTION = mockCtaModuleDocument({ _id: MOCK_CONTENT_DOCUMENT_ID });
 
-const savePageSection = () =>
-  saveContentDraftAction(
-    MOCK_TENANT_ID,
-    CONTENT_SECTION.PAGES,
-    MOCK_CONTENT_DOCUMENT_ID,
-    { document: MOCK_SECTION, revision: MOCK_CONTENT_REVISION },
-  );
+const save = (
+  document = MOCK_DOCUMENT,
+  section: TEditableContentSection = CONTENT_SECTION.LINKS,
+) =>
+  saveContentDraftAction(MOCK_TENANT_ID, section, MOCK_CONTENT_DOCUMENT_ID, {
+    document,
+    revision: MOCK_CONTENT_REVISION,
+  });
 
-const save = (document = MOCK_DOCUMENT) =>
-  saveContentDraftAction(
-    MOCK_TENANT_ID,
-    CONTENT_SECTION.LINKS,
-    MOCK_CONTENT_DOCUMENT_ID,
-    { document, revision: MOCK_CONTENT_REVISION },
-  );
+const saveRedirect = () =>
+  save(mockRedirectDocument(), CONTENT_SECTION.REDIRECTS);
 
 describe(saveContentDraftAction, () => {
   beforeEach(() => {
@@ -102,12 +103,7 @@ describe(saveContentDraftAction, () => {
       mockStoredContentDocument({ document: post }),
     );
 
-    await saveContentDraftAction(
-      MOCK_TENANT_ID,
-      CONTENT_SECTION.POSTS,
-      MOCK_CONTENT_DOCUMENT_ID,
-      { document: post, revision: MOCK_CONTENT_REVISION },
-    );
+    await save(post, CONTENT_SECTION.POSTS);
 
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -123,7 +119,7 @@ describe(saveContentDraftAction, () => {
       mockStoredContentDocument({ document: MOCK_SECTION }),
     );
 
-    await savePageSection();
+    await save(MOCK_SECTION, CONTENT_SECTION.PAGES);
 
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -174,7 +170,7 @@ describe(saveContentDraftAction, () => {
   ])('refuses a section with %s', async (_, stored) => {
     getContentDocument.mockResolvedValueOnce(stored);
 
-    await expect(savePageSection()).resolves.toEqual({
+    await expect(save(MOCK_SECTION, CONTENT_SECTION.PAGES)).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND,
     });
@@ -196,6 +192,47 @@ describe(saveContentDraftAction, () => {
       reason: CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED,
     });
     expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+  });
+
+  describe('for a redirect', () => {
+    beforeEach(() => {
+      getContentDocument.mockResolvedValue(
+        mockStoredContentDocument({ document: mockRedirectDocument() }),
+      );
+    });
+
+    it('keeps the stored automatic flag when a redirect is saved', async () => {
+      await saveRedirect();
+
+      expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        mockRedirectDocument(),
+        MOCK_CONTENT_REVISION,
+        MOCK_CONTEXT.membership.userId,
+        [REDIRECT_IS_AUTOMATIC_FIELD],
+      );
+    });
+
+    it('refuses, and logs, saving over a redirect the site made', async () => {
+      vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
+
+      await expect(saveRedirect()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY,
+      });
+      expect(isStoredAutomaticRedirect).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.REDIRECTS,
+        MOCK_CONTENT_DOCUMENT_ID,
+      );
+      expect(logger.warn).toHaveBeenCalledWith(
+        CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED,
+        expect.objectContaining({
+          reason: CONTENT_DRAFT_SAVE_REFUSAL.READ_ONLY,
+        }),
+      );
+      expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+    });
   });
 
   it('says who saved last when the revision has moved', async () => {

@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-editor';
 import { requireDashboardContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
+import type { TContentLanguageSearchParams } from '@platform/utils/content-language-param/content-language-param';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 
@@ -12,11 +13,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('contentSiteDetails');
 }
 
-export default async function DashboardSiteDetailsPage() {
-  const { tenant } = await requireDashboardContentEditor();
+type TProps = {
+  searchParams: Promise<TContentLanguageSearchParams>;
+};
+
+export default async function DashboardSiteDetailsPage({
+  searchParams,
+}: TProps) {
+  const [context, { language }] = await Promise.all([
+    requireDashboardContentEditor(),
+    searchParams,
+  ]);
 
   return ContentEditorPage({
-    tenant,
+    context,
+    language,
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
     listHref: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),

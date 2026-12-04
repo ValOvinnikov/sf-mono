@@ -1,12 +1,13 @@
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import {
   MOCK_LINK_TITLE,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { loadReferencedDocuments } from './load-referenced-documents';
 
@@ -40,7 +41,10 @@ describe(loadReferencedDocuments, () => {
     const documents = await loadReferencedDocuments(
       MOCK_TENANT,
       mockLinkDocument({
-        internalReference: { _type: 'reference', _ref: MOCK_PAGE_ID },
+        internalReference: {
+          _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+          _ref: MOCK_PAGE_ID,
+        },
       }),
     );
 

@@ -1,6 +1,6 @@
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
+import type { TRevertContent } from '@platform/server/content/revert-content-result';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
@@ -8,12 +8,9 @@ import {
   LOCALE_ISO_CODES,
   PERSON_TYPE,
   POST_PAGE_TYPE,
-  SOCIAL_PLATFORMS,
 } from '@shinefold/config/constants';
-import type {
-  TContentModelContext,
-  TContentValue,
-} from '@shinefold/config/content-model';
+import type { TContentModelContext } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
 
@@ -41,17 +38,19 @@ export const MOCK_CONTENT_REVISION = contentEditorFaker.number.int({
 export const MOCK_NEXT_CONTENT_REVISION = MOCK_CONTENT_REVISION + 1;
 export const MOCK_STORED_AT = contentEditorFaker.date.past();
 
+const savedAtNextRevision = async ({ revision }: { revision: number }) => ({
+  outcome: ACTION_OUTCOME.SUCCESS,
+  revision: revision + 1,
+});
+
 export const mockSaveContentDraft = () =>
-  vi.fn<TSaveContentDraft>(async ({ revision }) => ({
-    outcome: ACTION_OUTCOME.SUCCESS,
-    revision: revision + 1,
-  }));
+  vi.fn<TSaveContentDraft>(savedAtNextRevision);
 
 export const mockPublishContent = () =>
-  vi.fn<TPublishContent>(async ({ revision }) => ({
-    outcome: ACTION_OUTCOME.SUCCESS,
-    revision: revision + 1,
-  }));
+  vi.fn<TPublishContent>(savedAtNextRevision);
+
+export const mockRevertContent = () =>
+  vi.fn<TRevertContent>(savedAtNextRevision);
 
 export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   defaultLanguage: LOCALE_ISO_CODES.EN,
@@ -81,6 +80,11 @@ export const mockLinkDocument = (
   ...overrides,
 });
 
+export const mockSiteDetailsDocument = (): TContentDocument => ({
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: 'settings_site',
+});
+
 export const mockFeatureDocument = (): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: 'block_feature',
@@ -104,16 +108,6 @@ export const mockPersonDocument = (
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: PERSON_TYPE,
   name: MOCK_PERSON_NAME,
-  ...overrides,
-});
-
-export const mockSocialProfile = (
-  overrides: Partial<TContentValue> = {},
-): TContentValue => ({
-  _key: contentEditorFaker.string.alphanumeric(12),
-  _type: 'socialProfile',
-  link: { _type: 'reference', _ref: contentEditorFaker.string.uuid() },
-  platform: SOCIAL_PLATFORMS.GITHUB,
   ...overrides,
 });
 

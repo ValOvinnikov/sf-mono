@@ -1,6 +1,9 @@
 import { faker } from '@faker-js/faker';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { MOCK_DEPROVISION_ENV } from '@shinefold/db/testing/deprovision-tenant/fixtures';
+import {
+  MOCK_DEPROVISION_ENV,
+  MOCK_DEPROVISION_REQUIRED_ENV_VARS as REQUIRED_ENV_VARS,
+} from '@shinefold/db/testing/deprovision-tenant/fixtures';
 
 import { loadDeprovisionEnv } from './env';
 
@@ -9,13 +12,6 @@ faker.seed(5765);
 const MOCK_ENV = {
   ...MOCK_DEPROVISION_ENV,
   vercelTeamId: `team_${faker.string.alphanumeric(12)}`,
-};
-
-const REQUIRED_ENV_VARS = {
-  SANITY_MANAGEMENT_TOKEN: MOCK_ENV.sanityManagementToken,
-  VERCEL_TOKEN: MOCK_ENV.vercelToken,
-  VERCEL_PROJECT_ID_WEB: MOCK_ENV.vercelWebProjectId,
-  TENANT_ROOT_DOMAIN: MOCK_ENV.tenantRootDomain,
 };
 
 const OPTIONAL_ENV_VARS = {

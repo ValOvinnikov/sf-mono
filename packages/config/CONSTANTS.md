@@ -628,7 +628,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-draft-save` — `apps/platform/src/constants/content-draft-save.ts`
 
-- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`
+- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`, `READ_ONLY`
 - **CONTENT_DRAFT_SAVE_STATE**: `SAVED`, `UNSAVED`, `SAVING`, `FAILED`
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
@@ -638,13 +638,17 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **SANITY_BUILT_IN_TYPE**: `IMAGE`=`"image"`, `REFERENCE`=`"reference"`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
 - **CONTENT_EXPORT_LOG**: `ARGUMENTS_INVALID`=`"content_export.arguments_invalid"`, `TENANT_NOT_FOUND`=`"content_export.tenant_not_found"`, `TENANT_NOT_ON_POSTGRES`=`"content_export.tenant_not_on_postgres"`, `OPERATOR_NOT_FOUND`=`"content_export.operator_not_found"`, `FILE_UNREADABLE`=`"content_export.file_unreadable"`, `UPLOADS_NOT_CONFIGURED`=`"content_export.uploads_not_configured"`, `DOCUMENT_INVALID`=`"content_export.document_invalid"`, `ASSET_REFUSED`=`"content_export.asset_refused"`, `ASSET_DELETE_FAILED`=`"content_export.asset_delete_failed"`, `PLANNED`=`"content_export.planned"`, `IMPORTED`=`"content_export.imported"`, `IMPORT_FAILED`=`"content_export.import_failed"`
 - **SANITY_EXPORT_ASSET_KIND**: `IMAGE`=`"image"`, `FILE`=`"file"`
 - **SANITY_EXPORT_FILE**: `DATA`=`"data.ndjson"`, `ASSET_MAP`=`"assets.json"`
+
+### `@platform/constants/content-language` — `apps/platform/src/constants/content-language.ts`
+
+- **CONTENT_LANGUAGE_SEARCH_PARAM**: `LANGUAGE`=`"language"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
@@ -655,6 +659,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
 - **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
+
+### `@platform/constants/content-revert` — `apps/platform/src/constants/content-revert.ts`
+
+- **CONTENT_REVERT_REFUSAL**: `ALWAYS_PUBLISHED`
+- **CONTENT_REVERT**: `UNPUBLISH`, `DISCARD`
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
@@ -934,6 +943,13 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
 
+### `@platform/constants/post-summary` — `apps/platform/src/constants/post-summary.ts`
+
+- **POST_PUBLICATION**: `UNPUBLISHED`, `SCHEDULED`, `LIVE`
+- **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
+- **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
+- **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
+
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
 - **PRESET_LIST_LAYOUT**: `GRID`, `ROWS`
@@ -989,7 +1005,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/segmented-control` — `apps/platform/src/constants/segmented-control.ts`
 
-- **SEGMENTED_LAYOUT**: `FIT`, `WIDE`, `SINGLE_ROW`, `STRIP`
+- **SEGMENTED_LAYOUT**: `FIT`, `WIDE`, `SINGLE_ROW`, `STRIP`, `COMPACT_STRIP`
 - **SEGMENTED_RADIO_LAYOUT**: `TRACK`, `TILES`
 
 ### `@platform/constants/select-appearance` — `apps/platform/src/constants/select-appearance.ts`

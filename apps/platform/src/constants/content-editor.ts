@@ -1,9 +1,12 @@
 import { POST_FIELD } from '@platform/constants/post-editor';
 import { FIELD_KIND, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import { REDIRECT_IS_AUTOMATIC_FIELD } from '@shinefold/config/content-model';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_SEGMENT = 'content';
+
+export const REDIRECT_TYPE = 'redirect';
 
 export const CONTENT_SECTION = {
   PAGES: 'pages',
@@ -71,6 +74,7 @@ export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [POST_PAGE_TYPE]: [POST_FIELD.SUMMARY],
+  [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
 };
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
@@ -80,6 +84,8 @@ export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
   PUBLISH_REFUSED: 'content_editor.publish_refused',
+  UNPUBLISH_FAILED: 'content_editor.unpublish_failed',
+  DISCARD_DRAFT_FAILED: 'content_editor.discard_draft_failed',
   REVALIDATE_ERROR: 'content_editor.revalidate_error',
   REVALIDATE_FAILED: 'content_editor.revalidate_failed',
   REVALIDATE_SKIPPED: 'content_editor.revalidate_skipped',
@@ -92,4 +98,6 @@ export const CONTENT_EDITOR_LOG = {
   PAGE_RANK_SKIPPED: 'content_editor.page_rank_skipped',
   RICH_TEXT_LINKS_FAILED: 'content_editor.rich_text_links_failed',
   RICH_TEXT_LINK_SAVE_FAILED: 'content_editor.rich_text_link_save_failed',
+  POST_SEND_STATUS_FAILED: 'content_editor.post_send_status_failed',
+  POST_SEND_NOW_FAILED: 'content_editor.post_send_now_failed',
 } as const;

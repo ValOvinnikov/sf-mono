@@ -1,8 +1,8 @@
 import { STRIPE_INVOICE_STATUS } from '@platform/constants/billing';
 import { toStripeTime } from '@platform/server/billing/stripe-time';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { TENANT_PLAN } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { type TPaidSubscriberBandCeiling } from '@shinefold/db/constants';
 import { mockStripeIds } from '@shinefold/db/testing/tenants/billing';
 import type Stripe from 'stripe';

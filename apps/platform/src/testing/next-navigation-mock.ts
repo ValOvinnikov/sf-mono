@@ -19,4 +19,5 @@ export const nextNavigationMock = () => ({
   usePathname: vi.fn(() => '/'),
   useSelectedLayoutSegment: vi.fn(() => null),
   useRouter: vi.fn(createRouterStub),
+  useSearchParams: vi.fn(() => new URLSearchParams()),
 });

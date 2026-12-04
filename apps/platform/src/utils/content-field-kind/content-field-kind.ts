@@ -108,3 +108,6 @@ export const getImageFields = (
     ? { fields: type.fields, typeName: type.name }
     : undefined;
 };
+
+export const getNestedFields = (field: TField): TMaybeUndefined<TFieldsOwner> =>
+  getGroupFields(field) ?? getImageFields(field);

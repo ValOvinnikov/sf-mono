@@ -3,6 +3,7 @@ import {
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -14,8 +15,8 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -28,6 +29,7 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -37,11 +39,13 @@ import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishContentAction } from './publish-content-action';
 import { revalidateContent } from './revalidate-content';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
   ...(await importOriginal()),
   validateContentDocument: vi.fn(),
@@ -66,13 +70,10 @@ const { getContentDocument, publishContentDocument } = vi.mocked(
   queries.contentDocuments,
 );
 
-const publish = () =>
-  publishContentAction(
-    MOCK_TENANT_ID,
-    CONTENT_SECTION.LINKS,
-    MOCK_CONTENT_DOCUMENT_ID,
-    { revision: MOCK_CONTENT_REVISION },
-  );
+const publish = (section: TEditableContentSection = CONTENT_SECTION.LINKS) =>
+  publishContentAction(MOCK_TENANT_ID, section, MOCK_CONTENT_DOCUMENT_ID, {
+    revision: MOCK_CONTENT_REVISION,
+  });
 
 const publishedDocument = (before: TMaybeUndefined<TContentDocument>) =>
   okResult({
@@ -183,6 +184,23 @@ describe(publishContentAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
     });
+  });
+
+  it('refuses, and logs, publishing a redirect the site made', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockAutomaticRedirectDocument() }),
+    );
+    vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
+
+    await expect(publish(CONTENT_SECTION.REDIRECTS)).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.READ_ONLY,
+    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
+      expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.READ_ONLY }),
+    );
+    expect(publishContentDocument).not.toHaveBeenCalled();
   });
 
   it('says who saved last when the revision has moved', async () => {

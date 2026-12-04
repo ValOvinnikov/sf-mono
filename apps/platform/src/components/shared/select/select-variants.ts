@@ -12,7 +12,7 @@ import { tv } from '@platform/utils/tv/tv';
 export const selectVariants = tv({
   slots: {
     trigger: [
-      'flex min-h-11 w-full min-w-0 items-center justify-between gap-2.5 md:min-h-10',
+      'flex min-h-platform-control w-full min-w-0 items-center justify-between gap-2.5',
       'rounded-platform-control border px-[11px] py-[3px] text-left',
       'text-platform-16 text-platform-text md:text-platform-13-5',
       COLOUR_TRANSITION_CLASSES,
@@ -49,7 +49,7 @@ export const selectVariants = tv({
       },
       [SELECT_APPEARANCE.COMPACT]: {
         trigger: [
-          'md:h-9 md:min-h-9 md:w-auto md:min-w-55 md:gap-3 md:self-start',
+          'md:h-platform-control-compact md:min-h-platform-control-compact md:w-auto md:min-w-55 md:gap-3 md:self-start',
           'md:py-0 md:pr-2.5 md:pl-3',
         ],
       },

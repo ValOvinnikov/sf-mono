@@ -11,7 +11,7 @@ import {
 
 const iconToggleGroupVariants = tv({
   base: [
-    'inline-flex flex-none gap-0.5 p-0.5',
+    'inline-flex flex-none gap-0.5 p-0.5 md:h-platform-control-compact pointer-coarse:h-auto',
     'rounded-platform-5 border border-platform-control-line bg-platform-theme-track',
   ],
 });

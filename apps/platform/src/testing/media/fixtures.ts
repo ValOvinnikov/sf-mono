@@ -6,7 +6,6 @@ import type {
 } from '@platform/server/content/media/media-library-shapes';
 import { mockMediaStorage } from '@platform/testing/media/storage';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -15,6 +14,7 @@ import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-pa
 import type { TMediaListQuery } from '@platform/utils/media-list-query/media-list-query';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { omit } from 'remeda';
 

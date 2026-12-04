@@ -25,7 +25,7 @@ export const SendTestEmailButton = ({
   return (
     <Button
       type="button"
-      size={SIZE.SM}
+      size={SIZE.LG}
       variant={BUTTON_VARIANT.SECONDARY}
       onClick={() => sendTest(email)}
       isAriaDisabled={isArchived}

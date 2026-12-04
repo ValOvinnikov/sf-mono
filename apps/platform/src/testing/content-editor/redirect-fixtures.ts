@@ -1,6 +1,5 @@
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockContentListEntry } from '@platform/testing/content-editor/list-fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { LOCALE_ISO_CODES, REDIRECT_STATUS } from '@shinefold/config/constants';
 import {
@@ -10,6 +9,7 @@ import {
   REDIRECT_SOURCE_FIELD,
   REDIRECT_STATUS_FIELD,
 } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 
 const redirectFaker = createMockFaker(8490);
@@ -41,9 +41,14 @@ export const mockRedirectListEntry = (
     ...overrides,
   });
 
-export const mockAutomaticRedirectDocument = (): TContentDocument => ({
+export const mockRedirectDocument = (
+  values: Record<string, unknown> = {},
+): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: MOCK_REDIRECT_TYPE_NAME,
   language: LOCALE_ISO_CODES.EN,
-  ...mockRedirectValues({ [REDIRECT_IS_AUTOMATIC_FIELD]: true }),
+  ...mockRedirectValues(values),
 });
+
+export const mockAutomaticRedirectDocument = (): TContentDocument =>
+  mockRedirectDocument({ [REDIRECT_IS_AUTOMATIC_FIELD]: true });

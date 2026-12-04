@@ -1,8 +1,8 @@
+import { ContentLanguageLink } from '@platform/components/features/content-editor/content-language-link';
 import { RedirectAdded } from '@platform/components/features/content-editor/content-list-view/components/redirect-added/redirect-added';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Text } from '@platform/components/shared/text';
-import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
@@ -41,7 +41,9 @@ export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
   return (
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.FROM}>
-        <TextLink href={href}>{shownAddress(from)}</TextLink>
+        <ContentLanguageLink href={href}>
+          {shownAddress(from)}
+        </ContentLanguageLink>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TO}>
         {to && shownAddress(to)}

@@ -165,6 +165,7 @@ describe(`<${OwnerHomeView.name}/>`, () => {
             [GET_STARTED_STEP.FIRST_POST]: false,
           },
           studioAccess: STUDIO_ACCESS.READY,
+          isPostgresContent: false,
         },
       },
     });

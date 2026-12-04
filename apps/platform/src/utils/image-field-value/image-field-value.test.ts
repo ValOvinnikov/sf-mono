@@ -7,7 +7,6 @@ import {
   MOCK_MEDIA_ALT_TEXT,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   LOCALE_ISO_CODES,
   PERSON_TYPE,
@@ -17,6 +16,7 @@ import {
   HERO_IMAGE_FIELD,
   readLocalizedString,
 } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import {
   chooseImageValue,

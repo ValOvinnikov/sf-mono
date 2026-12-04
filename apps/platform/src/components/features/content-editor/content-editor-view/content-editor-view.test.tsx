@@ -11,6 +11,7 @@ import {
   CONTENT_SAVE_STATUS_TEST_ID,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
+import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/base-navigation';
 import messages from '@platform/i18n/messages/en.json';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
@@ -39,13 +40,13 @@ import {
   mockPersonDocument,
   mockPublishContent,
   mockSaveContentDraft,
-  mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   MOCK_REDIRECT_SOURCE,
   mockAutomaticRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
+import { mockSocialProfile } from '@platform/testing/content-editor/social-profile-fixtures';
 import { MOCK_TRASH_SUCCESS } from '@platform/testing/content-editor/trash-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
@@ -55,12 +56,12 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { TITLE_FIELD } from '@shinefold/config/content-model/fields';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
@@ -134,6 +135,7 @@ const setup = ({
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
     actions: {
+      ...MOCK_VIEW_PROPS.actions,
       saveDraft,
       publishContent,
       moveToTrash,
@@ -249,8 +251,25 @@ describe(`<${ContentEditorView.name}/>`, () => {
       });
     });
 
-    it('offers none on an archived site', () => {
-      setup({ moveToTrash, archivedAt: new Date(0) });
+    it('keeps Delete for a redirect the site made', async () => {
+      setup({ moveToTrash, document: mockAutomaticRedirectDocument() });
+      const moreActions = screen.getByRole('button', MORE_ACTIONS_NAME);
+
+      await user.click(moreActions);
+      const deleteItem = await screen.findByRole('menuitem', DELETE_NAME);
+      const unpublish = screen.queryByRole('menuitem', {
+        name: messages.contentEditor.revert[CONTENT_REVERT.UNPUBLISH].action,
+      });
+
+      expect(deleteItem).toBeInTheDocument();
+      expect(unpublish).not.toBeInTheDocument();
+    });
+
+    it.each([
+      ['a document', mockLinkDocument()],
+      ['a redirect the site made', mockAutomaticRedirectDocument()],
+    ])('offers none for %s on an archived site', (_, document) => {
+      setup({ moveToTrash, document, archivedAt: new Date(0) });
       const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
 
       expect(moreActions).not.toBeInTheDocument();

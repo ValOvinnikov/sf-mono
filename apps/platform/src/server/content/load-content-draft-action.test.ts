@@ -2,8 +2,8 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import { MOCK_DRAFT_NOT_FOUND } from '@platform/testing/content-editor/editor-view-fixtures';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { loadContentDraftAction } from './load-content-draft-action';
 import { reloadContentDocument } from './reload-content-document';

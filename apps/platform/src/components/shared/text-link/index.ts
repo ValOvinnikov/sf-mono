@@ -1,1 +1,1 @@
-export { TextLink } from './text-link';
+export { TextLink, type TTextLinkProps } from './text-link';

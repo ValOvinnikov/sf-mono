@@ -20,6 +20,7 @@ type TIconSoloControlProps = {
   tooltip: string;
   icon: TRegisteredIconName;
   isTooltipEndAligned?: boolean;
+  isInBar?: boolean;
 } & IWithClassName;
 
 export const IconSoloControl = ({
@@ -28,6 +29,7 @@ export const IconSoloControl = ({
   tooltip,
   icon,
   isTooltipEndAligned,
+  isInBar,
   className,
 }: TIconSoloControlProps) => {
   const stop = useToolbarTabStop(ariaLabel);
@@ -41,7 +43,10 @@ export const IconSoloControl = ({
         <Trigger
           render={control}
           aria-label={ariaLabel}
-          className={iconSoloControlVariants({ class: className })}
+          className={iconSoloControlVariants({
+            isInBar: isInBar || Boolean(stop),
+            class: className,
+          })}
           {...stop}
         >
           <Icon
