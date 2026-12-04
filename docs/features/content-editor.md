@@ -207,7 +207,7 @@ rest of epic #8390.
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
   ("By {name}, {time}") and Kept
-  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
+  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
   When its card is narrower than 768px a row takes the shared phone row: the
   item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}") and
   "Kept {n} more days" on one wrapped line, with Restore and Delete forever on

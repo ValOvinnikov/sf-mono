@@ -1,10 +1,9 @@
-import type { ReactNode } from 'react';
+import type { IWithChildren } from '@shinefold/config/react';
 
 import { trashRowDetailVariants } from './trash-row-detail-variants';
 
-export type TTrashRowDetailProps = {
+export type TTrashRowDetailProps = IWithChildren & {
   phoneText: string;
-  children: ReactNode;
 };
 
 export const TrashRowDetail = ({

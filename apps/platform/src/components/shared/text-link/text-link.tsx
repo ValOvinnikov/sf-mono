@@ -1,12 +1,11 @@
 import { Link } from '@platform/i18n/navigation';
-import type { ReactNode } from 'react';
+import type { IWithChildren } from '@shinefold/config/react';
 
 import { textLinkVariants } from './text-link-variants';
 
-export type TTextLinkProps = {
+export type TTextLinkProps = IWithChildren & {
   href: string;
   hasPhoneTapArea?: boolean;
-  children: ReactNode;
 };
 
 export const TextLink = ({

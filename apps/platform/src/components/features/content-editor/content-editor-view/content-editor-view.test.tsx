@@ -624,7 +624,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
         setup({ publishContent });
       });
 
-      it('offers nothing to publish', async () => {
+      it('does not publish when Publish is pressed', async () => {
         await user.click(publishButton());
 
         expect(publishContent).not.toHaveBeenCalled();
