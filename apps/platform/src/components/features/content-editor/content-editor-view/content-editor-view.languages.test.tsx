@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-editor';
 import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
+import { mockPublishContent } from '@platform/testing/content-editor/action-fixtures';
 import {
   ENGLISH_SWITCHER,
   keptLanguageTitle,
@@ -18,7 +19,6 @@ import {
 import {
   mockLinkDocument,
   mockLocalizedValue,
-  mockPublishContent,
   MOCK_LINK_LABEL_FIELD,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
