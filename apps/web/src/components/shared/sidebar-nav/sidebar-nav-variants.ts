@@ -21,10 +21,7 @@ export const sidebarNavVariants = tv({
       'mb-6',
       'lg:hidden',
     ],
-    title: [
-      'mb-4 block',
-      'font-display font-medium text-lg leading-tight tracking-tight-card text-text',
-    ],
+    groups: ['flex flex-col gap-6'],
     selectorRow: [
       'flex flex-col gap-1.5',
       'md:flex-row md:items-center md:gap-3',

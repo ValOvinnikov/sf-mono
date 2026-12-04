@@ -1,14 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import {
   MOCK_SIDEBAR_NAV_BACK_LINK,
-  MOCK_SIDEBAR_NAV_CONTENTS_ITEMS,
+  MOCK_SIDEBAR_NAV_CONTENTS_GROUPS,
+  MOCK_SIDEBAR_NAV_CURRENT_GROUP_HREF,
   MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM,
-  MOCK_SIDEBAR_NAV_GROUPED_ITEMS,
+  MOCK_SIDEBAR_NAV_GROUPS,
   MOCK_SIDEBAR_NAV_ITEMS,
   MOCK_SIDEBAR_NAV_LABEL,
-  MOCK_SIDEBAR_NAV_TRIGGER_NAME,
-  MOCK_SIDEBAR_NAV_NESTED_ITEMS,
+  MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
+  MOCK_SIDEBAR_NAV_NESTED_GROUPS,
   MOCK_SIDEBAR_NAV_PRICING_ITEM,
+  MOCK_SIDEBAR_NAV_SECTION_HREF,
+  MOCK_SIDEBAR_NAV_TRIGGER_NAME,
 } from '@web/testing/shared/sidebar-nav/fixtures';
 import { openMobileSelector } from '@web/testing/shared/sidebar-nav/open-mobile-selector';
 import {
@@ -25,7 +28,7 @@ const meta = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   args: {
-    items: MOCK_SIDEBAR_NAV_ITEMS,
+    groups: MOCK_SIDEBAR_NAV_GROUPS,
     activeHref: MOCK_SIDEBAR_NAV_PRICING_ITEM.href,
     label: MOCK_SIDEBAR_NAV_LABEL,
     ariaCurrent: 'page',
@@ -52,7 +55,7 @@ export const DesktopRootActive: TStory = {
 
 export const DesktopNestedSection: TStory = {
   args: {
-    items: MOCK_SIDEBAR_NAV_NESTED_ITEMS,
+    groups: MOCK_SIDEBAR_NAV_NESTED_GROUPS,
     activeHref: '/modules/blog-hero/split-left',
     label: 'Blog hero layouts',
     backLink: MOCK_SIDEBAR_NAV_BACK_LINK,
@@ -61,14 +64,28 @@ export const DesktopNestedSection: TStory = {
 
 export const DesktopGrouped: TStory = {
   args: {
-    items: MOCK_SIDEBAR_NAV_GROUPED_ITEMS,
+    groups: MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
     activeHref: MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.href,
+    labelHref: MOCK_SIDEBAR_NAV_SECTION_HREF,
+    hasRootItem: false,
+    hasBodyFont: true,
   },
+};
+
+export const DesktopGroupedGroupActive: TStory = {
+  args: {
+    ...DesktopGrouped.args,
+    activeHref: MOCK_SIDEBAR_NAV_CURRENT_GROUP_HREF,
+  },
+};
+
+export const DesktopGroupedHeadingActive: TStory = {
+  args: { ...DesktopGrouped.args, activeHref: MOCK_SIDEBAR_NAV_SECTION_HREF },
 };
 
 export const DesktopPostContents: TStory = {
   args: {
-    items: MOCK_SIDEBAR_NAV_CONTENTS_ITEMS,
+    groups: MOCK_SIDEBAR_NAV_CONTENTS_GROUPS,
     activeHref: '#configuration',
     label: 'Contents',
     ariaCurrent: 'location',

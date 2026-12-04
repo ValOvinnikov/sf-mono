@@ -1,2 +1,2 @@
 export { SidebarNav } from './sidebar-nav';
-export type { TSidebarNavItem } from './types';
+export type { TSidebarNavGroup, TSidebarNavItem } from './types';
