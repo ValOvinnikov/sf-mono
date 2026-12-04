@@ -83,7 +83,7 @@ Posts are classified two ways: each post has exactly one **topic** (its primary 
 - A term may back at most one archive page per language (`validateUniqueTaxonomyReference`); every term href resolves through the first matching page, so a second page would make it arbitrary.
 - An index page or template whose `module_taxonomyList` lists the other kind is an error (`validateTaxonomyListReferencesMatchKind`).
 - Archive modules receive an `archive` context (term id, kind, slug, name) and the page number, so `module_postList` and `module_postLatest` scope themselves to the term (see [post-modules](./post-modules.md), [taxonomy-list-module](./taxonomy-list-module.md)).
-- An archive whose slug has no page in the request language 404s. A missing index page in a non-default language redirects to the site root.
+- An archive whose slug has no page in the request language 404s, and so does a topic page whose topic document is gone. A post whose topic is gone shows no topic eyebrow, topic crumb or card topic. A missing index page in a non-default language redirects to the site root.
 - `/…/page/1` 308s to the unnumbered URL; a non-numeric page 404s.
 - The topic chip row never breaks a page: a failed topics fetch logs and renders no chips.
 - Breadcrumbs are Home → term, labelled with the term's localized title.

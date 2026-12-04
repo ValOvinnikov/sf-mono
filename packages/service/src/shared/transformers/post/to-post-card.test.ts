@@ -91,21 +91,18 @@ describe(toPostCard, () => {
     expect(excerpt).toBeUndefined();
   });
 
-  it('maps a post with no topic to an undefined topic', () => {
-    const { topic } = toPostCard(mockRawPostCard({ topic: null }));
-
-    expect(topic).toBeUndefined();
-  });
-
   it('defaults featured to false when null', () => {
     const { featured } = toPostCard(mockRawPostCard({ featured: null }));
 
     expect(featured).toBe(false);
   });
 
-  it('returns an undefined heroImage when heroImage is absent', () => {
-    const { heroImage } = toPostCard(mockRawPostCard({ heroImage: null }));
+  it.each([
+    ['heroImage', { heroImage: null }],
+    ['topic', { topic: null }],
+  ] as const)('returns an undefined %s when it is absent', (field, unset) => {
+    const result = toPostCard(mockRawPostCard(unset));
 
-    expect(heroImage).toBeUndefined();
+    expect(result[field]).toBeUndefined();
   });
 });

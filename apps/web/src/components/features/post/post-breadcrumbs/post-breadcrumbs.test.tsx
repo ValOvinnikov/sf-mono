@@ -98,42 +98,21 @@ describe(`<${PostBreadcrumbs.name}/>`, () => {
     expectedArgs: [POST_SLUG],
   });
 
-  describe('when the topic has no topic page', () => {
-    it('omits the topic crumb', async () => {
-      getPostPageMock.mockResolvedValue(
-        okResult({
-          ...MOCK_POST,
-          topic: { ...MOCK_POST.topic, slug: undefined },
-        }),
-      );
-
-      await setup();
-
-      const nav = screen.getByRole('navigation', {
-        name: BREADCRUMB_NAV_NAME,
-      });
-      const siteNameLink = within(nav).getByRole('link', { name: SITE_NAME });
-      const topicTitleText = within(nav).queryByText(TOPIC_TITLE);
-
-      expect(siteNameLink).toBeVisible();
-      expect(topicTitleText).not.toBeInTheDocument();
-    });
-  });
-
-  it('omits the topic crumb when the post has no topic', async () => {
-    getPostPageMock.mockResolvedValue(
-      okResult({ ...MOCK_POST, topic: undefined }),
-    );
+  it.each([
+    ['the topic has no topic page', { ...MOCK_POST.topic, slug: undefined }],
+    ['the post has no topic', undefined],
+  ])('omits the topic crumb when %s', async (_, topic) => {
+    getPostPageMock.mockResolvedValue(okResult({ ...MOCK_POST, topic }));
 
     await setup();
 
     const nav = screen.getByRole('navigation', {
       name: BREADCRUMB_NAV_NAME,
     });
-    const postTitleText = within(nav).getByText(POST_TITLE);
+    const siteNameLink = within(nav).getByRole('link', { name: SITE_NAME });
     const topicTitleText = within(nav).queryByText(TOPIC_TITLE);
 
-    expect(postTitleText).toBeVisible();
+    expect(siteNameLink).toBeVisible();
     expect(topicTitleText).not.toBeInTheDocument();
   });
 });
