@@ -940,6 +940,13 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
 
+### `@platform/constants/post-summary` — `apps/platform/src/constants/post-summary.ts`
+
+- **POST_PUBLICATION**: `UNPUBLISHED`, `SCHEDULED`, `LIVE`
+- **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
+- **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
+- **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
+
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
 - **PRESET_LIST_LAYOUT**: `GRID`, `ROWS`

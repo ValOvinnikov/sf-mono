@@ -330,12 +330,39 @@ and Publish as the standard view, laid out in two columns.
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured),
-  Organise (author, topic, tags, cover image), the Summary card (empty for
-  now), the Newsletter card (the `sendToSubscribers` switch, the post's send
-  status and Send emails; `docs/features/newsletter.md`), then Search and
-  sharing (`seo`) and Layout
+  Organise (author, topic, tags, cover image), the Summary card, the
+  Newsletter card (the `sendToSubscribers` switch, the post's send status and
+  Send emails; `docs/features/newsletter.md`), then Search and sharing (`seo`)
+  and Layout
   (`contentAlignment`), both folded until Show. `template` and `modules` are
   not shown yet.
+- The Summary card (`summary-card/`) reads the post's summary with the page
+  and after every publish, reload and summary save
+  (`read-post-summary-action.ts`: the draft's summary, its word count, the
+  post as unpublished, scheduled or live from its published copy, and
+  "{left} of {total} left this month" from
+  `countTakeawayGenerationsThisMonth` and `takeawaysPerMonth`). It says a
+  summary comes with the first publish, or at go-live for a post dated
+  ahead; after the first publish of a live post with none it shows "Writing
+  a summary…" and re-reads every 10 seconds, six times, then falls to "No
+  summary yet."; a draft summary whose `generatedAt` differs from the
+  published copy's is "To review" with Review, any other is "{n} words" with
+  Edit, and every state without one offers "Write it yourself". A summary
+  arriving is announced in the form's polite live region. On an archived site
+  it shows the word count and no buttons.
+- Review, Edit and Write it yourself open `summary-dialog/` on the shared
+  `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
+  opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
+  bold, italic), "{count} of 100 words" as the dialog's description, Cancel
+  and "Save summary". Empty, or breaking a rule `postTakeawaysType` declares
+  (`POST_SUMMARY_MAX_WORDS` words, `POST_SUMMARY_MAX_BLOCKS` blocks), Save is
+  refused and the rule's message shows under the field. The dialog and
+  `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
+  which runs `validateContentValue`; the action also refuses an archived site
+  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  so an edited generated summary stays To review until the post is published.
+  A save says "Summary saved." and turns a Published post Changed, and so does
+  a generated summary arriving, so Publish can approve it.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -1113,6 +1140,12 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/list-saved-links-action.ts`
 - `apps/platform/src/server/content/save-content-draft-action.ts`
 - `apps/platform/src/server/content/load-content-draft-action.ts`
+- `apps/platform/src/server/content/read-post-summary-action.ts`,
+  `load-post-summary.ts`, `load-post-editor-setup.ts` and
+  `save-post-summary-action.ts`
+- `apps/platform/src/components/features/content-editor/post-editor-view/`
+  (`use-post-summary.ts`, `components/summary-card/`,
+  `components/summary-dialog/`)
 - `apps/platform/src/server/content/load-content-document-action.ts`
 - `apps/platform/src/components/features/content-editor/changed-elsewhere-dialog/`
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
@@ -1134,7 +1167,8 @@ filtering and New/Duplicate/Delete actions, the trash actions, view and days-lef
 view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
-dialog and the load action, the reference pickers, their
+dialog and the load action, the post's Summary card, dialog and its read and
+save actions, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
