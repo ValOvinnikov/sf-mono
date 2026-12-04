@@ -101,9 +101,9 @@ export const useDraftAutosave = ({
       const held = hold.awaitHold();
       return !isUndefined(await (held ?? save(document)));
     },
-    publishHeld: <T>(request: THeldPublish<T>) =>
+    publishHeld: <T>(request: THeldPublish<T>, toPublish = document) =>
       hold.publishHeld(request, {
-        document,
+        document: toPublish,
         revision,
         flush: (toSave, atRevision) => save(toSave, atRevision, true),
         save: (toSave, atRevision) => save(toSave, atRevision),

@@ -5,9 +5,13 @@ import {
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentActionsMenu } from '@platform/components/features/content-editor/more-actions/components/document-actions-menu/document-actions-menu';
+import { usePublishDate } from '@platform/components/features/content-editor/publish-date';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { CONTENT_REVERT } from '@platform/constants/content-revert';
+import {
+  CONTENT_REVERT,
+  type TContentRevert,
+} from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -19,6 +23,7 @@ import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { isTruthy } from 'remeda';
 
+import { revertCopyKey } from './revert-copy-key';
 import { useDocumentRevert } from './use-document-revert';
 
 export type TMoreActionsProps = {
@@ -35,9 +40,15 @@ export const MoreActions = ({
   const t = useTranslations('contentTrash');
   const tRevert = useTranslations('contentEditor.revert');
   const router = useRouter();
-  const { document, language, status } = useContentDocumentForm();
+  const { document, language, status, publishedAt } = useContentDocumentForm();
+  const { formatDate } = usePublishDate();
   const title = useContentDocumentTitle(document, language);
-  const { revert, choose, confirm } = useDocumentRevert(revertActions);
+  const copyKeyOf = (choice: TContentRevert) => revertCopyKey(choice, status);
+  const { revert, choose, confirm } = useDocumentRevert(
+    revertActions,
+    copyKeyOf,
+  );
+  const copyKey = copyKeyOf(revert);
   const isPermanent = isPermanentContentType(document._type);
   const reverts = isAutomaticRedirectDocument(document)
     ? []
@@ -60,13 +71,17 @@ export const MoreActions = ({
         label={t('moreActions')}
         deletion={deletion}
         reverts={reverts}
+        copyKeyOf={copyKeyOf}
         onChoose={choose}
       />
       <ConfirmDialog.Content
-        title={tRevert(`${revert}.title`, { title })}
-        description={tRevert(`${revert}.description`)}
-        confirmButtonLabel={tRevert(`${revert}.action`)}
-        confirmingButtonLabel={tRevert(`${revert}.pending`)}
+        title={tRevert(`${copyKey}.title`, { title })}
+        description={tRevert(
+          `${copyKey}.description`,
+          publishedAt && { date: formatDate(publishedAt) },
+        )}
+        confirmButtonLabel={tRevert(`${copyKey}.action`)}
+        confirmingButtonLabel={tRevert(`${copyKey}.pending`)}
       />
     </ConfirmDialog>
   );

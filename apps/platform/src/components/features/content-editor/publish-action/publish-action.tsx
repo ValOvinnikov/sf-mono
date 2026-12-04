@@ -1,12 +1,13 @@
 'use client';
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { usePublishDate } from '@platform/components/features/content-editor/publish-date';
 import { PublishProblemsDialog } from '@platform/components/features/content-editor/publish-problems-dialog';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
+import { isLiveContentStatus } from '@platform/utils/content-document-status/content-document-status';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
@@ -23,8 +24,9 @@ export const PublishAction = ({ publish }: TPublishActionProps) => {
   const { isPending, problems, closeProblems, start } = usePublish(
     publish ?? publishContent,
   );
+  const { isAhead } = usePublishDate();
   const hasDraft =
-    status !== CONTENT_DOCUMENT_STATUS.PUBLISHED ||
+    !isLiveContentStatus(status) ||
     draftSave.state !== CONTENT_DRAFT_SAVE_STATE.SAVED;
 
   return (
@@ -35,10 +37,12 @@ export const PublishAction = ({ publish }: TPublishActionProps) => {
         isAriaDisabled={!hasDraft || Boolean(readOnlyNoticeId)}
         aria-describedby={readOnlyNoticeId}
         isPending={isPending}
-        pendingLabel={t('publishing')}
+        pendingLabel={isAhead ? t('scheduling') : t('publishing')}
         onClick={() => void start()}
       >
-        {hasDraft ? t('publishAction') : t('nothingToPublish')}
+        {hasDraft
+          ? t(isAhead ? 'scheduleAction' : 'publishAction')
+          : t('nothingToPublish')}
       </Button>
       <PublishProblemsDialog problems={problems} onClose={closeProblems} />
     </>

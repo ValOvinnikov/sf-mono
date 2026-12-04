@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publier",
+      "scheduleAction": "Planifier",
       "publishing": "Publication…",
+      "scheduling": "Planification…",
       "nothingToPublish": "Rien à publier",
       "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
       "problemLink": "{card} · {field}",
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
+      "scheduledToast": "Planifié pour le {date}.",
       "failed": "Impossible de publier. Réessayez."
     },
     "changedElsewhere": {
@@ -3415,6 +3418,14 @@
         "description": "Les lecteurs ne le voient plus dès maintenant. Il reste ici en brouillon.",
         "done": "Dépublié.",
         "failed": "Impossible de dépublier. Réessayez."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Annuler la planification",
+        "pending": "Annulation…",
+        "title": "Annuler la planification de « {title} » ?",
+        "description": "Il ne sera pas publié le {date}. Il reste ici en brouillon.",
+        "done": "Planification annulée.",
+        "failed": "Impossible d’annuler la planification. Réessayez."
       },
       "DISCARD": {
         "action": "Annuler les modifications",
@@ -6686,6 +6697,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Aperçu",
     "publishing": "Publication",
+    "publishDate": {
+      "empty": "Laissez vide pour utiliser le moment de la publication.",
+      "ahead": "Dans le futur : il sera publié à cette date.",
+      "publishNow": "Publier maintenant",
+      "goesLive": "Mis en ligne le {date}."
+    },
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",

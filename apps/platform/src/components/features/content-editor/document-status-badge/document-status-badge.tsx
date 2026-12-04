@@ -4,7 +4,7 @@ import { useContentDocumentForm } from '@platform/components/features/content-ed
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 
 export const DocumentStatusBadge = () => {
-  const { status } = useContentDocumentForm();
+  const { status, publishedAt } = useContentDocumentForm();
 
-  return <ContentStatusBadge status={status} />;
+  return <ContentStatusBadge status={status} publishedAt={publishedAt} />;
 };

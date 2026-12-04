@@ -77,6 +77,12 @@ export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
 };
 
+export const PUBLISH_DATE_CLOCK_INTERVAL_MS = 60_000;
+
+export const PUBLISH_DATE_FIELD_BY_TYPE: Partial<Record<string, string>> = {
+  [POST_PAGE_TYPE]: POST_FIELD.PUBLISHED_AT,
+};
+
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';

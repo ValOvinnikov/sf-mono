@@ -2,9 +2,12 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import {
+  MOCK_BEFORE_SCHEDULED_AT,
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
+  MOCK_SCHEDULED_AT,
   mockLinkDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
@@ -43,6 +46,10 @@ const load = () =>
   );
 
 describe(loadContentEditorDocument, () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('opens the document with its revision and status', async () => {
     arrange([mockContentListRow({ hasDraft: true, hasPublished: true })]);
 
@@ -50,6 +57,24 @@ describe(loadContentEditorDocument, () => {
       document: MOCK_DOCUMENT,
       revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.CHANGED,
+    });
+  });
+
+  it('opens a document published for a later date as Scheduled on that date', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: MOCK_BEFORE_SCHEDULED_AT });
+    arrange([
+      mockContentListRow({
+        hasDraft: false,
+        hasPublished: true,
+        values: {
+          [CONTENT_LIST_VALUE.PUBLISHED_AT]: MOCK_SCHEDULED_AT.toISOString(),
+        },
+      }),
+    ]);
+
+    await expect(load()).resolves.toMatchObject({
+      status: CONTENT_DOCUMENT_STATUS.SCHEDULED,
+      publishedAt: MOCK_SCHEDULED_AT,
     });
   });
 

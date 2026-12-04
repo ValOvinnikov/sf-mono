@@ -5,8 +5,13 @@ import {
   CONTENT_SECTION_EDITORS,
   type TEditableContentSection,
 } from '@platform/constants/content-section-editors';
+import {
+  CONTENT_LIST_VALUE,
+  CONTENT_LIST_VALUES_BY_TYPE,
+} from '@platform/constants/content-type-values';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { contentDocumentStatus } from '@platform/utils/content-document-status/content-document-status';
+import { storedMoment } from '@platform/utils/local-date-time/local-date-time';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -19,6 +24,7 @@ export type TContentEditorDocument = {
   document: TContentDocument;
   revision: number;
   status: TContentDocumentStatus;
+  publishedAt?: Date;
 };
 
 export const findContentDocumentOfTypes = async (
@@ -32,17 +38,22 @@ export const findContentDocumentOfTypes = async (
       documentId,
       CONTENT_COPY.DRAFT,
     ),
-    listContentRows(tenantId, types),
+    listContentRows(tenantId, types, CONTENT_LIST_VALUES_BY_TYPE),
   ]);
   const row = rows.find(({ id }) => id === documentId);
 
-  return entry && row
-    ? {
-        document: entry.document,
-        revision: entry.revision,
-        status: contentDocumentStatus(row),
-      }
-    : undefined;
+  if (!entry || !row) return undefined;
+
+  const publishedAt = storedMoment(
+    row.values?.[CONTENT_LIST_VALUE.PUBLISHED_AT],
+  );
+
+  return {
+    document: entry.document,
+    revision: entry.revision,
+    status: contentDocumentStatus({ ...row, publishedAt }),
+    ...(publishedAt && { publishedAt }),
+  };
 };
 
 const findContentEditorDocument = (

@@ -7,6 +7,7 @@ import {
   CONTENT_REVERT,
   CONTENT_REVERT_REFUSAL,
   type TContentRevert,
+  type TContentRevertCopy,
 } from '@platform/constants/content-revert';
 import { useToast } from '@platform/context/toast-provider';
 import type { TRevertContentResult } from '@platform/server/content/revert-content-result';
@@ -16,10 +17,10 @@ import { okResult } from '@shinefold/utils/result';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-export const useDocumentRevert = ({
-  unpublish,
-  discardChanges,
-}: TDocumentRevertActions) => {
+export const useDocumentRevert = (
+  { unpublish, discardChanges }: TDocumentRevertActions,
+  copyKeyOf: (revert: TContentRevert) => TContentRevertCopy,
+) => {
   const t = useTranslations('contentEditor.revert');
   const toast = useToast();
   const reload = useReloadEditorDocument();
@@ -32,7 +33,9 @@ export const useDocumentRevert = ({
     draftSave.adoptRevision(revision);
     markUnpublished();
     draftSave.resumeSaving();
-    toast.success({ message: t('UNPUBLISH.done') });
+    toast.success({
+      message: t(`${copyKeyOf(CONTENT_REVERT.UNPUBLISH)}.done`),
+    });
   };
 
   const finishDiscard = async () => {
@@ -48,7 +51,7 @@ export const useDocumentRevert = ({
     ) {
       draftSave.noteChangedElsewhere(result.values ?? {});
     } else {
-      toast.error({ message: t(`${revert}.failed`) });
+      toast.error({ message: t(`${copyKeyOf(revert)}.failed`) });
     }
   };
 

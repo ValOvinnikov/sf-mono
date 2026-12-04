@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publicar",
+      "scheduleAction": "Programar",
       "publishing": "Publicando…",
+      "scheduling": "Programando…",
       "nothingToPublish": "Nada que publicar",
       "problemsTitle": "Corrige {count, plural, one {# cosa} other {# cosas}} antes de publicar",
       "problemLink": "{card} · {field}",
       "backToEditing": "Volver a editar",
       "publishedToast": "Publicado.",
+      "scheduledToast": "Programada para el {date}.",
       "failed": "No se pudo publicar. Inténtalo de nuevo."
     },
     "changedElsewhere": {
@@ -3415,6 +3418,14 @@
         "description": "Los lectores dejan de verlo ahora. Se queda aquí como borrador.",
         "done": "Despublicado.",
         "failed": "No se pudo despublicar. Inténtalo de nuevo."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Cancelar programación",
+        "pending": "Cancelando…",
+        "title": "¿Cancelar la programación de «{title}»?",
+        "description": "No se publicará el {date}. Se queda aquí como borrador.",
+        "done": "Programación cancelada.",
+        "failed": "No se pudo cancelar la programación. Inténtalo de nuevo."
       },
       "DISCARD": {
         "action": "Descartar cambios",
@@ -6686,6 +6697,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Vista previa",
     "publishing": "Publicación",
+    "publishDate": {
+      "empty": "Déjalo vacío para usar el momento en que publiques.",
+      "ahead": "Es una fecha futura, así que se publica entonces.",
+      "publishNow": "Publicar ahora",
+      "goesLive": "Se publica el {date}."
+    },
     "organise": "Organizar",
     "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
