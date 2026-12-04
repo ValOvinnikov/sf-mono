@@ -51,7 +51,7 @@ describe(localizedFieldNotes, () => {
     const value = mockLocalizedValue({ [EN]: MOCK_LONG_ENGLISH });
 
     expect(notesIn(value, NL).fallbackText).toBe(
-      `${MOCK_LONG_ENGLISH.slice(0, 120)}…`,
+      `${MOCK_LONG_ENGLISH.slice(0, 119)}…`,
     );
   });
 

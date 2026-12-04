@@ -2,6 +2,7 @@ import {
   CONTENT_EDITOR_SEARCH_PARAM,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import { DUTCH_QUERY } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_MEMBER_KEY,
@@ -67,6 +68,19 @@ describe(contentFieldHref, () => {
     expect(
       new URLSearchParams(query).get(CONTENT_EDITOR_SEARCH_PARAM.FIELD),
     ).toBe(MOCK_FIELD_PATH);
+  });
+
+  it('keeps the query the editor address already has', () => {
+    const [path, query] = contentFieldHref(
+      `${editorHref}?${DUTCH_QUERY}`,
+      MOCK_FIELD_PATH,
+    ).split('?');
+
+    expect(path).toBe(editorHref);
+    expect(Object.fromEntries(new URLSearchParams(query))).toEqual({
+      ...Object.fromEntries(new URLSearchParams(DUTCH_QUERY)),
+      [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: MOCK_FIELD_PATH,
+    });
   });
 
   it('leaves the editor address alone when there is no field', () => {

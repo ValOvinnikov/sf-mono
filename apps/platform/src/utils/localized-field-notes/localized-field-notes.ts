@@ -1,4 +1,3 @@
-import { toTextExcerpt } from '@platform/utils/text-excerpt/text-excerpt';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
   hasLocalizedValue,
@@ -7,8 +6,10 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
+import { truncate } from 'remeda';
 
 const FALLBACK_TEXT_MAX_LENGTH = 120;
+const FALLBACK_TEXT_OMISSION = '…';
 
 export type TLocalizedFieldNotes = {
   missingIn: readonly TLocaleIsoCode[];
@@ -59,7 +60,9 @@ export const localizedFieldNotes = (
     missingIn: [],
     fallbackText:
       text && !hasLocalizedValue(value, language)
-        ? toTextExcerpt(text, FALLBACK_TEXT_MAX_LENGTH)
+        ? truncate(text, FALLBACK_TEXT_MAX_LENGTH, {
+            omission: FALLBACK_TEXT_OMISSION,
+          })
         : undefined,
   };
 };

@@ -6,6 +6,7 @@ import {
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import {
+  LOCALIZED_ENTRY_VALUE_FIELD,
   readObject,
   type TContentProblem,
   type TContentValue,
@@ -14,8 +15,6 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { isDefined } from 'remeda';
 
-const LOCALIZED_ENTRY_VALUE = 'value';
-
 const entryLanguageAt = (
   document: TContentValue,
   { path }: TContentProblem,
@@ -23,7 +22,7 @@ const entryLanguageAt = (
 ): TMaybeUndefined<TLocaleIsoCode> => {
   const segment = path[index];
   if (!segment || !isMemberSegment(segment)) return undefined;
-  if (path[index + 1] !== LOCALIZED_ENTRY_VALUE) return undefined;
+  if (path[index + 1] !== LOCALIZED_ENTRY_VALUE_FIELD) return undefined;
   const { language } = readObject(
     readContentValueAt(document, path.slice(0, index + 1)),
   );

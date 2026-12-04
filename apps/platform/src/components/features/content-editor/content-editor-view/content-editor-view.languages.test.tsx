@@ -19,6 +19,7 @@ import {
   mockLinkDocument,
   mockLocalizedValue,
   mockPublishContent,
+  MOCK_LINK_LABEL_FIELD,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
@@ -30,6 +31,7 @@ import {
   LOCALE_BCP47_TAGS,
   LOCALE_ISO_CODES,
 } from '@shinefold/config/constants';
+import { LOCALIZED_ENTRY_VALUE_FIELD } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent from '@testing-library/user-event';
 
@@ -40,7 +42,6 @@ vi.mock('@platform/i18n/navigation');
 const PUBLISH = messages.contentEditor.publish.publishAction;
 const { EN, NL } = LOCALE_ISO_CODES;
 const languagesFaker = createMockFaker(8514);
-const MOCK_LABEL_FIELD = 'label';
 const LABEL_PROBLEM_LINK = makeEnTranslator('contentEditor.publish')(
   'problemLink',
   {
@@ -94,7 +95,11 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
       publishContent.mockResolvedValueOnce({
         outcome: ACTION_OUTCOME.INVALID,
         problems: [
-          mockContentProblem([MOCK_LABEL_FIELD, { _key: NL }, 'value']),
+          mockContentProblem([
+            MOCK_LINK_LABEL_FIELD,
+            { _key: NL },
+            LOCALIZED_ENTRY_VALUE_FIELD,
+          ]),
         ],
       });
       const props = mockContentEditorViewProps();
@@ -104,7 +109,7 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
           loaded={mockContentEditorDocument({
             status: CONTENT_DOCUMENT_STATUS.DRAFT,
             document: mockLinkDocument({
-              [MOCK_LABEL_FIELD]: mockLocalizedValue({
+              [MOCK_LINK_LABEL_FIELD]: mockLocalizedValue({
                 [EN]: languagesFaker.lorem.words(3),
                 [NL]: languagesFaker.lorem.words(3),
               }),
@@ -124,8 +129,8 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
 
       expect(router.replace).toHaveBeenCalledExactlyOnceWith(
         `/?${new URLSearchParams({
-          [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: `${MOCK_LABEL_FIELD}.[${NL}].value`,
           [CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE]: LOCALE_BCP47_TAGS.NL,
+          [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: `${MOCK_LINK_LABEL_FIELD}.[${NL}].${LOCALIZED_ENTRY_VALUE_FIELD}`,
         })}`,
       );
     });
@@ -136,7 +141,7 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
           {...mockContentEditorViewProps()}
           loaded={mockContentEditorDocument({
             document: mockLinkDocument({
-              [MOCK_LABEL_FIELD]: mockLocalizedValue({
+              [MOCK_LINK_LABEL_FIELD]: mockLocalizedValue({
                 [EN]: languagesFaker.lorem.words(3),
               }),
             }),

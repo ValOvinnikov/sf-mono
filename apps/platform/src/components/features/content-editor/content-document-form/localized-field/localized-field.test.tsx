@@ -7,10 +7,12 @@ import {
   MOCK_ARCHIVED_NOTICE_ID,
   mockLinkDocument,
   mockLocalizedValue,
+  MOCK_LINK_LABEL_FIELD,
 } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { mockSearchParams } from '@platform/testing/search-params';
 import {
   LOCALE_BCP47_TAGS,
   LOCALE_ISO_CODES,
@@ -19,11 +21,13 @@ import {
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent from '@testing-library/user-event';
 
+import { LocalizedField } from './localized-field';
+
 vi.mock('@platform/i18n/navigation');
 
 const localizedFaker = createMockFaker(8514);
 const { EN, NL } = LOCALE_ISO_CODES;
-const MOCK_LABEL_FIELD = 'label';
+const MOCK_OTHER_FIELD = localizedFaker.lorem.word();
 const MOCK_ENGLISH = localizedFaker.lorem.words(3);
 const MOCK_DUTCH = localizedFaker.lorem.words(3);
 const LABEL = messages.contentModel.link.fields.label.label;
@@ -38,13 +42,13 @@ const renderLabel = (
   current: TLocaleIsoCode,
   readOnlyNoticeId?: string,
 ) =>
-  renderInContentDocumentForm(<ContentField path={[MOCK_LABEL_FIELD]} />, {
-    document: mockLinkDocument({ [MOCK_LABEL_FIELD]: label }),
+  renderInContentDocumentForm(<ContentField path={[MOCK_LINK_LABEL_FIELD]} />, {
+    document: mockLinkDocument({ [MOCK_LINK_LABEL_FIELD]: label }),
     languageState: mockContentLanguageState({ current }),
     readOnlyNoticeId,
   });
 
-describe('a per-language field', () => {
+describe(`<${LocalizedField.name}/>`, () => {
   it('shows and edits the chosen language’s value, marked with its language', () => {
     renderLabel(
       mockLocalizedValue({ [EN]: MOCK_ENGLISH, [NL]: MOCK_DUTCH }),
@@ -65,10 +69,26 @@ describe('a per-language field', () => {
     expect(link).toHaveAttribute(
       'href',
       `/?${new URLSearchParams({
-        [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: MOCK_LABEL_FIELD,
         [CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE]: LOCALE_BCP47_TAGS.NL,
+        [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: MOCK_LINK_LABEL_FIELD,
       })}`,
     );
+  });
+
+  it('drops a field revealed earlier from the link', () => {
+    mockSearchParams(
+      new URLSearchParams({
+        [CONTENT_EDITOR_SEARCH_PARAM.FIELD]: MOCK_OTHER_FIELD,
+      }).toString(),
+    );
+    renderLabel(mockLocalizedValue({ [EN]: MOCK_ENGLISH }), EN);
+
+    const link = screen.getByRole('link', { name: DUTCH_MISSING_LINK });
+    const query = new URLSearchParams(link.getAttribute('href')?.split('?')[1]);
+
+    expect(query.getAll(CONTENT_EDITOR_SEARCH_PARAM.FIELD)).toEqual([
+      MOCK_LINK_LABEL_FIELD,
+    ]);
   });
 
   it('only switches language from a field that cannot be edited', () => {

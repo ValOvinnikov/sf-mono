@@ -8,14 +8,21 @@ import type { TEditableContentSection } from '@platform/constants/content-sectio
 import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
 import { hasLength } from '@shinefold/utils/primitives';
 
+const QUERY_SEPARATOR = '?';
+
 const dashboardContent = (section: TContentSection) =>
   `/dashboard/${CONTENT_SEGMENT}/${section}`;
 
 const tenantContent = (tenantId: string, section: TContentSection) =>
   `/tenants/${tenantId}/${CONTENT_SEGMENT}/${section}`;
 
-const withSearchParam = (href: string, name: string, value: string) =>
-  `${href}?${new URLSearchParams({ [name]: value })}`;
+const withSearchParam = (href: string, name: string, value: string) => {
+  const [path = href, query] = href.split(QUERY_SEPARATOR);
+  const params = new URLSearchParams(query);
+  params.set(name, value);
+
+  return `${path}${QUERY_SEPARATOR}${params}`;
+};
 
 export const contentDocumentHref = (listPath: string, documentId: string) =>
   `${listPath}/${encodeURIComponent(documentId)}`;

@@ -29,6 +29,7 @@ export const MOCK_LINK_LABEL = contentEditorFaker.lorem.words(3);
 export const MOCK_LINK_URL = contentEditorFaker.internet.url();
 export const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
 export const MOCK_LINK_TYPE_NAME = 'link';
+export const MOCK_LINK_LABEL_FIELD = 'label';
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
 export const MOCK_SOCIAL_LINKS = 'socialLinks';
 export const MOCK_SOCIAL_LINKS_PATH = [MOCK_SOCIAL_LINKS];
@@ -84,7 +85,7 @@ export const mockLinkDocument = (
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: MOCK_LINK_TYPE_NAME,
   title: MOCK_LINK_TITLE,
-  label: mockLocalizedString(MOCK_LINK_LABEL),
+  [MOCK_LINK_LABEL_FIELD]: mockLocalizedString(MOCK_LINK_LABEL),
   linkType: LINK_TYPE.INTERNAL,
   ...overrides,
 });
