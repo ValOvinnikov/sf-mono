@@ -25,7 +25,7 @@ export type TModuleListRow = TContentListRow & {
   lock: TMaybeUndefined<TContentFieldLock>;
 };
 
-export type TModuleListGroup = {
+type TModuleListGroup = {
   kind: TContentModuleKind;
   rows: TModuleListRow[];
 };
