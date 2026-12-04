@@ -1317,6 +1317,21 @@ trash. Each test deletes its topic for good as the owner when it ends, so runs
 repeat. Its shared steps are `e2e/helpers/content-editor.ts` and
 `e2e/helpers/content-trash.ts`.
 
+The flow spec `apps/platform/e2e/media.spec.ts`, run the same way as the
+owner, uploads `e2e/fixtures/media/qa-image.png` under a name unique to the run
+with Upload and sees its tile; opens it, moves the focal point with the arrow
+key until "Saved", and types alt text that a reload still shows. It then
+creates a QA person, chooses the image in the picker and sees the alt text
+filled, and publishes. Back in Media the person is linked under Used on and
+Delete is unavailable, described "In use on 1 page". Removing the image from
+the person and publishing leaves it "Not used yet."; it is deleted, then
+deleted forever from Trash. A second test uploads
+`e2e/fixtures/media/not-an-image.png`, a text file, and sees it refused with
+"Choose a JPEG, PNG, WebP, AVIF, GIF or SVG image.". Each run deletes its
+person and image for good when it ends, so runs repeat; a run costs two small
+Blob uploads and their deletes. Its shared steps are `e2e/helpers/media.ts`
+and `e2e/helpers/people.ts`.
+
 ## Related
 
 - [Embedded Studio](embedded-studio.md) — what a Sanity site has instead.

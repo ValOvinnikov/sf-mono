@@ -7,7 +7,6 @@ import {
   expectToast,
   moveRowToTrash,
   openMoreSection,
-  openTopics,
 } from './content-editor';
 
 const tTrash = makeEnTranslator('contentTrash');
@@ -43,13 +42,21 @@ export const deleteForever = async (page: Page, title: string) => {
   await expectToast(page, tTrash('deletedForeverToast'));
 };
 
-export const removeTopicForGood = async (page: Page, title: string) => {
-  await openTopics(page);
-  if (await contentRow(page, title).count()) {
-    await moveRowToTrash(page, title);
-  }
+export const deleteForeverIfTrashed = async (page: Page, title: string) => {
   await openTrash(page);
   if (await deleteForeverButton(page, title).count()) {
     await deleteForever(page, title);
   }
+};
+
+export const removeDocumentForGood = async (
+  page: Page,
+  openList: (page: Page) => Promise<void>,
+  title: string,
+) => {
+  await openList(page);
+  if (await contentRow(page, title).count()) {
+    await moveRowToTrash(page, title);
+  }
+  await deleteForeverIfTrashed(page, title);
 };
