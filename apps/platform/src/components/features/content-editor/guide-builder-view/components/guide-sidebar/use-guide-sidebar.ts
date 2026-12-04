@@ -7,7 +7,8 @@ import type {
 import { useNewContentFailureToast } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { usePageForestEdit } from '@platform/utils/use-page-forest-edit/use-page-forest-edit';
 import { isOutcomeSuccess } from '@shinefold/config';
-import { useTransition } from 'react';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { useRef, useTransition } from 'react';
 
 import type {
   TGuideSidebarChoice,
@@ -23,6 +24,7 @@ export const useGuideSidebar = (
   const showFailure = useNewContentFailureToast();
   const [isAdding, startAdding] = useTransition();
   const { forest, ...edit } = usePageForestEdit(guide, tenantId);
+  const movedIdRef = useRef<TMaybeUndefined<string>>(undefined);
 
   const addPages = (parentId: string, titles: readonly string[]) =>
     startAdding(async () => {
@@ -32,13 +34,24 @@ export const useGuideSidebar = (
       router.refresh();
     });
 
+  const root = forest[0] ?? guide;
   const context: TGuideSidebarContext = {
     ...choice,
     ...edit,
     canEdit: !isArchived,
+    chapters: root.children,
+    moveToChapter: (id, chapterId) => {
+      movedIdRef.current = id;
+      edit.nesting.onNestUnder(id, chapterId);
+    },
+    claimMovedFocus: (id) => {
+      const isMoved = movedIdRef.current === id;
+      if (isMoved) movedIdRef.current = undefined;
+      return isMoved;
+    },
     addPages,
     isAdding,
   };
 
-  return { root: forest[0] ?? guide, context };
+  return { root, context };
 };

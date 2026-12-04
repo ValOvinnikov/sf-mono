@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Negrita",
     "italic": "Cursiva",
-    "heading": "Título",
+    "headingToggle": "Título",
     "paragraph": "Párrafo",
     "heading2": "Encabezado 2",
     "heading3": "Encabezado 3",
@@ -1428,6 +1428,7 @@
     "quote": "Cita",
     "textStyle": "Estilo de texto",
     "bulletList": "Lista con viñetas",
+    "listToggle": "Lista",
     "numberedList": "Lista numerada",
     "link": "Enlace",
     "removeLink": "Quitar enlace",
@@ -3633,6 +3634,9 @@
     "reference": {
       "choose": "Elegir: {type}",
       "add": "Añadir: {type}",
+      "addOne": {
+        "blog_tag": "Añadir una etiqueta"
+      },
       "remove": "Quitar {title}",
       "removeDeleted": "Quitar el elemento eliminado",
       "clear": "Borrar",
@@ -4288,7 +4292,7 @@
           "help": "Se muestra al principio de la entrada y al compartirla."
         },
         "content": {
-          "label": "Contenido",
+          "label": "Texto",
           "help": "El cuerpo de la entrada."
         },
         "featured": {
@@ -6872,7 +6876,10 @@
     "addHint": "Enter la añade como borrador. Pega una lista para añadir varias.",
     "newPageIn": "Nueva página en {title}",
     "newChapter": "Nuevo capítulo",
-    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez."
+    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez.",
+    "moveToChapter": "Mover al capítulo…",
+    "moveToChapterLabel": "Capítulos a los que mover {title}",
+    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos."
   },
   "postEditor": {
     "editPost": "Editar entrada",

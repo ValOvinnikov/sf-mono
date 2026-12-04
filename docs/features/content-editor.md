@@ -103,7 +103,7 @@ rest of epic #8390.
 - On a site with an additional language, every content list, the Pages tree,
   the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
-  save status, before More actions and Publish, in an editor. Below `md` it
+  save status, before Preview, More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
   ignores the parameter below.
 - The menu lists the offered languages — the default, then the stored
@@ -427,7 +427,13 @@ page's own language).
   to another chapter (Left takes it out to the chapters, Right puts a row
   under the one above) is saved by `movePageAction` and changes its address
   on Publish. A page is never placed under a page, and a chapter never leaves
-  the guide. An archived site shows no grip, moves or add rows. Both actions
+  the guide. A page row (not a chapter or the top page) also has an "Actions
+  for {title}" menu, on phones too, whose "Move to chapter…" lists the
+  guide's other chapters; choosing one moves the page there, last, in one
+  step through the same `movePageAction`, and keeps focus on that page's
+  menu. With no other chapter the item is disabled with "Add another chapter
+  to move pages between them." An archived site shows no grip, moves, menu
+  or add rows. Both actions
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
@@ -488,7 +494,10 @@ and Publish as the standard view, laid out in two columns.
   "Introduction" (`headingBlock.supportingText`, placeholder "Add an
   introduction"); a meta line with the post's full web address in mono and
   "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
-  the body through `ContentField`. An empty `sections-card/` sits under it.
+  the body, labelled "Text", through `ContentField`. An empty `sections-card/`
+  sits under it. From `lg` the card stretches to the column's full height —
+  at least to the bottom of the viewport, since the shell's content column is
+  a flex column the page fills — and the body editor grows with it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
@@ -1016,8 +1025,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `expandableSectionText`) puts a style menu first, labelled with the current
   block's style ("Paragraph ▾") and offering the paragraph, H2, H3, H4 and
   Quote styles it allows; the email editor keeps its single Heading toggle.
-  Below `md` that toolbar keeps the style menu, Bold, Italic, Link and Insert
-  and moves Underline, Code and the lists into More formatting. The editor's
+  That long-form toolbar reads style menu · the marks · Link · More
+  formatting · "List" (the bulleted list) · Quote · Insert in one row, with
+  the numbered list in More formatting. Below `md` it keeps the style menu,
+  Bold, Italic, Link, Quote and Insert and moves Underline, Code and both
+  lists into More formatting. The editor's
   own shortcuts (Bold, Italic, Underline, Code), the shared editor's
   `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
   `⌘⇧X` for strike-through; `Ctrl` off a Mac, matched on the typed digit so
@@ -1235,10 +1247,12 @@ for an array whose every member type is an object.
 - A reference field is a combobox (`fields/reference-field/`) whose closed
   face shows the chosen document's title, with its kind on the right; an
   optional filled field has Clear. An array of references
-  (`fields/reference-list-field/`) shows the chosen documents as chips, each
-  with a "Remove {title}" button (a deleted one's reads "Remove the deleted
-  item"), above an "Add {type}" combobox that never
-  offers a document already chosen. Both share `fields/reference-combobox/`,
+  (`fields/reference-list-field/`) is one chip field: the chosen documents as
+  chips, each with a "Remove {title}" button (a deleted one's reads "Remove
+  the deleted item"), then the combobox's input on the same wrapping line,
+  which never offers a document already chosen. Its placeholder is the
+  type's `contentDocumentForm.reference.addOne.<type>` copy where one exists
+  ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
   status.
 - Candidates load once, when the list first opens, through
