@@ -193,15 +193,16 @@ checks.
 the sessions `db:seed-qa-users` prints. They run from a local session against
 dev; no CI job runs them.
 
-| Spec                            | Signed in as                  | Checks                                                                                              |
-| ------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| `operator-tenants.spec.ts`      | the QA super admin            | the Free QA tenant shows in the tenants list                                                        |
-| `owner-dashboard.spec.ts`       | the Growth owner              | the owner's dashboard opens on their own site                                                       |
-| `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                          |
-| `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                        |
-| `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good |
-| `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                |
-| `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site |
+| Spec                            | Signed in as                  | Checks                                                                                                                                                      |
+| ------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operator-tenants.spec.ts`      | the QA super admin            | the Free QA tenant shows in the tenants list                                                                                                                |
+| `owner-dashboard.spec.ts`       | the Growth owner              | the owner's dashboard opens on their own site                                                                                                               |
+| `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                                                                                  |
+| `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                                                                                |
+| `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good                                                         |
+| `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                                                                        |
+| `media.spec.ts`                 | the Postgres owner            | an uploaded image's focal point and alt text save, the picker fills a person's image, an image in use cannot be deleted, and a renamed text file is refused |
+| `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site                                                         |
 
 `sign-up-and-edit-home.spec.ts` needs dev's platform on
 `NEW_TENANT_CONTENT_SOURCE=POSTGRES`, and needs no seed run of its own. Before
