@@ -807,9 +807,23 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
-  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
-  site sets, filled in automatically."; the site renders it as before. Where
+  holds the code block and the cookie list, in that order. The code block
+  (`inserts/code/`, `ICONS.CODE`, "With a language and filename") stores the
+  generated `Code` shape. Its form, copy under `contentEditor.richText.code`,
+  opens on Language (a `Select` over `CODE_LANGUAGE`, the languages the
+  Studio's code input offers, by name; no language shows as Plain text, as in
+  the Studio), with Filename beside it from `md` and stacked below; then Code,
+  a `Textarea` in `font-platform-mono` on `platform-surface-2` that keeps
+  every space, tab and blank line, grows a row per line and scrolls
+  sideways; then Lines to highlight ("For example 3, 5–7"), read and written
+  as the stored line numbers (`3, 5–7` is `[3, 5, 6, 7]`), an unreadable
+  entry showing "Enter line numbers, like 3, 5–7." under the field and
+  leaving the stored lines as they were. An emptied value is unset, not
+  stored empty. Closed, it reads "{filename} · {language}", either alone, or
+  its first line of code. The cookie list (`inserts/cookie-list/`,
+  `ICONS.COOKIE`) stores `{ _type: 'cookieList' }`, has no form and reads
+  "The cookies your site sets, filled in automatically."; the site renders
+  both as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -841,8 +855,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field. On a read-only text a card shows its summary and no actions. A
-  member with no registry entry (image, code block, aside, expandable
-  section and table today) stays a locked card naming its kind with "You can
+  member with no registry entry (image, aside, expandable section and table
+  today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.

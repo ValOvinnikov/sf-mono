@@ -3392,11 +3392,50 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "code": {
+            "name": "Code block",
+            "hint": "With a language and filename"
+          },
           "cookieList": {
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
           }
+        }
+      },
+      "code": {
+        "languageLabel": "Language",
+        "filenameLabel": "Filename",
+        "codeLabel": "Code",
+        "highlightedLinesLabel": "Lines to highlight",
+        "highlightedLinesHint": "For example 3, 5–7",
+        "highlightedLinesInvalid": "Enter line numbers, like 3, 5–7.",
+        "summary": "{filename} · {language}",
+        "languages": {
+          "batchfile": "Batch file",
+          "csharp": "C#",
+          "css": "CSS",
+          "golang": "Go",
+          "groq": "GROQ",
+          "html": "HTML",
+          "java": "Java",
+          "javascript": "JavaScript",
+          "json": "JSON",
+          "jsx": "JSX",
+          "markdown": "Markdown",
+          "mysql": "MySQL",
+          "php": "PHP",
+          "text": "Plain text",
+          "python": "Python",
+          "ruby": "Ruby",
+          "sass": "Sass",
+          "scss": "SCSS",
+          "sh": "Shell",
+          "sql": "SQL",
+          "tsx": "TSX",
+          "typescript": "TypeScript",
+          "xml": "XML",
+          "yaml": "YAML"
         }
       }
     },

@@ -10502,6 +10502,198 @@
         "file": "apps/platform/src/constants/clipboard.ts"
       }
     ],
+    "batchfile": [
+      {
+        "ref": "CODE_LANGUAGE.BATCHFILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "csharp": [
+      {
+        "ref": "CODE_LANGUAGE.CSHARP",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "css": [
+      {
+        "ref": "CODE_LANGUAGE.CSS",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "golang": [
+      {
+        "ref": "CODE_LANGUAGE.GOLANG",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "groq": [
+      {
+        "ref": "CODE_LANGUAGE.GROQ",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "html": [
+      {
+        "ref": "CODE_LANGUAGE.HTML",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "java": [
+      {
+        "ref": "CODE_LANGUAGE.JAVA",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "javascript": [
+      {
+        "ref": "CODE_LANGUAGE.JAVASCRIPT",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "json": [
+      {
+        "ref": "CODE_LANGUAGE.JSON",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "jsx": [
+      {
+        "ref": "CODE_LANGUAGE.JSX",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "markdown": [
+      {
+        "ref": "CODE_LANGUAGE.MARKDOWN",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "mysql": [
+      {
+        "ref": "CODE_LANGUAGE.MYSQL",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "php": [
+      {
+        "ref": "CODE_LANGUAGE.PHP",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "text": [
+      {
+        "ref": "CODE_LANGUAGE.TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "python": [
+      {
+        "ref": "CODE_LANGUAGE.PYTHON",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "ruby": [
+      {
+        "ref": "CODE_LANGUAGE.RUBY",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "sass": [
+      {
+        "ref": "CODE_LANGUAGE.SASS",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "scss": [
+      {
+        "ref": "CODE_LANGUAGE.SCSS",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "sh": [
+      {
+        "ref": "CODE_LANGUAGE.SH",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "sql": [
+      {
+        "ref": "CODE_LANGUAGE.SQL",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "tsx": [
+      {
+        "ref": "CODE_LANGUAGE.TSX",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "typescript": [
+      {
+        "ref": "CODE_LANGUAGE.TYPESCRIPT",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "xml": [
+      {
+        "ref": "CODE_LANGUAGE.XML",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
+    "yaml": [
+      {
+        "ref": "CODE_LANGUAGE.YAML",
+        "scope": "app:platform",
+        "from": "@platform/constants/code-language",
+        "file": "apps/platform/src/constants/code-language.ts"
+      }
+    ],
     "NOT_ALLOWED": [
       {
         "ref": "CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED",

@@ -3392,11 +3392,50 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "code": {
+            "name": "Bloque de código",
+            "hint": "Con un lenguaje y un nombre de archivo"
+          },
           "cookieList": {
             "name": "Lista de cookies",
             "hint": "Las cookies que usa tu sitio",
             "summary": "Las cookies que usa tu sitio, rellenadas automáticamente."
           }
+        }
+      },
+      "code": {
+        "languageLabel": "Lenguaje",
+        "filenameLabel": "Nombre de archivo",
+        "codeLabel": "Código",
+        "highlightedLinesLabel": "Líneas que resaltar",
+        "highlightedLinesHint": "Por ejemplo 3, 5–7",
+        "highlightedLinesInvalid": "Introduce números de línea, como 3, 5–7.",
+        "summary": "{filename} · {language}",
+        "languages": {
+          "batchfile": "Archivo por lotes",
+          "csharp": "C#",
+          "css": "CSS",
+          "golang": "Go",
+          "groq": "GROQ",
+          "html": "HTML",
+          "java": "Java",
+          "javascript": "JavaScript",
+          "json": "JSON",
+          "jsx": "JSX",
+          "markdown": "Markdown",
+          "mysql": "MySQL",
+          "php": "PHP",
+          "text": "Texto sin formato",
+          "python": "Python",
+          "ruby": "Ruby",
+          "sass": "Sass",
+          "scss": "SCSS",
+          "sh": "Shell",
+          "sql": "SQL",
+          "tsx": "TSX",
+          "typescript": "TypeScript",
+          "xml": "XML",
+          "yaml": "YAML"
         }
       }
     },

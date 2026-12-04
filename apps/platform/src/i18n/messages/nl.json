@@ -3392,11 +3392,50 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "code": {
+            "name": "Codeblok",
+            "hint": "Met een taal en bestandsnaam"
+          },
           "cookieList": {
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
             "summary": "De cookies die je site plaatst, automatisch ingevuld."
           }
+        }
+      },
+      "code": {
+        "languageLabel": "Taal",
+        "filenameLabel": "Bestandsnaam",
+        "codeLabel": "Code",
+        "highlightedLinesLabel": "Regels om te markeren",
+        "highlightedLinesHint": "Bijvoorbeeld 3, 5–7",
+        "highlightedLinesInvalid": "Vul regelnummers in, zoals 3, 5–7.",
+        "summary": "{filename} · {language}",
+        "languages": {
+          "batchfile": "Batchbestand",
+          "csharp": "C#",
+          "css": "CSS",
+          "golang": "Go",
+          "groq": "GROQ",
+          "html": "HTML",
+          "java": "Java",
+          "javascript": "JavaScript",
+          "json": "JSON",
+          "jsx": "JSX",
+          "markdown": "Markdown",
+          "mysql": "MySQL",
+          "php": "PHP",
+          "text": "Platte tekst",
+          "python": "Python",
+          "ruby": "Ruby",
+          "sass": "Sass",
+          "scss": "SCSS",
+          "sh": "Shell",
+          "sql": "SQL",
+          "tsx": "TSX",
+          "typescript": "TypeScript",
+          "xml": "XML",
+          "yaml": "YAML"
         }
       }
     },

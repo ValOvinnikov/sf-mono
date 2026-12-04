@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { CODE_LANGUAGE } from '@platform/constants/code-language';
 import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { POST_FIELD } from '@platform/constants/post-editor';
@@ -44,6 +45,7 @@ import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
+import * as R from 'remeda';
 
 import { SLASH } from './components/insert-control/slash-query';
 import { RichTextField } from './rich-text-field';
@@ -55,7 +57,9 @@ const toolbarCopy = messages.portableTextEditorToolbar;
 const linkCopy = messages.contentEditor.richText.link;
 const insertCopy = messages.contentEditor.richText.insert;
 const cookieListCopy = insertCopy.kinds.cookieList;
+const codeCopy = messages.contentEditor.richText.code;
 const tInsert = makeEnTranslator('contentEditor.richText.insert');
+const tRichText = makeEnTranslator('contentEditor.richText');
 const MOCK_UNMATCHED_QUERY = 'zz';
 const MOCK_LABEL = faker.lorem.words(2);
 const MOCK_HINT = faker.lorem.sentence();
@@ -95,7 +99,7 @@ const SECTION_SHAPE = fieldShape(
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
-const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
+const { COOKIE_LIST, CODE } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => ({
   _type: COOKIE_LIST,
@@ -514,7 +518,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
 
-        expect(option).toHaveTextContent(cookieListCopy.name);
+        expect(option).toHaveTextContent(insertCopy.kinds.code.name);
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -527,16 +531,31 @@ describe(`<${RichTextField.name}/>`, () => {
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 1 }));
+        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
       });
 
-      it('inserts the selected option in place of the / on Enter', async () => {
-        await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+      describe('on Enter', () => {
+        beforeEach(async () => {
+          await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+        });
 
-        await waitFor(() => {
-          expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: COOKIE_LIST }),
-          ]);
+        it('inserts the selected option in place of the /', async () => {
+          await waitFor(() => {
+            expect(onChange).toHaveBeenLastCalledWith([
+              expect.objectContaining({ _type: CODE }),
+            ]);
+          });
+        });
+
+        it('opens a new code block on its language', async () => {
+          const language = await screen.findByRole('combobox', {
+            name: codeCopy.languageLabel,
+          });
+
+          await waitFor(() => {
+            expect(language).toHaveFocus();
+          });
+          expect(language).toHaveTextContent(codeCopy.languages.text);
         });
       });
 
@@ -607,6 +626,51 @@ describe(`<${RichTextField.name}/>`, () => {
           });
           expect(status).toHaveTextContent(announced(insertCopy.inserted));
           expect(summary).toBeVisible();
+        });
+      });
+
+      describe('with a code block written in the Studio', () => {
+        const onChange = vi.fn();
+        const code = {
+          _type: CODE,
+          _key: faker.string.alphanumeric(8),
+          language: CODE_LANGUAGE.TYPESCRIPT,
+          filename: faker.system.fileName(),
+          code: faker.lorem.words(3),
+          highlightedLines: [faker.number.int({ min: 1, max: 9 })],
+        };
+
+        beforeEach(() => {
+          onChange.mockClear();
+          setup({ shape: ARTICLE_SHAPE, value: [code], onChange });
+        });
+
+        it('names the block by its filename and language', async () => {
+          const block = await screen.findByRole('group', {
+            name: `${insertCopy.kinds.code.name} ${tRichText('code.summary', {
+              filename: code.filename,
+              language: codeCopy.languages.typescript,
+            })}`,
+          });
+
+          expect(block).toBeVisible();
+        });
+
+        it('drops an emptied filename and keeps the rest', async () => {
+          const edit = await screen.findByRole('button', {
+            name: insertCopy.edit,
+          });
+          await userEvent.click(edit);
+          const filename = screen.getByRole('textbox', {
+            name: codeCopy.filenameLabel,
+          });
+          await userEvent.clear(filename);
+
+          await waitFor(() => {
+            const [block] = onChange.mock.lastCall?.[0] ?? [];
+
+            expect(block).toEqual(R.omit(code, ['filename']));
+          });
         });
       });
 
@@ -875,21 +939,20 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {
-    const codeShape: TRichTextShape = {
+    const asideShape: TRichTextShape = {
       ...BIO_SHAPE,
-      embeds: [PORTABLE_TEXT_BLOCK_TYPE.CODE],
+      embeds: [PORTABLE_TEXT_BLOCK_TYPE.ASIDE],
     };
     setup({
-      shape: codeShape,
+      shape: asideShape,
       value: [
         {
-          _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
+          _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE,
           _key: faker.string.alphanumeric(8),
-          code: faker.lorem.word(),
         },
       ],
     });
-    const kind = await screen.findByText(messages.contentModel.code.title);
+    const kind = await screen.findByText(messages.contentModel.aside.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);
 
     expect(kind).toBeVisible();

@@ -18,8 +18,10 @@ import {
   type PortableTextObject,
 } from '@portabletext/editor';
 import type { TMaybeNull } from '@shinefold/config/types';
+import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { type RefObject, useEffect, useId, useRef } from 'react';
+import * as R from 'remeda';
 
 import { endOfBlockBefore } from './end-of-block-before';
 
@@ -38,6 +40,7 @@ export const useBlockCard = ({
 }: TBlockCardScope) => {
   const editor = useEditor();
   const t = useTranslations('contentEditor.richText.insert');
+  const tRichText = useTranslations('contentEditor.richText');
   const tModel = useTranslations('contentModel');
   const announce = useAnnounce();
   const { fieldPath, openKey, setOpenKey } = useRichTextInsertsContext();
@@ -59,7 +62,7 @@ export const useBlockCard = ({
   const memberPath = [...fieldPath, { _key: key }];
   const problem = findMemberProblem(problems, memberPath);
   const message =
-    insert.failureOf?.(member, t) ??
+    insert.failureOf?.(member, tRichText) ??
     (problem &&
       tModel(
         contentModelCopy.rule(problem.code),
@@ -72,7 +75,7 @@ export const useBlockCard = ({
 
   return {
     kind,
-    summary: insert.summary(member, t),
+    summary: insert.summary(member, tRichText),
     message,
     isOpen,
     isFirst,
@@ -106,8 +109,18 @@ export const useBlockCard = ({
       setOpenKey(key);
       if (problem) revealField(problem.path);
     },
-    update: (props: Record<string, unknown>) =>
-      editor.send({ type: 'block.set', at: path, props }),
+    update: (props: Record<string, unknown>) => {
+      const cleared = R.keys(R.pickBy(props, isUndefined));
+
+      editor.send({
+        type: 'block.set',
+        at: path,
+        props: R.omit(props, cleared),
+      });
+      if (hasLength(cleared)) {
+        editor.send({ type: 'block.unset', at: path, props: cleared });
+      }
+    },
   };
 };
 

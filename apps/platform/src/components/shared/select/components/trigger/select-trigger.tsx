@@ -10,6 +10,7 @@ import { ICONS, type TControlAria } from '@shinefold/config';
 import { useId, type ReactNode } from 'react';
 
 export type TSelectTriggerProps = {
+  id?: string;
   aria?: TControlAria;
   isLocked?: boolean;
   appearance?: TSelectAppearance;
@@ -19,6 +20,7 @@ export type TSelectTriggerProps = {
 };
 
 export const SelectTrigger = ({
+  id,
   aria = {},
   isLocked = false,
   appearance = SELECT_APPEARANCE.DEFAULT,
@@ -45,6 +47,7 @@ export const SelectTrigger = ({
 
   return (
     <BaseSelect.Trigger
+      id={id}
       aria-label={label}
       {...labelledByProps}
       aria-describedby={describedBy}
