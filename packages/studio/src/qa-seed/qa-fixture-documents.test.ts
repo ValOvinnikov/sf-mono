@@ -119,6 +119,23 @@ describe(buildQaFixtureDocuments, () => {
     ).not.toEqual([]);
   });
 
+  it('seeds a newsletter signup on the home page of the Scratch fixture', () => {
+    const dataset = buildFixture(QA_FIXTURE.SCRATCH);
+    const homeTemplate = dataset.find(
+      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME_TEMPLATE,
+    );
+    const referencedIds = new Set(
+      homeTemplate ? collectReferenceIds(homeTemplate) : [],
+    );
+
+    expect(
+      dataset.filter(
+        ({ _id, _type }) =>
+          referencedIds.has(_id) && _type === 'module_newsletter',
+      ),
+    ).not.toEqual([]);
+  });
+
   it('lists the second-level guides in the Docs side navigation', () => {
     const guidesRoot = buildFixture(QA_FIXTURE.DOCS).find(
       ({ _id }) => _id === STARTER_DOCUMENT_IDS.DOCS_GUIDES,
