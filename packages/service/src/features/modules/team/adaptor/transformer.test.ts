@@ -12,13 +12,13 @@ import {
 import {
   MOCK_BIO_BLOCK_KEY,
   mockRawExternalLinkDocument,
-  mockRawPersonBioBlock,
   mockRawSocialProfile,
 } from '@shinefold/service/testing/shared/fixtures';
 import {
   MOCK_AUTHORED_MODULE_APPEARANCE,
   MOCK_UNSET_MODULE_APPEARANCE,
 } from '@shinefold/service/testing/shared/module-appearance';
+import { mockRawPersonBioBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 import { toTeamModule } from './transformer';
 

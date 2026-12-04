@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publiceren",
+      "scheduleAction": "Inplannen",
       "publishing": "Bezig met publiceren…",
+      "scheduling": "Bezig met inplannen…",
       "nothingToPublish": "Niets te publiceren",
       "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
       "problemLink": "{card} · {field}",
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
+      "scheduledToast": "Ingepland voor {date}.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw."
     },
     "changedElsewhere": {
@@ -3317,6 +3320,11 @@
       "usedOn": "Gebruikt op",
       "notUsedYet": "Nog niet gebruikt.",
       "deleteTitle": "\"{filename}\" verwijderen?",
+      "replace": "Vervangen",
+      "replaced": "Afbeelding vervangen.",
+      "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
+      "replaceInProgress": "Er wordt een nieuw bestand geüpload.",
+      "uploadingStatus": "Uploaden…",
       "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
@@ -3392,10 +3400,20 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "aside": {
+            "name": "Kader",
+            "hint": "Een notitie los van de tekst",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
             "summary": "De cookies die je site plaatst, automatisch ingevuld."
+          },
+          "expandableSection": {
+            "name": "Uitklapbare sectie",
+            "hint": "Verborgen tot een lezer hem opent",
+            "summary": "Naamloze sectie"
           },
           "table": {
             "name": "Tabel",
@@ -3433,6 +3451,14 @@
         "description": "Lezers zien het vanaf nu niet meer. Het blijft hier als concept.",
         "done": "Publicatie ingetrokken.",
         "failed": "Publicatie intrekken mislukt. Probeer het opnieuw."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Planning annuleren",
+        "pending": "Bezig met annuleren…",
+        "title": "Planning van ‘{title}’ annuleren?",
+        "description": "Het gaat niet live op {date}. Het blijft hier als concept.",
+        "done": "Planning geannuleerd.",
+        "failed": "Planning annuleren mislukt. Probeer het opnieuw."
       },
       "DISCARD": {
         "action": "Wijzigingen verwerpen",
@@ -3561,6 +3587,9 @@
     "columnActions": "Acties",
     "deletedBy": "Door {name}, {time}",
     "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
+    "phoneDeleted": "Verwijderd op {time}",
+    "phoneDeletedBy": "Verwijderd door {name}, {time}",
+    "phoneKeptFor": "Bewaard {days, plural, one {nog # dag} other {nog # dagen}}",
     "restore": "Terugzetten",
     "restoreItem": "{title} terugzetten",
     "restoring": "Terugzetten…",
@@ -3997,16 +4026,52 @@
       "title": "Codeblok"
     },
     "aside": {
-      "title": "Kader"
+      "title": "Kader",
+      "fields": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies de soort die bij de notitie past: een tip voor een handige snelkoppeling, een opmerking voor iets wat de moeite waard is om te weten, een waarschuwing voor iets wat mis kan gaan, waarom niet voor een optie waar je bewust niet voor koos, een uitweiding voor een zijpad, en context voor achtergrond die de lezer misschien nodig heeft.",
+          "options": {
+            "WHY_NOT": "Waarom niet X",
+            "DIGRESSION": "Uitweiding",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Opmerking",
+            "WARNING": "Waarschuwing"
+          }
+        },
+        "body": {
+          "label": "Tekst",
+          "help": "De inhoud van het kader."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookielijst"
     },
     "expandableSection": {
-      "title": "Uitklapbare sectie"
+      "title": "Uitklapbare sectie",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een korte kop die zegt wat de sectie bevat — lezers zien hem voordat ze de sectie openen."
+        },
+        "body": {
+          "label": "Inhoud",
+          "help": "De details die lezers zien zodra ze de sectie openen."
+        }
+      }
     },
     "table": {
-      "title": "Tabel"
+      "title": "Tabel",
+      "fields": {
+        "headerRows": {
+          "label": "Kopregels"
+        },
+        "rows": {
+          "label": "Rijen"
+        }
+      }
     },
     "page_home": {
       "title": "Startpagina",
@@ -6704,6 +6769,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Voorbeeld",
     "publishing": "Publiceren",
+    "publishDate": {
+      "empty": "Laat leeg om het moment van publiceren te gebruiken.",
+      "ahead": "Ligt in de toekomst, dus het wordt dan gepubliceerd.",
+      "publishNow": "In plaats daarvan nu publiceren",
+      "goesLive": "Gaat live op {date}."
+    },
     "organise": "Ordenen",
     "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
@@ -6722,6 +6793,20 @@
       "edit": "Bewerken",
       "writeYourself": "Zelf schrijven",
       "allowance": "Nog {left} van {total} deze maand",
+      "write": {
+        "again": "Opnieuw schrijven",
+        "one": "Nu schrijven",
+        "writing": "Wordt geschreven…",
+        "hint": "Geschreven op basis van het gepubliceerde bericht.",
+        "confirmTitle": "Samenvatting opnieuw schrijven?",
+        "confirmBody": "{left, plural, one {Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt de laatste die deze maand nog over is.} other {Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt 1 van de # die deze maand nog over zijn.}}",
+        "written": "Nieuwe samenvatting geschreven.",
+        "failed": "Er kon geen samenvatting worden geschreven. Probeer het opnieuw.",
+        "locked": {
+          "notLive": "Beschikbaar zodra het bericht live is.",
+          "allowanceUsed": "Je hebt de {total} samenvattingen van deze maand gebruikt. Nieuwe vanaf {date}."
+        }
+      },
       "dialog": {
         "loading": "Samenvatting laden…",
         "wordCount": "{count} van {max} woorden",
@@ -6783,7 +6868,15 @@
     "confirmTitle": "Dit bericht mailen naar {count, plural, one {# abonnee} other {# abonnees}}?",
     "confirmBody": "Dit gebruikt {count, number} van de {left, number} e-mails die deze maand over zijn. Het wordt één keer verstuurd en kan niet opnieuw worden verstuurd.",
     "startedToast": "Versturen naar {count, plural, one {# abonnee} other {# abonnees}}.",
-    "refusedToast": "Dit bericht kan nu niet worden verstuurd."
+    "refusedToast": "Dit bericht kan nu niet worden verstuurd.",
+    "test": {
+      "send": "Stuur mij een test",
+      "sending": "Versturen…",
+      "needsTitleAndAddress": "Geef het bericht eerst een titel en een adres.",
+      "sentToast": "Test verstuurd naar {email} — alleen jij hebt hem gekregen.",
+      "rateLimitedToast": "Je hebt voorlopig het maximum aantal tests verstuurd. Probeer het om {time} opnieuw.",
+      "failedToast": "De test kon niet worden verstuurd. Probeer het over een minuut opnieuw."
+    }
   },
   "inPlaceDocument": {
     "loading": "Wordt geopend…",

@@ -1,25 +1,9 @@
-'use client';
-
 import type { TRichTextInsertFormProps } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
-
-import { TableFooter } from './components/table-footer/table-footer';
-import { TableGrid } from './components/table-grid/table-grid';
-import { TableToolbar } from './components/table-toolbar/table-toolbar';
-import { useTableEditing } from './use-table-editing';
+import { RICH_TEXT_TABLE_FIELD } from '@platform/constants/rich-text-table';
 
 export const TableInsertForm = ({
-  member,
-  path,
   firstFieldId,
-  onChange,
-}: TRichTextInsertFormProps) => {
-  const table = useTableEditing({ member, firstFieldId, onChange });
-
-  return (
-    <>
-      <TableToolbar table={table} />
-      <TableGrid table={table} path={path} />
-      <TableFooter table={table} path={path} />
-    </>
-  );
-};
+  renderField,
+}: TRichTextInsertFormProps) => (
+  <div id={firstFieldId}>{renderField(RICH_TEXT_TABLE_FIELD.ROWS)}</div>
+);

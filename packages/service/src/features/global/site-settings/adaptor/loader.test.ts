@@ -2,19 +2,19 @@ import {
   PRICE_PERIOD,
   SANITY_CONTENT_REVALIDATE_SECONDS,
 } from '@shinefold/config';
+import { CURRENCY } from '@shinefold/config/constants';
 import { mockRawSiteSettings } from '@shinefold/service/testing/global/fixtures';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import { mockCacheTag } from '@shinefold/service/testing/sanity/query/cache-tags';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getSiteSettings } from './loader';
 import { siteSettingsQuery } from './query';
 
 vi.mock('@shinefold/service/sanity/query/query');
 
-const MOCK_CURRENCY = 'EUR';
+const MOCK_CURRENCY = CURRENCY.EUR;
 const MOCK_MONTH_WORDING = 'per month';
-const MOCK_TENANT = mockTenant();
 
 describe(getSiteSettings, () => {
   beforeEach(() => {

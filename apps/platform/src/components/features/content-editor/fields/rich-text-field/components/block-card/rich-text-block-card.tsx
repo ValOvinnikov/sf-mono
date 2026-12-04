@@ -1,11 +1,13 @@
 'use client';
 
+import { ContentField } from '@platform/components/features/content-editor/content-document-form';
+import { ContentFieldWriteContext } from '@platform/components/features/content-editor/content-document-form/content-field/content-field-write-context';
 import { RichTextBlockCardActions } from '@platform/components/features/content-editor/fields/rich-text-field/components/block-card-actions/rich-text-block-card-actions';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { BlockObjectRenderProps } from '@portabletext/editor';
-import { Suspense, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 
 import { richTextBlockCardVariants } from './rich-text-block-card-variants';
 import { useBlockCard } from './use-block-card';
@@ -66,14 +68,18 @@ export const RichTextBlockCard = ({
             aria-labelledby={kindId}
             className={slots.form()}
           >
-            <Suspense>
+            <ContentFieldWriteContext
+              value={(fieldPath, value) =>
+                card.update({ [String(fieldPath.at(-1))]: value })
+              }
+            >
               <Form
-                member={node}
-                path={memberPath}
                 firstFieldId={firstFieldId}
-                onChange={card.update}
+                renderField={(fieldName) => (
+                  <ContentField path={[...memberPath, fieldName]} />
+                )}
               />
-            </Suspense>
+            </ContentFieldWriteContext>
           </div>
         )}
       </div>

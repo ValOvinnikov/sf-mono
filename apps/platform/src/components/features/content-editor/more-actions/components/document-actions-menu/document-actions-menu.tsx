@@ -7,13 +7,17 @@ import {
 } from '@platform/components/features/content-editor/content-actions-menu';
 import { useConfirmDialogContext } from '@platform/components/shared/confirm-dialog';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
-import type { TContentRevert } from '@platform/constants/content-revert';
+import type {
+  TContentRevert,
+  TContentRevertCopy,
+} from '@platform/constants/content-revert';
 import { useTranslations } from 'next-intl';
 
 type TDocumentActionsMenuProps = {
   label: string;
   deletion?: TContentDeletion;
   reverts: readonly TContentRevert[];
+  copyKeyOf: (revert: TContentRevert) => TContentRevertCopy;
   onChoose: (revert: TContentRevert) => void;
 };
 
@@ -21,6 +25,7 @@ export const DocumentActionsMenu = ({
   label,
   deletion,
   reverts,
+  copyKeyOf,
   onChoose,
 }: TDocumentActionsMenuProps) => {
   const t = useTranslations('contentEditor.revert');
@@ -38,7 +43,7 @@ export const DocumentActionsMenu = ({
             requestOpenChange(true);
           }}
         >
-          {t(`${revert}.action`)}
+          {t(`${copyKeyOf(revert)}.action`)}
         </Menu.Item>
       ))}
     </ContentActionsMenu>

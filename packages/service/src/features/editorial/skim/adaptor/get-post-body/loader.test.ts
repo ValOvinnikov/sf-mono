@@ -5,7 +5,7 @@ import {
   MOCK_POST_ID,
   mockValidationError,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getPublishedPostBody } from './loader';
 import { publishedPostBodyQuery } from './query';
@@ -14,7 +14,6 @@ vi.mock('@shinefold/service/sanity/query/query');
 
 faker.seed(6015101);
 
-const MOCK_TENANT = mockTenant();
 const MOCK_BODY = [{ _type: 'block', _key: faker.string.uuid(), children: [] }];
 
 describe(getPublishedPostBody, () => {

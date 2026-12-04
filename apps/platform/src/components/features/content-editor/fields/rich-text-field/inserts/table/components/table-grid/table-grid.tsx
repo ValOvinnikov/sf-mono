@@ -14,7 +14,7 @@ type TTableGridProps = {
   path: TContentPath;
 };
 
-const { ROWS, CELLS, VALUE } = RICH_TEXT_TABLE_FIELD;
+const { CELLS, VALUE } = RICH_TEXT_TABLE_FIELD;
 
 export const TableGrid = ({ table, path }: TTableGridProps) => {
   const { rows, headerRows } = table;
@@ -32,7 +32,6 @@ export const TableGrid = ({ table, path }: TTableGridProps) => {
           isHeader={rowIndex < headerRows}
           path={[
             ...path,
-            ROWS,
             { _key: row._key },
             CELLS,
             { _key: cell._key },

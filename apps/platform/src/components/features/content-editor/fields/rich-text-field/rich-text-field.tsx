@@ -39,6 +39,7 @@ export type TRichTextFieldProps = {
   value: readonly unknown[];
   onChange: (value: unknown[]) => void;
   isReadOnly: boolean;
+  isLocalized?: boolean;
 };
 
 const renderAnnotation: AnnotationRender = (props) => (
@@ -56,6 +57,7 @@ export const RichTextField = ({
   value,
   onChange,
   isReadOnly,
+  isLocalized = false,
 }: TRichTextFieldProps) => {
   const t = useTranslations('contentEditor.richText.insert');
   const hintId = useId();
@@ -63,6 +65,7 @@ export const RichTextField = ({
     embeds: shape.embeds,
     fieldPath: path,
     isReadOnly,
+    canOpenForms: !isLocalized,
   });
   const { slashMenu, slashMenuId } = inserts;
   const hasInserts = hasLength(inserts.inserts);

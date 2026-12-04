@@ -1,9 +1,15 @@
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
+import { RICH_TEXT_TABLE_FIELD } from '@platform/constants/rich-text-table';
 import {
   MOCK_LINK_TYPE_NAME,
   MOCK_SOCIAL_LINKS,
 } from '@platform/testing/content-editor/fixtures';
-import { field, modulesField } from '@shinefold/config/content-model';
+import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import {
+  field,
+  findContentType,
+  modulesField,
+} from '@shinefold/config/content-model';
 
 import { toContentFieldKind } from './content-field-kind';
 
@@ -22,5 +28,15 @@ describe(toContentFieldKind, () => {
     expect(toContentFieldKind(linkList)).toBe(
       CONTENT_FIELD_KIND.ARRAY_OF_REFERENCES,
     );
+  });
+
+  it('edits the rows of a table as a table', () => {
+    const table = findContentType(PORTABLE_TEXT_BLOCK_TYPE.TABLE);
+    const rows =
+      table && 'fields' in table
+        ? table.fields.find(({ name }) => name === RICH_TEXT_TABLE_FIELD.ROWS)
+        : undefined;
+
+    expect(rows && toContentFieldKind(rows)).toBe(CONTENT_FIELD_KIND.TABLE);
   });
 });

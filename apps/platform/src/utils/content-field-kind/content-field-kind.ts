@@ -2,6 +2,7 @@ import {
   CONTENT_FIELD_KIND,
   type TContentFieldKind,
 } from '@platform/constants/content-editor';
+import { RICH_TEXT_TABLE_MEMBER_TYPE } from '@platform/constants/rich-text-table';
 import {
   CONTENT_TYPE_KIND,
   FIELD_DISPLAY,
@@ -44,7 +45,15 @@ const isModuleMember = (member: TField): boolean =>
   member.kind === FIELD_KIND.REFERENCE &&
   member.filter === REFERENCE_FILTER.ENTITLED_MODULE;
 
+const isTableRow = (member: TField): boolean =>
+  member.kind === FIELD_KIND.OBJECT &&
+  member.name === RICH_TEXT_TABLE_MEMBER_TYPE.ROW;
+
 const toArrayKind = (members: readonly TField[]): TContentFieldKind => {
+  if (members.every(isTableRow)) {
+    return CONTENT_FIELD_KIND.TABLE;
+  }
+
   if (members.every(isModuleMember)) {
     return CONTENT_FIELD_KIND.ARRAY_OF_MODULES;
   }

@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publier",
+      "scheduleAction": "Planifier",
       "publishing": "Publication…",
+      "scheduling": "Planification…",
       "nothingToPublish": "Rien à publier",
       "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
       "problemLink": "{card} · {field}",
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
+      "scheduledToast": "Planifié pour le {date}.",
       "failed": "Impossible de publier. Réessayez."
     },
     "changedElsewhere": {
@@ -3317,6 +3320,11 @@
       "usedOn": "Utilisée sur",
       "notUsedYet": "Pas encore utilisée.",
       "deleteTitle": "Supprimer « {filename} » ?",
+      "replace": "Remplacer",
+      "replaced": "Image remplacée.",
+      "replaceFailed": "Impossible de remplacer l’image. Réessayez.",
+      "replaceInProgress": "Un nouveau fichier est en cours d’importation.",
+      "uploadingStatus": "Importation…",
       "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
       "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },
@@ -3392,10 +3400,20 @@
         "movedDown": "{kind} descendu.",
         "removed": "{kind} retiré.",
         "kinds": {
+          "aside": {
+            "name": "Encadré",
+            "hint": "Une note mise à part du texte",
+            "summary": "{kind} : {text}"
+          },
           "cookieList": {
             "name": "Liste des cookies",
             "hint": "Les cookies que votre site dépose",
             "summary": "Les cookies que votre site dépose, remplis automatiquement."
+          },
+          "expandableSection": {
+            "name": "Section dépliable",
+            "hint": "Masquée jusqu’à ce qu’un lecteur l’ouvre",
+            "summary": "Section sans titre"
           },
           "table": {
             "name": "Tableau",
@@ -3433,6 +3451,14 @@
         "description": "Les lecteurs ne le voient plus dès maintenant. Il reste ici en brouillon.",
         "done": "Dépublié.",
         "failed": "Impossible de dépublier. Réessayez."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Annuler la planification",
+        "pending": "Annulation…",
+        "title": "Annuler la planification de « {title} » ?",
+        "description": "Il ne sera pas publié le {date}. Il reste ici en brouillon.",
+        "done": "Planification annulée.",
+        "failed": "Impossible d’annuler la planification. Réessayez."
       },
       "DISCARD": {
         "action": "Annuler les modifications",
@@ -3561,6 +3587,9 @@
     "columnActions": "Actions",
     "deletedBy": "Par {name}, {time}",
     "keptFor": "{days, plural, one {encore # jour} other {encore # jours}}",
+    "phoneDeleted": "Supprimé le {time}",
+    "phoneDeletedBy": "Supprimé par {name}, {time}",
+    "phoneKeptFor": "Conservé {days, plural, one {encore # jour} other {encore # jours}}",
     "restore": "Restaurer",
     "restoreItem": "Restaurer {title}",
     "restoring": "Restauration…",
@@ -3997,16 +4026,52 @@
       "title": "Bloc de code"
     },
     "aside": {
-      "title": "Encadré"
+      "title": "Encadré",
+      "fields": {
+        "kind": {
+          "label": "Type",
+          "help": "Choisissez le type qui correspond à la note : une astuce pour un raccourci utile, une remarque pour une information bonne à savoir, un avertissement pour ce qui peut mal tourner, pourquoi pas X pour une option que vous avez écartée, une digression pour un sujet connexe, et le contexte pour les informations de fond dont le lecteur peut avoir besoin.",
+          "options": {
+            "WHY_NOT": "Pourquoi pas X",
+            "DIGRESSION": "Digression",
+            "CONTEXT": "Contexte",
+            "TIP": "Astuce",
+            "NOTE": "Remarque",
+            "WARNING": "Avertissement"
+          }
+        },
+        "body": {
+          "label": "Texte",
+          "help": "Le contenu de l’encadré."
+        }
+      }
     },
     "cookieList": {
       "title": "Liste des cookies"
     },
     "expandableSection": {
-      "title": "Section dépliable"
+      "title": "Section dépliable",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un court intitulé qui dit ce que contient la section — les lecteurs le voient avant de l’ouvrir."
+        },
+        "body": {
+          "label": "Contenu",
+          "help": "Le détail que les lecteurs voient une fois la section ouverte."
+        }
+      }
     },
     "table": {
-      "title": "Tableau"
+      "title": "Tableau",
+      "fields": {
+        "headerRows": {
+          "label": "Lignes d’en-tête"
+        },
+        "rows": {
+          "label": "Lignes"
+        }
+      }
     },
     "page_home": {
       "title": "Page d’accueil",
@@ -6704,6 +6769,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Aperçu",
     "publishing": "Publication",
+    "publishDate": {
+      "empty": "Laissez vide pour utiliser le moment de la publication.",
+      "ahead": "Dans le futur : il sera publié à cette date.",
+      "publishNow": "Publier maintenant",
+      "goesLive": "Sera mis en ligne le {date}."
+    },
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
@@ -6722,6 +6793,20 @@
       "edit": "Modifier",
       "writeYourself": "L’écrire vous-même",
       "allowance": "{left} sur {total} restants ce mois-ci",
+      "write": {
+        "again": "Réécrire",
+        "one": "En rédiger un",
+        "writing": "Rédaction…",
+        "hint": "Rédigé à partir de l’article publié.",
+        "confirmTitle": "Réécrire le résumé ?",
+        "confirmBody": "{left, plural, one {Cela remplace le résumé actuel, y compris vos modifications, et utilise le dernier restant ce mois-ci.} other {Cela remplace le résumé actuel, y compris vos modifications, et utilise 1 des # restants ce mois-ci.}}",
+        "written": "Nouveau résumé rédigé.",
+        "failed": "Impossible de rédiger un résumé. Réessayez.",
+        "locked": {
+          "notLive": "Disponible une fois l’article en ligne.",
+          "allowanceUsed": "Vous avez utilisé les {total} résumés de ce mois-ci. D’autres le {date}."
+        }
+      },
       "dialog": {
         "loading": "Chargement du résumé…",
         "wordCount": "{count} mots sur {max}",
@@ -6783,7 +6868,15 @@
     "confirmTitle": "Envoyer cet article à {count, plural, one {# abonné} other {# abonnés}} ?",
     "confirmBody": "Cela utilise {count, number} des {left, number} e-mails restants ce mois-ci. Il est envoyé une seule fois et ne peut pas être renvoyé.",
     "startedToast": "Envoi à {count, plural, one {# abonné} other {# abonnés}}.",
-    "refusedToast": "Cet article ne peut pas être envoyé pour le moment."
+    "refusedToast": "Cet article ne peut pas être envoyé pour le moment.",
+    "test": {
+      "send": "M’envoyer un test",
+      "sending": "Envoi…",
+      "needsTitleAndAddress": "Donnez d’abord un titre et une adresse à l’article.",
+      "sentToast": "Test envoyé à {email} — vous seul l’avez reçu.",
+      "rateLimitedToast": "Vous avez envoyé le maximum de tests pour l’instant. Réessayez à {time}.",
+      "failedToast": "Le test n’a pas pu être envoyé. Réessayez dans une minute."
+    }
   },
   "inPlaceDocument": {
     "loading": "Ouverture…",

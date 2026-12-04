@@ -8,6 +8,8 @@ import { useRichTextInsertName } from '@platform/components/features/content-edi
 import { useAnnounce } from '@platform/components/shared/live-region';
 import { EDITABLE_ROOT_SELECTOR } from '@platform/constants/portable-text';
 import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
+import { readContentValueAt } from '@platform/utils/content-value-at/content-value-at';
+import { revealFirstInvalidControl } from '@platform/utils/reveal-first-invalid-control/reveal-first-invalid-control';
 import {
   useEditor,
   useEditorSelector,
@@ -15,6 +17,7 @@ import {
   type PortableTextObject,
 } from '@portabletext/editor';
 import type { TMaybeNull } from '@shinefold/config/types';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { type RefObject, useEffect, useId, useRef } from 'react';
 
@@ -38,13 +41,20 @@ export const useBlockCard = ({
   const tModel = useTranslations('contentModel');
   const announce = useAnnounce();
   const { fieldPath, openKey, setOpenKey } = useRichTextInsertsContext();
-  const { problems, revealField } = useContentDocumentForm();
+  const {
+    document: formDocument,
+    problems,
+    revealField,
+    revealProblemsUnder,
+  } = useContentDocumentForm();
   const editRef = useRef<HTMLButtonElement>(null);
   const firstFieldId = useId();
   const formId = useId();
   const { _key: key } = member;
   const kind = useRichTextInsertName()(insert.type);
-  const isOpen = openKey === key && Boolean(insert.Form);
+  const memberPath = [...fieldPath, { _key: key }];
+  const isStored = !isUndefined(readContentValueAt(formDocument, memberPath));
+  const isOpen = openKey === key && Boolean(insert.Form) && isStored;
   const isFirst = useEditorSelector(
     editor,
     ({ context: { value } }) => value[0]?._key === key,
@@ -53,19 +63,18 @@ export const useBlockCard = ({
     editor,
     ({ context: { value } }) => value.at(-1)?._key === key,
   );
-  const memberPath = [...fieldPath, { _key: key }];
   const problem = findMemberProblem(problems, memberPath);
   const message =
     insert.failureOf?.(member, t) ??
     (problem && contentProblemMessage(tModel, insert.type, problem));
 
   useEffect(() => {
-    if (isOpen) document.getElementById(firstFieldId)?.focus();
+    if (isOpen) revealFirstInvalidControl({ ids: [firstFieldId] });
   }, [isOpen, firstFieldId]);
 
   return {
     kind,
-    summary: insert.summary(member, t),
+    summary: insert.summary(member, t, tModel),
     message,
     isOpen,
     isFirst,
@@ -97,6 +106,7 @@ export const useBlockCard = ({
     },
     fix: () => {
       setOpenKey(key);
+      revealProblemsUnder(memberPath);
       if (problem) revealField(problem.path);
     },
     update: (props: Record<string, unknown>) =>

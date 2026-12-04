@@ -92,8 +92,8 @@ rest of epic #8390.
 
 ## The content language
 
-- On a site with an additional language, every content list, the Pages tree
-  and every editor show a language switcher in their header: a secondary
+- On a site with an additional language, every content list, the Pages tree,
+  the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
   save status, before More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
@@ -139,6 +139,8 @@ rest of epic #8390.
 - Status is Draft, Published or Changed; a post with only a published copy
   whose `publishedAt` is ahead is Scheduled instead, its `scheduled` badge
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
+  The editor's badge reads the same: `loadContentEditorDocument` reads the
+  published copy's `publishedAt` with the row and hands it to the form.
 - A post's Topic is its topic's title (from the draft, else the published
   copy), read by one more `listContentDocumentRows` call over `blog_topic`;
   "None yet" in `platform-muted` when it has none. The extra row values a
@@ -185,6 +187,8 @@ rest of epic #8390.
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
 - Every list's footer links "Trash ({count})", counting deleted documents and images.
+- Below 768px a row's title link and the "Trash ({count})" link take a 44px
+  tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
 ## Trash
 
@@ -205,8 +209,11 @@ rest of epic #8390.
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
   ("By {name}, {time}") and Kept
-  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
-  stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
+  for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
+  When its card is narrower than 768px a row takes the shared phone row: the
+  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}") and
+  "Kept {n} more days" on one wrapped line, with Restore and Delete forever on
+  a line of their own below. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
   actions confirm first and say they cannot be undone.
 - `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
@@ -305,6 +312,11 @@ page's own language).
 - Beside it a card titled with the chosen page holds the page editor's
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
+- The header carries the language switcher, and a kept language shows the
+  not-live warning under it. The screen shows the guide's version in the
+  chosen language, found through its translation group, and its sidebar lists
+  that language's pages; a guide with no version in that language stays in
+  its own. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -320,9 +332,8 @@ page's own language).
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
 - Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the language switcher, which
-  arrives with the content language switcher; until then a guide shows its
-  top page's language.
+  switches, Publish for the whole guide, and the "no version yet" state for a
+  language the guide has no version in.
 
 ## The editor
 
@@ -375,7 +386,8 @@ and Publish as the standard view, laid out in two columns.
   "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
   the body through `ContentField`. An empty `sections-card/` sits under it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
-  `ContentDocumentCard`: Publishing (publish date, address, featured),
+  `ContentDocumentCard`: Publishing (publish date, address, featured; its
+  scheduling hints are under [Scheduling a post](#scheduling-a-post)),
   Organise (author, topic, tags, cover image), the Summary card, the
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
   Send emails; `docs/features/newsletter.md`), then SEO and social sharing
@@ -409,6 +421,32 @@ and Publish as the standard view, laid out in two columns.
   so an edited generated summary stays To review until the post is published.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
+- The card also asks for a new summary (`write-summary-control/`): "Write
+  again" where there is one, "Write one" on a live post with none, with the
+  hint "Written from the published post."; nothing on a post without one
+  that is not live, while a summary is being written, or on an archived site.
+  Write again first asks in `ConfirmDialog` "Write the summary again?" ("This
+  replaces the current summary, including your edits, and uses 1 of the
+  {left} left this month."); Write one does not ask. Either reads "Writing…"
+  while it waits, then says "New summary written.", turns the post Changed
+  and re-reads the card, which shows To review with one fewer left; a failure
+  says "Couldn't write a summary. Try again." and leaves the summary as it
+  was. The button is locked (`isAriaDisabled`) with "Available once the post
+  is live." on an unpublished or scheduled post, and with "You've used this
+  month's {total} summaries. More on {date}." (`utcNextMonthStart`) once the
+  allowance is used. `write-post-summary-again-action.ts` refuses an archived
+  site (`ARCHIVED`), a post that is not live (`NOT_LIVE`) or a used allowance
+  (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
+postId }` to the web app's `/api/generate-skim/regenerate`
+  (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
+  is `SUCCESS`; a 403 is `ALLOWANCE_USED` only when a fresh count shows the
+  allowance used, otherwise (an inactive site) it is logged like anything
+  else, a lost request or an unconfigured web app, as
+  `content_editor.post_summary_write_failed` (or `_skipped`), and is a
+  `SERVER_ERROR`. A refusal says its reason in the toast (the allowance line
+  or "Available once the post is live."); only a failure says "Couldn't write
+  a summary. Try again." The confirm text says "the last one" when one is
+  left.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -596,8 +634,9 @@ it calls, defaulting to the form's `publishContent`, so an editor that
 publishes a document together with others can pass its own.
 
 - With nothing to publish (a Published document with nothing unsaved) it
-  reads "Nothing to publish" and is `isAriaDisabled`; on an archived site or
-  an automatic redirect it is `isAriaDisabled` and described by that
+  keeps its "Publish" label, is `isAriaDisabled` and is described by a muted
+  "Nothing to publish" beside it, in the header and the phone publish bar; on
+  an archived site or an automatic redirect it is `isAriaDisabled` and described by that
   read-only notice.
 - Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it
   holds autosave, flushes the pending save, shows "Publishing…", then calls
@@ -622,7 +661,10 @@ publishes a document together with others can pass its own.
   `READ_ONLY` show "Couldn't publish. Try again." and are logged as
   `content_editor.publish_refused`.
 - Success shows `toast.success` "Published.", the badge turns Published and
-  the save status clears; the next save shows Changed.
+  the save status clears; the next save shows Changed. A document whose
+  publish date is ahead reads "Schedule" and "Scheduling…" instead, and
+  success shows "Scheduled for {date}." and the Scheduled badge ([Scheduling
+  a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
   {field}" over its message on `platform-bad-weak`, with "Back to editing".
@@ -639,6 +681,40 @@ publishes a document together with others can pass its own.
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
 
+### Scheduling a post
+
+A type with a publish date (`PUBLISH_DATE_FIELD_BY_TYPE`, a post's
+`publishedAt`) can be published for later; `usePublishDate`
+(`content-editor/publish-date/`) reads the draft's date, whether it is ahead of
+now (compared at render and re-rendered each minute by `useRelativeTimeTick`),
+and formats a date as day, month and time in the person's locale and time
+zone.
+
+- Pressing Publish with the date empty first writes the current time to the
+  form (`writeFieldValueNow`) and hands that document to `publishHeld`, so the
+  flushed save carries it and the post goes live dated the moment it was
+  published. A publish that does not succeed (refused, invalid, a failed flush
+  or changed elsewhere) clears that date again, so a later publish is dated
+  then (`usePublishDateStamp`).
+- With the draft's date ahead, Publish reads "Schedule" ("Scheduling…" while
+  pending) in the header and the phone publish bar; success shows
+  `toast.success` "Scheduled for {date}." and the badge turns "Scheduled ·
+  {date}". A Scheduled document with nothing unsaved reads "Nothing to
+  publish", as a Published one does.
+- The Publishing card's publish date adds "Leave empty to use the moment you
+  publish." to its hint when empty and "In the future, so it publishes then."
+  when ahead. Under a date ahead an `XS` ghost "Publish now instead" sets it
+  to the current time and moves focus to the date; under a Changed post whose
+  published copy is still ahead, "Goes live {date}." (`publish-date-follow-up/`,
+  rendered inside the field's block through `ContentDocumentCard`'s
+  `afterField`).
+- The header badge re-derives Scheduled each minute, so a post left open past
+  its date reads Published without a reload (`useDocumentStatusNow`).
+- A date that has passed shows Publish, Published and none of these hints.
+- The site, the scheduled-post purge and the newsletter follow the published
+  date ([posts](./posts.md)); moving the date and scheduling again starts a
+  run for the new time, and the old run ends on finding the date changed.
+
 ### Unpublishing and discarding
 
 The editor's More actions menu (`content-editor/more-actions/`) offers
@@ -652,6 +728,13 @@ editor (an archived site, an automatic redirect) shows none.
   stop seeing it now. It stays here as a draft.", and "Discard your changes to
   “{title}”?" / "It goes back to what readers see now. This can't be undone."
   Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
+- For a document whose published copy is dated ahead (Scheduled, or Changed
+  while still waiting) Unpublish reads "Cancel schedule" and confirms with
+  "Cancel the schedule for “{title}”?" / "It won't go live on {date}. It stays
+  here as a draft."; success shows "Schedule cancelled.", failure "Couldn't
+  cancel the schedule. Try again." (`revertCopyKey`,
+  `contentEditor.revert.CANCEL_SCHEDULE`). It is the same unpublish, so the
+  post never goes live and no newsletter is sent.
 - Confirming runs `useDraftAutosave`'s `runInsteadOfSave`: it cancels the
   pending automatic save, waits for one in flight, and calls the action at the
   revision the editor read.
@@ -773,7 +856,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
   sortable list for an array of objects, the address field for a slug, the
-  reference pickers, rich text and the image field. Code shows locked with
+  reference pickers, rich text, the image field and the table grid (an
+  array of `row` objects, `CONTENT_FIELD_KIND.TABLE`,
+  `inserts/table/table-field.tsx`). Code shows locked with
   "You can edit this here soon." until its own ticket.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
@@ -807,10 +892,25 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the table (below) and the cookie list (`inserts/cookie-list/`,
-  `ICONS.COOKIE`), which stores `{ _type: 'cookieList' }`, has no form and
-  reads "The cookies your site sets, filled in automatically."; the site
-  renders it as before. Where
+  holds the aside, the cookie list, the expandable section and the table (below). The aside (`inserts/aside/`,
+  `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
+  no kind chosen; its form is Kind (the six aside kinds, named by the
+  catalogue's `contentModel.aside.fields.kind.options`, which repeat the
+  site's names) and Text (a nested paragraph-text field: bold, italic,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path; the `ContentFieldWriteContext` around the form sends its writes to the editor as well as to the form at once, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
+  (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
+  `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
+  sets, filled in automatically.". The expandable section
+  (`inserts/expandable-section/`, `ICONS.UNFOLD`, "Hidden until a reader
+  opens it") stores an `ExpandableSection` with no title or content; its
+  form is Title (a text input) and Content (a nested expandable-section-text
+  field with its own toolbar and insert menu: paragraphs, Heading 4, quotes,
+  both lists, the seven marks and links, and the inserts the registry holds
+  among image, code block, aside and cookie list — never another expandable
+  section or a table). Its blocks are cards inside the section's form, moved,
+  opened and removed as in the article. Its summary is its title, or
+  "Untitled section". The site renders all three as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -837,13 +937,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   restores them, and are announced ("{kind} moved up.", "… moved down.",
   "… removed."); Remove moves focus to the end of the block before, or to
   the text. Enter on a selected card opens its form in place under the
-  head, focus moving to its first field; Close returns focus to Edit; one
-  form is open at a time. A member with a validator error, or one its insert
+  head once the form holds the member, focus moving to its first field;
+  Close returns focus to Edit; one form is open at a time. A member with a validator error, or one its insert
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
-  field. On a read-only text a card shows its summary and no actions. A
-  member with no registry entry (image, code block, aside and expandable
-  section today) stays a locked card naming its kind with "You can
+  field, showing every problem under its fields. On a read-only text a card
+  shows its summary and no actions. A member with no registry entry (image and
+  code block today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
@@ -851,7 +951,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   generated `Table`: a new one is three columns by three rows with
   `headerRows: 1`, and new rows and cells carry `_key` and the `row` and
   `cell` types. Its card reads "{columns} columns, {rows} rows". Its form is
-  the grid: a `table` with `platform-line` borders whose header rows
+  `renderField` of `rows`, whose `TABLE` field kind holds the whole editor
+  (toolbar, grid, header toggle and notes) and writes `headerRows` through
+  `ContentFieldWriteContext`. The grid is a `table` with `platform-line` borders whose header rows
   (`headerRows`) are `th scope="col"` on `platform-surface-2`. Only the
   selected cell (`platform-selected-tint`, a `platform-selected-edge`
   outline) runs an editor: a one-line `RichTextField` of the cell's
@@ -1083,7 +1185,6 @@ grid or the panel.
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
   another one starts fresh and a pending change is saved on the way out.
-  Replace is an empty slot for a later ticket.
 - **Alt text** (`media-detail-panel/components/alt-text-section/`): one
   description per language, the starting text each new use of the image
   copies. A text input labelled "Alt text · {language}" (the site's default
@@ -1112,6 +1213,21 @@ grid or the panel.
   details links to the section itself) and as plain text otherwise, joined
   with the locale's list format. "Not used yet." when there are none; the row
   is left out when the uses could not be read.
+- **Replace** (`media-detail-panel/components/replace-action/`): a secondary
+  button that opens the file chooser for one file and uploads it through
+  `uploadMediaFile`, the grid upload's own per-file step, with the image's id
+  as `replacedAssetId`. `MediaReplaceProvider` holds the state, so while it
+  runs `ReplaceStatus` shows `MediaUploadProgress` (the grid tile's own:
+  "Uploading… {percent}%" on a meter named after the image, then
+  "Processing…") above the focal-point control, which stays mounted but
+  inert; one always-mounted status region announces each phase once. Replace
+  is held, and Delete is held with "A new file is being uploaded." Success
+  is a `toast.success` "Image replaced." and a refresh: the panel shows the
+  new file, size and dimensions with the same alt text and focal point. A
+  refusal, from the quick check (counting the old file's size as free) or
+  the server, shows its catalogue line in an `Alert` above the image; any
+  other failure is a `toast.error` "Couldn't replace the image. Try again."
+  An archived site offers no Replace.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
   `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
@@ -1227,6 +1343,17 @@ refused (with its catalogue line) or failed.
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
+- **Replace** — the token route and the record action take an optional
+  `replacedAssetId`. `resolveMediaUploadAllowance` loads that image and counts
+  the storage as if its stored file were gone (`isStoredAssetFileUrl`, the
+  rule storage totals use, so a starter placeholder's static path counts
+  nothing), and an image no longer live is refused as
+  `UPLOAD_NOT_OURS`. The record action then writes the file through
+  `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
+  and focal point; deletes the old file with `deleteBlobBestEffort` unless it
+  is a placeholder's static path; and tells the site through
+  `revalidateAssetUsers` after the response. An image trashed meanwhile is
+  refused the same way and the new file deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
   `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
@@ -1303,6 +1430,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
+- `apps/platform/src/server/content/media/save-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/media-page-content/`
 - `apps/platform/src/server/content/media/load-media-library.ts`
@@ -1342,8 +1470,22 @@ still shows them, Publish ("Published." and Published in the list), Delete to
 the trash, Restore, Delete again and Delete forever. Signed in as the editor, a
 topic moved to the trash shows Restore but neither Delete forever nor Empty
 trash. Each test deletes its topic for good as the owner when it ends, so runs
-repeat. Its shared steps are `e2e/helpers/content-editor.ts` and
-`e2e/helpers/content-trash.ts`.
+repeat. Its shared steps are `e2e/helpers/content-editor.ts`,
+`e2e/helpers/topics.ts` and `e2e/helpers/content-trash.ts`.
+
+The flow spec `apps/platform/e2e/content-rich-text.spec.ts`, run the same way,
+takes rich text through save, publish and reload as the owner. In a new
+person's Bio it makes one word bold from the toolbar and another italic with
+the shortcut, and links a phrase to the first page the link dialog offers; in a
+new FAQ entry's Answer it makes a bulleted list of two items and links a phrase
+to a web address that opens in a new tab. After Publish and a reload it finds
+the bold, italic and linked words and the list, reopens the web-address link to
+find its address and "Open in a new tab" kept, and finds each link's document
+Published in Links. It deletes the person, the FAQ entry and the link documents
+it created for good when it ends; a page link that reused a saved link already
+on the site is left in place. Its steps are in `e2e/helpers/rich-text.ts`,
+`people.ts`, `faq.ts` and `links.ts`, and the linked text in the field carries
+the `RICH_TEXT_LINK_TEST_ID` test id.
 
 ## Related
 

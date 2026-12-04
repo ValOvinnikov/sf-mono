@@ -42,14 +42,21 @@ const padRow = (row: TTableRow, columns: number): TTableRow => ({
   ],
 });
 
-export const readTable = (member: unknown) => {
-  const table = readObject(member);
-  const headerRows = table[HEADER_ROWS];
-  const read = readMembers(table[ROWS]).map(readRow);
+export const readHeaderRows = (value: unknown): number =>
+  isNumber(value) ? value : 0;
+
+export const readTableRows = (value: unknown): TTableRow[] => {
+  const read = readMembers(value).map(readRow);
   const columns = Math.max(1, columnCountOf(read));
 
+  return read.map((row) => padRow(row, columns));
+};
+
+export const readTable = (member: unknown) => {
+  const table = readObject(member);
+
   return {
-    headerRows: isNumber(headerRows) ? headerRows : 0,
-    rows: read.map((row) => padRow(row, columns)),
+    headerRows: readHeaderRows(table[HEADER_ROWS]),
+    rows: readTableRows(table[ROWS]),
   };
 };

@@ -1,10 +1,6 @@
 'use client';
 
-import type { TRichTextInsertFormProps } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
-import {
-  RICH_TEXT_TABLE_FIELD,
-  RICH_TEXT_TABLE_MAX_COLUMNS,
-} from '@platform/constants/rich-text-table';
+import { RICH_TEXT_TABLE_MAX_COLUMNS } from '@platform/constants/rich-text-table';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import {
   hasArrayGotItems,
@@ -12,7 +8,7 @@ import {
 } from '@shinefold/utils/primitives';
 import { useEffect, useRef, useState } from 'react';
 
-import { readTable } from './table-read';
+import { readHeaderRows, readTableRows } from './table-read';
 import {
   cellPositionsOf,
   columnCountOf,
@@ -26,19 +22,23 @@ import {
   type TTableRow,
 } from './table-rows';
 
-const { ROWS, HEADER_ROWS } = RICH_TEXT_TABLE_FIELD;
-
-type TTableEditingScope = Pick<
-  TRichTextInsertFormProps,
-  'member' | 'firstFieldId' | 'onChange'
->;
+type TTableEditingScope = {
+  value: unknown;
+  headerValue: unknown;
+  editorId: string;
+  setRows: (rows: TTableRow[]) => void;
+  setHeaderRows: (headerRows: number) => void;
+};
 
 export const useTableEditing = ({
-  member,
-  firstFieldId,
-  onChange,
+  value,
+  headerValue,
+  editorId,
+  setRows,
+  setHeaderRows,
 }: TTableEditingScope) => {
-  const { headerRows, rows } = readTable(member);
+  const rows = readTableRows(value);
+  const headerRows = readHeaderRows(headerValue);
   const positions = cellPositionsOf(rows);
   const [chosen, setSelected] = useState<TMaybeUndefined<TTableCellPosition>>(
     positions[0],
@@ -53,8 +53,8 @@ export const useTableEditing = ({
   useEffect(() => {
     if (!shouldFocusRef.current || !selected) return;
     shouldFocusRef.current = false;
-    document.getElementById(firstFieldId)?.focus();
-  }, [selected, firstFieldId]);
+    document.getElementById(editorId)?.focus();
+  }, [selected, editorId]);
 
   const select = (position: TTableCellPosition) => {
     shouldFocusRef.current = true;
@@ -65,7 +65,7 @@ export const useTableEditing = ({
     next: TTableRow[],
     nextSelected: TMaybeUndefined<TTableCellPosition>,
   ) => {
-    onChange({ [ROWS]: next });
+    setRows(next);
     setSelected(hasArrayGotItems(next) ? nextSelected : undefined);
   };
 
@@ -80,7 +80,7 @@ export const useTableEditing = ({
     };
 
   return {
-    editorId: firstFieldId,
+    editorId,
     rows,
     headerRows,
     columnCount,
@@ -100,9 +100,8 @@ export const useTableEditing = ({
       return Boolean(next);
     },
     setCell: (position: TTableCellPosition, value: readonly unknown[]) =>
-      onChange({ [ROWS]: setCellValue(rows, position, value) }),
-    setHasHeader: (hasHeader: boolean) =>
-      onChange({ [HEADER_ROWS]: hasHeader ? 1 : 0 }),
+      setRows(setCellValue(rows, position, value)),
+    setHasHeader: (hasHeader: boolean) => setHeaderRows(hasHeader ? 1 : 0),
     rowAbove: edit(({ row, column }) => [
       insertRow(rows, row),
       { row: row + 1, column },

@@ -7,6 +7,13 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
+import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
+
+export type TReplacedMediaAsset = Pick<
+  TContentAssetRow,
+  'id' | 'url' | 'sizeBytes'
+>;
 
 export type TMediaUploadAllowance = {
   tenantId: string;
@@ -15,14 +22,23 @@ export type TMediaUploadAllowance = {
   storageLimitBytes: number;
   usedBytes: number;
   remainingBytes: number;
+  replacedAsset?: TReplacedMediaAsset;
 };
+
+const freedBytes = (replacedAsset?: TReplacedMediaAsset): number =>
+  replacedAsset && isStoredAssetFileUrl(replacedAsset.url)
+    ? replacedAsset.sizeBytes
+    : 0;
 
 export const loadMediaUploadAllowance = async (
   { id, entitlements }: Pick<TPlatformTenant, 'id' | 'entitlements'>,
   userId: string,
+  replacedAsset?: TReplacedMediaAsset,
 ): Promise<TMediaUploadAllowance> => {
   const { mediaUploadBytes, mediaStorageBytes } = entitlements;
-  const usedBytes = await queries.contentAssets.sumContentAssetStorageBytes(id);
+  const usedBytes =
+    (await queries.contentAssets.sumContentAssetStorageBytes(id)) -
+    freedBytes(replacedAsset);
 
   return {
     tenantId: id,
@@ -31,6 +47,7 @@ export const loadMediaUploadAllowance = async (
     storageLimitBytes: mediaStorageBytes,
     usedBytes,
     remainingBytes: Math.max(0, mediaStorageBytes - usedBytes),
+    replacedAsset,
   };
 };
 
