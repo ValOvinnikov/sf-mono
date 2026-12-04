@@ -1,24 +1,25 @@
-import { STRIPE_INVOICE_STATUS } from '@platform/constants/billing';
-import type { TBillingInvoice } from '@platform/server/billing/fetch-stripe-billing';
 import {
   MOCK_AMOUNT_PAID_TEXT,
   MOCK_INVOICE_PDF_URL,
-  MOCK_STRIPE_INVOICE_ID,
 } from '@platform/testing/billing/fixtures';
-import { MOCK_STRIPE_AMOUNT } from '@platform/testing/billing/overview';
+import {
+  MOCK_BILLING_INVOICE,
+  MOCK_INVOICE_DATE_TEXT,
+} from '@platform/testing/billing/overview';
 import { customRender, screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 
 import { InvoicesTable } from './invoices-table';
 
-const MOCK_INVOICE: TBillingInvoice = {
-  id: MOCK_STRIPE_INVOICE_ID,
-  issuedAt: new Date('2026-10-02T00:00:00.000Z'),
-  amount: MOCK_STRIPE_AMOUNT,
-  status: STRIPE_INVOICE_STATUS.PAID,
-  url: MOCK_INVOICE_PDF_URL,
-};
+const t = makeEnTranslator('billingPage');
+const MOCK_PAID = t(`invoiceStatus.${MOCK_BILLING_INVOICE.status}`);
+const MOCK_VIEW_INVOICE = t.markup('viewInvoice', {
+  date: MOCK_INVOICE_DATE_TEXT,
+  amount: MOCK_AMOUNT_PAID_TEXT,
+  context: (chunks) => chunks,
+});
 
-const setup = customRender(InvoicesTable, { invoices: [MOCK_INVOICE] });
+const setup = customRender(InvoicesTable, { invoices: [MOCK_BILLING_INVOICE] });
 
 describe(`<${InvoicesTable.name}/>`, () => {
   describe('an invoice with a PDF', () => {
@@ -29,22 +30,23 @@ describe(`<${InvoicesTable.name}/>`, () => {
     it("lists the invoice's date, amount and status", () => {
       const [, row] = screen.getAllByRole('row');
 
-      expect(row).toHaveTextContent('Oct 2, 2026');
+      expect(row).toHaveTextContent(MOCK_INVOICE_DATE_TEXT);
       expect(row).toHaveTextContent(MOCK_AMOUNT_PAID_TEXT);
-      expect(row).toHaveTextContent('Paid');
+      expect(row).toHaveTextContent(MOCK_PAID);
     });
 
     it('links the invoice, naming its date and amount', () => {
-      const link = screen.getByRole('link', {
-        name: /^View invoice from Oct 2, 2026, \$29\.00/,
-      });
+      const link = screen.getByRole('link');
 
+      expect(link).toHaveAccessibleName(
+        expect.stringContaining(MOCK_VIEW_INVOICE),
+      );
       expect(link).toHaveAttribute('href', MOCK_INVOICE_PDF_URL);
     });
   });
 
   it('offers no link for an invoice without one', () => {
-    setup({ invoices: [{ ...MOCK_INVOICE, url: undefined }] });
+    setup({ invoices: [{ ...MOCK_BILLING_INVOICE, url: undefined }] });
 
     const link = screen.queryByRole('link');
 
