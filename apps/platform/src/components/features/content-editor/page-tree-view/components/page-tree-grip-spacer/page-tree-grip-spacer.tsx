@@ -1,5 +1,8 @@
-import { pageTreeGripSpacerVariants } from './page-tree-grip-spacer-variants';
+import { sortableRowGripVariants } from '@platform/components/shared/sortable-rows/components/sortable-row-grip/sortable-row-grip-variants';
 
 export const PageTreeGripSpacer = () => (
-  <span className={pageTreeGripSpacerVariants()} aria-hidden={true} />
+  <span
+    className={sortableRowGripVariants({ class: 'invisible' })}
+    aria-hidden={true}
+  />
 );

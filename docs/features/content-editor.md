@@ -484,8 +484,8 @@ and Publish as the standard view, laid out in two columns.
 - The page header's muted description line holds the post's full web
   address in mono and "{n} min read" from
   `toReadingTimeMinutes(countBlockWords(content))`.
-- The writing column is one card: a labelled "Title" input at the page-title
-  size bound to `headingBlock.heading`, which also keeps the internal `title`
+- The writing column is one card: a labelled "Title" input in 20px semibold
+  bound to `headingBlock.heading`, which also keeps the internal `title`
   equal to it on every change; a labelled auto-growing "Introduction"
   (`headingBlock.supportingText`, placeholder "Add an introduction"); and the
   body through `ContentField`, whose "Content" label and hint are for screen
@@ -1315,8 +1315,8 @@ grid or the panel.
   (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
   current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
-  `ListSearch` box and the sort `Select` sit above the card (`hasCard`; the
-  picker has no card) and navigate through `useListNavigation`
+  `ListSearch` box and the sort `Select` sit above the card (the picker,
+  in choosing mode, has no card) and navigate through `useListNavigation`
   with the `Spinner`, the tiles
   showing the twelve-tile skeleton meanwhile. The drop tile, as wide as an
   image tile, comes first and

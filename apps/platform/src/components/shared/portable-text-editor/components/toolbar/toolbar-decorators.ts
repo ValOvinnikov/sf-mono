@@ -39,7 +39,7 @@ export const TOOLBAR_DECORATORS = [
     labelKey: 'highlight',
     icon: ICONS.HIGHLIGHT,
     isInMoreMenu: false,
-    isInCompactMoreMenu: true,
+    isInCompactMoreMenu: false,
   },
   {
     decorator: RICH_TEXT_DECORATOR.SUB,

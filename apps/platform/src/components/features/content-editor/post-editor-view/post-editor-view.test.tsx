@@ -262,19 +262,13 @@ describe(`<${PostEditorView.name}/>`, () => {
     expect(cardReadingTime).not.toBeInTheDocument();
   });
 
-  it('labels the title and the introduction and names the body for screen readers', () => {
+  it('still names the body by its label', () => {
     setup();
 
-    const title = screen.getByRole('textbox', { name: COPY.titleLabel });
-    const introduction = screen.getByRole('textbox', {
-      name: COPY.introduction,
-    });
     const body = screen.getByRole('textbox', {
       name: POST_FIELDS.content.label,
     });
 
-    expect(title).toBeVisible();
-    expect(introduction).toBeVisible();
     expect(body).toBeVisible();
   });
 

@@ -147,7 +147,7 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
   );
 
   it.each([PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE])(
-    'starts a fixed page’s, a page you added’s and a legal page’s titles at the same left edge at the %s width',
+    'lines up fixed, added and legal page titles at the %s width',
     async (device) => {
       await renderTree(device);
       const homeLeft = linkBox(MOCK_HOME_TITLE).left;

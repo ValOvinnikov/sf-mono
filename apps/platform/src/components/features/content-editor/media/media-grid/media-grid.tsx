@@ -32,7 +32,6 @@ export type TMediaGridProps = {
   totalPages: number;
   listQuery: TMediaListQuery;
   upload?: TMediaGridUpload;
-  hasCard?: boolean;
 } & TMediaGridMode;
 
 export const MediaGrid = ({
@@ -41,7 +40,6 @@ export const MediaGrid = ({
   totalPages,
   listQuery,
   upload,
-  hasCard = false,
   ...mode
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
@@ -138,12 +136,12 @@ export const MediaGrid = ({
         onSearch={onSearch}
         onSort={onSort}
       />
-      {hasCard ? (
+      {choice ? (
+        body
+      ) : (
         <Card>
           <Card.Body>{body}</Card.Body>
         </Card>
-      ) : (
-        body
       )}
     </div>
   );

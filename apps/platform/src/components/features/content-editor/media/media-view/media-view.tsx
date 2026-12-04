@@ -99,7 +99,6 @@ export const MediaView = ({
             listQuery={listQuery}
             basePath={basePath}
             upload={gridUpload}
-            hasCard={true}
           />
         </div>
         {hasPanel && (

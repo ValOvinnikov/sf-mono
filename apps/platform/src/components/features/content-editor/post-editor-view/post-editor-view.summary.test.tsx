@@ -185,7 +185,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
     expect(card).toHaveTextContent(t('allowance', MOCK_SUMMARY_ALLOWANCE));
   });
 
-  it('marks a written summary to review and offers Review', () => {
+  it('marks a written summary not published and offers Review', () => {
     setup(mockPostSummarySetup(MOCK_TO_REVIEW));
     const card = summaryCard();
     const review = cardButton(t('review'));
@@ -274,7 +274,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         );
       });
 
-      it('shows it to review', async () => {
+      it('shows it as not published', async () => {
         await waitFor(() => {
           expect(summaryCard()).toHaveTextContent(NOT_PUBLISHED_BADGE);
         });
@@ -402,7 +402,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         );
       });
 
-      it('once confirmed, replaces the summary and shows it to review', async () => {
+      it('once confirmed, replaces the summary and shows it as not published', async () => {
         await confirmWriteAgain(user, await openWriteAgain(user));
         const written = await screen.findByText(tWrite('written'));
         const card = summaryCard();
