@@ -15,7 +15,7 @@ import { ContentEditorView } from './content-editor-view';
 
 vi.mock('@platform/i18n/navigation');
 
-const NOTHING_TO_PUBLISH = messages.contentEditor.publish.nothingToPublish;
+const PUBLISH = messages.contentEditor.publish.publishAction;
 
 const setup = (state = mockContentLanguageState()) =>
   renderInContentLanguage(
@@ -30,7 +30,7 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
     const saveStatus = screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
     const switcher = screen.getByRole('button', { name: ENGLISH_SWITCHER });
     const [publish] = screen.getAllByRole('button', {
-      name: NOTHING_TO_PUBLISH,
+      name: PUBLISH,
     });
 
     expect(saveStatus.compareDocumentPosition(switcher)).toBe(

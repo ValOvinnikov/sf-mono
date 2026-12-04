@@ -1,4 +1,5 @@
 import { TrashRowActions } from '@platform/components/features/content-editor/content-trash-view/components/trash-row-actions/trash-row-actions';
+import { TrashRowDetail } from '@platform/components/features/content-editor/content-trash-view/components/trash-row-detail/trash-row-detail';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import {
   CONTENT_TRASH_COLUMN,
@@ -27,6 +28,12 @@ export const ContentTrashRow = ({
   const format = useFormatter();
   const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
   const time = format.dateTime(deletedAt, DAY_MONTH_YEAR_SHORT_UTC);
+  const deleted = deletedByName
+    ? {
+        wide: t('deletedBy', { name: deletedByName, time }),
+        phone: t('phoneDeletedBy', { name: deletedByName, time }),
+      }
+    : { wide: time, phone: t('phoneDeleted', { time }) };
   const { keptFor } = contentTrashRowVariants({
     isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
   });
@@ -41,11 +48,17 @@ export const ContentTrashRow = ({
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.DELETED}>
         <time dateTime={deletedAt.toISOString()}>
-          {deletedByName ? t('deletedBy', { name: deletedByName, time }) : time}
+          <TrashRowDetail phoneText={deleted.phone}>
+            {deleted.wide}
+          </TrashRowDetail>
         </time>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.KEPT_FOR}>
-        <span className={keptFor()}>{t('keptFor', { days: daysLeft })}</span>
+        <span className={keptFor()}>
+          <TrashRowDetail phoneText={t('phoneKeptFor', { days: daysLeft })}>
+            {t('keptFor', { days: daysLeft })}
+          </TrashRowDetail>
+        </span>
       </DataTableShell.Cell>
       {!isArchived && (
         <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.ACTIONS}>

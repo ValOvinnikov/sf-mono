@@ -9,7 +9,7 @@ import {
   hasArrayGotMultipleItems,
   isUndefined,
 } from '@shinefold/utils/primitives';
-import { useId, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 
 import { contentDocumentCardVariants } from './content-document-card-variants';
 
@@ -17,6 +17,7 @@ type TContentDocumentCardProps = {
   title: string;
   fieldNames: readonly string[];
   notes?: Readonly<Record<string, string>>;
+  afterField?: Readonly<Record<string, ReactNode>>;
   isCollapsible?: boolean;
 };
 
@@ -24,6 +25,7 @@ export const ContentDocumentCard = ({
   title,
   fieldNames,
   notes,
+  afterField,
   isCollapsible = false,
 }: TContentDocumentCardProps) => {
   const titleId = useId();
@@ -42,6 +44,7 @@ export const ContentDocumentCard = ({
           path={[name]}
           notes={notes}
           titleId={isTitlingItsOnlyField ? titleId : undefined}
+          after={afterField?.[name]}
         />
       ))}
     </div>

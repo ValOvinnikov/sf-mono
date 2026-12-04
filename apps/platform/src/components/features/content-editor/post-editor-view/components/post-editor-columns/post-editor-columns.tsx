@@ -6,7 +6,7 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import {
   NewsletterCard,
-  type TPostNewsletterActions,
+  type TPostNewsletterSetup,
 } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { OrganiseCard } from '@platform/components/features/content-editor/post-editor-view/components/organise-card/organise-card';
 import { PublishingCard } from '@platform/components/features/content-editor/post-editor-view/components/publishing-card/publishing-card';
@@ -31,7 +31,7 @@ const [POST_VIEW, DETAILS_VIEW] = POST_DETAILS_VIEWS;
 
 type TPostEditorColumnsProps = {
   summaryCard: ReactNode;
-  newsletter: TPostNewsletterActions;
+  newsletter: TPostNewsletterSetup;
 };
 
 export const PostEditorColumns = ({
@@ -74,7 +74,7 @@ export const PostEditorColumns = ({
           <PublishingCard />
           <OrganiseCard />
           {summaryCard}
-          <NewsletterCard actions={newsletter} />
+          <NewsletterCard setup={newsletter} />
           <ContentDocumentCard
             title={t('searchAndSharing')}
             fieldNames={POST_SEARCH_AND_SHARING_FIELDS}

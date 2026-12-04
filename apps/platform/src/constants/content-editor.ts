@@ -77,6 +77,10 @@ export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
 };
 
+export const PUBLISH_DATE_FIELD_BY_TYPE: Partial<Record<string, string>> = {
+  [POST_PAGE_TYPE]: POST_FIELD.PUBLISHED_AT,
+};
+
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
@@ -102,6 +106,7 @@ export const CONTENT_EDITOR_LOG = {
   RICH_TEXT_LINK_SAVE_FAILED: 'content_editor.rich_text_link_save_failed',
   POST_SEND_STATUS_FAILED: 'content_editor.post_send_status_failed',
   POST_SEND_NOW_FAILED: 'content_editor.post_send_now_failed',
+  POST_TEST_SEND_FAILED: 'content_editor.post_test_send_failed',
   POST_SUMMARY_WRITE_FAILED: 'content_editor.post_summary_write_failed',
   POST_SUMMARY_WRITE_SKIPPED: 'content_editor.post_summary_write_skipped',
 } as const;
