@@ -25,16 +25,16 @@ export const PUBLISHED_STATUS = tEditor('status.PUBLISHED');
 export const fieldByLabel = (scope: Page | Locator, label: string) =>
   scope.getByRole('textbox', { name: startsWith(label) });
 
-export const homeHeadingField = (page: Page) =>
+export const headingBlockField = (page: Page, blockLabel: string) =>
   page
-    .getByRole('region', {
-      name: tHomeFields('headingBlock.label'),
-      exact: true,
-    })
+    .getByRole('region', { name: blockLabel, exact: true })
     .first()
     .getByRole('textbox', {
       name: startsWith(tHeadingBlockFields('heading.label')),
     });
+
+export const homeHeadingField = (page: Page) =>
+  headingBlockField(page, tHomeFields('headingBlock.label'));
 
 export const contentRow = (page: Page, title: string) =>
   page
@@ -76,8 +76,18 @@ export const expectSaveStatus = async (page: Page, prefix: string) => {
 export const expectDraftSaved = (page: Page) =>
   expectSaveStatus(page, DRAFT_SAVED);
 
-export const openHomePage = async (page: Page) => {
+export const openPages = async (page: Page) => {
   await openSidebarPage(page, PAGES_LABEL);
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: tEditor('sections.pages.name'),
+    }),
+  ).toBeVisible();
+};
+
+export const openHomePage = async (page: Page) => {
+  await openPages(page);
   await page
     .getByRole('main')
     .getByRole('link', {
@@ -100,19 +110,29 @@ export const publishDocument = async (page: Page) => {
   await expectToast(page, tEditor('publish.publishedToast'));
 };
 
+export const rowActionsButton = (page: Page, title: string) =>
+  page.getByRole('button', {
+    name: tList('rowActionsLabel', { title }),
+    exact: true,
+  });
+
 const moveToTrashFromMenu = async (
   page: Page,
-  menuLabel: string,
+  menuButton: Locator,
   title: string,
 ) => {
-  await page.getByRole('button', { name: menuLabel, exact: true }).click();
+  await menuButton.click();
   await page.getByRole('menuitem', { name: DELETE_LABEL, exact: true }).click();
   await confirmDialog(page, tTrash('deleteTitle', { title }), DELETE_LABEL);
   await expectToast(page, tEditor('trash.moved'));
 };
 
 export const moveRowToTrash = (page: Page, title: string) =>
-  moveToTrashFromMenu(page, tList('rowActionsLabel', { title }), title);
+  moveToTrashFromMenu(page, rowActionsButton(page, title), title);
 
 export const moveOpenDocumentToTrash = (page: Page, title: string) =>
-  moveToTrashFromMenu(page, tTrash('moreActions'), title);
+  moveToTrashFromMenu(
+    page,
+    page.getByRole('button', { name: tTrash('moreActions'), exact: true }),
+    title,
+  );

@@ -3,10 +3,10 @@ import type { Page } from '@playwright/test';
 
 import {
   confirmDialog,
-  contentRow,
   expectToast,
   moveRowToTrash,
   openMoreSection,
+  rowActionsButton,
 } from './content-editor';
 
 const tTrash = makeEnTranslator('contentTrash');
@@ -55,7 +55,7 @@ export const removeDocumentForGood = async (
   title: string,
 ) => {
   await openList(page);
-  if (await contentRow(page, title).count()) {
+  if (await rowActionsButton(page, title).count()) {
     await moveRowToTrash(page, title);
   }
   await deleteForeverIfTrashed(page, title);

@@ -19,11 +19,12 @@ import {
   scheduleDocument,
 } from './helpers/posts';
 import { expectSiteToShow } from './helpers/public-site';
-import { qaPostgresOwner, qaSiteUrl, type TQaOwner } from './helpers/qa-env';
+import {
+  qaPostgresOwner,
+  qaSitePageUrl,
+  type TQaOwner,
+} from './helpers/qa-env';
 import { test, type TQaFixtures } from './helpers/test';
-
-const siteUrl = (domain: string, path: string) =>
-  new URL(path, qaSiteUrl(domain)).href;
 
 const postOnIndex = (site: Page, title: string) =>
   site.getByRole('main').getByText(title, { exact: true });
@@ -62,7 +63,7 @@ test('an owner writes and publishes a post that reaches the blog index', ({
 
     await expectSiteToShow(
       context,
-      siteUrl(domain, routes.blogIndex()),
+      qaSitePageUrl(domain, routes.blogIndex()),
       (site) => expect(postOnIndex(site, title).first()).toBeVisible(),
     );
   }));
@@ -80,9 +81,11 @@ test('an owner schedules a post a day ahead and it stays off the blog index', ({
     await expect(contentRow(page, title)).toContainText(SCHEDULED_STATUS);
 
     const site = await context.newPage();
-    const postResponse = await site.goto(siteUrl(domain, routes.post(address)));
+    const postResponse = await site.goto(
+      qaSitePageUrl(domain, routes.post(address)),
+    );
     expect(postResponse?.status()).toBe(HTTP_STATUS.NOT_FOUND);
-    await site.goto(siteUrl(domain, routes.blogIndex()));
+    await site.goto(qaSitePageUrl(domain, routes.blogIndex()));
     await expect(site.getByRole('main')).toBeVisible();
     await expect(postOnIndex(site, title)).toHaveCount(0);
   }));

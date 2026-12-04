@@ -1963,6 +1963,18 @@ its post for good when it ends, so runs repeat. Its steps are in
 `e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
 and sign-up specs is `e2e/helpers/public-site.ts`.
 
+The flow spec `apps/platform/e2e/content-languages.spec.ts`, run the same way
+on the Postgres QA site, which stores English as its default and Dutch as a
+live additional language, translates a page as the owner: in Pages, New →
+Page with a title, an address and an English heading unique to the run until
+"Draft saved", then Publish. Choosing Dutch shows "There's no Dutch version
+yet."; "Create Dutch version" opens the copy still carrying the English
+heading, which takes a Dutch title and heading that a reload still shows, and
+is published. The site, reloaded for up to a minute, shows the Dutch heading at
+`/nl/{address}` and the English one at `/{address}`. It moves both versions to
+the trash and deletes them for good when it ends, so runs repeat. Its steps are
+in `e2e/helpers/pages.ts` and `e2e/helpers/content-language.ts`.
+
 ## Related
 
 - [Embedded Studio](embedded-studio.md) — what a Sanity site has instead.
