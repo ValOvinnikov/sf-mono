@@ -1,5 +1,5 @@
-import { useHrefInContentLanguage } from '@platform/context/content-language-provider';
 import { useRouter } from '@platform/i18n/navigation';
+import { useHrefInContentLanguage } from '@platform/utils/use-href-in-content-language/use-href-in-content-language';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { useTransition } from 'react';
 

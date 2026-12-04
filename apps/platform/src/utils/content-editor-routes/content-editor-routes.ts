@@ -6,23 +6,14 @@ import {
 } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
+import { withHrefSearchParam } from '@platform/utils/href-search-param/href-search-param';
 import { hasLength } from '@shinefold/utils/primitives';
-
-const QUERY_SEPARATOR = '?';
 
 const dashboardContent = (section: TContentSection) =>
   `/dashboard/${CONTENT_SEGMENT}/${section}`;
 
 const tenantContent = (tenantId: string, section: TContentSection) =>
   `/tenants/${tenantId}/${CONTENT_SEGMENT}/${section}`;
-
-const withSearchParam = (href: string, name: string, value: string) => {
-  const [path = href, query] = href.split(QUERY_SEPARATOR);
-  const params = new URLSearchParams(query);
-  params.set(name, value);
-
-  return `${path}${QUERY_SEPARATOR}${params}`;
-};
 
 export const contentDocumentHref = (listPath: string, documentId: string) =>
   `${listPath}/${encodeURIComponent(documentId)}`;
@@ -34,7 +25,9 @@ export const guideHref = (
 ) => {
   const href = contentDocumentHref(`${pagesPath}/${GUIDE_SEGMENT}`, guideId);
 
-  return pageId ? withSearchParam(href, GUIDE_SEARCH_PARAM.PAGE, pageId) : href;
+  return pageId
+    ? withHrefSearchParam(href, GUIDE_SEARCH_PARAM.PAGE, pageId)
+    : href;
 };
 
 export type TContentSectionPath = (section: TContentSection) => string;
@@ -50,7 +43,7 @@ export const contentEditorHref = (
 
 export const contentFieldHref = (editorHref: string, fieldPathKey: string) =>
   hasLength(fieldPathKey)
-    ? withSearchParam(
+    ? withHrefSearchParam(
         editorHref,
         CONTENT_EDITOR_SEARCH_PARAM.FIELD,
         fieldPathKey,
