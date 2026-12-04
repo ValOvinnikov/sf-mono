@@ -1,15 +1,18 @@
+import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
 import {
   CONTENT_DOCUMENT_STATUS,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
+import { mockRevertContent } from '@platform/testing/content-editor/action-fixtures';
 import { mockDocumentInUseRefusal } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   mockChangedElsewhere,
   mockContentEditorDocument,
   mockContentEditorViewProps,
+  mockDuplicateContentDocument,
   mockLoadContentDraft,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
@@ -20,14 +23,15 @@ import {
   MOCK_PERSON_NAME,
   MOCK_SCHEDULED_AT,
   mockLinkDocument,
-  mockRevertContent,
   mockSiteDetailsDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { MOCK_CONTENT_LIST_PATH } from '@platform/testing/content-editor/list-fixtures';
 import { formatMockPublishDate } from '@platform/testing/content-editor/publish-date-fixtures';
+import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import type { TContentDocument } from '@shinefold/config/types';
+import type { TContentDocument, TMaybeNull } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { MoreActions } from './more-actions';
@@ -41,6 +45,7 @@ const tInUse = makeEnTranslator('contentEditor.inUse');
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const UNPUBLISH_NAME = { name: UNPUBLISH.action };
 const DISCARD_NAME = { name: DISCARD.action };
+const DUPLICATE = messages.contentList.duplicateAction;
 const CANCEL_SCHEDULE_NAME = { name: CANCEL_SCHEDULE.action };
 const MOCK_READER_DOCUMENT = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
@@ -56,7 +61,10 @@ describe(`<${MoreActions.name}/>`, () => {
   const setup = (
     status: TContentDocumentStatus,
     document: TContentDocument = mockLinkDocument(),
-    publishedAt?: Date,
+    {
+      duplicate,
+      publishedAt,
+    }: { duplicate?: TDocumentDuplicate; publishedAt?: Date } = {},
   ) =>
     renderView({
       loaded: mockContentEditorDocument({
@@ -68,6 +76,7 @@ describe(`<${MoreActions.name}/>`, () => {
         ...MOCK_VIEW_PROPS.actions,
         loadDraft,
         revert: { unpublish, discardChanges },
+        duplicate,
       },
     });
 
@@ -138,6 +147,79 @@ describe(`<${MoreActions.name}/>`, () => {
     const offered = await openMenu();
 
     expect(offered).toEqual([DISCARD.action]);
+  });
+
+  describe('duplicating', () => {
+    let duplicate: TDocumentDuplicate;
+
+    beforeEach(() => {
+      duplicate = {
+        request: mockDuplicateContentDocument(),
+        listPath: MOCK_CONTENT_LIST_PATH,
+      };
+    });
+
+    it('offers Duplicate below a separator after the reverts', async () => {
+      setup(CONTENT_DOCUMENT_STATUS.PUBLISHED, mockLinkDocument(), {
+        duplicate,
+      });
+
+      const offered = await openMenu();
+      const menu = within(screen.getByRole('menu'));
+      const unpublishItem = menu.getByRole('menuitem', UNPUBLISH_NAME);
+      const separator = menu.getByRole('separator');
+      const duplicateItem = menu.getByRole('menuitem', { name: DUPLICATE });
+
+      expect(offered).toEqual([UNPUBLISH.action, DUPLICATE]);
+      expect(unpublishItem.compareDocumentPosition(separator)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      expect(separator.compareDocumentPosition(duplicateItem)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    });
+
+    describe('for a draft', () => {
+      let offered: TMaybeNull<string>[];
+
+      beforeEach(async () => {
+        setup(CONTENT_DOCUMENT_STATUS.DRAFT, mockLinkDocument(), { duplicate });
+        offered = await openMenu();
+      });
+
+      it('offers only Duplicate', () => {
+        expect(offered).toEqual([DUPLICATE]);
+      });
+
+      it('requests the copy when Duplicate is chosen', async () => {
+        const duplicateItem = screen.getByRole('menuitem', { name: DUPLICATE });
+
+        await user.click(duplicateItem);
+
+        expect(duplicate.request).toHaveBeenCalledOnce();
+      });
+    });
+
+    it('leaves Duplicate out for a document that exists once', async () => {
+      setup(CONTENT_DOCUMENT_STATUS.CHANGED, mockSiteDetailsDocument(), {
+        duplicate,
+      });
+
+      const offered = await openMenu();
+
+      expect(offered).toEqual([DISCARD.action]);
+    });
+
+    it('offers nothing for an automatic redirect', () => {
+      setup(
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+        mockAutomaticRedirectDocument(),
+        { duplicate },
+      );
+      const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
+
+      expect(moreActions).not.toBeInTheDocument();
+    });
   });
 
   describe('unpublishing', () => {
@@ -240,7 +322,9 @@ describe(`<${MoreActions.name}/>`, () => {
 
   describe('a document published for a later date', () => {
     const setupScheduled = (status: TContentDocumentStatus) =>
-      setup(status, mockLinkDocument(), MOCK_SCHEDULED_AT);
+      setup(status, mockLinkDocument(), {
+        publishedAt: MOCK_SCHEDULED_AT,
+      });
 
     beforeEach(() => {
       vi.useFakeTimers({ toFake: ['Date'], now: MOCK_BEFORE_SCHEDULED_AT });

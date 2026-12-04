@@ -3139,7 +3139,8 @@
     "failed": "Impossible d’envoyer l’invitation à {email} — réessayez."
   },
   "contentEditor": {
-    "moreTitle": "Plus de contenu",
+    "moreTitle": "Plus",
+    "moreDescription": "Le reste du contenu de votre site, et ce que vous avez supprimé.",
     "sections": {
       "posts": {
         "name": "Articles",
@@ -3585,7 +3586,7 @@
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",
-    "deletedBy": "Par {name}, {time}",
+    "deletedBy": "Par {name}",
     "keptFor": "{days, plural, one {encore # jour} other {encore # jours}}",
     "phoneDeleted": "Supprimé le {time}",
     "phoneDeletedBy": "Supprimé par {name}, {time}",
@@ -3602,6 +3603,7 @@
     "deleteForeverItem": "Supprimer {title} définitivement",
     "deleteForeverTitle": "Supprimer « {title} » définitivement ?",
     "emptyTitle": "Supprimer {count, plural, one {# élément} other {# éléments}} définitivement ?",
+    "itemCount": "{count, plural, one {# élément} other {# éléments}}",
     "cannotUndo": "Cette action est irréversible.",
     "restoredToast": "Restauré.",
     "deletedForeverToast": "Supprimé définitivement.",
@@ -4708,8 +4710,8 @@
     "groupsLabel": "Champs à afficher",
     "rules": {
       "REQUIRED": "Remplissez ce champ.",
-      "MIN": "Il en faut au moins {limit}.",
-      "MAX": "{limit} au maximum.",
+      "MIN": "{measure, select, TEXT {Il en faut au moins {limit, plural, one {# caractère} other {# caractères}}.} ITEMS {Il en faut au moins {limit, plural, one {# élément} other {# éléments}}.} other {Il en faut au moins {limit}.}}",
+      "MAX": "{measure, select, TEXT {{limit, plural, one {# caractère} other {# caractères}} au maximum.} ITEMS {{limit, plural, one {# élément} other {# éléments}} au maximum.} other {{limit} au maximum.}}",
       "MAX_LENGTH": "{limit} caractères au maximum.",
       "UNIQUE": "Supprimez le doublon.",
       "INTEGER": "Saisissez un nombre entier.",

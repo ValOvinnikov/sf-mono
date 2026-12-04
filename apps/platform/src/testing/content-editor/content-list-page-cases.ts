@@ -10,6 +10,7 @@ import {
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
 import { screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
@@ -19,11 +20,14 @@ export const MOCK_LIST_TENANT = mockReadyTenant();
 
 export const MOCK_LIST_SEARCH_PARAMS = { status: CONTENT_LIST_STATUS.DRAFT };
 
+const MORE_LINK_NAME = { name: makeEnTranslator('navSections')('contentMore') };
+
 type TContentListPageCases = {
   gate: Mock<(...args: never[]) => Promise<TTenantMembershipContext>>;
   setup: (section?: string) => Promise<unknown>;
   listPath: string;
   trashPath: string;
+  morePath: string;
 };
 
 export const contentListPageCases = ({
@@ -31,6 +35,7 @@ export const contentListPageCases = ({
   setup,
   listPath,
   trashPath,
+  morePath,
 }: TContentListPageCases) => {
   beforeEach(() => {
     gate.mockResolvedValue(mockMembershipContext(MOCK_LIST_TENANT));
@@ -78,5 +83,19 @@ export const contentListPageCases = ({
     expect(
       screen.getByRole('link', { name: new RegExp(String(MOCK_TRASH_COUNT)) }),
     ).toHaveAttribute('href', trashPath);
+  });
+
+  it('links back to More from a list that lives under it', async () => {
+    await setup();
+    const back = screen.getByRole('link', MORE_LINK_NAME);
+
+    expect(back).toHaveAttribute('href', morePath);
+  });
+
+  it('offers no way back to More from a list in the main navigation', async () => {
+    await setup(CONTENT_SECTION.POSTS);
+    const back = screen.queryByRole('link', MORE_LINK_NAME);
+
+    expect(back).not.toBeInTheDocument();
   });
 };

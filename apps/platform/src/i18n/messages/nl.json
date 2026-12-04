@@ -3139,7 +3139,8 @@
     "failed": "De uitnodiging aan {email} kon niet worden verstuurd — probeer het opnieuw."
   },
   "contentEditor": {
-    "moreTitle": "Meer content",
+    "moreTitle": "Meer",
+    "moreDescription": "De rest van de content van je site, en wat je hebt verwijderd.",
     "sections": {
       "posts": {
         "name": "Berichten",
@@ -3585,7 +3586,7 @@
     "columnDeleted": "Verwijderd",
     "columnKeptFor": "Bewaard",
     "columnActions": "Acties",
-    "deletedBy": "Door {name}, {time}",
+    "deletedBy": "Door {name}",
     "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
     "phoneDeleted": "Verwijderd op {time}",
     "phoneDeletedBy": "Verwijderd door {name}, {time}",
@@ -3602,6 +3603,7 @@
     "deleteForeverItem": "{title} definitief verwijderen",
     "deleteForeverTitle": "‘{title}’ definitief verwijderen?",
     "emptyTitle": "{count, plural, one {# item} other {# items}} definitief verwijderen?",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
     "cannotUndo": "Dit kan niet ongedaan worden gemaakt.",
     "restoredToast": "Teruggezet.",
     "deletedForeverToast": "Definitief verwijderd.",
@@ -4708,8 +4710,8 @@
     "groupsLabel": "Velden om te tonen",
     "rules": {
       "REQUIRED": "Vul dit in.",
-      "MIN": "Hier zijn er minstens {limit} nodig.",
-      "MAX": "Hier zijn er maximaal {limit} toegestaan.",
+      "MIN": "{measure, select, TEXT {Hier zijn er minstens {limit, plural, one {# teken} other {# tekens}} nodig.} ITEMS {Hier zijn er minstens {limit, plural, one {# item} other {# items}} nodig.} other {Hier zijn er minstens {limit} nodig.}}",
+      "MAX": "{measure, select, TEXT {Hier zijn er maximaal {limit, plural, one {# teken} other {# tekens}} toegestaan.} ITEMS {Hier zijn er maximaal {limit, plural, one {# item} other {# items}} toegestaan.} other {Hier zijn er maximaal {limit} toegestaan.}}",
       "MAX_LENGTH": "Gebruik maximaal {limit} tekens.",
       "UNIQUE": "Verwijder het dubbele item.",
       "INTEGER": "Vul een heel getal in.",

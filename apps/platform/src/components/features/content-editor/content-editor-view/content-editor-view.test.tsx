@@ -19,7 +19,15 @@ import type {
   TPublishContent,
   TPublishContentResult,
 } from '@platform/server/content/publish-content-result';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import type {
+  TSaveContentDraft,
+  TSaveContentDraftResult,
+} from '@platform/server/content/save-content-draft-action';
+import {
+  MOCK_DRAFT_SAVED,
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   MOCK_EDITED_LINK_DOCUMENT,
@@ -38,8 +46,6 @@ import {
   MOCK_SOCIAL_LINKS_PATH,
   mockLinkDocument,
   mockPersonDocument,
-  mockPublishContent,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
@@ -56,6 +62,7 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
+import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -219,7 +226,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
   });
 
   it('shows the archived notice on an archived site', () => {
-    setup({ archivedAt: new Date(0) });
+    setup({ archivedAt: MOCK_ARCHIVED_AT });
     const notice = screen.getByText(messages.archivedTenantNotice.title);
 
     expect(notice).toBeInTheDocument();
@@ -269,7 +276,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       ['a document', mockLinkDocument()],
       ['a redirect the site made', mockAutomaticRedirectDocument()],
     ])('offers none for %s on an archived site', (_, document) => {
-      setup({ moveToTrash, document, archivedAt: new Date(0) });
+      setup({ moveToTrash, document, archivedAt: MOCK_ARCHIVED_AT });
       const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
 
       expect(moreActions).not.toBeInTheDocument();
@@ -428,7 +435,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
 
     it('sends an edit made during a save once that save returns', async () => {
       const { promise: firstSave, resolve: finishFirstSave } =
-        Promise.withResolvers<{ outcome: 'SUCCESS'; revision: number }>();
+        Promise.withResolvers<TSaveContentDraftResult>();
       saveDraft.mockReturnValueOnce(firstSave);
       setup({ saveDraft });
       await typeInTitle();
@@ -438,10 +445,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       await waitFor(CONTENT_DRAFT_SAVE_DELAY_MS);
       const callsWhileSaving = saveDraft.mock.calls.length;
       await act(async () => {
-        finishFirstSave({
-          outcome: ACTION_OUTCOME.SUCCESS,
-          revision: MOCK_NEXT_CONTENT_REVISION,
-        });
+        finishFirstSave(MOCK_DRAFT_SAVED);
       });
 
       expect(callsWhileSaving).toBe(1);
@@ -454,11 +458,29 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     it.each([
-      [CONTENT_DOCUMENT_STATUS.PUBLISHED, CONTENT_DOCUMENT_STATUS.CHANGED],
-      [CONTENT_DOCUMENT_STATUS.DRAFT, CONTENT_DOCUMENT_STATUS.DRAFT],
+      [
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+        false,
+        CONTENT_DOCUMENT_STATUS.CHANGED,
+      ],
+      [CONTENT_DOCUMENT_STATUS.DRAFT, false, CONTENT_DOCUMENT_STATUS.DRAFT],
+      [
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+        true,
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+      ],
+      [
+        CONTENT_DOCUMENT_STATUS.CHANGED,
+        true,
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+      ],
     ])(
-      'shows a %s document as %s after its first save',
-      async (status, after) => {
+      'shows a %s document, matching published %s, as %s after a save',
+      async (status, matchesPublished, after) => {
+        saveDraft.mockResolvedValueOnce({
+          ...MOCK_DRAFT_SAVED,
+          matchesPublished,
+        });
         await saveAnEdit({ status });
 
         const badge = screen.getByText(STATUS[after]);
@@ -638,7 +660,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     it.each([
-      ['on an archived site', { archivedAt: new Date(0) }],
+      ['on an archived site', { archivedAt: MOCK_ARCHIVED_AT }],
       ['an automatic redirect', { document: mockAutomaticRedirectDocument() }],
     ])('keeps Publish from publishing %s', async (_label, props) => {
       await publishDraft(props);

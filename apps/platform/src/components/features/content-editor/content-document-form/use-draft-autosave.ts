@@ -89,6 +89,7 @@ export const useDraftAutosave = ({
       isSaved: document === savedDocument,
     }),
     savedAt: outcome.savedAt,
+    matchesPublished: outcome.matchesPublished,
     savedDocument,
     changedElsewhere,
     noteChange: () => {

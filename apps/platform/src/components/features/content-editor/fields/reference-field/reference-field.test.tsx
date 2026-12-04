@@ -154,6 +154,28 @@ describe(`<${ReferenceField.name}/>`, () => {
     });
   });
 
+  it('keeps text typed before the options load and filters them once they arrive', async () => {
+    const { promise, resolve } = Promise.withResolvers<{
+      isLoaded: true;
+      candidates: (typeof MOCK_CHOSEN)[];
+    }>();
+    vi.mocked(listReferenceCandidatesAction).mockReturnValueOnce(promise);
+    renderPageField();
+    const combobox = screen.getByRole('combobox', FIELD_NAME);
+
+    await user.tab();
+    await user.keyboard(MOCK_OTHER.title!);
+    resolve({ isLoaded: true, candidates: [MOCK_CHOSEN, MOCK_OTHER] });
+    const option = await screen.findByRole('option', OTHER_OPTION_NAME);
+    const hidden = screen.queryByRole('option', {
+      name: new RegExp(MOCK_CHOSEN.title!),
+    });
+
+    expect(combobox).toHaveValue(MOCK_OTHER.title);
+    expect(option).toBeInTheDocument();
+    expect(hidden).not.toBeInTheDocument();
+  });
+
   it('says when the options could not be loaded', async () => {
     vi.mocked(listReferenceCandidatesAction).mockResolvedValueOnce({
       isLoaded: false,

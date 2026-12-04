@@ -6,6 +6,7 @@ import {
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import { ICON_TEST_ID } from '@platform/constants/icon';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
@@ -178,7 +179,10 @@ describe(`<${ContentListView.name}/>`, () => {
         name: t('trashLink', { count: MOCK_TRASH_COUNT }),
       });
 
+      const trashIcon = within(trashLink).getByTestId(ICON_TEST_ID);
+
       expect(trashLink).toHaveAttribute('href', mockContentTrashLink().href);
+      expect(trashIcon).toBeInTheDocument();
     });
 
     describe('when the person deletes a row', () => {

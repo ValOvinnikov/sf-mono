@@ -24,6 +24,16 @@ export const menuSurfaceVariants = tv({
       'data-[highlighted]:bg-platform-popover-hover',
       insetFocusRingClasses(FOCUS_RING_GROUND.POPOVER_HOVER),
     ],
+    itemIcon: ['flex-none text-platform-muted'],
+    separator: ['my-1 h-px bg-platform-popover-line'],
     groupLabel: [MENU_GROUP_LABEL_TYPE, 'px-2 pt-2 pb-1'],
+  },
+  variants: {
+    isDanger: {
+      true: {
+        item: ['text-platform-bad'],
+        itemIcon: ['text-platform-bad'],
+      },
+    },
   },
 });
