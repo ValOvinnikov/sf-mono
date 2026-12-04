@@ -28,11 +28,15 @@ export type TPostCard = {
   heroImage: TMaybeUndefined<ISanityImage>;
   featured: boolean;
   author: TPostCardAuthor;
-  topic: TPostCardTopic;
+  topic: TMaybeUndefined<TPostCardTopic>;
   readingTimeMinutes: number;
 };
 
-function toPostCardTopic(raw: TRawPostCard['topic']): TPostCardTopic {
+function toPostCardTopic(
+  raw: TRawPostCard['topic'],
+): TMaybeUndefined<TPostCardTopic> {
+  if (!raw) return undefined;
+
   return {
     id: raw._id,
     title: raw.title,

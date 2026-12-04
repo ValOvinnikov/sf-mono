@@ -14,6 +14,7 @@ import {
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { queries } from '@shinefold/db';
 
 export type TMediaPageContentProps = {
   tenant: TPlatformTenant;
@@ -54,8 +55,16 @@ export const MediaPageContent = async ({
             tenantId={tenant.id}
             image={openImage}
             uses={uses}
+            uploadLimits={library.uploadLimits}
             isArchived={tenant.isArchived}
             gridHref={mediaGridHref(basePath, listQuery)}
+            languages={{
+              defaultLanguage: tenant.locale,
+              liveLanguages: queries.tenants.selectLiveLocalesWithin(
+                tenant,
+                tenant.entitlements,
+              ),
+            }}
           />
         )
       }

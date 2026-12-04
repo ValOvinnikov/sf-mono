@@ -408,6 +408,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/email-account.ts"
+      },
+      {
+        "ref": "FINDINGS_COLUMN.TENANT",
+        "scope": "app:platform",
+        "from": "@platform/constants/findings",
+        "file": "apps/platform/src/constants/findings.ts"
       }
     ],
     "SITE_CONFIG": [
@@ -5456,6 +5462,14 @@
         "file": "apps/platform/src/constants/avatar.ts"
       }
     ],
+    "DASHBOARD": [
+      {
+        "ref": "ICONS.DASHBOARD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",
@@ -5976,6 +5990,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/tenant-sort.ts"
+      },
+      {
+        "ref": "ADMINS_COLUMN.NAME",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
       },
       {
         "ref": "TENANT_DETAILS_FIELD.NAME",
@@ -7852,6 +7872,18 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "INVOICES_COLUMN.STATUS",
+        "scope": "app:platform",
+        "from": "@platform/constants/invoices",
+        "file": "apps/platform/src/constants/invoices.ts"
+      },
+      {
+        "ref": "ADMIN_INVITES_COLUMN.STATUS",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
       }
     ],
     "UNRESOLVED": [
@@ -7980,6 +8012,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/text-role.ts"
+      },
+      {
+        "ref": "RELEASE_COMMITS_COLUMN.MESSAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/release",
+        "file": "apps/platform/src/constants/release.ts"
       }
     ],
     "CARD_BODY": [
@@ -8220,6 +8258,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/admin.ts"
+      },
+      {
+        "ref": "ADMIN_INVITES_COLUMN.INVITED",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
       }
     ],
     "ALREADY_ADMIN": [
@@ -10906,6 +10950,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.post_summary_write_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.post_summary_write_skipped": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -11126,6 +11186,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/data-request",
         "file": "apps/platform/src/constants/data-request.ts"
+      },
+      {
+        "ref": "FINDINGS_COLUMN.KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/findings",
+        "file": "apps/platform/src/constants/findings.ts"
       },
       {
         "ref": "BLOCKED_SIGNUPS_COLUMN.KIND",
@@ -11758,6 +11824,18 @@
         "file": "apps/platform/src/constants/data-request.ts"
       },
       {
+        "ref": "ADMINS_COLUMN.EMAIL",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
+      },
+      {
+        "ref": "ADMIN_INVITES_COLUMN.EMAIL",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
+      },
+      {
         "ref": "SUBSCRIBERS_COLUMN.EMAIL",
         "scope": "app:platform",
         "from": "@platform/constants/subscribers",
@@ -12304,6 +12382,44 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "SOURCE": [
+      {
+        "ref": "FINDINGS_COLUMN.SOURCE",
+        "scope": "app:platform",
+        "from": "@platform/constants/findings",
+        "file": "apps/platform/src/constants/findings.ts"
+      }
+    ],
+    "SEVERITY": [
+      {
+        "ref": "FINDINGS_COLUMN.SEVERITY",
+        "scope": "app:platform",
+        "from": "@platform/constants/findings",
+        "file": "apps/platform/src/constants/findings.ts"
+      }
+    ],
+    "LAST_SEEN": [
+      {
+        "ref": "FINDINGS_COLUMN.LAST_SEEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/findings",
+        "file": "apps/platform/src/constants/findings.ts"
+      }
+    ],
+    "DETAILS": [
+      {
+        "ref": "FINDINGS_COLUMN.DETAILS",
+        "scope": "app:platform",
+        "from": "@platform/constants/findings",
+        "file": "apps/platform/src/constants/findings.ts"
+      },
+      {
+        "ref": "LOOK_ROW.DETAILS",
+        "scope": "app:platform",
+        "from": "@platform/constants/look-row",
+        "file": "apps/platform/src/constants/look-row.ts"
+      }
+    ],
     "TALL": [
       {
         "ref": "FOCAL_POINT_PREVIEW.TALL",
@@ -12644,6 +12760,28 @@
         "file": "apps/platform/src/constants/icon.ts"
       }
     ],
+    "DATE": [
+      {
+        "ref": "INVOICES_COLUMN.DATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/invoices",
+        "file": "apps/platform/src/constants/invoices.ts"
+      },
+      {
+        "ref": "RELEASE_COMMITS_COLUMN.DATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/release",
+        "file": "apps/platform/src/constants/release.ts"
+      }
+    ],
+    "AMOUNT": [
+      {
+        "ref": "INVOICES_COLUMN.AMOUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/invoices",
+        "file": "apps/platform/src/constants/invoices.ts"
+      }
+    ],
     "ArrowLeft": [
       {
         "ref": "KEY.ARROW_LEFT",
@@ -12920,14 +13058,6 @@
         "file": "apps/platform/src/constants/look-row.ts"
       }
     ],
-    "DETAILS": [
-      {
-        "ref": "LOOK_ROW.DETAILS",
-        "scope": "app:platform",
-        "from": "@platform/constants/look-row",
-        "file": "apps/platform/src/constants/look-row.ts"
-      }
-    ],
     "SECOND": [
       {
         "ref": "LOOK_SAMPLE_FAQ_ITEM.SECOND",
@@ -13022,6 +13152,20 @@
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
+      },
+      {
+        "ref": "MEDIA_ASSET_CHANGE.FOCAL_POINT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "ALT_TEXT": [
+      {
+        "ref": "MEDIA_ASSET_CHANGE.ALT_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "media.upload_refused": [
@@ -13035,6 +13179,14 @@
     "media.upload_recorded": [
       {
         "ref": "MEDIA_LOG.UPLOAD_RECORDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.file_replaced": [
+      {
+        "ref": "MEDIA_LOG.FILE_REPLACED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
@@ -13067,6 +13219,22 @@
     "media.focal_point_failed": [
       {
         "ref": "MEDIA_LOG.FOCAL_POINT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.alt_text_refused": [
+      {
+        "ref": "MEDIA_LOG.ALT_TEXT_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.alt_text_failed": [
+      {
+        "ref": "MEDIA_LOG.ALT_TEXT_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
@@ -13492,6 +13660,14 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
+    "alt-text": [
+      {
+        "ref": "MEDIA_BOARD_PARITY_NAME.ALT_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "PRESENT": [
       {
         "ref": "PARITY_PRESENCE.PRESENT",
@@ -13682,6 +13858,40 @@
         "file": "apps/platform/src/constants/platform-admins.ts"
       }
     ],
+    "ROLE": [
+      {
+        "ref": "ADMINS_COLUMN.ROLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
+      },
+      {
+        "ref": "ADMIN_INVITES_COLUMN.ROLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
+      },
+      {
+        "ref": "TEAM_COLUMN.ROLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/team-access",
+        "file": "apps/platform/src/constants/team-access.ts"
+      }
+    ],
+    "GRANTED": [
+      {
+        "ref": "ADMINS_COLUMN.GRANTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/platform-admins",
+        "file": "apps/platform/src/constants/platform-admins.ts"
+      },
+      {
+        "ref": "CONSENT_STATUS.GRANTED",
+        "scope": "app:web",
+        "from": "@web/constants/consent",
+        "file": "apps/web/src/constants/consent.ts"
+      }
+    ],
     "object": [
       {
         "ref": "PORTABLE_TEXT_FIELD_TYPE.OBJECT",
@@ -13843,6 +14053,22 @@
     "post_summary.save_refused": [
       {
         "ref": "POST_SUMMARY_LOG.SAVE_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "NOT_LIVE": [
+      {
+        "ref": "POST_SUMMARY_REFUSAL.NOT_LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "ALLOWANCE_USED": [
+      {
+        "ref": "POST_SUMMARY_REFUSAL.ALLOWANCE_USED",
         "scope": "app:platform",
         "from": "@platform/constants/post-summary",
         "file": "apps/platform/src/constants/post-summary.ts"
@@ -14306,6 +14532,28 @@
         "file": "apps/platform/src/constants/release.ts"
       }
     ],
+    "SHA": [
+      {
+        "ref": "RELEASE_COMMITS_COLUMN.SHA",
+        "scope": "app:platform",
+        "from": "@platform/constants/release",
+        "file": "apps/platform/src/constants/release.ts"
+      }
+    ],
+    "AUTHOR": [
+      {
+        "ref": "RELEASE_COMMITS_COLUMN.AUTHOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/release",
+        "file": "apps/platform/src/constants/release.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.AUTHOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
     "request.unhandled_error": [
       {
         "ref": "REQUEST_LOG.UNHANDLED_ERROR",
@@ -14385,14 +14633,6 @@
     "sample_content.removal_response_invalid": [
       {
         "ref": "SAMPLE_CONTENT_LOG.REMOVAL_RESPONSE_INVALID",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
-      }
-    ],
-    "AUTHOR": [
-      {
-        "ref": "SAMPLE_KIND.AUTHOR",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"
@@ -15544,14 +15784,6 @@
         "file": "apps/platform/src/constants/team-access.ts"
       }
     ],
-    "ROLE": [
-      {
-        "ref": "TEAM_COLUMN.ROLE",
-        "scope": "app:platform",
-        "from": "@platform/constants/team-access",
-        "file": "apps/platform/src/constants/team-access.ts"
-      }
-    ],
     "CONFIRM_REQUIRED": [
       {
         "ref": "TENANT_FIELD_ERROR.CONFIRM_REQUIRED",
@@ -16579,14 +16811,6 @@
     "ANSWERED": [
       {
         "ref": "CONSENT_STATUS.ANSWERED",
-        "scope": "app:web",
-        "from": "@web/constants/consent",
-        "file": "apps/web/src/constants/consent.ts"
-      }
-    ],
-    "GRANTED": [
-      {
-        "ref": "CONSENT_STATUS.GRANTED",
         "scope": "app:web",
         "from": "@web/constants/consent",
         "file": "apps/web/src/constants/consent.ts"

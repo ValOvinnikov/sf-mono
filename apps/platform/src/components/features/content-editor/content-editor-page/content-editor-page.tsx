@@ -70,6 +70,7 @@ export const ContentEditorPage = async ({
     isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const languageState = resolveContentLanguageState(membership, language);
+  const languageTag = contentLanguageTag(languageState);
   const setup = {
     context,
     references: { tenantId: id, documents: referencedDocuments },
@@ -82,10 +83,7 @@ export const ContentEditorPage = async ({
     archivedAt,
     links: {
       back: {
-        href: withContentLanguageParam(
-          listHref,
-          contentLanguageTag(languageState),
-        ),
+        href: withContentLanguageParam(listHref, languageTag),
         label:
           section === CONTENT_SECTION.SITE_DETAILS
             ? tNavSections('contentMore')
@@ -114,6 +112,7 @@ export const ContentEditorPage = async ({
       section={section}
       documentId={documentId}
       listPath={listPath}
+      languageTag={languageTag}
       viewProps={viewProps}
     />,
   );

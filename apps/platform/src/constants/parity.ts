@@ -35,6 +35,7 @@ export const MEDIA_BOARD_PARITY_NAME = {
   SELECTED_TILE: 'selected-tile',
   FOCAL_POINT: 'focal-point',
   CROP_PREVIEWS: 'crop-previews',
+  ALT_TEXT: 'alt-text',
 } as const;
 
 export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';

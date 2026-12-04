@@ -3317,6 +3317,11 @@
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
       "deleteTitle": "Delete \"{filename}\"?",
+      "replace": "Replace",
+      "replaced": "Image replaced.",
+      "replaceFailed": "Couldn't replace the image. Try again.",
+      "replaceInProgress": "A new file is being uploaded.",
+      "uploadingStatus": "Uploading…",
       "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
       "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
@@ -3331,6 +3336,16 @@
       },
       "roleDescription": "focal point",
       "valueText": "{x}% from the left, {y}% from the top"
+    },
+    "altText": {
+      "label": "Alt text",
+      "labelInLanguage": "Alt text · {language}",
+      "hint": "Describes the image for people who can't see it. Copied into each new use.",
+      "notTranslated": "{language}: not translated yet",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt text is at most 250 characters.",
+      "editLanguage": "Edit {language} alt text",
+      "tooLongInLanguage": "{language} alt text is at most 250 characters."
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
     "richText": {
@@ -3382,10 +3397,20 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "aside": {
+            "name": "Aside",
+            "hint": "A note set apart from the text",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
+          },
+          "expandableSection": {
+            "name": "Expandable section",
+            "hint": "Hidden until a reader opens it",
+            "summary": "Untitled section"
           }
         }
       }
@@ -3555,10 +3580,6 @@
     "restoreFailed": "Couldn’t restore. Try again."
   },
   "contentDocumentForm": {
-    "show": "Show",
-    "hide": "Hide",
-    "showSection": "Show {title}",
-    "hideSection": "Hide {title}",
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
@@ -3599,7 +3620,7 @@
     "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
     "noSections": "This page has no sections of its own. It shows its template’s.",
     "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}",
-    "searchAndSharing": "Search and sharing"
+    "searchAndSharing": "SEO and social sharing"
   },
   "contentPreview": {
     "paneHeading": "Preview · draft",
@@ -3976,13 +3997,41 @@
       "title": "Code block"
     },
     "aside": {
-      "title": "Aside"
+      "title": "Aside",
+      "fields": {
+        "kind": {
+          "label": "Kind",
+          "help": "Pick the kind that matches the note: a tip for a helpful shortcut, a note for something worth knowing, a warning for something that can go wrong, why not for an option you chose against, a digression for a related tangent, and context for background the reader may need.",
+          "options": {
+            "WHY_NOT": "Why not X",
+            "DIGRESSION": "Digression",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Note",
+            "WARNING": "Warning"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "The side note content."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie list"
     },
     "expandableSection": {
-      "title": "Expandable section"
+      "title": "Expandable section",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A short heading naming what the section holds — readers see it before they open the section."
+        },
+        "body": {
+          "label": "Content",
+          "help": "The detail readers see once they open the section."
+        }
+      }
     },
     "table": {
       "title": "Table"
@@ -4013,7 +4062,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4067,7 +4116,7 @@
           "label": "Show section navigation on this page"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4144,7 +4193,7 @@
           "help": "The short summary readers open from the post page."
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4174,7 +4223,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4210,7 +4259,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4240,7 +4289,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         },
         "taxonomyList": {
           "label": "Taxonomy list"
@@ -4279,7 +4328,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4309,7 +4358,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         },
         "taxonomyList": {
           "label": "Taxonomy list"
@@ -4342,7 +4391,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4379,7 +4428,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4409,7 +4458,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4447,7 +4496,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4474,7 +4523,7 @@
           "label": "Content"
         },
         "seo": {
-          "label": "Search and sharing"
+          "label": "SEO and social sharing"
         }
       }
     },
@@ -4511,34 +4560,34 @@
       }
     },
     "seo": {
-      "title": "Search and sharing",
+      "title": "SEO and social sharing",
       "fields": {
         "metaTitle": {
-          "label": "Search title",
+          "label": "Meta title",
           "help": "The title shown in search results and browser tabs."
         },
         "metaDescription": {
-          "label": "Search description",
+          "label": "Meta description",
           "help": "The summary shown beneath the title in search results. Aim for a sentence or two."
         },
         "openGraph": {
-          "label": "Sharing preview"
+          "label": "Social sharing (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Sharing preview",
+      "title": "Social sharing (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Sharing title",
+          "label": "Social title",
           "help": "The title shown when the page is shared on social media."
         },
         "ogDescription": {
-          "label": "Sharing description",
+          "label": "Social description",
           "help": "The description shown when the page is shared on social media."
         },
         "ogImage": {
-          "label": "Sharing image",
+          "label": "Social image",
           "help": "The image shown when the page is shared. 1200×630 px works best."
         }
       }
@@ -6684,7 +6733,7 @@
     "preview": "Preview",
     "publishing": "Publishing",
     "organise": "Organise",
-    "searchAndSharing": "Search and sharing",
+    "searchAndSharing": "SEO and social sharing",
     "layout": "Layout",
     "summary": {
       "title": "Summary",
@@ -6701,6 +6750,20 @@
       "edit": "Edit",
       "writeYourself": "Write it yourself",
       "allowance": "{left} of {total} left this month",
+      "write": {
+        "again": "Write again",
+        "one": "Write one",
+        "writing": "Writing…",
+        "hint": "Written from the published post.",
+        "confirmTitle": "Write the summary again?",
+        "confirmBody": "{left, plural, one {This replaces the current summary, including your edits, and uses the last one left this month.} other {This replaces the current summary, including your edits, and uses 1 of the # left this month.}}",
+        "written": "New summary written.",
+        "failed": "Couldn't write a summary. Try again.",
+        "locked": {
+          "notLive": "Available once the post is live.",
+          "allowanceUsed": "You've used this month's {total} summaries. More on {date}."
+        }
+      },
       "dialog": {
         "loading": "Loading the summary…",
         "wordCount": "{count} of {max} words",

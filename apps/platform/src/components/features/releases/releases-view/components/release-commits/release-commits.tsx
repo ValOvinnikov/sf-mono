@@ -1,18 +1,14 @@
 import { Alert } from '@platform/components/shared/alert';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
+import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import { RELEASE_COMMITS_COLUMN } from '@platform/constants/release';
 import type { TComparedCommit } from '@platform/server/github/github-commit';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { shortSha } from '@platform/utils/short-sha/short-sha';
-import { tv } from '@platform/utils/tv/tv';
 import { ALERT_TYPE } from '@shinefold/config';
 import { useLocale, useTranslations } from 'next-intl';
 
-const releaseCommitsVariants = tv({
-  slots: {
-    root: ['flex flex-col gap-4'],
-    sha: ['font-mono text-platform-12-5'],
-  },
-});
+import { releaseCommitsVariants } from './release-commits-variants';
 
 export type TReleaseCommitsProps = {
   commits: TComparedCommit[];
@@ -46,20 +42,41 @@ export const ReleaseCommits = ({
         items={commits}
         ariaLabel={t('ariaLabel', { tag: lastTag })}
         emptyMessage={t('empty', { tag: lastTag })}
+        isStacked={true}
         columns={[
-          { key: 'sha', label: t('columnCommit') },
-          { key: 'message', label: t('columnMessage') },
-          { key: 'author', label: t('columnAuthor') },
-          { key: 'date', label: t('columnDate') },
+          {
+            key: RELEASE_COMMITS_COLUMN.SHA,
+            label: t('columnCommit'),
+            phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+          },
+          {
+            key: RELEASE_COMMITS_COLUMN.MESSAGE,
+            label: t('columnMessage'),
+            phoneRole: DATA_TABLE_PHONE_ROLE.TITLE,
+          },
+          {
+            key: RELEASE_COMMITS_COLUMN.AUTHOR,
+            label: t('columnAuthor'),
+            phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+          },
+          {
+            key: RELEASE_COMMITS_COLUMN.DATE,
+            label: t('columnDate'),
+            phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+          },
         ]}
         renderRow={({ sha: commitSha, message, authorName, authoredAt }) => (
           <DataTableShell.Row key={commitSha}>
-            <DataTableShell.Cell>
+            <DataTableShell.Cell column={RELEASE_COMMITS_COLUMN.SHA}>
               <span className={sha()}>{shortSha(commitSha)}</span>
             </DataTableShell.Cell>
-            <DataTableShell.Cell>{firstLine(message)}</DataTableShell.Cell>
-            <DataTableShell.Cell>{authorName}</DataTableShell.Cell>
-            <DataTableShell.Cell>
+            <DataTableShell.Cell column={RELEASE_COMMITS_COLUMN.MESSAGE}>
+              {firstLine(message)}
+            </DataTableShell.Cell>
+            <DataTableShell.Cell column={RELEASE_COMMITS_COLUMN.AUTHOR}>
+              {authorName}
+            </DataTableShell.Cell>
+            <DataTableShell.Cell column={RELEASE_COMMITS_COLUMN.DATE}>
               {authoredAt && (
                 <time dateTime={authoredAt}>
                   {formatDate(new Date(authoredAt), locale)}

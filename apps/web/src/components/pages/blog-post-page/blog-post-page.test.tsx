@@ -14,6 +14,7 @@ import {
 import {
   MOCK_POST_DETAIL,
   MOCK_POST_DETAIL_BODY_TEXT,
+  MOCK_POST_DETAIL_TOPIC,
 } from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
@@ -104,7 +105,7 @@ describe(`<${BlogPostPage.name}/>`, () => {
         name: MOCK_TENANT_NAME,
       });
       const topicLink = within(breadcrumbs).getByRole('link', {
-        name: MOCK_POST_DETAIL.topic.title,
+        name: MOCK_POST_DETAIL_TOPIC.title,
       });
       const main = screen.getByRole('main');
 
@@ -178,6 +179,29 @@ describe(`<${BlogPostPage.name}/>`, () => {
 
       expect(h1Headings).toHaveLength(1);
       expect(heroHeading).toBeVisible();
+    });
+  });
+
+  describe('with a post whose topic is missing', () => {
+    beforeEach(async () => {
+      getPostMock.mockResolvedValue(
+        okResult({ ...MOCK_POST_DETAIL, topic: undefined, modules: [] }),
+      );
+      await setup();
+    });
+
+    it('renders the post article without a topic link', () => {
+      const main = screen.getByRole('main');
+      const titleHeading = within(main).getByRole('heading', {
+        level: 1,
+        name: MOCK_POST_DETAIL.title,
+      });
+      const topicLink = screen.queryByRole('link', {
+        name: MOCK_POST_DETAIL_TOPIC.title,
+      });
+
+      expect(titleHeading).toBeVisible();
+      expect(topicLink).not.toBeInTheDocument();
     });
   });
 

@@ -1,7 +1,10 @@
 'use client';
 
 import { useRichTextLinks } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/rich-text-links-provider';
-import { RICH_TEXT_LINK_HEALTH } from '@platform/constants/rich-text-link';
+import {
+  RICH_TEXT_LINK_HEALTH,
+  RICH_TEXT_LINK_TEST_ID,
+} from '@platform/constants/rich-text-link';
 import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { type AnnotationRenderProps, useEditor } from '@portabletext/editor';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
@@ -40,6 +43,7 @@ export const RichTextLinkAnnotation = ({
       title={description}
       onClick={readOnly ? undefined : editLink}
       className={richTextLinkAnnotationVariants({ isBroken })}
+      data-testid={RICH_TEXT_LINK_TEST_ID}
     >
       {children}
       {description && (

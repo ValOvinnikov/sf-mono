@@ -211,7 +211,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/icon.ts`
 
-- **ICONS**: `SUN`, `MOON`, `HOUSE`, `SHARE`, `COPY`, `CHECK`, `CHECK_SHEET`, `EXTERNAL_LINK`, `MENU`, `MENU_ROWS`, `CLOSE`, `X`, `GITHUB`, `LINKEDIN`, `FACEBOOK`, `YOUTUBE`, `INSTAGRAM`, `MASTODON`, `BLUESKY`, `THREADS`, `RSS`, `ARROW_UP`, `GOOGLE`, `BOOKMARK`, `SPINNER`, `WARNING`, `INFO`, `SETTINGS`, `POWER`, `MAIL`, `CHEVRON_RIGHT`, `CHEVRON_LEFT`, `CHEVRON_DOWN`, `CHEVRON_UP`, `SELECT_CHEVRON`, `ARROW`, `SHIELD_CHECK`, `GRID`, `PLUS`, `PALETTE`, `QUOTE`, `GLOBE`, `STUDIO`, `COMMENT`, `USER`, `USERS`, `CODE`, `LAYERS`, `ZAP`, `SEARCH`, `CHART`, `CLOCK`, `WRENCH`, `ROCKET`, `BOOK`, `PEN`, `STAR`, `LOCK`, `CLOUD`, `CPU`, `TARGET`, `HEART`, `CAMERA`, `LIGHTBULB`, `MAP_PIN`, `PHONE`, `TRENDING_UP`, `SMILE`, `BOLD`, `ITALIC`, `LINK`, `SEND`, `COOKIE`, `UNFOLD`, `TICK`, `SIDEBAR`, `MONITOR`, `TABLET`, `USER_CHECK`, `CROSSHAIR`, `MAXIMIZE`, `PAUSE`, `UPLOAD`, `EYE`, `EYE_OFF`, `PIN`, `GRIP`, `ARROW_DOWN`, `MORE`, `UNDERLINE`, `STRIKE_THROUGH`, `SUBSCRIPT`, `SUPERSCRIPT`, `HIGHLIGHT`, `IMAGE`, `TABLE`
+- **ICONS**: `SUN`, `MOON`, `HOUSE`, `SHARE`, `COPY`, `CHECK`, `CHECK_SHEET`, `EXTERNAL_LINK`, `MENU`, `MENU_ROWS`, `CLOSE`, `X`, `GITHUB`, `LINKEDIN`, `FACEBOOK`, `YOUTUBE`, `INSTAGRAM`, `MASTODON`, `BLUESKY`, `THREADS`, `RSS`, `ARROW_UP`, `GOOGLE`, `BOOKMARK`, `SPINNER`, `WARNING`, `INFO`, `SETTINGS`, `POWER`, `MAIL`, `CHEVRON_RIGHT`, `CHEVRON_LEFT`, `CHEVRON_DOWN`, `CHEVRON_UP`, `SELECT_CHEVRON`, `ARROW`, `SHIELD_CHECK`, `GRID`, `PLUS`, `PALETTE`, `QUOTE`, `GLOBE`, `STUDIO`, `COMMENT`, `USER`, `USERS`, `CODE`, `LAYERS`, `ZAP`, `SEARCH`, `CHART`, `CLOCK`, `WRENCH`, `ROCKET`, `BOOK`, `PEN`, `STAR`, `LOCK`, `CLOUD`, `CPU`, `TARGET`, `HEART`, `CAMERA`, `LIGHTBULB`, `MAP_PIN`, `PHONE`, `TRENDING_UP`, `SMILE`, `BOLD`, `ITALIC`, `LINK`, `SEND`, `COOKIE`, `UNFOLD`, `TICK`, `SIDEBAR`, `MONITOR`, `TABLET`, `USER_CHECK`, `CROSSHAIR`, `MAXIMIZE`, `PAUSE`, `UPLOAD`, `EYE`, `EYE_OFF`, `PIN`, `GRIP`, `ARROW_DOWN`, `MORE`, `UNDERLINE`, `STRIKE_THROUGH`, `SUBSCRIPT`, `SUPERSCRIPT`, `HIGHLIGHT`, `IMAGE`, `TABLE`, `DASHBOARD`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/image-layout.ts`
 
@@ -638,7 +638,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **SANITY_BUILT_IN_TYPE**: `IMAGE`=`"image"`, `REFERENCE`=`"reference"`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -787,6 +787,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **FIELD_APPEARANCE**: `DEFAULT`, `WIZARD`
 
+### `@platform/constants/findings` — `apps/platform/src/constants/findings.ts`
+
+- **FINDINGS_COLUMN**: `TENANT`, `SOURCE`, `KIND`, `SEVERITY`, `LAST_SEEN`, `DETAILS`
+
 ### `@platform/constants/focal-point` — `apps/platform/src/constants/focal-point.ts`
 
 - **FOCAL_POINT_PREVIEW**: `WIDE`, `SQUARE`, `TALL`
@@ -830,6 +834,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
 
 - **INPUT_TYPE**: `FILE`=`"file"`
+
+### `@platform/constants/invoices` — `apps/platform/src/constants/invoices.ts`
+
+- **INVOICES_COLUMN**: `DATE`, `AMOUNT`, `STATUS`
 
 ### `@platform/constants/keyboard` — `apps/platform/src/constants/keyboard.ts`
 
@@ -878,7 +886,8 @@ Every key/value const an agent should reuse before writing a literal. The
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **FIELD_IMAGE_STATUS**: `LOADING`, `FOUND`, `DELETED`, `FAILED`
 - **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`
-- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
+- **MEDIA_ASSET_CHANGE**: `FOCAL_POINT`, `ALT_TEXT`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `FILE_REPLACED`=`"media.file_replaced"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `ALT_TEXT_REFUSED`=`"media.alt_text_refused"`, `ALT_TEXT_FAILED`=`"media.alt_text_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
@@ -926,7 +935,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
 - **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
-- **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`
+- **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`
@@ -938,6 +947,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ADMIN_INVITE_FIELD_ERROR**: `ROLE_INVALID`
 - **PLATFORM_ADMIN_LOG**: `INVITE_FAILED`=`"platform_admin.invite_failed"`, `INVITE_EMAIL_FAILED`=`"platform_admin.invite_email_failed"`, `INVITE_AUDIT_FAILED`=`"platform_admin.invite_audit_failed"`, `RESEND_FAILED`=`"platform_admin.resend_failed"`, `RESEND_EMAIL_FAILED`=`"platform_admin.resend_email_failed"`, `CANCEL_FAILED`=`"platform_admin.cancel_failed"`, `CANCEL_AUDIT_FAILED`=`"platform_admin.cancel_audit_failed"`, `REMOVE_FAILED`=`"platform_admin.remove_failed"`, `REMOVE_AUDIT_FAILED`=`"platform_admin.remove_audit_failed"`, `REMOVE_SESSIONS_FAILED`=`"platform_admin.remove_sessions_failed"`
+- **ADMINS_COLUMN**: `NAME`, `EMAIL`, `ROLE`, `GRANTED`
+- **ADMIN_INVITES_COLUMN**: `EMAIL`, `ROLE`, `INVITED`, `STATUS`
 
 ### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
 
@@ -953,6 +964,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
 - **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
 - **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
+- **POST_SUMMARY_REFUSAL**: `NOT_LIVE`, `ALLOWANCE_USED`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
@@ -985,6 +997,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **RELEASE_FAILURE**: `NO_RELEASE_TAG`, `TAG_LIST_INCOMPLETE`, `DB_ERROR`
 - **RELEASE_RUN_STATUS**: `DISPATCHED`, `RUNNING`, `SUCCEEDED`, `FAILED`
 - **RELEASE_LOG**: `CONTRAST_CHECK_AUDIT_FAILED`=`"releases.contrast_check_audit_failed"`, `CONTRAST_DISPATCH_ERROR`=`"releases.contrast_dispatch_error"`, `CONTRAST_DISPATCH_FAILED`=`"releases.contrast_dispatch_failed"`, `CONTRAST_DISPATCH_SKIPPED`=`"releases.contrast_dispatch_skipped"`, `DB_READ_FAILED`=`"releases.db_read_failed"`, `DEV_DEPLOY_DISPATCHED`=`"releases.dev_deploy_dispatched"`, `DEV_DEPLOY_DISPATCH_ERROR`=`"releases.dev_deploy_dispatch_error"`, `DEV_DEPLOY_DISPATCH_FAILED`=`"releases.dev_deploy_dispatch_failed"`, `DEV_DEPLOY_DISPATCH_SKIPPED`=`"releases.dev_deploy_dispatch_skipped"`, `RELEASE_AUDIT_FAILED`=`"releases.release_audit_failed"`, `RELEASE_DISPATCH_ERROR`=`"releases.release_dispatch_error"`, `RELEASE_DISPATCH_FAILED`=`"releases.release_dispatch_failed"`, `RELEASE_DISPATCH_SKIPPED`=`"releases.release_dispatch_skipped"`, `RELEASE_OVERRIDE_AUDIT_FAILED`=`"releases.release_override_audit_failed"`, `TENANT_MIGRATIONS_AUDIT_FAILED`=`"releases.tenant_migrations_audit_failed"`, `TENANT_MIGRATIONS_DISPATCH_ERROR`=`"releases.tenant_migrations_dispatch_error"`, `TENANT_MIGRATIONS_DISPATCH_FAILED`=`"releases.tenant_migrations_dispatch_failed"`, `TENANT_MIGRATIONS_DISPATCH_SKIPPED`=`"releases.tenant_migrations_dispatch_skipped"`
+- **RELEASE_COMMITS_COLUMN**: `SHA`, `MESSAGE`, `AUTHOR`, `DATE`
 
 ### `@platform/constants/request` — `apps/platform/src/constants/request.ts`
 

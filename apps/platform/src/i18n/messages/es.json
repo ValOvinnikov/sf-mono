@@ -3317,6 +3317,11 @@
       "usedOn": "Se usa en",
       "notUsedYet": "Aún no se usa.",
       "deleteTitle": "¿Eliminar «{filename}»?",
+      "replace": "Reemplazar",
+      "replaced": "Imagen reemplazada.",
+      "replaceFailed": "No se pudo reemplazar la imagen. Inténtalo de nuevo.",
+      "replaceInProgress": "Se está subiendo un archivo nuevo.",
+      "uploadingStatus": "Subiendo…",
       "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
       "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },
@@ -3331,6 +3336,16 @@
       },
       "roleDescription": "punto focal",
       "valueText": "{x} % desde la izquierda, {y} % desde arriba"
+    },
+    "altText": {
+      "label": "Texto alternativo",
+      "labelInLanguage": "Texto alternativo · {language}",
+      "hint": "Describe la imagen para quienes no pueden verla. Se copia en cada nuevo uso.",
+      "notTranslated": "{language}: aún sin traducir",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "El texto alternativo tiene como máximo 250 caracteres.",
+      "editLanguage": "Editar el texto alternativo en {language}",
+      "tooLongInLanguage": "El texto alternativo en {language} tiene como máximo 250 caracteres."
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
     "richText": {
@@ -3382,10 +3397,20 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "aside": {
+            "name": "Nota destacada",
+            "hint": "Una nota aparte del texto",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Lista de cookies",
             "hint": "Las cookies que usa tu sitio",
             "summary": "Las cookies que usa tu sitio, rellenadas automáticamente."
+          },
+          "expandableSection": {
+            "name": "Sección desplegable",
+            "hint": "Oculta hasta que un lector la abre",
+            "summary": "Sección sin título"
           }
         }
       }
@@ -3555,10 +3580,6 @@
     "restoreFailed": "No se pudo restaurar. Inténtalo de nuevo."
   },
   "contentDocumentForm": {
-    "show": "Mostrar",
-    "hide": "Ocultar",
-    "showSection": "Mostrar {title}",
-    "hideSection": "Ocultar {title}",
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
@@ -3599,7 +3620,7 @@
     "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
     "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
     "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
-    "searchAndSharing": "Búsqueda y compartir"
+    "searchAndSharing": "SEO y redes sociales"
   },
   "contentPreview": {
     "paneHeading": "Vista previa · borrador",
@@ -3976,13 +3997,41 @@
       "title": "Bloque de código"
     },
     "aside": {
-      "title": "Nota destacada"
+      "title": "Nota destacada",
+      "fields": {
+        "kind": {
+          "label": "Tipo",
+          "help": "Elige el tipo que encaje con la nota: un consejo para un atajo útil, una nota para algo que conviene saber, una advertencia para algo que puede salir mal, por qué no X para una opción que descartaste, una digresión para un tema relacionado y contexto para la información de fondo que el lector puede necesitar.",
+          "options": {
+            "WHY_NOT": "Por qué no X",
+            "DIGRESSION": "Digresión",
+            "CONTEXT": "Contexto",
+            "TIP": "Consejo",
+            "NOTE": "Nota",
+            "WARNING": "Advertencia"
+          }
+        },
+        "body": {
+          "label": "Texto",
+          "help": "El contenido de la nota destacada."
+        }
+      }
     },
     "cookieList": {
       "title": "Lista de cookies"
     },
     "expandableSection": {
-      "title": "Sección desplegable"
+      "title": "Sección desplegable",
+      "fields": {
+        "title": {
+          "label": "Título",
+          "help": "Un encabezado breve que dice qué contiene la sección: los lectores lo ven antes de abrirla."
+        },
+        "body": {
+          "label": "Contenido",
+          "help": "El detalle que los lectores ven al abrir la sección."
+        }
+      }
     },
     "table": {
       "title": "Tabla"
@@ -4013,7 +4062,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4067,7 +4116,7 @@
           "label": "Mostrar la navegación de la sección en esta página"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4144,7 +4193,7 @@
           "help": "El breve resumen que los lectores abren desde la página de la entrada."
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4174,7 +4223,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4210,7 +4259,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4240,7 +4289,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         },
         "taxonomyList": {
           "label": "Lista de taxonomía"
@@ -4279,7 +4328,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4309,7 +4358,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         },
         "taxonomyList": {
           "label": "Lista de taxonomía"
@@ -4342,7 +4391,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4379,7 +4428,7 @@
           "label": "Contenido"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4409,7 +4458,7 @@
           "label": "Secciones"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4447,7 +4496,7 @@
           "label": "Contenido"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4474,7 +4523,7 @@
           "label": "Contenido"
         },
         "seo": {
-          "label": "Búsqueda y compartir"
+          "label": "SEO y redes sociales"
         }
       }
     },
@@ -4511,34 +4560,34 @@
       }
     },
     "seo": {
-      "title": "Búsqueda y compartir",
+      "title": "SEO y redes sociales",
       "fields": {
         "metaTitle": {
-          "label": "Título en buscadores",
+          "label": "Título Meta",
           "help": "El título que aparece en los resultados de búsqueda y las pestañas del navegador."
         },
         "metaDescription": {
-          "label": "Descripción en buscadores",
+          "label": "Descripción Meta",
           "help": "El resumen bajo el título en los resultados de búsqueda. Intenta escribir una o dos frases."
         },
         "openGraph": {
-          "label": "Vista previa al compartir"
+          "label": "Compartir en redes sociales (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Vista previa al compartir",
+      "title": "Compartir en redes sociales (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Título al compartir",
+          "label": "Título para redes sociales",
           "help": "El título que aparece al compartir la página en redes sociales."
         },
         "ogDescription": {
-          "label": "Descripción al compartir",
+          "label": "Descripción para redes sociales",
           "help": "La descripción que aparece al compartir la página en redes sociales."
         },
         "ogImage": {
-          "label": "Imagen al compartir",
+          "label": "Imagen para redes sociales",
           "help": "La imagen que aparece al compartir la página. Lo ideal es 1200×630 px."
         }
       }
@@ -6684,7 +6733,7 @@
     "preview": "Vista previa",
     "publishing": "Publicación",
     "organise": "Organizar",
-    "searchAndSharing": "Búsqueda y compartir",
+    "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
     "summary": {
       "title": "Resumen",
@@ -6701,6 +6750,20 @@
       "edit": "Editar",
       "writeYourself": "Escribirlo tú",
       "allowance": "Quedan {left} de {total} este mes",
+      "write": {
+        "again": "Volver a escribir",
+        "one": "Escribir uno",
+        "writing": "Escribiendo…",
+        "hint": "Se escribe a partir de la entrada publicada.",
+        "confirmTitle": "¿Volver a escribir el resumen?",
+        "confirmBody": "{left, plural, one {Esto sustituye el resumen actual, incluidos tus cambios, y usa el último que queda este mes.} other {Esto sustituye el resumen actual, incluidos tus cambios, y usa 1 de los # que quedan este mes.}}",
+        "written": "Nuevo resumen escrito.",
+        "failed": "No se ha podido escribir un resumen. Inténtalo de nuevo.",
+        "locked": {
+          "notLive": "Disponible cuando la entrada esté publicada.",
+          "allowanceUsed": "Has usado los {total} resúmenes de este mes. Habrá más el {date}."
+        }
+      },
       "dialog": {
         "loading": "Cargando el resumen…",
         "wordCount": "{count} de {max} palabras",

@@ -9,4 +9,8 @@ export const ASIDE_KIND = {
   WARNING: 'WARNING',
 } as const;
 
+export const ASIDE_KIND_FIELD = 'kind';
+
+export const ASIDE_SUMMARY_WORD_COUNT = 12;
+
 export type TAsideKind = TValueOf<typeof ASIDE_KIND>;

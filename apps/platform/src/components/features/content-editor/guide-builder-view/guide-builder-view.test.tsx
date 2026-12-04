@@ -2,10 +2,18 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { GUIDE_SEARCH_PARAM } from '@platform/constants/guide';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import {
+  DUTCH_QUERY,
+  keptLanguageTitle,
+  languageSwitcherName,
+  MOCK_KEPT_FRENCH,
+  mockContentLanguageState,
+} from '@platform/testing/content-editor/content-language-fixtures';
+import {
   MOCK_GUIDE_PAGE_TITLE,
   MOCK_SUB_PAGE_TITLE,
   mockPageTreeRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
+import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import {
   MOCK_STAGE_SIZE,
@@ -15,10 +23,14 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { COLOR_MODE } from '@shinefold/config';
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { GuideBuilderView } from './guide-builder-view';
+import {
+  GuideBuilderView,
+  type TGuideBuilderViewProps,
+} from './guide-builder-view';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
@@ -51,12 +63,14 @@ const MOCK_GUIDE = mockPageTreeRow({
   children: [MOCK_CHAPTER, MOCK_SECOND_CHAPTER],
 });
 
-const render = customRender(GuideBuilderView, {
+const MOCK_VIEW_PROPS: TGuideBuilderViewProps = {
   tenantId: MOCK_TENANT_ID,
   guide: MOCK_GUIDE,
   chosenPageId: undefined,
   siteColorMode: COLOR_MODE.READER,
-});
+};
+
+const render = customRender(GuideBuilderView, MOCK_VIEW_PROPS);
 
 const findFrame = (title: string) =>
   screen.findByTitle(tPreview('frameTitle', { title }));
@@ -180,5 +194,40 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     const card = screen.getByRole('region', { name: title });
 
     expect(card).toBeVisible();
+  });
+});
+
+describe(`<${GuideBuilderView.name}/> in a site with more than one language`, () => {
+  const setupInLanguage = async (overrides = {}) => {
+    renderInContentLanguage(
+      <GuideBuilderView {...MOCK_VIEW_PROPS} />,
+      mockContentLanguageState(overrides),
+    );
+    await findFrame(MOCK_GUIDE_PAGE_TITLE);
+  };
+
+  it('shows the chosen language in the header and keeps it on Edit page', async () => {
+    await setupInLanguage({ current: LOCALE_ISO_CODES.NL });
+
+    const switcher = screen.getByRole('button', {
+      name: languageSwitcherName(LOCALE_ISO_CODES.NL),
+    });
+    const editPage = previewCard(MOCK_GUIDE_PAGE_TITLE).getByRole('link', {
+      name: t('editPage'),
+    });
+
+    expect(switcher).toBeVisible();
+    expect(editPage).toHaveAttribute(
+      'href',
+      `${MOCK_GUIDE.href}?${DUTCH_QUERY}`,
+    );
+  });
+
+  it('warns while a kept language is chosen', async () => {
+    await setupInLanguage(MOCK_KEPT_FRENCH);
+
+    const notice = screen.getByText(keptLanguageTitle(LOCALE_ISO_CODES.FR));
+
+    expect(notice).toBeVisible();
   });
 });

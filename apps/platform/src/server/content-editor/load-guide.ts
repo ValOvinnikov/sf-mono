@@ -7,27 +7,45 @@ import { isGuideTop } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { findPageRow } from '@platform/utils/page-tree-placement/page-tree-placement';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
+
+const isGuideListRow = (
+  row: TMaybeUndefined<TPageListRow>,
+): row is TPageListRow =>
+  row?.type === ADDED_PAGE_TYPE && row.hasSectionNavigation;
 
 export const loadGuide = async (
   tenant: TPlatformTenant,
   guideId: string,
   pagesPath: string,
+  language: TLocaleIsoCode,
 ): Promise<TMaybeUndefined<TPageTreeRow>> => {
   const pageRows = await queries.contentDocuments.listPageRows(tenant.id);
-  const top = pageRows.find(({ id }) => id === guideId);
-  if (top?.type !== ADDED_PAGE_TYPE || !top.hasSectionNavigation) {
+  const opened = pageRows.find(({ id }) => id === guideId);
+  if (!isGuideListRow(opened)) {
     return undefined;
   }
 
+  const rowLanguage = (row: TPageListRow) =>
+    contentRowLanguage(row.language, tenant.locale);
+  const top =
+    pageRows.find(
+      (row) =>
+        isGuideListRow(row) &&
+        Boolean(opened.translationGroupId) &&
+        row.translationGroupId === opened.translationGroupId &&
+        rowLanguage(row) === language,
+    ) ?? opened;
   const { added } = buildTenantPageTree(
     tenant,
     pageRows,
     pagesPath,
-    contentRowLanguage(top.language, tenant.locale),
+    rowLanguage(top),
   );
-  const guide = findPageRow(added, guideId);
+  const guide = findPageRow(added, top.id);
 
   return guide && isGuideTop(guide) ? guide : undefined;
 };

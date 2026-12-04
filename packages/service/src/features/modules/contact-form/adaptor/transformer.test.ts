@@ -1,14 +1,12 @@
 import { faker } from '@faker-js/faker';
 import { BRAND_VARIANT, CONTENT_ALIGNMENT } from '@shinefold/config';
 import { mockRawContactFormModule } from '@shinefold/service/testing/modules/fixtures';
-import {
-  mockRawParagraphTextBlock,
-  mockRawWideLayout,
-} from '@shinefold/service/testing/shared/fixtures';
+import { mockRawWideLayout } from '@shinefold/service/testing/shared/fixtures';
 import {
   mockRawModuleHeadingBlock,
   mockModuleHeadingBlockView,
 } from '@shinefold/service/testing/shared/localized';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 import { toContactFormModule, type TRawContactFormModule } from './transformer';
 

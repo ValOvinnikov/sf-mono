@@ -32,7 +32,7 @@ const MOCK_CELL_KEY = faker.string.uuid();
 const MOCK_HEADER_ROWS = 1;
 
 const MOCK_CODE_BLOCK = {
-  _type: 'code' as const,
+  _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
   _key: MOCK_CODE_KEY,
   code: MOCK_CODE,
 };

@@ -3,6 +3,8 @@ import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { LinkButton } from '@platform/components/shared/link-button';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BUTTON_VARIANT } from '@platform/constants/button';
+import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import { FINDINGS_COLUMN } from '@platform/constants/findings';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { findingSeverityTone } from '@platform/utils/status-tone/status-tone';
@@ -30,17 +32,38 @@ export const FindingsTable = ({ findings }: TFindingsTableProps) => {
       items={findings}
       emptyMessage={t('empty')}
       ariaLabel={tView('title')}
+      isStacked={true}
       columns={[
-        { key: 'tenant', label: t('columnTenant') },
-        { key: 'source', label: t('columnSource') },
-        { key: 'kind', label: t('columnKind') },
-        { key: 'severity', label: t('columnSeverity') },
-        { key: 'lastSeen', label: t('columnLastSeen') },
-        { key: 'details', label: t('columnDetails') },
+        {
+          key: FINDINGS_COLUMN.TENANT,
+          label: t('columnTenant'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.TITLE,
+        },
+        {
+          key: FINDINGS_COLUMN.SOURCE,
+          label: t('columnSource'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+        },
+        {
+          key: FINDINGS_COLUMN.KIND,
+          label: t('columnKind'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+        },
+        {
+          key: FINDINGS_COLUMN.SEVERITY,
+          label: t('columnSeverity'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+        },
+        {
+          key: FINDINGS_COLUMN.LAST_SEEN,
+          label: t('columnLastSeen'),
+          phoneRole: DATA_TABLE_PHONE_ROLE.DETAIL,
+        },
+        { key: FINDINGS_COLUMN.DETAILS, label: t('columnDetails') },
       ]}
       renderRow={(finding) => (
         <DataTableShell.Row key={finding.id}>
-          <DataTableShell.Cell>
+          <DataTableShell.Cell column={FINDINGS_COLUMN.TENANT}>
             {finding.tenantId ? (
               <LinkButton
                 href={adminRoutes.tenantOverview(finding.tenantId)}
@@ -55,19 +78,23 @@ export const FindingsTable = ({ findings }: TFindingsTableProps) => {
               <span className={noTenant()}>{t('noTenant')}</span>
             )}
           </DataTableShell.Cell>
-          <DataTableShell.Cell>{tSource(finding.source)}</DataTableShell.Cell>
-          <DataTableShell.Cell>{tKind(finding.kind)}</DataTableShell.Cell>
-          <DataTableShell.Cell>
+          <DataTableShell.Cell column={FINDINGS_COLUMN.SOURCE}>
+            {tSource(finding.source)}
+          </DataTableShell.Cell>
+          <DataTableShell.Cell column={FINDINGS_COLUMN.KIND}>
+            {tKind(finding.kind)}
+          </DataTableShell.Cell>
+          <DataTableShell.Cell column={FINDINGS_COLUMN.SEVERITY}>
             <StatusBadge tone={findingSeverityTone(finding.severity)}>
               {tSeverity(finding.severity)}
             </StatusBadge>
           </DataTableShell.Cell>
-          <DataTableShell.Cell>
+          <DataTableShell.Cell column={FINDINGS_COLUMN.LAST_SEEN}>
             <time dateTime={finding.lastSeenAt.toISOString()}>
               {formatDate(finding.lastSeenAt, locale)}
             </time>
           </DataTableShell.Cell>
-          <DataTableShell.Cell>
+          <DataTableShell.Cell column={FINDINGS_COLUMN.DETAILS}>
             {finding.contrastResult && (
               <ContrastFindingDetails result={finding.contrastResult} />
             )}

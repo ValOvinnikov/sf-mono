@@ -1,9 +1,15 @@
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
+import { asideInsert } from './aside/aside-insert';
 import { cookieListInsert } from './cookie-list/cookie-list-insert';
+import { expandableSectionInsert } from './expandable-section/expandable-section-insert';
 import type { TRichTextInsert } from './rich-text-insert';
 
-const RICH_TEXT_INSERTS: readonly TRichTextInsert[] = [cookieListInsert];
+const RICH_TEXT_INSERTS: readonly TRichTextInsert[] = [
+  asideInsert,
+  cookieListInsert,
+  expandableSectionInsert,
+];
 
 export const findRichTextInsert = (
   type: string,

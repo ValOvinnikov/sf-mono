@@ -3317,6 +3317,11 @@
       "usedOn": "Utilisée sur",
       "notUsedYet": "Pas encore utilisée.",
       "deleteTitle": "Supprimer « {filename} » ?",
+      "replace": "Remplacer",
+      "replaced": "Image remplacée.",
+      "replaceFailed": "Impossible de remplacer l’image. Réessayez.",
+      "replaceInProgress": "Un nouveau fichier est en cours d’importation.",
+      "uploadingStatus": "Importation…",
       "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
       "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },
@@ -3331,6 +3336,16 @@
       },
       "roleDescription": "point focal",
       "valueText": "{x} % depuis la gauche, {y} % depuis le haut"
+    },
+    "altText": {
+      "label": "Texte alternatif",
+      "labelInLanguage": "Texte alternatif · {language}",
+      "hint": "Décrit l’image pour les personnes qui ne peuvent pas la voir. Copié dans chaque nouvelle utilisation.",
+      "notTranslated": "{language} : pas encore traduit",
+      "translated": "{language} : <preview>{text}</preview>",
+      "tooLong": "Le texte alternatif fait au plus 250 caractères.",
+      "editLanguage": "Modifier le texte alternatif en {language}",
+      "tooLongInLanguage": "Le texte alternatif en {language} fait au plus 250 caractères."
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
     "richText": {
@@ -3382,10 +3397,20 @@
         "movedDown": "{kind} descendu.",
         "removed": "{kind} retiré.",
         "kinds": {
+          "aside": {
+            "name": "Encadré",
+            "hint": "Une note mise à part du texte",
+            "summary": "{kind} : {text}"
+          },
           "cookieList": {
             "name": "Liste des cookies",
             "hint": "Les cookies que votre site dépose",
             "summary": "Les cookies que votre site dépose, remplis automatiquement."
+          },
+          "expandableSection": {
+            "name": "Section dépliable",
+            "hint": "Masquée jusqu’à ce qu’un lecteur l’ouvre",
+            "summary": "Section sans titre"
           }
         }
       }
@@ -3555,10 +3580,6 @@
     "restoreFailed": "Impossible de restaurer. Réessayez."
   },
   "contentDocumentForm": {
-    "show": "Afficher",
-    "hide": "Masquer",
-    "showSection": "Afficher {title}",
-    "hideSection": "Masquer {title}",
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
@@ -3599,7 +3620,7 @@
     "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",
     "noSections": "Cette page n’a pas de sections propres. Elle affiche celles de son modèle.",
     "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
-    "searchAndSharing": "Recherche et partage"
+    "searchAndSharing": "SEO et partage sur les réseaux sociaux"
   },
   "contentPreview": {
     "paneHeading": "Aperçu · brouillon",
@@ -3976,13 +3997,41 @@
       "title": "Bloc de code"
     },
     "aside": {
-      "title": "Encadré"
+      "title": "Encadré",
+      "fields": {
+        "kind": {
+          "label": "Type",
+          "help": "Choisissez le type qui correspond à la note : une astuce pour un raccourci utile, une remarque pour une information bonne à savoir, un avertissement pour ce qui peut mal tourner, pourquoi pas X pour une option que vous avez écartée, une digression pour un sujet connexe, et le contexte pour les informations de fond dont le lecteur peut avoir besoin.",
+          "options": {
+            "WHY_NOT": "Pourquoi pas X",
+            "DIGRESSION": "Digression",
+            "CONTEXT": "Contexte",
+            "TIP": "Astuce",
+            "NOTE": "Remarque",
+            "WARNING": "Avertissement"
+          }
+        },
+        "body": {
+          "label": "Texte",
+          "help": "Le contenu de l’encadré."
+        }
+      }
     },
     "cookieList": {
       "title": "Liste des cookies"
     },
     "expandableSection": {
-      "title": "Section dépliable"
+      "title": "Section dépliable",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un court intitulé qui dit ce que contient la section — les lecteurs le voient avant de l’ouvrir."
+        },
+        "body": {
+          "label": "Contenu",
+          "help": "Le détail que les lecteurs voient une fois la section ouverte."
+        }
+      }
     },
     "table": {
       "title": "Tableau"
@@ -4013,7 +4062,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4067,7 +4116,7 @@
           "label": "Afficher la navigation de section sur cette page"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4144,7 +4193,7 @@
           "help": "Le court résumé que les lecteurs ouvrent depuis la page de l’article."
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4174,7 +4223,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4210,7 +4259,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4240,7 +4289,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         },
         "taxonomyList": {
           "label": "Liste de taxonomie"
@@ -4279,7 +4328,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4309,7 +4358,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         },
         "taxonomyList": {
           "label": "Liste de taxonomie"
@@ -4342,7 +4391,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4379,7 +4428,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4409,7 +4458,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4447,7 +4496,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4474,7 +4523,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4511,34 +4560,34 @@
       }
     },
     "seo": {
-      "title": "Recherche et partage",
+      "title": "SEO et partage sur les réseaux sociaux",
       "fields": {
         "metaTitle": {
-          "label": "Titre pour la recherche",
+          "label": "Titre Meta",
           "help": "Le titre affiché dans les résultats de recherche et les onglets du navigateur."
         },
         "metaDescription": {
-          "label": "Description pour la recherche",
+          "label": "Description Meta",
           "help": "Le résumé affiché sous le titre dans les résultats de recherche. Visez une ou deux phrases."
         },
         "openGraph": {
-          "label": "Aperçu de partage"
+          "label": "Partage sur les réseaux sociaux (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Aperçu de partage",
+      "title": "Partage sur les réseaux sociaux (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titre de partage",
+          "label": "Titre pour les réseaux sociaux",
           "help": "Le titre affiché quand la page est partagée sur les réseaux sociaux."
         },
         "ogDescription": {
-          "label": "Description de partage",
+          "label": "Description pour les réseaux sociaux",
           "help": "La description affichée quand la page est partagée sur les réseaux sociaux."
         },
         "ogImage": {
-          "label": "Image de partage",
+          "label": "Image pour les réseaux sociaux",
           "help": "L’image affichée quand la page est partagée. 1200×630 px conviennent le mieux."
         }
       }
@@ -6684,7 +6733,7 @@
     "preview": "Aperçu",
     "publishing": "Publication",
     "organise": "Organiser",
-    "searchAndSharing": "Recherche et partage",
+    "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
     "summary": {
       "title": "Résumé",
@@ -6701,6 +6750,20 @@
       "edit": "Modifier",
       "writeYourself": "L’écrire vous-même",
       "allowance": "{left} sur {total} restants ce mois-ci",
+      "write": {
+        "again": "Réécrire",
+        "one": "En rédiger un",
+        "writing": "Rédaction…",
+        "hint": "Rédigé à partir de l’article publié.",
+        "confirmTitle": "Réécrire le résumé ?",
+        "confirmBody": "{left, plural, one {Cela remplace le résumé actuel, y compris vos modifications, et utilise le dernier restant ce mois-ci.} other {Cela remplace le résumé actuel, y compris vos modifications, et utilise 1 des # restants ce mois-ci.}}",
+        "written": "Nouveau résumé rédigé.",
+        "failed": "Impossible de rédiger un résumé. Réessayez.",
+        "locked": {
+          "notLive": "Disponible une fois l’article en ligne.",
+          "allowanceUsed": "Vous avez utilisé les {total} résumés de ce mois-ci. D’autres le {date}."
+        }
+      },
       "dialog": {
         "loading": "Chargement du résumé…",
         "wordCount": "{count} mots sur {max}",
