@@ -351,7 +351,10 @@ announced; a refused save puts it back and shows a toast.
   row that never expands: a neutral Guide badge, "{count} pages" (its
   chapters and their pages), Changed while any page in it has a draft. Its
   title and its menu's "Open guide" open the guide, and its menu offers no
-  "Add a sub-page". New page offers Guide after Page: `createGuideAction` saves a
+  "Add a sub-page".
+- Under the tree, its card's footer reads "{count} pages" (every page in the
+  three groups, nested ones included) on the left and "Trash ({count})" on
+  the right. New page offers Guide after Page: `createGuideAction` saves a
   landing page draft with `sectionNavigation` on through the same save as
   New page, then opens the guide.
 - New page, sub-page and post drafts get the template most of their kind's

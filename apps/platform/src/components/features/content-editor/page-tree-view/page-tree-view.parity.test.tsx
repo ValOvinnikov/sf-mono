@@ -5,6 +5,7 @@ import {
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { MOCK_TOPIC_TITLE } from '@platform/testing/content-editor/fixtures';
+import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_ADDED_PAGE_TITLE,
   MOCK_DEEP_PAGE_TITLE,
@@ -97,7 +98,11 @@ const isApart = (a: DOMRect, b: DOMRect) =>
 
 const renderTree = async (device: TPreviewDevice) => {
   await renderScreen(
-    <PageTreeView target={mockPageTreeTarget()} tree={MOCK_TREE} />,
+    <PageTreeView
+      target={mockPageTreeTarget()}
+      tree={MOCK_TREE}
+      trash={mockContentTrashLink()}
+    />,
     device,
   );
   for (const title of [

@@ -7,7 +7,11 @@ import {
   pickUpRow,
 } from '@platform/testing/content-editor/arrange-page-tree-actions';
 import { MOCK_TOPIC_TITLE } from '@platform/testing/content-editor/fixtures';
-import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
+import {
+  MOCK_NEW_DOCUMENT_ID,
+  MOCK_TRASH_COUNT,
+  mockContentTrashLink,
+} from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_ADDED_PAGE_TITLE,
   MOCK_GUIDE_PAGE_TITLE,
@@ -74,6 +78,7 @@ const setup = customRender(PageTreeView, {
     added: [MOCK_ABOUT, MOCK_CONTACT],
     legal: [MOCK_COOKIES],
   },
+  trash: mockContentTrashLink(),
 });
 
 const MOCK_ADDED_TITLES = [MOCK_ADDED_PAGE_TITLE, MOCK_SECOND_ADDED_PAGE_TITLE];
@@ -256,6 +261,17 @@ describe(`<${PageTreeView.name}/>`, () => {
       expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
       expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
     });
+  });
+
+  it('counts every page and links to the trash under the tree', () => {
+    setup();
+    const count = screen.getByText(tGuide('pageCount', { count: 5 }));
+    const trash = screen.getByRole('link', {
+      name: tList('trashLink', { count: MOCK_TRASH_COUNT }),
+    });
+
+    expect(count).toBeVisible();
+    expect(trash).toHaveAttribute('href', mockContentTrashLink().href);
   });
 
   it('marks starter pages, and only them, as samples', () => {

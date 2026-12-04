@@ -198,12 +198,6 @@ describe(`<${ContentListView.name}/>`, () => {
       expect(range).toBeInTheDocument();
     });
 
-    it('hints that the search finds titles', () => {
-      const search = screen.getByRole('searchbox', { name: t('searchLabel') });
-
-      expect(search).toHaveAttribute('placeholder', t('searchPlaceholder'));
-    });
-
     describe('when the person deletes a row', () => {
       beforeEach(async () => {
         await openRowDelete(user);

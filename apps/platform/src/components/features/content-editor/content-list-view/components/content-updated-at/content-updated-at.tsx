@@ -1,14 +1,9 @@
 'use client';
 
-import {
-  DAY_MONTH_SHORT,
-  DAY_MONTH_SHORT_UTC,
-  DAY_MONTH_YEAR_SHORT,
-  DAY_MONTH_YEAR_SHORT_UTC,
-} from '@platform/utils/date-format-options/date-format-options';
+import { formatDate } from '@platform/utils/format-date/format-date';
 import { formatLocalMoment } from '@platform/utils/format-local-moment/format-local-moment';
+import { shortDateOptions } from '@platform/utils/short-date-options/short-date-options';
 import { useIsHydrated } from '@platform/utils/use-is-hydrated/use-is-hydrated';
-import { LOCALE_BCP47_TAGS } from '@shinefold/config';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 
 export type TContentUpdatedAtProps = {
@@ -25,21 +20,20 @@ export const ContentUpdatedAt = ({ updatedAt }: TContentUpdatedAtProps) => {
     const now = new Date();
 
     if (!isHydrated) {
-      const isThisYear = updatedAt.getUTCFullYear() === now.getUTCFullYear();
       return format.dateTime(
         updatedAt,
-        isThisYear ? DAY_MONTH_SHORT_UTC : DAY_MONTH_YEAR_SHORT_UTC,
+        shortDateOptions({ date: updatedAt, now, isUtc: true }),
       );
     }
 
     const moment = formatLocalMoment(updatedAt, now, locale);
-    if (moment.isToday) return t('updatedToday', { time: moment.text });
-
-    const isThisYear = updatedAt.getFullYear() === now.getFullYear();
-    return updatedAt.toLocaleDateString(
-      LOCALE_BCP47_TAGS[locale],
-      isThisYear ? DAY_MONTH_SHORT : DAY_MONTH_YEAR_SHORT,
-    );
+    return moment.isToday
+      ? t('updatedToday', { time: moment.text })
+      : formatDate(
+          updatedAt,
+          locale,
+          shortDateOptions({ date: updatedAt, now }),
+        );
   };
 
   return <time dateTime={updatedAt.toISOString()}>{text()}</time>;
