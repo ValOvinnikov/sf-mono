@@ -12,6 +12,7 @@ const GuidePublishContext = createContext<TGuidePublishState>({
   unpublished: [],
   clearUnpublished: () => undefined,
   settlePublish: () => undefined,
+  publishRound: 0,
   saves: {},
   noteEdit: () => undefined,
   noteSave: () => undefined,

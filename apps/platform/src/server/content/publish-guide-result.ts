@@ -3,9 +3,10 @@ import type { ACTION_OUTCOME } from '@shinefold/config';
 import { z } from 'zod';
 
 import type { TPublishContentResult } from './publish-content-result';
+import { revisionsRecordSchema } from './publish-set/publish-set-types';
 
 export const publishGuideInputSchema = z.object({
-  revisions: z.record(z.string(), z.number().int().nonnegative()),
+  revisions: revisionsRecordSchema,
 });
 
 export type TPublishGuideInput = z.infer<typeof publishGuideInputSchema>;

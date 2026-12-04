@@ -585,8 +585,12 @@ page's own language).
   were not published", as a link to its editor, keeping `?language=`:
   "{title}: fix {count} things" for problems, "{title}: also changes {count}
   other pages" for a shared section, which its own editor publishes through
-  the shared-change dialog. The list lives in `GuidePublishProvider`, outside
-  the view's key, so it survives the refresh, and clears on the next publish.
+  the shared-change dialog. Two pages of the same guide sharing a changed
+  section hold each other back too: the dialog is where a shared change is
+  confirmed, never the guide's button. The list lives in
+  `GuidePublishProvider`, outside the view's key, so it survives the refresh,
+  and clears on the next publish. A publish also reloads the chosen page, so
+  its next save starts from the published revision.
   A refusal of `NOTHING_TO_PUBLISH` shows `toast.info` "Nothing to publish";
   anything else "Couldn't publish. Try again."
 - Not built yet: the "no version yet" state for a language the guide has no

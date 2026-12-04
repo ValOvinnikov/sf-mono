@@ -40,9 +40,10 @@ export const holdGuideSets = async ({
   ...holding
 }: TGuideSetsHolding) => {
   const holds = await Promise.all(sets.map((set) => holdOf(holding, set)));
-  const heldIds = new Set(holds.filter(isDefined).map(({ id }) => id));
+  const unpublished = holds.filter(isDefined);
+  const heldIds = new Set(unpublished.map(({ id }) => id));
   return {
     ready: sets.filter(({ root }) => !heldIds.has(root.id)),
-    unpublished: holds.filter(isDefined),
+    unpublished,
   };
 };

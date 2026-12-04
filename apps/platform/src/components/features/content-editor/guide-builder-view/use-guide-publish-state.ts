@@ -18,6 +18,7 @@ export const useGuidePublishState = () => {
   const [saves, setSaves] = useState<Readonly<Record<string, TGuidePageSave>>>(
     {},
   );
+  const [publishRound, setPublishRound] = useState(0);
   const flushesRef = useRef(new Map<string, TGuideDraftFlush>());
 
   return {
@@ -26,13 +27,19 @@ export const useGuidePublishState = () => {
     settlePublish: (pages: readonly TUnpublishedGuidePage[]) => {
       setUnpublished(pages);
       setSaves({});
+      setPublishRound((round) => round + 1);
     },
+    publishRound,
     saves,
     noteEdit: (pageId: string) =>
-      setSaves((current) => ({
-        ...current,
-        [pageId]: { revision: current[pageId]?.revision, hasDraft: true },
-      })),
+      setSaves((current) =>
+        current[pageId]?.hasDraft
+          ? current
+          : {
+              ...current,
+              [pageId]: { revision: current[pageId]?.revision, hasDraft: true },
+            },
+      ),
     noteSave: (pageId: string, save: TGuidePageSave) =>
       setSaves((current) => ({ ...current, [pageId]: save })),
     registerFlush: (pageId: string, flush: TGuideDraftFlush) => {

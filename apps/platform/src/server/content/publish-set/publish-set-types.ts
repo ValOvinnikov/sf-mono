@@ -9,9 +9,14 @@ import type {
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents';
 import { z } from 'zod';
 
+export const revisionsRecordSchema = z.record(
+  z.string(),
+  z.number().int().nonnegative(),
+);
+
 export const publishSetInputSchema = z.object({
   revision: z.number().int().nonnegative(),
-  memberRevisions: z.record(z.string(), z.number().int().nonnegative()),
+  memberRevisions: revisionsRecordSchema,
   isEverywhere: z.boolean(),
 });
 

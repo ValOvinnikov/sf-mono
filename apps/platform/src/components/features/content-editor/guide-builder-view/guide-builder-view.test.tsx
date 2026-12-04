@@ -30,6 +30,7 @@ import {
 } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import { mockGuidePage } from '@platform/testing/content-editor/guide-fixtures';
+import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_GUIDE_PAGE_TITLE,
@@ -141,6 +142,10 @@ const MOCK_TOP_DOCUMENT = mockLandingPageDocument({
   [SECTION_NAVIGATION_FIELD]: true,
 });
 const MOCK_PAGE_DOCUMENT = mockLandingPageDocument({ _id: MOCK_PAGE.id });
+const MOCK_SECOND_GUIDE_PAGE = mockGuidePage(
+  mockLandingPageDocument({ _id: MOCK_SECOND_PAGE.id }),
+);
+const MOCK_PUBLISHED_REVISION = MOCK_CONTENT_REVISION + 5;
 
 const MOCK_ENGLISH_ONLY = {
   defaultLanguage: LOCALE_ISO_CODES.EN,
@@ -599,9 +604,11 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       });
 
       it('keeps a list pasted while the last add is saving in the input', async () => {
-        vi.mocked(createSubPageAction).mockReturnValueOnce(
-          new Promise(() => undefined),
-        );
+        const adding =
+          Promise.withResolvers<
+            Awaited<ReturnType<typeof createSubPageAction>>
+          >();
+        vi.mocked(createSubPageAction).mockReturnValueOnce(adding.promise);
 
         await user.type(
           input,
@@ -611,6 +618,12 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
         expect(createSubPageAction).toHaveBeenCalledOnce();
         expect(input).toHaveValue(MOCK_PASTED_TITLES.join(''));
+        await act(async () =>
+          adding.resolve({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            id: MOCK_NEW_DOCUMENT_ID,
+          }),
+        );
       });
 
       it('adds none and says why when more lines are pasted than allowed', async () => {
@@ -798,37 +811,74 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       );
     });
 
-    it('counts and saves a change to the chosen page before publishing it', async () => {
-      vi.mocked(loadGuidePageAction).mockResolvedValue({
-        outcome: ACTION_OUTCOME.SUCCESS,
-        ...mockGuidePage(mockLandingPageDocument({ _id: MOCK_SECOND_PAGE.id })),
-      });
-      await setup(
-        { chosenPageId: MOCK_SECOND_PAGE.id },
-        MOCK_SECOND_PAGE_TITLE,
-      );
-      const fullWidth = await readersCard().findByRole('switch', {
-        name: t('fullWidth', { title: MOCK_SECOND_PAGE_TITLE }),
-      });
+    describe('with a change to the chosen page', () => {
+      const fullWidth = () =>
+        readersCard().findByRole('switch', {
+          name: t('fullWidth', { title: MOCK_SECOND_PAGE_TITLE }),
+        });
 
-      await user.click(fullWidth);
-      await user.click(publishButton(2));
-
-      await vi.waitFor(() => {
-        expect(publishGuideAction).toHaveBeenCalledWith(
-          MOCK_TENANT_ID,
-          MOCK_GUIDE_ID,
-          {
-            revisions: {
-              [MOCK_PAGE.id]: MOCK_PAGE.revision,
-              [MOCK_SECOND_PAGE.id]: MOCK_CONTENT_REVISION + 1,
+      beforeEach(async () => {
+        vi.mocked(loadGuidePageAction)
+          .mockResolvedValue({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            ...MOCK_SECOND_GUIDE_PAGE,
+            loaded: {
+              ...MOCK_SECOND_GUIDE_PAGE.loaded,
+              revision: MOCK_PUBLISHED_REVISION,
             },
-          },
+          })
+          .mockResolvedValueOnce({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            ...MOCK_SECOND_GUIDE_PAGE,
+          });
+        await setup(
+          { chosenPageId: MOCK_SECOND_PAGE.id },
+          MOCK_SECOND_PAGE_TITLE,
+        );
+        await user.click(await fullWidth());
+        await user.click(publishButton(2));
+      });
+
+      it('counts and saves it before publishing it', async () => {
+        await vi.waitFor(() => {
+          expect(publishGuideAction).toHaveBeenCalledWith(
+            MOCK_TENANT_ID,
+            MOCK_GUIDE_ID,
+            {
+              revisions: {
+                [MOCK_PAGE.id]: MOCK_PAGE.revision,
+                [MOCK_SECOND_PAGE.id]: MOCK_CONTENT_REVISION + 1,
+              },
+            },
+          );
+        });
+        expect(saveContentDraftAction).toHaveBeenCalledBefore(
+          vi.mocked(publishGuideAction),
         );
       });
-      expect(saveContentDraftAction).toHaveBeenCalledBefore(
-        vi.mocked(publishGuideAction),
-      );
+
+      it('reloads it, so the next change saves on the published revision', async () => {
+        await screen.findByText(t('publishedPages', { count: 1 }));
+        await vi.waitFor(async () => {
+          expect(await fullWidth()).not.toBeChecked();
+        });
+
+        await user.click(await fullWidth());
+        await user.click(publishButton(2));
+
+        await vi.waitFor(() => {
+          expect(publishGuideAction).toHaveBeenLastCalledWith(
+            MOCK_TENANT_ID,
+            MOCK_GUIDE_ID,
+            {
+              revisions: {
+                [MOCK_PAGE.id]: MOCK_PAGE.revision,
+                [MOCK_SECOND_PAGE.id]: MOCK_PUBLISHED_REVISION + 1,
+              },
+            },
+          );
+        });
+      });
     });
 
     describe('with a changed page', () => {
