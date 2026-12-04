@@ -735,11 +735,12 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   appear. A folded card's whole header is one row-variant `Accordion`
   trigger — a chevron that turns when open, then the title at its own width,
   wrapping only when it does not fit — and a publish problem inside it opens
-  it. While folded, the header shows the first line of its first filled
-  written-text field (string or text, nested groups in field order; choices,
-  images and references are skipped) beside the title, cut short with an
-  ellipsis, and nothing when none is filled. The button is named by the title
-  alone and described by that summary. A folded card whose only field is a group shows
+  it. While folded, the header shows beside the title, cut short with an
+  ellipsis, the first line of its first filled visible field — a string or
+  text field's text, or a choice's option label, reading nested groups in
+  field order and skipping images and references — and nothing when none is
+  filled. A row-variant trigger is named by its title alone and, while
+  folded, described by its summary and trailing node. A folded card whose only field is a group shows
   that group's fields straight under the card's title, which names the
   group; its problem or lock reason still heads the body. A type
   with groups shows a Content/Appearance switch above the cards. A nested
@@ -914,10 +915,10 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   its nouns are capitalised; a leading acronym is left alone) when the slug names a `source` (the source field's default-language value),
   and describes the input with the full web address: the tenant's primary
   domain, the path prefix for the slug's `urlPreview` page kind
-  (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`), and the slug. An empty
-  address shows the prefix alone. Not in the prefix yet: a nested landing
-  page's ancestors, and the `/<lang>/` segment of a page in a non-default
-  language. No editable section has a slug field yet.
+  (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`),
+  and the slug. An empty address shows the prefix alone. Not in the prefix
+  yet: a nested landing page's ancestors, and the `/<lang>/` segment of a page
+  in a non-default language. No editable section has a slug field yet.
 
 ### The sortable list
 

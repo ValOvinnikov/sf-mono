@@ -28,8 +28,7 @@ export const ContentDocumentCard = ({
   isCollapsible = false,
 }: TContentDocumentCardProps) => {
   const titleId = useId();
-  const summaryId = useId();
-  const summary = useCardSummary(fieldNames);
+  const summary = useCardSummary(fieldNames, isCollapsible);
   const [isOpen, setIsOpen] = useState(!isCollapsible);
   useRevealOpen(([name]) => {
     if (fieldNames.some((fieldName) => fieldName === name)) setIsOpen(true);
@@ -69,10 +68,8 @@ export const ContentDocumentCard = ({
         <Accordion.Item value={titleId} className={item()}>
           <Accordion.Trigger
             headingLevel={2}
-            summary={summary && <span id={summaryId}>{summary}</span>}
+            summary={{ text: summary }}
             isTitleFitted={true}
-            aria-labelledby={titleId}
-            aria-describedby={summary && !isOpen ? summaryId : undefined}
             className={trigger()}
           >
             <span id={titleId}>{title}</span>

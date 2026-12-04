@@ -2,36 +2,46 @@ import { accordionVariants } from '@platform/components/shared/accordion/accordi
 import { ACCORDION_VARIANT } from '@platform/constants/accordion';
 import type { ReactNode } from 'react';
 
+export type TAccordionSummary = {
+  text: ReactNode;
+  mark?: ReactNode;
+};
+
 export type TAccordionRowLabelProps = {
   title: ReactNode;
-  summary: ReactNode;
-  summaryMark: ReactNode;
+  titleId: string;
+  summary?: TAccordionSummary;
+  summaryId: string;
   isOpen: boolean;
   isTitleFitted: boolean;
 };
 
 export const AccordionRowLabel = ({
   title,
+  titleId,
   summary,
-  summaryMark,
+  summaryId,
   isOpen,
   isTitleFitted,
 }: TAccordionRowLabelProps) => {
   const { rowLabel, rowTitle, rowSummary, rowSummaryMark, rowSummaryText } =
     accordionVariants({ variant: ACCORDION_VARIANT.ROW, isTitleFitted });
-  const hasSummary = !isOpen && Boolean(summary);
 
   return (
     <span className={rowLabel()}>
-      <span className={rowTitle()}>{title}</span>
-      {hasSummary && (
+      <span id={titleId} className={rowTitle()}>
+        {title}
+      </span>
+      {!isOpen && summary?.text && (
         <span className={rowSummary()}>
-          {summaryMark && (
+          {summary.mark && (
             <span aria-hidden={true} className={rowSummaryMark()}>
-              {summaryMark}
+              {summary.mark}
             </span>
           )}
-          <span className={rowSummaryText()}>{summary}</span>
+          <span id={summaryId} className={rowSummaryText()}>
+            {summary.text}
+          </span>
         </span>
       )}
     </span>
