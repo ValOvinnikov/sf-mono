@@ -1330,7 +1330,7 @@ deleted forever from Trash. A second test uploads
 "Choose a JPEG, PNG, WebP, AVIF, GIF or SVG image.". Each run deletes its
 person and image for good when it ends, so runs repeat; a run costs two small
 Blob uploads and their deletes. Its shared steps are `e2e/helpers/media.ts`
-and `e2e/helpers/content-sections.ts`.
+and `e2e/helpers/people.ts`.
 
 ## Related
 

@@ -1,11 +1,11 @@
 import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 import { openSidebarPage } from './test';
 import { startsWith } from './text-match';
 
-const tEditor = makeEnTranslator('contentEditor');
+export const tEditor = makeEnTranslator('contentEditor');
 const tList = makeEnTranslator('contentList');
 const tTrash = makeEnTranslator('contentTrash');
 const tTopicFields = makeEnTranslator('contentModel.blog_topic.fields');
@@ -34,6 +34,9 @@ export const topicDescriptionField = (page: Page) =>
   page.getByRole('textbox', {
     name: startsWith(tTopicFields('description.label')),
   });
+
+export const fieldByLabel = (scope: Page | Locator, label: string) =>
+  scope.getByRole('textbox', { name: startsWith(label) });
 
 export const homeHeadingField = (page: Page) =>
   page

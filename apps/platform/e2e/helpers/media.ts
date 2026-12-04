@@ -15,7 +15,6 @@ import {
 } from './content-editor';
 import { deleteForeverIfTrashed } from './content-trash';
 import { openSidebarPage } from './test';
-import { startsWith } from './text-match';
 
 const tEditor = makeEnTranslator('contentEditor');
 const tMedia = makeEnTranslator('contentEditor.media');
@@ -30,9 +29,6 @@ export const NOT_AN_IMAGE_FIXTURE = 'not-an-image.png';
 
 export const imageDetails = (page: Page) =>
   page.getByRole('complementary', { name: tMedia('detailsLabel') });
-
-export const altTextField = (scope: Page | Locator, label: string) =>
-  scope.getByRole('textbox', { name: startsWith(label) });
 
 export const deleteImageButton = (page: Page) =>
   imageDetails(page).getByRole('button', {

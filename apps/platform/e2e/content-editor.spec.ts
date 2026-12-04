@@ -15,7 +15,7 @@ import {
 import {
   deleteForever,
   openTrash,
-  removeForGood,
+  removeDocumentForGood,
   restoreButton,
   restoreFromTrash,
 } from './helpers/content-trash';
@@ -62,7 +62,7 @@ test('an owner saves, publishes, trashes, restores and deletes a topic for good'
     await deleteForever(page, title);
     await expect(contentRow(page, title)).toHaveCount(0);
   } finally {
-    await removeForGood(page, openTopics, title);
+    await removeDocumentForGood(page, openTopics, title);
   }
 });
 
@@ -90,6 +90,6 @@ test('an editor can restore from Trash but not delete for good', async ({
     ).toHaveCount(0);
   } finally {
     await openOwnerDashboard(qaPostgresOwner());
-    await removeForGood(page, openTopics, title);
+    await removeDocumentForGood(page, openTopics, title);
   }
 });

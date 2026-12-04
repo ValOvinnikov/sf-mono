@@ -2,19 +2,17 @@ import { KEY } from '@platform/constants/keyboard';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect } from '@playwright/test';
 
-import { expectDraftSaved, publishDocument } from './helpers/content-editor';
 import {
-  createPerson,
-  openPeople,
-  PERSON_IMAGE_LABEL,
-} from './helpers/content-sections';
+  expectDraftSaved,
+  fieldByLabel,
+  publishDocument,
+} from './helpers/content-editor';
 import {
   deleteForever,
   openTrash,
-  removeForGood,
+  removeDocumentForGood,
 } from './helpers/content-trash';
 import {
-  altTextField,
   chooseImageInPicker,
   deleteImageButton,
   expectImageChangesSaved,
@@ -30,6 +28,7 @@ import {
   removeImageFromField,
   uploadFixture,
 } from './helpers/media';
+import { createPerson, openPeople, PERSON_IMAGE_LABEL } from './helpers/people';
 import { qaPostgresOwner } from './helpers/qa-env';
 import { test } from './helpers/test';
 
@@ -58,18 +57,18 @@ test('an owner uploads an image, uses it on a person and deletes it once unused'
     await openImage(page, filename);
     await imageDetails(page).getByRole('slider').press(KEY.ARROW_RIGHT);
     await expectImageChangesSaved(page);
-    const mediaAltText = altTextField(imageDetails(page), ALT_TEXT_LABEL);
+    const mediaAltText = fieldByLabel(imageDetails(page), ALT_TEXT_LABEL);
     await mediaAltText.fill(altText);
     await leaveAltTextField(page, mediaAltText);
     await page.reload();
-    await expect(altTextField(imageDetails(page), ALT_TEXT_LABEL)).toHaveValue(
+    await expect(fieldByLabel(imageDetails(page), ALT_TEXT_LABEL)).toHaveValue(
       altText,
     );
 
     await openPeople(page);
     await createPerson(page, personName);
     await chooseImageInPicker(page, PERSON_IMAGE_LABEL, filename);
-    await expect(altTextField(page, FIELD_ALT_TEXT_LABEL)).toHaveValue(altText);
+    await expect(fieldByLabel(page, FIELD_ALT_TEXT_LABEL)).toHaveValue(altText);
     await expectDraftSaved(page);
     await publishDocument(page);
 
@@ -95,7 +94,7 @@ test('an owner uploads an image, uses it on a person and deletes it once unused'
     await openTrash(page);
     await deleteForever(page, filename);
   } finally {
-    await removeForGood(page, openPeople, personName);
+    await removeDocumentForGood(page, openPeople, personName);
     await removeImageForGood(page, filename);
   }
 });
