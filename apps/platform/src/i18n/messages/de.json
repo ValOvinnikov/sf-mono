@@ -3406,6 +3406,11 @@
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
             "summary": "Die Cookies, die deine Website setzt, automatisch ausgefüllt."
+          },
+          "expandableSection": {
+            "name": "Aufklappbarer Abschnitt",
+            "hint": "Verborgen, bis ein Leser ihn öffnet",
+            "summary": "Unbenannter Abschnitt"
           }
         }
       }
@@ -4013,7 +4018,17 @@
       "title": "Cookie-Liste"
     },
     "expandableSection": {
-      "title": "Aufklappbarer Abschnitt"
+      "title": "Aufklappbarer Abschnitt",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Eine kurze Überschrift, die nennt, was der Abschnitt enthält – Leser sehen sie, bevor sie ihn öffnen."
+        },
+        "body": {
+          "label": "Inhalt",
+          "help": "Die Details, die Leser sehen, sobald sie den Abschnitt öffnen."
+        }
+      }
     },
     "table": {
       "title": "Tabelle"

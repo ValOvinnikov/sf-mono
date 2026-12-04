@@ -112,7 +112,10 @@ export const ContentField = ({
         path={path}
         field={valueField}
         value={value}
-        onChange={write ? (value) => write(path, value) : setValue}
+        onChange={(next) => {
+          setValue(next);
+          write?.(path, next);
+        }}
         copy={{
           ...copy,
           hint: fieldHint,
