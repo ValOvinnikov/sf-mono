@@ -5,12 +5,19 @@ import {
 import { RICH_TEXT_TABLE_MAX_COLUMNS } from '@platform/constants/rich-text-table';
 import { ICONS } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import { lazy } from 'react';
 
-import { TableInsertForm } from './table-insert-form';
 import { readTable } from './table-read';
 import { buildTable, columnCountOf } from './table-rows';
 
 const { TABLE } = PORTABLE_TEXT_BLOCK_TYPE;
+
+// Lazy so the registry, which content-path utils import, stays clear of the editor and its server actions.
+const TableInsertForm = lazy(async () => {
+  const { TableInsertForm: Form } = await import('./table-insert-form');
+
+  return { default: Form };
+});
 
 export const tableInsert = {
   type: TABLE,

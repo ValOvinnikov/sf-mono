@@ -5,7 +5,7 @@ import { useRichTextInsertsContext } from '@platform/components/features/content
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { BlockObjectRenderProps } from '@portabletext/editor';
-import { useId, useRef } from 'react';
+import { Suspense, useId, useRef } from 'react';
 
 import { richTextBlockCardVariants } from './rich-text-block-card-variants';
 import { useBlockCard } from './use-block-card';
@@ -66,12 +66,14 @@ export const RichTextBlockCard = ({
             aria-labelledby={kindId}
             className={slots.form()}
           >
-            <Form
-              member={node}
-              path={memberPath}
-              firstFieldId={firstFieldId}
-              onChange={card.update}
-            />
+            <Suspense>
+              <Form
+                member={node}
+                path={memberPath}
+                firstFieldId={firstFieldId}
+                onChange={card.update}
+              />
+            </Suspense>
           </div>
         )}
       </div>
