@@ -1,8 +1,16 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
-import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
+import { MOCK_SIGN_IN_EMAIL } from '@platform/testing/auth/fixtures';
 import {
-  mockPostNewsletterActions,
+  MOCK_POST_ADDRESS,
+  mockPostDocument,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/fixtures';
+import {
+  mockPostNewsletterSetup,
+  mockUnsettledPostNewsletterSetup,
   newsletterLine,
 } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
@@ -10,6 +18,7 @@ import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { ARCHIVED_NOTICE_ID } from '@platform/testing/render-in-settings-form';
 import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { formatDate } from '@platform/utils/format-date/format-date';
+import { formatLocalMoment } from '@platform/utils/format-local-moment/format-local-moment';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import {
   ACTION_OUTCOME,
@@ -17,6 +26,7 @@ import {
   NEWSLETTER_SEND_NOW_REFUSAL,
   NEWSLETTER_SEND_STATUS,
   NEWSLETTER_SKIP_REASON,
+  NEWSLETTER_TEST_SEND_REFUSAL,
   type TNewsletterPostSendStatus,
 } from '@shinefold/config';
 import {
@@ -27,40 +37,56 @@ import {
   MOCK_SEND_DATE,
   mockNewsletterPostSendStatus,
 } from '@shinefold/config/testing/newsletter-post-send-status';
+import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { NewsletterCard, type TPostNewsletterActions } from './newsletter-card';
+import { NewsletterCard, type TPostNewsletterSetup } from './newsletter-card';
 
 const COPY = messages.postNewsletter;
 const SWITCH_NAME = {
   name: messages.contentModel.page_post.fields.sendToSubscribers.label,
 };
 const SEND_EMAILS = { name: COPY.sendEmails };
+const SEND_TEST = { name: COPY.test.send };
 const MOCK_SENT_COUNT = MOCK_RECIPIENTS - 1;
 const MOCK_SEND_OFFER = {
   isOffered: true,
   emailsLeft: MOCK_EMAILS_LEFT,
 } as const;
 
+type TRenderCardOptions = {
+  readOnlyNoticeId?: string;
+  document?: TContentDocument;
+  saveDraft?: TSaveContentDraft;
+  setup?: Partial<TPostNewsletterSetup>;
+};
+
 const renderCard = (
-  status: TNewsletterPostSendStatus,
-  readOnlyNoticeId?: string,
-): TPostNewsletterActions => {
-  const actions = mockPostNewsletterActions(status);
-  renderInContentDocumentForm(<NewsletterCard actions={actions} />, {
-    document: mockPostDocument(),
+  status: TNewsletterPostSendStatus = mockNewsletterPostSendStatus(),
+  {
     readOnlyNoticeId,
+    document = mockPostDocument(),
+    saveDraft,
+    setup: overrides,
+  }: TRenderCardOptions = {},
+): TPostNewsletterSetup => {
+  const setup = mockPostNewsletterSetup(status, overrides);
+  renderInContentDocumentForm(<NewsletterCard setup={setup} />, {
+    document,
+    readOnlyNoticeId,
+    saveDraft,
   });
-  return actions;
+  return setup;
 };
 
 const statusRegion = async () => {
   const card = screen.getByRole('region', { name: COPY.title });
   await waitFor(() => {
-    const status = within(card).getByRole('status');
+    const [status] = within(card).getAllByRole('status');
     expect(status).not.toHaveTextContent(COPY.status.checking);
   });
-  return within(card).getByRole('status');
+  const [status] = within(card).getAllByRole('status');
+  return status ?? card;
 };
 
 const sendDay = () => formatDate(new Date(MOCK_SEND_DATE), LOCALE_ISO_CODES.EN);
@@ -90,7 +116,7 @@ describe(`<${NewsletterCard.name}/>`, () => {
     );
 
     const toggle = await screen.findByRole('switch', SWITCH_NAME);
-    const reason = screen.getByText(COPY.lock.NOT_IN_PLAN);
+    const [reason] = screen.getAllByText(COPY.lock.NOT_IN_PLAN);
     const badge = screen.getByText(messages.growthBadge.label);
     const plans = screen.getByRole('link', { name: COPY.seePlans });
 
@@ -231,11 +257,11 @@ describe(`<${NewsletterCard.name}/>`, () => {
   });
 
   it('says when the status could not be read', async () => {
-    const actions = mockPostNewsletterActions();
+    const actions = mockPostNewsletterSetup();
     vi.mocked(actions.readStatus).mockResolvedValueOnce({
       outcome: ACTION_OUTCOME.SERVER_ERROR,
     });
-    renderInContentDocumentForm(<NewsletterCard actions={actions} />, {
+    renderInContentDocumentForm(<NewsletterCard setup={actions} />, {
       document: mockPostDocument(),
     });
 
@@ -362,7 +388,7 @@ describe(`<${NewsletterCard.name}/>`, () => {
     );
 
     it('is not offered on an archived site', async () => {
-      renderCard(offered(), ARCHIVED_NOTICE_ID);
+      renderCard(offered(), { readOnlyNoticeId: ARCHIVED_NOTICE_ID });
 
       await statusRegion();
       const button = screen.queryByRole('button', SEND_EMAILS);
@@ -371,8 +397,127 @@ describe(`<${NewsletterCard.name}/>`, () => {
     });
   });
 
+  describe('Send a test to me', () => {
+    let user: UserEvent;
+
+    beforeEach(() => {
+      user = userEvent.setup();
+    });
+
+    const ADDRESSED = {
+      document: mockPostDocument({ [POST_FIELD.SLUG]: MOCK_POST_ADDRESS }),
+    };
+
+    it('saves a pending edit, then emails the test and says where it went', async () => {
+      const saveDraft = mockSaveContentDraft();
+      const { sendTest } = renderCard(undefined, { ...ADDRESSED, saveDraft });
+
+      const toggle = await screen.findByRole('switch', SWITCH_NAME);
+      await user.click(toggle);
+      const button = screen.getByRole('button', SEND_TEST);
+      await user.click(button);
+      const toast = await screen.findByText(
+        newsletterLine('test.sentToast', { email: MOCK_SIGN_IN_EMAIL }),
+      );
+
+      expect(toast).toBeVisible();
+      expect(saveDraft).toHaveBeenCalledWith(
+        expect.objectContaining({
+          document: expect.objectContaining({
+            [POST_FIELD.SEND_TO_SUBSCRIBERS]: true,
+          }),
+        }),
+      );
+      expect(vi.mocked(saveDraft).mock.invocationCallOrder[0]).toBeLessThan(
+        vi.mocked(sendTest).mock.invocationCallOrder[0] ?? 0,
+      );
+    });
+
+    it.each([
+      {
+        refusal: 'the most tests',
+        result: {
+          outcome: ACTION_OUTCOME.REFUSED,
+          reason: NEWSLETTER_TEST_SEND_REFUSAL.RATE_LIMITED,
+          retryAt: MOCK_SEND_DATE,
+        },
+        message: () =>
+          newsletterLine('test.rateLimitedToast', {
+            time: formatLocalMoment(
+              new Date(MOCK_SEND_DATE),
+              new Date(),
+              LOCALE_ISO_CODES.EN,
+            ).text,
+          }),
+      },
+      {
+        refusal: 'a failed send',
+        result: {
+          outcome: ACTION_OUTCOME.REFUSED,
+          reason: NEWSLETTER_TEST_SEND_REFUSAL.SEND_FAILED,
+        },
+        message: () => COPY.test.failedToast,
+      },
+    ] as const)(
+      'says what happened after $refusal',
+      async ({ result, message }) => {
+        const { sendTest } = renderCard(undefined, ADDRESSED);
+        vi.mocked(sendTest).mockResolvedValueOnce(result);
+
+        const button = await screen.findByRole('button', SEND_TEST);
+        await user.click(button);
+        const toast = await screen.findByText(message());
+
+        expect(toast).toBeVisible();
+      },
+    );
+
+    it('is locked until the post has an address', async () => {
+      const { sendTest } = renderCard(mockNewsletterPostSendStatus());
+
+      const button = await screen.findByRole('button', {
+        ...SEND_TEST,
+        description: COPY.test.needsTitleAndAddress,
+      });
+      await user.click(button);
+
+      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(sendTest).not.toHaveBeenCalled();
+    });
+
+    it('is locked behind Growth on a plan without Newsletter, before the status is read', async () => {
+      renderCard(undefined, {
+        ...ADDRESSED,
+        setup: {
+          readStatus: mockUnsettledPostNewsletterSetup().readStatus,
+          isNewsletterInPlan: false,
+        },
+      });
+
+      const button = await screen.findByRole('button', {
+        ...SEND_TEST,
+        description: COPY.lock.NOT_IN_PLAN,
+      });
+
+      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+    });
+
+    it('is hidden on an archived site', async () => {
+      renderCard(mockNewsletterPostSendStatus(), {
+        readOnlyNoticeId: ARCHIVED_NOTICE_ID,
+      });
+
+      await statusRegion();
+      const button = screen.queryByRole('button', SEND_TEST);
+
+      expect(button).not.toBeInTheDocument();
+    });
+  });
+
   it('keeps the switch from changing on an archived site', async () => {
-    renderCard(mockNewsletterPostSendStatus(), ARCHIVED_NOTICE_ID);
+    renderCard(mockNewsletterPostSendStatus(), {
+      readOnlyNoticeId: ARCHIVED_NOTICE_ID,
+    });
 
     const toggle = await screen.findByRole('switch', SWITCH_NAME);
 

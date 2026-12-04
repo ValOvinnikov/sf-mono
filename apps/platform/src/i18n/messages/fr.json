@@ -6852,7 +6852,15 @@
     "confirmTitle": "Envoyer cet article à {count, plural, one {# abonné} other {# abonnés}} ?",
     "confirmBody": "Cela utilise {count, number} des {left, number} e-mails restants ce mois-ci. Il est envoyé une seule fois et ne peut pas être renvoyé.",
     "startedToast": "Envoi à {count, plural, one {# abonné} other {# abonnés}}.",
-    "refusedToast": "Cet article ne peut pas être envoyé pour le moment."
+    "refusedToast": "Cet article ne peut pas être envoyé pour le moment.",
+    "test": {
+      "send": "M’envoyer un test",
+      "sending": "Envoi…",
+      "needsTitleAndAddress": "Donnez d’abord un titre et une adresse à l’article.",
+      "sentToast": "Test envoyé à {email} — vous seul l’avez reçu.",
+      "rateLimitedToast": "Vous avez envoyé le maximum de tests pour l’instant. Réessayez à {time}.",
+      "failedToast": "Le test n’a pas pu être envoyé. Réessayez dans une minute."
+    }
   },
   "inPlaceDocument": {
     "loading": "Ouverture…",

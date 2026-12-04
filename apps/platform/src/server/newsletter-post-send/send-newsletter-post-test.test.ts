@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import nl from '@platform/i18n/messages/nl.json';
 import {
   mockEmailConfig,
@@ -16,15 +17,15 @@ import {
   NEWSLETTER_TEST_SEND_REFUSAL,
   SITE_MESSAGES_BY_LOCALE,
 } from '@shinefold/config';
-import { EMAIL_ACCOUNT } from '@shinefold/config/constants';
+import { EMAIL_ACCOUNT, RICH_TEXT_LIST } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { sendEmail } from '@shinefold/email';
 
 import {
   newsletterPostTestSendSchema,
-  sendNewsletterPostTest,
-  type TNewsletterPostTestSend,
-} from './send-newsletter-post-test';
+  type TNewsletterPostTestFields,
+} from './newsletter-post-test-schema';
+import { sendNewsletterPostTest } from './send-newsletter-post-test';
 
 vi.mock('@shinefold/email');
 vi.mock('@platform/utils/env/env');
@@ -49,7 +50,7 @@ const MOCK_TAKEAWAY = faker.lorem.sentence();
 const MOCK_TAKEAWAY_BLOCK = {
   _type: 'block',
   _key: faker.string.alphanumeric(6),
-  listItem: 'bullet',
+  listItem: RICH_TEXT_LIST.BULLET,
   markDefs: [],
   children: [
     {
@@ -60,14 +61,16 @@ const MOCK_TAKEAWAY_BLOCK = {
   ],
 };
 
-const MOCK_POST: TNewsletterPostTestSend = newsletterPostTestSendSchema.parse({
-  projectId: MOCK_STUDIO_PROJECT_ID,
-  title: faker.lorem.sentence(),
-  excerpt: faker.lorem.paragraph(),
-  takeaways: [MOCK_TAKEAWAY_BLOCK],
-  slug: faker.lorem.slug(),
-  locale: LOCALE_ISO_CODES.NL,
-});
+const MOCK_POST: TNewsletterPostTestFields = newsletterPostTestSendSchema.parse(
+  {
+    projectId: MOCK_STUDIO_PROJECT_ID,
+    title: faker.lorem.sentence(),
+    excerpt: faker.lorem.paragraph(),
+    takeaways: [MOCK_TAKEAWAY_BLOCK],
+    slug: faker.lorem.slug(),
+    locale: LOCALE_ISO_CODES.NL,
+  },
+);
 
 const incrementTestEmailSendCount = vi.mocked(
   queries.testEmailSendCounters.incrementTestEmailSendCount,
@@ -152,7 +155,7 @@ describe('newsletterPostTestSendSchema', () => {
     { name: 'an unknown locale', fields: { locale: 'PT' } },
     {
       name: 'a takeaway that is not a block',
-      fields: { takeaways: [{ _type: 'image' }] },
+      fields: { takeaways: [{ _type: SANITY_BUILT_IN_TYPE.IMAGE }] },
     },
     {
       name: 'a takeaway with mark definitions',

@@ -12,7 +12,7 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
+import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
@@ -34,5 +34,5 @@ export const mockPostEditorViewProps = (): TPostEditorViewProps => ({
     preview: MOCK_POST_PREVIEW_HREF,
   },
   summary: mockPostSummarySetup(),
-  newsletter: mockUnsettledPostNewsletterActions(),
+  newsletter: mockUnsettledPostNewsletterSetup(),
 });

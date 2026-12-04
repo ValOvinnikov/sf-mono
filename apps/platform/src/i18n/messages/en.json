@@ -6852,7 +6852,15 @@
     "confirmTitle": "Email this post to {count, plural, one {# subscriber} other {# subscribers}}?",
     "confirmBody": "This uses {count, number} of the {left, number} emails left this month. It sends once and can’t be sent again.",
     "startedToast": "Sending to {count, plural, one {# subscriber} other {# subscribers}}.",
-    "refusedToast": "This post can’t be sent right now."
+    "refusedToast": "This post can’t be sent right now.",
+    "test": {
+      "send": "Send a test to me",
+      "sending": "Sending…",
+      "needsTitleAndAddress": "Give the post a title and an address first.",
+      "sentToast": "Test sent to {email} — only you got it.",
+      "rateLimitedToast": "You've sent the most tests for now. Try again at {time}.",
+      "failedToast": "The test couldn't be sent. Try again in a minute."
+    }
   },
   "inPlaceDocument": {
     "loading": "Opening…",

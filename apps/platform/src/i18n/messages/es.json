@@ -6852,7 +6852,15 @@
     "confirmTitle": "¿Enviar esta entrada a {count, plural, one {# suscriptor} other {# suscriptores}}?",
     "confirmBody": "Esto usa {count, number} de los {left, number} correos que quedan este mes. Se envía una vez y no se puede volver a enviar.",
     "startedToast": "Enviando a {count, plural, one {# suscriptor} other {# suscriptores}}.",
-    "refusedToast": "Esta entrada no se puede enviar ahora."
+    "refusedToast": "Esta entrada no se puede enviar ahora.",
+    "test": {
+      "send": "Enviarme una prueba",
+      "sending": "Enviando…",
+      "needsTitleAndAddress": "Primero ponle a la entrada un título y una dirección.",
+      "sentToast": "Prueba enviada a {email}: solo la has recibido tú.",
+      "rateLimitedToast": "Has enviado el máximo de pruebas por ahora. Vuelve a intentarlo a las {time}.",
+      "failedToast": "No se ha podido enviar la prueba. Vuelve a intentarlo en un minuto."
+    }
   },
   "inPlaceDocument": {
     "loading": "Abriendo…",
