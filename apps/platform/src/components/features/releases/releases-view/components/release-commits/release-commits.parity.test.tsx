@@ -7,6 +7,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import {
+  cellWith,
   isScrolledSideways,
   rowWithText,
 } from '@platform/testing/parity/table-row';
@@ -21,7 +22,11 @@ import { ReleaseCommits } from './release-commits';
 faker.seed(8735);
 
 const MOCK_LONG_MESSAGE = `feat(platform-app): ${faker.lorem.sentence(24)}`;
-const MOCK_COMMIT = mockComparedCommit({ message: MOCK_LONG_MESSAGE });
+const MOCK_AUTHOR = faker.person.fullName();
+const MOCK_COMMIT = mockComparedCommit({
+  message: MOCK_LONG_MESSAGE,
+  authorName: MOCK_AUTHOR,
+});
 const MOCK_REGION = makeEnTranslator('releaseCommits')('ariaLabel', {
   tag: MOCK_RELEASE_LAST_TAG,
 });
@@ -40,12 +45,8 @@ const boxesOfRow = () => {
   const row = rowWithText(MOCK_LONG_MESSAGE);
   return {
     row: boxOf(row),
-    message: boxOf(
-      row.getByRole('cell').filter({ hasText: MOCK_LONG_MESSAGE }),
-    ),
-    author: boxOf(
-      row.getByRole('cell').filter({ hasText: MOCK_COMMIT.authorName }),
-    ),
+    message: cellWith(MOCK_LONG_MESSAGE, MOCK_LONG_MESSAGE),
+    author: cellWith(MOCK_LONG_MESSAGE, MOCK_AUTHOR),
     date: boxOf(row.getByRole('time')),
   };
 };

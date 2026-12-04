@@ -3,7 +3,10 @@ import {
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { MOCK_AMOUNT_PAID_TEXT } from '@platform/testing/billing/fixtures';
-import { MOCK_BILLING_INVOICE } from '@platform/testing/billing/overview';
+import {
+  MOCK_BILLING_INVOICE,
+  MOCK_INVOICE_DATE_TEXT,
+} from '@platform/testing/billing/overview';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -18,7 +21,6 @@ import { InvoicesTable } from './invoices-table';
 const t = makeEnTranslator('billingPage');
 const MOCK_INVOICES_TITLE = t('invoicesTitle');
 const MOCK_PAID = t(`invoiceStatus.${MOCK_BILLING_INVOICE.status}`);
-const MOCK_DATE = 'Oct 2, 2026';
 
 const renderInvoices = (device: TPreviewDevice) =>
   renderScreen(<InvoicesTable invoices={[MOCK_BILLING_INVOICE]} />, device);
@@ -34,7 +36,9 @@ const boxesOfRow = () => {
       }),
     ),
     status: boxOf(row.getByText(MOCK_PAID, { exact: true })),
-    view: boxOf(row.getByRole('link', { name: new RegExp(MOCK_DATE) })),
+    view: boxOf(
+      row.getByRole('link', { name: new RegExp(MOCK_INVOICE_DATE_TEXT) }),
+    ),
   };
 };
 

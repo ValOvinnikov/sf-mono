@@ -4,9 +4,14 @@ import {
 } from '@platform/constants/preview';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { MIN_PHONE_CONTROL_HEIGHT_PX } from '@platform/testing/parity/control-heights';
-import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
+import {
+  boxOf,
+  boxOfButton,
+  isOnOneLine,
+} from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import {
+  cellWith,
   isScrolledSideways,
   rowWithText,
 } from '@platform/testing/parity/table-row';
@@ -43,11 +48,6 @@ const renderAdmins = (device: TPreviewDevice) =>
     />,
     device,
   );
-
-const cellWith = (rowText: string, text: string) =>
-  boxOf(rowWithText(rowText).getByRole('cell').filter({ hasText: text }));
-
-const boxOfButton = (name: string) => boxOf(page.getByRole('button', { name }));
 
 const boxesOfAdmin = () => ({
   name: cellWith(MOCK_LISTED_ADMIN_NAME, MOCK_LISTED_ADMIN_NAME),

@@ -23,6 +23,8 @@ export const MOCK_STRIPE_AMOUNT: TStripeAmount = {
   currency: MOCK_STRIPE_CURRENCY,
 };
 
+export const MOCK_INVOICE_DATE_TEXT = 'Oct 2, 2026';
+
 export const MOCK_BILLING_INVOICE: TBillingInvoice = {
   id: MOCK_STRIPE_INVOICE_ID,
   issuedAt: new Date('2026-10-02T00:00:00.000Z'),

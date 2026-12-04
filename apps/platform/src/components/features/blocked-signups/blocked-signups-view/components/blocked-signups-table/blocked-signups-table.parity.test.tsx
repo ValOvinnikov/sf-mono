@@ -13,6 +13,7 @@ import { MIN_PHONE_CONTROL_HEIGHT_PX } from '@platform/testing/parity/control-he
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import {
+  cellWith,
   isScrolledSideways,
   rowWithText,
 } from '@platform/testing/parity/table-row';
@@ -50,9 +51,7 @@ const boxesOfRow = () => {
     row: boxOf(row),
     value: boxOf(row.getByText(MOCK_LONG_VALUE, { exact: true })),
     reason: boxOf(row.getByText(MOCK_LONG_REASON, { exact: true })),
-    addedBy: boxOf(
-      row.getByRole('cell').filter({ hasText: MOCK_BLOCK_AUTHOR_EMAIL }),
-    ),
+    addedBy: cellWith(MOCK_LONG_VALUE, MOCK_BLOCK_AUTHOR_EMAIL),
     remove: boxOf(page.getByRole('button', { name: MOCK_REMOVE })),
   };
 };

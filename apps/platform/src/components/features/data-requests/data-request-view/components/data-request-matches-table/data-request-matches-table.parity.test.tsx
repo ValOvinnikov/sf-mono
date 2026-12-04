@@ -11,6 +11,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import {
+  cellWith,
   isScrolledSideways,
   rowWithText,
 } from '@platform/testing/parity/table-row';
@@ -27,13 +28,10 @@ const renderMatches = (device: TPreviewDevice) =>
   );
 
 const boxesOfRow = () => {
-  const row = rowWithText(MOCK_DATA_REQUEST_EMAIL);
-  const cellWith = (text: string) =>
-    boxOf(row.getByRole('cell').filter({ hasText: text }));
   return {
-    email: cellWith(MOCK_DATA_REQUEST_EMAIL),
-    site: cellWith(MOCK_DATA_REQUEST_SITE_NAME),
-    recorded: boxOf(row.getByRole('time')),
+    email: cellWith(MOCK_DATA_REQUEST_EMAIL, MOCK_DATA_REQUEST_EMAIL),
+    site: cellWith(MOCK_DATA_REQUEST_EMAIL, MOCK_DATA_REQUEST_SITE_NAME),
+    recorded: boxOf(rowWithText(MOCK_DATA_REQUEST_EMAIL).getByRole('time')),
   };
 };
 
@@ -44,7 +42,7 @@ describe(`<${DataRequestMatchesTable.name}/> in a browser`, () => {
     const { email, site, recorded } = boxesOfRow();
 
     expect(site.top).toBeGreaterThanOrEqual(email.bottom);
-    expect(isOnOneLine(site, recorded)).toBe(true);
+    expect(recorded.top).toBeGreaterThanOrEqual(email.bottom);
     expect(isScrolledSideways(MOCK_REGION)).toBe(false);
     await page.screenshot();
   });

@@ -11,6 +11,7 @@ import {
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import {
+  cellWith,
   isScrolledSideways,
   rowWithText,
 } from '@platform/testing/parity/table-row';
@@ -53,7 +54,7 @@ const boxesOfRow = () => {
   return {
     row: boxOf(row),
     site: boxOf(row.getByRole('link', { name: MOCK_TENANT_NAME })),
-    source: boxOf(row.getByRole('cell').filter({ hasText: MOCK_SOURCE })),
+    source: cellWith(MOCK_TENANT_NAME, MOCK_SOURCE),
     lastSeen: boxOf(row.getByRole('time')),
     viewRun: boxOf(row.getByRole('link', { name: MOCK_VIEW_RUN })),
   };
