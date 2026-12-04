@@ -5,7 +5,7 @@ import {
   NAVIGATION_DOCUMENT_ID,
 } from '@platform/constants/content-editor';
 
-import { sharedLinkChangesCheck } from './publish-set/find-shared-link-changes';
+import { sharedLinkChangesCheck } from './publish-set/find-shared-changes';
 import type {
   TPublishSetInput,
   TPublishSetResult,

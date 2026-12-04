@@ -31,8 +31,7 @@ type TListRowRemove = {
 type TListRowProps = IWithChildren & {
   member: TListRowMember;
   position: { index: number; total: number };
-  isOpen: boolean;
-  onOpenChange: (isOpen: boolean) => void;
+  disclosure: { isOpen: boolean; onOpenChange: (isOpen: boolean) => void };
   remove: TListRowRemove;
   isReadOnly: boolean;
   isPanelKeptMounted?: boolean;
@@ -50,8 +49,7 @@ export const ListRow = ({
     detailIcon,
   },
   position,
-  isOpen,
-  onOpenChange,
+  disclosure: { isOpen, onOpenChange },
   remove: { label: removeLabel, onRemove },
   isReadOnly,
   isPanelKeptMounted,

@@ -1,6 +1,7 @@
+import type { TContentSection } from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
-  SINGLETON_CONTENT_SECTIONS,
+  SINGLETON_EDITORS,
   type TContentSectionEditor,
   type TEditableContentSection,
   type TSingletonContentSection,
@@ -17,7 +18,7 @@ export const isEditableContentSection = (
 export const isSingletonContentSection = (
   section: string,
 ): section is TSingletonContentSection =>
-  isOneOf(SINGLETON_CONTENT_SECTIONS, section);
+  isOneOf(keys(SINGLETON_EDITORS), section);
 
 export const isContentDocumentSection = (
   section: string,
@@ -37,4 +38,13 @@ export const inPlaceTypesOf = (
   const editor: TContentSectionEditor = CONTENT_SECTION_EDITORS[section];
 
   return editor.inPlaceTypes ?? [];
+};
+
+export const backListSection = (
+  section: TEditableContentSection,
+): TMaybeUndefined<TContentSection> => {
+  if (!isSingletonContentSection(section)) return section;
+  const { listSection } = SINGLETON_EDITORS[section];
+
+  return listSection === section ? undefined : listSection;
 };

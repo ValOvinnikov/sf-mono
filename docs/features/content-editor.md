@@ -973,7 +973,7 @@ publishes a document together with others can pass its own.
 
 The Navigation section (`CONTENT_SECTION.NAVIGATION`) opens the site's one
 `settings_navigation` document directly, like Site details
-(`SINGLETON_CONTENT_SECTIONS`); it has no list and no back link. Its editor is
+(`SINGLETON_EDITORS`); it has no list and no back link. Its editor is
 `NavigationEditorPage` → `NavigationEditorView`, titled "Menu", with the home
 page in the preview pane, and three cards:
 
@@ -984,12 +984,13 @@ page in the preview pane, and three cards:
   a link whose page was deleted or trashed shows "The page it pointed to was
   deleted" with "Fix". Opening an item shows its `link` document's own form in
   place (`InPlaceDocument`), then "Under it" with its sub-items as a nested
-  list and "+ Add an item under {label}". "+ Add a menu item" creates a new
-  `link` draft (`createLinkAction`) and adds a plain `linkRef` to it; an item
+  list named "Under {title}" and "+ Add an item under {label}". "+ Add a menu
+  item" creates a new `link` draft (`createLinkAction`) and adds a plain
+  `linkRef` to it, or shows the create-failure toast; an item
   that gains a sub-item becomes a `linkRefWithSubItems` with the same `_key`,
   and turns back into a `linkRef` when its last sub-item goes, since
   `subItems` holds at least one. Removing an item saves the open link forms
-  first (`useSavePendingDrafts`).
+  first (`useOpenListRows`, shared with module sections).
 - **Brand line:** the tagline's lines as a sortable list ("+ Add a line"),
   noted "Shown beside your logo, one at a time.", and its separator.
 - **Header:** the header action, edited in place like a menu item, and "Show

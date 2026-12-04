@@ -1,5 +1,6 @@
 'use client';
 
+import { MENU_ENTRY_LIST_SHAPE } from '@platform/constants/menu-items';
 import {
   HEADER_ACTION_FIELD,
   MENU_LINK_FIELD,
@@ -21,13 +22,11 @@ export const HeaderActionField = () => {
   return (
     <MenuEntryList
       path={PATH}
-      label={t('headerAction')}
-      addLabel={t('addHeaderAction')}
+      shape={MENU_ENTRY_LIST_SHAPE.SINGLE}
+      copy={{ label: t('headerAction'), addLabel: t('addHeaderAction') }}
       members={toHeaderActionEntries(value)}
       onChange={([member]) => setValue(member?.[MENU_LINK_FIELD])}
       revealPath={revealPath}
-      isNestable={false}
-      isSingle={true}
       isReadOnly={isReadOnly}
     />
   );

@@ -102,6 +102,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/account-menu",
         "file": "apps/platform/src/constants/account-menu.ts"
+      },
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.MENU",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
       }
     ],
     "SUCCESS": [
@@ -13906,6 +13912,54 @@
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "SITE_PAGE": [
+      {
+        "ref": "MENU_LINK_DESTINATION.SITE_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "WEB_ADDRESS": [
+      {
+        "ref": "MENU_LINK_DESTINATION.WEB_ADDRESS",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "DELETED_PAGE": [
+      {
+        "ref": "MENU_LINK_DESTINATION.DELETED_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "NOT_SET": [
+      {
+        "ref": "MENU_LINK_DESTINATION.NOT_SET",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "SUB_ITEMS": [
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.SUB_ITEMS",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "SINGLE": [
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.SINGLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
       }
     ],
     "DESKTOP": [

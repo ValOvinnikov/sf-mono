@@ -1,6 +1,7 @@
 'use client';
 
 import { Text } from '@platform/components/shared/text';
+import { MENU_ENTRY_LIST_SHAPE } from '@platform/constants/menu-items';
 import { MENU_ITEMS_FIELD } from '@platform/utils/menu-items/menu-items';
 import { readReferenceMembers } from '@platform/utils/reference-value/reference-value';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -23,12 +24,11 @@ export const MenuItemsField = () => {
       {!hasLength(members) && <Text variant="meta">{t('empty')}</Text>}
       <MenuEntryList
         path={PATH}
-        label={t('menu')}
-        addLabel={t('addMenuItem')}
+        shape={MENU_ENTRY_LIST_SHAPE.MENU}
+        copy={{ label: t('menu'), addLabel: t('addMenuItem') }}
         members={members}
         onChange={setValue}
         revealPath={revealPath}
-        isNestable={true}
         isReadOnly={isReadOnly}
       />
     </>

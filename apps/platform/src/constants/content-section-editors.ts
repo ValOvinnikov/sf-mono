@@ -79,14 +79,6 @@ export const CONTENT_SECTION_EDITORS = {
 
 export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
 
-export const SINGLETON_CONTENT_SECTIONS = [
-  CONTENT_SECTION.SITE_DETAILS,
-  CONTENT_SECTION.NAVIGATION,
-] as const satisfies readonly TEditableContentSection[];
-
-export type TSingletonContentSection =
-  (typeof SINGLETON_CONTENT_SECTIONS)[number];
-
 export const SINGLETON_EDITORS = {
   [CONTENT_SECTION.SITE_DETAILS]: {
     documentId: SITE_DETAILS_DOCUMENT_ID,
@@ -98,14 +90,18 @@ export const SINGLETON_EDITORS = {
     listSection: CONTENT_SECTION.NAVIGATION,
     previewDocumentId: NAVIGATION_PREVIEW_DOCUMENT_ID,
   },
-} as const satisfies Record<
-  TSingletonContentSection,
-  {
-    documentId: string;
-    listSection: TContentSection;
-    previewDocumentId: string;
-  }
+} as const satisfies Partial<
+  Record<
+    TEditableContentSection,
+    {
+      documentId: string;
+      listSection: TContentSection;
+      previewDocumentId: string;
+    }
+  >
 >;
+
+export type TSingletonContentSection = keyof typeof SINGLETON_EDITORS;
 
 export const CONTENT_EDITOR_TYPES = flatMap(
   values(CONTENT_SECTION_EDITORS),

@@ -7,6 +7,7 @@ import {
   mockMenuItemWithSubItems,
 } from '@platform/testing/content-editor/navigation-fixtures';
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
+import { LINK_LABEL_FIELD } from '@platform/utils/link-document-type/link-document-type';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 
 import {
@@ -20,8 +21,6 @@ import {
   toHeaderActionEntries,
   withSubItems,
 } from './menu-items';
-
-const MOCK_REVEALED_FIELD = 'label';
 
 describe(readMenuItems, () => {
   it('reads sub-items only from an item that can hold them', () => {
@@ -85,21 +84,24 @@ describe(toHeaderActionEntries, () => {
 });
 
 describe(splitMenuEntryReveal, () => {
-  it('sends a path inside the link to the link form', () => {
-    expect(
-      splitMenuEntryReveal([MENU_LINK_FIELD, MOCK_REVEALED_FIELD]),
-    ).toEqual({ link: [MOCK_REVEALED_FIELD], subItems: undefined });
-  });
-
-  it('sends a path inside the linked document to the link form as is', () => {
-    expect(splitMenuEntryReveal([MOCK_REVEALED_FIELD])).toEqual({
-      link: [MOCK_REVEALED_FIELD],
+  it.each([
+    {
+      name: 'sends a path inside the link to the link form',
+      path: [MENU_LINK_FIELD, LINK_LABEL_FIELD],
+    },
+    {
+      name: 'sends a path inside the linked document to the link form as is',
+      path: [LINK_LABEL_FIELD],
+    },
+  ])('$name', ({ path }) => {
+    expect(splitMenuEntryReveal(path)).toEqual({
+      link: [LINK_LABEL_FIELD],
       subItems: undefined,
     });
   });
 
   it('sends a sub-item path to the list under the item', () => {
-    const subItemPath = [{ _key: MOCK_SUB_ITEM_KEY }, MOCK_REVEALED_FIELD];
+    const subItemPath = [{ _key: MOCK_SUB_ITEM_KEY }, LINK_LABEL_FIELD];
 
     expect(splitMenuEntryReveal([SUB_ITEMS_FIELD, ...subItemPath])).toEqual({
       link: undefined,

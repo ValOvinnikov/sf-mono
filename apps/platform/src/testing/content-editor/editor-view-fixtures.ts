@@ -107,6 +107,7 @@ export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
   },
   archivedAt: undefined,
   links: {
+    list: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
     back: {
       href: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
       label: messages.contentEditor.sections.links.name,

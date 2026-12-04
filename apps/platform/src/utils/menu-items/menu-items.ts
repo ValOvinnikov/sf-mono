@@ -1,7 +1,7 @@
-import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import {
   readReferenceId,
   readReferenceMembers,
+  toReference,
 } from '@platform/utils/reference-value/reference-value';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import type {
@@ -58,15 +58,10 @@ export const readMenuItems = (value: unknown): TMenuItem[] =>
     ];
   });
 
-const toLinkReference = (linkId: string): TContentValue => ({
-  _type: SANITY_BUILT_IN_TYPE.REFERENCE,
-  _ref: linkId,
-});
-
 export const toMenuEntryValue = (linkId: string): TContentValue => ({
   _key: crypto.randomUUID(),
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-  [MENU_LINK_FIELD]: toLinkReference(linkId),
+  [MENU_LINK_FIELD]: toReference(linkId),
 });
 
 export const withSubItems = (

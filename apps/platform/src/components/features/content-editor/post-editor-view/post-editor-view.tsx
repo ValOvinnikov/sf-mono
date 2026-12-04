@@ -67,10 +67,12 @@ export const PostEditorView = ({
       actions={postActions}
       setup={setup}
       readOnlyNoticeId={archivedAt && archivedNoticeId}
-      listHref={links.back.href}
+      listHref={links.list}
     >
       <PageStack className={postEditorViewVariants()}>
-        <BackLink href={links.back.href}>{links.back.label}</BackLink>
+        {links.back && (
+          <BackLink href={links.back.href}>{links.back.label}</BackLink>
+        )}
         <PostEditorHeader links={links} actions={postActions} />
         <KeptLanguageNotice />
         {archivedAt && (

@@ -5,9 +5,8 @@ import {
 import { NavigationEditorView } from '@platform/components/features/content-editor/navigation-editor-view';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { createLinkAction } from '@platform/server/content/create-link-action';
-import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { publishNavigationAction } from '@platform/server/content/publish-navigation-action';
-import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { bindInPlaceDocumentActions } from '@platform/server/content-editor/bind-in-place-document-actions';
 import { loadMenuLinks } from '@platform/server/content-editor/load-menu-links';
 import { loadSiteColorMode } from '@platform/server/content-editor/load-site-color-mode';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -31,7 +30,6 @@ export const NavigationEditorPage = async ({
     <ContentEditorView
       {...viewProps}
       hasPreviewPane={true}
-      hasBackLink={false}
       actions={{
         ...viewProps.actions,
         publishSet: { publish: publishNavigationAction.bind(null, id) },
@@ -40,18 +38,10 @@ export const NavigationEditorPage = async ({
       <NavigationEditorView
         menuLinks={menuLinks}
         createLink={createLinkAction.bind(null, id)}
-        inPlaceActions={{
-          loadDocument: loadContentDocumentAction.bind(
-            null,
-            id,
-            CONTENT_SECTION.NAVIGATION,
-          ),
-          saveDraft: saveContentDraftAction.bind(
-            null,
-            id,
-            CONTENT_SECTION.NAVIGATION,
-          ),
-        }}
+        inPlaceActions={bindInPlaceDocumentActions(
+          id,
+          CONTENT_SECTION.NAVIGATION,
+        )}
         siteColorMode={siteColorMode}
       />
     </ContentEditorView>

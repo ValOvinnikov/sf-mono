@@ -7182,6 +7182,7 @@
     "empty": "Noch keine Menüeinträge.",
     "addMenuItem": "Menüeintrag hinzufügen",
     "underIt": "Darunter",
+    "underItem": "Unter {title}",
     "itemsUnder": "{count, plural, one {# Eintrag darunter} other {# Einträge darunter}}",
     "goesToPage": "Seite · {title}",
     "webAddress": "Webadresse",

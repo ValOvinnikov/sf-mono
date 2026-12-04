@@ -7182,6 +7182,7 @@
     "empty": "No menu items yet.",
     "addMenuItem": "Add a menu item",
     "underIt": "Under it",
+    "underItem": "Under {title}",
     "itemsUnder": "{count, plural, one {# item under it} other {# items under it}}",
     "goesToPage": "Page · {title}",
     "webAddress": "Web address",

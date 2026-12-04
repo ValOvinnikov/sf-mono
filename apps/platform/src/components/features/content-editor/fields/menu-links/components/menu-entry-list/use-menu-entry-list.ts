@@ -1,5 +1,5 @@
 import { arrayMove } from '@dnd-kit/sortable';
-import { useSavePendingDrafts } from '@platform/components/features/content-editor/fields/in-place-document';
+import { useOpenListRows } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { isMemberSegment } from '@platform/utils/content-path/content-path';
 import {
   splitMenuEntryReveal,
@@ -31,31 +31,24 @@ export const useMenuEntryList = ({
   isSingle,
 }: TMenuEntryListState) => {
   const { createLink } = useMenuLinks();
-  const savePendingDrafts = useSavePendingDrafts();
-  const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
-  const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
+  const rows = useOpenListRows();
   const [handledReveal, setHandledReveal] =
     useState<TMaybeUndefined<TContentPath>>();
   const [revealed, setRevealed] = useState<TMaybeUndefined<TRevealedEntry>>();
-
-  const open = (key: TMaybeUndefined<string>) => {
-    setOpenKey(key);
-    if (key && !openedKeys.includes(key)) setOpenedKeys([...openedKeys, key]);
-  };
 
   if (revealPath !== handledReveal) {
     setHandledReveal(revealPath);
     const [member, ...inner] = revealPath ?? [];
     if (member && isMemberSegment(member)) {
-      open(member._key);
+      rows.open(member._key);
       setRevealed({ key: member._key, path: inner });
     }
   }
 
   return {
-    openKey,
-    openedKeys,
-    open,
+    openKey: rows.openKey,
+    hasOpened: rows.hasOpened,
+    open: rows.open,
     revealOf: (key: string) =>
       revealed?.key === key ? splitMenuEntryReveal(revealed.path) : undefined,
     move: (from: number, to: number) =>
@@ -65,13 +58,12 @@ export const useMenuEntryList = ({
       if (!linkId) return;
       const member = toMenuEntryValue(linkId);
       onChange([...members, member]);
-      if (!isSingle) open(String(member._key));
+      if (!isSingle) rows.open(String(member._key));
     },
-    remove: async (key: string) => {
-      if (!(await savePendingDrafts())) return;
-      if (openKey === key) open(undefined);
-      onChange(members.filter((member) => member._key !== key));
-    },
+    remove: (key: string) =>
+      rows.removeAfterSaving(key, () =>
+        onChange(members.filter((member) => member._key !== key)),
+      ),
     changeSubItems: (key: string, subItems: TContentValue[]) =>
       onChange(
         members.map((member) =>

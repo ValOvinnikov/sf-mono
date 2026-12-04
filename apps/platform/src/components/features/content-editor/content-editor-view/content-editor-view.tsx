@@ -37,7 +37,8 @@ import { useId } from 'react';
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
 type TContentEditorLinks = {
-  back: { href: string; label: string };
+  list: string;
+  back?: { href: string; label: string };
   preview: string;
 };
 
@@ -52,7 +53,6 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
-  hasBackLink?: boolean;
 };
 
 export const ContentEditorView = ({
@@ -60,12 +60,8 @@ export const ContentEditorView = ({
   actions,
   setup,
   archivedAt,
-  links: {
-    back: { href: listHref, label: backLabel },
-    preview,
-  },
+  links: { list: listHref, back, preview },
   hasPreviewPane = false,
-  hasBackLink = true,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
@@ -92,7 +88,7 @@ export const ContentEditorView = ({
     >
       <PublishSetContext value={actions.publishSet}>
         <PageStack className={root()}>
-          {hasBackLink && <BackLink href={listHref}>{backLabel}</BackLink>}
+          {back && <BackLink href={back.href}>{back.label}</BackLink>}
           <PageHeader
             title={<DocumentTitle listHref={listHref} />}
             badges={<DocumentStatusBadge />}

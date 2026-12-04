@@ -27,6 +27,7 @@ export const mockPostEditorViewProps = (): TPostEditorViewProps => ({
     status: CONTENT_DOCUMENT_STATUS.DRAFT,
   }),
   links: {
+    list: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
     back: {
       href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
       label: messages.contentEditor.sections.posts.name,

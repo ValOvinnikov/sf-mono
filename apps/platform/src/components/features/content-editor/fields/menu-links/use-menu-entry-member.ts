@@ -1,12 +1,12 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import type { TListRowMember } from '@platform/components/features/content-editor/fields/sortable-list-field';
+import { MENU_LINK_DESTINATION } from '@platform/constants/menu-items';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import type { TMenuItem } from '@platform/utils/menu-items/menu-items';
 import {
-  MENU_LINK_DESTINATION,
   menuLinkRow,
   type TMenuLinkRow,
 } from '@platform/utils/menu-items/menu-link-row';

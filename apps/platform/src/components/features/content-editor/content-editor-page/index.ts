@@ -1,6 +1,7 @@
 export { ContentEditorPage } from './content-editor-page';
 export {
-  SingletonEditorPage,
+  DashboardSingletonEditorPage,
+  type TDashboardSingletonPageProps,
   TenantSingletonEditorPage,
   type TTenantSingletonPageProps,
 } from './singleton-editor-page';

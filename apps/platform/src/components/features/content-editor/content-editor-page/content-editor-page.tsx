@@ -18,6 +18,7 @@ import { bindContentEditorActions } from '@platform/server/content-editor/bind-c
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadEditorDocument } from '@platform/server/content-editor/load-editor-document';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
+import { backListSection } from '@platform/utils/content-editor-section/content-editor-section';
 import {
   contentLanguageTag,
   withContentLanguageParam,
@@ -85,19 +86,21 @@ export const ContentEditorPage = async ({
     references: { tenantId: id, documents: referencedDocuments },
     site: { address: primaryDomain, currency: siteCurrency },
   };
-  const back = {
-    href: withContentLanguageParam(listHref, languageTag),
+  const list = withContentLanguageParam(listHref, languageTag);
+  const backSection = backListSection(section);
+  const back = backSection && {
+    href: list,
     label:
-      section === CONTENT_SECTION.SITE_DETAILS
+      backSection === CONTENT_SECTION.MORE
         ? tNavSections('contentMore')
-        : contentSectionName(tContentEditor, section),
+        : contentSectionName(tContentEditor, backSection),
   };
   const viewProps = {
     loaded,
     actions: bindContentEditorActions(id, section, documentId, listHref),
     setup,
     archivedAt,
-    links: { back, preview: previewHref },
+    links: { list, back, preview: previewHref },
   };
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>

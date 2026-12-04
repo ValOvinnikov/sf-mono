@@ -1,3 +1,4 @@
+import { MENU_LINK_DESTINATION } from '@platform/constants/menu-items';
 import {
   INTERNAL_REFERENCE_FIELD,
   LINK_LABEL_FIELD,
@@ -18,13 +19,6 @@ export type TMenuLinks = {
   links: Readonly<Record<string, TContentDocument>>;
   pages: TReferencedDocuments;
 };
-
-export const MENU_LINK_DESTINATION = {
-  SITE_PAGE: 'SITE_PAGE',
-  WEB_ADDRESS: 'WEB_ADDRESS',
-  DELETED_PAGE: 'DELETED_PAGE',
-  NOT_SET: 'NOT_SET',
-} as const;
 
 type TMenuLinkDestination = {
   kind: TValueOf<typeof MENU_LINK_DESTINATION>;

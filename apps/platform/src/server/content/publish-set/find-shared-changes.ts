@@ -10,6 +10,7 @@ import {
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { contentTypes } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import type { TContentDocumentListRow } from '@shinefold/db/queries/content-documents';
@@ -23,12 +24,12 @@ import type {
   TSharedChangePage,
 } from './publish-set-types';
 
-export type TSharedChangeLookup = {
+type TSharedChangeLookup = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
   set: TPublishDocumentSet;
 };
 
-export const toPage = (
+const toPage = (
   rows: readonly TContentDocumentListRow[],
   { locale }: TSharedChangeLookup['tenant'],
 ): TSharedChangePage[] => {
@@ -47,10 +48,10 @@ export const toPage = (
     : [];
 };
 
-export const findSharedChanges = async ({
-  tenant,
-  set: { root, members },
-}: TSharedChangeLookup): Promise<TSharedChange[]> => {
+export const findSharedChanges = async (
+  { tenant, set: { root, members } }: TSharedChangeLookup,
+  holderTypes: readonly string[] = SECTION_HOLDER_TYPES,
+): Promise<TSharedChange[]> => {
   if (!hasArrayGotItems(members)) return [];
 
   const [uses, ownIds] = await Promise.all([
@@ -58,7 +59,7 @@ export const findSharedChanges = async ({
       tenant.id,
       members.map(({ id }) => id),
       CONTENT_COPY.PUBLISHED,
-      documentTitlePathsByType(SECTION_HOLDER_TYPES),
+      documentTitlePathsByType(holderTypes),
     ),
     loadOwnIds(tenant.id, root.id),
   ]);
@@ -66,20 +67,22 @@ export const findSharedChanges = async ({
   return members.flatMap(({ id, title, document: { _type: type } }) => {
     const use = uses[id];
     const pages = use
-      ? otherPageGroups(use, ownIds).flatMap((group) => toPage(group, tenant))
+      ? otherPageGroups(use, ownIds, holderTypes).flatMap((group) =>
+          toPage(group, tenant),
+        )
       : [];
 
     return hasArrayGotItems(pages) ? [{ id, type, title, pages }] : [];
   });
 };
 
-export const toSharedChangesCheck =
+const toSharedChangesCheck =
   (
-    find: (lookup: TSharedChangeLookup) => Promise<TSharedChange[]>,
+    holderTypes: readonly string[],
   ): ((tenant: TSharedChangeLookup['tenant']) => TPublishSetCheck) =>
   (tenant) =>
   async (set) => {
-    const sharedChanges = await find({ tenant, set });
+    const sharedChanges = await findSharedChanges({ tenant, set }, holderTypes);
 
     return hasArrayGotItems(sharedChanges)
       ? {
@@ -90,4 +93,8 @@ export const toSharedChangesCheck =
       : undefined;
   };
 
-export const sharedChangesCheck = toSharedChangesCheck(findSharedChanges);
+export const sharedChangesCheck = toSharedChangesCheck(SECTION_HOLDER_TYPES);
+
+export const sharedLinkChangesCheck = toSharedChangesCheck(
+  contentTypes.map(({ name }) => name),
+);

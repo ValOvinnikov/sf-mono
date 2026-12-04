@@ -16,16 +16,16 @@ import {
 import { ViewSplit } from '@platform/components/shared/view-split';
 import { useViewTabs } from '@platform/components/shared/view-tabs';
 import { NAVIGATION_PREVIEW_DOCUMENT_ID } from '@platform/constants/content-editor';
+import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import type { TMenuLinks } from '@platform/utils/menu-items/menu-link-row';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TColorMode } from '@shinefold/config';
-import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { NavigationEditorCards } from './components/navigation-editor-cards/navigation-editor-cards';
 
 type TNavigationEditorViewProps = {
   menuLinks: TMenuLinks;
-  createLink: () => Promise<TMaybeUndefined<string>>;
+  createLink: () => Promise<TNewContentDocumentResult>;
   inPlaceActions: TInPlaceDocumentActions;
   siteColorMode: TColorMode;
 };

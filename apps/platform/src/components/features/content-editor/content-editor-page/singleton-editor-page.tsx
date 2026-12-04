@@ -2,7 +2,10 @@ import {
   SINGLETON_EDITORS,
   type TSingletonContentSection,
 } from '@platform/constants/content-section-editors';
-import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import {
+  requireContentEditor,
+  requireDashboardContentEditor,
+} from '@platform/server/auth/require-content-editor';
 import type { TContentLanguageSearchParams } from '@platform/utils/content-language-param/content-language-param';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -20,7 +23,7 @@ type TSingletonEditorPageProps = Pick<
   tenantId: TMaybeUndefined<string>;
 };
 
-export const SingletonEditorPage = ({
+const SingletonEditorPage = ({
   context,
   language,
   section,
@@ -65,5 +68,28 @@ export const TenantSingletonEditorPage = async ({
     language,
     section,
     tenantId,
+  });
+};
+
+export type TDashboardSingletonPageProps = Pick<
+  TTenantSingletonPageProps,
+  'searchParams'
+>;
+
+export const DashboardSingletonEditorPage = async ({
+  searchParams,
+  section,
+}: TDashboardSingletonPageProps &
+  Pick<TSingletonEditorPageProps, 'section'>) => {
+  const [context, { language }] = await Promise.all([
+    requireDashboardContentEditor(),
+    searchParams,
+  ]);
+
+  return SingletonEditorPage({
+    context,
+    language,
+    section,
+    tenantId: undefined,
   });
 };

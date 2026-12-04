@@ -7182,6 +7182,7 @@
     "empty": "Nog geen menu-items.",
     "addMenuItem": "Menu-item toevoegen",
     "underIt": "Eronder",
+    "underItem": "Onder {title}",
     "itemsUnder": "{count, plural, one {# item eronder} other {# items eronder}}",
     "goesToPage": "Pagina · {title}",
     "webAddress": "Webadres",
