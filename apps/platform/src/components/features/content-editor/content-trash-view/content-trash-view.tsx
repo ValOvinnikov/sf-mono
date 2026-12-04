@@ -8,9 +8,12 @@ import {
   CONTENT_TRASH_COLUMN,
   CONTENT_TRASH_HEADING_ID,
 } from '@platform/constants/content-trash';
+import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+
+const { TITLE, DETAIL, ACTION } = DATA_TABLE_PHONE_ROLE;
 
 type TContentTrashAccess = {
   canManage: boolean;
@@ -41,10 +44,26 @@ export const ContentTrashView = ({
         emptyMessage={t('empty')}
         isStacked={true}
         columns={[
-          { key: CONTENT_TRASH_COLUMN.ITEM, label: t('columnItem') },
-          { key: CONTENT_TRASH_COLUMN.KIND, label: t('columnKind') },
-          { key: CONTENT_TRASH_COLUMN.DELETED, label: t('columnDeleted') },
-          { key: CONTENT_TRASH_COLUMN.KEPT_FOR, label: t('columnKeptFor') },
+          {
+            key: CONTENT_TRASH_COLUMN.ITEM,
+            label: t('columnItem'),
+            phoneRole: TITLE,
+          },
+          {
+            key: CONTENT_TRASH_COLUMN.KIND,
+            label: t('columnKind'),
+            phoneRole: DETAIL,
+          },
+          {
+            key: CONTENT_TRASH_COLUMN.DELETED,
+            label: t('columnDeleted'),
+            phoneRole: DETAIL,
+          },
+          {
+            key: CONTENT_TRASH_COLUMN.KEPT_FOR,
+            label: t('columnKeptFor'),
+            phoneRole: DETAIL,
+          },
           ...(isArchived
             ? []
             : [
@@ -52,6 +71,7 @@ export const ContentTrashView = ({
                   key: CONTENT_TRASH_COLUMN.ACTIONS,
                   label: t('columnActions'),
                   isLabelHidden: true,
+                  phoneRole: ACTION,
                 },
               ]),
         ]}

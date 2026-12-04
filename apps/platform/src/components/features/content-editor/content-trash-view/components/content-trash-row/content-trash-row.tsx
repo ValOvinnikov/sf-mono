@@ -1,4 +1,5 @@
 import { TrashRowActions } from '@platform/components/features/content-editor/content-trash-view/components/trash-row-actions/trash-row-actions';
+import { TrashRowDetail } from '@platform/components/features/content-editor/content-trash-view/components/trash-row-detail/trash-row-detail';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import {
   CONTENT_TRASH_COLUMN,
@@ -41,11 +42,25 @@ export const ContentTrashRow = ({
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.DELETED}>
         <time dateTime={deletedAt.toISOString()}>
-          {deletedByName ? t('deletedBy', { name: deletedByName, time }) : time}
+          <TrashRowDetail
+            phoneText={
+              deletedByName
+                ? t('phoneDeletedBy', { name: deletedByName, time })
+                : t('phoneDeleted', { time })
+            }
+          >
+            {deletedByName
+              ? t('deletedBy', { name: deletedByName, time })
+              : time}
+          </TrashRowDetail>
         </time>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.KEPT_FOR}>
-        <span className={keptFor()}>{t('keptFor', { days: daysLeft })}</span>
+        <span className={keptFor()}>
+          <TrashRowDetail phoneText={t('phoneKeptFor', { days: daysLeft })}>
+            {t('keptFor', { days: daysLeft })}
+          </TrashRowDetail>
+        </span>
       </DataTableShell.Cell>
       {!isArchived && (
         <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.ACTIONS}>

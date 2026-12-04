@@ -619,14 +619,22 @@ describe(`<${ContentEditorView.name}/>`, () => {
       expect(publishContent).toHaveBeenCalledTimes(1);
     });
 
-    it('offers nothing to publish when there is no draft', async () => {
-      setup({ publishContent });
+    describe('with no draft', () => {
+      beforeEach(() => {
+        setup({ publishContent });
+      });
 
-      const nothingToPublish = publishButton(PUBLISH.nothingToPublish);
+      it('offers nothing to publish', async () => {
+        await user.click(publishButton());
 
-      await user.click(nothingToPublish);
+        expect(publishContent).not.toHaveBeenCalled();
+      });
 
-      expect(publishContent).not.toHaveBeenCalled();
+      it('says beside Publish that there is nothing to publish', () => {
+        expect(publishButton()).toHaveAccessibleDescription(
+          PUBLISH.nothingToPublish,
+        );
+      });
     });
 
     it.each([
