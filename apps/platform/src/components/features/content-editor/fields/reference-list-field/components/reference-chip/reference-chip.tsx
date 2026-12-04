@@ -20,7 +20,7 @@ export const ReferenceChip = ({
   onRemove,
 }: TReferenceChipProps) => {
   const t = useTranslations('contentDocumentForm.reference');
-  const { root, label, remove } = referenceChipVariants({ isDeleted });
+  const { root, label } = referenceChipVariants({ isDeleted });
   const removeLabel = isDeleted ? t('removeDeleted') : t('remove', { title });
 
   return (
@@ -31,7 +31,7 @@ export const ReferenceChip = ({
           icon={ICONS.X}
           ariaLabel={removeLabel}
           onClick={onRemove}
-          className={remove()}
+          isCompact={true}
         />
       )}
     </li>

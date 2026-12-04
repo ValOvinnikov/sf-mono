@@ -31,14 +31,17 @@ export const writePostSummaryDraft = async ({
   summary,
   revision,
 }: TWritePostSummaryDraft): Promise<TSavePostSummaryResult> => {
+  const refuseNotFound = () => {
+    logger.warn(POST_SUMMARY_LOG.SAVE_REFUSED, { tenantId, postId });
+    return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+  };
+
   const draft = await queries.contentDocuments.getContentDocument(
     tenantId,
     postId,
     CONTENT_COPY.DRAFT,
   );
-  if (draft?.document._type !== POST_PAGE_TYPE) {
-    return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
-  }
+  if (draft?.document._type !== POST_PAGE_TYPE) return refuseNotFound();
 
   const stored = readStoredTakeaways(draft.document);
   const saved = await queries.contentDocuments.saveContentDocumentDraft(
@@ -71,6 +74,5 @@ export const writePostSummaryDraft = async ({
     );
   }
 
-  logger.warn(POST_SUMMARY_LOG.SAVE_REFUSED, { tenantId, postId });
-  return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+  return refuseNotFound();
 };

@@ -326,25 +326,54 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
     describe('on a published post', () => {
       const summary = mockPostSummarySetup(MOCK_WRITTEN);
+      const { actions } = mockContentEditorViewProps();
       let dialog: HTMLElement;
 
       beforeEach(async () => {
         summary.save.mockClear();
-        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED);
+        vi.mocked(actions.saveDraft).mockClear();
+        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED, { actions });
         dialog = await openDialog(user, EDIT);
       });
 
-      it('saves the summary and turns the post Changed', async () => {
-        await pressSave(user, dialog);
-        const saved = await screen.findByText(SAVED_TOAST);
-        const changed = screen.getByText(messages.contentEditor.status.CHANGED);
+      describe('once the summary is saved', () => {
+        let saved: HTMLElement;
 
-        expect(summary.save).toHaveBeenCalledExactlyOnceWith({
-          summary: MOCK_SUMMARY,
-          revision: MOCK_CONTENT_REVISION,
+        beforeEach(async () => {
+          await pressSave(user, dialog);
+          saved = await screen.findByText(SAVED_TOAST);
         });
-        expect(saved).toBeVisible();
-        expect(changed).toBeInTheDocument();
+
+        it('says so and turns the post Changed', () => {
+          const changed = screen.getByText(
+            messages.contentEditor.status.CHANGED,
+          );
+
+          expect(summary.save).toHaveBeenCalledExactlyOnceWith({
+            summary: MOCK_SUMMARY,
+            revision: MOCK_CONTENT_REVISION,
+          });
+          expect(saved).toBeVisible();
+          expect(changed).toBeInTheDocument();
+        });
+
+        it('publishes from the revision the summary was saved at, with no conflict', async () => {
+          const [publish] = screen.getAllByRole('button', {
+            name: PUBLISH_ACTION,
+          });
+
+          await user.click(publish!);
+
+          await screen.findByText(
+            messages.contentEditor.publish.publishedToast,
+          );
+          const conflict = screen.queryByRole('alertdialog');
+
+          expect(actions.saveDraft).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ revision: MOCK_NEXT_CONTENT_REVISION }),
+          );
+          expect(conflict).not.toBeInTheDocument();
+        });
       });
 
       it('says a summary could not be saved', async () => {
@@ -357,39 +386,11 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
         expect(failed).toBeVisible();
       });
-    });
-
-    describe('saved on a published post with Publish waiting', () => {
-      const summary = mockPostSummarySetup(MOCK_WRITTEN);
-      const { actions } = mockContentEditorViewProps();
-
-      beforeEach(async () => {
-        vi.mocked(actions.saveDraft).mockClear();
-        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED, { actions });
-      });
-
-      it('saves and publishes from the revision the summary was saved at, with no conflict', async () => {
-        await pressSave(user, await openDialog(user, EDIT));
-        await screen.findByText(SAVED_TOAST);
-        const [publish] = screen.getAllByRole('button', {
-          name: PUBLISH_ACTION,
-        });
-
-        await user.click(publish!);
-
-        await screen.findByText(messages.contentEditor.publish.publishedToast);
-        const conflict = screen.queryByRole('alertdialog');
-
-        expect(actions.saveDraft).toHaveBeenCalledExactlyOnceWith(
-          expect.objectContaining({ revision: MOCK_NEXT_CONTENT_REVISION }),
-        );
-        expect(conflict).not.toBeInTheDocument();
-      });
 
       it('asks what to keep when someone else saved the post first', async () => {
         summary.save.mockResolvedValueOnce(mockChangedElsewhere());
 
-        await pressSave(user, await openDialog(user, EDIT));
+        await pressSave(user, dialog);
 
         const changed = await screen.findByRole('alertdialog');
         expect(changed).toHaveTextContent(

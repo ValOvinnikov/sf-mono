@@ -13112,6 +13112,14 @@
         "file": "apps/platform/src/constants/focus-ring.ts"
       }
     ],
+    "PILL_NEUTRAL": [
+      {
+        "ref": "FOCUS_RING_GROUND.PILL_NEUTRAL",
+        "scope": "app:platform",
+        "from": "@platform/constants/focus-ring",
+        "file": "apps/platform/src/constants/focus-ring.ts"
+      }
+    ],
     "FOCUS_VISIBLE": [
       {
         "ref": "FOCUS_RING_TRIGGER.FOCUS_VISIBLE",

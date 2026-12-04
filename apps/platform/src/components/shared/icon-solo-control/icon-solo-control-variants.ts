@@ -17,5 +17,12 @@ export const iconSoloControlVariants = tv({
     isInBar: {
       true: 'md:size-platform-control-compact lg:size-platform-control-compact',
     },
+    isCompact: {
+      true: [
+        'relative size-6 rounded-full border-0 bg-transparent md:size-6 lg:size-6 pointer-coarse:size-6',
+        "after:absolute after:-inset-2.5 after:content-['']",
+        focusRingClasses(FOCUS_RING_GROUND.PILL_NEUTRAL),
+      ],
+    },
   },
 });

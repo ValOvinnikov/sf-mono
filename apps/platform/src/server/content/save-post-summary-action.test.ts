@@ -5,10 +5,12 @@ import { requireContentEditor } from '@platform/server/auth/require-content-edit
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
+  MOCK_DISCARDED_REVISION,
   MOCK_NEXT_CONTENT_REVISION,
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_SUMMARY_GENERATED_AT,
   MOCK_SUMMARY_MODEL,
@@ -82,10 +84,6 @@ describe(savePostSummaryAction, () => {
     saveContentDocumentDraft.mockResolvedValue(
       okResult({ revision: MOCK_NEXT_CONTENT_REVISION }),
     );
-    vi.mocked(settleSavedDraft).mockImplementation(async ({ revision }) => ({
-      revision,
-      matchesPublished: false,
-    }));
   });
 
   it('saves the summary into the draft at the editor’s revision', async () => {
@@ -107,13 +105,13 @@ describe(savePostSummaryAction, () => {
 
   it('answers with the revision left once a draft matching the live post is discarded', async () => {
     vi.mocked(settleSavedDraft).mockResolvedValueOnce({
-      revision: MOCK_NEXT_CONTENT_REVISION + 1,
+      revision: MOCK_DISCARDED_REVISION,
       matchesPublished: true,
     });
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
-      revision: MOCK_NEXT_CONTENT_REVISION + 1,
+      revision: MOCK_DISCARDED_REVISION,
     });
   });
 
@@ -220,13 +218,39 @@ describe(savePostSummaryAction, () => {
     expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 
-  it('refuses a post that has left the live documents', async () => {
+  it('refuses a post that has left the live documents, and logs it', async () => {
     saveContentDocumentDraft.mockResolvedValueOnce(errorResult(undefined));
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DOCUMENT_REFUSAL.NOT_FOUND,
     });
+    expect(logger.warn).toHaveBeenCalledWith(
+      POST_SUMMARY_LOG.SAVE_REFUSED,
+      expect.objectContaining({ postId: MOCK_CONTENT_DOCUMENT_ID }),
+    );
+  });
+
+  it.each([
+    { case: 'no draft', stored: undefined },
+    {
+      case: 'a document that is not a post',
+      stored: mockStoredContentDocument({
+        document: mockLandingPageDocument(),
+      }),
+    },
+  ])('refuses $case as not found, without writing', async ({ stored }) => {
+    getContentDocument.mockResolvedValueOnce(stored);
+
+    await expect(save()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DOCUMENT_REFUSAL.NOT_FOUND,
+    });
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
+    expect(logger.warn).toHaveBeenCalledWith(
+      POST_SUMMARY_LOG.SAVE_REFUSED,
+      expect.objectContaining({ postId: MOCK_CONTENT_DOCUMENT_ID }),
+    );
   });
 
   it('logs and reports a failed write', async () => {
