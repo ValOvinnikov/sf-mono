@@ -193,22 +193,24 @@ checks.
 the sessions `db:seed-qa-users` prints. They run from a local session against
 dev; no CI job runs them.
 
-| Spec                            | Signed in as                  | Checks                                                                                                                                                            |
-| ------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `operator-tenants.spec.ts`      | the QA super admin            | the Free QA tenant shows in the tenants list                                                                                                                      |
-| `operator-pages.spec.ts`        | the QA super admin            | each platform page, and the Scratch tenant's Overview, Activity, Provisioning, Billing and Danger pages, answers 200, shows its heading and logs no console error |
-| `owner-dashboard.spec.ts`       | the Growth owner              | the owner's dashboard opens on their own site                                                                                                                     |
-| `owner-pages.spec.ts`           | the Growth owner              | each owner page from Dashboard to Help answers 200, shows its heading and logs no console error                                                                   |
-| `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                                                                                        |
-| `features-save.spec.ts`         | the Scratch owner             | the newsletter signup leaves the home page while Newsletter is off and returns when it is on                                                                      |
-| `voice-save.spec.ts`            | the Scratch owner             | a saved Not found heading reaches the site's 404 page, and Reset brings the default back                                                                          |
-| `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                                                                                      |
-| `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good                                                               |
-| `content-languages.spec.ts`     | the Postgres owner            | a page translated into Dutch shows its Dutch heading at `/nl/{address}` and its English one at `/{address}`                                                       |
-| `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                                                                              |
-| `media.spec.ts`                 | the Postgres owner            | an uploaded image's focal point and alt text save, the picker fills a person's image, an image in use cannot be deleted, and a renamed text file is refused       |
-| `post-editor.spec.ts`           | the Postgres owner            | a published post reaches the blog index; a post scheduled a day ahead shows Scheduled and stays off it                                                            |
-| `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site                                                               |
+| Spec                               | Signed in as                  | Checks                                                                                                                                                            |
+| ---------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operator-tenants.spec.ts`         | the QA super admin            | the Free QA tenant shows in the tenants list                                                                                                                      |
+| `operator-pages.spec.ts`           | the QA super admin            | each platform page, and the Scratch tenant's Overview, Activity, Provisioning, Billing and Danger pages, answers 200, shows its heading and logs no console error |
+| `operator-blocked-signups.spec.ts` | the QA super admin            | the domain `qa-blocked.shinefold.test` added on Blocked sign-ups shows in the list, and is gone once removed                                                      |
+| `operator-pin-tenant.spec.ts`      | the QA admin                  | the Scratch tenant pinned from its row in the tenants list shows in the Pinned card, and leaves it once unpinned                                                  |
+| `owner-dashboard.spec.ts`          | the Growth owner              | the owner's dashboard opens on their own site                                                                                                                     |
+| `owner-pages.spec.ts`              | the Growth owner              | each owner page from Dashboard to Help answers 200, shows its heading and logs no console error                                                                   |
+| `look-save.spec.ts`                | the Scratch owner             | a saved brand name reaches the site header                                                                                                                        |
+| `features-save.spec.ts`            | the Scratch owner             | the newsletter signup leaves the home page while Newsletter is off and returns when it is on                                                                      |
+| `voice-save.spec.ts`               | the Scratch owner             | a saved Not found heading reaches the site's 404 page, and Reset brings the default back                                                                          |
+| `free-locked-setting.spec.ts`      | the Free owner                | the heading font is locked to Growth on Look                                                                                                                      |
+| `content-editor.spec.ts`           | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good                                                               |
+| `content-languages.spec.ts`        | the Postgres owner            | a page translated into Dutch shows its Dutch heading at `/nl/{address}` and its English one at `/{address}`                                                       |
+| `content-rich-text.spec.ts`        | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                                                                              |
+| `media.spec.ts`                    | the Postgres owner            | an uploaded image's focal point and alt text save, the picker fills a person's image, an image in use cannot be deleted, and a renamed text file is refused       |
+| `post-editor.spec.ts`              | the Postgres owner            | a published post reaches the blog index; a post scheduled a day ahead shows Scheduled and stays off it                                                            |
+| `sign-up-and-edit-home.spec.ts`    | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site                                                               |
 
 `sign-up-and-edit-home.spec.ts` needs dev's platform on
 `NEW_TENANT_CONTENT_SOURCE=POSTGRES`, and needs no seed run of its own. Before
@@ -223,6 +225,12 @@ or not. Each waits up to a minute for the site to show the saved value and
 fails if it does not. `features-save.spec.ts` needs Newsletter on and the
 newsletter signup the `SCRATCH` fixture seeds on the home page.
 
+`operator-blocked-signups.spec.ts` removes `qa-blocked.shinefold.test` before
+and after each run if it is blocked. `operator-pin-tenant.spec.ts` restores the
+QA admin's pin on the Scratch tenant to what it found, failed or not. Neither
+sends an email or starts a worker run, and neither suspends, archives,
+deprovisions or creates a tenant.
+
 `owner-pages.spec.ts` and `operator-pages.spec.ts` only open pages: neither
 submits a form or presses an action button, so a run writes nothing. The
 Studio and Content pages are left out.
@@ -235,6 +243,7 @@ seed's output in it:
 PLATFORM_E2E_URL=<dev platform origin>
 VERCEL_AUTOMATION_BYPASS_SECRET=<dev platform's protection bypass secret>
 PLATFORM_E2E_OPERATOR_TOKEN=<PLATFORM token of qa.superadmin@shinefold.test>
+PLATFORM_E2E_ADMIN_TOKEN=<PLATFORM token of qa.admin@shinefold.test>
 PLATFORM_E2E_GROWTH_DOMAIN=<GROWTH_EN domain>
 PLATFORM_E2E_GROWTH_OWNER_TOKEN=<its QA owner's token>
 PLATFORM_E2E_FREE_DOMAIN=<FREE domain>

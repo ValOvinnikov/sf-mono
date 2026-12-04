@@ -16,6 +16,8 @@ const readQaEnv = (name: string): string => {
 export const qaOperatorSessionToken = () =>
   readQaEnv('PLATFORM_E2E_OPERATOR_TOKEN');
 
+export const qaAdminSessionToken = () => readQaEnv('PLATFORM_E2E_ADMIN_TOKEN');
+
 export const qaGrowthOwner = (): TQaOwner => ({
   domain: readQaEnv('PLATFORM_E2E_GROWTH_DOMAIN'),
   sessionToken: readQaEnv('PLATFORM_E2E_GROWTH_OWNER_TOKEN'),
