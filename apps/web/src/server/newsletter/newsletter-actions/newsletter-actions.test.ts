@@ -223,6 +223,19 @@ describe(subscribeToNewsletterAction, () => {
     expect(setCookieMock).not.toHaveBeenCalled();
   });
 
+  it('warns naming the tenant when the newsletter is switched off', async () => {
+    getSettingsFeaturesMock.mockResolvedValue(
+      mockSettingsFeaturesRow({ newsletterEnabled: false }),
+    );
+
+    await subscribeToNewsletterAction(MOCK_SUBSCRIBER.email);
+
+    expect(vi.mocked(logger.warn)).toHaveBeenCalledWith(
+      NEWSLETTER_LOG.SUBSCRIBE_CAPABILITY_DISABLED,
+      { tenantId: MOCK_TENANT_ID },
+    );
+  });
+
   it('answers server-error and logs the code when storing fails', async () => {
     createPendingSubscriberMock.mockResolvedValue(
       errorResult(ERROR_CODE.DB_NOT_FOUND),

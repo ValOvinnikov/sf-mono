@@ -7,6 +7,7 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
+import { BOOKMARK_LOG } from '@web/constants/bookmark';
 import { isReaderAccountFeatureEnabledForTenant } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import { getRequestTenantId } from '@web/server/tenant/request-tenant/request-tenant';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
@@ -14,6 +15,7 @@ import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { arrangeNoSessionOnce } from '@web/testing/shared/session/arrange-no-session-once';
 import { MOCK_USER_ID } from '@web/testing/shared/session/fixtures';
 import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
+import { logger } from '@web/utils/logger/logger';
 
 import { getBookmarkStatus, setBookmarkStatus } from './bookmark-actions';
 
@@ -171,11 +173,21 @@ describe(setBookmarkStatus, () => {
           .mocked(queries.bookmarks.addBookmark)
           .mockRejectedValueOnce(MOCK_ERROR),
     ],
-  ])('answers server-error when the write %s', async (_, arrange) => {
-    arrange();
+  ])(
+    'answers server-error and logs the tenant when the write %s',
+    async (_, arrange) => {
+      arrange();
 
-    const result = await setBookmarkStatus(MOCK_POST_ID, true);
+      const result = await setBookmarkStatus(MOCK_POST_ID, true);
 
-    expect(result).toEqual({ outcome: ACTION_OUTCOME.SERVER_ERROR });
-  });
+      expect(result).toEqual({ outcome: ACTION_OUTCOME.SERVER_ERROR });
+      expect(logger.error).toHaveBeenCalledWith(
+        BOOKMARK_LOG.UPDATE_FAILED,
+        expect.objectContaining({
+          postId: MOCK_POST_ID,
+          tenantId: MOCK_TENANT_ID,
+        }),
+      );
+    },
+  );
 });

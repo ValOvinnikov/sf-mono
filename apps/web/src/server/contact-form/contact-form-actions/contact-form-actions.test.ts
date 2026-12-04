@@ -164,6 +164,17 @@ describe(submitContactMessage, () => {
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
+  it('warns naming the tenant when its contact form is closed', async () => {
+    vi.mocked(isTenantActive).mockReturnValueOnce(false);
+
+    await submit();
+
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTACT_FORM_LOG.SUBMIT_BLOCKED,
+      expect.objectContaining({ tenantId: MOCK_TENANT_ID }),
+    );
+  });
+
   it('refuses the sixth submission from one address', async () => {
     const outcomes = [];
     for (let i = 0; i <= ATTEMPTS_BEFORE_REFUSAL; i += 1) {

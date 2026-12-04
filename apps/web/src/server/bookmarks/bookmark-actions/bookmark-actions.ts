@@ -51,6 +51,7 @@ export const setBookmarkStatus = async (
     return SERVER_ERROR;
   }
   const { data: tenantId } = tenant;
+  const tenantLog = tenantLogger(tenantId);
 
   if (
     !(await isReaderAccountFeatureEnabledForTenant(
@@ -69,7 +70,7 @@ export const setBookmarkStatus = async (
         postId,
       );
       if (!result.ok) {
-        tenantLogger(tenantId).error(BOOKMARK_LOG.UPDATE_FAILED, {
+        tenantLog.error(BOOKMARK_LOG.UPDATE_FAILED, {
           postId,
           error: result.error,
         });
@@ -80,7 +81,7 @@ export const setBookmarkStatus = async (
     }
     return toOutcome(ACTION_OUTCOME.SUCCESS);
   } catch (error) {
-    tenantLogger(tenantId).error(BOOKMARK_LOG.UPDATE_FAILED, { postId, error });
+    tenantLog.error(BOOKMARK_LOG.UPDATE_FAILED, { postId, error });
     return SERVER_ERROR;
   }
 };

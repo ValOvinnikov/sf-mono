@@ -219,7 +219,6 @@ describe(POST, () => {
       {
         eventId: MOCK_EVENT_ID,
         siteId: MOCK_TENANT_ID,
-        tenantId: MOCK_TENANT_ID,
       },
     );
   });

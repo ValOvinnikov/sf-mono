@@ -10,7 +10,7 @@ import {
 import { verifyResendWebhook } from '@web/server/email-usage/verify-resend-webhook/verify-resend-webhook';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
 import { env } from '@web/utils/env/env';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { logger } from '@web/utils/logger/logger';
 import type { NextResponse } from 'next/server';
 
 export async function POST(request: Request): Promise<NextResponse> {
@@ -52,7 +52,6 @@ export async function POST(request: Request): Promise<NextResponse> {
     return respondEmpty(HTTP_STATUS.OK);
   }
 
-  const siteLogger = tenantLogger(siteId);
   let result;
   try {
     result = await queries.emailUsage.recordEmailDeliveryOutcome(
@@ -61,7 +60,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       outcome,
     );
   } catch (error) {
-    siteLogger.error(EMAIL_USAGE_LOG.DELIVERY_OUTCOME_RECORD_FAILED, {
+    logger.error(EMAIL_USAGE_LOG.DELIVERY_OUTCOME_RECORD_FAILED, {
       eventId,
       siteId,
       outcome,
@@ -71,7 +70,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   if (!result.ok) {
-    siteLogger.warn(EMAIL_USAGE_LOG.WEBHOOK_SITE_UNKNOWN, { eventId, siteId });
+    logger.warn(EMAIL_USAGE_LOG.WEBHOOK_SITE_UNKNOWN, { eventId, siteId });
   }
 
   return respondEmpty(HTTP_STATUS.OK);
