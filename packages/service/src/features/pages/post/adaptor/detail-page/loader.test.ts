@@ -31,10 +31,10 @@ import {
   MOCK_POST_SLUG,
   mockRawBodyImageBlock,
   mockRawHeadingBlock,
-  mockRawParagraphTextBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
 import { mockSanityImageView } from '@shinefold/service/testing/shared/image';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 
 import { getPost } from './loader';

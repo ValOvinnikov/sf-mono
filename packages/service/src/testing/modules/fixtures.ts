@@ -1,6 +1,5 @@
 import {
   BRAND_VARIANT,
-  CONTENT_ALIGNMENT,
   CTA_ACTION_APPEARANCE,
   CTA_ACTION_VARIANT,
   HERO_VARIANT,
@@ -10,8 +9,6 @@ import {
   NEWSLETTER_VARIANT,
   TAXONOMY_KIND,
   TAXONOMY_SORT,
-  TIMELINE_MARKER_STYLE,
-  TIMELINE_ORIENTATION,
 } from '@shinefold/config';
 import type { TRawContactFormModule } from '@shinefold/service/features/modules/contact-form/adaptor/transformer';
 import type { TRawContentModule } from '@shinefold/service/features/modules/content/adaptor/transformer';
@@ -23,7 +20,6 @@ import type { TRawHeroBlogModule } from '@shinefold/service/features/modules/her
 import type { TRawNewsletterModule } from '@shinefold/service/features/modules/newsletter/adaptor/transformer';
 import type { TRawStatsModule } from '@shinefold/service/features/modules/stats/adaptor/transformer';
 import type { TRawTaxonomyListModule } from '@shinefold/service/features/modules/taxonomy-list/adaptor/transformer';
-import type { TRawTimelineModule } from '@shinefold/service/features/modules/timeline/adaptor/transformer';
 import type { TFaqModuleQuestions } from '@shinefold/service/shared/adaptors/faq-questions/types';
 import type {
   TCtaButton,
@@ -38,7 +34,6 @@ import {
 } from '@shinefold/service/testing/entities/fixtures';
 import {
   mockLinkView,
-  mockRawParagraphTextBlock,
   mockRawPortableTextMarkDef,
 } from '@shinefold/service/testing/shared/fixtures';
 import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
@@ -46,6 +41,7 @@ import {
   mockRawModuleHeadingBlock,
   mockLocalizedHeadingBlock,
 } from '@shinefold/service/testing/shared/localized';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 export const MOCK_MODULE_ID = 'module-1';
 export const MOCK_HERO_EYEBROW = 'Field notes';
@@ -57,7 +53,6 @@ export const MOCK_FAQ_MODULE_ID = 'faq-1';
 export const MOCK_NEWSLETTER_MODULE_ID = 'newsletter-1';
 export const MOCK_STATS_MODULE_ID = 'stats-1';
 export const MOCK_TAXONOMY_LIST_MODULE_ID = 'taxonomy-list-1';
-export const MOCK_TIMELINE_MODULE_ID = 'timeline-1';
 export const MOCK_ENGLISH_MODULE_HEADING = 'Latest posts';
 export const MOCK_DUTCH_MODULE_HEADING = 'Nieuwste berichten';
 const CTA_BUTTON_LABEL = 'Subscribe';
@@ -99,8 +94,6 @@ type TRawFeatureHighlightItem = NonNullable<
 >[number];
 type TRawStatItem = NonNullable<TRawStatsModule['stats']>[number];
 type TRawFaqQuestionItem = TRawFaqModule['questions'][number];
-type TRawTimelineItem = NonNullable<TRawTimelineModule['items']>[number];
-type TRawTimelineItemBody = NonNullable<TRawTimelineItem['body']>[number];
 
 export function mockRawHeroBlogModule(
   overrides: Partial<TRawHeroBlogModule> = {},
@@ -344,47 +337,6 @@ export function mockRawFaqModuleQuestions(
   return {
     _id: 'module-faq-1',
     questions: [mockRawFaqQuestionItem()],
-    ...overrides,
-  };
-}
-
-export function mockRawTimelineItem(
-  overrides: Partial<TRawTimelineItem> = {},
-): TRawTimelineItem {
-  return {
-    _key: 'block-timeline-1',
-    marker: null,
-    heading: 'Kick off',
-    body: [
-      mockRawParagraphTextBlock<TRawTimelineItemBody>({
-        _key: 'timeline-body-1',
-        text: 'The project begins.',
-      }),
-    ],
-    ...overrides,
-  };
-}
-
-export function mockRawTimelineModule(
-  overrides: Partial<TRawTimelineModule> = {},
-): TRawTimelineModule {
-  return {
-    brandVariant: BRAND_VARIANT.PRIMARY,
-    headingBlock: mockRawModuleHeadingBlock('How it works'),
-    markerStyle: TIMELINE_MARKER_STYLE.NUMBERED,
-    items: [
-      mockRawTimelineItem(),
-      mockRawTimelineItem({
-        _key: 'block-timeline-2',
-        heading: 'Ship',
-        body: null,
-      }),
-    ],
-    orientation: TIMELINE_ORIENTATION.VERTICAL,
-    ctaButtons: null,
-    contentAlignment: null,
-    itemAlignment: CONTENT_ALIGNMENT.LEFT,
-    layout: null,
     ...overrides,
   };
 }

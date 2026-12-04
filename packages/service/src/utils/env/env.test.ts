@@ -74,24 +74,23 @@ describe('env', () => {
     });
 
     describe('in the browser', () => {
-      beforeEach(() => {
+      let env: Awaited<ReturnType<typeof importEnv>>['env'];
+
+      beforeEach(async () => {
         vi.stubGlobal('window', {});
+        ({ env } = await importEnv());
       });
 
       afterEach(() => {
         vi.unstubAllGlobals();
       });
 
-      it('reads the public project id and dataset', async () => {
-        const { env } = await importEnv();
-
+      it('reads the public project id and dataset', () => {
         expect(env.NEXT_PUBLIC_SANITY_PROJECT_ID).toBe(MOCK_PROJECT_ID);
         expect(env.NEXT_PUBLIC_SANITY_DATASET).toBe(MOCK_OTHER_DATASET);
       });
 
-      it('throws when a server-only token is read', async () => {
-        const { env } = await importEnv();
-
+      it('throws when a server-only token is read', () => {
         expect(() => env.SANITY_API_READ_TOKEN).toThrow(
           /server-side environment variable/,
         );

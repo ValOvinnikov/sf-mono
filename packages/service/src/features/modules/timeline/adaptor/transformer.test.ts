@@ -6,8 +6,8 @@ import {
 import {
   mockRawTimelineItem,
   mockRawTimelineModule,
-} from '@shinefold/service/testing/modules/fixtures';
-import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/fixtures';
+} from '@shinefold/service/testing/modules/timeline/fixtures';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 import { toTimelineModule, type TRawTimelineModule } from './transformer';
 

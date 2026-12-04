@@ -3,6 +3,9 @@ import type { TRawPostListModule } from '@shinefold/service/features/modules/pos
 import { mockRawModuleHeadingBlock } from '@shinefold/service/testing/shared/localized';
 import { mockRawModuleAppearance } from '@shinefold/service/testing/shared/module-appearance';
 
+export const MOCK_POST_LIST_TOTAL_POSTS = 25;
+export const MOCK_POST_LIST_TOTAL_PAGES = 3;
+
 export function mockRawPostListModule(
   overrides: Partial<TRawPostListModule> = {},
 ): TRawPostListModule {

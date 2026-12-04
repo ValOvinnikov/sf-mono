@@ -14,7 +14,7 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getSectionDocument } from './loader';
 import { sectionDocumentPageQuery } from './query';
@@ -30,21 +30,7 @@ const MOCK_META_TITLE = faker.lorem.words(4);
 const MOCK_HEADING = faker.lorem.words(3);
 const MOCK_SUPPORTING_TEXT = faker.lorem.sentence();
 
-const tenant = mockTenant();
-
 describe(getSectionDocument, () => {
-  it('resolves undefined when no page matches', async () => {
-    mockRun.mockResolvedValueOnce(null);
-
-    const result = await getSectionDocument(
-      'page_legalDocument',
-      MOCK_SLUG,
-      tenant,
-    );
-
-    expect(result).toBeUndefined();
-  });
-
   it('maps the raw page into a document detail', async () => {
     mockRun.mockResolvedValueOnce(
       mockRawSectionDocumentDetail({
@@ -60,7 +46,7 @@ describe(getSectionDocument, () => {
     const result = await getSectionDocument(
       'page_legalDocument',
       MOCK_SLUG,
-      tenant,
+      MOCK_TENANT,
     );
 
     expect(result).toMatchObject({
@@ -88,7 +74,7 @@ describe(getSectionDocument, () => {
     const result = await getSectionDocument(
       'page_privacyDocument',
       MOCK_SLUG,
-      tenant,
+      MOCK_TENANT,
     );
 
     expect(result).toMatchObject({
@@ -106,25 +92,39 @@ describe(getSectionDocument, () => {
     const result = await getSectionDocument(
       'page_legalDocument',
       MOCK_SLUG,
-      tenant,
+      MOCK_TENANT,
     );
 
     expect(result?.headingBlock).toBeUndefined();
     expect(result?.headingAlignment).toBe(CONTENT_ALIGNMENT.LEFT);
   });
 
-  it('queries the section and slug for the tenant under every tag its links read', async () => {
-    mockRun.mockResolvedValueOnce(null);
+  describe('when no page matches', () => {
+    beforeEach(() => {
+      mockRun.mockResolvedValueOnce(null);
+    });
 
-    await getSectionDocument('page_privacyDocument', MOCK_SLUG, tenant);
+    it('resolves undefined', async () => {
+      const result = await getSectionDocument(
+        'page_legalDocument',
+        MOCK_SLUG,
+        MOCK_TENANT,
+      );
 
-    expect(mockRun).toHaveBeenCalledWith(sectionDocumentPageQuery, {
-      parameters: { type: 'page_privacyDocument', slug: MOCK_SLUG },
-      tenant,
-      next: {
-        revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
-        tags: [MOCK_TOPIC_CACHE_TAG, ...MOCK_LINK_TARGET_CACHE_TAGS],
-      },
+      expect(result).toBeUndefined();
+    });
+
+    it('queries the section and slug for the tenant under every tag its links read', async () => {
+      await getSectionDocument('page_privacyDocument', MOCK_SLUG, MOCK_TENANT);
+
+      expect(mockRun).toHaveBeenCalledWith(sectionDocumentPageQuery, {
+        parameters: { type: 'page_privacyDocument', slug: MOCK_SLUG },
+        tenant: MOCK_TENANT,
+        next: {
+          revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
+          tags: [MOCK_TOPIC_CACHE_TAG, ...MOCK_LINK_TARGET_CACHE_TAGS],
+        },
+      });
     });
   });
 });
