@@ -5,9 +5,12 @@ import {
   titleByType,
 } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { trashedDocuments } from '@shinefold/db/queries/content-documents/content-document-trash';
+import {
+  readUserNameOrEmail,
+  userLabelColumns,
+} from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import { users } from '@shinefold/db/schema/auth';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { decryptOptionalPersonalValue } from '@shinefold/db/utils/personal-data/personal-data';
 import { desc, eq, sql } from 'drizzle-orm';
 
 export type TTrashedContentDocument = {
@@ -30,15 +33,15 @@ export async function listTrashedContentDocuments(
       deletedAt: sql<Date>`${contentDocuments.deletedAt}`.mapWith(
         contentDocuments.deletedAt,
       ),
-      deletedByNameEncrypted: users.nameEncrypted,
+      deletedBy: userLabelColumns,
     })
     .from(contentDocuments)
     .leftJoin(users, eq(contentDocuments.deletedBy, users.id))
     .where(trashedDocuments(tenantId))
     .orderBy(desc(contentDocuments.deletedAt), contentDocuments.id);
 
-  return rows.map(({ deletedByNameEncrypted, ...document }) => ({
+  return rows.map(({ deletedBy, ...document }) => ({
     ...document,
-    deletedByName: decryptOptionalPersonalValue(deletedByNameEncrypted),
+    deletedByName: readUserNameOrEmail(deletedBy),
   }));
 }

@@ -1,11 +1,13 @@
 import { ContentDocumentFormProvider } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import {
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
+import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_MODEL_CONTEXT,
   MOCK_CONTENT_REVISION,
-  mockPublishContent,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentReferences } from '@platform/testing/content-editor/reference-fixtures';
 import { AppProviders, renderHook } from '@platform/testing/custom-render';

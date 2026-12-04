@@ -5,6 +5,11 @@ import {
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
+  mockPublishContent,
+  mockRevertContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
+import {
   mockContentEditorDocument,
   mockContentEditorViewProps,
 } from '@platform/testing/content-editor/editor-view-fixtures';
@@ -13,9 +18,6 @@ import {
   MOCK_CONTENT_REVISION,
   MOCK_SCHEDULED_AT,
   mockPostDocument,
-  mockPublishContent,
-  mockRevertContent,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';

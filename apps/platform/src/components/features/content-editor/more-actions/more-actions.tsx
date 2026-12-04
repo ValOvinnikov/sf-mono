@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  type TDocumentDuplicate,
   type TDocumentRevertActions,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
@@ -32,12 +33,14 @@ import { useDocumentRevert } from './use-document-revert';
 export type TMoreActionsProps = {
   moveToTrash?: () => Promise<TContentTrashResult>;
   revert: TDocumentRevertActions;
+  duplicate?: TDocumentDuplicate;
   listHref: string;
 };
 
 export const MoreActions = ({
   moveToTrash,
   revert: revertActions,
+  duplicate,
   listHref,
 }: TMoreActionsProps) => {
   const t = useTranslations('contentTrash');
@@ -54,7 +57,8 @@ export const MoreActions = ({
     useDocumentRevert(revertActions, copyKeyOf);
   const copyKey = copyKeyOf(revert);
   const isPermanent = isPermanentContentType(document._type);
-  const reverts = isAutomaticRedirectDocument(document)
+  const isAutomatic = isAutomaticRedirectDocument(document);
+  const reverts = isAutomatic
     ? []
     : [
         !isPermanent &&
@@ -67,7 +71,9 @@ export const MoreActions = ({
       ? { title, status, moveToTrash, onDeleted: () => router.push(listHref) }
       : undefined;
 
-  if (!deletion && !hasLength(reverts)) return null;
+  const duplication = isPermanent || isAutomatic ? undefined : duplicate;
+
+  if (!deletion && !duplication && !hasLength(reverts)) return null;
 
   return (
     <>
@@ -77,6 +83,7 @@ export const MoreActions = ({
           triggerId={triggerId}
           deletion={deletion}
           reverts={reverts}
+          duplicate={duplication}
           copyKeyOf={copyKeyOf}
           onChoose={choose}
         />

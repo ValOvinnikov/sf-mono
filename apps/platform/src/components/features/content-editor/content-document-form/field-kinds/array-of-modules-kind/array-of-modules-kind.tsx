@@ -10,15 +10,23 @@ import {
   ModuleSectionUsesContext,
   type TModuleSection,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
+import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
-import { readReferenceMembers } from '@platform/utils/reference-value/reference-value';
+import { placedOncePerPageTypes } from '@platform/utils/placed-once-per-page-types/placed-once-per-page-types';
+import {
+  readReferenceMemberFields,
+  readReferenceMembers,
+  toReferenceMemberOf,
+  toReferenceSource,
+} from '@platform/utils/reference-value/reference-value';
 import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useContext } from 'react';
+import { useContext, useMemo } from 'react';
 
 export const ArrayOfModulesKind = ({
   path,
+  field,
   value,
   onChange,
   copy,
@@ -32,6 +40,19 @@ export const ArrayOfModulesKind = ({
   const uses = useContext(ModuleSectionUsesContext);
   const copyKey = useContentField(path)?.at.copyKey ?? '';
   const members = readReferenceMembers(value);
+  const memberFields = useMemo(() => readReferenceMemberFields(field), [field]);
+  const acceptedTypes = useMemo(
+    () => toReferenceSource(memberFields).types,
+    [memberFields],
+  );
+
+  const addMember = (choice: TModulePickerChoice) => {
+    const member = toReferenceMemberOf(memberFields, choice);
+    if (!member) return undefined;
+
+    onChange([...members, member]);
+    return isString(member._key) ? member._key : undefined;
+  };
 
   const sections = members.flatMap(
     ({ _key: key, _ref: id, _type: type }): TModuleSection[] => {
@@ -68,6 +89,11 @@ export const ArrayOfModulesKind = ({
       onRemove={(key) =>
         onChange(members.filter(({ _key: memberKey }) => memberKey !== key))
       }
+      add={{
+        types: acceptedTypes,
+        placedOnceTypes: placedOncePerPageTypes(memberFields, members),
+        onAdd: addMember,
+      }}
       isReadOnly={access.isReadOnly}
     />
   );

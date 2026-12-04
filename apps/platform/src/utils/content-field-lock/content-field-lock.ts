@@ -10,15 +10,16 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
-export const contentFieldLock = (
-  field: TField,
-  { entitledModulePacks, enabledCapabilities }: TContentModelContext,
-): TMaybeUndefined<TContentFieldLock> => {
-  if (field.kind !== FIELD_KIND.NAMED) {
-    return undefined;
-  }
+type TModuleTypeLockContext = Pick<
+  TContentModelContext,
+  'entitledModulePacks' | 'enabledCapabilities'
+>;
 
-  const { pack, capability } = getModuleGate(field.type);
+export const moduleTypeLock = (
+  type: string,
+  { entitledModulePacks, enabledCapabilities }: TModuleTypeLockContext,
+): TMaybeUndefined<TContentFieldLock> => {
+  const { pack, capability } = getModuleGate(type);
 
   if (pack && !entitledModulePacks.includes(pack)) {
     return CONTENT_FIELD_LOCK.NOT_ON_PLAN;
@@ -28,3 +29,11 @@ export const contentFieldLock = (
     ? CONTENT_FIELD_LOCK.FEATURE_OFF
     : undefined;
 };
+
+export const contentFieldLock = (
+  field: TField,
+  context: TContentModelContext,
+): TMaybeUndefined<TContentFieldLock> =>
+  field.kind === FIELD_KIND.NAMED
+    ? moduleTypeLock(field.type, context)
+    : undefined;

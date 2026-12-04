@@ -23,3 +23,7 @@ export const textLinkVariants = tv({
     },
   },
 });
+
+export const textLinkIconVariants = tv({
+  base: ['mr-1.5 inline-block align-[-2px]'],
+});

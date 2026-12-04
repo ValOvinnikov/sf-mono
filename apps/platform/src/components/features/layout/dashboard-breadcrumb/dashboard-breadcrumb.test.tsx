@@ -34,7 +34,6 @@ const MOCK_LINKS_PATHNAME = adminRoutes.dashboardContent(CONTENT_SECTION.LINKS);
 const MOCK_LEFT_LIST_HREF = `${MOCK_LINKS_PATHNAME}?${faker.lorem.slug()}`;
 
 const {
-  dashboardLabel,
   overview,
   look,
   features,
@@ -49,27 +48,25 @@ const {
 const setup = customRender(DashboardBreadcrumb, {});
 
 describe(`<${DashboardBreadcrumb.name}/>`, () => {
-  it('shows only an unlinked Dashboard on the dashboard home route', () => {
+  it('shows only an unlinked Overview on the dashboard home route', () => {
     vi.mocked(usePathname).mockReturnValueOnce(adminRoutes.dashboard());
     setup();
 
-    const dashboardItem = screen.getByText(dashboardLabel);
-    const dashboardLink = screen.queryByRole('link', { name: dashboardLabel });
-    const overviewItem = screen.queryByText(overview);
+    const overviewItem = screen.getByText(overview);
+    const overviewLink = screen.queryByRole('link', { name: overview });
 
-    expect(dashboardItem).toBeVisible();
-    expect(dashboardLink).not.toBeInTheDocument();
-    expect(overviewItem).not.toBeInTheDocument();
+    expect(overviewItem).toBeVisible();
+    expect(overviewLink).not.toBeInTheDocument();
   });
 
-  it('links Dashboard back home and shows Look as current on the look route', () => {
+  it('links Overview back home and shows Look as current on the look route', () => {
     vi.mocked(usePathname).mockReturnValueOnce(adminRoutes.dashboardLook());
     setup();
 
-    const dashboardLink = screen.getByRole('link', { name: dashboardLabel });
+    const overviewLink = screen.getByRole('link', { name: overview });
     const lookItem = screen.getByText(look);
 
-    expect(dashboardLink).toHaveAttribute('href', adminRoutes.dashboard());
+    expect(overviewLink).toHaveAttribute('href', adminRoutes.dashboard());
     expect(lookItem).toBeVisible();
   });
 
@@ -104,10 +101,10 @@ describe(`<${DashboardBreadcrumb.name}/>`, () => {
     vi.mocked(usePathname).mockReturnValueOnce(MOCK_UNLISTED_PATHNAME);
     setup();
 
-    const dashboardItem = screen.getByText(dashboardLabel);
+    const overviewItem = screen.getByText(overview);
     const featuresItem = screen.queryByText(features);
 
-    expect(dashboardItem).toBeVisible();
+    expect(overviewItem).toBeVisible();
     expect(featuresItem).not.toBeInTheDocument();
   });
 

@@ -1966,7 +1966,9 @@
     "editTab": "Modifier",
     "previewTab": "Aperçu",
     "postTab": "Article",
-    "detailsTab": "Détails"
+    "detailsTab": "Détails",
+    "moduleTab": "Nouveau module",
+    "libraryTab": "Depuis la bibliothèque"
   },
   "languageNames": {
     "EN": "Anglais",
@@ -3137,7 +3139,8 @@
     "failed": "Impossible d’envoyer l’invitation à {email} — réessayez."
   },
   "contentEditor": {
-    "moreTitle": "Plus de contenu",
+    "moreTitle": "Plus",
+    "moreDescription": "Le reste du contenu de votre site, et ce que vous avez supprimé.",
     "sections": {
       "posts": {
         "name": "Articles",
@@ -3583,7 +3586,7 @@
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",
-    "deletedBy": "Par {name}, {time}",
+    "deletedBy": "Par {name}",
     "keptFor": "{days, plural, one {encore # jour} other {encore # jours}}",
     "phoneDeleted": "Supprimé le {time}",
     "phoneDeletedBy": "Supprimé par {name}, {time}",
@@ -3600,6 +3603,7 @@
     "deleteForeverItem": "Supprimer {title} définitivement",
     "deleteForeverTitle": "Supprimer « {title} » définitivement ?",
     "emptyTitle": "Supprimer {count, plural, one {# élément} other {# éléments}} définitivement ?",
+    "itemCount": "{count, plural, one {# élément} other {# éléments}}",
     "cannotUndo": "Cette action est irréversible.",
     "restoredToast": "Restauré.",
     "deletedForeverToast": "Supprimé définitivement.",
@@ -3636,7 +3640,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Utilisée sur {count, plural, one {# page} other {# pages}}",
-    "remove": "Retirer de la page"
+    "remove": "Retirer de la page",
+    "add": "Ajouter une section"
+  },
+  "modulePicker": {
+    "title": "Ajouter une section",
+    "close": "Fermer",
+    "source": "Provenance de la section",
+    "libraryTab": "Depuis la bibliothèque · {count}",
+    "kind": {
+      "HEROES": "Bannières",
+      "EXPLAINERS": "Explications",
+      "PROOF": "Preuves",
+      "CONVERSION": "Conversion",
+      "POSTS": "Articles"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "Avec l’offre Growth",
+    "onStarterPlan": "Avec l’offre Starter",
+    "featureOff": "Activez {feature} dans Fonctionnalités",
+    "seeGrowth": "Découvrir ce qu’apporte Growth",
+    "cancel": "Annuler",
+    "add": "Ajouter {name}",
+    "addSection": "Ajouter une section",
+    "adding": "Ajout…",
+    "moduleTitle": "{type} pour {page}",
+    "alreadyOnPage": "Déjà sur cette page.",
+    "notUsed": "Non utilisé",
+    "libraryEmpty": "Aucun module à ajouter pour l’instant.",
+    "noMatches": "Aucun module ne correspond à « {search} ».",
+    "searchLabel": "Rechercher des modules",
+    "libraryLabel": "Modules de votre bibliothèque",
+    "libraryLoading": "Chargement de vos modules…",
+    "libraryFailed": "Vos modules n’ont pas pu être chargés. Réessayez.",
+    "retry": "Réessayer",
+    "addFailed": "La section n’a pas pu être ajoutée. Réessayez.",
+    "refusal": {
+      "NOT_FOUND": "Cette section ne peut pas être ajoutée ici. Rechargez la page.",
+      "ARCHIVED": "Ce site est archivé, rien ne peut donc être ajouté.",
+      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
@@ -4667,8 +4710,8 @@
     "groupsLabel": "Champs à afficher",
     "rules": {
       "REQUIRED": "Remplissez ce champ.",
-      "MIN": "Il en faut au moins {limit}.",
-      "MAX": "{limit} au maximum.",
+      "MIN": "{measure, select, TEXT {Il en faut au moins {limit, plural, one {# caractère} other {# caractères}}.} ITEMS {Il en faut au moins {limit, plural, one {# élément} other {# éléments}}.} other {Il en faut au moins {limit}.}}",
+      "MAX": "{measure, select, TEXT {{limit, plural, one {# caractère} other {# caractères}} au maximum.} ITEMS {{limit, plural, one {# élément} other {# éléments}} au maximum.} other {{limit} au maximum.}}",
       "MAX_LENGTH": "{limit} caractères au maximum.",
       "UNIQUE": "Supprimez le doublon.",
       "INTEGER": "Saisissez un nombre entier.",

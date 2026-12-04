@@ -79,12 +79,20 @@ rest of epic #8390.
 - More stays the current sidebar item on every content page except those
   sections and their editors, where the section's own row is current.
 - The More page lists Topics, Tags, People, Reusable blocks, Links,
-  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`).
-- The topbar breadcrumb carries the path: Dashboard / More on the More page,
-  Dashboard / More / Topics on a section, with More linked, and Dashboard /
-  Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row. In a document's editor the
-  section is linked and the document's title follows it (Dashboard / More /
-  Links / "Instagram", Dashboard / Pages / "About"), the title tracking the
+  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`),
+  each 64px row led by its icon in a 32px `platform-pill-neutral` tile
+  (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
+  `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
+  "The rest of your site's content, and what you deleted." Per-row item counts
+  are not shown yet.
+- The lists under More (Topics, Tags, People, Reusable blocks, Links,
+  Redirects) carry a back link, "← More", above their header, on the
+  dashboard and operator routes alike; Pages, Posts and Media do not.
+- The topbar breadcrumb carries the path, starting at Overview (the sidebar's name for the dashboard home): Overview / More on the More page,
+  Overview / More / Topics on a section, with More linked, and Overview /
+  Pages, Overview / Posts or Overview / Media on a section with its own sidebar row. In a document's editor the
+  section is linked and the document's title follows it (Overview / More /
+  Links / "Instagram", Overview / Pages / "About"), the title tracking the
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
@@ -160,7 +168,8 @@ rest of epic #8390.
   a `brand` "Sample" badge after its title in every list and in the Pages
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
-  reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+  reads "Untitled {type}" in sentence case, keeping an all-capitals word
+  ("Untitled topic", "Untitled post", "Untitled FAQ item") in `platform-muted`.
 - In People, the member's linked person carries a `neutral` "You" badge after
   its title, and the row menu adds "This is me" or "This is not me"
   ([posts](./posts.md)).
@@ -214,7 +223,7 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})", counting deleted documents and images.
+- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
 - Below 768px a row's title link and the "Trash ({count})" link take a 44px
   tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
@@ -240,13 +249,16 @@ rest of epic #8390.
   recently deleted first (`loadContentTrash`; each row carries its
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
-  ("By {name}, {time}") and Kept
+  ("By {name}", the account's email address when it has no name, over how long
+  ago it was deleted, "2 days ago") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
   When its card is narrower than 768px a row takes the shared phone row: the
-  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}") and
-  "Kept {n} more days" on one wrapped line, with Restore and Delete forever on
-  a line of their own below. Each row offers Restore and, for a viewer who can
-  manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
+  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}", the
+  time again relative) and "Kept {n} more days" on one wrapped line, with
+  Restore and Delete forever on a line of their own below. Each row offers
+  Restore and, for a viewer who can manage, Delete forever, each named with the
+  row's title for a screen reader; the card header shows the item count beside
+  Empty trash, which carries the `TRASH` icon. Both delete
   actions confirm first and say they cannot be undone.
 - `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
   take the item's kind and id; an unknown kind is a not-found refusal.
@@ -619,7 +631,33 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
   Changed beside its title, from the module's stored status until its
-  section saves. No add row yet.
+  section saves.
+- "+ Add section" under the rows opens "Add a section"
+  (`module-picker/`, the shared `Dialog` wide; a bottom sheet with tiles two
+  per row below `md`), with Close and two tabs. "New module" groups the
+  field's accepted types as `ModuleTypeGlyph` tiles under Heroes,
+  Explainers, Proof, Conversion and Posts, leaving out an empty kind. A type
+  outside the plan (`moduleTypeLock`, the same rule the form's named-field
+  lock reads) is greyed with the Growth badge (Starter for a Starter-pack
+  type), described "On the Growth plan", and the panel's foot carries one
+  "See what Growth adds" upgrade link; a type whose feature is off reads
+  "Turn on {feature} in Features", linked to the Features page. A type
+  the field allows once per page (`CONTENT_RULE.MODULE_ONCE_PER_PAGE`) that
+  is already on the page reads "Already on this page." in both tabs. A
+  locked tile or row is announced disabled, stays reachable by Tab and the
+  arrow keys, and can never be chosen. "From the library ·
+  {count}" (`listLibraryModulesAction`) lists the tenant's modules of an
+  unlocked type, not in the trash and not already on the page, each with its glyph, title,
+  type, languages and "Used on {count} pages" or "Not used", with a search
+  ("No module matches "{search}"." / "No modules to add yet."). The footer's
+  Add button reads "Add {type}" or "Add {title}" and is disabled until a
+  choice; a failed request shows "The section couldn't be added." or the
+  library's Try again. A new module goes through `createModuleAction`
+  (`requireContentEditor`, refusing a locked type, a non-module type and an
+  archived site), which saves a draft with the type's defaults titled
+  "{type} for {page title}"; a library module is added as a reference only,
+  never copied. Either way the reference is appended to the page's own
+  draft, which autosaves, and the new row opens in place.
 - Edit opens a section in place, pushing the rows below down; Close (or ×
   below `md`) folds it, and one section is open at a time. Each toggle is
   named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the
@@ -676,8 +714,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
-- "Open preview" opens the preview page in a new tab: in the header between
-  `md` and `lg`, and in the phone publish bar beside Publish
+- "Open preview" opens the preview page in a new tab: in the header at every
+  width, between the save status and More actions, and in the phone publish
+  bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
   `content-editor/open-preview-button/`, is the post editor's Preview too.
 - The page editor and guide routes, dashboard and operator, are in
@@ -714,7 +753,10 @@ Drafts save themselves; Publish is the only explicit act.
   saving a post never overwrites a summary written into its draft meanwhile.
 - The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
   "Couldn't save" with Retry, in a polite live region. After the first save a
-  Published document shows Changed; a Draft stays Draft.
+  Published document shows Changed; a Draft stays Draft. A save that leaves
+  the draft equal to the published copy discards the draft
+  (`settleSavedDraft`) and answers `matchesPublished`, so the
+  document shows Published again.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
   Retry, the next change, or the browser's `online` event.
@@ -834,9 +876,13 @@ zone.
 
 ### Unpublishing and discarding
 
-The editor's More actions menu (`content-editor/more-actions/`) offers
-"Unpublish" when the document has a published copy (Published, Changed or
-Scheduled) and "Discard changes" when it is Changed. A permanent type
+The editor's More actions menu (`content-editor/more-actions/`), behind
+vertical dots, offers "Unpublish" when the document has a published copy
+(Published, Changed or Scheduled) and "Discard changes" when it is Changed,
+then a separator, Duplicate (not on a permanent type or an automatic redirect)
+and Delete. Each item carries its icon through the shared `IconMenuItem`
+(`EYE_OFF`, `UNDO`, `COPY`, `TRASH`), Delete in `platform-bad`; list row menus
+keep horizontal dots and show the same Duplicate and Delete icons. A permanent type
 (`isPermanentContentType`) never offers Unpublish; Discard changes works on it
 as on any document. A Draft permanent document shows no menu, and a read-only
 editor (an archived site, an automatic redirect) shows none.
@@ -886,8 +932,9 @@ editor (an archived site, an automatic redirect) shows none.
 `AlertDialogShell` that `EditorDocumentProvider` renders, open while the form holds
 a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 
-- The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
-  {time}" when the refusal carries no name; `{thing}` is the noun phrase of
+- The title reads "{name} saved {thing} {time}", naming the account by its
+  email address when it has no name, or "Someone saved {thing} {time}" when
+  the account no longer exists; `{thing}` is the noun phrase of
   the document's section (`contentSectionOfType`,
   `contentEditor.changedElsewhere.things`: "this topic", "these site
   details", "this item" for any other) so each language can inflect it, and
@@ -1230,6 +1277,9 @@ Every label, help line, option name and problem message comes from the
 - `….options.<VALUE>` for a choice, except currencies, which take the
   browser's currency names;
 - `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
+  `MIN` and `MAX` name their unit from the finding's `measure` param
+  (`RULE_MEASURE`: characters for text, items for a list, none for a number):
+  "This needs at least 30 characters."
 
 A test walks every type reachable from `CONTENT_SECTION_EDITORS`, its
 `inPlaceTypes` included, and every

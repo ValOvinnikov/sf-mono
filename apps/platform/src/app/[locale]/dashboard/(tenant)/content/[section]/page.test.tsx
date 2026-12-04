@@ -19,6 +19,7 @@ describe(`<${DashboardContentListPage.name}/>`, () => {
     gate: vi.mocked(requireDashboardContentEditor),
     listPath: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
     trashPath: adminRoutes.dashboardContent(CONTENT_SECTION.TRASH),
+    morePath: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
     setup: (section = CONTENT_SECTION.LINKS) =>
       customRenderAsync(DashboardContentListPage, {
         params: Promise.resolve({ section }),
