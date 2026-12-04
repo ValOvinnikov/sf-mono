@@ -25,7 +25,10 @@ export const mockSaveContentDraft = () =>
   }));
 
 export const mockPublishContent = () =>
-  vi.fn<TPublishContent>(savedAtNextRevision);
+  vi.fn<TPublishContent>(async (attempt) => ({
+    ...(await savedAtNextRevision(attempt)),
+    problems: [],
+  }));
 
 export const mockRevertContent = () =>
   vi.fn<TRevertContent>(savedAtNextRevision);

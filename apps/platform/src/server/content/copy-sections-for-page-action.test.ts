@@ -39,11 +39,15 @@ import { queries } from '@shinefold/db';
 import { okResult } from '@shinefold/utils';
 
 import { copySectionsForPageAction } from './copy-sections-for-page-action';
+import { lookupProblems } from './publish-checks/lookup-problems';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('./publish-checks/lookup-problems', () => ({
+  lookupProblems: vi.fn(),
+}));
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
 
@@ -73,6 +77,7 @@ describe(copySectionsForPageAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
+    vi.mocked(lookupProblems).mockResolvedValue([]);
     arrangePublishSetQueries({ uses: MOCK_SECTION_USES });
     copyModulesForPage.mockResolvedValue(
       okResult({ revision: MOCK_NEXT_CONTENT_REVISION }),

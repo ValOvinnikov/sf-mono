@@ -3255,6 +3255,7 @@
       "publishedToast": "Published.",
       "scheduledToast": "Scheduled for {date}.",
       "failed": "Couldn’t publish. Try again.",
+      "checkFailed": "Couldn’t check this {typeInSentence} before publishing. Try again.",
       "sharedTitle": "This also changes {count, plural, one {# other page} other {# other pages}}",
       "sharedUsedOn": "“{title}” is used on more than this page.",
       "updatesEverywhere": "Publishing updates it everywhere.",
@@ -3794,6 +3795,9 @@
           "label": "Description",
           "help": "A short explanation of what this topic covers, shown on the topic page."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "No topic page shows this topic yet."
       }
     },
     "blog_tag": {
@@ -3810,6 +3814,9 @@
           "label": "Description",
           "help": "A short summary, shown on the tag page and used as its search description."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "No tag page shows this tag yet."
       }
     },
     "person": {
@@ -4451,7 +4458,10 @@
           "label": "Address"
         },
         "topic": {
-          "label": "Topic"
+          "label": "Topic",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Another topic page in this language already shows this topic. Each topic has one page per language."
+          }
         },
         "headingBlock": {
           "label": "Heading"
@@ -4520,7 +4530,10 @@
           "label": "Address"
         },
         "tag": {
-          "label": "Tag"
+          "label": "Tag",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Another tag page in this language already shows this tag. Each tag has one page per language."
+          }
         },
         "headingBlock": {
           "label": "Heading"
@@ -4825,7 +4838,7 @@
       "LANDING_SLUG": "Use lowercase letters, numbers and hyphens only.",
       "LEGAL_DOCUMENT_SLUG": "Use lowercase letters, numbers and hyphens only.",
       "MAX_WORDS": "Keep this to {limit} words or fewer.",
-      "MODULES_ENTITLED": "Your plan doesn’t include one of these sections.",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} is part of the {modulePack, select, GROWTH {Growth} other {Core}} plan. Remove it, or upgrade to publish it.} other {Your plan doesn’t include one of these sections.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Make the earlier price higher than the price.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Use each billing period once.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Highlight one plan at most.",
@@ -4852,7 +4865,24 @@
       "LINK_INTERNAL_PAGE_REQUIRED": "Choose a page.",
       "REDIRECT_SOURCE_NOT_HOME": "The home page can’t be redirected.",
       "REDIRECT_SITE_PATH": "Enter an address on this site, starting with /.",
-      "REDIRECT_DESTINATION_DIFFERS": "Send visitors somewhere other than where they started."
+      "REDIRECT_DESTINATION_DIFFERS": "Send visitors somewhere other than where they started.",
+      "ONE_PER_LANGUAGE": "There’s already a {typeInSentence} in {language}.",
+      "SLUG_UNIQUE_IN_LANGUAGE": "Another {typeInSentence} in this language already uses this address.",
+      "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": "Another page under the same parent already uses this address.",
+      "LANDING_PARENT": "{case, select, CYCLE {A page can’t sit beneath itself or one of its own sub-pages. Choose a different parent.} LANGUAGE {The parent page must be in the same language as this page.} other {Pages nest at most {max} levels deep, counting this page and any pages beneath it. Choose a parent higher up.}}",
+      "SETTING_MATCHES_DEFAULT_LANGUAGE": "“{field}” is set differently from its {language} page.",
+      "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": "This page uses a different template from its {language} page.",
+      "UNIQUE_LEGAL_PAGE_KIND": "There’s already a published {kind} page in {language}. Only Other pages can share a kind.",
+      "UNIQUE_TAXONOMY_REFERENCE": "Another {typeInSentence} in this language already shows this. Each one has one page per language.",
+      "TERM_HAS_PAGE": "No page shows this {typeInSentence} yet.",
+      "REDIRECT_SOURCE_NOT_CHAINED": "{case, select, DUPLICATE {Another redirect already starts from this address. Edit that one instead.} SENT_HERE {Another redirect sends visitors to this address. Point that one straight at the new address instead of chaining two redirects.} other {This would send {destination} to {source} and back again. Change one of them.}}",
+      "REDIRECT_DESTINATION_NOT_CHAINED": "This address is itself redirected. Send visitors to the final address instead of chaining two redirects.",
+      "REDIRECT_DESTINATION_PUBLISHED": "No page is published at this address in this language. Publish the page first, or send visitors to an address that exists.",
+      "REDIRECT_SOURCE_NOT_SHADOWED": "A page is published at this address, so visitors see that page and this redirect does nothing.",
+      "AUTOMATIC_REDIRECT_UNCHANGED": "This redirect was created automatically when a page moved. Changing it can break old links.",
+      "NEWEST_FEATURED_HAS_CANDIDATE": "No published post is marked Featured, so this {typeInSentence} would show nothing.",
+      "PINNED_POST_TRANSLATED": "The pinned post has no {languages} version, so this hero won’t show on {languages} pages.",
+      "TAXONOMY_LIST_MATCHES_KIND": "This {typeInSentence} lists {kind, select, TOPICS {topics} other {tags}}; the module is set to {listKind, select, TOPICS {topics} other {tags}}."
     },
     "pricingTier": {
       "title": "Pricing tier",

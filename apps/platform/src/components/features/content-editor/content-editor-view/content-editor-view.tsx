@@ -7,6 +7,7 @@ import {
   type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
+import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
 import {
   EditorDocumentProvider,
@@ -112,6 +113,7 @@ export const ContentEditorView = ({
             }
           />
           <KeptLanguageNotice />
+          <DocumentProblemAlert />
           <OwnerOnlyNotice id={ownerOnlyNoticeId} type={document._type} />
           {archivedAt && (
             <ArchivedTenantNotice

@@ -12,9 +12,12 @@ import type {
   TPublishSetResult,
   TSharedChange,
 } from '@platform/server/content/publish-set/publish-set-types';
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { typeInSentence } from '@platform/utils/untitled-content-title/untitled-content-title';
 import {
   isOutcomeInvalid,
   isOutcomeRefused,
+  isOutcomeServerError,
   isOutcomeSuccess,
 } from '@shinefold/config';
 import type { TContentProblem } from '@shinefold/config/content-model';
@@ -33,9 +36,15 @@ export const usePublishResult = ({
   showSharedChanges,
 }: TPublishSetResultHandlers) => {
   const t = useTranslations('contentEditor.publish');
+  const tModel = useTranslations('contentModel');
   const toast = useToast();
-  const { draftSave, markPublished, revealProblemsUnder } =
-    useContentDocumentForm();
+  const {
+    document,
+    draftSave,
+    markPublished,
+    revealProblemsUnder,
+    showReturnedProblems,
+  } = useContentDocumentForm();
   const reload = useReloadEditorDocument();
   const { formatDate } = usePublishDate();
   const sections = useSectionPublish();
@@ -70,10 +79,24 @@ export const usePublishResult = ({
       const refusal = result && isOutcomeRefused(result) ? result : undefined;
 
       if (result && isOutcomeSuccess(result)) {
+        showReturnedProblems(result.problems);
+        revealProblemsUnder([]);
         await showPublished(result.published, publishedAt, choice);
       } else if (result && isOutcomeInvalid(result)) {
+        showReturnedProblems(result.problems);
         revealProblemsUnder([]);
         showProblems(result.problems);
+      } else if (
+        result &&
+        isOutcomeServerError(result) &&
+        'hasCheckFailed' in result
+      ) {
+        toast.error({
+          message: t('checkFailed', {
+            type: tModel(contentModelCopy.typeTitle(document._type)),
+            typeInSentence: typeInSentence(tModel, document._type),
+          }),
+        });
       } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES) {
         showSharedChanges(refusal.sharedChanges);
       } else if (

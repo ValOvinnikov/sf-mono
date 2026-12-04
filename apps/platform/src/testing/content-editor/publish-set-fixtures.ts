@@ -44,6 +44,7 @@ const publishedSet = async ({ revision }: TPublishSetInput) => ({
   outcome: ACTION_OUTCOME.SUCCESS,
   revision: revision + 1,
   published: [],
+  problems: [],
 });
 
 export const mockPublishSetActions = () => ({

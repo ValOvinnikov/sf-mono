@@ -1,6 +1,7 @@
 'use client';
 
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
+import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
 import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
 import type { TPostNewsletterSetup } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
@@ -73,6 +74,7 @@ export const PostEditorView = ({
         <BackLink href={links.back.href}>{links.back.label}</BackLink>
         <PostEditorHeader links={links} actions={postActions} />
         <KeptLanguageNotice />
+        <DocumentProblemAlert />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}

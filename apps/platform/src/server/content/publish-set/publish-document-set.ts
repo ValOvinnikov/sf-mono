@@ -3,24 +3,19 @@ import 'server-only';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
-import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import {
-  type TContentModelContext,
-  type TContentProblem,
-  validateContentDocument,
-} from '@shinefold/config/content-model';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import type { TContentWriteRefusal } from '@shinefold/db/queries/content-documents';
-import { hasArrayGotItems, hasLength } from '@shinefold/utils/primitives';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { isDefined } from 'remeda';
 
+import { checkDocumentSet, isCurrent } from './check-document-set';
 import type {
   TPublishDocumentSet,
-  TPublishSetDocument,
   TPublishSetResult,
 } from './publish-set-types';
 
@@ -35,25 +30,6 @@ type TDocumentSetPublish = {
   context: TContentModelContext;
   checks?: readonly TPublishSetCheck[];
 };
-
-const isCurrent = ({ revision, stored }: TPublishSetDocument) =>
-  revision === stored.revision;
-
-export const documentSetProblems = (
-  { root, members }: TPublishDocumentSet,
-  context: TContentModelContext,
-): TContentProblem[] =>
-  [
-    ...(root.hasDraft && isCurrent(root)
-      ? validateContentDocument(root.document, context)
-      : []),
-    ...members.filter(isCurrent).flatMap(({ document, prefix }) =>
-      validateContentDocument(document, context).map((problem) => ({
-        ...problem,
-        path: [...prefix, ...problem.path],
-      })),
-    ),
-  ].filter(isErrorProblem);
 
 export const staleDocumentRefusal = ({
   root,
@@ -96,8 +72,8 @@ export const publishDocumentSet = async ({
   context,
   checks = [],
 }: TDocumentSetPublish): Promise<TPublishSetResult> => {
-  const problems = documentSetProblems(set, context);
-  if (hasLength(problems)) return { outcome: ACTION_OUTCOME.INVALID, problems };
+  const checked = await checkDocumentSet(tenantId, set, context);
+  if (!checked.ok) return checked.error;
 
   const listed = listedDocuments(set);
   if (!hasArrayGotItems(listed)) {
@@ -127,5 +103,6 @@ export const publishDocumentSet = async ({
       documents.find(({ id }) => id === set.root.id)?.revision ??
       set.root.revision,
     published: documents.map(({ id, revision }) => ({ id, revision })),
+    problems: checked.data,
   };
 };

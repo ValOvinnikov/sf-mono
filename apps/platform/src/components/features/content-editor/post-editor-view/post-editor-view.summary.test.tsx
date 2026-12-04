@@ -253,6 +253,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       publishContent.mockResolvedValue({
         outcome: ACTION_OUTCOME.SUCCESS,
         revision: MOCK_CONTENT_REVISION,
+        problems: [],
       });
       setup(summary, CONTENT_DOCUMENT_STATUS.DRAFT, {
         actions: { ...mockContentEditorViewProps().actions, publishContent },

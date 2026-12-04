@@ -28,6 +28,8 @@ export type TContentDocumentFormContext = ReturnType<
   language: TLocaleIsoCode;
   site: TContentEditorSite;
   problems: readonly TContentProblem[];
+  showReturnedProblems: (problems: readonly TContentProblem[]) => void;
+  documentProblemAlertId: string;
   readOnlyNoticeId: TMaybeUndefined<string>;
   setFieldValue: (steps: readonly TContentValueStep[], value: unknown) => void;
   writeFieldValueNow: (

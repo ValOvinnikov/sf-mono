@@ -1,5 +1,5 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
-import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { useContentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { contentCardTitleKey } from '@platform/utils/content-document-cards/content-document-cards';
 import { contentFieldAt } from '@platform/utils/content-field-at/content-field-at';
 import {
@@ -41,6 +41,7 @@ export const usePublishProblemLinks = (
   const t = useTranslations('contentModel');
   const tEditor = useTranslations('contentEditor');
   const tPublish = useTranslations('contentEditor.publish');
+  const problemMessage = useContentProblemMessage();
   const {
     document,
     context,
@@ -65,7 +66,7 @@ export const usePublishProblemLinks = (
         card: sectionTitle ?? untitledContentTitle(tEditor, t, sectionType),
         field: t(contentModelCopy.label(copyKey)),
       }),
-      message: contentProblemMessage(t, copyKey, problem),
+      message: problemMessage(copyKey, problem, sectionType),
       path,
       language: contentProblemLanguage({}, problem, context.defaultLanguage),
     };
@@ -97,7 +98,7 @@ export const usePublishProblemLinks = (
             field: t(contentModelCopy.label(copyKey)),
           })
         : cardTitle,
-      message: contentProblemMessage(t, copyKey, problem),
+      message: problemMessage(copyKey, problem, type.name),
       path,
       language: contentProblemLanguage(
         document,
