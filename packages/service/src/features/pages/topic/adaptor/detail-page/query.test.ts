@@ -45,6 +45,7 @@ describe('topicPageQuery', () => {
       }),
     ],
     ['with its hero slot set', mockRawTopicPage({ hero: mockRawHeroRef() })],
+    ['whose topic resolves to no document', mockRawTopicPage({ topic: null })],
     [
       'with an authored headingBlock',
       mockRawTopicPage({ headingBlock: mockRawHeadingBlock(MOCK_TOPIC_TITLE) }),

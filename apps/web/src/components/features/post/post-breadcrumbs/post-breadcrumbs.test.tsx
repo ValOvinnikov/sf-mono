@@ -6,7 +6,10 @@ import {
   screen,
   within,
 } from '@web/testing/custom-render';
-import { MOCK_POST_DETAIL } from '@web/testing/pages/blog-post-page/fixtures';
+import {
+  MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_TOPIC,
+} from '@web/testing/pages/blog-post-page/fixtures';
 import {
   testBreadcrumbsJsonLdSchema,
   testBreadcrumbsJsonLdTrail,
@@ -38,7 +41,7 @@ faker.seed(5776);
 const MOCK_TOPIC_SLUG = faker.lorem.slug();
 const MOCK_POST = {
   ...MOCK_POST_DETAIL,
-  topic: { ...MOCK_POST_DETAIL.topic, slug: MOCK_TOPIC_SLUG },
+  topic: { ...MOCK_POST_DETAIL_TOPIC, slug: MOCK_TOPIC_SLUG },
 };
 
 const POST_SLUG = MOCK_POST.slug;
@@ -115,5 +118,22 @@ describe(`<${PostBreadcrumbs.name}/>`, () => {
       expect(siteNameLink).toBeVisible();
       expect(topicTitleText).not.toBeInTheDocument();
     });
+  });
+
+  it('omits the topic crumb when the post has no topic', async () => {
+    getPostPageMock.mockResolvedValue(
+      okResult({ ...MOCK_POST, topic: undefined }),
+    );
+
+    await setup();
+
+    const nav = screen.getByRole('navigation', {
+      name: BREADCRUMB_NAV_NAME,
+    });
+    const postTitleText = within(nav).getByText(POST_TITLE);
+    const topicTitleText = within(nav).queryByText(TOPIC_TITLE);
+
+    expect(postTitleText).toBeVisible();
+    expect(topicTitleText).not.toBeInTheDocument();
   });
 });

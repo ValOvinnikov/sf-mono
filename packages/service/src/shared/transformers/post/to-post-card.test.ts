@@ -91,6 +91,12 @@ describe(toPostCard, () => {
     expect(excerpt).toBeUndefined();
   });
 
+  it('maps a post with no topic to an undefined topic', () => {
+    const { topic } = toPostCard(mockRawPostCard({ topic: null }));
+
+    expect(topic).toBeUndefined();
+  });
+
   it('defaults featured to false when null', () => {
     const { featured } = toPostCard(mockRawPostCard({ featured: null }));
 

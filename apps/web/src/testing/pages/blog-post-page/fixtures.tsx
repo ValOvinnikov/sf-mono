@@ -1,5 +1,5 @@
 import { RICH_TEXT_LIST } from '@shinefold/config/constants';
-import type { TPostDetail, TPostTakeaways } from '@shinefold/service';
+import type { TPostDetail, TPostTakeaways, TTopic } from '@shinefold/service';
 import { createMockFaker } from '@web/testing/mock-faker';
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixtures';
@@ -40,6 +40,13 @@ export const MOCK_POST_TAKEAWAYS: TPostTakeaways = {
   model: mockFaker.lorem.word(),
 };
 
+export const MOCK_POST_DETAIL_TOPIC: TTopic = {
+  id: mockFaker.string.uuid(),
+  title: MOCK_TOPIC_TITLE,
+  slug: mockFaker.lorem.slug(1),
+  description: undefined,
+};
+
 export const MOCK_POST_DETAIL: TPostDetail = {
   id: mockFaker.string.uuid(),
   title: MOCK_POST_TITLE,
@@ -68,12 +75,7 @@ export const MOCK_POST_DETAIL: TPostDetail = {
     bio: [mockPortableTextBlock(mockFaker.lorem.sentence())],
     socialLinks: [],
   },
-  topic: {
-    id: mockFaker.string.uuid(),
-    title: MOCK_TOPIC_TITLE,
-    slug: mockFaker.lorem.slug(1),
-    description: undefined,
-  },
+  topic: MOCK_POST_DETAIL_TOPIC,
   tags: [],
   readingTimeMinutes: mockFaker.number.int({ min: 2, max: 20 }),
   translations: [],

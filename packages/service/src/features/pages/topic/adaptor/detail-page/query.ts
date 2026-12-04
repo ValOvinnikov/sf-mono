@@ -19,7 +19,7 @@ export const topicPageQuery = q
   .filterBy('language == $locale')
   .slice(0)
   .project((sub) => ({
-    topic: sub.field('topic').deref().project(topicFragment).notNull(),
+    topic: sub.field('topic').deref().project(topicFragment).nullable(true),
     headingBlock: sub
       .field('headingBlock')
       .project(pageHeadingBlockFragment)

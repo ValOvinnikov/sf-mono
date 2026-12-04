@@ -72,11 +72,13 @@ export const PostArticle = async ({ slug }: TPostArticleProps) => {
           className={s.hero()}
           dataTestId="post-article-header"
           title={title}
-          topic={{
-            label: topic.title,
-            href: topic.slug ? routes.topic(topic.slug) : undefined,
-            linkAs: SmartLink,
-          }}
+          topic={
+            topic && {
+              label: topic.title,
+              href: topic.slug ? routes.topic(topic.slug) : undefined,
+              linkAs: SmartLink,
+            }
+          }
           lead={excerpt}
           meta={{
             author: {

@@ -81,12 +81,17 @@ describe('postPageQuery', () => {
     ['authored SEO', { seo: null }],
     ['heading block', { headingBlock: null }],
     ['an author', { author: null }],
-    ['a topic', { topic: null }],
     ['any content', { body: null }],
   ])('throws when a post has no %s', (_, unset) => {
     const raw = { ...mockRawPostDetail(), ...unset };
 
     expect(() => postPageQuery.parse(raw)).toThrow();
+  });
+
+  it('parses a post whose topic reference resolves to no document', () => {
+    const raw = mockRawPostDetail({ topic: null });
+
+    expect(postPageQuery.parse(raw)?.topic).toBeNull();
   });
 
   it('parses a post whose author has no image', () => {
