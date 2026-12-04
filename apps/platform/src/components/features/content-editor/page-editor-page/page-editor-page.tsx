@@ -6,11 +6,7 @@ import { GuideCard } from '@platform/components/features/content-editor/guide-ca
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
-import { copySectionsForPageAction } from '@platform/server/content/copy-sections-for-page-action';
-import { createModuleAction } from '@platform/server/content/create-module-action';
-import { listLibraryModulesAction } from '@platform/server/content/list-library-modules-action';
-import { publishWithSectionsAction } from '@platform/server/content/publish-with-sections-action';
-import { bindInPlaceDocumentActions } from '@platform/server/content-editor/bind-in-place-document-actions';
+import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
@@ -36,8 +32,9 @@ export const PageEditorPage = async ({
   languageTag,
   viewProps,
 }: TPageEditorPageProps) => {
-  const { id } = tenant;
   const { setup } = viewProps;
+  const { publishSet, inPlaceActions, pickerActions } =
+    bindModuleSectionActions(tenant.id, section, documentId);
   const [
     {
       moduleUses,
@@ -60,10 +57,7 @@ export const PageEditorPage = async ({
       hasPreviewPane={true}
       actions={{
         ...viewProps.actions,
-        publishSet: {
-          publish: publishWithSectionsAction.bind(null, id, documentId),
-          copyForThisPage: copySectionsForPageAction.bind(null, id, documentId),
-        },
+        publishSet,
       }}
     >
       <PageEditorView
@@ -82,11 +76,8 @@ export const PageEditorPage = async ({
             />
           )
         }
-        inPlaceActions={bindInPlaceDocumentActions(id, section)}
-        pickerActions={{
-          createModule: createModuleAction.bind(null, id, section),
-          listLibraryModules: listLibraryModulesAction.bind(null, id),
-        }}
+        inPlaceActions={inPlaceActions}
+        pickerActions={pickerActions}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

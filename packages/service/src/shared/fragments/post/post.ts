@@ -58,11 +58,15 @@ export const postDetailFragment = q
     ...postCardFragment,
     publishedAt: sub.field('publishedAt').nullable(true),
     _updatedAt: true,
-    author: sub.field('author').deref().project(personDetailFragment).notNull(),
+    author: sub
+      .field('author')
+      .deref()
+      .project(personDetailFragment)
+      .nullable(true),
     body: sub
       .field('content[]')
       .project(portableTextBodyItemFragment)
-      .notNull(),
+      .nullable(true),
     postTakeaways: sub
       .field('postTakeaways')
       .project(postTakeawaysFragment)

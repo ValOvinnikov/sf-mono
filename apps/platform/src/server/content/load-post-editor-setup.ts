@@ -15,7 +15,7 @@ import { loadPostSummary } from './load-post-summary';
 export const loadPostEditorSetup = async (
   tenant: TPlatformTenant,
   postId: string,
-): Promise<Pick<TPostEditorViewProps, 'summary' | 'newsletter'>> => ({
+): Promise<TPostEditorViewProps['post']> => ({
   summary: {
     loaded: await loadPostSummary(tenant, postId),
     read: readPostSummaryAction.bind(null, tenant.id, postId),

@@ -253,6 +253,11 @@ detected`, and a re-export with `it mustn't be reexported`, so a wrong form
   `permanentRedirect`, never a navigation built from the static `routing`
   (its default is always English). `@web/i18n/navigation` exports only
   `usePathname`, which strips any locale prefix and so needs no tenant default.
+- **Platform catalogue register:** `apps/platform`'s catalogues
+  (`src/i18n/messages/{en,de,es,fr,nl}.json`) address the user one way per
+  language — German `du` (lower case: du, dein, dir, dich), Spanish `tú`,
+  French `vous`, Dutch `je`/`jouw` — and a new string follows it. A
+  third-person `Sie`/`su` (a reader, a site, an invitee) is not address.
 - **Page translations:** a page that exists once per language links its
   versions through a `translation.metadata` group (published copy only). The
   platform's content editor creates a translation as a draft copy of the open

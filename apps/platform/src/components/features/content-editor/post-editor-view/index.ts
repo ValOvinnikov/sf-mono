@@ -1,1 +1,1 @@
-export { PostEditorView } from './post-editor-view';
+export { PostEditorView, type TPostEditorViewProps } from './post-editor-view';

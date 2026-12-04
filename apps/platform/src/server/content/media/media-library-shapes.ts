@@ -5,7 +5,10 @@ import type {
   TPartialByLocale,
 } from '@shinefold/config/types';
 import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset/get-content-asset';
-import type { TMediaContentAsset } from '@shinefold/db/queries/content-assets/list-content-assets-page/list-content-assets-page';
+import type {
+  TMediaContentAsset,
+  TMediaContentAssetWithUsage,
+} from '@shinefold/db/queries/content-assets/list-content-assets-page/list-content-assets-page';
 import { isNull } from '@shinefold/utils/primitives';
 import { omit } from 'remeda';
 
@@ -25,6 +28,10 @@ export type TMediaTile = {
   dimensions: TMaybeUndefined<TMediaImageDimensions>;
   sizeBytes: number;
   altText: TPartialByLocale<string>;
+};
+
+export type TMediaGridTile = TMediaTile & {
+  isUsed: boolean;
 };
 
 export type TMediaImageDetails = Omit<TMediaTile, 'blurPlaceholder'> & {
@@ -72,6 +79,14 @@ export const toMediaTile = ({
   dimensions: isNull(width) || isNull(height) ? undefined : { width, height },
   sizeBytes,
   altText: altText ?? {},
+});
+
+export const toMediaGridTile = ({
+  isUsed,
+  ...asset
+}: TMediaContentAssetWithUsage): TMediaGridTile => ({
+  ...toMediaTile(asset),
+  isUsed,
 });
 
 export const toMediaImageDetails = (

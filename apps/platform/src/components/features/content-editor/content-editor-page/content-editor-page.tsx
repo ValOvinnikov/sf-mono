@@ -2,7 +2,7 @@ import { ContentEditorView } from '@platform/components/features/content-editor/
 import { LinkDocumentForm } from '@platform/components/features/content-editor/link-document-form';
 import { NavigationEditorPage } from '@platform/components/features/content-editor/navigation-editor-page';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
-import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
+import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
@@ -63,7 +63,7 @@ export const ContentEditorPage = async ({
     siteCurrency,
     tNavSections,
     tContentEditor,
-    postSetup,
+    post,
   ] = await Promise.all([
     loadEditorDocument(tenant, section, documentId),
     buildContentModelContext(tenant),
@@ -121,8 +121,10 @@ export const ContentEditorPage = async ({
   });
   if (translationMissing) return inLanguage(translationMissing);
 
-  if (postSetup) {
-    return inLanguage(<PostEditorView {...viewProps} {...postSetup} />);
+  if (post) {
+    return inLanguage(
+      <PostEditorPage tenant={tenant} viewProps={viewProps} post={post} />,
+    );
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {

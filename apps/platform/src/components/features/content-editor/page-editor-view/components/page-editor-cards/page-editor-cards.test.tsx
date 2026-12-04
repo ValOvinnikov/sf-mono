@@ -61,6 +61,7 @@ const MOCK_FAQ = mockReferenceCandidate({
 });
 const MOCK_PRICING_ID = mockPageId();
 const pageEditorCopy = makeEnTranslator('pageEditor');
+const sectionCountCopy = makeEnTranslator('moduleSectionsCard');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
 const listCopy = makeEnTranslator('sortableListField');
 const landingFields = messages.contentModel.page_landing.fields;
@@ -217,7 +218,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
     it('marks its own sections optional and counts them', () => {
       const optional = screen.getByText(pageEditorCopy('sectionsOptional'));
       const sectionCount = screen.getByText(
-        pageEditorCopy('sectionCount', { count: MOCK_MODULES.length }),
+        sectionCountCopy('sectionCount', { count: MOCK_MODULES.length }),
       );
       const noSections = screen.queryByText(pageEditorCopy('noSections'));
 
@@ -498,7 +499,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
         name: pageEditorCopy('sections'),
       });
       const sectionCount = screen.getByText(
-        pageEditorCopy('sectionCount', { count: 0 }),
+        sectionCountCopy('sectionCount', { count: 0 }),
       );
       const noSections = screen.getByText(pageEditorCopy('noSections'));
 

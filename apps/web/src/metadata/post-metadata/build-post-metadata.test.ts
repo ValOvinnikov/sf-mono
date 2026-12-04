@@ -9,7 +9,10 @@ import {
   NL_PATH_PREFIX,
   mockMetadataSeo,
 } from '@web/testing/metadata/to-metadata/fixtures';
-import { MOCK_POST_DETAIL } from '@web/testing/pages/blog-post-page/fixtures';
+import {
+  MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_AUTHOR,
+} from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_DE_POST_SLUG,
@@ -34,7 +37,7 @@ vi.mock('@web/server/request-context/request-context');
 
 faker.seed(5205);
 
-const { slug: SLUG, publishedAt, author } = MOCK_POST_DETAIL;
+const { slug: SLUG, publishedAt } = MOCK_POST_DETAIL;
 const { EN, NL, DE } = LOCALE_ISO_CODES;
 const NL_POST_PATH = `${NL_PATH_PREFIX}${routes.post(MOCK_NL_POST_SLUG)}`;
 const EN_POST_PATH = routes.post(MOCK_EN_POST_SLUG);
@@ -80,8 +83,18 @@ describe(buildPostMetadata, () => {
       };
 
       expect(publishedTime).toBe(publishedAt);
-      expect(authors).toEqual([author.name]);
+      expect(authors).toEqual([MOCK_POST_DETAIL_AUTHOR.name]);
     });
+  });
+
+  it('leaves the OG authors out for a post with no author', async () => {
+    getPostPageMock.mockResolvedValue(
+      okResult({ ...basePost, author: undefined }),
+    );
+
+    const metadata = await buildPostMetadata(SLUG);
+
+    expect(metadata.openGraph).not.toHaveProperty('authors');
   });
 
   describe('when no metadata can be built', () => {

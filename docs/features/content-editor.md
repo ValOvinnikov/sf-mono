@@ -570,7 +570,15 @@ page's own language).
   (below); Pages opens `PageEditorView` (`page-editor-view/`); every other
   section opens the standard view, `ContentEditorView`, and a later section
   adds its own view by naming it there. For a page, `ContentEditorPage`
-  renders `ContentEditorView` and passes `PageEditorView` in as its children.
+  renders `PageEditorPage`, which renders `ContentEditorView` and passes
+  `PageEditorView` in as its children; for a post it loads the post's summary
+  and newsletter setup alongside the document and renders `PostEditorPage`,
+  which loads the template sections and section use counts and renders
+  `PostEditorView` (the post setup as its `post` prop, the sections as
+  `sections`). Both bind the section actions (in-place load and save, the
+  module picker, publish with sections) for their section with
+  `bindModuleSectionActions`, and Pages and Posts both list `MODULE_TYPES`
+  as `inPlaceTypes`, the types a section opened in place may be.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -618,13 +626,25 @@ and Publish as the standard view, laid out in two columns.
   (`headingBlock.supportingText`, placeholder "Add an introduction"); and the
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
-  rest, the field border on hover and the focus ring on focus. An empty
-  `sections-card/` sits under it.
+  rest, the field border on hover and the focus ring on focus.
+- Under it `sections-card/` holds two cards: "From the template" (below) for
+  the post's `template`, with the placement line "Each post's own title and
+  body always come first. These sections follow them on every post.", and a
+  post with no `template` (one made before posts had one) reads "This post
+  has no template yet." there; then `ModuleSectionsCard` titled with the
+  `modules` field's label, "Sections after this post", with "{count}
+  sections" and the post's own `modules` in the module sections field: its
+  rows open in place, "Add section" opens the module picker with only the
+  modules a post accepts, and a second related-posts section is a problem on
+  that row. The page editor's "Sections on this page" is the same card. On a
+  phone both sit on the Post tab under the body.
 - From `lg`, on a viewport at least 42rem tall, the editor fills the viewport
   under the topbar and the page does not scroll: the columns carry
   `data-viewport-pinned`, and the shell's `viewport-pinned` variant
   (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
-  The header, the writing card and the actions stay put. In the card Title
+  The header and the actions stay put; the writing card is the writing
+  column's full height, and the column scrolls on its own to the section
+  cards under it. In the card Title
   and Introduction stay in place and the body editor takes the rest of the
   height; a longer body scrolls inside its box under its toolbar (a long-form
   `PortableTextEditor` scrolls its editable area). Shorter than 42rem the body
@@ -637,8 +657,7 @@ and Publish as the standard view, laid out in two columns.
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
   Send emails; `docs/features/newsletter.md`), then SEO and social sharing
   (`seo`) and Layout (`contentAlignment`), both folded until their header is
-  pressed. `template` and `modules` are
-  not shown yet.
+  pressed. `template` is not shown yet.
 - The Summary card (`summary-card/`) reads the post's summary with the page
   and after every publish, reload and summary save
   (`read-post-summary-action.ts`: the draft's summary, its word count, the
@@ -722,9 +741,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
-  the template's sections and a placement line, so the post editor can show
-  the same card; the link to edit the template arrives with the Templates
-  section): a fixed row for the hero ("Hero · {type}") and one per
+  the template's sections, a placement line and an optional empty note, so
+  the post editor shows the same card; the link to edit the template arrives
+  with the Templates section): a fixed row for the hero ("Hero · {type}") and one per
   template section, on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
@@ -949,7 +968,8 @@ publishes a document together with others can pass its own.
   a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
-  {field}" over its message on `platform-bad-weak`, with "Back to editing".
+  {field}" (a problem inside an article block names the block, "Aside ·
+  Kind") over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
 - A problem in one language's value (`[…, { _key }, 'value']` on a
@@ -1008,10 +1028,14 @@ also used in {count} other places" and lists each document with its kind
 
 ### Publishing a page with its sections
 
-A page's sections are their own module documents, so the page editor hands
-`PublishAction` a publish set (`actions.publishSet` on `ContentEditorView`, read
+A page's or post's sections are their own module documents, so the page and
+post editors hand `PublishAction` a publish set (`actions.publishSet`, read
 through `PublishSetContext`): `publishWithSectionsAction` and
-`copySectionsForPageAction` (`server/content/`).
+`copySectionsForPageAction` (`server/content/`), bound to the editor's
+section, which admits only that section's document types. The post editor
+wraps both so a successful publish reads the post's summary again, and keeps
+its publish-date stamping and scheduling: a scheduled post's changed
+sections publish with it.
 
 - Publish is pressable while the page or any of its sections has a draft — an
   open section's own status, else its stored one.
@@ -1322,10 +1346,17 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   be written. Article and expandable-section text set at reading width
   (`max-w-prose`), body `text-platform-16` with relaxed leading, H2/H3/H4 at
   `text-platform-20`/`16`/`15` semibold, quotes indented behind a
-  `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
+  `platform-line` rule, with the toolbar sticky under the top bar and, below
+  `lg`, under any sticky view tabs (the post's Post/Details tabs publish their height as
+  `--platform-sticky-view-tabs`). Lists show their bullets and numbers. In
+  the toolbar the arrow keys move between controls, Home and End jump to the
+  first and last, and Escape returns to the text at its selection. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
-  height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. On an archived site the text
+  height, its highlight on `platform-brand-weak`; pasting into it takes the
+  plain text and joins its lines with a space (`one-line-paste-behaviors.ts`).
+  The others use the full shell. The editor mounts once the page has
+  hydrated, because `@portabletext/editor` reads its store without a server
+  snapshot. Emptying a text stores an empty list. On an archived site the text
   is read-only with no toolbar.
 - Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
   between its paragraphs. Each entry names its `_type`, icon, catalogue
@@ -1446,8 +1477,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
-  to link", until text is selected or the caret is in a link. The dialog ("Add a link" / "Edit link", a bottom
-  sheet below `md`) offers Page or post, Saved link and Web address in a
+  to link", until text is selected or the caret is in a link. The dialog ("Link",
+  with a Close button by its title, and a bottom sheet below `md`: the shared
+  `Dialog`'s `popup.isPhoneSheet`) offers Page or post, Saved link and Web address in a
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
   Saved link lists the site's published `link` documents
@@ -1481,7 +1513,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   While a link resolves the card is named "Link". A cookie settings link shows
   "Opens cookie settings". "Open" opens the address on the site in a new tab
   and is absent for a deleted, unpublished or unresolved one; "Edit"
-  opens the Edit link dialog and is absent when the field is read-only. The
+  opens the Link dialog and is absent when the field is read-only. The
   card never takes focus; it renders straight after the field, so Tab from
   the text reaches its actions, and Escape from them returns focus to the
   text. Escape, a press outside the link and card, or the cursor leaving the
@@ -1644,7 +1676,8 @@ with its uploader's name, and the storage used with the upload allowance in one
 `Promise.all` (`server/content/media/load-media-library.ts`); the storage used
 is one `sumContentAssetStorageBytes` read, also on an archived site. The address carries the list:
 `?search=` (filename or alt text), `?sort=` (`MEDIA_SORT`, newest first by
-default), `?page=` and `?image=`; `mediaListHref` builds it and
+default), `?usage=` (`MEDIA_USAGE`, every image by default), `?page=` and
+`?image=`; `mediaListHref` builds it and
 `parseMediaListQuery` reads it, so a reload or Back keeps it. A page past the
 end redirects to the last one. A starter placeholder's relative URL, which
 only `apps/web` serves, is resolved against `WEB_APP_URL` before it reaches the
@@ -1666,16 +1699,25 @@ grid or the panel.
   current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
   card whose header reads "{count} images" (the list's total): the shared
-  `ListSearch` box and the sort `Select` navigate through `useListNavigation`
-  with no spinner, the tiles showing the twelve-tile skeleton meanwhile, so
-  nothing in the toolbar moves. The drop tile, as wide as an
+  `ListSearch` box, the Sort `Select` and the Show `Select` ("All images", "In
+  use", "Not used") navigate through `useListNavigation`, each back to the
+  first page, with no spinner, the tiles showing the twelve-tile skeleton
+  meanwhile, so nothing in the toolbar moves. The drop tile, as wide as an
   image tile, comes first and
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
   first; a refused or failed one stays until dismissed. A polite live region
   announces each uploaded or refused file, and the page refreshes once a file
   is recorded. "No images yet." keeps the drop tile; a search with no match
-  says so.
+  says so. A Show choice that finds nothing in a library with images reads
+  "Every image is in use." (Not used) or "No image is in use yet." (In use);
+  "No images yet." is kept for an empty library, which `isMediaLibraryEmpty`
+  checks with one unfiltered count only when a filtered list comes back empty.
+  Show narrows the list and its total by the rule the trash refusal uses
+  (`listContentAssetsPage`'s `usage`), so an image used only by a trashed
+  document counts as not used. Under every choice an image nothing uses
+  carries a neutral "Not used" `StatusBadge` over its tile
+  (`media-image-tile/`); a used one carries none. The picker has no Show.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
   grid from `lg`, titled by the filename with "{width} × {height} · {size}"
   under it ("SVG · {size}" for an SVG; `formatByteSize`, in the locale's
@@ -1740,15 +1782,16 @@ grid or the panel.
   An archived site offers no Replace.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
-  `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
-  under the actions as its description; while the uses could not be read it
+  `isAriaDisabled`, with "In use on {count} pages, listed under Used on, so
+  it can't be deleted." under the actions as its description, pointing at
+  the linked list above it; while the uses could not be read it
   is disabled the same way, described "Couldn't check where this image is
   used. Reload to try again." Otherwise `ConfirmDialog` asks
   "Delete "{filename}"?" / "You can restore it from Trash for 30 days.", and
   `moveAssetToTrashAction` (the content gate; refuses an archived site;
-  `REFUSED` with the count when the image came into use meanwhile) moves it
-  to the trash. Success returns to the grid with "Moved to Trash."; anything
-  else is a `toast.error` and a refresh. The trash copy lives in
+  `REFUSED` with the count when the image came into use meanwhile, shown in
+  the same words) moves it to the trash. Success returns to the grid with
+  "Moved to Trash."; anything else is a `toast.error` and a refresh. The trash copy lives in
   `contentEditor.trash` for the document trash to reuse.
 - **Archived**: the notice shows, with no Upload, no drop tile, no Delete and
   nothing editable in the panel.
@@ -1966,6 +2009,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-preview-pane/`
 - `apps/platform/src/server/content/resolve-content-preview-action.ts`
 - `apps/platform/src/components/features/content-editor/template-sections-card/`
+- `apps/platform/src/components/features/content-editor/module-sections-card/`
+- `apps/platform/src/components/features/content-editor/post-editor-page/` and
+  `apps/platform/src/server/content-editor/bind-module-section-actions.ts`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-rich-text-link-action.ts`
@@ -2001,8 +2047,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page editor's
-cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
+view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page and post editors'
+section cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and
 save actions, the reference pickers, their
@@ -2067,6 +2113,23 @@ its address answers 404 and the blog index does not list it. Each test deletes
 its post for good when it ends, so runs repeat. Its steps are in
 `e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
 and sign-up specs is `e2e/helpers/public-site.ts`.
+
+The flow spec `apps/platform/e2e/pages-and-modules.spec.ts`, run the same way,
+builds pages from modules as the owner. It publishes a QA link to a web
+address, since a call-to-action button takes its label from a saved link, then
+creates a landing page and adds a new Call to action from "Add section". In
+the section it types a heading, a line of text with one word made bold with the
+shortcut, and a button choosing that link; it waits for "Draft saved", finds
+the heading in the preview frame, reloads, publishes, and finds the heading, the
+bold word and the button's label on the page's address on the site. A second
+test publishes a Call to action on one new page, adds it from the library to
+another, changes its heading, chooses "Make a copy for this page" when Publish
+reads "This also changes 1 other page", and finds the new heading on the second
+page and the first heading on the first. Each test deletes its pages for
+good when it ends, and the first also takes the button off its module and
+deletes its link, so runs repeat; the modules a run creates stay in the
+library, unused. Its shared steps are `e2e/helpers/module-picker.ts` and
+`e2e/helpers/module-sections.ts`.
 
 The flow spec `apps/platform/e2e/content-languages.spec.ts`, run the same way
 on the Postgres QA site, which stores English as its default and Dutch as a

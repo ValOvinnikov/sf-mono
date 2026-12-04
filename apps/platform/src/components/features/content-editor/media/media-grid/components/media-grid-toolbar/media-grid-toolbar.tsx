@@ -4,7 +4,12 @@ import { FormField } from '@platform/components/shared/form-field';
 import { ListSearch } from '@platform/components/shared/list-search';
 import { OptionSelect } from '@platform/components/shared/option-select';
 import { MEDIA_SEARCH_INPUT_ID } from '@platform/constants/media';
-import { MEDIA_SORT, type TMediaSort } from '@shinefold/config/constants';
+import {
+  MEDIA_SORT,
+  MEDIA_USAGE,
+  type TMediaSort,
+  type TMediaUsage,
+} from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
 
 import { mediaGridToolbarVariants } from './media-grid-toolbar-variants';
@@ -12,6 +17,10 @@ import { mediaGridToolbarVariants } from './media-grid-toolbar-variants';
 export type TMediaGridToolbarProps = {
   search: string;
   sort: TMediaSort;
+  usageFilter?: {
+    usage: TMediaUsage;
+    onChange: (usage: TMediaUsage) => void;
+  };
   onSearch: (search: string) => void;
   onSort: (sort: TMediaSort) => void;
 };
@@ -19,15 +28,12 @@ export type TMediaGridToolbarProps = {
 export const MediaGridToolbar = ({
   search,
   sort,
+  usageFilter,
   onSearch,
   onSort,
 }: TMediaGridToolbarProps) => {
   const t = useTranslations('contentEditor.media');
-  const {
-    root,
-    search: searchClass,
-    sort: sortClass,
-  } = mediaGridToolbarVariants();
+  const { root, search: searchClass, select } = mediaGridToolbarVariants();
 
   return (
     <div className={root()}>
@@ -39,7 +45,7 @@ export const MediaGridToolbar = ({
           onSearch={onSearch}
         />
       </div>
-      <div className={sortClass()}>
+      <div className={select()}>
         <FormField label={t('sortLabel')}>
           <OptionSelect
             options={Object.values(MEDIA_SORT).map((option) => ({
@@ -51,6 +57,20 @@ export const MediaGridToolbar = ({
           />
         </FormField>
       </div>
+      {usageFilter && (
+        <div className={select()}>
+          <FormField label={t('usageLabel')}>
+            <OptionSelect
+              options={Object.values(MEDIA_USAGE).map((option) => ({
+                value: option,
+                label: t(`usages.${option}`),
+              }))}
+              value={usageFilter.usage}
+              onChange={usageFilter.onChange}
+            />
+          </FormField>
+        </div>
+      )}
     </div>
   );
 };

@@ -13,3 +13,6 @@ export const expectSiteToShow = async (
     await expectation(site);
   }).toPass({ timeout: SITE_REVALIDATION_TIMEOUT_MS });
 };
+
+export const expectHeadingText = (site: Page, heading: string) =>
+  expect(site.getByText(heading, { exact: true })).toBeVisible();

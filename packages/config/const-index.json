@@ -238,6 +238,112 @@
         "file": "apps/worker/src/constants/enqueue-error.ts"
       }
     ],
+    "AUTOMATIC": [
+      {
+        "ref": "AI_ASSISTANCE_MODE.AUTOMATIC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "ON_REQUEST": [
+      {
+        "ref": "AI_ASSISTANCE_MODE.ON_REQUEST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "OFF": [
+      {
+        "ref": "AI_ASSISTANCE_MODE.OFF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "INTRODUCTION": [
+      {
+        "ref": "AI_ASSIST_FIELD.INTRODUCTION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "META_TITLE": [
+      {
+        "ref": "AI_ASSIST_FIELD.META_TITLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "META_DESCRIPTION": [
+      {
+        "ref": "AI_ASSIST_FIELD.META_DESCRIPTION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "SOCIAL_TITLE": [
+      {
+        "ref": "AI_ASSIST_FIELD.SOCIAL_TITLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "SOCIAL_DESCRIPTION": [
+      {
+        "ref": "AI_ASSIST_FIELD.SOCIAL_DESCRIPTION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "TOPIC": [
+      {
+        "ref": "AI_ASSIST_FIELD.TOPIC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_COLUMN.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "TAGS": [
+      {
+        "ref": "AI_ASSIST_FIELD.TAGS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      },
+      {
+        "ref": "TAXONOMY_KIND.TAGS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/taxonomy.ts"
+      }
+    ],
+    "IMAGE_ALT": [
+      {
+        "ref": "AI_ASSIST_FIELD.IMAGE_ALT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
     "WARNING": [
       {
         "ref": "ALERT_TYPE.WARNING",
@@ -7222,6 +7328,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/sanity-webhook-operation.ts"
+      },
+      {
+        "ref": "PORTABLE_TEXT_EVENT.DELETE",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
     "published": [
@@ -7951,14 +8063,6 @@
     "TOPICS": [
       {
         "ref": "TAXONOMY_KIND.TOPICS",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/taxonomy.ts"
-      }
-    ],
-    "TAGS": [
-      {
-        "ref": "TAXONOMY_KIND.TAGS",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/taxonomy.ts"
@@ -11670,20 +11774,6 @@
         "file": "apps/platform/src/constants/signup-block.ts"
       }
     ],
-    "TOPIC": [
-      {
-        "ref": "CONTENT_LIST_COLUMN.TOPIC",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      },
-      {
-        "ref": "SAMPLE_KIND.TOPIC",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
-      }
-    ],
     "LANGUAGES": [
       {
         "ref": "CONTENT_LIST_COLUMN.LANGUAGES",
@@ -13735,6 +13825,14 @@
     "sort": [
       {
         "ref": "MEDIA_LIST_SEARCH_PARAM.SORT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "usage": [
+      {
+        "ref": "MEDIA_LIST_SEARCH_PARAM.USAGE",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
