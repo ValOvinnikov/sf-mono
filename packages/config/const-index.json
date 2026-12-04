@@ -594,6 +594,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-trash",
         "file": "apps/platform/src/constants/content-trash.ts"
+      },
+      {
+        "ref": "FIELD_IMAGE_STATUS.DELETED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "READER_DATA_PURGED": [
@@ -6188,6 +6194,12 @@
         "file": "apps/platform/src/constants/media.ts"
       },
       {
+        "ref": "FIELD_IMAGE_STATUS.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      },
+      {
         "ref": "CONTRAST_STATUS.FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/release",
@@ -8400,6 +8412,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/billing.ts"
+      },
+      {
+        "ref": "FIELD_IMAGE_STATUS.FOUND",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "CONFLICT": [
@@ -10728,6 +10746,34 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "image": [
+      {
+        "ref": "SANITY_BUILT_IN_TYPE.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
+        "ref": "SANITY_EXPORT_ASSET_KIND.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-export",
+        "file": "apps/platform/src/constants/content-export.ts"
+      },
+      {
+        "ref": "MEDIA_LIST_SEARCH_PARAM.IMAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "reference": [
+      {
+        "ref": "SANITY_BUILT_IN_TYPE.REFERENCE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "field": [
       {
         "ref": "CONTENT_EDITOR_SEARCH_PARAM.FIELD",
@@ -10974,20 +11020,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-export",
         "file": "apps/platform/src/constants/content-export.ts"
-      }
-    ],
-    "image": [
-      {
-        "ref": "SANITY_EXPORT_ASSET_KIND.IMAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-export",
-        "file": "apps/platform/src/constants/content-export.ts"
-      },
-      {
-        "ref": "MEDIA_LIST_SEARCH_PARAM.IMAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/media",
-        "file": "apps/platform/src/constants/media.ts"
       }
     ],
     "file": [
@@ -12988,6 +13020,30 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "LOADING": [
+      {
+        "ref": "FIELD_IMAGE_STATUS.LOADING",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "PICKER": [
+      {
+        "ref": "IMAGE_FIELD_DIALOG.PICKER",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "FOCAL_POINT": [
+      {
+        "ref": "IMAGE_FIELD_DIALOG.FOCAL_POINT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
     "media.upload_refused": [
       {
         "ref": "MEDIA_LOG.UPLOAD_REFUSED",
@@ -13055,6 +13111,22 @@
     "media.trash_failed": [
       {
         "ref": "MEDIA_LOG.TRASH_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.list_failed": [
+      {
+        "ref": "MEDIA_LOG.LIST_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.field_images_failed": [
+      {
+        "ref": "MEDIA_LOG.FIELD_IMAGES_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"

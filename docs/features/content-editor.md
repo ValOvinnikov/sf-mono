@@ -454,8 +454,22 @@ and Publish as the standard view, laid out in two columns.
 ### The page editor
 
 - `PageEditorView` keeps the standard header and, for a page type with
-  sections (`modules`), arranges four cards; a legal or cookie page has none
-  and keeps the standard form.
+  sections (`modules`), arranges four cards in one order on every such type,
+  Home and the other once-only pages as a landing page: "Page", "From the
+  template", "Sections on this page", "Search and sharing"; a page in a
+  guide adds `GuideCard` straight after "Page". A legal or cookie
+  page has none and keeps the standard form. Below `lg` "Page" is first on
+  the Edit tab.
+- "Page" is open and never folds, so the fields that block publishing are in
+  view on a new page. It holds every field the other cards do not, in the
+  type's order — title, parent, address, heading, supporting text, heading
+  alignment, as the type has them. Title's hint reads "The name of this page
+  in your Pages list. Readers never see it." When the page's template has a
+  hero (`templateSections.hero`, the data "From the template" shows), Heading
+  adds "This page's template has a hero, so readers see that instead of this
+  heading.", since the site shows the page heading only on a template with
+  no hero. The lines reach the fields through `ContentDocumentCard`'s and
+  `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
   the template's sections and a placement line, so the post editor can show
   the same card; the link to edit the template arrives with the Templates
@@ -469,7 +483,11 @@ and Publish as the standard view, laid out in two columns.
   alongside the page's other loads (`load-page-editor.ts`). The
   page's `template` is never a field here; a new page gets its template when
   it is created.
-- "Sections on this page" with "{count} sections" in its header: the
+- "Sections on this page" with "{count} sections" in its header ("No
+  sections" at none) and "Optional. Only this page shows these, after the
+  template's." under its title. With none of its own it reads "This page has
+  no sections of its own. It shows its template's." and still publishes. The
+  card holds the
   `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
@@ -504,10 +522,8 @@ and Publish as the standard view, laid out in two columns.
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
   preview at once and on the site after it is published.
-- "Page details" and "Search and sharing" start folded behind Show. Details
-  holds every other field (title, address, parent, heading, alignment);
-  Search and sharing holds `seo`. A landing page's five section settings are
-  in neither — the Guide builder edits them.
+- "Search and sharing" starts folded behind Show and holds `seo`. A landing
+  page's five section settings are in no card — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
@@ -788,8 +804,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
   sortable list for an array of objects, the address field for a slug, the
-  reference pickers and rich text. Image and code show locked with "You can
-  edit this here soon." until their own tickets.
+  reference pickers, rich text and the image field. Code shows locked with
+  "You can edit this here soon." until its own ticket.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
   (`paragraphText`, `listedText`, `headingText`, …) or inline on an object (a
@@ -1118,6 +1134,39 @@ call is logged and never reaches the editor: the point stays saved. The
 panel retries a failed save by itself, but never a refused one, which only
 Retry sends again.
 
+### Image fields
+
+`ImageField` (`fields/image-field/`) is the image kind's component. Empty, it
+shows a 3:2 frame, "No image chosen." and an `SM` Choose. Chosen, it shows the
+thumbnail at this use's focal point (else the image's), the filename and size,
+and `XS` Replace and Focal point, plus a ghost Remove when the field is
+optional; each button's name carries the field's ("Replace cover image"). Alt
+text sits below as the field's own `alt` subfield, through the form's
+per-language handling, once an image is chosen. An image deleted from Media
+shows a `platform-bad-weak` note with Choose and Remove; an image that failed to
+load says so with Retry. Choosing or removing keeps focus on the field's Choose
+or Replace button. Read-only or locked,
+no button shows.
+
+`EditorImagesProvider` (`media/editor-images-provider/`), inside the form
+provider, calls `getFieldImagesAction` once with the distinct image asset ids the
+opened document refers to (none, no call); an id it does not return is a deleted image. The picker's
+listing is kept there too, so it loads once per editor.
+
+`MediaPicker` (`media/media-picker/`) is the wide "Choose an image" dialog: the
+Media grid in choosing mode (a radio group of tiles) with search, sort, pages
+and the drop tile, loaded through `listMediaAction` on first open, with focus
+in the search box. Enter or a double-click on a tile chooses it; Choose stays
+disabled until one is picked. A file uploaded there is chosen once it is
+recorded, only while that picker is still open with nothing else chosen, and
+only the first of several; the rest stay in Media. Its arrival is announced from
+outside the dialog, and one that cannot be read back says so in the picker.
+Paging, searching or sorting clears the pick. Choosing writes `{_type, asset}`, keeps the alt text, fills each
+empty language's alt text from the image's, and drops this use's hotspot;
+Remove clears the field. "Focal point for this use" writes
+`hotspot {x, y, width: 1, height: 1}` on Done, and "Use the image's focal
+point" removes it.
+
 ### Media upload
 
 An image goes from the browser straight to the Blob store, because a function
@@ -1240,6 +1289,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/server/content/media/load-media-library.ts`
 - `apps/platform/src/server/content/media/update-asset-focal-point-action.ts`
 - `apps/platform/src/server/content/media/revalidate-asset-users.ts`
+- `apps/platform/src/server/content/media/list-media-action.ts`
+- `apps/platform/src/server/content/media/get-field-images-action.ts`
+- `apps/platform/src/components/features/content-editor/media/media-picker/`
 - `apps/platform/src/components/features/content-editor/media/media-detail-panel/use-asset-autosave.ts`
 - `apps/platform/src/components/features/content-editor/save-status/`
 
@@ -1257,8 +1309,10 @@ candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
 detail panel (its focal point's autosave) and list query, and the focal-point
-control, action and site refresh. `apps/platform` has no Storybook, so the
-pickers and the focal-point control have no stories; the Chromium parity
+control, action and site refresh, the image field with its picker and focal
+point, its value helpers, and the list and field-image actions.
+`apps/platform` has no Storybook, so the pickers, the image field and the
+focal-point control have no stories; the Chromium parity
 project cannot load `next/image` yet, so the control has no parity test
 either.
 

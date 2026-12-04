@@ -52,6 +52,7 @@ export const PageEditorPage = async ({
       hasPreviewPane={true}
     >
       <PageEditorView
+        hasTemplateHero={Boolean(templateSections?.hero)}
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
         guideCard={

@@ -3425,6 +3425,32 @@
       },
       "place": "{where} · {field}",
       "close": "Fermer"
+    },
+    "imageField": {
+      "choose": "Choisir",
+      "replace": "Remplacer",
+      "focalPoint": "Point focal",
+      "remove": "Retirer",
+      "chooseNamed": "Choisir {field}",
+      "replaceNamed": "Remplacer {field}",
+      "focalPointNamed": "Point focal de {field}",
+      "removeNamed": "Retirer {field}",
+      "deleted": "Cette image a été supprimée des Médias. Choisissez-en une autre ou retirez-la.",
+      "noImage": "Aucune image choisie.",
+      "focalPointTitle": "Point focal pour cet usage",
+      "useImageFocalPoint": "Utiliser le point focal de l’image",
+      "done": "Terminé",
+      "loadFailed": "Impossible de charger cette image.",
+      "retry": "Réessayer"
+    },
+    "mediaPicker": {
+      "title": "Choisir une image",
+      "cancel": "Annuler",
+      "choose": "Choisir",
+      "loading": "Chargement des images…",
+      "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
+      "retry": "Réessayer",
+      "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."
     }
   },
   "contentList": {
@@ -3573,9 +3599,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
+    "pageCard": "Page",
+    "titleHint": "Le nom de cette page dans votre liste de pages. Les lecteurs ne le voient jamais.",
+    "headingCoveredByHero": "Le modèle de cette page a un bandeau, les lecteurs voient donc celui-ci à la place de ce titre.",
     "sections": "Sections de cette page",
-    "sectionCount": "{count, plural, one {# section} other {# sections}}",
-    "details": "Détails de la page",
+    "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",
+    "noSections": "Cette page n’a pas de sections propres. Elle affiche celles de son modèle.",
+    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
     "searchAndSharing": "Recherche et partage"
   },
   "contentPreview": {
@@ -6547,6 +6577,15 @@
       "fields": {
         "text": {
           "label": "Texte"
+        }
+      }
+    },
+    "imageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Texte alternatif",
+          "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
         }
       }
     }

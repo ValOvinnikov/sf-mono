@@ -3425,6 +3425,32 @@
       },
       "place": "{where} · {field}",
       "close": "Schließen"
+    },
+    "imageField": {
+      "choose": "Auswählen",
+      "replace": "Ersetzen",
+      "focalPoint": "Fokuspunkt",
+      "remove": "Entfernen",
+      "chooseNamed": "{field} auswählen",
+      "replaceNamed": "{field} ersetzen",
+      "focalPointNamed": "Fokuspunkt für {field}",
+      "removeNamed": "{field} entfernen",
+      "deleted": "Dieses Bild wurde aus Medien gelöscht. Wähle ein anderes aus oder entferne es.",
+      "noImage": "Kein Bild ausgewählt.",
+      "focalPointTitle": "Fokuspunkt für diese Verwendung",
+      "useImageFocalPoint": "Fokuspunkt des Bildes verwenden",
+      "done": "Fertig",
+      "loadFailed": "Dieses Bild konnte nicht geladen werden.",
+      "retry": "Erneut versuchen"
+    },
+    "mediaPicker": {
+      "title": "Bild auswählen",
+      "cancel": "Abbrechen",
+      "choose": "Auswählen",
+      "loading": "Bilder werden geladen…",
+      "loadFailed": "Die Bilder konnten nicht geladen werden. Versuche es erneut.",
+      "retry": "Erneut versuchen",
+      "uploadNotChosen": "Hochgeladen, konnte aber nicht ausgewählt werden. Wähle es aus der Liste."
     }
   },
   "contentList": {
@@ -3573,9 +3599,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
+    "pageCard": "Seite",
+    "titleHint": "Der Name dieser Seite in deiner Seitenliste. Leser sehen ihn nie.",
+    "headingCoveredByHero": "Die Vorlage dieser Seite hat einen Hero, daher sehen Leser diesen statt dieser Überschrift.",
     "sections": "Abschnitte auf dieser Seite",
-    "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
-    "details": "Seitendetails",
+    "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
+    "noSections": "Diese Seite hat keine eigenen Abschnitte. Sie zeigt die ihrer Vorlage.",
+    "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
     "searchAndSharing": "Suche und Teilen"
   },
   "contentPreview": {
@@ -6547,6 +6577,15 @@
       "fields": {
         "text": {
           "label": "Text"
+        }
+      }
+    },
+    "imageWithAlt": {
+      "title": "Bild",
+      "fields": {
+        "alt": {
+          "label": "Alternativtext",
+          "help": "Beschreibe das Bild für Screenreader und Suchmaschinen."
         }
       }
     }
