@@ -14,7 +14,7 @@ import { publishDateFollowUpVariants } from './publish-date-follow-up-variants';
 
 export const PublishDateFollowUp = () => {
   const t = useTranslations('postEditor.publishDate');
-  const { status, publishedAt, readOnlyNoticeId, setFieldValue } =
+  const { status, publishedAt, readOnlyNoticeId, setFieldValue, revealField } =
     useContentDocumentForm();
   const { isAhead, isAheadOfNow, formatDate } = usePublishDate();
   const goesLiveAt =
@@ -38,12 +38,13 @@ export const PublishDateFollowUp = () => {
         <Button
           variant={BUTTON_VARIANT.GHOST}
           size={SIZE.XS}
-          onClick={() =>
+          onClick={() => {
             setFieldValue(
               [{ name: POST_FIELD.PUBLISHED_AT }],
               new Date().toISOString(),
-            )
-          }
+            );
+            revealField([POST_FIELD.PUBLISHED_AT]);
+          }}
         >
           {t('publishNow')}
         </Button>

@@ -1,8 +1,4 @@
 import {
-  CONTENT_DOCUMENT_STATUS,
-  type TContentDocumentStatus,
-} from '@platform/constants/content-editor';
-import {
   CONTENT_REVERT,
   CONTENT_REVERT_COPY,
   type TContentRevert,
@@ -11,9 +7,8 @@ import {
 
 export const revertCopyKey = (
   revert: TContentRevert,
-  status: TContentDocumentStatus,
+  isGoingLiveLater: boolean,
 ): TContentRevertCopy =>
-  revert === CONTENT_REVERT.UNPUBLISH &&
-  status === CONTENT_DOCUMENT_STATUS.SCHEDULED
+  revert === CONTENT_REVERT.UNPUBLISH && isGoingLiveLater
     ? CONTENT_REVERT_COPY.CANCEL_SCHEDULE
     : revert;

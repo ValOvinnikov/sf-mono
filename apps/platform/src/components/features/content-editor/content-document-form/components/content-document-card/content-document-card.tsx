@@ -9,7 +9,7 @@ import {
   hasArrayGotMultipleItems,
   isUndefined,
 } from '@shinefold/utils/primitives';
-import { Fragment, type ReactNode, useId, useState } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 
 import { contentDocumentCardVariants } from './content-document-card-variants';
 
@@ -39,14 +39,13 @@ export const ContentDocumentCard = ({
   const cardFields = (
     <div className={fields()}>
       {fieldNames.map((name) => (
-        <Fragment key={name}>
-          <ContentField
-            path={[name]}
-            notes={notes}
-            titleId={isTitlingItsOnlyField ? titleId : undefined}
-          />
-          {afterField?.[name]}
-        </Fragment>
+        <ContentField
+          key={name}
+          path={[name]}
+          notes={notes}
+          titleId={isTitlingItsOnlyField ? titleId : undefined}
+          after={afterField?.[name]}
+        />
       ))}
     </div>
   );

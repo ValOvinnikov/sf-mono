@@ -4,10 +4,12 @@ import {
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
-import { mockContentEditorViewProps } from '@platform/testing/content-editor/editor-view-fixtures';
+import {
+  mockContentEditorDocument,
+  mockContentEditorViewProps,
+} from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  MOCK_CONTENT_REVISION,
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
@@ -20,11 +22,10 @@ export const MOCK_POST_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
 
 export const mockPostEditorViewProps = (): TPostEditorViewProps => ({
   ...mockContentEditorViewProps(),
-  loaded: {
+  loaded: mockContentEditorDocument({
     document: mockPostDocument(),
-    revision: MOCK_CONTENT_REVISION,
     status: CONTENT_DOCUMENT_STATUS.DRAFT,
-  },
+  }),
   links: {
     back: {
       href: adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),

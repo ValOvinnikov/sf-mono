@@ -1,5 +1,8 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
-import { usePublishDate } from '@platform/components/features/content-editor/publish-date';
+import {
+  usePublishDate,
+  usePublishDateStamp,
+} from '@platform/components/features/content-editor/publish-date';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { useToast } from '@platform/context/toast-provider';
 import type {
@@ -27,9 +30,10 @@ const refusalOf = (result: TMaybeUndefined<TPublishContentResult>) =>
 export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
   const t = useTranslations('contentEditor.publish');
   const toast = useToast();
-  const { draftSave, markPublished, revealProblemsUnder, writeFieldValueNow } =
+  const { draftSave, markPublished, revealProblemsUnder } =
     useContentDocumentForm();
-  const publishDate = usePublishDate();
+  const { formatDate } = usePublishDate();
+  const { stamp, unstamp } = usePublishDateStamp();
   const [isPending, setIsPending] = useState(false);
   const [problems, setProblems] = useState(NO_PROBLEMS);
 
@@ -38,7 +42,7 @@ export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
     toast.success({
       message:
         publishedAt && publishedAt > new Date()
-          ? t('scheduledToast', { date: publishDate.formatDate(publishedAt) })
+          ? t('scheduledToast', { date: formatDate(publishedAt) })
           : t('publishedToast'),
     });
   };
@@ -69,12 +73,7 @@ export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
     closeProblems: () => setProblems(NO_PROBLEMS),
     start: async () => {
       setIsPending(true);
-      const { fieldName, date } = publishDate;
-      const stampedAt = fieldName && !date ? new Date() : undefined;
-      const stamped =
-        fieldName && stampedAt
-          ? writeFieldValueNow([{ name: fieldName }], stampedAt.toISOString())
-          : undefined;
+      const { publishedAt, stamped } = stamp();
       const result = await draftSave.publishHeld(
         {
           publish: async (revision) =>
@@ -83,7 +82,8 @@ export const usePublish = (publish: TMaybeUndefined<TPublishContent>) => {
         },
         stamped,
       );
-      show(result, date ?? stampedAt);
+      if (stamped && !(result && isOutcomeSuccess(result))) unstamp();
+      show(result, publishedAt);
       setIsPending(false);
     },
   };

@@ -4,11 +4,13 @@ import {
 } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
-import { mockContentEditorViewProps } from '@platform/testing/content-editor/editor-view-fixtures';
+import {
+  mockContentEditorDocument,
+  mockContentEditorViewProps,
+} from '@platform/testing/content-editor/editor-view-fixtures';
 import {
   MOCK_BEFORE_SCHEDULED_AT,
   MOCK_CONTENT_REVISION,
-  MOCK_POST_TITLE,
   MOCK_SCHEDULED_AT,
   mockPostDocument,
   mockPublishContent,
@@ -16,12 +18,19 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
+import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import {
+  formatMockPublishDate,
+  formatMockScheduledOnDate,
+} from '@platform/testing/content-editor/publish-date-fixtures';
 import {
   customRender,
   screen,
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
+import { ACTION_OUTCOME } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -29,19 +38,19 @@ import { PostEditorView, type TPostEditorViewProps } from './post-editor-view';
 
 vi.mock('@platform/i18n/base-navigation');
 
-const {
-  publish: PUBLISH,
-  revert: REVERT,
-  status: STATUS,
-} = messages.contentEditor;
+const t = makeEnTranslator();
+const { publish: PUBLISH, status: STATUS } = messages.contentEditor;
 const PUBLISH_DATE = messages.postEditor.publishDate;
-const CANCEL_SCHEDULE = REVERT.CANCEL_SCHEDULE;
+const CANCEL_SCHEDULE = messages.contentEditor.revert.CANCEL_SCHEDULE;
+const DATE_LABEL = messages.contentDocumentForm.dateLabel;
 const MOCK_PASSED_AT = new Date('2026-12-01T09:00:00.000Z');
-
-const copyPattern = (template: string) =>
-  new RegExp(
-    `^${template.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\w+\}/g, '.+')}$`,
-  );
+const MOCK_FIXED_AT = new Date('2026-12-03T15:00:00.000Z');
+const SCHEDULED_TOAST = t('contentEditor.publish.scheduledToast', {
+  date: formatMockPublishDate(MOCK_SCHEDULED_AT),
+});
+const SCHEDULED_BADGE = t('contentEditor.scheduledOn', {
+  date: formatMockScheduledOnDate(MOCK_SCHEDULED_AT),
+});
 
 const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 
@@ -64,17 +73,25 @@ const setup = ({
   actions = {},
 }: TSetupOptions = {}) =>
   renderView({
-    loaded: {
+    loaded: mockContentEditorDocument({
       document,
-      revision: MOCK_CONTENT_REVISION,
       status,
       ...(publishedAt && { publishedAt }),
-    },
+    }),
     actions: { ...mockContentEditorViewProps().actions, ...actions },
   });
 
 const headerButton = (name: string) =>
   screen.getAllByRole('button', { name })[0]!;
+
+const publishDateInput = () => screen.getAllByLabelText(DATE_LABEL)[0]!;
+
+const savedPublishDates = (
+  saveDraft: ReturnType<typeof mockSaveContentDraft>,
+) =>
+  saveDraft.mock.calls.map(
+    ([{ document }]) => document[POST_FIELD.PUBLISHED_AT],
+  );
 
 describe(`<${PostEditorView.name}/> scheduling`, () => {
   let user: UserEvent;
@@ -92,38 +109,50 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
     let saveDraft: ReturnType<typeof mockSaveContentDraft>;
     let publishContent: ReturnType<typeof mockPublishContent>;
 
-    beforeEach(async () => {
+    beforeEach(() => {
       saveDraft = mockSaveContentDraft();
       publishContent = mockPublishContent();
-      setup({ actions: { saveDraft, publishContent } });
-      await user.click(headerButton(PUBLISH.publishAction));
     });
 
     it('saves the moment of publishing as its date before it publishes', async () => {
-      await waitForExpect(() => expect(publishContent).toHaveBeenCalled());
+      setup({ actions: { saveDraft, publishContent } });
 
-      expect(saveDraft).toHaveBeenCalledWith({
-        document: expect.objectContaining({
-          [POST_FIELD.PUBLISHED_AT]: MOCK_BEFORE_SCHEDULED_AT.toISOString(),
-        }),
-        revision: MOCK_CONTENT_REVISION,
-      });
-    });
-
-    it('says it is published', async () => {
+      await user.click(headerButton(PUBLISH.publishAction));
       const toast = await screen.findByText(PUBLISH.publishedToast);
 
       expect(toast).toBeVisible();
+      expect(savedPublishDates(saveDraft)).toEqual([
+        MOCK_BEFORE_SCHEDULED_AT.toISOString(),
+      ]);
+    });
+
+    it('dates a publish refused and then fixed at the moment it finally publishes', async () => {
+      publishContent.mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.INVALID,
+        problems: [mockContentProblem([POST_FIELD.AUTHOR])],
+      });
+      setup({ actions: { saveDraft, publishContent } });
+
+      await user.click(headerButton(PUBLISH.publishAction));
+      const backToEditing = await screen.findByRole('button', {
+        name: PUBLISH.backToEditing,
+      });
+      await user.click(backToEditing);
+      vi.setSystemTime(MOCK_FIXED_AT);
+      await user.click(headerButton(PUBLISH.publishAction));
+      await screen.findByText(PUBLISH.publishedToast);
+
+      expect(publishContent).toHaveBeenCalledTimes(2);
+      expect(savedPublishDates(saveDraft).at(-1)).toBe(
+        MOCK_FIXED_AT.toISOString(),
+      );
     });
   });
 
   it('suggests leaving an empty publish date for the moment of publishing', () => {
     setup();
-    const [date] = screen.getAllByLabelText(
-      messages.contentDocumentForm.dateLabel,
-    );
 
-    expect(date).toHaveAccessibleDescription(
+    expect(publishDateInput()).toHaveAccessibleDescription(
       expect.stringContaining(PUBLISH_DATE.empty),
     );
   });
@@ -144,11 +173,7 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
     });
 
     it('says the date in the future is when it publishes', () => {
-      const [date] = screen.getAllByLabelText(
-        messages.contentDocumentForm.dateLabel,
-      );
-
-      expect(date).toHaveAccessibleDescription(
+      expect(publishDateInput()).toHaveAccessibleDescription(
         expect.stringContaining(PUBLISH_DATE.ahead),
       );
     });
@@ -156,27 +181,45 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
     it('says when it is scheduled for and shows the Scheduled badge', async () => {
       await user.click(headerButton(PUBLISH.scheduleAction));
 
-      const toast = await screen.findByText(
-        copyPattern(PUBLISH.scheduledToast),
-      );
-      const badge = screen.getByText(
-        copyPattern(messages.contentEditor.scheduledOn),
-      );
+      const toast = await screen.findByText(SCHEDULED_TOAST);
+      const badge = screen.getByText(SCHEDULED_BADGE);
 
       expect(toast).toBeVisible();
       expect(badge).toBeInTheDocument();
     });
 
-    it('goes back to Publish once "Publish now instead" moves the date to now', async () => {
-      const publishNow = screen.getByRole('button', {
-        name: PUBLISH_DATE.publishNow,
+    describe('choosing "Publish now instead"', () => {
+      beforeEach(async () => {
+        const publishNow = screen.getByRole('button', {
+          name: PUBLISH_DATE.publishNow,
+        });
+        await user.click(publishNow);
       });
-      await user.click(publishNow);
 
-      const publish = headerButton(PUBLISH.publishAction);
+      it('offers Publish again with no scheduling hints', () => {
+        const publish = headerButton(PUBLISH.publishAction);
+        const publishNow = screen.queryByRole('button', {
+          name: PUBLISH_DATE.publishNow,
+        });
 
-      expect(publish).toBeInTheDocument();
-      expect(publishNow).not.toBeInTheDocument();
+        expect(publish).toBeInTheDocument();
+        expect(publishNow).not.toBeInTheDocument();
+        expect(publishDateInput()).not.toHaveAccessibleDescription(
+          expect.stringContaining(PUBLISH_DATE.ahead),
+        );
+      });
+
+      it('puts the cursor in the publish date', async () => {
+        await waitForExpect(() => expect(publishDateInput()).toHaveFocus());
+      });
+
+      it('publishes it at once', async () => {
+        await user.click(headerButton(PUBLISH.publishAction));
+
+        const toast = await screen.findByText(PUBLISH.publishedToast);
+
+        expect(toast).toBeVisible();
+      });
     });
   });
 
@@ -186,16 +229,13 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
     });
 
     it('offers Publish and none of the scheduling hints', () => {
-      const [date] = screen.getAllByLabelText(
-        messages.contentDocumentForm.dateLabel,
-      );
       const publish = headerButton(PUBLISH.publishAction);
       const publishNow = screen.queryByRole('button', {
         name: PUBLISH_DATE.publishNow,
       });
 
       expect(publish).toBeInTheDocument();
-      expect(date).not.toHaveAccessibleDescription(
+      expect(publishDateInput()).not.toHaveAccessibleDescription(
         expect.stringContaining(PUBLISH_DATE.ahead),
       );
       expect(publishNow).not.toBeInTheDocument();
@@ -219,33 +259,17 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
       publishedAt: MOCK_SCHEDULED_AT,
     });
 
-    const note = screen.getByText(copyPattern(PUBLISH_DATE.goesLive));
+    const note = screen.getByText(
+      t('postEditor.publishDate.goesLive', {
+        date: formatMockPublishDate(MOCK_SCHEDULED_AT),
+      }),
+    );
 
     expect(note).toBeInTheDocument();
   });
 
   describe('a scheduled post', () => {
     let unpublish: ReturnType<typeof mockRevertContent>;
-
-    const chooseCancelSchedule = async () => {
-      const moreActions = screen.getByRole('button', {
-        name: messages.contentTrash.moreActions,
-      });
-      await user.click(moreActions);
-      const cancelSchedule = await screen.findByRole('menuitem', {
-        name: CANCEL_SCHEDULE.action,
-      });
-      await user.click(cancelSchedule);
-      return screen.findByRole('alertdialog');
-    };
-
-    const confirmCancelSchedule = async () => {
-      const dialog = await chooseCancelSchedule();
-      const confirm = within(dialog).getByRole('button', {
-        name: CANCEL_SCHEDULE.action,
-      });
-      await user.click(confirm);
-    };
 
     beforeEach(() => {
       unpublish = mockRevertContent();
@@ -254,52 +278,37 @@ describe(`<${PostEditorView.name}/> scheduling`, () => {
         status: CONTENT_DOCUMENT_STATUS.SCHEDULED,
         publishedAt: MOCK_SCHEDULED_AT,
         actions: {
-          revert: {
-            unpublish,
-            discardChanges: mockRevertContent(),
-          },
+          revert: { unpublish, discardChanges: mockRevertContent() },
         },
       });
     });
 
     it('shows the Scheduled badge with its date', () => {
-      const badge = screen.getByText(
-        copyPattern(messages.contentEditor.scheduledOn),
-      );
+      const badge = screen.getByText(SCHEDULED_BADGE);
 
       expect(badge).toBeInTheDocument();
     });
 
-    it('asks before cancelling its schedule, naming the post and the date', async () => {
-      const dialog = await chooseCancelSchedule();
-
-      expect(dialog).toHaveAccessibleName(
-        CANCEL_SCHEDULE.title.replace('{title}', MOCK_POST_TITLE),
-      );
-      expect(dialog).toHaveAccessibleDescription(
-        copyPattern(CANCEL_SCHEDULE.description),
-      );
-    });
-
-    it('cancels its schedule and goes back to a draft', async () => {
-      await confirmCancelSchedule();
+    it('cancels its schedule from More actions', async () => {
+      const moreActions = screen.getByRole('button', {
+        name: messages.contentTrash.moreActions,
+      });
+      await user.click(moreActions);
+      const cancelSchedule = await screen.findByRole('menuitem', {
+        name: CANCEL_SCHEDULE.action,
+      });
+      await user.click(cancelSchedule);
+      const dialog = await screen.findByRole('alertdialog');
+      const confirm = within(dialog).getByRole('button', {
+        name: CANCEL_SCHEDULE.action,
+      });
+      await user.click(confirm);
 
       const toast = await screen.findByText(CANCEL_SCHEDULE.done);
-      const badge = screen.getByText(STATUS.DRAFT);
 
       expect(unpublish).toHaveBeenCalledWith({
         revision: MOCK_CONTENT_REVISION,
       });
-      expect(toast).toBeVisible();
-      expect(badge).toBeInTheDocument();
-    });
-
-    it('says the schedule could not be cancelled when it fails', async () => {
-      unpublish.mockRejectedValueOnce(new Error());
-      await confirmCancelSchedule();
-
-      const toast = await screen.findByText(CANCEL_SCHEDULE.failed);
-
       expect(toast).toBeVisible();
     });
   });

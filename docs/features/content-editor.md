@@ -650,13 +650,16 @@ publishes a document together with others can pass its own.
 A type with a publish date (`PUBLISH_DATE_FIELD_BY_TYPE`, a post's
 `publishedAt`) can be published for later; `usePublishDate`
 (`content-editor/publish-date/`) reads the draft's date, whether it is ahead of
-now (re-checked each minute), and formats a date as day, month and time in the
-person's locale and time zone.
+now (compared at render and re-rendered each minute by `useRelativeTimeTick`),
+and formats a date as day, month and time in the person's locale and time
+zone.
 
 - Pressing Publish with the date empty first writes the current time to the
   form (`writeFieldValueNow`) and hands that document to `publishHeld`, so the
   flushed save carries it and the post goes live dated the moment it was
-  published.
+  published. A publish that does not succeed (refused, invalid, a failed flush
+  or changed elsewhere) clears that date again, so a later publish is dated
+  then (`usePublishDateStamp`).
 - With the draft's date ahead, Publish reads "Schedule" ("Scheduling…" while
   pending) in the header and the phone publish bar; success shows
   `toast.success` "Scheduled for {date}." and the badge turns "Scheduled ·
@@ -665,9 +668,12 @@ person's locale and time zone.
 - The Publishing card's publish date adds "Leave empty to use the moment you
   publish." to its hint when empty and "In the future, so it publishes then."
   when ahead. Under a date ahead an `XS` ghost "Publish now instead" sets it
-  to the current time; under a Changed post whose published copy is still
-  ahead, "Goes live {date}." (`publish-date-follow-up/`, placed by
-  `ContentDocumentCard`'s `afterField`).
+  to the current time and moves focus to the date; under a Changed post whose
+  published copy is still ahead, "Goes live {date}." (`publish-date-follow-up/`,
+  rendered inside the field's block through `ContentDocumentCard`'s
+  `afterField`).
+- The header badge re-derives Scheduled each minute, so a post left open past
+  its date reads Published without a reload (`useDocumentStatusNow`).
 - A date that has passed shows Publish, Published and none of these hints.
 - The site, the scheduled-post purge and the newsletter follow the published
   date ([posts](./posts.md)); moving the date and scheduling again starts a
@@ -686,7 +692,8 @@ editor (an archived site, an automatic redirect) shows none.
   stop seeing it now. It stays here as a draft.", and "Discard your changes to
   “{title}”?" / "It goes back to what readers see now. This can't be undone."
   Copy lives in `contentEditor.revert.UNPUBLISH` and `.DISCARD`.
-- For a Scheduled document Unpublish reads "Cancel schedule" and confirms with
+- For a document whose published copy is dated ahead (Scheduled, or Changed
+  while still waiting) Unpublish reads "Cancel schedule" and confirms with
   "Cancel the schedule for “{title}”?" / "It won't go live on {date}. It stays
   here as a draft."; success shows "Schedule cancelled.", failure "Couldn't
   cancel the schedule. Try again." (`revertCopyKey`,

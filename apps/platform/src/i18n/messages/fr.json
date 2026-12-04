@@ -6701,7 +6701,7 @@
       "empty": "Laissez vide pour utiliser le moment de la publication.",
       "ahead": "Dans le futur : il sera publié à cette date.",
       "publishNow": "Publier maintenant",
-      "goesLive": "Mis en ligne le {date}."
+      "goesLive": "Sera mis en ligne le {date}."
     },
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",

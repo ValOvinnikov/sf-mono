@@ -6,6 +6,7 @@ import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
   mockChangedElsewhere,
+  mockContentEditorDocument,
   mockContentEditorViewProps,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
@@ -57,11 +58,10 @@ const setup = (
   newsletter = mockUnsettledPostNewsletterActions(),
 ) =>
   renderView({
-    loaded: {
+    loaded: mockContentEditorDocument({
       document,
-      revision: MOCK_CONTENT_REVISION,
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
-    },
+    }),
     actions: { ...mockContentEditorViewProps().actions, ...actions },
     newsletter,
   });

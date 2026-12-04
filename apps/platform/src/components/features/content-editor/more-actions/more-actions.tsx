@@ -41,9 +41,11 @@ export const MoreActions = ({
   const tRevert = useTranslations('contentEditor.revert');
   const router = useRouter();
   const { document, language, status, publishedAt } = useContentDocumentForm();
-  const { formatDate } = usePublishDate();
+  const { isAheadOfNow, formatDate } = usePublishDate();
   const title = useContentDocumentTitle(document, language);
-  const copyKeyOf = (choice: TContentRevert) => revertCopyKey(choice, status);
+  const isGoingLiveLater = Boolean(publishedAt && isAheadOfNow(publishedAt));
+  const copyKeyOf = (choice: TContentRevert) =>
+    revertCopyKey(choice, isGoingLiveLater);
   const { revert, choose, confirm } = useDocumentRevert(
     revertActions,
     copyKeyOf,
