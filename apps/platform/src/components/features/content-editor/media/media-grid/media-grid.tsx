@@ -10,52 +10,52 @@ import {
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import { toPageRange } from '@platform/utils/pagination/pagination';
-import { useListNavigation } from '@platform/utils/use-list-navigation/use-list-navigation';
 import { useTranslations } from 'next-intl';
-import { useOptimistic } from 'react';
 
+import { MediaChoiceTiles } from './components/media-choice-tiles';
 import { MediaDropTile } from './components/media-drop-tile';
 import { MediaGridSkeleton } from './components/media-grid-skeleton';
 import { MediaGridToolbar } from './components/media-grid-toolbar';
 import { MediaImageTile } from './components/media-image-tile';
 import { MediaUploadAnnouncer } from './components/media-upload-announcer';
 import { MediaUploadTile } from './components/media-upload-tile';
+import type { TMediaGridMode } from './media-grid-choice';
 import type { TMediaGridUpload } from './media-grid-upload';
 import { mediaGridVariants } from './media-grid-variants';
 import { useMediaGridDrop } from './use-media-grid-drop';
+import { useMediaGridNavigation } from './use-media-grid-navigation';
 
 export type TMediaGridProps = {
   tiles: TMediaTile[];
   total: number;
   totalPages: number;
   listQuery: TMediaListQuery;
-  basePath: string;
   upload?: TMediaGridUpload;
-};
+} & TMediaGridMode;
 
 export const MediaGrid = ({
   tiles,
   total,
   totalPages,
   listQuery,
-  basePath,
   upload,
+  ...mode
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
-  const { isPending, navigate } = useListNavigation(listQuery, (next) =>
-    mediaListHref(basePath, next),
-  );
-  const [sort, setOptimisticSort] = useOptimistic(listQuery.sort);
+  const { isPending, sort, onSearch, onSort, pageTarget } =
+    useMediaGridNavigation(listQuery, mode);
   const { isDragging, dropHandlers } = useMediaGridDrop(upload?.onFiles);
   const { search, page, image } = listQuery;
+  const { basePath = '', choice } = mode;
   const {
     root,
     dropArea,
     tiles: tilesClass,
+    grid,
     empty,
     emptyTitle,
     footer,
-  } = mediaGridVariants({ isDragging });
+  } = mediaGridVariants({ isDragging, isChoosing: Boolean(choice) });
   const inFlight =
     upload?.uploads.filter(({ phase }) => phase !== MEDIA_UPLOAD_PHASE.DONE) ??
     [];
@@ -73,10 +73,8 @@ export const MediaGrid = ({
         search={search}
         sort={sort}
         isPending={isPending}
-        onSearch={(nextSearch) => navigate({ search: nextSearch })}
-        onSort={(nextSort) =>
-          navigate({ sort: nextSort }, () => setOptimisticSort(nextSort))
-        }
+        onSearch={onSearch}
+        onSort={onSort}
       />
       {total === 0 && (
         <div className={empty()}>
@@ -91,56 +89,58 @@ export const MediaGrid = ({
         </div>
       )}
       <div className={dropArea()} {...dropHandlers}>
-        <ul role={ARIA_ROLE.LIST} className={tilesClass()}>
-          {upload && (
-            <li>
-              <MediaDropTile
-                uploadLimitBytes={upload.uploadLimitBytes}
-                isDragging={isDragging}
-                isStorageFull={upload.isStorageFull}
-                storageNoteId={upload.storageNoteId}
-                onChoose={upload.onChoose}
-              />
-            </li>
-          )}
-          {upload &&
-            inFlight.map((item) => (
-              <MediaUploadTile
-                key={item.id}
-                upload={item}
-                canUpgrade={upload.canUpgrade}
-                onDismiss={upload.onDismiss}
-              />
-            ))}
-          {isPending ? (
-            <MediaGridSkeleton />
-          ) : (
-            tiles.map((tile) => (
-              <li key={tile.id}>
-                <MediaImageTile
-                  tile={tile}
-                  href={mediaListHref(basePath, {
-                    ...listQuery,
-                    image: tile.id,
-                  })}
-                  isSelected={tile.id === image}
+        <div className={tilesClass()}>
+          <ul role={ARIA_ROLE.LIST} className={grid()}>
+            {upload && (
+              <li>
+                <MediaDropTile
+                  uploadLimitBytes={upload.uploadLimitBytes}
+                  isDragging={isDragging}
+                  isStorageFull={upload.isStorageFull}
+                  storageNoteId={upload.storageNoteId}
+                  onChoose={upload.onChoose}
                 />
               </li>
-            ))
+            )}
+            {upload &&
+              inFlight.map((item) => (
+                <MediaUploadTile
+                  key={item.id}
+                  upload={item}
+                  canUpgrade={upload.canUpgrade}
+                  onDismiss={upload.onDismiss}
+                />
+              ))}
+            {isPending && <MediaGridSkeleton />}
+            {!isPending &&
+              !choice &&
+              tiles.map((tile) => (
+                <li key={tile.id}>
+                  <MediaImageTile
+                    tile={tile}
+                    href={mediaListHref(basePath, {
+                      ...listQuery,
+                      image: tile.id,
+                    })}
+                    isSelected={tile.id === image}
+                  />
+                </li>
+              ))}
+          </ul>
+          {!isPending && choice && (
+            <MediaChoiceTiles
+              tiles={tiles}
+              choice={choice}
+              className={grid()}
+            />
           )}
-        </ul>
+        </div>
       </div>
       {upload && <MediaUploadAnnouncer uploads={upload.uploads} />}
       {total > 0 && (
         <div className={footer()}>
           <span>{t('showing', range)}</span>
-          <Pagination
-            page={page}
-            totalPages={totalPages}
-            pageHref={(target) =>
-              mediaListHref(basePath, { ...listQuery, page: target })
-            }
-          />
+          <Pagination page={page} totalPages={totalPages} {...pageTarget} />
         </div>
       )}
     </div>

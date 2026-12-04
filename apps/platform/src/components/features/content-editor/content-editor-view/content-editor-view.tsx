@@ -12,6 +12,7 @@ import {
   type TEditorDocumentActions,
 } from '@platform/components/features/content-editor/editor-document-provider';
 import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
 import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { Alert } from '@platform/components/shared/alert';
@@ -82,7 +83,9 @@ export const ContentEditorView = ({
           badges={<DocumentStatusBadge />}
           actions={
             <EditorHeaderActions
-              actions={actions}
+              actions={
+                archivedAt ? { ...actions, moveToTrash: undefined } : actions
+              }
               listHref={listHref}
               preview={
                 hasPreviewPane && (
@@ -96,6 +99,7 @@ export const ContentEditorView = ({
             />
           }
         />
+        <KeptLanguageNotice />
         {archivedAt && (
           <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
         )}

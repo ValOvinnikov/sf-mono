@@ -38,6 +38,7 @@
     "subscribers": "Suscriptores",
     "contentMore": "Más contenido",
     "contentEditor": "Editar contenido",
+    "contentGuide": "Guía",
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
@@ -3420,7 +3421,33 @@
         "reloadFailed": "Cambios descartados, pero la página no se pudo recargar. Actualízala para ver lo que ven los lectores."
       }
     },
-    "openPreview": "Abrir vista previa"
+    "openPreview": "Abrir vista previa",
+    "imageField": {
+      "choose": "Elegir",
+      "replace": "Reemplazar",
+      "focalPoint": "Punto focal",
+      "remove": "Quitar",
+      "chooseNamed": "Elegir {field}",
+      "replaceNamed": "Reemplazar {field}",
+      "focalPointNamed": "Punto focal de {field}",
+      "removeNamed": "Quitar {field}",
+      "deleted": "Esta imagen se eliminó de Multimedia. Elige otra o quítala.",
+      "noImage": "No hay ninguna imagen elegida.",
+      "focalPointTitle": "Punto focal para este uso",
+      "useImageFocalPoint": "Usar el punto focal de la imagen",
+      "done": "Listo",
+      "loadFailed": "No se pudo cargar esta imagen.",
+      "retry": "Reintentar"
+    },
+    "mediaPicker": {
+      "title": "Elegir una imagen",
+      "cancel": "Cancelar",
+      "choose": "Elegir",
+      "loading": "Cargando imágenes…",
+      "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3567,9 +3594,13 @@
   },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
+    "pageCard": "Página",
+    "titleHint": "El nombre de esta página en tu lista de páginas. Los lectores nunca lo ven.",
+    "headingCoveredByHero": "La plantilla de esta página tiene una cabecera, así que los lectores ven eso en lugar de este encabezado.",
     "sections": "Secciones de esta página",
-    "sectionCount": "{count, plural, one {# sección} other {# secciones}}",
-    "details": "Detalles de la página",
+    "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
+    "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
     "searchAndSharing": "Búsqueda y compartir"
   },
   "contentPreview": {
@@ -4467,7 +4498,11 @@
       "fields": {
         "summary": {
           "label": "Contenido",
-          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas."
+          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas.",
+          "problems": {
+            "MAX_WORDS": "Máximo {limit} palabras.",
+            "MAX": "Máximo {limit} párrafos o elementos de lista."
+          }
         },
         "generatedAt": {
           "label": "Generado el"
@@ -6539,6 +6574,15 @@
           "label": "Texto"
         }
       }
+    },
+    "imageWithAlt": {
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6621,6 +6665,16 @@
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
     "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
   },
+  "guide": {
+    "sidebar": "Barra lateral",
+    "openGuide": "Abrir guía",
+    "openGuideAriaLabel": "Abrir guía {title}",
+    "editPage": "Editar página",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",
+    "topOf": "Esta página es la principal de {title}.",
+    "partOf": "Esta página forma parte de {title}."
+  },
   "postEditor": {
     "editPost": "Editar entrada",
     "tabsLabel": "Entrada o detalles",
@@ -6633,7 +6687,37 @@
     "publishing": "Publicación",
     "organise": "Organizar",
     "searchAndSharing": "Búsqueda y compartir",
-    "layout": "Diseño"
+    "layout": "Diseño",
+    "summary": {
+      "title": "Resumen",
+      "toReview": "Por revisar",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "Se escribe un resumen para ti cuando publicas por primera vez.",
+        "WAITING_TO_GO_LIVE": "Se escribe un resumen cuando esta entrada se publica.",
+        "TO_REVIEW": "Se ha escrito un resumen a partir de esta entrada. Revísalo antes de que lo vean los lectores: al publicar, lo apruebas.",
+        "NO_SUMMARY": "Aún no hay resumen."
+      },
+      "writing": "Escribiendo un resumen…",
+      "wordCount": "{count, plural, one {# palabra} other {# palabras}}",
+      "review": "Revisar",
+      "edit": "Editar",
+      "writeYourself": "Escribirlo tú",
+      "allowance": "Quedan {left} de {total} este mes",
+      "dialog": {
+        "loading": "Cargando el resumen…",
+        "wordCount": "{count} de {max} palabras",
+        "save": "Guardar resumen",
+        "cancel": "Cancelar",
+        "saved": "Resumen guardado.",
+        "saveFailed": "No se ha podido guardar el resumen. Inténtalo de nuevo."
+      }
+    }
+  },
+  "contentLanguage": {
+    "switcherLabel": "Idioma: {language}",
+    "defaultLanguage": "Idioma predeterminado",
+    "keptTitle": "{language} no está publicado en su plan",
+    "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya."
   },
   "postNewsletter": {
     "title": "Newsletter",

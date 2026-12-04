@@ -5,6 +5,10 @@ import {
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_COPY_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
+import {
+  mockAutomaticRedirectDocument,
+  mockRedirectDocument,
+} from '@platform/testing/content-editor/redirect-fixtures';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import {
   POST_PUBLISHED_AT_FIELD,
@@ -50,6 +54,18 @@ describe(duplicateContentDocument, () => {
 
     expect(copy).toEqual({
       ...mockPostDocument(),
+      _id: MOCK_COPY_DOCUMENT_ID,
+    });
+  });
+
+  it('makes a copy of an automatic redirect an ordinary one', () => {
+    const copy = duplicateContentDocument(
+      mockAutomaticRedirectDocument(),
+      MOCK_COPY_DOCUMENT_ID,
+    );
+
+    expect(copy).toEqual({
+      ...mockRedirectDocument(),
       _id: MOCK_COPY_DOCUMENT_ID,
     });
   });

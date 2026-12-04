@@ -4,6 +4,7 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { arrangeNewDocumentSave } from '@platform/testing/content-editor/arrange-new-document-save';
 import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import {
   MOCK_CONTENT_MODEL_CONTEXT,
@@ -17,6 +18,11 @@ import {
   MOCK_NEW_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  MOCK_REDIRECT_TYPE_NAME,
+  mockAutomaticRedirectDocument,
+  mockRedirectDocument,
+} from '@platform/testing/content-editor/redirect-fixtures';
 import {
   mockEditorMembershipContext,
   mockOperatorMembershipContext,
@@ -36,7 +42,7 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult } from '@shinefold/utils';
 
 import { createContentDocumentAction } from './create-content-document-action';
 
@@ -78,11 +84,7 @@ const create = (
 
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue(
-      MOCK_NEW_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
-    );
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    saveDraft.mockResolvedValue(okResult({ revision: 1 }));
+    arrangeNewDocumentSave(CONTEXT);
   });
 
   it('saves a draft with the type’s defaults and a new id, and returns the id', async () => {
@@ -161,6 +163,21 @@ describe(createContentDocumentAction, () => {
     expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
       CONTEXT.tenant.id,
       { ...post, _id: MOCK_NEW_DOCUMENT_ID },
+      undefined,
+      CONTEXT.membership.userId,
+    );
+  });
+
+  it('never creates a redirect the site made from the given edits', async () => {
+    await create(
+      CONTENT_SECTION.REDIRECTS,
+      MOCK_REDIRECT_TYPE_NAME,
+      mockAutomaticRedirectDocument(),
+    );
+
+    expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant.id,
+      { ...mockRedirectDocument(), _id: MOCK_NEW_DOCUMENT_ID },
       undefined,
       CONTEXT.membership.userId,
     );

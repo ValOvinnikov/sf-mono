@@ -14,6 +14,7 @@ import {
   MOCK_COPY_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
@@ -29,9 +30,11 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { okResult } from '@shinefold/utils';
 
 import { duplicateContentDocumentAction } from './duplicate-content-document-action';
+import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -124,6 +127,16 @@ describe(duplicateContentDocumentAction, () => {
     arrangeSource(mockPersonDocument());
 
     await expect(duplicate()).resolves.toEqual(MOCK_CONTENT_NOT_FOUND_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
+  it('refuses a redirect the site made', async () => {
+    arrangeSource(mockAutomaticRedirectDocument());
+    vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
+
+    await expect(duplicate(CONTENT_SECTION.REDIRECTS)).resolves.toEqual(
+      MOCK_CONTENT_NOT_FOUND_RESULT,
+    );
     expect(saveDraft).not.toHaveBeenCalled();
   });
 

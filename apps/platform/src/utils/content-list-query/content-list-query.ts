@@ -1,3 +1,4 @@
+import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
 import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
@@ -9,6 +10,7 @@ import {
   parseListSearch,
 } from '@platform/utils/list-search-param/list-search-param';
 import { parsePage } from '@platform/utils/pagination/pagination';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TSearchParam } from '@shinefold/config/types';
 import type { TValueOf } from '@shinefold/config/utils';
 import { z } from 'zod';
@@ -17,6 +19,7 @@ export type TContentListQuery = {
   status: TContentListStatus;
   search: string;
   page: number;
+  language?: TLocaleBcp47Tag;
 };
 
 export type TContentListTarget = {
@@ -43,7 +46,7 @@ export const parseContentListQuery = ({
 
 export const contentListHref = (
   listPath: string,
-  { status, search, page }: TContentListQuery,
+  { status, search, page, language }: TContentListQuery,
 ): string => {
   const params = new URLSearchParams();
   if (status !== CONTENT_LIST_STATUS.ALL) {
@@ -51,6 +54,7 @@ export const contentListHref = (
   }
   if (search) params.set(CONTENT_LIST_SEARCH_PARAM.SEARCH, search);
   if (page > 1) params.set(CONTENT_LIST_SEARCH_PARAM.PAGE, String(page));
+  if (language) params.set(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE, language);
   const query = params.toString();
 
   return query ? `${listPath}?${query}` : listPath;

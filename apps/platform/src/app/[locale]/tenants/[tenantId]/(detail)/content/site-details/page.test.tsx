@@ -22,6 +22,7 @@ const MOCK_TENANT = mockReadyTenant();
 
 const setup = customRenderAsync(TenantSiteDetailsPage, {
   params: Promise.resolve({ tenantId: MOCK_TENANT.id }),
+  searchParams: Promise.resolve({}),
 });
 
 describe(`<${TenantSiteDetailsPage.name}/>`, () => {

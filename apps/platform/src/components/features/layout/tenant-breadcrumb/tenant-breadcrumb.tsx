@@ -14,6 +14,7 @@ import {
 } from '@platform/utils/nav-sections/nav-sections';
 import { EVERY_PLAN_PAGE } from '@platform/utils/plan-page-access/plan-page-access';
 import { adminRoutes } from '@platform/utils/routes/routes';
+import { useContentLanguageTagParam } from '@platform/utils/use-content-language-tag-param/use-content-language-tag-param';
 import { useTranslations } from 'next-intl';
 
 export type TTenantBreadcrumbProps = {
@@ -30,12 +31,14 @@ export const TenantBreadcrumb = ({
   const tTopbar = useTranslations('topbar');
   const tContent = useTranslations('contentEditor');
   const document = useDocumentCrumb();
+  const languageTag = useContentLanguageTagParam();
 
   const isOverview = pathname === adminRoutes.tenantOverview(tenantId);
   const trail = contentCrumbs({
     pathname,
     moreHref: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.MORE),
     document,
+    languageTag,
     tNavSections: t,
     tContentEditor: tContent,
   });

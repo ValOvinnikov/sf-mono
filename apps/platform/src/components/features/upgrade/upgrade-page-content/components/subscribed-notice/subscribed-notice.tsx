@@ -19,7 +19,10 @@ export const SubscribedNotice = ({ plan }: TSubscribedNoticeProps) => {
       title={t('subscribedTitle', { plan: tPlan(plan) })}
       description={t('subscribedDescription')}
       action={
-        <LinkButton href={adminRoutes.dashboard()} size={SIZE.SM}>
+        <LinkButton
+          href={adminRoutes.dashboard()}
+          buttonStyle={{ size: SIZE.SM }}
+        >
           {t('backToOverview')}
         </LinkButton>
       }

@@ -1,13 +1,10 @@
 'use client';
 
 import { useMediaReplaceContext } from '@platform/components/features/content-editor/media/media-detail-panel/media-replace-provider';
+import { MediaUploadInput } from '@platform/components/features/content-editor/media/media-upload-input';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { INPUT_TYPE } from '@platform/constants/input-type';
-import {
-  ACCEPTED_MEDIA_TYPES,
-  MEDIA_REPLACE_INPUT_TEST_ID,
-} from '@platform/constants/media';
+import { MEDIA_REPLACE_INPUT_TEST_ID } from '@platform/constants/media';
 import { useTranslations } from 'next-intl';
 import { useRef, type ChangeEvent } from 'react';
 
@@ -31,13 +28,11 @@ export const ReplaceAction = () => {
       >
         {t('replace')}
       </Button>
-      <input
-        ref={inputRef}
-        type={INPUT_TYPE.FILE}
-        accept={ACCEPTED_MEDIA_TYPES.join(',')}
-        hidden={true}
+      <MediaUploadInput
+        inputRef={inputRef}
         onChange={handleChosen}
-        data-testid={MEDIA_REPLACE_INPUT_TEST_ID}
+        isMultiple={false}
+        dataTestId={MEDIA_REPLACE_INPUT_TEST_ID}
       />
     </>
   );

@@ -2,23 +2,32 @@ import { PageTreePage } from '@platform/components/features/content-editor/page-
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
+import type { TContentLanguageSearchParams } from '@platform/utils/content-language-param/content-language-param';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import type { Metadata } from 'next';
 
 type TProps = {
   params: Promise<{ tenantId: string }>;
+  searchParams: Promise<TContentLanguageSearchParams>;
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata('contentPages');
 }
 
-export default async function TenantContentPagesPage({ params }: TProps) {
-  const { tenantId } = await params;
-  const { tenant } = await requireContentEditor(tenantId);
+export default async function TenantContentPagesPage({
+  params,
+  searchParams,
+}: TProps) {
+  const [{ tenantId }, { language }] = await Promise.all([
+    params,
+    searchParams,
+  ]);
+  const context = await requireContentEditor(tenantId);
 
   return PageTreePage({
-    tenant,
+    context,
+    language,
     listPath: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.PAGES),
   });
 }

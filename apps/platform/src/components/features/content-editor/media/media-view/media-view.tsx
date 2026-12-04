@@ -1,6 +1,8 @@
 'use client';
 
 import { MediaGrid } from '@platform/components/features/content-editor/media/media-grid';
+import { MediaUploadInput } from '@platform/components/features/content-editor/media/media-upload-input';
+import { useMediaGridUpload } from '@platform/components/features/content-editor/media/use-media-grid-upload';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { Button } from '@platform/components/shared/button';
@@ -11,26 +13,20 @@ import { PageStack } from '@platform/components/shared/page-stack';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
-import { INPUT_TYPE } from '@platform/constants/input-type';
-import {
-  ACCEPTED_MEDIA_TYPES,
-  MEDIA_UPLOAD_INPUT_TEST_ID,
-} from '@platform/constants/media';
-import { USAGE_LEVEL } from '@platform/constants/usage';
+import { useRouter } from '@platform/i18n/navigation';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
   mediaGridHref,
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
-import { toUsageSummary } from '@platform/utils/usage-summary/usage-summary';
+import { toMediaStorageSummary } from '@platform/utils/media-storage-summary/media-storage-summary';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { useId, type ReactNode } from 'react';
+import { useId, useTransition, type ReactNode } from 'react';
 
 import { StorageCard } from './components/storage-card';
 import { mediaViewVariants } from './media-view-variants';
-import { useMediaViewUpload } from './use-media-view-upload';
 
 export type TMediaViewProps = {
   library: Omit<TMediaLibrary, 'openImage'>;
@@ -51,18 +47,17 @@ export const MediaView = ({
 }: TMediaViewProps) => {
   const t = useTranslations('contentEditor.media');
   const storageNoteId = useId();
+  const router = useRouter();
+  const [, startTransition] = useTransition();
   const { tiles, total, totalPages, storage, uploadLimits } = library;
-  const storageSummary = toUsageSummary({
-    used: storage.usedBytes,
-    allowance: storage.allowanceBytes,
-  });
-  const isStorageFull = storageSummary.level === USAGE_LEVEL.FULL;
+  const { summary: storageSummary, isFull: isStorageFull } =
+    toMediaStorageSummary(storage);
   const { gridUpload, chooseFiles, inputRef, handleChosen } =
-    useMediaViewUpload(uploadLimits, {
-      isStorageFull,
-      storageNoteId,
-      canUpgrade,
-    });
+    useMediaGridUpload(
+      uploadLimits,
+      { isStorageFull, storageNoteId, canUpgrade },
+      () => startTransition(() => router.refresh()),
+    );
   const hasPanel = Boolean(panel);
   const { columns, gridColumn, panelColumn, backLink } = mediaViewVariants({
     hasPanel,
@@ -124,15 +119,7 @@ export const MediaView = ({
         )}
       </div>
       {gridUpload && (
-        <input
-          ref={inputRef}
-          type={INPUT_TYPE.FILE}
-          multiple={true}
-          accept={ACCEPTED_MEDIA_TYPES.join(',')}
-          hidden={true}
-          onChange={handleChosen}
-          data-testid={MEDIA_UPLOAD_INPUT_TEST_ID}
-        />
+        <MediaUploadInput inputRef={inputRef} onChange={handleChosen} />
       )}
     </PageStack>
   );

@@ -4,6 +4,7 @@ import { MOCK_SIGN_IN_USER_ID } from '@platform/testing/auth/fixtures';
 import { MOCK_WEB_APP_URL } from '@platform/testing/env/fixtures';
 import { mockedEnv } from '@platform/testing/env/mocked-env';
 import {
+  MOCK_MEDIA_ALT_TEXT,
   MOCK_MEDIA_BASE_PATH,
   MOCK_MEDIA_FILENAME,
   MOCK_MEDIA_SEARCH,
@@ -17,7 +18,11 @@ import {
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
 import { mediaListHref } from '@platform/utils/media-list-query/media-list-query';
-import { MEDIA_SORT, MEDIA_TYPE } from '@shinefold/config/constants';
+import {
+  LOCALE_ISO_CODES,
+  MEDIA_SORT,
+  MEDIA_TYPE,
+} from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import {
@@ -56,12 +61,14 @@ const MOCK_ALLOWANCE = {
   remainingBytes: 4000,
 };
 const MOCK_ARCHIVED_USED_BYTES = 7000;
+const MOCK_DIMENSIONS = { width: 640, height: 480 };
+const MOCK_ALT_TEXT = { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_ALT_TEXT };
 const MOCK_ASSET = mockContentAssetRow(MOCK_TENANT_ID, {
   url: mockBlobUrl(MOCK_MEDIA_FILENAME),
   mediaType: MEDIA_TYPE.SVG,
   originalFilename: MOCK_MEDIA_FILENAME,
-  width: 640,
-  height: 480,
+  ...MOCK_DIMENSIONS,
+  altText: MOCK_ALT_TEXT,
   focalX: MOCK_FOCAL_POINT.x,
   focalY: MOCK_FOCAL_POINT.y,
   createdByName: MOCK_MEDIA_UPLOADER_NAME,
@@ -122,6 +129,9 @@ describe(loadMediaLibrary, () => {
           blurPlaceholder: MOCK_ASSET.blurPlaceholder,
           focalX: MOCK_FOCAL_POINT.x,
           focalY: MOCK_FOCAL_POINT.y,
+          dimensions: MOCK_DIMENSIONS,
+          sizeBytes: MOCK_ASSET.sizeBytes,
+          altText: MOCK_ALT_TEXT,
         },
       ],
       total: 1,
@@ -133,7 +143,7 @@ describe(loadMediaLibrary, () => {
         isSvg: true,
         focalX: MOCK_FOCAL_POINT.x,
         focalY: MOCK_FOCAL_POINT.y,
-        dimensions: { width: 640, height: 480 },
+        dimensions: MOCK_DIMENSIONS,
         sizeBytes: MOCK_ASSET.sizeBytes,
         createdAt: MOCK_ASSET.createdAt,
         createdByName: MOCK_MEDIA_UPLOADER_NAME,

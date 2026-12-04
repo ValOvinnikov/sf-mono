@@ -1,5 +1,4 @@
 import { arrayMove } from '@dnd-kit/sortable';
-import { usePageTreeTitle } from '@platform/components/features/content-editor/page-tree-view/use-page-tree-title';
 import { useAnnounce } from '@platform/components/shared/live-region';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
@@ -19,6 +18,7 @@ import {
   siblingRows,
 } from '@platform/utils/page-tree-placement/page-tree-placement';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';

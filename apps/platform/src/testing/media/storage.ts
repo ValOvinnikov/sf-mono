@@ -18,12 +18,13 @@ export const mockMediaStorage = (
   ...overrides,
 });
 
+const MOCK_MEDIA_UPLOAD_LIMIT_BYTES = 10 * BYTES_PER_MB;
+
 export const mockMediaUploadLimits = (
   overrides: Partial<TMediaUploadLimits> = {},
 ): TMediaUploadLimits => ({
   tenantId: MOCK_TENANT_ID,
-  uploadLimitBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
-  remainingBytes:
-    MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES - MOCK_MEDIA_STORAGE_USED_BYTES,
+  uploadLimitBytes: MOCK_MEDIA_UPLOAD_LIMIT_BYTES,
+  remainingBytes: MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
   ...overrides,
 });
