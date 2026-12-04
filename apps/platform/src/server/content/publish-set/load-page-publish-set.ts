@@ -25,14 +25,10 @@ type TPagePublishAccess =
   | {
       isAdmitted: true;
       context: TTenantMembershipContext;
+      section: TEditableContentSection;
       input: TPublishSetInput;
     }
   | { isAdmitted: false; reason: TPublishContentRefusal };
-
-export type TPublishSetTarget = {
-  section: TEditableContentSection;
-  documentId: string;
-};
 
 export type TPagePublishSet = {
   context: TContentModelContext;
@@ -41,7 +37,7 @@ export type TPagePublishSet = {
 
 export const admitPagePublish = async (
   tenantId: string,
-  section: TEditableContentSection,
+  section: string,
   input: TPublishSetInput,
 ): Promise<TPagePublishAccess> => {
   const parsed = publishSetInputSchema.safeParse(input);
@@ -53,12 +49,18 @@ export const admitPagePublish = async (
     return { isAdmitted: false, reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND };
   }
 
-  return { isAdmitted: true, context: access.context, input: parsed.data };
+  return {
+    isAdmitted: true,
+    context: access.context,
+    section: access.section,
+    input: parsed.data,
+  };
 };
 
 export const loadPagePublishSet = async (
   { tenant }: TTenantMembershipContext,
-  { section, documentId }: TPublishSetTarget,
+  section: TEditableContentSection,
+  documentId: string,
   { revision, memberRevisions }: TPublishSetInput,
 ): Promise<TMaybeUndefined<TPagePublishSet>> => {
   const [entry, context] = await Promise.all([

@@ -14,6 +14,7 @@ const cardFaker = createMockFaker(8483);
 
 const MOCK_FAQ_TITLE = cardFaker.lorem.words(2);
 const MOCK_PLACEMENT = cardFaker.lorem.sentence();
+const MOCK_EMPTY_NOTE = cardFaker.lorem.sentence();
 const t = makeEnTranslator('templateSectionsCard');
 const HERO_NAME = messages.contentModel.module_heroStatement.title;
 
@@ -62,5 +63,12 @@ describe(`<${TemplateSectionsCard.name}/>`, () => {
 
     expect(empty).toBeInTheDocument();
     expect(placement).not.toBeInTheDocument();
+  });
+
+  it('shows the note it is given when there is no template', async () => {
+    await setup({ emptyNote: MOCK_EMPTY_NOTE });
+    const note = screen.getByText(MOCK_EMPTY_NOTE);
+
+    expect(note).toBeInTheDocument();
   });
 });

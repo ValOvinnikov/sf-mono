@@ -4,6 +4,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import type { TMaybeUndefined } from '@shinefold/config';
 
 import { messages } from './messages';
+import { qaScratchOwner } from './qa-env';
 
 export type TFoundTenant = {
   id: string;
@@ -24,11 +25,13 @@ export const manageLinkByName = (page: Page, tenantName: string) =>
     exact: true,
   });
 
-export const manageLinkByDomain = (page: Page, domain: string) =>
-  page
-    .getByRole('row')
-    .filter({ hasText: domain })
-    .getByRole('link', { name: TENANT_NAME_IN_MANAGE_LABEL });
+export const tenantRowByDomain = (page: Page, domain: string) =>
+  page.getByRole('row').filter({ hasText: domain });
+
+const manageLinkByDomain = (page: Page, domain: string) =>
+  tenantRowByDomain(page, domain).getByRole('link', {
+    name: TENANT_NAME_IN_MANAGE_LABEL,
+  });
 
 export const findTenant = async (
   page: Page,
@@ -53,4 +56,17 @@ export const findTenant = async (
   const id = href?.match(TENANT_ID_IN_HREF)?.[1];
   const name = label?.match(TENANT_NAME_IN_MANAGE_LABEL)?.[1];
   return id && name ? { id, name } : undefined;
+};
+
+export const findScratchTenant = async (page: Page): Promise<TFoundTenant> => {
+  const { domain } = qaScratchOwner();
+  const tenant = await findTenant(
+    page,
+    domain,
+    manageLinkByDomain(page, domain),
+  );
+  if (!tenant) {
+    throw new Error(`No tenant serves ${domain}.`);
+  }
+  return tenant;
 };

@@ -3804,8 +3804,10 @@
     "sections": "Abschnitte auf dieser Seite",
     "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
     "noSections": "Diese Seite hat keine eigenen Abschnitte. Sie zeigt die ihrer Vorlage.",
-    "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
     "searchAndSharing": "SEO und Teilen in sozialen Medien"
+  },
+  "moduleSectionsCard": {
+    "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}"
   },
   "contentPreview": {
     "paneHeading": "Vorschau · Entwurf",
@@ -7018,6 +7020,8 @@
     "organise": "Einordnen",
     "searchAndSharing": "SEO und Teilen in sozialen Medien",
     "layout": "Layout",
+    "templatePlacement": "Titel und Text jedes Beitrags stehen immer zuerst. Diese Abschnitte folgen darauf in jedem Beitrag.",
+    "noTemplate": "Dieser Beitrag hat noch keine Vorlage.",
     "summary": {
       "title": "Zusammenfassung",
       "notPublished": "Nicht veröffentlicht",
