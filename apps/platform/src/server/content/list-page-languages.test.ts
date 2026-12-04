@@ -16,13 +16,13 @@ const { EN, NL, FR } = LOCALE_ISO_CODES;
 const MOCK_PAGE_ID = mockPageId();
 
 describe(listPageLanguages, () => {
-  it('lists the languages a page has a version in, leaving out versions in the trash', async () => {
+  it('lists the languages a page has a version in and whether each is published, leaving out versions in the trash', async () => {
     vi.mocked(
       queries.contentDocuments.listContentDocumentTranslations,
     ).mockResolvedValueOnce([
       mockPageTranslation({ id: MOCK_PAGE_ID, language: undefined }),
       mockPageTranslation({ language: NL, isInTrash: true }),
-      mockPageTranslation({ language: FR }),
+      mockPageTranslation({ language: FR, hasPublished: false }),
     ]);
 
     const languages = await listPageLanguages(MOCK_TENANT_ID, MOCK_PAGE_ID, EN);
@@ -30,6 +30,9 @@ describe(listPageLanguages, () => {
     expect(
       queries.contentDocuments.listContentDocumentTranslations,
     ).toHaveBeenCalledWith(MOCK_TENANT_ID, MOCK_PAGE_ID);
-    expect(languages).toEqual([EN, FR]);
+    expect(languages).toEqual([
+      { language: EN, isPublished: true },
+      { language: FR, isPublished: false },
+    ]);
   });
 });

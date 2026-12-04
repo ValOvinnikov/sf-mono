@@ -34,11 +34,21 @@ export const languageSwitcherName = (language: TLocaleIsoCode) =>
 export const keptLanguageTitle = (language: TLocaleIsoCode) =>
   tContentLanguage('keptTitle', { language: tLanguageNames(language) });
 
-export const untranslatedDestinationLine = (language: TLocaleIsoCode) =>
-  tContentLanguage('untranslatedDestination', {
-    language: tLanguageNames(language),
-    defaultLanguage: tLanguageNames(EN),
-  });
+const destinationLine =
+  (key: 'untranslatedDestination' | 'unpublishedDestination') =>
+  (language: TLocaleIsoCode) =>
+    tContentLanguage(key, {
+      language: tLanguageNames(language),
+      defaultLanguage: tLanguageNames(EN),
+    });
+
+export const untranslatedDestinationLine = destinationLine(
+  'untranslatedDestination',
+);
+
+export const unpublishedDestinationLine = destinationLine(
+  'unpublishedDestination',
+);
 
 export const mockPageTranslation = (
   overrides: Partial<TContentDocumentTranslation> = {},

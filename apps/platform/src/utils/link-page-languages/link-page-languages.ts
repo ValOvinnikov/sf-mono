@@ -15,11 +15,24 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
-import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
+import {
+  hasArrayGotMultipleItems,
+  hasLength,
+} from '@shinefold/utils/primitives';
+
+export type TPageLanguage = {
+  language: TLocaleIsoCode;
+  isPublished: boolean;
+};
 
 export type TPageLanguages = {
   pageId: string;
-  languages: readonly TLocaleIsoCode[];
+  languages: readonly TPageLanguage[];
+};
+
+export type TPageLanguageNote = {
+  language: TLocaleIsoCode;
+  isUnpublished: boolean;
 };
 
 export const linkNotedPageId = (
@@ -41,11 +54,15 @@ export const linkNotedPageId = (
   return page && page.type !== POST_PAGE_TYPE ? page.id : undefined;
 };
 
-export const untranslatedLanguages = (
-  translated: readonly TLocaleIsoCode[],
+export const pageLanguageNotes = (
+  versions: readonly TPageLanguage[],
   { defaultLanguage, offered }: Omit<TContentLanguages, 'live'>,
-): TLocaleIsoCode[] =>
-  offered.filter(
-    (language) =>
-      language !== defaultLanguage && !translated.includes(language),
-  );
+): TPageLanguageNote[] =>
+  offered.flatMap((language) => {
+    const own = versions.filter((version) => version.language === language);
+
+    return language === defaultLanguage ||
+      own.some(({ isPublished }) => isPublished)
+      ? []
+      : [{ language, isUnpublished: hasLength(own) }];
+  });

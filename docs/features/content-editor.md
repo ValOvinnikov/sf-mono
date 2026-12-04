@@ -1257,7 +1257,9 @@ for an array whose every member type is an object.
   field in `Text variant="meta"`, one line per offered language other than
   the default that the page has no version in: "Not translated into
   {language}. {language} readers go to the {defaultLanguage} page." A version
-  in the trash counts as none. The page's versions come from
+  in the trash counts as none; a version that has never been published reads
+  "The {language} version isn't published yet. {language} readers go to the
+  {defaultLanguage} page." instead. The page's versions come from
   `listContentDocumentTranslations` through `listPageLanguages`
   (`server/content/`): loaded on the server with the link
   (`load-link-page-languages.ts`), and again through `listPageLanguagesAction`

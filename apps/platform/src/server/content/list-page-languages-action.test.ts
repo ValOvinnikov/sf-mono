@@ -17,16 +17,20 @@ vi.mock('@platform/utils/logger/logger');
 const pageLanguagesFaker = createMockFaker(8515);
 
 const { EN, NL } = LOCALE_ISO_CODES;
+const MOCK_LANGUAGES = [
+  { language: EN, isPublished: true },
+  { language: NL, isPublished: false },
+];
 const MOCK_INPUT = { tenantId: MOCK_TENANT_ID, pageId: mockPageId() };
 const MOCK_ERROR = new Error(pageLanguagesFaker.lorem.sentence());
 
 describe(listPageLanguagesAction, () => {
   it('lists the languages the page has a version in', async () => {
-    vi.mocked(listPageLanguages).mockResolvedValueOnce([EN, NL]);
+    vi.mocked(listPageLanguages).mockResolvedValueOnce(MOCK_LANGUAGES);
 
     const result = await listPageLanguagesAction(MOCK_INPUT);
 
-    expect(result).toEqual({ isLoaded: true, languages: [EN, NL] });
+    expect(result).toEqual({ isLoaded: true, languages: MOCK_LANGUAGES });
   });
 
   it('reads nothing for malformed input', async () => {

@@ -3,9 +3,9 @@
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { listPageLanguages } from '@platform/server/content/list-page-languages';
+import type { TPageLanguage } from '@platform/utils/link-page-languages/link-page-languages';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { z } from 'zod';
 
 const listPageLanguagesInputSchema = z.object({
@@ -16,7 +16,7 @@ const listPageLanguagesInputSchema = z.object({
 type TListPageLanguagesInput = z.input<typeof listPageLanguagesInputSchema>;
 
 export type TListPageLanguagesResult =
-  { isLoaded: true; languages: TLocaleIsoCode[] } | { isLoaded: false };
+  { isLoaded: true; languages: TPageLanguage[] } | { isLoaded: false };
 
 export const listPageLanguagesAction = async (
   input: TListPageLanguagesInput,

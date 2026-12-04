@@ -5,8 +5,8 @@ import { Text } from '@platform/components/shared/text';
 import { useContentLanguage } from '@platform/context/content-language-provider';
 import {
   linkNotedPageId,
+  pageLanguageNotes,
   type TPageLanguages,
-  untranslatedLanguages,
 } from '@platform/utils/link-page-languages/link-page-languages';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -29,22 +29,27 @@ export const LinkPageLanguagesNote = ({
   const pageId =
     languages &&
     linkNotedPageId(document, references.documents, languages.offered);
-  const translated = usePageLanguages(references.tenantId, pageId, initial);
-  const missing =
-    languages && translated ? untranslatedLanguages(translated, languages) : [];
+  const versions = usePageLanguages(references.tenantId, pageId, initial);
+  const notes =
+    languages && versions ? pageLanguageNotes(versions, languages) : [];
 
-  if (!languages || !hasLength(missing)) return null;
+  if (!languages || !hasLength(notes)) return null;
 
   const defaultLanguage = tLanguage(languages.defaultLanguage);
 
   return (
     <div className={linkPageLanguagesNoteVariants()}>
-      {missing.map((language) => (
+      {notes.map(({ language, isUnpublished }) => (
         <Text key={language} variant="meta">
-          {t('untranslatedDestination', {
-            language: tLanguage(language),
-            defaultLanguage,
-          })}
+          {t(
+            isUnpublished
+              ? 'unpublishedDestination'
+              : 'untranslatedDestination',
+            {
+              language: tLanguage(language),
+              defaultLanguage,
+            },
+          )}
         </Text>
       ))}
     </div>

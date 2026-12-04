@@ -29,6 +29,7 @@ const MOCK_LINK = mockLinkDocument({
     _ref: MOCK_PAGE.id,
   },
 });
+const MOCK_LANGUAGES = [{ language: EN, isPublished: true }];
 const MOCK_ERROR = new Error(linkLanguagesFaker.lorem.sentence());
 
 const load = () =>
@@ -39,11 +40,11 @@ const load = () =>
 
 describe(loadLinkPageLanguages, () => {
   it('lists the languages of the page the link points to', async () => {
-    vi.mocked(listPageLanguages).mockResolvedValueOnce([EN]);
+    vi.mocked(listPageLanguages).mockResolvedValueOnce(MOCK_LANGUAGES);
 
     const loaded = await load();
 
-    expect(loaded).toEqual({ pageId: MOCK_PAGE.id, languages: [EN] });
+    expect(loaded).toEqual({ pageId: MOCK_PAGE.id, languages: MOCK_LANGUAGES });
   });
 
   it('logs a failed read and leaves the note out', async () => {

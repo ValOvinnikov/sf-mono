@@ -1,8 +1,10 @@
 'use client';
 
 import { listPageLanguagesAction } from '@platform/server/content/list-page-languages-action';
-import type { TPageLanguages } from '@platform/utils/link-page-languages/link-page-languages';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type {
+  TPageLanguage,
+  TPageLanguages,
+} from '@platform/utils/link-page-languages/link-page-languages';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useEffect, useState } from 'react';
 
@@ -10,7 +12,7 @@ export const usePageLanguages = (
   tenantId: string,
   pageId: TMaybeUndefined<string>,
   initial: TMaybeUndefined<TPageLanguages>,
-): TMaybeUndefined<readonly TLocaleIsoCode[]> => {
+): TMaybeUndefined<readonly TPageLanguage[]> => {
   const [loaded, setLoaded] = useState(initial);
   const loadedPageId = loaded?.pageId;
 

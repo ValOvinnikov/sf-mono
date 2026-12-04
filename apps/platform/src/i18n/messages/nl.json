@@ -6937,7 +6937,8 @@
     "defaultLanguage": "Standaardtaal",
     "keptTitle": "{language} is niet live binnen uw abonnement",
     "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat.",
-    "untranslatedDestination": "Niet vertaald in het {language}. Lezers in het {language} komen op de pagina in het {defaultLanguage}."
+    "untranslatedDestination": "Niet vertaald in het {language}. Lezers in het {language} komen op de pagina in het {defaultLanguage}.",
+    "unpublishedDestination": "De versie in het {language} is nog niet gepubliceerd. Lezers in het {language} komen op de pagina in het {defaultLanguage}."
   },
   "postNewsletter": {
     "title": "Nieuwsbrief",

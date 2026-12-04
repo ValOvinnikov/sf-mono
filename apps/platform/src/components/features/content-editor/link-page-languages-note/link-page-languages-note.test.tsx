@@ -5,6 +5,7 @@ import { listPageLanguagesAction } from '@platform/server/content/list-page-lang
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
 import {
   mockContentLanguageState,
+  unpublishedDestinationLine,
   untranslatedDestinationLine,
 } from '@platform/testing/content-editor/content-language-fixtures';
 import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
@@ -35,6 +36,8 @@ const MOCK_PAGE = mockReferenceCandidate();
 const MOCK_TRANSLATED_PAGE = mockReferenceCandidate();
 const MOCK_POST = mockReferenceCandidate({ type: POST_PAGE_TYPE });
 const DUTCH_LINE = untranslatedDestinationLine(NL);
+const DUTCH_DRAFT_LINE = unpublishedDestinationLine(NL);
+const PUBLISHED_ENGLISH = { language: EN, isPublished: true };
 const TRANSLATED_OPTION_NAME = {
   name: new RegExp(MOCK_TRANSLATED_PAGE.title!),
 };
@@ -55,7 +58,7 @@ const linkTo = (
 
 const englishOnly = (pageId: string): TPageLanguages => ({
   pageId,
-  languages: [EN],
+  languages: [PUBLISHED_ENGLISH],
 });
 
 const setup = ({
@@ -91,7 +94,7 @@ beforeEach(() => {
   });
   vi.mocked(listPageLanguagesAction).mockResolvedValue({
     isLoaded: true,
-    languages: [EN, NL],
+    languages: [PUBLISHED_ENGLISH, { language: NL, isPublished: true }],
   });
 });
 
@@ -124,6 +127,21 @@ describe(`<${LinkPageLanguagesNote.name}/>`, () => {
         expect.objectContaining({ pageId: MOCK_TRANSLATED_PAGE.id }),
       );
     });
+  });
+
+  it('says a Dutch version that was never published sends readers to the English page', () => {
+    setup({
+      initial: {
+        pageId: MOCK_PAGE.id,
+        languages: [PUBLISHED_ENGLISH, { language: NL, isPublished: false }],
+      },
+    });
+
+    const draftLine = screen.getByText(DUTCH_DRAFT_LINE);
+    const missingLine = screen.queryByText(DUTCH_LINE);
+
+    expect(draftLine).toBeInTheDocument();
+    expect(missingLine).not.toBeInTheDocument();
   });
 
   it.each([
