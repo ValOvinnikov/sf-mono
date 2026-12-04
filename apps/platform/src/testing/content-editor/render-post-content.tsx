@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
 
 type TEditorFieldScope = { path: TContentPath; document: TContentDocument };
 
-export const renderEditorField = (
+const renderEditorField = (
   { path, document }: TEditorFieldScope,
   besideField?: ReactNode,
 ) => {
