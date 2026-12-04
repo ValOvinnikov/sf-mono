@@ -1,4 +1,4 @@
-import { expect, type BrowserContext, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { routes } from '@shinefold/config/routes';
 
@@ -24,7 +24,7 @@ import {
   removePageForGood,
   type TQaPage,
 } from './helpers/pages';
-import { expectSiteToShow } from './helpers/public-site';
+import { expectHeadingText, expectSiteToShow } from './helpers/public-site';
 import { qaPostgresOwner, qaSitePageUrl } from './helpers/qa-env';
 import { selectPhraseOnCaretLine } from './helpers/rich-text';
 import { runEveryStep } from './helpers/run-every-step';
@@ -43,15 +43,6 @@ const buildQaPage = (runId: number, name: string): TQaPage => ({
 
 const landingPageUrl = (domain: string, { address }: TQaPage) =>
   qaSitePageUrl(domain, routes.landingPage(address));
-
-const expectSiteHeading = (
-  context: BrowserContext,
-  url: string,
-  heading: string,
-) =>
-  expectSiteToShow(context, url, (site) =>
-    expect(site.getByText(heading, { exact: true })).toBeVisible(),
-  );
 
 const takeButtonOffSection = async (
   page: Page,
@@ -104,9 +95,7 @@ test('an owner adds a call to action to a page and sees it in the preview and on
       context,
       landingPageUrl(owner.domain, qaPage),
       async (site) => {
-        await expect(
-          site.getByText(sectionHeading, { exact: true }),
-        ).toBeVisible();
+        await expectHeadingText(site, sectionHeading);
         await expect(
           site.getByRole('strong').filter({ hasText: BOLD_WORD }),
         ).toBeVisible();
@@ -153,15 +142,15 @@ test('an owner copies a library module edited on a second page, and the first pa
     await expectDraftSaved(page);
     await publishCopyForThisPage(page, 1);
 
-    await expectSiteHeading(
+    await expectSiteToShow(
       context,
       landingPageUrl(owner.domain, secondPage),
-      copyHeading,
+      (site) => expectHeadingText(site, copyHeading),
     );
-    await expectSiteHeading(
+    await expectSiteToShow(
       context,
       landingPageUrl(owner.domain, firstPage),
-      firstHeading,
+      (site) => expectHeadingText(site, firstHeading),
     );
   } finally {
     // TODO(#8485): delete the module and its copy for good once the Modules section can.
