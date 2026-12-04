@@ -3,7 +3,6 @@
 import { FormField } from '@platform/components/shared/form-field';
 import { ListSearch } from '@platform/components/shared/list-search';
 import { OptionSelect } from '@platform/components/shared/option-select';
-import { Spinner } from '@platform/components/shared/spinner';
 import { MEDIA_SEARCH_INPUT_ID } from '@platform/constants/media';
 import {
   MEDIA_SORT,
@@ -22,7 +21,6 @@ export type TMediaGridToolbarProps = {
     usage: TMediaUsage;
     onChange: (usage: TMediaUsage) => void;
   };
-  isPending: boolean;
   onSearch: (search: string) => void;
   onSort: (sort: TMediaSort) => void;
 };
@@ -31,17 +29,11 @@ export const MediaGridToolbar = ({
   search,
   sort,
   usageFilter,
-  isPending,
   onSearch,
   onSort,
 }: TMediaGridToolbarProps) => {
   const t = useTranslations('contentEditor.media');
-  const {
-    root,
-    search: searchClass,
-    select,
-    spinner,
-  } = mediaGridToolbarVariants();
+  const { root, search: searchClass, select } = mediaGridToolbarVariants();
 
   return (
     <div className={root()}>
@@ -79,7 +71,6 @@ export const MediaGridToolbar = ({
           </FormField>
         </div>
       )}
-      {isPending && <Spinner label={t('updating')} className={spinner()} />}
     </div>
   );
 };

@@ -1,3 +1,7 @@
+import {
+  CODE_HIGHLIGHTED_LINES_FIELD,
+  CODE_LANGUAGE_FIELD,
+} from '@platform/constants/code-language';
 import { CONTENT_FIELD_KIND } from '@platform/constants/content-editor';
 import {
   RICH_TEXT_TABLE_FIELD,
@@ -33,14 +37,39 @@ describe(toContentFieldKind, () => {
     );
   });
 
-  it('edits the rows of a table as a table', () => {
-    const table = findContentType(PORTABLE_TEXT_BLOCK_TYPE.TABLE);
-    const rows =
-      table && 'fields' in table
-        ? table.fields.find(({ name }) => name === RICH_TEXT_TABLE_FIELD.ROWS)
+  it.each([
+    {
+      case: 'the rows of a table',
+      typeName: PORTABLE_TEXT_BLOCK_TYPE.TABLE,
+      fieldName: RICH_TEXT_TABLE_FIELD.ROWS,
+      kind: CONTENT_FIELD_KIND.TABLE,
+    },
+    {
+      case: 'the language of a code block',
+      typeName: PORTABLE_TEXT_BLOCK_TYPE.CODE,
+      fieldName: CODE_LANGUAGE_FIELD,
+      kind: CONTENT_FIELD_KIND.CODE_LANGUAGE,
+    },
+    {
+      case: 'the highlighted lines of a code block',
+      typeName: PORTABLE_TEXT_BLOCK_TYPE.CODE,
+      fieldName: CODE_HIGHLIGHTED_LINES_FIELD,
+      kind: CONTENT_FIELD_KIND.HIGHLIGHTED_LINES,
+    },
+  ])('edits $case with its own kind', ({ typeName, fieldName, kind }) => {
+    const type = findContentType(typeName);
+    const ownField =
+      type && 'fields' in type
+        ? type.fields.find(({ name }) => name === fieldName)
         : undefined;
 
-    expect(rows && toContentFieldKind(rows)).toBe(CONTENT_FIELD_KIND.TABLE);
+    expect(ownField && toContentFieldKind(ownField)).toBe(kind);
+  });
+
+  it('keeps a string named like a code language a string', () => {
+    expect(toContentFieldKind(field.string(CODE_LANGUAGE_FIELD))).toBe(
+      CONTENT_FIELD_KIND.STRING,
+    );
   });
 
   it.each([

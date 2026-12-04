@@ -8,6 +8,7 @@ import {
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
 import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
+import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
 import { type ReactNode, useId } from 'react';
 
@@ -27,6 +28,7 @@ export const EditorHeaderActions = ({
   preview,
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
+  const isViewOnly = Boolean(useViewOnlySection(document._type));
   const untranslatedDescriptions = useUntranslatedDescriptions();
   const reasonId = useId();
   const { root, status, language, more, desktopOnly } =
@@ -34,30 +36,35 @@ export const EditorHeaderActions = ({
 
   return (
     <div className={root()}>
-      <span className={status()}>
-        <DraftSaveStatus />
-        <span className={desktopOnly()}>
-          <PublishReason id={reasonId} />
+      {!isViewOnly && (
+        <span className={status()}>
+          <DraftSaveStatus />
+          <span className={desktopOnly()}>
+            <PublishReason id={reasonId} />
+          </span>
         </span>
-      </span>
+      )}
       <LanguageSwitcher
         className={language()}
         descriptions={untranslatedDescriptions}
       />
       <div className={desktopOnly()}>{preview}</div>
-      {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
-        <div className={more()}>
-          <MoreActions
-            moveToTrash={moveToTrash}
-            revert={revert}
-            duplicate={duplicate}
-            listHref={listHref}
-          />
+      {!isViewOnly &&
+        (!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
+          <div className={more()}>
+            <MoreActions
+              moveToTrash={moveToTrash}
+              revert={revert}
+              duplicate={duplicate}
+              listHref={listHref}
+            />
+          </div>
+        )}
+      {!isViewOnly && (
+        <div className={desktopOnly()}>
+          <PublishAction reasonId={reasonId} />
         </div>
       )}
-      <div className={desktopOnly()}>
-        <PublishAction reasonId={reasonId} />
-      </div>
     </div>
   );
 };

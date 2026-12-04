@@ -1,5 +1,8 @@
-import type { TContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import {
+  MOCK_FIELD_KIND_ACCESS,
+  mockFieldKindCopy,
+} from '@platform/testing/content-editor/field-kind-fixtures';
 import { customRender, screen } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { DISPLAY_MODE, type TDisplayMode } from '@shinefold/config/constants';
@@ -21,20 +24,6 @@ const MOCK_OPTION_NAME: Record<TDisplayMode, string> = {
 const GRID_NAME = { name: MOCK_OPTION_NAME[DISPLAY_MODE.GRID] };
 const CAROUSEL_NAME = { name: MOCK_OPTION_NAME[DISPLAY_MODE.CAROUSEL] };
 
-const MOCK_COPY: TContentFieldCopy = {
-  label: MOCK_LABEL,
-  hint: undefined,
-  error: undefined,
-  warning: undefined,
-  optionName: (value) => MOCK_OPTION_NAME[value as TDisplayMode],
-};
-
-const MOCK_ACCESS = {
-  isReadOnly: false,
-  lockReason: undefined,
-  describedBy: undefined,
-};
-
 const MOCK_FIELD = displayModeField();
 
 const setup = customRender(ChoiceTilesField, {
@@ -42,8 +31,11 @@ const setup = customRender(ChoiceTilesField, {
   field: MOCK_FIELD,
   value: DISPLAY_MODE.GRID,
   onChange: vi.fn(),
-  copy: MOCK_COPY,
-  access: MOCK_ACCESS,
+  copy: mockFieldKindCopy({
+    label: MOCK_LABEL,
+    optionName: (value) => MOCK_OPTION_NAME[value as TDisplayMode],
+  }),
+  access: MOCK_FIELD_KIND_ACCESS,
 });
 
 describe(`<${ChoiceTilesField.name}/>`, () => {
@@ -91,7 +83,7 @@ describe(`<${ChoiceTilesField.name}/>`, () => {
     beforeEach(() => {
       setup({
         onChange,
-        access: { ...MOCK_ACCESS, lockReason: MOCK_LOCK_REASON },
+        access: { ...MOCK_FIELD_KIND_ACCESS, lockReason: MOCK_LOCK_REASON },
       });
     });
 
@@ -118,7 +110,10 @@ describe(`<${ChoiceTilesField.name}/>`, () => {
   });
 
   it('keeps a read-only field on its picked tile', async () => {
-    setup({ onChange, access: { ...MOCK_ACCESS, isReadOnly: true } });
+    setup({
+      onChange,
+      access: { ...MOCK_FIELD_KIND_ACCESS, isReadOnly: true },
+    });
     const gridTile = screen.getByRole('radio', GRID_NAME);
     const carouselTile = screen.getByRole('radio', CAROUSEL_NAME);
 

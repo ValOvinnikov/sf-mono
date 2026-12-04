@@ -15,6 +15,7 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { isAtContentCeiling } from './is-at-content-ceiling';
 import { saveNewContentDocument } from './save-new-content-document';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -42,6 +43,9 @@ export const duplicateContentDocumentAction = async (
     (await isStoredAutomaticRedirect(context.tenant.id, section, documentId))
   ) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+  }
+  if (await isAtContentCeiling(context.tenant.id, entry.document._type)) {
+    return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.AT_CEILING);
   }
 
   return saveNewContentDocument({

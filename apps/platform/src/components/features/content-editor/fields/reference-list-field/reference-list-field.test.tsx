@@ -1,6 +1,10 @@
 import messages from '@platform/i18n/messages/en.json';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
 import {
+  MOCK_FIELD_KIND_ACCESS,
+  mockFieldKindCopy,
+} from '@platform/testing/content-editor/field-kind-fixtures';
+import {
   mockContentReferences,
   mockReferenceCandidate,
 } from '@platform/testing/content-editor/reference-fixtures';
@@ -48,18 +52,8 @@ beforeEach(() => {
       ]}
       onAdd={onAdd}
       onRemove={onRemove}
-      copy={{
-        label: MOCK_LABEL,
-        hint: undefined,
-        error: undefined,
-        warning: undefined,
-        optionName: String,
-      }}
-      access={{
-        isReadOnly: false,
-        lockReason: undefined,
-        describedBy: undefined,
-      }}
+      copy={mockFieldKindCopy({ label: MOCK_LABEL })}
+      access={MOCK_FIELD_KIND_ACCESS}
     />,
     { references: mockContentReferences({ [MOCK_CHOSEN.id]: MOCK_CHOSEN }) },
   );

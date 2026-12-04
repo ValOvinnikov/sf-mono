@@ -1,6 +1,7 @@
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
 import { MORE_CONTENT_SECTIONS } from '@platform/constants/content-nav';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import { loadPersonLink } from '@platform/server/content/load-person-link';
@@ -35,7 +36,10 @@ export const ContentListPage = async ({
   morePath,
   language,
 }: TContentListPageProps) => {
-  const { tenant } = context;
+  const {
+    tenant,
+    viewer: { canManage },
+  } = context;
   const languageState = resolveContentLanguageState(context, language);
   const [list, trashCount, authorPrompt, personLink] = await Promise.all([
     loadContentList(tenant, target, query, languageState.current),
@@ -47,24 +51,26 @@ export const ContentListPage = async ({
 
   return (
     <ContentLanguageProvider value={languageState}>
-      <ContentListView
-        target={target}
-        query={{
-          ...query,
-          status: list.status,
-          page: list.page,
-          language: languageTag,
-        }}
-        list={list}
-        trash={{ count: trashCount, href: trashPath }}
-        authorPrompt={authorPrompt}
-        personLink={personLink}
-        moreHref={
-          isOneOf(MORE_CONTENT_SECTIONS, target.section)
-            ? withContentLanguageParam(morePath, languageTag)
-            : undefined
-        }
-      />
+      <ContentViewerProvider value={{ canManage }}>
+        <ContentListView
+          target={target}
+          query={{
+            ...query,
+            status: list.status,
+            page: list.page,
+            language: languageTag,
+          }}
+          list={list}
+          trash={{ count: trashCount, href: trashPath }}
+          authorPrompt={authorPrompt}
+          personLink={personLink}
+          moreHref={
+            isOneOf(MORE_CONTENT_SECTIONS, target.section)
+              ? withContentLanguageParam(morePath, languageTag)
+              : undefined
+          }
+        />
+      </ContentViewerProvider>
     </ContentLanguageProvider>
   );
 };

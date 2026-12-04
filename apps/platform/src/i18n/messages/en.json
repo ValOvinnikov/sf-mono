@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Tenant visibility",
     "activeOption": "Active",
-    "allOption": "All",
-    "loading": "Loading tenants…"
+    "allOption": "All"
+  },
+  "dataTableShell": {
+    "loading": "Loading"
   },
   "confirmDialog": {
     "confirmLabel": "Type \"{name}\" to confirm",
@@ -3373,6 +3375,17 @@
       "languages": "Alt text language"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "ownerOnly": {
+      "notice": "Only the site owner can change {section}.",
+      "pageNote": "Only the site owner can delete or unpublish pages.",
+      "sections": {
+        "TEMPLATES": "templates",
+        "NAVIGATION": "the menu",
+        "FOOTER": "the footer",
+        "REDIRECTS": "redirects",
+        "SITE_DETAILS": "site details"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",
@@ -3565,7 +3578,6 @@
     "duplicateAction": "Duplicate",
     "rowActionsLabel": "Actions for {title}",
     "showing": "Showing {from, number}–{to, number} of {count, number}",
-    "loading": "Updating the list",
     "creating": "Creating",
     "duplicating": "Duplicating",
     "newKindLabel": "Choose what to create",
@@ -3576,7 +3588,8 @@
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
       "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
-      "OWNER_ONLY": "Only the site owner can do this."
+      "OWNER_ONLY": "Only the site owner can do this.",
+      "AT_CEILING": "This site holds as many pages and posts as it can. Delete some to make room, or contact support."
     },
     "kinds": {
       "block_faq": "FAQ entry",

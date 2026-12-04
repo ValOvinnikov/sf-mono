@@ -54,6 +54,11 @@ export const MOCK_CONTENT_OWNER_ONLY_RESULT = {
   reason: CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY,
 };
 
+export const MOCK_CONTENT_AT_CEILING_RESULT = {
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason: CONTENT_DOCUMENT_REFUSAL.AT_CEILING,
+};
+
 export const mockContentListTarget = (
   overrides: Partial<TContentListTarget> = {},
 ): TContentListTarget => ({

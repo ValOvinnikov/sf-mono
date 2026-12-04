@@ -16,12 +16,13 @@ type TUserPersonalColumns = Pick<
 
 type TUserLabelColumns = Pick<TUser, 'emailEncrypted' | 'nameEncrypted'>;
 
+// Drizzle nulls a left-joined nested selection when its first column is null, so the never-null key leads.
 export const userLabelColumns = {
+  id: users.id,
   nameEncrypted: users.nameEncrypted,
   emailEncrypted: users.emailEncrypted,
 };
 
-/** The encrypted and index columns for whichever of a user's email and name a write sets. */
 export function userPersonalColumns({
   email,
   name,

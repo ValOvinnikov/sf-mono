@@ -39,7 +39,7 @@ export const ContentActionsMenu = ({
   const ownTriggerId = useId();
   const menuTriggerId = triggerId ?? ownTriggerId;
   const { isPending, open } = useNewContentDocument(duplicate?.listPath);
-  const { root } = contentActionsMenuVariants();
+  const { root, spinner } = contentActionsMenuVariants();
   const menu = (
     <MoreActionsMenu label={label} isInBar={isInBar} triggerId={menuTriggerId}>
       {leading}
@@ -56,7 +56,13 @@ export const ContentActionsMenu = ({
 
   return (
     <div className={root()}>
-      {isPending && <Spinner label={t('duplicating')} size={SIZE.SM} />}
+      {isPending && (
+        <Spinner
+          label={t('duplicating')}
+          size={SIZE.SM}
+          className={spinner()}
+        />
+      )}
       {deletion ? (
         <DeleteConfirmDialog deletion={deletion} returnFocusId={menuTriggerId}>
           {menu}

@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingStatus } from '@platform/components/shared/loading-status';
 import { Pagination } from '@platform/components/shared/pagination';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { MEDIA_PAGE_SIZE, MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
@@ -73,10 +74,10 @@ export const MediaGrid = ({
         search={search}
         sort={sort}
         usageFilter={usageFilter}
-        isPending={isPending}
         onSearch={onSearch}
         onSort={onSort}
       />
+      <LoadingStatus isLoading={isPending} label={t('updating')} />
       {total === 0 && !isPending && (
         <MediaGridEmpty
           search={search}

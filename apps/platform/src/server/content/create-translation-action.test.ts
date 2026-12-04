@@ -14,6 +14,7 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_CONTENT_AT_CEILING_RESULT,
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_CONTENT_OWNER_ONLY_RESULT,
   MOCK_COPY_DOCUMENT_ID,
@@ -40,6 +41,7 @@ import { errorResult, okResult } from '@shinefold/utils';
 import { omit } from 'remeda';
 
 import { createTranslationAction } from './create-translation-action';
+import { isAtContentCeiling } from './is-at-content-ceiling';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
@@ -47,6 +49,7 @@ vi.mock('@platform/utils/content-permissions/content-permissions', () => ({
   canTakeContentAction: vi.fn(() => true),
 }));
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./is-at-content-ceiling');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -157,6 +160,19 @@ describe(createTranslationAction, () => {
         MOCK_CONTEXT.viewer,
         MOCK_SOURCE._type,
         CONTENT_ACTION.CREATE,
+      );
+      expect(createTranslation).not.toHaveBeenCalled();
+    });
+
+    it('refuses a new version at the content ceiling', async () => {
+      vi.mocked(isAtContentCeiling).mockResolvedValueOnce(true);
+
+      const result = await translate();
+
+      expect(result).toEqual(MOCK_CONTENT_AT_CEILING_RESULT);
+      expect(isAtContentCeiling).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT.id,
+        MOCK_SOURCE._type,
       );
       expect(createTranslation).not.toHaveBeenCalled();
     });

@@ -21,6 +21,7 @@ export * from './discard-content-document-draft';
 export * from './empty-content-trash';
 export * from './expire-trashed-content-documents';
 export * from './get-content-document';
+export * from './get-content-document-draft';
 export * from './get-content-documents';
 export * from './list-content-document-referrers';
 export * from './list-content-document-rows';

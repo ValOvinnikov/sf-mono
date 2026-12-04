@@ -83,14 +83,10 @@ export const RichTextBlockCard = ({
               }
             >
               <Form
-                member={node}
                 firstFieldId={firstFieldId}
                 renderField={(fieldName) => (
                   <ContentField path={[...memberPath, fieldName]} />
                 )}
-                setField={(fieldName, value) =>
-                  card.update({ [fieldName]: value })
-                }
               />
             </ContentFieldWriteContext>
           </div>

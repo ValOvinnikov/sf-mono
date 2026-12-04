@@ -11088,6 +11088,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "CODE_LANGUAGE": [
+      {
+        "ref": "CONTENT_FIELD_KIND.CODE_LANGUAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "HIGHLIGHTED_LINES": [
+      {
+        "ref": "CONTENT_FIELD_KIND.HIGHLIGHTED_LINES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "GROUP": [
       {
         "ref": "CONTENT_FIELD_KIND.GROUP",
@@ -11534,6 +11550,14 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "AT_CEILING": [
+      {
+        "ref": "CONTENT_DOCUMENT_REFUSAL.AT_CEILING",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "content.create_failed": [
       {
         "ref": "CONTENT_DOCUMENT_LOG.CREATE_FAILED",
@@ -11658,6 +11682,58 @@
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "TEMPLATES": [
+      {
+        "ref": "OWNER_ONLY_SECTION.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "PARITY_BOARD.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "NAVIGATION": [
+      {
+        "ref": "OWNER_ONLY_SECTION.NAVIGATION",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "FOOTER": [
+      {
+        "ref": "OWNER_ONLY_SECTION.FOOTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "LOOK_ROW.FOOTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/look-row",
+        "file": "apps/platform/src/constants/look-row.ts"
+      }
+    ],
+    "REDIRECTS": [
+      {
+        "ref": "OWNER_ONLY_SECTION.REDIRECTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "SITE_DETAILS": [
+      {
+        "ref": "OWNER_ONLY_SECTION.SITE_DETAILS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
       }
     ],
     "CREATE": [
@@ -13558,14 +13634,6 @@
         "file": "apps/platform/src/constants/look-row.ts"
       }
     ],
-    "FOOTER": [
-      {
-        "ref": "LOOK_ROW.FOOTER",
-        "scope": "app:platform",
-        "from": "@platform/constants/look-row",
-        "file": "apps/platform/src/constants/look-row.ts"
-      }
-    ],
     "SECOND": [
       {
         "ref": "LOOK_SAMPLE_FAQ_ITEM.SECOND",
@@ -14089,14 +14157,6 @@
     "POST_EDITOR": [
       {
         "ref": "PARITY_BOARD.POST_EDITOR",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "TEMPLATES": [
-      {
-        "ref": "PARITY_BOARD.TEMPLATES",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

@@ -27,6 +27,7 @@ export const menuSurfaceVariants = tv({
     itemIcon: ['flex-none text-platform-muted'],
     separator: ['my-1 h-px bg-platform-popover-line'],
     groupLabel: [MENU_GROUP_LABEL_TYPE, 'px-2 pt-2 pb-1'],
+    note: ['px-2 py-1.5'],
   },
   variants: {
     isDanger: {

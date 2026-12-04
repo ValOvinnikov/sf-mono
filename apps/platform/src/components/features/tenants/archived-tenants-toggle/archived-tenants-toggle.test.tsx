@@ -1,5 +1,6 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import { customRender, screen } from '@platform/testing/custom-render';
+import { screen } from '@platform/testing/custom-render';
+import { customRenderInDataTableShell } from '@platform/testing/data-table-shell/render-in-data-table-shell';
 import { mockLocaleRouterPush } from '@platform/testing/mock-locale-router';
 import {
   mockTenantsListQuery,
@@ -15,7 +16,7 @@ vi.mock('@platform/i18n/navigation');
 const ACTIVE_LABEL = 'Active';
 const ALL_LABEL = 'All';
 
-const setup = customRender(ArchivedTenantsToggle, {
+const setup = customRenderInDataTableShell(ArchivedTenantsToggle, {
   listQuery: mockTenantsListQuery(),
 });
 
@@ -36,7 +37,10 @@ describe(`<${ArchivedTenantsToggle.name}/>`, () => {
     it('shows Active selected', () => {
       const activeButton = screen.getByRole('button', { name: ACTIVE_LABEL });
 
-      expect(activeButton).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, 'true');
+      expect(activeButton).toHaveAttribute(
+        ARIA_ATTRIBUTE.PRESSED,
+        String(true),
+      );
     });
 
     it('navigates to the archived tenant list when All is selected', async () => {
@@ -55,7 +59,7 @@ describe(`<${ArchivedTenantsToggle.name}/>`, () => {
     it('shows All selected', () => {
       const allButton = screen.getByRole('button', { name: ALL_LABEL });
 
-      expect(allButton).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, 'true');
+      expect(allButton).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, String(true));
     });
 
     it('navigates back to the active-only list when Active is selected', async () => {
