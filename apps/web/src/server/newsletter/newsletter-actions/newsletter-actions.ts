@@ -22,7 +22,7 @@ import { markNewsletterSubscribed } from '@web/server/newsletter/newsletter-subs
 import { isSubscribeAttemptRefused } from '@web/server/newsletter/subscribe-guard/subscribe-guard';
 import { isCapabilityEnabledForTenant } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 
 type TSubscribeRefusal =
   | typeof ACTION_OUTCOME.RATE_LIMITED
@@ -48,8 +48,11 @@ export const subscribeToNewsletterAction = async (
 
   const tenant = await resolveWritableTenant('newsletter.subscribe');
   if (!tenant.ok) {
-    if (tenant.error === TENANT_WRITE_REFUSAL.INACTIVE) {
-      logger.warn(NEWSLETTER_LOG.SUBSCRIBE_TENANT_NOT_ACTIVE);
+    const { error: refusal } = tenant;
+    if (refusal.reason === TENANT_WRITE_REFUSAL.INACTIVE) {
+      tenantLogger(refusal.tenantId).warn(
+        NEWSLETTER_LOG.SUBSCRIBE_TENANT_NOT_ACTIVE,
+      );
       return UNAVAILABLE;
     }
     return SERVER_ERROR;

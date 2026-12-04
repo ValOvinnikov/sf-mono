@@ -3,10 +3,9 @@ import {
   LOCALE_ISO_CODES,
   routes,
   SUBSCRIBER_OUTCOME,
-  TENANT_WRITE_REFUSAL,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
-import { errorResult, okResult } from '@shinefold/utils';
+import { okResult } from '@shinefold/utils';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { CACHE_CONTROL, CACHE_CONTROL_HEADER } from '@web/constants/http';
 import { NEWSLETTER_LOG } from '@web/constants/newsletter';
@@ -14,6 +13,10 @@ import { resolveNewsletterLinkLocale } from '@web/server/newsletter/newsletter-l
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
 import { MOCK_CONFIRMATION_TOKEN } from '@web/testing/server/newsletter/fixtures';
 import { mockNewsletterLinkLocale } from '@web/testing/server/newsletter/newsletter-link-locale/fixtures';
+import {
+  MOCK_INACTIVE_WRITE_REFUSAL,
+  MOCK_UNRESOLVED_WRITE_REFUSAL,
+} from '@web/testing/server/tenant/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_BASE_URL,
@@ -138,21 +141,32 @@ describe(GET, () => {
   it.each([
     [
       'an inactive tenant to the unavailable',
-      TENANT_WRITE_REFUSAL.INACTIVE,
+      MOCK_INACTIVE_WRITE_REFUSAL,
       MOCK_UNAVAILABLE_LOCATION,
     ],
     [
       'an unresolved tenant to the failed',
-      TENANT_WRITE_REFUSAL.UNRESOLVED,
+      MOCK_UNRESOLVED_WRITE_REFUSAL,
       MOCK_FAILED_LOCATION,
     ],
-  ])('sends %s page without confirming', async (_case, reason, location) => {
-    resolveWritableTenantMock.mockResolvedValue(errorResult(reason));
+  ])('sends %s page without confirming', async (_case, refusal, location) => {
+    resolveWritableTenantMock.mockResolvedValue(refusal);
 
     const response = await GET(request);
 
     expect(response.headers.get('location')).toBe(location);
     expect(confirmSubscriberMock).not.toHaveBeenCalled();
+  });
+
+  it('warns naming the tenant when it is not active', async () => {
+    resolveWritableTenantMock.mockResolvedValue(MOCK_INACTIVE_WRITE_REFUSAL);
+
+    await GET(request);
+
+    expect(vi.mocked(logger.warn)).toHaveBeenCalledWith(
+      NEWSLETTER_LOG.CONFIRM_TENANT_NOT_ACTIVE,
+      { tenantId: MOCK_TENANT_ID },
+    );
   });
 
   it('sends them to the failed page and logs when confirming throws', async () => {
