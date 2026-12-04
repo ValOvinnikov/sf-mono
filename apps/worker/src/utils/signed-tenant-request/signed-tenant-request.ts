@@ -116,6 +116,7 @@ export function refuseUnreadableTenant(
   return refuseTenantWithout(
     tenantId,
     ({ sanityReadTokenEncrypted }) => sanityReadTokenEncrypted,
+    { acceptsPostgres: true },
   );
 }
 
