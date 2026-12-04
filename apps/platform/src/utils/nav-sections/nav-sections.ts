@@ -78,7 +78,7 @@ export const tenantNavSections = (
       items: [
         {
           label: t('overview'),
-          icon: ICONS.HOUSE,
+          icon: ICONS.DASHBOARD,
           href: adminRoutes.tenantOverview(tenantId),
         },
       ],

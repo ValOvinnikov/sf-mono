@@ -32,6 +32,7 @@ import House from '@platform/assets/icons/house.svg';
 import Info from '@platform/assets/icons/info.svg';
 import Italic from '@platform/assets/icons/italic.svg';
 import Layers from '@platform/assets/icons/layers.svg';
+import LayoutDashboard from '@platform/assets/icons/layout-dashboard.svg';
 import Link from '@platform/assets/icons/link.svg';
 import Lock from '@platform/assets/icons/lock.svg';
 import Mail from '@platform/assets/icons/mail.svg';
@@ -102,6 +103,7 @@ export const ICON_REGISTRY = {
   [ICONS.COOKIE]: Cookie,
   [ICONS.COPY]: Copy,
   [ICONS.CROSSHAIR]: Crosshair,
+  [ICONS.DASHBOARD]: LayoutDashboard,
   [ICONS.ERROR]: ErrorExclamation,
   [ICONS.EXTERNAL_LINK]: ExternalLink,
   [ICONS.EYE]: Eye,
