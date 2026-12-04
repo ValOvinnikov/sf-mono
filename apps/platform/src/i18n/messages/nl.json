@@ -3395,7 +3395,13 @@
           "LINK_DELETED": "De link waar hij naar verwees is verwijderd.",
           "PAGE_DELETED": "De pagina waar deze link naartoe gaat is verwijderd."
         },
-        "destinationDeleted": "Linkbestemming verwijderd"
+        "destinationDeleted": "Linkbestemming verwijderd",
+        "card": {
+          "openDestination": "Openen",
+          "editLink": "Bewerken",
+          "opensInNewTab": "Opent in een nieuw tabblad",
+          "notPublished": "Nog niet gepubliceerd"
+        }
       },
       "insert": {
         "insert": "Invoegen",

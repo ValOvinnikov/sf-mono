@@ -4,11 +4,14 @@ import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { TOOLBAR_FULL_ROW_MIN_WIDTH } from '@platform/constants/portable-text';
 import { POST_FIELD } from '@platform/constants/post-editor';
+import { RICH_TEXT_LINK_TEST_ID } from '@platform/constants/rich-text-link';
 import messages from '@platform/i18n/messages/en.json';
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
 import { listSavedLinksAction } from '@platform/server/content/list-saved-links-action';
 import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
+import type { TRichTextLink } from '@platform/server/content/rich-text-link-result';
 import { saveRichTextLinkAction } from '@platform/server/content/save-rich-text-link-action';
+import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { mockRichTextLink } from '@platform/testing/content-editor/rich-text-link-fixtures';
 import {
@@ -28,6 +31,8 @@ import {
 import { pastePortableText } from '@platform/testing/portable-text-editor/paste-portable-text';
 import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
+import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
+import { tenantSiteUrl } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   CONTENT_RULE,
@@ -110,6 +115,20 @@ const ARTICLE_KIND = 'an article';
 const SECTION_KIND = 'an expandable section';
 const ARTICLE_INSERTS = offeredRichTextInserts(ARTICLE_SHAPE.embeds);
 const PLACED_AT_ONCE = ARTICLE_INSERTS.findIndex(({ Chooser }) => !Chooser);
+
+const MOCK_LINKED_PAGE = {
+  id: faker.string.uuid(),
+  title: faker.lorem.words(3),
+  address: `/${faker.lorem.slug()}`,
+};
+const openCopy = new RegExp(`^${linkCopy.card.openDestination}`);
+
+const hoverLinkedText = async (name?: string) => {
+  const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
+  await userEvent.hover(linkedText);
+
+  return screen.findByRole('dialog', name ? { name } : undefined);
+};
 
 const mockLinkRef = (linkId = faker.string.uuid()) => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
@@ -856,29 +875,143 @@ describe(`<${RichTextField.name}/>`, () => {
     });
   });
 
-  it('leaves a linked text unmarked while its link exists', async () => {
-    const linkId = faker.string.uuid();
-    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [mockRichTextLink(linkId)],
-    });
-    setup({
-      value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef(linkId))],
-    });
-    await waitFor(() => {
-      expect(resolveRichTextLinksAction).toHaveBeenCalled();
-    });
-    const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
-    const deletedMark = screen.queryByTitle(linkCopy.destinationDeleted);
+  describe('with a linked text whose link exists', () => {
+    const setupLink = (
+      overrides: Partial<TRichTextLink> = {},
+      fieldOverrides: Partial<ComponentProps<typeof RichTextField>> = {},
+    ) => {
+      const linkId = faker.string.uuid();
+      vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
+        isLoaded: true,
+        links: [mockRichTextLink(linkId, overrides)],
+      });
+      setup({
+        value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef(linkId))],
+        ...fieldOverrides,
+      });
+    };
 
-    expect(deletedMark).not.toBeInTheDocument();
-    expect(linkedText).toBeVisible();
+    describe('as a saved link', () => {
+      beforeEach(async () => {
+        setupLink();
+        await waitFor(() => {
+          expect(resolveRichTextLinksAction).toHaveBeenCalled();
+        });
+      });
+
+      it('leaves it unmarked', async () => {
+        const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
+        const deletedMark = screen.queryByText(linkCopy.destinationDeleted);
+
+        expect(deletedMark).not.toBeInTheDocument();
+        expect(linkedText).toBeVisible();
+      });
+
+      describe('once its text is clicked', () => {
+        let card: HTMLElement;
+
+        beforeEach(async () => {
+          const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
+          await userEvent.click(linkedText);
+          card = await screen.findByRole('dialog', { name: MOCK_LINK_TITLE });
+        });
+
+        it('keeps the Edit link dialog closed', () => {
+          const dialog = screen.queryByRole('dialog', {
+            name: linkCopy.editTitle,
+          });
+
+          expect(card).toBeVisible();
+          expect(dialog).not.toBeInTheDocument();
+        });
+
+        it('reaches the card actions with Tab from the text', async () => {
+          await userEvent.tab();
+          const edit = within(card).getByRole('button', {
+            name: linkCopy.card.editLink,
+          });
+
+          expect(edit).toHaveFocus();
+        });
+      });
+
+      describe('once hovered', () => {
+        let card: HTMLElement;
+
+        beforeEach(async () => {
+          card = await hoverLinkedText(MOCK_LINK_TITLE);
+        });
+
+        it('opens the Edit link dialog from Edit', async () => {
+          const edit = within(card).getByRole('button', {
+            name: linkCopy.card.editLink,
+          });
+          await userEvent.click(edit);
+          const dialog = await screen.findByRole('dialog', {
+            name: linkCopy.editTitle,
+          });
+
+          expect(dialog).toBeVisible();
+        });
+
+        it('closes on Escape', async () => {
+          await userEvent.keyboard(USER_EVENT_KEY.ESCAPE);
+
+          await waitFor(() => {
+            expect(card).not.toBeInTheDocument();
+          });
+        });
+      });
+    });
+
+    it('shows the page it goes to and its address on hover', async () => {
+      setupLink({ title: undefined, page: MOCK_LINKED_PAGE });
+      const card = await hoverLinkedText(MOCK_LINKED_PAGE.title);
+      const open = within(card).getByRole('link', { name: openCopy });
+
+      expect(card).toHaveTextContent(MOCK_LINKED_PAGE.address);
+      expect(open).toHaveAttribute(
+        'href',
+        `${tenantSiteUrl(MOCK_TENANT_DOMAIN)}${MOCK_LINKED_PAGE.address}`,
+      );
+    });
+
+    it('shows a web address in full, opening in a new tab', async () => {
+      setupLink({
+        linkType: LINK_TYPE.EXTERNAL,
+        url: MOCK_ADDRESS,
+        openInNewTab: true,
+      });
+      const card = await hoverLinkedText(MOCK_LINK_TITLE);
+      const open = within(card).getByRole('link', { name: openCopy });
+
+      expect(card).toHaveTextContent(MOCK_ADDRESS);
+      expect(card).toHaveTextContent(linkCopy.card.opensInNewTab);
+      expect(open).toHaveAttribute('href', MOCK_ADDRESS);
+    });
+
+    it('says when the link is not published yet', async () => {
+      setupLink({ isPublished: false });
+      const card = await hoverLinkedText(MOCK_LINK_TITLE);
+
+      expect(card).toHaveTextContent(linkCopy.card.notPublished);
+    });
+
+    it('offers Open and no Edit when the field cannot be edited', async () => {
+      setupLink({ page: MOCK_LINKED_PAGE }, { isReadOnly: true });
+      const card = await hoverLinkedText(MOCK_LINK_TITLE);
+      const buttons = within(card).queryAllByRole('button');
+      const links = within(card).queryAllByRole('link');
+
+      expect(buttons).toEqual([]);
+      expect(links).toHaveLength(1);
+    });
   });
 
   describe('with a linked text whose link was deleted', () => {
     beforeEach(async () => {
       setup({ value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())] });
-      await screen.findByTitle(linkCopy.destinationDeleted);
+      await screen.findByText(linkCopy.destinationDeleted);
     });
 
     it('shows the linked text without dropping it', () => {
@@ -888,11 +1021,19 @@ describe(`<${RichTextField.name}/>`, () => {
     });
 
     it('marks it as pointing at a deleted destination', () => {
-      const linkedText = screen.getByTitle(linkCopy.destinationDeleted);
+      const link = screen.getByTestId(RICH_TEXT_LINK_TEST_ID);
 
-      expect(linkedText).toHaveTextContent(
+      expect(link).toHaveTextContent(
         `${MOCK_LINKED_TEXT}${linkCopy.destinationDeleted}`,
       );
+    });
+
+    it('says on hover that the link was deleted, with no Open', async () => {
+      const card = await hoverLinkedText();
+      const open = within(card).queryByRole('link', { name: openCopy });
+
+      expect(card).toHaveTextContent(linkCopy.broken.LINK_DELETED);
+      expect(open).not.toBeInTheDocument();
     });
 
     describe('with its dialog open', () => {
@@ -912,8 +1053,11 @@ describe(`<${RichTextField.name}/>`, () => {
       };
 
       beforeEach(async () => {
-        const linkedText = screen.getByTitle(linkCopy.destinationDeleted);
-        await userEvent.click(linkedText);
+        const card = await hoverLinkedText();
+        const edit = within(card).getByRole('button', {
+          name: linkCopy.card.editLink,
+        });
+        await userEvent.click(edit);
       });
 
       it('says the link it pointed to was deleted', async () => {

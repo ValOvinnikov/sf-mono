@@ -26,6 +26,7 @@ const FOCUS_GROUNDS = [
   FOCUS_RING_GROUND.BG,
   FOCUS_RING_GROUND.SURFACE,
   FOCUS_RING_GROUND.SURFACE_HEAD,
+  FOCUS_RING_GROUND.POPOVER,
 ] as const satisfies TFocusRingGround[];
 
 const PHONE_TAP_FACE =
@@ -94,6 +95,7 @@ export const buttonVariants = tv({
       [FOCUS_RING_GROUND.BG]: {},
       [FOCUS_RING_GROUND.SURFACE]: {},
       [FOCUS_RING_GROUND.SURFACE_HEAD]: {},
+      [FOCUS_RING_GROUND.POPOVER]: {},
     },
     isPending: {
       true: { idleFace: ['invisible'] },

@@ -1265,8 +1265,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
-  to link", until text is selected or the caret is in a link; clicking linked
-  text opens the same dialog. The dialog ("Add a link" / "Edit link", a bottom
+  to link", until text is selected or the caret is in a link. The dialog ("Add a link" / "Edit link", a bottom
   sheet below `md`) offers Page or post, Saved link and Web address in a
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
@@ -1289,6 +1288,22 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   destination deleted", and its dialog says which was deleted. The dialog
   renders beside the field's `FormField`, not inside it, so its own fields
   do not inherit the text's hint.
+- A link's card (`link-card/`, a non-modal Base UI `Popover` anchored under
+  the linked text) shows after the pointer rests on a link for 400ms, or
+  while the text cursor is in one, which a click or a tap on the link places:
+  clicking linked text no longer opens the dialog. It reads only what the
+  field already resolved: the destination's name (the saved link's name,
+  else the page's title; none while resolving), its address in the mono face
+  shortened in the middle (the site path for a page or post, the full web
+  address), "Opens in a new tab", and in `platform-warn` "Not published yet"
+  for an unpublished link document or the dialog's deleted wording. A cookie
+  settings link shows "Opens cookie settings". "Open" opens the address on
+  the site in a new tab and is absent for a deleted or unresolved one; "Edit"
+  opens the Edit link dialog and is absent when the field is read-only. The
+  card never takes focus; it renders straight after the field, so Tab from
+  the text reaches its actions. Escape, a press outside the link and card,
+  or the cursor leaving the link closes it; it closes 200ms after the
+  pointer leaves both the link and the card.
 - A `TILES` choice renders `SegmentedRadioGroup` with layout `TILES`: one tile
   per option with its catalogue name and its picture. The pictures are SVG
   files in `assets/option-tile-glyphs/` (alignment, display mode, image shape,
