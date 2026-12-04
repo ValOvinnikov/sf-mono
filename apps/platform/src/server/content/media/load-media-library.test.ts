@@ -21,6 +21,7 @@ import { mediaListHref } from '@platform/utils/media-list-query/media-list-query
 import {
   LOCALE_ISO_CODES,
   MEDIA_SORT,
+  MEDIA_USAGE,
   MEDIA_TYPE,
 } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
@@ -76,6 +77,7 @@ const MOCK_ASSET = mockMediaContentAssetRow(MOCK_TENANT_ID, {
 const MOCK_LIST_QUERY = mockMediaListQuery({
   search: MOCK_MEDIA_SEARCH,
   sort: MEDIA_SORT.NAME,
+  usage: MEDIA_USAGE.USED,
   image: MOCK_ASSET.id,
 });
 const { tenant } = mockContentEditorContext();
@@ -111,6 +113,7 @@ describe(loadMediaLibrary, () => {
       {
         search: MOCK_MEDIA_SEARCH,
         sort: MEDIA_SORT.NAME,
+        usage: MEDIA_USAGE.USED,
         page: 1,
         pageSize: MEDIA_PAGE_SIZE,
       },
@@ -132,10 +135,12 @@ describe(loadMediaLibrary, () => {
           dimensions: MOCK_DIMENSIONS,
           sizeBytes: MOCK_ASSET.sizeBytes,
           altText: MOCK_ALT_TEXT,
+          isUsed: MOCK_ASSET.isUsed,
         },
       ],
       total: 1,
       totalPages: 1,
+      isLibraryEmpty: false,
       openImage: {
         id: MOCK_ASSET.id,
         url: MOCK_ASSET.url,

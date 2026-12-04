@@ -1,5 +1,5 @@
-import type { TRawPostDetail } from '@shinefold/service/features/pages/post/adaptor/detail-page/transformer';
 import type { TRawPersonCard } from '@shinefold/service/shared/transformers/person/to-person-card';
+import type { TRawPersonProfile } from '@shinefold/service/shared/transformers/person/to-person-profile';
 import {
   MOCK_AUTHOR_AVATAR_ALT,
   MOCK_AUTHOR_ID,
@@ -8,8 +8,8 @@ import {
 import { mockRawSanityImage } from '@shinefold/service/testing/shared/image';
 
 export function mockRawAuthor(
-  overrides: Partial<TRawPostDetail['author']> = {},
-): TRawPostDetail['author'] {
+  overrides: Partial<TRawPersonProfile> = {},
+): TRawPersonProfile {
   return {
     _id: MOCK_AUTHOR_ID,
     name: MOCK_AUTHOR_NAME,

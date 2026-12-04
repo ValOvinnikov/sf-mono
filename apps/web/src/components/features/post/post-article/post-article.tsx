@@ -51,7 +51,7 @@ export const PostArticle = async ({ slug }: TPostArticleProps) => {
     getTranslations('blogPostPage'),
     getRequestContext(),
   ]);
-  const authorImage = author.image
+  const authorImage = author?.image
     ? toAuthorImage(author.image, sanityContext)
     : undefined;
 
@@ -81,7 +81,7 @@ export const PostArticle = async ({ slug }: TPostArticleProps) => {
           }
           lead={excerpt}
           meta={{
-            author: {
+            author: author && {
               name: author.name,
               ...authorImage,
               href: author.profileUrl,

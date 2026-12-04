@@ -4,7 +4,7 @@ import {
   type TMediaListQuery,
 } from '@platform/utils/media-list-query/media-list-query';
 import { useListNavigation } from '@platform/utils/use-list-navigation/use-list-navigation';
-import type { TMediaSort } from '@shinefold/config/constants';
+import type { TMediaSort, TMediaUsage } from '@shinefold/config/constants';
 import { useOptimistic } from 'react';
 
 import type { TMediaGridMode } from './media-grid-choice';
@@ -17,6 +17,7 @@ export const useMediaGridNavigation = (
     mediaListHref(basePath, next),
   );
   const [optimisticSort, setOptimisticSort] = useOptimistic(listQuery.sort);
+  const [optimisticUsage, setOptimisticUsage] = useOptimistic(listQuery.usage);
 
   if (choice) {
     const { isPending, onQuery } = choice;
@@ -40,6 +41,11 @@ export const useMediaGridNavigation = (
   return {
     isPending: link.isPending,
     sort: optimisticSort,
+    usageFilter: {
+      usage: optimisticUsage,
+      onChange: (usage: TMediaUsage) =>
+        link.navigate({ usage }, () => setOptimisticUsage(usage)),
+    },
     onSearch: (search: string) => link.navigate({ search }),
     onSort: (sort: TMediaSort) =>
       link.navigate({ sort }, () => setOptimisticSort(sort)),

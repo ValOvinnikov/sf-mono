@@ -18,7 +18,7 @@ export type TBlogPostingSchema = {
   image: TMaybeUndefined<string>;
   datePublished: string;
   dateModified: string;
-  author: { '@type': 'Person'; name: string };
+  author: TMaybeUndefined<{ '@type': 'Person'; name: string }>;
   url: string;
   keywords: TMaybeUndefined<string>;
   inLanguage: TLocaleBcp47Tag;
@@ -47,7 +47,7 @@ export const buildBlogPostingSchema = (
       : undefined,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
-    author: { '@type': 'Person', name: post.author.name },
+    author: post.author && { '@type': 'Person', name: post.author.name },
     url: new URL(
       toLocalizedPathname({
         href: routes.post(post.slug),

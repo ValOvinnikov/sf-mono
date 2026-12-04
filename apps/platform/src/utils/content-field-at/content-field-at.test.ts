@@ -3,6 +3,7 @@ import { findRichTextInsert } from '@platform/components/features/content-editor
 import { POST_FIELD } from '@platform/constants/post-editor';
 import {
   MOCK_MEMBER_KEY,
+  MOCK_OTHER_MEMBER_KEY,
   MOCK_SOCIAL_LINKS,
 } from '@platform/testing/content-editor/fixtures';
 import {
@@ -11,6 +12,7 @@ import {
   POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import { findContentType } from '@shinefold/config/content-model';
+import { BODY_FIELD } from '@shinefold/config/content-model/fields';
 
 import { contentFieldAt } from './content-field-at';
 
@@ -33,6 +35,25 @@ const MOCK_ASIDE_PATH = [POST_FIELD.CONTENT, { _key: MOCK_MEMBER_KEY }, 'kind'];
 const MOCK_POST = {
   [POST_FIELD.CONTENT]: [
     { _key: MOCK_MEMBER_KEY, _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE },
+  ],
+};
+
+const MOCK_NESTED_ASIDE_PATH = [
+  POST_FIELD.CONTENT,
+  { _key: MOCK_MEMBER_KEY },
+  BODY_FIELD,
+  { _key: MOCK_OTHER_MEMBER_KEY },
+  'kind',
+];
+const MOCK_POST_WITH_NESTED_ASIDE = {
+  [POST_FIELD.CONTENT]: [
+    {
+      _key: MOCK_MEMBER_KEY,
+      _type: PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
+      [BODY_FIELD]: [
+        { _key: MOCK_OTHER_MEMBER_KEY, _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE },
+      ],
+    },
   ],
 };
 
@@ -66,24 +87,40 @@ describe(contentFieldAt, () => {
     const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
 
     expect(at?.field.name).toBe(POST_FIELD.CONTENT);
+    expect(at?.blockType).toBeUndefined();
     expect(at?.steps).toEqual([
       { name: POST_FIELD.CONTENT, containerType: undefined },
     ]);
   });
 
-  it('finds a field inside a rich text member whose insert has a form', () => {
-    vi.mocked(findRichTextInsert).mockReturnValue({
-      ...cookieListInsert,
-      Form: () => null,
+  describe('with a rich text insert that has a form', () => {
+    beforeEach(() => {
+      vi.mocked(findRichTextInsert).mockReturnValue({
+        ...cookieListInsert,
+        Form: () => null,
+      });
     });
 
-    const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
+    it('finds a field inside a rich text member whose insert has a form', () => {
+      const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
 
-    expect(at?.copyKey).toBe('aside.fields.kind');
-    expect(at?.steps).toEqual([
-      { name: POST_FIELD.CONTENT, containerType: undefined },
-      { memberKey: MOCK_MEMBER_KEY },
-      { name: 'kind', containerType: undefined },
-    ]);
+      expect(at?.copyKey).toBe('aside.fields.kind');
+      expect(at?.blockType).toBe(PORTABLE_TEXT_BLOCK_TYPE.ASIDE);
+      expect(at?.steps).toEqual([
+        { name: POST_FIELD.CONTENT, containerType: undefined },
+        { memberKey: MOCK_MEMBER_KEY },
+        { name: 'kind', containerType: undefined },
+      ]);
+    });
+
+    it('names the innermost block for a field in a block nested in another', () => {
+      const at = contentFieldAt(
+        POST_ROOT,
+        MOCK_NESTED_ASIDE_PATH,
+        MOCK_POST_WITH_NESTED_ASIDE,
+      );
+
+      expect(at?.blockType).toBe(PORTABLE_TEXT_BLOCK_TYPE.ASIDE);
+    });
   });
 });

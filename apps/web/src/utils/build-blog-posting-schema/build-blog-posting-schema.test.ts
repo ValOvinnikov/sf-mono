@@ -3,7 +3,10 @@ import { LOCALE_BCP47_TAGS, LOCALE_ISO_CODES, routes } from '@shinefold/config';
 import { type TPostDetail, urlForSanityImage } from '@shinefold/service';
 import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { SHARE_IMAGE_PATH } from '@web/constants/share-image';
-import { MOCK_POST_DETAIL } from '@web/testing/pages/blog-post-page/fixtures';
+import {
+  MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_AUTHOR,
+} from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_TENANT_SANITY_CONTEXT } from '@web/testing/shared/tenant/fixtures';
 
 import { buildBlogPostingSchema } from './build-blog-posting-schema';
@@ -21,7 +24,7 @@ const [MOCK_FIRST_TAG_TITLE, MOCK_SECOND_TAG_TITLE] = faker.helpers.uniqueArray(
 const { EN, NL } = LOCALE_ISO_CODES;
 const DEFAULT_LANGUAGE = { locale: EN, defaultLocale: EN };
 
-const { title, excerpt, publishedAt, slug, author } = MOCK_POST_DETAIL;
+const { title, excerpt, publishedAt, slug } = MOCK_POST_DETAIL;
 
 const buildInDefaultLanguage = (overrides: Partial<TPostDetail> = {}) =>
   buildBlogPostingSchema(
@@ -46,7 +49,7 @@ describe(buildBlogPostingSchema, () => {
       ),
       datePublished: publishedAt,
       dateModified: publishedAt,
-      author: { '@type': 'Person', name: author.name },
+      author: { '@type': 'Person', name: MOCK_POST_DETAIL_AUTHOR.name },
       url: `${MOCK_BASE_URL}${routes.post(slug)}`,
       keywords: undefined,
       inLanguage: LOCALE_BCP47_TAGS.EN,
@@ -56,6 +59,7 @@ describe(buildBlogPostingSchema, () => {
   it.each([
     { field: 'image', overrides: { heroImage: undefined } },
     { field: 'description', overrides: { excerpt: undefined } },
+    { field: 'author', overrides: { author: undefined } },
   ] as const)('omits $field when the post has none', ({ field, overrides }) => {
     const schema = buildInDefaultLanguage(overrides);
 

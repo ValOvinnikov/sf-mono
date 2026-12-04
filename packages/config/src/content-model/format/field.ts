@@ -1,4 +1,4 @@
-import { isString } from '@shinefold/utils/primitives';
+import { isString, isUndefined } from '@shinefold/utils/primitives';
 
 import { FIELD_KIND } from '@shinefold/config/constants';
 
@@ -66,14 +66,24 @@ function withRequiredOptions<TKind extends TRequiredKind>(kind: TKind) {
 
 function string(): TFieldOf<typeof FIELD_KIND.STRING>;
 function string<const TOptions extends TOptionConst>(
+  options: TStringOptions<TOptions>,
+): TFieldOf<typeof FIELD_KIND.STRING>;
+function string<const TOptions extends TOptionConst>(
   name: string,
   options?: TStringOptions<TOptions>,
 ): TNamed<TFieldOf<typeof FIELD_KIND.STRING>>;
 function string(
-  name?: string,
+  nameOrOptions?: string | TStringOptions<TOptionConst>,
   options?: TStringOptions<TOptionConst>,
 ): TFieldOf<typeof FIELD_KIND.STRING> {
-  return { kind: FIELD_KIND.STRING, name, ...FIELD_BRAND_MARK, ...options };
+  return isString(nameOrOptions) || isUndefined(nameOrOptions)
+    ? {
+        kind: FIELD_KIND.STRING,
+        name: nameOrOptions,
+        ...FIELD_BRAND_MARK,
+        ...options,
+      }
+    : { kind: FIELD_KIND.STRING, ...FIELD_BRAND_MARK, ...nameOrOptions };
 }
 
 export const field = {

@@ -47,9 +47,10 @@ export const DocumentInUseDialog = ({
       }}
     >
       <AlertDialogShell
-        finalFocus={() =>
-          hasFollowedLink.current ? false : focusAfterConfirm(returnFocusId)
-        }
+        popup={{
+          finalFocus: () =>
+            hasFollowedLink.current ? false : focusAfterConfirm(returnFocusId),
+        }}
         title={t('title', { title })}
         description={t(`description.${action}`)}
         actions={
