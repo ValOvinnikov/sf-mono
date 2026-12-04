@@ -6,6 +6,7 @@ import {
 import {
   POST_PUBLICATION,
   POST_SUMMARY_POLL,
+  POST_SUMMARY_REFUSAL,
 } from '@platform/constants/post-summary';
 import messages from '@platform/i18n/messages/en.json';
 import {
@@ -35,7 +36,8 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
-import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { DAY_MONTH_LONG_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
 import {
   CONTENT_RULE,
@@ -93,6 +95,12 @@ const MOCK_ALLOWANCE_USED = {
   ...MOCK_SUMMARY_ALLOWANCE,
   left: 0,
 };
+const ALLOWANCE_USED_REASON = tWrite('locked.allowanceUsed', {
+  total: MOCK_ALLOWANCE_USED.total,
+  date: new Intl.DateTimeFormat(LOCALE_ISO_CODES.EN, DAY_MONTH_LONG_UTC).format(
+    utcNextMonthStart(new Date()),
+  ),
+});
 
 const renderView = customRender(PostEditorView, {
   ...mockContentEditorViewProps(),
@@ -216,9 +224,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
   });
 
   it('reads the summary again after the post is unpublished', async () => {
-    const summary = mockPostSummarySetup(
-      mockPostSummaryRead({ publication: POST_PUBLICATION.LIVE }),
-    );
+    const summary = mockPostSummarySetup(MOCK_LIVE_EMPTY);
     summary.read.mockResolvedValue(mockPostSummaryRead());
     setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED);
     const moreActions = screen.getByRole('button', {
@@ -246,9 +252,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       vi.useFakeTimers({ shouldAdvanceTime: true });
       user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       summary.read.mockReset();
-      summary.read.mockResolvedValue(
-        mockPostSummaryRead({ publication: POST_PUBLICATION.LIVE }),
-      );
+      summary.read.mockResolvedValue(MOCK_LIVE_EMPTY);
       const publishContent = mockPublishContent();
       publishContent.mockResolvedValue({
         outcome: ACTION_OUTCOME.SUCCESS,
@@ -415,20 +419,37 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         );
       });
 
-      it('says a summary could not be written and keeps the one there', async () => {
-        summary.read.mockResolvedValue(MOCK_WRITTEN);
-        summary.writeAgain.mockResolvedValueOnce(
-          toOutcome(ACTION_OUTCOME.SERVER_ERROR),
-        );
+      it.each([
+        {
+          case: 'could not be written',
+          result: toOutcome(ACTION_OUTCOME.SERVER_ERROR),
+          message: tWrite('failed'),
+        },
+        {
+          case: 'was refused for the allowance',
+          result: refusedOutcome(POST_SUMMARY_REFUSAL.ALLOWANCE_USED),
+          message: ALLOWANCE_USED_REASON,
+        },
+        {
+          case: 'was refused for a post no longer live',
+          result: refusedOutcome(POST_SUMMARY_REFUSAL.NOT_LIVE),
+          message: NOT_LIVE_REASON,
+        },
+      ])(
+        'says why when a summary $case and keeps the one there',
+        async ({ result, message }) => {
+          summary.read.mockResolvedValue(MOCK_WRITTEN);
+          summary.writeAgain.mockResolvedValueOnce(result);
 
-        await confirmWriteAgain(user, await openWriteAgain(user));
-        const failed = await screen.findByText(tWrite('failed'));
+          await confirmWriteAgain(user, await openWriteAgain(user));
+          const said = await screen.findByText(message);
 
-        expect(failed).toBeVisible();
-        expect(summaryCard()).toHaveTextContent(
-          t('wordCount', { count: MOCK_WORD_COUNT }),
-        );
-      });
+          expect(said).toBeVisible();
+          expect(summaryCard()).toHaveTextContent(
+            t('wordCount', { count: MOCK_WORD_COUNT }),
+          );
+        },
+      );
     });
 
     it('writes one for a live post with none without asking', async () => {
@@ -474,13 +495,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         case: 'the button once the month’s allowance is used',
         read: { ...MOCK_LIVE_EMPTY, allowance: MOCK_ALLOWANCE_USED },
         action: WRITE_ONE,
-        reason: tWrite('locked.allowanceUsed', {
-          total: MOCK_ALLOWANCE_USED.total,
-          date: new Intl.DateTimeFormat(
-            LOCALE_ISO_CODES.EN,
-            DAY_MONTH_YEAR_SHORT_UTC,
-          ).format(utcNextMonthStart(new Date())),
-        }),
+        reason: ALLOWANCE_USED_REASON,
       },
     ])('locks $case and says why', async ({ read, action, reason }) => {
       const summary = mockPostSummarySetup(read);

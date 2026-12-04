@@ -31,6 +31,8 @@ export const POST_SUMMARY_LOG = {
   SAVE_REFUSED: 'post_summary.save_refused',
 } as const;
 
+export const POST_SUMMARY_REGENERATE_PATH = '/api/generate-skim/regenerate';
+
 export const POST_SUMMARY_REFUSAL = {
   ...CONTENT_DOCUMENT_REFUSAL,
   NOT_LIVE: 'NOT_LIVE',

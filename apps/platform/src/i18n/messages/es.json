@@ -6710,7 +6710,7 @@
         "writing": "Escribiendo…",
         "hint": "Se escribe a partir de la entrada publicada.",
         "confirmTitle": "¿Volver a escribir el resumen?",
-        "confirmBody": "Esto sustituye el resumen actual, incluidos tus cambios, y usa 1 de los {left} que quedan este mes.",
+        "confirmBody": "{left, plural, one {Esto sustituye el resumen actual, incluidos tus cambios, y usa el último que queda este mes.} other {Esto sustituye el resumen actual, incluidos tus cambios, y usa 1 de los # que quedan este mes.}}",
         "written": "Nuevo resumen escrito.",
         "failed": "No se ha podido escribir un resumen. Inténtalo de nuevo.",
         "locked": {

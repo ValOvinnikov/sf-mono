@@ -6710,7 +6710,7 @@
         "writing": "Wordt geschreven…",
         "hint": "Geschreven op basis van het gepubliceerde bericht.",
         "confirmTitle": "Samenvatting opnieuw schrijven?",
-        "confirmBody": "Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt 1 van de {left} die deze maand nog over zijn.",
+        "confirmBody": "{left, plural, one {Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt de laatste die deze maand nog over is.} other {Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt 1 van de # die deze maand nog over zijn.}}",
         "written": "Nieuwe samenvatting geschreven.",
         "failed": "Er kon geen samenvatting worden geschreven. Probeer het opnieuw.",
         "locked": {

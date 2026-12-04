@@ -41,14 +41,12 @@ export const WriteSummaryControl = ({ summary }: TWriteSummaryControlProps) => {
           {t('again')}
         </ConfirmDialog.Trigger>
         {hint}
-        {!lockReason && (
-          <ConfirmDialog.Content
-            title={t('confirmTitle')}
-            description={t('confirmBody', { left })}
-            confirmButtonLabel={t('again')}
-            confirmingButtonLabel={t('writing')}
-          />
-        )}
+        <ConfirmDialog.Content
+          title={t('confirmTitle')}
+          description={t('confirmBody', { left })}
+          confirmButtonLabel={t('again')}
+          confirmingButtonLabel={t('writing')}
+        />
       </ConfirmDialog>
     );
   }

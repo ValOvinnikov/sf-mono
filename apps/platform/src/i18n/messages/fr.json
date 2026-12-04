@@ -6710,7 +6710,7 @@
         "writing": "Rédaction…",
         "hint": "Rédigé à partir de l’article publié.",
         "confirmTitle": "Réécrire le résumé ?",
-        "confirmBody": "Cela remplace le résumé actuel, y compris vos modifications, et utilise 1 des {left} restants ce mois-ci.",
+        "confirmBody": "{left, plural, one {Cela remplace le résumé actuel, y compris vos modifications, et utilise le dernier restant ce mois-ci.} other {Cela remplace le résumé actuel, y compris vos modifications, et utilise 1 des # restants ce mois-ci.}}",
         "written": "Nouveau résumé rédigé.",
         "failed": "Impossible de rédiger un résumé. Réessayez.",
         "locked": {

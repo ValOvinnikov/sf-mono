@@ -4,12 +4,14 @@ import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import {
   POST_PUBLICATION,
   POST_SUMMARY_REFUSAL,
+  POST_SUMMARY_REGENERATE_PATH,
   type TPostSummaryRefusal,
 } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { postToWebApp } from '@platform/server/web-request/post-to-web-app';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
+import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import {
@@ -33,7 +35,6 @@ export type TWritePostSummaryAgainResult = TActionResult<
 export type TWritePostSummaryAgain =
   () => Promise<TWritePostSummaryAgainResult>;
 
-const REGENERATE_PATH = '/api/generate-skim/regenerate';
 // The web route stops itself at 80 seconds; the margin covers the round trip.
 const REGENERATE_TIMEOUT_MS = 90_000;
 
@@ -54,12 +55,12 @@ const refusalOf = ({
 };
 
 const requestNewSummary = async (
-  tenantId: string,
+  tenant: TPlatformTenant,
   postId: string,
 ): Promise<TWritePostSummaryAgainResult> => {
-  const context = { tenantId, postId };
+  const context = { tenantId: tenant.id, postId };
   const response = await postToWebApp({
-    path: REGENERATE_PATH,
+    path: POST_SUMMARY_REGENERATE_PATH,
     body: context,
     timeoutMs: REGENERATE_TIMEOUT_MS,
   });
@@ -72,7 +73,8 @@ const requestNewSummary = async (
     return toOutcome(ACTION_OUTCOME.SUCCESS);
   }
   if (response.status === HTTP_STATUS.FORBIDDEN) {
-    return refusedOutcome(POST_SUMMARY_REFUSAL.ALLOWANCE_USED);
+    const refusal = refusalOf(await loadPostSummary(tenant, postId));
+    if (refusal) return refusedOutcome(refusal);
   }
 
   logger.error(CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED, {
@@ -96,7 +98,7 @@ export const writePostSummaryAgainAction = async (
     const refusal = refusalOf(await loadPostSummary(tenant, postId));
     if (refusal) return refusedOutcome(refusal);
 
-    return await requestNewSummary(tenant.id, postId);
+    return await requestNewSummary(tenant, postId);
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED, {
       tenantId: tenant.id,

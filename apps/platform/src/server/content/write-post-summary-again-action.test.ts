@@ -1,5 +1,8 @@
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
-import { POST_SUMMARY_REFUSAL } from '@platform/constants/post-summary';
+import {
+  POST_SUMMARY_REFUSAL,
+  POST_SUMMARY_REGENERATE_PATH,
+} from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -45,10 +48,7 @@ const MOCK_CONTEXT = mockEditorMembershipContext(
 const { takeawaysPerMonth } = MOCK_CONTEXT.tenant.entitlements;
 const MOCK_FUTURE = writeFaker.date.future().toISOString();
 const MOCK_FAILURE = new Error(writeFaker.lorem.words(3));
-const REGENERATE_URL = new URL(
-  '/api/generate-skim/regenerate',
-  MOCK_WEB_APP_URL,
-);
+const REGENERATE_URL = new URL(POST_SUMMARY_REGENERATE_PATH, MOCK_WEB_APP_URL);
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
 const { countTakeawayGenerationsThisMonth } = vi.mocked(
   queries.takeawayGenerations,
@@ -132,7 +132,10 @@ describe(writePostSummaryAgainAction, () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('refuses with the allowance reason when the web app refuses the claim', async () => {
+  it('refuses with the allowance reason when the web app refuses the last claim', async () => {
+    countTakeawayGenerationsThisMonth
+      .mockResolvedValueOnce(0)
+      .mockResolvedValueOnce(takeawaysPerMonth);
     answerWith(HTTP_STATUS.FORBIDDEN);
 
     await expect(writeAgain()).resolves.toEqual({
@@ -142,21 +145,24 @@ describe(writePostSummaryAgainAction, () => {
     expect(logger.error).not.toHaveBeenCalled();
   });
 
-  it('logs and fails when the web app cannot write a summary', async () => {
-    answerWith(HTTP_STATUS.UNPROCESSABLE_ENTITY);
+  it.each([HTTP_STATUS.UNPROCESSABLE_ENTITY, HTTP_STATUS.FORBIDDEN])(
+    'logs and fails when the web app answers %i with summaries left',
+    async (status) => {
+      answerWith(status);
 
-    await expect(writeAgain()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SERVER_ERROR,
-    });
-    expect(logger.error).toHaveBeenCalledExactlyOnceWith(
-      CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED,
-      {
-        tenantId: MOCK_TENANT_ID,
-        postId: MOCK_CONTENT_DOCUMENT_ID,
-        responseStatus: HTTP_STATUS.UNPROCESSABLE_ENTITY,
-      },
-    );
-  });
+      await expect(writeAgain()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+      });
+      expect(logger.error).toHaveBeenCalledExactlyOnceWith(
+        CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED,
+        {
+          tenantId: MOCK_TENANT_ID,
+          postId: MOCK_CONTENT_DOCUMENT_ID,
+          responseStatus: status,
+        },
+      );
+    },
+  );
 
   it('logs and fails when the request does not come back', async () => {
     fetchMock.mockRejectedValueOnce(MOCK_FAILURE);

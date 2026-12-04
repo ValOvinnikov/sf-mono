@@ -6710,7 +6710,7 @@
         "writing": "Writing…",
         "hint": "Written from the published post.",
         "confirmTitle": "Write the summary again?",
-        "confirmBody": "This replaces the current summary, including your edits, and uses 1 of the {left} left this month.",
+        "confirmBody": "{left, plural, one {This replaces the current summary, including your edits, and uses the last one left this month.} other {This replaces the current summary, including your edits, and uses 1 of the # left this month.}}",
         "written": "New summary written.",
         "failed": "Couldn't write a summary. Try again.",
         "locked": {

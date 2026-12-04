@@ -427,9 +427,14 @@ and Publish as the standard view, laid out in two columns.
   (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
 postId }` to the web app's `/api/generate-skim/regenerate`
   (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
-  is `SUCCESS`, 403 is `ALLOWANCE_USED`, anything else, a lost request or an
-  unconfigured web app logs `content_editor.post_summary_write_failed` (or
-  `_skipped`) and is a `SERVER_ERROR`.
+  is `SUCCESS`; a 403 is `ALLOWANCE_USED` only when a fresh count shows the
+  allowance used, otherwise (an inactive site) it is logged like anything
+  else, a lost request or an unconfigured web app, as
+  `content_editor.post_summary_write_failed` (or `_skipped`), and is a
+  `SERVER_ERROR`. A refusal says its reason in the toast (the allowance line
+  or "Available once the post is live."); only a failure says "Couldn't write
+  a summary. Try again." The confirm text says "the last one" when one is
+  left.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

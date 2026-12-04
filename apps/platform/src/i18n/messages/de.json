@@ -6710,7 +6710,7 @@
         "writing": "Wird geschrieben…",
         "hint": "Aus dem veröffentlichten Beitrag geschrieben.",
         "confirmTitle": "Zusammenfassung neu schreiben?",
-        "confirmBody": "Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht 1 der {left} in diesem Monat übrigen.",
+        "confirmBody": "{left, plural, one {Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht die letzte, die diesen Monat übrig ist.} other {Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht 1 der # in diesem Monat übrigen.}}",
         "written": "Neue Zusammenfassung geschrieben.",
         "failed": "Die Zusammenfassung konnte nicht geschrieben werden. Versuche es noch einmal.",
         "locked": {
