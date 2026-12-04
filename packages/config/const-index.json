@@ -11286,6 +11286,14 @@
         "file": "apps/platform/src/constants/content-revert.ts"
       }
     ],
+    "CANCEL_SCHEDULE": [
+      {
+        "ref": "CONTENT_REVERT_COPY.CANCEL_SCHEDULE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
+      }
+    ],
     "STANDARD": [
       {
         "ref": "CONTENT_EDITOR_VIEW.STANDARD",

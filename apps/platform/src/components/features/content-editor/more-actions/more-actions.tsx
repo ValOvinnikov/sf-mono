@@ -6,11 +6,13 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentInUseDialog } from '@platform/components/features/content-editor/document-in-use-dialog';
 import { DocumentActionsMenu } from '@platform/components/features/content-editor/more-actions/components/document-actions-menu/document-actions-menu';
+import { usePublishDate } from '@platform/components/features/content-editor/publish-date';
 import { ConfirmDialog } from '@platform/components/shared/confirm-dialog';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import {
   CONTENT_REVERT,
   DOCUMENT_IN_USE_ACTION,
+  type TContentRevert,
 } from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
@@ -24,6 +26,7 @@ import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 import { isTruthy } from 'remeda';
 
+import { revertCopyKey } from './revert-copy-key';
 import { useDocumentRevert } from './use-document-revert';
 
 export type TMoreActionsProps = {
@@ -41,10 +44,15 @@ export const MoreActions = ({
   const tRevert = useTranslations('contentEditor.revert');
   const router = useRouter();
   const triggerId = useId();
-  const { document, language, status } = useContentDocumentForm();
+  const { document, language, status, publishedAt } = useContentDocumentForm();
+  const { isAheadOfNow, formatDate } = usePublishDate();
   const title = useContentDocumentTitle(document, language);
+  const isGoingLiveLater = Boolean(publishedAt && isAheadOfNow(publishedAt));
+  const copyKeyOf = (choice: TContentRevert) =>
+    revertCopyKey(choice, isGoingLiveLater);
   const { revert, inUsePlaces, clearInUsePlaces, choose, confirm } =
-    useDocumentRevert(revertActions);
+    useDocumentRevert(revertActions, copyKeyOf);
+  const copyKey = copyKeyOf(revert);
   const isPermanent = isPermanentContentType(document._type);
   const reverts = isAutomaticRedirectDocument(document)
     ? []
@@ -69,13 +77,17 @@ export const MoreActions = ({
           triggerId={triggerId}
           deletion={deletion}
           reverts={reverts}
+          copyKeyOf={copyKeyOf}
           onChoose={choose}
         />
         <ConfirmDialog.Content
-          title={tRevert(`${revert}.title`, { title })}
-          description={tRevert(`${revert}.description`)}
-          confirmButtonLabel={tRevert(`${revert}.action`)}
-          confirmingButtonLabel={tRevert(`${revert}.pending`)}
+          title={tRevert(`${copyKey}.title`, { title })}
+          description={tRevert(
+            `${copyKey}.description`,
+            publishedAt && { date: formatDate(publishedAt) },
+          )}
+          confirmButtonLabel={tRevert(`${copyKey}.action`)}
+          confirmingButtonLabel={tRevert(`${copyKey}.pending`)}
         />
       </ConfirmDialog>
       <DocumentInUseDialog

@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publiceren",
+      "scheduleAction": "Inplannen",
       "publishing": "Bezig met publiceren…",
+      "scheduling": "Bezig met inplannen…",
       "nothingToPublish": "Niets te publiceren",
       "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
       "problemLink": "{card} · {field}",
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
+      "scheduledToast": "Ingepland voor {date}.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw."
     },
     "changedElsewhere": {
@@ -3430,6 +3433,14 @@
         "description": "Lezers zien het vanaf nu niet meer. Het blijft hier als concept.",
         "done": "Publicatie ingetrokken.",
         "failed": "Publicatie intrekken mislukt. Probeer het opnieuw."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Planning annuleren",
+        "pending": "Bezig met annuleren…",
+        "title": "Planning van ‘{title}’ annuleren?",
+        "description": "Het gaat niet live op {date}. Het blijft hier als concept.",
+        "done": "Planning geannuleerd.",
+        "failed": "Planning annuleren mislukt. Probeer het opnieuw."
       },
       "DISCARD": {
         "action": "Wijzigingen verwerpen",
@@ -6739,6 +6750,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Voorbeeld",
     "publishing": "Publiceren",
+    "publishDate": {
+      "empty": "Laat leeg om het moment van publiceren te gebruiken.",
+      "ahead": "Ligt in de toekomst, dus het wordt dan gepubliceerd.",
+      "publishNow": "In plaats daarvan nu publiceren",
+      "goesLive": "Gaat live op {date}."
+    },
     "organise": "Ordenen",
     "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",

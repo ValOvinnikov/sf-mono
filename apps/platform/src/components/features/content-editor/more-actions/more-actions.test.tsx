@@ -13,14 +13,17 @@ import {
   mockLoadContentDraft,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
+  MOCK_BEFORE_SCHEDULED_AT,
   MOCK_CONTENT_REVISION,
   MOCK_LINK_TITLE,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
+  MOCK_SCHEDULED_AT,
   mockLinkDocument,
   mockRevertContent,
   mockSiteDetailsDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { formatMockPublishDate } from '@platform/testing/content-editor/publish-date-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -31,12 +34,14 @@ import { MoreActions } from './more-actions';
 
 vi.mock('@platform/i18n/base-navigation');
 
-const { UNPUBLISH, DISCARD } = messages.contentEditor.revert;
+const { UNPUBLISH, DISCARD, CANCEL_SCHEDULE } = messages.contentEditor.revert;
+const tRevert = makeEnTranslator('contentEditor.revert');
 const STATUS = messages.contentEditor.status;
 const tInUse = makeEnTranslator('contentEditor.inUse');
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const UNPUBLISH_NAME = { name: UNPUBLISH.action };
 const DISCARD_NAME = { name: DISCARD.action };
+const CANCEL_SCHEDULE_NAME = { name: CANCEL_SCHEDULE.action };
 const MOCK_READER_DOCUMENT = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
@@ -51,9 +56,14 @@ describe(`<${MoreActions.name}/>`, () => {
   const setup = (
     status: TContentDocumentStatus,
     document: TContentDocument = mockLinkDocument(),
+    publishedAt?: Date,
   ) =>
     renderView({
-      loaded: { document, revision: MOCK_CONTENT_REVISION, status },
+      loaded: mockContentEditorDocument({
+        document,
+        status,
+        ...(publishedAt && { publishedAt }),
+      }),
       actions: {
         ...MOCK_VIEW_PROPS.actions,
         loadDraft,
@@ -226,5 +236,73 @@ describe(`<${MoreActions.name}/>`, () => {
     const toast = await screen.findByText(UNPUBLISH.failed);
 
     expect(toast).toBeVisible();
+  });
+
+  describe('a document published for a later date', () => {
+    const setupScheduled = (status: TContentDocumentStatus) =>
+      setup(status, mockLinkDocument(), MOCK_SCHEDULED_AT);
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'], now: MOCK_BEFORE_SCHEDULED_AT });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      [CONTENT_DOCUMENT_STATUS.SCHEDULED, [CANCEL_SCHEDULE.action]],
+      [
+        CONTENT_DOCUMENT_STATUS.CHANGED,
+        [CANCEL_SCHEDULE.action, DISCARD.action],
+      ],
+    ])('offers Cancel schedule when %s', async (status, items) => {
+      setupScheduled(status);
+
+      const offered = await openMenu();
+
+      expect(offered).toEqual(items);
+    });
+
+    describe('when Scheduled', () => {
+      beforeEach(() => {
+        setupScheduled(CONTENT_DOCUMENT_STATUS.SCHEDULED);
+      });
+
+      it('asks before cancelling, naming it and the date it would go live', async () => {
+        const dialog = await choose(CANCEL_SCHEDULE_NAME);
+
+        expect(dialog).toHaveAccessibleName(
+          tRevert('CANCEL_SCHEDULE.title', { title: MOCK_LINK_TITLE }),
+        );
+        expect(dialog).toHaveAccessibleDescription(
+          tRevert('CANCEL_SCHEDULE.description', {
+            date: formatMockPublishDate(MOCK_SCHEDULED_AT),
+          }),
+        );
+      });
+
+      it('cancels the schedule and shows the Draft badge', async () => {
+        await confirm(CANCEL_SCHEDULE_NAME);
+        const toast = await screen.findByText(CANCEL_SCHEDULE.done);
+        const badge = screen.getByText(STATUS.DRAFT);
+
+        expect(unpublish).toHaveBeenCalledExactlyOnceWith({
+          revision: MOCK_CONTENT_REVISION,
+        });
+        expect(toast).toBeVisible();
+        expect(badge).toBeInTheDocument();
+      });
+
+      it('says the schedule could not be cancelled when the request fails', async () => {
+        unpublish.mockResolvedValueOnce({
+          outcome: ACTION_OUTCOME.SERVER_ERROR,
+        });
+        await confirm(CANCEL_SCHEDULE_NAME);
+        const toast = await screen.findByText(CANCEL_SCHEDULE.failed);
+
+        expect(toast).toBeVisible();
+      });
+    });
   });
 });

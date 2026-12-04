@@ -26,3 +26,10 @@ export const DOCUMENT_IN_USE_ACTION = {
 } as const;
 
 export type TDocumentInUseAction = TValueOf<typeof DOCUMENT_IN_USE_ACTION>;
+
+export const CONTENT_REVERT_COPY = {
+  ...CONTENT_REVERT,
+  CANCEL_SCHEDULE: 'CANCEL_SCHEDULE',
+} as const;
+
+export type TContentRevertCopy = TValueOf<typeof CONTENT_REVERT_COPY>;
