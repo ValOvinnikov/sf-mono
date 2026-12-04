@@ -906,7 +906,7 @@ through `PublishSetContext`): `publishWithSectionsAction` and
   the template's modules. `gatherPublishSet` gathers the set, and
   `publishDocumentSet` validates it and writes it, taking the checks to run
   before the write; both actions call them through `runPagePublishSet`, which
-  logs each access refusal as `PUBLISH_REFUSED`.
+  logs each refusal it makes before the write as `PUBLISH_REFUSED`.
 - Each document still at the revision the editor sent is validated with
   `validateContentDocument` (a stale one is left to the write to refuse); a
   section's

@@ -18,13 +18,13 @@ import {
   MOCK_SECTION_TITLE,
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
+import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
-import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   MODULES_FIELD,
@@ -127,11 +127,7 @@ describe(copySectionsForPageAction, () => {
 
     expect(copiedModule()?.[TITLE_FIELD]).toBe(
       t('copyTitle', {
-        title: untitledContentTitle(
-          makeEnTranslator('contentEditor'),
-          makeEnTranslator('contentModel'),
-          MOCK_CTA_MODULE_TYPE,
-        ),
+        title: mockUntitledTitle(MOCK_CTA_MODULE_TYPE),
       }),
     );
   });
