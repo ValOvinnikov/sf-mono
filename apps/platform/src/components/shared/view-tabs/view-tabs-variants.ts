@@ -49,5 +49,12 @@ export const viewTabsVariants = tv({
       },
     },
   },
+  compoundVariants: [
+    {
+      isSticky: true,
+      isLgHidden: true,
+      class: { root: ['[html:has(&)]:lg:[--platform-sticky-view-tabs:0px]'] },
+    },
+  ],
   defaultVariants: { variant: VIEW_TABS_VARIANT.SEGMENTED },
 });

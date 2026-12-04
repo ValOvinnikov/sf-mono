@@ -88,6 +88,17 @@ describe(`<${Dialog.name}/>`, () => {
     });
   });
 
+  it('still focuses the first control in its body with a close label', async () => {
+    setup({
+      heading: { title: MOCK_TITLE, closeLabel: MOCK_CLOSE_LABEL },
+      children: <input aria-label={MOCK_BODY} />,
+    });
+
+    const field = screen.getByRole('textbox', { name: MOCK_BODY });
+
+    await vi.waitFor(() => expect(field).toHaveFocus());
+  });
+
   it('renders nothing while closed', () => {
     setup({ isOpen: false });
 

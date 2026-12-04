@@ -45,7 +45,11 @@ export const AlertDialogShell = ({
   close,
   children,
 }: TAlertDialogShellProps) => {
-  const slots = alertDialogShellVariants({ isWide, isPhoneSheet });
+  const slots = alertDialogShellVariants({
+    isWide,
+    isPhoneSheet,
+    hasClose: Boolean(close),
+  });
 
   return (
     <AlertDialog.Portal>
@@ -57,19 +61,14 @@ export const AlertDialogShell = ({
         initialFocus={initialFocus}
         finalFocus={finalFocus}
       >
-        <div className={slots.header()}>
-          <AlertDialog.Title className={headingVariants({ size: 'cardTitle' })}>
-            {title}
-          </AlertDialog.Title>
-          {close && (
-            <IconSoloButton
-              ariaLabel={close.label}
-              tooltip={{ isEndAligned: true }}
-              icon={ICONS.X}
-              onClick={close.onClose}
-            />
-          )}
-        </div>
+        <AlertDialog.Title
+          className={headingVariants({
+            size: 'cardTitle',
+            class: slots.title(),
+          })}
+        >
+          {title}
+        </AlertDialog.Title>
         {!isUndefined(description) && (
           <AlertDialog.Description className={slots.description()}>
             {description}
@@ -77,6 +76,15 @@ export const AlertDialogShell = ({
         )}
         <div className={slots.body()}>{children}</div>
         <div className={slots.actions()}>{actions}</div>
+        {close && (
+          <IconSoloButton
+            ariaLabel={close.label}
+            tooltip={{ isEndAligned: true }}
+            icon={ICONS.X}
+            onClick={close.onClose}
+            className={slots.close()}
+          />
+        )}
       </AlertDialog.Popup>
     </AlertDialog.Portal>
   );

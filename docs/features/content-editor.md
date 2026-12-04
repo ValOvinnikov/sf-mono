@@ -1143,8 +1143,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   be written. Article and expandable-section text set at reading width
   (`max-w-prose`), body `text-platform-16` with relaxed leading, H2/H3/H4 at
   `text-platform-20`/`16`/`15` semibold, quotes indented behind a
-  `platform-line` rule, with the toolbar sticky under the top bar and below
-  any sticky view tabs (the post's Post/Details tabs publish their height as
+  `platform-line` rule, with the toolbar sticky under the top bar and, below
+  `lg`, under any sticky view tabs (the post's Post/Details tabs publish their height as
   `--platform-sticky-view-tabs`). Lists show their bullets and numbers. In
   the toolbar the arrow keys move between controls, Home and End jump to the
   first and last, and Escape returns to the text at its selection. Heading text is one line

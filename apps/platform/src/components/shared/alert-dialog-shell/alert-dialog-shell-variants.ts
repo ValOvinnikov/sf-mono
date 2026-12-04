@@ -10,7 +10,8 @@ export const alertDialogShellVariants = tv({
       'data-[starting-style]:opacity-0 data-[ending-style]:opacity-0',
       'transition-opacity duration-base ease-smooth',
     ],
-    header: ['flex items-start justify-between gap-2'],
+    title: [],
+    close: ['absolute top-4 right-4'],
     description: ['text-platform-13 text-platform-muted'],
     body: ['contents'],
     actions: [
@@ -24,6 +25,9 @@ export const alertDialogShellVariants = tv({
         popup: ['top-4 overflow-y-hidden', 'md:max-h-[80dvh] md:max-w-3xl'],
         body: ['block min-h-0 flex-1 overflow-y-auto'],
       },
+    },
+    hasClose: {
+      true: { title: ['pr-10'] },
     },
     isPhoneSheet: {
       true: {

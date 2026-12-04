@@ -86,7 +86,7 @@ const walkRichTextMember = (
     rest,
   );
 
-  return inner ? { ...inner, blockType } : { field, copyKey, steps };
+  return inner ? { blockType, ...inner } : { field, copyKey, steps };
 };
 
 const walkMember = (
