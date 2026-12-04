@@ -5,6 +5,8 @@ import { mockHeadingBlock } from '@web/testing/shared/heading-block/fixtures';
 
 export const MOCK_POST_LIST_HEADING = 'Latest posts';
 
+export const MOCK_POST_LIST_ITEM_TOPIC_TITLE = 'News';
+
 export const mockPostListItem = (
   overrides: Partial<IMediaCardData> = {},
 ): IMediaCardData => {
@@ -16,7 +18,7 @@ export const mockPostListItem = (
     publishedAt: '2026-01-01T00:00:00.000Z',
     formattedDate: 'January 1, 2026',
     readingTime: '2 min',
-    topic: { title: 'News' },
+    topic: { title: MOCK_POST_LIST_ITEM_TOPIC_TITLE },
     ...overrides,
   };
 };

@@ -727,9 +727,13 @@ with `.notNull()` and types it as a plain value; where the schema leaves a
 field optional, the view model carries `T | undefined`. The two are kept in
 step deliberately, so the type a consumer sees is the same promise the
 editing experience makes. `headingBlock.heading`, `publishedAt`, `author`,
-`topic`, `content` and `seo` are required on both sides; `excerpt`
+`content` and `seo` are required on both sides; `excerpt`
 (`headingBlock.supportingText`), `heroImage`, `tags`, `featured` and `postTakeaways`
-are optional on both.
+are optional on both. **`topic` is the exception:** it stays `required()` in
+the Studio, but the reference can point at a topic document that has since
+gone, so it is projected `.nullable(true)` and the post card and detail view
+models type it `TMaybeUndefined<…>`. A `page_topic` whose topic is gone
+resolves as not found.
 
 **`PUBLISHED_POST_FILTER` is a scheduling gate, and only that.** It is
 `publishedAt <= now()`, so a `page_post` dated in the future never appears in

@@ -97,9 +97,12 @@ describe(toPostCard, () => {
     expect(featured).toBe(false);
   });
 
-  it('returns an undefined heroImage when heroImage is absent', () => {
-    const { heroImage } = toPostCard(mockRawPostCard({ heroImage: null }));
+  it.each([
+    ['heroImage', { heroImage: null }],
+    ['topic', { topic: null }],
+  ] as const)('returns an undefined %s when it is absent', (field, unset) => {
+    const result = toPostCard(mockRawPostCard(unset));
 
-    expect(heroImage).toBeUndefined();
+    expect(result[field]).toBeUndefined();
   });
 });

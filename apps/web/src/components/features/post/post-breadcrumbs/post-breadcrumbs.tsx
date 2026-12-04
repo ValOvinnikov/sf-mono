@@ -35,7 +35,7 @@ export const PostBreadcrumbs = async ({ slug }: TPostBreadcrumbsProps) => {
 
   const breadcrumbTrail: IBreadcrumbItem[] = [
     homeBreadcrumb,
-    ...(topic.slug
+    ...(topic?.slug
       ? [{ label: topic.title, href: routes.topic(topic.slug) }]
       : []),
     { label: title, href: routes.post(slug) },

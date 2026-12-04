@@ -24,6 +24,7 @@ import {
   MOCK_POST_SUMMARY_ITEMS,
   MOCK_POST_SUMMARY_PARAGRAPH,
   MOCK_POST_TAKEAWAYS,
+  MOCK_POST_DETAIL_TOPIC,
 } from '@web/testing/pages/blog-post-page/fixtures';
 import {
   ARIA_CONTROLS,
@@ -94,7 +95,7 @@ const MOCK_TOPIC_SLUG = faker.lorem.slug();
 const MOCK_POST = {
   ...MOCK_POST_DETAIL,
   excerpt: MOCK_EXCERPT,
-  topic: { ...MOCK_POST_DETAIL.topic, slug: MOCK_TOPIC_SLUG },
+  topic: { ...MOCK_POST_DETAIL_TOPIC, slug: MOCK_TOPIC_SLUG },
   body: [mockPortableTextBlock(MOCK_BODY_TEXT)],
 };
 
@@ -177,6 +178,18 @@ describe(`<${PostArticle.name}/>`, () => {
 
     expect(topicText).toBeVisible();
     expect(topicLink).not.toBeInTheDocument();
+  });
+
+  it('renders no topic eyebrow when the post has no topic', async () => {
+    getPostMock.mockResolvedValueOnce(
+      okResult({ ...MOCK_POST, topic: undefined }),
+    );
+
+    await setup();
+
+    const topicText = screen.queryByText(topic.title);
+
+    expect(topicText).not.toBeInTheDocument();
   });
 
   it('links the author to the profile URL the service resolved', async () => {

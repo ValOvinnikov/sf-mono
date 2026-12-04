@@ -1,3 +1,4 @@
+import type { TMaybeUndefined } from '@shinefold/config';
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
 import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
@@ -16,11 +17,11 @@ export type TRawTopicPage = NonNullable<InferResultType<typeof topicPageQuery>>;
 
 export function toTopicDetailPage(
   rawPage: TRawTopicPage,
-): TTopicDetailPageDocument {
-  const topic = toTopic(rawPage.topic);
+): TMaybeUndefined<TTopicDetailPageDocument> {
+  if (!rawPage.topic) return undefined;
 
   return {
-    topic,
+    topic: toTopic(rawPage.topic),
     headingBlock: toHeadingBlock(rawPage.headingBlock),
     headingAlignment: toHeadingAlignment(rawPage.contentAlignment),
     hero: toHeroSlot(rawPage.hero),

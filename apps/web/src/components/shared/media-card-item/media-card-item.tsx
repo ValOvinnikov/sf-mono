@@ -1,4 +1,4 @@
-import { type IWithDataTestId } from '@shinefold/config';
+import { type IWithDataTestId, type TMaybeUndefined } from '@shinefold/config';
 import { MediaCard } from '@shinefold/ui/components/molecules/media-card';
 import type { THeadingLevel } from '@shinefold/ui/lib/react';
 import { SmartLink } from '@web/components/shared/smart-link';
@@ -17,7 +17,7 @@ export interface IMediaCardData {
   publishedAt: string;
   formattedDate: string;
   readingTime?: string;
-  topic: IMediaCardTopicData;
+  topic: TMaybeUndefined<IMediaCardTopicData>;
   image?: ReactNode;
 }
 
@@ -59,6 +59,6 @@ export const MediaCardItem = ({
         {item.title}
       </MediaCard.Link>
     </MediaCard.Title>
-    <MediaCard.Footer topic={item.topic.title} />
+    <MediaCard.Footer topic={item.topic?.title} />
   </MediaCard>
 );

@@ -128,6 +128,14 @@ describe(getTopicPageDocument, () => {
     expect(result).toBeUndefined();
   });
 
+  it('resolves undefined when the page_topic references no topic document', async () => {
+    mockRun.mockResolvedValueOnce(mockRawTopicPage({ topic: null }));
+
+    const result = await getTopicPageDocument(MOCK_TOPIC_SLUG, tenant);
+
+    expect(result).toBeUndefined();
+  });
+
   it('queries the slug for the tenant and scopes its tags to it', async () => {
     await getTopicPageDocument(MOCK_TOPIC_SLUG, tenant);
 

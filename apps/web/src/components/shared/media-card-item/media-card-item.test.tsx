@@ -1,6 +1,9 @@
 import { MEDIA_CARD_MEDIA_TEST_ID } from '@web/constants/media-card';
 import { customRender, screen } from '@web/testing/custom-render';
-import { mockPostListItem } from '@web/testing/modules/post-list/fixtures';
+import {
+  MOCK_POST_LIST_ITEM_TOPIC_TITLE,
+  mockPostListItem,
+} from '@web/testing/modules/post-list/fixtures';
 import { MOCK_POST_IMAGE_TEST_ID } from '@web/testing/shared/post/fixtures';
 
 import { MediaCardItem } from './media-card-item';
@@ -47,10 +50,22 @@ describe(`<${MediaCardItem.name}/>`, () => {
     });
 
     it('renders the topic in the footer', () => {
-      const topic = screen.getByText(MOCK_ITEM.topic.title, { exact: false });
+      const topic = screen.getByText(MOCK_POST_LIST_ITEM_TOPIC_TITLE, {
+        exact: false,
+      });
 
       expect(topic).toBeVisible();
     });
+  });
+
+  it('renders no topic when the item has none', () => {
+    setup({ item: { ...MOCK_ITEM, topic: undefined } });
+
+    const topic = screen.queryByText(MOCK_POST_LIST_ITEM_TOPIC_TITLE, {
+      exact: false,
+    });
+
+    expect(topic).not.toBeInTheDocument();
   });
 
   it('renders the title at the given headingLevel', () => {
