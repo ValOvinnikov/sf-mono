@@ -8,7 +8,7 @@ import type { TContentViewer } from '@platform/utils/content-permissions/content
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { ReactNode } from 'react';
 
-export const MOCK_EDITOR_VIEWER = mockViewer({
+const MOCK_EDITOR_VIEWER = mockViewer({
   membership: mockMembership({ role: MEMBERSHIP_ROLE.EDITOR }),
 });
 
