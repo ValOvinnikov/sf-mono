@@ -1,7 +1,9 @@
 import { AuthorLinkDialog } from '@platform/components/features/content-editor/author-link-dialog';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
+import { createGuideAction } from '@platform/server/content/create-guide-action';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import { hasAuthorField } from '@platform/utils/author-field/author-field';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { useAuthorLink } from '@platform/utils/use-author-link/use-author-link';
 import {
@@ -22,6 +24,12 @@ export const useStartNewDocument = (
       failureKey,
     );
   const authorLink = useAuthorLink(tenantId, create);
+  const startGuide = () =>
+    open(
+      () => createGuideAction(tenantId),
+      failureKey,
+      (id) => listPath && guideHref(listPath, id),
+    );
 
   const start = (type: string) =>
     authorPrompt && hasAuthorField(type) ? authorLink.ask(type) : create(type);
@@ -38,5 +46,5 @@ export const useStartNewDocument = (
     />
   );
 
-  return { isPending, start, authorDialog };
+  return { isPending, start, startGuide, authorDialog };
 };

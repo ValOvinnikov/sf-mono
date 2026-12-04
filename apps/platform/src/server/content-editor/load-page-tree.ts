@@ -6,14 +6,18 @@ import {
   type TPageTree,
 } from '@platform/utils/page-tree/page-tree';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
+import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
 
-export const loadPageTree = async (
+export const buildTenantPageTree = (
   tenant: TPlatformTenant,
+  pageRows: readonly TPageListRow[],
   listPath: string,
-): Promise<TPageTree> =>
+  shownLanguage?: TLocaleIsoCode,
+): TPageTree =>
   buildPageTree(
-    await queries.contentDocuments.listPageRows(tenant.id),
+    pageRows,
     {
       defaultLanguage: tenant.locale,
       languages: queries.tenants.selectLiveLocalesWithin(
@@ -22,4 +26,15 @@ export const loadPageTree = async (
       ),
     },
     (id) => contentDocumentHref(listPath, id),
+    shownLanguage,
+  );
+
+export const loadPageTree = async (
+  tenant: TPlatformTenant,
+  listPath: string,
+): Promise<TPageTree> =>
+  buildTenantPageTree(
+    tenant,
+    await queries.contentDocuments.listPageRows(tenant.id),
+    listPath,
   );

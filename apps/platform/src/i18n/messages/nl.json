@@ -38,6 +38,7 @@
     "subscribers": "Abonnees",
     "contentMore": "Meer content",
     "contentEditor": "Inhoud bewerken",
+    "contentGuide": "Gids",
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
@@ -6623,6 +6624,16 @@
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
     "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
+  },
+  "guide": {
+    "sidebar": "Zijbalk",
+    "openGuide": "Gids openen",
+    "openGuideAriaLabel": "Gids openen: {title}",
+    "editPage": "Pagina bewerken",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",
+    "topOf": "Deze pagina is de bovenste pagina van {title}.",
+    "partOf": "Deze pagina hoort bij {title}."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

@@ -1,6 +1,8 @@
 import { faker } from '@faker-js/faker';
 import { GuardedLink } from '@platform/components/shared/guarded-link';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { useRouter } from '@platform/i18n/base-navigation';
+import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import {
   customRender,
   renderHook,
@@ -8,6 +10,8 @@ import {
   waitFor,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { loadDocument } from '@platform/utils/load-document/load-document';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import type { TMaybeNull } from '@shinefold/config';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -19,12 +23,17 @@ import {
 } from './unsaved-changes-provider';
 
 vi.mock('@platform/i18n/base-navigation');
+vi.mock('@platform/utils/load-document/load-document');
 
 faker.seed(21);
 
 const MOCK_PAGE_TITLE = faker.lorem.words(2);
 const MOCK_LINK_LABEL = faker.lorem.word();
 const MOCK_HREF = `/${faker.lorem.slug()}`;
+const MOCK_FRAMING_HREF = adminRoutes.dashboardContentDocument(
+  CONTENT_SECTION.PAGES,
+  MOCK_CONTENT_DOCUMENT_ID,
+);
 const MOCK_CHANGE_COUNT = faker.number.int({ min: 2, max: 5 });
 const MOCK_ENGLISH = faker.lorem.word();
 const MOCK_GERMAN = faker.lorem.word();
@@ -38,12 +47,14 @@ const t = makeEnTranslator('leavePageDialog');
 
 const { push } = vi.mocked(useRouter)();
 
-const Page = ({ guard }: { guard: TMaybeNull<TUnsavedChangesGuard> }) => {
+type TPageProps = { guard: TMaybeNull<TUnsavedChangesGuard>; href: string };
+
+const Page = ({ guard, href }: TPageProps) => {
   useUnsavedChangesGuard(guard);
-  return <GuardedLink href={MOCK_HREF}>{MOCK_LINK_LABEL}</GuardedLink>;
+  return <GuardedLink href={href}>{MOCK_LINK_LABEL}</GuardedLink>;
 };
 
-const setup = customRender(Page, { guard: null });
+const setup = customRender(Page, { guard: null, href: MOCK_HREF });
 
 const mockGuard = (
   overrides: Partial<TUnsavedChangesGuard> = {},
@@ -199,6 +210,33 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
         name: t('title'),
       });
       expect(dialog).toBeInTheDocument();
+      expect(push).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('on a link to a screen that frames the site', () => {
+    const clickLink = async (guard: TMaybeNull<TUnsavedChangesGuard>) => {
+      setup({ guard, href: MOCK_FRAMING_HREF });
+      const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
+
+      await user.click(link);
+    };
+
+    it('loads it as a whole document when nothing is unsaved', async () => {
+      await clickLink(null);
+
+      expect(loadDocument).toHaveBeenCalledExactlyOnceWith(MOCK_FRAMING_HREF);
+      expect(push).not.toHaveBeenCalled();
+    });
+
+    it('saves first, then loads it as a whole document', async () => {
+      const saveBeforeLeaving = vi.fn().mockResolvedValue(true);
+      await clickLink(mockGuard({ saveBeforeLeaving }));
+
+      await waitFor(() =>
+        expect(loadDocument).toHaveBeenCalledExactlyOnceWith(MOCK_FRAMING_HREF),
+      );
+      expect(saveBeforeLeaving).toHaveBeenCalledOnce();
       expect(push).not.toHaveBeenCalled();
     });
   });

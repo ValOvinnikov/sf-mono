@@ -25,12 +25,15 @@ export default async function DashboardSiteDetailsPage({
     searchParams,
   ]);
 
+  const listPath = adminRoutes.dashboardContent(CONTENT_SECTION.MORE);
+
   return ContentEditorPage({
     context,
     language,
     section: CONTENT_SECTION.SITE_DETAILS,
     documentId: SITE_DETAILS_DOCUMENT_ID,
-    listHref: adminRoutes.dashboardContent(CONTENT_SECTION.MORE),
+    listPath,
+    listHref: listPath,
     previewHref: adminRoutes.dashboardDraftPreview(SITE_DETAILS_DOCUMENT_ID),
   });
 }

@@ -62,6 +62,7 @@ rest of epic #8390.
 | `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
 | `/dashboard/content/pages`                  | The site's pages as a tree                              |
+| `/dashboard/content/pages/guides/<id>`      | A guide: its sidebar, with the chosen page previewed    |
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
@@ -240,7 +241,7 @@ as a row across the card (an `h2` that names the group for screen readers):
   statement, which reads Locked and "kept up to date for you".
 
 Each row links to the page's editor and shows its address, its child count,
-a Guide badge when it has section navigation, its languages and its status;
+its languages and its status;
 each value carries its column's name for screen readers. A row with children
 has a show/hide toggle, and a row without keeps the toggle's empty slot, so
 titles at one depth line up; a sub-page is indented 32px per level at every
@@ -274,9 +275,54 @@ announced; a refused save puts it back and shows a toast.
   siblings. A stale revision answers "changed elsewhere".
 - `createSubPageAction` saves a new `page_landing` in the parent's language
   under it, ranks it last and opens its editor.
+- A guide (a landing page with `sectionNavigation` on, `utils/guide/`) is one
+  row that never expands: a neutral Guide badge, "{count} pages" (its
+  chapters and their pages), Changed while any page in it has a draft, and
+  "Open guide"; its title opens the guide too, and its menu offers no "Add a
+  sub-page". New page offers Guide after Page: `createGuideAction` saves a
+  landing page draft with `sectionNavigation` on through the same save as
+  New page, then opens the guide.
 - New page, sub-page and post drafts get the template most of their kind's
   published pages use (`server/content/kind-template.ts`).
 - An archived site shows the tree with no grip, moves, menu or New page.
+
+### Guides
+
+`/content/pages/guides/<id>` (dashboard and operator, `requireContentEditor`)
+opens a guide's top page as `GuideBuilderView`
+(`components/features/content-editor/guide-builder-view/`); any other page is
+a 404 (`server/content-editor/load-guide.ts`, from the page rows in the top
+page's own language).
+
+- The header shows the guide's title, a neutral Guide badge, its status as in
+  Pages, and "A guide: a set of pages with a sidebar, such as documentation or
+  a handbook." with its address.
+- The "Sidebar" card lists the top page, then each chapter (a page directly
+  under it) and that chapter's pages, in the site's order, each with its
+  status. Choosing a row marks it and keeps it in the address as `?page=`
+  (`history.replaceState`, no reload); with none, or one outside the guide,
+  the top page is chosen.
+- Beside it a card titled with the chosen page holds the page editor's
+  preview pane on that page's draft, with "Edit page" opening its editor.
+  Below `md` the Sidebar card sits above it.
+- The guide routes are framing routes like the page editor, so every link
+  loads one as a whole document.
+- A landing page that is a guide's top page or sits inside one shows a Guide
+  card first in its editor: "This page is the top of {title}." or "This page
+  is part of {title}.", with "Open guide".
+- A guide never sits inside another, because the site takes the outermost one,
+  and a page's guide is that outermost one. A page inside a guide has no
+  section-navigation switch (`loadPageEditor` names it in the form's
+  `hiddenFieldNames`). Guide is offered only as a new top-level page, and
+  `saveContentDraftAction` refuses with `NESTED_GUIDE` a draft that turns the
+  switch on under a guide or moves a guide under one (`makesNestedGuide`).
+  In Pages, `canPlaceUnder` refuses moving a guide, or a page holding one,
+  under a guide, so the tree offers no such move and `movePageAction`
+  refuses it.
+- Not built yet: adding and reordering pages here, the "What readers get"
+  switches, Publish for the whole guide, and the language switcher, which
+  arrives with the content language switcher; until then a guide shows its
+  top page's language.
 
 ## The editor
 
@@ -375,7 +421,8 @@ and Publish as the standard view, laid out in two columns.
 - `PageEditorView` keeps the standard header and, for a page type with
   sections (`modules`), arranges four cards in one order on every such type,
   Home and the other once-only pages as a landing page: "Page", "From the
-  template", "Sections on this page", "Search and sharing". A legal or cookie
+  template", "Sections on this page", "Search and sharing"; a page in a
+  guide adds `GuideCard` straight after "Page". A legal or cookie
   page has none and keeps the standard form. Below `lg` "Page" is first on
   the Edit tab.
 - "Page" is open and never folds, so the fields that block publishing are in
@@ -477,14 +524,15 @@ and Publish as the standard view, laid out in two columns.
   `md` and `lg`, and in the phone publish bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
   `content-editor/open-preview-button/`, is the post editor's Preview too.
-- The page editor routes, dashboard and operator, are in
+- The page editor and guide routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
   to a full page load: every way into a page editor loads the whole
-  document — `TextLink` renders a plain anchor for a route
-  `isFramingRoute` matches, and a new or duplicated page opens through
-  `loadDocument`, never `router.push`. Each refresh signs a token and makes one uncached draft
+  document — the app's `Link` (`GuardedLink`) and every navigation the
+  unsaved-changes guard or a new or duplicated page makes go through
+  `navigateTo`, which loads a route `isFramingRoute` matches with
+  `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 
@@ -1133,6 +1181,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-more-view/`
 - `apps/platform/src/components/features/content-editor/content-list-view/`
 - `apps/platform/src/components/features/content-editor/page-tree-page/`
+- `apps/platform/src/components/features/content-editor/guide-builder-page/`
 - `apps/platform/src/server/content/reorder-section-pages-action.ts`
 - `apps/platform/src/server/content/move-page-action.ts`
 - `apps/platform/src/server/content/create-sub-page-action.ts`

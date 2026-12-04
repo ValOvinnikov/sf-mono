@@ -45,7 +45,10 @@ export const PlanChangeSection = async ({
             : t(PLAN_CHANGE_REFUSAL.NOT_ACTIVE)
         }
         action={
-          <LinkButton href={adminRoutes.dashboardBilling()} size={SIZE.SM}>
+          <LinkButton
+            href={adminRoutes.dashboardBilling()}
+            buttonStyle={{ size: SIZE.SM }}
+          >
             {t('billingLink')}
           </LinkButton>
         }

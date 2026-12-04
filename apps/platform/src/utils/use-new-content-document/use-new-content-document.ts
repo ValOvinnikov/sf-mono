@@ -6,8 +6,7 @@ import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { isFramingRoute } from '@platform/utils/draft-preview-routes/draft-preview-routes';
-import { loadDocument } from '@platform/utils/load-document/load-document';
+import { navigateTo } from '@platform/utils/navigate-to/navigate-to';
 import {
   type ACTION_OUTCOME,
   isOutcomeRefused,
@@ -53,18 +52,15 @@ export const useNewContentDocument = (listPath: TMaybeUndefined<string>) => {
   const open = (
     request: () => Promise<TNewContentDocumentResult>,
     failureKey: TNewContentFailureKey,
+    hrefOf: (id: string) => TMaybeUndefined<string> = (id) =>
+      listPath && contentDocumentHref(listPath, id),
   ) => {
     startTransition(async () => {
       const result = await request();
 
       if (isOutcomeSuccess(result)) {
-        if (!listPath) return;
-        const href = contentDocumentHref(listPath, result.id);
-        if (isFramingRoute(href)) {
-          loadDocument(href);
-          return;
-        }
-        router.push(href);
+        const href = hrefOf(result.id);
+        if (href) navigateTo(router, href);
         return;
       }
 

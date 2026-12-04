@@ -34,11 +34,13 @@ const FIELDS_OUTSIDE_PAGE_CARD: readonly string[] = [
 ];
 
 type TPageEditorCardsProps = {
+  guideCard?: ReactNode;
   templateSections: ReactNode;
   hasTemplateHero: boolean;
 };
 
 export const PageEditorCards = ({
+  guideCard,
   templateSections,
   hasTemplateHero,
 }: TPageEditorCardsProps) => {
@@ -68,6 +70,7 @@ export const PageEditorCards = ({
           }),
         }}
       />
+      {guideCard}
       {templateSections}
       <Card>
         <Card.Header
