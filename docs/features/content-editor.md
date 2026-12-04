@@ -2049,6 +2049,23 @@ its post for good when it ends, so runs repeat. Its steps are in
 `e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
 and sign-up specs is `e2e/helpers/public-site.ts`.
 
+The flow spec `apps/platform/e2e/pages-and-modules.spec.ts`, run the same way,
+builds pages from modules as the owner. It publishes a QA link to a web
+address, since a call-to-action button takes its label from a saved link, then
+creates a landing page and adds a new Call to action from "Add section". In
+the section it types a heading, a line of text with one word made bold with the
+shortcut, and a button choosing that link; it waits for "Draft saved", finds
+the heading in the preview frame, reloads, publishes, and finds the heading, the
+bold word and the button's label on the page's address on the site. A second
+test publishes a Call to action on one new page, adds it from the library to
+another, changes its heading, chooses "Make a copy for this page" when Publish
+reads "This also changes 1 other page", and finds the new heading on the second
+page and the first heading on the first. Each test deletes its pages for
+good when it ends, and the first also takes the button off its module and
+deletes its link, so runs repeat; the modules a run creates stay in the
+library, unused. Its shared steps are `e2e/helpers/module-picker.ts` and
+`e2e/helpers/module-sections.ts`.
+
 The flow spec `apps/platform/e2e/content-languages.spec.ts`, run the same way
 on the Postgres QA site, which stores English as its default and Dutch as a
 live additional language, translates a page as the owner: in Pages, New →
