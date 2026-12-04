@@ -26,11 +26,9 @@ test('a saved Not found heading reaches the site and its default returns on rese
   const wording = `QA heading ${Date.now()}`;
   await openOwnerDashboard(owner);
   await openSidebarPage(page, messages.navSections.voice);
-  await expandDisclosure(
-    page,
-    SECTION_HEADING_LEVEL,
-    VOICE_SECTIONS.ERROR_PAGES,
-  );
+  const openErrorPages = () =>
+    expandDisclosure(page, SECTION_HEADING_LEVEL, VOICE_SECTIONS.ERROR_PAGES);
+  await openErrorPages();
   const notFoundCard = page.getByRole('region', {
     name: VOICE_SURFACES[VOICE_SURFACE.NOT_FOUND],
     exact: true,
@@ -57,6 +55,8 @@ test('a saved Not found heading reaches the site and its default returns on rese
     await saveSettings(page);
     await siteHeading(defaultHeading);
   } finally {
+    await page.reload();
+    await openErrorPages();
     if ((await headingInput.inputValue()) !== savedHeading) {
       await headingInput.fill(savedHeading);
       await saveSettings(page);

@@ -25,6 +25,9 @@ test('the newsletter signup leaves the site while Newsletter is off and returns 
     exact: true,
   });
   await expect(newsletterSwitch).toBeChecked();
+  await expectSiteToShow(context, homeUrl, (site) =>
+    expect(newsletterSignup(site)).toBeVisible(),
+  );
 
   try {
     await newsletterSwitch.click();
@@ -39,6 +42,7 @@ test('the newsletter signup leaves the site while Newsletter is off and returns 
       expect(newsletterSignup(site)).toBeVisible(),
     );
   } finally {
+    await page.reload();
     if (!(await newsletterSwitch.isChecked())) {
       await newsletterSwitch.click();
       await saveSettings(page);

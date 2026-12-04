@@ -9,9 +9,13 @@ export const expandDisclosure = async (
   level: number,
   title: string,
 ) => {
-  const collapsedTrigger = page
+  const trigger = page
     .getByRole('heading', { level, name: new RegExp(`^${title}`) })
-    .getByRole('button', { expanded: false });
+    .getByRole('button');
+  await trigger.waitFor();
+  const collapsedTrigger = trigger.and(
+    page.getByRole('button', { expanded: false }),
+  );
   if (await collapsedTrigger.isVisible()) {
     await collapsedTrigger.click();
   }
