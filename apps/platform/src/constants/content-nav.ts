@@ -2,7 +2,7 @@ import {
   CONTENT_SECTION,
   type TContentSection,
 } from '@platform/constants/content-editor';
-import { ICONS } from '@shinefold/config';
+import { ICONS, type TIconName } from '@shinefold/config';
 
 export const CONTENT_NAV_SECTIONS = [
   { section: CONTENT_SECTION.PAGES, icon: ICONS.BOOK },
@@ -20,3 +20,14 @@ export const MORE_CONTENT_SECTIONS = [
   CONTENT_SECTION.SITE_DETAILS,
   CONTENT_SECTION.TRASH,
 ] as const satisfies readonly TContentSection[];
+
+export const MORE_CONTENT_SECTION_ICONS = {
+  [CONTENT_SECTION.TOPICS]: ICONS.HASH,
+  [CONTENT_SECTION.TAGS]: ICONS.TAG,
+  [CONTENT_SECTION.PEOPLE]: ICONS.USER,
+  [CONTENT_SECTION.REUSABLE_BLOCKS]: ICONS.LAYERS,
+  [CONTENT_SECTION.LINKS]: ICONS.LINK,
+  [CONTENT_SECTION.REDIRECTS]: ICONS.REDIRECT,
+  [CONTENT_SECTION.SITE_DETAILS]: ICONS.BROWSER,
+  [CONTENT_SECTION.TRASH]: ICONS.TRASH,
+} as const satisfies Record<(typeof MORE_CONTENT_SECTIONS)[number], TIconName>;

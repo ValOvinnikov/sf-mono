@@ -1,5 +1,5 @@
 import type { TMaybeNull, TNullable } from '@shinefold/config/types';
-import type { TUser } from '@shinefold/db/schema/auth';
+import { type TUser, users } from '@shinefold/db/schema/auth';
 import {
   decryptOptionalPersonalValue,
   decryptPersonalValue,
@@ -13,6 +13,13 @@ type TUserPersonalColumns = Pick<
   TUser,
   'emailEncrypted' | 'emailIndex' | 'nameEncrypted'
 >;
+
+type TUserLabelColumns = Pick<TUser, 'emailEncrypted' | 'nameEncrypted'>;
+
+export const userLabelColumns = {
+  nameEncrypted: users.nameEncrypted,
+  emailEncrypted: users.emailEncrypted,
+};
 
 /** The encrypted and index columns for whichever of a user's email and name a write sets. */
 export function userPersonalColumns({
@@ -43,4 +50,14 @@ export function readUserPersonalData({
     email: decryptPersonalValue(emailEncrypted),
     name: decryptOptionalPersonalValue(nameEncrypted),
   };
+}
+
+export function readUserNameOrEmail(
+  columns: TMaybeNull<TUserLabelColumns>,
+): TMaybeNull<string> {
+  if (isNull(columns)) return null;
+
+  const name = decryptOptionalPersonalValue(columns.nameEncrypted);
+
+  return name || decryptOptionalPersonalValue(columns.emailEncrypted);
 }

@@ -5,6 +5,10 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
+import {
   mockChangedElsewhere,
   mockContentEditorDocument,
   mockContentEditorViewProps,
@@ -15,8 +19,6 @@ import {
   MOCK_POST_ADDRESS,
   MOCK_POST_SLUG,
   mockPostDocument,
-  mockPublishContent,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_POST_PREVIEW_HREF,

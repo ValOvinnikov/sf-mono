@@ -49,7 +49,6 @@ import type { ComponentProps } from 'react';
 
 import { SLASH } from './components/insert-control/slash-query';
 import { offeredRichTextInserts } from './inserts/registry';
-import { richTextInsertCopyKey } from './inserts/rich-text-insert';
 import { RichTextField } from './rich-text-field';
 import { readRichTextShape } from './to-editor-schema';
 
@@ -102,13 +101,13 @@ const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
 const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => mockBlockObject(COOKIE_LIST);
-
-const ARTICLE_INSERTS = offeredRichTextInserts(ARTICLE_SHAPE.embeds);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
   value.map(({ _key }) => _key);
 const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
 const ARTICLE_KIND = 'an article';
 const SECTION_KIND = 'an expandable section';
+const ARTICLE_INSERTS = offeredRichTextInserts(ARTICLE_SHAPE.embeds);
+const PLACED_AT_ONCE = ARTICLE_INSERTS.findIndex(({ Chooser }) => !Chooser);
 
 const mockLinkRef = (linkId = faker.string.uuid()) => ({
   _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
@@ -507,10 +506,9 @@ describe(`<${RichTextField.name}/>`, () => {
 
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
-        const [first] = ARTICLE_INSERTS;
 
         expect(option).toHaveTextContent(
-          tInsert(richTextInsertCopyKey.name(first?.type ?? '')),
+          tInsert(`kinds.${ARTICLE_INSERTS[0]?.type}.name`),
         );
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
@@ -532,13 +530,18 @@ describe(`<${RichTextField.name}/>`, () => {
 
       describe('on Enter', () => {
         beforeEach(async () => {
+          await userEvent.keyboard(
+            USER_EVENT_KEY.ARROW_DOWN.repeat(PLACED_AT_ONCE),
+          );
           await userEvent.keyboard(USER_EVENT_KEY.ENTER);
         });
 
-        it('inserts the selected option in place of the /', async () => {
+        it('inserts the highlighted option in place of the /', async () => {
           await waitFor(() => {
             expect(onChange).toHaveBeenLastCalledWith([
-              expect.objectContaining({ _type: ARTICLE_INSERTS[0]?.type }),
+              expect.objectContaining({
+                _type: ARTICLE_INSERTS[PLACED_AT_ONCE]?.type,
+              }),
             ]);
           });
         });
@@ -879,15 +882,15 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {
-    const imageShape: TRichTextShape = {
+    const tableShape: TRichTextShape = {
       ...BIO_SHAPE,
-      embeds: [PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE],
+      embeds: [PORTABLE_TEXT_BLOCK_TYPE.TABLE],
     };
     setup({
-      shape: imageShape,
-      value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE)],
+      shape: tableShape,
+      value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.TABLE)],
     });
-    const kind = await screen.findByText(messages.contentModel.bodyImage.title);
+    const kind = await screen.findByText(messages.contentModel.table.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);
 
     expect(kind).toBeVisible();

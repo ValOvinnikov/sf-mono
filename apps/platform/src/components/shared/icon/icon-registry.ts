@@ -3,6 +3,7 @@ import ArrowUp from '@platform/assets/icons/arrow-up.svg';
 import Arrow from '@platform/assets/icons/arrow.svg';
 import Bold from '@platform/assets/icons/bold.svg';
 import Book from '@platform/assets/icons/book.svg';
+import Browser from '@platform/assets/icons/browser.svg';
 import Camera from '@platform/assets/icons/camera.svg';
 import CheckCircle from '@platform/assets/icons/check-circle.svg';
 import CheckSheet from '@platform/assets/icons/check-sheet.svg';
@@ -25,11 +26,14 @@ import Globe from '@platform/assets/icons/globe.svg';
 import Google from '@platform/assets/icons/google.svg';
 import Grid from '@platform/assets/icons/grid.svg';
 import Grip from '@platform/assets/icons/grip.svg';
+import Hash from '@platform/assets/icons/hash.svg';
 import Highlight from '@platform/assets/icons/highlight.svg';
 import House from '@platform/assets/icons/house.svg';
+import ImageIcon from '@platform/assets/icons/image.svg';
 import Info from '@platform/assets/icons/info.svg';
 import Italic from '@platform/assets/icons/italic.svg';
 import Layers from '@platform/assets/icons/layers.svg';
+import LayoutDashboard from '@platform/assets/icons/layout-dashboard.svg';
 import Link from '@platform/assets/icons/link.svg';
 import Lock from '@platform/assets/icons/lock.svg';
 import Mail from '@platform/assets/icons/mail.svg';
@@ -38,6 +42,7 @@ import MenuRows from '@platform/assets/icons/menu-rows.svg';
 import Menu from '@platform/assets/icons/menu.svg';
 import Monitor from '@platform/assets/icons/monitor.svg';
 import Moon from '@platform/assets/icons/moon.svg';
+import MoreVertical from '@platform/assets/icons/more-vertical.svg';
 import More from '@platform/assets/icons/more.svg';
 import Palette from '@platform/assets/icons/palette.svg';
 import Pause from '@platform/assets/icons/pause.svg';
@@ -47,6 +52,7 @@ import Pin from '@platform/assets/icons/pin.svg';
 import Plus from '@platform/assets/icons/plus.svg';
 import Power from '@platform/assets/icons/power.svg';
 import Quote from '@platform/assets/icons/quote.svg';
+import Redirect from '@platform/assets/icons/redirect.svg';
 import Rocket from '@platform/assets/icons/rocket.svg';
 import SelectChevron from '@platform/assets/icons/select-chevron.svg';
 import Send from '@platform/assets/icons/send.svg';
@@ -60,8 +66,11 @@ import Sun from '@platform/assets/icons/sun.svg';
 import Superscript from '@platform/assets/icons/superscript.svg';
 import Table from '@platform/assets/icons/table.svg';
 import Tablet from '@platform/assets/icons/tablet.svg';
+import Tag from '@platform/assets/icons/tag.svg';
 import Tick from '@platform/assets/icons/tick.svg';
+import Trash from '@platform/assets/icons/trash.svg';
 import Underline from '@platform/assets/icons/underline.svg';
+import Undo from '@platform/assets/icons/undo.svg';
 import Unfold from '@platform/assets/icons/unfold.svg';
 import Upload from '@platform/assets/icons/upload.svg';
 import UserCheck from '@platform/assets/icons/user-check.svg';
@@ -96,6 +105,7 @@ export const ICON_REGISTRY = {
   [ICONS.COOKIE]: Cookie,
   [ICONS.COPY]: Copy,
   [ICONS.CROSSHAIR]: Crosshair,
+  [ICONS.DASHBOARD]: LayoutDashboard,
   [ICONS.ERROR]: ErrorExclamation,
   [ICONS.EXTERNAL_LINK]: ExternalLink,
   [ICONS.EYE]: Eye,
@@ -107,6 +117,7 @@ export const ICON_REGISTRY = {
   [ICONS.GRIP]: Grip,
   [ICONS.HIGHLIGHT]: Highlight,
   [ICONS.HOUSE]: House,
+  [ICONS.IMAGE]: ImageIcon,
   [ICONS.INFO]: Info,
   [ICONS.ITALIC]: Italic,
   [ICONS.LAYERS]: Layers,
@@ -140,6 +151,13 @@ export const ICON_REGISTRY = {
   [ICONS.TABLE]: Table,
   [ICONS.TABLET]: Tablet,
   [ICONS.TICK]: Tick,
+  [ICONS.TRASH]: Trash,
+  [ICONS.MORE_VERTICAL]: MoreVertical,
+  [ICONS.UNDO]: Undo,
+  [ICONS.BROWSER]: Browser,
+  [ICONS.REDIRECT]: Redirect,
+  [ICONS.TAG]: Tag,
+  [ICONS.HASH]: Hash,
   [ICONS.UNDERLINE]: Underline,
   [ICONS.UNFOLD]: Unfold,
   [ICONS.UPLOAD]: Upload,

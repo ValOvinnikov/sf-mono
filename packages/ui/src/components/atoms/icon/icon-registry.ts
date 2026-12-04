@@ -15,6 +15,8 @@ import BookComponent from '@shinefold/ui/assets/icons/book.svg';
 import BookUrl from '@shinefold/ui/assets/icons/book.svg?url';
 import BookmarkComponent from '@shinefold/ui/assets/icons/bookmark.svg';
 import BookmarkUrl from '@shinefold/ui/assets/icons/bookmark.svg?url';
+import BrowserComponent from '@shinefold/ui/assets/icons/browser.svg';
+import BrowserUrl from '@shinefold/ui/assets/icons/browser.svg?url';
 import CameraComponent from '@shinefold/ui/assets/icons/camera.svg';
 import CameraUrl from '@shinefold/ui/assets/icons/camera.svg?url';
 import ChartComponent from '@shinefold/ui/assets/icons/chart.svg';
@@ -71,6 +73,8 @@ import GridComponent from '@shinefold/ui/assets/icons/grid.svg';
 import GridUrl from '@shinefold/ui/assets/icons/grid.svg?url';
 import GripComponent from '@shinefold/ui/assets/icons/grip.svg';
 import GripUrl from '@shinefold/ui/assets/icons/grip.svg?url';
+import HashComponent from '@shinefold/ui/assets/icons/hash.svg';
+import HashUrl from '@shinefold/ui/assets/icons/hash.svg?url';
 import HeartComponent from '@shinefold/ui/assets/icons/heart.svg';
 import HeartUrl from '@shinefold/ui/assets/icons/heart.svg?url';
 import HighlightComponent from '@shinefold/ui/assets/icons/highlight.svg';
@@ -111,6 +115,8 @@ import MonitorComponent from '@shinefold/ui/assets/icons/monitor.svg';
 import MonitorUrl from '@shinefold/ui/assets/icons/monitor.svg?url';
 import MoonComponent from '@shinefold/ui/assets/icons/moon.svg';
 import MoonUrl from '@shinefold/ui/assets/icons/moon.svg?url';
+import MoreVerticalComponent from '@shinefold/ui/assets/icons/more-vertical.svg';
+import MoreVerticalUrl from '@shinefold/ui/assets/icons/more-vertical.svg?url';
 import MoreComponent from '@shinefold/ui/assets/icons/more.svg';
 import MoreUrl from '@shinefold/ui/assets/icons/more.svg?url';
 import PaletteComponent from '@shinefold/ui/assets/icons/palette.svg';
@@ -129,6 +135,8 @@ import PowerComponent from '@shinefold/ui/assets/icons/power.svg';
 import PowerUrl from '@shinefold/ui/assets/icons/power.svg?url';
 import QuoteComponent from '@shinefold/ui/assets/icons/quote.svg';
 import QuoteUrl from '@shinefold/ui/assets/icons/quote.svg?url';
+import RedirectComponent from '@shinefold/ui/assets/icons/redirect.svg';
+import RedirectUrl from '@shinefold/ui/assets/icons/redirect.svg?url';
 import RocketComponent from '@shinefold/ui/assets/icons/rocket.svg';
 import RocketUrl from '@shinefold/ui/assets/icons/rocket.svg?url';
 import RssComponent from '@shinefold/ui/assets/icons/rss.svg';
@@ -167,16 +175,22 @@ import TableComponent from '@shinefold/ui/assets/icons/table.svg';
 import TableUrl from '@shinefold/ui/assets/icons/table.svg?url';
 import TabletComponent from '@shinefold/ui/assets/icons/tablet.svg';
 import TabletUrl from '@shinefold/ui/assets/icons/tablet.svg?url';
+import TagComponent from '@shinefold/ui/assets/icons/tag.svg';
+import TagUrl from '@shinefold/ui/assets/icons/tag.svg?url';
 import TargetComponent from '@shinefold/ui/assets/icons/target.svg';
 import TargetUrl from '@shinefold/ui/assets/icons/target.svg?url';
 import ThreadsComponent from '@shinefold/ui/assets/icons/threads.svg';
 import ThreadsUrl from '@shinefold/ui/assets/icons/threads.svg?url';
 import TickComponent from '@shinefold/ui/assets/icons/tick.svg';
 import TickUrl from '@shinefold/ui/assets/icons/tick.svg?url';
+import TrashComponent from '@shinefold/ui/assets/icons/trash.svg';
+import TrashUrl from '@shinefold/ui/assets/icons/trash.svg?url';
 import TrendingUpComponent from '@shinefold/ui/assets/icons/trending-up.svg';
 import TrendingUpUrl from '@shinefold/ui/assets/icons/trending-up.svg?url';
 import UnderlineComponent from '@shinefold/ui/assets/icons/underline.svg';
 import UnderlineUrl from '@shinefold/ui/assets/icons/underline.svg?url';
+import UndoComponent from '@shinefold/ui/assets/icons/undo.svg';
+import UndoUrl from '@shinefold/ui/assets/icons/undo.svg?url';
 import UnfoldComponent from '@shinefold/ui/assets/icons/unfold.svg';
 import UnfoldUrl from '@shinefold/ui/assets/icons/unfold.svg?url';
 import UploadComponent from '@shinefold/ui/assets/icons/upload.svg';
@@ -323,5 +337,15 @@ export const ICON_REGISTRY: Record<TIconName, TIconRegistryEntry> = {
   [ICONS.SUPERSCRIPT]: { component: SuperscriptComponent, url: SuperscriptUrl },
   [ICONS.DASHBOARD]: { component: DashboardComponent, url: DashboardUrl },
   [ICONS.TABLE]: { component: TableComponent, url: TableUrl },
+  [ICONS.TRASH]: { component: TrashComponent, url: TrashUrl },
+  [ICONS.MORE_VERTICAL]: {
+    component: MoreVerticalComponent,
+    url: MoreVerticalUrl,
+  },
+  [ICONS.UNDO]: { component: UndoComponent, url: UndoUrl },
+  [ICONS.BROWSER]: { component: BrowserComponent, url: BrowserUrl },
+  [ICONS.REDIRECT]: { component: RedirectComponent, url: RedirectUrl },
+  [ICONS.TAG]: { component: TagComponent, url: TagUrl },
+  [ICONS.HASH]: { component: HashComponent, url: HashUrl },
   [ICONS.UNDERLINE]: { component: UnderlineComponent, url: UnderlineUrl },
 };

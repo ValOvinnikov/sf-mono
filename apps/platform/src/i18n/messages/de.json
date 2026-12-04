@@ -3139,7 +3139,8 @@
     "failed": "Die Einladung an {email} konnte nicht gesendet werden – versuche es erneut."
   },
   "contentEditor": {
-    "moreTitle": "Weitere Inhalte",
+    "moreTitle": "Mehr",
+    "moreDescription": "Die übrigen Inhalte Ihrer Website und was Sie gelöscht haben.",
     "sections": {
       "posts": {
         "name": "Beiträge",
@@ -3402,6 +3403,12 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "bodyImage": {
+            "name": "Bild",
+            "hint": "Aus Medien oder hochladen",
+            "altText": "Alternativtext: {alt}",
+            "noAltText": "Kein Alternativtext"
+          },
           "code": {
             "name": "Codeblock",
             "hint": "Mit Sprache und Dateiname",
@@ -3603,7 +3610,7 @@
     "columnDeleted": "Gelöscht",
     "columnKeptFor": "Aufbewahrt für",
     "columnActions": "Aktionen",
-    "deletedBy": "Von {name}, {time}",
+    "deletedBy": "Von {name}",
     "keptFor": "{days, plural, one {noch # Tag} other {noch # Tage}}",
     "phoneDeleted": "Gelöscht am {time}",
     "phoneDeletedBy": "Gelöscht von {name}, {time}",
@@ -3620,6 +3627,7 @@
     "deleteForeverItem": "{title} endgültig löschen",
     "deleteForeverTitle": "„{title}“ endgültig löschen?",
     "emptyTitle": "{count, plural, one {# Eintrag} other {# Einträge}} endgültig löschen?",
+    "itemCount": "{count, plural, one {# Eintrag} other {# Einträge}}",
     "cannotUndo": "Das lässt sich nicht rückgängig machen.",
     "restoredToast": "Wiederhergestellt.",
     "deletedForeverToast": "Endgültig gelöscht.",
@@ -4077,7 +4085,23 @@
       }
     },
     "bodyImage": {
-      "title": "Bild"
+      "title": "Bild",
+      "fields": {
+        "alt": {
+          "label": "Alternativtext",
+          "help": "Beschreibe das Bild für Screenreader und Suchmaschinen."
+        },
+        "layout": {
+          "label": "Layout",
+          "help": "Wie das Bild im Text steht. Leer lassen, um es im Text zu zeigen.",
+          "options": {
+            "INLINE": "Im Text",
+            "FULL_BLEED": "Volle Breite",
+            "FLOAT_LEFT": "Links umflossen",
+            "FLOAT_RIGHT": "Rechts umflossen"
+          }
+        }
+      }
     },
     "code": {
       "title": "Codeblock",
@@ -4734,8 +4758,8 @@
     "groupsLabel": "Angezeigte Felder",
     "rules": {
       "REQUIRED": "Fülle dieses Feld aus.",
-      "MIN": "Hier sind mindestens {limit} nötig.",
-      "MAX": "Hier sind höchstens {limit} erlaubt.",
+      "MIN": "{measure, select, TEXT {Hier sind mindestens {limit, plural, one {# Zeichen} other {# Zeichen}} nötig.} ITEMS {Hier sind mindestens {limit, plural, one {# Eintrag} other {# Einträge}} nötig.} other {Hier sind mindestens {limit} nötig.}}",
+      "MAX": "{measure, select, TEXT {Hier sind höchstens {limit, plural, one {# Zeichen} other {# Zeichen}} erlaubt.} ITEMS {Hier sind höchstens {limit, plural, one {# Eintrag} other {# Einträge}} erlaubt.} other {Hier sind höchstens {limit} erlaubt.}}",
       "MAX_LENGTH": "Höchstens {limit} Zeichen.",
       "UNIQUE": "Entferne das Duplikat.",
       "INTEGER": "Gib eine ganze Zahl ein.",

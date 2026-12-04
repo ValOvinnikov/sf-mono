@@ -1,8 +1,8 @@
 import { faker } from '@faker-js/faker';
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
+import { DocumentProbe } from '@platform/testing/content-editor/document-probe';
 import { renderPostContent } from '@platform/testing/content-editor/render-post-content';
 import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -14,7 +14,6 @@ import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { BODY_FIELD, TITLE_FIELD } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent from '@testing-library/user-event';
-import { useEffect } from 'react';
 
 faker.seed(8440);
 
@@ -37,20 +36,6 @@ const mockFilledSection = () =>
   });
 
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
-
-const DocumentProbe = ({
-  onDocument,
-}: {
-  onDocument: (document: TContentDocument) => void;
-}) => {
-  const { document } = useContentDocumentForm();
-
-  useEffect(() => {
-    onDocument(document);
-  }, [document, onDocument]);
-
-  return null;
-};
 
 const openForm = async () => {
   const edit = await screen.findByRole('button', { name: insertCopy.edit });

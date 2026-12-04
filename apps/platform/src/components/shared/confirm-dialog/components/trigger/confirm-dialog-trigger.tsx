@@ -7,10 +7,10 @@ import {
   type TRegisteredIconName,
 } from '@platform/components/shared/icon';
 import { Text } from '@platform/components/shared/text';
-import { useId, type ReactNode } from 'react';
+import type { IWithChildren } from '@shinefold/config/react';
+import { useId } from 'react';
 
-export type TConfirmDialogTriggerProps = {
-  children?: ReactNode;
+export type TConfirmDialogTriggerProps = Partial<IWithChildren> & {
   variant?: TButtonVariants['variant'];
   disabledReason?: string;
   size?: TButtonVariants['size'];
@@ -48,7 +48,8 @@ export const ConfirmDialogTrigger = ({
           />
         }
       >
-        {icon ? <Icon name={icon} /> : children}
+        {icon && <Icon name={icon} />}
+        {children}
       </AlertDialog.Trigger>
       {isDisabled && (
         <Text id={disabledReasonId} variant="meta">

@@ -6,8 +6,7 @@ import {
   CONTENT_TRASH_WARNING_DAYS,
 } from '@platform/constants/content-trash';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
-import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useNow, useTranslations } from 'next-intl';
 
 import { contentTrashRowVariants } from './content-trash-row-variants';
 
@@ -26,15 +25,17 @@ export const ContentTrashRow = ({
 }: TContentTrashRowProps) => {
   const t = useTranslations('contentTrash');
   const format = useFormatter();
+  const now = useNow();
   const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
-  const time = format.dateTime(deletedAt, DAY_MONTH_YEAR_SHORT_UTC);
-  const deleted = deletedByName
-    ? {
-        wide: t('deletedBy', { name: deletedByName, time }),
-        phone: t('phoneDeletedBy', { name: deletedByName, time }),
-      }
-    : { wide: time, phone: t('phoneDeleted', { time }) };
-  const { keptFor } = contentTrashRowVariants({
+  const time = format.relativeTime(deletedAt, now);
+  const phoneDeleted = deletedByName
+    ? t('phoneDeletedBy', { name: deletedByName, time })
+    : t('phoneDeleted', { time });
+  const {
+    deleter,
+    deletedAt: deletedAtSlot,
+    keptFor,
+  } = contentTrashRowVariants({
     isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
   });
 
@@ -48,8 +49,13 @@ export const ContentTrashRow = ({
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.DELETED}>
         <time dateTime={deletedAt.toISOString()}>
-          <TrashRowDetail phoneText={deleted.phone}>
-            {deleted.wide}
+          <TrashRowDetail phoneText={phoneDeleted}>
+            {deletedByName && (
+              <span className={deleter()}>
+                {t('deletedBy', { name: deletedByName })}
+              </span>
+            )}
+            <span className={deletedAtSlot()}>{time}</span>
           </TrashRowDetail>
         </time>
       </DataTableShell.Cell>

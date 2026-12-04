@@ -6,14 +6,14 @@ export const pageHeaderVariants = tv({
     titleGroup: ['min-w-0 flex-[1_1_320px]'],
     titleRow: ['flex flex-wrap items-center gap-2.5'],
     description: ['mt-1 leading-5'],
-    actions: ['flex items-center gap-2'],
+    actions: ['ml-auto flex items-center justify-end gap-2'],
   },
   variants: {
     isTitleHiddenBelowLg: {
       true: {},
     },
     isActionsFullWidthBelowMd: {
-      true: { actions: ['max-md:w-full'] },
+      true: { actions: ['max-md:w-full max-md:justify-start'] },
     },
     hasActions: {
       true: {},

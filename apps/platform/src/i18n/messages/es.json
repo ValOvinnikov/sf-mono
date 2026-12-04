@@ -3139,7 +3139,8 @@
     "failed": "No se pudo enviar la invitación a {email}; inténtalo de nuevo."
   },
   "contentEditor": {
-    "moreTitle": "Más contenido",
+    "moreTitle": "Más",
+    "moreDescription": "El resto del contenido de tu sitio y lo que has eliminado.",
     "sections": {
       "posts": {
         "name": "Entradas",
@@ -3402,6 +3403,12 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "bodyImage": {
+            "name": "Imagen",
+            "hint": "Desde Medios, o súbela",
+            "altText": "Texto alternativo: {alt}",
+            "noAltText": "Sin texto alternativo"
+          },
           "code": {
             "name": "Bloque de código",
             "hint": "Con un lenguaje y un nombre de archivo",
@@ -3603,7 +3610,7 @@
     "columnDeleted": "Eliminado",
     "columnKeptFor": "Se conserva",
     "columnActions": "Acciones",
-    "deletedBy": "Por {name}, {time}",
+    "deletedBy": "Por {name}",
     "keptFor": "{days, plural, one {# día más} other {# días más}}",
     "phoneDeleted": "Eliminado el {time}",
     "phoneDeletedBy": "Eliminado por {name}, {time}",
@@ -3620,6 +3627,7 @@
     "deleteForeverItem": "Eliminar {title} definitivamente",
     "deleteForeverTitle": "¿Eliminar «{title}» definitivamente?",
     "emptyTitle": "¿Eliminar {count, plural, one {# elemento} other {# elementos}} definitivamente?",
+    "itemCount": "{count, plural, one {# elemento} other {# elementos}}",
     "cannotUndo": "Esto no se puede deshacer.",
     "restoredToast": "Restaurado.",
     "deletedForeverToast": "Eliminado definitivamente.",
@@ -3630,7 +3638,7 @@
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
-    "generateFrom": "Generar a partir de {source}",
+    "generateFrom": "Generar a partir de {lowerSource}",
     "dateLabel": "Fecha",
     "timeLabel": "Hora",
     "clear": "Borrar",
@@ -4077,7 +4085,23 @@
       }
     },
     "bodyImage": {
-      "title": "Imagen"
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
+        },
+        "layout": {
+          "label": "Disposición",
+          "help": "Cómo se coloca la imagen en el texto. Déjalo vacío para mostrarla en línea.",
+          "options": {
+            "INLINE": "En línea",
+            "FULL_BLEED": "Ancho completo",
+            "FLOAT_LEFT": "Flotante a la izquierda",
+            "FLOAT_RIGHT": "Flotante a la derecha"
+          }
+        }
+      }
     },
     "code": {
       "title": "Bloque de código",
@@ -4734,8 +4758,8 @@
     "groupsLabel": "Campos que mostrar",
     "rules": {
       "REQUIRED": "Rellena este campo.",
-      "MIN": "Se necesitan al menos {limit}.",
-      "MAX": "Se permiten como máximo {limit}.",
+      "MIN": "{measure, select, TEXT {Se necesitan al menos {limit, plural, one {# carácter} other {# caracteres}}.} ITEMS {Se necesitan al menos {limit, plural, one {# elemento} other {# elementos}}.} other {Se necesitan al menos {limit}.}}",
+      "MAX": "{measure, select, TEXT {Se permiten como máximo {limit, plural, one {# carácter} other {# caracteres}}.} ITEMS {Se permiten como máximo {limit, plural, one {# elemento} other {# elementos}}.} other {Se permiten como máximo {limit}.}}",
       "MAX_LENGTH": "Usa {limit} caracteres como máximo.",
       "UNIQUE": "Elimina el duplicado.",
       "INTEGER": "Escribe un número entero.",

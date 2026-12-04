@@ -102,6 +102,7 @@ export const CONTENT_EDITOR_LOG = {
   MODULE_LIBRARY_FAILED: 'content_editor.module_library_failed',
   LOAD_DRAFT_FAILED: 'content_editor.load_draft_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
+  MATCHING_DRAFT_DISCARD_FAILED: 'content_editor.matching_draft_discard_failed',
   SAVE_DRAFT_REFUSED: 'content_editor.save_draft_refused',
   MATCH_SETTING_FAILED: 'content_editor.match_setting_failed',
   MATCH_SETTING_REFUSED: 'content_editor.match_setting_refused',

@@ -9,7 +9,11 @@ import {
 import { isString } from '@shinefold/utils/primitives';
 import { isNumber } from 'remeda';
 
-import { CONTENT_RULE, RULE_LEVEL } from '@shinefold/config/constants';
+import {
+  CONTENT_RULE,
+  RULE_LEVEL,
+  RULE_MEASURE,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { toUndeclaredMemberProblem } from './member-field';
@@ -52,7 +56,7 @@ const checkBlockLimit = (
           path,
           level: RULE_LEVEL.ERROR,
           code: CONTENT_RULE.MAX,
-          params: { limit: maxBlocks },
+          params: { limit: maxBlocks, measure: RULE_MEASURE.ITEMS },
         },
       ]
     : [];

@@ -70,3 +70,11 @@ export const CONTENT_LOOKUP_RULE = {
 } as const;
 
 export type TContentLookupRule = TValueOf<typeof CONTENT_LOOKUP_RULE>;
+
+export const RULE_MEASURE = {
+  TEXT: 'TEXT',
+  ITEMS: 'ITEMS',
+  NUMBER: 'NUMBER',
+} as const;
+
+export type TRuleMeasure = TValueOf<typeof RULE_MEASURE>;

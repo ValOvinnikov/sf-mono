@@ -8,9 +8,9 @@ import {
 } from '@platform/components/features/content-editor/content-document-form';
 import { Card } from '@platform/components/shared/card';
 import { Text } from '@platform/components/shared/text';
+import { contentTypeFields } from '@platform/utils/content-type-fields/content-type-fields';
 import { readReferenceMembers } from '@platform/utils/reference-value/reference-value';
 import {
-  findContentType,
   HEADING_BLOCK_HEADING_FIELD,
   LANDING_SECTION_SETTINGS,
   MODULES_FIELD,
@@ -46,9 +46,7 @@ export const PageEditorCards = ({
 }: TPageEditorCardsProps) => {
   const t = useTranslations('pageEditor');
   const { document } = useContentDocumentForm();
-  const type = findContentType(document._type);
-  const fieldNames =
-    type && 'fields' in type ? type.fields.map(({ name }) => name) : [];
+  const fieldNames = contentTypeFields(document._type).map(({ name }) => name);
 
   if (!fieldNames.includes(MODULES_FIELD)) {
     return <ContentDocumentForm />;

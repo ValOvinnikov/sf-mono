@@ -10,6 +10,7 @@ import type { TContentPath } from '@shinefold/config/content-model';
 import { useId, useMemo, useState } from 'react';
 
 import type {
+  TInsertChoice,
   TRichTextInsertsContext,
   TSlashMenu,
 } from './rich-text-inserts-context';
@@ -30,6 +31,7 @@ export const useRichTextInserts = ({
   const slashMenuId = useId();
   const [openKey, setOpenKey] = useState<string>();
   const [slashMenu, setSlashMenu] = useState<TSlashMenu>();
+  const [choice, setChoice] = useState<TInsertChoice>();
   const inserts = useMemo(
     () =>
       offeredRichTextInserts(embeds).filter(
@@ -60,5 +62,7 @@ export const useRichTextInserts = ({
     slashMenu,
     setSlashMenu,
     slashMenuId,
+    choice,
+    setChoice,
   };
 };

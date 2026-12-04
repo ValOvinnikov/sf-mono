@@ -8,8 +8,6 @@ import { ICONS, SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { type Ref, useTransition } from 'react';
 
-import { signOutItemVariants } from './sign-out-item-variants';
-
 export type TSignOutItemProps = {
   ref: Ref<HTMLDivElement>;
 };
@@ -17,8 +15,7 @@ export type TSignOutItemProps = {
 export const SignOutItem = ({ ref }: TSignOutItemProps) => {
   const t = useTranslations('account');
   const [isSigningOut, startSignOut] = useTransition();
-  const { item } = menuSurfaceVariants();
-  const { icon } = signOutItemVariants();
+  const { item, itemIcon } = menuSurfaceVariants();
 
   const handleSignOut = () => {
     if (isSigningOut) return;
@@ -38,10 +35,10 @@ export const SignOutItem = ({ ref }: TSignOutItemProps) => {
           label=""
           size={SIZE.SM}
           tone={SPINNER_TONE.TEXT}
-          className={icon()}
+          className={itemIcon()}
         />
       ) : (
-        <Icon name={ICONS.POWER} className={icon()} />
+        <Icon name={ICONS.POWER} className={itemIcon()} />
       )}
       {isSigningOut ? t('signingOut') : t('signOut')}
     </Menu.Item>
