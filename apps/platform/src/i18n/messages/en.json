@@ -3284,6 +3284,8 @@
       "title": "Media",
       "description": "Images you can use anywhere on your site.",
       "upload": "Upload",
+      "imagesTitle": "Images",
+      "imageCount": "{count, plural, one {# image} other {# images}}",
       "searchLabel": "Search",
       "sortLabel": "Sort",
       "sorts": {
@@ -3306,7 +3308,6 @@
       "noMatches": "No images match \"{search}\".",
       "updating": "Updating images…",
       "detailsLabel": "Image details",
-      "size": "Size",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Uploaded",
@@ -3318,7 +3319,8 @@
         "value": "{used} of {allowance}",
         "nearlyFull": "Nearly full.",
         "full": "Storage full. Delete images you don't use, or move to a bigger plan.",
-        "seePlans": "See plans"
+        "seePlans": "See plans",
+        "allowance": "Your plan holds {size}."
       },
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
@@ -3347,11 +3349,10 @@
       "label": "Alt text",
       "labelInLanguage": "Alt text · {language}",
       "hint": "Describes the image for people who can't see it. Copied into each new use.",
-      "notTranslated": "{language}: not translated yet",
-      "translated": "{language}: <preview>{text}</preview>",
+      "notTranslated": "Not translated",
       "tooLong": "Alt text is at most 250 characters.",
-      "editLanguage": "Edit {language} alt text",
-      "tooLongInLanguage": "{language} alt text is at most 250 characters."
+      "tooLongInLanguage": "{language} alt text is at most 250 characters.",
+      "languages": "Alt text language"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
     "richText": {

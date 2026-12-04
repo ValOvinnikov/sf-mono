@@ -3284,6 +3284,8 @@
       "title": "Media",
       "description": "Afbeeldingen die je overal op je site kunt gebruiken.",
       "upload": "Uploaden",
+      "imagesTitle": "Afbeeldingen",
+      "imageCount": "{count, plural, one {# afbeelding} other {# afbeeldingen}}",
       "searchLabel": "Zoeken",
       "sortLabel": "Sorteren",
       "sorts": {
@@ -3306,7 +3308,6 @@
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
       "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",
-      "size": "Grootte",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Geüpload",
@@ -3318,7 +3319,8 @@
         "value": "{used} van {allowance}",
         "nearlyFull": "Bijna vol.",
         "full": "Opslag vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
-        "seePlans": "Abonnementen bekijken"
+        "seePlans": "Abonnementen bekijken",
+        "allowance": "Je abonnement biedt {size}."
       },
       "usedOn": "Gebruikt op",
       "notUsedYet": "Nog niet gebruikt.",
@@ -3347,11 +3349,10 @@
       "label": "Alt-tekst",
       "labelInLanguage": "Alt-tekst · {language}",
       "hint": "Beschrijft de afbeelding voor mensen die hem niet kunnen zien. Wordt overgenomen in elk nieuw gebruik.",
-      "notTranslated": "{language}: nog niet vertaald",
-      "translated": "{language}: <preview>{text}</preview>",
+      "notTranslated": "Niet vertaald",
       "tooLong": "Alt-tekst is maximaal 250 tekens.",
-      "editLanguage": "Alt-tekst in het {language} bewerken",
-      "tooLongInLanguage": "Alt-tekst in het {language} is maximaal 250 tekens."
+      "tooLongInLanguage": "Alt-tekst in het {language} is maximaal 250 tekens.",
+      "languages": "Taal van de alt-tekst"
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
     "richText": {

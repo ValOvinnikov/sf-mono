@@ -3,9 +3,9 @@ import { tv } from '@platform/utils/tv/tv';
 
 export const focalPointPreviewVariants = tv({
   slots: {
-    root: ['flex min-w-0 flex-col gap-1'],
+    root: ['flex min-w-0 flex-col items-center gap-1.5'],
     box: [
-      'relative block overflow-hidden rounded-platform-control border border-platform-line bg-platform-surface-2',
+      'relative block h-13.5 max-w-full overflow-hidden rounded-platform-control border border-platform-line bg-platform-surface-2',
     ],
     image: ['object-cover'],
   },

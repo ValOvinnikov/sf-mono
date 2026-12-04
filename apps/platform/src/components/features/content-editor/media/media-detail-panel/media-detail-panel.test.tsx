@@ -111,9 +111,7 @@ const thePoint = () =>
 const theRetry = () =>
   screen.getByRole('button', { name: tSaveStatus('retry') });
 const theLanguage = (language: string) =>
-  screen.getByRole('button', {
-    name: tAltText('editLanguage', { language }),
-  });
+  screen.getByRole('radio', { name: language });
 const theAltText = (language = ENGLISH) =>
   screen.getByRole('textbox', {
     name: tAltText('labelInLanguage', { language }),
@@ -370,8 +368,8 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       });
 
       it('is plain alt text, with no language choice', () => {
-        const languageChoice = screen.queryByRole('button', {
-          name: tAltText('editLanguage', { language: ENGLISH }),
+        const languageChoice = screen.queryByRole('radiogroup', {
+          name: tAltText('languages'),
         });
 
         expect(input).toHaveAccessibleDescription(tAltText('hint'));
@@ -415,19 +413,11 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
         dutch = theLanguage(DUTCH);
       });
 
-      it('shows the English text and says Dutch is not translated yet', () => {
+      it('shows the English text and marks only Dutch as not translated', () => {
         expect(theAltText()).toHaveValue(MOCK_MEDIA_ALT_TEXT);
-        expect(theLanguage(ENGLISH)).toBePressed();
-        expect(theLanguage(ENGLISH)).toHaveAccessibleDescription(
-          tAltText.markup('translated', {
-            language: ENGLISH,
-            text: MOCK_MEDIA_ALT_TEXT,
-            preview: (chunks: string) => chunks,
-          }),
-        );
-        expect(dutch).toHaveAccessibleDescription(
-          tAltText('notTranslated', { language: DUTCH }),
-        );
+        expect(theLanguage(ENGLISH)).toBeChecked();
+        expect(theLanguage(ENGLISH)).not.toHaveAccessibleDescription();
+        expect(dutch).toHaveAccessibleDescription(tAltText('notTranslated'));
       });
 
       describe('after choosing Dutch', () => {
@@ -435,10 +425,11 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
           await user.click(dutch);
         });
 
-        it('edits Dutch, keeping focus on its choice', () => {
+        it('edits Dutch, keeping focus on its choice and never marking it not translated', () => {
           expect(theAltText(DUTCH)).toHaveValue('');
-          expect(dutch).toBePressed();
+          expect(dutch).toBeChecked();
           expect(dutch).toHaveFocus();
+          expect(dutch).not.toHaveAccessibleDescription();
         });
 
         it('saves both languages once Dutch is filled', async () => {

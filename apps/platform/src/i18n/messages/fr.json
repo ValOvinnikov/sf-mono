@@ -3284,6 +3284,8 @@
       "title": "Médias",
       "description": "Des images à utiliser partout sur votre site.",
       "upload": "Importer",
+      "imagesTitle": "Images",
+      "imageCount": "{count, plural, one {# image} other {# images}}",
       "searchLabel": "Rechercher",
       "sortLabel": "Trier",
       "sorts": {
@@ -3306,7 +3308,6 @@
       "noMatches": "Aucune image ne correspond à « {search} ».",
       "updating": "Mise à jour des images…",
       "detailsLabel": "Détails de l’image",
-      "size": "Taille",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Importée",
@@ -3318,7 +3319,8 @@
         "value": "{used} sur {allowance}",
         "nearlyFull": "Presque plein.",
         "full": "Stockage plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
-        "seePlans": "Voir les offres"
+        "seePlans": "Voir les offres",
+        "allowance": "Votre offre comprend {size}."
       },
       "usedOn": "Utilisée sur",
       "notUsedYet": "Pas encore utilisée.",
@@ -3347,11 +3349,10 @@
       "label": "Texte alternatif",
       "labelInLanguage": "Texte alternatif · {language}",
       "hint": "Décrit l’image pour les personnes qui ne peuvent pas la voir. Copié dans chaque nouvelle utilisation.",
-      "notTranslated": "{language} : pas encore traduit",
-      "translated": "{language} : <preview>{text}</preview>",
+      "notTranslated": "Non traduit",
       "tooLong": "Le texte alternatif fait au plus 250 caractères.",
-      "editLanguage": "Modifier le texte alternatif en {language}",
-      "tooLongInLanguage": "Le texte alternatif en {language} fait au plus 250 caractères."
+      "tooLongInLanguage": "Le texte alternatif en {language} fait au plus 250 caractères.",
+      "languages": "Langue du texte alternatif"
     },
     "automaticRedirectNotice": "Créée quand une page publiée a changé d’adresse, pour que les anciens liens fonctionnent encore. Elle ne peut pas être modifiée.",
     "richText": {
