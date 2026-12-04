@@ -44,6 +44,7 @@ export const MEDIA_LIST_SEARCH_PARAM = {
 
 export const MEDIA_UPLOAD_INPUT_TEST_ID = 'media-upload-input';
 export const MEDIA_REPLACE_INPUT_TEST_ID = 'media-replace-input';
+export const MEDIA_REPLACE_STATUS_TEST_ID = 'media-replace-status';
 export const MEDIA_UPLOAD_PERCENT_MAX = 100;
 
 export const MEDIA_UPLOAD_PHASE = {

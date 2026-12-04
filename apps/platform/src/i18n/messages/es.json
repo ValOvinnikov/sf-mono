@@ -3319,6 +3319,8 @@
       "replace": "Reemplazar",
       "replaced": "Imagen reemplazada.",
       "replaceFailed": "No se pudo reemplazar la imagen. Inténtalo de nuevo.",
+      "replaceInProgress": "Se está subiendo un archivo nuevo.",
+      "uploadingStatus": "Subiendo…",
       "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
       "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },

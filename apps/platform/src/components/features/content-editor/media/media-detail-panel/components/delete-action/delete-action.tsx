@@ -41,6 +41,7 @@ export const DeleteAction = ({
   const settle = useRef<TMaybeUndefined<() => void>>(undefined);
 
   const describeDisabled = () => {
+    if (isReplacing) return t('replaceInProgress');
     if (!uses) return t('usesUnavailable');
     return hasLength(uses) ? t('inUse', { count: uses.length }) : undefined;
   };
@@ -69,10 +70,7 @@ export const DeleteAction = ({
 
   return (
     <ConfirmDialog onConfirm={onConfirm} onConfirmed={() => settle.current?.()}>
-      <ConfirmDialog.Trigger
-        disabledReason={describeDisabled()}
-        isDisabled={isReplacing}
-      >
+      <ConfirmDialog.Trigger disabledReason={describeDisabled()}>
         {tTrash('deleteButton')}
       </ConfirmDialog.Trigger>
       <ConfirmDialog.Content

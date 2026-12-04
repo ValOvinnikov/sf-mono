@@ -7,6 +7,7 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 
 export type TReplacedMediaAsset = Pick<
@@ -24,11 +25,8 @@ export type TMediaUploadAllowance = {
   replacedAsset?: TReplacedMediaAsset;
 };
 
-// A starter placeholder is served from the site's own path, so it has no stored file and counts no bytes.
-export const isStoredMediaFileUrl = (url: string): boolean => URL.canParse(url);
-
 const freedBytes = (replacedAsset?: TReplacedMediaAsset): number =>
-  replacedAsset && isStoredMediaFileUrl(replacedAsset.url)
+  replacedAsset && isStoredAssetFileUrl(replacedAsset.url)
     ? replacedAsset.sizeBytes
     : 0;
 

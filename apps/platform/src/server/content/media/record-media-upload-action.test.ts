@@ -464,6 +464,7 @@ describe(recordMediaUploadAction, () => {
 
     beforeEach(() => {
       ({ url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG));
+      replaced = mockContentAssetRow(MOCK_TENANT_ID);
     });
 
     it('swaps the image’s file and records no new image', async () => {
@@ -546,7 +547,6 @@ describe(recordMediaUploadAction, () => {
     });
 
     it('refuses and deletes the new file when the image goes meanwhile', async () => {
-      replaced = mockContentAssetRow(MOCK_TENANT_ID);
       getContentAssetMock.mockResolvedValue(replaced);
       replaceContentAssetFileMock.mockResolvedValue(undefined);
 

@@ -9,6 +9,7 @@ import { ERROR_CODE, type TErrorCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TContentAssetUpload } from '@shinefold/db/queries/content-assets/record-content-asset';
+import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 import type { TLogContext } from '@shinefold/insight';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
@@ -16,10 +17,7 @@ import { isUndefined } from '@shinefold/utils/primitives';
 import { after } from 'next/server';
 import { omit } from 'remeda';
 
-import {
-  isStoredMediaFileUrl,
-  type TMediaUploadAllowance,
-} from './media-upload-allowance';
+import type { TMediaUploadAllowance } from './media-upload-allowance';
 import { revalidateAssetUsers } from './revalidate-asset-users';
 
 export type TSavedMediaUpload = {
@@ -85,7 +83,7 @@ export const retireReplacedMediaFile = async (
 ): Promise<void> => {
   if (!replacedUrl) return;
 
-  if (isStoredMediaFileUrl(replacedUrl)) {
+  if (isStoredAssetFileUrl(replacedUrl)) {
     await deleteBlobBestEffort(replacedUrl, MEDIA_LOG.UPLOAD_DELETE_FAILED, {
       ...logContext,
       url: replacedUrl,

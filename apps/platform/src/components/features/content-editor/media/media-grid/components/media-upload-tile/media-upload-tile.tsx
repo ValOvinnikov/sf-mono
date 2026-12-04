@@ -1,15 +1,11 @@
 'use client';
 
+import { MediaUploadProgress } from '@platform/components/features/content-editor/media/media-upload-progress';
 import type { TMediaUploadItem } from '@platform/components/features/content-editor/media/use-media-upload-items';
 import { Button } from '@platform/components/shared/button';
 import { UpgradeLinkButton } from '@platform/components/shared/upgrade-link-button';
-import { UsageMeter } from '@platform/components/shared/usage-meter';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import {
-  MEDIA_UPLOAD_PERCENT_MAX,
-  MEDIA_UPLOAD_PHASE,
-} from '@platform/constants/media';
-import { METER_TONE } from '@platform/constants/meter';
+import { MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
 import { UPLOAD_REFUSAL } from '@platform/constants/upload';
 import { SIZE } from '@shinefold/config';
 import { isOneOf } from '@shinefold/utils/primitives';
@@ -45,26 +41,16 @@ export const MediaUploadTile = ({
   const { root, name, status, message, dismiss } = mediaUploadTileVariants({
     isProblem,
   });
-  const percent = Math.round(progress);
 
   return (
     <li className={root()}>
       <span className={name()}>{filename}</span>
       <span className={status()}>
-        {phase === MEDIA_UPLOAD_PHASE.UPLOADING && (
-          <>
-            <span className={message()}>{t('uploading', { percent })}</span>
-            <UsageMeter
-              value={percent}
-              max={MEDIA_UPLOAD_PERCENT_MAX}
-              aria={{ label: filename }}
-              tone={METER_TONE.BRAND}
-            />
-          </>
-        )}
-        {phase === MEDIA_UPLOAD_PHASE.PROCESSING && (
-          <span className={message()}>{t('processingUpload')}</span>
-        )}
+        <MediaUploadProgress
+          filename={filename}
+          phase={phase}
+          progress={progress}
+        />
         {isProblem && (
           <>
             <span className={message()}>

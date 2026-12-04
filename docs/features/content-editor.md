@@ -929,8 +929,11 @@ grid or the panel.
   button that opens the file chooser for one file and uploads it through
   `uploadMediaFile`, the grid upload's own per-file step, with the image's id
   as `replacedAssetId`. `MediaReplaceProvider` holds the state, so while it
-  runs `ReplaceStatus` shows "Uploading… {percent}%", then "Processing…", in
-  place of the focal-point control, and Replace and Delete are held. Success
+  runs `ReplaceStatus` shows `MediaUploadProgress` (the grid tile's own:
+  "Uploading… {percent}%" on a meter named after the image, then
+  "Processing…") above the focal-point control, which stays mounted but
+  inert; one always-mounted status region announces each phase once. Replace
+  is held, and Delete is held with "A new file is being uploaded." Success
   is a `toast.success` "Image replaced." and a refresh: the panel shows the
   new file, size and dimensions with the same alt text and focal point. A
   refusal, from the quick check (counting the old file's size as free) or
@@ -1021,8 +1024,9 @@ refused (with its catalogue line) or failed.
   is removed by the daily sweep.
 - **Replace** — the token route and the record action take an optional
   `replacedAssetId`. `resolveMediaUploadAllowance` loads that image and counts
-  the storage as if its stored file were gone (a starter placeholder's static
-  path counts nothing), and an image no longer live is refused as
+  the storage as if its stored file were gone (`isStoredAssetFileUrl`, the
+  rule storage totals use, so a starter placeholder's static path counts
+  nothing), and an image no longer live is refused as
   `UPLOAD_NOT_OURS`. The record action then writes the file through
   `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
   and focal point; deletes the old file with `deleteBlobBestEffort` unless it

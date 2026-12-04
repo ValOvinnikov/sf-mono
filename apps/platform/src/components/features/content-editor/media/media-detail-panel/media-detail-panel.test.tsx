@@ -1,5 +1,6 @@
 import { uploadMediaFile } from '@platform/components/features/content-editor/media/upload-media-file';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
@@ -10,6 +11,7 @@ import { FOCAL_POINT_CENTRE } from '@platform/constants/focal-point';
 import {
   MEDIA_ASSET_REFUSAL,
   MEDIA_REPLACE_INPUT_TEST_ID,
+  MEDIA_REPLACE_STATUS_TEST_ID,
   MEDIA_TRASH_REFUSAL,
 } from '@platform/constants/media';
 import { IMAGE_CONTENT_TYPE, UPLOAD_REFUSAL } from '@platform/constants/upload';
@@ -37,6 +39,7 @@ import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-siz
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
+import { MOCK_DOCUMENT_ASSET_MEDIA_TYPE } from '@shinefold/db/testing/content-assets/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { MediaDetailPanel } from './media-detail-panel';
@@ -302,6 +305,14 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       setup({ isArchived: true });
     });
 
+    it('offers no Replace or Delete', () => {
+      const replaceButton = screen.queryByRole('button', { name: REPLACE });
+      const deleteButton = screen.queryByRole('button', { name: DELETE });
+
+      expect(replaceButton).not.toBeInTheDocument();
+      expect(deleteButton).not.toBeInTheDocument();
+    });
+
     it('keeps the point where it is', async () => {
       thePoint().focus();
 
@@ -379,14 +390,6 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       expect(deleteButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
       expect(deleteButton).toHaveAccessibleDescription(t('usesUnavailable'));
       expect(dialog).not.toBeInTheDocument();
-    });
-
-    it('is not offered on an archived site', () => {
-      setup({ isArchived: true });
-
-      const deleteButton = screen.queryByRole('button', { name: DELETE });
-
-      expect(deleteButton).not.toBeInTheDocument();
     });
 
     describe('for an unused image', () => {
@@ -484,22 +487,36 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
         await chooseFile();
       });
 
-      it('shows its progress in place of the image', () => {
+      it('shows its progress on a meter named after the image', () => {
         const progress = screen.getByText(
           t('uploading', { percent: MOCK_REPLACE_PERCENT }),
         );
-        const point = screen.queryByRole('slider');
+        const meter = screen.getByRole('meter', { name: MOCK_IMAGE.filename });
 
         expect(progress).toBeVisible();
-        expect(point).not.toBeInTheDocument();
+        expect(meter).toBeVisible();
       });
 
-      it('holds Replace and Delete', () => {
+      it('announces the upload once, without its percent', () => {
+        const status = screen.getByTestId(MEDIA_REPLACE_STATUS_TEST_ID);
+
+        expect(status).toHaveRole(ARIA_ROLE.STATUS);
+        expect(status).toHaveTextContent(t('uploadingStatus'));
+      });
+
+      it('keeps the image in place', () => {
+        expect(thePoint()).toBeInTheDocument();
+      });
+
+      it('holds Replace, and Delete with the reason', () => {
         const replaceButton = screen.getByRole('button', { name: REPLACE });
         const deleteButton = screen.getByRole('button', { name: DELETE });
 
         expect(replaceButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
         expect(deleteButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+        expect(deleteButton).toHaveAccessibleDescription(
+          t('replaceInProgress'),
+        );
       });
 
       it('uploads it as the image’s new file', () => {
@@ -512,16 +529,16 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       });
     });
 
-    it('says it is processing once the file is up', async () => {
+    it('announces processing once the file is up', async () => {
       vi.mocked(uploadMediaFile).mockImplementation(({ onProcessing }) => {
         onProcessing();
         return new Promise(() => {});
       });
 
       await chooseFile();
-      const processing = screen.getByText(t('processingUpload'));
+      const status = screen.getByTestId(MEDIA_REPLACE_STATUS_TEST_ID);
 
-      expect(processing).toBeVisible();
+      expect(status).toHaveTextContent(t('processingUpload'));
     });
 
     it('says the image was replaced and shows the new file', async () => {
@@ -552,7 +569,7 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
     });
 
     it('refuses a file it cannot take before uploading it', async () => {
-      await chooseFile(MOCK_IMAGE.filename);
+      await chooseFile(MOCK_DOCUMENT_ASSET_MEDIA_TYPE);
       const alert = await screen.findByRole('alert');
 
       expect(alert).toHaveTextContent(tUploadErrors('mediaTypeUnsupported'));
@@ -570,13 +587,5 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       expect(toast).toBeVisible();
       expect(thePoint()).toBeVisible();
     });
-  });
-
-  it('offers no Replace on an archived site', () => {
-    setup({ isArchived: true });
-
-    const replaceButton = screen.queryByRole('button', { name: REPLACE });
-
-    expect(replaceButton).not.toBeInTheDocument();
   });
 });

@@ -25,7 +25,7 @@ export type TMediaReplaceState = Pick<
 
 export type TUseMediaReplaceOptions = {
   tenantId: string;
-  image: Pick<TMediaImageDetails, 'id' | 'sizeBytes'>;
+  image: Pick<TMediaImageDetails, 'id' | 'filename' | 'sizeBytes'>;
   uploadLimits: TMaybeUndefined<TMediaUploadLimits>;
 };
 
@@ -94,5 +94,5 @@ export const useMediaReplace = ({
     }
   };
 
-  return { state, isReplacing, replaceFile };
+  return { state, isReplacing, filename: image.filename, replaceFile };
 };
