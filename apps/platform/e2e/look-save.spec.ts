@@ -1,9 +1,10 @@
 import { expect } from '@playwright/test';
 
-import { openLookRow, saveLook } from './helpers/look';
+import { openLookRow } from './helpers/look';
 import { messages } from './helpers/messages';
 import { expectSiteToShow } from './helpers/public-site';
 import { qaScratchOwner, qaSiteUrl } from './helpers/qa-env';
+import { saveSettings } from './helpers/settings-form';
 import { openSidebarPage, test } from './helpers/test';
 import { startsWith } from './helpers/text-match';
 
@@ -26,7 +27,7 @@ test('a saved brand name reaches the site header', async ({
 
   try {
     await brandNameInput.fill(brandName);
-    await saveLook(page);
+    await saveSettings(page);
 
     await expectSiteToShow(context, qaSiteUrl(owner.domain), (site) =>
       expect(site.getByRole('banner')).toContainText(brandName),
@@ -34,7 +35,7 @@ test('a saved brand name reaches the site header', async ({
   } finally {
     if ((await brandNameInput.inputValue()) !== savedBrandName) {
       await brandNameInput.fill(savedBrandName);
-      await saveLook(page);
+      await saveSettings(page);
     }
   }
 });
