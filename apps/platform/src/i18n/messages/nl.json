@@ -4463,7 +4463,11 @@
       "fields": {
         "summary": {
           "label": "Inhoud",
-          "help": "Lezers zien precies dit. Schrijf het als lopende tekst en gebruik alleen een lijst waar het bericht iets opsomt."
+          "help": "Lezers zien precies dit. Schrijf het als lopende tekst en gebruik alleen een lijst waar het bericht iets opsomt.",
+          "problems": {
+            "MAX_WORDS": "Maximaal {limit} woorden.",
+            "MAX": "Maximaal {limit} alinea’s of lijstitems."
+          }
         },
         "generatedAt": {
           "label": "Gemaakt op"
@@ -6639,7 +6643,31 @@
     "publishing": "Publiceren",
     "organise": "Ordenen",
     "searchAndSharing": "Zoeken en delen",
-    "layout": "Opmaak"
+    "layout": "Opmaak",
+    "summary": {
+      "title": "Samenvatting",
+      "toReview": "Na te kijken",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "Bij de eerste publicatie wordt een samenvatting voor je geschreven.",
+        "WAITING_TO_GO_LIVE": "Er wordt een samenvatting geschreven zodra dit bericht live gaat.",
+        "TO_REVIEW": "Er is een samenvatting van dit bericht geschreven. Kijk hem na voordat lezers hem zien — publiceren keurt hem goed.",
+        "NO_SUMMARY": "Nog geen samenvatting."
+      },
+      "writing": "Samenvatting wordt geschreven…",
+      "wordCount": "{count, plural, one {# woord} other {# woorden}}",
+      "review": "Nakijken",
+      "edit": "Bewerken",
+      "writeYourself": "Zelf schrijven",
+      "allowance": "Nog {left} van {total} deze maand",
+      "dialog": {
+        "loading": "Samenvatting laden…",
+        "wordCount": "{count} van {max} woorden",
+        "save": "Samenvatting opslaan",
+        "cancel": "Annuleren",
+        "saved": "Samenvatting opgeslagen.",
+        "saveFailed": "De samenvatting kon niet worden opgeslagen. Probeer het opnieuw."
+      }
+    }
   },
   "contentLanguage": {
     "switcherLabel": "Taal: {language}",

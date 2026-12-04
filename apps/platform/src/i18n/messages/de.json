@@ -4463,7 +4463,11 @@
       "fields": {
         "summary": {
           "label": "Inhalt",
-          "help": "Leser sehen genau das. Schreibe Fließtext und nutze eine Liste nur, wo der Beitrag etwas aufzählt."
+          "help": "Leser sehen genau das. Schreibe Fließtext und nutze eine Liste nur, wo der Beitrag etwas aufzählt.",
+          "problems": {
+            "MAX_WORDS": "Höchstens {limit} Wörter.",
+            "MAX": "Höchstens {limit} Absätze oder Listenpunkte."
+          }
         },
         "generatedAt": {
           "label": "Erstellt am"
@@ -6639,7 +6643,31 @@
     "publishing": "Veröffentlichung",
     "organise": "Einordnen",
     "searchAndSharing": "Suche und Teilen",
-    "layout": "Layout"
+    "layout": "Layout",
+    "summary": {
+      "title": "Zusammenfassung",
+      "toReview": "Zu prüfen",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "Beim ersten Veröffentlichen wird eine Zusammenfassung für dich geschrieben.",
+        "WAITING_TO_GO_LIVE": "Eine Zusammenfassung wird geschrieben, sobald dieser Beitrag online geht.",
+        "TO_REVIEW": "Aus diesem Beitrag wurde eine Zusammenfassung geschrieben. Prüfe sie, bevor Leser sie sehen – mit dem Veröffentlichen gibst du sie frei.",
+        "NO_SUMMARY": "Noch keine Zusammenfassung."
+      },
+      "writing": "Zusammenfassung wird geschrieben…",
+      "wordCount": "{count, plural, one {# Wort} other {# Wörter}}",
+      "review": "Prüfen",
+      "edit": "Bearbeiten",
+      "writeYourself": "Selbst schreiben",
+      "allowance": "{left} von {total} diesen Monat übrig",
+      "dialog": {
+        "loading": "Zusammenfassung wird geladen…",
+        "wordCount": "{count} von {max} Wörtern",
+        "save": "Zusammenfassung speichern",
+        "cancel": "Abbrechen",
+        "saved": "Zusammenfassung gespeichert.",
+        "saveFailed": "Die Zusammenfassung konnte nicht gespeichert werden. Versuche es noch einmal."
+      }
+    }
   },
   "contentLanguage": {
     "switcherLabel": "Sprache: {language}",

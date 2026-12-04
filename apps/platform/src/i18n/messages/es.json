@@ -4463,7 +4463,11 @@
       "fields": {
         "summary": {
           "label": "Contenido",
-          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas."
+          "help": "Los lectores ven exactamente esto. Escríbelo en prosa y usa una lista solo donde la entrada enumere cosas.",
+          "problems": {
+            "MAX_WORDS": "Máximo {limit} palabras.",
+            "MAX": "Máximo {limit} párrafos o elementos de lista."
+          }
         },
         "generatedAt": {
           "label": "Generado el"
@@ -6639,7 +6643,31 @@
     "publishing": "Publicación",
     "organise": "Organizar",
     "searchAndSharing": "Búsqueda y compartir",
-    "layout": "Diseño"
+    "layout": "Diseño",
+    "summary": {
+      "title": "Resumen",
+      "toReview": "Por revisar",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "Se escribe un resumen para ti cuando publicas por primera vez.",
+        "WAITING_TO_GO_LIVE": "Se escribe un resumen cuando esta entrada se publica.",
+        "TO_REVIEW": "Se ha escrito un resumen a partir de esta entrada. Revísalo antes de que lo vean los lectores: al publicar, lo apruebas.",
+        "NO_SUMMARY": "Aún no hay resumen."
+      },
+      "writing": "Escribiendo un resumen…",
+      "wordCount": "{count, plural, one {# palabra} other {# palabras}}",
+      "review": "Revisar",
+      "edit": "Editar",
+      "writeYourself": "Escribirlo tú",
+      "allowance": "Quedan {left} de {total} este mes",
+      "dialog": {
+        "loading": "Cargando el resumen…",
+        "wordCount": "{count} de {max} palabras",
+        "save": "Guardar resumen",
+        "cancel": "Cancelar",
+        "saved": "Resumen guardado.",
+        "saveFailed": "No se ha podido guardar el resumen. Inténtalo de nuevo."
+      }
+    }
   },
   "contentLanguage": {
     "switcherLabel": "Idioma: {language}",
