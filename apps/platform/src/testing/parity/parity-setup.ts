@@ -18,6 +18,11 @@ vi.mock('@platform/server/team/cancel-team-invite-action');
 vi.mock('@platform/server/owner-access/check-owner-access-action');
 vi.mock('@platform/server/owner-access/resend-owner-invite-action');
 vi.mock('@platform/server/subscribers/remove-subscriber-action');
+vi.mock('@platform/server/signup-block/remove-blocked-identity-action');
+vi.mock('@platform/server/platform-admins/invite-admin-action');
+vi.mock('@platform/server/platform-admins/remove-admin-action');
+vi.mock('@platform/server/platform-admins/resend-admin-invite-action');
+vi.mock('@platform/server/platform-admins/cancel-admin-invite-action');
 vi.mock('next/navigation', async () =>
   (await import('@platform/testing/next-navigation-mock')).nextNavigationMock(),
 );

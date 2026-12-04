@@ -5,6 +5,7 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
+import { rowWithText } from '@platform/testing/parity/table-row';
 import { MOCK_MEMBER_EMAIL } from '@platform/testing/team/fixtures';
 import {
   MOCK_INVITEE_EMAIL,
@@ -43,14 +44,11 @@ const renderTeam = (device: TPreviewDevice) =>
     device,
   );
 
-const rowOf = (email: string) =>
-  page.getByRole('row').filter({ hasText: email });
-
 const cellOf = (email: string, text: string) =>
-  boxOf(rowOf(email).getByRole('cell').filter({ hasText: text }));
+  boxOf(rowWithText(email).getByRole('cell').filter({ hasText: text }));
 
 const boxOfText = (email: string, text: string) =>
-  boxOf(rowOf(email).getByText(text, { exact: true }));
+  boxOf(rowWithText(email).getByText(text, { exact: true }));
 
 const boxOfButton = (name: string) => boxOf(page.getByRole('button', { name }));
 

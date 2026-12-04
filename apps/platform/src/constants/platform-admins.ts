@@ -47,3 +47,17 @@ export const PLATFORM_ADMIN_LOG = {
   REMOVE_AUDIT_FAILED: 'platform_admin.remove_audit_failed',
   REMOVE_SESSIONS_FAILED: 'platform_admin.remove_sessions_failed',
 } as const;
+
+export const ADMINS_COLUMN = {
+  NAME: 'NAME',
+  EMAIL: 'EMAIL',
+  ROLE: 'ROLE',
+  GRANTED: 'GRANTED',
+} as const;
+
+export const ADMIN_INVITES_COLUMN = {
+  EMAIL: 'EMAIL',
+  ROLE: 'ROLE',
+  INVITED: 'INVITED',
+  STATUS: 'STATUS',
+} as const;
