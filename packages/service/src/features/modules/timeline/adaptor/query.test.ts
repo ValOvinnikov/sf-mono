@@ -10,7 +10,7 @@ import {
   MOCK_TIMELINE_MODULE_ID,
   mockRawTimelineItem,
   mockRawTimelineModule,
-} from '@shinefold/service/testing/modules/fixtures';
+} from '@shinefold/service/testing/modules/timeline/fixtures';
 import { evaluateModuleQuery } from '@shinefold/service/testing/shared/groq';
 import {
   mockLocalizedHeadingBlock,

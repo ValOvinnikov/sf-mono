@@ -9,10 +9,12 @@ import {
   MOCK_DUTCH_MODULE_HEADING,
   MOCK_ENGLISH_MODULE_HEADING,
   MOCK_MODULE_ID,
-  MOCK_POST_LIST_PAGE_SIZE,
   mockModuleDocument,
 } from '@shinefold/service/testing/modules/fixtures';
-import { mockRawPostListModule } from '@shinefold/service/testing/modules/post-list/fixtures';
+import {
+  mockRawPostListModule,
+  MOCK_POST_LIST_PAGE_SIZE,
+} from '@shinefold/service/testing/modules/post-list/fixtures';
 import { evaluateModuleQuery } from '@shinefold/service/testing/shared/groq';
 import { mockParagraphBlocks } from '@shinefold/service/testing/shared/localized';
 
