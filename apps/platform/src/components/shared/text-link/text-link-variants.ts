@@ -14,4 +14,12 @@ export const textLinkVariants = tv({
     TEXT_LINK_COLOUR_CLASSES,
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
+  variants: {
+    hasPhoneTapArea: {
+      true: [
+        'max-md:relative',
+        "max-md:before:absolute max-md:before:inset-x-0 max-md:before:top-1/2 max-md:before:h-11 max-md:before:-translate-y-1/2 max-md:before:content-['']",
+      ],
+    },
+  },
 });
