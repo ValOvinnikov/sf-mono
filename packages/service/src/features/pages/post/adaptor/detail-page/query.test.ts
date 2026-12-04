@@ -77,18 +77,19 @@ describe('postPageQuery', () => {
     expect(() => postPageQuery.parse(raw)).not.toThrow();
   });
 
-  it('parses a draft that has never been published and has no SEO', () => {
-    const raw = mockRawPostDetail({ publishedAt: null, seo: null });
+  it('parses a draft with only a title: unpublished, no SEO, author or content', () => {
+    const raw = mockRawPostDetail({
+      publishedAt: null,
+      seo: null,
+      author: null,
+      body: null,
+    });
 
     expect(() => postPageQuery.parse(raw)).not.toThrow();
   });
 
-  it.each([
-    ['heading block', { headingBlock: null }],
-    ['an author', { author: null }],
-    ['any content', { body: null }],
-  ])('throws when a post has no %s', (_, unset) => {
-    const raw = { ...mockRawPostDetail(), ...unset };
+  it('throws when a post has no heading block', () => {
+    const raw = { ...mockRawPostDetail(), headingBlock: null };
 
     expect(() => postPageQuery.parse(raw)).toThrow();
   });

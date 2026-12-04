@@ -20,6 +20,7 @@ import {
 import { mockSanityImage } from '@web/testing/modules/hero/fixtures';
 import {
   MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_AUTHOR,
   MOCK_POST_DETAIL_AUTHOR_IMAGE,
   MOCK_POST_SUMMARY_ITEMS,
   MOCK_POST_SUMMARY_PARAGRAPH,
@@ -104,7 +105,8 @@ const READING_TIME_TEXT = `${MOCK_POST_DETAIL.readingTimeMinutes} min read`;
 const HEADER_TEST_ID = 'post-article-header';
 const ARTICLE_BODY_TEST_ID = 'article-body-focus-target';
 
-const { author, topic } = MOCK_POST;
+const { topic } = MOCK_POST;
+const author = MOCK_POST_DETAIL_AUTHOR;
 const { saveAriaLabel } = SITE_MESSAGES.bookmarkButton;
 const { label: contentsLabel } = SITE_MESSAGES.contentsRail;
 const shareButtonName = SITE_MESSAGES.postShare.shareAriaLabel.replace(
@@ -205,6 +207,23 @@ describe(`<${PostArticle.name}/>`, () => {
     const authorLink = screen.getByRole('link', { name: author.name });
 
     expect(authorLink).toHaveAttribute('href', MOCK_AUTHOR_PROFILE_URL);
+  });
+
+  it('renders a post with no author and no body, leaving out the byline', async () => {
+    getPostMock.mockResolvedValueOnce(
+      okResult({ ...MOCK_POST, author: undefined, body: [] }),
+    );
+
+    await setup();
+
+    const titleHeading = screen.getByRole('heading', {
+      level: 1,
+      name: MOCK_POST_DETAIL.title,
+    });
+    const authorText = screen.queryByText(author.name);
+
+    expect(titleHeading).toBeVisible();
+    expect(authorText).not.toBeInTheDocument();
   });
 
   it('renders the hero image with its own alt text', async () => {
