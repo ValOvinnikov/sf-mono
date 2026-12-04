@@ -2,10 +2,10 @@ import { formedMemberType } from '@platform/utils/content-field-at/formed-member
 import { getNestedFields } from '@platform/utils/content-field-kind/content-field-kind';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import { isMemberSegment } from '@platform/utils/content-path/content-path';
+import { findMember } from '@platform/utils/find-member/find-member';
 import { FIELD_KIND } from '@shinefold/config/constants';
 import {
   findMemberField,
-  readMembers,
   readObject,
   type TContentPath,
   type TNamedField,
@@ -20,6 +20,7 @@ export type TContentFieldAt = {
   field: TNamedField;
   copyKey: string;
   steps: readonly TContentValueStep[];
+  blockType?: string;
 };
 
 type TWalk = {
@@ -27,9 +28,6 @@ type TWalk = {
   steps: readonly TContentValueStep[];
   value: unknown;
 };
-
-export const findMember = (value: unknown, key: string): unknown =>
-  readMembers(value).find((member) => readObject(member)._key === key);
 
 const walkFields = (
   walk: TWalk & { fields: readonly TNamedField[] },
@@ -76,19 +74,19 @@ const walkRichTextMember = (
 ): TContentFieldAt => {
   const { field, copyKey, steps, value: member } = walk;
   const type = formedMemberType(member);
-  const inner =
-    type &&
-    walkFields(
-      {
-        fields: type.fields,
-        copyKey: type.name,
-        steps: memberSteps,
-        value: member,
-      },
-      rest,
-    );
+  const fields = type?.fields ?? [];
+  const blockType = type?.name;
+  const inner = walkFields(
+    {
+      fields,
+      copyKey: blockType ?? copyKey,
+      steps: memberSteps,
+      value: member,
+    },
+    rest,
+  );
 
-  return inner ?? { field, copyKey, steps };
+  return inner ? { ...inner, blockType } : { field, copyKey, steps };
 };
 
 const walkMember = (

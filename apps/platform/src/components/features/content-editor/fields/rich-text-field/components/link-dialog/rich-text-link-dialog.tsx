@@ -74,7 +74,8 @@ export const RichTextLinkDialog = ({
       isOpen={true}
       onOpenChange={(isOpen) => !isOpen && finish(returnToText)}
       isPending={isPending}
-      heading={{ title: t(annotation ? 'editTitle' : 'addTitle') }}
+      heading={{ title: t('link'), closeLabel: t('close') }}
+      popup={{ isPhoneSheet: true }}
       footer={
         <RichTextLinkDialogFooter
           onRemove={annotation && (() => finish(removeLink))}

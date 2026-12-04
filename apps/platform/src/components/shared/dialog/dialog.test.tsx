@@ -11,6 +11,7 @@ faker.seed(5995);
 const MOCK_TITLE = faker.lorem.sentence();
 const MOCK_BODY = faker.lorem.sentence();
 const MOCK_FOOTER_LABEL = faker.lorem.words(2);
+const MOCK_CLOSE_LABEL = faker.lorem.words(3);
 
 const onOpenChangeMock = vi.fn();
 
@@ -30,18 +31,30 @@ describe(`<${Dialog.name}/>`, () => {
     onOpenChangeMock.mockReset();
   });
 
-  it('shows the title, body and footer in a named dialog', () => {
-    setup();
-
-    const dialog = screen.getByRole('dialog', { name: MOCK_TITLE });
-    const body = screen.getByText(MOCK_BODY);
-    const footerButton = screen.getByRole('button', {
-      name: MOCK_FOOTER_LABEL,
+  describe('without a close label', () => {
+    beforeEach(() => {
+      setup();
     });
 
-    expect(dialog).toBeVisible();
-    expect(body).toBeVisible();
-    expect(footerButton).toBeVisible();
+    it('shows the title, body and footer in a named dialog', () => {
+      const dialog = screen.getByRole('dialog', { name: MOCK_TITLE });
+      const body = screen.getByText(MOCK_BODY);
+      const footerButton = screen.getByRole('button', {
+        name: MOCK_FOOTER_LABEL,
+      });
+
+      expect(dialog).toBeVisible();
+      expect(body).toBeVisible();
+      expect(footerButton).toBeVisible();
+    });
+
+    it('offers no close button', () => {
+      const closeButton = screen.queryByRole('button', {
+        name: MOCK_CLOSE_LABEL,
+      });
+
+      expect(closeButton).not.toBeInTheDocument();
+    });
   });
 
   it('is described by its description', () => {
@@ -57,6 +70,22 @@ describe(`<${Dialog.name}/>`, () => {
     const field = screen.getByRole('textbox', { name: MOCK_BODY });
 
     await vi.waitFor(() => expect(field).toHaveFocus());
+  });
+
+  describe('with a close label', () => {
+    beforeEach(() => {
+      setup({ heading: { title: MOCK_TITLE, closeLabel: MOCK_CLOSE_LABEL } });
+    });
+
+    it('asks to close from its close button', async () => {
+      const closeButton = screen.getByRole('button', {
+        name: MOCK_CLOSE_LABEL,
+      });
+
+      await user.click(closeButton);
+
+      expect(onOpenChangeMock).toHaveBeenCalledWith(false);
+    });
   });
 
   it('renders nothing while closed', () => {

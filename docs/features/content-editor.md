@@ -866,7 +866,8 @@ publishes a document together with others can pass its own.
   a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
-  {field}" over its message on `platform-bad-weak`, with "Back to editing".
+  {field}" (a problem inside an article block names the block, "Aside ·
+  Kind") over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
 - A problem in one language's value (`[…, { _key }, 'value']` on a
@@ -1142,10 +1143,17 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   be written. Article and expandable-section text set at reading width
   (`max-w-prose`), body `text-platform-16` with relaxed leading, H2/H3/H4 at
   `text-platform-20`/`16`/`15` semibold, quotes indented behind a
-  `platform-line` rule, with the toolbar sticky under the top bar. Heading text is one line
+  `platform-line` rule, with the toolbar sticky under the top bar and below
+  any sticky view tabs (the post's Post/Details tabs publish their height as
+  `--platform-sticky-view-tabs`). Lists show their bullets and numbers. In
+  the toolbar the arrow keys move between controls, Home and End jump to the
+  first and last, and Escape returns to the text at its selection. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
-  height, its highlight on `platform-brand-weak`; the others use the full
-  shell. Emptying a text stores an empty list. On an archived site the text
+  height, its highlight on `platform-brand-weak`; pasting into it takes the
+  plain text and joins its lines with a space (`one-line-paste-behaviors.ts`).
+  The others use the full shell. The editor mounts once the page has
+  hydrated, because `@portabletext/editor` reads its store without a server
+  snapshot. Emptying a text stores an empty list. On an archived site the text
   is read-only with no toolbar.
 - Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
   between its paragraphs. Each entry names its `_type`, icon, catalogue
@@ -1266,8 +1274,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
   to link", until text is selected or the caret is in a link; clicking linked
-  text opens the same dialog. The dialog ("Add a link" / "Edit link", a bottom
-  sheet below `md`) offers Page or post, Saved link and Web address in a
+  text opens the same dialog. The dialog ("Link", with a Close button by its
+  title, and a bottom sheet below `md`: the shared `Dialog`'s
+  `popup.isPhoneSheet`) offers Page or post, Saved link and Web address in a
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
   Saved link lists the site's published `link` documents

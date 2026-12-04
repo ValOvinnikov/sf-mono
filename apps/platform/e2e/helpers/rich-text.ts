@@ -43,11 +43,8 @@ export const selectPhraseOnCaretLine = async (
 export const pressToolbarToggle = (page: Page, key: 'bold' | 'bulletList') =>
   toolbarButton(page, tToolbar(key)).click();
 
-const addLinkDialog = (page: Page) =>
-  page.getByRole('dialog', { name: tLink('addTitle') });
-
-const editLinkDialog = (page: Page) =>
-  page.getByRole('dialog', { name: tLink('editTitle') });
+const linkDialog = (page: Page) =>
+  page.getByRole('dialog', { name: tLink('link') });
 
 const chooseTarget = (dialog: Locator, target: TRichTextLinkTarget) =>
   dialog
@@ -79,7 +76,7 @@ const hasSavedLinkTitled = async (dialog: Locator, title: string) => {
 
 export const linkToFirstPage = async (page: Page): Promise<TChosenPageLink> => {
   await toolbarButton(page, tLink('link')).click();
-  const dialog = addLinkDialog(page);
+  const dialog = linkDialog(page);
   const search = dialog.getByRole('combobox', { name: tLink('findPage') });
   await dialog.getByRole('option').first().click();
   await expect(search).not.toHaveValue('');
@@ -97,7 +94,7 @@ const newTabCheckbox = (dialog: Locator) =>
 
 export const linkToWebAddressInNewTab = async (page: Page, url: string) => {
   await toolbarButton(page, tLink('link')).click();
-  const dialog = addLinkDialog(page);
+  const dialog = linkDialog(page);
   await chooseTarget(dialog, RICH_TEXT_LINK_TARGET.ADDRESS);
   await addressField(dialog).fill(url);
   await newTabCheckbox(dialog).check();
@@ -115,7 +112,7 @@ const cancelLink = async (dialog: Locator) => {
 const reopenOnWebAddress = (page: Page, field: Locator) =>
   expect(async () => {
     await linkedText(field).click();
-    const dialog = editLinkDialog(page);
+    const dialog = linkDialog(page);
     await expect(dialog).toBeVisible();
     const isOnWebAddress = await addressField(dialog).isVisible();
     if (!isOnWebAddress) await cancelLink(dialog);
@@ -128,7 +125,7 @@ export const expectWebAddressLinkKept = async (
   url: string,
 ) => {
   await reopenOnWebAddress(page, field);
-  const dialog = editLinkDialog(page);
+  const dialog = linkDialog(page);
   await expect(addressField(dialog)).toHaveValue(url);
   await expect(newTabCheckbox(dialog)).toBeChecked();
   await cancelLink(dialog);

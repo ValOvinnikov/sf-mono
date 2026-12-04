@@ -66,6 +66,7 @@ describe(contentFieldAt, () => {
     const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
 
     expect(at?.field.name).toBe(POST_FIELD.CONTENT);
+    expect(at?.blockType).toBeUndefined();
     expect(at?.steps).toEqual([
       { name: POST_FIELD.CONTENT, containerType: undefined },
     ]);
@@ -80,6 +81,7 @@ describe(contentFieldAt, () => {
     const at = contentFieldAt(POST_ROOT, MOCK_ASIDE_PATH, MOCK_POST);
 
     expect(at?.copyKey).toBe('aside.fields.kind');
+    expect(at?.blockType).toBe(PORTABLE_TEXT_BLOCK_TYPE.ASIDE);
     expect(at?.steps).toEqual([
       { name: POST_FIELD.CONTENT, containerType: undefined },
       { memberKey: MOCK_MEMBER_KEY },

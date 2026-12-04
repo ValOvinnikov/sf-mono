@@ -44,6 +44,7 @@ export const viewTabsVariants = tv({
         root: [
           'sticky top-platform-topbar z-21',
           '[html:has(&)]:scroll-pt-[calc(var(--platform-topbar)+var(--platform-view-tabs))]!',
+          '[html:has(&)]:[--platform-sticky-view-tabs:var(--platform-view-tabs)]',
         ],
       },
     },

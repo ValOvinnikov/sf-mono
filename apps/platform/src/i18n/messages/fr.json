@@ -3367,9 +3367,8 @@
     "richText": {
       "link": {
         "link": "Lien",
+        "close": "Fermer",
         "selectText": "Sélectionnez le texte à lier",
-        "addTitle": "Ajouter un lien",
-        "editTitle": "Modifier le lien",
         "linkTo": "Lier à",
         "targets": {
           "PAGE": "Page ou article",

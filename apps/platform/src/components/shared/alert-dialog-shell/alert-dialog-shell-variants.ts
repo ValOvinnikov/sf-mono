@@ -10,6 +10,7 @@ export const alertDialogShellVariants = tv({
       'data-[starting-style]:opacity-0 data-[ending-style]:opacity-0',
       'transition-opacity duration-base ease-smooth',
     ],
+    header: ['flex items-start justify-between gap-2'],
     description: ['text-platform-13 text-platform-muted'],
     body: ['contents'],
     actions: [
@@ -22,6 +23,14 @@ export const alertDialogShellVariants = tv({
       true: {
         popup: ['top-4 overflow-y-hidden', 'md:max-h-[80dvh] md:max-w-3xl'],
         body: ['block min-h-0 flex-1 overflow-y-auto'],
+      },
+    },
+    isPhoneSheet: {
+      true: {
+        popup: [
+          'max-md:right-0 max-md:bottom-0 max-md:left-0 max-md:max-h-[85dvh]',
+          'max-md:rounded-b-none max-md:rounded-t-platform-12 max-md:border-x-0 max-md:border-b-0 max-md:pb-safe-6',
+        ],
       },
     },
   },
