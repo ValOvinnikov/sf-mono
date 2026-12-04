@@ -15,6 +15,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { MODULE_PACK } from '@shinefold/config/constants';
 import { TITLE_FIELD } from '@shinefold/config/content-model';
@@ -28,6 +29,13 @@ vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./kind-template');
 vi.mock('@shinefold/db');
+vi.mock(
+  import('@platform/utils/content-permissions/content-permissions'),
+  async (importOriginal) => {
+    const actual = await importOriginal();
+    return { canTakeContentAction: vi.fn(actual.canTakeContentAction) };
+  },
+);
 
 const moduleFaker = createMockFaker(84821);
 const MOCK_PAGE_TITLE = moduleFaker.lorem.words(2);
@@ -77,6 +85,17 @@ describe(createModuleAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: MODULE_PICKER_REFUSAL.NOT_FOUND,
     });
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
+  it('refuses a viewer the permission turns away, before reading the plan', async () => {
+    vi.mocked(canTakeContentAction).mockReturnValueOnce(false);
+
+    await expect(createModule(MOCK_CTA_MODULE_TYPE)).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: MODULE_PICKER_REFUSAL.OWNER_ONLY,
+    });
+    expect(buildContentModelContext).not.toHaveBeenCalled();
     expect(saveDraft).not.toHaveBeenCalled();
   });
 

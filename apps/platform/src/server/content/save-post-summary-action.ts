@@ -4,10 +4,12 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
   type TContentDocumentRefusal,
 } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { POST_SUMMARY_LOG } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { toRuleMessageValues } from '@platform/utils/content-model-copy/content-model-copy';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { invalidOutcome } from '@platform/utils/invalid-outcome/invalid-outcome';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
@@ -16,7 +18,7 @@ import { postSummarySchema } from '@platform/utils/post-summary-schema/post-summ
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
-import type { TContentRule } from '@shinefold/config/constants';
+import { POST_PAGE_TYPE, type TContentRule } from '@shinefold/config/constants';
 import { POST_TAKEAWAYS_SUMMARY_FIELD } from '@shinefold/config/content-model';
 import type { TPostSummary } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
@@ -59,9 +61,12 @@ export const savePostSummaryAction = async (
   });
   if (!parsed.success) return invalidOutcome();
 
-  const { tenant } = await requireContentEditor(parsed.data.tenantId);
+  const { tenant, viewer } = await requireContentEditor(parsed.data.tenantId);
   if (tenant.isArchived) {
     return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.ARCHIVED);
+  }
+  if (!canTakeContentAction(viewer, POST_PAGE_TYPE, CONTENT_ACTION.EDIT)) {
+    return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY);
   }
 
   const { summary } = parsed.data;

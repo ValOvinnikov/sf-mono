@@ -40,6 +40,12 @@ export const MEDIA_BOARD_PARITY_NAME = {
 
 export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
 
+export const PAGE_EDITOR_BOARD_PARITY_NAME = {
+  MISSING_TRANSLATION_NOTE: 'missing-translation-note',
+} as const;
+
+export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
+
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
 
 export const PARITY_BOARD_PATH = {

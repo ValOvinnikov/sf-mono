@@ -4,12 +4,14 @@ import {
   LOCALE_ISO_CODES,
   PERSON_TYPE,
   POST_PAGE_TYPE,
+  type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import { SLUG_FIELD } from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
+import { entries } from 'remeda';
 
 const contentEditorFaker = createMockFaker(8412);
 
@@ -23,6 +25,7 @@ export const MOCK_LINK_LABEL = contentEditorFaker.lorem.words(3);
 export const MOCK_LINK_URL = contentEditorFaker.internet.url();
 export const MOCK_PERSON_NAME = contentEditorFaker.person.fullName();
 export const MOCK_LINK_TYPE_NAME = 'link';
+export const MOCK_LINK_LABEL_FIELD = 'label';
 export const MOCK_ARCHIVED_NOTICE_ID = contentEditorFaker.string.alpha(8);
 export const MOCK_SOCIAL_LINKS = 'socialLinks';
 export const MOCK_SOCIAL_LINKS_PATH = [MOCK_SOCIAL_LINKS];
@@ -43,14 +46,20 @@ export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {
   canLinkPlatformPlans: false,
 };
 
-export const mockLocalizedString = (value: string) => [
-  {
-    _key: LOCALE_ISO_CODES.EN,
-    _type: 'internationalizedArrayStringValue',
-    language: LOCALE_ISO_CODES.EN,
+export const MOCK_LOCALIZED_STRING_TYPE = 'internationalizedArrayStringValue';
+
+export const mockLocalizedValue = (
+  valuesByLanguage: Partial<Record<TLocaleIsoCode, unknown>>,
+) =>
+  entries(valuesByLanguage).map(([language, value]) => ({
+    _key: language,
+    _type: MOCK_LOCALIZED_STRING_TYPE,
+    language,
     value,
-  },
-];
+  }));
+
+export const mockLocalizedString = (value: string) =>
+  mockLocalizedValue({ [LOCALE_ISO_CODES.EN]: value });
 
 export const mockLinkDocument = (
   overrides: Partial<TContentDocument> = {},
@@ -58,7 +67,7 @@ export const mockLinkDocument = (
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: MOCK_LINK_TYPE_NAME,
   title: MOCK_LINK_TITLE,
-  label: mockLocalizedString(MOCK_LINK_LABEL),
+  [MOCK_LINK_LABEL_FIELD]: mockLocalizedString(MOCK_LINK_LABEL),
   linkType: LINK_TYPE.INTERNAL,
   ...overrides,
 });

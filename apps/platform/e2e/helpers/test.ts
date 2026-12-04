@@ -21,7 +21,7 @@ export const HOME_PATH = '/';
 
 const { pageMetadata: PAGE_METADATA, ownerHomePage: OWNER_HOME } = messages;
 
-type TQaFixtures = {
+export type TQaFixtures = {
   passVercelProtection: void;
   signIn: (sessionToken: string) => Promise<void>;
   openOwnerDashboard: (owner: TQaOwner) => Promise<void>;

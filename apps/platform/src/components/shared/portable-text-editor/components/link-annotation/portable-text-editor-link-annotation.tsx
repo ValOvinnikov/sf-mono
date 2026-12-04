@@ -1,5 +1,6 @@
 import type { AnnotationRenderProps } from '@portabletext/editor';
-import { sanitizeHref } from '@shinefold/email/html';
+import { isString } from '@shinefold/utils/primitives';
+import { sanitizeHref } from '@shinefold/utils/sanitize-href';
 
 import { portableTextEditorLinkAnnotationVariants } from './portable-text-editor-link-annotation-variants';
 
@@ -8,7 +9,7 @@ export const PortableTextEditorLinkAnnotation = ({
   children,
 }: AnnotationRenderProps) => {
   const { href } = annotation;
-  const safeHref = sanitizeHref(typeof href === 'string' ? href : '');
+  const safeHref = sanitizeHref(isString(href) ? href : '');
 
   return (
     <a

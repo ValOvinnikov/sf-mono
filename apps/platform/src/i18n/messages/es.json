@@ -3163,6 +3163,7 @@
       "topics": {
         "name": "Temas",
         "description": "Agrupa las entradas por tema.",
+        "count": "{count, plural, one {# tema} other {# temas}}",
         "newAction": "Nuevo tema",
         "empty": "Aún no hay temas.",
         "noMatches": "Ningún tema coincide con «{search}».",
@@ -3171,6 +3172,7 @@
       "tags": {
         "name": "Etiquetas",
         "description": "Etiqueta las entradas con palabras clave.",
+        "count": "{count, plural, one {# etiqueta} other {# etiquetas}}",
         "newAction": "Nueva etiqueta",
         "empty": "Aún no hay etiquetas.",
         "noMatches": "Ninguna etiqueta coincide con «{search}».",
@@ -3179,6 +3181,7 @@
       "people": {
         "name": "Personas",
         "description": "Autores y miembros del equipo.",
+        "count": "{count, plural, one {# persona} other {# personas}}",
         "newAction": "Nueva persona",
         "empty": "Aún no hay personas.",
         "noMatches": "Ninguna persona coincide con «{search}».",
@@ -3187,6 +3190,7 @@
       "reusable-blocks": {
         "name": "Bloques reutilizables",
         "description": "Preguntas frecuentes, testimonios y funciones que usan los módulos.",
+        "count": "{count, plural, one {# bloque} other {# bloques}}",
         "newAction": "Nuevo bloque",
         "empty": "Aún no hay bloques reutilizables.",
         "noMatches": "Ningún bloque coincide con «{search}».",
@@ -3195,6 +3199,7 @@
       "links": {
         "name": "Enlaces",
         "description": "Enlaces guardados que se usan en menús y botones.",
+        "count": "{count, plural, one {# enlace} other {# enlaces}}",
         "newAction": "Nuevo enlace",
         "empty": "Aún no hay enlaces.",
         "noMatches": "Ningún enlace coincide con «{search}».",
@@ -3203,6 +3208,7 @@
       "redirects": {
         "name": "Redirecciones",
         "description": "Direcciones antiguas y adónde envían a los lectores.",
+        "count": "{count, plural, one {# redirección} other {# redirecciones}}",
         "newAction": "Nueva redirección",
         "empty": "Aún no hay redirecciones.",
         "noMatches": "Ninguna redirección coincide con «{search}».",
@@ -3214,7 +3220,8 @@
       },
       "trash": {
         "name": "Papelera",
-        "description": "Elementos eliminados, se conservan 30 días."
+        "description": "Elementos eliminados, se conservan 30 días.",
+        "count": "{count, plural, one {# elemento} other {# elementos}}"
       }
     },
     "untitled": "{typeName, select, page_post {Entrada sin título} other {{type} sin título}}",
@@ -3556,7 +3563,8 @@
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
-      "PERMANENT": "Siempre forma parte de tu sitio, así que no se puede copiar ni añadir."
+      "PERMANENT": "Siempre forma parte de tu sitio, así que no se puede copiar ni añadir.",
+      "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto."
     },
     "kinds": {
       "block_faq": "Pregunta frecuente",
@@ -3665,6 +3673,11 @@
       "loadFailed": "No se pudo cargar la lista. Ciérrala e inténtalo de nuevo.",
       "deleted": "El elemento enlazado ({type}) se eliminó",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language}: <link>aún sin traducir</link>",
+      "missingInLinkLabel": "{language}: aún sin traducir, {field}",
+      "fallback": "Aún sin traducir. Los lectores ven el texto en {defaultLanguage}: <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3707,7 +3720,8 @@
     "refusal": {
       "NOT_FOUND": "Esta sección no se puede añadir aquí. Recarga la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
-      "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo."
+      "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo.",
+      "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto."
     }
   },
   "pageEditor": {
@@ -6971,7 +6985,8 @@
     "keptTitle": "{language} no está publicado en su plan",
     "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya.",
     "untranslatedDestination": "Sin traducir al {language}. Los lectores en {language} llegan a la página en {defaultLanguage}.",
-    "unpublishedDestination": "La versión en {language} aún no está publicada. Los lectores en {language} llegan a la página en {defaultLanguage}."
+    "unpublishedDestination": "La versión en {language} aún no está publicada. Los lectores en {language} llegan a la página en {defaultLanguage}.",
+    "fieldsNotTranslated": "{count, plural, one {# campo sin traducir} other {# campos sin traducir}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

@@ -10,3 +10,9 @@ export const contentSectionDescription = (
   t: TLooseTranslator,
   section: TContentSection,
 ) => t(`sections.${section}.description`);
+
+export const contentSectionCount = (
+  t: TLooseTranslator,
+  section: TContentSection,
+  count: number,
+) => t(`sections.${section}.count`, { count });

@@ -1,10 +1,12 @@
 import 'server-only';
 
 import type { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import type { TContentAction } from '@platform/constants/content-permissions';
 import {
   CONTENT_REVERT_REFUSAL,
   type TDocumentInUseAction,
 } from '@platform/constants/content-revert';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -39,6 +41,7 @@ type TContentRevertRun = {
   documentId: string;
   input: TContentRevisionInput;
   failureEvent: TValueOf<typeof CONTENT_EDITOR_LOG>;
+  action: TContentAction;
   canRevert: (type: string) => boolean;
   inUseAction?: TDocumentInUseAction;
   revert: (
@@ -54,6 +57,7 @@ export const runContentRevert = async ({
   documentId,
   input,
   failureEvent,
+  action,
   canRevert,
   inUseAction,
   revert,
@@ -62,7 +66,7 @@ export const runContentRevert = async ({
   if (!access.isAdmitted) return refusedOutcome(access.reason);
 
   const {
-    context: { tenant, membership },
+    context: { tenant, membership, viewer },
     section: admittedSection,
     revision,
   } = access;
@@ -76,6 +80,9 @@ export const runContentRevert = async ({
     if (!entry) return refusedOutcome(CONTENT_REVERT_REFUSAL.NOT_FOUND);
     if (!canRevert(entry.document._type)) {
       return refusedOutcome(CONTENT_REVERT_REFUSAL.ALWAYS_PUBLISHED);
+    }
+    if (!canTakeContentAction(viewer, entry.document._type, action)) {
+      return refusedOutcome(CONTENT_REVERT_REFUSAL.OWNER_ONLY);
     }
 
     const places = inUseAction

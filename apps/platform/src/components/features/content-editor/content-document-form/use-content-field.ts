@@ -12,7 +12,11 @@ import { contentFieldLock } from '@platform/utils/content-field-lock/content-fie
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { readContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import { writeLocalizedFieldValue } from '@platform/utils/localized-field-value/localized-field-value';
-import { FIELD_KIND } from '@shinefold/config/constants';
+import {
+  FIELD_KIND,
+  LOCALE_BCP47_TAGS,
+  type TLocaleBcp47Tag,
+} from '@shinefold/config/constants';
 import {
   findContentType,
   isFieldHidden,
@@ -39,6 +43,7 @@ export type TContentFieldState = {
   kind: TContentFieldKind;
   valueField: TField;
   value: unknown;
+  lang: TMaybeUndefined<TLocaleBcp47Tag>;
   setValue: (value: unknown) => void;
   isHidden: boolean;
   isReadOnly: boolean;
@@ -75,6 +80,7 @@ export const useContentField = (
     value: isLocalized
       ? readLocalizedValue(storedValue, language)
       : storedValue,
+    lang: isLocalized ? LOCALE_BCP47_TAGS[language] : undefined,
     setValue: (value) =>
       form.setFieldValue(
         steps,
