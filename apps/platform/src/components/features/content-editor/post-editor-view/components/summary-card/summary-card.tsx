@@ -62,7 +62,9 @@ export const SummaryCard = ({ summary, isArchived }: TSummaryCardProps) => {
           supportingText={note()}
           actions={
             state === POST_SUMMARY_STATE.TO_REVIEW && (
-              <StatusBadge tone={BADGE_TONE.WARN}>{t('toReview')}</StatusBadge>
+              <StatusBadge tone={BADGE_TONE.WARN}>
+                {t('notPublished')}
+              </StatusBadge>
             )
           }
         />

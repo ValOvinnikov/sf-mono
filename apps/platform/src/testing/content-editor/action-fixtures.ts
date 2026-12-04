@@ -3,7 +3,7 @@ import type { TRevertContent } from '@platform/server/content/revert-content-res
 import type {
   TSaveContentDraft,
   TSaveContentDraftResult,
-} from '@platform/server/content/save-content-draft-result';
+} from '@platform/server/content/save-content-draft-action';
 import { MOCK_NEXT_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 

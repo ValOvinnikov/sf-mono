@@ -84,6 +84,19 @@ describe(`<${MediaView.name}/>`, () => {
       expect(description).toBeVisible();
     });
 
+    it('heads the images with how many there are', () => {
+      const heading = screen.getByRole('heading', {
+        level: 2,
+        name: t('imagesTitle'),
+      });
+      const count = screen.getByText(
+        t('imageCount', { count: MOCK_LIBRARY.total }),
+      );
+
+      expect(heading).toBeVisible();
+      expect(count).toBeVisible();
+    });
+
     it('uploads the files chosen with Upload', async () => {
       const file = new File([''], MOCK_MEDIA_FILENAME, {
         type: IMAGE_CONTENT_TYPE.JPEG,

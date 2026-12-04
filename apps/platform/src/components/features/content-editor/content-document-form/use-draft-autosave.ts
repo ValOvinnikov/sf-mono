@@ -1,5 +1,5 @@
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
-import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-result';
+import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { draftSaveState } from '@platform/utils/draft-save-state/draft-save-state';
 import { useDebouncedCallback } from '@platform/utils/use-debounced-callback/use-debounced-callback';
 import { useDraftRetry } from '@platform/utils/use-draft-retry/use-draft-retry';

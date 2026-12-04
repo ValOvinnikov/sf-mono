@@ -11,6 +11,7 @@ import {
   type TEditorHeaderActionsProps,
 } from '@platform/components/features/content-editor/editor-header-actions';
 import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
+import { AddressLine } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/components/address-line/address-line';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { useTranslations } from 'next-intl';
@@ -29,6 +30,7 @@ export const PostEditorHeader = ({
   return (
     <PageHeader
       title={t('editPost')}
+      description={<AddressLine />}
       badges={
         <>
           <DocumentStatusBadge />

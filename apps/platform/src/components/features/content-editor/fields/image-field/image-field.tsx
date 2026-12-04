@@ -66,7 +66,9 @@ export const ImageField = ({
   const ownPoint = readImageHotspot(value);
   const canEdit = !access.isReadOnly && !access.lockReason;
   const { label } = copy;
-  const { body, details, facts, filename } = imageFieldVariants();
+  const { body, details, facts, filename } = imageFieldVariants({
+    hasImage: Boolean(assetId),
+  });
 
   useEffect(() => {
     latest.current = { value, onChange };
@@ -97,7 +99,7 @@ export const ImageField = ({
           <ImageFieldThumbnail
             image={image}
             focalPoint={ownPoint}
-            alt={readImageAltText(value, language)}
+            alt={assetId ? readImageAltText(value, language) : t('noImage')}
           />
           <div className={details()}>
             {image && (
@@ -108,7 +110,6 @@ export const ImageField = ({
                 </Text>
               </span>
             )}
-            {!assetId && <Text variant="meta">{t('noImage')}</Text>}
             {imageState?.status === FIELD_IMAGE_STATUS.FAILED && (
               <ImageLoadFailedNote onRetry={retryLookup} />
             )}

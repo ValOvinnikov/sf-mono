@@ -30,6 +30,7 @@ export const StorageCard = ({
   const titleId = useId();
   const { allowanceBytes } = storage;
   const { level, shown } = summary;
+  const allowance = formatByteSize(allowanceBytes, locale);
   const isNearOrFull = level !== USAGE_LEVEL.UNDER;
   const { note } = storageCardVariants({ level });
 
@@ -39,18 +40,23 @@ export const StorageCard = ({
         title={t('title')}
         titleId={titleId}
         supportingText={
-          isNearOrFull && (
-            <span id={noteId} className={note()}>
-              {t(level === USAGE_LEVEL.FULL ? 'full' : 'nearlyFull')}
-            </span>
-          )
+          <>
+            {isNearOrFull && (
+              <>
+                <span id={noteId} className={note()}>
+                  {t(level === USAGE_LEVEL.FULL ? 'full' : 'nearlyFull')}
+                </span>{' '}
+              </>
+            )}
+            {t('allowance', { size: allowance })}
+          </>
         }
         actions={
           <>
             <Text variant="meta" as="span">
               {t('value', {
                 used: formatByteSize(shown, locale),
-                allowance: formatByteSize(allowanceBytes, locale),
+                allowance,
               })}
             </Text>
             {canUpgrade && isNearOrFull && (

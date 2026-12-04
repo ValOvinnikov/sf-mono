@@ -11,6 +11,7 @@ import {
   MOCK_EXPORT_IMAGE_ID,
   MOCK_EXPORT_ORIGINAL_FILENAME,
   mockExportDocument,
+  mockExportImageAssetDocument,
   type TMockContentExport,
   writeMockContentExport,
 } from '@platform/testing/content-export/fixtures';
@@ -62,6 +63,21 @@ describe(openContentExport, () => {
       originalFilename: MOCK_EXPORT_ORIGINAL_FILENAME,
       isSameImage: true,
     });
+  });
+
+  it('names an image by its asset document when the asset map has no name for it', async () => {
+    const unmapped = await writeMockContentExport(
+      [MOCK_DOCUMENT, mockExportImageAssetDocument()],
+      image,
+      { hasAssetMap: false },
+    );
+    const opened = await openContentExport(unmapped.file);
+    await opened.close();
+    await unmapped.remove();
+
+    expect(opened.assetFiles[0]?.originalFilename).toBe(
+      MOCK_EXPORT_ORIGINAL_FILENAME,
+    );
   });
 
   it('never extracts a link, so no file outside the export is read', async () => {

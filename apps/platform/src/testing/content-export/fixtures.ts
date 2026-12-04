@@ -51,6 +51,12 @@ export const mockExportImageReference = () => ({
   asset: { _type: SANITY_BUILT_IN_TYPE.REFERENCE, _ref: MOCK_EXPORT_IMAGE_ID },
 });
 
+export const mockExportImageAssetDocument = () => ({
+  _id: MOCK_EXPORT_IMAGE_ID,
+  _type: 'sanity.imageAsset',
+  originalFilename: MOCK_EXPORT_ORIGINAL_FILENAME,
+});
+
 export const mockExportDocument = (
   overrides: Partial<TContentDocument> = {},
 ): TContentDocument => ({
@@ -65,6 +71,7 @@ export type TMockContentExport = { file: string; remove: () => Promise<void> };
 export const writeMockContentExport = async (
   entries: readonly unknown[],
   image: Buffer,
+  { hasAssetMap = true }: { hasAssetMap?: boolean } = {},
 ): Promise<TMockContentExport> => {
   const directory = await mkdtemp(path.join(tmpdir(), MOCK_EXPORT_FOLDER));
   const root = path.join(directory, MOCK_EXPORT_FOLDER);
@@ -77,14 +84,16 @@ export const writeMockContentExport = async (
     path.join(root, IMAGE_FOLDER, MOCK_EXPORT_IMAGE_FILENAME),
     image,
   );
-  await writeFile(
-    path.join(root, SANITY_EXPORT_FILE.ASSET_MAP),
-    JSON.stringify({
-      [`${IMAGE_FOLDER}/${MOCK_EXPORT_IMAGE_FILENAME}`]: {
-        originalFilename: MOCK_EXPORT_ORIGINAL_FILENAME,
-      },
-    }),
-  );
+  if (hasAssetMap) {
+    await writeFile(
+      path.join(root, SANITY_EXPORT_FILE.ASSET_MAP),
+      JSON.stringify({
+        [`${IMAGE_FOLDER}/${MOCK_EXPORT_IMAGE_FILENAME}`]: {
+          originalFilename: MOCK_EXPORT_ORIGINAL_FILENAME,
+        },
+      }),
+    );
+  }
   const file = path.join(directory, `${MOCK_EXPORT_FOLDER}.tar.gz`);
   await createTar({ gzip: true, file, cwd: directory }, [MOCK_EXPORT_FOLDER]);
 

@@ -14,6 +14,7 @@ import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { isShallowEqual, pickBy } from 'remeda';
 
+import { altTextSectionVariants } from './alt-text-section-variants';
 import { AltTextLanguages } from './components/alt-text-languages';
 
 export type TAltTextSectionProps = {
@@ -61,7 +62,7 @@ export const AltTextSection = ({
   };
 
   return (
-    <div onBlur={leave}>
+    <div className={altTextSectionVariants()} onBlur={leave}>
       <FormField
         label={
           isMultilingual
@@ -70,16 +71,6 @@ export const AltTextSection = ({
         }
         hint={t('hint')}
         error={describeProblem()}
-        footer={
-          isMultilingual && (
-            <AltTextLanguages
-              languages={languages}
-              texts={texts}
-              selected={language}
-              onSelect={setLanguage}
-            />
-          )
-        }
       >
         <TextInput
           value={text}
@@ -87,6 +78,14 @@ export const AltTextSection = ({
           isReadOnly={isReadOnly}
         />
       </FormField>
+      {isMultilingual && (
+        <AltTextLanguages
+          languages={languages}
+          texts={texts}
+          selected={language}
+          onSelect={setLanguage}
+        />
+      )}
     </div>
   );
 };

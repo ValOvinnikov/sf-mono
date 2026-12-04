@@ -20,3 +20,8 @@ export const ICON_STROKE_WIDTH = {
   RAIL_BADGE: 2.6,
   RADIO_TICK: 3,
 } as const;
+
+export const PLATFORM_ICONS = {
+  LIST_BULLET: 'LIST_BULLET',
+  LIST_NUMBERED: 'LIST_NUMBERED',
+} as const;
