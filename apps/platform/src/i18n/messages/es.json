@@ -3506,6 +3506,7 @@
   },
   "contentList": {
     "searchLabel": "Buscar",
+    "searchPlaceholder": "Buscar por título",
     "status": {
       "ALL": "Todos {count}",
       "PUBLISHED": "Publicados {count}",
@@ -6848,7 +6849,6 @@
   "guide": {
     "sidebar": "Barra lateral",
     "openGuide": "Abrir guía",
-    "openGuideAriaLabel": "Abrir guía {title}",
     "editPage": "Editar página",
     "pageCount": "{count, plural, one {# página} other {# páginas}}",
     "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",

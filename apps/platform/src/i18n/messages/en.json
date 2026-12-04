@@ -3506,6 +3506,7 @@
   },
   "contentList": {
     "searchLabel": "Search",
+    "searchPlaceholder": "Search by title",
     "status": {
       "ALL": "All {count}",
       "PUBLISHED": "Published {count}",
@@ -6848,7 +6849,6 @@
   "guide": {
     "sidebar": "Sidebar",
     "openGuide": "Open guide",
-    "openGuideAriaLabel": "Open guide {title}",
     "editPage": "Edit page",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",

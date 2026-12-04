@@ -3506,6 +3506,7 @@
   },
   "contentList": {
     "searchLabel": "Suchen",
+    "searchPlaceholder": "Nach Titel suchen",
     "status": {
       "ALL": "Alle {count}",
       "PUBLISHED": "Veröffentlicht {count}",
@@ -6848,7 +6849,6 @@
   "guide": {
     "sidebar": "Seitenleiste",
     "openGuide": "Leitfaden öffnen",
-    "openGuideAriaLabel": "Leitfaden öffnen: {title}",
     "editPage": "Seite bearbeiten",
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "description": "Ein Leitfaden: eine Reihe von Seiten mit Seitenleiste, etwa eine Dokumentation oder ein Handbuch.",

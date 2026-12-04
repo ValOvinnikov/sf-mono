@@ -133,11 +133,12 @@ rest of epic #8390.
 
 - Posts, Topics, Tags, People, Reusable blocks and Links each list their
   documents in `ContentListView`: the section's title and description over a
-  "New {type}" action, then a table of Title (a link to the editor), Status,
+  "New {type}" action, then a table of Title (plain medium-weight text,
+  underlined on hover, that opens the editor), Status,
   Kind (Reusable blocks only), Topic (Posts only), Languages, Updated and a row
   menu. Newest update first.
 - A starter document (its id starts with `STARTER_DOCUMENT_ID_PREFIX`) carries
-  a `brand` "Sample" badge after its title in every list and in the Pages
+  a dotless `brand` "Sample" badge after its title in every list and in the Pages
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" in sentence case, keeping an all-capitals word
@@ -171,12 +172,14 @@ rest of epic #8390.
 - An empty section says "No {type} yet."; a search with no match names the
   search text, and a status filter with no match says "No {type} match this
   filter." Search also matches an untitled row's "Untitled {type}" wording.
-- Languages are names in the locale's list format: for a shared document the
+- Languages are names in the locale's plain list format ("English, Dutch",
+  never "English and Dutch"), the same in every list: for a shared document the
   site's live languages its translatable fields are not missing (the
   `missingLanguages` of `listContentDocumentRows`); for a per-language document
   its own language and its translations'.
-- Updated reads "Today, {time}" for today, else the short date, in the
-  viewer's time zone once the page has hydrated.
+- Updated reads "Today, {time}" for today, else the day and short month
+  ("28 Nov"), with the year only for an earlier year, in the viewer's time
+  zone once the page has hydrated.
 - Redirects lists its own columns instead of Title, Status and Languages:
   From (a link to the editor) and To in the mono face, each ending "/…" when
   the redirect includes sub-pages; Kind (Permanent or Temporary); and Added.
@@ -186,16 +189,20 @@ rest of epic #8390.
   row reads "Read-only" where the row menu would be. A section opts into
   reading its type's field values for its rows with `hasListValues` in
   `CONTENT_SECTION_EDITORS`.
-- More than 20 rows page, with "Showing {from}–{to} of {count}". When the
+- More than 20 rows page. When the
   list's card is narrower than 768px each row is two lines, each value named
   by its column for screen readers: the title (or a redirect's From) with the
   row menu at its right, then status, languages and updated date side by side
   (a reusable block's kind joins them; a post's topic is left out), or a
   redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
-  too. It and the status filter sit above the list's card, search first, the
+  too, with the placeholder "Search by title" (Redirects has none). It and the
+  status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
+- Every list's footer reads "Showing {from}–{to} of {count}" on the left
+  when it has rows, and on the right "Trash ({count})", counting deleted
+  documents and images, then Previous and Next when there is more than one
+  page.
 - Below 768px a row's title link and the "Trash ({count})" link take a 44px
   tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
@@ -342,9 +349,9 @@ announced; a refused save puts it back and shows a toast.
   under it, ranks it last and opens its editor.
 - A guide (a landing page with `sectionNavigation` on, `utils/guide/`) is one
   row that never expands: a neutral Guide badge, "{count} pages" (its
-  chapters and their pages), Changed while any page in it has a draft, and
-  "Open guide"; its title opens the guide too, and its menu offers no "Add a
-  sub-page". New page offers Guide after Page: `createGuideAction` saves a
+  chapters and their pages), Changed while any page in it has a draft. Its
+  title and its menu's "Open guide" open the guide, and its menu offers no
+  "Add a sub-page". New page offers Guide after Page: `createGuideAction` saves a
   landing page draft with `sectionNavigation` on through the same save as
   New page, then opens the guide.
 - New page, sub-page and post drafts get the template most of their kind's

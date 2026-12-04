@@ -3506,6 +3506,7 @@
   },
   "contentList": {
     "searchLabel": "Zoeken",
+    "searchPlaceholder": "Zoeken op titel",
     "status": {
       "ALL": "Alle {count}",
       "PUBLISHED": "Gepubliceerd {count}",
@@ -6848,7 +6849,6 @@
   "guide": {
     "sidebar": "Zijbalk",
     "openGuide": "Gids openen",
-    "openGuideAriaLabel": "Gids openen: {title}",
     "editPage": "Pagina bewerken",
     "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
     "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",

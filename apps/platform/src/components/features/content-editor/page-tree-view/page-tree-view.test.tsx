@@ -244,10 +244,13 @@ describe(`<${PageTreeView.name}/>`, () => {
       expect(toggle).not.toBeInTheDocument();
     });
 
-    it('opens the guide from its title and from its named Open guide', () => {
+    it('opens the guide from its title and from Open guide in its row menu', async () => {
       const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
-      const open = screen.getByRole('link', {
-        name: tGuide('openGuideAriaLabel', { title: MOCK_GUIDE_PAGE_TITLE }),
+      await user.click(
+        button(tList('rowActionsLabel', { title: MOCK_GUIDE_PAGE_TITLE })),
+      );
+      const open = await screen.findByRole('menuitem', {
+        name: tGuide('openGuide'),
       });
 
       expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
