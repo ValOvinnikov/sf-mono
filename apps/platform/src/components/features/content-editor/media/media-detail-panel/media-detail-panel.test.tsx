@@ -102,8 +102,7 @@ const setup = customRender(MediaDetailPanel, {
   uploadLimits: mockMediaUploadLimits(),
   isArchived: false,
   gridHref: MOCK_MEDIA_BASE_PATH,
-  defaultLanguage: EN,
-  languages: [EN],
+  languages: { defaultLanguage: EN, liveLanguages: [EN] },
 });
 
 const theStatus = () => screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
@@ -411,7 +410,7 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
       beforeEach(() => {
         setup({
           image: { ...MOCK_IMAGE, altText: { [EN]: MOCK_MEDIA_ALT_TEXT } },
-          languages: [EN, NL],
+          languages: { defaultLanguage: EN, liveLanguages: [EN, NL] },
         });
         dutch = theLanguage(DUTCH);
       });

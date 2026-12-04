@@ -194,8 +194,10 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
         uploadLimits={mockMediaUploadLimits()}
         isArchived={false}
         gridHref={MOCK_MEDIA_BASE_PATH}
-        defaultLanguage={LOCALE_ISO_CODES.EN}
-        languages={[LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL]}
+        languages={{
+          defaultLanguage: LOCALE_ISO_CODES.EN,
+          liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
+        }}
       />,
     );
 

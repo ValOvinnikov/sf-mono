@@ -7,7 +7,7 @@ import type {
 } from '@platform/server/content/media/media-library-shapes';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { formatDate } from '@platform/utils/format-date/format-date';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -29,8 +29,7 @@ export type TMediaDetailPanelProps = {
   uploadLimits: TMaybeUndefined<TMediaUploadLimits>;
   isArchived: boolean;
   gridHref: string;
-  defaultLanguage: TLocaleIsoCode;
-  languages: readonly TLocaleIsoCode[];
+  languages: Pick<TContentModelContext, 'defaultLanguage' | 'liveLanguages'>;
 };
 
 export const MediaDetailPanel = ({
@@ -40,8 +39,7 @@ export const MediaDetailPanel = ({
   uploadLimits,
   isArchived,
   gridHref,
-  defaultLanguage,
-  languages,
+  languages: { defaultLanguage, liveLanguages },
 }: TMediaDetailPanelProps) => {
   const t = useTranslations('contentEditor.media');
   const locale = useLocale();
@@ -86,7 +84,7 @@ export const MediaDetailPanel = ({
                 <AltTextSection
                   altText={altText}
                   defaultLanguage={defaultLanguage}
-                  languages={languages}
+                  languages={liveLanguages}
                   isReadOnly={isArchived}
                 />
                 <DetailList>
