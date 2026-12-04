@@ -7,14 +7,21 @@ import { mediaGridEmptyVariants } from './media-grid-empty-variants';
 export type TMediaGridEmptyProps = {
   search: string;
   usage: TMediaUsage;
+  isLibraryEmpty: boolean;
 };
 
-export const MediaGridEmpty = ({ search, usage }: TMediaGridEmptyProps) => {
+export const MediaGridEmpty = ({
+  search,
+  usage,
+  isLibraryEmpty,
+}: TMediaGridEmptyProps) => {
   const t = useTranslations('contentEditor.media');
   const { root, title } = mediaGridEmptyVariants();
+  const usageNote =
+    usage === MEDIA_USAGE.UNUSED ? t('allInUse') : t('noneInUse');
   const filteredNote = search
     ? t('noMatches', { search })
-    : usage === MEDIA_USAGE.UNUSED && t('allInUse');
+    : !isLibraryEmpty && usageNote;
 
   return (
     <div className={root()}>

@@ -74,6 +74,7 @@ describe(listMediaAction, () => {
       ],
       total: MOCK_TOTAL,
       totalPages: 2,
+      isLibraryEmpty: false,
       canUpgrade: false,
       ...MOCK_STORAGE_STATE,
     });

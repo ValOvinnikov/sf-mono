@@ -3322,6 +3322,7 @@
       "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
       "allInUse": "Elke afbeelding is in gebruik.",
+      "noneInUse": "Nog geen enkele afbeelding in gebruik.",
       "notUsed": "Niet gebruikt",
       "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",

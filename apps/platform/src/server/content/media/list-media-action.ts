@@ -12,6 +12,7 @@ import { MEDIA_SORT, MEDIA_USAGE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { z } from 'zod';
 
+import { isMediaLibraryEmpty } from './is-media-library-empty';
 import {
   loadMediaStorageState,
   type TMediaStorageState,
@@ -33,6 +34,7 @@ type TMediaPickerPage = TMediaStorageState & {
   tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
+  isLibraryEmpty: boolean;
   canUpgrade: boolean;
 };
 
@@ -59,12 +61,19 @@ export const listMediaAction = async (
       }),
       loadMediaStorageState(tenant),
     ]);
+    const isLibraryEmpty = await isMediaLibraryEmpty({
+      tenantId: tenant.id,
+      search,
+      usage,
+      total,
+    });
 
     return {
       isLoaded: true,
       tiles: rows.map((row) => toMediaGridTile(onWebOrigin(row))),
       total,
       totalPages: countPages(total, MEDIA_PAGE_SIZE),
+      isLibraryEmpty,
       canUpgrade: canOfferUpgrade(tenant, viewer),
       ...storageState,
     };

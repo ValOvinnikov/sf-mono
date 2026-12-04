@@ -50,7 +50,8 @@ export const MediaView = ({
   const storageNoteId = useId();
   const router = useRouter();
   const [, startTransition] = useTransition();
-  const { tiles, total, totalPages, storage, uploadLimits } = library;
+  const { tiles, total, totalPages, isLibraryEmpty, storage, uploadLimits } =
+    library;
   const { summary: storageSummary, isFull: isStorageFull } =
     toMediaStorageSummary(storage);
   const { gridUpload, chooseFiles, inputRef, handleChosen } =
@@ -108,6 +109,7 @@ export const MediaView = ({
                 tiles={tiles}
                 total={total}
                 totalPages={totalPages}
+                isLibraryEmpty={isLibraryEmpty}
                 listQuery={listQuery}
                 basePath={basePath}
                 upload={gridUpload}

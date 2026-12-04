@@ -1512,7 +1512,10 @@ grid or the panel.
   first; a refused or failed one stays until dismissed. A polite live region
   announces each uploaded or refused file, and the page refreshes once a file
   is recorded. "No images yet." keeps the drop tile; a search with no match
-  says so, and "Not used" with nothing to show reads "Every image is in use."
+  says so. A Show choice that finds nothing in a library with images reads
+  "Every image is in use." (Not used) or "No image is in use yet." (In use);
+  "No images yet." is kept for an empty library, which `isMediaLibraryEmpty`
+  checks with one unfiltered count only when a filtered list comes back empty.
   Show narrows the list and its total by the rule the trash refusal uses
   (`listContentAssetsPage`'s `usage`), so an image used only by a trashed
   document counts as not used. Under every choice an image nothing uses

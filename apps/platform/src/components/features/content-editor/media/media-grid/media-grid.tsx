@@ -29,6 +29,7 @@ export type TMediaGridProps = {
   tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
+  isLibraryEmpty: boolean;
   listQuery: TMediaListQuery;
   upload?: TMediaGridUpload;
 } & TMediaGridMode;
@@ -37,6 +38,7 @@ export const MediaGrid = ({
   tiles,
   total,
   totalPages,
+  isLibraryEmpty,
   listQuery,
   upload,
   ...mode
@@ -77,7 +79,11 @@ export const MediaGrid = ({
         onUsage={onUsage}
       />
       {total === 0 && !isPending && (
-        <MediaGridEmpty search={search} usage={listQuery.usage} />
+        <MediaGridEmpty
+          search={search}
+          usage={listQuery.usage}
+          isLibraryEmpty={isLibraryEmpty}
+        />
       )}
       <div className={dropArea()} {...dropHandlers}>
         <div className={tilesClass()}>

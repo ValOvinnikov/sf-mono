@@ -3322,6 +3322,7 @@
       "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
       "noMatches": "Keine Bilder passen zu „{search}“.",
       "allInUse": "Jedes Bild wird verwendet.",
+      "noneInUse": "Noch wird kein Bild verwendet.",
       "notUsed": "Nicht verwendet",
       "updating": "Bilder werden aktualisiert…",
       "detailsLabel": "Bilddetails",

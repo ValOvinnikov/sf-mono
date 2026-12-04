@@ -128,6 +128,7 @@ export const MediaPicker = ({
           tiles={tiles}
           total={loaded?.total ?? 0}
           totalPages={loaded?.totalPages ?? 0}
+          isLibraryEmpty={loaded?.isLibraryEmpty ?? false}
           listQuery={query}
           upload={
             gridUpload && {

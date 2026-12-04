@@ -70,6 +70,7 @@ const setup = customRender(MediaGrid, {
   tiles: MOCK_TILES,
   total: MOCK_TILES.length,
   totalPages: 1,
+  isLibraryEmpty: false,
   listQuery: MOCK_LIST_QUERY,
   basePath: MOCK_MEDIA_BASE_PATH,
   upload: mockUpload(),
@@ -343,7 +344,7 @@ describe(`<${MediaGrid.name}/>`, () => {
   });
 
   it('says the library is empty and keeps the drop tile', () => {
-    setup({ tiles: [], total: 0 });
+    setup({ tiles: [], total: 0, isLibraryEmpty: true });
 
     const emptyTitle = screen.getByText(t('emptyTitle'));
     const emptyDescription = screen.getByText(t('emptyDescription'));
@@ -368,18 +369,39 @@ describe(`<${MediaGrid.name}/>`, () => {
     expect(noMatches).toBeVisible();
   });
 
-  it('says every image is in use when Not used finds none', () => {
+  it.each([
+    { usage: MEDIA_USAGE.UNUSED, note: t('allInUse') },
+    { usage: MEDIA_USAGE.USED, note: t('noneInUse') },
+  ])(
+    'says so when $usage finds none in a library with images',
+    ({ usage, note }) => {
+      setup({
+        tiles: [],
+        total: 0,
+        listQuery: { ...MOCK_LIST_QUERY, usage },
+      });
+
+      const filteredNote = screen.getByText(note);
+      const emptyTitle = screen.queryByText(t('emptyTitle'));
+
+      expect(filteredNote).toBeVisible();
+      expect(emptyTitle).not.toBeInTheDocument();
+    },
+  );
+
+  it('says the library is empty under any usage once it holds no image', () => {
     setup({
       tiles: [],
       total: 0,
+      isLibraryEmpty: true,
       listQuery: { ...MOCK_LIST_QUERY, usage: MEDIA_USAGE.UNUSED },
     });
 
-    const allInUse = screen.getByText(t('allInUse'));
-    const emptyTitle = screen.queryByText(t('emptyTitle'));
+    const emptyTitle = screen.getByText(t('emptyTitle'));
+    const allInUse = screen.queryByText(t('allInUse'));
 
-    expect(allInUse).toBeVisible();
-    expect(emptyTitle).not.toBeInTheDocument();
+    expect(emptyTitle).toBeVisible();
+    expect(allInUse).not.toBeInTheDocument();
   });
 
   it('offers no upload when none is allowed', () => {

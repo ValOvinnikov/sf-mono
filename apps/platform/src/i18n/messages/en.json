@@ -3322,6 +3322,7 @@
       "emptyDescription": "Upload one to use it anywhere on your site.",
       "noMatches": "No images match \"{search}\".",
       "allInUse": "Every image is in use.",
+      "noneInUse": "No image is in use yet.",
       "notUsed": "Not used",
       "updating": "Updating images…",
       "detailsLabel": "Image details",

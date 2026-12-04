@@ -3322,6 +3322,7 @@
       "emptyDescription": "Sube una para usarla en cualquier parte de tu sitio.",
       "noMatches": "Ninguna imagen coincide con «{search}».",
       "allInUse": "Todas las imágenes están en uso.",
+      "noneInUse": "Aún no se usa ninguna imagen.",
       "notUsed": "Sin usar",
       "updating": "Actualizando imágenes…",
       "detailsLabel": "Detalles de la imagen",

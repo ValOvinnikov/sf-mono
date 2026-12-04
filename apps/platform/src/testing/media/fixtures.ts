@@ -122,6 +122,7 @@ export const mockMediaLibrary = (
   tiles: [mockMediaGridTile()],
   total: 1,
   totalPages: 1,
+  isLibraryEmpty: false,
   openImage: undefined,
   storage: mockMediaStorage(),
   uploadLimits: undefined,

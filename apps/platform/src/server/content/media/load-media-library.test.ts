@@ -140,6 +140,7 @@ describe(loadMediaLibrary, () => {
       ],
       total: 1,
       totalPages: 1,
+      isLibraryEmpty: false,
       openImage: {
         id: MOCK_ASSET.id,
         url: MOCK_ASSET.url,

@@ -16,6 +16,7 @@ import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-t
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
+import { isMediaLibraryEmpty } from './is-media-library-empty';
 import {
   loadMediaStorageState,
   type TMediaStorageState,
@@ -26,6 +27,7 @@ export type TMediaLibrary = {
   tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
+  isLibraryEmpty: boolean;
   openImage: TMaybeUndefined<TMediaImageDetails>;
 } & TMediaStorageState;
 
@@ -52,6 +54,12 @@ export const loadMediaLibrary = async ({
     image ? queries.contentAssets.getContentAsset(tenant.id, image) : undefined,
     loadMediaStorageState(tenant),
   ]);
+  const isLibraryEmpty = await isMediaLibraryEmpty({
+    tenantId: tenant.id,
+    search,
+    usage,
+    total,
+  });
   const totalPages = resolveTotalPages({
     page,
     total,
@@ -64,6 +72,7 @@ export const loadMediaLibrary = async ({
     tiles: rows.map((row) => toMediaGridTile(onWebOrigin(row))),
     total,
     totalPages,
+    isLibraryEmpty,
     openImage: openAsset && toMediaImageDetails(onWebOrigin(openAsset)),
     ...storageState,
   };
