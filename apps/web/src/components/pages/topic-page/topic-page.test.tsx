@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { SITE_MESSAGES } from '@shinefold/config';
+import { NEXT_NAVIGATION_ERROR } from '@shinefold/config/constants';
 import { service } from '@shinefold/service';
 import { ARIA_CURRENT } from '@shinefold/ui/testing/aria';
 import { okResult } from '@shinefold/utils';
@@ -16,6 +17,8 @@ import {
   mockTopicDetailPage,
   mockTopicWithPostCount,
 } from '@web/testing/shared/topic/fixtures';
+import { logger } from '@web/utils/logger/logger';
+import { notFound } from 'next/navigation';
 
 import { TopicPage } from './topic-page';
 
@@ -104,5 +107,14 @@ describe(`<${TopicPage.name}/>`, () => {
       '{name}',
       MOCK_TOPIC.title,
     ),
+  });
+
+  it('calls notFound() without logging when the topic page has no topic', async () => {
+    getTopicPageMock.mockResolvedValueOnce(okResult());
+
+    await expect(setup()).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
+
+    expect(vi.mocked(notFound)).toHaveBeenCalledTimes(1);
+    expect(logger.error).not.toHaveBeenCalled();
   });
 });

@@ -23,6 +23,7 @@ import {
   mockMediaImageDetails,
   mockMediaListQuery,
 } from '@platform/testing/media/fixtures';
+import { mockMediaUploadLimits } from '@platform/testing/media/storage';
 import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -190,10 +191,13 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
           altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_BOARD_ALT_TEXT },
         })}
         uses={[mockMediaImageUse(), mockMediaImageUse()]}
+        uploadLimits={mockMediaUploadLimits()}
         isArchived={false}
         gridHref={MOCK_MEDIA_BASE_PATH}
-        defaultLanguage={LOCALE_ISO_CODES.EN}
-        languages={[LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL]}
+        languages={{
+          defaultLanguage: LOCALE_ISO_CODES.EN,
+          liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
+        }}
       />,
     );
 

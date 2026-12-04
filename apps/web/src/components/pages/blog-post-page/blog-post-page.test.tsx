@@ -182,6 +182,29 @@ describe(`<${BlogPostPage.name}/>`, () => {
     });
   });
 
+  describe('with a post whose topic is missing', () => {
+    beforeEach(async () => {
+      getPostMock.mockResolvedValue(
+        okResult({ ...MOCK_POST_DETAIL, topic: undefined, modules: [] }),
+      );
+      await setup();
+    });
+
+    it('renders the post article without a topic link', () => {
+      const main = screen.getByRole('main');
+      const titleHeading = within(main).getByRole('heading', {
+        level: 1,
+        name: MOCK_POST_DETAIL.title,
+      });
+      const topicLink = screen.queryByRole('link', {
+        name: MOCK_POST_DETAIL_TOPIC.title,
+      });
+
+      expect(titleHeading).toBeVisible();
+      expect(topicLink).not.toBeInTheDocument();
+    });
+  });
+
   it('calls notFound() without logging when no page_post matches the slug', async () => {
     getPostMock.mockResolvedValueOnce(okResult());
 

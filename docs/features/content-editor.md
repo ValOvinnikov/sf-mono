@@ -100,8 +100,8 @@ rest of epic #8390.
 
 ## The content language
 
-- On a site with an additional language, every content list, the Pages tree
-  and every editor show a language switcher in their header: a secondary
+- On a site with an additional language, every content list, the Pages tree,
+  the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
   save status, before More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
@@ -316,6 +316,11 @@ page's own language).
 - Beside it a card titled with the chosen page holds the page editor's
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
+- The header carries the language switcher, and a kept language shows the
+  not-live warning under it. The screen shows the guide's version in the
+  chosen language, found through its translation group, and its sidebar lists
+  that language's pages; a guide with no version in that language stays in
+  its own. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -331,9 +336,8 @@ page's own language).
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
 - Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the language switcher, which
-  arrives with the content language switcher; until then a guide shows its
-  top page's language.
+  switches, Publish for the whole guide, and the "no version yet" state for a
+  language the guide has no version in.
 
 ## The editor
 
@@ -1078,7 +1082,6 @@ grid or the panel.
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
   another one starts fresh and a pending change is saved on the way out.
-  Replace is an empty slot for a later ticket.
 - **Alt text** (`media-detail-panel/components/alt-text-section/`): one
   description per language, the starting text each new use of the image
   copies. A text input labelled "Alt text · {language}" (the site's default
@@ -1107,6 +1110,21 @@ grid or the panel.
   details links to the section itself) and as plain text otherwise, joined
   with the locale's list format. "Not used yet." when there are none; the row
   is left out when the uses could not be read.
+- **Replace** (`media-detail-panel/components/replace-action/`): a secondary
+  button that opens the file chooser for one file and uploads it through
+  `uploadMediaFile`, the grid upload's own per-file step, with the image's id
+  as `replacedAssetId`. `MediaReplaceProvider` holds the state, so while it
+  runs `ReplaceStatus` shows `MediaUploadProgress` (the grid tile's own:
+  "Uploading… {percent}%" on a meter named after the image, then
+  "Processing…") above the focal-point control, which stays mounted but
+  inert; one always-mounted status region announces each phase once. Replace
+  is held, and Delete is held with "A new file is being uploaded." Success
+  is a `toast.success` "Image replaced." and a refresh: the panel shows the
+  new file, size and dimensions with the same alt text and focal point. A
+  refusal, from the quick check (counting the old file's size as free) or
+  the server, shows its catalogue line in an `Alert` above the image; any
+  other failure is a `toast.error` "Couldn't replace the image. Try again."
+  An archived site offers no Replace.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
   `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
@@ -1222,6 +1240,17 @@ refused (with its catalogue line) or failed.
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
+- **Replace** — the token route and the record action take an optional
+  `replacedAssetId`. `resolveMediaUploadAllowance` loads that image and counts
+  the storage as if its stored file were gone (`isStoredAssetFileUrl`, the
+  rule storage totals use, so a starter placeholder's static path counts
+  nothing), and an image no longer live is refused as
+  `UPLOAD_NOT_OURS`. The record action then writes the file through
+  `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
+  and focal point; deletes the old file with `deleteBlobBestEffort` unless it
+  is a placeholder's static path; and tells the site through
+  `revalidateAssetUsers` after the response. An image trashed meanwhile is
+  refused the same way and the new file deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
   `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
@@ -1298,6 +1327,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
+- `apps/platform/src/server/content/media/save-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/media-page-content/`
 - `apps/platform/src/server/content/media/load-media-library.ts`

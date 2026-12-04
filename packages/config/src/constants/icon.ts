@@ -107,6 +107,7 @@ export const ICONS = {
   BROWSER: 'BROWSER',
   UNDO: 'UNDO',
   MORE_VERTICAL: 'MORE_VERTICAL',
+  DASHBOARD: 'DASHBOARD',
 } as const;
 
 export type TIconName = TValueOf<typeof ICONS>;

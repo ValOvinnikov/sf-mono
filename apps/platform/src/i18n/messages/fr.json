@@ -3318,6 +3318,11 @@
       "usedOn": "Utilisée sur",
       "notUsedYet": "Pas encore utilisée.",
       "deleteTitle": "Supprimer « {filename} » ?",
+      "replace": "Remplacer",
+      "replaced": "Image remplacée.",
+      "replaceFailed": "Impossible de remplacer l’image. Réessayez.",
+      "replaceInProgress": "Un nouveau fichier est en cours d’importation.",
+      "uploadingStatus": "Importation…",
       "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
       "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },

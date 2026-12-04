@@ -1,6 +1,8 @@
 'use client';
 
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
+import { LanguageSwitcher } from '@platform/components/features/content-editor/language-switcher';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { StatusBadge } from '@platform/components/shared/status-badge';
@@ -56,7 +58,9 @@ export const GuideBuilderView = ({
             )}
           </>
         }
+        actions={<LanguageSwitcher />}
       />
+      <KeptLanguageNotice />
       <div className={columns()}>
         <GuideSidebar guide={guide} chosenId={chosen.id} onChoose={choose} />
         <GuidePagePreview
