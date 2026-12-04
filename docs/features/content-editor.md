@@ -236,14 +236,16 @@ document still links to the one being removed.
 - `findDocumentInUse` (`server/content/document-in-use/`) takes the referrers
   from `listContentDocumentUses` — both copies for a delete, the published copy
   only for an unpublish; it already leaves out the trash, the document itself
-  and `translation.metadata`. A page section (a module, one of the Pages
-  editor's `inPlaceTypes`) is never a place itself: it counts only while a live
-  page uses it — a published one, for an unpublish — directly or through the
-  page's template, and the place is that page, at its sections field or its
-  template. A section on a trashed page, or on no page, does not hold the
-  document. The referrers' copies are read in one `getContentDocuments` query
-  per copy, and `strongReferencePaths` walks their JSON for the reference; a
-  weak reference (`_weak: true`) never counts. Each place carries the
+  and `translation.metadata`. A section (a module, one of the Pages editor's
+  `inPlaceTypes`) is never a place itself: it counts only while its own
+  reference is strong and a live document that holds sections uses it — a page
+  or a post, published for an unpublish — directly or through a page's
+  template; the place is that document, at its sections field or its template.
+  A section on a trashed document, or on none, does not hold the document. The
+  copies are read with `getContentDocuments`, one query per copy for the
+  referrers and one for the documents holding their sections, and
+  `strongReferencePaths` walks their JSON for the reference; a weak reference
+  (`_weak: true`) never counts. Each place carries the
   referrer's id, type, section, preview title, the field's catalogue key and
   its path (`revealedFieldPath`, so a link inside rich text names the
   rich-text field).

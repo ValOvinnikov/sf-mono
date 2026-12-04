@@ -5,17 +5,21 @@ import {
   type TDocumentInUseAction,
 } from '@platform/constants/content-revert';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type { TContentDocument } from '@shinefold/config/types';
-import { queries } from '@shinefold/db';
 import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { groupBy, unique, uniqueBy } from 'remeda';
+import { unique, uniqueBy } from 'remeda';
 
 import {
   documentInUsePlaces,
   type TDocumentInUsePlace,
 } from './document-in-use-places';
-import { listUses, MODULE_TYPES, pagesUsingModules } from './document-uses';
+import {
+  documentsUsingModules,
+  listUses,
+  MODULE_TYPES,
+  readCopies,
+} from './document-uses';
+import { strongReferencePaths } from './strong-reference-paths';
 
 type TDocumentInUseQuery = {
   tenantId: string;
@@ -29,23 +33,6 @@ const COPIES_READ = {
   [DOCUMENT_IN_USE_ACTION.UNPUBLISH]: [CONTENT_COPY.PUBLISHED],
 } as const satisfies Record<TDocumentInUseAction, readonly TContentCopy[]>;
 
-const readCopies = async (
-  tenantId: string,
-  ids: string[],
-  copies: readonly TContentCopy[],
-): Promise<Partial<Record<string, TContentDocument[]>>> => {
-  const entriesByCopy = await Promise.all(
-    copies.map((copy) =>
-      queries.contentDocuments.getContentDocuments(tenantId, ids, copy),
-    ),
-  );
-
-  return groupBy(
-    entriesByCopy.flat().map(({ document }) => document),
-    ({ _id }) => _id,
-  );
-};
-
 export const findDocumentInUse = async ({
   tenantId,
   defaultLanguage,
@@ -56,34 +43,45 @@ export const findDocumentInUse = async ({
   const directUses = (await listUses(tenantId, [documentId], copies)).filter(
     ({ isThroughTemplate }) => !isThroughTemplate,
   );
-  const moduleIds = directUses
-    .filter(({ type }) => MODULE_TYPES.includes(type))
-    .map(({ id }) => id);
-  const referrerUses = uniqueBy(
-    [
-      ...directUses
-        .filter(({ type }) => !MODULE_TYPES.includes(type))
-        .map(({ id }) => ({ referrerId: id, targetId: documentId })),
-      ...(await pagesUsingModules(tenantId, moduleIds, copies)),
-    ],
-    ({ referrerId, targetId }) => `${referrerId}:${targetId}`,
-  );
-  if (!hasArrayGotItems(referrerUses)) return [];
-
-  const copiesById = await readCopies(
+  const directCopies = await readCopies(
     tenantId,
-    unique(referrerUses.map(({ referrerId }) => referrerId)),
+    unique(directUses.map(({ id }) => id)),
+    copies,
+  );
+  const isModule = (type: string) => MODULE_TYPES.includes(type);
+  const moduleIds = unique(
+    directUses.filter(({ type }) => isModule(type)).map(({ id }) => id),
+  ).filter((id) =>
+    (directCopies[id] ?? []).some((copy) =>
+      hasArrayGotItems(strongReferencePaths(copy, documentId)),
+    ),
+  );
+  const moduleUses = await documentsUsingModules(tenantId, moduleIds, copies);
+  const holderCopies = await readCopies(
+    tenantId,
+    unique(moduleUses.map(({ referrerId }) => referrerId)),
     copies,
   );
 
   return uniqueBy(
-    referrerUses.flatMap(({ referrerId, targetId }) =>
-      documentInUsePlaces(
-        copiesById[referrerId] ?? [],
-        targetId,
-        defaultLanguage,
+    [
+      ...unique(
+        directUses.filter(({ type }) => !isModule(type)).map(({ id }) => id),
+      ).flatMap((id) =>
+        documentInUsePlaces(
+          directCopies[id] ?? [],
+          documentId,
+          defaultLanguage,
+        ),
       ),
-    ),
+      ...moduleUses.flatMap(({ referrerId, targetId }) =>
+        documentInUsePlaces(
+          holderCopies[referrerId] ?? [],
+          targetId,
+          defaultLanguage,
+        ),
+      ),
+    ],
     ({ documentId: placeId, fieldPath }) => `${placeId}:${fieldPath}`,
   );
 };
