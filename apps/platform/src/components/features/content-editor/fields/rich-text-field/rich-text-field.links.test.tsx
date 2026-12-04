@@ -96,7 +96,7 @@ describe(`<${RichTextField.name}/> links`, () => {
           card = await screen.findByRole('dialog', { name: MOCK_LINK_TITLE });
         });
 
-        it('keeps the Edit link dialog closed', () => {
+        it('keeps the Link dialog closed', () => {
           const dialog = screen.queryByRole('dialog', {
             name: linkCopy.link,
           });
@@ -139,7 +139,7 @@ describe(`<${RichTextField.name}/> links`, () => {
           card = await hoverLinkedText(MOCK_LINK_TITLE);
         });
 
-        it('opens the Edit link dialog from Edit', async () => {
+        it('opens the Link dialog from Edit', async () => {
           const edit = within(card).getByRole('button', {
             name: linkCopy.card.editLink,
           });

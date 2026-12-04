@@ -49,6 +49,7 @@ export const AlertDialogShell = ({
     isWide,
     isPhoneSheet,
     hasClose: Boolean(close),
+    hasDescription: !isUndefined(description),
   });
 
   return (
