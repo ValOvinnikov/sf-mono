@@ -1,5 +1,6 @@
 import {
   MOCK_BIO_FIELD,
+  mockDocumentReference,
   MOCK_REFERRER_ID,
   MOCK_REFERRER_NAME,
   mockDocumentInUsePlace,
@@ -22,8 +23,6 @@ import { documentInUsePlaces } from './document-in-use-places';
 const PROFILE_PAGE_FIELD = 'profilePage';
 const NAVIGATION_TYPE = 'settings_navigation';
 
-const reference = { _type: 'reference', _ref: MOCK_CONTENT_DOCUMENT_ID };
-
 const mockBioLinking = () => [
   {
     _key: LOCALE_ISO_CODES.EN,
@@ -36,7 +35,7 @@ const mockBioLinking = () => [
           {
             _key: MOCK_OTHER_MEMBER_KEY,
             _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
-            link: reference,
+            link: mockDocumentReference(),
           },
         ],
       },
@@ -62,7 +61,9 @@ describe(documentInUsePlaces, () => {
   });
 
   it('lists each field once when the draft and published copies share it', () => {
-    const copy = mockReferrer({ [PROFILE_PAGE_FIELD]: reference });
+    const copy = mockReferrer({
+      [PROFILE_PAGE_FIELD]: mockDocumentReference(),
+    });
 
     expect(placesIn(copy, copy)).toEqual([
       mockDocumentInUsePlace({
@@ -75,7 +76,9 @@ describe(documentInUsePlaces, () => {
   it('lists nothing for a weak reference', () => {
     expect(
       placesIn(
-        mockReferrer({ [PROFILE_PAGE_FIELD]: { ...reference, _weak: true } }),
+        mockReferrer({
+          [PROFILE_PAGE_FIELD]: mockDocumentReference({ _weak: true }),
+        }),
       ),
     ).toEqual([]);
   });
@@ -86,7 +89,7 @@ describe(documentInUsePlaces, () => {
         {
           _id: MOCK_REFERRER_ID,
           _type: NAVIGATION_TYPE,
-          headerAction: reference,
+          headerAction: mockDocumentReference(),
         },
       ],
       MOCK_CONTENT_DOCUMENT_ID,

@@ -5,6 +5,7 @@ import {
 import {
   MOCK_REFERRER_ID,
   MOCK_REFERRER_NAME,
+  mockDocumentReference,
 } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -35,7 +36,7 @@ const { listContentDocumentUses, getContentDocument } = vi.mocked(
 const MOCK_REFERRER = mockPersonDocument({
   _id: MOCK_REFERRER_ID,
   name: MOCK_REFERRER_NAME,
-  profilePage: { _type: 'reference', _ref: MOCK_CONTENT_DOCUMENT_ID },
+  profilePage: mockDocumentReference(),
 });
 
 const findFor = (
