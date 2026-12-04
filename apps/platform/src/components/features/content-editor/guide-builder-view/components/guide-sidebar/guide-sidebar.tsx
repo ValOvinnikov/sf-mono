@@ -7,14 +7,23 @@ import type {
   TPageTreeTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
+
+import { guideSidebarVariants } from './guide-sidebar-variants';
 
 export type TGuideSidebarProps = {
   guide: TPageTreeRow;
   target: TPageTreeTarget;
   choice: TGuideSidebarChoice;
+  titleField: ReactNode;
 };
 
-export const GuideSidebar = ({ guide, target, choice }: TGuideSidebarProps) => {
+export const GuideSidebar = ({
+  guide,
+  target,
+  choice,
+  titleField,
+}: TGuideSidebarProps) => {
   const t = useTranslations('guide');
 
   return (
@@ -23,7 +32,8 @@ export const GuideSidebar = ({ guide, target, choice }: TGuideSidebarProps) => {
         title={t('sidebar')}
         supportingText={target.isArchived ? undefined : t('sidebarHint')}
       />
-      <Card.Body>
+      <Card.Body className={guideSidebarVariants().body()}>
+        {titleField}
         <LiveRegionProvider>
           <GuideSidebarTree guide={guide} target={target} choice={choice} />
         </LiveRegionProvider>

@@ -363,6 +363,27 @@ page's own language).
   chosen language, found through its translation group, and its sidebar lists
   that language's pages; a guide with no version in that language stays in
   its own. "Edit page" and the editor's "Open guide" keep `?language=`.
+- The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
+  the top page, its own per language; empty shows the site's default
+  heading). On a site with another language its label names the shown
+  language, "Sidebar title · {language}", as Media's alt text does.
+- Under the preview, "What readers get" ("Each choice shows in the preview as
+  you switch it.") holds three switches: "Previous and next links"
+  (`showPreviousNextLinks`) and "List pages under their chapter"
+  (`showSubPagesInNavigation`) on the top page, and "Full width for {title}"
+  on the chosen page, on when its `showSectionNavigation` is off. The chosen
+  page's draft loads with `loadGuidePageAction`.
+- Each change saves its page's draft through the editor's autosave
+  (`useDraftAutosave` with `saveContentDraftAction`), and the preview refreshes
+  after the save. A save someone else beat opens the changed-elsewhere dialog
+  with "Load their version" only (`ChangedElsewhereAlert`); for the top page
+  it reloads the screen, for the chosen page that page's draft.
+- On a page whose language is not the site's default the three switches show
+  the default-language page's values, locked, with "Set on the {language}
+  page." (`server/content-editor/load-guide-page.ts`). On the default language
+  each switch also writes its value to every translation's draft
+  (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
+  failure there shows a toast to switch it again.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -398,7 +419,7 @@ page's own language).
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
-- Not built yet: the "What readers get" switches, Publish for the whole
+- Not built yet: Publish for the whole
   guide, and the "no version yet" state for a language the guide has no
   version in.
 

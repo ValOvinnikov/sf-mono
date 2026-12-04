@@ -1,10 +1,17 @@
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
+import {
+  CONTENT_DOCUMENT_STATUS,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
 import { GUIDE_SEARCH_PARAM } from '@platform/constants/guide';
 import { SUB_PAGE_BATCH_MAX } from '@platform/constants/page-tree';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
+import { loadGuidePageAction } from '@platform/server/content/load-guide-page-action';
+import { matchGuideSettingAction } from '@platform/server/content/match-guide-setting-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
+import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import {
   arrangePageTreeActions,
   pickUpRow,
@@ -16,6 +23,9 @@ import {
   MOCK_KEPT_FRENCH,
   mockContentLanguageState,
 } from '@platform/testing/content-editor/content-language-fixtures';
+import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
+import { mockGuidePage } from '@platform/testing/content-editor/guide-fixtures';
+import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_GUIDE_PAGE_TITLE,
   MOCK_SUB_PAGE_TITLE,
@@ -24,7 +34,12 @@ import {
   mockPageTreeTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
-import { customRender, screen, within } from '@platform/testing/custom-render';
+import {
+  act,
+  customRender,
+  screen,
+  within,
+} from '@platform/testing/custom-render';
 import {
   MOCK_STAGE_SIZE,
   mockReadyDraftPreview,
@@ -34,9 +49,17 @@ import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import { COLOR_MODE } from '@shinefold/config';
+import { ACTION_OUTCOME, COLOR_MODE } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import {
+  SECTION_NAVIGATION_FIELD,
+  SECTION_NAVIGATION_TITLE_FIELD,
+  SHOW_PREVIOUS_NEXT_LINKS_FIELD,
+  SHOW_SECTION_NAVIGATION_FIELD,
+  SHOW_SUB_PAGES_IN_NAVIGATION_FIELD,
+} from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
+import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import {
@@ -51,6 +74,15 @@ vi.mock('@platform/server/content/reorder-section-pages-action');
 vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
   resolveContentPreviewAction: vi.fn(),
 }));
+vi.mock('@platform/server/content/save-content-draft-action', () => ({
+  saveContentDraftAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/load-guide-page-action', () => ({
+  loadGuidePageAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/match-guide-setting-action', () => ({
+  matchGuideSettingAction: vi.fn(),
+}));
 
 const guideFaker = createMockFaker(8586);
 
@@ -58,6 +90,7 @@ const t = makeEnTranslator('guide');
 const tTree = makeEnTranslator('pageTree');
 const tEditor = makeEnTranslator('contentEditor');
 const tPreview = makeEnTranslator('contentPreview');
+const tLanguage = makeEnTranslator('languageNames');
 const tRows = makeEnTranslator('sortableRows');
 const MOCK_CHAPTER_TITLE = guideFaker.lorem.words(2);
 const MOCK_SECOND_CHAPTER_TITLE = guideFaker.lorem.words(3);
@@ -91,11 +124,33 @@ const MOCK_GUIDE = mockPageTreeRow({
   children: [MOCK_CHAPTER, MOCK_SECOND_CHAPTER],
 });
 
+const MOCK_SIDEBAR_TITLE = guideFaker.lorem.words(2);
+const MOCK_TOP_DOCUMENT = mockLandingPageDocument({
+  _id: MOCK_GUIDE.id,
+  [SECTION_NAVIGATION_FIELD]: true,
+});
+const MOCK_PAGE_DOCUMENT = mockLandingPageDocument({ _id: MOCK_PAGE.id });
+
+const MOCK_ENGLISH_ONLY = {
+  defaultLanguage: LOCALE_ISO_CODES.EN,
+  shown: undefined,
+};
+const MOCK_SHOWN_IN_DUTCH = {
+  defaultLanguage: LOCALE_ISO_CODES.EN,
+  shown: LOCALE_ISO_CODES.NL,
+};
+const MOCK_SHOWN_IN_ENGLISH = {
+  defaultLanguage: LOCALE_ISO_CODES.EN,
+  shown: LOCALE_ISO_CODES.EN,
+};
+
 const MOCK_VIEW_PROPS: TGuideBuilderViewProps = {
   target: mockPageTreeTarget(),
   guide: MOCK_GUIDE,
+  top: mockGuidePage(MOCK_TOP_DOCUMENT),
   chosenPageId: undefined,
   siteColorMode: COLOR_MODE.READER,
+  languages: MOCK_ENGLISH_ONLY,
 };
 
 const render = customRender(GuideBuilderView, MOCK_VIEW_PROPS);
@@ -125,9 +180,9 @@ const MOCK_ADD_LABELS = [
   t('addPageTo', { title: MOCK_SECOND_CHAPTER_TITLE }),
 ];
 
-const openAddRow = async (user: UserEvent, name: string) => {
+const openAddRow = async (user: UserEvent, name: string, inputName: string) => {
   await user.click(sidebar().getByRole('button', { name }));
-  return sidebar().getByRole('textbox');
+  return sidebar().getByRole('textbox', { name: inputName });
 };
 
 const sidebarRow = (title: string) =>
@@ -144,6 +199,19 @@ beforeEach(() => {
   vi.mocked(resolveContentPreviewAction).mockResolvedValue(
     mockReadyDraftPreview(),
   );
+  vi.mocked(saveContentDraftAction).mockImplementation(
+    async (_tenantId, _section, _documentId, { revision }) => ({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: (revision ?? MOCK_CONTENT_REVISION) + 1,
+    }),
+  );
+  vi.mocked(loadGuidePageAction).mockResolvedValue({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    ...mockGuidePage(MOCK_PAGE_DOCUMENT),
+  });
+  vi.mocked(matchGuideSettingAction).mockResolvedValue({
+    outcome: ACTION_OUTCOME.SUCCESS,
+  });
   window.history.replaceState(null, '', '/');
 });
 
@@ -247,6 +315,202 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     expect(card).toBeVisible();
   });
 
+  describe('settings beside the preview', () => {
+    let user: UserEvent;
+
+    const waitForSave = () =>
+      act(() => vi.advanceTimersByTimeAsync(CONTENT_DRAFT_SAVE_DELAY_MS));
+
+    const readersCard = () =>
+      within(screen.getByRole('region', { name: t('readersTitle') }));
+
+    const switchNamed = (name: string) =>
+      readersCard().getByRole('switch', { name });
+
+    const expectSaved = (documentId: string, document: TContentDocument) =>
+      expect(saveContentDraftAction).toHaveBeenLastCalledWith(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.PAGES,
+        documentId,
+        { document, revision: MOCK_CONTENT_REVISION },
+      );
+
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('saves the sidebar title to the top page and refreshes the preview', async () => {
+      await setup();
+
+      await user.type(
+        sidebar().getByRole('textbox', { name: t('sidebarTitle') }),
+        MOCK_SIDEBAR_TITLE,
+      );
+      await waitForSave();
+
+      expectSaved(MOCK_GUIDE.id, {
+        ...MOCK_TOP_DOCUMENT,
+        [SECTION_NAVIGATION_TITLE_FIELD]: MOCK_SIDEBAR_TITLE,
+      });
+      await vi.waitFor(() => {
+        expect(resolveContentPreviewAction).toHaveBeenCalledTimes(2);
+      });
+    });
+
+    it.each([
+      [t('previousNext'), SHOW_PREVIOUS_NEXT_LINKS_FIELD, false],
+      [t('subPages'), SHOW_SUB_PAGES_IN_NAVIGATION_FIELD, true],
+      [
+        t('fullWidth', { title: MOCK_GUIDE_PAGE_TITLE }),
+        SHOW_SECTION_NAVIGATION_FIELD,
+        false,
+      ],
+    ])('saves "%s" to the top page', async (name, field, saved) => {
+      await setup();
+
+      await user.click(switchNamed(name));
+      await waitForSave();
+
+      expectSaved(MOCK_GUIDE.id, { ...MOCK_TOP_DOCUMENT, [field]: saved });
+      expect(matchGuideSettingAction).not.toHaveBeenCalled();
+    });
+
+    it('saves "Full width" to the chosen page only', async () => {
+      await setup({ chosenPageId: MOCK_PAGE.id }, MOCK_SUB_PAGE_TITLE);
+      const fullWidth = await readersCard().findByRole('switch', {
+        name: t('fullWidth', { title: MOCK_SUB_PAGE_TITLE }),
+      });
+
+      await user.click(fullWidth);
+      await waitForSave();
+
+      expect(loadGuidePageAction).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        MOCK_PAGE.id,
+      );
+      expectSaved(MOCK_PAGE.id, {
+        ...MOCK_PAGE_DOCUMENT,
+        [SHOW_SECTION_NAVIGATION_FIELD]: false,
+      });
+      await vi.waitFor(() => {
+        expect(resolveContentPreviewAction).toHaveBeenCalledTimes(2);
+      });
+    });
+
+    it.each([
+      ['still loading', () => new Promise<never>(() => {})],
+      ['failed to load', () => Promise.reject(new Error())],
+    ])('previews a chosen page whose draft has %s', async (_, load) => {
+      vi.mocked(loadGuidePageAction).mockImplementation(load);
+
+      await setup({ chosenPageId: MOCK_PAGE.id }, MOCK_SUB_PAGE_TITLE);
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      const fullWidth = readersCard().queryByRole('switch', {
+        name: t('fullWidth', { title: MOCK_SUB_PAGE_TITLE }),
+      });
+
+      expect(switchNamed(t('previousNext'))).toBeVisible();
+      expect(fullWidth).not.toBeInTheDocument();
+      expect(resolveContentPreviewAction).toHaveBeenCalledOnce();
+    });
+
+    it('matches one switch flipped twice in order', async () => {
+      let finishFirst = () => {};
+      vi.mocked(matchGuideSettingAction).mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finishFirst = () => resolve({ outcome: ACTION_OUTCOME.SUCCESS });
+          }),
+      );
+      await setup({ languages: MOCK_SHOWN_IN_ENGLISH });
+      const previousNext = switchNamed(t('previousNext'));
+
+      await user.click(previousNext);
+      await user.click(previousNext);
+      const callsWhileFirstRuns = vi.mocked(matchGuideSettingAction).mock.calls
+        .length;
+      finishFirst();
+
+      await vi.waitFor(() => {
+        expect(matchGuideSettingAction).toHaveBeenCalledTimes(2);
+      });
+      expect(callsWhileFirstRuns).toBe(1);
+      expect(
+        vi
+          .mocked(matchGuideSettingAction)
+          .mock.calls.map(([, , , value]) => value),
+      ).toEqual([false, true]);
+    });
+
+    it("names the sidebar title's language and matches other languages", async () => {
+      await setup({ languages: MOCK_SHOWN_IN_ENGLISH });
+      const title = sidebar().getByRole('textbox', {
+        name: t('sidebarTitleInLanguage', {
+          language: tLanguage(LOCALE_ISO_CODES.EN),
+        }),
+      });
+
+      await user.click(switchNamed(t('previousNext')));
+
+      expect(title).toBeVisible();
+      expect(matchGuideSettingAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        MOCK_GUIDE.id,
+        SHOW_PREVIOUS_NEXT_LINKS_FIELD,
+        false,
+      );
+    });
+
+    describe('on a language other than the default', () => {
+      beforeEach(async () => {
+        await setup({
+          languages: MOCK_SHOWN_IN_DUTCH,
+          top: mockGuidePage(
+            MOCK_TOP_DOCUMENT,
+            mockLandingPageDocument({
+              [SHOW_PREVIOUS_NEXT_LINKS_FIELD]: false,
+            }),
+          ),
+        });
+      });
+
+      it('locks the switches at the default language values, saying where', async () => {
+        const previousNext = switchNamed(t('previousNext'));
+        const reasons = readersCard().getAllByText(
+          t('setOnLanguage', { language: tLanguage(LOCALE_ISO_CODES.EN) }),
+        );
+
+        await user.click(previousNext);
+        await waitForSave();
+
+        expect(previousNext).not.toBeChecked();
+        expect(reasons).toHaveLength(3);
+        expect(saveContentDraftAction).not.toHaveBeenCalled();
+      });
+
+      it('keeps its own sidebar title', async () => {
+        await user.type(
+          sidebar().getByRole('textbox', {
+            name: t('sidebarTitleInLanguage', {
+              language: tLanguage(LOCALE_ISO_CODES.NL),
+            }),
+          }),
+          MOCK_SIDEBAR_TITLE,
+        );
+        await waitForSave();
+
+        expectSaved(MOCK_GUIDE.id, {
+          ...MOCK_TOP_DOCUMENT,
+          [SECTION_NAVIGATION_TITLE_FIELD]: MOCK_SIDEBAR_TITLE,
+        });
+      });
+    });
+  });
   describe('when editing the sidebar', () => {
     let user: UserEvent;
 
@@ -262,6 +526,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         input = await openAddRow(
           user,
           t('addPageTo', { title: MOCK_CHAPTER_TITLE }),
+          t('newPageIn', { title: MOCK_CHAPTER_TITLE }),
         );
       });
 
@@ -324,7 +589,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     });
 
     it('adds a chapter directly under the guide', async () => {
-      const input = await openAddRow(user, t('addChapter'));
+      const input = await openAddRow(user, t('addChapter'), t('newChapter'));
 
       await user.type(input, `${MOCK_PASTED_TITLES[1]}${USER_EVENT_KEY.ENTER}`);
 
@@ -337,12 +602,13 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
     it('closes the input with Escape and returns to its button', async () => {
       const name = t('addChapter');
-      await openAddRow(user, name);
+      await openAddRow(user, name, t('newChapter'));
 
       await user.keyboard(USER_EVENT_KEY.ESCAPE);
 
       const opener = sidebar().getByRole('button', { name });
-      expect(sidebar().queryByRole('textbox')).not.toBeInTheDocument();
+      const input = sidebar().queryByRole('textbox', { name: t('newChapter') });
+      expect(input).not.toBeInTheDocument();
       expect(opener).toHaveFocus();
     });
 
@@ -468,6 +734,7 @@ describe(`<${GuideBuilderView.name}/> in a site with more than one language`, ()
       const input = await openAddRow(
         user,
         t('addPageTo', { title: MOCK_CHAPTER_TITLE }),
+        t('newPageIn', { title: MOCK_CHAPTER_TITLE }),
       );
       await user.type(input, `${MOCK_PASTED_TITLES[0]}${USER_EVENT_KEY.ENTER}`);
 
