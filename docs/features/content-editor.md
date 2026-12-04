@@ -548,11 +548,18 @@ and Publish as the standard view, laid out in two columns.
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
   rest, the field border on hover and the focus ring on focus. An empty
-  `sections-card/` sits under it. From `lg` the card stretches to the
-  column's full height — at least to the bottom of the viewport, since the
-  shell's content column is a flex column the page fills — and the body
-  editor grows with it.
-- From `lg` a side panel of cards sits beside it, each placing fields with
+  `sections-card/` sits under it.
+- From `lg`, on a viewport at least 42rem tall, the editor fills the viewport
+  under the topbar and the page does not scroll: the columns carry
+  `data-viewport-pinned`, and the shell's `viewport-pinned` variant
+  (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
+  The header, the writing card and the actions stay put. In the card Title
+  and Introduction stay in place and the body editor takes the rest of the
+  height; a longer body scrolls inside its box under its toolbar (a long-form
+  `PortableTextEditor` scrolls its editable area). Shorter than 42rem the body
+  would show fewer than six lines, so the page scrolls as a whole instead.
+- From `lg` a side panel of cards sits beside it, a keyboard-focusable
+  region named "Details" that scrolls on its own, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
   Organise (author, topic, tags, cover image), the Summary card, the
@@ -618,7 +625,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
-  card and focuses it (`POST_SIDE_PANEL_FIELDS`).
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`). From `lg` the same choice
+  scrolls the Details column to the field and focuses it; the page itself
+  stays where it is.
 - `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
   Email keep the default Edit and Preview.
 

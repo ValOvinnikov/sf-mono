@@ -13,6 +13,7 @@ import { PublishingCard } from '@platform/components/features/content-editor/pos
 import { SectionsCard } from '@platform/components/features/content-editor/post-editor-view/components/sections-card/sections-card';
 import { WritingCard } from '@platform/components/features/content-editor/post-editor-view/components/writing-card/writing-card';
 import { useViewTabs, ViewTabs } from '@platform/components/shared/view-tabs';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   POST_LAYOUT_FIELDS,
   POST_SEARCH_AND_SHARING_FIELDS,
@@ -39,7 +40,8 @@ export const PostEditorColumns = ({
   newsletter,
 }: TPostEditorColumnsProps) => {
   const t = useTranslations('postEditor');
-  const { view, tabsProps, panelProps } = useViewTabs({
+  const tViewTabs = useTranslations('viewTabs');
+  const { view, hasTabPanels, tabsProps, panelProps } = useViewTabs({
     views: POST_DETAILS_VIEWS,
   });
   useRevealOpen(([name]) =>
@@ -50,6 +52,13 @@ export const PostEditorColumns = ({
     ),
   );
   const { layout, writingColumn, sidePanel } = postEditorColumnsVariants();
+  const detailsRegionProps = hasTabPanels
+    ? {}
+    : {
+        role: ARIA_ROLE.REGION,
+        'aria-label': tViewTabs('detailsTab'),
+        tabIndex: 0,
+      };
 
   return (
     <>
@@ -59,7 +68,7 @@ export const PostEditorColumns = ({
         isSticky={true}
         ariaLabel={t('tabsLabel')}
       />
-      <div className={layout()}>
+      <div className={layout()} data-viewport-pinned={true}>
         <div
           {...panelProps(POST_VIEW)}
           className={writingColumn({ isActive: view === POST_VIEW })}
@@ -69,6 +78,7 @@ export const PostEditorColumns = ({
         </div>
         <div
           {...panelProps(DETAILS_VIEW)}
+          {...detailsRegionProps}
           className={sidePanel({ isActive: view === DETAILS_VIEW })}
         >
           <PublishingCard />
