@@ -19,21 +19,21 @@ const { countContentDocumentsByType } = vi.mocked(queries.contentDocuments);
 const [TOPIC_TYPE] = CONTENT_SECTION_EDITORS[CONTENT_SECTION.TOPICS].types;
 const [FAQ_TYPE, TESTIMONIAL_TYPE] =
   CONTENT_SECTION_EDITORS[CONTENT_SECTION.REUSABLE_BLOCKS].types;
-const TOPIC_COUNT = 6;
-const FAQ_COUNT = 3;
-const TESTIMONIAL_COUNT = 4;
-const TRASH_COUNT = 2;
+const MOCK_TOPIC_COUNT = 6;
+const MOCK_FAQ_COUNT = 3;
+const MOCK_TESTIMONIAL_COUNT = 4;
+const MOCK_TRASH_COUNT = 2;
 
 describe(loadMoreSectionCounts, () => {
   let counts: TMoreSectionCounts;
 
   beforeEach(async () => {
     countContentDocumentsByType.mockResolvedValue({
-      [TOPIC_TYPE]: TOPIC_COUNT,
-      [FAQ_TYPE]: FAQ_COUNT,
-      [TESTIMONIAL_TYPE]: TESTIMONIAL_COUNT,
+      [TOPIC_TYPE]: MOCK_TOPIC_COUNT,
+      [FAQ_TYPE]: MOCK_FAQ_COUNT,
+      [TESTIMONIAL_TYPE]: MOCK_TESTIMONIAL_COUNT,
     });
-    vi.mocked(loadContentTrashCount).mockResolvedValue(TRASH_COUNT);
+    vi.mocked(loadContentTrashCount).mockResolvedValue(MOCK_TRASH_COUNT);
     counts = await loadMoreSectionCounts(MOCK_TENANT_ID);
   });
 
@@ -48,8 +48,9 @@ describe(loadMoreSectionCounts, () => {
 
   it('adds up the counts of a section’s types', () => {
     expect(counts).toMatchObject({
-      [CONTENT_SECTION.TOPICS]: TOPIC_COUNT,
-      [CONTENT_SECTION.REUSABLE_BLOCKS]: FAQ_COUNT + TESTIMONIAL_COUNT,
+      [CONTENT_SECTION.TOPICS]: MOCK_TOPIC_COUNT,
+      [CONTENT_SECTION.REUSABLE_BLOCKS]:
+        MOCK_FAQ_COUNT + MOCK_TESTIMONIAL_COUNT,
     });
   });
 
@@ -61,7 +62,7 @@ describe(loadMoreSectionCounts, () => {
     expect(loadContentTrashCount).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
     );
-    expect(counts[CONTENT_SECTION.TRASH]).toBe(TRASH_COUNT);
+    expect(counts[CONTENT_SECTION.TRASH]).toBe(MOCK_TRASH_COUNT);
   });
 
   it('counts nothing for site details', () => {

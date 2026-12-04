@@ -20,15 +20,17 @@ vi.mock('@shinefold/db/client');
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
 const TYPES = [MOCK_CONTENT_DOCUMENT_TYPE, MOCK_OTHER_CONTENT_DOCUMENT_TYPE];
-const LIVE_LIBRARY_DOCUMENTS = 3;
 
 afterEach(async () => {
   await db().delete(schema.contentDocuments);
 });
 
 describe(countContentDocumentsByType, () => {
+  let liveLibraryCount: number;
+
   beforeEach(async () => {
-    await insertTestContentLibrary(db(), tenant().id);
+    const { draftCopy } = await insertTestContentLibrary(db(), tenant().id);
+    liveLibraryCount = draftCopy.length;
     await insertTestContentDocument(db(), tenant().id, {
       draft: buildTestContentDocument({
         _id: MOCK_OTHER_TYPE_CONTENT_DOCUMENT_ID,
@@ -39,7 +41,7 @@ describe(countContentDocumentsByType, () => {
 
   it('counts each type’s documents outside the trash', async () => {
     expect(await countContentDocumentsByType(tenant().id, TYPES)).toEqual({
-      [MOCK_CONTENT_DOCUMENT_TYPE]: LIVE_LIBRARY_DOCUMENTS,
+      [MOCK_CONTENT_DOCUMENT_TYPE]: liveLibraryCount,
       [MOCK_OTHER_CONTENT_DOCUMENT_TYPE]: 1,
     });
   });
@@ -52,14 +54,13 @@ describe(countContentDocumentsByType, () => {
 
     const counts = await countContentDocumentsByType(tenant().id, TYPES);
 
-    expect(counts[MOCK_CONTENT_DOCUMENT_TYPE]).toBe(LIVE_LIBRARY_DOCUMENTS + 1);
+    expect(counts[MOCK_CONTENT_DOCUMENT_TYPE]).toBe(liveLibraryCount + 1);
   });
 
   it('leaves out the types it was not asked for', async () => {
     expect(
       await countContentDocumentsByType(tenant().id, [
         MOCK_OTHER_CONTENT_DOCUMENT_TYPE,
-        MOCK_OTHER_TYPE_CONTENT_DOCUMENT_ID,
       ]),
     ).toEqual({ [MOCK_OTHER_CONTENT_DOCUMENT_TYPE]: 1 });
   });

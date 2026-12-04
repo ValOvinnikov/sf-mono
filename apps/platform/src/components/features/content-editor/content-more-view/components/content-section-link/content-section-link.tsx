@@ -2,6 +2,7 @@ import {
   Icon,
   type TRegisteredIconName,
 } from '@platform/components/shared/icon';
+import { Text } from '@platform/components/shared/text';
 import { Link } from '@platform/i18n/navigation';
 import { ICONS } from '@shinefold/config';
 
@@ -41,7 +42,11 @@ export const ContentSectionLink = ({
         <span className={nameSlot()}>{name}</span>
         <span className={descriptionSlot()}>{description}</span>
       </span>
-      {countLabel && <span className={count()}>{countLabel}</span>}
+      {countLabel && (
+        <Text as="span" variant="meta" className={count()}>
+          {countLabel}
+        </Text>
+      )}
       <Icon name={ICONS.CHEVRON_RIGHT} className={chevron()} />
     </Link>
   );
