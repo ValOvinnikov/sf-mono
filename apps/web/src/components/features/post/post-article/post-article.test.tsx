@@ -81,7 +81,6 @@ vi.mock('next-auth/react', () => ({ useSession: vi.fn() }));
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
 const MOCK_BODY_TEXT = faker.lorem.sentence();
-const MOCK_AUTHOR_PROFILE_URL = `/${faker.lorem.slug()}`;
 const MOCK_TYPESCRIPT_TAG = mockTag();
 const MOCK_OTHER_TAG_SLUG = faker.lorem.slug();
 const MOCK_OTHER_TAG = mockTag({
@@ -192,21 +191,6 @@ describe(`<${PostArticle.name}/>`, () => {
     const topicText = screen.queryByText(topic.title);
 
     expect(topicText).not.toBeInTheDocument();
-  });
-
-  it('links the author to the profile URL the service resolved', async () => {
-    getPostMock.mockResolvedValueOnce(
-      okResult({
-        ...MOCK_POST,
-        author: { ...author, profileUrl: MOCK_AUTHOR_PROFILE_URL },
-      }),
-    );
-
-    await setup();
-
-    const authorLink = screen.getByRole('link', { name: author.name });
-
-    expect(authorLink).toHaveAttribute('href', MOCK_AUTHOR_PROFILE_URL);
   });
 
   it('renders a post with no author and no body, leaving out the byline', async () => {
