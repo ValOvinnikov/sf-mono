@@ -1,3 +1,5 @@
+import { ERROR_CODE } from '@shinefold/config/constants';
+import { sumContentAssetStorageBytes } from '@shinefold/db/queries/content-assets/sum-content-asset-storage-bytes';
 import * as schema from '@shinefold/db/schema';
 import type { TNewContentAsset } from '@shinefold/db/schema/content-assets';
 import {
@@ -6,18 +8,24 @@ import {
   MOCK_ALT_TEXT,
   MOCK_EARLIER_CREATED_AT,
   MOCK_FOCAL_POINT,
+  MOCK_STARTER_IMAGE_URL,
+  MOCK_STORAGE_LIMIT_BYTES,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW, useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
+import { unwrapOk } from '@shinefold/db/testing/tenants/fixtures';
 import {
   useTestTenant,
   readTestContentVersion,
 } from '@shinefold/db/testing/test-tenant';
 
-import { replaceContentAssetFile } from './replace-content-asset-file';
+import {
+  replaceContentAssetFile,
+  type TContentAssetFile,
+} from './replace-content-asset-file';
 
 vi.mock('@shinefold/db/client');
 
@@ -31,6 +39,19 @@ afterEach(async () => {
   await db().delete(schema.contentAssets);
 });
 
+const NOT_FOUND = { ok: false, error: ERROR_CODE.DB_NOT_FOUND };
+const STORAGE_FULL = { ok: false, error: ERROR_CODE.DB_STORAGE_LIMIT_EXCEEDED };
+
+async function replaceWithinLimit(
+  tenantId: string,
+  id: string,
+  file: TContentAssetFile,
+) {
+  return unwrapOk(
+    await replaceContentAssetFile(tenantId, id, file, MOCK_STORAGE_LIMIT_BYTES),
+  );
+}
+
 describe(replaceContentAssetFile, () => {
   it('swaps the file under the same image and returns the previous URL', async () => {
     const original = await insertTestContentAsset(db(), tenant().id, {
@@ -40,7 +61,7 @@ describe(replaceContentAssetFile, () => {
       updatedAt: MOCK_EARLIER_CREATED_AT,
     });
 
-    const previousUrl = await replaceContentAssetFile(
+    const previousUrl = await replaceWithinLimit(
       tenant().id,
       original.id,
       newFile,
@@ -70,8 +91,8 @@ describe(replaceContentAssetFile, () => {
 
     it('returns to each replace in a row the URL it overwrote', async () => {
       const previousUrls = [
-        await replaceContentAssetFile(tenant().id, original.id, firstFile),
-        await replaceContentAssetFile(tenant().id, original.id, newFile),
+        await replaceWithinLimit(tenant().id, original.id, firstFile),
+        await replaceWithinLimit(tenant().id, original.id, newFile),
       ];
 
       expect(previousUrls).toEqual([original.url, firstFile.url]);
@@ -79,8 +100,8 @@ describe(replaceContentAssetFile, () => {
 
     it('returns a different URL to each of two overlapping replaces', async () => {
       const previousUrls = await Promise.all([
-        replaceContentAssetFile(tenant().id, original.id, firstFile),
-        replaceContentAssetFile(tenant().id, original.id, newFile),
+        replaceWithinLimit(tenant().id, original.id, firstFile),
+        replaceWithinLimit(tenant().id, original.id, newFile),
       ]);
 
       expect(new Set(previousUrls).size).toBe(previousUrls.length);
@@ -91,7 +112,7 @@ describe(replaceContentAssetFile, () => {
   it('raises the content version', async () => {
     const { id } = await insertTestContentAsset(db(), tenant().id);
 
-    await replaceContentAssetFile(tenant().id, id, newFile);
+    await replaceWithinLimit(tenant().id, id, newFile);
 
     await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion + 1,
@@ -103,8 +124,13 @@ describe(replaceContentAssetFile, () => {
     const original = await insertTestContentAsset(db(), otherTenant.id);
 
     await expect(
-      replaceContentAssetFile(tenant().id, original.id, newFile),
-    ).resolves.toBeUndefined();
+      replaceContentAssetFile(
+        tenant().id,
+        original.id,
+        newFile,
+        MOCK_STORAGE_LIMIT_BYTES,
+      ),
+    ).resolves.toEqual(NOT_FOUND);
     await expect(readTestContentAssets(db(), otherTenant.id)).resolves.toEqual([
       expect.objectContaining({ url: original.url }),
     ]);
@@ -119,10 +145,93 @@ describe(replaceContentAssetFile, () => {
     });
 
     await expect(
-      replaceContentAssetFile(tenant().id, id, newFile),
-    ).resolves.toBeUndefined();
+      replaceContentAssetFile(
+        tenant().id,
+        id,
+        newFile,
+        MOCK_STORAGE_LIMIT_BYTES,
+      ),
+    ).resolves.toEqual(NOT_FOUND);
     await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
       tenant().contentVersion,
     );
+  });
+
+  describe('against the storage limit', () => {
+    let kept: TNewContentAsset;
+    let original: TNewContentAsset;
+
+    beforeEach(async () => {
+      kept = await insertTestContentAsset(db(), tenant().id);
+      original = await insertTestContentAsset(db(), tenant().id);
+    });
+
+    it('swaps in a file that fills the space left exactly, counting the old file out', async () => {
+      const limit = kept.sizeBytes + newFile.sizeBytes;
+
+      await expect(
+        replaceContentAssetFile(tenant().id, original.id, newFile, limit),
+      ).resolves.toEqual({ ok: true, data: original.url });
+      await expect(sumContentAssetStorageBytes(tenant().id)).resolves.toBe(
+        limit,
+      );
+    });
+
+    it('refuses a file that would exceed it and changes nothing', async () => {
+      const result = await replaceContentAssetFile(
+        tenant().id,
+        original.id,
+        newFile,
+        kept.sizeBytes + newFile.sizeBytes - 1,
+      );
+
+      expect(result).toEqual(STORAGE_FULL);
+      await expect(readTestContentAssets(db(), tenant().id)).resolves.toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ id: original.id, url: original.url }),
+        ]),
+      );
+      await expect(readTestContentVersion(db(), tenant().id)).resolves.toBe(
+        tenant().contentVersion,
+      );
+    });
+
+    it('counts a starter placeholder’s file as nothing', async () => {
+      const placeholder = await insertTestContentAsset(db(), tenant().id, {
+        url: MOCK_STARTER_IMAGE_URL,
+      });
+
+      const result = await replaceContentAssetFile(
+        tenant().id,
+        placeholder.id,
+        newFile,
+        kept.sizeBytes + original.sizeBytes + newFile.sizeBytes - 1,
+      );
+
+      expect(result).toEqual(STORAGE_FULL);
+    });
+
+    it('never lets two replaces at once together exceed it', async () => {
+      const usedBytes = await sumContentAssetStorageBytes(tenant().id);
+      const limit = usedBytes + 1;
+      function growByOneByte(asset: TNewContentAsset) {
+        return replaceContentAssetFile(
+          tenant().id,
+          asset.id,
+          buildTestContentAssetFile({ sizeBytes: asset.sizeBytes + 1 }),
+          limit,
+        );
+      }
+
+      const results = await Promise.all([
+        growByOneByte(kept),
+        growByOneByte(original),
+      ]);
+
+      expect(results).toContainEqual(STORAGE_FULL);
+      await expect(
+        sumContentAssetStorageBytes(tenant().id),
+      ).resolves.toBeLessThanOrEqual(limit);
+    });
   });
 });

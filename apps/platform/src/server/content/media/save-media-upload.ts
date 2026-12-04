@@ -13,7 +13,6 @@ import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/store
 import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 import type { TLogContext } from '@shinefold/insight';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
-import { isUndefined } from '@shinefold/utils/primitives';
 import { after } from 'next/server';
 import { omit } from 'remeda';
 
@@ -40,29 +39,32 @@ const toSaveRefusal = (error: TErrorCode): TMediaSaveRefusal => ({
 });
 
 const replaceMediaFile = async (
-  tenantId: string,
+  { tenantId, storageLimitBytes }: TMediaUploadAllowance,
   assetId: string,
   upload: TContentAssetUpload,
 ): Promise<TResult<TSavedMediaUpload, TMediaSaveRefusal>> => {
   const file = omit(upload, ['createdBy']);
-  const replacedUrl = await queries.contentAssets.replaceContentAssetFile(
+  const replaced = await queries.contentAssets.replaceContentAssetFile(
     tenantId,
     assetId,
     file,
+    storageLimitBytes,
   );
-  if (isUndefined(replacedUrl)) {
-    return errorResult(toSaveRefusal(ERROR_CODE.DB_NOT_FOUND));
-  }
+  if (!replaced.ok) return errorResult(toSaveRefusal(replaced.error));
 
-  return okResult({ asset: { id: assetId, url: file.url }, replacedUrl });
+  return okResult({
+    asset: { id: assetId, url: file.url },
+    replacedUrl: replaced.data,
+  });
 };
 
 export const saveMediaUpload = async (
-  { tenantId, storageLimitBytes, replacedAsset }: TMediaUploadAllowance,
+  allowance: TMediaUploadAllowance,
   upload: TContentAssetUpload,
 ): Promise<TResult<TSavedMediaUpload, TMediaSaveRefusal>> => {
+  const { tenantId, storageLimitBytes, replacedAsset } = allowance;
   if (replacedAsset) {
-    return replaceMediaFile(tenantId, replacedAsset.id, upload);
+    return replaceMediaFile(allowance, replacedAsset.id, upload);
   }
 
   const recorded = await queries.contentAssets.recordContentAsset(

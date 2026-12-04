@@ -1382,10 +1382,16 @@ refused (with its catalogue line) or failed.
   nothing), and an image no longer live is refused as
   `UPLOAD_NOT_OURS`. The record action then writes the file through
   `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
-  and focal point; deletes the old file with `deleteBlobBestEffort` unless it
-  is a placeholder's static path; and tells the site through
-  `revalidateAssetUsers` after the response. An image trashed meanwhile is
-  refused the same way and the new file deleted.
+  and focal point. It passes the plan's `storageLimitBytes`, and the swap
+  happens only when the stored total, the old file counted out and the new
+  one in, stays within it; a fresh total taken after the swap puts the old
+  file back when a racing replace or upload filled the space, so two at once
+  may both be refused, never both kept. A refusal is `STORAGE_FULL`, as for
+  an upload, and deletes only the new file. On success the action deletes the
+  old file with `deleteBlobBestEffort` unless it is a placeholder's static
+  path, and tells the site through `revalidateAssetUsers` after the response.
+  An image trashed meanwhile is refused as `UPLOAD_NOT_OURS` and the new file
+  deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
   `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path

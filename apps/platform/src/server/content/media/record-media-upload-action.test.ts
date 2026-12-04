@@ -458,7 +458,7 @@ describe(recordMediaUploadAction, () => {
     const replaceImage = (overrides: Partial<typeof replaced> = {}) => {
       replaced = mockContentAssetRow(MOCK_TENANT_ID, overrides);
       getContentAssetMock.mockResolvedValue(replaced);
-      replaceContentAssetFileMock.mockResolvedValue(replaced.url);
+      replaceContentAssetFileMock.mockResolvedValue(okResult(replaced.url));
       return replaceWith(url);
     };
 
@@ -470,9 +470,13 @@ describe(recordMediaUploadAction, () => {
     it('swaps the image’s file and records no new image', async () => {
       const result = await replaceImage();
 
-      const [[tenantId, id, file] = []] =
+      const [[tenantId, id, file, storageLimitBytes] = []] =
         replaceContentAssetFileMock.mock.calls;
-      expect([tenantId, id]).toEqual([MOCK_TENANT_ID, replaced.id]);
+      expect([tenantId, id, storageLimitBytes]).toEqual([
+        MOCK_TENANT_ID,
+        replaced.id,
+        mediaStorageBytes,
+      ]);
       expect(file).toMatchObject({
         url,
         mediaType: IMAGE_CONTENT_TYPE.JPEG,
@@ -546,17 +550,41 @@ describe(recordMediaUploadAction, () => {
       expect(replaceContentAssetFileMock).not.toHaveBeenCalled();
     });
 
-    it('refuses and deletes the new file when the image goes meanwhile', async () => {
-      getContentAssetMock.mockResolvedValue(replaced);
-      replaceContentAssetFileMock.mockResolvedValue(undefined);
-
-      const result = await replaceWith(url);
-
-      expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
-      expect(del).toHaveBeenCalledExactlyOnceWith(url, {
-        token: MOCK_BLOB_TOKEN,
+    describe('once the image is found', () => {
+      beforeEach(() => {
+        getContentAssetMock.mockResolvedValue(replaced);
       });
-      expect(revalidateAssetUsers).not.toHaveBeenCalled();
+
+      it('refuses and deletes only the new file when the storage fills meanwhile', async () => {
+        replaceContentAssetFileMock.mockResolvedValue(
+          MOCK_STORAGE_LIMIT_EXCEEDED,
+        );
+
+        const result = await replaceWith(url);
+
+        expect(result).toEqual({
+          outcome: ACTION_OUTCOME.REFUSED,
+          reason: UPLOAD_REFUSAL.STORAGE_FULL,
+        });
+        expect(del).toHaveBeenCalledExactlyOnceWith(url, {
+          token: MOCK_BLOB_TOKEN,
+        });
+        expect(revalidateAssetUsers).not.toHaveBeenCalled();
+      });
+
+      it('refuses and deletes the new file when the image goes meanwhile', async () => {
+        replaceContentAssetFileMock.mockResolvedValue(
+          errorResult(ERROR_CODE.DB_NOT_FOUND),
+        );
+
+        const result = await replaceWith(url);
+
+        expect(result).toEqual(UPLOAD_NOT_OURS_FAILURE);
+        expect(del).toHaveBeenCalledExactlyOnceWith(url, {
+          token: MOCK_BLOB_TOKEN,
+        });
+        expect(revalidateAssetUsers).not.toHaveBeenCalled();
+      });
     });
   });
 
