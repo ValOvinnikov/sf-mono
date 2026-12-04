@@ -18,7 +18,10 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { mockCtaModuleDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
-import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import {
+  mockEditorMembershipContext,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -152,6 +155,25 @@ describe(saveContentDraftAction, () => {
       MOCK_CONTEXT.membership.userId,
       [],
     );
+  });
+
+  it('refuses, and logs, an editor’s save of a redirect, before reading it', async () => {
+    vi.mocked(findContentEditor).mockResolvedValueOnce(
+      mockEditorMembershipContext(MOCK_TENANT),
+    );
+
+    await expect(saveRedirect()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_DRAFT_SAVE_REFUSAL.OWNER_ONLY,
+    });
+    expect(logger.warn).toHaveBeenCalledWith(
+      CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED,
+      expect.objectContaining({
+        reason: CONTENT_DRAFT_SAVE_REFUSAL.OWNER_ONLY,
+      }),
+    );
+    expect(getContentDocument).not.toHaveBeenCalled();
+    expect(saveContentDocumentDraft).not.toHaveBeenCalled();
   });
 
   it('refuses, and logs, a save by someone no longer allowed to edit', async () => {

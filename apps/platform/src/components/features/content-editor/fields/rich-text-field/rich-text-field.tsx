@@ -92,6 +92,7 @@ export const RichTextField = ({
               label,
               id: control?.id,
               insetFocusRingGround: control?.insetFocusRingGround,
+              lang: control?.lang,
               isInvalid: Boolean(error),
               describedBy: joinIds(
                 hint ? hintId : undefined,

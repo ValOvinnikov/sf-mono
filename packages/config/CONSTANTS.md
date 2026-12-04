@@ -663,6 +663,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`
 - **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `LANGUAGES`, `UPDATED`
 
+### `@platform/constants/content-permissions` — `apps/platform/src/constants/content-permissions.ts`
+
+- **CONTENT_ACTION**: `CREATE`, `DUPLICATE`, `EDIT`, `PUBLISH`, `UNPUBLISH`, `DISCARD`, `MOVE_TO_TRASH`
+- **CONTENT_PERMISSION_REFUSAL**: `OWNER_ONLY`
+
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
 - **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
@@ -950,6 +955,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
+- **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`

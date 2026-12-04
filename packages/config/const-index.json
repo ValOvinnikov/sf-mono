@@ -6964,6 +6964,12 @@
         "file": "packages/config/src/constants/redirect.ts"
       },
       {
+        "ref": "CONTENT_ACTION.DUPLICATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
         "ref": "PROVISIONING_ERROR_KIND.DUPLICATE",
         "scope": "app:platform",
         "from": "@platform/constants/provisioning",
@@ -11588,6 +11594,80 @@
         "file": "apps/web/src/constants/pricing.ts"
       }
     ],
+    "CREATE": [
+      {
+        "ref": "CONTENT_ACTION.CREATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "EDIT": [
+      {
+        "ref": "CONTENT_ACTION.EDIT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "SIGN_IN_APPS_MODE.EDIT",
+        "scope": "app:platform",
+        "from": "@platform/constants/sign-in-apps",
+        "file": "apps/platform/src/constants/sign-in-apps.ts"
+      }
+    ],
+    "PUBLISH": [
+      {
+        "ref": "CONTENT_ACTION.PUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "UNPUBLISH": [
+      {
+        "ref": "CONTENT_ACTION.UNPUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "CONTENT_REVERT.UNPUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
+      }
+    ],
+    "DISCARD": [
+      {
+        "ref": "CONTENT_ACTION.DISCARD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "CONTENT_REVERT.DISCARD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-revert",
+        "file": "apps/platform/src/constants/content-revert.ts"
+      }
+    ],
+    "MOVE_TO_TRASH": [
+      {
+        "ref": "CONTENT_ACTION.MOVE_TO_TRASH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "OWNER_ONLY": [
+      {
+        "ref": "CONTENT_PERMISSION_REFUSAL.OWNER_ONLY",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
     "NOTHING_TO_PUBLISH": [
       {
         "ref": "CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH",
@@ -11599,22 +11679,6 @@
     "ALWAYS_PUBLISHED": [
       {
         "ref": "CONTENT_REVERT_REFUSAL.ALWAYS_PUBLISHED",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-revert",
-        "file": "apps/platform/src/constants/content-revert.ts"
-      }
-    ],
-    "UNPUBLISH": [
-      {
-        "ref": "CONTENT_REVERT.UNPUBLISH",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-revert",
-        "file": "apps/platform/src/constants/content-revert.ts"
-      }
-    ],
-    "DISCARD": [
-      {
-        "ref": "CONTENT_REVERT.DISCARD",
         "scope": "app:platform",
         "from": "@platform/constants/content-revert",
         "file": "apps/platform/src/constants/content-revert.ts"
@@ -14060,6 +14124,14 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
+    "missing-translation-note": [
+      {
+        "ref": "PAGE_EDITOR_BOARD_PARITY_NAME.MISSING_TRANSLATION_NOTE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "PRESENT": [
       {
         "ref": "PARITY_PRESENCE.PRESENT",
@@ -15313,14 +15385,6 @@
     "sign_in_app.confirm_callback_failed": [
       {
         "ref": "SIGN_IN_APP_LOG.CONFIRM_CALLBACK_FAILED",
-        "scope": "app:platform",
-        "from": "@platform/constants/sign-in-apps",
-        "file": "apps/platform/src/constants/sign-in-apps.ts"
-      }
-    ],
-    "EDIT": [
-      {
-        "ref": "SIGN_IN_APPS_MODE.EDIT",
         "scope": "app:platform",
         "from": "@platform/constants/sign-in-apps",
         "file": "apps/platform/src/constants/sign-in-apps.ts"

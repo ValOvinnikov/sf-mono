@@ -2,7 +2,6 @@
 
 import { ContentFieldGroup } from '@platform/components/features/content-editor/content-document-form/components/content-field-group/content-field-group';
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
-import { FIELD_KIND_COMPONENTS } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-registry';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
 import { useContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { useRevealFocus } from '@platform/components/features/content-editor/content-document-form/use-reveal-focus';
@@ -22,10 +21,10 @@ import {
   isString,
 } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useContext } from 'react';
+import type { ReactNode } from 'react';
 import { isDefined } from 'remeda';
 
-import { ContentFieldWriteContext } from './content-field-write-context';
+import { ContentFieldControl } from './components/content-field-control/content-field-control';
 
 type TContentFieldCallerCopy = {
   hint?: string;
@@ -56,9 +55,8 @@ export const ContentField = ({
   const { dependents, isRevealedBySwitch } = useSwitchReveal(path);
   const copy = useContentFieldCopy(state);
   const t = useTranslations('contentDocumentForm');
-  const { readOnlyNoticeId, document, context } = useContentDocumentForm();
+  const { document, context } = useContentDocumentForm();
   const revealId = useRevealFocus(path);
-  const write = useContext(ContentFieldWriteContext);
 
   if (
     !state ||
@@ -69,8 +67,7 @@ export const ContentField = ({
     return null;
   }
 
-  const { at, kind, valueField, value, setValue, isReadOnly, lock, leave } =
-    state;
+  const { at, kind, value, lock, leave } = state;
   const lockReason = callerLockReason ?? (lock && t(`lock.${lock}`));
 
   if (kind === CONTENT_FIELD_KIND.GROUP) {
@@ -104,7 +101,6 @@ export const ContentField = ({
     );
   }
 
-  const KindComponent = FIELD_KIND_COMPONENTS[kind];
   const fieldName = path.at(-1);
   const note = isString(fieldName) ? notes?.[fieldName] : undefined;
   const ownHint = hint ?? copy.hint;
@@ -114,14 +110,9 @@ export const ContentField = ({
 
   return (
     <div id={revealId} onBlur={leave}>
-      <KindComponent
+      <ContentFieldControl
         path={path}
-        field={valueField}
-        value={value}
-        onChange={(next) => {
-          setValue(next);
-          write?.(path, next);
-        }}
+        state={state}
         copy={{
           ...copy,
           hint: fieldHint,
@@ -129,7 +120,7 @@ export const ContentField = ({
             isScreenReaderOnly || isFieldLabelHidden(copy.label, group),
           isHintHidden: isScreenReaderOnly,
         }}
-        access={{ isReadOnly, lockReason, describedBy: readOnlyNoticeId }}
+        lockReason={lockReason}
         dependentFields={
           hasLength(dependents)
             ? dependents.map((name) => (

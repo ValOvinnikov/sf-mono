@@ -11,7 +11,7 @@ export const toFormFieldProps = (
     error,
     warning,
   }: TFieldKindProps['copy'],
-  { lockReason, describedBy }: TFieldKindProps['access'],
+  { lockReason, describedBy, lang }: TFieldKindProps['access'],
   hasOwnAccessibleName?: boolean,
 ): Omit<TFormFieldProps, 'children'> => ({
   label,
@@ -23,6 +23,7 @@ export const toFormFieldProps = (
     hasOwnAccessibleName,
     isLabelHidden,
     isHintHidden,
+    lang,
   },
   footer: <FieldNotes warning={warning} lockReason={lockReason} />,
 });

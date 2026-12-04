@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 
 import { DraftSaveStatus } from './components/draft-save-status/draft-save-status';
 import { editorHeaderActionsVariants } from './editor-header-actions-variants';
+import { useUntranslatedDescriptions } from './use-untranslated-descriptions';
 
 export type TEditorHeaderActionsProps = {
   actions: Pick<TMoreActionsProps, 'moveToTrash' | 'revert' | 'duplicate'>;
@@ -25,12 +26,13 @@ export const EditorHeaderActions = ({
   preview,
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
+  const untranslatedDescriptions = useUntranslatedDescriptions();
   const { desktopOnly } = editorHeaderActionsVariants();
 
   return (
     <>
       <DraftSaveStatus />
-      <LanguageSwitcher />
+      <LanguageSwitcher descriptions={untranslatedDescriptions} />
       {preview}
       {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
         <MoreActions
