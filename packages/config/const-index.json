@@ -5462,6 +5462,14 @@
         "file": "apps/platform/src/constants/avatar.ts"
       }
     ],
+    "DASHBOARD": [
+      {
+        "ref": "ICONS.DASHBOARD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",
