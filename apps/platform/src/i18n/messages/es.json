@@ -3772,8 +3772,10 @@
     "sections": "Secciones de esta página",
     "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
     "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
-    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
     "searchAndSharing": "SEO y redes sociales"
+  },
+  "moduleSectionsCard": {
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}"
   },
   "contentPreview": {
     "paneHeading": "Vista previa · borrador",
@@ -6986,6 +6988,8 @@
     "organise": "Organizar",
     "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
+    "templatePlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en todas las entradas.",
+    "noTemplate": "Esta entrada aún no tiene plantilla.",
     "summary": {
       "title": "Resumen",
       "notPublished": "Sin publicar",

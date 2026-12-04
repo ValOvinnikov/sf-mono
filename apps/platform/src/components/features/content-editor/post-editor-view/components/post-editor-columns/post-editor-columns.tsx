@@ -10,7 +10,6 @@ import {
 } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { OrganiseCard } from '@platform/components/features/content-editor/post-editor-view/components/organise-card/organise-card';
 import { PublishingCard } from '@platform/components/features/content-editor/post-editor-view/components/publishing-card/publishing-card';
-import { SectionsCard } from '@platform/components/features/content-editor/post-editor-view/components/sections-card/sections-card';
 import { WritingCard } from '@platform/components/features/content-editor/post-editor-view/components/writing-card/writing-card';
 import { useViewTabs, ViewTabs } from '@platform/components/shared/view-tabs';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
@@ -33,11 +32,13 @@ const [POST_VIEW, DETAILS_VIEW] = POST_DETAILS_VIEWS;
 type TPostEditorColumnsProps = {
   summaryCard: ReactNode;
   newsletter: TPostNewsletterSetup;
+  sectionsCard: ReactNode;
 };
 
 export const PostEditorColumns = ({
   summaryCard,
   newsletter,
+  sectionsCard,
 }: TPostEditorColumnsProps) => {
   const t = useTranslations('postEditor');
   const tViewTabs = useTranslations('viewTabs');
@@ -74,7 +75,7 @@ export const PostEditorColumns = ({
           className={writingColumn({ isActive: view === POST_VIEW })}
         >
           <WritingCard />
-          <SectionsCard />
+          {sectionsCard}
         </div>
         <div
           {...panelProps(DETAILS_VIEW)}

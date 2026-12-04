@@ -1,15 +1,13 @@
+import { MODULE_TYPES } from '@platform/constants/content-section-editors';
 import {
   MODULE_KIND,
-  MODULE_PACK_BY_TYPE,
   type TContentModuleKind,
   type TModuleType,
 } from '@shinefold/config/constants';
 import { contentTypes } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { isDefined, keys, values } from 'remeda';
-
-const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
+import { isDefined, values } from 'remeda';
 
 export type TModuleKindGroup = {
   kind: TContentModuleKind;

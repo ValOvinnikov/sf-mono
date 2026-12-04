@@ -4,6 +4,7 @@ import type {
 } from '@platform/server/content/publish-set/publish-set-types';
 import {
   MOCK_CONTENT_REVISION,
+  mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
@@ -16,6 +17,7 @@ import {
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
+import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TContentDocumentUses } from '@shinefold/db/queries/content-documents';
 import { okResult } from '@shinefold/utils';
@@ -33,6 +35,9 @@ export const MOCK_SECTION_MEMBER = mockModuleMember(
   MOCK_SECTION_ID,
 );
 export const MOCK_SECTION_PAGE = mockLandingPageDocument({
+  modules: [MOCK_SECTION_MEMBER],
+});
+export const MOCK_SECTION_POST = mockPostDocument({
   modules: [MOCK_SECTION_MEMBER],
 });
 export const MOCK_SECTION_DOCUMENT = mockCtaModuleDocument({
@@ -61,6 +66,7 @@ export const mockPublishSetInput = (
 });
 
 type TPublishSetArrangement = {
+  root?: TContentDocument;
   hasPageDraft?: boolean;
   hasSectionDraft?: boolean;
   isSectionUntitled?: boolean;
@@ -68,6 +74,7 @@ type TPublishSetArrangement = {
 };
 
 export const arrangePublishSetQueries = ({
+  root = MOCK_SECTION_PAGE,
   hasPageDraft = true,
   hasSectionDraft = true,
   isSectionUntitled = false,
@@ -75,7 +82,7 @@ export const arrangePublishSetQueries = ({
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
   contentDocuments.getContentDocument.mockResolvedValue(
-    mockStoredContentDocument({ document: MOCK_SECTION_PAGE }),
+    mockStoredContentDocument({ document: root }),
   );
   contentDocuments.getContentDocuments.mockResolvedValue([
     mockStoredContentDocument({
@@ -85,7 +92,7 @@ export const arrangePublishSetQueries = ({
   ]);
   contentDocuments.listContentDocumentRows.mockResolvedValue([
     mockContentListRow({
-      type: MOCK_SECTION_PAGE._type,
+      type: root._type,
       hasDraft: hasPageDraft,
     }),
     mockContentListRow({
@@ -104,8 +111,7 @@ export const arrangePublishSetQueries = ({
           id,
           revision: revision + 1,
           before: undefined,
-          after:
-            id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : MOCK_SECTION_PAGE,
+          after: id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : root,
         })),
         redirects: [],
       }),

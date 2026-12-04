@@ -568,7 +568,15 @@ page's own language).
   (below); Pages opens `PageEditorView` (`page-editor-view/`); every other
   section opens the standard view, `ContentEditorView`, and a later section
   adds its own view by naming it there. For a page, `ContentEditorPage`
-  renders `ContentEditorView` and passes `PageEditorView` in as its children.
+  renders `PageEditorPage`, which renders `ContentEditorView` and passes
+  `PageEditorView` in as its children; for a post it loads the post's summary
+  and newsletter setup alongside the document and renders `PostEditorPage`,
+  which loads the template sections and section use counts and renders
+  `PostEditorView` (the post setup as its `post` prop, the sections as
+  `sections`). Both bind the section actions (in-place load and save, the
+  module picker, publish with sections) for their section with
+  `bindModuleSectionActions`, and Pages and Posts both list `MODULE_TYPES`
+  as `inPlaceTypes`, the types a section opened in place may be.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
   is a document path under Site details or Trash.
@@ -616,13 +624,25 @@ and Publish as the standard view, laid out in two columns.
   (`headingBlock.supportingText`, placeholder "Add an introduction"); and the
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
-  rest, the field border on hover and the focus ring on focus. An empty
-  `sections-card/` sits under it.
+  rest, the field border on hover and the focus ring on focus.
+- Under it `sections-card/` holds two cards: "From the template" (below) for
+  the post's `template`, with the placement line "Each post's own title and
+  body always come first. These sections follow them on every post.", and a
+  post with no `template` (one made before posts had one) reads "This post
+  has no template yet." there; then `ModuleSectionsCard` titled with the
+  `modules` field's label, "Sections after this post", with "{count}
+  sections" and the post's own `modules` in the module sections field: its
+  rows open in place, "Add section" opens the module picker with only the
+  modules a post accepts, and a second related-posts section is a problem on
+  that row. The page editor's "Sections on this page" is the same card. On a
+  phone both sit on the Post tab under the body.
 - From `lg`, on a viewport at least 42rem tall, the editor fills the viewport
   under the topbar and the page does not scroll: the columns carry
   `data-viewport-pinned`, and the shell's `viewport-pinned` variant
   (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
-  The header, the writing card and the actions stay put. In the card Title
+  The header and the actions stay put; the writing card is the writing
+  column's full height, and the column scrolls on its own to the section
+  cards under it. In the card Title
   and Introduction stay in place and the body editor takes the rest of the
   height; a longer body scrolls inside its box under its toolbar (a long-form
   `PortableTextEditor` scrolls its editable area). Shorter than 42rem the body
@@ -635,8 +655,7 @@ and Publish as the standard view, laid out in two columns.
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
   Send emails; `docs/features/newsletter.md`), then SEO and social sharing
   (`seo`) and Layout (`contentAlignment`), both folded until their header is
-  pressed. `template` and `modules` are
-  not shown yet.
+  pressed. `template` is not shown yet.
 - The Summary card (`summary-card/`) reads the post's summary with the page
   and after every publish, reload and summary save
   (`read-post-summary-action.ts`: the draft's summary, its word count, the
@@ -720,9 +739,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
-  the template's sections and a placement line, so the post editor can show
-  the same card; the link to edit the template arrives with the Templates
-  section): a fixed row for the hero ("Hero · {type}") and one per
+  the template's sections, a placement line and an optional empty note, so
+  the post editor shows the same card; the link to edit the template arrives
+  with the Templates section): a fixed row for the hero ("Hero · {type}") and one per
   template section, on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
@@ -970,10 +989,14 @@ publishes a document together with others can pass its own.
 
 ### Publishing a page with its sections
 
-A page's sections are their own module documents, so the page editor hands
-`PublishAction` a publish set (`actions.publishSet` on `ContentEditorView`, read
+A page's or post's sections are their own module documents, so the page and
+post editors hand `PublishAction` a publish set (`actions.publishSet`, read
 through `PublishSetContext`): `publishWithSectionsAction` and
-`copySectionsForPageAction` (`server/content/`).
+`copySectionsForPageAction` (`server/content/`), bound to the editor's
+section, which admits only that section's document types. The post editor
+wraps both so a successful publish reads the post's summary again, and keeps
+its publish-date stamping and scheduling: a scheduled post's changed
+sections publish with it.
 
 - Publish is pressable while the page or any of its sections has a draft — an
   open section's own status, else its stored one.
@@ -1947,6 +1970,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/content-preview-pane/`
 - `apps/platform/src/server/content/resolve-content-preview-action.ts`
 - `apps/platform/src/components/features/content-editor/template-sections-card/`
+- `apps/platform/src/components/features/content-editor/module-sections-card/`
+- `apps/platform/src/components/features/content-editor/post-editor-page/` and
+  `apps/platform/src/server/content-editor/bind-module-section-actions.ts`
 - `apps/platform/src/components/features/content-editor/fields/`
 - `apps/platform/src/server/content/list-reference-candidates-action.ts`
 - `apps/platform/src/server/content/save-rich-text-link-action.ts`
@@ -1982,8 +2008,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page editor's
-cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
+view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page and post editors'
+section cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and
 save actions, the reference pickers, their
