@@ -58,8 +58,11 @@ export const resendConfirmationAction =
       'newsletter.resend_confirmation',
     );
     if (!tenant.ok) {
-      if (tenant.error === TENANT_WRITE_REFUSAL.INACTIVE) {
-        logger.warn(NEWSLETTER_LOG.RESEND_CONFIRMATION_TENANT_NOT_ACTIVE);
+      const { error: refusal } = tenant;
+      if (refusal.reason === TENANT_WRITE_REFUSAL.INACTIVE) {
+        tenantLogger(refusal.tenantId).warn(
+          NEWSLETTER_LOG.RESEND_CONFIRMATION_TENANT_NOT_ACTIVE,
+        );
         return toOutcome(ACTION_OUTCOME.UNAVAILABLE);
       }
       return SERVER_ERROR;

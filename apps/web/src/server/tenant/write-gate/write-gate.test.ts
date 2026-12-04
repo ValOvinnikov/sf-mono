@@ -1,12 +1,16 @@
 import { faker } from '@faker-js/faker';
-import { TENANT_WRITE_REFUSAL, type TMaybeUndefined } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config';
 import { TENANT_STATUS } from '@shinefold/db/constants';
 import type { TTenant } from '@shinefold/db/schema/tenants';
-import { errorResult, okResult } from '@shinefold/utils';
+import { okResult } from '@shinefold/utils';
 import { TENANT_WRITE_LOG } from '@web/constants/tenant-write';
 import { getRequestContext } from '@web/server/request-context/request-context';
 import { UNRESOLVED_TENANT_PLACEHOLDER } from '@web/server/tenant/constants/constants';
 import { resolveRequestTenant } from '@web/server/tenant/request-tenant/request-tenant';
+import {
+  MOCK_INACTIVE_WRITE_REFUSAL,
+  MOCK_UNRESOLVED_WRITE_REFUSAL,
+} from '@web/testing/server/tenant/fixtures';
 import {
   MOCK_REQUEST_CONTEXT,
   MOCK_SUSPENDED_TENANT,
@@ -37,14 +41,14 @@ describe(resolveWritableTenant, () => {
   });
 
   it.each([TENANT_STATUS.SUSPENDED, TENANT_STATUS.ARCHIVED])(
-    'refuses a %s tenant as inactive without logging',
+    'refuses a %s tenant as inactive, naming it, without logging',
     async (status) => {
       vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
         mockTenant({ status }),
       );
 
       await expect(resolveWritableTenant(MOCK_SITE)).resolves.toEqual(
-        errorResult(TENANT_WRITE_REFUSAL.INACTIVE),
+        MOCK_INACTIVE_WRITE_REFUSAL,
       );
       expect(logger.error).not.toHaveBeenCalled();
       expect(logger.warn).not.toHaveBeenCalled();
@@ -55,7 +59,7 @@ describe(resolveWritableTenant, () => {
     vi.mocked(resolveRequestTenant).mockResolvedValueOnce(undefined);
 
     await expect(resolveWritableTenant(MOCK_SITE)).resolves.toEqual(
-      errorResult(TENANT_WRITE_REFUSAL.UNRESOLVED),
+      MOCK_UNRESOLVED_WRITE_REFUSAL,
     );
     expect(logger.error).toHaveBeenCalledWith(TENANT_WRITE_LOG.UNRESOLVED, {
       site: MOCK_SITE,

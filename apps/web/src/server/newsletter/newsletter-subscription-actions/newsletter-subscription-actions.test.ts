@@ -21,6 +21,7 @@ import { arrangeNoSessionOnce } from '@web/testing/shared/session/arrange-no-ses
 import { MOCK_USER_ID } from '@web/testing/shared/session/fixtures';
 import { mockSubscriber } from '@web/testing/shared/subscriber/fixtures';
 import {
+  MOCK_SUSPENDED_TENANT,
   MOCK_TENANT_BASE_URL,
   MOCK_TENANT_ID,
   mockTenant,
@@ -212,9 +213,7 @@ describe(resendConfirmationAction, () => {
       () =>
         vi
           .mocked(resolveRequestTenant)
-          .mockResolvedValueOnce(
-            mockTenant({ status: TENANT_STATUS.SUSPENDED }),
-          ),
+          .mockResolvedValueOnce(MOCK_SUSPENDED_TENANT),
     ],
   ])('answers %s without resending', async (_case, expected, arrange) => {
     arrange();
@@ -224,6 +223,19 @@ describe(resendConfirmationAction, () => {
     expect(result).toEqual(expected);
     expect(resendConfirmationMock).not.toHaveBeenCalled();
     expect(sendEmailMock).not.toHaveBeenCalled();
+  });
+
+  it('warns naming the tenant when it is not active', async () => {
+    vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
+      MOCK_SUSPENDED_TENANT,
+    );
+
+    await resendConfirmationAction();
+
+    expect(vi.mocked(logger.warn)).toHaveBeenCalledWith(
+      NEWSLETTER_LOG.RESEND_CONFIRMATION_TENANT_NOT_ACTIVE,
+      { tenantId: MOCK_TENANT_ID },
+    );
   });
 
   it('answers server-error without emailing when nothing is pending', async () => {
