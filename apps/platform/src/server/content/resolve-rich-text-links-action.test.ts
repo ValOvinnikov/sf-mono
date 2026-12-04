@@ -15,6 +15,7 @@ import { logger } from '@platform/utils/logger/logger';
 import { LINK_TYPE } from '@shinefold/config/constants';
 import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { queries } from '@shinefold/db';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 
 import { resolveRichTextLinksAction } from './resolve-rich-text-links-action';
 
@@ -75,6 +76,26 @@ describe(resolveRichTextLinksAction, () => {
           linkType: LINK_TYPE.INTERNAL,
           isPublished: true,
           isPageDeleted: false,
+        }),
+      ],
+    });
+  });
+
+  it('flags a link whose page has no published copy', async () => {
+    getContentDocument.mockImplementation(async (_tenantId, id, copy) => {
+      if (id === MOCK_NEW_DOCUMENT_ID) {
+        return mockStoredContentDocument({ document: MOCK_LINK_TO_PAGE });
+      }
+      return copy === CONTENT_COPY.DRAFT
+        ? mockStoredContentDocument({ document: mockPostDocument() })
+        : undefined;
+    });
+
+    await expect(resolve([MOCK_NEW_DOCUMENT_ID])).resolves.toEqual({
+      isLoaded: true,
+      links: [
+        expect.objectContaining({
+          page: expect.objectContaining({ isPublished: false }),
         }),
       ],
     });

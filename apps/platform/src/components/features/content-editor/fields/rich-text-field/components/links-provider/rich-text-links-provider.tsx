@@ -8,9 +8,10 @@ import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext, useState } from 'react';
 
+import { useLinkCard } from './use-link-card';
 import { useResolvedLinks } from './use-resolved-links';
 
-type TRichTextLinksContext = {
+type TRichTextLinksContext = ReturnType<typeof useLinkCard> & {
   tenantId: string;
   documentId: string;
   dialog: TMaybeUndefined<TLinkDialogRequest>;
@@ -36,6 +37,7 @@ export const RichTextLinksProvider = ({
   const { tenantId } = references;
   const [dialog, setDialog] = useState<TMaybeUndefined<TLinkDialogRequest>>();
   const resolvedLinks = useResolvedLinks(tenantId, initialValue);
+  const linkCard = useLinkCard();
 
   return (
     <RichTextLinksContext
@@ -46,6 +48,7 @@ export const RichTextLinksProvider = ({
         openDialog: setDialog,
         closeDialog: () => setDialog(undefined),
         ...resolvedLinks,
+        ...linkCard,
       }}
     >
       {children}

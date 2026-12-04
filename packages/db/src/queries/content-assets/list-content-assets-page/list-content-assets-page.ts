@@ -1,5 +1,11 @@
-import { MEDIA_SORT, type TMediaSort } from '@shinefold/config/constants';
+import {
+  MEDIA_SORT,
+  MEDIA_USAGE,
+  type TMediaSort,
+  type TMediaUsage,
+} from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
+import { liveDocumentsUsingAsset } from '@shinefold/db/queries/content-assets/content-asset-trash';
 import { liveContentAssets } from '@shinefold/db/queries/content-assets/live-content-assets';
 import {
   contentAssets,
@@ -7,11 +13,23 @@ import {
 } from '@shinefold/db/schema/content-assets';
 import { toContainsLikePattern } from '@shinefold/db/utils/like-pattern/like-pattern';
 import { toPageOffset } from '@shinefold/utils/pagination';
-import { and, asc, count, desc, ilike, or, type SQL, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  count,
+  desc,
+  exists,
+  ilike,
+  notExists,
+  or,
+  type SQL,
+  sql,
+} from 'drizzle-orm';
 
 export type TContentAssetsPageRequest = {
   search: string;
   sort: TMediaSort;
+  usage?: TMediaUsage;
   page: number;
   pageSize: number;
 };
@@ -31,8 +49,12 @@ export type TMediaContentAsset = Pick<
   | 'altText'
 >;
 
+export type TMediaContentAssetWithUsage = TMediaContentAsset & {
+  isUsed: boolean;
+};
+
 export type TContentAssetsPage = {
-  rows: TMediaContentAsset[];
+  rows: TMediaContentAssetWithUsage[];
   total: number;
 };
 
@@ -55,12 +77,31 @@ function matchesSearch(search: string) {
   );
 }
 
+function matchesUsage(tenantId: string, usage: TMediaUsage) {
+  const usingDocuments = liveDocumentsUsingAsset(tenantId, contentAssets.id);
+
+  if (usage === MEDIA_USAGE.USED) return exists(usingDocuments);
+  if (usage === MEDIA_USAGE.UNUSED) return notExists(usingDocuments);
+
+  return undefined;
+}
+
 export async function listContentAssetsPage(
   tenantId: string,
-  { search, sort, page, pageSize }: TContentAssetsPageRequest,
+  {
+    search,
+    sort,
+    usage = MEDIA_USAGE.ALL,
+    page,
+    pageSize,
+  }: TContentAssetsPageRequest,
 ): Promise<TContentAssetsPage> {
   const db = getDb();
-  const where = and(liveContentAssets(tenantId), matchesSearch(search));
+  const where = and(
+    liveContentAssets(tenantId),
+    matchesSearch(search),
+    matchesUsage(tenantId, usage),
+  );
 
   const [rows, [totalRow]] = await Promise.all([
     db
@@ -76,6 +117,9 @@ export async function listContentAssetsPage(
         focalX: contentAssets.focalX,
         focalY: contentAssets.focalY,
         altText: contentAssets.altText,
+        isUsed: exists(
+          liveDocumentsUsingAsset(tenantId, contentAssets.id),
+        ).mapWith(Boolean),
       })
       .from(contentAssets)
       .where(where)

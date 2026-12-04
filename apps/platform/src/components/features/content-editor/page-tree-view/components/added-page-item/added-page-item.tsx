@@ -42,7 +42,7 @@ export const AddedPageItem = ({
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
   const { tenantId, listPath, isArchived, hasLanguages } = target;
-  const { id, isGuide } = row;
+  const { id, type, isGuide } = row;
   const shownRow = isGuide ? asGuideRow(row, listPath) : row;
   const { status, href, children: subPages } = shownRow;
   const hasSubPages = hasArrayGotItems(subPages);
@@ -94,6 +94,7 @@ export const AddedPageItem = ({
                     listPath,
                   }}
                   documentId={id}
+                  type={type}
                   title={title}
                   status={status}
                 >

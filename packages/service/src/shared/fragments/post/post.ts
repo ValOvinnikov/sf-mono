@@ -56,6 +56,8 @@ export const postDetailFragment = q
   .fragmentForType<'page_post'>()
   .project((sub) => ({
     ...postCardFragment,
+    publishedAt: sub.field('publishedAt').nullable(true),
+    _updatedAt: true,
     author: sub.field('author').deref().project(personDetailFragment).notNull(),
     body: sub
       .field('content[]')
@@ -65,7 +67,7 @@ export const postDetailFragment = q
       .field('postTakeaways')
       .project(postTakeawaysFragment)
       .nullable(true),
-    seo: sub.field('seo').project(seoFragment).notNull(),
+    seo: sub.field('seo').project(seoFragment).nullable(true),
     tags: sub.field('tags[]').deref().project(tagFragment).nullable(true),
     hero: sub.raw<TMaybeNull<TRawModule<THeroModuleType>>>(
       TEMPLATE_HERO_EXPRESSION,

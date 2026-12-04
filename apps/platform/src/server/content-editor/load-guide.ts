@@ -21,7 +21,7 @@ export const loadGuide = async (
   tenant: TPlatformTenant,
   guideId: string,
   pagesPath: string,
-  language: TLocaleIsoCode,
+  language: TMaybeUndefined<TLocaleIsoCode>,
 ): Promise<TMaybeUndefined<TPageTreeRow>> => {
   const pageRows = await queries.contentDocuments.listPageRows(tenant.id);
   const opened = pageRows.find(({ id }) => id === guideId);
@@ -35,7 +35,7 @@ export const loadGuide = async (
     pageRows.find(
       (row) =>
         isGuideListRow(row) &&
-        Boolean(opened.translationGroupId) &&
+        Boolean(language && opened.translationGroupId) &&
         row.translationGroupId === opened.translationGroupId &&
         rowLanguage(row) === language,
     ) ?? opened;

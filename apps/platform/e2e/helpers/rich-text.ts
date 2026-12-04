@@ -112,6 +112,10 @@ const cancelLink = async (dialog: Locator) => {
 const reopenOnWebAddress = (page: Page, field: Locator) =>
   expect(async () => {
     await linkedText(field).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: tLink('card.editLink'), exact: true })
+      .click();
     const dialog = linkDialog(page);
     await expect(dialog).toBeVisible();
     const isOnWebAddress = await addressField(dialog).isVisible();

@@ -83,7 +83,8 @@
   "sectionNavigation": {
     "label": "In deze sectie",
     "backTo": "Terug naar {title}",
-    "adjacentPages": "Vorige en volgende pagina"
+    "adjacentPages": "Vorige en volgende pagina",
+    "otherSections": "Andere secties"
   },
   "topicPage": {
     "empty": "Nog geen berichten over {name}.",

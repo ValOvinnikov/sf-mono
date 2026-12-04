@@ -92,6 +92,7 @@ export const MEDIA_LOG = {
   UPLOAD_REFUSED: 'media.upload_refused',
   UPLOAD_RECORDED: 'media.upload_recorded',
   FILE_REPLACED: 'media.file_replaced',
+  REPLACE_LIMIT_RECHECK_FAILED: 'media.replace_limit_recheck_failed',
   UPLOAD_FAILED: 'media.upload_failed',
   UPLOAD_DELETE_FAILED: 'media.upload_delete_failed',
   FOCAL_POINT_REFUSED: 'media.focal_point_refused',

@@ -1,5 +1,11 @@
 import { tv } from '@platform/utils/tv/tv';
 
+const PHONE_SHEET_POPUP = [
+  'right-0 bottom-0 left-0 max-h-[85dvh]',
+  'rounded-t-platform-12 rounded-b-none border-x-0 border-b-0 shadow-platform-sheet',
+  'md:rounded-platform md:border md:shadow-platform-lg',
+];
+
 export const alertDialogShellVariants = tv({
   slots: {
     popup: [
@@ -22,7 +28,10 @@ export const alertDialogShellVariants = tv({
   variants: {
     isWide: {
       true: {
-        popup: ['top-4 overflow-y-hidden', 'md:max-h-[80dvh] md:max-w-3xl'],
+        popup: [
+          ...PHONE_SHEET_POPUP,
+          'overflow-y-hidden md:max-h-[80dvh] md:max-w-3xl',
+        ],
         body: ['block min-h-0 flex-1 overflow-y-auto'],
       },
     },
@@ -32,8 +41,8 @@ export const alertDialogShellVariants = tv({
     isPhoneSheet: {
       true: {
         popup: [
-          'max-md:right-0 max-md:bottom-0 max-md:left-0 max-md:max-h-[85dvh]',
-          'max-md:rounded-b-none max-md:rounded-t-platform-12 max-md:border-x-0 max-md:border-b-0 max-md:pb-safe-6',
+          ...PHONE_SHEET_POPUP,
+          'max-md:pb-safe-6 md:max-h-[calc(100dvh---spacing(8))]',
         ],
       },
     },

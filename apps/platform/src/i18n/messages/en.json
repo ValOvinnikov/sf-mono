@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Tenant visibility",
     "activeOption": "Active",
-    "allOption": "All",
-    "loading": "Loading tenants…"
+    "allOption": "All"
+  },
+  "dataTableShell": {
+    "loading": "Loading"
   },
   "confirmDialog": {
     "confirmLabel": "Type \"{name}\" to confirm",
@@ -3364,6 +3366,17 @@
       "languages": "Alt text language"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
+    "ownerOnly": {
+      "notice": "Only the site owner can change {section}.",
+      "pageNote": "Only the site owner can delete or unpublish pages.",
+      "sections": {
+        "TEMPLATES": "templates",
+        "NAVIGATION": "the menu",
+        "FOOTER": "the footer",
+        "REDIRECTS": "redirects",
+        "SITE_DETAILS": "site details"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",
@@ -3394,7 +3407,13 @@
           "LINK_DELETED": "The link it pointed to was deleted.",
           "PAGE_DELETED": "The page this link goes to was deleted."
         },
-        "destinationDeleted": "Link destination deleted"
+        "destinationDeleted": "Link destination deleted",
+        "card": {
+          "openDestination": "Open",
+          "editLink": "Edit",
+          "opensInNewTab": "Opens in a new tab",
+          "notPublished": "Not published yet"
+        }
       },
       "insert": {
         "insert": "Insert",
@@ -3525,7 +3544,6 @@
       "title": "Choose an image",
       "cancel": "Cancel",
       "choose": "Choose",
-      "loading": "Loading images…",
       "loadFailed": "Images couldn't load. Try again.",
       "retry": "Try again",
       "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."
@@ -3556,7 +3574,6 @@
     "duplicateAction": "Duplicate",
     "rowActionsLabel": "Actions for {title}",
     "showing": "Showing {from, number}–{to, number} of {count, number}",
-    "loading": "Updating the list",
     "creating": "Creating",
     "duplicating": "Duplicating",
     "newKindLabel": "Choose what to create",
@@ -3567,7 +3584,8 @@
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
       "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
-      "OWNER_ONLY": "Only the site owner can do this."
+      "OWNER_ONLY": "Only the site owner can do this.",
+      "AT_CEILING": "This site holds as many pages and posts as it can. Delete some to make room, or contact support."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -6988,6 +7006,18 @@
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
     "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "notTranslated": "Not translated yet",
+    "inTrash": "In the trash",
+    "missingTitle": "There's no {language} version yet.",
+    "missingDescription": "Readers who choose {language} don't see it.",
+    "createVersion": "Create {language} version",
+    "createHint": "It starts as a copy of the {source} version and is saved as a draft.",
+    "trashTitle": "The {language} version is in the trash.",
+    "trashDescription": "Restore it from Trash to keep working on it.",
+    "openTrash": "Open Trash",
+    "beingAddedTitle": "The {language} cookie statement is being added.",
+    "beingAddedDescription": "It appears here a few minutes after the language is added.",
+    "createFailed": "Couldn't create the {language} version.",
     "untranslatedDestination": "Not translated into {language}. {language} readers go to the {defaultLanguage} page.",
     "unpublishedDestination": "The {language} version isn't published yet. {language} readers go to the {defaultLanguage} page.",
     "fieldsNotTranslated": "{count, plural, one {# field not translated} other {# fields not translated}}"

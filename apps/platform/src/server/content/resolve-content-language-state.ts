@@ -5,10 +5,13 @@ import type { TTenantMembershipContext } from '@platform/server/auth/require-ten
 import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
 import {
   contentLanguageTag,
-  readContentLanguageParam,
+  requestedContentLanguage,
 } from '@platform/utils/content-language-param/content-language-param';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
+import type {
+  TLocaleBcp47Tag,
+  TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
@@ -21,6 +24,7 @@ export const offeredContentLanguages = (tenant: TPlatformTenant) => {
 export const resolveContentLanguageState = (
   { tenant, viewer }: Pick<TTenantMembershipContext, 'tenant' | 'viewer'>,
   language: TSearchParam,
+  pageLanguage?: TLocaleIsoCode,
 ): TContentLanguageState => {
   const languages = {
     ...offeredContentLanguages(tenant),
@@ -29,8 +33,12 @@ export const resolveContentLanguageState = (
 
   return {
     ...languages,
-    current: readContentLanguageParam(language, languages),
+    current:
+      requestedContentLanguage(language, languages.offered) ??
+      pageLanguage ??
+      languages.defaultLanguage,
     canUpgrade: viewer.isOwner,
+    pageLanguage,
   };
 };
 

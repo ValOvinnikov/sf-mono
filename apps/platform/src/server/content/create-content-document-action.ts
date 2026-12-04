@@ -22,6 +22,7 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { isAtContentCeiling } from './is-at-content-ceiling';
 import { memberAuthorFields } from './member-author-fields';
 import { saveNewContentDocument } from './save-new-content-document';
 
@@ -58,6 +59,9 @@ export const createContentDocumentAction = async (
       (!parsedEdits.success || parsedEdits.data._type !== typeName))
   ) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+  }
+  if (await isAtContentCeiling(context.tenant.id, typeName)) {
+    return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.AT_CEILING);
   }
 
   return saveNewContentDocument({

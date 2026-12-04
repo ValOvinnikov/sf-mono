@@ -5,8 +5,9 @@ import { tv } from '@platform/utils/tv/tv';
 export const MENU_GROUP_LABEL_TYPE =
   'text-platform-11 leading-platform-14 font-bold tracking-platform-label text-platform-muted uppercase';
 
-export const MENU_POPUP_FIT_WIDTH =
-  'w-max min-w-[var(--anchor-width)] max-w-[min(300px,calc(100vw-16px))]';
+export const MENU_POPUP_MAX_WIDTH = 'w-max max-w-[min(300px,calc(100vw-16px))]';
+
+export const MENU_POPUP_FIT_WIDTH = `${MENU_POPUP_MAX_WIDTH} min-w-[var(--anchor-width)]`;
 
 export const MENU_SIDE_OFFSET = 6;
 
@@ -27,6 +28,7 @@ export const menuSurfaceVariants = tv({
     itemIcon: ['flex-none text-platform-muted'],
     separator: ['my-1 h-px bg-platform-popover-line'],
     groupLabel: [MENU_GROUP_LABEL_TYPE, 'px-2 pt-2 pb-1'],
+    note: ['px-2 py-1.5'],
   },
   variants: {
     isDanger: {

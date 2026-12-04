@@ -13,7 +13,7 @@ import { auth } from '@web/server/auth/auth';
 import { isReaderAccountFeatureEnabledForTenant } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import { getRequestTenantId } from '@web/server/tenant/request-tenant/request-tenant';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 
 export type TSetBookmarkResult = TActionResult<
   typeof ACTION_OUTCOME.UNAVAILABLE | typeof ACTION_OUTCOME.SERVER_ERROR
@@ -44,8 +44,11 @@ export const setBookmarkStatus = async (
 
   const tenant = await resolveWritableTenant('bookmark.set');
   if (!tenant.ok) {
-    if (tenant.error === TENANT_WRITE_REFUSAL.INACTIVE) {
-      logger.warn(BOOKMARK_LOG.TENANT_NOT_ACTIVE, { postId });
+    const { error: refusal } = tenant;
+    if (refusal.reason === TENANT_WRITE_REFUSAL.INACTIVE) {
+      tenantLogger(refusal.tenantId).warn(BOOKMARK_LOG.TENANT_NOT_ACTIVE, {
+        postId,
+      });
       return UNAVAILABLE;
     }
     return SERVER_ERROR;

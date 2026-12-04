@@ -12,7 +12,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { imageFieldOf } from '@platform/testing/content-editor/image-field-of';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { act, screen, within } from '@platform/testing/custom-render';
+import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import {
@@ -115,6 +115,23 @@ describe(`<${ImageField.name}/>`, () => {
 
       expect(note).toBeVisible();
       expect(choose).toBeVisible();
+    });
+
+    it('opens the picker with focus in its search while the list loads', async () => {
+      vi.mocked(listMediaAction).mockReturnValueOnce(new Promise(() => {}));
+      const choose = screen.getByRole('button', {
+        name: t('chooseNamed', FIELD),
+      });
+
+      await user.click(choose);
+      const picker = await screen.findByRole('dialog', {
+        name: tPicker('title'),
+      });
+      const search = within(picker).getByRole('searchbox', {
+        name: messages.contentEditor.media.searchLabel,
+      });
+
+      await waitFor(() => expect(search).toHaveFocus());
     });
 
     describe('in the picker', () => {

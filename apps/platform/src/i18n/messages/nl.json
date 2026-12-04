@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Zichtbaarheid tenants",
     "activeOption": "Actief",
-    "allOption": "Alle",
-    "loading": "Tenants worden geladen…"
+    "allOption": "Alle"
+  },
+  "dataTableShell": {
+    "loading": "Laden"
   },
   "confirmDialog": {
     "confirmLabel": "Typ \"{name}\" om te bevestigen",
@@ -3364,6 +3366,17 @@
       "languages": "Taal van de alt-tekst"
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
+    "ownerOnly": {
+      "notice": "Alleen de eigenaar van de site kan {section} wijzigen.",
+      "pageNote": "Alleen de eigenaar van de site kan pagina’s verwijderen of de publicatie ervan intrekken.",
+      "sections": {
+        "TEMPLATES": "sjablonen",
+        "NAVIGATION": "het menu",
+        "FOOTER": "de footer",
+        "REDIRECTS": "doorverwijzingen",
+        "SITE_DETAILS": "de sitegegevens"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",
@@ -3394,7 +3407,13 @@
           "LINK_DELETED": "De link waar hij naar verwees is verwijderd.",
           "PAGE_DELETED": "De pagina waar deze link naartoe gaat is verwijderd."
         },
-        "destinationDeleted": "Linkbestemming verwijderd"
+        "destinationDeleted": "Linkbestemming verwijderd",
+        "card": {
+          "openDestination": "Openen",
+          "editLink": "Bewerken",
+          "opensInNewTab": "Opent in een nieuw tabblad",
+          "notPublished": "Nog niet gepubliceerd"
+        }
       },
       "insert": {
         "insert": "Invoegen",
@@ -3525,7 +3544,6 @@
       "title": "Een afbeelding kiezen",
       "cancel": "Annuleren",
       "choose": "Kiezen",
-      "loading": "Afbeeldingen laden…",
       "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
       "retry": "Opnieuw proberen",
       "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
@@ -3556,7 +3574,6 @@
     "duplicateAction": "Dupliceren",
     "rowActionsLabel": "Acties voor {title}",
     "showing": "{from, number}–{to, number} van {count, number}",
-    "loading": "Lijst wordt bijgewerkt",
     "creating": "Wordt gemaakt",
     "duplicating": "Wordt gedupliceerd",
     "newKindLabel": "Kies wat je wilt maken",
@@ -3567,7 +3584,8 @@
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
       "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
       "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen.",
-      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
+      "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen.",
+      "AT_CEILING": "Deze site bevat zoveel pagina’s en berichten als hij kan. Verwijder er een paar om ruimte te maken, of neem contact op met ondersteuning."
     },
     "kinds": {
       "block_faq": "Veelgestelde vraag",
@@ -6988,6 +7006,18 @@
     "defaultLanguage": "Standaardtaal",
     "keptTitle": "{language} is niet live binnen uw abonnement",
     "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat.",
+    "notTranslated": "Nog niet vertaald",
+    "inTrash": "In de prullenbak",
+    "missingTitle": "Er is nog geen versie in het {language}.",
+    "missingDescription": "Lezers die {language} kiezen, zien deze niet.",
+    "createVersion": "Versie in het {language} maken",
+    "createHint": "Deze begint als kopie van de versie in het {source} en wordt als concept opgeslagen.",
+    "trashTitle": "De versie in het {language} staat in de prullenbak.",
+    "trashDescription": "Zet deze terug vanuit de prullenbak om er verder aan te werken.",
+    "openTrash": "Prullenbak openen",
+    "beingAddedTitle": "De cookieverklaring in het {language} wordt toegevoegd.",
+    "beingAddedDescription": "Deze verschijnt hier een paar minuten nadat de taal is toegevoegd.",
+    "createFailed": "De versie in het {language} kon niet worden gemaakt.",
     "untranslatedDestination": "Niet vertaald in het {language}. Lezers in het {language} komen op de pagina in het {defaultLanguage}.",
     "unpublishedDestination": "De versie in het {language} is nog niet gepubliceerd. Lezers in het {language} komen op de pagina in het {defaultLanguage}.",
     "fieldsNotTranslated": "{count, plural, one {# veld niet vertaald} other {# velden niet vertaald}}"

@@ -20,7 +20,9 @@ import {
   selectTestContentReferences,
 } from '@shinefold/db/testing/content-documents/reference-fixtures';
 import {
+  insertTestReader,
   insertTestTenant,
+  MOCK_USER_EMAIL,
   MOCK_USER_NAME,
 } from '@shinefold/db/testing/fixtures';
 import { eq } from 'drizzle-orm';
@@ -118,6 +120,23 @@ describe(saveContentDocumentDraft, () => {
         error: { revision, updatedAt, updatedByName: MOCK_USER_NAME },
       });
       expect((await readStored())?.draft).toEqual(storedDraft);
+    });
+
+    it('names a saver with no name by their email', async () => {
+      const { id: readerId } = await insertTestReader(db(), MOCK_USER_EMAIL);
+      await db().update(schema.contentDocuments).set({ updatedBy: readerId });
+
+      const result = await saveContentDocumentDraft(
+        tenant().id,
+        buildTestContentDocument(),
+        revision - 1,
+        editor().id,
+      );
+
+      expect(result).toMatchObject({
+        ok: false,
+        error: { revision, updatedByName: MOCK_USER_EMAIL },
+      });
     });
 
     it('returns no saver name once the saver is deleted, keeping the document', async () => {

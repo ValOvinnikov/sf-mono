@@ -1,16 +1,15 @@
 import { faker } from '@faker-js/faker';
-import {
-  ACTION_OUTCOME,
-  CAPABILITY,
-  ERROR_CODE,
-  TENANT_WRITE_REFUSAL,
-} from '@shinefold/config';
+import { ACTION_OUTCOME, CAPABILITY, ERROR_CODE } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 import { BOOKMARK_LOG } from '@web/constants/bookmark';
 import { isReaderAccountFeatureEnabledForTenant } from '@web/server/settings-features/is-reader-account-enabled/is-reader-account-enabled';
 import { getRequestTenantId } from '@web/server/tenant/request-tenant/request-tenant';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
+import {
+  MOCK_INACTIVE_WRITE_REFUSAL,
+  MOCK_UNRESOLVED_WRITE_REFUSAL,
+} from '@web/testing/server/tenant/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { arrangeNoSessionOnce } from '@web/testing/shared/session/arrange-no-session-once';
 import { MOCK_USER_ID } from '@web/testing/shared/session/fixtures';
@@ -90,7 +89,7 @@ describe(setBookmarkStatus, () => {
       () =>
         vi
           .mocked(resolveWritableTenant)
-          .mockResolvedValueOnce(errorResult(TENANT_WRITE_REFUSAL.UNRESOLVED)),
+          .mockResolvedValueOnce(MOCK_UNRESOLVED_WRITE_REFUSAL),
     ],
     [
       ACTION_OUTCOME.UNAVAILABLE,
@@ -98,7 +97,7 @@ describe(setBookmarkStatus, () => {
       () =>
         vi
           .mocked(resolveWritableTenant)
-          .mockResolvedValueOnce(errorResult(TENANT_WRITE_REFUSAL.INACTIVE)),
+          .mockResolvedValueOnce(MOCK_INACTIVE_WRITE_REFUSAL),
     ],
     [
       ACTION_OUTCOME.UNAVAILABLE,
@@ -119,6 +118,19 @@ describe(setBookmarkStatus, () => {
     expect(removeResult).toEqual({ outcome });
     expect(queries.bookmarks.addBookmark).not.toHaveBeenCalled();
     expect(queries.bookmarks.removeBookmark).not.toHaveBeenCalled();
+  });
+
+  it('warns naming the tenant when it is not active', async () => {
+    vi.mocked(resolveWritableTenant).mockResolvedValueOnce(
+      MOCK_INACTIVE_WRITE_REFUSAL,
+    );
+
+    await setBookmarkStatus(MOCK_POST_ID, true);
+
+    expect(logger.warn).toHaveBeenCalledWith(BOOKMARK_LOG.TENANT_NOT_ACTIVE, {
+      postId: MOCK_POST_ID,
+      tenantId: MOCK_TENANT_ID,
+    });
   });
 
   it('checks bookmarks as a reader-account feature of the tenant it writes to', async () => {

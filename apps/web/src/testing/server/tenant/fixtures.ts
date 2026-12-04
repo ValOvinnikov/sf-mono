@@ -1,4 +1,4 @@
-import { LOCALE_ISO_CODES } from '@shinefold/config';
+import { LOCALE_ISO_CODES, TENANT_WRITE_REFUSAL } from '@shinefold/config';
 import {
   TENANT_PROVISIONING_STATUS,
   TENANT_STATUS,
@@ -6,8 +6,11 @@ import {
 import type { TTenantSanityCredentials } from '@shinefold/db/queries/tenants/get-tenant-sanity-credentials/get-tenant-sanity-credentials';
 import type { TTenantSanityWriteCredentials } from '@shinefold/db/queries/tenants/get-tenant-sanity-write-credentials/get-tenant-sanity-write-credentials';
 import type { TTenant } from '@shinefold/db/schema/tenants';
+import { errorResult } from '@shinefold/utils';
+import type { TTenantWriteRefusalDetail } from '@web/server/tenant/write-gate/write-gate';
 import { createMockFaker } from '@web/testing/mock-faker';
 import {
+  MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
@@ -43,3 +46,14 @@ export const mockTenantSanityWriteCredentials = (
   provisioningStatus: TENANT_PROVISIONING_STATUS.READY,
   ...overrides,
 });
+
+export const MOCK_UNRESOLVED_WRITE_REFUSAL =
+  errorResult<TTenantWriteRefusalDetail>({
+    reason: TENANT_WRITE_REFUSAL.UNRESOLVED,
+  });
+
+export const MOCK_INACTIVE_WRITE_REFUSAL =
+  errorResult<TTenantWriteRefusalDetail>({
+    reason: TENANT_WRITE_REFUSAL.INACTIVE,
+    tenantId: MOCK_TENANT_ID,
+  });

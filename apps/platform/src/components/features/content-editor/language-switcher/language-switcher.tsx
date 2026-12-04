@@ -2,14 +2,18 @@
 
 import { Menu } from '@base-ui/react/menu';
 import { LanguageSwitcherItem } from '@platform/components/features/content-editor/language-switcher/components/language-switcher-item/language-switcher-item';
+import { SpinnerSlot } from '@platform/components/features/content-editor/language-switcher/components/spinner-slot';
 import { buttonVariants } from '@platform/components/shared/button/button-variants';
 import { Icon } from '@platform/components/shared/icon';
 import {
   MENU_SIDE_OFFSET,
   menuSurfaceVariants,
 } from '@platform/components/shared/menu-surface';
-import { Spinner } from '@platform/components/shared/spinner';
 import { BUTTON_VARIANT } from '@platform/constants/button';
+import {
+  TRANSLATION_STATE,
+  type TTranslationState,
+} from '@platform/constants/content-language';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguage } from '@platform/context/content-language-provider';
 import { ICONS, SIZE } from '@shinefold/config';
@@ -23,6 +27,12 @@ import { useTranslations } from 'next-intl';
 
 import { languageSwitcherVariants } from './language-switcher-variants';
 import { useLanguageSwitch } from './use-language-switch';
+
+const VERSION_STATE_KEYS = {
+  [TRANSLATION_STATE.MISSING]: 'notTranslated',
+  [TRANSLATION_STATE.IN_TRASH]: 'inTrash',
+  [TRANSLATION_STATE.BEING_ADDED]: 'notTranslated',
+} as const satisfies Record<TTranslationState, string>;
 
 export type TLanguageSwitcherProps = IWithClassName & {
   descriptions?: Partial<Record<TLocaleIsoCode, string>>;
@@ -43,21 +53,25 @@ export const LanguageSwitcher = ({
     return null;
   }
 
-  const { current, defaultLanguage, offered, live } = state;
+  const { current, defaultLanguage, offered, live, versionStates } = state;
   const currentName = tLanguage(current);
   const label = t('switcherLabel', { language: currentName });
   const { root, trigger } = languageSwitcherVariants();
   const { positioner, popup } = menuSurfaceVariants();
-  const descriptionsOf = (language: TLocaleIsoCode) =>
-    [
+  const descriptionsOf = (language: TLocaleIsoCode) => {
+    const versionState = versionStates?.[language];
+
+    return [
       language === defaultLanguage && t('defaultLanguage'),
       !live.includes(language) && tLanguages('keptBadge'),
+      versionState && t(VERSION_STATE_KEYS[versionState]),
       descriptions?.[language],
     ].filter(isString);
+  };
 
   return (
     <div className={root({ class: className })}>
-      {isPending && <Spinner label={tSkeleton('label')} size={SIZE.SM} />}
+      <SpinnerSlot isPending={isPending} label={tSkeleton('label')} />
       <Menu.Root>
         <Menu.Trigger
           aria-label={label}

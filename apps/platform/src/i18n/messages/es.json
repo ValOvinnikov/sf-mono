@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Visibilidad de clientes",
     "activeOption": "Activos",
-    "allOption": "Todos",
-    "loading": "Cargando clientes…"
+    "allOption": "Todos"
+  },
+  "dataTableShell": {
+    "loading": "Cargando"
   },
   "confirmDialog": {
     "confirmLabel": "Escriba «{name}» para confirmar",
@@ -3364,6 +3366,17 @@
       "languages": "Idioma del texto alternativo"
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
+    "ownerOnly": {
+      "notice": "Solo el propietario del sitio puede cambiar {section}.",
+      "pageNote": "Solo el propietario del sitio puede eliminar o despublicar páginas.",
+      "sections": {
+        "TEMPLATES": "las plantillas",
+        "NAVIGATION": "el menú",
+        "FOOTER": "el pie de página",
+        "REDIRECTS": "las redirecciones",
+        "SITE_DETAILS": "los detalles del sitio"
+      }
+    },
     "richText": {
       "link": {
         "link": "Enlace",
@@ -3394,7 +3407,13 @@
           "LINK_DELETED": "Se eliminó el enlace al que apuntaba.",
           "PAGE_DELETED": "Se eliminó la página a la que lleva este enlace."
         },
-        "destinationDeleted": "Destino del enlace eliminado"
+        "destinationDeleted": "Destino del enlace eliminado",
+        "card": {
+          "openDestination": "Abrir",
+          "editLink": "Editar",
+          "opensInNewTab": "Se abre en una pestaña nueva",
+          "notPublished": "Aún no está publicado"
+        }
       },
       "insert": {
         "insert": "Insertar",
@@ -3525,7 +3544,6 @@
       "title": "Elegir una imagen",
       "cancel": "Cancelar",
       "choose": "Elegir",
-      "loading": "Cargando imágenes…",
       "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
       "retry": "Reintentar",
       "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
@@ -3556,7 +3574,6 @@
     "duplicateAction": "Duplicar",
     "rowActionsLabel": "Acciones de {title}",
     "showing": "Mostrando {from, number}–{to, number} de {count, number}",
-    "loading": "Actualizando la lista",
     "creating": "Creando",
     "duplicating": "Duplicando",
     "newKindLabel": "Elige qué crear",
@@ -3567,7 +3584,8 @@
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
       "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
       "PERMANENT": "Siempre forma parte de tu sitio, así que no se puede copiar ni añadir.",
-      "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto."
+      "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto.",
+      "AT_CEILING": "Este sitio tiene tantas páginas y entradas como puede. Elimina algunas para hacer sitio o ponte en contacto con el soporte."
     },
     "kinds": {
       "block_faq": "Pregunta frecuente",
@@ -6988,6 +7006,18 @@
     "defaultLanguage": "Idioma predeterminado",
     "keptTitle": "{language} no está publicado en su plan",
     "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya.",
+    "notTranslated": "Aún sin traducir",
+    "inTrash": "En la papelera",
+    "missingTitle": "Aún no hay una versión en {language}.",
+    "missingDescription": "Los lectores que eligen {language} no la ven.",
+    "createVersion": "Crear la versión en {language}",
+    "createHint": "Empieza como una copia de la versión en {source} y se guarda como borrador.",
+    "trashTitle": "La versión en {language} está en la papelera.",
+    "trashDescription": "Restáurela desde la papelera para seguir trabajando en ella.",
+    "openTrash": "Abrir la papelera",
+    "beingAddedTitle": "Se está añadiendo la declaración de cookies en {language}.",
+    "beingAddedDescription": "Aparece aquí unos minutos después de añadir el idioma.",
+    "createFailed": "No se pudo crear la versión en {language}.",
     "untranslatedDestination": "Sin traducir al {language}. Los lectores en {language} llegan a la página en {defaultLanguage}.",
     "unpublishedDestination": "La versión en {language} aún no está publicada. Los lectores en {language} llegan a la página en {defaultLanguage}.",
     "fieldsNotTranslated": "{count, plural, one {# campo sin traducir} other {# campos sin traducir}}"

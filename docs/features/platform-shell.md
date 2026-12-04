@@ -165,7 +165,11 @@ edge, never centred: at most 1180px wide, with 26px padding from `md` and
 16px below, and any spare width on the right. The column adds no gap of its
 own; spacing between page children is each page's. The Studio segment
 switches the content column to full-bleed (see
-[embedded-studio](./embedded-studio.md)).
+[embedded-studio](./embedded-studio.md)). A page holding an element marked
+`data-viewport-pinned` keeps the padded column but, from `lg` on a viewport
+at least 42rem tall, pins `main` to the viewport so the page itself does not
+scroll and the page scrolls its own regions (the
+[post editor](./content-editor.md#the-post-editor)).
 
 Every settings page (Voice, Look, Email, Languages, Features) renders through
 `SettingsFormShell`, whose save bar appears only while the page has unsaved

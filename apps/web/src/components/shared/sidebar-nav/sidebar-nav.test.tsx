@@ -1,18 +1,17 @@
 import { ARIA_CURRENT } from '@shinefold/ui/testing/aria';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
-import {
-  customRender,
-  fireEvent,
-  screen,
-  within,
-} from '@web/testing/custom-render';
+import { customRender, fireEvent, screen } from '@web/testing/custom-render';
 import { ARIA_EXPANDED } from '@web/testing/shared/aria/constants';
 import { KEY_ESCAPE } from '@web/testing/shared/keyboard/constants';
 import {
+  MOCK_SIDEBAR_NAV_CURRENT_GROUP,
+  MOCK_SIDEBAR_NAV_CURRENT_GROUP_HREF,
   MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM,
-  MOCK_SIDEBAR_NAV_GROUP_ITEM,
-  MOCK_SIDEBAR_NAV_GROUPED_ITEMS,
+  MOCK_SIDEBAR_NAV_GROUPS,
+  MOCK_SIDEBAR_NAV_HEADING,
   MOCK_SIDEBAR_NAV_ITEMS,
+  MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
+  MOCK_SIDEBAR_NAV_OTHER_GROUP,
   MOCK_SIDEBAR_NAV_LABEL,
   MOCK_SIDEBAR_NAV_PRICING_ITEM,
   MOCK_SIDEBAR_NAV_TRIGGER_NAME,
@@ -24,7 +23,7 @@ const ITEM_COUNT = MOCK_SIDEBAR_NAV_ITEMS.length;
 const PRICING_LABEL = MOCK_SIDEBAR_NAV_PRICING_ITEM.label;
 
 const setup = customRender(SidebarNav, {
-  items: MOCK_SIDEBAR_NAV_ITEMS,
+  groups: MOCK_SIDEBAR_NAV_GROUPS,
   activeHref: MOCK_SIDEBAR_NAV_PRICING_ITEM.href,
   label: MOCK_SIDEBAR_NAV_LABEL,
   ariaCurrent: 'page',
@@ -101,7 +100,7 @@ describe(`<${SidebarNav.name}/>`, () => {
       it('marks the trigger expanded and exposes plain links', () => {
         const links = screen.getAllByRole('link');
 
-        expect(trigger).toHaveAttribute(ARIA_EXPANDED, 'true');
+        expect(trigger).toHaveAttribute(ARIA_EXPANDED, String(true));
         expect(links).toHaveLength(ITEM_COUNT * 2);
       });
 
@@ -187,60 +186,103 @@ describe(`<${SidebarNav.name}/>`, () => {
     });
   });
 
-  describe('with grouped items and the active item inside a group', () => {
-    beforeEach(() => {
-      setup({
-        items: MOCK_SIDEBAR_NAV_GROUPED_ITEMS,
-        activeHref: MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.href,
-      });
-    });
-
-    it('renders every item followed by its sub-items, in order', () => {
-      const hrefs = screen
-        .getAllByRole('link')
-        .map((link) => link.getAttribute('href'));
-
-      expect(hrefs).toEqual(
-        MOCK_SIDEBAR_NAV_GROUPED_ITEMS.flatMap(({ href, subItems = [] }) => [
-          href,
-          ...subItems.map((subItem) => subItem.href),
-        ]),
-      );
-    });
-
-    it("nests each group's sub-items in a list inside the group's item", () => {
-      const nestedLists = screen
-        .getAllByRole('listitem')
-        .flatMap((item) => within(item).queryAllByRole('list'));
-
-      expect(nestedLists).toHaveLength(
-        MOCK_SIDEBAR_NAV_GROUPED_ITEMS.filter(({ subItems }) => subItems)
-          .length,
-      );
-    });
-
-    it('marks only the active sub-item current, not its group', () => {
-      const currentLinks = screen
+  describe('with labelled groups and a linked heading', () => {
+    const groupedLinkHrefs = [
+      MOCK_SIDEBAR_NAV_HEADING.href,
+      ...MOCK_SIDEBAR_NAV_LABELLED_GROUPS.flatMap(({ href, items }) => [
+        ...(href ? [href] : []),
+        ...items.map((item) => item.href),
+      ]),
+    ];
+    const getCurrentLinks = () =>
+      screen
         .getAllByRole('link')
         .filter((link) => link.hasAttribute(ARIA_CURRENT));
-      const groupLink = screen.getByRole('link', {
-        name: MOCK_SIDEBAR_NAV_GROUP_ITEM.label,
+
+    const setupGrouped = (activeHref: string) =>
+      setup({
+        groups: MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
+        activeHref,
+        heading: MOCK_SIDEBAR_NAV_HEADING,
       });
 
-      expect(currentLinks).toEqual([
-        screen.getByRole('link', {
+    describe('and the active item inside a group', () => {
+      beforeEach(() => {
+        setupGrouped(MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.href);
+      });
+
+      it('links the heading, then each group label and its items, in order', () => {
+        const hrefs = screen
+          .getAllByRole('link')
+          .map((link) => link.getAttribute('href'));
+
+        expect(hrefs).toEqual(groupedLinkHrefs);
+      });
+
+      it('names each group list by its label', () => {
+        const otherList = screen.getByRole('list', {
+          name: MOCK_SIDEBAR_NAV_OTHER_GROUP.label,
+        });
+
+        expect(otherList).toBeVisible();
+      });
+
+      it('marks only the active item current, not its group', () => {
+        const activeLink = screen.getByRole('link', {
           name: MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.label,
-        }),
-      ]);
-      expect(groupLink).not.toHaveAttribute(ARIA_CURRENT);
+        });
+
+        expect(getCurrentLinks()).toEqual([activeLink]);
+      });
+
+      it('names the active item on the mobile selector', () => {
+        const trigger = screen.getByRole('button', {
+          name: `${MOCK_SIDEBAR_NAV_LABEL} ${MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.label}`,
+        });
+
+        expect(trigger).toBeVisible();
+      });
     });
 
-    it('names the active sub-item on the mobile selector', () => {
-      const trigger = screen.getByRole('button', {
-        name: `${MOCK_SIDEBAR_NAV_LABEL} ${MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.label}`,
+    describe("and the active item is a group's own page", () => {
+      beforeEach(() => {
+        setupGrouped(MOCK_SIDEBAR_NAV_CURRENT_GROUP_HREF);
       });
 
-      expect(trigger).toBeVisible();
+      it("marks the group's label link current", () => {
+        const groupLink = screen.getByRole('link', {
+          name: MOCK_SIDEBAR_NAV_CURRENT_GROUP.label,
+        });
+
+        expect(getCurrentLinks()).toEqual([groupLink]);
+      });
+    });
+
+    describe('and the active item is the heading', () => {
+      beforeEach(() => {
+        setupGrouped(MOCK_SIDEBAR_NAV_HEADING.href);
+      });
+
+      it('marks the heading link current', () => {
+        const heading = screen.getByRole('heading', {
+          level: 2,
+          name: MOCK_SIDEBAR_NAV_HEADING.label,
+        });
+        const headingLink = screen.getByRole('link', {
+          name: MOCK_SIDEBAR_NAV_HEADING.label,
+        });
+
+        expect(heading).toContainElement(headingLink);
+        expect(getCurrentLinks()).toEqual([headingLink]);
+      });
+
+      it('keeps the label as the nav landmark name', () => {
+        const nav = screen.getByRole('navigation', {
+          name: MOCK_SIDEBAR_NAV_LABEL,
+        });
+
+        expect(nav).toBeVisible();
+      });
     });
   });
 });

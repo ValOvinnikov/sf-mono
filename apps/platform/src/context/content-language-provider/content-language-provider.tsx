@@ -1,5 +1,6 @@
 'use client';
 
+import type { TTranslationState } from '@platform/constants/content-language';
 import {
   contentLanguageTag,
   type TContentLanguages,
@@ -16,6 +17,8 @@ import { createContext, useContext } from 'react';
 export type TContentLanguageState = TContentLanguages & {
   current: TLocaleIsoCode;
   canUpgrade: boolean;
+  pageLanguage?: TLocaleIsoCode;
+  versionStates?: Partial<Record<TLocaleIsoCode, TTranslationState>>;
 };
 
 const ContentLanguageContext =

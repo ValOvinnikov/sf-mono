@@ -16,7 +16,7 @@ import { adminRoutes } from '@platform/utils/routes/routes';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { MEDIA_SORT } from '@shinefold/config/constants';
 
-import DashboardMediaPage from './page';
+import DashboardMediaPage, { generateMetadata } from './page';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/auth/require-content-editor', () => ({
@@ -53,12 +53,24 @@ describe(`<${DashboardMediaPage.name}/>`, () => {
     ]);
   });
 
-  it('404s whoever the content gate turns away', async () => {
-    vi.mocked(requireDashboardContentEditor).mockRejectedValueOnce(
-      new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
-    );
+  describe('for whoever the content gate turns away', () => {
+    beforeEach(() => {
+      vi.mocked(requireDashboardContentEditor).mockRejectedValueOnce(
+        new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
+      );
+    });
 
-    await expect(setup()).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
+    it('404s the page', async () => {
+      await expect(setup()).rejects.toThrow(
+        NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+      );
+    });
+
+    it('404s the title', async () => {
+      await expect(generateMetadata()).rejects.toThrow(
+        NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+      );
+    });
   });
 
   describe('when the open image is not found', () => {

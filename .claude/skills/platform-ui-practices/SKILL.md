@@ -563,7 +563,13 @@ tools you have are `loading.tsx`, `<Suspense>`, `cache`, `use`,
     `useLinkStatus`.
   - A `router.push` that only changes search params never shows `loading.tsx`
     again. Run it in `startTransition`, update the control immediately with
-    `useOptimistic`, and show the `Spinner` while `isPending`.
+    `useOptimistic`, and show the wait while `isPending`. A list in
+    `DataTableShell` shows it on its rows: a toolbar control's
+    `useListNavigation` takes the shell's `startTransition`, and a column
+    sort runs in it. A list with a skeleton shows that, with a `LoadingStatus`.
+  - A spinner never moves the controls beside it: it sits in a slot whose
+    space is kept while idle, out of the layout flow beside them, or after
+    them.
   - Never leave a region blank, and never let a control freeze without a signal.
 - **No waterfalls.** Start independent awaits together in one `Promise.all`.
   - A gate may run first. Work keyed only by route params starts alongside the

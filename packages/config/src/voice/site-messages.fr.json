@@ -83,7 +83,8 @@
   "sectionNavigation": {
     "label": "Dans cette section",
     "backTo": "Retour à {title}",
-    "adjacentPages": "Pages précédente et suivante"
+    "adjacentPages": "Pages précédente et suivante",
+    "otherSections": "Autres sections"
   },
   "topicPage": {
     "empty": "Aucun article sur {name} pour le moment.",

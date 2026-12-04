@@ -28,7 +28,7 @@ import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import {
   MOCK_FOCAL_POINT,
   MOCK_STARTER_IMAGE_URL,
-  mockContentAssetRow,
+  mockMediaContentAssetRow,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { redirect } from 'next/navigation';
 
@@ -63,7 +63,7 @@ const MOCK_ALLOWANCE = {
 const MOCK_ARCHIVED_USED_BYTES = 7000;
 const MOCK_DIMENSIONS = { width: 640, height: 480 };
 const MOCK_ALT_TEXT = { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_ALT_TEXT };
-const MOCK_ASSET = mockContentAssetRow(MOCK_TENANT_ID, {
+const MOCK_ASSET = mockMediaContentAssetRow(MOCK_TENANT_ID, {
   url: mockBlobUrl(MOCK_MEDIA_FILENAME),
   mediaType: MEDIA_TYPE.SVG,
   originalFilename: MOCK_MEDIA_FILENAME,

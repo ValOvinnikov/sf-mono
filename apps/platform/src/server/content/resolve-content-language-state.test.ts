@@ -60,6 +60,15 @@ describe(resolveContentLanguageState, () => {
   });
 
   it.each([
+    ['the page’s own language when no language is named', undefined, FR],
+    ['the named language over the page’s own', LOCALE_BCP47_TAGS.NL, NL],
+  ])('chooses %s', (_case, param, expected) => {
+    const { current } = resolveContentLanguageState(MOCK_CONTEXT, param, FR);
+
+    expect(current).toBe(expected);
+  });
+
+  it.each([
     ['no tag for the default language', LOCALE_BCP47_TAGS.NL, undefined],
     ['the chosen language’s tag', LOCALE_BCP47_TAGS.FR, LOCALE_BCP47_TAGS.FR],
   ])('resolves %s', (_case, param, expected) => {

@@ -18,7 +18,7 @@ import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
-import TenantMediaPage from './page';
+import TenantMediaPage, { generateMetadata } from './page';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/auth/require-content-editor', () => ({
@@ -47,13 +47,27 @@ describe(`<${TenantMediaPage.name}/>`, () => {
     );
   });
 
-  it('404s whoever the content gate turns away from the routed site', async () => {
-    vi.mocked(requireContentEditor).mockRejectedValueOnce(
-      new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
-    );
+  describe('for whoever the content gate turns away from the routed site', () => {
+    beforeEach(() => {
+      vi.mocked(requireContentEditor).mockRejectedValueOnce(
+        new Error(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND),
+      );
+    });
 
-    await expect(setup()).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
-    expect(requireContentEditor).toHaveBeenCalledWith(MOCK_TENANT_ID);
+    it('404s the page', async () => {
+      await expect(setup()).rejects.toThrow(
+        NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND,
+      );
+      expect(requireContentEditor).toHaveBeenCalledWith(MOCK_TENANT_ID);
+    });
+
+    it('404s the title', async () => {
+      await expect(
+        generateMetadata({
+          params: Promise.resolve({ tenantId: MOCK_TENANT_ID }),
+        }),
+      ).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
+    });
   });
 
   it('loads the routed site’s Media page the address asks for', async () => {

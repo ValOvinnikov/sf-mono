@@ -13,7 +13,11 @@ type TProps = {
   searchParams: Promise<TMediaListSearchParams>;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Pick<TProps, 'params'>): Promise<Metadata> {
+  const { tenantId } = await params;
+  await requireContentEditor(tenantId);
   return pageMetadata('contentMedia');
 }
 

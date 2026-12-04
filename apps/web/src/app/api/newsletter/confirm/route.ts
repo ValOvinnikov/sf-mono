@@ -8,7 +8,7 @@ import { queries } from '@shinefold/db';
 import { NEWSLETTER_LOG } from '@web/constants/newsletter';
 import { redirectToNewsletterResult } from '@web/server/newsletter/newsletter-result-redirect/newsletter-result-redirect';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger, tenantLogger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 import type { NextResponse } from 'next/server';
 
 export async function GET(request: Request): Promise<NextResponse> {
@@ -25,8 +25,11 @@ export async function GET(request: Request): Promise<NextResponse> {
   try {
     const tenant = await resolveWritableTenant('newsletter.confirm');
     if (!tenant.ok) {
-      if (tenant.error === TENANT_WRITE_REFUSAL.INACTIVE) {
-        logger.warn(NEWSLETTER_LOG.CONFIRM_TENANT_NOT_ACTIVE);
+      const { error: refusal } = tenant;
+      if (refusal.reason === TENANT_WRITE_REFUSAL.INACTIVE) {
+        tenantLogger(refusal.tenantId).warn(
+          NEWSLETTER_LOG.CONFIRM_TENANT_NOT_ACTIVE,
+        );
         return redirectToNewsletterResult(
           request,
           NEWSLETTER_RESULT.CONFIRM_UNAVAILABLE,

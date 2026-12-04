@@ -6,6 +6,7 @@ export type TRichTextLinkPage = {
   id: string;
   title: TMaybeUndefined<string>;
   address: TMaybeUndefined<string>;
+  isPublished: boolean;
 };
 
 export type TRichTextLink = {

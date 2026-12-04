@@ -56,6 +56,8 @@ export const CONTENT_FIELD_KIND = {
   RICH_TEXT: FIELD_KIND.RICH_TEXT,
   CODE: FIELD_KIND.CODE,
   TABLE: 'TABLE',
+  CODE_LANGUAGE: 'CODE_LANGUAGE',
+  HIGHLIGHTED_LINES: 'HIGHLIGHTED_LINES',
   GROUP: 'GROUP',
 } as const;
 
@@ -119,4 +121,5 @@ export const CONTENT_EDITOR_LOG = {
   POST_TEST_SEND_FAILED: 'content_editor.post_test_send_failed',
   POST_SUMMARY_WRITE_FAILED: 'content_editor.post_summary_write_failed',
   POST_SUMMARY_WRITE_SKIPPED: 'content_editor.post_summary_write_skipped',
+  CREATE_TRANSLATION_FAILED: 'content_editor.create_translation_failed',
 } as const;

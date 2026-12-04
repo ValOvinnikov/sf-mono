@@ -81,7 +81,12 @@ export const useLinkDialogForm = ({
       if (!pageId) return;
       saveDestination({ linkType: LINK_TYPE.INTERNAL, pageId }, (linkId) =>
         linkSummary(linkId, {
-          page: { id: pageId, title: undefined, address: undefined },
+          page: {
+            id: pageId,
+            title: undefined,
+            address: undefined,
+            isPublished: true,
+          },
         }),
       );
       return;

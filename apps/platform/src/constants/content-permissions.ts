@@ -8,15 +8,27 @@ export const NAVIGATION_TYPE = 'settings_navigation';
 
 export const FOOTER_TYPE = 'settings_footer';
 
+export const OWNER_ONLY_SECTION = {
+  TEMPLATES: 'TEMPLATES',
+  NAVIGATION: 'NAVIGATION',
+  FOOTER: 'FOOTER',
+  REDIRECTS: 'REDIRECTS',
+  SITE_DETAILS: 'SITE_DETAILS',
+} as const;
+
+export type TOwnerOnlySection = TValueOf<typeof OWNER_ONLY_SECTION>;
+
 export const OWNER_ONLY_SECTION_TYPES = {
-  TEMPLATES: contentTypes
+  [OWNER_ONLY_SECTION.TEMPLATES]: contentTypes
     .map(({ name }) => name)
     .filter((name) => name.startsWith(TEMPLATE_TYPE_PREFIX)),
-  NAVIGATION: [NAVIGATION_TYPE],
-  FOOTER: [FOOTER_TYPE],
-  REDIRECTS: CONTENT_SECTION_EDITORS[CONTENT_SECTION.REDIRECTS].types,
-  SITE_DETAILS: CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types,
-} as const satisfies Record<string, readonly string[]>;
+  [OWNER_ONLY_SECTION.NAVIGATION]: [NAVIGATION_TYPE],
+  [OWNER_ONLY_SECTION.FOOTER]: [FOOTER_TYPE],
+  [OWNER_ONLY_SECTION.REDIRECTS]:
+    CONTENT_SECTION_EDITORS[CONTENT_SECTION.REDIRECTS].types,
+  [OWNER_ONLY_SECTION.SITE_DETAILS]:
+    CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types,
+} as const satisfies Record<TOwnerOnlySection, readonly string[]>;
 
 export const CONTENT_ACTION = {
   CREATE: 'CREATE',
