@@ -25,6 +25,7 @@ import { PageEditorCards } from './components/page-editor-cards/page-editor-card
 type TPageEditorViewProps = {
   guideCard?: ReactNode;
   templateSections: ReactNode;
+  hasTemplateHero: boolean;
   moduleUses: Record<string, number>;
   siteColorMode: TColorMode;
   inPlaceActions: TInPlaceDocumentActions;
@@ -33,6 +34,7 @@ type TPageEditorViewProps = {
 export const PageEditorView = ({
   guideCard,
   templateSections,
+  hasTemplateHero,
   moduleUses,
   siteColorMode,
   inPlaceActions,
@@ -60,6 +62,7 @@ export const PageEditorView = ({
               <PageEditorCards
                 guideCard={guideCard}
                 templateSections={templateSections}
+                hasTemplateHero={hasTemplateHero}
               />
             }
             preview={
