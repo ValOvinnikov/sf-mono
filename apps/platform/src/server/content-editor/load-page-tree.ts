@@ -32,9 +32,11 @@ export const buildTenantPageTree = (
 export const loadPageTree = async (
   tenant: TPlatformTenant,
   listPath: string,
+  shownLanguage: TLocaleIsoCode,
 ): Promise<TPageTree> =>
   buildTenantPageTree(
     tenant,
     await queries.contentDocuments.listPageRows(tenant.id),
     listPath,
+    shownLanguage,
   );

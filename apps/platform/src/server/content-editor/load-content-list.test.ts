@@ -2,6 +2,7 @@ import {
   CONTENT_LIST_SEARCH_PARAM,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
@@ -21,33 +22,29 @@ import { queries } from '@shinefold/db';
 import { loadContentList } from './load-content-list';
 
 vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: { listContentDocumentRows: vi.fn() },
-    tenants: { selectLiveLocalesWithin: vi.fn() },
-  },
+  queries: { contentDocuments: { listContentDocumentRows: vi.fn() } },
 }));
 
 const TENANT = mockReadyTenant();
-const MOCK_LIVE_LANGUAGES = [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL];
+const MOCK_LANGUAGE_STATE = mockContentLanguageState();
 const loadListFaker = createMockFaker(8738);
 const MOCK_PAGE = loadListFaker.number.int({ min: 2, max: 9 });
 
 describe(loadContentList, () => {
   beforeEach(() => {
-    vi.mocked(queries.tenants.selectLiveLocalesWithin).mockReturnValue(
-      MOCK_LIVE_LANGUAGES,
-    );
     vi.mocked(
       queries.contentDocuments.listContentDocumentRows,
     ).mockResolvedValue([mockContentListRow()]);
   });
 
-  it('lists the section in the site’s languages with editor links', async () => {
+  it('lists the section in the site’s offered languages with editor links', async () => {
     const list = await loadContentList(
       TENANT,
       mockContentListTarget(),
       mockContentListQuery(),
+      MOCK_LANGUAGE_STATE,
     );
+    const [row] = list.rows;
 
     expect(
       queries.contentDocuments.listContentDocumentRows,
@@ -55,14 +52,25 @@ describe(loadContentList, () => {
       TENANT.id,
       { [MOCK_LINK_TYPE_NAME]: TITLE_FIELD },
       {},
-      { defaultLanguage: TENANT.locale, languages: MOCK_LIVE_LANGUAGES },
+      {
+        defaultLanguage: MOCK_LANGUAGE_STATE.defaultLanguage,
+        languages: MOCK_LANGUAGE_STATE.offered,
+      },
     );
-    expect(list.rows).toEqual([
-      expect.objectContaining({
-        languages: MOCK_LIVE_LANGUAGES,
-        href: mockContentDocumentHref(),
-      }),
-    ]);
+    expect(row?.languages).toEqual(MOCK_LANGUAGE_STATE.offered);
+    expect(row?.href).toBe(mockContentDocumentHref());
+    expect(list.isMultilingual).toBe(true);
+  });
+
+  it('marks a one-language site', async () => {
+    const list = await loadContentList(
+      TENANT,
+      mockContentListTarget(),
+      mockContentListQuery(),
+      mockContentLanguageState({ offered: [LOCALE_ISO_CODES.EN] }),
+    );
+
+    expect(list.isMultilingual).toBe(false);
   });
 
   it('opens each editor with the list’s search, status and page', async () => {
@@ -74,17 +82,15 @@ describe(loadContentList, () => {
         search: MOCK_LINK_TITLE,
         page: MOCK_PAGE,
       }),
+      MOCK_LANGUAGE_STATE,
     );
+    const [row] = list.rows;
     const listState = new URLSearchParams({
       [CONTENT_LIST_SEARCH_PARAM.STATUS]: CONTENT_LIST_STATUS.DRAFT,
       [CONTENT_LIST_SEARCH_PARAM.SEARCH]: MOCK_LINK_TITLE,
       [CONTENT_LIST_SEARCH_PARAM.PAGE]: String(MOCK_PAGE),
     });
 
-    expect(list.rows).toEqual([
-      expect.objectContaining({
-        href: `${mockContentDocumentHref()}?${listState}`,
-      }),
-    ]);
+    expect(row?.href).toBe(`${mockContentDocumentHref()}?${listState}`);
   });
 });

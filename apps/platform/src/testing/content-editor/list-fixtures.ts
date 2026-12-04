@@ -76,6 +76,7 @@ export const mockContentListEntry = (
   title: MOCK_LINK_TITLE,
   status: CONTENT_DOCUMENT_STATUS.DRAFT,
   languages: [LOCALE_ISO_CODES.EN],
+  missingLanguages: [],
   updatedAt: contentListFaker.date.past(),
   createdAt: contentListFaker.date.past(),
   updatedByName: undefined,
@@ -88,11 +89,21 @@ export const mockContentListPage = (
   overrides: Partial<TContentListPage> = {},
 ): TContentListPage => ({
   rows: [mockContentListEntry()],
-  counts: { ALL: 1, PUBLISHED: 0, DRAFT: 1, CHANGED: 0, SCHEDULED: 0 },
+  status: CONTENT_LIST_STATUS.ALL,
+  counts: {
+    ALL: 1,
+    PUBLISHED: 0,
+    DRAFT: 1,
+    CHANGED: 0,
+    SCHEDULED: 0,
+    UNTRANSLATED: 0,
+  },
   total: 1,
   sectionTotal: 1,
   page: 1,
   totalPages: 1,
+  translationLanguage: undefined,
+  isMultilingual: true,
   ...overrides,
 });
 

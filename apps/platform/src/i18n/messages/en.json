@@ -3145,7 +3145,8 @@
         "newAction": "New post",
         "empty": "No posts yet.",
         "noMatches": "No posts match “{search}”.",
-        "noFilterMatches": "No posts match this filter."
+        "noFilterMatches": "No posts match this filter.",
+        "emptyInLanguage": "No posts in {language} yet."
       },
       "pages": {
         "name": "Pages",
@@ -3493,7 +3494,8 @@
       "loadFailed": "Images couldn't load. Try again.",
       "retry": "Try again",
       "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."
-    }
+    },
+    "everythingTranslated": "Everything is translated into {language}."
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3502,7 +3504,8 @@
       "PUBLISHED": "Published {count}",
       "DRAFT": "Drafts {count}",
       "CHANGED": "Changed {count}",
-      "SCHEDULED": "Scheduled {count}"
+      "SCHEDULED": "Scheduled {count}",
+      "UNTRANSLATED": "Not translated {count}"
     },
     "columnTitle": "Title",
     "columnStatus": "Status",
@@ -3570,7 +3573,8 @@
       "linked": "New posts you start will be credited to {name}.",
       "unlinked": "New posts you start will ask who you are.",
       "changeFailed": "Who you are couldn’t be changed. Try again."
-    }
+    },
+    "languageMissing": "{language} missing"
   },
   "contentTrash": {
     "moreActions": "More actions",

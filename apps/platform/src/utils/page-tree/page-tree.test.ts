@@ -5,6 +5,9 @@ import {
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { buildPageTree } from '@platform/utils/page-tree/page-tree';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { sortBy } from 'remeda';
+
+const { NL } = LOCALE_ISO_CODES;
 
 const MOCK_TOPIC_INDEX = mockPageListRow({ type: 'page_topicIndex' });
 const MOCK_TOPIC_B = mockPageListRow({ type: 'page_topic', title: 'Beta' });
@@ -33,7 +36,7 @@ const buildTree = () =>
     mockPageHref,
   );
 
-describe('buildPageTree', () => {
+describe(buildPageTree, () => {
   it('nests fixed children under their index, sorted by title', () => {
     const { site } = buildTree();
 
@@ -58,14 +61,12 @@ describe('buildPageTree', () => {
 
   it('nests a sub-page under its parent with the chained address', () => {
     const parent = buildTree().added.find(({ id }) => id === MOCK_PARENT.id);
+    const [child] = parent?.children ?? [];
 
-    expect(parent?.children).toEqual([
-      expect.objectContaining({
-        id: MOCK_CHILD.id,
-        parentId: MOCK_PARENT.id,
-        address: expect.stringMatching(/\/about\/team$/),
-      }),
-    ]);
+    expect(parent?.children).toHaveLength(1);
+    expect(child?.id).toBe(MOCK_CHILD.id);
+    expect(child?.parentId).toBe(MOCK_PARENT.id);
+    expect(child?.address).toMatch(/\/about\/team$/);
   });
 
   it('leaves out translations', () => {
@@ -86,11 +87,47 @@ describe('buildPageTree', () => {
       mockPageHref,
     );
 
-    expect(added.map(({ id, parentId }) => ({ id, parentId }))).toEqual(
-      expect.arrayContaining([
-        { id: first.id, parentId: null },
-        { id: second.id, parentId: null },
-      ]),
+    expect(
+      sortBy(
+        added.map(({ id, parentId }) => ({ id, parentId })),
+        ({ id }) => id,
+      ),
+    ).toEqual(
+      sortBy(
+        [
+          { id: first.id, parentId: null },
+          { id: second.id, parentId: null },
+        ],
+        ({ id }) => id,
+      ),
     );
+  });
+
+  describe('in a language other than the default', () => {
+    const dutchHome = mockPageListRow({ type: 'page_home', language: NL });
+    const englishHome = mockPageListRow({ type: 'page_home' });
+    const englishLanding = mockPageListRow();
+    const dutchLanding = mockPageListRow({ language: NL });
+
+    const buildDutchTree = () =>
+      buildPageTree(
+        [
+          englishHome,
+          dutchHome,
+          MOCK_TOPIC_INDEX,
+          MOCK_TOPIC_A,
+          englishLanding,
+          dutchLanding,
+        ],
+        MOCK_CONTENT_LANGUAGES,
+        mockPageHref,
+        NL,
+      );
+
+    it('shows that language’s pages', () => {
+      const { added } = buildDutchTree();
+
+      expect(added.map(({ id }) => id)).toEqual([dutchLanding.id]);
+    });
   });
 });

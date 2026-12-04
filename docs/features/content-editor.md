@@ -118,8 +118,10 @@ rest of epic #8390.
 - While a kept language is chosen, a warning sits under the header, announced
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
-- Which documents and values a screen shows for the chosen language is not
-  built yet: every screen still shows the default language.
+- A content list follows the chosen language ("The list"); so does the Pages
+  tree, which shows that language's pages and, for a page that exists once per
+  language and has no version in it, the default language's, opening in the
+  chosen language. Which values an editor shows for it is not built yet.
 
 ## The list
 
@@ -147,25 +149,41 @@ rest of epic #8390.
   type's list asks for (`publishedAt` from the published copy, `topic._ref`
   from the current copy) are `CONTENT_LIST_VALUES_BY_TYPE`.
 - New saves a draft with the type's defaults and a new id, then opens its
-  editor. A type with a `language` field starts in the site's default
-  language, so a new post is in it, with Send to subscribers on. Reusable blocks' New is a menu of FAQ entry, Testimonial and
+  editor in the chosen language. A type with a `language` field starts in the
+  chosen language (the default when none is), so a new post is in it, with
+  Send to subscribers on. Reusable blocks' New is a menu of FAQ entry, Testimonial and
   Feature. Duplicate saves a draft copy of the current content (the draft if
   there is one) with a new id and every address (slug) field dropped, then
   opens it. A post's copy also drops `publishedAt` and `postTakeaways`
   (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
   the actions refuse it, as they refuse on an archived site. Duplicate also
   refuses (`NOT_FOUND`) an automatic redirect.
+- With a language chosen, a per-language type (posts) lists only that
+  language's documents, and a shared type lists every document, titled in that
+  language, else in the default language's. Search matches the title shown.
 - The toolbar's status filter (All, Published, Drafts, Changed, and
   Scheduled for Posts, each with its count) and the search over titles live in the address (`?status=`,
   `?search=`, `?page=`), so a filtered list survives a reload and Back. The
   counts follow the search; the filter then narrows the rows.
-- An empty section says "No {type} yet."; a search with no match names the
-  search text, and a status filter with no match says "No {type} match this
-  filter." Search also matches an untitled row's "Untitled {type}" wording.
+- With a language other than the default chosen, on a site with more than one
+  language, the filter ends with "Not translated {count}"
+  (`?status=UNTRANSLATED`): for a per-language type, the default language's
+  documents with no version in the chosen language, each opening its editor
+  in it; for a shared type, the documents missing that language. In the
+  default language the filter is absent and the parameter reads as All.
+- An empty section says "No {type} yet.", or for posts in a chosen language
+  "No posts in {language} yet."; a search with no match names the search
+  text, a status filter with no match says "No {type} match this filter.",
+  and an empty "Not translated" says "Everything is translated into
+  {language}." The header and New stay. Search also matches an untitled row's
+  "Untitled {type}" wording.
 - Languages are names in the locale's list format: for a shared document the
-  site's live languages its translatable fields are not missing (the
-  `missingLanguages` of `listContentDocumentRows`); for a per-language document
-  its own language and its translations'.
+  default language and each other offered language, one its translatable
+  fields are missing (the `missingLanguages` of `listContentDocumentRows`)
+  reading "{language} missing" in `platform-warn`; for a per-language
+  document its own language and its translations'. A site with one language
+  shows no Languages column. Below `md` the stacked row names the value by its
+  column.
 - Updated reads "Today, {time}" for today, else the short date, in the
   viewer's time zone once the page has hydrated.
 - Redirects lists its own columns instead of Title, Status and Languages:

@@ -22,12 +22,14 @@ import { contentListRowVariants } from './content-list-row-variants';
 export type TContentListRowProps = {
   row: TContentListRow;
   target: TContentListTarget;
+  hasLanguages: boolean;
   personLink?: TPersonLink;
 };
 
 export const ContentListRow = ({
   row,
   target,
+  hasLanguages,
   personLink,
 }: TContentListRowProps) => {
   const t = useTranslations('contentList');
@@ -38,6 +40,7 @@ export const ContentListRow = ({
     title,
     status,
     languages,
+    missingLanguages,
     updatedAt,
     href,
     publishedAt,
@@ -77,9 +80,16 @@ export const ContentListRow = ({
           {topicTitle ?? <span className={muted()}>{t('noTopic')}</span>}
         </DataTableShell.Cell>
       )}
-      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.LANGUAGES}>
-        {hasLength(languages) && <ContentLanguages languages={languages} />}
-      </DataTableShell.Cell>
+      {hasLanguages && (
+        <DataTableShell.Cell column={CONTENT_LIST_COLUMN.LANGUAGES}>
+          {hasLength(languages) && (
+            <ContentLanguages
+              languages={languages}
+              missingLanguages={missingLanguages}
+            />
+          )}
+        </DataTableShell.Cell>
+      )}
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.UPDATED}>
         <ContentUpdatedAt updatedAt={updatedAt} />
       </DataTableShell.Cell>

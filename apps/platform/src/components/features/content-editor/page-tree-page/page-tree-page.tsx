@@ -17,12 +17,11 @@ export const PageTreePage = async ({
   language,
 }: TPageTreePageProps) => {
   const { tenant } = context;
-  const tree = await loadPageTree(tenant, listPath);
+  const languageState = resolveContentLanguageState(context, language);
+  const tree = await loadPageTree(tenant, listPath, languageState.current);
 
   return (
-    <ContentLanguageProvider
-      value={resolveContentLanguageState(context, language)}
-    >
+    <ContentLanguageProvider value={languageState}>
       <PageTreeView
         target={{
           tenantId: tenant.id,

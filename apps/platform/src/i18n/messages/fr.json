@@ -3145,7 +3145,8 @@
         "newAction": "Nouvel article",
         "empty": "Aucun article pour l’instant.",
         "noMatches": "Aucun article ne correspond à « {search} ».",
-        "noFilterMatches": "Aucun article ne correspond à ce filtre."
+        "noFilterMatches": "Aucun article ne correspond à ce filtre.",
+        "emptyInLanguage": "Aucun article en {language} pour l’instant."
       },
       "pages": {
         "name": "Pages",
@@ -3493,7 +3494,8 @@
       "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
       "retry": "Réessayer",
       "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."
-    }
+    },
+    "everythingTranslated": "Tout est traduit en {language}."
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3502,7 +3504,8 @@
       "PUBLISHED": "Publiés {count}",
       "DRAFT": "Brouillons {count}",
       "CHANGED": "Modifiés {count}",
-      "SCHEDULED": "Planifiés {count}"
+      "SCHEDULED": "Planifiés {count}",
+      "UNTRANSLATED": "Non traduits {count}"
     },
     "columnTitle": "Titre",
     "columnStatus": "Statut",
@@ -3570,7 +3573,8 @@
       "linked": "Les articles que vous commencerez seront attribués à {name}.",
       "unlinked": "Les articles que vous commencerez vous demanderont qui vous êtes.",
       "changeFailed": "La modification a échoué. Réessayez."
-    }
+    },
+    "languageMissing": "{language} manquant"
   },
   "contentTrash": {
     "moreActions": "Plus d’actions",

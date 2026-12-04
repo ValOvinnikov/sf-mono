@@ -24,7 +24,9 @@ export type TContentListRow = {
   id: string;
   type: string;
   title: TMaybeUndefined<string>;
+  language?: TLocaleIsoCode;
   languages: TLocaleIsoCode[];
+  missingLanguages: TLocaleIsoCode[];
   updatedAt: Date;
   href: string;
   topicTitle?: string;
@@ -34,6 +36,7 @@ export type TContentListRow = {
 export type TContentListLanguages = {
   defaultLanguage: TLocaleIsoCode;
   languages: readonly TLocaleIsoCode[];
+  shownLanguage?: TLocaleIsoCode;
 };
 
 type TListableRow = TContentDocumentListRow &
@@ -45,10 +48,7 @@ const rowLanguages = (
   groupRows: readonly TListableRow[],
   { languages }: TContentListLanguages,
 ): TLocaleIsoCode[] => {
-  if (!row.language) {
-    const missing = row.missingLanguages ?? [];
-    return languages.filter((language) => !missing.includes(language));
-  }
+  if (!row.language) return [...languages];
 
   const translated = groupRows.map(({ language }) => language);
   return Object.values(LOCALE_ISO_CODES).filter(
@@ -66,22 +66,24 @@ export const toContentListRows = (
     rows.filter(({ translationGroupId }) => isDefined(translationGroupId)),
     'translationGroupId',
   );
+  const { defaultLanguage, shownLanguage = defaultLanguage } = contentLanguages;
 
   return sortBy(
     rows.map((row) => {
-      const language = contentRowLanguage(
-        row.language,
-        contentLanguages.defaultLanguage,
-      );
+      const language = contentRowLanguage(row.language, shownLanguage);
+      const titleOf = (value: unknown) =>
+        contentTitleText(value, language) ??
+        contentTitleText(value, defaultLanguage);
       const topicId = row.values?.[CONTENT_LIST_VALUE.TOPIC_ID];
       const topicTitle = isString(topicId)
-        ? contentTitleText(topicTitles[topicId], language)
+        ? titleOf(topicTitles[topicId])
         : undefined;
 
       return {
         id: row.id,
         type: row.type,
-        title: contentTitleText(row.title, language),
+        title: titleOf(row.title),
+        ...(row.language && { language }),
         ...contentRowStatus(row),
         languages: rowLanguages(
           row,
@@ -90,6 +92,7 @@ export const toContentListRows = (
             : [],
           contentLanguages,
         ),
+        missingLanguages: row.missingLanguages ?? [],
         updatedAt: row.updatedAt,
         createdAt: row.createdAt,
         updatedByName: row.updatedByName,

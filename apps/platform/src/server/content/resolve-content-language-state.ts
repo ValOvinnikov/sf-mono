@@ -6,17 +6,34 @@ import {
   contentLanguageTag,
   readContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
-import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
+import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type {
+  TLocaleBcp47Tag,
+  TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+
+const offeredContentLanguages = ({
+  locale,
+  additionalLocales,
+}: TPlatformTenant) => ({
+  defaultLanguage: locale,
+  offered: [locale, ...additionalLocales],
+});
+
+export const readTenantContentLanguage = (
+  tenant: TPlatformTenant,
+  language: TSearchParam,
+): TLocaleIsoCode =>
+  readContentLanguageParam(language, offeredContentLanguages(tenant));
 
 export const resolveContentLanguageState = (
   { tenant, viewer }: Pick<TTenantMembershipContext, 'tenant' | 'viewer'>,
   language: TSearchParam,
 ): TContentLanguageState => {
   const languages = {
-    defaultLanguage: tenant.locale,
-    offered: [tenant.locale, ...tenant.additionalLocales],
+    ...offeredContentLanguages(tenant),
     live: queries.tenants.selectLiveLocalesWithin(tenant, tenant.entitlements),
   };
 

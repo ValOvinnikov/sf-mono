@@ -3145,7 +3145,8 @@
         "newAction": "Nueva entrada",
         "empty": "Aún no hay entradas.",
         "noMatches": "Ninguna entrada coincide con «{search}».",
-        "noFilterMatches": "Ninguna entrada coincide con este filtro."
+        "noFilterMatches": "Ninguna entrada coincide con este filtro.",
+        "emptyInLanguage": "Aún no hay entradas en {language}."
       },
       "pages": {
         "name": "Páginas",
@@ -3493,7 +3494,8 @@
       "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
       "retry": "Reintentar",
       "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
-    }
+    },
+    "everythingTranslated": "Todo está traducido al {language}."
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3502,7 +3504,8 @@
       "PUBLISHED": "Publicados {count}",
       "DRAFT": "Borradores {count}",
       "CHANGED": "Modificados {count}",
-      "SCHEDULED": "Programadas {count}"
+      "SCHEDULED": "Programadas {count}",
+      "UNTRANSLATED": "Sin traducir {count}"
     },
     "columnTitle": "Título",
     "columnStatus": "Estado",
@@ -3570,7 +3573,8 @@
       "linked": "Las publicaciones que empieces se atribuirán a {name}.",
       "unlinked": "Las publicaciones que empieces te preguntarán quién eres.",
       "changeFailed": "No se ha podido cambiar. Inténtalo de nuevo."
-    }
+    },
+    "languageMissing": "Falta {language}"
   },
   "contentTrash": {
     "moreActions": "Más acciones",

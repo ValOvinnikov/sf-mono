@@ -37,7 +37,12 @@ import {
 import { findAuthorField } from '@platform/utils/author-field/author-field';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import { LINK_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import {
+  LINK_TYPE,
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+  POST_PAGE_TYPE,
+} from '@shinefold/config/constants';
 import { LANGUAGE_FIELD, SLUG_FIELD } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
@@ -82,7 +87,11 @@ const create = (
   section: string = CONTENT_SECTION.LINKS,
   type = MOCK_LINK_TYPE_NAME,
   edits?: TContentDocument,
-) => createContentDocumentAction(MOCK_TENANT_ID, section, type, edits);
+  language?: string,
+) =>
+  createContentDocumentAction(MOCK_TENANT_ID, section, type, edits, language);
+
+const { EN, NL, DE } = LOCALE_ISO_CODES;
 
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
@@ -116,6 +125,29 @@ describe(createContentDocumentAction, () => {
     );
     expect(document?.sendToSubscribers).toBe(true);
   });
+
+  it.each([
+    { language: NL, expected: NL },
+    { language: DE, expected: EN },
+  ])(
+    'starts a post in $language as $expected on an English and Dutch site',
+    async ({ language, expected }) => {
+      vi.mocked(requireContentEditor).mockResolvedValue(
+        mockEditorMembershipContext(
+          mockReadyTenant({ additionalLocales: [NL] }),
+        ),
+      );
+
+      await create(
+        CONTENT_SECTION.POSTS,
+        POST_PAGE_TYPE,
+        undefined,
+        LOCALE_BCP47_TAGS[language],
+      );
+
+      expect(savedDocument()?.[LANGUAGE_FIELD]).toBe(expected);
+    },
+  );
 
   it('credits a new post to the person the member is linked to', async () => {
     getAuthorPersonId.mockResolvedValueOnce(MOCK_AUTHOR_PERSON_ID);

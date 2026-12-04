@@ -1,9 +1,17 @@
 import { AuthorLinkDialog } from '@platform/components/features/content-editor/author-link-dialog';
+import { useContentLanguage } from '@platform/context/content-language-provider';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { createGuideAction } from '@platform/server/content/create-guide-action';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import { hasAuthorField } from '@platform/utils/author-field/author-field';
-import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import {
+  contentDocumentHref,
+  guideHref,
+} from '@platform/utils/content-editor-routes/content-editor-routes';
+import {
+  contentLanguageTag,
+  withContentLanguageParam,
+} from '@platform/utils/content-language-param/content-language-param';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { useAuthorLink } from '@platform/utils/use-author-link/use-author-link';
 import {
@@ -17,11 +25,26 @@ export const useStartNewDocument = (
   failureKey: TNewContentFailureKey = 'createFailed',
 ) => {
   const { isPending, open } = useNewContentDocument(listPath);
+  const languageState = useContentLanguage();
+  const languageTag = languageState && contentLanguageTag(languageState);
 
   const create = (type: string) =>
     open(
-      () => createContentDocumentAction(tenantId, section, type),
+      () =>
+        createContentDocumentAction(
+          tenantId,
+          section,
+          type,
+          undefined,
+          languageTag,
+        ),
       failureKey,
+      (id) =>
+        listPath &&
+        withContentLanguageParam(
+          contentDocumentHref(listPath, id),
+          languageTag,
+        ),
     );
   const authorLink = useAuthorLink(tenantId, create);
   const startGuide = () =>

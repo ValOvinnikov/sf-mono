@@ -7,6 +7,7 @@ import {
   type TContentListLanguages,
   toContentListRows,
 } from '@platform/utils/content-list-row/content-list-row';
+import { pageRowsInLanguage } from '@platform/utils/page-rows-in-language/page-rows-in-language';
 import {
   buildAddedForest,
   type TPageTreeInput,
@@ -53,6 +54,8 @@ const LEGAL_ROWS: readonly TFixedRow[] = [
   { type: LOCKED_PAGE_TYPE },
 ];
 
+const FIXED_TYPES = [...SITE_ROWS, ...LEGAL_ROWS].map(({ type }) => type);
+
 const byTitle = (rows: readonly TPageTreeRow[]): TPageTreeRow[] =>
   sortBy(rows, ({ title }) => title ?? '');
 
@@ -70,23 +73,24 @@ export const buildPageTree = (
     ),
     ({ id }) => id,
   );
-  const inputs: TPageTreeInput[] = pageRows
-    .filter(({ language }) => language === shownLanguage)
-    .flatMap((row) => {
-      const listRow = listRowsById[row.id];
-      if (!listRow) return [];
+  const inputs: TPageTreeInput[] = pageRowsInLanguage(pageRows, FIXED_TYPES, {
+    defaultLanguage: contentLanguages.defaultLanguage,
+    shownLanguage,
+  }).flatMap((row) => {
+    const listRow = listRowsById[row.id];
+    if (!listRow) return [];
 
-      return [
-        {
-          ...listRow,
-          language: shownLanguage,
-          revision: row.revision,
-          parentId: row.parentId ?? null,
-          isGuide: row.hasSectionNavigation,
-          slug: row.slug,
-        },
-      ];
-    });
+    return [
+      {
+        ...listRow,
+        language: shownLanguage,
+        revision: row.revision,
+        parentId: row.parentId ?? null,
+        isGuide: row.hasSectionNavigation,
+        slug: row.slug,
+      },
+    ];
+  });
   const orderRanks = mapToObj(pageRows, ({ id, orderRank }) => [id, orderRank]);
   const byType = groupBy(inputs, ({ type }) => type);
   const toRow = ({ slug, ...row }: TPageTreeInput): TPageTreeRow => ({

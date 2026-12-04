@@ -8,7 +8,10 @@ import {
   mockContentListEntry,
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import {
+  LOCALE_ISO_CODES,
+  type TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import { range } from 'remeda';
 
 import { toContentListPage } from './content-list-page';
@@ -26,10 +29,45 @@ const MOCK_ROWS = [PUBLISHED_ROW, DRAFT_ROW, UNTITLED_ROW];
 
 const MOCK_UNTITLED = 'Untitled entry';
 
-const toPage = (query = mockContentListQuery(), rows = MOCK_ROWS) =>
+const { EN, NL } = LOCALE_ISO_CODES;
+const TRANSLATED_POST = mockContentListEntry({
+  id: 'translated-en',
+  language: EN,
+  languages: [EN, NL],
+});
+const UNTRANSLATED_POST = mockContentListEntry({
+  id: 'untranslated-en',
+  language: EN,
+  languages: [EN],
+});
+const DUTCH_POST = mockContentListEntry({
+  id: 'translated-nl',
+  language: NL,
+  languages: [EN, NL],
+});
+const SHARED_MISSING_DUTCH = mockContentListEntry({
+  id: 'shared-missing-nl',
+  languages: [EN, NL],
+  missingLanguages: [NL],
+});
+const MOCK_LANGUAGE_ROWS = [
+  TRANSLATED_POST,
+  UNTRANSLATED_POST,
+  DUTCH_POST,
+  SHARED_MISSING_DUTCH,
+];
+
+const toPage = (
+  query = mockContentListQuery(),
+  rows = MOCK_ROWS,
+  shownLanguage: TLocaleIsoCode = EN,
+) =>
   toContentListPage(rows, query, {
-    locale: LOCALE_ISO_CODES.EN,
+    locale: EN,
     untitledTitle: () => MOCK_UNTITLED,
+    defaultLanguage: EN,
+    shownLanguage,
+    isMultilingual: true,
   });
 
 describe(toContentListPage, () => {
@@ -40,6 +78,7 @@ describe(toContentListPage, () => {
       [CONTENT_LIST_STATUS.DRAFT]: 2,
       [CONTENT_LIST_STATUS.CHANGED]: 0,
       [CONTENT_LIST_STATUS.SCHEDULED]: 0,
+      [CONTENT_LIST_STATUS.UNTRANSLATED]: 0,
     });
   });
 
@@ -101,5 +140,48 @@ describe(toContentListPage, () => {
 
     expect(page.page).toBe(1);
     expect(page.rows).toEqual(MOCK_ROWS);
+  });
+
+  describe('in a language other than the default', () => {
+    it('lists that language’s documents and every shared one', () => {
+      const page = toPage(mockContentListQuery(), MOCK_LANGUAGE_ROWS, NL);
+
+      expect(page.rows).toEqual([DUTCH_POST, SHARED_MISSING_DUTCH]);
+      expect(page.translationLanguage).toBe(NL);
+    });
+
+    it('lists what has no version or values in that language as not translated', () => {
+      const page = toPage(
+        mockContentListQuery({ status: CONTENT_LIST_STATUS.UNTRANSLATED }),
+        MOCK_LANGUAGE_ROWS,
+        NL,
+      );
+
+      expect(page.rows).toEqual([UNTRANSLATED_POST, SHARED_MISSING_DUTCH]);
+      expect(page.counts[CONTENT_LIST_STATUS.UNTRANSLATED]).toBe(2);
+    });
+  });
+
+  describe('in the default language', () => {
+    it('lists only the default language’s documents', () => {
+      const page = toPage(mockContentListQuery(), MOCK_LANGUAGE_ROWS);
+
+      expect(page.rows).toEqual([
+        TRANSLATED_POST,
+        UNTRANSLATED_POST,
+        SHARED_MISSING_DUTCH,
+      ]);
+      expect(page.translationLanguage).toBeUndefined();
+    });
+
+    it('treats a not-translated filter as all', () => {
+      const page = toPage(
+        mockContentListQuery({ status: CONTENT_LIST_STATUS.UNTRANSLATED }),
+        MOCK_LANGUAGE_ROWS,
+      );
+
+      expect(page.status).toBe(CONTENT_LIST_STATUS.ALL);
+      expect(page.counts[CONTENT_LIST_STATUS.UNTRANSLATED]).toBe(0);
+    });
   });
 });

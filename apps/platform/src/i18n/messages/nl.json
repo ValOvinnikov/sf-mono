@@ -3145,7 +3145,8 @@
         "newAction": "Nieuw bericht",
         "empty": "Nog geen berichten.",
         "noMatches": "Geen berichten komen overeen met ‘{search}’.",
-        "noFilterMatches": "Geen berichten komen overeen met dit filter."
+        "noFilterMatches": "Geen berichten komen overeen met dit filter.",
+        "emptyInLanguage": "Nog geen berichten in het {language}."
       },
       "pages": {
         "name": "Pagina’s",
@@ -3493,7 +3494,8 @@
       "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
       "retry": "Opnieuw proberen",
       "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
-    }
+    },
+    "everythingTranslated": "Alles is vertaald in het {language}."
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3502,7 +3504,8 @@
       "PUBLISHED": "Gepubliceerd {count}",
       "DRAFT": "Concepten {count}",
       "CHANGED": "Gewijzigd {count}",
-      "SCHEDULED": "Ingepland {count}"
+      "SCHEDULED": "Ingepland {count}",
+      "UNTRANSLATED": "Niet vertaald {count}"
     },
     "columnTitle": "Titel",
     "columnStatus": "Status",
@@ -3570,7 +3573,8 @@
       "linked": "Nieuwe berichten die je begint, worden aan {name} toegeschreven.",
       "unlinked": "Bij nieuwe berichten die je begint, wordt gevraagd wie je bent.",
       "changeFailed": "Dit kon niet worden gewijzigd. Probeer het opnieuw."
-    }
+    },
+    "languageMissing": "{language} ontbreekt"
   },
   "contentTrash": {
     "moreActions": "Meer acties",

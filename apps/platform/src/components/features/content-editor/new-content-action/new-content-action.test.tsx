@@ -79,6 +79,8 @@ describe(`<${NewContentAction.name}/>`, () => {
       MOCK_TENANT_ID,
       CONTENT_SECTION.POSTS,
       POST_PAGE_TYPE,
+      undefined,
+      undefined,
     );
   });
 
