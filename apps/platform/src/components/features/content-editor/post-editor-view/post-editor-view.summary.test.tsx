@@ -17,7 +17,7 @@ import {
   mockPostDocument,
   mockPublishContent,
 } from '@platform/testing/content-editor/fixtures';
-import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
+import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
@@ -77,7 +77,7 @@ const MOCK_TO_REVIEW = { ...MOCK_WRITTEN, isToReview: true };
 const renderView = customRender(PostEditorView, {
   ...mockContentEditorViewProps(),
   summary: mockPostSummarySetup(),
-  newsletter: mockUnsettledPostNewsletterActions(),
+  newsletter: mockUnsettledPostNewsletterSetup(),
 });
 
 const setup = (

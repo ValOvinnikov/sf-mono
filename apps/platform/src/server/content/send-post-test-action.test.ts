@@ -1,15 +1,18 @@
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { POST_FIELD } from '@platform/constants/post-editor';
 import { getSessionEmail } from '@platform/server/auth/get-session-email';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { sendNewsletterPostTest } from '@platform/server/newsletter-post-send/send-newsletter-post-test';
 import { MOCK_SIGN_IN_EMAIL } from '@platform/testing/auth/fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_POST_ADDRESS,
   MOCK_POST_SLUG,
   MOCK_POST_TITLE,
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { MOCK_SEND_ERROR } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
@@ -17,12 +20,12 @@ import {
   MOCK_TENANT_ID,
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
+import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import {
   ACTION_OUTCOME,
   LOCALE_ISO_CODES,
   NEWSLETTER_TEST_SEND_REFUSAL,
   TENANT_PLAN,
-  type TNewsletterTestSendRefusal,
 } from '@shinefold/config';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
@@ -57,16 +60,14 @@ vi.mock('@shinefold/db', () => ({
 
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
 const { getContentAsset } = vi.mocked(queries.contentAssets);
-const MOCK_SEND_ERROR = new Error('send failed');
 
 const savedPost = (overrides: Partial<TContentDocument> = {}) =>
   mockStoredContentDocument({
-    document: {
-      ...mockPostDocument(),
-      slug: { current: MOCK_POST_SLUG },
-      heroImage: { asset: { _ref: MOCK_CONTENT_ASSET_ID } },
+    document: mockPostDocument({
+      [POST_FIELD.SLUG]: MOCK_POST_ADDRESS,
+      [POST_FIELD.HERO_IMAGE]: { asset: { _ref: MOCK_CONTENT_ASSET_ID } },
       ...overrides,
-    },
+    }),
   });
 
 const editorOn = (tenant: Partial<TTenant> = {}) =>
@@ -74,11 +75,6 @@ const editorOn = (tenant: Partial<TTenant> = {}) =>
     plan: TENANT_PLAN.GROWTH,
     ...tenant,
   });
-
-const refused = (reason: TNewsletterTestSendRefusal) => ({
-  outcome: ACTION_OUTCOME.REFUSED,
-  reason,
-});
 
 const sendTest = (tenantId = MOCK_TENANT_ID) =>
   sendPostTestAction(tenantId, MOCK_CONTENT_DOCUMENT_ID);
@@ -130,7 +126,7 @@ describe(sendPostTestAction, () => {
 
   it('sends without a cover image when the post has none', async () => {
     getContentDocument.mockResolvedValueOnce(
-      savedPost({ heroImage: undefined }),
+      savedPost({ [POST_FIELD.HERO_IMAGE]: undefined }),
     );
 
     await sendTest();
@@ -142,14 +138,14 @@ describe(sendPostTestAction, () => {
   });
 
   it.each([
-    { post: 'no address', stored: savedPost({ slug: undefined }) },
-    { post: 'no title', stored: savedPost({ title: undefined }) },
+    { post: 'no address', stored: savedPost({ [POST_FIELD.SLUG]: undefined }) },
+    { post: 'no title', stored: savedPost({ [POST_FIELD.TITLE]: undefined }) },
     { post: 'no saved copy', stored: undefined },
   ])('refuses a post with $post as invalid', async ({ stored }) => {
     getContentDocument.mockResolvedValueOnce(stored);
 
     await expect(sendTest()).resolves.toEqual(
-      refused(NEWSLETTER_TEST_SEND_REFUSAL.INVALID_FIELDS),
+      refusedOutcome(NEWSLETTER_TEST_SEND_REFUSAL.INVALID_FIELDS),
     );
     expect(sendNewsletterPostTest).not.toHaveBeenCalled();
   });
@@ -164,7 +160,7 @@ describe(sendPostTestAction, () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(editorOn(tenant));
 
     await expect(sendTest()).resolves.toEqual(
-      refused(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN),
+      refusedOutcome(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN),
     );
     expect(sendNewsletterPostTest).not.toHaveBeenCalled();
   });
@@ -173,13 +169,13 @@ describe(sendPostTestAction, () => {
     vi.mocked(getSessionEmail).mockResolvedValueOnce(undefined);
 
     await expect(sendTest()).resolves.toEqual(
-      refused(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN),
+      refusedOutcome(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN),
     );
   });
 
   it('refuses a malformed tenant id before any access check', async () => {
     await expect(sendTest(MOCK_MALFORMED_TENANT_ID)).resolves.toEqual(
-      refused(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN),
+      refusedOutcome(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN),
     );
     expect(requireContentEditor).not.toHaveBeenCalled();
   });
@@ -188,7 +184,7 @@ describe(sendPostTestAction, () => {
     vi.mocked(sendNewsletterPostTest).mockRejectedValueOnce(MOCK_SEND_ERROR);
 
     await expect(sendTest()).resolves.toEqual(
-      refused(NEWSLETTER_TEST_SEND_REFUSAL.SEND_FAILED),
+      refusedOutcome(NEWSLETTER_TEST_SEND_REFUSAL.SEND_FAILED),
     );
     expect(logger.error).toHaveBeenCalledWith(
       CONTENT_EDITOR_LOG.POST_TEST_SEND_FAILED,

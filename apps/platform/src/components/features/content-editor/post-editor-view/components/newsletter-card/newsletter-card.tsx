@@ -23,16 +23,17 @@ import { usePostSendStatus } from './use-post-send-status';
 
 const SEND_FIELD_PATH = [POST_FIELD.SEND_TO_SUBSCRIBERS];
 
-export type TPostNewsletterActions = {
+export type TPostNewsletterSetup = {
   readStatus: TReadPostSendStatus;
   sendNow: TSendPostNow;
   sendTest: TSendPostTest;
+  isNewsletterInPlan: boolean;
 };
 
-type TNewsletterCardProps = { actions: TPostNewsletterActions };
+type TNewsletterCardProps = { setup: TPostNewsletterSetup };
 
 export const NewsletterCard = ({
-  actions: { readStatus, sendNow, sendTest },
+  setup: { readStatus, sendNow, sendTest, isNewsletterInPlan },
 }: TNewsletterCardProps) => {
   const t = useTranslations('postNewsletter');
   const { publishCount, readOnlyNoticeId } = useContentDocumentForm();
@@ -85,7 +86,9 @@ export const NewsletterCard = ({
           {!readOnlyNoticeId && (
             <SendTestControl
               sendTest={sendTest}
-              planLockReason={isNotInPlan ? t('lock.NOT_IN_PLAN') : undefined}
+              planLockReason={
+                isNewsletterInPlan ? undefined : t('lock.NOT_IN_PLAN')
+              }
             />
           )}
         </div>

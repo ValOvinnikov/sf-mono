@@ -6771,7 +6771,7 @@
       "sending": "Wird gesendet…",
       "needsTitleAndAddress": "Gib dem Beitrag zuerst einen Titel und eine Adresse.",
       "sentToast": "Test an {email} gesendet – nur du hast ihn bekommen.",
-      "rateLimitedToast": "Du hast vorerst die meisten Tests gesendet. Versuch es um {time} noch einmal.",
+      "rateLimitedToast": "Du hast vorerst die maximale Anzahl an Tests gesendet. Versuch es um {time} noch einmal.",
       "failedToast": "Der Test konnte nicht gesendet werden. Versuch es in einer Minute noch einmal."
     }
   },

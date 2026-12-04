@@ -1,4 +1,4 @@
-import type { TPostNewsletterActions } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
+import type { TPostNewsletterSetup } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import type { TReadPostSendStatus } from '@platform/server/content/read-post-send-status-action';
 import type { TSendPostNow } from '@platform/server/content/send-post-now-action';
 import type { TSendPostTest } from '@platform/server/content/send-post-test-action';
@@ -13,6 +13,8 @@ import {
 import { mockNewsletterPostSendStatus } from '@shinefold/config/testing/newsletter-post-send-status';
 
 export const newsletterLine = makeEnMarkupLine('postNewsletter');
+
+export const MOCK_SEND_ERROR = new Error('send failed');
 
 export const mockPostSendRequest = (
   overrides: Partial<TNewsletterPostSendRequest> = {},
@@ -35,17 +37,20 @@ const mockSendPostTest = () =>
     recipient: MOCK_SIGN_IN_EMAIL,
   });
 
-export const mockUnsettledPostNewsletterActions =
-  (): TPostNewsletterActions => ({
-    readStatus: vi.fn<TReadPostSendStatus>(() => new Promise(() => {})),
-    sendNow: mockSendPostNow(),
-    sendTest: mockSendPostTest(),
-  });
+export const mockUnsettledPostNewsletterSetup = (): TPostNewsletterSetup => ({
+  readStatus: vi.fn<TReadPostSendStatus>(() => new Promise(() => {})),
+  sendNow: mockSendPostNow(),
+  sendTest: mockSendPostTest(),
+  isNewsletterInPlan: true,
+});
 
-export const mockPostNewsletterActions = (
+export const mockPostNewsletterSetup = (
   status?: TNewsletterPostSendStatus,
-): TPostNewsletterActions => ({
+  overrides: Partial<TPostNewsletterSetup> = {},
+): TPostNewsletterSetup => ({
   readStatus: mockReadPostSendStatus(status),
   sendNow: mockSendPostNow(),
   sendTest: mockSendPostTest(),
+  isNewsletterInPlan: true,
+  ...overrides,
 });

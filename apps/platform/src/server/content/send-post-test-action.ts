@@ -7,9 +7,9 @@ import { sendNewsletterPostTest } from '@platform/server/newsletter-post-send/se
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
+import { tenantHasNewsletter } from '@platform/utils/tenant-has-newsletter/tenant-has-newsletter';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import {
-  CAPABILITY,
   NEWSLETTER_TEST_SEND_REFUSAL,
   type TNewsletterTestSendResult,
 } from '@shinefold/config';
@@ -28,10 +28,7 @@ export const sendPostTestAction = async (
 
   const { tenant, membership } = await requireContentEditor(tenantId);
   const email = await getSessionEmail();
-  const hasNewsletter = tenant.entitlements.capabilities.includes(
-    CAPABILITY.NEWSLETTER,
-  );
-  if (tenant.isArchived || !hasNewsletter || !email) {
+  if (tenant.isArchived || !tenantHasNewsletter(tenant) || !email) {
     return refusedOutcome(NEWSLETTER_TEST_SEND_REFUSAL.FORBIDDEN);
   }
 
