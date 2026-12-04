@@ -2,6 +2,7 @@
 
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { contentRuleMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { RadioRowOption } from '@platform/components/features/content-editor/radio-row-option';
 import { Button } from '@platform/components/shared/button';
 import { Dialog } from '@platform/components/shared/dialog';
 import { FormField } from '@platform/components/shared/form-field';
@@ -25,7 +26,6 @@ import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
 import { authorLinkDialogVariants } from './author-link-dialog-variants';
-import { AuthorOption } from './components/author-option';
 
 const PERSON_NAME_COPY_KEY = contentFieldCopyKey(
   PERSON_TYPE,
@@ -112,7 +112,7 @@ export const AuthorLinkDialog = ({
         className={authorLinkDialogVariants().options()}
       >
         {people.map(({ id, name: personName, role }) => (
-          <AuthorOption
+          <RadioRowOption
             key={id}
             value={id}
             label={personName}
@@ -120,7 +120,7 @@ export const AuthorLinkDialog = ({
             isSelected={choice === id}
           />
         ))}
-        <AuthorOption
+        <RadioRowOption
           value={AUTHOR_LINK_ADD_ME}
           label={t('addMe')}
           describedBy={nameId}

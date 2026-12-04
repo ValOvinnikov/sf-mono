@@ -65,6 +65,11 @@ export const SegmentedRadioGroup = <TValue extends string>({
   const { root, track, fade, fadeStart, fadeEnd } = segmentedRadioGroupVariants(
     { layout },
   );
+  const lockedValues = new Set(
+    options
+      .filter(({ lockReason }) => lockReason)
+      .map(({ value: optionValue }) => optionValue),
+  );
 
   const setRef = (index: number) => (node: TMaybeNull<HTMLButtonElement>) => {
     setItemRef(index)(node);
@@ -76,7 +81,9 @@ export const SegmentedRadioGroup = <TValue extends string>({
       <RadioGroup
         ref={trackRef}
         value={value}
-        onValueChange={(nextValue: TValue) => onChange(nextValue)}
+        onValueChange={(nextValue: TValue) => {
+          if (!lockedValues.has(nextValue)) onChange(nextValue);
+        }}
         readOnly={isInactive}
         aria-label={ariaLabel}
         aria-labelledby={labelledBy}

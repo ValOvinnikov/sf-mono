@@ -1,0 +1,86 @@
+'use server';
+
+import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
+import {
+  MODULE_PICKER_REFUSAL,
+  type TModulePickerRefusal,
+} from '@platform/constants/module-picker';
+import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
+import { moduleTypeLock } from '@platform/utils/content-field-lock/content-field-lock';
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
+import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
+import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
+import { findContentType, TITLE_FIELD } from '@shinefold/config/content-model';
+import { getTranslations } from 'next-intl/server';
+import { z } from 'zod';
+
+import { buildNewKindDocument } from './build-new-kind-document';
+import { admitContentDocumentAction } from './content-document-action-input';
+import { saveNewContentDocument } from './save-new-content-document';
+
+const MAX_PAGE_TITLE_LENGTH = 200;
+
+const createModuleInputSchema = z.object({
+  type: z.string().min(1),
+  pageTitle: z.string().trim().min(1).max(MAX_PAGE_TITLE_LENGTH),
+});
+
+type TCreateModuleInput = z.input<typeof createModuleInputSchema>;
+
+export type TCreateModuleResult =
+  | { outcome: typeof ACTION_OUTCOME.SUCCESS; id: string }
+  | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TModulePickerRefusal }
+  | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
+
+export type TCreateModule = (
+  input: TCreateModuleInput,
+) => Promise<TCreateModuleResult>;
+
+const refused = (reason: TModulePickerRefusal): TCreateModuleResult => ({
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason,
+});
+
+export const createModuleAction = async (
+  tenantId: string,
+  section: string,
+  input: TCreateModuleInput,
+): Promise<TCreateModuleResult> => {
+  const access = await admitContentDocumentAction(tenantId, section);
+  if (!access.isAdmitted) return access.refusal;
+
+  const parsed = createModuleInputSchema.safeParse(input);
+  const type = parsed.success ? findContentType(parsed.data.type) : undefined;
+  if (
+    !parsed.success ||
+    !type ||
+    !findModuleType(type.name) ||
+    type.kind !== CONTENT_TYPE_KIND.DOCUMENT
+  ) {
+    return refused(MODULE_PICKER_REFUSAL.NOT_FOUND);
+  }
+
+  const { tenant, membership } = access.context;
+  const [modelContext, t, tModel] = await Promise.all([
+    buildContentModelContext(tenant),
+    getTranslations('modulePicker'),
+    getTranslations('contentModel'),
+  ]);
+  if (moduleTypeLock(type.name, modelContext)) {
+    return refused(MODULE_PICKER_REFUSAL.LOCKED);
+  }
+
+  const title = t('moduleTitle', {
+    type: tModel(contentModelCopy.typeTitle(type.name)),
+    page: parsed.data.pageTitle,
+  });
+
+  return saveNewContentDocument({
+    tenantId: tenant.id,
+    userId: membership.userId,
+    failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
+    buildDocument: (id) =>
+      buildNewKindDocument(tenant, type, id, { [TITLE_FIELD]: title }),
+  });
+};

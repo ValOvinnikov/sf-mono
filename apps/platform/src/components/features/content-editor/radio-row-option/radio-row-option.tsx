@@ -1,34 +1,37 @@
 import { Radio } from '@base-ui/react/radio';
-import type { TMaybeUndefined } from '@shinefold/config/types';
-import { useId } from 'react';
+import { DecorativeGlyph } from '@platform/components/shared/decorative-glyph';
+import { type ReactNode, useId } from 'react';
 
-import { authorOptionVariants } from './author-option-variants';
+import { radioRowOptionVariants } from './radio-row-option-variants';
 
-export type TAuthorOptionProps = {
+export type TRadioRowOptionProps = {
   value: string;
   label: string;
-  detail?: TMaybeUndefined<string>;
+  detail?: ReactNode;
+  glyph?: ReactNode;
   describedBy?: string;
   isSelected: boolean;
 };
 
-export const AuthorOption = ({
+export const RadioRowOption = ({
   value,
   label,
   detail,
+  glyph,
   describedBy,
   isSelected,
-}: TAuthorOptionProps) => {
+}: TRadioRowOptionProps) => {
   const labelId = useId();
   const detailId = useId();
   const {
     root,
     dot,
     mark,
+    glyph: glyphSlot,
     text,
     label: labelSlot,
     detail: detailSlot,
-  } = authorOptionVariants({ isSelected });
+  } = radioRowOptionVariants({ isSelected });
 
   return (
     <Radio.Root
@@ -40,6 +43,7 @@ export const AuthorOption = ({
       <span aria-hidden={true} className={dot()}>
         <Radio.Indicator className={mark()} />
       </span>
+      <DecorativeGlyph glyph={glyph} className={glyphSlot()} />
       <span className={text()}>
         <span id={labelId} className={labelSlot()}>
           {label}

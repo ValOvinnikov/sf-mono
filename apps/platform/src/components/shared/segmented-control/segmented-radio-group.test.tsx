@@ -31,6 +31,7 @@ const MOCK_GLYPH_TEST_ID = faker.string.alpha(8);
 const MOCK_GLYPH_TEXT = faker.lorem.word();
 const MOCK_TRACK_WIDTH = 200;
 const MOCK_OPTION_WIDTH = 120;
+const MOCK_LOCK_REASON = faker.lorem.sentence();
 
 const MOCK_OPTIONS = [
   {
@@ -263,6 +264,34 @@ describe(`<${SegmentedRadioGroup.name}/>`, () => {
       await user.click(secondRadio);
 
       expect(onChange).toHaveBeenCalledExactlyOnceWith(MOCK_SECOND_VALUE);
+    });
+
+    describe('with one tile locked', () => {
+      let onChange: Mock<(value: string) => void>;
+      let lockedRadio: HTMLElement;
+
+      beforeEach(() => {
+        onChange = vi.fn();
+        setupTiles({
+          onChange,
+          options: MOCK_TILE_PROPS.options.map((option) =>
+            option.value === MOCK_SECOND_VALUE
+              ? { ...option, lockReason: MOCK_LOCK_REASON }
+              : option,
+          ),
+        });
+        lockedRadio = screen.getByRole('radio', { name: MOCK_SECOND_LABEL });
+      });
+
+      it('describes the locked tile by its lock reason', () => {
+        expect(lockedRadio).toHaveAccessibleDescription(MOCK_LOCK_REASON);
+      });
+
+      it('ignores a click on the locked tile', async () => {
+        await user.click(lockedRadio);
+
+        expect(onChange).not.toHaveBeenCalled();
+      });
     });
 
     describe.each([{ isLocked: true }, { isDisabled: true }])(

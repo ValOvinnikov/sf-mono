@@ -48,7 +48,7 @@ export const ViewTabs = <TPanel extends TView>({
       className={root()}
     >
       <Tabs.List aria-label={ariaLabel ?? t('ariaLabel')} className={list()}>
-        {tabs.map(({ view, tab: tabId, panel }: TViewTab) => (
+        {tabs.map(({ view, tab: tabId, panel, label }: TViewTab) => (
           <Tabs.Tab
             key={view}
             value={view}
@@ -56,7 +56,7 @@ export const ViewTabs = <TPanel extends TView>({
             aria-controls={panel}
             className={tab()}
           >
-            {t(`${view}Tab`)}
+            {label ?? t(`${view}Tab`)}
           </Tabs.Tab>
         ))}
       </Tabs.List>

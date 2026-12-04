@@ -17,6 +17,8 @@ export type TSegmentedRadioOption<TValue extends string> = {
   label: string;
   description?: string;
   glyph?: ReactNode;
+  badge?: ReactNode;
+  lockReason?: string;
   isWide?: boolean;
 };
 
@@ -30,16 +32,17 @@ type TSegmentedRadioOptionProps<TValue extends string> = {
 };
 
 export const SegmentedRadioOption = <TValue extends string>({
-  option: { value, label, description, glyph, isWide },
+  option: { value, label, description, glyph, badge, lockReason, isWide },
   idPrefix,
   layout,
   isSelected,
-  lock: { isLocked = false, isDisabled = false },
+  lock: { isLocked: isGroupLocked = false, isDisabled = false },
   ref,
 }: TSegmentedRadioOptionProps<TValue>) => {
   const isTiles = layout === SEGMENTED_RADIO_LAYOUT.TILES;
   const ids = optionBodyIds(idPrefix, value);
-  const hasInlineDescription = Boolean(description) && !isTiles;
+  const inlineDescription = lockReason ?? (isTiles ? undefined : description);
+  const isLocked = isGroupLocked || Boolean(lockReason);
   const isInactive = isLocked || isDisabled;
   const slots = segmentedRadioGroupVariants({
     layout,
@@ -56,15 +59,16 @@ export const SegmentedRadioOption = <TValue extends string>({
       nativeButton={true}
       render={<button type="button" />}
       aria-labelledby={ids.labelId}
-      aria-describedby={hasInlineDescription ? ids.descriptionId : undefined}
-      aria-disabled={isInactive || undefined}
+      aria-describedby={inlineDescription ? ids.descriptionId : undefined}
+      aria-disabled={isGroupLocked || isDisabled || undefined}
       className={slots.option()}
     >
       <OptionBody
         ids={ids}
         label={label}
-        description={hasInlineDescription ? description : undefined}
+        description={inlineDescription}
         glyph={glyph}
+        badge={badge}
         classNames={{
           label: slots.optionLabel(),
           description: slots.optionDescription(),

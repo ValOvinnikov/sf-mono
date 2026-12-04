@@ -6,6 +6,8 @@ import { GuideCard } from '@platform/components/features/content-editor/guide-ca
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import { createModuleAction } from '@platform/server/content/create-module-action';
+import { listLibraryModulesAction } from '@platform/server/content/list-library-modules-action';
 import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
@@ -67,6 +69,10 @@ export const PageEditorPage = async ({
         inPlaceActions={{
           loadDocument: loadContentDocumentAction.bind(null, id, section),
           saveDraft: saveContentDraftAction.bind(null, id, section),
+        }}
+        pickerActions={{
+          createModule: createModuleAction.bind(null, id, section),
+          listLibraryModules: listLibraryModulesAction.bind(null, id),
         }}
         templateSections={
           hasTemplate && (

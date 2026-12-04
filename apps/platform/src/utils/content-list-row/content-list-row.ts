@@ -40,7 +40,7 @@ type TListableRow = TContentDocumentListRow &
   Pick<TContentListRowWithValues, 'missingLanguages'> &
   Partial<TListDetails>;
 
-const rowLanguages = (
+export const listRowLanguages = (
   row: TListableRow,
   groupRows: readonly TListableRow[],
   { languages }: TContentListLanguages,
@@ -86,7 +86,7 @@ export const toContentListRows = (
         type: row.type,
         title: contentTitleText(row.title, language),
         status: contentDocumentStatus({ ...row, publishedAt }),
-        languages: rowLanguages(
+        languages: listRowLanguages(
           row,
           row.translationGroupId
             ? (rowsByGroup[row.translationGroupId] ?? [])
