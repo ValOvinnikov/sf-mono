@@ -1,4 +1,4 @@
-import { ContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { ContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form';
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
 import { LinkPageLanguagesNote } from '@platform/components/features/content-editor/link-page-languages-note';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
