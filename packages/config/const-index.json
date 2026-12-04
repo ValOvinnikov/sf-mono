@@ -10966,6 +10966,14 @@
         "file": "apps/platform/src/constants/content-export.ts"
       }
     ],
+    "language": [
+      {
+        "ref": "CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
+      }
+    ],
     "page": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",

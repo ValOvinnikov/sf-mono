@@ -6634,6 +6634,12 @@
     "searchAndSharing": "Suche und Teilen",
     "layout": "Layout"
   },
+  "contentLanguage": {
+    "switcherLabel": "Sprache: {language}",
+    "defaultLanguage": "Standardsprache",
+    "keptTitle": "{language} ist in Ihrem Tarif nicht live",
+    "keptDescription": "Leser sehen nicht, was Sie auf {language} schreiben. Es bleibt erhalten und geht wieder live, sobald Ihr Tarif es umfasst."
+  },
   "postNewsletter": {
     "title": "Newsletter",
     "switchDescription": "Sendet diesen Beitrag bei der ersten Veröffentlichung an {count, plural, =0 {deine bestätigten Abonnenten} one {deinen # bestätigten Abonnenten} other {deine # bestätigten Abonnenten}}. Spätere Änderungen senden ihn nie erneut.",
