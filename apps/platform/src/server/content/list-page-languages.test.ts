@@ -16,7 +16,7 @@ const { EN, NL, FR } = LOCALE_ISO_CODES;
 const MOCK_PAGE_ID = mockPageId();
 
 describe(listPageLanguages, () => {
-  it('lists the languages a page has a version in and whether each is published, leaving out versions in the trash', async () => {
+  it('lists each live version’s language and whether it is published', async () => {
     vi.mocked(
       queries.contentDocuments.listContentDocumentTranslations,
     ).mockResolvedValueOnce([
