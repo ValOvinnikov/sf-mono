@@ -6872,7 +6872,10 @@
     "addHint": "Enter voegt haar toe als concept. Plak een lijst om er meerdere toe te voegen.",
     "newPageIn": "Nieuwe pagina in {title}",
     "newChapter": "Nieuw hoofdstuk",
-    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen."
+    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen.",
+    "moveToChapter": "Naar hoofdstuk verplaatsen…",
+    "moveToChapterLabel": "Hoofdstukken waarnaar je {title} kunt verplaatsen",
+    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

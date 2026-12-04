@@ -6872,7 +6872,10 @@
     "addHint": "Enter adds it as a draft. Paste a list to add several.",
     "newPageIn": "New page in {title}",
     "newChapter": "New chapter",
-    "tooManyPages": "You can add up to {count} pages at once."
+    "tooManyPages": "You can add up to {count} pages at once.",
+    "moveToChapter": "Move to chapter…",
+    "moveToChapterLabel": "Chapters to move {title} to",
+    "noOtherChapter": "Add another chapter to move pages between them."
   },
   "postEditor": {
     "editPost": "Edit post",
