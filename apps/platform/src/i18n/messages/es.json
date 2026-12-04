@@ -3317,6 +3317,11 @@
       "usedOn": "Se usa en",
       "notUsedYet": "Aún no se usa.",
       "deleteTitle": "¿Eliminar «{filename}»?",
+      "replace": "Reemplazar",
+      "replaced": "Imagen reemplazada.",
+      "replaceFailed": "No se pudo reemplazar la imagen. Inténtalo de nuevo.",
+      "replaceInProgress": "Se está subiendo un archivo nuevo.",
+      "uploadingStatus": "Subiendo…",
       "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
       "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },
@@ -3394,48 +3399,20 @@
         "kinds": {
           "code": {
             "name": "Bloque de código",
-            "hint": "Con un lenguaje y un nombre de archivo"
+            "hint": "Con un lenguaje y un nombre de archivo",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Introduce números de línea, como 3, 5–7."
+          },
+          "aside": {
+            "name": "Nota destacada",
+            "hint": "Una nota aparte del texto",
+            "summary": "{kind}: {text}"
           },
           "cookieList": {
             "name": "Lista de cookies",
             "hint": "Las cookies que usa tu sitio",
             "summary": "Las cookies que usa tu sitio, rellenadas automáticamente."
           }
-        }
-      },
-      "code": {
-        "languageLabel": "Lenguaje",
-        "filenameLabel": "Nombre de archivo",
-        "codeLabel": "Código",
-        "highlightedLinesLabel": "Líneas que resaltar",
-        "highlightedLinesHint": "Por ejemplo 3, 5–7",
-        "highlightedLinesInvalid": "Introduce números de línea, como 3, 5–7.",
-        "summary": "{filename} · {language}",
-        "languages": {
-          "batchfile": "Archivo por lotes",
-          "csharp": "C#",
-          "css": "CSS",
-          "golang": "Go",
-          "groq": "GROQ",
-          "html": "HTML",
-          "java": "Java",
-          "javascript": "JavaScript",
-          "json": "JSON",
-          "jsx": "JSX",
-          "markdown": "Markdown",
-          "mysql": "MySQL",
-          "php": "PHP",
-          "text": "Texto sin formato",
-          "python": "Python",
-          "ruby": "Ruby",
-          "sass": "Sass",
-          "scss": "SCSS",
-          "sh": "Shell",
-          "sql": "SQL",
-          "tsx": "TSX",
-          "typescript": "TypeScript",
-          "xml": "XML",
-          "yaml": "YAML"
         }
       }
     },
@@ -4015,10 +3992,69 @@
       "title": "Imagen"
     },
     "code": {
-      "title": "Bloque de código"
+      "title": "Bloque de código",
+      "fields": {
+        "language": {
+          "label": "Lenguaje",
+          "options": {
+            "batchfile": "Archivo por lotes",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Texto sin formato",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Nombre de archivo"
+        },
+        "code": {
+          "label": "Código"
+        },
+        "highlightedLines": {
+          "label": "Líneas que resaltar",
+          "help": "Por ejemplo 3, 5–7"
+        }
+      }
     },
     "aside": {
-      "title": "Nota destacada"
+      "title": "Nota destacada",
+      "fields": {
+        "kind": {
+          "label": "Tipo",
+          "help": "Elige el tipo que encaje con la nota: un consejo para un atajo útil, una nota para algo que conviene saber, una advertencia para algo que puede salir mal, por qué no X para una opción que descartaste, una digresión para un tema relacionado y contexto para la información de fondo que el lector puede necesitar.",
+          "options": {
+            "WHY_NOT": "Por qué no X",
+            "DIGRESSION": "Digresión",
+            "CONTEXT": "Contexto",
+            "TIP": "Consejo",
+            "NOTE": "Nota",
+            "WARNING": "Advertencia"
+          }
+        },
+        "body": {
+          "label": "Texto",
+          "help": "El contenido de la nota destacada."
+        }
+      }
     },
     "cookieList": {
       "title": "Lista de cookies"

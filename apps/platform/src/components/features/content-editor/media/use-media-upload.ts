@@ -1,21 +1,16 @@
 'use client';
 
-import { BLOB_ACCESS } from '@platform/constants/blob';
 import {
   MEDIA_UPLOAD_BATCH_FILES,
   MEDIA_UPLOAD_PHASE,
   MEDIA_UPLOADS_IN_FLIGHT,
 } from '@platform/constants/media';
-import { recordMediaUploadAction } from '@platform/server/content/media/record-media-upload-action';
-import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import { quickCheckMediaFile } from '@platform/utils/media-quick-check/media-quick-check';
-import { serializeMediaUploadPayload } from '@platform/utils/media-upload-payload/media-upload-payload';
-import { adminRoutes } from '@platform/utils/routes/routes';
 import { useUploadRefusalText } from '@platform/utils/use-upload-error-text/use-upload-error-text';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
-import { upload } from '@vercel/blob/client';
 import { useRef } from 'react';
 
+import { uploadMediaFile } from './upload-media-file';
 import { useMediaUploadItems } from './use-media-upload-items';
 
 type TQueuedFile = { id: string; file: File };
@@ -40,24 +35,13 @@ export const useMediaUpload = ({
 
   const uploadOne = async ({ id, file }: TQueuedFile) => {
     try {
-      const blob = await upload(mediaBlobPathname(tenantId, file.name), file, {
-        access: BLOB_ACCESS.PUBLIC,
-        contentType: file.type,
-        handleUploadUrl: adminRoutes.mediaUpload(),
-        clientPayload: serializeMediaUploadPayload({
-          tenantId,
-          sizeBytes: file.size,
-        }),
-        onUploadProgress: ({ percentage }) =>
-          update(id, { progress: percentage }),
-      });
-      update(id, { phase: MEDIA_UPLOAD_PHASE.PROCESSING });
-
-      const result = await recordMediaUploadAction(
+      const result = await uploadMediaFile({
         tenantId,
-        blob.url,
-        file.name,
-      );
+        file,
+        onProgress: (progress) => update(id, { progress }),
+        onProcessing: () =>
+          update(id, { phase: MEDIA_UPLOAD_PHASE.PROCESSING }),
+      });
       if (isOutcomeSuccess(result)) {
         update(id, { phase: MEDIA_UPLOAD_PHASE.DONE });
         onUploaded?.(result.asset.id);

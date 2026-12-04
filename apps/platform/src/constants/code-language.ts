@@ -28,3 +28,11 @@ export const CODE_LANGUAGE = {
 } as const;
 
 export type TCodeLanguage = TValueOf<typeof CODE_LANGUAGE>;
+
+export const CODE_LANGUAGE_FIELD = 'language';
+
+export const CODE_FILENAME_FIELD = 'filename';
+
+export const CODE_TEXT_FIELD = 'code';
+
+export const CODE_HIGHLIGHTED_LINES_FIELD = 'highlightedLines';

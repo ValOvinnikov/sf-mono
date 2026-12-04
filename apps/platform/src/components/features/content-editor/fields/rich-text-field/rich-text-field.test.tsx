@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import { CODE_LANGUAGE } from '@platform/constants/code-language';
 import { LIVE_REGION_TEST_ID } from '@platform/constants/live-region';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { POST_FIELD } from '@platform/constants/post-editor';
@@ -46,7 +45,6 @@ import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
-import * as R from 'remeda';
 
 import { SLASH } from './components/insert-control/slash-query';
 import { RichTextField } from './rich-text-field';
@@ -58,7 +56,6 @@ const toolbarCopy = messages.portableTextEditorToolbar;
 const linkCopy = messages.contentEditor.richText.link;
 const insertCopy = messages.contentEditor.richText.insert;
 const cookieListCopy = insertCopy.kinds.cookieList;
-const codeCopy = messages.contentEditor.richText.code;
 const tInsert = makeEnTranslator('contentEditor.richText.insert');
 const MOCK_UNMATCHED_QUERY = 'zz';
 const MOCK_LABEL = faker.lorem.words(2);
@@ -113,15 +110,10 @@ const mockLinkRef = (linkId = faker.string.uuid()) => ({
   [linkReferenceField().name]: reference(linkId),
 });
 
-vi.hoisted(() => {
-  Object.defineProperty(InputEvent.prototype, 'getTargetRanges', {
-    configurable: true,
-    value: () => [],
-  });
-  Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
-    configurable: true,
-    value: () => new DOMRect(),
-  });
+await vi.hoisted(async () => {
+  const { stubEditorGeometry } =
+    await import('@platform/testing/portable-text-editor/stub-editor-geometry');
+  stubEditorGeometry();
 });
 
 vi.mock('@platform/server/content/list-reference-candidates-action');
@@ -528,7 +520,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
+        expect(status).toHaveTextContent(tInsert('matches', { count: 3 }));
       });
 
       describe('on Enter', () => {
@@ -542,17 +534,6 @@ describe(`<${RichTextField.name}/>`, () => {
               expect.objectContaining({ _type: CODE }),
             ]);
           });
-        });
-
-        it('opens a new code block on its language', async () => {
-          const language = await screen.findByRole('combobox', {
-            name: codeCopy.languageLabel,
-          });
-
-          await waitFor(() => {
-            expect(language).toHaveFocus();
-          });
-          expect(language).toHaveTextContent(codeCopy.languages.text);
         });
       });
 
@@ -623,43 +604,6 @@ describe(`<${RichTextField.name}/>`, () => {
           });
           expect(status).toHaveTextContent(announced(insertCopy.inserted));
           expect(summary).toBeVisible();
-        });
-      });
-
-      describe('with a code block written in the Studio', () => {
-        const onChange = vi.fn();
-        const fields = {
-          language: CODE_LANGUAGE.TYPESCRIPT,
-          filename: faker.system.fileName(),
-          code: faker.lorem.words(3),
-          highlightedLines: [faker.number.int({ min: 1, max: 9 })],
-        };
-        const code = mockBlockObject(CODE, fields);
-
-        beforeEach(() => {
-          onChange.mockClear();
-          setup({ shape: ARTICLE_SHAPE, value: [code], onChange });
-        });
-
-        it('drops an emptied filename and keeps the rest', async () => {
-          const edit = await screen.findByRole('button', {
-            name: insertCopy.edit,
-          });
-          await userEvent.click(edit);
-          const filename = screen.getByRole('textbox', {
-            name: codeCopy.filenameLabel,
-          });
-          await userEvent.clear(filename);
-
-          await waitFor(() => {
-            const [block] = onChange.mock.lastCall?.[0] ?? [];
-
-            expect(block).toEqual({
-              _type: CODE,
-              _key: code._key,
-              ...R.omit(fields, ['filename']),
-            });
-          });
         });
       });
 

@@ -1,4 +1,7 @@
-import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import {
+  richTextInsertCopyKey,
+  type TRichTextInsert,
+} from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { ICONS } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import type { Code } from '@shinefold/config/content-model/generated/content-types';
@@ -19,13 +22,13 @@ export const codeInsert = {
   type: CODE,
   icon: ICONS.CODE,
   build: (): Code => ({ _type: CODE }),
-  summary: (member, t) => {
+  summary: (member, t, tModel) => {
     const { language, filename, code } = readCodeFields(member);
 
     return hasLength(filename) && hasLength(language)
-      ? t('code.summary', {
+      ? t(richTextInsertCopyKey.summary(CODE), {
           filename,
-          language: codeLanguageName(language, t),
+          language: codeLanguageName(language, tModel),
         })
       : firstLineOf(code);
   },

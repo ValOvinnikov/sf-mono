@@ -3317,6 +3317,11 @@
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
       "deleteTitle": "Delete \"{filename}\"?",
+      "replace": "Replace",
+      "replaced": "Image replaced.",
+      "replaceFailed": "Couldn't replace the image. Try again.",
+      "replaceInProgress": "A new file is being uploaded.",
+      "uploadingStatus": "Uploading…",
       "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
       "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
@@ -3394,48 +3399,20 @@
         "kinds": {
           "code": {
             "name": "Code block",
-            "hint": "With a language and filename"
+            "hint": "With a language and filename",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Enter line numbers, like 3, 5–7."
+          },
+          "aside": {
+            "name": "Aside",
+            "hint": "A note set apart from the text",
+            "summary": "{kind}: {text}"
           },
           "cookieList": {
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
           }
-        }
-      },
-      "code": {
-        "languageLabel": "Language",
-        "filenameLabel": "Filename",
-        "codeLabel": "Code",
-        "highlightedLinesLabel": "Lines to highlight",
-        "highlightedLinesHint": "For example 3, 5–7",
-        "highlightedLinesInvalid": "Enter line numbers, like 3, 5–7.",
-        "summary": "{filename} · {language}",
-        "languages": {
-          "batchfile": "Batch file",
-          "csharp": "C#",
-          "css": "CSS",
-          "golang": "Go",
-          "groq": "GROQ",
-          "html": "HTML",
-          "java": "Java",
-          "javascript": "JavaScript",
-          "json": "JSON",
-          "jsx": "JSX",
-          "markdown": "Markdown",
-          "mysql": "MySQL",
-          "php": "PHP",
-          "text": "Plain text",
-          "python": "Python",
-          "ruby": "Ruby",
-          "sass": "Sass",
-          "scss": "SCSS",
-          "sh": "Shell",
-          "sql": "SQL",
-          "tsx": "TSX",
-          "typescript": "TypeScript",
-          "xml": "XML",
-          "yaml": "YAML"
         }
       }
     },
@@ -4015,10 +3992,69 @@
       "title": "Image"
     },
     "code": {
-      "title": "Code block"
+      "title": "Code block",
+      "fields": {
+        "language": {
+          "label": "Language",
+          "options": {
+            "batchfile": "Batch file",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Plain text",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Filename"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Lines to highlight",
+          "help": "For example 3, 5–7"
+        }
+      }
     },
     "aside": {
-      "title": "Aside"
+      "title": "Aside",
+      "fields": {
+        "kind": {
+          "label": "Kind",
+          "help": "Pick the kind that matches the note: a tip for a helpful shortcut, a note for something worth knowing, a warning for something that can go wrong, why not for an option you chose against, a digression for a related tangent, and context for background the reader may need.",
+          "options": {
+            "WHY_NOT": "Why not X",
+            "DIGRESSION": "Digression",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Note",
+            "WARNING": "Warning"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "The side note content."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie list"
