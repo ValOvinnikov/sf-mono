@@ -54,9 +54,7 @@ export const sanityImageOptionalFragment = q
       .nullable(true),
   }));
 
-// Same asset resolution as `sanityImageFragment`, but both `asset` and
-// `alt` stay nullable so a malformed body-image block degrades gracefully
-// instead of failing the whole document.
+// `asset` and `alt` stay nullable so a malformed body image cannot fail the whole document.
 export const bodyImageFragment = q
   .fragmentForType<typeof PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE>()
   .project((sub) => ({

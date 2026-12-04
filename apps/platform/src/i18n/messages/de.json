@@ -3406,6 +3406,11 @@
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
             "summary": "Die Cookies, die deine Website setzt, automatisch ausgefüllt."
+          },
+          "expandableSection": {
+            "name": "Aufklappbarer Abschnitt",
+            "hint": "Verborgen, bis ein Leser ihn öffnet",
+            "summary": "Unbenannter Abschnitt"
           }
         }
       }
@@ -4023,7 +4028,17 @@
       "title": "Cookie-Liste"
     },
     "expandableSection": {
-      "title": "Aufklappbarer Abschnitt"
+      "title": "Aufklappbarer Abschnitt",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Eine kurze Überschrift, die nennt, was der Abschnitt enthält – Leser sehen sie, bevor sie ihn öffnen."
+        },
+        "body": {
+          "label": "Inhalt",
+          "help": "Die Details, die Leser sehen, sobald sie den Abschnitt öffnen."
+        }
+      }
     },
     "table": {
       "title": "Tabelle"
@@ -6742,6 +6757,20 @@
       "edit": "Bearbeiten",
       "writeYourself": "Selbst schreiben",
       "allowance": "{left} von {total} diesen Monat übrig",
+      "write": {
+        "again": "Neu schreiben",
+        "one": "Jetzt schreiben",
+        "writing": "Wird geschrieben…",
+        "hint": "Aus dem veröffentlichten Beitrag geschrieben.",
+        "confirmTitle": "Zusammenfassung neu schreiben?",
+        "confirmBody": "{left, plural, one {Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht die letzte, die diesen Monat übrig ist.} other {Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht 1 der # in diesem Monat übrigen.}}",
+        "written": "Neue Zusammenfassung geschrieben.",
+        "failed": "Die Zusammenfassung konnte nicht geschrieben werden. Versuche es noch einmal.",
+        "locked": {
+          "notLive": "Verfügbar, sobald der Beitrag online ist.",
+          "allowanceUsed": "Du hast die {total} Zusammenfassungen dieses Monats aufgebraucht. Weitere ab dem {date}."
+        }
+      },
       "dialog": {
         "loading": "Zusammenfassung wird geladen…",
         "wordCount": "{count} von {max} Wörtern",

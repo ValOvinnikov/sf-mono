@@ -7,7 +7,7 @@ import {
   MOCK_MISSING_ID,
   MOCK_POST_ID,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { createSkimService } from './service';
 
@@ -24,7 +24,6 @@ vi.mock(
 faker.seed(6015103);
 
 const MOCK_SKIM_INPUT = mockSkimDraftInput();
-const MOCK_TENANT = mockTenant();
 
 const mockGetPublishedPostBody = vi.mocked(getPublishedPostBody);
 const mockSaveSkimDraft = vi.mocked(saveSkimDraft);

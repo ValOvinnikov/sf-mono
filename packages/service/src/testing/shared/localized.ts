@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { LINK_TYPE } from '@shinefold/config';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import type { TRawModuleHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-module-heading-block';
 import { mockReference } from '@shinefold/service/testing/shared/fixtures';
 import { MOCK_IMAGE_ASSET_DOCUMENT_ID } from '@shinefold/service/testing/shared/image';
@@ -39,7 +39,7 @@ export function mockParagraphBlocks(text: string) {
     {
       _type: 'block' as const,
       _key: text,
-      style: 'normal' as const,
+      style: RICH_TEXT_STYLE.NORMAL,
       children: [{ _type: 'span' as const, _key: 'span', text, marks: [] }],
       markDefs: [],
     },

@@ -9,10 +9,12 @@ import {
 } from '@shinefold/service/testing/modules/fixtures';
 import {
   MOCK_HERO_MODULE_ID,
-  mockListModulePageSize,
-  mockListModuleRefs,
   mockRawTagPage,
 } from '@shinefold/service/testing/pages/fixtures';
+import {
+  mockListModulePageSize,
+  mockListModuleRefs,
+} from '@shinefold/service/testing/pages/list-module';
 import { MOCK_MISSING_ID } from '@shinefold/service/testing/shared/fixtures';
 import { mockTenant } from '@shinefold/service/testing/tenant';
 

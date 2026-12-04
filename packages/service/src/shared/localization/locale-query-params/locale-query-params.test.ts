@@ -1,10 +1,9 @@
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { buildLocaleQueryParams } from './locale-query-params';
 
 const { EN, NL } = LOCALE_ISO_CODES;
-const MOCK_TENANT = mockTenant();
 
 describe(buildLocaleQueryParams, () => {
   it('passes the requested and default languages through', () => {

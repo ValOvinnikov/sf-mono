@@ -1,3 +1,4 @@
+import { CURRENCY } from '@shinefold/config/constants';
 import type { TRawFooter } from '@shinefold/service/features/global/footer/adaptor/transformer';
 import type { TRawNavigation } from '@shinefold/service/features/global/navigation/adaptor/transformer';
 import type { TRawSiteSettings } from '@shinefold/service/features/global/site-settings/adaptor/transformer';
@@ -6,7 +7,7 @@ export function mockRawSiteSettings(
   overrides: Partial<TRawSiteSettings> = {},
 ): TRawSiteSettings {
   return {
-    currency: 'USD',
+    currency: CURRENCY.USD,
     pricePeriodSuffix: null,
     ...overrides,
   };

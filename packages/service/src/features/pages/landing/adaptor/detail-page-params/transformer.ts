@@ -1,3 +1,4 @@
+import { isNull } from '@shinefold/utils/primitives';
 import type { InferResultType } from 'groqd';
 
 import type { landingPageParamsQuery } from './query';
@@ -11,6 +12,6 @@ export function toLandingPageParams(
   raw: TRawLandingPageParams,
 ): TLandingPageParam[] {
   return raw.flatMap(({ slug, language }) =>
-    slug === null ? [] : [{ slug, language }],
+    isNull(slug) ? [] : [{ slug, language }],
   );
 }

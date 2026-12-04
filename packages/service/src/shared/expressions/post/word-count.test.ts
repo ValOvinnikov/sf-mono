@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
-import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqExpression } from '@shinefold/service/testing/shared/groq';
+import { mockRawParagraphTextBlock } from '@shinefold/service/testing/shared/paragraph-text-block';
 
 import { WORD_COUNT_EXPRESSION } from './word-count';
 

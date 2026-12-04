@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getFirstPostListPageSizes } from './page-sizes';
 
@@ -13,7 +13,6 @@ const MOCK_LIST_A_ID = faker.string.uuid();
 const MOCK_LIST_B_ID = faker.string.uuid();
 const MOCK_LIST_A_PAGE_SIZE = 5;
 const MOCK_LIST_B_PAGE_SIZE = 9;
-const MOCK_TENANT = mockTenant();
 
 describe(getFirstPostListPageSizes, () => {
   describe('with post lists on some pages', () => {
