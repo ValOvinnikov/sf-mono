@@ -5,10 +5,9 @@ export const sidebarNavListVariants = tv({
     list: [
       'flex flex-col gap-0.5',
       'border-l border-border',
-      'font-mono text-copy',
+      'text-copy',
       'm-0 list-none p-0',
     ],
-    subList: ['mt-0.5 flex flex-col gap-0.5', 'm-0 list-none p-0'],
     // `-ml-px` lays the 2px bar over the list's 1px rail rather than beside it.
     link: [
       '-ml-px block rounded-r-md border-l-2 border-transparent',
@@ -21,14 +20,15 @@ export const sidebarNavListVariants = tv({
     ],
   },
   variants: {
+    hasBodyFont: {
+      true: { list: ['font-body'] },
+      false: { list: ['font-mono'] },
+    },
     isInPanel: {
       true: { link: ['flex items-center py-2'] },
     },
     isNested: {
       true: { link: ['pl-6'] },
-    },
-    isSubItem: {
-      true: { link: ['pl-9'] },
     },
     // Declared before `isActive` so the active colour wins over a root item's `text-text`.
     isRoot: {

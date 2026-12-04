@@ -1,12 +1,7 @@
 import { routes, type IWithClassName } from '@shinefold/config';
-import type {
-  TLandingBreadcrumb,
-  TLandingSectionNavigation,
-} from '@shinefold/service';
-import {
-  SidebarNav,
-  type TSidebarNavItem,
-} from '@web/components/shared/sidebar-nav';
+import type { TLandingSectionNavigation } from '@shinefold/service';
+import { SidebarNav } from '@web/components/shared/sidebar-nav';
+import { toSectionNavigationGroups } from '@web/utils/to-section-navigation-groups';
 import { useTranslations } from 'next-intl';
 
 interface ISectionNavigationProps extends IWithClassName {
@@ -19,18 +14,11 @@ export const SectionNavigation = ({
 }: ISectionNavigationProps) => {
   const t = useTranslations('sectionNavigation');
   const { title: sectionTitle, root, pages, parentSection } = sectionNavigation;
-  const toLink = ({ title, path }: TLandingBreadcrumb) => ({
-    label: title,
-    href: routes.landingPage(path),
+  const { isGrouped, groups } = toSectionNavigationGroups({
+    root,
+    pages,
+    otherSectionsLabel: t('otherSections'),
   });
-  const items: TSidebarNavItem[] = [
-    { ...toLink(root), level: 1 },
-    ...pages.map((page) => ({
-      ...toLink(page),
-      level: 2 as const,
-      subItems: page.pages?.map(toLink),
-    })),
-  ];
   // A group is marked current when the current page sits inside it, so the last match is the page itself.
   const currentPage = [
     root,
@@ -45,12 +33,21 @@ export const SectionNavigation = ({
   return (
     <SidebarNav
       className={className}
-      items={items}
+      groups={groups}
       activeHref={currentPage && routes.landingPage(currentPage.path)}
       label={sectionTitle ?? t('label')}
+      heading={
+        isGrouped
+          ? {
+              label: sectionTitle ?? root.title,
+              href: routes.landingPage(root.path),
+            }
+          : undefined
+      }
       ariaCurrent="page"
       backLink={backLink}
-      hasRootItem={true}
+      hasRootItem={!isGrouped}
+      hasBodyFont={isGrouped}
     />
   );
 };

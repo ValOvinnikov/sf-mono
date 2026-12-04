@@ -3,16 +3,17 @@ import { SidebarNavLink } from '@web/components/shared/sidebar-nav/components/si
 import type {
   TSidebarNavAriaCurrent,
   TSidebarNavItem,
-  TSidebarNavLink,
 } from '@web/components/shared/sidebar-nav/types';
 
 import { sidebarNavListVariants } from './sidebar-nav-list-variants';
 
 interface ISidebarNavListProps {
   items: TSidebarNavItem[];
-  activeItem: TMaybeUndefined<TSidebarNavLink>;
+  activeHref: TMaybeUndefined<string>;
   ariaCurrent: TSidebarNavAriaCurrent;
   hasRootItem: boolean;
+  hasBodyFont: boolean;
+  labelledBy?: string;
   isInPanel?: boolean;
   onNavigate?: () => void;
 }
@@ -21,16 +22,18 @@ const s = sidebarNavListVariants();
 
 export const SidebarNavList = ({
   items,
-  activeItem,
+  activeHref,
   ariaCurrent,
   hasRootItem,
+  hasBodyFont,
+  labelledBy,
   isInPanel = false,
   onNavigate,
 }: ISidebarNavListProps) => (
-  <ol className={s.list()}>
+  <ol aria-labelledby={labelledBy} className={s.list({ hasBodyFont })}>
     {items.map((item) => {
       const isNested = item.level === 2;
-      const isActive = item === activeItem;
+      const isActive = item.href === activeHref;
 
       return (
         <li key={item.href}>
@@ -45,29 +48,6 @@ export const SidebarNavList = ({
             })}
             onNavigate={onNavigate}
           />
-          {item.subItems && (
-            <ol className={s.subList()}>
-              {item.subItems.map((subItem) => {
-                const isSubItemActive = subItem === activeItem;
-
-                return (
-                  <li key={subItem.href}>
-                    <SidebarNavLink
-                      link={subItem}
-                      ariaCurrent={isSubItemActive ? ariaCurrent : undefined}
-                      className={s.link({
-                        isActive: isSubItemActive,
-                        isRoot: false,
-                        isSubItem: true,
-                        isInPanel,
-                      })}
-                      onNavigate={onNavigate}
-                    />
-                  </li>
-                );
-              })}
-            </ol>
-          )}
         </li>
       );
     })}

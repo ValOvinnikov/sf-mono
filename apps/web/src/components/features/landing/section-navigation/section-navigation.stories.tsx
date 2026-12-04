@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import {
   mockGroupedLandingSectionNavigation,
   mockLandingSectionNavigation,
+  MOCK_SECTION_PRICING_PATH,
   MOCK_SECTION_PRICING_PLANS_TITLE,
+  MOCK_SECTION_ROOT_PATH,
 } from '@web/testing/pages/landing-page/fixtures';
 import { openMobileSelector } from '@web/testing/shared/sidebar-nav/open-mobile-selector';
 
@@ -65,6 +67,30 @@ export const NestedSectionMobileOpen: TStory = {
 
 export const Grouped: TStory = {
   args: { sectionNavigation: mockGroupedLandingSectionNavigation() },
+};
+
+export const GroupedGroupPage: TStory = {
+  args: {
+    sectionNavigation: mockGroupedLandingSectionNavigation({
+      currentPath: MOCK_SECTION_PRICING_PATH,
+    }),
+  },
+};
+
+export const GroupedTopPage: TStory = {
+  args: {
+    sectionNavigation: mockGroupedLandingSectionNavigation({
+      currentPath: MOCK_SECTION_ROOT_PATH,
+    }),
+  },
+};
+
+export const GroupedLongTitle: TStory = {
+  args: {
+    sectionNavigation: mockGroupedLandingSectionNavigation({
+      pricingPlansTitle: 'Cookie banner and your own analytics',
+    }),
+  },
 };
 
 export const GroupedMobileOpen: TStory = {
