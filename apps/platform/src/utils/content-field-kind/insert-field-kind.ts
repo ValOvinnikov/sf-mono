@@ -27,20 +27,19 @@ const findObjectField = (
     : undefined;
 };
 
-const INSERT_FIELD_KINDS = new Map<TMaybeUndefined<TField>, TContentFieldKind>([
-  [
-    findObjectField(TABLE, RICH_TEXT_TABLE_FIELD.ROWS),
-    CONTENT_FIELD_KIND.TABLE,
-  ],
-  [
-    findObjectField(CODE, CODE_LANGUAGE_FIELD),
-    CONTENT_FIELD_KIND.CODE_LANGUAGE,
-  ],
-  [
-    findObjectField(CODE, CODE_HIGHLIGHTED_LINES_FIELD),
-    CONTENT_FIELD_KIND.HIGHLIGHTED_LINES,
-  ],
-]);
+const INSERT_FIELDS: readonly [string, string, TContentFieldKind][] = [
+  [TABLE, RICH_TEXT_TABLE_FIELD.ROWS, CONTENT_FIELD_KIND.TABLE],
+  [CODE, CODE_LANGUAGE_FIELD, CONTENT_FIELD_KIND.CODE_LANGUAGE],
+  [CODE, CODE_HIGHLIGHTED_LINES_FIELD, CONTENT_FIELD_KIND.HIGHLIGHTED_LINES],
+];
+
+const INSERT_FIELD_KINDS = new Map<TField, TContentFieldKind>(
+  INSERT_FIELDS.flatMap(([typeName, fieldName, kind]) => {
+    const field = findObjectField(typeName, fieldName);
+
+    return field ? [[field, kind] as const] : [];
+  }),
+);
 
 export const toInsertFieldKind = (
   field: TField,
