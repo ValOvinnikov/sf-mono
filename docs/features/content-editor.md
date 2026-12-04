@@ -906,8 +906,10 @@ publishes a document together with others can pass its own.
   `saveNow` during a publish waits for that save.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, refuses (`READ_ONLY`) an automatic redirect as the save
-  does, reads the stored draft and runs `validateContentDocument`
-  with the tenant's context. Errors return `INVALID` with the problems;
+  does, reads the stored draft alone (`getContentDocumentDraft`, never the
+  published copy) and runs `validateContentDocument` with the tenant's
+  context; a document with no draft is refused `NOTHING_TO_PUBLISH` before
+  anything is validated. Errors return `INVALID` with the problems;
   warnings never block. Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
   no published copy before, else `update`. A failed revalidation is logged
