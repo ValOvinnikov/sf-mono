@@ -637,6 +637,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
+- **SANITY_BUILT_IN_TYPE**: `IMAGE`=`"image"`, `REFERENCE`=`"reference"`
 - **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
@@ -875,7 +876,9 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
-- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`
+- **FIELD_IMAGE_STATUS**: `LOADING`, `FOUND`, `DELETED`, `FAILED`
+- **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`
+- **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 

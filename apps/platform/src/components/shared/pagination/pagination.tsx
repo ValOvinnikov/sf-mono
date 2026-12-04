@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 
 import { paginationVariants } from './pagination-variants';
 
-type TPaginationTarget =
+export type TPaginationTarget =
   | { pageHref: TPageHref; onPageChange?: never }
   | { onPageChange: (page: number) => void; pageHref?: never };
 
