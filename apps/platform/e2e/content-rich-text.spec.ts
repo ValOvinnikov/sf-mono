@@ -1,23 +1,23 @@
 import { KEY } from '@platform/constants/keyboard';
-import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Page } from '@playwright/test';
 import type { TMaybeUndefined } from '@shinefold/config';
+import { hasLength } from '@shinefold/utils/primitives';
 
 import {
   contentRow,
   expectDraftSaved,
+  fieldByLabel,
   publishDocument,
+  PUBLISHED_STATUS,
 } from './helpers/content-editor';
+import { removeDocumentForGood } from './helpers/content-trash';
 import {
   createFaqEntry,
-  createPerson,
   FAQ_ANSWER_LABEL,
-  openLinks,
-  openPeople,
   openReusableBlocks,
-  PERSON_BIO_LABEL,
-} from './helpers/content-sections';
-import { removeForGood } from './helpers/content-trash';
+} from './helpers/faq';
+import { openLinks } from './helpers/links';
+import { createPerson, openPeople, PERSON_BIO_LABEL } from './helpers/people';
 import { qaPostgresOwner } from './helpers/qa-env';
 import {
   expectWebAddressLinkKept,
@@ -25,13 +25,11 @@ import {
   linkToFirstPage,
   linkToWebAddressInNewTab,
   pressToolbarToggle,
-  richTextField,
   selectPhraseOnCaretLine,
   type TChosenPageLink,
 } from './helpers/rich-text';
 import { test } from './helpers/test';
 
-const PUBLISHED = makeEnTranslator('contentEditor')('status.PUBLISHED');
 const ITALIC_SHORTCUT = 'ControlOrMeta+i';
 const BOLD_WORD = 'boldly';
 const ITALIC_WORD = 'gently';
@@ -42,11 +40,17 @@ const SECOND_STEP = 'Second step';
 const GUIDE_PHRASE = 'QA guide';
 const GUIDE_LINE = `Read the ${GUIDE_PHRASE}.`;
 
+const runEveryStep = async (steps: readonly (() => Promise<void>)[]) => {
+  const failures: unknown[] = [];
+  for (const step of steps) {
+    await step().catch((error: unknown) => failures.push(error));
+  }
+  if (hasLength(failures)) throw new AggregateError(failures);
+};
+
 const expectPublishedLink = async (page: Page, title: string) => {
   await openLinks(page);
-  await expect(
-    contentRow(page, title).filter({ hasText: PUBLISHED }).first(),
-  ).toBeVisible();
+  await expect(contentRow(page, title)).toContainText(PUBLISHED_STATUS);
 };
 
 test('an owner formats and links a bio and an FAQ answer that survive publish and reload', async ({
@@ -66,7 +70,7 @@ test('an owner formats and links a bio and an FAQ answer that survive publish an
   try {
     await openPeople(page);
     await createPerson(page, personName);
-    const bio = richTextField(page, PERSON_BIO_LABEL);
+    const bio = fieldByLabel(page, PERSON_BIO_LABEL);
     await bio.click();
     await page.keyboard.type(BIO);
     await selectPhraseOnCaretLine(page, BIO, BOLD_WORD);
@@ -85,7 +89,7 @@ test('an owner formats and links a bio and an FAQ answer that survive publish an
 
     await openReusableBlocks(page);
     await createFaqEntry(page, faq);
-    const answer = richTextField(page, FAQ_ANSWER_LABEL);
+    const answer = fieldByLabel(page, FAQ_ANSWER_LABEL);
     await answer.click();
     await page.keyboard.type(FIRST_STEP);
     await pressToolbarToggle(page, 'bulletList');
@@ -107,11 +111,15 @@ test('an owner formats and links a bio and an FAQ answer that survive publish an
     await expectWebAddressLinkKept(page, answer, guideUrl);
     await expectPublishedLink(page, guideLinkTitle);
   } finally {
-    await removeForGood(page, openPeople, personName);
-    await removeForGood(page, openReusableBlocks, faq.title);
-    await removeForGood(page, openLinks, guideLinkTitle);
-    if (pageLink && !pageLink.isReused) {
-      await removeForGood(page, openLinks, pageLink.pageTitle);
-    }
+    await runEveryStep([
+      () => removeDocumentForGood(page, openPeople, personName),
+      () => removeDocumentForGood(page, openReusableBlocks, faq.title),
+      () => removeDocumentForGood(page, openLinks, guideLinkTitle),
+      async () => {
+        if (pageLink && !pageLink.isReused) {
+          await removeDocumentForGood(page, openLinks, pageLink.pageTitle);
+        }
+      },
+    ]);
   }
 });

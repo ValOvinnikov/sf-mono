@@ -1314,8 +1314,8 @@ still shows them, Publish ("Published." and Published in the list), Delete to
 the trash, Restore, Delete again and Delete forever. Signed in as the editor, a
 topic moved to the trash shows Restore but neither Delete forever nor Empty
 trash. Each test deletes its topic for good as the owner when it ends, so runs
-repeat. Its shared steps are `e2e/helpers/content-editor.ts` and
-`e2e/helpers/content-trash.ts`.
+repeat. Its shared steps are `e2e/helpers/content-editor.ts`,
+`e2e/helpers/topics.ts` and `e2e/helpers/content-trash.ts`.
 
 The flow spec `apps/platform/e2e/content-rich-text.spec.ts`, run the same way,
 takes rich text through save, publish and reload as the owner. In a new
@@ -1327,9 +1327,9 @@ the bold, italic and linked words and the list, reopens the web-address link to
 find its address and "Open in a new tab" kept, and finds each link's document
 Published in Links. It deletes the person, the FAQ entry and the link documents
 it created for good when it ends; a page link that reused a saved link already
-on the site is left in place. Its rich-text steps are
-`e2e/helpers/rich-text.ts`, and the linked text in the field carries the
-`RICH_TEXT_LINK_TEST_ID` test id.
+on the site is left in place. Its steps are in `e2e/helpers/rich-text.ts`,
+`people.ts`, `faq.ts` and `links.ts`, and the linked text in the field carries
+the `RICH_TEXT_LINK_TEST_ID` test id.
 
 ## Related
 

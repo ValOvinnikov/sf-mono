@@ -42,17 +42,21 @@ export const deleteForever = async (page: Page, title: string) => {
   await expectToast(page, tTrash('deletedForeverToast'));
 };
 
-export const removeForGood = async (
-  page: Page,
-  openSection: (page: Page) => Promise<void>,
-  title: string,
-) => {
-  await openSection(page);
-  if (await contentRow(page, title).count()) {
-    await moveRowToTrash(page, title);
-  }
+const deleteForeverIfTrashed = async (page: Page, title: string) => {
   await openTrash(page);
   if (await deleteForeverButton(page, title).count()) {
     await deleteForever(page, title);
   }
+};
+
+export const removeDocumentForGood = async (
+  page: Page,
+  openList: (page: Page) => Promise<void>,
+  title: string,
+) => {
+  await openList(page);
+  if (await contentRow(page, title).count()) {
+    await moveRowToTrash(page, title);
+  }
+  await deleteForeverIfTrashed(page, title);
 };

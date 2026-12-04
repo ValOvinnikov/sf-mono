@@ -7,7 +7,7 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Locator, type Page } from '@playwright/test';
 
-import { startsWith } from './text-match';
+import { fieldByLabel } from './content-editor';
 
 const tToolbar = makeEnTranslator('portableTextEditorToolbar');
 const tLink = makeEnTranslator('contentEditor.richText.link');
@@ -16,9 +16,6 @@ export type TChosenPageLink = {
   pageTitle: string;
   isReused: boolean;
 };
-
-export const richTextField = (page: Page, label: string) =>
-  page.getByRole('textbox', { name: startsWith(label) });
 
 const toolbarButton = (page: Page, label: string) =>
   page
@@ -74,7 +71,7 @@ const hasSavedLinkTitled = async (dialog: Locator, title: string) => {
     matches.or(dialog.getByText(tLink('noSavedLinkMatch', { search: title }))),
   ).not.toHaveCount(0);
   const count = await matches
-    .filter({ has: dialog.getByText(title, { exact: true }) })
+    .filter({ has: dialog.page().getByText(title, { exact: true }) })
     .count();
   await chooseTarget(dialog, RICH_TEXT_LINK_TARGET.PAGE);
   return count > 0;
@@ -93,9 +90,7 @@ export const linkToFirstPage = async (page: Page): Promise<TChosenPageLink> => {
 };
 
 const addressField = (dialog: Locator) =>
-  dialog.getByRole('textbox', {
-    name: startsWith(tLink(`targets.${RICH_TEXT_LINK_TARGET.ADDRESS}`)),
-  });
+  fieldByLabel(dialog, tLink(`targets.${RICH_TEXT_LINK_TARGET.ADDRESS}`));
 
 const newTabCheckbox = (dialog: Locator) =>
   dialog.getByRole('checkbox', { name: tLink('openInNewTab') });
