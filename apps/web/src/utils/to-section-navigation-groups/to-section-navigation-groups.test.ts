@@ -5,7 +5,6 @@ import {
   MOCK_SECTION_FAQ_PATH,
   MOCK_SECTION_PRICING_PATH,
   MOCK_SECTION_PRICING_TITLE,
-  MOCK_SECTION_ROOT_TITLE,
 } from '@web/testing/pages/landing-page/fixtures';
 
 import { toSectionNavigationGroups } from './to-section-navigation-groups';
@@ -19,28 +18,29 @@ const toGroups = (currentPath: string) => {
     root,
     pages,
     otherSectionsLabel: OTHER_SECTIONS,
-  });
+  }).groups;
 };
 
 describe(toSectionNavigationGroups, () => {
-  it('returns one unlabelled group with the root first when no child has sub-pages', () => {
+  it('returns the plain layout with the root first when no child has sub-pages', () => {
     const { root, pages } = mockLandingSectionNavigation();
 
-    const groups = toSectionNavigationGroups({
+    const { isGrouped, groups } = toSectionNavigationGroups({
       root,
       pages,
       otherSectionsLabel: OTHER_SECTIONS,
     });
 
+    expect(isGrouped).toBe(false);
     expect(groups).toHaveLength(1);
     expect(groups[0]?.label).toBeUndefined();
     expect(groups[0]?.items.map(({ level }) => level)).toEqual([1, 2, 2]);
   });
 
-  it('labels one group with the section title when the current child has no sub-pages', () => {
+  it('returns one unlabelled group when the current child has no sub-pages', () => {
     const groups = toGroups(MOCK_SECTION_FAQ_PATH);
 
-    expect(groups.map(({ label }) => label)).toEqual([MOCK_SECTION_ROOT_TITLE]);
+    expect(groups.map(({ label }) => label)).toEqual([undefined]);
   });
 
   it('links the current group and follows it with the other sections', () => {
@@ -60,7 +60,7 @@ describe(toSectionNavigationGroups, () => {
       currentPath: MOCK_SECTION_PRICING_PATH,
     });
 
-    const groups = toSectionNavigationGroups({
+    const { groups } = toSectionNavigationGroups({
       root,
       pages: pages.filter(({ isCurrent }) => isCurrent),
       otherSectionsLabel: OTHER_SECTIONS,

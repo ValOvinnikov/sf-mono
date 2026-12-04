@@ -16,6 +16,11 @@ type TSectionNavigationGroupsInput = Pick<
   otherSectionsLabel: string;
 };
 
+type TSectionNavigationGroups = {
+  isGrouped: boolean;
+  groups: TSidebarNavGroup[];
+};
+
 const toItem = (
   { title, path }: TLandingBreadcrumb,
   level: TSidebarNavItem['level'],
@@ -27,39 +32,40 @@ const toItem = (
 
 const toTopLevelItem = (page: TLandingBreadcrumb) => toItem(page, 1);
 
-export const hasSubPageGroups = ({
-  pages,
-}: Pick<TLandingSectionNavigation, 'pages'>) =>
-  pages.some((page) => !isUndefined(page.pages));
-
 export const toSectionNavigationGroups = ({
   root,
   pages,
   otherSectionsLabel,
-}: TSectionNavigationGroupsInput): TSidebarNavGroup[] => {
-  if (!hasSubPageGroups({ pages })) {
-    return [
-      {
-        items: [toItem(root, 1), ...pages.map((page) => toItem(page, 2))],
-      },
-    ];
+}: TSectionNavigationGroupsInput): TSectionNavigationGroups => {
+  if (!pages.some((page) => !isUndefined(page.pages))) {
+    return {
+      isGrouped: false,
+      groups: [
+        {
+          items: [toItem(root, 1), ...pages.map((page) => toItem(page, 2))],
+        },
+      ],
+    };
   }
 
   const currentGroup = pages.find((page) => page.isCurrent && page.pages);
   if (!currentGroup?.pages) {
-    return [{ label: root.title, items: pages.map(toTopLevelItem) }];
+    return { isGrouped: true, groups: [{ items: pages.map(toTopLevelItem) }] };
   }
 
   const otherPages = pages.filter((page) => page !== currentGroup);
 
-  return [
-    {
-      label: currentGroup.title,
-      href: routes.landingPage(currentGroup.path),
-      items: currentGroup.pages.map(toTopLevelItem),
-    },
-    ...(hasLength(otherPages)
-      ? [{ label: otherSectionsLabel, items: otherPages.map(toTopLevelItem) }]
-      : []),
-  ];
+  return {
+    isGrouped: true,
+    groups: [
+      {
+        label: currentGroup.title,
+        href: routes.landingPage(currentGroup.path),
+        items: currentGroup.pages.map(toTopLevelItem),
+      },
+      ...(hasLength(otherPages)
+        ? [{ label: otherSectionsLabel, items: otherPages.map(toTopLevelItem) }]
+        : []),
+    ],
+  };
 };

@@ -1,10 +1,10 @@
 'use client';
 
 import type { IWithClassName, TMaybeUndefined } from '@shinefold/config';
-import { isUndefined } from '@shinefold/utils/primitives';
 import { SidebarNavBackLink } from '@web/components/shared/sidebar-nav/components/sidebar-nav-back-link/sidebar-nav-back-link';
-import { SidebarNavGroup } from '@web/components/shared/sidebar-nav/components/sidebar-nav-group/sidebar-nav-group';
+import { SidebarNavGroupLabel } from '@web/components/shared/sidebar-nav/components/sidebar-nav-group-label/sidebar-nav-group-label';
 import { SidebarNavHeading } from '@web/components/shared/sidebar-nav/components/sidebar-nav-heading/sidebar-nav-heading';
+import { SidebarNavList } from '@web/components/shared/sidebar-nav/components/sidebar-nav-list/sidebar-nav-list';
 import { usePopover } from '@web/hooks/use-popover';
 import { useId } from 'react';
 
@@ -13,6 +13,7 @@ import type {
   TSidebarNavAriaCurrent,
   TSidebarNavBackLink,
   TSidebarNavGroup,
+  TSidebarNavLink,
 } from './types';
 
 interface ISidebarNavProps extends IWithClassName {
@@ -20,7 +21,7 @@ interface ISidebarNavProps extends IWithClassName {
   activeHref: TMaybeUndefined<string>;
   label: string;
   ariaCurrent: TSidebarNavAriaCurrent;
-  labelHref?: string;
+  heading?: TSidebarNavLink;
   backLink?: TSidebarNavBackLink;
   hasRootItem?: boolean;
   hasBodyFont?: boolean;
@@ -33,13 +34,13 @@ export const SidebarNav = ({
   activeHref,
   label,
   ariaCurrent,
-  labelHref,
+  heading,
   backLink,
   hasRootItem = false,
   hasBodyFont = false,
   className,
 }: ISidebarNavProps) => {
-  const labelId = useId();
+  const groupsId = useId();
   const mobileLabelId = useId();
   const currentItemId = useId();
   const panelId = useId();
@@ -48,38 +49,63 @@ export const SidebarNav = ({
     trapFocus: false,
     closeOnFocusOut: true,
   });
+  const toAriaCurrent = (href: TMaybeUndefined<string>) =>
+    href && href === activeHref ? ariaCurrent : undefined;
   const activeItem = [
-    { label, href: labelHref },
+    ...(heading ? [heading] : []),
     ...groups.flatMap(({ label: groupLabel, href, items }) => [
-      { label: groupLabel, href },
+      ...(groupLabel && href ? [{ label: groupLabel, href }] : []),
       ...items,
     ]),
-  ].find(({ href }) => !isUndefined(href) && href === activeHref);
+  ].find(({ href }) => toAriaCurrent(href));
+
+  const renderContent = (isInPanel: boolean, onNavigate?: () => void) => (
+    <>
+      {/* A click leaves focus on the link, so `closeOnFocusOut` never fires and `onNavigate` closes the panel instead. */}
+      {backLink && (
+        <SidebarNavBackLink backLink={backLink} onNavigate={onNavigate} />
+      )}
+      <SidebarNavHeading
+        label={heading?.label ?? label}
+        href={heading?.href}
+        ariaCurrent={toAriaCurrent(heading?.href)}
+        onNavigate={onNavigate}
+      />
+      <div className={s.groups()}>
+        {groups.map(({ label: groupLabel, href, items }, index) => {
+          const labelId = `${groupsId}-${String(isInPanel)}-${index}`;
+
+          return (
+            <div key={href ?? groupLabel ?? index}>
+              {groupLabel && (
+                <SidebarNavGroupLabel
+                  id={labelId}
+                  label={groupLabel}
+                  href={href}
+                  ariaCurrent={toAriaCurrent(href)}
+                  onNavigate={onNavigate}
+                />
+              )}
+              <SidebarNavList
+                items={items}
+                activeHref={activeHref}
+                ariaCurrent={ariaCurrent}
+                hasRootItem={hasRootItem}
+                hasBodyFont={hasBodyFont}
+                labelledBy={groupLabel && labelId}
+                isInPanel={isInPanel}
+                onNavigate={onNavigate}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
 
   return (
-    <nav aria-labelledby={labelId} className={s.root({ class: className })}>
-      <div className={s.desktop()}>
-        {backLink && <SidebarNavBackLink backLink={backLink} />}
-        <SidebarNavHeading
-          id={labelId}
-          label={label}
-          href={labelHref}
-          activeHref={activeHref}
-          ariaCurrent={ariaCurrent}
-        />
-        <div className={s.groups()}>
-          {groups.map((group) => (
-            <SidebarNavGroup
-              key={group.label ?? ''}
-              group={group}
-              activeHref={activeHref}
-              ariaCurrent={ariaCurrent}
-              hasRootItem={hasRootItem}
-              hasBodyFont={hasBodyFont}
-            />
-          ))}
-        </div>
-      </div>
+    <nav aria-label={label} className={s.root({ class: className })}>
+      <div className={s.desktop()}>{renderContent(false)}</div>
 
       <div className={s.mobile()}>
         <div className={s.selectorRow()}>
@@ -102,31 +128,7 @@ export const SidebarNav = ({
           </button>
         </div>
         <div ref={panelRef} id={panelId} hidden={!open} className={s.panel()}>
-          {/* A click leaves focus on the link, so `closeOnFocusOut` never fires and `onNavigate` closes the panel instead. */}
-          {backLink && (
-            <SidebarNavBackLink backLink={backLink} onNavigate={close} />
-          )}
-          <SidebarNavHeading
-            label={label}
-            href={labelHref}
-            activeHref={activeHref}
-            ariaCurrent={ariaCurrent}
-            onNavigate={close}
-          />
-          <div className={s.groups()}>
-            {groups.map((group) => (
-              <SidebarNavGroup
-                key={group.label ?? ''}
-                group={group}
-                activeHref={activeHref}
-                ariaCurrent={ariaCurrent}
-                hasRootItem={hasRootItem}
-                hasBodyFont={hasBodyFont}
-                isInPanel={true}
-                onNavigate={close}
-              />
-            ))}
-          </div>
+          {renderContent(true, close)}
         </div>
       </div>
     </nav>

@@ -1,4 +1,1 @@
-export {
-  hasSubPageGroups,
-  toSectionNavigationGroups,
-} from './to-section-navigation-groups';
+export { toSectionNavigationGroups } from './to-section-navigation-groups';

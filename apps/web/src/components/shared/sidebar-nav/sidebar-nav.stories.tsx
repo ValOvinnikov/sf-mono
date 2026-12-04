@@ -5,12 +5,12 @@ import {
   MOCK_SIDEBAR_NAV_CURRENT_GROUP_HREF,
   MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM,
   MOCK_SIDEBAR_NAV_GROUPS,
+  MOCK_SIDEBAR_NAV_HEADING,
   MOCK_SIDEBAR_NAV_ITEMS,
   MOCK_SIDEBAR_NAV_LABEL,
   MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
   MOCK_SIDEBAR_NAV_NESTED_GROUPS,
   MOCK_SIDEBAR_NAV_PRICING_ITEM,
-  MOCK_SIDEBAR_NAV_SECTION_HREF,
   MOCK_SIDEBAR_NAV_TRIGGER_NAME,
 } from '@web/testing/shared/sidebar-nav/fixtures';
 import { openMobileSelector } from '@web/testing/shared/sidebar-nav/open-mobile-selector';
@@ -66,7 +66,7 @@ export const DesktopGrouped: TStory = {
   args: {
     groups: MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
     activeHref: MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM.href,
-    labelHref: MOCK_SIDEBAR_NAV_SECTION_HREF,
+    heading: MOCK_SIDEBAR_NAV_HEADING,
     hasRootItem: false,
     hasBodyFont: true,
   },
@@ -80,7 +80,7 @@ export const DesktopGroupedGroupActive: TStory = {
 };
 
 export const DesktopGroupedHeadingActive: TStory = {
-  args: { ...DesktopGrouped.args, activeHref: MOCK_SIDEBAR_NAV_SECTION_HREF },
+  args: { ...DesktopGrouped.args, activeHref: MOCK_SIDEBAR_NAV_HEADING.href },
 };
 
 export const DesktopPostContents: TStory = {

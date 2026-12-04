@@ -40,16 +40,19 @@ const SECTION_LINK_TARGETS = [
   [MOCK_SECTION_PRICING_TITLE, routes.landingPage(MOCK_SECTION_PRICING_PATH)],
 ];
 
-const ROOT_LINK_TARGET = [NAV_NAME, routes.landingPage(MOCK_SECTION_ROOT_PATH)];
-const FAQ_LINK_TARGET = [
+const MOCK_ROOT_LINK_TARGET = [
+  MOCK_SECTION_ROOT_TITLE,
+  routes.landingPage(MOCK_SECTION_ROOT_PATH),
+];
+const MOCK_FAQ_LINK_TARGET = [
   MOCK_SECTION_FAQ_TITLE,
   routes.landingPage(MOCK_SECTION_FAQ_PATH),
 ];
-const PRICING_LINK_TARGET = [
+const MOCK_PRICING_LINK_TARGET = [
   MOCK_SECTION_PRICING_TITLE,
   routes.landingPage(MOCK_SECTION_PRICING_PATH),
 ];
-const SUPPORT_LINK_TARGET = [
+const MOCK_SUPPORT_LINK_TARGET = [
   MOCK_SECTION_SUPPORT_TITLE,
   routes.landingPage(MOCK_SECTION_SUPPORT_PATH),
 ];
@@ -204,8 +207,8 @@ describe(`<${SectionNavigation.name}/>`, () => {
       const links = getLinkTargets();
 
       expect(links).toEqual([
-        ROOT_LINK_TARGET,
-        PRICING_LINK_TARGET,
+        MOCK_ROOT_LINK_TARGET,
+        MOCK_PRICING_LINK_TARGET,
         [
           MOCK_SECTION_PRICING_PLANS_TITLE,
           routes.landingPage(MOCK_SECTION_PRICING_PLANS_PATH),
@@ -214,8 +217,8 @@ describe(`<${SectionNavigation.name}/>`, () => {
           MOCK_SECTION_PRICING_TIERS_TITLE,
           routes.landingPage(MOCK_SECTION_PRICING_TIERS_PATH),
         ],
-        FAQ_LINK_TARGET,
-        SUPPORT_LINK_TARGET,
+        MOCK_FAQ_LINK_TARGET,
+        MOCK_SUPPORT_LINK_TARGET,
       ]);
     });
 
@@ -225,12 +228,17 @@ describe(`<${SectionNavigation.name}/>`, () => {
       expect(otherSections).toBeVisible();
     });
 
-    it('does not list the section root as an item', () => {
-      const rootLinks = screen.queryAllByRole('link', {
+    it("shows the section's title once, as the heading", () => {
+      const rootLinks = screen.getAllByRole('link', {
+        name: MOCK_SECTION_ROOT_TITLE,
+      });
+      const heading = screen.getByRole('heading', {
+        level: 2,
         name: MOCK_SECTION_ROOT_TITLE,
       });
 
-      expect(rootLinks).toHaveLength(0);
+      expect(rootLinks).toHaveLength(1);
+      expect(heading).toContainElement(rootLinks[0] ?? null);
     });
 
     it('marks the sub-page as current and not its group', () => {
@@ -287,21 +295,31 @@ describe(`<${SectionNavigation.name}/>`, () => {
       const links = getLinkTargets();
 
       expect(links).toEqual([
-        ROOT_LINK_TARGET,
-        FAQ_LINK_TARGET,
-        PRICING_LINK_TARGET,
-        SUPPORT_LINK_TARGET,
+        MOCK_ROOT_LINK_TARGET,
+        MOCK_FAQ_LINK_TARGET,
+        MOCK_PRICING_LINK_TARGET,
+        MOCK_SUPPORT_LINK_TARGET,
       ]);
     });
 
-    it("labels the one list with the section's title", () => {
-      const list = screen.getByRole('list', { name: MOCK_SECTION_ROOT_TITLE });
+    it('leaves the one list unlabelled', () => {
+      const labelledList = screen.queryByRole('list', {
+        name: MOCK_SECTION_ROOT_TITLE,
+      });
 
-      expect(list).toBeVisible();
+      expect(labelledList).not.toBeInTheDocument();
     });
 
     it('marks the heading link as current', () => {
-      expect(getCurrentLinkNames()).toEqual([NAV_NAME]);
+      expect(getCurrentLinkNames()).toEqual([MOCK_SECTION_ROOT_TITLE]);
+    });
+
+    it('names the top page on the mobile selector', () => {
+      const selector = screen.getByRole('button', {
+        name: `${NAV_NAME} ${MOCK_SECTION_ROOT_TITLE}`,
+      });
+
+      expect(selector).toBeVisible();
     });
   });
 });

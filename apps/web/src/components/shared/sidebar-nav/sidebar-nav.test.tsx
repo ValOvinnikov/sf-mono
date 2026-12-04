@@ -8,10 +8,10 @@ import {
   MOCK_SIDEBAR_NAV_CURRENT_GROUP_HREF,
   MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM,
   MOCK_SIDEBAR_NAV_GROUPS,
+  MOCK_SIDEBAR_NAV_HEADING,
   MOCK_SIDEBAR_NAV_ITEMS,
   MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
   MOCK_SIDEBAR_NAV_OTHER_GROUP,
-  MOCK_SIDEBAR_NAV_SECTION_HREF,
   MOCK_SIDEBAR_NAV_LABEL,
   MOCK_SIDEBAR_NAV_PRICING_ITEM,
   MOCK_SIDEBAR_NAV_TRIGGER_NAME,
@@ -188,7 +188,7 @@ describe(`<${SidebarNav.name}/>`, () => {
 
   describe('with labelled groups and a linked heading', () => {
     const groupedLinkHrefs = [
-      MOCK_SIDEBAR_NAV_SECTION_HREF,
+      MOCK_SIDEBAR_NAV_HEADING.href,
       ...MOCK_SIDEBAR_NAV_LABELLED_GROUPS.flatMap(({ href, items }) => [
         ...(href ? [href] : []),
         ...items.map((item) => item.href),
@@ -203,7 +203,7 @@ describe(`<${SidebarNav.name}/>`, () => {
       setup({
         groups: MOCK_SIDEBAR_NAV_LABELLED_GROUPS,
         activeHref,
-        labelHref: MOCK_SIDEBAR_NAV_SECTION_HREF,
+        heading: MOCK_SIDEBAR_NAV_HEADING,
       });
 
     describe('and the active item inside a group', () => {
@@ -260,20 +260,28 @@ describe(`<${SidebarNav.name}/>`, () => {
 
     describe('and the active item is the heading', () => {
       beforeEach(() => {
-        setupGrouped(MOCK_SIDEBAR_NAV_SECTION_HREF);
+        setupGrouped(MOCK_SIDEBAR_NAV_HEADING.href);
       });
 
       it('marks the heading link current', () => {
         const heading = screen.getByRole('heading', {
           level: 2,
-          name: MOCK_SIDEBAR_NAV_LABEL,
+          name: MOCK_SIDEBAR_NAV_HEADING.label,
         });
         const headingLink = screen.getByRole('link', {
-          name: MOCK_SIDEBAR_NAV_LABEL,
+          name: MOCK_SIDEBAR_NAV_HEADING.label,
         });
 
         expect(heading).toContainElement(headingLink);
         expect(getCurrentLinks()).toEqual([headingLink]);
+      });
+
+      it('keeps the label as the nav landmark name', () => {
+        const nav = screen.getByRole('navigation', {
+          name: MOCK_SIDEBAR_NAV_LABEL,
+        });
+
+        expect(nav).toBeVisible();
       });
     });
   });

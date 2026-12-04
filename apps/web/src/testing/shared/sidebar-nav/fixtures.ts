@@ -1,6 +1,7 @@
 import { SITE_MESSAGES } from '@shinefold/config';
 import type {
   TSidebarNavGroup,
+  TSidebarNavLink,
   TSidebarNavItem,
 } from '@web/components/shared/sidebar-nav';
 
@@ -53,7 +54,10 @@ export const MOCK_SIDEBAR_NAV_CONTENTS_GROUPS: TSidebarNavGroup[] = [
   { items: MOCK_SIDEBAR_NAV_CONTENTS_ITEMS },
 ];
 
-export const MOCK_SIDEBAR_NAV_SECTION_HREF = '/guides';
+export const MOCK_SIDEBAR_NAV_HEADING: TSidebarNavLink = {
+  label: 'Guides',
+  href: '/guides',
+};
 
 export const MOCK_SIDEBAR_NAV_GROUP_CURRENT_ITEM: TSidebarNavItem = {
   label: 'Install',

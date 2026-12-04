@@ -1,10 +1,7 @@
 import { routes, type IWithClassName } from '@shinefold/config';
 import type { TLandingSectionNavigation } from '@shinefold/service';
 import { SidebarNav } from '@web/components/shared/sidebar-nav';
-import {
-  hasSubPageGroups,
-  toSectionNavigationGroups,
-} from '@web/utils/to-section-navigation-groups';
+import { toSectionNavigationGroups } from '@web/utils/to-section-navigation-groups';
 import { useTranslations } from 'next-intl';
 
 interface ISectionNavigationProps extends IWithClassName {
@@ -17,8 +14,7 @@ export const SectionNavigation = ({
 }: ISectionNavigationProps) => {
   const t = useTranslations('sectionNavigation');
   const { title: sectionTitle, root, pages, parentSection } = sectionNavigation;
-  const isGrouped = hasSubPageGroups({ pages });
-  const groups = toSectionNavigationGroups({
+  const { isGrouped, groups } = toSectionNavigationGroups({
     root,
     pages,
     otherSectionsLabel: t('otherSections'),
@@ -40,7 +36,14 @@ export const SectionNavigation = ({
       groups={groups}
       activeHref={currentPage && routes.landingPage(currentPage.path)}
       label={sectionTitle ?? t('label')}
-      labelHref={isGrouped ? routes.landingPage(root.path) : undefined}
+      heading={
+        isGrouped
+          ? {
+              label: sectionTitle ?? root.title,
+              href: routes.landingPage(root.path),
+            }
+          : undefined
+      }
       ariaCurrent="page"
       backLink={backLink}
       hasRootItem={!isGrouped}
