@@ -3430,8 +3430,26 @@
             "name": "Section dépliable",
             "hint": "Masquée jusqu’à ce qu’un lecteur l’ouvre",
             "summary": "Section sans titre"
+          },
+          "table": {
+            "name": "Tableau",
+            "hint": "Jusqu’à {max} colonnes",
+            "summary": "{columns, plural, one {# colonne} other {# colonnes}}, {rows, plural, one {# ligne} other {# lignes}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Ligne au-dessus",
+        "rowBelow": "Ligne en dessous",
+        "columnLeft": "Colonne à gauche",
+        "columnRight": "Colonne à droite",
+        "deleteRow": "Supprimer la ligne",
+        "deleteColumn": "Supprimer la colonne",
+        "selectCellFirst": "Sélectionnez d’abord une cellule",
+        "firstRowHeader": "La première ligne est un en-tête",
+        "columnLimit": "{count} colonnes sur {max}. Un tableau ne peut pas être plus large.",
+        "cellHelp": "Une cellule accepte le gras, l’italique et les liens, rien d’autre.",
+        "cellName": "Ligne {row}, colonne {column}"
       }
     },
     "trash": {
@@ -4171,7 +4189,15 @@
       }
     },
     "table": {
-      "title": "Tableau"
+      "title": "Tableau",
+      "fields": {
+        "headerRows": {
+          "label": "Lignes d’en-tête"
+        },
+        "rows": {
+          "label": "Lignes"
+        }
+      }
     },
     "page_home": {
       "title": "Page d’accueil",
@@ -4757,7 +4783,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Mettez en avant une offre au maximum.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choisissez la fréquence de facturation de cette offre.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Indiquez comment le prix s’affiche.",
-      "TABLE_COLUMN_COUNT": "Donnez le même nombre de colonnes à chaque ligne.",
+      "TABLE_COLUMN_COUNT": "Sur téléphone, ce tableau défilera horizontalement. Prévoyez moins de colonnes, ou scindez-le en deux tableaux.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Une chronologie horizontale contient moins d’étapes. Supprimez-en ou empilez-les.",
       "TIMELINE_MARKER_REQUIRED": "Donnez un repère à chaque étape.",
       "CTA_ACTION_VARIANT_UNIQUE": "Donnez un style différent à chaque bouton.",

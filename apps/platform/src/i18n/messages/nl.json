@@ -3430,8 +3430,26 @@
             "name": "Uitklapbare sectie",
             "hint": "Verborgen tot een lezer hem opent",
             "summary": "Naamloze sectie"
+          },
+          "table": {
+            "name": "Tabel",
+            "hint": "Tot {max} kolommen",
+            "summary": "{columns, plural, one {# kolom} other {# kolommen}}, {rows, plural, one {# rij} other {# rijen}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Rij erboven",
+        "rowBelow": "Rij eronder",
+        "columnLeft": "Kolom links",
+        "columnRight": "Kolom rechts",
+        "deleteRow": "Rij verwijderen",
+        "deleteColumn": "Kolom verwijderen",
+        "selectCellFirst": "Selecteer eerst een cel",
+        "firstRowHeader": "Eerste rij is een kop",
+        "columnLimit": "{count} van {max} kolommen. Breder kan een tabel niet.",
+        "cellHelp": "Een cel kan vet, cursief en links bevatten, verder niets.",
+        "cellName": "Rij {row}, kolom {column}"
       }
     },
     "trash": {
@@ -4171,7 +4189,15 @@
       }
     },
     "table": {
-      "title": "Tabel"
+      "title": "Tabel",
+      "fields": {
+        "headerRows": {
+          "label": "Kopregels"
+        },
+        "rows": {
+          "label": "Rijen"
+        }
+      }
     },
     "page_home": {
       "title": "Startpagina",
@@ -4757,7 +4783,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Laat maximaal één abonnement opvallen.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Kies hoe vaak dit abonnement wordt gefactureerd.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Vul in hoe de prijs luidt.",
-      "TABLE_COLUMN_COUNT": "Geef elke rij hetzelfde aantal kolommen.",
+      "TABLE_COLUMN_COUNT": "Op een telefoon moet je deze tabel opzij scrollen. Gebruik minder kolommen, of splits hem in twee tabellen.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Een tijdlijn naast elkaar heeft ruimte voor minder stappen. Verwijder er een paar of zet ze onder elkaar.",
       "TIMELINE_MARKER_REQUIRED": "Geef elke stap een markering.",
       "CTA_ACTION_VARIANT_UNIQUE": "Geef elke knop een andere stijl.",
