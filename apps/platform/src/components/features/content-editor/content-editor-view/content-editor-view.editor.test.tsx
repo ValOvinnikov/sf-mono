@@ -6,6 +6,7 @@ import {
 } from '@platform/constants/content-editor';
 import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import messages from '@platform/i18n/messages/en.json';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import {
   mockContentEditorDocument,
   mockContentEditorViewProps,
@@ -47,13 +48,13 @@ const UNPUBLISH_NAME = {
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 
 type TSetupOptions = {
-  saveDraft?: ReturnType<typeof vi.fn>;
+  saveDraft?: ReturnType<typeof mockSaveContentDraft>;
   viewer?: TContentViewer;
 };
 
 const setup = (
   document: TContentDocument,
-  { saveDraft = vi.fn(), viewer }: TSetupOptions = {},
+  { saveDraft = mockSaveContentDraft(), viewer }: TSetupOptions = {},
 ) =>
   renderAsViewer(
     <ContentEditorView
@@ -78,12 +79,12 @@ const setup = (
 describe(`<${ContentEditorView.name}/> for an editor`, () => {
   describe('on an owner-only document', () => {
     let user: UserEvent;
-    let saveDraft: ReturnType<typeof vi.fn>;
+    let saveDraft: ReturnType<typeof mockSaveContentDraft>;
     let from: HTMLElement;
 
     beforeEach(() => {
       user = userEvent.setup();
-      saveDraft = vi.fn();
+      saveDraft = mockSaveContentDraft();
       setup(mockRedirectDocument(), { saveDraft });
       from = screen.getByRole('textbox', {
         name: messages.contentModel.redirect.fields.source.label,
