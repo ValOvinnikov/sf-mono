@@ -5,14 +5,28 @@ import { useDraftRetry } from '@platform/utils/use-draft-retry/use-draft-retry';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import type { TActionOutcome } from '@shinefold/config/constants';
 import type { TMaybeUndefined, TOutcome } from '@shinefold/config/types';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
-type TUnsavedChange<TValue> = { value: TValue };
+type TSaveResult = TMaybeUndefined<TOutcome<TActionOutcome>>;
 
-export const useAssetAutosave = <TValue>(
-  saveChange: (value: TValue) => Promise<TOutcome<TActionOutcome>>,
+const isSaved = (result: TSaveResult) =>
+  Boolean(result && isOutcomeSuccess(result));
+
+const isRefusal = (result: TSaveResult) =>
+  Boolean(result && isOutcomeRefused(result));
+
+export type TAssetSavers<TChanges> = {
+  [TKind in keyof TChanges]: (
+    value: TChanges[TKind],
+  ) => Promise<TOutcome<TActionOutcome>>;
+};
+
+export const useAssetAutosave = <TChanges extends Record<string, unknown>>(
+  savers: TAssetSavers<TChanges>,
 ) => {
-  const unsavedRef = useRef<TMaybeUndefined<TUnsavedChange<TValue>>>(undefined);
+  type TKind = keyof TChanges;
+  const unsavedRef = useRef(new Map<TKind, () => Promise<TSaveResult>>());
   const isInFlightRef = useRef(false);
   const isQueuedRef = useRef(false);
   const [isRefused, setIsRefused] = useState(false);
@@ -22,8 +36,8 @@ export const useAssetAutosave = <TValue>(
   const [savedAt, setSavedAt] = useState<Date>();
 
   const save = async () => {
-    const change = unsavedRef.current;
-    if (!change) return;
+    const changes = [...unsavedRef.current];
+    if (!hasArrayGotItems(changes)) return;
     if (isInFlightRef.current) {
       isQueuedRef.current = true;
       return;
@@ -31,22 +45,25 @@ export const useAssetAutosave = <TValue>(
 
     isInFlightRef.current = true;
     setIsSaving(true);
-    const result = await saveChange(change.value).catch(() => undefined);
+    const results = await Promise.all(changes.map(([, send]) => send()));
     isInFlightRef.current = false;
     setIsSaving(false);
 
-    if (!result || !isOutcomeSuccess(result)) {
+    changes.forEach(([kind, send], index) => {
+      if (unsavedRef.current.get(kind) === send && isSaved(results[index])) {
+        unsavedRef.current.delete(kind);
+      }
+    });
+    setHasUnsaved(unsavedRef.current.size > 0);
+
+    if (!results.every(isSaved)) {
       isQueuedRef.current = false;
-      setIsRefused(Boolean(result && isOutcomeRefused(result)));
+      setIsRefused(results.some(isRefusal));
       setFailures((current) => current + 1);
       return;
     }
     setFailures(0);
     setSavedAt(new Date());
-    if (unsavedRef.current === change) {
-      unsavedRef.current = undefined;
-      setHasUnsaved(false);
-    }
     if (isQueuedRef.current) {
       isQueuedRef.current = false;
       void save();
@@ -68,6 +85,22 @@ export const useAssetAutosave = <TValue>(
     retry: () => void save(),
   });
 
+  const saveNow = () => {
+    setIsRefused(false);
+    setFailures(0);
+    timer.cancel();
+    void save();
+  };
+
+  const recordChange = <TKey extends TKind>(
+    kind: TKey,
+    value: TChanges[TKey],
+  ) => {
+    const send = () => savers[kind](value).catch(() => undefined);
+    unsavedRef.current.set(kind, send);
+    setHasUnsaved(true);
+  };
+
   return {
     state: draftSaveState({
       isSaving,
@@ -76,16 +109,14 @@ export const useAssetAutosave = <TValue>(
       isSaved: !hasUnsaved,
     }),
     savedAt,
-    noteChange: (value: TValue) => {
-      unsavedRef.current = { value };
-      setHasUnsaved(true);
+    noteChange: <TKey extends TKind>(kind: TKey, value: TChanges[TKey]) => {
+      recordChange(kind, value);
       timer.schedule();
     },
-    saveNow: () => {
-      setIsRefused(false);
-      setFailures(0);
-      timer.cancel();
-      void save();
+    saveChange: <TKey extends TKind>(kind: TKey, value: TChanges[TKey]) => {
+      recordChange(kind, value);
+      saveNow();
     },
+    saveNow,
   };
 };

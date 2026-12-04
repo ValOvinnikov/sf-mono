@@ -23,6 +23,8 @@ export const MEDIA_UPLOADS_IN_FLIGHT = 3;
 
 export const MEDIA_FILENAME_MAX_LENGTH = 200;
 
+export const MEDIA_ALT_TEXT_MAX_LENGTH = 250;
+
 // Fits the blur placeholder well under 1 KB as a WebP `data:` URL.
 export const MEDIA_BLUR_PLACEHOLDER_PX = 16;
 
@@ -78,6 +80,11 @@ export const MEDIA_ASSET_REFUSAL = {
 
 export type TMediaAssetRefusal = TValueOf<typeof MEDIA_ASSET_REFUSAL>;
 
+export const MEDIA_ASSET_CHANGE = {
+  FOCAL_POINT: 'FOCAL_POINT',
+  ALT_TEXT: 'ALT_TEXT',
+} as const;
+
 export const MEDIA_LOG = {
   UPLOAD_REFUSED: 'media.upload_refused',
   UPLOAD_RECORDED: 'media.upload_recorded',
@@ -85,6 +92,8 @@ export const MEDIA_LOG = {
   UPLOAD_DELETE_FAILED: 'media.upload_delete_failed',
   FOCAL_POINT_REFUSED: 'media.focal_point_refused',
   FOCAL_POINT_FAILED: 'media.focal_point_failed',
+  ALT_TEXT_REFUSED: 'media.alt_text_refused',
+  ALT_TEXT_FAILED: 'media.alt_text_failed',
   USERS_REVALIDATE_FAILED: 'media.users_revalidate_failed',
   USES_FAILED: 'media.uses_failed',
   TRASH_FAILED: 'media.trash_failed',

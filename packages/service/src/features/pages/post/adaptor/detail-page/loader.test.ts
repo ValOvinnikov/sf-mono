@@ -118,6 +118,12 @@ describe(getPost, () => {
     });
   });
 
+  it('maps a post whose topic document is gone to an undefined topic', async () => {
+    const { topic } = await loadPost({ topic: null });
+
+    expect(topic).toBeUndefined();
+  });
+
   it('resolves seo from the authored value', async () => {
     const { seo } = await loadPost({
       seo: mockRawSeo({

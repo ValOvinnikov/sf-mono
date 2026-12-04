@@ -14,6 +14,7 @@ import {
 import {
   MOCK_POST_DETAIL,
   MOCK_POST_DETAIL_BODY_TEXT,
+  MOCK_POST_DETAIL_TOPIC,
 } from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
@@ -104,7 +105,7 @@ describe(`<${BlogPostPage.name}/>`, () => {
         name: MOCK_TENANT_NAME,
       });
       const topicLink = within(breadcrumbs).getByRole('link', {
-        name: MOCK_POST_DETAIL.topic.title,
+        name: MOCK_POST_DETAIL_TOPIC.title,
       });
       const main = screen.getByRole('main');
 

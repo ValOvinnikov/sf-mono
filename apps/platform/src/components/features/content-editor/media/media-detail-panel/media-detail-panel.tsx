@@ -6,6 +6,7 @@ import type {
 } from '@platform/server/content/media/media-library-shapes';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { formatDate } from '@platform/utils/format-date/format-date';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -24,6 +25,8 @@ export type TMediaDetailPanelProps = {
   uses: TMaybeUndefined<TMediaImageUse[]>;
   isArchived: boolean;
   gridHref: string;
+  defaultLanguage: TLocaleIsoCode;
+  languages: readonly TLocaleIsoCode[];
 };
 
 export const MediaDetailPanel = ({
@@ -32,6 +35,8 @@ export const MediaDetailPanel = ({
   uses,
   isArchived,
   gridHref,
+  defaultLanguage,
+  languages,
 }: TMediaDetailPanelProps) => {
   const t = useTranslations('contentEditor.media');
   const locale = useLocale();
@@ -44,6 +49,7 @@ export const MediaDetailPanel = ({
     sizeBytes,
     createdAt,
     createdByName,
+    altText,
   } = image;
   const size = formatByteSize(sizeBytes, locale);
   const date = formatDate(createdAt, locale);
@@ -65,7 +71,12 @@ export const MediaDetailPanel = ({
           <Card.Body>
             <div className={body()}>
               <FocalPointSection image={image} isReadOnly={isArchived} />
-              <AltTextSection />
+              <AltTextSection
+                altText={altText}
+                defaultLanguage={defaultLanguage}
+                languages={languages}
+                isReadOnly={isArchived}
+              />
               <DetailList>
                 <DetailList.Row label={t('size')}>{sizeText}</DetailList.Row>
                 <DetailList.Row label={t('uploadedOn')}>

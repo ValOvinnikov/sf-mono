@@ -6,7 +6,10 @@ import {
   screen,
   within,
 } from '@web/testing/custom-render';
-import { MOCK_POST_DETAIL } from '@web/testing/pages/blog-post-page/fixtures';
+import {
+  MOCK_POST_DETAIL,
+  MOCK_POST_DETAIL_TOPIC,
+} from '@web/testing/pages/blog-post-page/fixtures';
 import {
   testBreadcrumbsJsonLdSchema,
   testBreadcrumbsJsonLdTrail,
@@ -38,7 +41,7 @@ faker.seed(5776);
 const MOCK_TOPIC_SLUG = faker.lorem.slug();
 const MOCK_POST = {
   ...MOCK_POST_DETAIL,
-  topic: { ...MOCK_POST_DETAIL.topic, slug: MOCK_TOPIC_SLUG },
+  topic: { ...MOCK_POST_DETAIL_TOPIC, slug: MOCK_TOPIC_SLUG },
 };
 
 const POST_SLUG = MOCK_POST.slug;
@@ -95,25 +98,21 @@ describe(`<${PostBreadcrumbs.name}/>`, () => {
     expectedArgs: [POST_SLUG],
   });
 
-  describe('when the topic has no topic page', () => {
-    it('omits the topic crumb', async () => {
-      getPostPageMock.mockResolvedValue(
-        okResult({
-          ...MOCK_POST,
-          topic: { ...MOCK_POST.topic, slug: undefined },
-        }),
-      );
+  it.each([
+    ['the topic has no topic page', { ...MOCK_POST.topic, slug: undefined }],
+    ['the post has no topic', undefined],
+  ])('omits the topic crumb when %s', async (_, topic) => {
+    getPostPageMock.mockResolvedValue(okResult({ ...MOCK_POST, topic }));
 
-      await setup();
+    await setup();
 
-      const nav = screen.getByRole('navigation', {
-        name: BREADCRUMB_NAV_NAME,
-      });
-      const siteNameLink = within(nav).getByRole('link', { name: SITE_NAME });
-      const topicTitleText = within(nav).queryByText(TOPIC_TITLE);
-
-      expect(siteNameLink).toBeVisible();
-      expect(topicTitleText).not.toBeInTheDocument();
+    const nav = screen.getByRole('navigation', {
+      name: BREADCRUMB_NAV_NAME,
     });
+    const siteNameLink = within(nav).getByRole('link', { name: SITE_NAME });
+    const topicTitleText = within(nav).queryByText(TOPIC_TITLE);
+
+    expect(siteNameLink).toBeVisible();
+    expect(topicTitleText).not.toBeInTheDocument();
   });
 });
