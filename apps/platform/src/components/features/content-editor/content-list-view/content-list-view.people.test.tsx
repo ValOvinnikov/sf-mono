@@ -11,11 +11,11 @@ import {
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   mockContentListEntry,
-  mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';

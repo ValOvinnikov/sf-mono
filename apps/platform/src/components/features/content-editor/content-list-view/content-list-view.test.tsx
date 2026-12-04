@@ -6,7 +6,6 @@ import {
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
-import { ICON_TEST_ID } from '@platform/constants/icon';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
@@ -25,11 +24,11 @@ import {
   MOCK_TRASH_COUNT,
   mockContentDocumentHref,
   mockContentListEntry,
-  mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import {
   MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
@@ -39,7 +38,12 @@ import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import { DAY_MONTH_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
+import {
+  DAY_MONTH_SHORT,
+  DAY_MONTH_SHORT_UTC,
+  DAY_MONTH_YEAR_SHORT,
+  HOUR_MINUTE,
+} from '@platform/utils/date-format-options/date-format-options';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
@@ -65,6 +69,10 @@ const SCHEDULED_ON = tEditor('scheduledOn', {
   }).format(MOCK_SCHEDULED_AT),
 });
 const MOCK_SEARCH = 'menu';
+const MOCK_NOW = new Date(2026, 11, 4, 15, 0);
+const MOCK_UPDATED_TODAY = new Date(2026, 11, 4, 14, 2);
+const MOCK_UPDATED_THIS_YEAR = new Date(2026, 10, 28, 9, 30);
+const MOCK_UPDATED_LAST_YEAR = new Date(2025, 10, 28, 9, 30);
 const MOCK_TESTIMONIAL_TYPE = 'block_testimonial';
 const MOCK_LINKS_NAME = tEditor('sections.links.name');
 const MOCK_NEW_LINK = tEditor('sections.links.newAction');
@@ -180,10 +188,15 @@ describe(`<${ContentListView.name}/>`, () => {
         name: t('trashLink', { count: MOCK_TRASH_COUNT }),
       });
 
-      const trashIcon = within(trashLink).getByTestId(ICON_TEST_ID);
-
       expect(trashLink).toHaveAttribute('href', mockContentTrashLink().href);
-      expect(trashIcon).toBeInTheDocument();
+    });
+
+    it('shows the range of a single page', () => {
+      const range = screen.getByText(
+        t('showing', { from: 1, to: 1, count: 1 }),
+      );
+
+      expect(range).toBeInTheDocument();
     });
 
     describe('when the person deletes a row', () => {
@@ -276,6 +289,71 @@ describe(`<${ContentListView.name}/>`, () => {
     const description = screen.getByText(tTrash('deleteDescription'));
 
     expect(description).toBeVisible();
+  });
+
+  it('lists a row’s languages by name alone', () => {
+    setup({
+      list: mockContentListPage({
+        rows: [
+          mockContentListEntry({
+            languages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
+          }),
+        ],
+      }),
+    });
+    const languages = screen.getByText(
+      `${tLanguage(LOCALE_ISO_CODES.EN)}, ${tLanguage(LOCALE_ISO_CODES.NL)}`,
+    );
+
+    expect(languages).toBeInTheDocument();
+  });
+
+  describe('when a row was updated', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'], now: MOCK_NOW });
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      {
+        when: 'today',
+        updatedAt: MOCK_UPDATED_TODAY,
+        expected: t('updatedToday', {
+          time: new Intl.DateTimeFormat(
+            LOCALE_ISO_CODES.EN,
+            HOUR_MINUTE,
+          ).format(MOCK_UPDATED_TODAY),
+        }),
+      },
+      {
+        when: 'earlier this year',
+        updatedAt: MOCK_UPDATED_THIS_YEAR,
+        expected: new Intl.DateTimeFormat(
+          LOCALE_ISO_CODES.EN,
+          DAY_MONTH_SHORT,
+        ).format(MOCK_UPDATED_THIS_YEAR),
+      },
+      {
+        when: 'in an earlier year',
+        updatedAt: MOCK_UPDATED_LAST_YEAR,
+        expected: new Intl.DateTimeFormat(
+          LOCALE_ISO_CODES.EN,
+          DAY_MONTH_YEAR_SHORT,
+        ).format(MOCK_UPDATED_LAST_YEAR),
+      },
+    ])('shows the short form when $when', ({ updatedAt, expected }) => {
+      setup({
+        list: mockContentListPage({
+          rows: [mockContentListEntry({ updatedAt })],
+        }),
+      });
+      const updated = screen.getByText(expected);
+
+      expect(updated).toBeInTheDocument();
+    });
   });
 
   it('names an untitled document by its type', () => {

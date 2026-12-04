@@ -1,10 +1,10 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
-  mockContentListPage,
   mockContentTrashLink,
   mockContentListQuery,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import {
   MOCK_REDIRECT_DESTINATION,
   MOCK_REDIRECT_SAVER_NAME,

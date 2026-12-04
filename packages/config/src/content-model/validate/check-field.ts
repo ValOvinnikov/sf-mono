@@ -1,6 +1,5 @@
 import {
   findMemberField,
-  readObject,
   type TContentModelContext,
   type TContentPath,
   type TContentProblem,
@@ -14,6 +13,7 @@ import { isPlainObject } from '@shinefold/utils/primitives';
 import { CONTENT_TYPE_KIND, FIELD_KIND } from '@shinefold/config/constants';
 
 import { checkRules, checkTypeRules } from './check-rules';
+import { checkLocalizedEntries } from './localized-entries';
 import { toUndeclaredMemberProblem } from './member-field';
 import { checkMembers, checkRichText } from './rich-text';
 import { toRuleField } from './rule-field';
@@ -101,14 +101,8 @@ const checkChildren = (
         });
     case FIELD_KIND.LOCALIZED:
       return (value, path) =>
-        checkMembers(value, path, (entry, entryPath) =>
-          checkField(
-            field.of,
-            readObject(entry).value,
-            [...entryPath, 'value'],
-            readObject(entry),
-            scope,
-          ),
+        checkLocalizedEntries(value, path, (entryValue, entryPath, entry) =>
+          checkField(field.of, entryValue, entryPath, entry, scope),
         );
     default:
       return () => [];

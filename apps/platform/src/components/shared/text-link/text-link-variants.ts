@@ -10,11 +10,13 @@ export const TEXT_LINK_STROKE_CLASSES =
 export const textLinkVariants = tv({
   base: [
     'rounded-[2px] font-medium',
-    TEXT_LINK_STROKE_CLASSES,
-    TEXT_LINK_COLOUR_CLASSES,
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
   variants: {
+    isPlain: {
+      true: ['text-platform-text hover:underline'],
+      false: [TEXT_LINK_STROKE_CLASSES, TEXT_LINK_COLOUR_CLASSES],
+    },
     hasPhoneTapArea: {
       true: [
         'max-md:relative',
@@ -22,6 +24,7 @@ export const textLinkVariants = tv({
       ],
     },
   },
+  defaultVariants: { isPlain: false },
 });
 
 export const textLinkIconVariants = tv({

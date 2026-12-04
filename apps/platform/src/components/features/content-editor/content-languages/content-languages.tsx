@@ -26,5 +26,6 @@ export const ContentLanguages = ({
         <span key={language}>{tLanguage(language)}</span>
       ),
     ),
+    { type: 'unit' },
   );
 };

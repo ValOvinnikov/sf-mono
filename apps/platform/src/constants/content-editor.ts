@@ -8,6 +8,8 @@ export const CONTENT_SEGMENT = 'content';
 
 export const REDIRECT_TYPE = 'redirect';
 
+export const SITE_DETAILS_TYPE = 'settings_site';
+
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
@@ -53,6 +55,7 @@ export const CONTENT_FIELD_KIND = {
   IMAGE: FIELD_KIND.IMAGE,
   RICH_TEXT: FIELD_KIND.RICH_TEXT,
   CODE: FIELD_KIND.CODE,
+  TABLE: 'TABLE',
   GROUP: 'GROUP',
 } as const;
 

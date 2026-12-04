@@ -1,6 +1,7 @@
 'use server';
 
 import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import {
   MODULE_PICKER_REFUSAL,
   type TModulePickerRefusal,
@@ -8,6 +9,7 @@ import {
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { moduleTypeLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
 import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
@@ -65,7 +67,10 @@ export const createModuleAction = async (
     return refused(MODULE_PICKER_REFUSAL.NOT_FOUND);
   }
 
-  const { tenant, membership } = access.context;
+  const { tenant, membership, viewer } = access.context;
+  if (!canTakeContentAction(viewer, type.name, CONTENT_ACTION.CREATE)) {
+    return refused(MODULE_PICKER_REFUSAL.OWNER_ONLY);
+  }
   const [modelContext, t, tModel] = await Promise.all([
     buildContentModelContext(tenant),
     getTranslations('modulePicker'),

@@ -7,18 +7,16 @@ import { usePageSiblingRow } from '@platform/components/features/content-editor/
 import { useAddedPagesContext } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages-context';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
-import { LinkButton } from '@platform/components/shared/link-button';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import {
   SortableRowGrip,
   SortableRowMoves,
   type TSortableRowPosition,
 } from '@platform/components/shared/sortable-rows';
-import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { Link } from '@platform/i18n/navigation';
 import { asGuideRow, guidePages } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import { SIZE } from '@shinefold/config';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -83,18 +81,6 @@ export const AddedPageItem = ({
           actions={
             !isArchived && (
               <>
-                {isGuide && (
-                  <LinkButton
-                    href={href}
-                    buttonStyle={{
-                      variant: BUTTON_VARIANT.SECONDARY,
-                      size: SIZE.SM,
-                    }}
-                    ariaLabel={tGuide('openGuideAriaLabel', { title })}
-                  >
-                    {tGuide('openGuide')}
-                  </LinkButton>
-                )}
                 <SortableRowMoves id={id} title={title} position={position} />
                 <ContentRowMenu
                   target={{
@@ -106,6 +92,15 @@ export const AddedPageItem = ({
                   title={title}
                   status={status}
                 >
+                  {isGuide && (
+                    <Menu.LinkItem
+                      closeOnClick={true}
+                      className={menuSurfaceVariants().item()}
+                      render={<Link href={href} />}
+                    >
+                      {tGuide('openGuide')}
+                    </Menu.LinkItem>
+                  )}
                   {!isGuide && !hasSubPages && canAddSubPage(id) && (
                     <Menu.Item
                       className={menuSurfaceVariants().item()}

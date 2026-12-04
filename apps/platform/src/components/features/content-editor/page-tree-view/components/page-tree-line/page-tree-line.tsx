@@ -51,7 +51,9 @@ export const PageTreeLine = ({
         <span className={classes.leading()}>{leading}</span>
         <span className={classes.body()}>
           <span className={classes.heading()}>
-            <ContentLanguageLink href={href}>{title}</ContentLanguageLink>
+            <ContentLanguageLink href={href} isPlain={true}>
+              {title}
+            </ContentLanguageLink>
             <SampleBadge documentId={id} />
             {isGuide && (
               <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>

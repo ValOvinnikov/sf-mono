@@ -13,7 +13,6 @@ import {
   MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import type {
   TContentListQuery,
   TContentListTarget,
@@ -50,6 +49,11 @@ export const MOCK_CONTENT_PERMANENT_RESULT = {
   reason: CONTENT_DOCUMENT_REFUSAL.PERMANENT,
 };
 
+export const MOCK_CONTENT_OWNER_ONLY_RESULT = {
+  outcome: ACTION_OUTCOME.REFUSED,
+  reason: CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY,
+};
+
 export const mockContentListTarget = (
   overrides: Partial<TContentListTarget> = {},
 ): TContentListTarget => ({
@@ -82,28 +86,6 @@ export const mockContentListEntry = (
   updatedByName: undefined,
   values: undefined,
   href: mockContentDocumentHref(),
-  ...overrides,
-});
-
-export const mockContentListPage = (
-  overrides: Partial<TContentListPage> = {},
-): TContentListPage => ({
-  rows: [mockContentListEntry()],
-  status: CONTENT_LIST_STATUS.ALL,
-  counts: {
-    ALL: 1,
-    PUBLISHED: 0,
-    DRAFT: 1,
-    CHANGED: 0,
-    SCHEDULED: 0,
-    UNTRANSLATED: 0,
-  },
-  total: 1,
-  sectionTotal: 1,
-  page: 1,
-  totalPages: 1,
-  translationLanguage: undefined,
-  isMultilingual: true,
   ...overrides,
 });
 

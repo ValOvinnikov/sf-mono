@@ -8,8 +8,10 @@ import {
   CONTENT_EDITOR_LOG,
   KEPT_DRAFT_FIELDS,
 } from '@platform/constants/content-editor';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -71,13 +73,16 @@ export const saveContentDraftAction = async (
   const editor = await findContentEditor(tenantId);
   if (!editor) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_ALLOWED);
 
-  const { tenant, membership } = editor;
+  const { tenant, membership, viewer } = editor;
   const parsed = parseSaveContentDraftInput(section, documentId, input);
   if (!parsed) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
 
   if (tenant.isArchived) return refuse(CONTENT_DRAFT_SAVE_REFUSAL.ARCHIVED);
 
   const { document, revision } = parsed;
+  if (!canTakeContentAction(viewer, document._type, CONTENT_ACTION.EDIT)) {
+    return refuse(CONTENT_DRAFT_SAVE_REFUSAL.OWNER_ONLY);
+  }
 
   try {
     const stored = await queries.contentDocuments.getContentDocument(

@@ -3,11 +3,11 @@ import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-edi
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import {
   mockContentListEntry,
-  mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { page } from 'vitest/browser';

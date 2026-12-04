@@ -6,9 +6,9 @@ import { loadContentTrashCount } from '@platform/server/content-editor/load-cont
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_COUNT,
-  mockContentListPage,
   mockContentListQuery,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';

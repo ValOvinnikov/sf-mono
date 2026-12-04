@@ -14,5 +14,9 @@ export const SampleBadge = ({ documentId }: TSampleBadgeProps) => {
     return null;
   }
 
-  return <StatusBadge tone={BADGE_TONE.BRAND}>{t('sample')}</StatusBadge>;
+  return (
+    <StatusBadge tone={BADGE_TONE.BRAND} hasDot={false}>
+      {t('sample')}
+    </StatusBadge>
+  );
 };

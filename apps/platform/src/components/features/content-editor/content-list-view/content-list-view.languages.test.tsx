@@ -11,11 +11,11 @@ import {
   MOCK_NEW_DOCUMENT_ID,
   mockContentDocumentHref,
   mockContentListEntry,
-  mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';

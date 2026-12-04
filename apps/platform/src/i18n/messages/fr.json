@@ -3164,6 +3164,7 @@
       "topics": {
         "name": "Thèmes",
         "description": "Regroupez les articles par thème.",
+        "count": "{count, plural, one {# thème} other {# thèmes}}",
         "newAction": "Nouveau sujet",
         "empty": "Aucun sujet pour l’instant.",
         "noMatches": "Aucun sujet ne correspond à « {search} ».",
@@ -3172,6 +3173,7 @@
       "tags": {
         "name": "Étiquettes",
         "description": "Étiquetez les articles avec des mots-clés.",
+        "count": "{count, plural, one {# étiquette} other {# étiquettes}}",
         "newAction": "Nouveau mot-clé",
         "empty": "Aucun mot-clé pour l’instant.",
         "noMatches": "Aucun mot-clé ne correspond à « {search} ».",
@@ -3180,6 +3182,7 @@
       "people": {
         "name": "Personnes",
         "description": "Auteurs et membres de l’équipe.",
+        "count": "{count, plural, one {# personne} other {# personnes}}",
         "newAction": "Nouvelle personne",
         "empty": "Aucune personne pour l’instant.",
         "noMatches": "Aucune personne ne correspond à « {search} ».",
@@ -3188,6 +3191,7 @@
       "reusable-blocks": {
         "name": "Blocs réutilisables",
         "description": "Questions fréquentes, témoignages et fonctionnalités utilisés par les modules.",
+        "count": "{count, plural, one {# bloc} other {# blocs}}",
         "newAction": "Nouveau bloc",
         "empty": "Aucun bloc réutilisable pour l’instant.",
         "noMatches": "Aucun bloc ne correspond à « {search} ».",
@@ -3196,6 +3200,7 @@
       "links": {
         "name": "Liens",
         "description": "Liens enregistrés utilisés dans les menus et les boutons.",
+        "count": "{count, plural, one {# lien} other {# liens}}",
         "newAction": "Nouveau lien",
         "empty": "Aucun lien pour l’instant.",
         "noMatches": "Aucun lien ne correspond à « {search} ».",
@@ -3204,6 +3209,7 @@
       "redirects": {
         "name": "Redirections",
         "description": "Les anciennes adresses et où elles envoient les lecteurs.",
+        "count": "{count, plural, one {# redirection} other {# redirections}}",
         "newAction": "Nouvelle redirection",
         "empty": "Aucune redirection pour l’instant.",
         "noMatches": "Aucune redirection ne correspond à « {search} ».",
@@ -3215,7 +3221,8 @@
       },
       "trash": {
         "name": "Corbeille",
-        "description": "Éléments supprimés, conservés 30 jours."
+        "description": "Éléments supprimés, conservés 30 jours.",
+        "count": "{count, plural, one {# élément} other {# éléments}}"
       }
     },
     "untitled": "{typeName, select, page_post {Article sans titre} other {{type} sans titre}}",
@@ -3431,8 +3438,26 @@
             "name": "Section dépliable",
             "hint": "Masquée jusqu’à ce qu’un lecteur l’ouvre",
             "summary": "Section sans titre"
+          },
+          "table": {
+            "name": "Tableau",
+            "hint": "Jusqu’à {max} colonnes",
+            "summary": "{columns, plural, one {# colonne} other {# colonnes}}, {rows, plural, one {# ligne} other {# lignes}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Ligne au-dessus",
+        "rowBelow": "Ligne en dessous",
+        "columnLeft": "Colonne à gauche",
+        "columnRight": "Colonne à droite",
+        "deleteRow": "Supprimer la ligne",
+        "deleteColumn": "Supprimer la colonne",
+        "selectCellFirst": "Sélectionnez d’abord une cellule",
+        "firstRowHeader": "La première ligne est un en-tête",
+        "columnLimit": "{count} colonnes sur {max}. Un tableau ne peut pas être plus large.",
+        "cellHelp": "Une cellule accepte le gras, l’italique et les liens, rien d’autre.",
+        "cellName": "Ligne {row}, colonne {column}"
       }
     },
     "trash": {
@@ -3509,6 +3534,7 @@
   },
   "contentList": {
     "searchLabel": "Rechercher",
+    "searchPlaceholder": "Rechercher par titre",
     "status": {
       "ALL": "Tous {count}",
       "PUBLISHED": "Publiés {count}",
@@ -3540,7 +3566,8 @@
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté.",
-      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté."
+      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté.",
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     },
     "kinds": {
       "block_faq": "Question fréquente",
@@ -3650,6 +3677,11 @@
       "loadFailed": "Impossible de charger la liste. Fermez-la et réessayez.",
       "deleted": "L’élément lié ({type}) a été supprimé",
       "kindAndStatus": "{kind} · {status}"
+    },
+    "localized": {
+      "missingIn": "{language} : <link>pas encore traduit</link>",
+      "missingInLinkLabel": "{language} : pas encore traduit, {field}",
+      "fallback": "Pas encore traduit. Les lecteurs voient le texte en {defaultLanguage} : <preview>{text}</preview>"
     }
   },
   "moduleSectionsField": {
@@ -3692,7 +3724,8 @@
     "refusal": {
       "NOT_FOUND": "Cette section ne peut pas être ajoutée ici. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé, rien ne peut donc être ajouté.",
-      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment."
+      "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment.",
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     }
   },
   "pageEditor": {
@@ -4175,7 +4208,15 @@
       }
     },
     "table": {
-      "title": "Tableau"
+      "title": "Tableau",
+      "fields": {
+        "headerRows": {
+          "label": "Lignes d’en-tête"
+        },
+        "rows": {
+          "label": "Lignes"
+        }
+      }
     },
     "page_home": {
       "title": "Page d’accueil",
@@ -4761,7 +4802,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Mettez en avant une offre au maximum.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Choisissez la fréquence de facturation de cette offre.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Indiquez comment le prix s’affiche.",
-      "TABLE_COLUMN_COUNT": "Donnez le même nombre de colonnes à chaque ligne.",
+      "TABLE_COLUMN_COUNT": "Sur téléphone, ce tableau défilera horizontalement. Prévoyez moins de colonnes, ou scindez-le en deux tableaux.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Une chronologie horizontale contient moins d’étapes. Supprimez-en ou empilez-les.",
       "TIMELINE_MARKER_REQUIRED": "Donnez un repère à chaque étape.",
       "CTA_ACTION_VARIANT_UNIQUE": "Donnez un style différent à chaque bouton.",
@@ -6856,7 +6897,6 @@
   "guide": {
     "sidebar": "Barre latérale",
     "openGuide": "Ouvrir le guide",
-    "openGuideAriaLabel": "Ouvrir le guide {title}",
     "editPage": "Modifier la page",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "description": "Un guide : un ensemble de pages avec une barre latérale, comme une documentation ou un manuel.",
@@ -6947,7 +6987,8 @@
     "switcherLabel": "Langue : {language}",
     "defaultLanguage": "Langue par défaut",
     "keptTitle": "{language} n'est pas en ligne avec votre formule",
-    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut."
+    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut.",
+    "fieldsNotTranslated": "{count, plural, one {# champ non traduit} other {# champs non traduits}}"
   },
   "postNewsletter": {
     "title": "Newsletter",

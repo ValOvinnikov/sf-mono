@@ -13,10 +13,15 @@ export const Link = ({
   href: string;
   prefetch?: TNullable<boolean>;
   scroll?: boolean;
+  onNavigate?: () => void;
 }) =>
   createElement(
     'a',
-    { href, [DATA_PREFETCH_ATTRIBUTE]: prefetch, ...omit(rest, ['scroll']) },
+    {
+      href,
+      [DATA_PREFETCH_ATTRIBUTE]: prefetch,
+      ...omit(rest, ['scroll', 'onNavigate']),
+    },
     children,
   );
 

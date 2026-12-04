@@ -12,12 +12,19 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
+  MOCK_CONTENT_OWNER_ONLY_RESULT,
   MOCK_CONTENT_PERMANENT_RESULT,
   MOCK_COPY_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockAutomaticRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
+import {
+  mockAutomaticRedirectDocument,
+  mockRedirectDocument,
+} from '@platform/testing/content-editor/redirect-fixtures';
+import {
+  mockEditorMembershipContext,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,
   mockReadyTenant,
@@ -145,7 +152,20 @@ describe(duplicateContentDocumentAction, () => {
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
+  it('refuses an editor a copy of a redirect', async () => {
+    arrangeSource(mockRedirectDocument());
+
+    await expect(duplicate(CONTENT_SECTION.REDIRECTS)).resolves.toEqual(
+      MOCK_CONTENT_OWNER_ONLY_RESULT,
+    );
+    expect(isStoredAutomaticRedirect).not.toHaveBeenCalled();
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
   it('refuses a redirect the site made', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(CONTEXT.tenant),
+    );
     arrangeSource(mockAutomaticRedirectDocument());
     vi.mocked(isStoredAutomaticRedirect).mockResolvedValueOnce(true);
 

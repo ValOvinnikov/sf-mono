@@ -6,11 +6,11 @@ import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   mockContentListEntry,
-  mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MIN_PHONE_CONTROL_HEIGHT_PX,

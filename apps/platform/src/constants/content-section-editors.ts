@@ -1,6 +1,7 @@
 import {
   CONTENT_SECTION,
   REDIRECT_TYPE,
+  SITE_DETAILS_TYPE,
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
@@ -60,7 +61,7 @@ export const CONTENT_SECTION_EDITORS = {
     hasListValues: true,
   },
   [CONTENT_SECTION.SITE_DETAILS]: {
-    types: ['settings_site'],
+    types: [SITE_DETAILS_TYPE],
     view: CONTENT_EDITOR_VIEW.STANDARD,
   },
 } as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;

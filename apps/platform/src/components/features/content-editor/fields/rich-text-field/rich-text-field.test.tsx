@@ -895,7 +895,7 @@ describe(`<${RichTextField.name}/>`, () => {
     });
   });
 
-  it('shows an embedded block as a locked card naming its kind', async () => {
+  it('locks a block whose form it cannot open, naming its kind', async () => {
     const tableShape: TRichTextShape = {
       ...BIO_SHAPE,
       embeds: [PORTABLE_TEXT_BLOCK_TYPE.TABLE],
@@ -903,6 +903,7 @@ describe(`<${RichTextField.name}/>`, () => {
     setup({
       shape: tableShape,
       value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.TABLE)],
+      isLocalized: true,
     });
     const kind = await screen.findByText(messages.contentModel.table.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);

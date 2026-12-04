@@ -129,10 +129,11 @@ The platform decides who may run which tenant. Platform operators hold an `admin
   - Deprovision, reactivate, delete, the deprovisioning status poll, the blocklist add and remove actions and the admin invite, resend, cancel and remove actions need `requireSuperAdmin`.
   - Inviting, cancelling an invite and removing an admin are audited as `ADMIN_INVITED`, `ADMIN_INVITE_CANCELLED` and `ADMIN_REMOVED` against `PLATFORM_ADMIN`, with the role and never the address; a removal also records the removed user's id. An invite whose email fails to send is cancelled and records nothing.
   - The provisioning status poll needs the tenant's own OWNER or any admin; retry, Check now and Resend invite need the tenant's own OWNER or a SUPERADMIN (`requireTenantOwnerOrAdmin`).
-- **Roles differ in three places only.**
+- **Roles differ in four places only.**
   - Admin roles gate identically, except that SUPERADMIN alone passes `requireSuperAdmin` and alone sees every tenant under `/dashboard`.
   - Only SUPERADMINs receive operator alerts.
   - Membership roles gate the settings saves: OWNER passes `requireTenantManager`, EDITOR and READER do not.
+  - In a Postgres site's content, an EDITOR may change pages, posts, modules, reusable blocks, topics, tags, people and links, and restore anything from the trash, but not templates, the navigation, the footer, redirects or the site details, and may not delete or unpublish a page other than a post. Every content action that writes asks `canTakeContentAction` (`apps/platform/src/utils/content-permissions/`) with the guard's `viewer` and refuses with `REFUSED` `OWNER_ONLY`; it reads `viewer.canManage`, so an operator acts as the owner ([content editor](./content-editor.md)).
 - **Admins get a virtual OWNER membership.** Any `admins` row passes `requireTenantMembership` on any tenant through a virtual membership. Its id starts with `admin-virtual:`, so it can never pass as a foreign key. Call `isVirtualAdminMembership` before showing `membership.role`; the role chip shows the admin role instead.
 - **Invite consumption is atomic.** The claim stamps `consumedAt` only if it is still null. A failed membership insert resets it, and an existing membership is returned as-is.
 - **Invites are consumed best-effort, in the platform only.** `@shinefold/auth`'s `events.signIn` consumes invites on sign-in to the platform; signing in as a reader on a site leaves them pending. A failure is swallowed and retried on the next platform sign-in.
