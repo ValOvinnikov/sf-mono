@@ -22,7 +22,10 @@ import { useId, useState } from 'react';
 
 import { MediaPickerStatus } from './components/media-picker-status';
 import { useMediaPickerFocus } from './use-media-picker-focus';
-import { useMediaPickerListing } from './use-media-picker-listing';
+import {
+  UNLOADED_PICKER_LISTING,
+  useMediaPickerListing,
+} from './use-media-picker-listing';
 import { usePickerUploadChoice } from './use-picker-upload-choice';
 
 export type TMediaPickerProps = {
@@ -125,10 +128,7 @@ export const MediaPicker = ({
         <MediaPickerStatus onRetry={reload} />
       ) : (
         <MediaGrid
-          tiles={tiles}
-          total={loaded?.total ?? 0}
-          totalPages={loaded?.totalPages ?? 0}
-          isLibraryEmpty={loaded?.isLibraryEmpty ?? false}
+          listing={loaded ?? UNLOADED_PICKER_LISTING}
           listQuery={query}
           upload={
             gridUpload && {

@@ -39,6 +39,13 @@ const DROP_TILE_NAME = new RegExp(t('dropTitle'));
 const MOCK_LIST_QUERY = mockMediaListQuery();
 const MOCK_TILES = [mockMediaGridTile(), mockMediaGridTile()];
 const MOCK_UNUSED_TILE = mockMediaGridTile({ isUsed: false });
+const MOCK_LISTING = {
+  tiles: MOCK_TILES,
+  total: MOCK_TILES.length,
+  totalPages: 1,
+  isLibraryEmpty: false,
+};
+const MOCK_EMPTY_LISTING = { ...MOCK_LISTING, tiles: [], total: 0 };
 const SEE_PLANS = t('storage.seePlans');
 const [MOCK_OPEN_TILE, MOCK_CLOSED_TILE] = MOCK_TILES;
 
@@ -67,10 +74,7 @@ const mockUpload = (
 });
 
 const setup = customRender(MediaGrid, {
-  tiles: MOCK_TILES,
-  total: MOCK_TILES.length,
-  totalPages: 1,
-  isLibraryEmpty: false,
+  listing: MOCK_LISTING,
   listQuery: MOCK_LIST_QUERY,
   basePath: MOCK_MEDIA_BASE_PATH,
   upload: mockUpload(),
@@ -202,7 +206,9 @@ describe(`<${MediaGrid.name}/>`, () => {
   });
 
   it('marks only the images nothing uses as not used', () => {
-    setup({ tiles: [MOCK_OPEN_TILE!, MOCK_UNUSED_TILE] });
+    setup({
+      listing: { ...MOCK_LISTING, tiles: [MOCK_OPEN_TILE!, MOCK_UNUSED_TILE] },
+    });
 
     const [usedLink, unusedLink] = screen.getAllByRole('link');
     const unusedBadge = within(unusedLink!).getByText(t('notUsed'));
@@ -344,7 +350,7 @@ describe(`<${MediaGrid.name}/>`, () => {
   });
 
   it('says the library is empty and keeps the drop tile', () => {
-    setup({ tiles: [], total: 0, isLibraryEmpty: true });
+    setup({ listing: { ...MOCK_EMPTY_LISTING, isLibraryEmpty: true } });
 
     const emptyTitle = screen.getByText(t('emptyTitle'));
     const emptyDescription = screen.getByText(t('emptyDescription'));
@@ -357,8 +363,7 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   it('says when no image matches the search', () => {
     setup({
-      tiles: [],
-      total: 0,
+      listing: MOCK_EMPTY_LISTING,
       listQuery: { ...MOCK_LIST_QUERY, search: MOCK_MEDIA_SEARCH },
     });
 
@@ -376,8 +381,7 @@ describe(`<${MediaGrid.name}/>`, () => {
     'says so when $usage finds none in a library with images',
     ({ usage, note }) => {
       setup({
-        tiles: [],
-        total: 0,
+        listing: MOCK_EMPTY_LISTING,
         listQuery: { ...MOCK_LIST_QUERY, usage },
       });
 
@@ -391,9 +395,7 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   it('says the library is empty under any usage once it holds no image', () => {
     setup({
-      tiles: [],
-      total: 0,
-      isLibraryEmpty: true,
+      listing: { ...MOCK_EMPTY_LISTING, isLibraryEmpty: true },
       listQuery: { ...MOCK_LIST_QUERY, usage: MEDIA_USAGE.UNUSED },
     });
 
@@ -414,7 +416,7 @@ describe(`<${MediaGrid.name}/>`, () => {
 
   it('pages through a long library', () => {
     const total = MEDIA_PAGE_SIZE + 1;
-    setup({ total, totalPages: 2 });
+    setup({ listing: { ...MOCK_LISTING, total, totalPages: 2 } });
 
     const showing = screen.getByText(
       t('showing', { from: 1, to: MOCK_TILES.length, count: total }),

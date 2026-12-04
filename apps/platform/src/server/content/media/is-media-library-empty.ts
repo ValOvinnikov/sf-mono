@@ -15,8 +15,8 @@ export const isMediaLibraryEmpty = async ({
   usage,
   total,
 }: TIsMediaLibraryEmptyInput): Promise<boolean> => {
-  if (total > 0) return false;
-  if (!search && usage === MEDIA_USAGE.ALL) return true;
+  if (total > 0 || search) return false;
+  if (usage === MEDIA_USAGE.ALL) return true;
 
   const { total: libraryTotal } =
     await queries.contentAssets.listContentAssetsPage(tenantId, {

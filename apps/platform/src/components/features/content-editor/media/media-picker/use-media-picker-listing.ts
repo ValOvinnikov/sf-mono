@@ -1,10 +1,18 @@
 'use client';
 
 import { useEditorImages } from '@platform/components/features/content-editor/media/editor-images-provider';
+import type { TMediaGridListing } from '@platform/components/features/content-editor/media/media-grid';
 import { listMediaAction } from '@platform/server/content/media/list-media-action';
 import type { TMediaListQuery } from '@platform/utils/media-list-query/media-list-query';
 import { MEDIA_SORT, MEDIA_USAGE } from '@shinefold/config/constants';
 import { useEffect, useState } from 'react';
+
+export const UNLOADED_PICKER_LISTING: TMediaGridListing = {
+  tiles: [],
+  total: 0,
+  totalPages: 0,
+  isLibraryEmpty: false,
+};
 
 const FIRST_QUERY: TMediaListQuery = {
   search: '',

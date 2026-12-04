@@ -17,8 +17,11 @@ export const MediaGridEmpty = ({
 }: TMediaGridEmptyProps) => {
   const t = useTranslations('contentEditor.media');
   const { root, title } = mediaGridEmptyVariants();
-  const usageNote =
-    usage === MEDIA_USAGE.UNUSED ? t('allInUse') : t('noneInUse');
+  const usageNote = {
+    [MEDIA_USAGE.ALL]: undefined,
+    [MEDIA_USAGE.USED]: t('noneInUse'),
+    [MEDIA_USAGE.UNUSED]: t('allInUse'),
+  }[usage];
   const filteredNote = search
     ? t('noMatches', { search })
     : !isLibraryEmpty && usageNote;

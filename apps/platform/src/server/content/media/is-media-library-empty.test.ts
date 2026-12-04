@@ -33,6 +33,13 @@ describe(isMediaLibraryEmpty, () => {
     expect(listContentAssetsPage).not.toHaveBeenCalled();
   });
 
+  it('is not asked about while a search finds nothing', async () => {
+    await expect(
+      isMediaLibraryEmpty({ ...MOCK_EMPTY_FILTER, search: MOCK_MEDIA_SEARCH }),
+    ).resolves.toBe(false);
+    expect(listContentAssetsPage).not.toHaveBeenCalled();
+  });
+
   it.each([
     { scenario: 'holds images', libraryTotal: 1, isEmpty: false },
     { scenario: 'holds none', libraryTotal: 0, isEmpty: true },
@@ -44,12 +51,9 @@ describe(isMediaLibraryEmpty, () => {
         total: libraryTotal,
       });
 
-      await expect(
-        isMediaLibraryEmpty({
-          ...MOCK_EMPTY_FILTER,
-          search: MOCK_MEDIA_SEARCH,
-        }),
-      ).resolves.toBe(isEmpty);
+      await expect(isMediaLibraryEmpty(MOCK_EMPTY_FILTER)).resolves.toBe(
+        isEmpty,
+      );
       expect(listContentAssetsPage).toHaveBeenCalledWith(MOCK_TENANT_ID, {
         search: '',
         sort: MEDIA_SORT.NEWEST,
