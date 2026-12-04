@@ -15,3 +15,7 @@ export const textLinkVariants = tv({
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
 });
+
+export const textLinkIconVariants = tv({
+  base: ['mr-1.5 inline-block align-[-2px]'],
+});

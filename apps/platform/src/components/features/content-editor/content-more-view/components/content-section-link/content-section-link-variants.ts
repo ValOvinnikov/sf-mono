@@ -9,6 +9,9 @@ export const contentSectionLinkVariants = tv({
       'transition-colors duration-base ease-smooth hover:bg-platform-surface-2',
       focusRingClasses(FOCUS_RING_GROUND.SURFACE),
     ],
+    icon: [
+      'flex-none text-platform-muted transition-colors duration-base ease-smooth group-hover:text-platform-brand',
+    ],
     text: ['flex min-w-0 flex-1 flex-col gap-0.5'],
     name: ['text-platform-14 leading-5 font-semibold text-platform-text'],
     description: ['text-platform-13 text-platform-muted'],

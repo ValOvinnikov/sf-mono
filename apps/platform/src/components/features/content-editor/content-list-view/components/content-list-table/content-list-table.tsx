@@ -21,6 +21,7 @@ import {
 } from '@platform/utils/content-list-query/content-list-query';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { toPageRange } from '@platform/utils/pagination/pagination';
+import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 import { useContentListColumns } from './use-content-list-columns';
@@ -90,7 +91,7 @@ export const ContentListTable = ({
         />
       </DataTableShell.Toolbar>
       <DataTableShell.Footer>
-        <TextLink href={trash.href}>
+        <TextLink href={trash.href} icon={ICONS.TRASH}>
           {t('trashLink', { count: trash.count })}
         </TextLink>
         {totalPages > 1 && (

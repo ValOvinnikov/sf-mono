@@ -1,9 +1,12 @@
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { liveDocument } from '@shinefold/db/queries/content-documents/live-document';
+import {
+  readUserLabel,
+  userLabelColumns,
+} from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import { users } from '@shinefold/db/schema/auth';
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
-import { decryptOptionalPersonalValue } from '@shinefold/db/utils/personal-data/personal-data';
 import { and, eq, type SQL } from 'drizzle-orm';
 
 export type TContentDocumentLastSave = {
@@ -31,20 +34,19 @@ export async function findContentDocumentLastSave(
     .select({
       revision: contentDocuments.revision,
       updatedAt: contentDocuments.updatedAt,
-      updatedByNameEncrypted: users.nameEncrypted,
+      updatedBy: userLabelColumns,
     })
     .from(contentDocuments)
     .leftJoin(users, eq(contentDocuments.updatedBy, users.id))
     .where(liveDocument(tenantId, id));
   if (!row) return undefined;
 
-  const { revision, updatedAt, updatedByNameEncrypted } = row;
+  const { revision, updatedAt, updatedBy } = row;
 
   return {
     revision,
     updatedAt,
-    updatedByName:
-      decryptOptionalPersonalValue(updatedByNameEncrypted) ?? undefined,
+    updatedByName: readUserLabel(updatedBy) ?? undefined,
   };
 }
 

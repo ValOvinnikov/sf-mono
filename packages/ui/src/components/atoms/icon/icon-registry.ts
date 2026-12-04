@@ -171,6 +171,8 @@ import ThreadsComponent from '@shinefold/ui/assets/icons/threads.svg';
 import ThreadsUrl from '@shinefold/ui/assets/icons/threads.svg?url';
 import TickComponent from '@shinefold/ui/assets/icons/tick.svg';
 import TickUrl from '@shinefold/ui/assets/icons/tick.svg?url';
+import TrashComponent from '@shinefold/ui/assets/icons/trash.svg';
+import TrashUrl from '@shinefold/ui/assets/icons/trash.svg?url';
 import TrendingUpComponent from '@shinefold/ui/assets/icons/trending-up.svg';
 import TrendingUpUrl from '@shinefold/ui/assets/icons/trending-up.svg?url';
 import UnderlineComponent from '@shinefold/ui/assets/icons/underline.svg';
@@ -320,5 +322,6 @@ export const ICON_REGISTRY: Record<TIconName, TIconRegistryEntry> = {
   [ICONS.SUBSCRIPT]: { component: SubscriptComponent, url: SubscriptUrl },
   [ICONS.SUPERSCRIPT]: { component: SuperscriptComponent, url: SuperscriptUrl },
   [ICONS.TABLE]: { component: TableComponent, url: TableUrl },
+  [ICONS.TRASH]: { component: TrashComponent, url: TrashUrl },
   [ICONS.UNDERLINE]: { component: UnderlineComponent, url: UnderlineUrl },
 };

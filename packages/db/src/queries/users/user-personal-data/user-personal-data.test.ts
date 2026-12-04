@@ -9,6 +9,7 @@ import {
 } from '@shinefold/db/testing/personal-data';
 
 import {
+  readUserLabel,
   readUserPersonalData,
   userPersonalColumns,
 } from './user-personal-data';
@@ -70,5 +71,30 @@ describe(readUserPersonalData, () => {
     expect(() =>
       readUserPersonalData({ emailEncrypted: null, nameEncrypted: null }),
     ).toThrow();
+  });
+});
+
+describe(readUserLabel, () => {
+  const named = userPersonalColumns({
+    email: MOCK_USER_EMAIL,
+    name: MOCK_USER_NAME,
+  });
+  const emailEncrypted = named.emailEncrypted ?? null;
+  const nameEncrypted = named.nameEncrypted ?? null;
+
+  it('names a user by their name', () => {
+    expect(readUserLabel({ emailEncrypted, nameEncrypted })).toBe(
+      MOCK_USER_NAME,
+    );
+  });
+
+  it('names a user with no name by their email address', () => {
+    expect(readUserLabel({ emailEncrypted, nameEncrypted: null })).toBe(
+      MOCK_USER_EMAIL,
+    );
+  });
+
+  it('names no one for a user that no longer exists', () => {
+    expect(readUserLabel(null)).toBeNull();
   });
 });

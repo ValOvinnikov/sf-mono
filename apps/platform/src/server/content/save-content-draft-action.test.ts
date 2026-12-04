@@ -101,7 +101,7 @@ describe(saveContentDraftAction, () => {
     );
   });
 
-  it('reports a draft edited back to its published copy at the revision that discarded it', async () => {
+  it('reports a draft matching its published copy at the discarding revision', async () => {
     vi.mocked(discardDraftMatchingPublished).mockResolvedValueOnce(
       DISCARDED_REVISION,
     );

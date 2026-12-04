@@ -60,6 +60,7 @@ import Sun from '@platform/assets/icons/sun.svg';
 import Superscript from '@platform/assets/icons/superscript.svg';
 import Tablet from '@platform/assets/icons/tablet.svg';
 import Tick from '@platform/assets/icons/tick.svg';
+import Trash from '@platform/assets/icons/trash.svg';
 import Underline from '@platform/assets/icons/underline.svg';
 import Unfold from '@platform/assets/icons/unfold.svg';
 import Upload from '@platform/assets/icons/upload.svg';
@@ -138,6 +139,7 @@ export const ICON_REGISTRY = {
   [ICONS.SUN]: Sun,
   [ICONS.TABLET]: Tablet,
   [ICONS.TICK]: Tick,
+  [ICONS.TRASH]: Trash,
   [ICONS.UNDERLINE]: Underline,
   [ICONS.UNFOLD]: Unfold,
   [ICONS.UPLOAD]: Upload,

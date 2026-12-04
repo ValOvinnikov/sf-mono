@@ -5450,6 +5450,14 @@
         "file": "apps/platform/src/constants/avatar.ts"
       }
     ],
+    "TRASH": [
+      {
+        "ref": "ICONS.TRASH",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",

@@ -473,7 +473,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       CONTENT_DOCUMENT_STATUS.PUBLISHED,
       CONTENT_DOCUMENT_STATUS.CHANGED,
     ])(
-      'shows a %s document as Published once its draft is edited back to the published copy',
+      'shows a %s document as Published once its draft matches it again',
       async (status) => {
         saveDraft.mockResolvedValueOnce({
           ...MOCK_DRAFT_SAVED,

@@ -1,5 +1,6 @@
 import type { TContentSection } from '@platform/constants/content-editor';
 import { MORE_CONTENT_SECTIONS } from '@platform/constants/content-nav';
+import { ICON_TEST_ID } from '@platform/constants/icon';
 import messages from '@platform/i18n/messages/en.json';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
@@ -45,4 +46,14 @@ describe(`<${ContentMoreView.name}/>`, () => {
       expect(linkDescription).toBeVisible();
     },
   );
+
+  it('marks every section with an icon beside its chevron', () => {
+    const rows = screen.getAllByRole('listitem');
+
+    rows.forEach((row) => {
+      const icons = within(row).getAllByTestId(ICON_TEST_ID);
+
+      expect(icons).toHaveLength(2);
+    });
+  });
 });

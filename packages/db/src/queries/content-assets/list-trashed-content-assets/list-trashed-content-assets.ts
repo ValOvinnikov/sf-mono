@@ -1,9 +1,12 @@
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { trashedContentAssets } from '@shinefold/db/queries/content-assets/content-asset-trash';
+import {
+  readUserLabel,
+  userLabelColumns,
+} from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import { users } from '@shinefold/db/schema/auth';
 import { contentAssets } from '@shinefold/db/schema/content-assets';
-import { decryptOptionalPersonalValue } from '@shinefold/db/utils/personal-data/personal-data';
 import { desc, eq, sql } from 'drizzle-orm';
 
 export type TTrashedContentAsset = {
@@ -23,16 +26,15 @@ export async function listTrashedContentAssets(
       deletedAt: sql<Date>`${contentAssets.deletedAt}`.mapWith(
         contentAssets.deletedAt,
       ),
-      deletedByNameEncrypted: users.nameEncrypted,
+      deletedBy: userLabelColumns,
     })
     .from(contentAssets)
     .leftJoin(users, eq(contentAssets.deletedBy, users.id))
     .where(trashedContentAssets(tenantId))
     .orderBy(desc(contentAssets.deletedAt), contentAssets.id);
 
-  return rows.map(({ deletedByNameEncrypted, ...asset }) => ({
+  return rows.map(({ deletedBy, ...asset }) => ({
     ...asset,
-    deletedByName:
-      decryptOptionalPersonalValue(deletedByNameEncrypted) ?? undefined,
+    deletedByName: readUserLabel(deletedBy) ?? undefined,
   }));
 }

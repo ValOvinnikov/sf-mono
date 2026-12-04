@@ -78,7 +78,12 @@ rest of epic #8390.
 - More stays the current sidebar item on every content page except those
   sections and their editors, where the section's own row is current.
 - The More page lists Topics, Tags, People, Reusable blocks, Links,
-  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`).
+  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`),
+  each row led by its icon (`MORE_CONTENT_SECTION_ICONS`: `LAYERS`, `PIN`,
+  `USERS`, `GRID`, `LINK`, `ARROW`, `SETTINGS`, `TRASH`).
+- The lists under More (Topics, Tags, People, Reusable blocks, Links,
+  Redirects) carry a back link, "← More", above their header, on the
+  dashboard and operator routes alike; Pages, Posts and Media do not.
 - The topbar breadcrumb carries the path: Dashboard / More on the More page,
   Dashboard / More / Topics on a section, with More linked, and Dashboard /
   Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row. In a document's editor the
@@ -131,7 +136,8 @@ rest of epic #8390.
   a `brand` "Sample" badge after its title in every list and in the Pages
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
-  reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+  reads "Untitled {type}" in sentence case ("Untitled topic", "Untitled post",
+  "Untitled FAQ item") in `platform-muted`.
 - In People, the member's linked person carries a `neutral` "You" badge after
   its title, and the row menu adds "This is me" or "This is not me"
   ([posts](./posts.md)).
@@ -183,7 +189,7 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})", counting deleted documents and images.
+- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
 
 ## Trash
 
@@ -203,7 +209,7 @@ rest of epic #8390.
   recently deleted first (`loadContentTrash`; each row carries its
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
-  ("By {name}, {time}") and Kept
+  ("By {name}, {time}", the account's email address when it has no name) and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer,
   stacked when its card is narrower than 768px. Each row offers Restore and, for a viewer who can
   manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
@@ -495,7 +501,10 @@ Drafts save themselves; Publish is the only explicit act.
   saving a post never overwrites a summary written into its draft meanwhile.
 - The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
   "Couldn't save" with Retry, in a polite live region. After the first save a
-  Published document shows Changed; a Draft stays Draft.
+  Published document shows Changed; a Draft stays Draft. A save that leaves
+  the draft equal to the published copy discards the draft
+  (`discardDraftMatchingPublished`) and answers `matchesPublished`, so the
+  document shows Published again.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
   Retry, the next change, or the browser's `online` event.
@@ -621,8 +630,9 @@ editor (an archived site, an automatic redirect) shows none.
 `AlertDialogShell` that `EditorDocumentProvider` renders, open while the form holds
 a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 
-- The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
-  {time}" when the refusal carries no name; `{thing}` is the noun phrase of
+- The title reads "{name} saved {thing} {time}", naming the account by its
+  email address when it has no name, or "Someone saved {thing} {time}" when
+  the account no longer exists; `{thing}` is the noun phrase of
   the document's section (`contentSectionOfType`,
   `contentEditor.changedElsewhere.things`: "this topic", "these site
   details", "this item" for any other) so each language can inflect it, and
