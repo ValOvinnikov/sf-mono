@@ -251,6 +251,7 @@ announced; a refused save puts it back and shows a toast.
   (below); Pages opens `PageEditorView` (`page-editor-view/`); every other
   section opens the standard view, `ContentEditorView`, and a later section
   adds its own view by naming it there. For a page, `ContentEditorPage`
+  hands off to `PageEditorPage` (`content-editor-page/components/`), which
   renders `ContentEditorView` and passes `PageEditorView` in as its children.
 - The page loads the draft copy where there is one, else the published one. A
   document of another tenant, another section or in the trash is a 404, and so
@@ -309,8 +310,21 @@ and Publish as the standard view, laid out in two columns.
 ### The page editor
 
 - `PageEditorView` keeps the standard header and, for a page type with
-  sections (`modules`), arranges four cards; a legal or cookie page has none
-  and keeps the standard form.
+  sections (`modules`), arranges four cards in one order on every such type,
+  Home and the other once-only pages as a landing page: "Page", "From the
+  template", "Sections on this page", "Search and sharing". A legal or cookie
+  page has none and keeps the standard form. Below `lg` "Page" is first on
+  the Edit tab.
+- "Page" is open and never folds, so the fields that block publishing are in
+  view on a new page. It holds every field the other cards do not, in the
+  type's order — title, parent, address, heading, supporting text, heading
+  alignment, as the type has them. Title's hint reads "The name of this page
+  in your Pages list. Readers never see it." When the page's template has a
+  hero (`templateSections.hero`, the data "From the template" shows), Heading
+  adds "This page's template has a hero, so readers see that instead of this
+  heading.", since the site shows the page heading only on a template with
+  no hero. The lines reach the fields through `ContentDocumentCard`'s and
+  `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
   the template's sections and a placement line, so the post editor can show
   the same card; the link to edit the template arrives with the Templates
@@ -324,7 +338,11 @@ and Publish as the standard view, laid out in two columns.
   alongside the page's other loads (`load-page-editor.ts`). The
   page's `template` is never a field here; a new page gets its template when
   it is created.
-- "Sections on this page" with "{count} sections" in its header: the
+- "Sections on this page" with "{count} sections" in its header ("No
+  sections" at none) and "Optional. Only this page shows these, after the
+  template's." under its title. With none of its own it reads "This page has
+  no sections of its own. It shows its template's." and still publishes. The
+  card holds the
   `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
@@ -359,10 +377,8 @@ and Publish as the standard view, laid out in two columns.
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
   preview at once and on the site after it is published.
-- "Page details" and "Search and sharing" start folded behind Show. Details
-  holds every other field (title, address, parent, heading, alignment);
-  Search and sharing holds `seo`. A landing page's five section settings are
-  in neither — the Guide builder edits them.
+- "Search and sharing" starts folded behind Show and holds `seo`. A landing
+  page's five section settings are in no card — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).

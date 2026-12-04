@@ -21,6 +21,7 @@ import { PageEditorCards } from './components/page-editor-cards/page-editor-card
 
 type TPageEditorViewProps = {
   templateSections: ReactNode;
+  hasTemplateHero: boolean;
   moduleUses: Record<string, number>;
   siteColorMode: TColorMode;
   inPlaceActions: TInPlaceDocumentActions;
@@ -28,6 +29,7 @@ type TPageEditorViewProps = {
 
 export const PageEditorView = ({
   templateSections,
+  hasTemplateHero,
   moduleUses,
   siteColorMode,
   inPlaceActions,
@@ -44,7 +46,12 @@ export const PageEditorView = ({
         <ModuleSectionFocusContext value={setFocusedModuleId}>
           <ViewSplit
             tabs={tabs}
-            edit={<PageEditorCards templateSections={templateSections} />}
+            edit={
+              <PageEditorCards
+                templateSections={templateSections}
+                hasTemplateHero={hasTemplateHero}
+              />
+            }
             preview={
               <ContentPreviewPane
                 documentId={document._id}
