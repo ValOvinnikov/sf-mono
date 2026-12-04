@@ -17,6 +17,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ACTION_OUTCOME**: `SUCCESS`, `INVALID`, `BLOCKED`, `RATE_LIMITED`, `UNAVAILABLE`, `REFUSED`, `SERVER_ERROR`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/ai-assistance.ts`
+
+- **AI_ASSISTANCE_MODE**: `AUTOMATIC`, `ON_REQUEST`, `OFF`
+- **AI_ASSIST_FIELD**: `INTRODUCTION`, `META_TITLE`, `META_DESCRIPTION`, `SOCIAL_TITLE`, `SOCIAL_DESCRIPTION`, `TOPIC`, `TAGS`, `IMAGE_ALT`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/alert.ts`
 
 - **ALERT_TYPE**: `SUCCESS`, `WARNING`, `ERROR`, `INFO`
@@ -906,7 +911,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
 
-- **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
+- **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`, `USAGE`=`"usage"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **FIELD_IMAGE_STATUS**: `LOADING`, `FOUND`, `DELETED`, `FAILED`
 - **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`

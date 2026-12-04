@@ -1,5 +1,9 @@
 import { faker } from '@faker-js/faker';
 import {
+  AI_SUGGESTED_FIELDS_FIELD,
+  POST_AI_ASSIST_FIELDS,
+} from '@shinefold/config/content-model/fields';
+import {
   contentType,
   field,
   readObject,
@@ -13,14 +17,17 @@ import {
   mockTextBlock,
 } from '@shinefold/config/testing/content-model/content-value';
 import { mockFindContentType } from '@shinefold/config/testing/content-model/find-content-type';
+import { unique } from 'remeda';
 
 import {
+  AI_ASSIST_FIELD,
   CONTENT_LOOKUP_RULE,
   CONTENT_RULE,
   CONTENT_TYPE_KIND,
   DOCUMENT_KIND,
   LOCALE_ISO_CODES,
   MODULE_PACK,
+  POST_PAGE_TYPE,
   RULE_LEVEL,
   RULE_MEASURE,
 } from '@shinefold/config/constants';
@@ -343,6 +350,19 @@ describe(validateContentDocument, () => {
       [CONTENT_RULE.DEFAULT_LANGUAGE_FILLED, CONTENT_RULE.MODULES_ENTITLED],
       [],
     ]);
+  });
+
+  it.each([
+    [[AI_ASSIST_FIELD.META_TITLE], []],
+    [POST_AI_ASSIST_FIELDS, []],
+    [[AI_ASSIST_FIELD.TAGS, AI_ASSIST_FIELD.TAGS], [CONTENT_RULE.UNIQUE]],
+  ])('checks a post marking %j as suggested', (suggested, codes) => {
+    const problems = validateContentDocument(
+      { _type: POST_PAGE_TYPE, [AI_SUGGESTED_FIELDS_FIELD]: suggested },
+      mockContentModelContext(),
+    ).filter(({ path }) => path[0] === AI_SUGGESTED_FIELDS_FIELD);
+
+    expect(unique(problems.map(({ code }) => code))).toEqual(codes);
   });
 
   it('refuses a document no content type describes', () => {

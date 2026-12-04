@@ -232,6 +232,112 @@
         "file": "apps/worker/src/constants/enqueue-error.ts"
       }
     ],
+    "AUTOMATIC": [
+      {
+        "ref": "AI_ASSISTANCE_MODE.AUTOMATIC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "ON_REQUEST": [
+      {
+        "ref": "AI_ASSISTANCE_MODE.ON_REQUEST",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "OFF": [
+      {
+        "ref": "AI_ASSISTANCE_MODE.OFF",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "INTRODUCTION": [
+      {
+        "ref": "AI_ASSIST_FIELD.INTRODUCTION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "META_TITLE": [
+      {
+        "ref": "AI_ASSIST_FIELD.META_TITLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "META_DESCRIPTION": [
+      {
+        "ref": "AI_ASSIST_FIELD.META_DESCRIPTION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "SOCIAL_TITLE": [
+      {
+        "ref": "AI_ASSIST_FIELD.SOCIAL_TITLE",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "SOCIAL_DESCRIPTION": [
+      {
+        "ref": "AI_ASSIST_FIELD.SOCIAL_DESCRIPTION",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
+    "TOPIC": [
+      {
+        "ref": "AI_ASSIST_FIELD.TOPIC",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_COLUMN.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "TAGS": [
+      {
+        "ref": "AI_ASSIST_FIELD.TAGS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      },
+      {
+        "ref": "TAXONOMY_KIND.TAGS",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/taxonomy.ts"
+      }
+    ],
+    "IMAGE_ALT": [
+      {
+        "ref": "AI_ASSIST_FIELD.IMAGE_ALT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/ai-assistance.ts"
+      }
+    ],
     "WARNING": [
       {
         "ref": "ALERT_TYPE.WARNING",
@@ -7956,14 +8062,6 @@
         "file": "packages/config/src/constants/taxonomy.ts"
       }
     ],
-    "TAGS": [
-      {
-        "ref": "TAXONOMY_KIND.TAGS",
-        "scope": "config",
-        "from": "@shinefold/config/constants",
-        "file": "packages/config/src/constants/taxonomy.ts"
-      }
-    ],
     "ALPHABETICAL": [
       {
         "ref": "TAXONOMY_SORT.ALPHABETICAL",
@@ -11684,20 +11782,6 @@
         "file": "apps/platform/src/constants/signup-block.ts"
       }
     ],
-    "TOPIC": [
-      {
-        "ref": "CONTENT_LIST_COLUMN.TOPIC",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      },
-      {
-        "ref": "SAMPLE_KIND.TOPIC",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
-      }
-    ],
     "USED_ON": [
       {
         "ref": "CONTENT_LIST_COLUMN.USED_ON",
@@ -13764,6 +13848,20 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "usage": [
+      {
+        "ref": "MEDIA_LIST_SEARCH_PARAM.USAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      },
+      {
+        "ref": "MODULE_LIST_SEARCH_PARAM.USAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-list",
+        "file": "apps/platform/src/constants/module-list.ts"
+      }
+    ],
     "UPLOADING": [
       {
         "ref": "MEDIA_UPLOAD_PHASE.UPLOADING",
@@ -13985,14 +14083,6 @@
     "ONE": [
       {
         "ref": "MODULE_USAGE.ONE",
-        "scope": "app:platform",
-        "from": "@platform/constants/module-list",
-        "file": "apps/platform/src/constants/module-list.ts"
-      }
-    ],
-    "usage": [
-      {
-        "ref": "MODULE_LIST_SEARCH_PARAM.USAGE",
         "scope": "app:platform",
         "from": "@platform/constants/module-list",
         "file": "apps/platform/src/constants/module-list.ts"

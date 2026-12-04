@@ -2,10 +2,9 @@
 
 import { LoadingStatus } from '@platform/components/shared/loading-status';
 import { Pagination } from '@platform/components/shared/pagination';
-import { Text } from '@platform/components/shared/text';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { MEDIA_PAGE_SIZE, MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
-import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
+import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import {
   mediaListHref,
   type TMediaListQuery,
@@ -15,6 +14,7 @@ import { useTranslations } from 'next-intl';
 
 import { MediaChoiceTiles } from './components/media-choice-tiles';
 import { MediaDropTile } from './components/media-drop-tile';
+import { MediaGridEmpty } from './components/media-grid-empty';
 import { MediaGridSkeleton } from './components/media-grid-skeleton';
 import { MediaGridToolbar } from './components/media-grid-toolbar';
 import { MediaImageTile } from './components/media-image-tile';
@@ -26,26 +26,28 @@ import { mediaGridVariants } from './media-grid-variants';
 import { useMediaGridDrop } from './use-media-grid-drop';
 import { useMediaGridNavigation } from './use-media-grid-navigation';
 
+export type TMediaGridListing = Pick<
+  TMediaLibrary,
+  'tiles' | 'total' | 'totalPages' | 'isLibraryEmpty'
+>;
+
 export type TMediaGridProps = {
-  tiles: TMediaTile[];
-  total: number;
-  totalPages: number;
+  listing: TMediaGridListing;
   listQuery: TMediaListQuery;
   upload?: TMediaGridUpload;
 } & TMediaGridMode;
 
 export const MediaGrid = ({
-  tiles,
-  total,
-  totalPages,
+  listing,
   listQuery,
   upload,
   ...mode
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
-  const { isPending, sort, onSearch, onSort, pageTarget } =
+  const { isPending, sort, usageFilter, onSearch, onSort, pageTarget } =
     useMediaGridNavigation(listQuery, mode);
   const { isDragging, dropHandlers } = useMediaGridDrop(upload?.onFiles);
+  const { tiles, total, totalPages, isLibraryEmpty } = listing;
   const { search, page, image } = listQuery;
   const { basePath = '', choice } = mode;
   const {
@@ -53,8 +55,6 @@ export const MediaGrid = ({
     dropArea,
     tiles: tilesClass,
     grid,
-    empty,
-    emptyTitle,
     footer,
   } = mediaGridVariants({ isDragging, isChoosing: Boolean(choice) });
   const inFlight =
@@ -73,21 +73,17 @@ export const MediaGrid = ({
         key={search}
         search={search}
         sort={sort}
+        usageFilter={usageFilter}
         onSearch={onSearch}
         onSort={onSort}
       />
       <LoadingStatus isLoading={isPending} label={t('updating')} />
       {total === 0 && !isPending && (
-        <div className={empty()}>
-          {search ? (
-            <Text variant="supporting">{t('noMatches', { search })}</Text>
-          ) : (
-            <>
-              <Text className={emptyTitle()}>{t('emptyTitle')}</Text>
-              <Text variant="supporting">{t('emptyDescription')}</Text>
-            </>
-          )}
-        </div>
+        <MediaGridEmpty
+          search={search}
+          usage={listQuery.usage}
+          isLibraryEmpty={isLibraryEmpty}
+        />
       )}
       <div className={dropArea()} {...dropHandlers}>
         <div className={tilesClass()}>
