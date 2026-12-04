@@ -1042,10 +1042,21 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
   between its paragraphs. Each entry names its `_type`, icon, catalogue
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
-  its new value, its summary, and its form; an insert is offered where the
-  type's description allows it and the registry holds it. Today the registry
-  holds the code block, the aside, the cookie list and the expandable
-  section. The code block
+  its new value, its summary, its form, and optionally a chooser (a dialog
+  that runs before the member is added and supplies its first values) and a
+  preview (shown on the card under its head, open or closed); an insert is
+  offered where the type's description allows it and the registry holds it.
+  Today the registry holds the image, the code block, the aside, the cookie
+  list and the expandable section. The image (`inserts/image/`, `ICONS.IMAGE`, "From Media, or upload") opens the
+  media picker first and adds nothing if it is cancelled; the chosen image
+  becomes a `BodyImage` with its asset and the image's alt text from Media.
+  Its preview is the image field (`fields/image-field/`) on the member:
+  the thumbnail at this use's focal point, "Alt text: {alt}" in
+  `Text variant="meta"`, Replace and Focal point, and the "deleted from
+  Media" note whose Remove takes the member out; Replace keeps the alt text
+  and layout. Its form is Alt text and Layout (the four `IMAGE_LAYOUT`
+  choices, named by `contentModel.bodyImage.fields.layout.options`, empty
+  meaning Inline), and its summary is the alt text or "No alt text". The code block
   (`inserts/code/`, `ICONS.CODE`, "With a language and filename") stores the
   generated `Code` shape. Its form opens on Language (the languages the
   Studio's code input offers, `CODE_LANGUAGE`, named by
@@ -1078,7 +1089,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   among image, code block, aside and cookie list — never another expandable
   section or a table). Its blocks are cards inside the section's form, moved,
   opened and removed as in the article. Its summary is its title, or
-  "Untitled section". The site renders all three as before. Where
+  "Untitled section". The site renders all five as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -1110,8 +1121,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
-  shows its summary and no actions. A member with no registry entry (image,
-  image and table today) stays a locked card naming its kind with "You can
+  shows its summary and no actions. A member with no registry entry (table
+  today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.

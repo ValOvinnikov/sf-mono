@@ -3403,6 +3403,12 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "bodyImage": {
+            "name": "Bild",
+            "hint": "Aus Medien oder hochladen",
+            "altText": "Alternativtext: {alt}",
+            "noAltText": "Kein Alternativtext"
+          },
           "code": {
             "name": "Codeblock",
             "hint": "Mit Sprache und Dateiname",
@@ -4061,7 +4067,23 @@
       }
     },
     "bodyImage": {
-      "title": "Bild"
+      "title": "Bild",
+      "fields": {
+        "alt": {
+          "label": "Alternativtext",
+          "help": "Beschreibe das Bild für Screenreader und Suchmaschinen."
+        },
+        "layout": {
+          "label": "Layout",
+          "help": "Wie das Bild im Text steht. Leer lassen, um es im Text zu zeigen.",
+          "options": {
+            "INLINE": "Im Text",
+            "FULL_BLEED": "Volle Breite",
+            "FLOAT_LEFT": "Links umflossen",
+            "FLOAT_RIGHT": "Rechts umflossen"
+          }
+        }
+      }
     },
     "code": {
       "title": "Codeblock",

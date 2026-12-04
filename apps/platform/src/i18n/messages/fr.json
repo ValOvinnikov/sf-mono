@@ -3403,6 +3403,12 @@
         "movedDown": "{kind} descendu.",
         "removed": "{kind} retiré.",
         "kinds": {
+          "bodyImage": {
+            "name": "Image",
+            "hint": "Depuis les médias, ou à téléverser",
+            "altText": "Texte alternatif : {alt}",
+            "noAltText": "Aucun texte alternatif"
+          },
           "code": {
             "name": "Bloc de code",
             "hint": "Avec un langage et un nom de fichier",
@@ -4061,7 +4067,23 @@
       }
     },
     "bodyImage": {
-      "title": "Image"
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Texte alternatif",
+          "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        },
+        "layout": {
+          "label": "Mise en page",
+          "help": "La place de l’image dans le texte. Laissez vide pour l’afficher dans le texte.",
+          "options": {
+            "INLINE": "Dans le texte",
+            "FULL_BLEED": "Pleine largeur",
+            "FLOAT_LEFT": "Flottante à gauche",
+            "FLOAT_RIGHT": "Flottante à droite"
+          }
+        }
+      }
     },
     "code": {
       "title": "Bloc de code",

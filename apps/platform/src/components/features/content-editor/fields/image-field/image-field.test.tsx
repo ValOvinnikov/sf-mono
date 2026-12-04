@@ -19,16 +19,18 @@ import {
   MOCK_MEDIA_ALT_TEXT,
   MOCK_MEDIA_FILENAME,
   mockBlobUrl,
-  mockMediaLibrary,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
-import { mockMediaUploadLimits } from '@platform/testing/media/storage';
+import {
+  mockFieldImagesResult,
+  mockMediaTileWithAltText,
+  mockPickerListing,
+} from '@platform/testing/media/picker-fixtures';
 import { toAssetReference } from '@platform/utils/reference-value/reference-value';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { LOCALE_ISO_CODES, PERSON_TYPE } from '@shinefold/config/constants';
+import { PERSON_TYPE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { upload } from '@vercel/blob/client';
-import { omit } from 'remeda';
 
 import { ImageField } from './image-field';
 
@@ -46,9 +48,7 @@ const ALT_LABEL = messages.contentModel.localizedImageWithAlt.fields.alt.label;
 const FIELD = { field: IMAGE_COPY.label };
 const PERSON_IMAGE = imageFieldOf(PERSON_TYPE);
 const IMAGE_PATH = [PERSON_IMAGE.name];
-const MOCK_TILE = mockMediaTile({
-  altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_ALT_TEXT },
-});
+const MOCK_TILE = mockMediaTileWithAltText();
 const MOCK_UPLOADED_TILE = mockMediaTile({ filename: MOCK_MEDIA_FILENAME });
 
 const MOCK_UPLOADED_URL = mockBlobUrl(MOCK_MEDIA_FILENAME);
@@ -77,11 +77,12 @@ const personWithImage = () =>
   });
 
 const answerImages = (images = [MOCK_TILE]) =>
-  vi.mocked(getFieldImagesAction).mockResolvedValue({
-    isLoaded: true,
-    askedIds: [MOCK_TILE.id, MOCK_UPLOADED_TILE.id],
-    images,
-  });
+  vi.mocked(getFieldImagesAction).mockResolvedValue(
+    mockFieldImagesResult({
+      images,
+      askedIds: [MOCK_TILE.id, MOCK_UPLOADED_TILE.id],
+    }),
+  );
 
 let user: UserEvent;
 
@@ -95,17 +96,7 @@ beforeEach(() => {
     contentDisposition: MOCK_MEDIA_FILENAME,
     etag: MOCK_MEDIA_FILENAME,
   });
-  vi.mocked(listMediaAction).mockResolvedValue({
-    isLoaded: true,
-    canUpgrade: false,
-    ...omit(
-      mockMediaLibrary({
-        tiles: [MOCK_TILE],
-        uploadLimits: mockMediaUploadLimits(),
-      }),
-      ['openImage'],
-    ),
-  });
+  vi.mocked(listMediaAction).mockResolvedValue(mockPickerListing([MOCK_TILE]));
 });
 
 describe(`<${ImageField.name}/>`, () => {
