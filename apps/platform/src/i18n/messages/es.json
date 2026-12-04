@@ -3392,6 +3392,12 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "bodyImage": {
+            "name": "Imagen",
+            "hint": "Desde Medios, o súbela",
+            "altText": "Texto alternativo: {alt}",
+            "noAltText": "Sin texto alternativo"
+          },
           "aside": {
             "name": "Nota destacada",
             "hint": "Una nota aparte del texto",
@@ -3978,7 +3984,23 @@
       }
     },
     "bodyImage": {
-      "title": "Imagen"
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
+        },
+        "layout": {
+          "label": "Disposición",
+          "help": "Cómo se coloca la imagen en el texto. Déjalo vacío para mostrarla en línea.",
+          "options": {
+            "INLINE": "En línea",
+            "FULL_BLEED": "Ancho completo",
+            "FLOAT_LEFT": "Flotante a la izquierda",
+            "FLOAT_RIGHT": "Flotante a la derecha"
+          }
+        }
+      }
     },
     "code": {
       "title": "Bloque de código"

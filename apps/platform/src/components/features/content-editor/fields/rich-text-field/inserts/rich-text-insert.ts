@@ -11,6 +11,17 @@ export type TRichTextInsertFormProps = {
   renderField: (fieldName: string) => ReactNode;
 };
 
+export type TRichTextInsertChooserProps = {
+  onChoose: (fields: Record<string, unknown>) => void;
+  onClose: () => void;
+};
+
+export type TRichTextInsertPreviewProps = {
+  member: PortableTextObject;
+  isReadOnly: boolean;
+  onChange: (member: TMaybeUndefined<Record<string, unknown>>) => void;
+};
+
 export type TRichTextInsert = {
   type: string;
   icon: TRegisteredIconName;
@@ -25,6 +36,8 @@ export type TRichTextInsert = {
     t: TInsertTranslate,
   ) => TMaybeUndefined<string>;
   Form?: ComponentType<TRichTextInsertFormProps>;
+  Chooser?: ComponentType<TRichTextInsertChooserProps>;
+  Preview?: ComponentType<TRichTextInsertPreviewProps>;
 };
 
 export const richTextInsertCopyKey = {

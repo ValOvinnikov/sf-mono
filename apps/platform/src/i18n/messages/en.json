@@ -3392,6 +3392,12 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "bodyImage": {
+            "name": "Image",
+            "hint": "From Media, or upload",
+            "altText": "Alt text: {alt}",
+            "noAltText": "No alt text"
+          },
           "aside": {
             "name": "Aside",
             "hint": "A note set apart from the text",
@@ -3978,7 +3984,23 @@
       }
     },
     "bodyImage": {
-      "title": "Image"
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Alternative text",
+          "help": "Describe the image for screen readers and search engines."
+        },
+        "layout": {
+          "label": "Layout",
+          "help": "How the image is positioned in the text. Leave it empty to show it inline.",
+          "options": {
+            "INLINE": "Inline",
+            "FULL_BLEED": "Full bleed",
+            "FLOAT_LEFT": "Float left",
+            "FLOAT_RIGHT": "Float right"
+          }
+        }
+      }
     },
     "code": {
       "title": "Code block"

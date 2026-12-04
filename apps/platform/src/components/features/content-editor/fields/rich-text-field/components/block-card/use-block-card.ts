@@ -25,6 +25,7 @@ import { useTranslations } from 'next-intl';
 import { type RefObject, useEffect, useId, useRef } from 'react';
 
 import { endOfBlockBefore } from './end-of-block-before';
+import { useMemberUpdate } from './use-member-update';
 
 type TBlockCardScope = {
   member: PortableTextObject;
@@ -50,6 +51,7 @@ export const useBlockCard = ({
     revealField,
     revealProblemsUnder,
   } = useContentDocumentForm();
+  const memberUpdate = useMemberUpdate(path, member);
   const editRef = useRef<HTMLButtonElement>(null);
   const firstFieldId = useId();
   const formId = useId();
@@ -116,8 +118,7 @@ export const useBlockCard = ({
       revealProblemsUnder(memberPath);
       if (problem) revealField(problem.path);
     },
-    update: (props: Record<string, unknown>) =>
-      editor.send({ type: 'block.set', at: path, props }),
+    ...memberUpdate,
   };
 };
 

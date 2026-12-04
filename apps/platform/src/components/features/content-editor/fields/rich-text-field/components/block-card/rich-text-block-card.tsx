@@ -31,7 +31,7 @@ export const RichTextBlockCard = ({
   const card = useBlockCard({ member: node, path, insert, cardRef });
   const { kind, summary, message, isOpen, firstFieldId, formId, memberPath } =
     card;
-  const { Form } = insert;
+  const { Form, Preview } = insert;
   const slots = richTextBlockCardVariants({
     isSelected: selected,
     hasProblem: Boolean(message),
@@ -59,6 +59,13 @@ export const RichTextBlockCard = ({
             <RichTextBlockCardActions card={card} hasForm={Boolean(Form)} />
           )}
         </div>
+        {Preview && (
+          <Preview
+            member={node}
+            isReadOnly={isReadOnly}
+            onChange={(next) => (next ? card.replace(next) : card.remove())}
+          />
+        )}
         {message && <p className={slots.message()}>{message}</p>}
         {isOpen && Form && (
           <div

@@ -3392,6 +3392,12 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "bodyImage": {
+            "name": "Afbeelding",
+            "hint": "Uit Media, of upload",
+            "altText": "Alternatieve tekst: {alt}",
+            "noAltText": "Geen alternatieve tekst"
+          },
           "aside": {
             "name": "Kader",
             "hint": "Een notitie los van de tekst",
@@ -3978,7 +3984,23 @@
       }
     },
     "bodyImage": {
-      "title": "Afbeelding"
+      "title": "Afbeelding",
+      "fields": {
+        "alt": {
+          "label": "Alternatieve tekst",
+          "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        },
+        "layout": {
+          "label": "Indeling",
+          "help": "Hoe de afbeelding in de tekst staat. Laat leeg om haar in de tekst te tonen.",
+          "options": {
+            "INLINE": "In de tekst",
+            "FULL_BLEED": "Volle breedte",
+            "FLOAT_LEFT": "Links zwevend",
+            "FLOAT_RIGHT": "Rechts zwevend"
+          }
+        }
+      }
     },
     "code": {
       "title": "Codeblok"

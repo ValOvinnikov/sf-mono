@@ -27,6 +27,7 @@ import Grid from '@platform/assets/icons/grid.svg';
 import Grip from '@platform/assets/icons/grip.svg';
 import Highlight from '@platform/assets/icons/highlight.svg';
 import House from '@platform/assets/icons/house.svg';
+import ImageIcon from '@platform/assets/icons/image.svg';
 import Info from '@platform/assets/icons/info.svg';
 import Italic from '@platform/assets/icons/italic.svg';
 import Layers from '@platform/assets/icons/layers.svg';
@@ -106,6 +107,7 @@ export const ICON_REGISTRY = {
   [ICONS.GRIP]: Grip,
   [ICONS.HIGHLIGHT]: Highlight,
   [ICONS.HOUSE]: House,
+  [ICONS.IMAGE]: ImageIcon,
   [ICONS.INFO]: Info,
   [ICONS.ITALIC]: Italic,
   [ICONS.LAYERS]: Layers,

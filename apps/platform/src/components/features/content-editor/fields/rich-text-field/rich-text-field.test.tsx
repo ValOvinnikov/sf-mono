@@ -507,7 +507,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('opens the insert list with its first option selected', () => {
         const [option] = within(listbox).getAllByRole('option');
 
-        expect(option).toHaveTextContent(insertCopy.kinds.aside.name);
+        expect(option).toHaveTextContent(insertCopy.kinds.bodyImage.name);
         expect(option).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
         expect(text).toHaveAttribute(ARIA_ATTRIBUTE.CONTROLS, listbox.id);
@@ -520,10 +520,11 @@ describe(`<${RichTextField.name}/>`, () => {
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
+        expect(status).toHaveTextContent(tInsert('matches', { count: 3 }));
       });
 
-      it('inserts the selected option in place of the / on Enter', async () => {
+      it('inserts the highlighted option in place of the / on Enter', async () => {
+        await userEvent.keyboard(USER_EVENT_KEY.ARROW_DOWN);
         await userEvent.keyboard(USER_EVENT_KEY.ENTER);
 
         await waitFor(() => {
