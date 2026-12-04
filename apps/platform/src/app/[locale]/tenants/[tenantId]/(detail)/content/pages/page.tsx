@@ -29,5 +29,6 @@ export default async function TenantContentPagesPage({
     context,
     language,
     listPath: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.PAGES),
+    trashPath: adminRoutes.tenantContent(tenantId, CONTENT_SECTION.TRASH),
   });
 }

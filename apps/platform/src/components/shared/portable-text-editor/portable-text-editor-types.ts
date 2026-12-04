@@ -1,4 +1,5 @@
 import type { TControlMode } from '@platform/constants/control-mode';
+import type { TFocusRingGround } from '@platform/constants/focus-ring';
 import type {
   AnnotationRender,
   BlockObjectRender,
@@ -26,6 +27,7 @@ type TPortableTextEditorField = {
   listbox?: TPortableTextEditorListbox;
   tokens?: readonly string[];
   placeholder?: string;
+  insetFocusRingGround?: TFocusRingGround;
 };
 
 export type TPortableTextEditorSchema = SchemaDefinition & {

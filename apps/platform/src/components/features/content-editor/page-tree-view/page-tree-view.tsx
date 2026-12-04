@@ -3,6 +3,7 @@ import { NewContentAction } from '@platform/components/features/content-editor/n
 import { AddedPages } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages';
 import { FixedPages } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages';
 import { PageTreeColumns } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-columns/page-tree-columns';
+import { PageTreeFooter } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-footer/page-tree-footer';
 import { PageTreeGroup } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-group/page-tree-group';
 import { Card } from '@platform/components/shared/card';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
@@ -10,6 +11,8 @@ import { PageStack } from '@platform/components/shared/page-stack';
 import { Text } from '@platform/components/shared/text';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
+import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
+import { countPageTreeRows } from '@platform/utils/count-page-tree-rows/count-page-tree-rows';
 import type {
   TPageTree,
   TPageTreeTarget,
@@ -21,9 +24,10 @@ import { pageTreeViewVariants } from './page-tree-view-variants';
 export type TPageTreeViewProps = {
   target: TPageTreeTarget;
   tree: TPageTree;
+  trash: TContentTrashLink;
 };
 
-export const PageTreeView = ({ target, tree }: TPageTreeViewProps) => {
+export const PageTreeView = ({ target, tree, trash }: TPageTreeViewProps) => {
   const t = useTranslations('pageTree');
   const { tenantId, listPath, isArchived } = target;
   const { site, added, legal } = tree;
@@ -53,6 +57,7 @@ export const PageTreeView = ({ target, tree }: TPageTreeViewProps) => {
         <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.LEGAL}`)}>
           <FixedPages rows={legal} target={target} />
         </PageTreeGroup>
+        <PageTreeFooter pageCount={countPageTreeRows(tree)} trash={trash} />
       </Card>
       <Text variant="hint">{t('note')}</Text>
     </PageStack>

@@ -1,10 +1,12 @@
 import { faker } from '@faker-js/faker';
 import { HTTP_STATUS, MEDIA_TYPE } from '@shinefold/config/constants';
+import { ACCOUNT_LOG } from '@web/constants/account';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_HOST,
   MOCK_TENANT_ID,
 } from '@web/testing/shared/tenant/fixtures';
+import { logger } from '@web/utils/logger/logger';
 
 import { GET } from './route';
 
@@ -110,5 +112,9 @@ describe(GET, () => {
     const response = await GET();
 
     expect(response.status).toBe(HTTP_STATUS.INTERNAL_SERVER_ERROR);
+    expect(logger.error).toHaveBeenCalledWith(ACCOUNT_LOG.EXPORT_FAILED, {
+      error: MOCK_ERROR,
+      tenantId: MOCK_TENANT_ID,
+    });
   });
 });

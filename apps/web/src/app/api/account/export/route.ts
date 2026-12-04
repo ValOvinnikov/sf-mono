@@ -1,9 +1,10 @@
+import type { TMaybeUndefined } from '@shinefold/config';
 import { HTTP_STATUS, MEDIA_TYPE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { ACCOUNT_EXPORT_FILE_NAME, ACCOUNT_LOG } from '@web/constants/account';
 import { auth } from '@web/server/auth/auth';
 import { resolveTenantId } from '@web/server/tenant/resolve-tenant/resolve-tenant';
-import { logger } from '@web/utils/logger/logger';
+import { tenantLogger } from '@web/utils/logger/logger';
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 
@@ -21,9 +22,10 @@ export async function GET(): Promise<NextResponse> {
     );
   }
 
+  let tenantId: TMaybeUndefined<string>;
   try {
     const host = (await headers()).get('host');
-    const tenantId = await resolveTenantId(host);
+    tenantId = await resolveTenantId(host);
 
     if (!tenantId) {
       return NextResponse.json(
@@ -49,7 +51,7 @@ export async function GET(): Promise<NextResponse> {
       },
     });
   } catch (error) {
-    logger.error(ACCOUNT_LOG.EXPORT_FAILED, { error });
+    tenantLogger(tenantId).error(ACCOUNT_LOG.EXPORT_FAILED, { error });
     return NextResponse.json(
       { message: 'Export failed' },
       { status: HTTP_STATUS.INTERNAL_SERVER_ERROR },
