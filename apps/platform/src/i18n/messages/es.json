@@ -3336,8 +3336,10 @@
       "labelInLanguage": "Texto alternativo · {language}",
       "hint": "Describe la imagen para quienes no pueden verla. Se copia en cada nuevo uso.",
       "notTranslated": "{language}: aún sin traducir",
-      "translated": "{language}: {text}",
-      "tooLong": "El texto alternativo tiene como máximo 250 caracteres."
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "El texto alternativo tiene como máximo 250 caracteres.",
+      "editLanguage": "Editar el texto alternativo en {language}",
+      "tooLongInLanguage": "El texto alternativo en {language} tiene como máximo 250 caracteres."
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
     "richText": {

@@ -7,7 +7,6 @@ import {
 import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
 import { FOCAL_POINT_CENTRE } from '@platform/constants/focal-point';
 import {
-  MEDIA_ALT_TEXT_MAX_LENGTH,
   MEDIA_ASSET_REFUSAL,
   MEDIA_TRASH_REFUSAL,
 } from '@platform/constants/media';
@@ -23,7 +22,9 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import {
+  MOCK_MEDIA_ALT_TEXT,
   MOCK_MEDIA_BASE_PATH,
+  MOCK_MEDIA_TOO_LONG_ALT_TEXT,
   MOCK_MEDIA_UPLOADER_NAME,
   mockMediaImageDetails,
 } from '@platform/testing/media/fixtures';
@@ -78,9 +79,7 @@ const { ARROW_RIGHT, HOME } = USER_EVENT_KEY;
 const { EN, NL } = LOCALE_ISO_CODES;
 const ENGLISH = tLanguage(EN);
 const DUTCH = tLanguage(NL);
-const MOCK_ALT_TEXT_FAKER = createMockFaker(8452);
-const MOCK_ENGLISH_ALT_TEXT = MOCK_ALT_TEXT_FAKER.lorem.sentence();
-const MOCK_DUTCH_ALT_TEXT = MOCK_ALT_TEXT_FAKER.lorem.sentence();
+const MOCK_DUTCH_ALT_TEXT = createMockFaker(8452).lorem.sentence();
 
 const setup = customRender(MediaDetailPanel, {
   tenantId: MOCK_TENANT_ID,
@@ -97,6 +96,10 @@ const thePoint = () =>
   screen.getByRole('slider', { name: tFocalPoint('label') });
 const theRetry = () =>
   screen.getByRole('button', { name: tSaveStatus('retry') });
+const theLanguage = (language: string) =>
+  screen.getByRole('button', {
+    name: tAltText('editLanguage', { language }),
+  });
 const theAltText = (language = ENGLISH) =>
   screen.getByRole('textbox', {
     name: tAltText('labelInLanguage', { language }),
@@ -344,24 +347,24 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
         input = screen.getByRole('textbox', { name: tAltText('label') });
       });
 
-      it('is plain alt text, with no other language', () => {
-        const otherLanguage = screen.queryByRole('button', {
-          name: tAltText('notTranslated', { language: DUTCH }),
+      it('is plain alt text, with no language choice', () => {
+        const languageChoice = screen.queryByRole('button', {
+          name: tAltText('editLanguage', { language: ENGLISH }),
         });
 
         expect(input).toHaveAccessibleDescription(tAltText('hint'));
-        expect(otherLanguage).not.toBeInTheDocument();
+        expect(languageChoice).not.toBeInTheDocument();
       });
 
       it('saves what was typed once the field is left, with the save status', async () => {
-        await user.type(input, MOCK_ENGLISH_ALT_TEXT);
+        await user.type(input, MOCK_MEDIA_ALT_TEXT);
         expect(updateAssetAltTextAction).not.toHaveBeenCalled();
         await user.tab();
 
         expect(updateAssetAltTextAction).toHaveBeenCalledExactlyOnceWith(
           MOCK_TENANT_ID,
           MOCK_IMAGE.id,
-          { [EN]: MOCK_ENGLISH_ALT_TEXT },
+          { [EN]: MOCK_MEDIA_ALT_TEXT },
         );
         expect(theStatus()).toHaveTextContent(
           tSaveStatus('savedChanges', { time: SAVED_AT_TIME }),
@@ -370,7 +373,7 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
 
       it('says text over the limit is too long, and does not save it', async () => {
         await user.click(input);
-        await user.paste('a'.repeat(MEDIA_ALT_TEXT_MAX_LENGTH + 1));
+        await user.paste(MOCK_MEDIA_TOO_LONG_ALT_TEXT);
         await user.tab();
         const tooLong = screen.getByText(tAltText('tooLong'));
 
@@ -380,39 +383,69 @@ describe(`<${MediaDetailPanel.name}/>`, () => {
     });
 
     describe('on a site with English and Dutch live', () => {
-      let notTranslated: HTMLElement;
+      let dutch: HTMLElement;
 
       beforeEach(() => {
         setup({
-          image: { ...MOCK_IMAGE, altText: { [EN]: MOCK_ENGLISH_ALT_TEXT } },
+          image: { ...MOCK_IMAGE, altText: { [EN]: MOCK_MEDIA_ALT_TEXT } },
           languages: [EN, NL],
         });
-        notTranslated = screen.getByRole('button', {
-          name: tAltText('notTranslated', { language: DUTCH }),
-        });
+        dutch = theLanguage(DUTCH);
       });
 
       it('shows the English text and says Dutch is not translated yet', () => {
-        expect(theAltText()).toHaveValue(MOCK_ENGLISH_ALT_TEXT);
-        expect(notTranslated).toBeVisible();
+        expect(theAltText()).toHaveValue(MOCK_MEDIA_ALT_TEXT);
+        expect(theLanguage(ENGLISH)).toBePressed();
+        expect(theLanguage(ENGLISH)).toHaveAccessibleDescription(
+          tAltText.markup('translated', {
+            language: ENGLISH,
+            text: MOCK_MEDIA_ALT_TEXT,
+            preview: (chunks: string) => chunks,
+          }),
+        );
+        expect(dutch).toHaveAccessibleDescription(
+          tAltText('notTranslated', { language: DUTCH }),
+        );
       });
 
-      it('switches to Dutch, and saves both languages once filled', async () => {
-        await user.click(notTranslated);
-        await user.type(theAltText(DUTCH), MOCK_DUTCH_ALT_TEXT);
-        await user.tab();
-        const english = screen.getByRole('button', {
-          name: tAltText('translated', {
-            language: ENGLISH,
-            text: MOCK_ENGLISH_ALT_TEXT,
-          }),
+      describe('after choosing Dutch', () => {
+        beforeEach(async () => {
+          await user.click(dutch);
         });
 
-        expect(english).toBeVisible();
-        expect(updateAssetAltTextAction).toHaveBeenCalledExactlyOnceWith(
+        it('edits Dutch, keeping focus on its choice', () => {
+          expect(theAltText(DUTCH)).toHaveValue('');
+          expect(dutch).toBePressed();
+          expect(dutch).toHaveFocus();
+        });
+
+        it('saves both languages once Dutch is filled', async () => {
+          await user.type(theAltText(DUTCH), MOCK_DUTCH_ALT_TEXT);
+          await user.tab();
+
+          expect(updateAssetAltTextAction).toHaveBeenCalledExactlyOnceWith(
+            MOCK_TENANT_ID,
+            MOCK_IMAGE.id,
+            { [EN]: MOCK_MEDIA_ALT_TEXT, [NL]: MOCK_DUTCH_ALT_TEXT },
+          );
+        });
+      });
+
+      it('saves Dutch while English is too long, and keeps naming English', async () => {
+        await user.clear(theAltText());
+        await user.paste(MOCK_MEDIA_TOO_LONG_ALT_TEXT);
+        await user.click(dutch);
+        await user.type(theAltText(DUTCH), MOCK_DUTCH_ALT_TEXT);
+        await user.tab();
+        const problem = screen.getByText(
+          tAltText('tooLongInLanguage', { language: ENGLISH }),
+        );
+
+        expect(problem).toBeVisible();
+        expect(updateAssetAltTextAction).toHaveBeenLastCalledWith(
           MOCK_TENANT_ID,
           MOCK_IMAGE.id,
-          { [EN]: MOCK_ENGLISH_ALT_TEXT, [NL]: MOCK_DUTCH_ALT_TEXT },
+          { [EN]: MOCK_MEDIA_ALT_TEXT, [NL]: MOCK_DUTCH_ALT_TEXT },
         );
       });
 

@@ -3336,8 +3336,10 @@
       "labelInLanguage": "Alt-tekst · {language}",
       "hint": "Beschrijft de afbeelding voor mensen die hem niet kunnen zien. Wordt overgenomen in elk nieuw gebruik.",
       "notTranslated": "{language}: nog niet vertaald",
-      "translated": "{language}: {text}",
-      "tooLong": "Alt-tekst is maximaal 250 tekens."
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt-tekst is maximaal 250 tekens.",
+      "editLanguage": "Alt-tekst in het {language} bewerken",
+      "tooLongInLanguage": "Alt-tekst in het {language} is maximaal 250 tekens."
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
     "richText": {

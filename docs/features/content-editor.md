@@ -924,15 +924,20 @@ grid or the panel.
   description per language, the starting text each new use of the image
   copies. A text input labelled "Alt text · {language}" (the site's default
   language first), hinted "Describes the image for people who can't see it.
-  Copied into each new use."; under it, one `XS` ghost button per other live
-  language reads "{language}: not translated yet" or "{language}: {text}" and
-  switches the input to that language. A one-language site shows "Alt text"
-  and no language line. Leaving the field saves the whole map at once through
-  the panel's save status, unless nothing changed or any language is over 250
-  characters (`MEDIA_ALT_TEXT_MAX_LENGTH`), which shows "Alt text is at most
-  250 characters." under the field. `updateAssetAltTextAction` re-checks the
-  content-editor gate, refuses an archived site, over-long text or a missing
-  image, trims each value, drops the empty ones and saves the map with
+  Copied into each new use." Under it, `AltTextLanguages` shows one `XS` ghost
+  toggle per live language (`aria-pressed` on the one being edited), named
+  "Edit {language} alt text" and reading "{language}: not translated yet" or
+  "{language}: {text}"; that preview is also its description, with the text
+  in the language's `lang`. Choosing one switches the input and keeps focus
+  on the toggle. A one-language site shows "Alt text" and no toggles. Leaving
+  the field saves every language that is within 250 characters
+  (`MEDIA_ALT_TEXT_MAX_LENGTH`) through the panel's save status, keeping a
+  longer one at its last saved text, and saves nothing when nothing changed.
+  A too-long text shows "Alt text is at most 250 characters." under the
+  field, or "{language} alt text is at most 250 characters." while another
+  language is shown. `updateAssetAltTextAction` re-checks the content-editor
+  gate, refuses an archived site, over-long text or a missing image, trims
+  each value, drops the empty ones and saves the map with
   `updateContentAssetAltText`. Nothing on the public site changes, so it
   refreshes nothing. An archived site shows the input read-only.
 - **Used on** (`media-detail-panel/components/used-on-row/`): the page loads

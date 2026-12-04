@@ -1,10 +1,10 @@
-import {
-  MEDIA_ALT_TEXT_MAX_LENGTH,
-  MEDIA_ASSET_REFUSAL,
-  MEDIA_LOG,
-} from '@platform/constants/media';
+import { MEDIA_ASSET_REFUSAL, MEDIA_LOG } from '@platform/constants/media';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
-import { mockMediaImageDetails } from '@platform/testing/media/fixtures';
+import {
+  MOCK_MEDIA_ALT_TEXT,
+  MOCK_MEDIA_TOO_LONG_ALT_TEXT,
+  mockMediaImageDetails,
+} from '@platform/testing/media/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
@@ -13,7 +13,6 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
-import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TPartialByLocale } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
@@ -37,12 +36,12 @@ const MOCK_CONTEXT = mockMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
 const { id: MOCK_ASSET_ID } = mockMediaImageDetails();
-const MOCK_ALT_TEXT = createMockFaker(8452).lorem.sentence();
 
 const { updateContentAssetAltText } = vi.mocked(queries.contentAssets);
 
-const update = (altText: TPartialByLocale<string> = { [EN]: MOCK_ALT_TEXT }) =>
-  updateAssetAltTextAction(MOCK_TENANT_ID, MOCK_ASSET_ID, altText);
+const update = (
+  altText: TPartialByLocale<string> = { [EN]: MOCK_MEDIA_ALT_TEXT },
+) => updateAssetAltTextAction(MOCK_TENANT_ID, MOCK_ASSET_ID, altText);
 
 describe(updateAssetAltTextAction, () => {
   beforeEach(() => {
@@ -52,12 +51,12 @@ describe(updateAssetAltTextAction, () => {
 
   it('saves the text, trimmed, and drops the languages left empty', async () => {
     await expect(
-      update({ [EN]: ` ${MOCK_ALT_TEXT} `, [NL]: '  ', [FR]: '' }),
+      update({ [EN]: ` ${MOCK_MEDIA_ALT_TEXT} `, [NL]: '  ', [FR]: '' }),
     ).resolves.toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
     expect(updateContentAssetAltText).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       MOCK_ASSET_ID,
-      { [EN]: MOCK_ALT_TEXT },
+      { [EN]: MOCK_MEDIA_ALT_TEXT },
     );
   });
 
@@ -98,7 +97,7 @@ describe(updateAssetAltTextAction, () => {
 
   it('refuses text over the length limit', async () => {
     await expect(
-      update({ [EN]: 'a'.repeat(MEDIA_ALT_TEXT_MAX_LENGTH + 1) }),
+      update({ [EN]: MOCK_MEDIA_TOO_LONG_ALT_TEXT }),
     ).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: MEDIA_ASSET_REFUSAL.NOT_FOUND,

@@ -1,3 +1,4 @@
+import { MEDIA_ALT_TEXT_MAX_LENGTH } from '@platform/constants/media';
 import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import type {
@@ -55,6 +56,12 @@ export const MOCK_DENIED_MEDIA_UPLOADER_CASES = [
 ];
 
 export const MOCK_MEDIA_UPLOADER_NAME = mediaFaker.person.fullName();
+
+export const MOCK_MEDIA_ALT_TEXT = mediaFaker.lorem.sentence();
+
+export const MOCK_MEDIA_TOO_LONG_ALT_TEXT = 'a'.repeat(
+  MEDIA_ALT_TEXT_MAX_LENGTH + 1,
+);
 
 export const mockMediaTile = (
   overrides: Partial<TMediaTile> = {},

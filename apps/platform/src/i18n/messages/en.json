@@ -3336,8 +3336,10 @@
       "labelInLanguage": "Alt text · {language}",
       "hint": "Describes the image for people who can't see it. Copied into each new use.",
       "notTranslated": "{language}: not translated yet",
-      "translated": "{language}: {text}",
-      "tooLong": "Alt text is at most 250 characters."
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt text is at most 250 characters.",
+      "editLanguage": "Edit {language} alt text",
+      "tooLongInLanguage": "{language} alt text is at most 250 characters."
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
     "richText": {

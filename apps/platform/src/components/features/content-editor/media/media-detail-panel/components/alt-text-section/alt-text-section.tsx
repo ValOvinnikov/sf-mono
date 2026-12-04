@@ -1,23 +1,20 @@
 'use client';
 
 import { useAssetAutosaveContext } from '@platform/components/features/content-editor/media/media-detail-panel/asset-autosave-provider';
-import { Button } from '@platform/components/shared/button';
 import { FormField } from '@platform/components/shared/form-field';
 import { TextInput } from '@platform/components/shared/text-input';
-import { BUTTON_VARIANT } from '@platform/constants/button';
 import {
   MEDIA_ALT_TEXT_MAX_LENGTH,
   MEDIA_ASSET_CHANGE,
 } from '@platform/constants/media';
-import { SIZE } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TPartialByLocale } from '@shinefold/config/types';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
-import { isShallowEqual, values } from 'remeda';
+import { isShallowEqual, pickBy } from 'remeda';
 
-import { altTextSectionVariants } from './alt-text-section-variants';
+import { AltTextLanguages } from './components/alt-text-languages';
 
 export type TAltTextSectionProps = {
   altText: TPartialByLocale<string>;
@@ -40,18 +37,28 @@ export const AltTextSection = ({
   const [texts, setTexts] = useState(altText);
   const [language, setLanguage] = useState(defaultLanguage);
   const sentRef = useRef(altText);
-  const { languages: languagesSlot } = altTextSectionVariants();
   const isMultilingual = hasArrayGotMultipleItems(languages);
   const text = texts[language] ?? '';
+  const tooLongElsewhere = languages.find(
+    (other) => other !== language && isTooLong(texts[other]),
+  );
 
-  const leave = () => {
-    if (isReadOnly || isShallowEqual(texts, sentRef.current)) return;
-    if (values(texts).some((value) => isTooLong(value))) return;
-    sentRef.current = texts;
-    saveChange(MEDIA_ASSET_CHANGE.ALT_TEXT, texts);
+  const describeProblem = () => {
+    if (isTooLong(text)) return t('tooLong');
+    if (!tooLongElsewhere) return undefined;
+    return t('tooLongInLanguage', { language: tLanguage(tooLongElsewhere) });
   };
 
-  const otherLanguages = languages.filter((other) => other !== language);
+  const leave = () => {
+    if (isReadOnly) return;
+    const next = {
+      ...sentRef.current,
+      ...pickBy(texts, (value) => !isTooLong(value)),
+    };
+    if (isShallowEqual(next, sentRef.current)) return;
+    sentRef.current = next;
+    saveChange(MEDIA_ASSET_CHANGE.ALT_TEXT, next);
+  };
 
   return (
     <div onBlur={leave}>
@@ -62,28 +69,15 @@ export const AltTextSection = ({
             : t('label')
         }
         hint={t('hint')}
-        error={isTooLong(text) ? t('tooLong') : undefined}
+        error={describeProblem()}
         footer={
           isMultilingual && (
-            <div className={languagesSlot()}>
-              {otherLanguages.map((other) => {
-                const otherText = texts[other];
-                const name = tLanguage(other);
-
-                return (
-                  <Button
-                    key={other}
-                    variant={BUTTON_VARIANT.GHOST}
-                    size={SIZE.XS}
-                    onClick={() => setLanguage(other)}
-                  >
-                    {otherText
-                      ? t('translated', { language: name, text: otherText })
-                      : t('notTranslated', { language: name })}
-                  </Button>
-                );
-              })}
-            </div>
+            <AltTextLanguages
+              languages={languages}
+              texts={texts}
+              selected={language}
+              onSelect={setLanguage}
+            />
           )
         }
       >
