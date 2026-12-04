@@ -3,7 +3,7 @@ import {
   MOCK_MEDIA_BLOB_URL,
   mockBlobUrl,
 } from '@platform/testing/media/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { HeadBlobResult } from '@vercel/blob';
 
 const blobHeadFaker = createMockFaker(8799);

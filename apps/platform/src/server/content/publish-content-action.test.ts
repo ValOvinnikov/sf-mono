@@ -15,7 +15,6 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -28,6 +27,7 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type {
   TContentDocument,
   TMaybeUndefined,

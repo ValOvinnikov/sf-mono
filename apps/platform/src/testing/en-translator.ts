@@ -18,3 +18,10 @@ const createLooseTranslator = createTranslator as unknown as (config: {
 
 export const makeEnTranslator = (namespace?: string): TEnTranslator =>
   createLooseTranslator({ locale: LOCALE_ISO_CODES.EN, messages, namespace });
+
+export const makeEnMarkupLine = (namespace: keyof typeof messages) => {
+  const t = makeEnTranslator(namespace);
+
+  return (key: string, values: Record<string, string | number> = {}) =>
+    t.markup(key, { ...values, strong: (chunks: string) => chunks });
+};

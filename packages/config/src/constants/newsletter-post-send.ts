@@ -19,6 +19,11 @@ export const NEWSLETTER_SEND_STATUS = {
 
 export type TNewsletterSendStatus = TValueOf<typeof NEWSLETTER_SEND_STATUS>;
 
+export const SEND_STATUS_REFRESH_MS = 10_000;
+
+// Six reads, a minute in all, cover the publish taking the post's claim.
+export const CLAIM_CHECKS_AFTER_PUBLISH = 6;
+
 export const NEWSLETTER_SEND_NOW_REFUSAL = {
   NOT_ELIGIBLE: 'NOT_ELIGIBLE',
   NEWSLETTER_OFF: NEWSLETTER_SKIP_REASON.NEWSLETTER_OFF,

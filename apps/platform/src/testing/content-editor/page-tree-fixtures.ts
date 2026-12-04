@@ -1,12 +1,12 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type {
   TPageTreeRow,
   TPageTreeTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
 
 const pageTreeFaker = createMockFaker(8479);

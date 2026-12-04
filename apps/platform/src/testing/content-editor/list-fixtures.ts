@@ -12,7 +12,6 @@ import {
   MOCK_LINK_TITLE,
   MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import type {
@@ -23,6 +22,7 @@ import type { TContentListRow } from '@platform/utils/content-list-row/content-l
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows/list-content-document-rows';
 
 const contentListFaker = createMockFaker(8414);

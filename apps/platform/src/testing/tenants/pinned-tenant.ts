@@ -1,8 +1,8 @@
-import { createMockFaker } from '@platform/testing/mock-faker';
 import {
   toPinnedTenant,
   type TPinnedTenant,
 } from '@platform/utils/pinned-tenants/pinned-tenants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import {
   mockOtherTenantsPageRow,

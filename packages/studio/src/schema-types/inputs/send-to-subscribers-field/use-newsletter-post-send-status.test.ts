@@ -3,23 +3,21 @@
  */
 import { faker } from '@faker-js/faker';
 import {
+  CLAIM_CHECKS_AFTER_PUBLISH,
   NEWSLETTER_SEND_STATUS,
   routes,
+  SEND_STATUS_REFRESH_MS,
   type TNewsletterPostSendStatus,
 } from '@shinefold/config';
-import { MOCK_FETCH_ERROR } from '@shinefold/studio/testing/mock-fetch-error';
 import {
   MOCK_RECIPIENTS,
   MOCK_SEND_DATE,
   mockNewsletterPostSendStatus,
-} from '@shinefold/studio/testing/newsletter-post-send-status';
+} from '@shinefold/config/testing/newsletter-post-send-status';
+import { MOCK_FETCH_ERROR } from '@shinefold/studio/testing/mock-fetch-error';
 import { act, renderHook, waitFor } from '@testing-library/react';
 
-import {
-  CLAIM_CHECKS_AFTER_PUBLISH,
-  SEND_STATUS_REFRESH_MS,
-  useNewsletterPostSendStatus,
-} from './use-newsletter-post-send-status';
+import { useNewsletterPostSendStatus } from './use-newsletter-post-send-status';
 
 faker.seed(7711);
 

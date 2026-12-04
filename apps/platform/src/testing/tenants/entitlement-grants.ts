@@ -1,12 +1,12 @@
 import { faker } from '@faker-js/faker';
 import { GRANT_STATUS } from '@platform/constants/entitlement-grant';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import type {
   TGrantAccess,
   TGrantTarget,
 } from '@platform/utils/grant-target/grant-target';
 import type { TGrantRow } from '@platform/utils/to-grant-rows/to-grant-rows';
 import { TENANT_PLAN, type TTenantPlan } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TListedEntitlementGrant } from '@shinefold/db/queries/tenant-entitlement-grants';
 import type { TTenantEntitlementGrant } from '@shinefold/db/schema/tenant-entitlement-grants';
 import { mockEntitlementGrant } from '@shinefold/db/testing/tenant-entitlement-grants/mock-entitlement-grant';

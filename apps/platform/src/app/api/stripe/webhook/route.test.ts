@@ -9,9 +9,9 @@ import {
 } from '@platform/testing/billing/fixtures';
 import { mockStripeEvent } from '@platform/testing/billing/stripe-subscription';
 import { mockedStripeEnv } from '@platform/testing/env/mocked-stripe-env';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { logger } from '@platform/utils/logger/logger';
 import { HTTP_METHOD, HTTP_STATUS } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { MOCK_STRIPE_EVENT_ID } from '@shinefold/db/testing/tenants/billing';
 import Stripe from 'stripe';
 

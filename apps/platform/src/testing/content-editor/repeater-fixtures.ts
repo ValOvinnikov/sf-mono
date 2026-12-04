@@ -2,9 +2,9 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLocalizedString,
 } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { PRICE_PERIOD } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 
 const repeaterFaker = createMockFaker(8486);

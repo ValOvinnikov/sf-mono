@@ -1,6 +1,6 @@
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import { MOCK_PERSON_NAME } from '@platform/testing/content-editor/fixtures';
-import { createMockFaker } from '@platform/testing/mock-faker';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 const authorFaker = createMockFaker(8624);
 

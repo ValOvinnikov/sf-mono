@@ -12,10 +12,10 @@ import {
   mockReadyDraftPreview,
 } from '@platform/testing/draft-preview/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { createMockFaker } from '@platform/testing/mock-faker';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 import { COLOR_MODE, type TColorMode } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentPreviewPane } from './content-preview-pane';

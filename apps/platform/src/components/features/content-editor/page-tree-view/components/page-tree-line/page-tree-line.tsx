@@ -1,10 +1,10 @@
+import { ContentLanguageLink } from '@platform/components/features/content-editor/content-language-link';
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { Icon } from '@platform/components/shared/icon';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { Text } from '@platform/components/shared/text';
-import { TextLink } from '@platform/components/shared/text-link';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
@@ -49,7 +49,7 @@ export const PageTreeLine = ({
         <span className={classes.leading()}>{leading}</span>
         <span className={classes.body()}>
           <span className={classes.heading()}>
-            <TextLink href={href}>{title}</TextLink>
+            <ContentLanguageLink href={href}>{title}</ContentLanguageLink>
             <SampleBadge documentId={id} />
             {isGuide && (
               <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>

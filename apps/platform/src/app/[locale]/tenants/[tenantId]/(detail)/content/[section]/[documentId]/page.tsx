@@ -2,6 +2,7 @@ import { ContentEditorPage } from '@platform/components/features/content-editor/
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { pageMetadata } from '@platform/server/page-metadata/page-metadata';
 import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import type { TContentLanguageSearchParams } from '@platform/utils/content-language-param/content-language-param';
 import {
   contentListHref,
   parseContentListQuery,
@@ -13,7 +14,9 @@ import { notFound } from 'next/navigation';
 
 type TProps = {
   params: Promise<{ tenantId: string; section: string; documentId: string }>;
-  searchParams: Promise<TContentListSearchParams>;
+  searchParams: Promise<
+    TContentListSearchParams & TContentLanguageSearchParams
+  >;
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +31,7 @@ export default async function TenantContentDocumentPage({
     params,
     searchParams,
   ]);
-  const { tenant } = await requireContentEditor(tenantId);
+  const context = await requireContentEditor(tenantId);
 
   if (!isContentDocumentSection(section)) {
     notFound();
@@ -37,11 +40,12 @@ export default async function TenantContentDocumentPage({
   const listPath = adminRoutes.tenantContent(tenantId, section);
 
   return ContentEditorPage({
-    tenant,
+    context,
     section,
     documentId,
     listPath,
     listHref: contentListHref(listPath, parseContentListQuery(search)),
+    language: search.language,
     previewHref: adminRoutes.tenantDraftPreview(tenantId, documentId),
   });
 }

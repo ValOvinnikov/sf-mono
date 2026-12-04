@@ -10818,6 +10818,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.post_send_status_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SEND_STATUS_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.post_send_now_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SEND_NOW_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -10956,6 +10972,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-export",
         "file": "apps/platform/src/constants/content-export.ts"
+      }
+    ],
+    "language": [
+      {
+        "ref": "CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
     "page": [
