@@ -3,6 +3,7 @@ import { resolveContentPreviewAction } from '@platform/server/content/resolve-co
 import {
   mockInPlaceActions,
   mockLandingPageDocument,
+  mockModulePickerActions,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen } from '@platform/testing/custom-render';
@@ -39,6 +40,7 @@ const setup = async () => {
       moduleUses={{}}
       siteColorMode={COLOR_MODE.READER}
       inPlaceActions={mockInPlaceActions()}
+      pickerActions={mockModulePickerActions()}
     />,
     { document: mockLandingPageDocument({ title: MOCK_PAGE_TITLE }) },
   );

@@ -5,6 +5,7 @@ import {
   SEGMENTED_RADIO_LAYOUT,
   type TSegmentedRadioLayout,
 } from '@platform/constants/segmented-control';
+import { useLockedArrowFocus } from '@platform/utils/use-locked-arrow-focus/use-locked-arrow-focus';
 import { useTrackScroll } from '@platform/utils/use-track-scroll/use-track-scroll';
 import type {
   TControlLock,
@@ -24,7 +25,6 @@ import {
   TrackFades,
 } from './components/track-fades/track-fades';
 import { segmentedRadioGroupVariants } from './segmented-radio-group-variants';
-import { useLockedArrowFocus } from './use-locked-arrow-focus';
 import { useSelectedDescription } from './use-selected-description';
 
 type TSegmentedRadioGroupProps<TValue extends string> = IWithClassName & {
@@ -57,8 +57,13 @@ export const SegmentedRadioGroup = <TValue extends string>({
       selectedIndex,
       fadeWidth: SEGMENTED_FADE_WIDTH_PX,
     });
+  const lockedIndices = new Set(
+    options.flatMap(({ lockReason }, index) => (lockReason ? [index] : [])),
+  );
   const { setOptionRef, onKeyDown } = useLockedArrowFocus(isInactive, {
+    optionCount: options.length,
     hasVerticalArrows: true,
+    lockedIndices,
   });
   const { descriptionId, description, groupDescribedBy } =
     useSelectedDescription(options, value, describedBy);
@@ -76,13 +81,18 @@ export const SegmentedRadioGroup = <TValue extends string>({
       <RadioGroup
         ref={trackRef}
         value={value}
-        onValueChange={(nextValue: TValue) => onChange(nextValue)}
+        onValueChange={(nextValue: TValue) => {
+          const isLockedValue = options.some(
+            (option) => option.value === nextValue && option.lockReason,
+          );
+          if (!isLockedValue) onChange(nextValue);
+        }}
         readOnly={isInactive}
         aria-label={ariaLabel}
         aria-labelledby={labelledBy}
         aria-describedby={isTiles ? groupDescribedBy : describedBy}
         onScroll={onScroll}
-        onKeyDown={onKeyDown}
+        onKeyDownCapture={onKeyDown}
         className={track()}
       >
         {options.map((option, index) => (

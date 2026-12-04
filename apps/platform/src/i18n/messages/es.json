@@ -1966,7 +1966,9 @@
     "editTab": "Editar",
     "previewTab": "Vista previa",
     "postTab": "Entrada",
-    "detailsTab": "Detalles"
+    "detailsTab": "Detalles",
+    "moduleTab": "Módulo nuevo",
+    "libraryTab": "De la biblioteca"
   },
   "languageNames": {
     "EN": "Inglés",
@@ -3636,7 +3638,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Usada en {count, plural, one {# página} other {# páginas}}",
-    "remove": "Quitar de la página"
+    "remove": "Quitar de la página",
+    "add": "Añadir sección"
+  },
+  "modulePicker": {
+    "title": "Añadir una sección",
+    "close": "Cerrar",
+    "source": "De dónde viene la sección",
+    "libraryTab": "De la biblioteca · {count}",
+    "kind": {
+      "HEROES": "Portadas",
+      "EXPLAINERS": "Explicaciones",
+      "PROOF": "Pruebas",
+      "CONVERSION": "Conversión",
+      "POSTS": "Entradas"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "En el plan Growth",
+    "onStarterPlan": "En el plan Starter",
+    "featureOff": "Activa {feature} en Funciones",
+    "seeGrowth": "Mira lo que añade Growth",
+    "cancel": "Cancelar",
+    "add": "Añadir {name}",
+    "addSection": "Añadir sección",
+    "adding": "Añadiendo…",
+    "moduleTitle": "{type} para {page}",
+    "alreadyOnPage": "Ya está en esta página.",
+    "notUsed": "Sin usar",
+    "libraryEmpty": "Todavía no hay módulos para añadir.",
+    "noMatches": "Ningún módulo coincide con «{search}».",
+    "searchLabel": "Buscar módulos",
+    "libraryLabel": "Módulos de tu biblioteca",
+    "libraryLoading": "Cargando tus módulos…",
+    "libraryFailed": "No se pudieron cargar tus módulos. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "addFailed": "No se pudo añadir la sección. Inténtalo de nuevo.",
+    "refusal": {
+      "NOT_FOUND": "Esta sección no se puede añadir aquí. Recarga la página.",
+      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
+      "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
