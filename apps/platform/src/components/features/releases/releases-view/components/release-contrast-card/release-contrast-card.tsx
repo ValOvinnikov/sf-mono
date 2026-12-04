@@ -70,8 +70,7 @@ export const ReleaseContrastCard = ({
           {status === CONTRAST_STATUS.FAILED && (
             <LinkButton
               href={adminRoutes.findings()}
-              variant={BUTTON_VARIANT.SECONDARY}
-              size={SIZE.SM}
+              buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
             >
               {t('viewFinding')}
             </LinkButton>

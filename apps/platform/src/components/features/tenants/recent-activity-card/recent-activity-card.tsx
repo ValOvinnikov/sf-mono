@@ -31,8 +31,8 @@ export const RecentActivityCard = ({
             {hasArrayGotItems(events) && (
               <LinkButton
                 href={viewAllHref}
-                variant={BUTTON_VARIANT.GHOST}
-                size={SIZE.SM}
+                buttonStyle={{ variant: BUTTON_VARIANT.GHOST, size: SIZE.SM }}
+
                 hasArrow={true}
               >
                 {t('viewAllActivityLink')}

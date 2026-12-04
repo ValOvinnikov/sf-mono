@@ -27,6 +27,7 @@ export type TContentEditorSite = {
   address: string;
   currency: TMaybeUndefined<TCurrency>;
   pageAddresses?: Record<string, string>;
+  hiddenFieldNames?: readonly string[];
 };
 
 export type TContentDocumentSetup = {

@@ -1,3 +1,4 @@
+import { POST_TAKEAWAYS_SUMMARY_FIELD } from '@shinefold/config/content-model/fields/post-takeaways-field';
 import {
   contentType,
   field,
@@ -26,7 +27,7 @@ export const postTakeawaysType = contentType({
   name: 'postTakeaways',
   kind: CONTENT_TYPE_KIND.OBJECT,
   fields: [
-    field.richText('summary', {
+    field.richText(POST_TAKEAWAYS_SUMMARY_FIELD, {
       of: summaryTextShape,
       rules: [
         rule.required(),

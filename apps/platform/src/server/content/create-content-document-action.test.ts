@@ -4,6 +4,7 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { arrangeNewDocumentSave } from '@platform/testing/content-editor/arrange-new-document-save';
 import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import { mockHomePageDocument } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
@@ -43,7 +44,7 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult } from '@shinefold/utils';
 
 import { createContentDocumentAction } from './create-content-document-action';
 
@@ -85,11 +86,7 @@ const create = (
 
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
-    vi.spyOn(crypto, 'randomUUID').mockReturnValue(
-      MOCK_NEW_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
-    );
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    saveDraft.mockResolvedValue(okResult({ revision: 1 }));
+    arrangeNewDocumentSave(CONTEXT);
   });
 
   it('saves a draft with the type’s defaults and a new id, and returns the id', async () => {

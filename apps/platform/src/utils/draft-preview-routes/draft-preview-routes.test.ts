@@ -3,6 +3,7 @@ import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockContentListQuery } from '@platform/testing/content-editor/list-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { contentListHref } from '@platform/utils/content-list-query/content-list-query';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
@@ -19,6 +20,15 @@ describe(isFramingRoute.name, () => {
     adminRoutes.tenantContentDocument(
       MOCK_TENANT_ID,
       CONTENT_SECTION.PAGES,
+      MOCK_CONTENT_DOCUMENT_ID,
+    ),
+    guideHref(
+      adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
+      MOCK_CONTENT_DOCUMENT_ID,
+      MOCK_CONTENT_DOCUMENT_ID,
+    ),
+    guideHref(
+      adminRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.PAGES),
       MOCK_CONTENT_DOCUMENT_ID,
     ),
     contentListHref(
