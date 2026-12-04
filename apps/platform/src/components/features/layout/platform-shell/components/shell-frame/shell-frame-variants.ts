@@ -7,13 +7,16 @@ export const shellFrameVariants = tv({
       'flex min-h-dvh flex-col bg-platform-bg text-platform-text md:flex-row',
       '[html:has(&)]:scroll-pt-platform-topbar',
     ],
-    main: ['flex min-h-0 min-w-0 flex-1 flex-col overflow-x-clip'],
+    main: [
+      'flex min-h-0 min-w-0 flex-1 flex-col overflow-x-clip',
+      'viewport-pinned:sticky viewport-pinned:top-0 viewport-pinned:h-dvh viewport-pinned:self-start viewport-pinned:overflow-hidden',
+    ],
     // Spacing sits on the children, so a streamed notice that renders nothing leaves no gap.
     noticeSlot: [
       'w-full max-w-[1180px] px-4 md:px-platform-content',
       '*:my-4 md:*:mt-platform-content',
     ],
-    content: ['flex-1 outline-none'],
+    content: ['flex-1 outline-none viewport-pinned:min-h-0'],
   },
   variants: {
     // Never cap or clip `root` (the document must scroll to keep `Sidebar` reachable); full-bleed pins `main` to the viewport instead.

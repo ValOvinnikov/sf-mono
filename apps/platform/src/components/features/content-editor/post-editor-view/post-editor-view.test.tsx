@@ -35,6 +35,7 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
+import { stubLgUpWindow } from '@platform/testing/match-media';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { STARTER_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
@@ -342,6 +343,28 @@ describe(`<${PostEditorView.name}/>`, () => {
 
       expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
       await waitForExpect(() => expect(topic).toHaveFocus());
+    });
+  });
+
+  describe('choosing the Topic problem on a wide screen', () => {
+    const scrollIntoView = () => vi.mocked(Element.prototype.scrollIntoView);
+
+    beforeEach(async () => {
+      stubLgUpWindow();
+      vi.spyOn(Element.prototype, 'scrollIntoView');
+      await chooseProblem(user, POST_FIELD.TOPIC, POST_FIELDS.topic.label);
+    });
+
+    it('scrolls the details column to Topic and puts the cursor in it', async () => {
+      const details = screen.getByRole('region', {
+        name: messages.viewTabs.detailsTab,
+      });
+      const topic = within(details).getByRole('combobox', {
+        name: POST_FIELDS.topic.label,
+      });
+
+      await waitForExpect(() => expect(topic).toHaveFocus());
+      expect(scrollIntoView().mock.contexts.at(-1)).toContainElement(topic);
     });
   });
 
