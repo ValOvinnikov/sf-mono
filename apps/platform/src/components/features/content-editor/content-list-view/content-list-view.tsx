@@ -1,8 +1,10 @@
 import { ContentListHeader } from '@platform/components/features/content-editor/content-list-header';
 import { ContentListTable } from '@platform/components/features/content-editor/content-list-view/components/content-list-table/content-list-table';
 import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
+import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -33,6 +35,7 @@ export const ContentListView = ({
   moreHref,
 }: TContentListViewProps) => {
   const t = useTranslations('navSections');
+  const [sectionType] = CONTENT_SECTION_EDITORS[target.section].types;
 
   return (
     <PageStack>
@@ -43,6 +46,7 @@ export const ContentListView = ({
           <NewContentAction target={target} authorPrompt={authorPrompt} />
         }
       />
+      <OwnerOnlyNotice type={sectionType} />
       <ContentListTable
         target={target}
         query={query}

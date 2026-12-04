@@ -10,6 +10,7 @@ import {
   RICH_TEXT_LINK_HEALTH,
   RICH_TEXT_LINK_TARGET,
 } from '@platform/constants/rich-text-link';
+import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { ALERT_TYPE } from '@shinefold/config';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
@@ -102,6 +103,7 @@ export const RichTextLinkDialog = ({
             value={target}
             onChange={setTarget}
             aria={{ label: t('linkTo') }}
+            layout={SEGMENTED_LAYOUT.STRIP}
           />
           <RichTextLinkPanel tenantId={tenantId} form={form} />
           {canLinkCookieSettings && (

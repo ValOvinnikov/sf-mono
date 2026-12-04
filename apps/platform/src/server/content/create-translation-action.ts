@@ -20,6 +20,7 @@ import {
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
+import { isAtContentCeiling } from './is-at-content-ceiling';
 import { isTranslatedPageType } from './load-page-translations';
 import { offeredContentLanguages } from './resolve-content-language-state';
 
@@ -59,6 +60,9 @@ export const createTranslationAction = async (
   }
   if (!canTakeContentAction(viewer, type, CONTENT_ACTION.CREATE)) {
     return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY);
+  }
+  if (await isAtContentCeiling(tenant.id, type)) {
+    return refusedNewDocument(CONTENT_DOCUMENT_REFUSAL.AT_CEILING);
   }
 
   const id = crypto.randomUUID();

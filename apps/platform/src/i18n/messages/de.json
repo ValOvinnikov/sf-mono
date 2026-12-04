@@ -3364,6 +3364,17 @@
       "languages": "Sprache des Alt-Texts"
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
+    "ownerOnly": {
+      "notice": "Nur die Inhaberin oder der Inhaber der Website kann {section} ändern.",
+      "pageNote": "Nur die Inhaberin oder der Inhaber der Website kann Seiten löschen oder ihre Veröffentlichung aufheben.",
+      "sections": {
+        "TEMPLATES": "Vorlagen",
+        "NAVIGATION": "das Menü",
+        "FOOTER": "den Footer",
+        "REDIRECTS": "Weiterleitungen",
+        "SITE_DETAILS": "die Website-Details"
+      }
+    },
     "richText": {
       "link": {
         "link": "Link",
@@ -3567,7 +3578,8 @@
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
       "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
       "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden.",
-      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun."
+      "OWNER_ONLY": "Nur der Inhaber der Website kann das tun.",
+      "AT_CEILING": "Diese Website enthält so viele Seiten und Beiträge, wie sie kann. Lösche einige, um Platz zu schaffen, oder wende dich an den Support."
     },
     "kinds": {
       "block_faq": "FAQ-Eintrag",

@@ -18,6 +18,7 @@ import {
   mockPostDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_CONTENT_AT_CEILING_RESULT,
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_CONTENT_OWNER_ONLY_RESULT,
   MOCK_CONTENT_PERMANENT_RESULT,
@@ -54,10 +55,12 @@ import { queries } from '@shinefold/db';
 import { errorResult } from '@shinefold/utils';
 
 import { createContentDocumentAction } from './create-content-document-action';
+import { isAtContentCeiling } from './is-at-content-ceiling';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./is-at-content-ceiling');
 vi.mock('./kind-template');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -284,6 +287,39 @@ describe(createContentDocumentAction, () => {
       expect(saveDraft).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    { member: 'the owner', context: mockMembershipContext(CONTEXT.tenant) },
+    { member: 'an editor', context: CONTEXT },
+    {
+      member: 'an operator',
+      context: mockOperatorMembershipContext(CONTEXT.tenant),
+    },
+  ])(
+    'refuses $member a new post at the content ceiling',
+    async ({ context }) => {
+      vi.mocked(requireContentEditor).mockResolvedValueOnce(context);
+      vi.mocked(isAtContentCeiling).mockResolvedValueOnce(true);
+
+      await expect(
+        create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE),
+      ).resolves.toEqual(MOCK_CONTENT_AT_CEILING_RESULT);
+      expect(isAtContentCeiling).toHaveBeenCalledExactlyOnceWith(
+        CONTEXT.tenant.id,
+        POST_PAGE_TYPE,
+      );
+      expect(saveDraft).not.toHaveBeenCalled();
+    },
+  );
+
+  it('refuses a post kept as a copy at the content ceiling', async () => {
+    vi.mocked(isAtContentCeiling).mockResolvedValueOnce(true);
+
+    await expect(
+      create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE, mockPostDocument()),
+    ).resolves.toEqual(MOCK_CONTENT_AT_CEILING_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
 
   it('refuses on an archived site', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(

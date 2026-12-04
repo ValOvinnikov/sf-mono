@@ -324,6 +324,24 @@ rest of epic #8390.
 - The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
   with the worker's sweep below.
 
+### The content ceiling
+
+- A site holds at most `CONTENT_CEILING` (`@shinefold/config`) pages and
+  posts, live or draft, outside the trash, on every plan; the number is never
+  shown. New page, New post, Duplicate, "Keep mine as a copy" and "Create
+  {language} version" count them (`isAtContentCeiling`,
+  `server/content/is-at-content-ceiling.ts`, over the db
+  `countPagesAndPosts`) and, at or past the ceiling, refuse with `REFUSED`
+  `AT_CEILING` for every role, writing nothing. The toast is
+  `contentList.refusal.AT_CEILING`: "This site holds as many pages and posts
+  as it can. Delete some to make room, or contact support." Moving a page or
+  post to the trash makes room again.
+- Only a page or post type is counted; a topic, module, link or any other type
+  is never refused. Adding sub-pages and creating a guide are not checked.
+- The count and the write are separate statements, so two creates at once can
+  pass the ceiling by one: it is a soft ceiling. One count query runs per
+  create of a page or post.
+
 ### A document in use
 
 Delete and Unpublish are refused, before anything is written, while another
@@ -590,11 +608,18 @@ and Publish as the standard view, laid out in two columns.
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
   rest, the field border on hover and the focus ring on focus. An empty
-  `sections-card/` sits under it. From `lg` the card stretches to the
-  column's full height — at least to the bottom of the viewport, since the
-  shell's content column is a flex column the page fills — and the body
-  editor grows with it.
-- From `lg` a side panel of cards sits beside it, each placing fields with
+  `sections-card/` sits under it.
+- From `lg`, on a viewport at least 42rem tall, the editor fills the viewport
+  under the topbar and the page does not scroll: the columns carry
+  `data-viewport-pinned`, and the shell's `viewport-pinned` variant
+  (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
+  The header, the writing card and the actions stay put. In the card Title
+  and Introduction stay in place and the body editor takes the rest of the
+  height; a longer body scrolls inside its box under its toolbar (a long-form
+  `PortableTextEditor` scrolls its editable area). Shorter than 42rem the body
+  would show fewer than six lines, so the page scrolls as a whole instead.
+- From `lg` a side panel of cards sits beside it, a keyboard-focusable
+  region named "Details" that scrolls on its own, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
   Organise (author, topic, tags, cover image), the Summary card, the
@@ -660,7 +685,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
-  card and focuses it (`POST_SIDE_PANEL_FIELDS`).
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`). From `lg` the same choice
+  scrolls the Details column to the field and focuses it; the page itself
+  stays where it is.
 - `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
   Email keep the default Edit and Preview.
 
@@ -1756,6 +1783,18 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   they write, and refuse with `REFUSED` `OWNER_ONLY` before any other read or
   write; create and duplicate show "Only the site owner can do this." Restore,
   the reference candidates and every read ask nothing more.
+- The screens ask the same function: the list, page tree and editor pages put
+  the viewer's `canManage` in `ContentViewerProvider`, and `viewOnlySectionOf`
+  names the owner-only section an Editor is looking at. On that section's list
+  (Redirects) an Editor gets no New and no row menu, and on its document (a
+  redirect, Site details) every control in its read-only look, with no Publish,
+  phone publish bar, More actions, save status or "Add section", and no
+  autosave. Templates, Navigation, Footer and the template page have no editor
+  screen yet; they follow on the same provider. Both carry an info `Alert` under
+  the header: "Only the site owner can change {section}." On a page's editor
+  and in the page tree's row menu an Editor gets no Delete or Unpublish, and
+  More actions ends with "Only the site owner can delete or unpublish pages."
+  Posts, the sidebar, More and Trash are unchanged for an Editor.
 - The sidebar shows More only to a viewer the guard admits
   (`canEditContent`), so a reader never sees a link that 404s.
 - `requireDashboardContentEditor()` checks the dashboard's already resolved
@@ -1833,7 +1872,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 Co-located tests cover the guard, the sidebar and breadcrumb entries, the More
 view, both content layouts and More pages, the list routes, view, query,
 filtering and New/Duplicate/Delete actions, the trash actions, view and days-left count, the page tree's build, placement rules,
-view and reorder, move and sub-page actions, the template on create, the editor routes and view, the page editor's
+view and reorder, move and sub-page actions, what an Editor sees on owner-only content and pages, the template on create, the editor routes and view, the page editor's
 cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and
