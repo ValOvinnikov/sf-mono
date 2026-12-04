@@ -5,6 +5,11 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
+  mockPublishContent,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
+import { ENGLISH_SWITCHER } from '@platform/testing/content-editor/content-language-fixtures';
+import {
   mockChangedElsewhere,
   mockContentEditorDocument,
   mockContentEditorViewProps,
@@ -15,8 +20,6 @@ import {
   MOCK_POST_ADDRESS,
   MOCK_POST_SLUG,
   mockPostDocument,
-  mockPublishContent,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_POST_PREVIEW_HREF,
@@ -24,6 +27,7 @@ import {
 } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import {
   act,
   customRender,
@@ -66,6 +70,13 @@ const setup = (
     actions: { ...mockContentEditorViewProps().actions, ...actions },
     newsletter,
   });
+
+const inDocumentOrder = (elements: readonly Element[]) =>
+  [...elements].sort((first, second) =>
+    first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING
+      ? -1
+      : 1,
+  );
 
 const chooseProblem = async (user: UserEvent, field: string, label: string) => {
   const publishContent = mockPublishContent();
@@ -197,6 +208,18 @@ describe(`<${PostEditorView.name}/>`, () => {
       expect(details).toHaveAttribute(ARIA_ATTRIBUTE.SELECTED, String(true));
       expect(panel).toBeInTheDocument();
     });
+  });
+
+  it('orders the header as language, Preview, then Publish', () => {
+    renderInContentLanguage(<PostEditorView {...mockPostEditorViewProps()} />);
+    const language = screen.getByRole('button', { name: ENGLISH_SWITCHER });
+    const preview = screen.getByRole('link', {
+      name: `${COPY.preview} ${messages.externalLink.newTabHint}`,
+    });
+    const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+    const header = [language, preview, publish!];
+
+    expect(inDocumentOrder([...header].reverse())).toEqual(header);
   });
 
   it('asks what to keep when someone else saved first', async () => {

@@ -7,4 +7,6 @@ export const IMAGE_LAYOUT = {
   FLOAT_RIGHT: 'FLOAT_RIGHT',
 } as const;
 
+export const IMAGE_LAYOUT_FIELD = 'layout';
+
 export type TImageLayout = TValueOf<typeof IMAGE_LAYOUT>;

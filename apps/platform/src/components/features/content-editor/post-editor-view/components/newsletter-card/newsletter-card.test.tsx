@@ -3,10 +3,10 @@ import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { MOCK_SIGN_IN_EMAIL } from '@platform/testing/auth/fixtures';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import {
   MOCK_POST_ADDRESS,
   mockPostDocument,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import {
   mockPostNewsletterSetup,

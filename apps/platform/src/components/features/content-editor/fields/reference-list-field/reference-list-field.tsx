@@ -43,37 +43,47 @@ export const ReferenceListField = ({
   const { references } = useContentDocumentForm();
   const { targetName, titleOf } = useReferenceCopy();
   const name = targetName(source.types, copy.label);
+  const addOneKey = `addOne.${source.types.join()}`;
   const isRemovable = !access.isReadOnly && !access.lockReason;
-  const { chips } = referenceListFieldVariants();
+  const { chipList } = referenceListFieldVariants();
 
   return (
     <FormField {...toFormFieldProps(copy, access)}>
-      {hasLength(chosen) && (
-        <ul className={chips()}>
-          {chosen.map(({ key, id }) => {
-            const document = references.documents[id];
-
-            return (
-              <ReferenceChip
-                key={key}
-                title={
-                  document ? titleOf(document) : t('deleted', { type: name })
-                }
-                isDeleted={!document}
-                isRemovable={isRemovable}
-                onRemove={() => onRemove(key)}
-              />
-            );
-          })}
-        </ul>
-      )}
       <ReferenceCombobox
         source={source}
         chosen={null}
         hiddenIds={new Set(chosen.map(({ id }) => id))}
         onChoose={(candidate) => candidate && onAdd(candidate)}
-        copy={{ placeholder: t('add', { type: name }), targetName: name }}
+        copy={{
+          placeholder: t.has(addOneKey)
+            ? t(addOneKey)
+            : t('add', { type: name }),
+          targetName: name,
+        }}
         access={access}
+        chips={
+          hasLength(chosen) && (
+            <ul className={chipList()}>
+              {chosen.map(({ key, id }) => {
+                const document = references.documents[id];
+
+                return (
+                  <ReferenceChip
+                    key={key}
+                    title={
+                      document
+                        ? titleOf(document)
+                        : t('deleted', { type: name })
+                    }
+                    isDeleted={!document}
+                    isRemovable={isRemovable}
+                    onRemove={() => onRemove(key)}
+                  />
+                );
+              })}
+            </ul>
+          )
+        }
       />
     </FormField>
   );

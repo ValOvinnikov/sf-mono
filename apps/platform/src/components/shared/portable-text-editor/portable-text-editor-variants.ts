@@ -69,7 +69,9 @@ export const portableTextEditorVariants = tv({
     },
     isLongForm: {
       true: {
+        root: ['flex-1'],
         editable: [
+          'flex-1',
           'text-platform-16 leading-relaxed md:text-platform-16 *:max-w-prose',
           '[&_h2]:text-platform-20 [&_h3]:text-platform-16 [&_h4]:text-platform-15',
           '[&_blockquote]:pl-4',

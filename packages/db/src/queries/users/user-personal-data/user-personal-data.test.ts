@@ -1,4 +1,3 @@
-import type { TMaybeNull } from '@shinefold/config/types';
 import {
   MOCK_USER_EMAIL,
   MOCK_USER_NAME,
@@ -9,6 +8,7 @@ import {
 } from '@shinefold/db/testing/personal-data';
 
 import {
+  readUserNameOrEmail,
   readUserPersonalData,
   userPersonalColumns,
 } from './user-personal-data';
@@ -40,17 +40,12 @@ describe(userPersonalColumns, () => {
   });
 });
 
+const { emailEncrypted = null, nameEncrypted = null } = userPersonalColumns({
+  email: MOCK_USER_EMAIL,
+  name: MOCK_USER_NAME,
+});
+
 describe(readUserPersonalData, () => {
-  let emailEncrypted: TMaybeNull<string>;
-  let nameEncrypted: TMaybeNull<string>;
-
-  beforeEach(() => {
-    ({ emailEncrypted = null, nameEncrypted = null } = userPersonalColumns({
-      email: MOCK_USER_EMAIL,
-      name: MOCK_USER_NAME,
-    }));
-  });
-
   it('reads back the email and name it was given', () => {
     const result = readUserPersonalData({ emailEncrypted, nameEncrypted });
 
@@ -70,5 +65,24 @@ describe(readUserPersonalData, () => {
     expect(() =>
       readUserPersonalData({ emailEncrypted: null, nameEncrypted: null }),
     ).toThrow();
+  });
+});
+
+describe(readUserNameOrEmail, () => {
+  it.each([
+    { case: 'their name', name: nameEncrypted, expected: MOCK_USER_NAME },
+    {
+      case: 'their email address when they have no name',
+      name: null,
+      expected: MOCK_USER_EMAIL,
+    },
+  ])('names a user by $case', ({ name, expected }) => {
+    expect(readUserNameOrEmail({ emailEncrypted, nameEncrypted: name })).toBe(
+      expected,
+    );
+  });
+
+  it('names no one for a user that no longer exists', () => {
+    expect(readUserNameOrEmail(null)).toBeNull();
   });
 });

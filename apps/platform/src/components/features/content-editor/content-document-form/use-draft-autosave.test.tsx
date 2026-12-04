@@ -2,6 +2,7 @@ import {
   CONTENT_DRAFT_RETRY_DELAYS_MS,
   CONTENT_DRAFT_SAVE_DELAY_MS,
 } from '@platform/constants/content-draft-save';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import {
   MOCK_EDITED_LINK_DOCUMENT,
   mockChangedElsewhere,
@@ -12,7 +13,6 @@ import {
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
   mockLinkDocument,
-  mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { act, renderHook } from '@platform/testing/custom-render';
 import type { TContentDocument } from '@shinefold/config/types';

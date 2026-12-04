@@ -34,6 +34,7 @@ const t = makeEnTranslator('contentList');
 const YOU = t('personLink.you');
 const IS_ME = t('personLink.isMe');
 const NOT_ME = t('personLink.notMe');
+const DELETE = makeEnTranslator('contentEditor.trash')('deleteButton');
 
 const setup = customRender(ContentListView, {
   target: mockContentListTarget({ section: CONTENT_SECTION.PEOPLE }),
@@ -97,13 +98,27 @@ describe(`<${ContentListView.name}/> for people`, () => {
       expect(otherBadge).not.toBeInTheDocument();
     });
 
-    it('offers This is me, not This is not me, on another person', async () => {
-      await openRowMenu(user, MOCK_ACCOUNT_NAME);
-      const isMe = await screen.findByRole('menuitem', { name: IS_ME });
-      const notMe = screen.queryByRole('menuitem', { name: NOT_ME });
+    describe("in another person's menu", () => {
+      beforeEach(async () => {
+        await openRowMenu(user, MOCK_ACCOUNT_NAME);
+      });
 
-      expect(isMe).toBeInTheDocument();
-      expect(notMe).not.toBeInTheDocument();
+      it('lists Duplicate, then This is me, then Delete', async () => {
+        const menu = await screen.findByRole('menu');
+        const items = within(menu)
+          .getAllByRole('menuitem')
+          .map(({ textContent }) => textContent);
+
+        expect(items).toEqual([t('duplicateAction'), IS_ME, DELETE]);
+      });
+
+      it('offers This is me, not This is not me', async () => {
+        const isMe = await screen.findByRole('menuitem', { name: IS_ME });
+        const notMe = screen.queryByRole('menuitem', { name: NOT_ME });
+
+        expect(isMe).toBeInTheDocument();
+        expect(notMe).not.toBeInTheDocument();
+      });
     });
 
     it('offers This is not me, not This is me, on the linked person', async () => {

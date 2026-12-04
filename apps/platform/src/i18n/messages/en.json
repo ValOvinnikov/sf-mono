@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Bold",
     "italic": "Italic",
-    "heading": "Heading",
+    "headingToggle": "Heading",
     "paragraph": "Paragraph",
     "heading2": "Heading 2",
     "heading3": "Heading 3",
@@ -1428,6 +1428,7 @@
     "quote": "Quote",
     "textStyle": "Text style",
     "bulletList": "Bullet list",
+    "listToggle": "List",
     "numberedList": "Numbered list",
     "link": "Link",
     "removeLink": "Remove link",
@@ -1966,7 +1967,9 @@
     "editTab": "Edit",
     "previewTab": "Preview",
     "postTab": "Post",
-    "detailsTab": "Details"
+    "detailsTab": "Details",
+    "moduleTab": "New module",
+    "libraryTab": "From the library"
   },
   "languageNames": {
     "EN": "English",
@@ -3137,7 +3140,8 @@
     "failed": "Couldn't send the invite to {email} — try again."
   },
   "contentEditor": {
-    "moreTitle": "More content",
+    "moreTitle": "More",
+    "moreDescription": "The rest of your site's content, and what you deleted.",
     "sections": {
       "posts": {
         "name": "Posts",
@@ -3213,7 +3217,7 @@
         "description": "Deleted items, kept for 30 days."
       }
     },
-    "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {type}}}",
+    "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {typeInSentence}}}",
     "status": {
       "DRAFT": "Draft",
       "PUBLISHED": "Published",
@@ -3400,6 +3404,12 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "bodyImage": {
+            "name": "Image",
+            "hint": "From Media, or upload",
+            "altText": "Alt text: {alt}",
+            "noAltText": "No alt text"
+          },
           "code": {
             "name": "Code block",
             "hint": "With a language and filename",
@@ -3583,7 +3593,7 @@
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",
-    "deletedBy": "By {name}, {time}",
+    "deletedBy": "By {name}",
     "keptFor": "{days, plural, one {# more day} other {# more days}}",
     "phoneDeleted": "Deleted {time}",
     "phoneDeletedBy": "Deleted by {name}, {time}",
@@ -3600,6 +3610,7 @@
     "deleteForeverItem": "Delete {title} forever",
     "deleteForeverTitle": "Delete “{title}” for good?",
     "emptyTitle": "Delete {count, plural, one {# item} other {# items}} for good?",
+    "itemCount": "{count, plural, one {# item} other {# items}}",
     "cannotUndo": "This can’t be undone.",
     "restoredToast": "Restored.",
     "deletedForeverToast": "Deleted for good.",
@@ -3610,7 +3621,7 @@
     "switchOn": "On",
     "switchOff": "Off",
     "comingSoon": "You can edit this here soon.",
-    "generateFrom": "Generate from {source}",
+    "generateFrom": "Generate from {lowerSource}",
     "dateLabel": "Date",
     "timeLabel": "Time",
     "clear": "Clear",
@@ -3623,6 +3634,9 @@
     "reference": {
       "choose": "Choose {type}",
       "add": "Add {type}",
+      "addOne": {
+        "blog_tag": "Add a tag"
+      },
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
@@ -3641,7 +3655,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Used on {count, plural, one {# page} other {# pages}}",
-    "remove": "Remove from page"
+    "remove": "Remove from page",
+    "add": "Add section"
+  },
+  "modulePicker": {
+    "title": "Add a section",
+    "close": "Close",
+    "source": "Where the section comes from",
+    "libraryTab": "From the library · {count}",
+    "kind": {
+      "HEROES": "Heroes",
+      "EXPLAINERS": "Explainers",
+      "PROOF": "Proof",
+      "CONVERSION": "Conversion",
+      "POSTS": "Posts"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "On the Growth plan",
+    "onStarterPlan": "On the Starter plan",
+    "featureOff": "Turn on {feature} in Features",
+    "seeGrowth": "See what Growth adds",
+    "cancel": "Cancel",
+    "add": "Add {name}",
+    "addSection": "Add section",
+    "adding": "Adding…",
+    "moduleTitle": "{type} for {page}",
+    "alreadyOnPage": "Already on this page.",
+    "notUsed": "Not used",
+    "libraryEmpty": "No modules to add yet.",
+    "noMatches": "No module matches “{search}”.",
+    "searchLabel": "Search modules",
+    "libraryLabel": "Modules in your library",
+    "libraryLoading": "Loading your modules…",
+    "libraryFailed": "Your modules couldn’t load. Try again.",
+    "retry": "Try again",
+    "addFailed": "The section couldn’t be added. Try again.",
+    "refusal": {
+      "NOT_FOUND": "This section can’t be added here. Reload the page.",
+      "ARCHIVED": "This site is archived, so nothing can be added.",
+      "LOCKED": "Your site can’t use this kind of section right now."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Shared by every page that uses this template.",
@@ -4023,7 +4076,23 @@
       }
     },
     "bodyImage": {
-      "title": "Image"
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Alternative text",
+          "help": "Describe the image for screen readers and search engines."
+        },
+        "layout": {
+          "label": "Layout",
+          "help": "How the image is positioned in the text. Leave it empty to show it inline.",
+          "options": {
+            "INLINE": "Inline",
+            "FULL_BLEED": "Full bleed",
+            "FLOAT_LEFT": "Float left",
+            "FLOAT_RIGHT": "Float right"
+          }
+        }
+      }
     },
     "code": {
       "title": "Code block",
@@ -4228,7 +4297,7 @@
           "help": "Shown at the top of the post and when it’s shared."
         },
         "content": {
-          "label": "Content",
+          "label": "Text",
           "help": "The body of the post."
         },
         "featured": {
@@ -4672,8 +4741,8 @@
     "groupsLabel": "Fields to show",
     "rules": {
       "REQUIRED": "Fill this in.",
-      "MIN": "This needs at least {limit}.",
-      "MAX": "This can have at most {limit}.",
+      "MIN": "{measure, select, TEXT {This needs at least {limit, plural, one {# character} other {# characters}}.} ITEMS {This needs at least {limit, plural, one {# item} other {# items}}.} other {This needs at least {limit}.}}",
+      "MAX": "{measure, select, TEXT {This can have at most {limit, plural, one {# character} other {# characters}}.} ITEMS {This can have at most {limit, plural, one {# item} other {# items}}.} other {This can have at most {limit}.}}",
       "MAX_LENGTH": "Keep this to {limit} characters or fewer.",
       "UNIQUE": "Remove the duplicate.",
       "INTEGER": "Enter a whole number.",
@@ -6793,7 +6862,29 @@
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "description": "A guide: a set of pages with a sidebar, such as documentation or a handbook.",
     "topOf": "This page is the top of {title}.",
-    "partOf": "This page is part of {title}."
+    "partOf": "This page is part of {title}.",
+    "sidebarTitle": "Sidebar title",
+    "sidebarTitleInLanguage": "Sidebar title · {language}",
+    "readersTitle": "What readers get",
+    "readersDescription": "Each choice shows in the preview as you switch it.",
+    "previousNext": "Previous and next links",
+    "previousNextHint": "Under every page of this guide, in sidebar order.",
+    "subPages": "List pages under their chapter",
+    "subPagesHint": "Off shows only the chapters in the sidebar.",
+    "fullWidth": "Full width for {title}",
+    "fullWidthHint": "Hides the sidebar and breadcrumbs on this one page.",
+    "setOnLanguage": "Set on the {language} page.",
+    "translationsFailed": "Couldn’t change this on the other languages’ pages. Switch it again to retry.",
+    "sidebarHint": "Type to add, drag to reorder or move between chapters.",
+    "addPageTo": "Add a page to {title}",
+    "addChapter": "Add a chapter",
+    "addHint": "Enter adds it as a draft. Paste a list to add several.",
+    "newPageIn": "New page in {title}",
+    "newChapter": "New chapter",
+    "tooManyPages": "You can add up to {count} pages at once.",
+    "moveToChapter": "Move to chapter…",
+    "moveToChapterLabel": "Chapters to move {title} to",
+    "noOtherChapter": "Add another chapter to move pages between them."
   },
   "postEditor": {
     "editPost": "Edit post",

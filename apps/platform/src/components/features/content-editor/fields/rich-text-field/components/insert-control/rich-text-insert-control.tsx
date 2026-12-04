@@ -1,6 +1,7 @@
 'use client';
 
 import { Toolbar } from '@base-ui/react/toolbar';
+import { RichTextInsertChooser } from '@platform/components/features/content-editor/fields/rich-text-field/components/insert-chooser/rich-text-insert-chooser';
 import { RichTextInsertMenu } from '@platform/components/features/content-editor/fields/rich-text-field/components/insert-menu/rich-text-insert-menu';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import { RichTextSlashMenu } from '@platform/components/features/content-editor/fields/rich-text-field/components/slash-menu/rich-text-slash-menu';
@@ -22,6 +23,7 @@ export const RichTextInsertControl = () => {
       <Toolbar.Separator className={divider()} />
       <RichTextInsertMenu />
       <RichTextSlashMenu />
+      <RichTextInsertChooser />
     </>
   );
 };

@@ -63,7 +63,7 @@ export const ContentDocumentFormProvider = ({
   const pageTitle = useContentDocumentTitle(document, language);
   const leftFields = useLeftFields(draftSave.saveNow);
   const reveal = useRevealTarget(document);
-  const documentStatus = useDocumentStatus(loaded, draftSave.savedAt);
+  const documentStatus = useDocumentStatus(loaded, draftSave);
   const { group, isRoot } = useDraftSaveGroup({
     draftSave,
     document,

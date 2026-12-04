@@ -7,21 +7,24 @@ import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { useMediaQuery } from '@platform/utils/use-media-query/use-media-query';
 import type { SchemaDefinition } from '@portabletext/editor';
 import { ICONS, SIZE } from '@shinefold/config';
+import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useId, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
+import { PortableTextEditorBlockToggles } from './components/block-toggles/portable-text-editor-block-toggles';
 import { PortableTextEditorFormatToggles } from './components/format-toggles/portable-text-editor-format-toggles';
-import { PortableTextEditorHeadingToggle } from './components/heading-toggle/portable-text-editor-heading-toggle';
 import { PortableTextEditorLinkControl } from './components/link-control/portable-text-editor-link-control';
 import { PortableTextEditorMoreFormattingMenu } from './components/more-formatting-menu/portable-text-editor-more-formatting-menu';
 import { PortableTextEditorStyleMenu } from './components/style-menu/portable-text-editor-style-menu';
+import { PortableTextEditorStyleToggle } from './components/style-toggle/portable-text-editor-style-toggle';
 import { PortableTextEditorToggleButton } from './components/toggle-button/portable-text-editor-toggle-button';
 import { getSchemaFormats } from './get-schema-formats';
 import { portableTextEditorToolbarVariants } from './portable-text-editor-toolbar-variants';
 import { useToolbarActiveFormats } from './use-toolbar-active-formats';
 import { useToolbarCommands } from './use-toolbar-commands';
 import { useToolbarFormatToggles } from './use-toolbar-format-toggles';
+import { useWebLinkControl } from './use-web-link-control';
 
 export type TPortableTextEditorToolbarProps = {
   schema: SchemaDefinition;
@@ -38,17 +41,24 @@ export const PortableTextEditorToolbar = ({
   endControls,
 }: TPortableTextEditorToolbarProps) => {
   const t = useTranslations('portableTextEditorToolbar');
-  const { focusEditor, setStyle, addLink, removeLink } = useToolbarCommands();
-  const linkControlId = useId();
-  const [isLinkControlOpen, setIsLinkControlOpen] = useState(false);
+  const { setStyle } = useToolbarCommands();
   const isMdUp = useMediaQuery(MEDIA_QUERY.MD_UP);
   const { isHeadingActive, activeStyle, isLinkActive, activeLinkHref } =
     useToolbarActiveFormats();
-  const { decorators, styles, lists, hasStyleMenu, hasHeading, hasLink } =
-    getSchemaFormats(schema);
+  const webLink = useWebLinkControl(isLinkActive);
+  const {
+    decorators,
+    styles,
+    lists,
+    hasStyleMenu,
+    hasHeading,
+    hasQuote,
+    hasLink,
+  } = getSchemaFormats(schema);
   const { rowMarks, rowLists, moreItems } = useToolbarFormatToggles({
     decorators,
     lists,
+    isLongForm: hasStyleMenu,
     isPhoneLayout: hasStyleMenu && !isMdUp,
   });
   const { root, bar, divider } = portableTextEditorToolbarVariants({
@@ -56,10 +66,26 @@ export const PortableTextEditorToolbar = ({
     isLongForm: hasStyleMenu,
   });
 
-  const closeLinkControl = () => {
-    setIsLinkControlOpen(false);
-    focusEditor();
-  };
+  const links = (
+    <>
+      {hasLink && (
+        <PortableTextEditorToggleButton
+          size={size}
+          label={t('link')}
+          icon={ICONS.LINK}
+          isActive={isLinkActive}
+          state={{
+            disclosure: {
+              isExpanded: webLink.isOpen,
+              controls: webLink.id,
+            },
+          }}
+          onToggle={webLink.toggle}
+        />
+      )}
+      {linkControl}
+    </>
+  );
 
   return (
     <Tooltip.Provider>
@@ -77,6 +103,7 @@ export const PortableTextEditorToolbar = ({
             </>
           )}
           <PortableTextEditorFormatToggles toggles={rowMarks} size={size} />
+          {hasStyleMenu && links}
           {hasLength(moreItems) && (
             <PortableTextEditorMoreFormattingMenu
               items={moreItems}
@@ -86,52 +113,36 @@ export const PortableTextEditorToolbar = ({
           {hasHeading && (
             <>
               <Toolbar.Separator className={divider()} />
-              <PortableTextEditorHeadingToggle
+              <PortableTextEditorStyleToggle
+                style={RICH_TEXT_STYLE.H2}
+                label={t('headingToggle')}
                 isActive={isHeadingActive}
                 size={size}
               />
             </>
           )}
-          {hasLength(rowLists) && <Toolbar.Separator className={divider()} />}
-          <PortableTextEditorFormatToggles toggles={rowLists} size={size} />
-          {hasLink && (
+          <PortableTextEditorBlockToggles
+            lists={rowLists}
+            hasQuote={hasQuote}
+            activeStyle={activeStyle}
+            size={size}
+          />
+          {!hasStyleMenu && (
             <>
-              <Toolbar.Separator className={divider()} />
-              <PortableTextEditorToggleButton
-                size={size}
-                label={t('link')}
-                icon={ICONS.LINK}
-                isActive={isLinkActive}
-                state={{
-                  disclosure: {
-                    isExpanded: isLinkControlOpen,
-                    controls: linkControlId,
-                  },
-                }}
-                onToggle={() => setIsLinkControlOpen((open) => !open)}
-              />
+              {hasLink && <Toolbar.Separator className={divider()} />}
+              {links}
             </>
           )}
-          {linkControl}
           {endControls}
         </Toolbar.Root>
-        {isLinkControlOpen && (
+        {webLink.isOpen && (
           <PortableTextEditorLinkControl
-            id={linkControlId}
+            id={webLink.id}
             initialHref={activeLinkHref}
             hasExistingLink={isLinkActive}
-            onApply={(href) => {
-              if (isLinkActive) {
-                removeLink();
-              }
-              addLink(href);
-              closeLinkControl();
-            }}
-            onRemove={() => {
-              removeLink();
-              closeLinkControl();
-            }}
-            onCancel={closeLinkControl}
+            onApply={webLink.apply}
+            onRemove={webLink.remove}
+            onCancel={webLink.close}
           />
         )}
       </div>

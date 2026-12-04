@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Negrita",
     "italic": "Cursiva",
-    "heading": "Título",
+    "headingToggle": "Título",
     "paragraph": "Párrafo",
     "heading2": "Encabezado 2",
     "heading3": "Encabezado 3",
@@ -1428,6 +1428,7 @@
     "quote": "Cita",
     "textStyle": "Estilo de texto",
     "bulletList": "Lista con viñetas",
+    "listToggle": "Lista",
     "numberedList": "Lista numerada",
     "link": "Enlace",
     "removeLink": "Quitar enlace",
@@ -1966,7 +1967,9 @@
     "editTab": "Editar",
     "previewTab": "Vista previa",
     "postTab": "Entrada",
-    "detailsTab": "Detalles"
+    "detailsTab": "Detalles",
+    "moduleTab": "Módulo nuevo",
+    "libraryTab": "De la biblioteca"
   },
   "languageNames": {
     "EN": "Inglés",
@@ -3137,7 +3140,8 @@
     "failed": "No se pudo enviar la invitación a {email}; inténtalo de nuevo."
   },
   "contentEditor": {
-    "moreTitle": "Más contenido",
+    "moreTitle": "Más",
+    "moreDescription": "El resto del contenido de tu sitio y lo que has eliminado.",
     "sections": {
       "posts": {
         "name": "Entradas",
@@ -3400,6 +3404,12 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "bodyImage": {
+            "name": "Imagen",
+            "hint": "Desde Medios, o súbela",
+            "altText": "Texto alternativo: {alt}",
+            "noAltText": "Sin texto alternativo"
+          },
           "code": {
             "name": "Bloque de código",
             "hint": "Con un lenguaje y un nombre de archivo",
@@ -3583,7 +3593,7 @@
     "columnDeleted": "Eliminado",
     "columnKeptFor": "Se conserva",
     "columnActions": "Acciones",
-    "deletedBy": "Por {name}, {time}",
+    "deletedBy": "Por {name}",
     "keptFor": "{days, plural, one {# día más} other {# días más}}",
     "phoneDeleted": "Eliminado el {time}",
     "phoneDeletedBy": "Eliminado por {name}, {time}",
@@ -3600,6 +3610,7 @@
     "deleteForeverItem": "Eliminar {title} definitivamente",
     "deleteForeverTitle": "¿Eliminar «{title}» definitivamente?",
     "emptyTitle": "¿Eliminar {count, plural, one {# elemento} other {# elementos}} definitivamente?",
+    "itemCount": "{count, plural, one {# elemento} other {# elementos}}",
     "cannotUndo": "Esto no se puede deshacer.",
     "restoredToast": "Restaurado.",
     "deletedForeverToast": "Eliminado definitivamente.",
@@ -3610,7 +3621,7 @@
     "switchOn": "Sí",
     "switchOff": "No",
     "comingSoon": "Pronto podrás editar esto aquí.",
-    "generateFrom": "Generar a partir de {source}",
+    "generateFrom": "Generar a partir de {lowerSource}",
     "dateLabel": "Fecha",
     "timeLabel": "Hora",
     "clear": "Borrar",
@@ -3623,6 +3634,9 @@
     "reference": {
       "choose": "Elegir: {type}",
       "add": "Añadir: {type}",
+      "addOne": {
+        "blog_tag": "Añadir una etiqueta"
+      },
       "remove": "Quitar {title}",
       "removeDeleted": "Quitar el elemento eliminado",
       "clear": "Borrar",
@@ -3641,7 +3655,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Usada en {count, plural, one {# página} other {# páginas}}",
-    "remove": "Quitar de la página"
+    "remove": "Quitar de la página",
+    "add": "Añadir sección"
+  },
+  "modulePicker": {
+    "title": "Añadir una sección",
+    "close": "Cerrar",
+    "source": "De dónde viene la sección",
+    "libraryTab": "De la biblioteca · {count}",
+    "kind": {
+      "HEROES": "Portadas",
+      "EXPLAINERS": "Explicaciones",
+      "PROOF": "Pruebas",
+      "CONVERSION": "Conversión",
+      "POSTS": "Entradas"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "En el plan Growth",
+    "onStarterPlan": "En el plan Starter",
+    "featureOff": "Activa {feature} en Funciones",
+    "seeGrowth": "Mira lo que añade Growth",
+    "cancel": "Cancelar",
+    "add": "Añadir {name}",
+    "addSection": "Añadir sección",
+    "adding": "Añadiendo…",
+    "moduleTitle": "{type} para {page}",
+    "alreadyOnPage": "Ya está en esta página.",
+    "notUsed": "Sin usar",
+    "libraryEmpty": "Todavía no hay módulos para añadir.",
+    "noMatches": "Ningún módulo coincide con «{search}».",
+    "searchLabel": "Buscar módulos",
+    "libraryLabel": "Módulos de tu biblioteca",
+    "libraryLoading": "Cargando tus módulos…",
+    "libraryFailed": "No se pudieron cargar tus módulos. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "addFailed": "No se pudo añadir la sección. Inténtalo de nuevo.",
+    "refusal": {
+      "NOT_FOUND": "Esta sección no se puede añadir aquí. Recarga la página.",
+      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
+      "LOCKED": "Tu sitio no puede usar este tipo de sección ahora mismo."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
@@ -4023,7 +4076,23 @@
       }
     },
     "bodyImage": {
-      "title": "Imagen"
+      "title": "Imagen",
+      "fields": {
+        "alt": {
+          "label": "Texto alternativo",
+          "help": "Describe la imagen para lectores de pantalla y buscadores."
+        },
+        "layout": {
+          "label": "Disposición",
+          "help": "Cómo se coloca la imagen en el texto. Déjalo vacío para mostrarla en línea.",
+          "options": {
+            "INLINE": "En línea",
+            "FULL_BLEED": "Ancho completo",
+            "FLOAT_LEFT": "Flotante a la izquierda",
+            "FLOAT_RIGHT": "Flotante a la derecha"
+          }
+        }
+      }
     },
     "code": {
       "title": "Bloque de código",
@@ -4228,7 +4297,7 @@
           "help": "Se muestra al principio de la entrada y al compartirla."
         },
         "content": {
-          "label": "Contenido",
+          "label": "Texto",
           "help": "El cuerpo de la entrada."
         },
         "featured": {
@@ -4672,8 +4741,8 @@
     "groupsLabel": "Campos que mostrar",
     "rules": {
       "REQUIRED": "Rellena este campo.",
-      "MIN": "Se necesitan al menos {limit}.",
-      "MAX": "Se permiten como máximo {limit}.",
+      "MIN": "{measure, select, TEXT {Se necesitan al menos {limit, plural, one {# carácter} other {# caracteres}}.} ITEMS {Se necesitan al menos {limit, plural, one {# elemento} other {# elementos}}.} other {Se necesitan al menos {limit}.}}",
+      "MAX": "{measure, select, TEXT {Se permiten como máximo {limit, plural, one {# carácter} other {# caracteres}}.} ITEMS {Se permiten como máximo {limit, plural, one {# elemento} other {# elementos}}.} other {Se permiten como máximo {limit}.}}",
       "MAX_LENGTH": "Usa {limit} caracteres como máximo.",
       "UNIQUE": "Elimina el duplicado.",
       "INTEGER": "Escribe un número entero.",
@@ -6793,7 +6862,29 @@
     "pageCount": "{count, plural, one {# página} other {# páginas}}",
     "description": "Una guía: un conjunto de páginas con barra lateral, como una documentación o un manual.",
     "topOf": "Esta página es la principal de {title}.",
-    "partOf": "Esta página forma parte de {title}."
+    "partOf": "Esta página forma parte de {title}.",
+    "sidebarTitle": "Título de la barra lateral",
+    "sidebarTitleInLanguage": "Título de la barra lateral · {language}",
+    "readersTitle": "Lo que ven los lectores",
+    "readersDescription": "Cada opción se muestra en la vista previa al cambiarla.",
+    "previousNext": "Enlaces a la página anterior y siguiente",
+    "previousNextHint": "Debajo de cada página de esta guía, en el orden de la barra lateral.",
+    "subPages": "Mostrar las páginas bajo su capítulo",
+    "subPagesHint": "Desactivado muestra solo los capítulos en la barra lateral.",
+    "fullWidth": "Ancho completo para {title}",
+    "fullWidthHint": "Oculta la barra lateral y las migas de pan en esta página.",
+    "setOnLanguage": "Se define en la página en {language}.",
+    "translationsFailed": "No se pudo cambiar en las páginas de los otros idiomas. Vuelve a cambiarlo para intentarlo de nuevo.",
+    "sidebarHint": "Escribe para añadir; arrastra para reordenar o mover entre capítulos.",
+    "addPageTo": "Añadir una página a {title}",
+    "addChapter": "Añadir un capítulo",
+    "addHint": "Enter la añade como borrador. Pega una lista para añadir varias.",
+    "newPageIn": "Nueva página en {title}",
+    "newChapter": "Nuevo capítulo",
+    "tooManyPages": "Puedes añadir hasta {count} páginas a la vez.",
+    "moveToChapter": "Mover al capítulo…",
+    "moveToChapterLabel": "Capítulos a los que mover {title}",
+    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos."
   },
   "postEditor": {
     "editPost": "Editar entrada",

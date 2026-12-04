@@ -82,6 +82,10 @@ describe(movePageAction, () => {
 
   it('saves the new parent and ranks the page after its new siblings', async () => {
     await expect(move()).resolves.toEqual({ outcome: ACTION_OUTCOME.SUCCESS });
+    expect(loadAddedPageForest).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant,
+      MOCK_PAGE.id,
+    );
     expect(getContentDocument).toHaveBeenCalledWith(
       MOCK_TENANT_ID,
       MOCK_PAGE.id,

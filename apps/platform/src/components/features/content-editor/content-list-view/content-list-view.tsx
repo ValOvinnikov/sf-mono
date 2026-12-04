@@ -1,6 +1,7 @@
 import { ContentListHeader } from '@platform/components/features/content-editor/content-list-header';
 import { ContentListTable } from '@platform/components/features/content-editor/content-list-view/components/content-list-table/content-list-table';
 import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
+import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
@@ -10,6 +11,7 @@ import type {
   TContentListQuery,
   TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
+import { useTranslations } from 'next-intl';
 
 export type TContentListViewProps = {
   target: TContentListTarget;
@@ -18,6 +20,7 @@ export type TContentListViewProps = {
   authorPrompt?: TAuthorPrompt;
   personLink?: TPersonLink;
   trash: TContentTrashLink;
+  moreHref?: string;
 };
 
 export const ContentListView = ({
@@ -27,18 +30,26 @@ export const ContentListView = ({
   authorPrompt,
   personLink,
   trash,
-}: TContentListViewProps) => (
-  <PageStack>
-    <ContentListHeader
-      section={target.section}
-      actions={<NewContentAction target={target} authorPrompt={authorPrompt} />}
-    />
-    <ContentListTable
-      target={target}
-      query={query}
-      list={list}
-      trash={trash}
-      personLink={personLink}
-    />
-  </PageStack>
-);
+  moreHref,
+}: TContentListViewProps) => {
+  const t = useTranslations('navSections');
+
+  return (
+    <PageStack>
+      {moreHref && <BackLink href={moreHref}>{t('contentMore')}</BackLink>}
+      <ContentListHeader
+        section={target.section}
+        actions={
+          <NewContentAction target={target} authorPrompt={authorPrompt} />
+        }
+      />
+      <ContentListTable
+        target={target}
+        query={query}
+        list={list}
+        trash={trash}
+        personLink={personLink}
+      />
+    </PageStack>
+  );
+};

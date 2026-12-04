@@ -82,12 +82,20 @@ rest of epic #8390.
 - More stays the current sidebar item on every content page except those
   sections and their editors, where the section's own row is current.
 - The More page lists Topics, Tags, People, Reusable blocks, Links,
-  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`).
-- The topbar breadcrumb carries the path: Dashboard / More on the More page,
-  Dashboard / More / Topics on a section, with More linked, and Dashboard /
-  Pages, Dashboard / Posts or Dashboard / Media on a section with its own sidebar row. In a document's editor the
-  section is linked and the document's title follows it (Dashboard / More /
-  Links / "Instagram", Dashboard / Pages / "About"), the title tracking the
+  Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`),
+  each 64px row led by its icon in a 32px `platform-pill-neutral` tile
+  (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
+  `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
+  "The rest of your site's content, and what you deleted." Per-row item counts
+  are not shown yet.
+- The lists under More (Topics, Tags, People, Reusable blocks, Links,
+  Redirects) carry a back link, "← More", above their header, on the
+  dashboard and operator routes alike; Pages, Posts and Media do not.
+- The topbar breadcrumb carries the path, starting at Overview (the sidebar's name for the dashboard home): Overview / More on the More page,
+  Overview / More / Topics on a section, with More linked, and Overview /
+  Pages, Overview / Posts or Overview / Media on a section with its own sidebar row. In a document's editor the
+  section is linked and the document's title follows it (Overview / More /
+  Links / "Instagram", Overview / Pages / "About"), the title tracking the
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
@@ -98,7 +106,7 @@ rest of epic #8390.
 - On a site with an additional language, every content list, the Pages tree,
   the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
-  save status, before More actions and Publish, in an editor. Below `md` it
+  save status, before Preview, More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
   ignores the parameter below.
 - The menu lists the offered languages — the default, then the stored
@@ -141,7 +149,8 @@ rest of epic #8390.
   a `brand` "Sample" badge after its title in every list and in the Pages
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
-  reads "Untitled {type}" ("Untitled post" for a post) in `platform-muted`.
+  reads "Untitled {type}" in sentence case, keeping an all-capitals word
+  ("Untitled topic", "Untitled post", "Untitled FAQ item") in `platform-muted`.
 - In People, the member's linked person carries a `neutral` "You" badge after
   its title, and the row menu adds "This is me" or "This is not me"
   ([posts](./posts.md)).
@@ -195,7 +204,7 @@ rest of epic #8390.
 - The search box is the shared `ListSearch` block, which the tenants list uses
   too. It and the status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})", counting deleted documents and images.
+- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
 - Below 768px a row's title link and the "Trash ({count})" link take a 44px
   tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
@@ -221,13 +230,16 @@ rest of epic #8390.
   recently deleted first (`loadContentTrash`; each row carries its
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
   `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
-  ("By {name}, {time}") and Kept
+  ("By {name}", the account's email address when it has no name, over how long
+  ago it was deleted, "2 days ago") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
   When its card is narrower than 768px a row takes the shared phone row: the
-  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}") and
-  "Kept {n} more days" on one wrapped line, with Restore and Delete forever on
-  a line of their own below. Each row offers Restore and, for a viewer who can
-  manage, Delete forever, each named with the row's title for a screen reader; the card header offers Empty trash. Both delete
+  item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}", the
+  time again relative) and "Kept {n} more days" on one wrapped line, with
+  Restore and Delete forever on a line of their own below. Each row offers
+  Restore and, for a viewer who can manage, Delete forever, each named with the
+  row's title for a screen reader; the card header shows the item count beside
+  Empty trash, which carries the `TRASH` icon. Both delete
   actions confirm first and say they cannot be undone.
 - `restoreContentTrashItemAction` and `deleteContentTrashItemForeverAction`
   take the item's kind and id; an unknown kind is a not-found refusal.
@@ -372,6 +384,27 @@ page's own language).
   chosen language, found through its translation group, and its sidebar lists
   that language's pages; a guide with no version in that language stays in
   its own. "Edit page" and the editor's "Open guide" keep `?language=`.
+- The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
+  the top page, its own per language; empty shows the site's default
+  heading). On a site with another language its label names the shown
+  language, "Sidebar title · {language}", as Media's alt text does.
+- Under the preview, "What readers get" ("Each choice shows in the preview as
+  you switch it.") holds three switches: "Previous and next links"
+  (`showPreviousNextLinks`) and "List pages under their chapter"
+  (`showSubPagesInNavigation`) on the top page, and "Full width for {title}"
+  on the chosen page, on when its `showSectionNavigation` is off. The chosen
+  page's draft loads with `loadGuidePageAction`.
+- Each change saves its page's draft through the editor's autosave
+  (`useDraftAutosave` with `saveContentDraftAction`), and the preview refreshes
+  after the save. A save someone else beat opens the changed-elsewhere dialog
+  with "Load their version" only (`ChangedElsewhereAlert`); for the top page
+  it reloads the screen, for the chosen page that page's draft.
+- On a page whose language is not the site's default the three switches show
+  the default-language page's values, locked, with "Set on the {language}
+  page." (`server/content-editor/load-guide-page.ts`). On the default language
+  each switch also writes its value to every translation's draft
+  (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
+  failure there shows a toast to switch it again.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -386,9 +419,36 @@ page's own language).
   In Pages, `canPlaceUnder` refuses moving a guide, or a page holding one,
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
-- Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the "no version yet" state for a
-  language the guide has no version in.
+- The Sidebar card is also where a guide is built, with "Type to add, drag to
+  reorder or move between chapters." under its title. "Add a page to {title}"
+  under each chapter and "Add a chapter" at the end open an input in place;
+  Enter adds the typed title as a landing page draft under that parent, its
+  address made from the title (`toSlug`), its kind's template and an
+  `orderRank` after its siblings, and keeps the input open; Escape closes it.
+  Pasting several lines adds one draft per non-empty line, in order, up to
+  `SUB_PAGE_BATCH_MAX` (50); more adds none and says "You can add up to 50
+  pages at once." Both go through `createSubPageAction` with the titles; a
+  list pasted while an add is saving lands in the input as typed text.
+- Pages reorder within a chapter, and chapters within the guide, on the
+  foundation's sortable list as in Pages (drag, keyboard, and "Move {title}
+  up/down" below `md`), with the shared `usePageForestEdit`
+  (`utils/use-page-forest-edit/`). A reorder goes live at once; a page moved
+  to another chapter (Left takes it out to the chapters, Right puts a row
+  under the one above) is saved by `movePageAction` and changes its address
+  on Publish. A page is never placed under a page, and a chapter never leaves
+  the guide. A page row (not a chapter or the top page) also has an "Actions
+  for {title}" menu, on phones too, whose "Move to chapter…" lists the
+  guide's other chapters; choosing one moves the page there, last, in one
+  step through the same `movePageAction`, and keeps focus on that page's
+  menu. With no other chapter the item is disabled with "Add another chapter
+  to move pages between them." An archived site shows no grip, moves, menu
+  or add rows. Both actions
+  check the move against the pages in the language of the page they act on
+  (`loadAddedPageForest`), so a guide shown in another language builds and
+  moves the same way.
+- Not built yet: Publish for the whole
+  guide, and the "no version yet" state for a language the guide has no
+  version in.
 
 ## The editor
 
@@ -430,16 +490,20 @@ A post opens writing-first (`post-editor-view/`): the same form state, autosave
 and Publish as the standard view, laid out in two columns.
 
 - The header reads "Edit post" with the status badge and the Sample badge of a
-  starter post, then the save status, "Preview" (a secondary link opening the
-  platform's draft preview page for the post in a new tab), More actions and
-  Publish. The topbar crumb still reads the post's title.
+  starter post, then the save status, the language switcher, "Preview" (a
+  secondary link opening the platform's draft preview page for the post in a
+  new tab), More actions and Publish. The topbar crumb still reads the post's
+  title.
 - The writing column is one card: a borderless "Title" input at the
   page-title size bound to `headingBlock.heading`, which also keeps the
   internal `title` equal to it on every change; a borderless auto-growing
   "Introduction" (`headingBlock.supportingText`, placeholder "Add an
   introduction"); a meta line with the post's full web address in mono and
   "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
-  the body through `ContentField`. An empty `sections-card/` sits under it.
+  the body, labelled "Text", through `ContentField`. An empty `sections-card/`
+  sits under it. From `lg` the card stretches to the column's full height —
+  at least to the bottom of the viewport, since the shell's content column is
+  a flex column the page fills — and the body editor grows with it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
@@ -557,7 +621,33 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
   Changed beside its title, from the module's stored status until its
-  section saves. No add row yet.
+  section saves.
+- "+ Add section" under the rows opens "Add a section"
+  (`module-picker/`, the shared `Dialog` wide; a bottom sheet with tiles two
+  per row below `md`), with Close and two tabs. "New module" groups the
+  field's accepted types as `ModuleTypeGlyph` tiles under Heroes,
+  Explainers, Proof, Conversion and Posts, leaving out an empty kind. A type
+  outside the plan (`moduleTypeLock`, the same rule the form's named-field
+  lock reads) is greyed with the Growth badge (Starter for a Starter-pack
+  type), described "On the Growth plan", and the panel's foot carries one
+  "See what Growth adds" upgrade link; a type whose feature is off reads
+  "Turn on {feature} in Features", linked to the Features page. A type
+  the field allows once per page (`CONTENT_RULE.MODULE_ONCE_PER_PAGE`) that
+  is already on the page reads "Already on this page." in both tabs. A
+  locked tile or row is announced disabled, stays reachable by Tab and the
+  arrow keys, and can never be chosen. "From the library ·
+  {count}" (`listLibraryModulesAction`) lists the tenant's modules of an
+  unlocked type, not in the trash and not already on the page, each with its glyph, title,
+  type, languages and "Used on {count} pages" or "Not used", with a search
+  ("No module matches "{search}"." / "No modules to add yet."). The footer's
+  Add button reads "Add {type}" or "Add {title}" and is disabled until a
+  choice; a failed request shows "The section couldn't be added." or the
+  library's Try again. A new module goes through `createModuleAction`
+  (`requireContentEditor`, refusing a locked type, a non-module type and an
+  archived site), which saves a draft with the type's defaults titled
+  "{type} for {page title}"; a library module is added as a reference only,
+  never copied. Either way the reference is appended to the page's own
+  draft, which autosaves, and the new row opens in place.
 - Edit opens a section in place, pushing the rows below down; Close (or ×
   below `md`) folds it, and one section is open at a time. Each toggle is
   named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the
@@ -614,8 +704,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
-- "Open preview" opens the preview page in a new tab: in the header between
-  `md` and `lg`, and in the phone publish bar beside Publish
+- "Open preview" opens the preview page in a new tab: in the header at every
+  width, between the save status and More actions, and in the phone publish
+  bar beside Publish
   (`ContentEditorView`'s `hasPreviewPane`). Its button,
   `content-editor/open-preview-button/`, is the post editor's Preview too.
 - The page editor and guide routes, dashboard and operator, are in
@@ -652,7 +743,10 @@ Drafts save themselves; Publish is the only explicit act.
   saving a post never overwrites a summary written into its draft meanwhile.
 - The status reads "Unsaved changes", "Saving…", "Draft saved {time}" or
   "Couldn't save" with Retry, in a polite live region. After the first save a
-  Published document shows Changed; a Draft stays Draft.
+  Published document shows Changed; a Draft stays Draft. A save that leaves
+  the draft equal to the published copy discards the draft
+  (`settleSavedDraft`) and answers `matchesPublished`, so the
+  document shows Published again.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for
   Retry, the next change, or the browser's `online` event.
@@ -814,9 +908,13 @@ zone.
 
 ### Unpublishing and discarding
 
-The editor's More actions menu (`content-editor/more-actions/`) offers
-"Unpublish" when the document has a published copy (Published, Changed or
-Scheduled) and "Discard changes" when it is Changed. A permanent type
+The editor's More actions menu (`content-editor/more-actions/`), behind
+vertical dots, offers "Unpublish" when the document has a published copy
+(Published, Changed or Scheduled) and "Discard changes" when it is Changed,
+then a separator, Duplicate (not on a permanent type or an automatic redirect)
+and Delete. Each item carries its icon through the shared `IconMenuItem`
+(`EYE_OFF`, `UNDO`, `COPY`, `TRASH`), Delete in `platform-bad`; list row menus
+keep horizontal dots and show the same Duplicate and Delete icons. A permanent type
 (`isPermanentContentType`) never offers Unpublish; Discard changes works on it
 as on any document. A Draft permanent document shows no menu, and a read-only
 editor (an archived site, an automatic redirect) shows none.
@@ -866,8 +964,9 @@ editor (an archived site, an automatic redirect) shows none.
 `AlertDialogShell` that `EditorDocumentProvider` renders, open while the form holds
 a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 
-- The title reads "{name} saved {thing} {time}", or "Someone saved {thing}
-  {time}" when the refusal carries no name; `{thing}` is the noun phrase of
+- The title reads "{name} saved {thing} {time}", naming the account by its
+  email address when it has no name, or "Someone saved {thing} {time}" when
+  the account no longer exists; `{thing}` is the noun phrase of
   the document's section (`contentSectionOfType`,
   `contentEditor.changedElsewhere.things`: "this topic", "these site
   details", "this item" for any other) so each language can inflect it, and
@@ -910,8 +1009,14 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   (`@shinefold/config/content-model`): one card titled by the type for the
   fields with no fieldset, then a card per fieldset in the order their fields
   appear. A folded card's whole header is one row-variant `Accordion`
-  trigger — a chevron that turns when open, then the title — and a publish
-  problem inside it opens it. A folded card whose only field is a group shows
+  trigger — a chevron that turns when open, then the title at its own width,
+  wrapping only when it does not fit — and a publish problem inside it opens
+  it. While folded, the header shows beside the title, cut short with an
+  ellipsis, the first line of its first filled visible field — a string or
+  text field's text, or a choice's option label, reading nested groups in
+  field order and skipping images and references — and nothing when none is
+  filled. A row-variant trigger is named by its title alone and, while
+  folded, described by its summary and trailing node. A folded card whose only field is a group shows
   that group's fields straight under the card's title, which names the
   group; its problem or lock reason still heads the body. A type
   with groups shows a Content/Appearance switch above the cards. A nested
@@ -968,8 +1073,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `expandableSectionText`) puts a style menu first, labelled with the current
   block's style ("Paragraph ▾") and offering the paragraph, H2, H3, H4 and
   Quote styles it allows; the email editor keeps its single Heading toggle.
-  Below `md` that toolbar keeps the style menu, Bold, Italic, Link and Insert
-  and moves Underline, Code and the lists into More formatting. The editor's
+  That long-form toolbar reads style menu · the marks · Link · More
+  formatting · "List" (the bulleted list) · Quote · Insert in one row, with
+  the numbered list in More formatting. Below `md` it keeps the style menu,
+  Bold, Italic, Link, Quote and Insert and moves Underline, Code and both
+  lists into More formatting. The editor's
   own shortcuts (Bold, Italic, Underline, Code), the shared editor's
   `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
   `⌘⇧X` for strike-through; `Ctrl` off a Mac, matched on the typed digit so
@@ -987,10 +1095,21 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - Inserts (`rich-text-field/inserts/registry.ts`) are what a text holds
   between its paragraphs. Each entry names its `_type`, icon, catalogue
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
-  its new value, its summary, and its form; an insert is offered where the
-  type's description allows it and the registry holds it. Today the registry
-  holds the code block, the aside, the cookie list and the expandable
-  section. The code block
+  its new value, its summary, its form, and optionally a chooser (a dialog
+  that runs before the member is added and supplies its first values) and a
+  preview (shown on the card under its head, open or closed); an insert is
+  offered where the type's description allows it and the registry holds it.
+  Today the registry holds the image, the code block, the aside, the cookie
+  list and the expandable section. The image (`inserts/image/`, `ICONS.IMAGE`, "From Media, or upload") opens the
+  media picker first and adds nothing if it is cancelled; the chosen image
+  becomes a `BodyImage` with its asset and the image's alt text from Media.
+  Its preview is the image field (`fields/image-field/`) on the member:
+  the thumbnail at this use's focal point, "Alt text: {alt}" in
+  `Text variant="meta"`, Replace and Focal point, and the "deleted from
+  Media" note whose Remove takes the member out; Replace keeps the alt text
+  and layout. Its form is Alt text and Layout (the four `IMAGE_LAYOUT`
+  choices, named by `contentModel.bodyImage.fields.layout.options`, empty
+  meaning Inline), and its summary is the alt text or "No alt text". The code block
   (`inserts/code/`, `ICONS.CODE`, "With a language and filename") stores the
   generated `Code` shape. Its form opens on Language (the languages the
   Studio's code input offers, `CODE_LANGUAGE`, named by
@@ -1023,7 +1142,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   among image, code block, aside and cookie list — never another expandable
   section or a table). Its blocks are cards inside the section's form, moved,
   opened and removed as in the article. Its summary is its title, or
-  "Untitled section". The site renders all three as before. Where
+  "Untitled section". The site renders all five as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -1055,8 +1174,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
-  shows its summary and no actions. A member with no registry entry (image,
-  image and table today) stays a locked card naming its kind with "You can
+  shows its summary and no actions. A member with no registry entry (table
+  today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes the form language's entry as
   `internationalizedArray<Type>Value`.
@@ -1107,13 +1226,14 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   through `ContentField` like any other.
 - The address field (`content-editor/fields/address-field/`) tidies what is
   typed with `toSlug` from `@shinefold/utils`, offers "Generate from {source}"
-  when the slug names a `source` (the source field's default-language value),
+  with the source's label in sentence case (German keeps it as written, since
+  its nouns are capitalised; a leading acronym is left alone) when the slug names a `source` (the source field's default-language value),
   and describes the input with the full web address: the tenant's primary
   domain, the path prefix for the slug's `urlPreview` page kind
-  (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`), and the slug. An empty
-  address shows the prefix alone. Not in the prefix yet: a nested landing
-  page's ancestors, and the `/<lang>/` segment of a page in a non-default
-  language. No editable section has a slug field yet.
+  (`utils/page-address`, from `slugPagePath` in `@shinefold/config/routes`),
+  and the slug. An empty address shows the prefix alone. Not in the prefix
+  yet: a nested landing page's ancestors, and the `/<lang>/` segment of a page
+  in a non-default language. No editable section has a slug field yet.
 
 ### The sortable list
 
@@ -1175,10 +1295,12 @@ for an array whose every member type is an object.
 - A reference field is a combobox (`fields/reference-field/`) whose closed
   face shows the chosen document's title, with its kind on the right; an
   optional filled field has Clear. An array of references
-  (`fields/reference-list-field/`) shows the chosen documents as chips, each
-  with a "Remove {title}" button (a deleted one's reads "Remove the deleted
-  item"), above an "Add {type}" combobox that never
-  offers a document already chosen. Both share `fields/reference-combobox/`,
+  (`fields/reference-list-field/`) is one chip field: the chosen documents as
+  chips, each with a "Remove {title}" button (a deleted one's reads "Remove
+  the deleted item"), then the combobox's input on the same wrapping line,
+  which never offers a document already chosen. Its placeholder is the
+  type's `contentDocumentForm.reference.addOne.<type>` copy where one exists
+  ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
   status.
 - Candidates load once, when the list first opens, through
@@ -1211,6 +1333,9 @@ Every label, help line, option name and problem message comes from the
 - `….options.<VALUE>` for a choice, except currencies, which take the
   browser's currency names;
 - `….problems.<RULE_CODE>`, falling back to `contentModel.rules.<RULE_CODE>`.
+  `MIN` and `MAX` name their unit from the finding's `measure` param
+  (`RULE_MEASURE`: characters for text, items for a list, none for a number):
+  "This needs at least 30 characters."
 
 A test walks every type reachable from `CONTENT_SECTION_EDITORS`, its
 `inPlaceTypes` included, and every
@@ -1570,6 +1695,21 @@ it created for good when it ends; a page link that reused a saved link already
 on the site is left in place. Its steps are in `e2e/helpers/rich-text.ts`,
 `people.ts`, `faq.ts` and `links.ts`, and the linked text in the field carries
 the `RICH_TEXT_LINK_TEST_ID` test id.
+
+The flow spec `apps/platform/e2e/media.spec.ts`, run the same way as the
+owner, uploads `e2e/fixtures/media/qa-image.png` under a name unique to the run
+with Upload and sees its tile; opens it, moves the focal point with the arrow
+key until "Saved", and types alt text that a reload still shows. It then
+creates a QA person, chooses the image in the picker and sees the alt text
+filled, and publishes. Back in Media the person is linked under Used on and
+Delete is unavailable, described "In use on 1 page". Removing the image from
+the person and publishing leaves it "Not used yet."; it is deleted, then
+deleted forever from Trash. A second test uploads
+`e2e/fixtures/media/not-an-image.png`, a text file, and sees it refused with
+"Choose a JPEG, PNG, WebP, AVIF, GIF or SVG image.". Each run deletes its
+person and image for good when it ends, so runs repeat; a run costs two small
+Blob uploads and their deletes. Its shared steps are `e2e/helpers/media.ts`
+and `e2e/helpers/people.ts`.
 
 ## Related
 
