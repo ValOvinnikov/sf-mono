@@ -137,7 +137,7 @@ describe(`<${ContentListView.name}/> with a language other than the default chos
         mockContentListEntry({ languages: [EN, NL], missingLanguages: [NL] }),
       ],
     });
-    const english = screen.getByText(tLanguage(EN));
+    const english = screen.getByText(tLanguage(EN), { exact: false });
     const dutchMissing = screen.getByText(
       t('languageMissing', { language: DUTCH }),
     );

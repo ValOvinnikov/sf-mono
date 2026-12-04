@@ -23,7 +23,7 @@ export const ContentLanguages = ({
           {t('languageMissing', { language: tLanguage(language) })}
         </span>
       ) : (
-        <span key={language}>{tLanguage(language)}</span>
+        tLanguage(language)
       ),
     ),
     { type: 'unit' },
