@@ -9,7 +9,8 @@ import {
   slicePage,
   type TPageSlice,
 } from '@platform/utils/pagination/pagination';
-import { LOCALE_BCP47_TAGS, type TLocaleIsoCode } from '@shinefold/config';
+import { matchesTitleSearch } from '@platform/utils/title-search/title-search';
+import type { TLocaleIsoCode } from '@shinefold/config';
 import { mapToObj, values } from 'remeda';
 
 export type TContentListPage = TPageSlice<TContentListRow> & {
@@ -31,10 +32,8 @@ export const toContentListPage = (
   { status, search, page }: TContentListQuery,
   { locale, untitledTitle }: TContentListSearchScope,
 ): TContentListPage => {
-  const tag = LOCALE_BCP47_TAGS[locale];
-  const needle = search.toLocaleLowerCase(tag);
   const searched = rows.filter(({ title, type }) =>
-    (title ?? untitledTitle(type)).toLocaleLowerCase(tag).includes(needle),
+    matchesTitleSearch(title ?? untitledTitle(type), search, locale),
   );
   const filtered = searched.filter(hasStatus(status));
 

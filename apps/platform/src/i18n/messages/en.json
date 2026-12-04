@@ -1966,7 +1966,9 @@
     "editTab": "Edit",
     "previewTab": "Preview",
     "postTab": "Post",
-    "detailsTab": "Details"
+    "detailsTab": "Details",
+    "moduleTab": "New module",
+    "libraryTab": "From the library"
   },
   "languageNames": {
     "EN": "English",
@@ -3637,7 +3639,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Used on {count, plural, one {# page} other {# pages}}",
-    "remove": "Remove from page"
+    "remove": "Remove from page",
+    "add": "Add section"
+  },
+  "modulePicker": {
+    "title": "Add a section",
+    "close": "Close",
+    "source": "Where the section comes from",
+    "libraryTab": "From the library · {count}",
+    "kind": {
+      "HEROES": "Heroes",
+      "EXPLAINERS": "Explainers",
+      "PROOF": "Proof",
+      "CONVERSION": "Conversion",
+      "POSTS": "Posts"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "On the Growth plan",
+    "onStarterPlan": "On the Starter plan",
+    "featureOff": "Turn on {feature} in Features",
+    "seeGrowth": "See what Growth adds",
+    "cancel": "Cancel",
+    "add": "Add {name}",
+    "addSection": "Add section",
+    "adding": "Adding…",
+    "moduleTitle": "{type} for {page}",
+    "alreadyOnPage": "Already on this page.",
+    "notUsed": "Not used",
+    "libraryEmpty": "No modules to add yet.",
+    "noMatches": "No module matches “{search}”.",
+    "searchLabel": "Search modules",
+    "libraryLabel": "Modules in your library",
+    "libraryLoading": "Loading your modules…",
+    "libraryFailed": "Your modules couldn’t load. Try again.",
+    "retry": "Try again",
+    "addFailed": "The section couldn’t be added. Try again.",
+    "refusal": {
+      "NOT_FOUND": "This section can’t be added here. Reload the page.",
+      "ARCHIVED": "This site is archived, so nothing can be added.",
+      "LOCKED": "Your site can’t use this kind of section right now."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Shared by every page that uses this template.",

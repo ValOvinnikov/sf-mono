@@ -1966,7 +1966,9 @@
     "editTab": "Bewerken",
     "previewTab": "Voorbeeld",
     "postTab": "Bericht",
-    "detailsTab": "Details"
+    "detailsTab": "Details",
+    "moduleTab": "Nieuwe module",
+    "libraryTab": "Uit de bibliotheek"
   },
   "languageNames": {
     "EN": "Engels",
@@ -3637,7 +3639,46 @@
   },
   "moduleSectionsField": {
     "usedOn": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}",
-    "remove": "Van pagina verwijderen"
+    "remove": "Van pagina verwijderen",
+    "add": "Sectie toevoegen"
+  },
+  "modulePicker": {
+    "title": "Een sectie toevoegen",
+    "close": "Sluiten",
+    "source": "Waar de sectie vandaan komt",
+    "libraryTab": "Uit de bibliotheek · {count}",
+    "kind": {
+      "HEROES": "Heroes",
+      "EXPLAINERS": "Uitleg",
+      "PROOF": "Bewijs",
+      "CONVERSION": "Conversie",
+      "POSTS": "Berichten"
+    },
+    "starter": "Starter",
+    "onGrowthPlan": "In het Growth-abonnement",
+    "onStarterPlan": "In het Starter-abonnement",
+    "featureOff": "Zet {feature} aan bij Functies",
+    "seeGrowth": "Bekijk wat Growth toevoegt",
+    "cancel": "Annuleren",
+    "add": "{name} toevoegen",
+    "addSection": "Sectie toevoegen",
+    "adding": "Bezig met toevoegen…",
+    "moduleTitle": "{type} voor {page}",
+    "alreadyOnPage": "Staat al op deze pagina.",
+    "notUsed": "Niet gebruikt",
+    "libraryEmpty": "Nog geen modules om toe te voegen.",
+    "noMatches": "Geen module komt overeen met ‘{search}’.",
+    "searchLabel": "Modules zoeken",
+    "libraryLabel": "Modules in je bibliotheek",
+    "libraryLoading": "Je modules worden geladen…",
+    "libraryFailed": "Je modules konden niet worden geladen. Probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "addFailed": "De sectie kon niet worden toegevoegd. Probeer het opnieuw.",
+    "refusal": {
+      "NOT_FOUND": "Deze sectie kan hier niet worden toegevoegd. Laad de pagina opnieuw.",
+      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
+      "LOCKED": "Je site kan dit soort sectie nu niet gebruiken."
+    }
   },
   "pageEditor": {
     "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",

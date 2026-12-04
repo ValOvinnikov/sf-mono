@@ -9840,6 +9840,14 @@
         "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
+    "radio": [
+      {
+        "ref": "ARIA_ROLE.RADIO",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      }
+    ],
     "FRAMED": [
       {
         "ref": "ASSET_UPLOAD_LAYOUT.FRAMED",
@@ -11083,6 +11091,14 @@
     "content_editor.reference_candidates_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.REFERENCE_CANDIDATES_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.module_library_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MODULE_LIBRARY_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -13654,6 +13670,20 @@
         "file": "apps/platform/src/constants/meter.ts"
       }
     ],
+    "LOCKED": [
+      {
+        "ref": "MODULE_PICKER_REFUSAL.LOCKED",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-picker",
+        "file": "apps/platform/src/constants/module-picker.ts"
+      },
+      {
+        "ref": "TEAM_ROW_ACCESS.LOCKED",
+        "scope": "app:platform",
+        "from": "@platform/constants/team-access",
+        "file": "apps/platform/src/constants/team-access.ts"
+      }
+    ],
     "TILE": [
       {
         "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
@@ -16077,14 +16107,6 @@
     "team_access.access_request_failed": [
       {
         "ref": "TEAM_ACCESS_LOG.ACCESS_REQUEST_FAILED",
-        "scope": "app:platform",
-        "from": "@platform/constants/team-access",
-        "file": "apps/platform/src/constants/team-access.ts"
-      }
-    ],
-    "LOCKED": [
-      {
-        "ref": "TEAM_ROW_ACCESS.LOCKED",
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"
