@@ -3,7 +3,7 @@ import { tv } from '@platform/utils/tv/tv';
 export const mediaGridVariants = tv({
   slots: {
     root: ['flex flex-col gap-4'],
-    dropArea: ['-m-1.5 rounded-platform-12 p-1.5'],
+    dropArea: ['-my-1.5 rounded-platform-12 p-1.5'],
     tiles: [],
     grid: ['grid grid-cols-[repeat(auto-fill,minmax(118px,1fr))] gap-3'],
     empty: ['flex flex-col gap-1'],
