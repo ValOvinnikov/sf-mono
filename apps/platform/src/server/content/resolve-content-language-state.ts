@@ -2,6 +2,7 @@ import 'server-only';
 
 import type { TContentLanguageState } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
+import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
 import {
   contentLanguageTag,
   requestedContentLanguage,
@@ -14,13 +15,11 @@ import type {
 import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
-export const offeredContentLanguages = ({
-  locale,
-  additionalLocales,
-}: TPlatformTenant) => ({
-  defaultLanguage: locale,
-  offered: [locale, ...additionalLocales],
-});
+export const offeredContentLanguages = (tenant: TPlatformTenant) => {
+  const { defaultLanguage, languages } = tenantContentLanguages(tenant);
+
+  return { defaultLanguage, offered: languages };
+};
 
 export const resolveContentLanguageState = (
   { tenant, viewer }: Pick<TTenantMembershipContext, 'tenant' | 'viewer'>,

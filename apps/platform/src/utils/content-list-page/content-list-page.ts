@@ -11,15 +11,25 @@ import {
 } from '@platform/utils/pagination/pagination';
 import { matchesTitleSearch } from '@platform/utils/title-search/title-search';
 import type { TLocaleIsoCode } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { mapToObj, values } from 'remeda';
 
 export type TContentListPage = TPageSlice<TContentListRow> & {
+  status: TContentListStatus;
   counts: Record<TContentListStatus, number>;
   total: number;
   sectionTotal: number;
+  translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
+  isMultilingual: boolean;
 };
 
-type TContentListSearchScope = {
+type TContentListShownLanguage = {
+  defaultLanguage: TLocaleIsoCode;
+  shownLanguage: TLocaleIsoCode;
+};
+
+type TContentListSearchScope = TContentListShownLanguage & {
+  isMultilingual: boolean;
   locale: TLocaleIsoCode;
   untitledTitle: (type: string) => string;
 };
@@ -27,23 +37,57 @@ type TContentListSearchScope = {
 const hasStatus = (status: TContentListStatus) => (row: TContentListRow) =>
   status === CONTENT_LIST_STATUS.ALL || row.status === status;
 
+const isUntranslated =
+  ({ defaultLanguage, shownLanguage }: TContentListShownLanguage) =>
+  ({ language, languages, missingLanguages }: TContentListRow) =>
+    language
+      ? language === defaultLanguage && !languages.includes(shownLanguage)
+      : missingLanguages.includes(shownLanguage);
+
 export const toContentListPage = (
   rows: readonly TContentListRow[],
-  { status, search, page }: TContentListQuery,
-  { locale, untitledTitle }: TContentListSearchScope,
+  query: TContentListQuery,
+  {
+    locale,
+    untitledTitle,
+    isMultilingual,
+    ...languages
+  }: TContentListSearchScope,
 ): TContentListPage => {
+  const { defaultLanguage, shownLanguage } = languages;
+  const translationLanguage =
+    isMultilingual && shownLanguage !== defaultLanguage
+      ? shownLanguage
+      : undefined;
+  const status =
+    !translationLanguage && query.status === CONTENT_LIST_STATUS.UNTRANSLATED
+      ? CONTENT_LIST_STATUS.ALL
+      : query.status;
   const searched = rows.filter(({ title, type }) =>
-    matchesTitleSearch(title ?? untitledTitle(type), search, locale),
+    matchesTitleSearch(title ?? untitledTitle(type), query.search, locale),
   );
-  const filtered = searched.filter(hasStatus(status));
+  const isShown = ({ language }: TContentListRow) =>
+    !language || language === shownLanguage;
+  const shown = searched.filter(isShown);
+  const untranslated = translationLanguage
+    ? searched.filter(isUntranslated(languages))
+    : [];
+  const rowsWith = (filterStatus: TContentListStatus) =>
+    filterStatus === CONTENT_LIST_STATUS.UNTRANSLATED
+      ? untranslated
+      : shown.filter(hasStatus(filterStatus));
+  const filtered = rowsWith(status);
 
   return {
-    ...slicePage(filtered, page, CONTENT_LIST_PAGE_SIZE),
+    ...slicePage(filtered, query.page, CONTENT_LIST_PAGE_SIZE),
+    status,
     counts: mapToObj(values(CONTENT_LIST_STATUS), (filterStatus) => [
       filterStatus,
-      searched.filter(hasStatus(filterStatus)).length,
+      rowsWith(filterStatus).length,
     ]),
     total: filtered.length,
-    sectionTotal: rows.length,
+    sectionTotal: rows.filter(isShown).length,
+    translationLanguage,
+    isMultilingual,
   };
 };

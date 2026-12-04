@@ -22,6 +22,7 @@ import { pageTreeLineVariants } from './page-tree-line-variants';
 export type TPageTreeLineProps = {
   row: TPageTreeRow;
   depth: number;
+  hasLanguages: boolean;
   detail: TMaybeUndefined<string>;
   leading: ReactNode;
   note?: ReactNode;
@@ -31,6 +32,7 @@ export type TPageTreeLineProps = {
 export const PageTreeLine = ({
   row,
   depth,
+  hasLanguages,
   detail,
   leading,
   note,
@@ -41,7 +43,7 @@ export const PageTreeLine = ({
   const title = usePageTreeTitle()(row);
   const { id, type, href, address, languages, status, isGuide } = row;
   const isLocked = type === LOCKED_PAGE_TYPE;
-  const classes = pageTreeLineVariants();
+  const classes = pageTreeLineVariants({ hasLanguages });
 
   return (
     <div className={classes.frame()} style={pageTreeDepthStyle(depth)}>
@@ -82,16 +84,18 @@ export const PageTreeLine = ({
               )}
               {note}
             </span>
-            <span className={classes.languages()}>
-              {hasLength(languages) && (
-                <>
-                  <span className={classes.columnName()}>
-                    {tList('columnLanguages')}
-                  </span>
-                  <ContentLanguages languages={languages} />
-                </>
-              )}
-            </span>
+            {hasLanguages && (
+              <span className={classes.languages()}>
+                {hasLength(languages) && (
+                  <>
+                    <span className={classes.columnName()}>
+                      {tList('columnLanguages')}
+                    </span>
+                    <ContentLanguages languages={languages} />
+                  </>
+                )}
+              </span>
+            )}
             <span className={classes.status()}>
               <span className={classes.columnName()}>
                 {tList('columnStatus')}

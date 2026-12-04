@@ -1,7 +1,10 @@
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { arrangeNewDocumentSave } from '@platform/testing/content-editor/arrange-new-document-save';
+import {
+  arrangeNewDocumentSave,
+  savedNewDocument,
+} from '@platform/testing/content-editor/arrange-new-document-save';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
@@ -13,7 +16,14 @@ import {
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { SECTION_NAVIGATION_FIELD } from '@shinefold/config/content-model';
+import {
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+} from '@shinefold/config/constants';
+import {
+  LANGUAGE_FIELD,
+  SECTION_NAVIGATION_FIELD,
+} from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 
 import { createGuideAction } from './create-guide-action';
@@ -40,16 +50,30 @@ describe(createGuideAction, () => {
       outcome: ACTION_OUTCOME.SUCCESS,
       id: MOCK_NEW_DOCUMENT_ID,
     });
+    const document = savedNewDocument();
+
     expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      expect.objectContaining({
-        _id: MOCK_NEW_DOCUMENT_ID,
-        _type: ADDED_PAGE_TYPE,
-        [SECTION_NAVIGATION_FIELD]: true,
-      }),
+      document,
       undefined,
       CONTEXT.membership.userId,
     );
+    expect(document?._id).toBe(MOCK_NEW_DOCUMENT_ID);
+    expect(document?._type).toBe(ADDED_PAGE_TYPE);
+    expect(document?.[SECTION_NAVIGATION_FIELD]).toBe(true);
+  });
+
+  it('starts the guide in the chosen language', async () => {
+    const { NL } = LOCALE_ISO_CODES;
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockEditorMembershipContext(
+        mockReadyTenant({ id: MOCK_TENANT_ID, additionalLocales: [NL] }),
+      ),
+    );
+
+    await createGuideAction(MOCK_TENANT_ID, LOCALE_BCP47_TAGS.NL);
+
+    expect(savedNewDocument()?.[LANGUAGE_FIELD]).toBe(NL);
   });
 
   it('refuses a tenant id that is not one', async () => {

@@ -15,21 +15,21 @@ import type { TContentTrashLink } from '@platform/server/content-editor/load-con
 import { countPageTreeRows } from '@platform/utils/count-page-tree-rows/count-page-tree-rows';
 import type {
   TPageTree,
-  TPageTreeTarget,
+  TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { useTranslations } from 'next-intl';
 
 import { pageTreeViewVariants } from './page-tree-view-variants';
 
 export type TPageTreeViewProps = {
-  target: TPageTreeTarget;
+  target: TPageTreeViewTarget;
   tree: TPageTree;
   trash: TContentTrashLink;
 };
 
 export const PageTreeView = ({ target, tree, trash }: TPageTreeViewProps) => {
   const t = useTranslations('pageTree');
-  const { tenantId, listPath, isArchived } = target;
+  const { tenantId, listPath, isArchived, hasLanguages } = target;
   const { site, added, legal } = tree;
 
   return (
@@ -44,8 +44,8 @@ export const PageTreeView = ({ target, tree, trash }: TPageTreeViewProps) => {
           )
         }
       />
-      <Card className={pageTreeViewVariants()}>
-        <PageTreeColumns />
+      <Card className={pageTreeViewVariants({ hasLanguages })}>
+        <PageTreeColumns hasLanguages={hasLanguages} />
         <PageTreeGroup title={t(`groups.${PAGE_TREE_GROUP.SITE}`)}>
           <FixedPages rows={site} target={target} />
         </PageTreeGroup>

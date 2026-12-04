@@ -6,7 +6,10 @@ import {
   type TContentLanguages,
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type {
+  TLocaleBcp47Tag,
+  TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
@@ -35,10 +38,11 @@ export const ContentLanguageProvider = ({
 export const useContentLanguage = (): TMaybeUndefined<TContentLanguageState> =>
   useContext(ContentLanguageContext);
 
-export const useContentLanguageHref = (href: string): string => {
+export const useContentLanguageTag = (): TMaybeUndefined<TLocaleBcp47Tag> => {
   const state = useContentLanguage();
 
-  return state
-    ? withContentLanguageParam(href, contentLanguageTag(state))
-    : href;
+  return state && contentLanguageTag(state);
 };
+
+export const useContentLanguageHref = (href: string): string =>
+  withContentLanguageParam(href, useContentLanguageTag());

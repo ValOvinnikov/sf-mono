@@ -4,7 +4,10 @@ import {
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { arrangeNewDocumentSave } from '@platform/testing/content-editor/arrange-new-document-save';
+import {
+  arrangeNewDocumentSave,
+  savedNewDocument,
+} from '@platform/testing/content-editor/arrange-new-document-save';
 import { MOCK_AUTHOR_PERSON_ID } from '@platform/testing/content-editor/author-fixtures';
 import { mockHomePageDocument } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
@@ -39,12 +42,14 @@ import {
 import { findAuthorField } from '@platform/utils/author-field/author-field';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import { LINK_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import {
+  LINK_TYPE,
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+  POST_PAGE_TYPE,
+} from '@shinefold/config/constants';
 import { LANGUAGE_FIELD, SLUG_FIELD } from '@shinefold/config/content-model';
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
+import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { errorResult } from '@shinefold/utils';
 
@@ -69,22 +74,23 @@ const getAuthorPersonId = vi.mocked(
   queries.memberships.getMemberAuthorPersonId,
 );
 
-const savedDocument = (): TMaybeUndefined<TContentDocument> => {
-  const [[, document] = []] = saveDraft.mock.calls;
-
-  return document;
-};
-
 const savedAuthor = () =>
   MOCK_AUTHOR_FIELD?.name
-    ? savedDocument()?.[MOCK_AUTHOR_FIELD.name]
+    ? savedNewDocument()?.[MOCK_AUTHOR_FIELD.name]
     : undefined;
 
 const create = (
   section: string = CONTENT_SECTION.LINKS,
   type = MOCK_LINK_TYPE_NAME,
   edits?: TContentDocument,
-) => createContentDocumentAction(MOCK_TENANT_ID, section, type, edits);
+  language?: string,
+) =>
+  createContentDocumentAction(MOCK_TENANT_ID, section, type, {
+    edits,
+    language,
+  });
+
+const { EN, NL, DE } = LOCALE_ISO_CODES;
 
 describe(createContentDocumentAction, () => {
   beforeEach(() => {
@@ -94,7 +100,7 @@ describe(createContentDocumentAction, () => {
   it('saves a draft with the type’s defaults and a new id, and returns the id', async () => {
     const result = await create();
     const [[tenantId, , revision, userId] = []] = saveDraft.mock.calls;
-    const document = savedDocument();
+    const document = savedNewDocument();
 
     expect(tenantId).toBe(CONTEXT.tenant.id);
     expect(revision).toBeUndefined();
@@ -110,7 +116,7 @@ describe(createContentDocumentAction, () => {
 
   it('starts a post in the site’s default language with Send to subscribers on', async () => {
     await create(CONTENT_SECTION.POSTS, POST_PAGE_TYPE);
-    const document = savedDocument();
+    const document = savedNewDocument();
 
     expect(document?._type).toBe(POST_PAGE_TYPE);
     expect(document?.[LANGUAGE_FIELD]).toBe(
@@ -118,6 +124,29 @@ describe(createContentDocumentAction, () => {
     );
     expect(document?.sendToSubscribers).toBe(true);
   });
+
+  it.each([
+    { language: NL, expected: NL },
+    { language: DE, expected: EN },
+  ])(
+    'starts a post in $language as $expected on an English and Dutch site',
+    async ({ language, expected }) => {
+      vi.mocked(requireContentEditor).mockResolvedValue(
+        mockEditorMembershipContext(
+          mockReadyTenant({ additionalLocales: [NL] }),
+        ),
+      );
+
+      await create(
+        CONTENT_SECTION.POSTS,
+        POST_PAGE_TYPE,
+        undefined,
+        LOCALE_BCP47_TAGS[language],
+      );
+
+      expect(savedNewDocument()?.[LANGUAGE_FIELD]).toBe(expected);
+    },
+  );
 
   it('credits a new post to the person the member is linked to', async () => {
     getAuthorPersonId.mockResolvedValueOnce(MOCK_AUTHOR_PERSON_ID);

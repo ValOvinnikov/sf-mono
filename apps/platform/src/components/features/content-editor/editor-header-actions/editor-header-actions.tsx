@@ -7,8 +7,9 @@ import {
   type TMoreActionsProps,
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
 import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
-import type { ReactNode } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { DraftSaveStatus } from './components/draft-save-status/draft-save-status';
 import { editorHeaderActionsVariants } from './editor-header-actions-variants';
@@ -27,24 +28,36 @@ export const EditorHeaderActions = ({
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
   const untranslatedDescriptions = useUntranslatedDescriptions();
-  const { desktopOnly } = editorHeaderActionsVariants();
+  const reasonId = useId();
+  const { root, status, language, more, desktopOnly } =
+    editorHeaderActionsVariants();
 
   return (
-    <>
-      <DraftSaveStatus />
-      <LanguageSwitcher descriptions={untranslatedDescriptions} />
-      {preview}
+    <div className={root()}>
+      <span className={status()}>
+        <DraftSaveStatus />
+        <span className={desktopOnly()}>
+          <PublishReason id={reasonId} />
+        </span>
+      </span>
+      <LanguageSwitcher
+        className={language()}
+        descriptions={untranslatedDescriptions}
+      />
+      <div className={desktopOnly()}>{preview}</div>
       {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
-        <MoreActions
-          moveToTrash={moveToTrash}
-          revert={revert}
-          duplicate={duplicate}
-          listHref={listHref}
-        />
+        <div className={more()}>
+          <MoreActions
+            moveToTrash={moveToTrash}
+            revert={revert}
+            duplicate={duplicate}
+            listHref={listHref}
+          />
+        </div>
       )}
       <div className={desktopOnly()}>
-        <PublishAction />
+        <PublishAction reasonId={reasonId} />
       </div>
-    </>
+    </div>
   );
 };

@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-list';
 import type { TContentLanguageState } from '@platform/context/content-language-provider';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import type { TPageLanguage } from '@platform/utils/link-page-languages/link-page-languages';
 import {
   LOCALE_BCP47_TAGS,
   LOCALE_ISO_CODES,
@@ -34,6 +35,22 @@ export const languageSwitcherName = (language: TLocaleIsoCode) =>
 export const keptLanguageTitle = (language: TLocaleIsoCode) =>
   tContentLanguage('keptTitle', { language: tLanguageNames(language) });
 
+const destinationLine =
+  (key: 'untranslatedDestination' | 'unpublishedDestination') =>
+  (language: TLocaleIsoCode) =>
+    tContentLanguage(key, {
+      language: tLanguageNames(language),
+      defaultLanguage: tLanguageNames(EN),
+    });
+
+export const untranslatedDestinationLine = destinationLine(
+  'untranslatedDestination',
+);
+
+export const unpublishedDestinationLine = destinationLine(
+  'unpublishedDestination',
+);
+
 export const mockPageTranslation = (
   overrides: Partial<TContentDocumentTranslation> = {},
 ): TContentDocumentTranslation => ({
@@ -44,6 +61,11 @@ export const mockPageTranslation = (
   isInTrash: false,
   ...overrides,
 });
+
+export const mockPageLanguage = (
+  language: TLocaleIsoCode,
+  isPublished = true,
+): TPageLanguage => ({ language, isPublished });
 
 export const ENGLISH_SWITCHER = languageSwitcherName(EN);
 

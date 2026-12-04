@@ -41,7 +41,6 @@ vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { listContentDocumentRows: vi.fn() },
-    tenants: { selectLiveLocalesWithin: vi.fn(() => [LOCALE_ISO_CODES.EN]) },
   },
 }));
 
@@ -88,7 +87,42 @@ describe(listLibraryModulesAction, () => {
           title: MOCK_LINK_TITLE,
           status: CONTENT_DOCUMENT_STATUS.DRAFT,
           languages: [LOCALE_ISO_CODES.EN],
+          missingLanguages: [],
           useCount: 1,
+        },
+      ],
+    });
+  });
+
+  it('marks the languages a module is missing', async () => {
+    const { EN, NL } = LOCALE_ISO_CODES;
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(mockTenant({ additionalLocales: [NL] })),
+    );
+    listRows.mockResolvedValueOnce([
+      mockContentListRow({
+        id: MOCK_CTA_ID,
+        type: MOCK_CTA_MODULE_TYPE,
+        missingLanguages: [NL],
+      }),
+    ]);
+    vi.mocked(listModuleUses).mockResolvedValueOnce({});
+
+    const result = await listLibraryModulesAction(MOCK_TENANT_ID, [
+      MOCK_CTA_MODULE_TYPE,
+    ]);
+
+    expect(result).toEqual({
+      isLoaded: true,
+      modules: [
+        {
+          id: MOCK_CTA_ID,
+          type: MOCK_CTA_MODULE_TYPE,
+          title: MOCK_LINK_TITLE,
+          status: CONTENT_DOCUMENT_STATUS.DRAFT,
+          languages: [EN, NL],
+          missingLanguages: [NL],
+          useCount: 0,
         },
       ],
     });

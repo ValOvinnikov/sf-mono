@@ -14,6 +14,7 @@ import {
   mockContentListRow,
 } from '@platform/testing/content-editor/list-fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { toContentListRows } from './content-list-row';
 
@@ -26,6 +27,13 @@ const MOCK_OLDER = new Date('2026-11-01T09:00:00.000Z');
 const MOCK_NEWER = new Date('2026-11-20T09:00:00.000Z');
 const MOCK_OLDER_ID = 'older';
 const MOCK_NEWER_ID = 'newer';
+const MOCK_DUTCH_TITLE = createMockFaker(8513).lorem.words(2);
+
+const mockTitles = (titles: readonly string[]) =>
+  titles.map((value, index) => ({
+    ...mockLocalizedString(value)[0],
+    language: MOCK_LANGUAGES.languages[index],
+  }));
 
 const toRows = (rows: ReturnType<typeof mockContentListRow>[]) =>
   toContentListRows(rows, MOCK_LANGUAGES, mockContentDocumentHref);
@@ -97,13 +105,31 @@ describe(toContentListRows, () => {
     expect(rows.map(({ id }) => id)).toEqual([MOCK_NEWER_ID, MOCK_OLDER_ID]);
   });
 
-  it('gives a shared document the live languages it is not missing', () => {
+  it('gives a shared document every offered language and those it is missing', () => {
     const [row] = toRows([
       mockContentListRow({ missingLanguages: [LOCALE_ISO_CODES.NL] }),
     ]);
 
-    expect(row?.languages).toEqual([LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.FR]);
+    expect(row?.languages).toEqual(MOCK_LANGUAGES.languages);
+    expect(row?.missingLanguages).toEqual([LOCALE_ISO_CODES.NL]);
+    expect(row?.language).toBeUndefined();
   });
+
+  it.each([
+    { titles: [MOCK_LINK_TITLE, MOCK_DUTCH_TITLE], expected: MOCK_DUTCH_TITLE },
+    { titles: [MOCK_LINK_TITLE], expected: MOCK_LINK_TITLE },
+  ])(
+    'titles a shared document in the shown language, else the default one',
+    ({ titles, expected }) => {
+      const [row] = toContentListRows(
+        [mockContentListRow({ title: mockTitles(titles) })],
+        { ...MOCK_LANGUAGES, shownLanguage: LOCALE_ISO_CODES.NL },
+        mockContentDocumentHref,
+      );
+
+      expect(row?.title).toBe(expected);
+    },
+  );
 
   it('gives a per-language document its own language and its translations', () => {
     const [row] = toRows([
@@ -121,5 +147,6 @@ describe(toContentListRows, () => {
     ]);
 
     expect(row?.languages).toEqual([LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL]);
+    expect(row?.language).toBe(LOCALE_ISO_CODES.EN);
   });
 });

@@ -3149,7 +3149,8 @@
         "newAction": "Nieuw bericht",
         "empty": "Nog geen berichten.",
         "noMatches": "Geen berichten komen overeen met ‘{search}’.",
-        "noFilterMatches": "Geen berichten komen overeen met dit filter."
+        "noFilterMatches": "Geen berichten komen overeen met dit filter.",
+        "emptyInLanguage": "Nog geen berichten in het {language}."
       },
       "pages": {
         "name": "Pagina’s",
@@ -3529,7 +3530,8 @@
       "loadFailed": "De afbeeldingen konden niet worden geladen. Probeer het opnieuw.",
       "retry": "Opnieuw proberen",
       "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
-    }
+    },
+    "everythingTranslated": "Alles is vertaald in het {language}."
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3539,7 +3541,8 @@
       "PUBLISHED": "Gepubliceerd {count}",
       "DRAFT": "Concepten {count}",
       "CHANGED": "Gewijzigd {count}",
-      "SCHEDULED": "Ingepland {count}"
+      "SCHEDULED": "Ingepland {count}",
+      "UNTRANSLATED": "Niet vertaald {count}"
     },
     "columnTitle": "Titel",
     "columnStatus": "Status",
@@ -3608,7 +3611,8 @@
       "linked": "Nieuwe berichten die je begint, worden aan {name} toegeschreven.",
       "unlinked": "Bij nieuwe berichten die je begint, wordt gevraagd wie je bent.",
       "changeFailed": "Dit kon niet worden gewijzigd. Probeer het opnieuw."
-    }
+    },
+    "languageMissing": "{language} ontbreekt"
   },
   "contentTrash": {
     "moreActions": "Meer acties",
@@ -6931,7 +6935,6 @@
     "introductionPlaceholder": "Voeg een inleiding toe",
     "readingTime": "{count, plural, one {# min leestijd} other {# min leestijd}}",
     "addressLine": "<mono>{address}</mono> · {readingTime}",
-    "preview": "Voorbeeld",
     "publishing": "Publiceren",
     "publishDate": {
       "empty": "Laat leeg om het moment van publiceren te gebruiken.",
@@ -6998,6 +7001,8 @@
     "beingAddedTitle": "De cookieverklaring in het {language} wordt toegevoegd.",
     "beingAddedDescription": "Deze verschijnt hier een paar minuten nadat de taal is toegevoegd.",
     "createFailed": "De versie in het {language} kon niet worden gemaakt.",
+    "untranslatedDestination": "Niet vertaald in het {language}. Lezers in het {language} komen op de pagina in het {defaultLanguage}.",
+    "unpublishedDestination": "De versie in het {language} is nog niet gepubliceerd. Lezers in het {language} komen op de pagina in het {defaultLanguage}.",
     "fieldsNotTranslated": "{count, plural, one {# veld niet vertaald} other {# velden niet vertaald}}"
   },
   "postNewsletter": {

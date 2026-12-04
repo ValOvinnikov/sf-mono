@@ -1,4 +1,5 @@
 import { AuthorLinkDialog } from '@platform/components/features/content-editor/author-link-dialog';
+import { useContentLanguageTag } from '@platform/context/content-language-provider';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { createGuideAction } from '@platform/server/content/create-guide-action';
 import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
@@ -17,16 +18,20 @@ export const useStartNewDocument = (
   failureKey: TNewContentFailureKey = 'createFailed',
 ) => {
   const { isPending, open } = useNewContentDocument(listPath);
+  const languageTag = useContentLanguageTag();
 
   const create = (type: string) =>
     open(
-      () => createContentDocumentAction(tenantId, section, type),
+      () =>
+        createContentDocumentAction(tenantId, section, type, {
+          language: languageTag,
+        }),
       failureKey,
     );
   const authorLink = useAuthorLink(tenantId, create);
   const startGuide = () =>
     open(
-      () => createGuideAction(tenantId),
+      () => createGuideAction(tenantId, languageTag),
       failureKey,
       (id) => listPath && guideHref(listPath, id),
     );

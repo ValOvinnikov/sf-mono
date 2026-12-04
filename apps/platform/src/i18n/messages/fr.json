@@ -3149,7 +3149,8 @@
         "newAction": "Nouvel article",
         "empty": "Aucun article pour l’instant.",
         "noMatches": "Aucun article ne correspond à « {search} ».",
-        "noFilterMatches": "Aucun article ne correspond à ce filtre."
+        "noFilterMatches": "Aucun article ne correspond à ce filtre.",
+        "emptyInLanguage": "Aucun article en {language} pour l’instant."
       },
       "pages": {
         "name": "Pages",
@@ -3529,7 +3530,8 @@
       "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
       "retry": "Réessayer",
       "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."
-    }
+    },
+    "everythingTranslated": "Tout est traduit en {language}."
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3539,7 +3541,8 @@
       "PUBLISHED": "Publiés {count}",
       "DRAFT": "Brouillons {count}",
       "CHANGED": "Modifiés {count}",
-      "SCHEDULED": "Planifiés {count}"
+      "SCHEDULED": "Planifiés {count}",
+      "UNTRANSLATED": "Non traduits {count}"
     },
     "columnTitle": "Titre",
     "columnStatus": "Statut",
@@ -3608,7 +3611,8 @@
       "linked": "Les articles que vous commencerez seront attribués à {name}.",
       "unlinked": "Les articles que vous commencerez vous demanderont qui vous êtes.",
       "changeFailed": "La modification a échoué. Réessayez."
-    }
+    },
+    "languageMissing": "{language} manquant"
   },
   "contentTrash": {
     "moreActions": "Plus d’actions",
@@ -6931,7 +6935,6 @@
     "introductionPlaceholder": "Ajoutez une introduction",
     "readingTime": "{count, plural, one {# min de lecture} other {# min de lecture}}",
     "addressLine": "<mono>{address}</mono> · {readingTime}",
-    "preview": "Aperçu",
     "publishing": "Publication",
     "publishDate": {
       "empty": "Laissez vide pour utiliser le moment de la publication.",
@@ -6998,6 +7001,8 @@
     "beingAddedTitle": "La déclaration relative aux cookies en {language} est en cours d'ajout.",
     "beingAddedDescription": "Elle apparaît ici quelques minutes après l'ajout de la langue.",
     "createFailed": "Impossible de créer la version en {language}.",
+    "untranslatedDestination": "Non traduit en {language}. Les lecteurs en {language} arrivent sur la page en {defaultLanguage}.",
+    "unpublishedDestination": "La version en {language} n'est pas encore publiée. Les lecteurs en {language} arrivent sur la page en {defaultLanguage}.",
     "fieldsNotTranslated": "{count, plural, one {# champ non traduit} other {# champs non traduits}}"
   },
   "postNewsletter": {

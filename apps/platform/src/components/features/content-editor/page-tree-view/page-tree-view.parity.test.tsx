@@ -14,7 +14,7 @@ import {
   MOCK_INDEX_PAGE_ADDRESS,
   MOCK_SUB_PAGE_TITLE,
   mockPageTreeRow,
-  mockPageTreeTarget,
+  mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -99,7 +99,7 @@ const isApart = (a: DOMRect, b: DOMRect) =>
 const renderTree = async (device: TPreviewDevice) => {
   await renderScreen(
     <PageTreeView
-      target={mockPageTreeTarget()}
+      target={mockPageTreeViewTarget()}
       tree={MOCK_TREE}
       trash={mockContentTrashLink()}
     />,

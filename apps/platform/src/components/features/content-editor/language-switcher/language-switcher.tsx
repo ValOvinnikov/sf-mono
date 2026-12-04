@@ -18,6 +18,7 @@ import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguage } from '@platform/context/content-language-provider';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import type { IWithClassName } from '@shinefold/config/types';
 import {
   hasArrayGotMultipleItems,
   isString,
@@ -33,11 +34,14 @@ const VERSION_STATE_KEYS = {
   [TRANSLATION_STATE.BEING_ADDED]: 'notTranslated',
 } as const satisfies Record<TTranslationState, string>;
 
-export type TLanguageSwitcherProps = {
+export type TLanguageSwitcherProps = IWithClassName & {
   descriptions?: Partial<Record<TLocaleIsoCode, string>>;
 };
 
-export const LanguageSwitcher = ({ descriptions }: TLanguageSwitcherProps) => {
+export const LanguageSwitcher = ({
+  descriptions,
+  className,
+}: TLanguageSwitcherProps) => {
   const t = useTranslations('contentLanguage');
   const tLanguage = useTranslations('languageNames');
   const tLanguages = useTranslations('languagesSettings');
@@ -66,7 +70,7 @@ export const LanguageSwitcher = ({ descriptions }: TLanguageSwitcherProps) => {
   };
 
   return (
-    <div className={root()}>
+    <div className={root({ class: className })}>
       {isPending && <Spinner label={tSkeleton('label')} size={SIZE.SM} />}
       <Menu.Root>
         <Menu.Trigger

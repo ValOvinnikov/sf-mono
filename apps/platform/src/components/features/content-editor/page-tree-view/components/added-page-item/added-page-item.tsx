@@ -41,7 +41,7 @@ export const AddedPageItem = ({
     useAddedPagesContext();
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
-  const { tenantId, listPath, isArchived } = target;
+  const { tenantId, listPath, isArchived, hasLanguages } = target;
   const { id, isGuide } = row;
   const shownRow = isGuide ? asGuideRow(row, listPath) : row;
   const { status, href, children: subPages } = shownRow;
@@ -62,6 +62,7 @@ export const AddedPageItem = ({
         <PageTreeLine
           row={shownRow}
           depth={depth}
+          hasLanguages={hasLanguages}
           detail={detail}
           leading={
             <>
