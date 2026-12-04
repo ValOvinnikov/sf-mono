@@ -1,26 +1,19 @@
 'use client';
 
 import { ContentActionsMenu } from '@platform/components/features/content-editor/content-actions-menu';
-import { IconMenuItem } from '@platform/components/shared/icon-menu-item';
-import { Spinner } from '@platform/components/shared/spinner';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
 import { useRouter } from '@platform/i18n/navigation';
 import { duplicateContentDocumentAction } from '@platform/server/content/duplicate-content-document-action';
 import { moveContentDocumentToTrashAction } from '@platform/server/content/move-content-document-to-trash-action';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
-import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
-import { ICONS, SIZE } from '@shinefold/config';
+import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
 
-import { contentRowMenuVariants } from './content-row-menu-variants';
-
-export type TContentRowMenuProps = {
+export type TContentRowMenuProps = Partial<IWithChildren> & {
   target: TContentListTarget;
   documentId: string;
   title: string;
   status: TContentDocumentStatus;
-  children?: ReactNode;
 };
 
 export const ContentRowMenu = ({
@@ -33,37 +26,24 @@ export const ContentRowMenu = ({
   const { tenantId, section, listPath } = target;
   const t = useTranslations('contentList');
   const router = useRouter();
-  const { isPending, open } = useNewContentDocument(listPath);
-  const { root } = contentRowMenuVariants();
 
   return (
-    <div className={root()}>
-      {isPending && <Spinner label={t('duplicating')} size={SIZE.SM} />}
-      <ContentActionsMenu
-        label={t('rowActionsLabel', { title })}
-        deletion={{
-          title,
-          status,
-          moveToTrash: () =>
-            moveContentDocumentToTrashAction(tenantId, section, documentId),
-          onDeleted: () => router.refresh(),
-        }}
-      >
-        <IconMenuItem
-          icon={ICONS.COPY}
-          isDisabled={isPending}
-          onClick={() =>
-            open(
-              () =>
-                duplicateContentDocumentAction(tenantId, section, documentId),
-              'duplicateFailed',
-            )
-          }
-        >
-          {t('duplicateAction')}
-        </IconMenuItem>
-        {children}
-      </ContentActionsMenu>
-    </div>
+    <ContentActionsMenu
+      label={t('rowActionsLabel', { title })}
+      duplicate={{
+        request: () =>
+          duplicateContentDocumentAction(tenantId, section, documentId),
+        listPath,
+      }}
+      deletion={{
+        title,
+        status,
+        moveToTrash: () =>
+          moveContentDocumentToTrashAction(tenantId, section, documentId),
+        onDeleted: () => router.refresh(),
+      }}
+    >
+      {children}
+    </ContentActionsMenu>
   );
 };

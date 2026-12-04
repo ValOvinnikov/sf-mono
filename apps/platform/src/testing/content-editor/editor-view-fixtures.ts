@@ -1,3 +1,4 @@
+import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
 import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import {
@@ -76,11 +77,16 @@ export const typeInLinkTitle = async (user: UserEvent) => {
   await user.type(titleInput, MOCK_TITLE_EDIT);
 };
 
+const newDocumentCreated = async () => ({
+  outcome: ACTION_OUTCOME.SUCCESS,
+  id: MOCK_NEW_DOCUMENT_ID,
+});
+
 export const mockCreateContentDocument = () =>
-  vi.fn<TCreateContentDocument>(async () => ({
-    outcome: ACTION_OUTCOME.SUCCESS,
-    id: MOCK_NEW_DOCUMENT_ID,
-  }));
+  vi.fn<TCreateContentDocument>(newDocumentCreated);
+
+export const mockDuplicateContentDocument = () =>
+  vi.fn<TDocumentDuplicate['request']>(newDocumentCreated);
 
 export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
   loaded: mockContentEditorDocument(),

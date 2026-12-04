@@ -573,7 +573,7 @@ Drafts save themselves; Publish is the only explicit act.
   "Couldn't save" with Retry, in a polite live region. After the first save a
   Published document shows Changed; a Draft stays Draft. A save that leaves
   the draft equal to the published copy discards the draft
-  (`discardDraftMatchingPublished`) and answers `matchesPublished`, so the
+  (`settleSavedDraft`) and answers `matchesPublished`, so the
   document shows Published again.
 - A failed save retries after 2, 5 and 15 seconds
   (`CONTENT_DRAFT_RETRY_DELAYS_MS`, `use-draft-retry.ts`), then waits for

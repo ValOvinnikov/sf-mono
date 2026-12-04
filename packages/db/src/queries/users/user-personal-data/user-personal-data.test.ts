@@ -8,7 +8,7 @@ import {
 } from '@shinefold/db/testing/personal-data';
 
 import {
-  readUserLabel,
+  readUserNameOrEmail,
   readUserPersonalData,
   userPersonalColumns,
 } from './user-personal-data';
@@ -68,7 +68,7 @@ describe(readUserPersonalData, () => {
   });
 });
 
-describe(readUserLabel, () => {
+describe(readUserNameOrEmail, () => {
   it.each([
     { case: 'their name', name: nameEncrypted, expected: MOCK_USER_NAME },
     {
@@ -77,12 +77,12 @@ describe(readUserLabel, () => {
       expected: MOCK_USER_EMAIL,
     },
   ])('names a user by $case', ({ name, expected }) => {
-    expect(readUserLabel({ emailEncrypted, nameEncrypted: name })).toBe(
+    expect(readUserNameOrEmail({ emailEncrypted, nameEncrypted: name })).toBe(
       expected,
     );
   });
 
   it('names no one for a user that no longer exists', () => {
-    expect(readUserLabel(null)).toBeNull();
+    expect(readUserNameOrEmail(null)).toBeNull();
   });
 });

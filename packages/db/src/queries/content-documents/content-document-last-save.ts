@@ -2,7 +2,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { getDb } from '@shinefold/db/client';
 import { liveDocument } from '@shinefold/db/queries/content-documents/live-document';
 import {
-  readUserLabel,
+  readUserNameOrEmail,
   userLabelColumns,
 } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import { users } from '@shinefold/db/schema/auth';
@@ -46,7 +46,7 @@ export async function findContentDocumentLastSave(
   return {
     revision,
     updatedAt,
-    updatedByName: readUserLabel(updatedBy) ?? undefined,
+    updatedByName: readUserNameOrEmail(updatedBy) ?? undefined,
   };
 }
 

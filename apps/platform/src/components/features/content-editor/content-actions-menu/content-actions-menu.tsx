@@ -5,32 +5,55 @@ import {
   type TContentDeletion,
 } from '@platform/components/features/content-editor/content-actions-menu/components/delete-confirm-dialog/delete-confirm-dialog';
 import { DeleteMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/delete-menu-item/delete-menu-item';
+import { DuplicateMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/duplicate-menu-item/duplicate-menu-item';
+import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
 import { MoreActionsMenu } from '@platform/components/shared/more-actions-menu';
-import type { ReactNode } from 'react';
+import { Spinner } from '@platform/components/shared/spinner';
+import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
+import { SIZE } from '@shinefold/config';
+import type { IWithChildren } from '@shinefold/config/react';
+import { useTranslations } from 'next-intl';
 
-export type TContentActionsMenuProps = {
+import { contentActionsMenuVariants } from './content-actions-menu-variants';
+
+export type TContentActionsMenuProps = Partial<IWithChildren> & {
   label: string;
   deletion?: TContentDeletion;
+  duplicate?: TDocumentDuplicate;
   isInBar?: boolean;
-  children?: ReactNode;
 };
 
 export const ContentActionsMenu = ({
   label,
   deletion,
+  duplicate,
   isInBar,
   children,
 }: TContentActionsMenuProps) => {
+  const t = useTranslations('contentList');
+  const { isPending, open } = useNewContentDocument(duplicate?.listPath);
+  const { root } = contentActionsMenuVariants();
   const menu = (
     <MoreActionsMenu label={label} isInBar={isInBar}>
       {children}
+      {duplicate && (
+        <DuplicateMenuItem
+          isPending={isPending}
+          onDuplicate={() => open(duplicate.request, 'duplicateFailed')}
+        />
+      )}
       {deletion && <DeleteMenuItem />}
     </MoreActionsMenu>
   );
 
-  return deletion ? (
-    <DeleteConfirmDialog deletion={deletion}>{menu}</DeleteConfirmDialog>
-  ) : (
-    menu
+  return (
+    <div className={root()}>
+      {isPending && <Spinner label={t('duplicating')} size={SIZE.SM} />}
+      {deletion ? (
+        <DeleteConfirmDialog deletion={deletion}>{menu}</DeleteConfirmDialog>
+      ) : (
+        menu
+      )}
+    </div>
   );
 };

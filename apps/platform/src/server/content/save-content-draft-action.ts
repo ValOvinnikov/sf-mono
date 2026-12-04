@@ -23,12 +23,12 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
 import { changedElsewhereValues } from './changed-elsewhere-values';
-import { settleSavedDraft } from './discard-draft-matching-published';
 import { makesNestedGuide } from './makes-nested-guide';
 import {
   parseSaveContentDraftInput,
   type TSaveContentDraftInput,
 } from './save-content-draft-input';
+import { settleSavedDraft } from './settle-saved-draft';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 type TSaveContentDraftFailure = Exclude<

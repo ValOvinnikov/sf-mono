@@ -9,7 +9,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { settleSavedDraft } from './discard-draft-matching-published';
+import { settleSavedDraft } from './settle-saved-draft';
 
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db', () => ({
@@ -21,8 +21,8 @@ vi.mock('@shinefold/db', () => ({
   },
 }));
 
-const discardFaker = createMockFaker(8816);
-const MOCK_USER_ID = discardFaker.string.uuid();
+const settleFaker = createMockFaker(8816);
+const MOCK_USER_ID = settleFaker.string.uuid();
 const MOCK_SAVED_DRAFT = {
   tenantId: MOCK_TENANT_ID,
   documentId: MOCK_CONTENT_DOCUMENT_ID,

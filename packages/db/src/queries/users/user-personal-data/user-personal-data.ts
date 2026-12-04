@@ -7,7 +7,7 @@ import {
   encryptPersonalValue,
 } from '@shinefold/db/utils/personal-data/personal-data';
 import { accountEmailIndex } from '@shinefold/utils/encryption';
-import { hasLength, isNull, isUndefined } from '@shinefold/utils/primitives';
+import { isNull, isUndefined } from '@shinefold/utils/primitives';
 
 type TUserPersonalColumns = Pick<
   TUser,
@@ -52,15 +52,12 @@ export function readUserPersonalData({
   };
 }
 
-/** The name a user goes by, or their email address when they have no name. */
-export function readUserLabel(
+export function readUserNameOrEmail(
   columns: TMaybeNull<TUserLabelColumns>,
 ): TMaybeNull<string> {
   if (isNull(columns)) return null;
 
   const name = decryptOptionalPersonalValue(columns.nameEncrypted);
 
-  return name && hasLength(name)
-    ? name
-    : decryptOptionalPersonalValue(columns.emailEncrypted);
+  return name || decryptOptionalPersonalValue(columns.emailEncrypted);
 }

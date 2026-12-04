@@ -6,7 +6,7 @@ import {
 } from '@shinefold/db/queries/content-documents/content-document-rows';
 import { trashedDocuments } from '@shinefold/db/queries/content-documents/content-document-trash';
 import {
-  readUserLabel,
+  readUserNameOrEmail,
   userLabelColumns,
 } from '@shinefold/db/queries/users/user-personal-data/user-personal-data';
 import { users } from '@shinefold/db/schema/auth';
@@ -42,6 +42,6 @@ export async function listTrashedContentDocuments(
 
   return rows.map(({ deletedBy, ...document }) => ({
     ...document,
-    deletedByName: readUserLabel(deletedBy),
+    deletedByName: readUserNameOrEmail(deletedBy),
   }));
 }

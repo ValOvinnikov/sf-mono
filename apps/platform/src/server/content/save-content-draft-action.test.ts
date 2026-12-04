@@ -31,8 +31,8 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
-import { settleSavedDraft } from './discard-draft-matching-published';
 import { saveContentDraftAction } from './save-content-draft-action';
+import { settleSavedDraft } from './settle-saved-draft';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor', () => ({
@@ -40,7 +40,7 @@ vi.mock('@platform/server/auth/require-content-editor', () => ({
 }));
 
 vi.mock('./stored-automatic-redirect');
-vi.mock('./discard-draft-matching-published');
+vi.mock('./settle-saved-draft');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {

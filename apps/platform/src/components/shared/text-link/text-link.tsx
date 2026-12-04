@@ -4,14 +4,13 @@ import {
 } from '@platform/components/shared/icon';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { Link } from '@platform/i18n/navigation';
-import type { ReactNode } from 'react';
+import type { IWithChildren } from '@shinefold/config/react';
 
 import { textLinkIconVariants, textLinkVariants } from './text-link-variants';
 
-export type TTextLinkProps = {
+export type TTextLinkProps = IWithChildren & {
   href: string;
   icon?: TRegisteredIconName;
-  children: ReactNode;
 };
 
 export const TextLink = ({ href, icon, children }: TTextLinkProps) => (
