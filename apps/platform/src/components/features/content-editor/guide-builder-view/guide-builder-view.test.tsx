@@ -8,6 +8,13 @@ import { loadGuidePageAction } from '@platform/server/content/load-guide-page-ac
 import { matchGuideSettingAction } from '@platform/server/content/match-guide-setting-action';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import {
+  DUTCH_QUERY,
+  keptLanguageTitle,
+  languageSwitcherName,
+  MOCK_KEPT_FRENCH,
+  mockContentLanguageState,
+} from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import { mockGuidePage } from '@platform/testing/content-editor/guide-fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
@@ -16,6 +23,7 @@ import {
   MOCK_SUB_PAGE_TITLE,
   mockPageTreeRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
+import { renderInContentLanguage } from '@platform/testing/content-editor/render-in-content-language';
 import {
   act,
   customRender,
@@ -42,7 +50,10 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
-import { GuideBuilderView } from './guide-builder-view';
+import {
+  GuideBuilderView,
+  type TGuideBuilderViewProps,
+} from './guide-builder-view';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
@@ -105,7 +116,7 @@ const MOCK_SHOWN_IN_ENGLISH = {
   shown: LOCALE_ISO_CODES.EN,
 };
 
-const render = customRender(GuideBuilderView, {
+const MOCK_VIEW_PROPS: TGuideBuilderViewProps = {
   tenantId: MOCK_TENANT_ID,
   guide: MOCK_GUIDE,
   top: mockGuidePage(MOCK_TOP_DOCUMENT),
@@ -113,7 +124,9 @@ const render = customRender(GuideBuilderView, {
   siteColorMode: COLOR_MODE.READER,
   languages: MOCK_ENGLISH_ONLY,
   isReadOnly: false,
-});
+};
+
+const render = customRender(GuideBuilderView, MOCK_VIEW_PROPS);
 
 const findFrame = (title: string) =>
   screen.findByTitle(tPreview('frameTitle', { title }));
@@ -402,5 +415,40 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         });
       });
     });
+  });
+});
+
+describe(`<${GuideBuilderView.name}/> in a site with more than one language`, () => {
+  const setupInLanguage = async (overrides = {}) => {
+    renderInContentLanguage(
+      <GuideBuilderView {...MOCK_VIEW_PROPS} />,
+      mockContentLanguageState(overrides),
+    );
+    await findFrame(MOCK_GUIDE_PAGE_TITLE);
+  };
+
+  it('shows the chosen language in the header and keeps it on Edit page', async () => {
+    await setupInLanguage({ current: LOCALE_ISO_CODES.NL });
+
+    const switcher = screen.getByRole('button', {
+      name: languageSwitcherName(LOCALE_ISO_CODES.NL),
+    });
+    const editPage = previewCard(MOCK_GUIDE_PAGE_TITLE).getByRole('link', {
+      name: t('editPage'),
+    });
+
+    expect(switcher).toBeVisible();
+    expect(editPage).toHaveAttribute(
+      'href',
+      `${MOCK_GUIDE.href}?${DUTCH_QUERY}`,
+    );
+  });
+
+  it('warns while a kept language is chosen', async () => {
+    await setupInLanguage(MOCK_KEPT_FRENCH);
+
+    const notice = screen.getByText(keptLanguageTitle(LOCALE_ISO_CODES.FR));
+
+    expect(notice).toBeVisible();
   });
 });

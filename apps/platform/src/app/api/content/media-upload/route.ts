@@ -48,9 +48,17 @@ export async function POST(request: Request): Promise<NextResponse> {
     return refused(UPLOAD_NOT_OURS_FAILURE, HTTP_STATUS.BAD_REQUEST);
   }
 
-  const allowance = await resolveMediaUploadAllowance(upload.tenantId);
-  const { tenantId, uploadLimitBytes, remainingBytes } = allowance;
-  if (!isMediaBlobPathname(tenantId, parsed.data.payload.pathname)) {
+  const allowance = await resolveMediaUploadAllowance(
+    upload.tenantId,
+    upload.replacedAssetId,
+  );
+  const { tenantId, uploadLimitBytes, remainingBytes, replacedAsset } =
+    allowance;
+  const isReplacedAssetMissing = upload.replacedAssetId && !replacedAsset;
+  if (
+    isReplacedAssetMissing ||
+    !isMediaBlobPathname(tenantId, parsed.data.payload.pathname)
+  ) {
     return refused(UPLOAD_NOT_OURS_FAILURE, HTTP_STATUS.BAD_REQUEST);
   }
   const sizeRefusal = refuseMediaUploadSize(upload.sizeBytes, allowance);

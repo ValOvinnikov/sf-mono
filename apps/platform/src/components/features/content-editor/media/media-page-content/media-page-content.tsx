@@ -55,13 +55,16 @@ export const MediaPageContent = async ({
             tenantId={tenant.id}
             image={openImage}
             uses={uses}
+            uploadLimits={library.uploadLimits}
             isArchived={tenant.isArchived}
             gridHref={mediaGridHref(basePath, listQuery)}
-            defaultLanguage={tenant.locale}
-            languages={queries.tenants.selectLiveLocalesWithin(
-              tenant,
-              tenant.entitlements,
-            )}
+            languages={{
+              defaultLanguage: tenant.locale,
+              liveLanguages: queries.tenants.selectLiveLocalesWithin(
+                tenant,
+                tenant.entitlements,
+              ),
+            }}
           />
         )
       }
