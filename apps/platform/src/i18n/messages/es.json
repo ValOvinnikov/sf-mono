@@ -6952,7 +6952,11 @@
     "tooManyPages": "Puedes añadir hasta {count} páginas a la vez.",
     "moveToChapter": "Mover al capítulo…",
     "moveToChapterLabel": "Capítulos a los que mover {title}",
-    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos."
+    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos.",
+    "publishChanges": "Publicar {count, plural, one {# cambio} other {# cambios}}",
+    "publishedPages": "{count, plural, one {# página publicada} other {# páginas publicadas}}.",
+    "unpublishedTitle": "{count, plural, one {# página no se publicó} other {# páginas no se publicaron}}",
+    "unpublishedPage": "{title}: corrige {count, plural, one {# cosa} other {# cosas}}"
   },
   "postEditor": {
     "editPost": "Editar entrada",

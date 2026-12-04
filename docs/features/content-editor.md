@@ -556,8 +556,34 @@ page's own language).
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
-- Not built yet: Publish for the whole
-  guide, and the "no version yet" state for a language the guide has no
+- The header's actions end with "Publish {count} changes", a primary `LG`
+  button counting the guide's pages in the shown language that have a draft
+  (Draft or Changed in the Sidebar card), the top page included once it has
+  saved a change on this screen (`guideChangeCount`). At none it is
+  `isAriaDisabled` and described by a muted "Nothing to publish" before the
+  language switcher. An archived site shows no button.
+- Pressing it flushes the top page's pending save, then calls
+  `publishGuideAction` (`server/content/publish-guide-action.ts`,
+  `requireContentEditor`, refusing an archived site with `ARCHIVED` and a
+  guide with no changed page with `NOTHING_TO_PUBLISH`). It reads the guide's
+  changed pages from the stored rows (`changedGuidePages`, sidebar order),
+  gathers each page's publish set as the page editor's Publish does (the page
+  and each of its own sections with a draft, `gatherPublishSets`), refuses
+  `OWNER_ONLY` unless the viewer may publish every document in them, and
+  validates each set (`documentSetProblems`). The sets without an error are
+  published together in one statement at their stored revisions
+  (`publishListedDocuments`, `publishContentDocuments`), and the site is told
+  once per published document. A shared section is published everywhere it
+  is used, with no shared-change dialog.
+- Success shows `toast.success` "{count} pages published." (none when every
+  page was held back) and refreshes the screen. A page whose set has errors
+  stays a draft and is listed under the header in a warning `Alert`, "{count}
+  pages were not published", each a link "{title}: fix {count} things" to its
+  editor, keeping `?language=`; the list lives in `GuidePublishProvider`,
+  outside the view's key, so it survives the refresh, and clears on the next
+  publish. A refusal of `NOTHING_TO_PUBLISH` shows `toast.info` "Nothing to
+  publish"; anything else "Couldn't publish. Try again."
+- Not built yet: the "no version yet" state for a language the guide has no
   version in.
 
 ## The editor

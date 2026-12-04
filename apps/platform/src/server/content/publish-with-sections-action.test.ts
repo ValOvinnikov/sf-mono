@@ -55,13 +55,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
-vi.mock(
-  '@platform/utils/content-permissions/content-permissions',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    canTakeContentAction: vi.fn(),
-  }),
-);
+vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
 
