@@ -3397,6 +3397,11 @@
         "movedDown": "{kind} descendu.",
         "removed": "{kind} retiré.",
         "kinds": {
+          "aside": {
+            "name": "Encadré",
+            "hint": "Une note mise à part du texte",
+            "summary": "{kind} : {text}"
+          },
           "cookieList": {
             "name": "Liste des cookies",
             "hint": "Les cookies que votre site dépose",
@@ -3984,7 +3989,25 @@
       "title": "Bloc de code"
     },
     "aside": {
-      "title": "Encadré"
+      "title": "Encadré",
+      "fields": {
+        "kind": {
+          "label": "Type",
+          "help": "Choisissez le type qui correspond à la note : une astuce pour un raccourci utile, une remarque pour une information bonne à savoir, un avertissement pour ce qui peut mal tourner, pourquoi pas X pour une option que vous avez écartée, une digression pour un sujet connexe, et le contexte pour les informations de fond dont le lecteur peut avoir besoin.",
+          "options": {
+            "WHY_NOT": "Pourquoi pas X",
+            "DIGRESSION": "Digression",
+            "CONTEXT": "Contexte",
+            "TIP": "Astuce",
+            "NOTE": "Remarque",
+            "WARNING": "Avertissement"
+          }
+        },
+        "body": {
+          "label": "Texte",
+          "help": "Le contenu de l’encadré."
+        }
+      }
     },
     "cookieList": {
       "title": "Liste des cookies"

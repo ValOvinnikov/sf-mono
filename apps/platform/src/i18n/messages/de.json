@@ -3397,6 +3397,11 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "aside": {
+            "name": "Infokasten",
+            "hint": "Eine Notiz abseits des Textes",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
@@ -3984,7 +3989,25 @@
       "title": "Codeblock"
     },
     "aside": {
-      "title": "Infokasten"
+      "title": "Infokasten",
+      "fields": {
+        "kind": {
+          "label": "Art",
+          "help": "Wähle die Art, die zur Notiz passt: ein Tipp für eine nützliche Abkürzung, ein Hinweis für Wissenswertes, eine Warnung für etwas, das schiefgehen kann, „Warum nicht X“ für eine Option, gegen die du dich entschieden hast, ein Exkurs für ein verwandtes Thema und Kontext für Hintergrundwissen, das Lesende brauchen könnten.",
+          "options": {
+            "WHY_NOT": "Warum nicht X",
+            "DIGRESSION": "Exkurs",
+            "CONTEXT": "Kontext",
+            "TIP": "Tipp",
+            "NOTE": "Hinweis",
+            "WARNING": "Warnung"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "Der Inhalt des Infokastens."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie-Liste"

@@ -3397,6 +3397,11 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "aside": {
+            "name": "Aside",
+            "hint": "A note set apart from the text",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookie list",
             "hint": "The cookies your site sets",
@@ -3984,7 +3989,25 @@
       "title": "Code block"
     },
     "aside": {
-      "title": "Aside"
+      "title": "Aside",
+      "fields": {
+        "kind": {
+          "label": "Kind",
+          "help": "Pick the kind that matches the note: a tip for a helpful shortcut, a note for something worth knowing, a warning for something that can go wrong, why not for an option you chose against, a digression for a related tangent, and context for background the reader may need.",
+          "options": {
+            "WHY_NOT": "Why not X",
+            "DIGRESSION": "Digression",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Note",
+            "WARNING": "Warning"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "The side note content."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie list"

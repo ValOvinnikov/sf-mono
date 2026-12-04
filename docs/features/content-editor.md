@@ -811,9 +811,16 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
-  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
-  site sets, filled in automatically."; the site renders it as before. Where
+  holds the aside and the cookie list. The aside (`inserts/aside/`,
+  `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
+  no kind chosen; its form is Kind (the six aside kinds, named by the
+  catalogue's `contentModel.aside.fields.kind.options`, which repeat the
+  site's names) and Text (a nested paragraph-text field: bold, italic,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path, its writes sent through the editor rather than the form by the `ContentFieldWriteContext` around the form, so an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
+  (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
+  `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
+  sets, filled in automatically."; the site renders both as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -840,12 +847,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   restores them, and are announced ("{kind} moved up.", "… moved down.",
   "… removed."); Remove moves focus to the end of the block before, or to
   the text. Enter on a selected card opens its form in place under the
-  head, focus moving to its first field; Close returns focus to Edit; one
-  form is open at a time. A member with a validator error, or one its insert
+  head once the form holds the member, focus moving to its first field;
+  Close returns focus to Edit; one form is open at a time. A member with a validator error, or one its insert
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
-  field. On a read-only text a card shows its summary and no actions. A
-  member with no registry entry (image, code block, aside, expandable
+  field, showing every problem under its fields. On a read-only text a card
+  shows its summary and no actions. A member with no registry entry (image,
+  code block, expandable
   section and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
