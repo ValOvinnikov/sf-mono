@@ -1901,8 +1901,7 @@ heading, which takes a Dutch title and heading that a reload still shows, and
 is published. The site, reloaded for up to a minute, shows the Dutch heading at
 `/nl/{address}` and the English one at `/{address}`. It moves both versions to
 the trash and deletes them for good when it ends, so runs repeat. Its steps are
-in `e2e/helpers/pages.ts` and `e2e/helpers/content-language.ts`. Translating a
-module waits for the Modules section.
+in `e2e/helpers/pages.ts` and `e2e/helpers/content-language.ts`.
 
 ## Related
 

@@ -1,7 +1,6 @@
 import { KEY } from '@platform/constants/keyboard';
 import { expect, type Page } from '@playwright/test';
 import type { TMaybeUndefined } from '@shinefold/config';
-import { hasLength } from '@shinefold/utils/primitives';
 
 import {
   contentRow,
@@ -28,6 +27,7 @@ import {
   selectPhraseOnCaretLine,
   type TChosenPageLink,
 } from './helpers/rich-text';
+import { runEveryStep } from './helpers/run-every-step';
 import { test } from './helpers/test';
 
 const ITALIC_SHORTCUT = 'ControlOrMeta+i';
@@ -39,14 +39,6 @@ const FIRST_STEP = 'First step';
 const SECOND_STEP = 'Second step';
 const GUIDE_PHRASE = 'QA guide';
 const GUIDE_LINE = `Read the ${GUIDE_PHRASE}.`;
-
-const runEveryStep = async (steps: readonly (() => Promise<void>)[]) => {
-  const failures: unknown[] = [];
-  for (const step of steps) {
-    await step().catch((error: unknown) => failures.push(error));
-  }
-  if (hasLength(failures)) throw new AggregateError(failures);
-};
 
 const expectPublishedLink = async (page: Page, title: string) => {
   await openLinks(page);

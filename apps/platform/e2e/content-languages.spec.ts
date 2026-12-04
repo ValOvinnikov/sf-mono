@@ -18,6 +18,7 @@ import {
 } from './helpers/pages';
 import { expectSiteToShow } from './helpers/public-site';
 import { qaPostgresOwner, qaSitePageUrl } from './helpers/qa-env';
+import { runEveryStep } from './helpers/run-every-step';
 import { test } from './helpers/test';
 
 const { EN, NL } = LOCALE_ISO_CODES;
@@ -70,7 +71,9 @@ test('an owner translates a page into Dutch and the site shows each language its
       (site) => expectHeading(site, english.heading),
     );
   } finally {
-    await removePageForGood(page, english.title, EN);
-    await removePageForGood(page, dutch.title, NL);
+    await runEveryStep([
+      () => removePageForGood(page, english.title, EN),
+      () => removePageForGood(page, dutch.title, NL),
+    ]);
   }
 });
