@@ -3,6 +3,7 @@ export type {
   TContentRuleProblem,
 } from './content-rule-check';
 export * from './content-rule-checks';
+export { getDefaultLanguagePage } from './default-language-page';
 export * from './read-landing-placement';
 export * from './validate-has-page';
 export * from './validate-landing-parent';
