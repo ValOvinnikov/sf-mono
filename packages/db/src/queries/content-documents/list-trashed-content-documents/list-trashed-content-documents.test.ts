@@ -66,6 +66,21 @@ describe(listTrashedContentDocuments, () => {
     ]);
   });
 
+  it('names a deleter with no name by their email', async () => {
+    const { id: userId } = await insertTestUser(
+      db(),
+      userPersonalColumns({ email: MOCK_USER_EMAIL }),
+    );
+    await insertTrashedDocumentDeletedBy(userId);
+
+    const [trashed] = await listTrashedContentDocuments(
+      tenant().id,
+      MOCK_TITLE_PATH_BY_TYPE,
+    );
+
+    expect(trashed?.deletedByName).toBe(MOCK_USER_EMAIL);
+  });
+
   it('keeps a document whose deleter was removed, with no deleter', async () => {
     const { id: userId } = await insertTestUser(db());
     await insertTrashedDocumentDeletedBy(userId);

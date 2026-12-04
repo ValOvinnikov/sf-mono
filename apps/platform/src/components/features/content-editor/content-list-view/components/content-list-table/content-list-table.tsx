@@ -22,6 +22,7 @@ import {
 } from '@platform/utils/content-list-query/content-list-query';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { toPageRange } from '@platform/utils/pagination/pagination';
+import { ICONS } from '@shinefold/config';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
@@ -115,7 +116,7 @@ export const ContentListTable = ({
       <DataTableShell.Footer>
         {hasLength(rows) && <span>{t('showing', range)}</span>}
         <div className={footerEnd()}>
-          <TextLink href={trash.href} hasPhoneTapArea={true}>
+          <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
             {t('trashLink', { count: trash.count })}
           </TextLink>
           <Pagination
