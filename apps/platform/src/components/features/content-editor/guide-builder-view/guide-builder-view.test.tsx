@@ -33,6 +33,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { COLOR_MODE } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -290,7 +291,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         expect(input).toHaveValue('');
       });
 
-      it('ignores a pasted list while the last add is still saving', async () => {
+      it('keeps a list pasted while the last add is saving in the input', async () => {
         vi.mocked(createSubPageAction).mockReturnValueOnce(
           new Promise(() => undefined),
         );
@@ -302,6 +303,7 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         await user.paste(MOCK_PASTED_TITLES.join('\n'));
 
         expect(createSubPageAction).toHaveBeenCalledOnce();
+        expect(input).toHaveValue(MOCK_PASTED_TITLES.join(''));
       });
 
       it('adds none and says why when more lines are pasted than allowed', async () => {
@@ -421,14 +423,72 @@ describe(`<${GuideBuilderView.name}/>`, () => {
   });
 });
 
+const MOCK_DUTCH_GUIDE_ID = mockPageId();
+const MOCK_DUTCH_CHAPTER_ID = mockPageId();
+const MOCK_DUTCH_PAGE = mockPageTreeRow({
+  title: MOCK_SECOND_PAGE_TITLE,
+  language: LOCALE_ISO_CODES.NL,
+  parentId: MOCK_DUTCH_CHAPTER_ID,
+});
+const MOCK_DUTCH_CHAPTER = mockPageTreeRow({
+  id: MOCK_DUTCH_CHAPTER_ID,
+  title: MOCK_CHAPTER_TITLE,
+  language: LOCALE_ISO_CODES.NL,
+  parentId: MOCK_DUTCH_GUIDE_ID,
+  children: [MOCK_DUTCH_PAGE],
+});
+const MOCK_DUTCH_GUIDE = mockPageTreeRow({
+  ...MOCK_GUIDE,
+  id: MOCK_DUTCH_GUIDE_ID,
+  language: LOCALE_ISO_CODES.NL,
+  children: [MOCK_DUTCH_CHAPTER],
+});
+
 describe(`<${GuideBuilderView.name}/> in a site with more than one language`, () => {
-  const setupInLanguage = async (overrides = {}) => {
+  const setupInLanguage = async (
+    overrides = {},
+    guide: TPageTreeRow = MOCK_GUIDE,
+  ) => {
     renderInContentLanguage(
-      <GuideBuilderView {...MOCK_VIEW_PROPS} />,
+      <GuideBuilderView {...MOCK_VIEW_PROPS} guide={guide} />,
       mockContentLanguageState(overrides),
     );
     await findFrame(MOCK_GUIDE_PAGE_TITLE);
   };
+
+  describe('with the Dutch guide shown', () => {
+    let user: UserEvent;
+
+    beforeEach(async () => {
+      user = userEvent.setup();
+      await setupInLanguage({ current: LOCALE_ISO_CODES.NL }, MOCK_DUTCH_GUIDE);
+    });
+
+    it('adds a page to a Dutch chapter', async () => {
+      const input = await openAddRow(
+        user,
+        t('addPageTo', { title: MOCK_CHAPTER_TITLE }),
+      );
+      await user.type(input, `${MOCK_PASTED_TITLES[0]}${USER_EVENT_KEY.ENTER}`);
+
+      expect(createSubPageAction).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        MOCK_DUTCH_CHAPTER_ID,
+        [MOCK_PASTED_TITLES[0]],
+      );
+    });
+
+    it('moves a Dutch page out of its chapter', async () => {
+      await pickUpRow(user, MOCK_SECOND_PAGE_TITLE);
+      await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
+
+      expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
+        pageId: MOCK_DUTCH_PAGE.id,
+        parentId: MOCK_DUTCH_GUIDE_ID,
+        revision: MOCK_DUTCH_PAGE.revision,
+      });
+    });
+  });
 
   it('shows the chosen language in the header and keeps it on Edit page', async () => {
     await setupInLanguage({ current: LOCALE_ISO_CODES.NL });

@@ -332,7 +332,8 @@ page's own language).
   `orderRank` after its siblings, and keeps the input open; Escape closes it.
   Pasting several lines adds one draft per non-empty line, in order, up to
   `SUB_PAGE_BATCH_MAX` (50); more adds none and says "You can add up to 50
-  pages at once." Both go through `createSubPageAction` with the titles.
+  pages at once." Both go through `createSubPageAction` with the titles; a
+  list pasted while an add is saving lands in the input as typed text.
 - Pages reorder within a chapter, and chapters within the guide, on the
   foundation's sortable list as in Pages (drag, keyboard, and "Move {title}
   up/down" below `md`), with the shared `usePageForestEdit`
@@ -340,7 +341,10 @@ page's own language).
   to another chapter (Left takes it out to the chapters, Right puts a row
   under the one above) is saved by `movePageAction` and changes its address
   on Publish. A page is never placed under a page, and a chapter never leaves
-  the guide. An archived site shows no grip, moves or add rows.
+  the guide. An archived site shows no grip, moves or add rows. Both actions
+  check the move against the pages in the language of the page they act on
+  (`loadAddedPageForest`), so a guide shown in another language builds and
+  moves the same way.
 - Not built yet: the "What readers get" switches, Publish for the whole
   guide, and the "no version yet" state for a language the guide has no
   version in.

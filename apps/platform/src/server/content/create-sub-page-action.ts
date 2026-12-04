@@ -67,7 +67,7 @@ export const createSubPageAction = async (
 
   const { tenant, membership } = access.context;
   const type = findContentType(ADDED_PAGE_TYPE);
-  const forest = await loadAddedPageForest(tenant);
+  const forest = await loadAddedPageForest(tenant, parentId);
   const parent = findPageRow(forest, parentId);
   if (
     !parent ||

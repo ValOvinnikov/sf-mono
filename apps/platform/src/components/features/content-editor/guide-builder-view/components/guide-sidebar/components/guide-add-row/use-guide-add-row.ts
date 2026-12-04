@@ -76,10 +76,10 @@ export const useGuideAddRow = (parentId: string) => {
     },
     onPaste: (event: ClipboardEvent<HTMLInputElement>) => {
       const text = event.clipboardData.getData(MEDIA_TYPE.TEXT);
-      if (!LINE_BREAK.test(text)) return;
+      if (isAdding || !LINE_BREAK.test(text)) return;
 
       event.preventDefault();
-      if (!isAdding) add(typedLines(text));
+      add(typedLines(text));
     },
   };
 };

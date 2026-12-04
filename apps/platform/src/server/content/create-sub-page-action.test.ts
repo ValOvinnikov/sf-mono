@@ -81,6 +81,10 @@ describe(createSubPageAction, () => {
       outcome: ACTION_OUTCOME.SUCCESS,
       id: MOCK_NEW_DOCUMENT_ID,
     });
+    expect(loadAddedPageForest).toHaveBeenCalledExactlyOnceWith(
+      CONTEXT.tenant,
+      MOCK_PARENT.id,
+    );
     expect(saveDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       expect.objectContaining({
