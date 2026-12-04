@@ -16,7 +16,7 @@ import { useOptimistic } from 'react';
 
 import { contentListToolbarVariants } from './content-list-toolbar-variants';
 
-export type TContentListFilter<TValue extends string> = TListFilterParam & {
+type TContentListFilter<TValue extends string> = TListFilterParam & {
   label: string;
   value: TValue;
   options: { value: TValue; label: string }[];
