@@ -11,7 +11,10 @@ import { CONTENT_REVERT } from '@platform/constants/content-revert';
 import { useRouter } from '@platform/i18n/navigation';
 import type { TContentTrashResult } from '@platform/server/content/content-trash-access';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
-import { isPermanentContentType } from '@shinefold/config/content-model';
+import {
+  isAutomaticRedirectDocument,
+  isPermanentContentType,
+} from '@shinefold/config/content-model';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { isTruthy } from 'remeda';
@@ -36,12 +39,14 @@ export const MoreActions = ({
   const title = useContentDocumentTitle(document, language);
   const { revert, choose, confirm } = useDocumentRevert(revertActions);
   const isPermanent = isPermanentContentType(document._type);
-  const reverts = [
-    !isPermanent &&
-      status !== CONTENT_DOCUMENT_STATUS.DRAFT &&
-      CONTENT_REVERT.UNPUBLISH,
-    status === CONTENT_DOCUMENT_STATUS.CHANGED && CONTENT_REVERT.DISCARD,
-  ].filter(isTruthy);
+  const reverts = isAutomaticRedirectDocument(document)
+    ? []
+    : [
+        !isPermanent &&
+          status !== CONTENT_DOCUMENT_STATUS.DRAFT &&
+          CONTENT_REVERT.UNPUBLISH,
+        status === CONTENT_DOCUMENT_STATUS.CHANGED && CONTENT_REVERT.DISCARD,
+      ].filter(isTruthy);
   const deletion =
     moveToTrash && !isPermanent
       ? { title, status, moveToTrash, onDeleted: () => router.push(listHref) }

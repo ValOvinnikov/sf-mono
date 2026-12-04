@@ -1,9 +1,12 @@
 import { POST_FIELD } from '@platform/constants/post-editor';
 import { FIELD_KIND, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import { REDIRECT_IS_AUTOMATIC_FIELD } from '@shinefold/config/content-model';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_SEGMENT = 'content';
+
+export const REDIRECT_TYPE = 'redirect';
 
 export const CONTENT_SECTION = {
   PAGES: 'pages',
@@ -66,6 +69,7 @@ export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [POST_PAGE_TYPE]: [POST_FIELD.SUMMARY],
+  [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
 };
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';

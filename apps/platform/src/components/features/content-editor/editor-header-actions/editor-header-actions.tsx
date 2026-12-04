@@ -7,6 +7,7 @@ import {
   type TMoreActionsProps,
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
 import type { ReactNode } from 'react';
 
 import { DraftSaveStatus } from './components/draft-save-status/draft-save-status';
@@ -23,7 +24,7 @@ export const EditorHeaderActions = ({
   listHref,
   preview,
 }: TEditorHeaderActionsProps) => {
-  const { readOnlyNoticeId } = useContentDocumentForm();
+  const { document, readOnlyNoticeId } = useContentDocumentForm();
   const { desktopOnly } = editorHeaderActionsVariants();
 
   return (
@@ -31,7 +32,7 @@ export const EditorHeaderActions = ({
       <DraftSaveStatus />
       {preview}
       <LanguageSwitcher />
-      {!readOnlyNoticeId && (
+      {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
         <MoreActions
           moveToTrash={moveToTrash}
           revert={revert}

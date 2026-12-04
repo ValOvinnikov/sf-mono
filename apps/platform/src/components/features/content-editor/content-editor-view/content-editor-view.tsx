@@ -83,7 +83,9 @@ export const ContentEditorView = ({
           badges={<DocumentStatusBadge />}
           actions={
             <EditorHeaderActions
-              actions={actions}
+              actions={
+                archivedAt ? { ...actions, moveToTrash: undefined } : actions
+              }
               listHref={listHref}
               preview={
                 hasPreviewPane && (
