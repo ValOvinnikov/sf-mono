@@ -1,3 +1,4 @@
+import { ContentLanguageLink } from '@platform/components/features/content-editor/content-language-link';
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
@@ -6,7 +7,6 @@ import { PersonLinkMenuItem } from '@platform/components/features/content-editor
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { StatusBadge } from '@platform/components/shared/status-badge';
-import { TextLink } from '@platform/components/shared/text-link';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
@@ -53,9 +53,9 @@ export const ContentListRow = ({
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
         <span className={titleClass()}>
-          <TextLink href={href}>
+          <ContentLanguageLink href={href}>
             {title ?? <span className={muted()}>{shownTitle}</span>}
-          </TextLink>
+          </ContentLanguageLink>
           {isLinked && (
             <StatusBadge tone={BADGE_TONE.NEUTRAL}>
               {t('personLink.you')}

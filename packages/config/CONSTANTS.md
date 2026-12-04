@@ -645,6 +645,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **SANITY_EXPORT_ASSET_KIND**: `IMAGE`=`"image"`, `FILE`=`"file"`
 - **SANITY_EXPORT_FILE**: `DATA`=`"data.ndjson"`, `ASSET_MAP`=`"assets.json"`
 
+### `@platform/constants/content-language` — `apps/platform/src/constants/content-language.ts`
+
+- **CONTENT_LANGUAGE_SEARCH_PARAM**: `LANGUAGE`=`"language"`
+
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`

@@ -6658,6 +6658,12 @@
       }
     }
   },
+  "contentLanguage": {
+    "switcherLabel": "Taal: {language}",
+    "defaultLanguage": "Standaardtaal",
+    "keptTitle": "{language} is niet live binnen uw abonnement",
+    "keptDescription": "Lezers zien niet wat u in het {language} schrijft. Het wordt bewaard en gaat weer live zodra uw abonnement het omvat."
+  },
   "postNewsletter": {
     "title": "Nieuwsbrief",
     "switchDescription": "Mailt dit bericht naar {count, plural, =0 {je bevestigde abonnees} one {je # bevestigde abonnee} other {je # bevestigde abonnees}} als het voor het eerst wordt gepubliceerd. Latere wijzigingen sturen het nooit opnieuw.",
