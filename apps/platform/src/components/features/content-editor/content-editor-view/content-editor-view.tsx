@@ -52,6 +52,7 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
+  hasBackLink?: boolean;
 };
 
 export const ContentEditorView = ({
@@ -64,6 +65,7 @@ export const ContentEditorView = ({
     preview,
   },
   hasPreviewPane = false,
+  hasBackLink = true,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
@@ -90,7 +92,7 @@ export const ContentEditorView = ({
     >
       <PublishSetContext value={actions.publishSet}>
         <PageStack className={root()}>
-          <BackLink href={listHref}>{backLabel}</BackLink>
+          {hasBackLink && <BackLink href={listHref}>{backLabel}</BackLink>}
           <PageHeader
             title={<DocumentTitle listHref={listHref} />}
             badges={<DocumentStatusBadge />}

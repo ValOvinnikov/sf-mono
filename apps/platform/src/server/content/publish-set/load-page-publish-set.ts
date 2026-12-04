@@ -1,7 +1,7 @@
 import 'server-only';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import {
   admitContentRevisionAction,
@@ -10,7 +10,7 @@ import {
 import type { TPublishContentRefusal } from '@platform/server/content/publish-content-result';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { inPlaceTypesOf } from '@platform/utils/content-editor-section/content-editor-section';
-import { sectionMembers } from '@platform/utils/section-members/section-members';
+import { publishSetMembers } from '@platform/utils/section-members/section-members';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -34,16 +34,18 @@ export type TPagePublishSet = {
   set: TPublishDocumentSet;
 };
 
+export type TPublishSetTarget = {
+  tenantId: string;
+  section: TEditableContentSection;
+  documentId: string;
+};
+
 export const admitPagePublish = async (
-  tenantId: string,
+  { tenantId, section }: TPublishSetTarget,
   input: TPublishSetInput,
 ): Promise<TPagePublishAccess> => {
   const parsed = publishSetInputSchema.safeParse(input);
-  const access = await admitContentRevisionAction(
-    tenantId,
-    CONTENT_SECTION.PAGES,
-    input,
-  );
+  const access = await admitContentRevisionAction(tenantId, section, input);
   if (!access.isAdmitted) {
     return { isAdmitted: false, reason: access.reason };
   }
@@ -56,11 +58,11 @@ export const admitPagePublish = async (
 
 export const loadPagePublishSet = async (
   { tenant }: TTenantMembershipContext,
-  documentId: string,
+  { section, documentId }: TPublishSetTarget,
   { revision, memberRevisions }: TPublishSetInput,
 ): Promise<TMaybeUndefined<TPagePublishSet>> => {
   const [entry, context] = await Promise.all([
-    findSectionDocument(tenant.id, CONTENT_SECTION.PAGES, documentId),
+    findSectionDocument(tenant.id, section, documentId),
     buildContentModelContext(tenant),
   ]);
   if (!entry) return undefined;
@@ -73,8 +75,8 @@ export const loadPagePublishSet = async (
       document: entry.document,
       stored: { revision: entry.revision, updatedAt: entry.updatedAt },
     },
-    members: sectionMembers(entry.document),
-    memberTypes: inPlaceTypesOf(CONTENT_SECTION.PAGES),
+    members: publishSetMembers(entry.document),
+    memberTypes: inPlaceTypesOf(section),
     memberRevisions,
   });
 

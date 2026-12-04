@@ -1,6 +1,6 @@
-import { ContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form';
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
-import { LinkPageLanguagesNote } from '@platform/components/features/content-editor/link-page-languages-note';
+import { LinkDocumentForm } from '@platform/components/features/content-editor/link-document-form';
+import { NavigationEditorPage } from '@platform/components/features/content-editor/navigation-editor-page';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
@@ -23,10 +23,7 @@ import {
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
-import {
-  INTERNAL_REFERENCE_FIELD,
-  LINK_DOCUMENT_TYPE,
-} from '@platform/utils/link-document-type/link-document-type';
+import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import type { TSearchParam } from '@shinefold/config/types';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
@@ -129,15 +126,15 @@ export const ContentEditorPage = async ({
     return inLanguage(
       <ContentEditorView {...viewProps}>
         {loaded.document._type === LINK_DOCUMENT_TYPE ? (
-          <ContentDocumentForm
-            afterField={{
-              [INTERNAL_REFERENCE_FIELD]: (
-                <LinkPageLanguagesNote initial={linkPageLanguages} />
-              ),
-            }}
-          />
+          <LinkDocumentForm initial={linkPageLanguages} />
         ) : undefined}
       </ContentEditorView>,
+    );
+  }
+
+  if (view === CONTENT_EDITOR_VIEW.NAVIGATION) {
+    return inLanguage(
+      <NavigationEditorPage tenant={tenant} viewProps={viewProps} />,
     );
   }
 

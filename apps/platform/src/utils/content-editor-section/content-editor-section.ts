@@ -1,8 +1,9 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
+  SINGLETON_CONTENT_SECTIONS,
   type TContentSectionEditor,
   type TEditableContentSection,
+  type TSingletonContentSection,
 } from '@platform/constants/content-section-editors';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isOneOf } from '@shinefold/utils/primitives';
@@ -13,13 +14,15 @@ export const isEditableContentSection = (
 ): section is TEditableContentSection =>
   isOneOf(keys(CONTENT_SECTION_EDITORS), section);
 
+export const isSingletonContentSection = (
+  section: string,
+): section is TSingletonContentSection =>
+  isOneOf(SINGLETON_CONTENT_SECTIONS, section);
+
 export const isContentDocumentSection = (
   section: string,
-): section is Exclude<
-  TEditableContentSection,
-  typeof CONTENT_SECTION.SITE_DETAILS
-> =>
-  section !== CONTENT_SECTION.SITE_DETAILS && isEditableContentSection(section);
+): section is Exclude<TEditableContentSection, TSingletonContentSection> =>
+  !isSingletonContentSection(section) && isEditableContentSection(section);
 
 export const contentSectionOfType = (
   typeName: string,

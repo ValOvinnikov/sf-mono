@@ -10,6 +10,8 @@ export const REDIRECT_TYPE = 'redirect';
 
 export const SITE_DETAILS_TYPE = 'settings_site';
 
+export const NAVIGATION_TYPE = 'settings_navigation';
+
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
@@ -22,6 +24,7 @@ export const CONTENT_SECTION = {
   LINKS: 'links',
   REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',
+  NAVIGATION: 'navigation',
   TRASH: 'trash',
 } as const;
 
@@ -76,6 +79,10 @@ export const SANITY_BUILT_IN_TYPE = {
 } as const;
 
 export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
+
+export const NAVIGATION_DOCUMENT_ID = STARTER_DOCUMENT_IDS.NAVIGATION;
+
+export const NAVIGATION_PREVIEW_DOCUMENT_ID = STARTER_DOCUMENT_IDS.HOME;
 
 export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [POST_PAGE_TYPE]: [POST_FIELD.SUMMARY],

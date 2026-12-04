@@ -16,7 +16,12 @@ import {
   admitPagePublish,
   loadPagePublishSet,
   type TPagePublishSet,
+  type TPublishSetTarget,
 } from './load-page-publish-set';
+import {
+  publishDocumentSet,
+  type TPublishSetCheck,
+} from './publish-document-set';
 import type { TPublishSetInput, TPublishSetResult } from './publish-set-types';
 
 type TPagePublishRun = TPagePublishSet & {
@@ -26,10 +31,11 @@ type TPagePublishRun = TPagePublishSet & {
 };
 
 export const runPagePublishSet = async (
-  { tenantId, documentId }: { tenantId: string; documentId: string },
+  target: TPublishSetTarget,
   input: TPublishSetInput,
   run: (loaded: TPagePublishRun) => Promise<TPublishSetResult>,
 ): Promise<TPublishSetResult> => {
+  const { tenantId, documentId } = target;
   const refuse = (reason: TPublishContentRefusal) => {
     logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REFUSED, {
       tenantId,
@@ -38,7 +44,7 @@ export const runPagePublishSet = async (
     });
     return refusedOutcome(reason);
   };
-  const access = await admitPagePublish(tenantId, input);
+  const access = await admitPagePublish(target, input);
   if (!access.isAdmitted) return refuse(access.reason);
 
   const { context: membershipContext, input: admitted } = access;
@@ -46,7 +52,7 @@ export const runPagePublishSet = async (
   try {
     const loaded = await loadPagePublishSet(
       membershipContext,
-      documentId,
+      target,
       admitted,
     );
     if (!loaded) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
@@ -71,3 +77,21 @@ export const runPagePublishSet = async (
     return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
   }
 };
+
+export const publishSetCheckedBy = (
+  target: TPublishSetTarget,
+  input: TPublishSetInput,
+  sharedCheck: (tenant: TPagePublishRun['tenant']) => TPublishSetCheck,
+): Promise<TPublishSetResult> =>
+  runPagePublishSet(
+    target,
+    input,
+    async ({ tenant, userId, input: admitted, context, set }) =>
+      publishDocumentSet({
+        tenantId: tenant.id,
+        userId,
+        set,
+        context,
+        checks: admitted.isEverywhere ? [] : [sharedCheck(tenant)],
+      }),
+  );

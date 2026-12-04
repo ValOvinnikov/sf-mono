@@ -1,4 +1,8 @@
-import { NAVIGATION_TYPE } from '@platform/constants/content-permissions';
+import {
+  CONTENT_SECTION,
+  NAVIGATION_TYPE,
+} from '@platform/constants/content-editor';
+import { FOOTER_TYPE } from '@platform/constants/content-permissions';
 import {
   MOCK_BIO_FIELD,
   MOCK_REFERRER_ID,
@@ -86,7 +90,7 @@ describe(documentInUsePlaces, () => {
     ).toEqual([]);
   });
 
-  it('lists a document no section edits yet, with no section to open', () => {
+  it('opens a menu place in the navigation section', () => {
     const [place] = documentInUsePlaces(
       [
         {
@@ -99,6 +103,31 @@ describe(documentInUsePlaces, () => {
       LOCALE_ISO_CODES.EN,
     );
 
-    expect(place).toMatchObject({ type: NAVIGATION_TYPE, section: undefined });
+    expect(place).toMatchObject({
+      type: NAVIGATION_TYPE,
+      section: CONTENT_SECTION.NAVIGATION,
+    });
+  });
+
+  it('lists a document no section edits yet, with no section to open', () => {
+    const [place] = documentInUsePlaces(
+      [
+        {
+          _id: MOCK_REFERRER_ID,
+          _type: FOOTER_TYPE,
+          finePrint: [
+            {
+              _key: MOCK_MEMBER_KEY,
+              _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
+              link: mockReference(MOCK_CONTENT_DOCUMENT_ID),
+            },
+          ],
+        },
+      ],
+      MOCK_CONTENT_DOCUMENT_ID,
+      LOCALE_ISO_CODES.EN,
+    );
+
+    expect(place).toMatchObject({ type: FOOTER_TYPE, section: undefined });
   });
 });

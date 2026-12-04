@@ -4,7 +4,10 @@ import {
   useEditorDraftSave,
   useRevealOpen,
 } from '@platform/components/features/content-editor/content-document-form';
-import { InPlaceDocument } from '@platform/components/features/content-editor/fields/in-place-document';
+import {
+  InPlaceDocument,
+  useSavePendingDrafts,
+} from '@platform/components/features/content-editor/fields/in-place-document';
 import {
   ListRow,
   ListRowOverlay,
@@ -12,7 +15,6 @@ import {
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
 import {
   isMemberSegment,
   toContentPathKey,
@@ -56,7 +58,8 @@ export const ModuleSectionsField = ({
   isReadOnly,
 }: TModuleSectionsFieldProps) => {
   const t = useTranslations('moduleSectionsField');
-  const { statuses, combined } = useEditorDraftSave();
+  const { statuses } = useEditorDraftSave();
+  const savePendingDrafts = useSavePendingDrafts();
   const focusModule = useContext(ModuleSectionFocusContext);
   const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
   const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
@@ -91,8 +94,7 @@ export const ModuleSectionsField = ({
   });
 
   const removeSection = async ({ key }: TModuleSection) => {
-    const isSaved = combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED;
-    if (!isSaved && !(await combined.saveNow())) return;
+    if (!(await savePendingDrafts())) return;
     if (openKey === key) open(undefined);
     onRemove(key);
   };

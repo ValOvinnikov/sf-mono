@@ -2,7 +2,6 @@
 
 import { Collapsible } from '@base-ui/react/collapsible';
 import { ParentMemberTitleContext } from '@platform/components/features/content-editor/fields/sortable-list-field/member-title-context';
-import type { TListMember } from '@platform/components/features/content-editor/fields/sortable-list-field/use-list-members';
 import { Button } from '@platform/components/shared/button';
 import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import {
@@ -16,18 +15,13 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useId } from 'react';
+import { useId } from 'react';
 
+import { ListRowSummary } from '../list-row-summary/list-row-summary';
+
+import type { TListRowMember } from './list-row-member';
 import { listRowVariants } from './list-row-variants';
 import { useListRowFocus } from './use-list-row-focus';
-
-export type TListRowMember = Pick<
-  TListMember,
-  'key' | 'title' | 'detail' | 'badge' | 'problem'
-> & {
-  status?: ReactNode;
-  isProblemWarning?: boolean;
-};
 
 type TListRowRemove = {
   label: string;
@@ -45,7 +39,16 @@ type TListRowProps = IWithChildren & {
 };
 
 export const ListRow = ({
-  member: { key, title, detail, badge, problem, status, isProblemWarning },
+  member: {
+    key,
+    title,
+    detail,
+    badge,
+    problem,
+    status,
+    isProblemWarning,
+    detailIcon,
+  },
   position,
   isOpen,
   onOpenChange,
@@ -85,11 +88,11 @@ export const ListRow = ({
           </span>
           {status}
           {badge && <StatusBadge tone={BADGE_TONE.BRAND}>{badge}</StatusBadge>}
-          {(hasProblem ? problem : detail) && (
-            <span className={classes.summary()}>
-              {hasProblem ? problem : detail}
-            </span>
-          )}
+          <ListRowSummary
+            text={hasProblem ? problem : detail}
+            icon={hasProblem ? undefined : detailIcon}
+            className={classes.summary()}
+          />
           <div className={classes.actions()}>
             {!isReadOnly && (
               <SortableRowMoves id={key} title={title} position={position} />

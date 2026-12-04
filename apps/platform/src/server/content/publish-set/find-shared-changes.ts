@@ -23,12 +23,12 @@ import type {
   TSharedChangePage,
 } from './publish-set-types';
 
-type TSharedChangeLookup = {
+export type TSharedChangeLookup = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
   set: TPublishDocumentSet;
 };
 
-const toPage = (
+export const toPage = (
   rows: readonly TContentDocumentListRow[],
   { locale }: TSharedChangeLookup['tenant'],
 ): TSharedChangePage[] => {
@@ -73,10 +73,13 @@ export const findSharedChanges = async ({
   });
 };
 
-export const sharedChangesCheck =
-  (tenant: TSharedChangeLookup['tenant']): TPublishSetCheck =>
+export const toSharedChangesCheck =
+  (
+    find: (lookup: TSharedChangeLookup) => Promise<TSharedChange[]>,
+  ): ((tenant: TSharedChangeLookup['tenant']) => TPublishSetCheck) =>
+  (tenant) =>
   async (set) => {
-    const sharedChanges = await findSharedChanges({ tenant, set });
+    const sharedChanges = await find({ tenant, set });
 
     return hasArrayGotItems(sharedChanges)
       ? {
@@ -86,3 +89,5 @@ export const sharedChangesCheck =
         }
       : undefined;
   };
+
+export const sharedChangesCheck = toSharedChangesCheck(findSharedChanges);

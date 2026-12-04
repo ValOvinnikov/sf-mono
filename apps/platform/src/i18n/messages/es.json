@@ -43,7 +43,8 @@
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
     "contentMedia": "Multimedia",
-    "contentTrash": "Papelera"
+    "contentTrash": "Papelera",
+    "contentNavigation": "Navegación"
   },
   "signInPage": {
     "heading": "Iniciar sesión",
@@ -283,7 +284,8 @@
     "contentSections": {
       "pages": "Páginas",
       "posts": "Entradas",
-      "media": "Multimedia"
+      "media": "Multimedia",
+      "navigation": "Navegación"
     },
     "contentMore": "Más"
   },
@@ -3225,6 +3227,10 @@
         "name": "Papelera",
         "description": "Elementos eliminados, se conservan 30 días.",
         "count": "{count, plural, one {# elemento} other {# elementos}}"
+      },
+      "navigation": {
+        "name": "Navegación",
+        "description": "El menú y la línea de marca que muestra cada página."
       }
     },
     "untitled": "{typeName, select, page_post {Entrada sin título} other {{type} sin título}}",
@@ -3263,7 +3269,8 @@
       "copyForThisPage": "Hacer una copia para esta página",
       "copyTitle": "{title} (copia)",
       "copiedToast": "Se hizo una copia para esta página y se publicó.",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "linkSharedTitle": "Este enlace también se usa en {count, plural, one {# otro lugar} other {# otros lugares}}"
     },
     "changedElsewhere": {
       "savedBy": "{name} guardó {thing} {time}",
@@ -3284,7 +3291,8 @@
         "redirects": "esta redirección",
         "site-details": "estos detalles del sitio",
         "other": "este elemento",
-        "section": "esta sección"
+        "section": "esta sección",
+        "navigation": "el menú"
       },
       "trashed": {
         "pages": "Esta página se movió a la papelera.",
@@ -3297,7 +3305,8 @@
         "redirects": "Esta redirección se movió a la papelera.",
         "site-details": "Estos detalles del sitio se movieron a la papelera.",
         "other": "Este elemento se movió a la papelera.",
-        "section": "Esta sección se movió a la papelera."
+        "section": "Esta sección se movió a la papelera.",
+        "navigation": "El menú se movió a la papelera."
       }
     },
     "media": {
@@ -3558,7 +3567,10 @@
       "retry": "Reintentar",
       "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
     },
-    "everythingTranslated": "Todo está traducido al {language}."
+    "everythingTranslated": "Todo está traducido al {language}.",
+    "navigation": {
+      "title": "Menú"
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -6841,6 +6853,78 @@
           "help": "Describe la imagen para lectores de pantalla y buscadores."
         }
       }
+    },
+    "linkRef": {
+      "title": "Elemento del menú",
+      "fields": {
+        "link": {
+          "label": "Enlace",
+          "help": "El enlace guardado al que apunta este elemento."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Elemento del menú",
+      "fields": {
+        "link": {
+          "label": "Enlace",
+          "help": "El enlace guardado al que apunta este elemento."
+        },
+        "subItems": {
+          "label": "Debajo",
+          "help": "Elementos que aparecen debajo de este en el menú."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Línea",
+      "fields": {
+        "text": {
+          "label": "Texto",
+          "help": "Unas pocas palabras junto a tu logotipo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Línea de marca",
+      "fields": {
+        "items": {
+          "label": "Líneas",
+          "help": "Se muestra junto a tu logotipo, de una en una."
+        },
+        "separator": {
+          "label": "Separador",
+          "help": "El signo entre líneas cuando se muestra más de una.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navegación",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "items": {
+          "label": "Elementos del menú"
+        },
+        "headerAction": {
+          "label": "Acción de la cabecera",
+          "help": "Un enlace que aparece como botón al final de la cabecera."
+        },
+        "tagline": {
+          "label": "Línea de marca"
+        },
+        "showLanguageSwitcher": {
+          "label": "Mostrar el selector de idioma",
+          "help": "Permite a los lectores cambiar entre los idiomas de tu sitio desde la cabecera."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6875,7 +6959,8 @@
         "MONTH": "mes",
         "YEAR": "año"
       }
-    }
+    },
+    "addLine": "Añadir una línea"
   },
   "sortableRows": {
     "pickedUp": "{title} seleccionado, posición {position} de {total}.",
@@ -7091,5 +7176,20 @@
     "loading": "Abriendo…",
     "loadFailed": "No se pudo abrir.",
     "retry": "Reintentar"
+  },
+  "navigationEditor": {
+    "menu": "Menú",
+    "empty": "Aún no hay elementos en el menú.",
+    "addMenuItem": "Añadir un elemento al menú",
+    "underIt": "Debajo",
+    "itemsUnder": "{count, plural, one {# elemento debajo} other {# elementos debajo}}",
+    "goesToPage": "Página · {title}",
+    "webAddress": "Dirección web",
+    "pageDeleted": "La página a la que apuntaba se eliminó",
+    "brandLine": "Línea de marca",
+    "brandLineNote": "Se muestra junto a tu logotipo, de una en una.",
+    "headerCard": "Cabecera",
+    "headerAction": "Acción de la cabecera",
+    "addHeaderAction": "Añadir una acción a la cabecera"
   }
 }

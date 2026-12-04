@@ -1,5 +1,5 @@
 import type {
-  TPublishSetActions,
+  TPublishSet,
   TPublishSetInput,
 } from '@platform/server/content/publish-set/publish-set-types';
 import {
@@ -47,8 +47,8 @@ const publishedSet = async ({ revision }: TPublishSetInput) => ({
 });
 
 export const mockPublishSetActions = () => ({
-  publish: vi.fn<TPublishSetActions['publish']>(publishedSet),
-  copyForThisPage: vi.fn<TPublishSetActions['copyForThisPage']>(publishedSet),
+  publish: vi.fn<TPublishSet>(publishedSet),
+  copyForThisPage: vi.fn<TPublishSet>(publishedSet),
 });
 
 export const mockPublishSetInput = (
