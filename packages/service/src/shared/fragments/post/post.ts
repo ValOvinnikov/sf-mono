@@ -48,7 +48,7 @@ export const postCardFragment = q
       .nullable(true),
     featured: sub.field('featured').nullable(true),
     author: sub.field('author').deref().project(personCardFragment).notNull(),
-    topic: sub.field('topic').deref().project(topicFragment).notNull(),
+    topic: sub.field('topic').deref().project(topicFragment).nullable(true),
     wordCount: sub.raw(WORD_COUNT_EXPRESSION, wordCountParser),
   }));
 

@@ -92,8 +92,8 @@ rest of epic #8390.
 
 ## The content language
 
-- On a site with an additional language, every content list, the Pages tree
-  and every editor show a language switcher in their header: a secondary
+- On a site with an additional language, every content list, the Pages tree,
+  the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
   save status, before More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
@@ -351,6 +351,11 @@ page's own language).
 - Beside it a card titled with the chosen page holds the page editor's
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
+- The header carries the language switcher, and a kept language shows the
+  not-live warning under it. The screen shows the guide's version in the
+  chosen language, found through its translation group, and its sidebar lists
+  that language's pages; a guide with no version in that language stays in
+  its own. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The guide routes are framing routes like the page editor, so every link
   loads one as a whole document.
 - A landing page that is a guide's top page or sits inside one shows a Guide
@@ -366,9 +371,8 @@ page's own language).
   under a guide, so the tree offers no such move and `movePageAction`
   refuses it.
 - Not built yet: adding and reordering pages here, the "What readers get"
-  switches, Publish for the whole guide, and the language switcher, which
-  arrives with the content language switcher; until then a guide shows its
-  top page's language.
+  switches, Publish for the whole guide, and the "no version yet" state for a
+  language the guide has no version in.
 
 ## The editor
 
@@ -424,9 +428,9 @@ and Publish as the standard view, laid out in two columns.
   `ContentDocumentCard`: Publishing (publish date, address, featured),
   Organise (author, topic, tags, cover image), the Summary card, the
   Newsletter card (the `sendToSubscribers` switch, the post's send status and
-  Send emails; `docs/features/newsletter.md`), then Search and sharing (`seo`)
-  and Layout
-  (`contentAlignment`), both folded until Show. `template` and `modules` are
+  Send emails; `docs/features/newsletter.md`), then SEO and social sharing
+  (`seo`) and Layout (`contentAlignment`), both folded until their header is
+  pressed. `template` and `modules` are
   not shown yet.
 - The Summary card (`summary-card/`) reads the post's summary with the page
   and after every publish, reload and summary save
@@ -467,7 +471,7 @@ and Publish as the standard view, laid out in two columns.
 - `PageEditorView` keeps the standard header and, for a page type with
   sections (`modules`), arranges four cards in one order on every such type,
   Home and the other once-only pages as a landing page: "Page", "From the
-  template", "Sections on this page", "Search and sharing"; a page in a
+  template", "Sections on this page", "SEO and social sharing"; a page in a
   guide adds `GuideCard` straight after "Page". A legal or cookie
   page has none and keeps the standard form. Below `lg` "Page" is first on
   the Edit tab.
@@ -533,8 +537,9 @@ and Publish as the standard view, laid out in two columns.
   reference from this page only and leaves the module in the library. A
   module is shared, so an edit shows on every page that uses it, in the
   preview at once and on the site after it is published.
-- "Search and sharing" starts folded behind Show and holds `seo`. A landing
-  page's five section settings are in no card — the Guide builder edits them.
+- "SEO and social sharing" starts folded and holds `seo`, labelled Meta
+  title, Meta description and Social sharing (Open Graph). A landing page's
+  five section settings are in no card — the Guide builder edits them.
 - A landing page's address field shows its parents' addresses before its
   own, from the page rows in the document's own language
   (`utils/landing-page-addresses/`).
@@ -774,7 +779,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
 - `ContentDocumentForm` renders a document from its content-model description
   (`@shinefold/config/content-model`): one card titled by the type for the
   fields with no fieldset, then a card per fieldset in the order their fields
-  appear; a folded fieldset starts hidden behind a Show/Hide toggle. A type
+  appear. A folded card's whole header is one row-variant `Accordion`
+  trigger — a chevron that turns when open, then the title — and a publish
+  problem inside it opens it. A folded card whose only field is a group shows
+  that group's fields straight under the card's title, which names the
+  group; its problem or lock reason still heads the body. A type
   with groups shows a Content/Appearance switch above the cards. A nested
   object is a group of fields under an `h3`, its fields on the same left edge
   as the card's others: a hairline in the card's line colour sits above it and
@@ -849,9 +858,16 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
-  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
-  site sets, filled in automatically."; the site renders it as before. Where
+  holds the aside and the cookie list. The aside (`inserts/aside/`,
+  `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
+  no kind chosen; its form is Kind (the six aside kinds, named by the
+  catalogue's `contentModel.aside.fields.kind.options`, which repeat the
+  site's names) and Text (a nested paragraph-text field: bold, italic,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path, its writes sent through the editor rather than the form by the `ContentFieldWriteContext` around the form, so an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
+  (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
+  `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
+  sets, filled in automatically."; the site renders both as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -878,12 +894,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   restores them, and are announced ("{kind} moved up.", "… moved down.",
   "… removed."); Remove moves focus to the end of the block before, or to
   the text. Enter on a selected card opens its form in place under the
-  head, focus moving to its first field; Close returns focus to Edit; one
-  form is open at a time. A member with a validator error, or one its insert
+  head once the form holds the member, focus moving to its first field;
+  Close returns focus to Edit; one form is open at a time. A member with a validator error, or one its insert
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
-  field. On a read-only text a card shows its summary and no actions. A
-  member with no registry entry (image, code block, aside, expandable
+  field, showing every problem under its fields. On a read-only text a card
+  shows its summary and no actions. A member with no registry entry (image,
+  code block, expandable
   section and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
@@ -1087,15 +1104,36 @@ grid or the panel.
   was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
-  holds `useAssetAutosave`, which saves a change one second
-  (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the last one, keeps one save in flight
+  holds `useAssetAutosave`, which keeps one pending change per kind
+  (`MEDIA_ASSET_CHANGE`: the focal point and the alt text, each with its own
+  action) and saves them one second (`CONTENT_DRAFT_SAVE_DELAY_MS`) after the
+  last change, or at once when asked; it keeps one save in flight
   and sends a change made meanwhile once it returns, and retries a failure
   after 2, 5 and 15 seconds (`useDraftRetry`), then when the browser is back
   online. The card header shows the shared `SaveStatus`
   (`content-editor/save-status/`, the editor's too): "Saving…", "Saved
   {time}", or "Couldn't save" with Retry; it is keyed by image, so opening
-  another one starts fresh and a pending change is saved on the way out. Alt
-  text and Replace are empty slots for later tickets.
+  another one starts fresh and a pending change is saved on the way out.
+- **Alt text** (`media-detail-panel/components/alt-text-section/`): one
+  description per language, the starting text each new use of the image
+  copies. A text input labelled "Alt text · {language}" (the site's default
+  language first), hinted "Describes the image for people who can't see it.
+  Copied into each new use." Under it, `AltTextLanguages` shows one `XS` ghost
+  toggle per live language (`aria-pressed` on the one being edited), named
+  "Edit {language} alt text" and reading "{language}: not translated yet" or
+  "{language}: {text}"; that preview is also its description, with the text
+  in the language's `lang`. Choosing one switches the input and keeps focus
+  on the toggle. A one-language site shows "Alt text" and no toggles. Leaving
+  the field saves every language that is within 250 characters
+  (`MEDIA_ALT_TEXT_MAX_LENGTH`) through the panel's save status, keeping a
+  longer one at its last saved text, and saves nothing when nothing changed.
+  A too-long text shows "Alt text is at most 250 characters." under the
+  field, or "{language} alt text is at most 250 characters." while another
+  language is shown. `updateAssetAltTextAction` re-checks the content-editor
+  gate, refuses an archived site, over-long text or a missing image, trims
+  each value, drops the empty ones and saves the map with
+  `updateContentAssetAltText`. Nothing on the public site changes, so it
+  refreshes nothing. An archived site shows the input read-only.
 - **Used on** (`media-detail-panel/components/used-on-row/`): the page loads
   `listAssetUsersAction` beside the image. It lists every live document whose
   draft or published copy refers to the image — a trashed one is left out —
@@ -1104,6 +1142,21 @@ grid or the panel.
   details links to the section itself) and as plain text otherwise, joined
   with the locale's list format. "Not used yet." when there are none; the row
   is left out when the uses could not be read.
+- **Replace** (`media-detail-panel/components/replace-action/`): a secondary
+  button that opens the file chooser for one file and uploads it through
+  `uploadMediaFile`, the grid upload's own per-file step, with the image's id
+  as `replacedAssetId`. `MediaReplaceProvider` holds the state, so while it
+  runs `ReplaceStatus` shows `MediaUploadProgress` (the grid tile's own:
+  "Uploading… {percent}%" on a meter named after the image, then
+  "Processing…") above the focal-point control, which stays mounted but
+  inert; one always-mounted status region announces each phase once. Replace
+  is held, and Delete is held with "A new file is being uploaded." Success
+  is a `toast.success` "Image replaced." and a refresh: the panel shows the
+  new file, size and dimensions with the same alt text and focal point. A
+  refusal, from the quick check (counting the old file's size as free) or
+  the server, shows its catalogue line in an `Alert` above the image; any
+  other failure is a `toast.error` "Couldn't replace the image. Try again."
+  An archived site offers no Replace.
 - **Delete** (`media-detail-panel/components/delete-action/`): a `DANGER`
   button sharing the actions row with Replace. For an image in use it is
   `isAriaDisabled`, with "In use on {count} pages, so it can't be deleted."
@@ -1219,6 +1272,17 @@ refused (with its catalogue line) or failed.
   to its last segment and `MEDIA_FILENAME_MAX_LENGTH`. Any refusal or failure
   after the ownership check deletes every copy written; a file left unrecorded
   is removed by the daily sweep.
+- **Replace** — the token route and the record action take an optional
+  `replacedAssetId`. `resolveMediaUploadAllowance` loads that image and counts
+  the storage as if its stored file were gone (`isStoredAssetFileUrl`, the
+  rule storage totals use, so a starter placeholder's static path counts
+  nothing), and an image no longer live is refused as
+  `UPLOAD_NOT_OURS`. The record action then writes the file through
+  `replaceContentAssetFile` (`saveMediaUpload`), which keeps the id, alt text
+  and focal point; deletes the old file with `deleteBlobBestEffort` unless it
+  is a placeholder's static path; and tells the site through
+  `revalidateAssetUsers` after the response. An image trashed meanwhile is
+  refused the same way and the new file deleted.
 - **Shared with the brand uploads** — `readImageUpload`, the detected-type map
   in `server/uploads/image-format.ts`, `readSanitizedSvg`, `putPublicBlob`,
   `refusedOutcome` and `formatByteSize`. Brand kinds, favicon squareness and the `FormData` path
@@ -1295,6 +1359,7 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/editor-document-provider/`
 - `apps/platform/src/app/api/content/media-upload/route.ts`
 - `apps/platform/src/server/content/media/record-media-upload-action.ts`
+- `apps/platform/src/server/content/media/save-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/use-media-upload.ts`
 - `apps/platform/src/components/features/content-editor/media/media-page-content/`
 - `apps/platform/src/server/content/media/load-media-library.ts`
@@ -1319,8 +1384,8 @@ save actions, the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
-detail panel (its focal point's autosave) and list query, and the focal-point
-control, action and site refresh, the image field with its picker and focal
+detail panel (its focal point's and alt text's autosave) and list query, the
+alt-text action, and the focal-point control, action and site refresh, the image field with its picker and focal
 point, its value helpers, and the list and field-image actions.
 `apps/platform` has no Storybook, so the pickers, the image field and the
 focal-point control have no stories; the Chromium parity

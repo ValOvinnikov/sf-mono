@@ -13,6 +13,7 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MEDIA_BOARD_OUT_OF_DATE,
+  MOCK_MEDIA_BOARD_ALT_TEXT,
   MOCK_MEDIA_BOARD_TILES,
   MOCK_MEDIA_BOARD_UPLOAD_LIMIT_BYTES,
   mockMediaBoardLibrary,
@@ -22,6 +23,7 @@ import {
   mockMediaImageDetails,
   mockMediaListQuery,
 } from '@platform/testing/media/fixtures';
+import { mockMediaUploadLimits } from '@platform/testing/media/storage';
 import { mockMediaImageUse } from '@platform/testing/media/use-fixtures';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -44,14 +46,20 @@ vi.mock(
   '@platform/server/content/media/update-asset-focal-point-action',
   () => ({ updateAssetFocalPointAction: vi.fn() }),
 );
+vi.mock('@platform/server/content/media/update-asset-alt-text-action', () => ({
+  updateAssetAltTextAction: vi.fn(),
+}));
 
 const t = makeEnTranslator('contentEditor.media');
+const tAltText = makeEnTranslator('contentEditor.altText');
+const tLanguage = makeEnTranslator('languageNames');
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.MEDIA];
 const [OPEN_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
 const OPEN_FILENAME = OPEN_TILE?.filename ?? '';
 const OTHER_FILENAME = OTHER_TILE?.filename ?? '';
 const WIDTH_PROPERTIES = ['left', 'width'] as const;
 const CROP_PREVIEW_SIZE_PROPERTIES = ['left', 'top', 'height'] as const;
+const BELOW_FOCAL_POINT_PROPERTIES = ['top'] as const;
 const SELECTED_OUTLINE_PROPERTIES = [
   'border-top-color',
   'border-right-color',
@@ -133,6 +141,15 @@ const panelElements = () => [
     locator: page.getByTestId(FOCAL_POINT_PREVIEWS_TEST_ID),
     skipped: CROP_PREVIEW_SIZE_PROPERTIES,
   },
+  {
+    name: NAME.ALT_TEXT,
+    locator: page.getByRole('textbox', {
+      name: tAltText('labelInLanguage', {
+        language: tLanguage(LOCALE_ISO_CODES.EN),
+      }),
+    }),
+    skipped: BELOW_FOCAL_POINT_PROPERTIES,
+  },
 ];
 
 const renderMedia = (device: TPreviewDevice, panel?: ReactNode) =>
@@ -171,10 +188,16 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
           id: OPEN_TILE?.id,
           filename: OPEN_FILENAME,
           sizeBytes: 284 * BYTES_PER_KB,
+          altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_BOARD_ALT_TEXT },
         })}
         uses={[mockMediaImageUse(), mockMediaImageUse()]}
+        uploadLimits={mockMediaUploadLimits()}
         isArchived={false}
         gridHref={MOCK_MEDIA_BASE_PATH}
+        languages={{
+          defaultLanguage: LOCALE_ISO_CODES.EN,
+          liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
+        }}
       />,
     );
 

@@ -727,9 +727,13 @@ with `.notNull()` and types it as a plain value; where the schema leaves a
 field optional, the view model carries `T | undefined`. The two are kept in
 step deliberately, so the type a consumer sees is the same promise the
 editing experience makes. `headingBlock.heading`, `publishedAt`, `author`,
-`topic`, `content` and `seo` are required on both sides; `excerpt`
+`content` and `seo` are required on both sides; `excerpt`
 (`headingBlock.supportingText`), `heroImage`, `tags`, `featured` and `postTakeaways`
-are optional on both.
+are optional on both. **`topic` is the exception:** it stays `required()` in
+the Studio, but the reference can point at a topic document that has since
+gone, so it is projected `.nullable(true)` and the post card and detail view
+models type it `TMaybeUndefined<…>`. A `page_topic` whose topic is gone
+resolves as not found.
 
 **`PUBLISHED_POST_FILTER` is a scheduling gate, and only that.** It is
 `publishedAt <= now()`, so a `page_post` dated in the future never appears in
@@ -2883,7 +2887,12 @@ zero-dependency package at the base of the graph alongside `utils`.
 Each app owns **one** shared logger at `src/utils/logger/logger.ts`
 (`createLogger({ service: 'web' | 'platform' })`) and imports it; modules never
 call `createLogger` themselves, because the `service` field is what separates
-the two apps' lines downstream. Output is single-line structured JSON to
+the two apps' lines downstream. `apps/web`'s logger also names the tenant:
+inside a `[tenant]/[locale]` render it adds `tenantId` from the request-context
+store (the validated `[tenant]` segment, read synchronously, so logging never
+makes a page dynamic), and code outside a render that knows its tenant logs
+through `tenantLogger(tenantId)`. A `tenantId` the call site passes wins, and
+the id never comes from a request header. Output is single-line structured JSON to
 stdout — stdout is the transport, so there is no logging framework.
 
 `service`, `db`, and `auth` **never log**. They return the failure to the

@@ -1,0 +1,8 @@
+export const FINDINGS_COLUMN = {
+  TENANT: 'TENANT',
+  SOURCE: 'SOURCE',
+  KIND: 'KIND',
+  SEVERITY: 'SEVERITY',
+  LAST_SEEN: 'LAST_SEEN',
+  DETAILS: 'DETAILS',
+} as const;

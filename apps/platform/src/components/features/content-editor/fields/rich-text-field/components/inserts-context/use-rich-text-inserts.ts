@@ -18,17 +18,25 @@ type TRichTextInsertsScope = {
   embeds: readonly string[];
   fieldPath: TContentPath;
   isReadOnly: boolean;
+  canOpenForms: boolean;
 };
 
 export const useRichTextInserts = ({
   embeds,
   fieldPath,
   isReadOnly,
+  canOpenForms,
 }: TRichTextInsertsScope): TRichTextInsertsContext => {
   const slashMenuId = useId();
   const [openKey, setOpenKey] = useState<string>();
   const [slashMenu, setSlashMenu] = useState<TSlashMenu>();
-  const inserts = useMemo(() => offeredRichTextInserts(embeds), [embeds]);
+  const inserts = useMemo(
+    () =>
+      offeredRichTextInserts(embeds).filter(
+        ({ Form }) => canOpenForms || !Form,
+      ),
+    [embeds, canOpenForms],
+  );
 
   useRevealOpen((revealed) => {
     const segment = revealed[fieldPath.length];
@@ -46,6 +54,7 @@ export const useRichTextInserts = ({
     inserts: isReadOnly ? [] : inserts,
     fieldPath,
     isReadOnly,
+    canOpenForms,
     openKey,
     setOpenKey,
     slashMenu,

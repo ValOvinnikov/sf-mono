@@ -51,7 +51,7 @@ export function toPostDetail(raw: TRawPostDetail): TPostDetail {
     postTakeaways: toPostTakeaways(raw.postTakeaways),
     seo: resolveSeo(raw.seo),
     author: toPersonProfile(raw.author),
-    topic: toTopic(raw.topic),
+    topic: raw.topic ? toTopic(raw.topic) : undefined,
     tags: (raw.tags ?? []).map(toTag),
     hero: toHeroSlot(raw.hero),
     modules: raw.modules.map(toModule),

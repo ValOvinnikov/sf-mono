@@ -1,5 +1,6 @@
 import { Icon } from '@platform/components/shared/icon';
 import { Spinner } from '@platform/components/shared/spinner';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { SPINNER_TONE } from '@platform/constants/spinner';
 import { ICONS, SIZE } from '@shinefold/config';
@@ -25,6 +26,7 @@ export type TButtonProps = IWithClassName & {
   'aria-expanded'?: AriaAttributes['aria-expanded'];
   'aria-controls'?: AriaAttributes['aria-controls'];
   'aria-current'?: AriaAttributes['aria-current'];
+  'aria-pressed'?: AriaAttributes['aria-pressed'];
   'aria-label'?: AriaAttributes['aria-label'];
   title?: string;
   hasArrow?: boolean;
@@ -48,6 +50,7 @@ export const Button = ({
   'aria-expanded': ariaExpanded,
   'aria-controls': ariaControls,
   'aria-current': ariaCurrent,
+  'aria-pressed': ariaPressed,
   'aria-label': ariaLabel,
   title,
   hasArrow,
@@ -78,7 +81,7 @@ export const Button = ({
 
   const busyContent = (
     <>
-      <span aria-hidden="true">
+      <span aria-hidden={true}>
         <Spinner
           label=""
           size={SIZE.SM}
@@ -105,6 +108,7 @@ export const Button = ({
         aria-expanded={ariaExpanded}
         aria-controls={ariaControls}
         aria-current={ariaCurrent}
+        aria-pressed={ariaPressed}
         aria-label={ariaLabel}
         title={title}
       >
@@ -123,7 +127,11 @@ export const Button = ({
         {hasArrow && <Icon name={ICONS.ARROW} />}
       </button>
       {hasPendingLabel && (
-        <span role="status" aria-live="polite" className={srOnlyStatus()}>
+        <span
+          role={ARIA_ROLE.STATUS}
+          aria-live="polite"
+          className={srOnlyStatus()}
+        >
           {isPendingWithLabel ? pendingLabel : ''}
         </span>
       )}

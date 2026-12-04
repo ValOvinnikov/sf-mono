@@ -1,22 +1,17 @@
 import {
+  ASIDE_BODY_FIELD,
   ASIDE_KIND,
+  ASIDE_KIND_FIELD,
+  ASIDE_SUMMARY_WORD_COUNT,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 import { SITE_MESSAGES } from '@shinefold/config/voice';
 import { paragraphTextSchema } from '@shinefold/studio/schema-types/portable-text/paragraph-text/paragraph-text';
 import { toPlainText } from '@shinefold/studio/schema-types/portable-text/to-plain-text/to-plain-text';
 import type { TTextBlock } from '@shinefold/utils/portable-text';
-import { isOneOf } from '@shinefold/utils/primitives';
+import { isOneOf, toExcerpt } from '@shinefold/utils/primitives';
 import { MessageSquareText } from 'lucide-react';
 import { defineField, defineType } from 'sanity';
-
-const excerpt = (text: string, wordCount = 12) => {
-  const words = text.split(/\s+/).filter(Boolean);
-
-  return words.length > wordCount
-    ? `${words.slice(0, wordCount).join(' ')}…`
-    : words.join(' ');
-};
 
 export const asideSchema = defineType({
   name: PORTABLE_TEXT_BLOCK_TYPE.ASIDE,
@@ -27,7 +22,7 @@ export const asideSchema = defineType({
   icon: MessageSquareText,
   fields: [
     defineField({
-      name: 'kind',
+      name: ASIDE_KIND_FIELD,
       title: 'Kind',
       type: 'string',
       description:
@@ -42,7 +37,7 @@ export const asideSchema = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'body',
+      name: ASIDE_BODY_FIELD,
       title: 'Body',
       type: paragraphTextSchema.name,
       description: 'The side note content.',
@@ -50,13 +45,15 @@ export const asideSchema = defineType({
     }),
   ],
   preview: {
-    select: { kind: 'kind', body: 'body' },
+    select: { kind: ASIDE_KIND_FIELD, body: ASIDE_BODY_FIELD },
     prepare({ kind, body }: { kind?: string; body?: TTextBlock[] }) {
       return {
         title: isOneOf(Object.values(ASIDE_KIND), kind)
           ? SITE_MESSAGES.blogPostPage.asideKind[kind]
           : 'Unknown',
-        subtitle: body ? excerpt(toPlainText(body)) : '',
+        subtitle: body
+          ? toExcerpt(toPlainText(body), ASIDE_SUMMARY_WORD_COUNT)
+          : '',
       };
     },
   },

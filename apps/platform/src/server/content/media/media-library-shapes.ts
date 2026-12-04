@@ -27,10 +27,7 @@ export type TMediaTile = {
   altText: TPartialByLocale<string>;
 };
 
-export type TMediaImageDetails = Omit<
-  TMediaTile,
-  'blurPlaceholder' | 'altText'
-> & {
+export type TMediaImageDetails = Omit<TMediaTile, 'blurPlaceholder'> & {
   createdAt: Date;
   createdByName: TMaybeUndefined<string>;
 };
@@ -80,7 +77,7 @@ export const toMediaTile = ({
 export const toMediaImageDetails = (
   asset: TContentAssetDetails,
 ): TMediaImageDetails => ({
-  ...omit(toMediaTile(asset), ['blurPlaceholder', 'altText']),
+  ...omit(toMediaTile(asset), ['blurPlaceholder']),
   createdAt: asset.createdAt,
   createdByName: asset.createdByName,
 });

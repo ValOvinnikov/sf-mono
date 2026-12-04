@@ -3317,6 +3317,11 @@
       "usedOn": "Gebruikt op",
       "notUsedYet": "Nog niet gebruikt.",
       "deleteTitle": "\"{filename}\" verwijderen?",
+      "replace": "Vervangen",
+      "replaced": "Afbeelding vervangen.",
+      "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
+      "replaceInProgress": "Er wordt een nieuw bestand geüpload.",
+      "uploadingStatus": "Uploaden…",
       "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
@@ -3331,6 +3336,16 @@
       },
       "roleDescription": "focuspunt",
       "valueText": "{x}% vanaf links, {y}% vanaf boven"
+    },
+    "altText": {
+      "label": "Alt-tekst",
+      "labelInLanguage": "Alt-tekst · {language}",
+      "hint": "Beschrijft de afbeelding voor mensen die hem niet kunnen zien. Wordt overgenomen in elk nieuw gebruik.",
+      "notTranslated": "{language}: nog niet vertaald",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt-tekst is maximaal 250 tekens.",
+      "editLanguage": "Alt-tekst in het {language} bewerken",
+      "tooLongInLanguage": "Alt-tekst in het {language} is maximaal 250 tekens."
     },
     "automaticRedirectNotice": "Gemaakt toen een gepubliceerde pagina verhuisde, zodat oude links blijven werken. Je kunt hem niet bewerken.",
     "richText": {
@@ -3382,6 +3397,11 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "aside": {
+            "name": "Kader",
+            "hint": "Een notitie los van de tekst",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
@@ -3562,10 +3582,6 @@
     "restoreFailed": "Terugzetten mislukt. Probeer het opnieuw."
   },
   "contentDocumentForm": {
-    "show": "Tonen",
-    "hide": "Verbergen",
-    "showSection": "{title} tonen",
-    "hideSection": "{title} verbergen",
     "switchOn": "Aan",
     "switchOff": "Uit",
     "comingSoon": "Binnenkort kun je dit hier bewerken.",
@@ -3606,7 +3622,7 @@
     "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",
     "noSections": "Deze pagina heeft geen eigen secties. Ze toont die van haar sjabloon.",
     "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
-    "searchAndSharing": "Zoeken en delen"
+    "searchAndSharing": "SEO en delen op sociale media"
   },
   "contentPreview": {
     "paneHeading": "Voorbeeld · concept",
@@ -3983,7 +3999,25 @@
       "title": "Codeblok"
     },
     "aside": {
-      "title": "Kader"
+      "title": "Kader",
+      "fields": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies de soort die bij de notitie past: een tip voor een handige snelkoppeling, een opmerking voor iets wat de moeite waard is om te weten, een waarschuwing voor iets wat mis kan gaan, waarom niet voor een optie waar je bewust niet voor koos, een uitweiding voor een zijpad, en context voor achtergrond die de lezer misschien nodig heeft.",
+          "options": {
+            "WHY_NOT": "Waarom niet X",
+            "DIGRESSION": "Uitweiding",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Opmerking",
+            "WARNING": "Waarschuwing"
+          }
+        },
+        "body": {
+          "label": "Tekst",
+          "help": "De inhoud van het kader."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookielijst"
@@ -4020,7 +4054,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4074,7 +4108,7 @@
           "label": "Sectienavigatie op deze pagina tonen"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4151,7 +4185,7 @@
           "help": "De korte samenvatting die lezers openen vanaf de berichtpagina."
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4181,7 +4215,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4217,7 +4251,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4247,7 +4281,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         },
         "taxonomyList": {
           "label": "Taxonomielijst"
@@ -4286,7 +4320,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4316,7 +4350,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         },
         "taxonomyList": {
           "label": "Taxonomielijst"
@@ -4349,7 +4383,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4386,7 +4420,7 @@
           "label": "Inhoud"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4416,7 +4450,7 @@
           "label": "Secties"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4454,7 +4488,7 @@
           "label": "Inhoud"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4481,7 +4515,7 @@
           "label": "Inhoud"
         },
         "seo": {
-          "label": "Zoeken en delen"
+          "label": "SEO en delen op sociale media"
         }
       }
     },
@@ -4518,34 +4552,34 @@
       }
     },
     "seo": {
-      "title": "Zoeken en delen",
+      "title": "SEO en delen op sociale media",
       "fields": {
         "metaTitle": {
-          "label": "Zoektitel",
+          "label": "Meta-titel",
           "help": "De titel in zoekresultaten en browsertabbladen."
         },
         "metaDescription": {
-          "label": "Zoekomschrijving",
+          "label": "Meta-omschrijving",
           "help": "De samenvatting onder de titel in zoekresultaten. Mik op een of twee zinnen."
         },
         "openGraph": {
-          "label": "Voorbeeld bij delen"
+          "label": "Delen op sociale media (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Voorbeeld bij delen",
+      "title": "Delen op sociale media (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titel bij delen",
+          "label": "Titel voor sociale media",
           "help": "De titel als de pagina op sociale media wordt gedeeld."
         },
         "ogDescription": {
-          "label": "Omschrijving bij delen",
+          "label": "Omschrijving voor sociale media",
           "help": "De omschrijving als de pagina op sociale media wordt gedeeld."
         },
         "ogImage": {
-          "label": "Afbeelding bij delen",
+          "label": "Afbeelding voor sociale media",
           "help": "De afbeelding als de pagina wordt gedeeld. 1200×630 px werkt het best."
         }
       }
@@ -6691,7 +6725,7 @@
     "preview": "Voorbeeld",
     "publishing": "Publiceren",
     "organise": "Ordenen",
-    "searchAndSharing": "Zoeken en delen",
+    "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
     "summary": {
       "title": "Samenvatting",

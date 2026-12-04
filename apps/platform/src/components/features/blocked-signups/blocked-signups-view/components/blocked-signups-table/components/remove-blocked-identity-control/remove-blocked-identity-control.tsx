@@ -7,7 +7,7 @@ import type { TBlockedSignupEntry } from '@platform/server/signup-block/load-blo
 import { removeBlockedIdentityAction } from '@platform/server/signup-block/remove-blocked-identity-action';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeRefused, isOutcomeSuccess, SIZE } from '@shinefold/config';
-import { errorResult, okResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils/result';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 

@@ -21,6 +21,8 @@ const MOCK_MEDIA_BOARD_FILENAMES = [
   'office-window.jpg',
 ] as const;
 
+export const MOCK_MEDIA_BOARD_ALT_TEXT = 'Three plans compared side by side';
+
 export const MOCK_MEDIA_BOARD_UPLOAD_LIMIT_BYTES = 5 * BYTES_PER_MB;
 
 export const MOCK_MEDIA_BOARD_TILES = MOCK_MEDIA_BOARD_FILENAMES.map(

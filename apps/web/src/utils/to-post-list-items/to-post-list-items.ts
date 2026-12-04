@@ -1,4 +1,4 @@
-import { routes } from '@shinefold/config';
+import { routes, type TMaybeUndefined } from '@shinefold/config';
 import type { TPostCardTopic } from '@shinefold/service';
 import type { IMediaCardData } from '@web/components/shared/media-card-item';
 import { getFormatter, getTranslations } from 'next-intl/server';
@@ -10,7 +10,7 @@ type TPostListItemSource = {
   title: string;
   excerpt?: string;
   publishedAt: string;
-  topic: TPostCardTopic;
+  topic: TMaybeUndefined<TPostCardTopic>;
   readingTimeMinutes: number;
 };
 

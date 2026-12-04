@@ -3317,6 +3317,11 @@
       "usedOn": "Verwendet auf",
       "notUsedYet": "Noch nicht verwendet.",
       "deleteTitle": "„{filename}“ löschen?",
+      "replace": "Ersetzen",
+      "replaced": "Bild ersetzt.",
+      "replaceFailed": "Das Bild konnte nicht ersetzt werden. Versuche es erneut.",
+      "replaceInProgress": "Eine neue Datei wird hochgeladen.",
+      "uploadingStatus": "Wird hochgeladen…",
       "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden.",
       "usesUnavailable": "Wo dieses Bild verwendet wird, konnte nicht geprüft werden. Lade die Seite neu, um es noch einmal zu versuchen."
     },
@@ -3331,6 +3336,16 @@
       },
       "roleDescription": "Fokuspunkt",
       "valueText": "{x} % von links, {y} % von oben"
+    },
+    "altText": {
+      "label": "Alt-Text",
+      "labelInLanguage": "Alt-Text · {language}",
+      "hint": "Beschreibt das Bild für Menschen, die es nicht sehen können. Wird in jede neue Verwendung übernommen.",
+      "notTranslated": "{language}: noch nicht übersetzt",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt-Text darf höchstens 250 Zeichen lang sein.",
+      "editLanguage": "Alt-Text auf {language} bearbeiten",
+      "tooLongInLanguage": "Der Alt-Text auf {language} darf höchstens 250 Zeichen lang sein."
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
     "richText": {
@@ -3382,6 +3397,11 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "aside": {
+            "name": "Infokasten",
+            "hint": "Eine Notiz abseits des Textes",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
@@ -3562,10 +3582,6 @@
     "restoreFailed": "Wiederherstellen fehlgeschlagen. Versuch es noch einmal."
   },
   "contentDocumentForm": {
-    "show": "Anzeigen",
-    "hide": "Ausblenden",
-    "showSection": "{title} anzeigen",
-    "hideSection": "{title} ausblenden",
     "switchOn": "An",
     "switchOff": "Aus",
     "comingSoon": "Bald kannst du das hier bearbeiten.",
@@ -3606,7 +3622,7 @@
     "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
     "noSections": "Diese Seite hat keine eigenen Abschnitte. Sie zeigt die ihrer Vorlage.",
     "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
-    "searchAndSharing": "Suche und Teilen"
+    "searchAndSharing": "SEO und Teilen in sozialen Medien"
   },
   "contentPreview": {
     "paneHeading": "Vorschau · Entwurf",
@@ -3983,7 +3999,25 @@
       "title": "Codeblock"
     },
     "aside": {
-      "title": "Infokasten"
+      "title": "Infokasten",
+      "fields": {
+        "kind": {
+          "label": "Art",
+          "help": "Wähle die Art, die zur Notiz passt: ein Tipp für eine nützliche Abkürzung, ein Hinweis für Wissenswertes, eine Warnung für etwas, das schiefgehen kann, „Warum nicht X“ für eine Option, gegen die du dich entschieden hast, ein Exkurs für ein verwandtes Thema und Kontext für Hintergrundwissen, das Lesende brauchen könnten.",
+          "options": {
+            "WHY_NOT": "Warum nicht X",
+            "DIGRESSION": "Exkurs",
+            "CONTEXT": "Kontext",
+            "TIP": "Tipp",
+            "NOTE": "Hinweis",
+            "WARNING": "Warnung"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "Der Inhalt des Infokastens."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie-Liste"
@@ -4020,7 +4054,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4074,7 +4108,7 @@
           "label": "Bereichsnavigation auf dieser Seite anzeigen"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4151,7 +4185,7 @@
           "help": "Die kurze Zusammenfassung, die Leser auf der Beitragsseite öffnen."
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4181,7 +4215,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4217,7 +4251,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4247,7 +4281,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         },
         "taxonomyList": {
           "label": "Taxonomieliste"
@@ -4286,7 +4320,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4316,7 +4350,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         },
         "taxonomyList": {
           "label": "Taxonomieliste"
@@ -4349,7 +4383,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4386,7 +4420,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4416,7 +4450,7 @@
           "label": "Abschnitte"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4454,7 +4488,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4481,7 +4515,7 @@
           "label": "Inhalt"
         },
         "seo": {
-          "label": "Suche und Teilen"
+          "label": "SEO und Teilen in sozialen Medien"
         }
       }
     },
@@ -4518,34 +4552,34 @@
       }
     },
     "seo": {
-      "title": "Suche und Teilen",
+      "title": "SEO und Teilen in sozialen Medien",
       "fields": {
         "metaTitle": {
-          "label": "Suchtitel",
+          "label": "Meta-Titel",
           "help": "Der Titel in Suchergebnissen und Browser-Tabs."
         },
         "metaDescription": {
-          "label": "Suchbeschreibung",
+          "label": "Meta-Beschreibung",
           "help": "Die Zusammenfassung unter dem Titel in Suchergebnissen. Ein oder zwei Sätze sind ideal."
         },
         "openGraph": {
-          "label": "Vorschau beim Teilen"
+          "label": "Teilen in sozialen Medien (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Vorschau beim Teilen",
+      "title": "Teilen in sozialen Medien (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titel beim Teilen",
+          "label": "Titel für soziale Medien",
           "help": "Der Titel, wenn die Seite in sozialen Medien geteilt wird."
         },
         "ogDescription": {
-          "label": "Beschreibung beim Teilen",
+          "label": "Beschreibung für soziale Medien",
           "help": "Die Beschreibung, wenn die Seite in sozialen Medien geteilt wird."
         },
         "ogImage": {
-          "label": "Bild beim Teilen",
+          "label": "Bild für soziale Medien",
           "help": "Das Bild beim Teilen der Seite. 1200×630 px eignet sich am besten."
         }
       }
@@ -6691,7 +6725,7 @@
     "preview": "Vorschau",
     "publishing": "Veröffentlichung",
     "organise": "Einordnen",
-    "searchAndSharing": "Suche und Teilen",
+    "searchAndSharing": "SEO und Teilen in sozialen Medien",
     "layout": "Layout",
     "summary": {
       "title": "Zusammenfassung",

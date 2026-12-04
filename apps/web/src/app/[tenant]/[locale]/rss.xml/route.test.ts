@@ -206,12 +206,12 @@ describe(GET, () => {
       expect(channel.description).toBe(SITE_MESSAGES.rss.fallbackDescription);
     });
 
-    it('logs the failure', async () => {
+    it('logs the failure for the tenant the host resolved to', async () => {
       await getFeed();
 
       expect(logger.error).toHaveBeenCalledWith(
         RSS_LOG.NAVIGATION_FETCH_FAILED,
-        { error: MOCK_ERROR },
+        { tenantId: MOCK_TENANT_ID, error: MOCK_ERROR },
       );
     });
   });

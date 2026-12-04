@@ -34,12 +34,20 @@ const platformTestingRestrictedGroup = {
     'src/testing/ holds test-only helpers (custom renders, fixtures) that would drag @testing-library/react and its fixtures into the production bundle — import it only from *.test.{ts,tsx}, other src/testing files, __mocks__ fakes, *.stories.{ts,tsx}, e2e/ Playwright files, or vitest.config.ts.',
 };
 
+const dbScriptsRestrictedGroup = {
+  group: ['@shinefold/db/scripts', '@shinefold/db/scripts/*'],
+  message:
+    '@shinefold/db/scripts holds CLI tools that write to the database (seed, reset, deprovision) — import them only from e2e/ Playwright files.',
+};
+
+const E2E_FILES = ['e2e/**/*.ts'];
+
 const TESTING_IMPORT_ALLOWED_FILES = [
   '**/*.test.{ts,tsx}',
   'src/testing/**/*.{ts,tsx}',
   '**/__mocks__/**/*.{ts,tsx}',
   '**/*.stories.{ts,tsx}',
-  'e2e/**/*.ts',
+  ...E2E_FILES,
   'vitest.config.ts',
 ];
 
@@ -73,6 +81,7 @@ export default [
             contentLayerRestrictedGroup,
             uiRestrictedGroup,
             platformTestingRestrictedGroup,
+            dbScriptsRestrictedGroup,
           ],
         },
       ],
@@ -90,6 +99,7 @@ export default [
           patterns: [
             contentLayerRestrictedGroup,
             platformTestingRestrictedGroup,
+            dbScriptsRestrictedGroup,
           ],
         },
       ],
@@ -97,6 +107,22 @@ export default [
   },
   {
     files: TESTING_IMPORT_ALLOWED_FILES,
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [noVitestGlobalsImportPath],
+          patterns: [
+            contentLayerRestrictedGroup,
+            uiRestrictedGroup,
+            dbScriptsRestrictedGroup,
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: E2E_FILES,
     rules: {
       'no-restricted-imports': [
         'error',
@@ -120,7 +146,7 @@ export default [
         'error',
         {
           paths: [noVitestGlobalsImportPath],
-          patterns: [contentLayerRestrictedGroup],
+          patterns: [contentLayerRestrictedGroup, dbScriptsRestrictedGroup],
         },
       ],
     },

@@ -236,9 +236,9 @@ tests that check it. Import CSS or source as text with `?raw` (the shared
 preset passes `?raw` CSS through), or import the modules whose sources it
 reads, as `@shinefold/email`'s client-safe entry-point guard imports each
 entry point it walks. `--changed` reaches every affected workspace's `test`
-script, and `@shinefold/eslint-config`'s `node --test` rejects it; that is
-safe only because nothing makes that package affected except a `configs/**`
-change, which sets `test-full`. Vitest's own `forceRerunTriggers`
+script, so only Vitest workspaces narrow: `@shinefold/eslint-config`'s
+`run-tests.mjs` drops its arguments and runs `node --test` in full, because
+turbo can mark that package affected without `test-full` being set. Vitest's own `forceRerunTriggers`
 (`**/package.json`, `**/{vitest,vite}.config.*`) also run a whole suite, but
 `test-full` covers them before Vitest is reached. The full suite still runs
 on `test-full`, in the Full gate (`full: true`, which Deploy Production
