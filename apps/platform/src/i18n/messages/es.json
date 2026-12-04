@@ -3408,7 +3408,13 @@
           "LINK_DELETED": "Se eliminó el enlace al que apuntaba.",
           "PAGE_DELETED": "Se eliminó la página a la que lleva este enlace."
         },
-        "destinationDeleted": "Destino del enlace eliminado"
+        "destinationDeleted": "Destino del enlace eliminado",
+        "card": {
+          "openDestination": "Abrir",
+          "editLink": "Editar",
+          "opensInNewTab": "Se abre en una pestaña nueva",
+          "notPublished": "Aún no está publicado"
+        }
       },
       "insert": {
         "insert": "Insertar",

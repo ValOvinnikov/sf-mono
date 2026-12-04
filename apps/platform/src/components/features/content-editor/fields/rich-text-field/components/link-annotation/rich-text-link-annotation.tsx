@@ -6,48 +6,35 @@ import {
   RICH_TEXT_LINK_TEST_ID,
 } from '@platform/constants/rich-text-link';
 import { readReferenceId } from '@platform/utils/reference-value/reference-value';
-import { type AnnotationRenderProps, useEditor } from '@portabletext/editor';
+import type { AnnotationRenderProps } from '@portabletext/editor';
 import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
 
 import { richTextLinkAnnotationVariants } from './rich-text-link-annotation-variants';
+import { useLinkCardTrigger } from './use-link-card-trigger';
 
-export const RichTextLinkAnnotation = ({
-  annotation,
-  children,
-  path,
-  readOnly,
-}: AnnotationRenderProps) => {
+export const RichTextLinkAnnotation = (props: AnnotationRenderProps) => {
+  const { annotation, children } = props;
   const t = useTranslations('contentEditor.richText.link');
-  const editor = useEditor();
-  const { healthOf, openDialog } = useRichTextLinks();
+  const { healthOf } = useRichTextLinks();
+  const cardTrigger = useLinkCardTrigger(props);
   const isBroken =
     annotation._type === PORTABLE_TEXT_BLOCK_TYPE.LINK_REF &&
     healthOf(readReferenceId(annotation.link)) !== RICH_TEXT_LINK_HEALTH.LIVE;
   const description = isBroken ? t('destinationDeleted') : undefined;
-
-  const editLink = () => {
-    const caret = { path, offset: 0 };
-    openDialog({
-      editor,
-      clickedTarget: {
-        selection: { anchor: caret, focus: caret },
-        blockPath: path.slice(0, -2),
-        annotation,
-      },
-    });
-  };
+  const { root, description: descriptionText } = richTextLinkAnnotationVariants(
+    { isBroken },
+  );
 
   return (
     <span
-      title={description}
-      onClick={readOnly ? undefined : editLink}
-      className={richTextLinkAnnotationVariants({ isBroken })}
+      {...cardTrigger}
+      className={root()}
       data-testid={RICH_TEXT_LINK_TEST_ID}
     >
       {children}
       {description && (
-        <span contentEditable={false} className="sr-only">
+        <span contentEditable={false} className={descriptionText()}>
           {description}
         </span>
       )}

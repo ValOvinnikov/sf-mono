@@ -3408,7 +3408,13 @@
           "LINK_DELETED": "Der Link, auf den er verwies, wurde gelöscht.",
           "PAGE_DELETED": "Die Seite, auf die dieser Link führt, wurde gelöscht."
         },
-        "destinationDeleted": "Linkziel gelöscht"
+        "destinationDeleted": "Linkziel gelöscht",
+        "card": {
+          "openDestination": "Öffnen",
+          "editLink": "Bearbeiten",
+          "opensInNewTab": "Öffnet in einem neuen Tab",
+          "notPublished": "Noch nicht veröffentlicht"
+        }
       },
       "insert": {
         "insert": "Einfügen",
