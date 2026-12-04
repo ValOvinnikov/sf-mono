@@ -1,9 +1,7 @@
 import { STUDIO_NEWSLETTER_LOG } from '@platform/constants/studio-newsletter';
 import { resolveStudioCaller } from '@platform/server/auth/resolve-studio-caller';
-import {
-  newsletterPostTestSendSchema,
-  sendNewsletterPostTest,
-} from '@platform/server/newsletter-post-send/send-newsletter-post-test';
+import { newsletterPostTestSendSchema } from '@platform/server/newsletter-post-send/newsletter-post-test-schema';
+import { sendNewsletterPostTest } from '@platform/server/newsletter-post-send/send-newsletter-post-test';
 import {
   isSameOriginJsonRequest,
   readJsonBody,

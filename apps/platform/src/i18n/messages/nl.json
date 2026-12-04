@@ -6765,7 +6765,15 @@
     "confirmTitle": "Dit bericht mailen naar {count, plural, one {# abonnee} other {# abonnees}}?",
     "confirmBody": "Dit gebruikt {count, number} van de {left, number} e-mails die deze maand over zijn. Het wordt één keer verstuurd en kan niet opnieuw worden verstuurd.",
     "startedToast": "Versturen naar {count, plural, one {# abonnee} other {# abonnees}}.",
-    "refusedToast": "Dit bericht kan nu niet worden verstuurd."
+    "refusedToast": "Dit bericht kan nu niet worden verstuurd.",
+    "test": {
+      "send": "Stuur mij een test",
+      "sending": "Versturen…",
+      "needsTitleAndAddress": "Geef het bericht eerst een titel en een adres.",
+      "sentToast": "Test verstuurd naar {email} — alleen jij hebt hem gekregen.",
+      "rateLimitedToast": "Je hebt voorlopig het maximum aantal tests verstuurd. Probeer het om {time} opnieuw.",
+      "failedToast": "De test kon niet worden verstuurd. Probeer het over een minuut opnieuw."
+    }
   },
   "inPlaceDocument": {
     "loading": "Wordt geopend…",

@@ -4,14 +4,9 @@ import type { TStudioCaller } from '@platform/server/auth/resolve-studio-caller'
 import { loadTenantEmailBrand } from '@platform/server/email/load-tenant-email-brand';
 import { resolveOperatorAlertFromAddress } from '@platform/server/email/resolve-operator-alert-from-address';
 import { takeTestEmailSend } from '@platform/server/email/take-test-email-send';
-import { studioProjectSchema } from '@platform/server/newsletter-post-send/studio-route-request';
-import {
-  TEXT_INPUT_MAX_LENGTH,
-  summaryBlockSchema,
-} from '@platform/utils/post-summary-schema/post-summary-schema';
+import type { TNewsletterPostTestFields } from '@platform/server/newsletter-post-send/newsletter-post-test-schema';
 import {
   ACTION_OUTCOME,
-  LOCALE_ISO_CODES,
   NEWSLETTER_TEST_SEND_REFUSAL,
   routes,
   SITE_MESSAGES_BY_LOCALE,
@@ -25,22 +20,6 @@ import {
   sendEmail,
 } from '@shinefold/email';
 import { getTranslations } from 'next-intl/server';
-import { z } from 'zod';
-
-const TAKEAWAY_BLOCKS_MAX = 20;
-
-export const newsletterPostTestSendSchema = studioProjectSchema.extend({
-  title: z.string().trim().min(1).max(TEXT_INPUT_MAX_LENGTH),
-  excerpt: z.string().trim().max(TEXT_INPUT_MAX_LENGTH),
-  takeaways: z.array(summaryBlockSchema).max(TAKEAWAY_BLOCKS_MAX).default([]),
-  coverImageUrl: z.url({ protocol: /^https$/ }).optional(),
-  slug: z.string().trim().min(1).max(TEXT_INPUT_MAX_LENGTH),
-  locale: z.enum(LOCALE_ISO_CODES),
-});
-
-export type TNewsletterPostTestSend = z.output<
-  typeof newsletterPostTestSendSchema
->;
 
 /** Emails the post to the signed-in caller only, through the platform account, so it never counts against the site. */
 export const sendNewsletterPostTest = async (
@@ -52,7 +31,7 @@ export const sendNewsletterPostTest = async (
     coverImageUrl,
     slug,
     locale,
-  }: TNewsletterPostTestSend,
+  }: TNewsletterPostTestFields,
 ): Promise<TNewsletterTestSendResult> => {
   const refusal = await takeTestEmailSend(userId);
   if (refusal) {
