@@ -3332,6 +3332,16 @@
       "roleDescription": "Fokuspunkt",
       "valueText": "{x} % von links, {y} % von oben"
     },
+    "altText": {
+      "label": "Alt-Text",
+      "labelInLanguage": "Alt-Text · {language}",
+      "hint": "Beschreibt das Bild für Menschen, die es nicht sehen können. Wird in jede neue Verwendung übernommen.",
+      "notTranslated": "{language}: noch nicht übersetzt",
+      "translated": "{language}: <preview>{text}</preview>",
+      "tooLong": "Alt-Text darf höchstens 250 Zeichen lang sein.",
+      "editLanguage": "Alt-Text auf {language} bearbeiten",
+      "tooLongInLanguage": "Der Alt-Text auf {language} darf höchstens 250 Zeichen lang sein."
+    },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
     "richText": {
       "link": {
