@@ -1,5 +1,6 @@
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { listPageLanguages } from '@platform/server/content/list-page-languages';
+import { mockPageLanguage } from '@platform/testing/content-editor/content-language-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 import { logger } from '@platform/utils/logger/logger';
@@ -17,10 +18,7 @@ vi.mock('@platform/utils/logger/logger');
 const pageLanguagesFaker = createMockFaker(8515);
 
 const { EN, NL } = LOCALE_ISO_CODES;
-const MOCK_LANGUAGES = [
-  { language: EN, isPublished: true },
-  { language: NL, isPublished: false },
-];
+const MOCK_LANGUAGES = [mockPageLanguage(EN), mockPageLanguage(NL, false)];
 const MOCK_INPUT = { tenantId: MOCK_TENANT_ID, pageId: mockPageId() };
 const MOCK_ERROR = new Error(pageLanguagesFaker.lorem.sentence());
 

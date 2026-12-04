@@ -3,6 +3,7 @@ import {
   SANITY_BUILT_IN_TYPE,
 } from '@platform/constants/content-editor';
 import { listPageLanguages } from '@platform/server/content/list-page-languages';
+import { mockPageLanguage } from '@platform/testing/content-editor/content-language-fixtures';
 import { mockLinkDocument } from '@platform/testing/content-editor/fixtures';
 import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
 import { mockTenant } from '@platform/testing/tenants/mock-tenant';
@@ -29,7 +30,7 @@ const MOCK_LINK = mockLinkDocument({
     _ref: MOCK_PAGE.id,
   },
 });
-const MOCK_LANGUAGES = [{ language: EN, isPublished: true }];
+const MOCK_LANGUAGES = [mockPageLanguage(EN)];
 const MOCK_ERROR = new Error(linkLanguagesFaker.lorem.sentence());
 
 const load = () =>

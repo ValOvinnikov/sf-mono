@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/content-list';
 import type { TContentLanguageState } from '@platform/context/content-language-provider';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import type { TPageLanguage } from '@platform/utils/link-page-languages/link-page-languages';
 import {
   LOCALE_BCP47_TAGS,
   LOCALE_ISO_CODES,
@@ -60,6 +61,11 @@ export const mockPageTranslation = (
   isInTrash: false,
   ...overrides,
 });
+
+export const mockPageLanguage = (
+  language: TLocaleIsoCode,
+  isPublished = true,
+): TPageLanguage => ({ language, isPublished });
 
 export const ENGLISH_SWITCHER = languageSwitcherName(EN);
 

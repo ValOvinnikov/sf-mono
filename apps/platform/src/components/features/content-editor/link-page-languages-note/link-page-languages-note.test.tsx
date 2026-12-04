@@ -5,6 +5,7 @@ import { listPageLanguagesAction } from '@platform/server/content/list-page-lang
 import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
 import {
   mockContentLanguageState,
+  mockPageLanguage,
   unpublishedDestinationLine,
   untranslatedDestinationLine,
 } from '@platform/testing/content-editor/content-language-fixtures';
@@ -37,7 +38,7 @@ const MOCK_TRANSLATED_PAGE = mockReferenceCandidate();
 const MOCK_POST = mockReferenceCandidate({ type: POST_PAGE_TYPE });
 const DUTCH_LINE = untranslatedDestinationLine(NL);
 const DUTCH_DRAFT_LINE = unpublishedDestinationLine(NL);
-const PUBLISHED_ENGLISH = { language: EN, isPublished: true };
+const PUBLISHED_ENGLISH = mockPageLanguage(EN);
 const TRANSLATED_OPTION_NAME = {
   name: new RegExp(MOCK_TRANSLATED_PAGE.title!),
 };
@@ -94,7 +95,7 @@ beforeEach(() => {
   });
   vi.mocked(listPageLanguagesAction).mockResolvedValue({
     isLoaded: true,
-    languages: [PUBLISHED_ENGLISH, { language: NL, isPublished: true }],
+    languages: [PUBLISHED_ENGLISH, mockPageLanguage(NL)],
   });
 });
 
@@ -133,7 +134,7 @@ describe(`<${LinkPageLanguagesNote.name}/>`, () => {
     setup({
       initial: {
         pageId: MOCK_PAGE.id,
-        languages: [PUBLISHED_ENGLISH, { language: NL, isPublished: false }],
+        languages: [PUBLISHED_ENGLISH, mockPageLanguage(NL, false)],
       },
     });
 
