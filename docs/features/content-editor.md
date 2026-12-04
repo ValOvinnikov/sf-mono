@@ -1404,9 +1404,10 @@ grid or the panel.
 - **Storage card** (`media/media-view/components/storage-card/`): a `Card`
   under the header, "Storage" with "{used} of {allowance}"
   (`formatByteSize`, capped at the allowance by `toUsageSummary`) and the
-  shared `UsageMeter` in `usageMeterTone`'s colour. From `USAGE_NEAR_PERCENT`
-  it says "Nearly full." in `platform-warn`; at the allowance "Storage full.
-  Delete images you don't use, or move to a bigger plan." in `platform-bad`.
+  shared `UsageMeter` in `usageMeterTone`'s colour. Under the title it always
+  says "Your plan holds {size}.", led from `USAGE_NEAR_PERCENT` by "Nearly
+  full." in `platform-warn`, and at the allowance by "Storage full. Delete
+  images you don't use, or move to a bigger plan." in `platform-bad`.
   Near or at the limit the real owner gets "See plans" (`UpgradeLinkButton`,
   shown when `canOfferUpgrade`); an editor and an operator do not. Below `md`
   the text stacks above the bar. At the allowance, Upload and the drop tile
@@ -1414,7 +1415,8 @@ grid or the panel.
   by that note; a dropped file is still taken and refused on its own tile
   (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
   current total, so the bar and the block follow what is stored.
-- **Grid** (`media/media-grid/`, prop-driven for the picker): the shared
+- **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
+  card whose header reads "{count} images" (the list's total): the shared
   `ListSearch` box and the sort `Select` navigate through `useListNavigation`
   with the `Spinner`, the tiles
   showing the twelve-tile skeleton meanwhile. The drop tile comes first and
@@ -1425,9 +1427,10 @@ grid or the panel.
   is recorded. "No images yet." keeps the drop tile; a search with no match
   says so.
 - **Detail panel** (`media/media-detail-panel/`): an `aside` card beside the
-  grid from `lg`, titled by the filename, with the focal-point control (below),
-  its size (`formatByteSize`, in the locale's units) and when and by whom it
-  was uploaded. An unknown or trashed `?image=` shows the grid alone. Below
+  grid from `lg`, titled by the filename with "{width} × {height} · {size}"
+  under it ("SVG · {size}" for an SVG; `formatByteSize`, in the locale's
+  units), then the focal-point control (below) and when and by whom it was
+  uploaded. An unknown or trashed `?image=` shows the grid alone. Below
   `lg` the open image replaces the grid, under a Back to Media link that keeps
   the search, sort and page. The panel saves by itself: `AssetAutosaveProvider`
   holds `useAssetAutosave`, which keeps one pending change per kind
@@ -1444,12 +1447,14 @@ grid or the panel.
   description per language, the starting text each new use of the image
   copies. A text input labelled "Alt text · {language}" (the site's default
   language first), hinted "Describes the image for people who can't see it.
-  Copied into each new use." Under it, `AltTextLanguages` shows one `XS` ghost
-  toggle per live language (`aria-pressed` on the one being edited), named
-  "Edit {language} alt text" and reading "{language}: not translated yet" or
-  "{language}: {text}"; that preview is also its description, with the text
-  in the language's `lang`. Choosing one switches the input and keeps focus
-  on the toggle. A one-language site shows "Alt text" and no toggles. Leaving
+  Copied into each new use." Under the field, outside it, `AltTextLanguages`
+  is a `SegmentedRadioGroup` named "Alt text language": one radio per live
+  language, named by the language, the one being edited checked. A language
+  with no text that is not being edited carries a small "Not translated"
+  marker as its description; the one being edited never does, and no
+  language's text is read out on the choice. Choosing one switches the input
+  and keeps focus on the radio. A one-language site shows "Alt text" and no
+  choice. Leaving
   the field saves every language that is within 250 characters
   (`MEDIA_ALT_TEXT_MAX_LENGTH`) through the panel's save status, keeping a
   longer one at its last saved text, and saves nothing when nothing changed.
@@ -1509,7 +1514,9 @@ touch target below `md`). The point is a `slider` with `aria-roledescription`
 `aria-valuenow`/`-valuemin`/`-valuemax` on the horizontal axis;
 the arrow keys move it 1%, Shift with an arrow 10%, and Home centres it. Every
 position is a whole percent, clamped to the image. Under it, Wide (16:9),
-Square (1:1) and Tall (4:5) previews cover their box at the point, as
+Square (1:1) and Tall (4:5) previews, each 54px high and centred in a third
+of the row so all three stay inside the panel at any width, cover their box
+at the point, as
 `next/image` does on the site, and follow it while it moves; they are hidden
 from screen readers. Read-only (an archived site), the point shows and nothing
 moves it.

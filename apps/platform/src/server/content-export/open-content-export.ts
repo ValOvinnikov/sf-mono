@@ -10,7 +10,7 @@ import {
 } from '@platform/constants/content-export';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isPlainObject, isString } from '@shinefold/utils/primitives';
-import { values } from 'remeda';
+import { indexBy, values } from 'remeda';
 import { type ReadEntry, x as extractTar } from 'tar';
 
 import { toExportAssetFolder, toExportAssetId } from './export-asset-id';
@@ -53,8 +53,15 @@ const originalFilenameIn = (meta: unknown): TMaybeUndefined<string> => {
   return isString(name) ? name : undefined;
 };
 
-const listAssetFiles = async (root: string): Promise<TExportAssetFile[]> => {
+const hasExportId = (entry: unknown): entry is { _id: string } =>
+  isPlainObject(entry) && isString(entry['_id']);
+
+const listAssetFiles = async (
+  root: string,
+  entries: readonly unknown[],
+): Promise<TExportAssetFile[]> => {
   const assetMap = await readAssetMap(root);
+  const entriesById = indexBy(entries.filter(hasExportId), ({ _id }) => _id);
   const kinds = await Promise.all(
     values(SANITY_EXPORT_ASSET_KIND).map(async (kind) => {
       const folder = toExportAssetFolder(kind);
@@ -66,6 +73,7 @@ const listAssetFiles = async (root: string): Promise<TExportAssetFile[]> => {
           originalFilename:
             originalFilenameIn(assetMap[`${folder}/${filename}`]) ??
             originalFilenameIn(assetMap[id]) ??
+            originalFilenameIn(entriesById[id]) ??
             filename,
           read: () => readFile(path.join(root, folder, filename)),
         };
@@ -108,7 +116,7 @@ export const openContentExport = async (
     const entries = parseEntries(
       await readFile(path.join(root, SANITY_EXPORT_FILE.DATA), 'utf8'),
     );
-    return { entries, assetFiles: await listAssetFiles(root), close };
+    return { entries, assetFiles: await listAssetFiles(root, entries), close };
   } catch (error) {
     await close();
     throw error;

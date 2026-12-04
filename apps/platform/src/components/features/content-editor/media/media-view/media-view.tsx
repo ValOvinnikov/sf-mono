@@ -10,6 +10,7 @@ import { Card } from '@platform/components/shared/card';
 import { Icon } from '@platform/components/shared/icon';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
+import { Text } from '@platform/components/shared/text';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
@@ -94,6 +95,14 @@ export const MediaView = ({
       <div className={columns()}>
         <div className={gridColumn()}>
           <Card>
+            <Card.Header
+              title={t('imagesTitle')}
+              actions={
+                <Text variant="meta" as="span">
+                  {t('imageCount', { count: total })}
+                </Text>
+              }
+            />
             <Card.Body>
               <MediaGrid
                 tiles={tiles}

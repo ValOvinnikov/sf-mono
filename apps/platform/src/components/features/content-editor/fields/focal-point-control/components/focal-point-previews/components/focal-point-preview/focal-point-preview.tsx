@@ -1,18 +1,20 @@
 import { Text } from '@platform/components/shared/text';
-import { LG_BREAKPOINT_PX } from '@platform/constants/breakpoint';
 import {
   FOCAL_POINT_PREVIEW,
   type TFocalPointPreview,
 } from '@platform/constants/focal-point';
-import { MEDIA_PANEL_VIEWPORT_PERCENT } from '@platform/constants/media';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { keys } from 'remeda';
 
 import { focalPointPreviewVariants } from './focal-point-preview-variants';
 
-const PREVIEW_COUNT = keys(FOCAL_POINT_PREVIEW).length;
-const PREVIEW_SIZES = `(min-width: ${LG_BREAKPOINT_PX}px) ${Math.ceil(MEDIA_PANEL_VIEWPORT_PERCENT / PREVIEW_COUNT)}vw, ${Math.ceil(100 / PREVIEW_COUNT)}vw`;
+const PREVIEW_HEIGHT_PX = 54;
+
+const PREVIEW_RATIO = {
+  [FOCAL_POINT_PREVIEW.WIDE]: 16 / 9,
+  [FOCAL_POINT_PREVIEW.SQUARE]: 1,
+  [FOCAL_POINT_PREVIEW.TALL]: 4 / 5,
+} satisfies Record<TFocalPointPreview, number>;
 
 export type TFocalPointPreviewProps = {
   kind: TFocalPointPreview;
@@ -28,16 +30,20 @@ export const FocalPointPreview = ({
   position,
 }: TFocalPointPreviewProps) => {
   const t = useTranslations('contentEditor.focalPoint.previews');
-  const { root, box, image } = focalPointPreviewVariants({ kind });
+  const { root, box, image } = focalPointPreviewVariants();
+  const ratio = PREVIEW_RATIO[kind];
 
   return (
     <div className={root()}>
-      <span className={box()}>
+      <span
+        className={box()}
+        style={{ height: PREVIEW_HEIGHT_PX, aspectRatio: ratio }}
+      >
         <Image
           src={url}
           alt=""
           fill={true}
-          sizes={PREVIEW_SIZES}
+          sizes={`${Math.ceil(PREVIEW_HEIGHT_PX * ratio)}px`}
           className={image()}
           style={{ objectPosition: position }}
           unoptimized={isSvg}
