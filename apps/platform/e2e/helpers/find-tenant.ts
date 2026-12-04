@@ -25,11 +25,13 @@ export const manageLinkByName = (page: Page, tenantName: string) =>
     exact: true,
   });
 
+export const tenantRowByDomain = (page: Page, domain: string) =>
+  page.getByRole('row').filter({ hasText: domain });
+
 const manageLinkByDomain = (page: Page, domain: string) =>
-  page
-    .getByRole('row')
-    .filter({ hasText: domain })
-    .getByRole('link', { name: TENANT_NAME_IN_MANAGE_LABEL });
+  tenantRowByDomain(page, domain).getByRole('link', {
+    name: TENANT_NAME_IN_MANAGE_LABEL,
+  });
 
 export const findTenant = async (
   page: Page,
