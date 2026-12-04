@@ -1,7 +1,10 @@
 import 'server-only';
 
 import type { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
-import { CONTENT_REVERT_REFUSAL } from '@platform/constants/content-revert';
+import {
+  CONTENT_REVERT_REFUSAL,
+  type TDocumentInUseAction,
+} from '@platform/constants/content-revert';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -10,6 +13,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TValueOf } from '@shinefold/config/utils';
 import type { TContentDocumentLastSave } from '@shinefold/db/queries/content-documents';
 import type { TResult } from '@shinefold/utils';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
 import {
@@ -18,6 +22,8 @@ import {
   type TContentRevisionInput,
 } from './admit-content-revision-action';
 import { changedElsewhereValues } from './changed-elsewhere-values';
+import { documentInUseRefusal } from './content-trash-access';
+import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import type { TRevertContentResult } from './revert-content-result';
 
 type TRevertTarget = {
@@ -34,6 +40,7 @@ type TContentRevertRun = {
   input: TContentRevisionInput;
   failureEvent: TValueOf<typeof CONTENT_EDITOR_LOG>;
   canRevert: (type: string) => boolean;
+  inUseAction?: TDocumentInUseAction;
   revert: (
     target: TRevertTarget,
   ) => Promise<
@@ -48,6 +55,7 @@ export const runContentRevert = async ({
   input,
   failureEvent,
   canRevert,
+  inUseAction,
   revert,
 }: TContentRevertRun): Promise<TRevertContentResult> => {
   const access = await admitContentRevisionAction(tenantId, section, input);
@@ -69,6 +77,16 @@ export const runContentRevert = async ({
     if (!canRevert(entry.document._type)) {
       return refusedOutcome(CONTENT_REVERT_REFUSAL.ALWAYS_PUBLISHED);
     }
+
+    const places = inUseAction
+      ? await findDocumentInUse({
+          tenantId: tenant.id,
+          defaultLanguage: tenant.locale,
+          documentId,
+          action: inUseAction,
+        })
+      : [];
+    if (hasArrayGotItems(places)) return documentInUseRefusal(places);
 
     const reverted = await revert({
       tenantId: tenant.id,

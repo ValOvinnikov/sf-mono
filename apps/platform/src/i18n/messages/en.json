@@ -3400,6 +3400,12 @@
         "movedDown": "{kind} moved down.",
         "removed": "{kind} removed.",
         "kinds": {
+          "code": {
+            "name": "Code block",
+            "hint": "With a language and filename",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Enter line numbers, like 3, 5–7."
+          },
           "aside": {
             "name": "Aside",
             "hint": "A note set apart from the text",
@@ -3453,6 +3459,15 @@
       }
     },
     "openPreview": "Open preview",
+    "inUse": {
+      "title": "“{title}” is still linked",
+      "description": {
+        "DELETE": "Remove these links first, then delete it.",
+        "UNPUBLISH": "Remove these links first, then unpublish it."
+      },
+      "place": "{where} · {field}",
+      "close": "Close"
+    },
     "imageField": {
       "choose": "Choose",
       "replace": "Replace",
@@ -3511,7 +3526,8 @@
     "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
-      "ARCHIVED": "This site is archived, so nothing can be added."
+      "ARCHIVED": "This site is archived, so nothing can be added.",
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
     },
     "kinds": {
       "block_faq": "FAQ entry",
@@ -4005,7 +4021,48 @@
       "title": "Image"
     },
     "code": {
-      "title": "Code block"
+      "title": "Code block",
+      "fields": {
+        "language": {
+          "label": "Language",
+          "options": {
+            "batchfile": "Batch file",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Plain text",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Filename"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Lines to highlight",
+          "help": "For example 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Aside",

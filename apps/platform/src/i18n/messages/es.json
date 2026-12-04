@@ -3400,6 +3400,12 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "code": {
+            "name": "Bloque de código",
+            "hint": "Con un lenguaje y un nombre de archivo",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Introduce números de línea, como 3, 5–7."
+          },
           "aside": {
             "name": "Nota destacada",
             "hint": "Una nota aparte del texto",
@@ -3453,6 +3459,15 @@
       }
     },
     "openPreview": "Abrir vista previa",
+    "inUse": {
+      "title": "«{title}» sigue enlazado",
+      "description": {
+        "DELETE": "Quita primero estos enlaces y luego elimínalo.",
+        "UNPUBLISH": "Quita primero estos enlaces y luego despublícalo."
+      },
+      "place": "{where} · {field}",
+      "close": "Cerrar"
+    },
     "imageField": {
       "choose": "Elegir",
       "replace": "Reemplazar",
@@ -3511,7 +3526,8 @@
     "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
-      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada."
+      "ARCHIVED": "Este sitio está archivado, así que no se puede añadir nada.",
+      "PERMANENT": "Siempre forma parte de tu sitio, así que no se puede copiar ni añadir."
     },
     "kinds": {
       "block_faq": "Pregunta frecuente",
@@ -4005,7 +4021,48 @@
       "title": "Imagen"
     },
     "code": {
-      "title": "Bloque de código"
+      "title": "Bloque de código",
+      "fields": {
+        "language": {
+          "label": "Lenguaje",
+          "options": {
+            "batchfile": "Archivo por lotes",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Texto sin formato",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Nombre de archivo"
+        },
+        "code": {
+          "label": "Código"
+        },
+        "highlightedLines": {
+          "label": "Líneas que resaltar",
+          "help": "Por ejemplo 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Nota destacada",

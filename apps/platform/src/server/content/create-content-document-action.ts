@@ -13,7 +13,7 @@ import type { TContentDocument } from '@shinefold/config/types';
 import { buildNewKindDocument } from './build-new-kind-document';
 import {
   admitContentDocumentAction,
-  isNewDocumentType,
+  documentTypeRefusal,
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
@@ -37,8 +37,9 @@ export const createContentDocumentAction = async (
   const { context, types } = access;
   const type = findContentType(typeName);
   const parsedEdits = edits && contentDocumentSchema.safeParse(edits);
+  const typeRefusal = documentTypeRefusal(types, typeName);
+  if (typeRefusal) return refusedNewDocument(typeRefusal);
   if (
-    !isNewDocumentType(types, typeName) ||
     type?.kind !== CONTENT_TYPE_KIND.DOCUMENT ||
     (parsedEdits &&
       (!parsedEdits.success || parsedEdits.data._type !== typeName))

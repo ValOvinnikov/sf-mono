@@ -1,5 +1,6 @@
 'use server';
 
+import { DOCUMENT_IN_USE_ACTION } from '@platform/constants/content-revert';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import {
   CONTENT_TRASH_LOG,
@@ -9,15 +10,18 @@ import { isContentDocumentSection } from '@platform/utils/content-editor-section
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 
-import { isNewDocumentType } from './content-document-action-input';
+import { documentTypeRefusal } from './content-document-action-input';
 import {
   admitContentTrashAction,
   contentTrashRefusal,
   contentTrashSuccess,
+  documentInUseRefusal,
   runContentTrashWrite,
   type TContentTrashResult,
 } from './content-trash-access';
+import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { revalidateContent } from './revalidate-content';
 
 export const moveContentDocumentToTrashAction = async (
@@ -45,15 +49,19 @@ export const moveContentDocumentToTrashAction = async (
         documentId,
         CONTENT_COPY.DRAFT,
       );
-      if (
-        !entry ||
-        !isNewDocumentType(
-          CONTENT_SECTION_EDITORS[section].types,
-          entry.document._type,
-        )
-      ) {
-        return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
-      }
+      const typeRefusal = documentTypeRefusal(
+        CONTENT_SECTION_EDITORS[section].types,
+        entry?.document._type,
+      );
+      if (typeRefusal) return contentTrashRefusal(typeRefusal);
+
+      const places = await findDocumentInUse({
+        tenantId: tenant.id,
+        defaultLanguage: tenant.locale,
+        documentId,
+        action: DOCUMENT_IN_USE_ACTION.DELETE,
+      });
+      if (hasArrayGotItems(places)) return documentInUseRefusal(places);
 
       const moved = await queries.contentDocuments.moveContentDocumentToTrash(
         tenant.id,
