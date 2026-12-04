@@ -1,3 +1,4 @@
+// eslint-disable-next-line shinefold-touched/prefer-shared-constant -- an import attribute must be a literal
 import messages from '@platform/i18n/messages/en.json' with { type: 'json' };
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { LOCALE_ISO_CODES } from '@shinefold/config';

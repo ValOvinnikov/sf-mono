@@ -77,8 +77,13 @@ describe('postPageQuery', () => {
     expect(() => postPageQuery.parse(raw)).not.toThrow();
   });
 
+  it('parses a draft that has never been published and has no SEO', () => {
+    const raw = mockRawPostDetail({ publishedAt: null, seo: null });
+
+    expect(() => postPageQuery.parse(raw)).not.toThrow();
+  });
+
   it.each([
-    ['authored SEO', { seo: null }],
     ['heading block', { headingBlock: null }],
     ['an author', { author: null }],
     ['any content', { body: null }],

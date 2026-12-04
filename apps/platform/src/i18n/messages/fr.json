@@ -3498,7 +3498,6 @@
       "title": "Choisir une image",
       "cancel": "Annuler",
       "choose": "Choisir",
-      "loading": "Chargement des images…",
       "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
       "retry": "Réessayer",
       "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."

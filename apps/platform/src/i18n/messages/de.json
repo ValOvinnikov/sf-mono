@@ -3498,7 +3498,6 @@
       "title": "Bild auswählen",
       "cancel": "Abbrechen",
       "choose": "Auswählen",
-      "loading": "Bilder werden geladen…",
       "loadFailed": "Die Bilder konnten nicht geladen werden. Versuche es erneut.",
       "retry": "Erneut versuchen",
       "uploadNotChosen": "Hochgeladen, konnte aber nicht ausgewählt werden. Wähle es aus der Liste."

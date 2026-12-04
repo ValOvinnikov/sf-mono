@@ -1430,10 +1430,10 @@ provider, calls `getFieldImagesAction` once with the distinct image asset ids th
 opened document refers to (none, no call); an id it does not return is a deleted image. The picker's
 listing is kept there too, so it loads once per editor.
 
-`MediaPicker` (`media/media-picker/`) is the wide "Choose an image" dialog: the
+`MediaPicker` (`media/media-picker/`) is the wide "Choose an image" dialog (a bottom sheet below `md`, Choose and Cancel stacked): the
 Media grid in choosing mode (a radio group of tiles) with search, sort, pages
 and the drop tile, loaded through `listMediaAction` on first open, with focus
-in the search box. Enter or a double-click on a tile chooses it; Choose stays
+in the search box from the moment it opens, while the list is still loading. Enter or a double-click on a tile chooses it; Choose stays
 disabled until one is picked. A file uploaded there is chosen once it is
 recorded, only while that picker is still open with nothing else chosen, and
 only the first of several; the rest stay in Media. Its arrival is announced from
