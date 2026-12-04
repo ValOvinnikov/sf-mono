@@ -3401,6 +3401,11 @@
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
             "summary": "De cookies die je site plaatst, automatisch ingevuld."
+          },
+          "expandableSection": {
+            "name": "Uitklapbare sectie",
+            "hint": "Verborgen tot een lezer hem opent",
+            "summary": "Naamloze sectie"
           }
         }
       }
@@ -4008,7 +4013,17 @@
       "title": "Cookielijst"
     },
     "expandableSection": {
-      "title": "Uitklapbare sectie"
+      "title": "Uitklapbare sectie",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een korte kop die zegt wat de sectie bevat — lezers zien hem voordat ze de sectie openen."
+        },
+        "body": {
+          "label": "Inhoud",
+          "help": "De details die lezers zien zodra ze de sectie openen."
+        }
+      }
     },
     "table": {
       "title": "Tabel"

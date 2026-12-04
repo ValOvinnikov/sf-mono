@@ -3401,6 +3401,11 @@
             "name": "Liste des cookies",
             "hint": "Les cookies que votre site dépose",
             "summary": "Les cookies que votre site dépose, remplis automatiquement."
+          },
+          "expandableSection": {
+            "name": "Section dépliable",
+            "hint": "Masquée jusqu’à ce qu’un lecteur l’ouvre",
+            "summary": "Section sans titre"
           }
         }
       }
@@ -4008,7 +4013,17 @@
       "title": "Liste des cookies"
     },
     "expandableSection": {
-      "title": "Section dépliable"
+      "title": "Section dépliable",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un court intitulé qui dit ce que contient la section — les lecteurs le voient avant de l’ouvrir."
+        },
+        "body": {
+          "label": "Contenu",
+          "help": "Le détail que les lecteurs voient une fois la section ouverte."
+        }
+      }
     },
     "table": {
       "title": "Tableau"

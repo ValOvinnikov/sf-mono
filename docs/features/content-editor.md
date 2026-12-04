@@ -807,16 +807,25 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the aside and the cookie list. The aside (`inserts/aside/`,
+  holds the aside, the cookie list and the expandable section. The aside (`inserts/aside/`,
   `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
   no kind chosen; its form is Kind (the six aside kinds, named by the
   catalogue's `contentModel.aside.fields.kind.options`, which repeat the
   site's names) and Text (a nested paragraph-text field: bold, italic,
-  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path whose writes go through the editor rather than the form, so an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path whose writes reach the form at once and the editor too, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
   `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
   (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
   `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
-  sets, filled in automatically."; the site renders both as before. Where
+  sets, filled in automatically.". The expandable section
+  (`inserts/expandable-section/`, `ICONS.UNFOLD`, "Hidden until a reader
+  opens it") stores an `ExpandableSection` with no title or content; its
+  form is Title (a text input) and Content (a nested expandable-section-text
+  field with its own toolbar and insert menu: paragraphs, Heading 4, quotes,
+  both lists, the seven marks and links, and the inserts the registry holds
+  among image, code block, aside and cookie list — never another expandable
+  section or a table). Its blocks are cards inside the section's form, moved,
+  opened and removed as in the article. Its summary is its title, or
+  "Untitled section". The site renders all three as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -849,8 +858,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
   shows its summary and no actions. A member with no registry entry (image,
-  code block, expandable
-  section and table today) stays a locked card naming its kind with "You can
+  code block and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.

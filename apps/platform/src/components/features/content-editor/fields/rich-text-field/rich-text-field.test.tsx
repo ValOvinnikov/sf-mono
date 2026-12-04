@@ -29,6 +29,7 @@ import { stubIsContentEditable } from '@platform/testing/portable-text-editor/st
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   CONTENT_RULE,
+  EXPANDABLE_SECTION_BODY_FIELD,
   FIELD_KIND,
   LINK_TYPE,
   PERSON_TYPE,
@@ -92,7 +93,7 @@ const SUMMARY_SHAPE = fieldShape('postTakeaways', 'summary');
 const ARTICLE_SHAPE = fieldShape('module_content', 'body');
 const SECTION_SHAPE = fieldShape(
   PORTABLE_TEXT_BLOCK_TYPE.EXPANDABLE_SECTION,
-  'body',
+  EXPANDABLE_SECTION_BODY_FIELD,
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
@@ -520,7 +521,7 @@ describe(`<${RichTextField.name}/>`, () => {
       it('says how many blocks match', () => {
         const status = screen.getByTestId(LIVE_REGION_TEST_ID);
 
-        expect(status).toHaveTextContent(tInsert('matches', { count: 2 }));
+        expect(status).toHaveTextContent(tInsert('matches', { count: 3 }));
       });
 
       it('inserts the selected option in place of the / on Enter', async () => {

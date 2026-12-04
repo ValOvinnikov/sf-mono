@@ -18,6 +18,7 @@ import {
   ASIDE_KIND,
   ASIDE_KIND_FIELD,
   CONTENT_TYPE_KIND,
+  EXPANDABLE_SECTION_BODY_FIELD,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 
@@ -62,7 +63,7 @@ export const expandableSectionType = contentType({
   preview: { title: TITLE_FIELD },
   fields: [
     titleField(),
-    field.richText('body', {
+    field.richText(EXPANDABLE_SECTION_BODY_FIELD, {
       type: expandableSectionTextType.name,
       rules: [rule.required()],
     }),

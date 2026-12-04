@@ -3401,6 +3401,11 @@
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
+          },
+          "expandableSection": {
+            "name": "Expandable section",
+            "hint": "Hidden until a reader opens it",
+            "summary": "Untitled section"
           }
         }
       }
@@ -4008,7 +4013,17 @@
       "title": "Cookie list"
     },
     "expandableSection": {
-      "title": "Expandable section"
+      "title": "Expandable section",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A short heading naming what the section holds — readers see it before they open the section."
+        },
+        "body": {
+          "label": "Content",
+          "help": "The detail readers see once they open the section."
+        }
+      }
     },
     "table": {
       "title": "Table"

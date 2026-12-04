@@ -33,6 +33,7 @@ export * from './email-field-limits';
 export * from './email-template';
 export * from './email-type';
 export * from './embed';
+export * from './expandable-section';
 export * from './error';
 export * from './feature-icon';
 export * from './finding';
