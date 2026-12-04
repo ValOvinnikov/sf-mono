@@ -8,9 +8,9 @@ import {
   publishDocument,
 } from './helpers/content-editor';
 import { createSiteThroughWizard } from './helpers/onboarding';
-import { qaSiteUrl, qaSitelessSessionToken } from './helpers/qa-env';
+import { qaSiteUrl } from './helpers/qa-env';
+import { test } from './helpers/sign-up-site';
 import { readLiveSiteDomain, waitForSiteSetup } from './helpers/site-setup';
-import { test } from './helpers/test';
 
 const PROVISIONING_TIMEOUT_MS = 10 * 60_000;
 const SITE_REVALIDATION_TIMEOUT_MS = 60_000;
@@ -20,19 +20,14 @@ const SPEC_TIMEOUT_MS =
 test('a new owner signs up and publishes a home page heading in one session', async ({
   page,
   context,
-  signIn,
+  signUpSite,
 }) => {
   test.setTimeout(SPEC_TIMEOUT_MS);
-  const runId = Date.now();
-  const heading = `QA heading ${runId}`;
-  await signIn(qaSitelessSessionToken());
+  const heading = `QA heading ${Date.now()}`;
 
   await page.goto(adminRoutes.home());
   await expect(page).toHaveURL(new RegExp(`${adminRoutes.onboarding()}$`));
-  await createSiteThroughWizard(page, {
-    name: `QA sign-up ${runId}`,
-    slug: `qa-signup-${runId}`,
-  });
+  await createSiteThroughWizard(page, signUpSite);
 
   await expect(page).toHaveURL(new RegExp(`${adminRoutes.dashboard()}$`));
   await waitForSiteSetup(page, PROVISIONING_TIMEOUT_MS);
