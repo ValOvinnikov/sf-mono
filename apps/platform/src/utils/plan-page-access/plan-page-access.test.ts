@@ -21,10 +21,13 @@ const CAPABILITY_GATED_PAGES: { page: TPlanPage; capability: TCapability }[] = [
 ];
 
 describe(entitlementPageAccess, () => {
-  it('opens only Billing with one language, one seat and no email', () => {
+  it('opens no plan-gated page with one language, one seat and no email', () => {
     const access = entitledTo({ capabilities: [CAPABILITY.RATINGS] });
 
     expect(access).toEqual({
+      look: true,
+      voice: true,
+      features: true,
       languages: false,
       email: false,
       leads: false,
