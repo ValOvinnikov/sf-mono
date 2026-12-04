@@ -12,6 +12,7 @@ export type TTextLinkProps = IWithChildren & {
   href: string;
   icon?: TRegisteredIconName;
   hasPhoneTapArea?: boolean;
+  isPlain?: boolean;
   onNavigate?: () => void;
 };
 
@@ -19,12 +20,13 @@ export const TextLink = ({
   href,
   icon,
   hasPhoneTapArea = false,
+  isPlain = false,
   children,
   onNavigate,
 }: TTextLinkProps) => (
   <Link
     href={href}
-    className={textLinkVariants({ hasPhoneTapArea })}
+    className={textLinkVariants({ hasPhoneTapArea, isPlain })}
     onNavigate={onNavigate}
   >
     {icon && (
