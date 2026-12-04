@@ -203,6 +203,7 @@ beforeEach(() => {
     async (_tenantId, _section, _documentId, { revision }) => ({
       outcome: ACTION_OUTCOME.SUCCESS,
       revision: (revision ?? MOCK_CONTENT_REVISION) + 1,
+      matchesPublished: false,
     }),
   );
   vi.mocked(loadGuidePageAction).mockResolvedValue({
