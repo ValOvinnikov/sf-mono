@@ -12,6 +12,7 @@ import type { TValueOf } from '@shinefold/config/utils';
 export const CONTENT_LIST_STATUS = {
   ALL: TENANT_VISIBILITY.ALL,
   ...CONTENT_DOCUMENT_STATUS,
+  UNTRANSLATED: 'UNTRANSLATED',
 } as const;
 
 export type TContentListStatus = TValueOf<typeof CONTENT_LIST_STATUS>;

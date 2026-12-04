@@ -21,7 +21,9 @@ import { toContentListRows } from '@platform/utils/content-list-row/content-list
 import { contentListValuesByType } from '@platform/utils/content-list-values/content-list-values';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
+import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { mapToObj } from 'remeda';
 
@@ -47,8 +49,10 @@ export const loadContentList = async (
   tenant: TPlatformTenant,
   { section, listPath }: TContentListTarget,
   query: TContentListQuery,
+  shownLanguage: TLocaleIsoCode,
 ): Promise<TContentListPage> => {
   const contentLanguages = tenantContentLanguages(tenant);
+  const { defaultLanguage, languages } = contentLanguages;
   const [rows, topicTitles, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
@@ -65,7 +69,7 @@ export const loadContentList = async (
   return toContentListPage(
     toContentListRows(
       rows,
-      contentLanguages,
+      { ...contentLanguages, shownLanguage },
       (id) => contentListHref(contentDocumentHref(listPath, id), query),
       topicTitles,
     ),
@@ -73,6 +77,11 @@ export const loadContentList = async (
     {
       locale,
       untitledTitle: (type) => untitledContentTitle(tEditor, tModel, type),
+      defaultLanguage,
+      shownLanguage,
+      isMultilingual:
+        hasArrayGotMultipleItems(languages) &&
+        section !== CONTENT_SECTION.REDIRECTS,
     },
   );
 };

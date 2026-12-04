@@ -13,7 +13,6 @@ import {
   MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
-import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import type {
   TContentListQuery,
   TContentListTarget,
@@ -81,23 +80,12 @@ export const mockContentListEntry = (
   title: MOCK_LINK_TITLE,
   status: CONTENT_DOCUMENT_STATUS.DRAFT,
   languages: [LOCALE_ISO_CODES.EN],
+  missingLanguages: [],
   updatedAt: contentListFaker.date.past(),
   createdAt: contentListFaker.date.past(),
   updatedByName: undefined,
   values: undefined,
   href: mockContentDocumentHref(),
-  ...overrides,
-});
-
-export const mockContentListPage = (
-  overrides: Partial<TContentListPage> = {},
-): TContentListPage => ({
-  rows: [mockContentListEntry()],
-  counts: { ALL: 1, PUBLISHED: 0, DRAFT: 1, CHANGED: 0, SCHEDULED: 0 },
-  total: 1,
-  sectionTotal: 1,
-  page: 1,
-  totalPages: 1,
   ...overrides,
 });
 

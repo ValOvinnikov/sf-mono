@@ -26,7 +26,7 @@ export type TContentLanguageSearchParams = Partial<
 
 export const readContentLanguageParam = (
   param: TSearchParam,
-  { defaultLanguage, offered }: TContentLanguages,
+  { defaultLanguage, offered }: Omit<TContentLanguages, 'live'>,
 ): TLocaleIsoCode => {
   const tag = firstSearchParam(param);
 

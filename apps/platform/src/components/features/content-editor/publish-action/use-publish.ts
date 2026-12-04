@@ -33,7 +33,7 @@ export const usePublish = (
   const [isPending, setIsPending] = useState(false);
   const [problems, setProblems] = useState(NO_PROBLEMS);
   const [sharedChanges, setSharedChanges] = useState(NO_SHARED_CHANGES);
-  const { show, flushSections, hasSectionDraft } = usePublishResult({
+  const { show, flushSections } = usePublishResult({
     showProblems: setProblems,
     showSharedChanges: setSharedChanges,
   });
@@ -65,7 +65,6 @@ export const usePublish = (
 
   return {
     isPending,
-    hasSectionDraft: Boolean(publishSet) && hasSectionDraft,
     problems,
     closeProblems: () => setProblems(NO_PROBLEMS),
     sharedChanges,

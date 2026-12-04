@@ -1,10 +1,10 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
-  mockContentListPage,
   mockContentTrashLink,
   mockContentListQuery,
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import {
   MOCK_REDIRECT_DESTINATION,
   MOCK_REDIRECT_SAVER_NAME,
@@ -29,13 +29,19 @@ const tEditor = makeEnTranslator('contentEditor');
 const setup = customRender(ContentListView, {
   target: mockContentListTarget({ section: CONTENT_SECTION.REDIRECTS }),
   query: mockContentListQuery(),
-  list: mockContentListPage({ rows: [mockRedirectListEntry()] }),
+  list: mockContentListPage({
+    rows: [mockRedirectListEntry()],
+    isMultilingual: false,
+  }),
   trash: mockContentTrashLink(),
 });
 
 const setupWithRow = (values: Record<string, unknown>) =>
   setup({
-    list: mockContentListPage({ rows: [mockRedirectListEntry(values)] }),
+    list: mockContentListPage({
+      rows: [mockRedirectListEntry(values)],
+      isMultilingual: false,
+    }),
   });
 
 describe(`<${ContentListView.name}/> for redirects`, () => {

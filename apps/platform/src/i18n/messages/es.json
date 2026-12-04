@@ -3149,7 +3149,8 @@
         "newAction": "Nueva entrada",
         "empty": "Aún no hay entradas.",
         "noMatches": "Ninguna entrada coincide con «{search}».",
-        "noFilterMatches": "Ninguna entrada coincide con este filtro."
+        "noFilterMatches": "Ninguna entrada coincide con este filtro.",
+        "emptyInLanguage": "Aún no hay entradas en {language}."
       },
       "pages": {
         "name": "Páginas",
@@ -3538,7 +3539,8 @@
       "loadFailed": "No se pudieron cargar las imágenes. Inténtalo de nuevo.",
       "retry": "Reintentar",
       "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
-    }
+    },
+    "everythingTranslated": "Todo está traducido al {language}."
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3548,7 +3550,8 @@
       "PUBLISHED": "Publicados {count}",
       "DRAFT": "Borradores {count}",
       "CHANGED": "Modificados {count}",
-      "SCHEDULED": "Programadas {count}"
+      "SCHEDULED": "Programadas {count}",
+      "UNTRANSLATED": "Sin traducir {count}"
     },
     "columnTitle": "Título",
     "columnStatus": "Estado",
@@ -3617,7 +3620,8 @@
       "linked": "Las publicaciones que empieces se atribuirán a {name}.",
       "unlinked": "Las publicaciones que empieces te preguntarán quién eres.",
       "changeFailed": "No se ha podido cambiar. Inténtalo de nuevo."
-    }
+    },
+    "languageMissing": "Falta {language}"
   },
   "contentTrash": {
     "moreActions": "Más acciones",
@@ -6940,7 +6944,6 @@
     "introductionPlaceholder": "Añade una introducción",
     "readingTime": "{count, plural, one {# min de lectura} other {# min de lectura}}",
     "addressLine": "<mono>{address}</mono> · {readingTime}",
-    "preview": "Vista previa",
     "publishing": "Publicación",
     "publishDate": {
       "empty": "Déjalo vacío para usar el momento en que publiques.",
@@ -6995,6 +6998,8 @@
     "defaultLanguage": "Idioma predeterminado",
     "keptTitle": "{language} no está publicado en su plan",
     "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya.",
+    "untranslatedDestination": "Sin traducir al {language}. Los lectores en {language} llegan a la página en {defaultLanguage}.",
+    "unpublishedDestination": "La versión en {language} aún no está publicada. Los lectores en {language} llegan a la página en {defaultLanguage}.",
     "fieldsNotTranslated": "{count, plural, one {# campo sin traducir} other {# campos sin traducir}}"
   },
   "postNewsletter": {

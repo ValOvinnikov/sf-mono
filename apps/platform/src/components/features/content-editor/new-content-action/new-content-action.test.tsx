@@ -79,6 +79,7 @@ describe(`<${NewContentAction.name}/>`, () => {
       MOCK_TENANT_ID,
       CONTENT_SECTION.POSTS,
       POST_PAGE_TYPE,
+      { language: undefined },
     );
   });
 
@@ -104,7 +105,10 @@ describe(`<${NewContentAction.name}/>`, () => {
       t('kinds.page_landing'),
       tTree('guide'),
     ]);
-    expect(createGuideAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID);
+    expect(createGuideAction).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      undefined,
+    );
     expect(createContentDocumentAction).not.toHaveBeenCalled();
     expect(loadDocument).toHaveBeenCalledExactlyOnceWith(
       guideHref(MOCK_PAGE_TREE_PATH, MOCK_NEW_DOCUMENT_ID),

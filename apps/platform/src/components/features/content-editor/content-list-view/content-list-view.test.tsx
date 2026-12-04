@@ -24,11 +24,11 @@ import {
   MOCK_TRASH_COUNT,
   mockContentDocumentHref,
   mockContentListEntry,
-  mockContentListPage,
   mockContentListQuery,
   mockContentListTarget,
   mockContentTrashLink,
 } from '@platform/testing/content-editor/list-fixtures';
+import { mockContentListPage } from '@platform/testing/content-editor/list-page-fixtures';
 import {
   MOCK_TRASH_SERVER_ERROR,
   MOCK_TRASH_SUCCESS,
@@ -148,6 +148,7 @@ describe(`<${ContentListView.name}/>`, () => {
         MOCK_TENANT_ID,
         CONTENT_SECTION.LINKS,
         MOCK_LINK_TYPE_NAME,
+        { language: undefined },
       );
       expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEW_HREF);
     });
@@ -455,6 +456,7 @@ describe(`<${ContentListView.name}/>`, () => {
         MOCK_TENANT_ID,
         CONTENT_SECTION.REUSABLE_BLOCKS,
         MOCK_TESTIMONIAL_TYPE,
+        { language: undefined },
       );
     });
   });

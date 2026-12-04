@@ -62,7 +62,6 @@ export const usePublishResult = ({
 
   return {
     flushSections: sections.flushSections,
-    hasSectionDraft: sections.hasSectionDraft,
     show: async (
       result: TMaybeUndefined<TPublishSetResult>,
       publishedAt: TMaybeUndefined<Date>,

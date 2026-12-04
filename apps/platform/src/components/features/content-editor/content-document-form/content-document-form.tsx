@@ -1,6 +1,9 @@
 'use client';
 
-import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
+import {
+  ContentDocumentCard,
+  type TContentDocumentCardProps,
+} from '@platform/components/features/content-editor/content-document-form/components/content-document-card/content-document-card';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
@@ -22,7 +25,14 @@ import { useContentDocumentForm } from './content-document-form-provider';
 import { contentDocumentFormVariants } from './content-document-form-variants';
 import { useRevealOpen } from './use-reveal-open';
 
-export const ContentDocumentForm = () => {
+export type TContentDocumentFormProps = Pick<
+  TContentDocumentCardProps,
+  'afterField'
+>;
+
+export const ContentDocumentForm = ({
+  afterField,
+}: TContentDocumentFormProps) => {
   const { document, context } = useContentDocumentForm();
   const t = useTranslations('contentModel');
   const type = findContentType(document._type);
@@ -63,6 +73,7 @@ export const ContentDocumentForm = () => {
           title={t(contentCardTitleKey(type.name, card))}
           fieldNames={card.fieldNames}
           isCollapsible={card.fieldset?.isCollapsed}
+          afterField={afterField}
         />
       ))}
     </div>

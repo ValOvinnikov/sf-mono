@@ -3149,7 +3149,8 @@
         "newAction": "New post",
         "empty": "No posts yet.",
         "noMatches": "No posts match “{search}”.",
-        "noFilterMatches": "No posts match this filter."
+        "noFilterMatches": "No posts match this filter.",
+        "emptyInLanguage": "No posts in {language} yet."
       },
       "pages": {
         "name": "Pages",
@@ -3538,7 +3539,8 @@
       "loadFailed": "Images couldn't load. Try again.",
       "retry": "Try again",
       "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."
-    }
+    },
+    "everythingTranslated": "Everything is translated into {language}."
   },
   "contentList": {
     "searchLabel": "Search",
@@ -3548,7 +3550,8 @@
       "PUBLISHED": "Published {count}",
       "DRAFT": "Drafts {count}",
       "CHANGED": "Changed {count}",
-      "SCHEDULED": "Scheduled {count}"
+      "SCHEDULED": "Scheduled {count}",
+      "UNTRANSLATED": "Not translated {count}"
     },
     "columnTitle": "Title",
     "columnStatus": "Status",
@@ -3617,7 +3620,8 @@
       "linked": "New posts you start will be credited to {name}.",
       "unlinked": "New posts you start will ask who you are.",
       "changeFailed": "Who you are couldn’t be changed. Try again."
-    }
+    },
+    "languageMissing": "{language} missing"
   },
   "contentTrash": {
     "moreActions": "More actions",
@@ -6940,7 +6944,6 @@
     "introductionPlaceholder": "Add an introduction",
     "readingTime": "{count, plural, one {# min read} other {# min read}}",
     "addressLine": "<mono>{address}</mono> · {readingTime}",
-    "preview": "Preview",
     "publishing": "Publishing",
     "publishDate": {
       "empty": "Leave empty to use the moment you publish.",
@@ -6995,6 +6998,8 @@
     "defaultLanguage": "Default language",
     "keptTitle": "{language} isn't live on your plan",
     "keptDescription": "Readers don't see what you write in {language}. It's kept, and goes live again when your plan includes it.",
+    "untranslatedDestination": "Not translated into {language}. {language} readers go to the {defaultLanguage} page.",
+    "unpublishedDestination": "The {language} version isn't published yet. {language} readers go to the {defaultLanguage} page.",
     "fieldsNotTranslated": "{count, plural, one {# field not translated} other {# fields not translated}}"
   },
   "postNewsletter": {

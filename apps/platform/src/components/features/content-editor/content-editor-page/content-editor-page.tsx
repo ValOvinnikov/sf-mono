@@ -1,4 +1,6 @@
+import { ContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form';
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
+import { LinkPageLanguagesNote } from '@platform/components/features/content-editor/link-page-languages-note';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
@@ -14,6 +16,7 @@ import { resolveContentLanguageState } from '@platform/server/content/resolve-co
 import { bindContentEditorActions } from '@platform/server/content-editor/bind-content-editor-actions';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
+import { loadLinkPageLanguages } from '@platform/server/content-editor/load-link-page-languages';
 import { loadReferencedDocuments } from '@platform/server/content-editor/load-referenced-documents';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
 import {
@@ -21,6 +24,10 @@ import {
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
+import {
+  INTERNAL_REFERENCE_FIELD,
+  LINK_DOCUMENT_TYPE,
+} from '@platform/utils/link-document-type/link-document-type';
 import type { TSearchParam } from '@shinefold/config/types';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
@@ -48,28 +55,35 @@ export const ContentEditorPage = async ({
   const { id, primaryDomain, archivedAt } = tenant;
   const { view } = CONTENT_SECTION_EDITORS[section];
   const isPost = view === CONTENT_EDITOR_VIEW.POST;
+  const languageState = resolveContentLanguageState(membership, language);
   const [
-    { loaded, referencedDocuments },
+    { loaded, referencedDocuments, linkPageLanguages },
     context,
     siteCurrency,
     tNavSections,
     tContentEditor,
     postSetup,
   ] = await Promise.all([
-    loadContentEditorDocument(id, section, documentId).then(async (entry) => ({
-      loaded: entry,
-      referencedDocuments: await loadReferencedDocuments(
-        tenant,
-        entry.document,
-      ),
-    })),
+    loadContentEditorDocument(id, section, documentId).then(async (entry) => {
+      const referenced = await loadReferencedDocuments(tenant, entry.document);
+
+      return {
+        loaded: entry,
+        referencedDocuments: referenced,
+        linkPageLanguages: await loadLinkPageLanguages(
+          tenant,
+          entry.document,
+          referenced,
+          languageState.offered,
+        ),
+      };
+    }),
     buildContentModelContext(tenant),
     loadSiteCurrency(id),
     getTranslations('navSections'),
     getTranslations('contentEditor'),
     isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
-  const languageState = resolveContentLanguageState(membership, language);
   const languageTag = contentLanguageTag(languageState);
   const setup = {
     context,
@@ -103,7 +117,19 @@ export const ContentEditorPage = async ({
   }
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
-    return inLanguage(<ContentEditorView {...viewProps} />);
+    return inLanguage(
+      <ContentEditorView {...viewProps}>
+        {loaded.document._type === LINK_DOCUMENT_TYPE ? (
+          <ContentDocumentForm
+            afterField={{
+              [INTERNAL_REFERENCE_FIELD]: (
+                <LinkPageLanguagesNote initial={linkPageLanguages} />
+              ),
+            }}
+          />
+        ) : undefined}
+      </ContentEditorView>,
+    );
   }
 
   return inLanguage(

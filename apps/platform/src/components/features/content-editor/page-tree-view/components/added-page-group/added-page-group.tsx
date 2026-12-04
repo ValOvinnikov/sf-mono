@@ -36,6 +36,7 @@ export const AddedPageGroup = ({
         <PageTreeLine
           row={row}
           depth={depth}
+          hasLanguages={target.hasLanguages}
           detail={undefined}
           leading={<span className={pageTreeToggleVariants().spacer()} />}
         />

@@ -1,7 +1,7 @@
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import type {
   TPageTreeRow,
-  TPageTreeTarget,
+  TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
 import { canAddSubPage } from '@platform/utils/page-tree-placement/page-tree-placement';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
@@ -12,7 +12,7 @@ import type { TAddedPagesContext } from './added-pages-context';
 
 export const useAddedPages = (
   initialForest: TPageTreeRow[],
-  target: TPageTreeTarget,
+  target: TPageTreeViewTarget,
 ): TAddedPagesContext => {
   const { tenantId, listPath } = target;
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());

@@ -2,6 +2,13 @@ import { tv } from '@platform/utils/tv/tv';
 
 export const editorHeaderActionsVariants = tv({
   slots: {
+    root: [
+      'flex items-center justify-end gap-2 whitespace-nowrap',
+      'max-md:w-full max-md:flex-wrap max-md:justify-start',
+    ],
+    status: ['flex items-center gap-2'],
+    language: ['max-md:w-full'],
+    more: ['max-md:ml-auto'],
     desktopOnly: ['hidden md:contents'],
   },
 });

@@ -9,6 +9,7 @@ import {
   CONTENT_LIST_FILTER_STATUSES,
   CONTENT_LIST_PAGE_SIZE,
   CONTENT_LIST_SECTION_FILTER_STATUSES,
+  CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -44,11 +45,24 @@ export const ContentListTable = ({
 }: TContentListTableProps) => {
   const t = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
-  const { rows, counts, total, sectionTotal, page, totalPages } = list;
-  const { search } = query;
+  const tLanguage = useTranslations('languageNames');
+  const {
+    rows,
+    counts,
+    total,
+    sectionTotal,
+    page,
+    totalPages,
+    translationLanguage,
+    isMultilingual,
+  } = list;
+  const { search, status } = query;
   const { section, listPath } = target;
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
-  const columns = useContentListColumns(section);
+  const columns = useContentListColumns(section, isMultilingual);
+  const sectionStatuses =
+    CONTENT_LIST_SECTION_FILTER_STATUSES[section] ??
+    CONTENT_LIST_FILTER_STATUSES;
   const { footerEnd } = contentListTableVariants();
   const range = toPageRange({
     page,
@@ -63,8 +77,11 @@ export const ContentListTable = ({
       ariaLabel={contentSectionName(tEditor, section)}
       emptyMessage={contentListEmptyMessage(tEditor, {
         section,
+        status,
         search,
         sectionTotal,
+        translationLanguageName:
+          translationLanguage && tLanguage(translationLanguage),
       })}
       isStacked={true}
       columns={columns}
@@ -76,6 +93,7 @@ export const ContentListTable = ({
             key={row.id}
             row={row}
             target={target}
+            hasLanguages={isMultilingual}
             personLink={personLink}
           />
         )
@@ -86,8 +104,9 @@ export const ContentListTable = ({
           query={query}
           counts={counts}
           statuses={
-            CONTENT_LIST_SECTION_FILTER_STATUSES[section] ??
-            CONTENT_LIST_FILTER_STATUSES
+            translationLanguage
+              ? [...sectionStatuses, CONTENT_LIST_STATUS.UNTRANSLATED]
+              : sectionStatuses
           }
           listPath={listPath}
           searchPlaceholder={isRedirects ? undefined : t('searchPlaceholder')}

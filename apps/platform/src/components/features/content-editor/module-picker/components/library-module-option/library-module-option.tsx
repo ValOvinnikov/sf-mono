@@ -26,7 +26,7 @@ export const LibraryModuleOption = ({
   const t = useTranslations('modulePicker');
   const tSections = useTranslations('moduleSectionsField');
   const { kindOf, titleOf } = useReferenceCopy();
-  const { id, type, languages, useCount } = libraryModule;
+  const { id, type, languages, missingLanguages, useCount } = libraryModule;
 
   return (
     <RadioRowOption
@@ -39,7 +39,10 @@ export const LibraryModuleOption = ({
         <>
           <span>{kindOf(type)}</span>
           <span>
-            <ContentLanguages languages={languages} />
+            <ContentLanguages
+              languages={languages}
+              missingLanguages={missingLanguages}
+            />
           </span>
           <span>
             {useCount > 0
