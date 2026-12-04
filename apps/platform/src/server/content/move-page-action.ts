@@ -104,15 +104,17 @@ export const movePageAction = async (
         : refusedOutcome(CONTENT_DRAFT_SAVE_REFUSAL.NOT_FOUND);
     }
 
-    const siblingIds = siblingRows(forest, parentId)
-      .map(({ id }) => id)
-      .filter((id) => id !== pageId);
-    await rankAfterWrite({
-      tenantId: tenant.id,
-      parentId,
-      language: page.language,
-      pageIds: [...siblingIds, pageId],
-    });
+    if (parentId) {
+      const siblingIds = siblingRows(forest, parentId)
+        .map(({ id }) => id)
+        .filter((id) => id !== pageId);
+      await rankAfterWrite({
+        tenantId: tenant.id,
+        parentId,
+        language: page.language,
+        pageIds: [...siblingIds, pageId],
+      });
+    }
 
     return toOutcome(ACTION_OUTCOME.SUCCESS);
   } catch (error) {

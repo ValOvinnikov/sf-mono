@@ -3254,7 +3254,16 @@
       "backToEditing": "Back to editing",
       "publishedToast": "Published.",
       "scheduledToast": "Scheduled for {date}.",
-      "failed": "Couldn’t publish. Try again."
+      "failed": "Couldn’t publish. Try again.",
+      "sharedTitle": "This also changes {count, plural, one {# other page} other {# other pages}}",
+      "sharedUsedOn": "“{title}” is used on more than this page.",
+      "updatesEverywhere": "Publishing updates it everywhere.",
+      "view": "View",
+      "publishEverywhere": "Publish everywhere",
+      "copyForThisPage": "Make a copy for this page",
+      "copyTitle": "{title} (copy)",
+      "copiedToast": "Made a copy for this page and published.",
+      "cancel": "Cancel"
     },
     "changedElsewhere": {
       "savedBy": "{name} saved {thing} {time}",
@@ -3305,6 +3314,12 @@
         "NAME": "Name",
         "LARGEST": "Largest first"
       },
+      "usageLabel": "Show",
+      "usages": {
+        "ALL": "All images",
+        "USED": "In use",
+        "UNUSED": "Not used"
+      },
       "dropTitle": "Drop images here",
       "dropLimit": "Up to {size} each",
       "dropToUpload": "Drop to upload",
@@ -3317,6 +3332,9 @@
       "emptyTitle": "No images yet.",
       "emptyDescription": "Upload one to use it anywhere on your site.",
       "noMatches": "No images match \"{search}\".",
+      "allInUse": "Every image is in use.",
+      "noneInUse": "No image is in use yet.",
+      "notUsed": "Not used",
       "updating": "Updating images…",
       "detailsLabel": "Image details",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3341,7 +3359,7 @@
       "replaceFailed": "Couldn't replace the image. Try again.",
       "replaceInProgress": "A new file is being uploaded.",
       "uploadingStatus": "Uploading…",
-      "inUse": "In use on {count, plural, one {# page} other {# pages}}, so it can’t be deleted.",
+      "inUse": "In use on {count, plural, one {# page} other {# pages}}, listed under Used on, so it can’t be deleted.",
       "usesUnavailable": "Couldn’t check where this image is used. Reload to try again."
     },
     "focalPoint": {
@@ -6908,7 +6926,7 @@
     "movingHere": "Moving here",
     "showChildren": "Show sub-pages of {title}",
     "hideChildren": "Hide sub-pages of {title}",
-    "note": "Home, Blog, Topics, Tags and the legal pages exist once per language and can’t be added or deleted. Drag a page you added to reorder it or move it under another.",
+    "note": "Home, Blog, Topics, Tags and the legal pages exist once per language and can’t be added or deleted. Drag a sub-page to reorder it, move it under the page above or move it out a level. To put a page under any other page, set its Parent page.",
     "movedUnder": "{title} moved under {parent}.",
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",

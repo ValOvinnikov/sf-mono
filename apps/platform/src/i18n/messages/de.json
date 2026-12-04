@@ -3254,7 +3254,16 @@
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
       "scheduledToast": "Geplant für {date}.",
-      "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
+      "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen.",
+      "sharedTitle": "Das ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
+      "sharedUsedOn": "„{title}“ wird nicht nur auf dieser Seite verwendet.",
+      "updatesEverywhere": "Beim Veröffentlichen ändert es sich überall.",
+      "view": "Ansehen",
+      "publishEverywhere": "Überall veröffentlichen",
+      "copyForThisPage": "Kopie für diese Seite erstellen",
+      "copyTitle": "{title} (Kopie)",
+      "copiedToast": "Kopie für diese Seite erstellt und veröffentlicht.",
+      "cancel": "Abbrechen"
     },
     "changedElsewhere": {
       "savedBy": "{name} hat {thing} {time} gespeichert",
@@ -3305,6 +3314,12 @@
         "NAME": "Name",
         "LARGEST": "Größte zuerst"
       },
+      "usageLabel": "Anzeigen",
+      "usages": {
+        "ALL": "Alle Bilder",
+        "USED": "Verwendet",
+        "UNUSED": "Nicht verwendet"
+      },
       "dropTitle": "Bilder hier ablegen",
       "dropLimit": "Bis zu {size} pro Bild",
       "dropToUpload": "Zum Hochladen ablegen",
@@ -3317,6 +3332,9 @@
       "emptyTitle": "Noch keine Bilder.",
       "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
       "noMatches": "Keine Bilder passen zu „{search}“.",
+      "allInUse": "Jedes Bild wird verwendet.",
+      "noneInUse": "Noch wird kein Bild verwendet.",
+      "notUsed": "Nicht verwendet",
       "updating": "Bilder werden aktualisiert…",
       "detailsLabel": "Bilddetails",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3341,7 +3359,7 @@
       "replaceFailed": "Das Bild konnte nicht ersetzt werden. Versuche es erneut.",
       "replaceInProgress": "Eine neue Datei wird hochgeladen.",
       "uploadingStatus": "Wird hochgeladen…",
-      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden.",
+      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet, aufgeführt unter „Verwendet auf“, und kann deshalb nicht gelöscht werden.",
       "usesUnavailable": "Wo dieses Bild verwendet wird, konnte nicht geprüft werden. Lade die Seite neu, um es noch einmal zu versuchen."
     },
     "focalPoint": {
@@ -6908,7 +6926,7 @@
     "movingHere": "Hierher verschieben",
     "showChildren": "Unterseiten von {title} anzeigen",
     "hideChildren": "Unterseiten von {title} ausblenden",
-    "note": "Startseite, Blog, Themen, Schlagwörter und die rechtlichen Seiten gibt es einmal pro Sprache; sie können nicht hinzugefügt oder gelöscht werden. Ziehe eine von dir hinzugefügte Seite, um sie neu anzuordnen oder unter eine andere zu verschieben.",
+    "note": "Startseite, Blog, Themen, Schlagwörter und die rechtlichen Seiten gibt es einmal pro Sprache; sie können nicht hinzugefügt oder gelöscht werden. Ziehe eine Unterseite, um sie neu anzuordnen, unter die Seite darüber zu verschieben oder eine Ebene höher zu setzen. Um eine Seite unter eine beliebige andere zu setzen, wähle ihre übergeordnete Seite.",
     "movedUnder": "{title} unter {parent} verschoben.",
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",

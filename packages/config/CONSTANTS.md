@@ -677,7 +677,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
-- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
+- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`, `SHARED_CHANGES`
+- **PUBLISH_SET_CHOICE**: `ASK`, `EVERYWHERE`, `COPY`
 
 ### `@platform/constants/content-revert` — `apps/platform/src/constants/content-revert.ts`
 
@@ -904,7 +905,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/media` — `apps/platform/src/constants/media.ts`
 
-- **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`
+- **MEDIA_LIST_SEARCH_PARAM**: `SORT`=`"sort"`, `IMAGE`=`"image"`, `USAGE`=`"usage"`
 - **MEDIA_UPLOAD_PHASE**: `UPLOADING`, `PROCESSING`, `DONE`, `REFUSED`, `FAILED`
 - **FIELD_IMAGE_STATUS**: `LOADING`, `FOUND`, `DELETED`, `FAILED`
 - **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`

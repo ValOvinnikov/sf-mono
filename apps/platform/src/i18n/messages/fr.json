@@ -3254,7 +3254,16 @@
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
       "scheduledToast": "Planifié pour le {date}.",
-      "failed": "Impossible de publier. Réessayez."
+      "failed": "Impossible de publier. Réessayez.",
+      "sharedTitle": "Cela modifie aussi {count, plural, one {# autre page} other {# autres pages}}",
+      "sharedUsedOn": "« {title} » est utilisée sur d’autres pages que celle-ci.",
+      "updatesEverywhere": "La publier la met à jour partout.",
+      "view": "Voir",
+      "publishEverywhere": "Publier partout",
+      "copyForThisPage": "Créer une copie pour cette page",
+      "copyTitle": "{title} (copie)",
+      "copiedToast": "Copie créée pour cette page et publiée.",
+      "cancel": "Annuler"
     },
     "changedElsewhere": {
       "savedBy": "{name} a enregistré {thing} {time}",
@@ -3305,6 +3314,12 @@
         "NAME": "Nom",
         "LARGEST": "Plus lourdes d’abord"
       },
+      "usageLabel": "Afficher",
+      "usages": {
+        "ALL": "Toutes les images",
+        "USED": "Utilisées",
+        "UNUSED": "Non utilisées"
+      },
       "dropTitle": "Déposez les images ici",
       "dropLimit": "Jusqu’à {size} chacune",
       "dropToUpload": "Déposez pour importer",
@@ -3317,6 +3332,9 @@
       "emptyTitle": "Aucune image pour l’instant.",
       "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
       "noMatches": "Aucune image ne correspond à « {search} ».",
+      "allInUse": "Toutes les images sont utilisées.",
+      "noneInUse": "Aucune image n’est encore utilisée.",
+      "notUsed": "Non utilisée",
       "updating": "Mise à jour des images…",
       "detailsLabel": "Détails de l’image",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3341,7 +3359,7 @@
       "replaceFailed": "Impossible de remplacer l’image. Réessayez.",
       "replaceInProgress": "Un nouveau fichier est en cours d’importation.",
       "uploadingStatus": "Importation…",
-      "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
+      "inUse": "Utilisée sur {count, plural, one {# page, listée} other {# pages, listées}} sous « Utilisée sur », elle ne peut donc pas être supprimée.",
       "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },
     "focalPoint": {
@@ -6908,7 +6926,7 @@
     "movingHere": "Déplacer ici",
     "showChildren": "Afficher les sous-pages de {title}",
     "hideChildren": "Masquer les sous-pages de {title}",
-    "note": "Accueil, Blog, Sujets, Mots-clés et les pages juridiques existent une fois par langue et ne peuvent être ni ajoutés ni supprimés. Faites glisser une page que vous avez ajoutée pour la réordonner ou la placer sous une autre.",
+    "note": "Accueil, Blog, Sujets, Mots-clés et les pages juridiques existent une fois par langue et ne peuvent être ni ajoutés ni supprimés. Faites glisser une sous-page pour la réordonner, la placer sous la page du dessus ou la remonter d’un niveau. Pour la placer sous n’importe quelle autre page, choisissez sa page parente.",
     "movedUnder": "{title} déplacée sous {parent}.",
     "movedToTopLevel": "{title} déplacée au premier niveau.",
     "moveFailed": "Le déplacement a échoué. Réessayez.",

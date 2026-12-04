@@ -3254,7 +3254,16 @@
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
       "scheduledToast": "Ingepland voor {date}.",
-      "failed": "Publiceren is mislukt. Probeer het opnieuw."
+      "failed": "Publiceren is mislukt. Probeer het opnieuw.",
+      "sharedTitle": "Dit wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
+      "sharedUsedOn": "“{title}” wordt op meer pagina’s dan deze gebruikt.",
+      "updatesEverywhere": "Publiceren werkt het overal bij.",
+      "view": "Bekijken",
+      "publishEverywhere": "Overal publiceren",
+      "copyForThisPage": "Kopie maken voor deze pagina",
+      "copyTitle": "{title} (kopie)",
+      "copiedToast": "Kopie gemaakt voor deze pagina en gepubliceerd.",
+      "cancel": "Annuleren"
     },
     "changedElsewhere": {
       "savedBy": "{name} heeft {thing} {time} opgeslagen",
@@ -3305,6 +3314,12 @@
         "NAME": "Naam",
         "LARGEST": "Grootste eerst"
       },
+      "usageLabel": "Tonen",
+      "usages": {
+        "ALL": "Alle afbeeldingen",
+        "USED": "In gebruik",
+        "UNUSED": "Niet gebruikt"
+      },
       "dropTitle": "Zet afbeeldingen hier neer",
       "dropLimit": "Tot {size} per stuk",
       "dropToUpload": "Neerzetten om te uploaden",
@@ -3317,6 +3332,9 @@
       "emptyTitle": "Nog geen afbeeldingen.",
       "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
+      "allInUse": "Elke afbeelding is in gebruik.",
+      "noneInUse": "Nog geen enkele afbeelding in gebruik.",
+      "notUsed": "Niet gebruikt",
       "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3341,7 +3359,7 @@
       "replaceFailed": "De afbeelding kon niet worden vervangen. Probeer het opnieuw.",
       "replaceInProgress": "Er wordt een nieuw bestand geüpload.",
       "uploadingStatus": "Uploaden…",
-      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, dus het kan niet worden verwijderd.",
+      "inUse": "Gebruikt op {count, plural, one {# pagina} other {# pagina’s}}, vermeld onder ‘Gebruikt op’, dus het kan niet worden verwijderd.",
       "usesUnavailable": "Kon niet controleren waar deze afbeelding wordt gebruikt. Laad de pagina opnieuw om het nog eens te proberen."
     },
     "focalPoint": {
@@ -6908,7 +6926,7 @@
     "movingHere": "Hierheen verplaatsen",
     "showChildren": "Subpagina’s van {title} tonen",
     "hideChildren": "Subpagina’s van {title} verbergen",
-    "note": "Home, Blog, Onderwerpen, Tags en de juridische pagina’s bestaan één keer per taal en kunnen niet worden toegevoegd of verwijderd. Sleep een pagina die je hebt toegevoegd om de volgorde te wijzigen of haar onder een andere te plaatsen.",
+    "note": "Home, Blog, Onderwerpen, Tags en de juridische pagina’s bestaan één keer per taal en kunnen niet worden toegevoegd of verwijderd. Sleep een subpagina om de volgorde te wijzigen, haar onder de pagina erboven te plaatsen of een niveau hoger te zetten. Kies de bovenliggende pagina om haar onder een andere pagina te plaatsen.",
     "movedUnder": "{title} verplaatst onder {parent}.",
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",

@@ -34,7 +34,7 @@ export const ExternalLinkButton = ({
       className={buttonVariants({ variant, size, focusGround }).root({
         class: className,
       })}
-      ariaLabel={ariaLabel}
+      aria={{ label: ariaLabel }}
       title={title}
     >
       {children}

@@ -1,5 +1,10 @@
 import { createRouterStub } from '@platform/testing/router-stub';
-import { createElement, type MouseEvent, type ReactNode } from 'react';
+import {
+  type AnchorHTMLAttributes,
+  createElement,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 
 const router = createRouterStub();
 
@@ -7,16 +12,22 @@ export const useRouter = vi.fn(() => router);
 
 export const usePathname = vi.fn(() => '/');
 
-type TBaseLinkProps = {
+type TBaseLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   children?: ReactNode;
   onNavigate?: (event: { preventDefault: () => void }) => void;
 };
 
-export const BaseLink = ({ href, children, onNavigate }: TBaseLinkProps) =>
+export const BaseLink = ({
+  href,
+  children,
+  onNavigate,
+  ...props
+}: TBaseLinkProps) =>
   createElement(
     'a',
     {
+      ...props,
       href,
       onClick: (event: MouseEvent) => {
         event.preventDefault();

@@ -4720,6 +4720,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "PUBLISH_SET_CHOICE.COPY",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
       }
     ],
     "CHECK": [
@@ -11818,6 +11824,30 @@
         "file": "apps/platform/src/constants/content-publish.ts"
       }
     ],
+    "SHARED_CHANGES": [
+      {
+        "ref": "CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "ASK": [
+      {
+        "ref": "PUBLISH_SET_CHOICE.ASK",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
+    "EVERYWHERE": [
+      {
+        "ref": "PUBLISH_SET_CHOICE.EVERYWHERE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-publish",
+        "file": "apps/platform/src/constants/content-publish.ts"
+      }
+    ],
     "ALWAYS_PUBLISHED": [
       {
         "ref": "CONTENT_REVERT_REFUSAL.ALWAYS_PUBLISHED",
@@ -13685,6 +13715,14 @@
     "sort": [
       {
         "ref": "MEDIA_LIST_SEARCH_PARAM.SORT",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "usage": [
+      {
+        "ref": "MEDIA_LIST_SEARCH_PARAM.USAGE",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
