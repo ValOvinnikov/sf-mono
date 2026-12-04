@@ -27,9 +27,11 @@ import {
   MOCK_SECTION_TITLE,
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
-import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
-  MOCK_ARCHIVED_AT,
+  mockArchivedMembershipContext,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
+import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -293,12 +295,7 @@ describe(publishWithSectionsAction, () => {
 
   it('refuses on an archived site', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockMembershipContext(
-        mockReadyTenant({
-          id: MOCK_TENANT_ID,
-          deprovisionedAt: MOCK_ARCHIVED_AT,
-        }),
-      ),
+      mockArchivedMembershipContext(),
     );
 
     await expect(publish()).resolves.toEqual({

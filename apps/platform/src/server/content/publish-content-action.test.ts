@@ -20,11 +20,11 @@ import {
   mockRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
 import {
+  mockArchivedMembershipContext,
   mockEditorMembershipContext,
   mockMembershipContext,
 } from '@platform/testing/memberships/fixtures';
 import {
-  MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -150,12 +150,7 @@ describe(publishContentAction, () => {
 
   it('refuses, and logs, a publish on an archived site', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockMembershipContext(
-        mockReadyTenant({
-          id: MOCK_TENANT_ID,
-          deprovisionedAt: MOCK_ARCHIVED_AT,
-        }),
-      ),
+      mockArchivedMembershipContext(),
     );
 
     await expect(publish()).resolves.toEqual({
