@@ -1,5 +1,10 @@
-import { LOCALE_ISO_CODES, MEDIA_SORT } from '@shinefold/config/constants';
+import {
+  LOCALE_ISO_CODES,
+  MEDIA_SORT,
+  MEDIA_USAGE,
+} from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
+import { useContentAssetTestDb } from '@shinefold/db/testing/content-assets/content-asset-test-db';
 import {
   insertTestContentAsset,
   MOCK_ALT_TEXT,
@@ -9,10 +14,9 @@ import {
   MOCK_MEDIA_FIRST_PAGE,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
+import { insertTestReferrer } from '@shinefold/db/testing/content-documents/reference-fixtures';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { MOCK_NOW } from '@shinefold/db/testing/frozen-clock';
-import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 import { sql } from 'drizzle-orm';
 
 import {
@@ -22,12 +26,7 @@ import {
 
 vi.mock('@shinefold/db/client');
 
-const db = useQueryTestDb();
-const tenant = useTestTenant(db);
-
-afterEach(async () => {
-  await db().delete(schema.contentAssets);
-});
+const { db, tenant } = useContentAssetTestDb();
 
 async function listIds(request: Partial<TContentAssetsPageRequest> = {}) {
   const { rows } = await listContentAssetsPage(tenant().id, {
@@ -36,6 +35,15 @@ async function listIds(request: Partial<TContentAssetsPageRequest> = {}) {
   });
 
   return rows.map(({ id }) => id);
+}
+
+async function listUsage(request: Partial<TContentAssetsPageRequest>) {
+  const { rows, total } = await listContentAssetsPage(tenant().id, {
+    ...MOCK_MEDIA_FIRST_PAGE,
+    ...request,
+  });
+
+  return { rows: rows.map(({ id, isUsed }) => ({ id, isUsed })), total };
 }
 
 describe(listContentAssetsPage, () => {
@@ -65,6 +73,7 @@ describe(listContentAssetsPage, () => {
           focalX: asset.focalX,
           focalY: asset.focalY,
           altText: asset.altText,
+          isUsed: false,
         },
       ],
       total: 1,
@@ -207,6 +216,94 @@ describe(listContentAssetsPage, () => {
 
       expect(page.rows.map(({ id }) => id)).toEqual([newestNamedFirst]);
       expect(page.total).toBe(3);
+    });
+  });
+
+  describe('narrowing by use', () => {
+    let usedByDraft: string;
+    let usedByPublished: string;
+    let usedOnlyFromTrash: string;
+    let unused: string;
+
+    beforeEach(async () => {
+      ({ id: usedByDraft } = await insertTestContentAsset(db(), tenant().id, {
+        originalFilename: `${MOCK_ALT_TEXT_SEARCH}-draft.jpg`,
+        createdAt: MOCK_EARLIER_CREATED_AT,
+      }));
+      ({ id: usedByPublished } = await insertTestContentAsset(
+        db(),
+        tenant().id,
+        { createdAt: MOCK_NOW },
+      ));
+      ({ id: usedOnlyFromTrash } = await insertTestContentAsset(
+        db(),
+        tenant().id,
+        {
+          originalFilename: `${MOCK_ALT_TEXT_SEARCH}-trash.jpg`,
+          createdAt: MOCK_EARLIER_CREATED_AT,
+        },
+      ));
+      ({ id: unused } = await insertTestContentAsset(db(), tenant().id, {
+        createdAt: MOCK_NOW,
+      }));
+      await insertTestReferrer(db(), tenant().id, {
+        id: crypto.randomUUID(),
+        draftToIds: [usedByDraft],
+      });
+      await insertTestReferrer(db(), tenant().id, {
+        id: crypto.randomUUID(),
+        publishedToIds: [usedByPublished],
+      });
+      await insertTestReferrer(db(), tenant().id, {
+        id: crypto.randomUUID(),
+        publishedToIds: [usedOnlyFromTrash],
+        deletedAt: MOCK_DELETED_AT,
+      });
+    });
+
+    it('holds only images no live document uses, counting only those', async () => {
+      await expect(listUsage({ usage: MEDIA_USAGE.UNUSED })).resolves.toEqual({
+        rows: [
+          { id: unused, isUsed: false },
+          { id: usedOnlyFromTrash, isUsed: false },
+        ],
+        total: 2,
+      });
+    });
+
+    it('holds only images a live document uses, counting only those', async () => {
+      await expect(listUsage({ usage: MEDIA_USAGE.USED })).resolves.toEqual({
+        rows: [
+          { id: usedByPublished, isUsed: true },
+          { id: usedByDraft, isUsed: true },
+        ],
+        total: 2,
+      });
+    });
+
+    it('holds every image and says which are used when not narrowed', async () => {
+      await expect(listUsage({ usage: MEDIA_USAGE.ALL })).resolves.toEqual({
+        rows: expect.arrayContaining([
+          { id: usedByDraft, isUsed: true },
+          { id: usedByPublished, isUsed: true },
+          { id: usedOnlyFromTrash, isUsed: false },
+          { id: unused, isUsed: false },
+        ]),
+        total: 4,
+      });
+    });
+
+    it('combines with search and sort', async () => {
+      await expect(
+        listIds({
+          search: MOCK_ALT_TEXT_SEARCH,
+          sort: MEDIA_SORT.NAME,
+          usage: MEDIA_USAGE.UNUSED,
+        }),
+      ).resolves.toEqual([usedOnlyFromTrash]);
+      await expect(
+        listIds({ search: MOCK_ALT_TEXT_SEARCH, usage: MEDIA_USAGE.USED }),
+      ).resolves.toEqual([usedByDraft]);
     });
   });
 });
