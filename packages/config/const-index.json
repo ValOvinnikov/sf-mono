@@ -4706,6 +4706,14 @@
         "file": "packages/config/src/constants/http-headers.ts"
       }
     ],
+    "text/html": [
+      {
+        "ref": "MEDIA_TYPE.HTML",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
     "image/svg+xml": [
       {
         "ref": "MEDIA_TYPE.SVG",

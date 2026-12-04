@@ -1,6 +1,7 @@
 'use client';
 
 import { selectActiveLinkAnnotation } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-dialog/use-link-annotation';
+import { useLinkPaste } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-paste/use-link-paste';
 import { useRichTextLinks } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/rich-text-links-provider';
 import { PortableTextEditorToggleButton } from '@platform/components/shared/portable-text-editor';
 import { useEditor, useEditorSelector } from '@portabletext/editor';
@@ -22,6 +23,7 @@ export const RichTextLinkControl = () => {
   const openForSelection = () => openDialog({ editor });
 
   useLinkShortcut(openForSelection);
+  useLinkPaste();
 
   return (
     <PortableTextEditorToggleButton

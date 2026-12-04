@@ -3,6 +3,7 @@ import { RICH_TEXT_LINK_TEST_ID } from '@platform/constants/rich-text-link';
 import messages from '@platform/i18n/messages/en.json';
 import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
 import type { TRichTextLink } from '@platform/server/content/rich-text-link-result';
+import { savePastedRichTextLinksAction } from '@platform/server/content/save-pasted-rich-text-links-action';
 import { saveRichTextLinkAction } from '@platform/server/content/save-rich-text-link-action';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
@@ -17,6 +18,7 @@ import { mockRichTextLink } from '@platform/testing/content-editor/rich-text-lin
 import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { mockLinkedTextBlock } from '@platform/testing/portable-text-editor/fixtures';
+import { pasteHtml } from '@platform/testing/portable-text-editor/paste-portable-text';
 import { MOCK_TENANT_DOMAIN } from '@platform/testing/tenants/tenant-identity';
 import { tenantSiteUrl } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -38,6 +40,12 @@ const MOCK_LINKED_PAGE = {
   isPublished: true,
 };
 const openCopy = new RegExp(`^${linkCopy.card.openDestination}`);
+const MOCK_SECOND_ADDRESS = faker.internet.url();
+const MOCK_FIRST_PASTED = faker.lorem.words(2);
+const MOCK_SECOND_PASTED = faker.lorem.words(2);
+const MOCK_PASTED_TEXT = `${MOCK_FIRST_PASTED} ${MOCK_SECOND_PASTED}`;
+const MOCK_FIRST_LINK_ID = faker.string.uuid();
+const MOCK_SECOND_LINK_ID = faker.string.uuid();
 
 await vi.hoisted(async () => {
   const { stubEditorGeometry } =
@@ -48,6 +56,7 @@ await vi.hoisted(async () => {
 vi.mock('@platform/server/content/list-reference-candidates-action');
 vi.mock('@platform/server/content/list-saved-links-action');
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
+vi.mock('@platform/server/content/save-pasted-rich-text-links-action');
 vi.mock('@platform/server/content/save-rich-text-link-action');
 
 describe(`<${RichTextField.name}/> links`, () => {
@@ -313,6 +322,104 @@ describe(`<${RichTextField.name}/> links`, () => {
 
         expect(alert).toBeVisible();
       });
+    });
+  });
+
+  describe('when a paragraph with two links is pasted from a web page', () => {
+    const pasteLinks = async (firstHref: string, secondHref: string) => {
+      const onChange = vi.fn();
+      renderRichTextField({ onChange });
+      const text = screen.getByRole('textbox', { name: MOCK_RICH_TEXT_LABEL });
+      await pasteHtml(
+        text,
+        `<p><a href="${firstHref}">${MOCK_FIRST_PASTED}</a> <a href="${secondHref}">${MOCK_SECOND_PASTED}</a></p>`,
+        MOCK_PASTED_TEXT,
+      );
+
+      return onChange;
+    };
+
+    const unlinkedParagraph = [
+      expect.objectContaining({
+        markDefs: [],
+        children: [expect.objectContaining({ text: MOCK_PASTED_TEXT })],
+      }),
+    ];
+
+    const lastMarkDefs = (onChange: ReturnType<typeof vi.fn>) =>
+      onChange.mock.lastCall?.[0]?.[0]?.markDefs;
+
+    beforeEach(() => {
+      vi.mocked(savePastedRichTextLinksAction).mockResolvedValue({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        linkIds: {
+          [MOCK_ADDRESS]: MOCK_FIRST_LINK_ID,
+          [MOCK_SECOND_ADDRESS]: MOCK_SECOND_LINK_ID,
+        },
+      });
+    });
+
+    it('keeps both as links to their addresses, saved in one request', async () => {
+      const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
+
+      await waitFor(() => {
+        expect(lastMarkDefs(onChange)).toEqual([
+          expect.objectContaining(mockLinkRef(MOCK_FIRST_LINK_ID)),
+          expect.objectContaining(mockLinkRef(MOCK_SECOND_LINK_ID)),
+        ]);
+      });
+      expect(savePastedRichTextLinksAction).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ urls: [MOCK_ADDRESS, MOCK_SECOND_ADDRESS] }),
+      );
+    });
+
+    it('opens each pasted link at its own address from the link card', async () => {
+      await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
+      const linkedText = await screen.findByText(MOCK_SECOND_PASTED);
+      await userEvent.hover(linkedText);
+      const card = await screen.findByRole('dialog');
+      const open = within(card).getByRole('link', { name: openCopy });
+
+      expect(open).toHaveAttribute('href', MOCK_SECOND_ADDRESS);
+    });
+
+    it('asks for one link when both point at the same address', async () => {
+      const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_ADDRESS);
+
+      await waitFor(() => {
+        expect(lastMarkDefs(onChange)).toEqual([
+          expect.objectContaining(mockLinkRef(MOCK_FIRST_LINK_ID)),
+          expect.objectContaining(mockLinkRef(MOCK_FIRST_LINK_ID)),
+        ]);
+      });
+      expect(savePastedRichTextLinksAction).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ urls: [MOCK_ADDRESS] }),
+      );
+    });
+
+    it('pastes an email or script link as plain text without its address', async () => {
+      const onChange = await pasteLinks(
+        `mailto:${faker.internet.email()}`,
+        'javascript:void(0)',
+      );
+
+      await waitFor(() => {
+        expect(onChange).toHaveBeenLastCalledWith(unlinkedParagraph);
+      });
+      expect(savePastedRichTextLinksAction).not.toHaveBeenCalled();
+    });
+
+    it('pastes the text unlinked and says so when saving fails', async () => {
+      vi.mocked(savePastedRichTextLinksAction).mockResolvedValue(
+        toOutcome(ACTION_OUTCOME.SERVER_ERROR),
+      );
+      const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
+      const message = await screen.findByText(linkCopy.saveFailed);
+
+      await waitFor(() => {
+        expect(onChange).toHaveBeenLastCalledWith(unlinkedParagraph);
+      });
+      expect(message).toBeVisible();
     });
   });
 });

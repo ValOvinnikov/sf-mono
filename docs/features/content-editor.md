@@ -1462,6 +1462,18 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   destination deleted", and its dialog says which was deleted. The dialog
   renders beside the field's `FormField`, not inside it, so its own fields
   do not inherit the text's hint.
+- Pasting HTML into a field that allows text links (`link-paste/`, a
+  `deserialize.data` behaviour the Link toggle registers) keeps every `<a>`
+  with an `http:` or `https:` address as a `linkRef` mark: the paste waits for
+  one `save-pasted-rich-text-links-action.ts` request, however many links it
+  holds, which saves each distinct address as a web link that opens in the
+  same tab, through the same reuse-or-create path as the dialog, and the
+  card shows each address straight away. Any other `href` (`mailto:`,
+  `javascript:`, a relative path), and an address the `link` type refuses,
+  arrives as plain text with no "(url)" after it. If the save fails the text
+  is pasted unlinked and the toast reads "Couldn't save the link. Try
+  again.". A paste with no web link makes no request; a read-only field
+  takes no paste.
 - A link's card (`link-card/`, a non-modal Base UI `Popover` anchored under
   the linked text) shows after the pointer rests on a link
   (`RICH_TEXT_LINK_CARD_OPEN_DELAY_MS`), or while the text cursor is in one,
