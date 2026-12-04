@@ -7,8 +7,9 @@ import {
   type TMoreActionsProps,
 } from '@platform/components/features/content-editor/more-actions';
 import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
 import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
-import type { ReactNode } from 'react';
+import { type ReactNode, useId } from 'react';
 
 import { DraftSaveStatus } from './components/draft-save-status/draft-save-status';
 import { editorHeaderActionsVariants } from './editor-header-actions-variants';
@@ -25,13 +26,19 @@ export const EditorHeaderActions = ({
   preview,
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
-  const { desktopOnly } = editorHeaderActionsVariants();
+  const reasonId = useId();
+  const { root, status, language, desktopOnly } = editorHeaderActionsVariants();
 
   return (
-    <>
-      <DraftSaveStatus />
-      {preview}
-      <LanguageSwitcher />
+    <div className={root()}>
+      <span className={status()}>
+        <DraftSaveStatus />
+        <span className={desktopOnly()}>
+          <PublishReason id={reasonId} />
+        </span>
+      </span>
+      <LanguageSwitcher className={language()} />
+      <div className={desktopOnly()}>{preview}</div>
       {(!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
         <MoreActions
           moveToTrash={moveToTrash}
@@ -41,8 +48,8 @@ export const EditorHeaderActions = ({
         />
       )}
       <div className={desktopOnly()}>
-        <PublishAction />
+        <PublishAction reasonId={reasonId} />
       </div>
-    </>
+    </div>
   );
 };

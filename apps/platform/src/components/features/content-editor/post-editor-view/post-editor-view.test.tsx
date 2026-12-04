@@ -1,7 +1,10 @@
 import type { TEditorDocumentActions } from '@platform/components/features/content-editor/editor-document-provider';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import {
+  CONTENT_DOCUMENT_STATUS,
+  CONTENT_PUBLISH_BAR_TEST_ID,
+} from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import {
@@ -118,6 +121,16 @@ describe(`<${PostEditorView.name}/>`, () => {
       const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
 
       expect(publish).toBeInTheDocument();
+    });
+
+    it('opens the draft preview from the phone publish bar', () => {
+      const publishBar = screen.getByTestId(CONTENT_PUBLISH_BAR_TEST_ID);
+
+      const preview = within(publishBar).getByRole('link', {
+        name: `${messages.contentEditor.openPreview} ${messages.externalLink.newTabHint}`,
+      });
+
+      expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
     });
 
     it('labels the introduction and invites one', () => {

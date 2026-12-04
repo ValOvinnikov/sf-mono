@@ -35,6 +35,7 @@ export const PostEditorHeader = ({
           <SampleBadge documentId={document._id} />
         </>
       }
+      isActionsFullWidthBelowMd={true}
       actions={
         <EditorHeaderActions
           actions={actions}

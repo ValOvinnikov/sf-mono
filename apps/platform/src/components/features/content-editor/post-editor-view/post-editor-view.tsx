@@ -85,7 +85,7 @@ export const PostEditorView = ({
           }
           newsletter={newsletter}
         />
-        <PublishBar />
+        <PublishBar previewHref={links.preview} />
       </PageStack>
     </EditorDocumentProvider>
   );
