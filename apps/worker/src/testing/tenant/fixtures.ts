@@ -96,3 +96,11 @@ export function mockTenantWithWebhook(
     ...overrides,
   });
 }
+
+export const MOCK_READABLE_TENANT_CASES = [
+  [
+    'a Sanity tenant with a read token',
+    mockProvisionedTenant({ sanityReadTokenEncrypted: MOCK_ENCRYPTED_TOKEN }),
+  ],
+  ['a Postgres tenant', mockPostgresTenant()],
+] as const;

@@ -6,7 +6,7 @@
     "ownerHome": "Panel",
     "look": "Aspecto",
     "voice": "Voz",
-    "selectTenant": "Elija un espacio de trabajo",
+    "selectTenant": "Elige un espacio de trabajo",
     "signInTitle": "Iniciar sesión",
     "signInError": "Problema al iniciar sesión",
     "noAccess": "Sin acceso",
@@ -110,7 +110,7 @@
       "siteAddressInvalid": "Usa solo letras minúsculas, números y guiones, hasta 63 caracteres, sin empezar ni terminar con un guion.",
       "siteAddressReserved": "Esta dirección está reservada. Elige otra.",
       "siteAddressTaken": "Esta dirección ya está en uso. Elige otra.",
-      "accentHueInaccessible": "Este tono no mantiene legible el texto sobre sus superficies tintadas, así que el sitio lo sustituiría. Elija otro tono.",
+      "accentHueInaccessible": "Este tono no mantiene legible el texto sobre sus superficies tintadas, así que el sitio lo sustituiría. Elige otro tono.",
       "termsNotAccepted": "Acepta los Términos del servicio y la Política de privacidad para continuar."
     },
     "steps": {
@@ -270,7 +270,7 @@
     "billing": "Facturación",
     "releases": "Versiones",
     "studioAccessLine": {
-      "INVITE_SENT": "Invitación enviada — revise su correo",
+      "INVITE_SENT": "Invitación enviada — revisa tu correo",
       "ACTIVATING": "Configurando…",
       "STALLED": "Requiere atención"
     },
@@ -294,8 +294,8 @@
     "scopeLabel": "Cliente"
   },
   "dashboardTenantPicker": {
-    "heading": "Elija un espacio de trabajo",
-    "description": "Tiene acceso a más de un espacio de trabajo. Elija uno para continuar.",
+    "heading": "Elige un espacio de trabajo",
+    "description": "Tienes acceso a más de un espacio de trabajo. Elige uno para continuar.",
     "filterLabel": "Filtrar espacios de trabajo",
     "visibleCount": "{count, plural, one {# espacio de trabajo} other {# espacios de trabajo}}",
     "noMatch": "Ningún espacio de trabajo coincide con «{query}»",
@@ -308,7 +308,7 @@
   },
   "emailAlertsBanner": {
     "title": "Alertas por correo electrónico sin configurar",
-    "description": "RESEND_PLATFORM_API_KEY no está definida, por lo que los operadores no recibirán un correo cuando un cliente requiera atención: revise esta página manualmente."
+    "description": "RESEND_PLATFORM_API_KEY no está definida, por lo que los operadores no recibirán un correo cuando un cliente requiera atención: revisa esta página manualmente."
   },
   "tenantsTable": {
     "empty": "Todavía no hay clientes.",
@@ -412,23 +412,23 @@
     "CONTENT_CEILING_APPROACHING": "Cerca del límite de contenido"
   },
   "ownerHomePage": {
-    "description": "Su sitio de un vistazo. Todo lo que aparece aquí está en vivo.",
+    "description": "Tu sitio de un vistazo. Todo lo que aparece aquí está en vivo.",
     "trialTitle": "Prueba de {plan}",
-    "trialDescription": "Su sitio tiene todas las funciones de {plan} hasta el <time>{date}</time>. No necesita tarjeta; cuando termine la prueba, el sitio pasa a {freePlan}.",
+    "trialDescription": "Tu sitio tiene todas las funciones de {plan} hasta el <time>{date}</time>. No necesitas tarjeta; cuando termine la prueba, el sitio pasa a {freePlan}.",
     "trialEndedTitle": "Prueba de {plan} terminada",
-    "trialEndedDescription": "Su prueba terminó el <time>{date}</time>. El sitio pasará a {freePlan} en breve.",
-    "yourSiteCardTitle": "Su sitio",
+    "trialEndedDescription": "Tu prueba terminó el <time>{date}</time>. El sitio pasará a {freePlan} en breve.",
+    "yourSiteCardTitle": "Tu sitio",
     "nameLabel": "Nombre",
     "publicDomainLabel": "Dominio público",
     "planLabel": "Plan",
     "localeLabel": "Idioma",
-    "readOnlyHint": "¿Necesita cambiar alguno de estos valores? Consulte a su contacto de la plataforma: están vinculados al alojamiento de su sitio.",
-    "makeItYoursCardTitle": "Personalícelo",
+    "readOnlyHint": "¿Necesitas cambiar alguno de estos valores? Consulta a tu contacto de la plataforma: están vinculados al alojamiento de tu sitio.",
+    "makeItYoursCardTitle": "Personalízalo",
     "makeItYoursSupportingText": "los cambios se publican al instante",
     "lookTileTitle": "Aspecto",
     "lookTileDescription": "Colores, fuentes, logotipo, densidad",
     "voiceTileTitle": "Voz",
-    "voiceTileDescription": "Los textos que usa su sitio",
+    "voiceTileDescription": "Los textos que usa tu sitio",
     "featuresTileTitle": "Funciones",
     "featuresTileDescription": "Guardados, boletín, analítica",
     "siteSetupCardTitle": "Configurando tu sitio",
@@ -506,14 +506,14 @@
     "runningDescription": "Esta página se actualiza automáticamente.",
     "failedTitle": "El aprovisionamiento ha fallado en el paso {step} de {total}",
     "failedDescription": "{step} — {reason}",
-    "failedDescriptionFallback": "Este paso ha fallado: consulte los pasos para volver a intentarlo.",
+    "failedDescriptionFallback": "Este paso ha fallado: consulta los pasos para volver a intentarlo.",
     "ownerElevationBadge": {
       "STALLED": "Invitación al propietario detenida",
       "AMBIGUOUS_MEMBERSHIP": "Membresía del propietario poco clara"
     },
     "ownerElevationDescription": {
       "STALLED": "El propietario aún no ha aceptado su invitación. No ha fallado nada, pero no podrá editar su propio contenido hasta que la acepte.",
-      "AMBIGUOUS_MEMBERSHIP": "Hay más de una membresía que coincide con el propietario de este cliente: resuélvalo manualmente en Sanity Manage."
+      "AMBIGUOUS_MEMBERSHIP": "Hay más de una membresía que coincide con el propietario de este cliente: resuélvelo manualmente en Sanity Manage."
     }
   },
   "tenantOverviewPage": {
@@ -635,10 +635,10 @@
   },
   "tenantDomainPage": {
     "pageTitle": "Dominio",
-    "subCopy": "El único paso de la configuración que realmente le corresponde completar a usted.",
+    "subCopy": "El único paso de la configuración que realmente te corresponde completar a ti.",
     "cardTitle": "Tu dominio",
     "checkedHint": "Comprobado ahora mismo",
-    "bodyCopy": "Añada estos registros en su proveedor de DNS. La verificación suele completarse en menos de una hora.",
+    "bodyCopy": "Añade estos registros en tu proveedor de DNS. La verificación suele completarse en menos de una hora.",
     "columnType": "Tipo",
     "columnName": "Nombre",
     "columnValue": "Valor",
@@ -844,12 +844,12 @@
     "usePresetValueButton": "Usar el valor del ajuste predefinido",
     "usePresetValueAriaLabel": "Usar el valor del ajuste predefinido para {field}",
     "alertSuccess": "Aspecto guardado.",
-    "alertError": "No se pudo guardar la configuración de Aspecto. Vuelva a intentarlo.",
+    "alertError": "No se pudo guardar la configuración de Aspecto. Vuelve a intentarlo.",
     "presetLabel": "Ajuste predefinido",
     "presetDescription": "Un ajuste predefinido fija el valor inicial de la mayoría de las opciones de esta página.",
     "accentHueLabel": "Color de acento",
     "accentHueDescription": "Colorea los enlaces, los botones y los elementos destacados de todo el sitio.",
-    "accentHueInaccessible": "Este tono no mantiene legible el texto sobre sus superficies tintadas, así que el sitio lo sustituiría. Elija otro tono.",
+    "accentHueInaccessible": "Este tono no mantiene legible el texto sobre sus superficies tintadas, así que el sitio lo sustituiría. Elige otro tono.",
     "logoHueLabel": "Color del logotipo",
     "logoHueDescription": "Tiñe el logotipo de texto. Sigue el color de acento si no se elige otro.",
     "colorModeLabel": "Modo claro y oscuro",
@@ -993,7 +993,7 @@
     "shapeHeading": "Formas y espaciado",
     "shapeDescription": "Lo redondeadas que son las esquinas, la forma de botones y tarjetas, y cuánto espacio rodea a los elementos en todo el sitio.",
     "headerHeading": "Cabecera",
-    "headerDescription": "Cómo se organiza la barra superior de su sitio y cómo se abren sus submenús.",
+    "headerDescription": "Cómo se organiza la barra superior de tu sitio y cómo se abren sus submenús.",
     "headerLayoutHeading": "Diseño",
     "headerLinksHeading": "Enlaces",
     "headerButtonsHeading": "Botones",
@@ -1024,7 +1024,7 @@
     "headerBarStyleDescription": "Si la barra ocupa todo el ancho de la página o flota sobre ella como una tarjeta.",
     "headerBackgroundLabel": "Fondo",
     "headerBackgroundDescription": "El color de la cabecera y de los menús y paneles que se abren desde ella. Cada uno sigue el tema claro u oscuro del lector.",
-    "headerBackgroundDarkLogoNote": "Tinta muestra la cabecera oscura, así que su logotipo necesita una versión para el modo oscuro. Añádala en Marca.",
+    "headerBackgroundDarkLogoNote": "Tinta muestra la cabecera oscura, así que tu logotipo necesita una versión para el modo oscuro. Añádela en Marca.",
     "breadcrumbBackgroundLabel": "Fondo de la ruta de navegación",
     "breadcrumbBackgroundDescription": "El color de la fila de ruta de navegación bajo la cabecera, en entradas, etiquetas, temas y páginas de destino. Solo se muestra en tabletas y pantallas más anchas, no en teléfonos. Cada uno sigue el tema claro u oscuro del lector.",
     "headerBarStyleOptionLabel": {
@@ -1090,7 +1090,7 @@
       "EDGE": "Borde de progreso"
     },
     "spinnerStyleLabel": "Indicador de carga",
-    "spinnerStyleDescription": "El indicador de los botones y de los estados de carga de su sitio.",
+    "spinnerStyleDescription": "El indicador de los botones y de los estados de carga de tu sitio.",
     "spinnerEdgeNote": "En este estilo, los botones ocupados no muestran indicador de carga. Los avisos y los estados de carga siguen usándolo.",
     "spinnerStyleOptionLabel": {
       "BRAILLE": "Braille",
@@ -1302,42 +1302,42 @@
   },
   "uploadErrors": {
     "uploadsNotConfigured": "La subida de archivos aún no está configurada en este entorno.",
-    "fileMissing": "Elija un archivo para subir.",
+    "fileMissing": "Elige un archivo para subir.",
     "fileTooLarge": "El archivo es demasiado grande: el límite es {limit}.",
     "unreadableImage": "El archivo no es una imagen legible.",
     "unrecognizedTarget": "Destino de subida no reconocido.",
-    "brandImageTypeUnsupported": "Elija una imagen PNG, JPEG, WebP o SVG.",
+    "brandImageTypeUnsupported": "Elige una imagen PNG, JPEG, WebP o SVG.",
     "imageTooSmall": "La imagen es demasiado pequeña: mínimo {size}×{size} px.",
     "imageTooLarge": "La imagen es demasiado grande: máximo {size}×{size} px.",
-    "faviconNotSquare": "El favicon debe ser una imagen cuadrada; esta mide {width}×{height} px. Recórtela en forma cuadrada antes de subirla.",
-    "svgFaviconNotSquare": "El favicon debe ser una imagen cuadrada; esta mide {width}×{height} px (según su viewBox/width/height). Recórtela en forma cuadrada antes de subirla.",
+    "faviconNotSquare": "El favicon debe ser una imagen cuadrada; esta mide {width}×{height} px. Recórtala en forma cuadrada antes de subirla.",
+    "svgFaviconNotSquare": "El favicon debe ser una imagen cuadrada; esta mide {width}×{height} px (según su viewBox/width/height). Recórtala en forma cuadrada antes de subirla.",
     "emailLogoSvg": "No se admiten logotipos SVG: Gmail, Outlook y Yahoo no muestran SVG en el correo, así que llegaría como una imagen ausente.",
     "emailLogoWebp": "No se admiten logotipos WebP: demasiados clientes de correo no muestran WebP de forma fiable.",
-    "emailLogoTypeUnsupported": "Elija una imagen PNG, JPEG o GIF.",
-    "mediaTypeUnsupported": "Elija una imagen JPEG, PNG, WebP, AVIF, GIF o SVG.",
-    "storageFull": "Su almacenamiento está lleno. Elimine las imágenes que no use o cambie a un plan mayor.",
-    "uploadNotOurs": "No se encontró esa subida. Inténtelo de nuevo.",
-    "uploadFailed": "No se pudo subir {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelva a intentarlo.",
-    "removeFailed": "No se pudo quitar {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelva a intentarlo."
+    "emailLogoTypeUnsupported": "Elige una imagen PNG, JPEG o GIF.",
+    "mediaTypeUnsupported": "Elige una imagen JPEG, PNG, WebP, AVIF, GIF o SVG.",
+    "storageFull": "Tu almacenamiento está lleno. Elimina las imágenes que no uses o cambia a un plan mayor.",
+    "uploadNotOurs": "No se encontró esa subida. Inténtalo de nuevo.",
+    "uploadFailed": "No se pudo subir {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelve a intentarlo.",
+    "removeFailed": "No se pudo quitar {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelve a intentarlo."
   },
   "brandAssetField": {
     "logo": {
-      "pickAgain": "El borrador recuperado tenía un logotipo nuevo que no se pudo conservar: vuelva a elegirlo."
+      "pickAgain": "El borrador recuperado tenía un logotipo nuevo que no se pudo conservar: vuelve a elegirlo."
     },
     "logoDark": {
-      "pickAgain": "El borrador recuperado tenía un logotipo nuevo para el modo oscuro que no se pudo conservar: vuelva a elegirlo."
+      "pickAgain": "El borrador recuperado tenía un logotipo nuevo para el modo oscuro que no se pudo conservar: vuelve a elegirlo."
     },
     "favicon": {
-      "pickAgain": "El borrador recuperado tenía un favicon nuevo que no se pudo conservar: vuelva a elegirlo."
+      "pickAgain": "El borrador recuperado tenía un favicon nuevo que no se pudo conservar: vuelve a elegirlo."
     },
-    "unsupportedType": "Elija una imagen PNG, JPEG, WebP o SVG.",
+    "unsupportedType": "Elige una imagen PNG, JPEG, WebP o SVG.",
     "tooLarge": "El archivo es demasiado grande: el límite es {limit}."
   },
   "emailForm": {
     "pageHeading": "Correo electrónico",
-    "pageSubtitle": "Los correos que reciben sus lectores y su equipo. Deje un campo en blanco para usar el valor predeterminado.",
+    "pageSubtitle": "Los correos que reciben tus lectores y tu equipo. Deja un campo en blanco para usar el valor predeterminado.",
     "alertSuccess": "Configuración del correo guardada.",
-    "alertError": "No se guardaron todos los cambios: los que siguen marcados como «Sin guardar» no se guardaron. Vuelva a intentarlo.",
+    "alertError": "No se guardaron todos los cambios: los que siguen marcados como «Sin guardar» no se guardaron. Vuelve a intentarlo.",
     "senderItemLabel": "Remitente y pie",
     "senderItemDescription": "Nombre, dirección de respuesta, destinatario de los mensajes de contacto, dirección postal y logotipo, iguales en todos los idiomas.",
     "editingLabel": "Editando",
@@ -1371,37 +1371,37 @@
     "sendTest": "Enviarme una prueba",
     "sendingTest": "Enviando…",
     "testSent": "Prueba enviada a {email}.",
-    "testRateLimited": "Ha enviado el máximo de pruebas por ahora. Vuelva a intentarlo a las {time}.",
-    "testInvalid": "Complete el asunto y el mensaje antes de enviar una prueba.",
-    "testFailed": "No se pudo enviar la prueba. Vuelva a intentarlo.",
+    "testRateLimited": "Has enviado el máximo de pruebas por ahora. Vuelve a intentarlo a las {time}.",
+    "testInvalid": "Completa el asunto y el mensaje antes de enviar una prueba.",
+    "testFailed": "No se pudo enviar la prueba. Vuelve a intentarlo.",
     "testSubject": "[Prueba] {subject}",
-    "postTestBanner": "Correo de prueba: solo usted lo ha recibido. Sus suscriptores lo recibirán cuando la entrada se publique por primera vez.",
+    "postTestBanner": "Correo de prueba: solo tú lo has recibido. Tus suscriptores lo recibirán cuando la entrada se publique por primera vez.",
     "unsavedLogoNote": "Un logotipo que aún no ha guardado no se incluye en la prueba."
   },
   "emailSettingsForm": {
     "senderNameLabel": "Nombre del remitente",
     "senderNameHint": "El nombre visible en la dirección del remitente; no tiene relación con el título del sitio.",
     "replyToLabel": "Dirección de respuesta",
-    "replyToHint": "Adónde van las respuestas a los correos de su sitio.",
+    "replyToHint": "Adónde van las respuestas a los correos de tu sitio.",
     "footerAddressLabel": "Dirección postal del pie",
-    "footerAddressHint": "Un requisito legal para los envíos masivos: se muestra en el pie de todos los correos que envía su sitio.",
+    "footerAddressHint": "Un requisito legal para los envíos masivos: se muestra en el pie de todos los correos que envía tu sitio.",
     "logoLabel": "Logotipo del correo",
     "logoHint": "Se usa en todos los correos y en todos los idiomas. Una plantilla puede sustituirlo por su propio logotipo.",
     "errors": {
-      "senderNameInvalid": "Es el nombre que ven los destinatarios, no una dirección de correo. Introduzca un nombre como Acme Co, sin < > \" , ; ni @.",
-      "contactRecipientInvalid": "Introduzca una dirección de correo válida o deje este campo vacío."
+      "senderNameInvalid": "Es el nombre que ven los destinatarios, no una dirección de correo. Introduce un nombre como Acme Co, sin < > \" , ; ni @.",
+      "contactRecipientInvalid": "Introduce una dirección de correo válida o deja este campo vacío."
     },
     "contactRecipientLabel": "Enviar mensajes de contacto a",
-    "contactRecipientHint": "Dónde se envían por correo los mensajes del formulario de contacto de su sitio. Déjelo vacío para usar el correo de inicio de sesión del propietario.",
+    "contactRecipientHint": "Dónde se envían por correo los mensajes del formulario de contacto de tu sitio. Déjalo vacío para usar el correo de inicio de sesión del propietario.",
     "contactRecipientPlaceholder": "Correo de inicio de sesión del propietario"
   },
   "emailLogoField": {
-    "unsupportedType": "Elija una imagen PNG, JPEG o GIF: los principales clientes de correo no admiten SVG ni WebP.",
+    "unsupportedType": "Elige una imagen PNG, JPEG o GIF: los principales clientes de correo no admiten SVG ni WebP.",
     "tooLarge": "El archivo es demasiado grande: el límite es {limit}."
   },
   "emailTemplateEditor": {
     "subjectLabel": "Asunto ({language})",
-    "subjectHint": "Déjelo en blanco para enviar el asunto que se muestra en el campo.",
+    "subjectHint": "Déjalo en blanco para enviar el asunto que se muestra en el campo.",
     "bodyLabel": "Mensaje ({language})",
     "bodyHint": "El botón de inicio de sesión, el enlace de invitación o el enlace para darse de baja siempre se muestran debajo; no se pueden quitar desde aquí.",
     "logoLabel": "Logotipo de la plantilla",
@@ -1412,8 +1412,8 @@
       "NEWSLETTER_CONFIRMATION": "Confirmación del boletín"
     },
     "templateTypeDescription": {
-      "MAGIC_LINK": "Se envía cuando alguien inicia sesión en su sitio.",
-      "TENANT_INVITE": "Se envía cuando se invita a alguien a unirse a su equipo.",
+      "MAGIC_LINK": "Se envía cuando alguien inicia sesión en tu sitio.",
+      "TENANT_INVITE": "Se envía cuando se invita a alguien a unirse a tu equipo.",
       "NEWSLETTER_CONFIRMATION": "Se envía para confirmar una suscripción al boletín."
     }
   },
@@ -1450,8 +1450,8 @@
   },
   "voiceSettings": {
     "heading": "Voz",
-    "description": "Reformule los mensajes de página del sitio. Cada campo tiene un texto predeterminado: cambie solo lo que deba sonar como usted.",
-    "fixedCopyNote": "Los botones, menús y etiquetas se traducen por usted y son iguales en todos los sitios, por eso no aparecen aquí.",
+    "description": "Reformula los mensajes de página del sitio. Cada campo tiene un texto predeterminado: cambia solo lo que deba sonar como tú.",
+    "fixedCopyNote": "Los botones, menús y etiquetas se traducen por ti y son iguales en todos los sitios, por eso no aparecen aquí.",
     "editingLanguageNote": "Editando <strong>{language}</strong>: los demás idiomas conservan su propio texto.",
     "surfaceSummary": "{count} · {status}",
     "surfaceCount": "{unit, select, LISTS {{total, plural, one {# lista} other {# listas}}} other {{total, plural, one {# campo} other {# campos}}}}",
@@ -1465,19 +1465,19 @@
     "expandAllSections": "Desplegar todas las secciones",
     "collapseAllSections": "Plegar todas las secciones",
     "alertSuccess": "Voz guardada.",
-    "alertError": "No se pudo guardar. Vuelva a intentarlo.",
+    "alertError": "No se pudo guardar. Vuelve a intentarlo.",
     "keepPlaceholder": "Conserve <code>{token}</code>: el sitio lo rellena.",
     "draftFieldLabel": "{surface} — {field} ({language})",
     "listRoute": "Se muestra en {path}",
     "previewLabel": "{hasField, select, true {Vista previa · {field}} other {Vista previa}}",
     "fieldError": {
-      "NOT_A_STRING": "Escriba texto en este campo.",
-      "NOT_RICH_TEXT": "Escriba texto en este campo.",
-      "LINE_BREAK": "Mantenga este texto en una sola línea.",
-      "TOO_LONG": "Use {max} caracteres como máximo.",
+      "NOT_A_STRING": "Escribe texto en este campo.",
+      "NOT_RICH_TEXT": "Escribe texto en este campo.",
+      "LINE_BREAK": "Mantén este texto en una sola línea.",
+      "TOO_LONG": "Usa {max} caracteres como máximo.",
       "MISSING_PLACEHOLDER": "Conserve {count, plural, one {el marcador} other {los marcadores}} {placeholders}: el sitio {count, plural, one {lo rellena} other {los rellena}}.",
-      "UNKNOWN_PLACEHOLDER": "Elimine {count, plural, one {el marcador desconocido} other {los marcadores desconocidos}} {placeholders}.",
-      "DISALLOWED_CONTENT": "Elimine el formato que este campo no admite.",
+      "UNKNOWN_PLACEHOLDER": "Elimina {count, plural, one {el marcador desconocido} other {los marcadores desconocidos}} {placeholders}.",
+      "DISALLOWED_CONTENT": "Elimina el formato que este campo no admite.",
       "INVALID_LINK_URL": "El enlace {url} no es una dirección web válida."
     }
   },
@@ -1494,13 +1494,13 @@
   "voiceSurfaceDescriptions": {
     "NOT_FOUND": "Se muestra en cualquier dirección que no existe",
     "ERROR": "Se muestra cuando una página no se carga",
-    "ARCHIVE": "Se muestran cuando una lista aún está vacía. Elija una para editarla.",
+    "ARCHIVE": "Se muestran cuando una lista aún está vacía. Elige una para editarla.",
     "BOOKMARKS": "Las entradas guardadas de un lector, antes de que guarde alguna"
   },
   "voiceSurfaceNotes": {
-    "NOT_FOUND": "El botón de regreso es fijo y se traduce por usted.",
-    "ERROR": "Los botones son fijos y se traducen por usted.",
-    "ARCHIVE": "El encabezado viene de Studio; aquí solo el mensaje es suyo.",
+    "NOT_FOUND": "El botón de regreso es fijo y se traduce por ti.",
+    "ERROR": "Los botones son fijos y se traducen por ti.",
+    "ARCHIVE": "El encabezado viene de Studio; aquí solo el mensaje es tuyo.",
     "BOOKMARKS": "El título de la página y el encabezado del panel son fijos."
   },
   "voiceSpecimen": {
@@ -1595,7 +1595,7 @@
     "submittingInviteButton": "Invitando al propietario…",
     "ownerInviteConfirmation": "No hay ninguna cuenta para {email}. Recibirá una invitación para iniciar sesión y gestionar este cliente como propietario.",
     "errors": {
-      "createFailed": "No se pudo crear el cliente. Vuelva a intentarlo."
+      "createFailed": "No se pudo crear el cliente. Vuelve a intentarlo."
     }
   },
   "formSiteAddressInput": {
@@ -1615,8 +1615,8 @@
     },
     "retryButton": "Reintentar aprovisionamiento",
     "startButton": "Iniciar aprovisionamiento",
-    "startError": "No se pudo iniciar el aprovisionamiento. Vuelva a intentarlo.",
-    "startErrorNotFound": "No se encontró este cliente. Vuelva a cargar la página e inténtelo de nuevo.",
+    "startError": "No se pudo iniciar el aprovisionamiento. Vuelve a intentarlo.",
+    "startErrorNotFound": "No se encontró este cliente. Vuelve a cargar la página e inténtalo de nuevo.",
     "startErrorArchived": "Este cliente está archivado; no se puede iniciar el aprovisionamiento.",
     "startErrorDeprovisionUnderway": "Este cliente se está desaprovisionando; no se puede iniciar el aprovisionamiento.",
     "startNoticeAlreadyInProgress": "Ya hay un aprovisionamiento en curso para este cliente: esta página se actualizará automáticamente cuando termine.",
@@ -1628,22 +1628,22 @@
       "PERMISSION": {
         "headline": "Falta un permiso para completar este paso",
         "body": "Las credenciales de aprovisionamiento no tienen permiso para lo que requiere este paso, a menudo invitar a un miembro del proyecto o conceder acceso. Puede que haya que completarlo manualmente en el panel de Sanity Manage o de Vercel.",
-        "nextStep": "Conceda el permiso que falta y vuelva a intentarlo."
+        "nextStep": "Concede el permiso que falta y vuelve a intentarlo."
       },
       "DUPLICATE": {
         "headline": "Ya lo usa otro cliente",
         "body": "Algo que este paso intenta crear (un identificador de proyecto, una invitación por correo o un dominio) ya está reclamado en otro lugar.",
-        "nextStep": "Resuelva el conflicto y vuelva a intentarlo."
+        "nextStep": "Resuelve el conflicto y vuelve a intentarlo."
       },
       "NETWORK": {
         "headline": "No se pudo contactar con el servicio de aprovisionamiento",
         "body": "La solicitud a Sanity o Vercel superó el tiempo de espera o la conexión se interrumpió antes de terminar. Suele ser algo temporal.",
-        "nextStep": "Espere un momento y vuelva a intentarlo."
+        "nextStep": "Espera un momento y vuelve a intentarlo."
       },
       "UNKNOWN": {
         "headline": "Este paso ha fallado",
         "body": "El aprovisionamiento ha encontrado un error que aún no se reconoce. Los detalles técnicos de abajo pueden ayudar a diagnosticarlo.",
-        "nextStep": "Vuelva a intentarlo o revise los detalles técnicos antes de pedir ayuda."
+        "nextStep": "Vuelve a intentarlo o revisa los detalles técnicos antes de pedir ayuda."
       }
     },
     "technicalDetailsToggle": "Detalles técnicos",
@@ -1666,22 +1666,22 @@
       "PERMISSION": {
         "headline": "Falta un permiso para completar este paso",
         "body": "Las credenciales de desmontaje no tienen permiso para lo que requiere este paso, a menudo revocar un token o quitar a un miembro del proyecto. Puede que haya que completarlo manualmente en el panel de Sanity Manage o de Vercel.",
-        "nextStep": "Conceda el permiso que falta y vuelva a lanzar el desmontaje."
+        "nextStep": "Concede el permiso que falta y vuelve a lanzar el desmontaje."
       },
       "DUPLICATE": {
         "headline": "Ya se usa en otro lugar",
         "body": "Algo que este paso intenta quitar o reasignar (una asignación de dominio, un token) ya está reclamado o referenciado en otro lugar.",
-        "nextStep": "Resuelva el conflicto y vuelva a lanzar el desmontaje."
+        "nextStep": "Resuelve el conflicto y vuelve a lanzar el desmontaje."
       },
       "NETWORK": {
         "headline": "No se pudo contactar con el servicio de desmontaje",
         "body": "La solicitud a Sanity o Vercel superó el tiempo de espera o la conexión se interrumpió antes de terminar. Suele ser algo temporal.",
-        "nextStep": "Espere un momento y vuelva a lanzar el desmontaje."
+        "nextStep": "Espera un momento y vuelve a lanzar el desmontaje."
       },
       "UNKNOWN": {
         "headline": "Este paso ha fallado",
         "body": "El desmontaje ha encontrado un error que aún no se reconoce. Los detalles técnicos de abajo pueden ayudar a diagnosticarlo.",
-        "nextStep": "Vuelva a lanzar el desmontaje o revise los detalles técnicos antes de pedir ayuda."
+        "nextStep": "Vuelve a lanzar el desmontaje o revisa los detalles técnicos antes de pedir ayuda."
       }
     },
     "technicalDetailsToggle": "Detalles técnicos"
@@ -1718,7 +1718,7 @@
   "studioPage": {
     "title": "Studio",
     "notProvisionedTitle": "Studio aún no está listo",
-    "notProvisionedDescription": "El proyecto de Sanity de este sitio aún no está listo. Vuelva a intentarlo en unos minutos.",
+    "notProvisionedDescription": "El proyecto de Sanity de este sitio aún no está listo. Vuelve a intentarlo en unos minutos.",
     "loading": "Cargando Studio"
   },
   "ownerStudioAccess": {
@@ -1769,28 +1769,28 @@
     "errors": {
       "notFound": "No se encontró el cliente.",
       "archived": "Este cliente está archivado; sus detalles ya no se pueden editar.",
-      "localeIsAdditional": "Este idioma ya es un idioma adicional. Quítelo de ahí primero.",
+      "localeIsAdditional": "Este idioma ya es un idioma adicional. Quítalo de ahí primero.",
       "provisioningStarted": "El aprovisionamiento de este cliente ya ha comenzado; sus detalles ya no se pueden editar.",
       "ownerAlreadyJoined": "El propietario de este cliente ya ha iniciado sesión, por lo que su correo ya no se puede corregir aquí: eso transferiría la propiedad.",
-      "ownerHasFreeTenant": "Este propietario ya tiene un sitio gratuito. Archívelo o mantenga este sitio en su plan actual.",
-      "planFollowsSubscription": "Este sitio tiene una suscripción activa, así que su plan sigue a Stripe. Cámbielo en la página de Facturación del propietario o en el panel de Stripe.",
-      "saveFailed": "No se pudieron guardar los datos del cliente. Vuelva a intentarlo."
+      "ownerHasFreeTenant": "Este propietario ya tiene un sitio gratuito. Archívalo o mantén este sitio en su plan actual.",
+      "planFollowsSubscription": "Este sitio tiene una suscripción activa, así que su plan sigue a Stripe. Cámbialo en la página de Facturación del propietario o en el panel de Stripe.",
+      "saveFailed": "No se pudieron guardar los datos del cliente. Vuelve a intentarlo."
     },
     "fieldLockedReasonCustomMainDomain": "Bloqueado — la dirección principal es su propio dominio. Para editarla, vuelve al subdominio en la página Dominio.",
-    "fieldLockedReasonSubscribed": "Bloqueado — este sitio tiene una suscripción activa, así que su plan sigue a Stripe. Cámbielo en la página de Facturación del propietario o en el panel de Stripe."
+    "fieldLockedReasonSubscribed": "Bloqueado — este sitio tiene una suscripción activa, así que su plan sigue a Stripe. Cámbialo en la página de Facturación del propietario o en el panel de Stripe."
   },
   "tenantFieldErrors": {
-    "nameRequired": "Introduzca un nombre de cliente.",
-    "domainInvalid": "Introduzca un dominio válido.",
+    "nameRequired": "Introduce un nombre de cliente.",
+    "domainInvalid": "Introduce un dominio válido.",
     "domainTaken": "Este dominio ya está en uso.",
-    "domainAttachedElsewhere": "Este dominio ya está vinculado a otro proyecto de Vercel. Libérelo allí o use otro dominio.",
-    "slugRequired": "Introduzca la dirección del sitio.",
+    "domainAttachedElsewhere": "Este dominio ya está vinculado a otro proyecto de Vercel. Libéralo allí o usa otro dominio.",
+    "slugRequired": "Introduce la dirección del sitio.",
     "slugInvalid": "Un subdominio solo puede usar letras minúsculas, dígitos y guiones, hasta 63 caracteres, y no puede empezar ni terminar con un guion.",
-    "slugReserved": "Este subdominio está reservado para la plataforma. Elija otro.",
+    "slugReserved": "Este subdominio está reservado para la plataforma. Elige otro.",
     "slugTaken": "Otro cliente ya usa este subdominio.",
-    "emailInvalid": "Introduzca un correo electrónico válido.",
-    "planUnsupported": "Elija un plan compatible.",
-    "localeUnsupported": "Elija un idioma compatible.",
+    "emailInvalid": "Introduce un correo electrónico válido.",
+    "planUnsupported": "Elige un plan compatible.",
+    "localeUnsupported": "Elige un idioma compatible.",
     "ownerEmailTaken": "Este correo electrónico ya tiene una invitación pendiente en este cliente.",
     "domainCustomMain": "La dirección principal de este sitio es su propio dominio. Vuelve primero al subdominio en su página Dominio."
   },
@@ -1810,7 +1810,7 @@
     "loading": "Cargando"
   },
   "confirmDialog": {
-    "confirmLabel": "Escriba «{name}» para confirmar",
+    "confirmLabel": "Escribe «{name}» para confirmar",
     "confirmHint": "Debe coincidir exactamente con el nombre del cliente.",
     "cancelButton": "Cancelar"
   },
@@ -1821,22 +1821,22 @@
     "triggerButton": "Desaprovisionar",
     "inProgressHint": "Ya hay un desaprovisionamiento en curso para este cliente.",
     "dialogTitle": "Desaprovisionar {name}",
-    "dialogDescription": "Esto inicia el desaprovisionamiento, que desmonta todos los recursos aprovisionados para este cliente. Escriba el nombre del cliente para confirmar.",
+    "dialogDescription": "Esto inicia el desaprovisionamiento, que desmonta todos los recursos aprovisionados para este cliente. Escribe el nombre del cliente para confirmar.",
     "confirmButton": "Desaprovisionar",
     "confirmingButton": "Lanzando…",
     "deleteDescription": "Elimina de forma permanente este cliente y todas las filas dependientes (membresías, suscriptores, guardados, dominios, configuración del sitio) de la base de datos. Esta acción no se puede deshacer y libera su dominio para reutilizarlo.",
     "deleteTriggerButton": "Eliminar cliente de forma permanente",
     "deleteDialogTitle": "Eliminar {name}",
-    "deleteDialogDescription": "Esto elimina de forma permanente la fila del cliente y todo lo que depende de ella. Escriba el nombre del cliente para confirmar.",
+    "deleteDialogDescription": "Esto elimina de forma permanente la fila del cliente y todo lo que depende de ella. Escribe el nombre del cliente para confirmar.",
     "deleteConfirmButton": "Eliminar",
     "deleteConfirmingButton": "Eliminando…"
   },
   "reactivateTenantControl": {
     "cardTitle": "Reactivar este cliente",
-    "description": "Vuelve a poner en línea un cliente archivado ejecutando de nuevo el aprovisionamiento: desarchiva la fila del cliente y su proyecto de Sanity, vuelve a asignar el dominio personalizado y recrea el webhook de revalidación. Úselo en lugar de eliminar un cliente que se desaprovisionó por error.",
+    "description": "Vuelve a poner en línea un cliente archivado ejecutando de nuevo el aprovisionamiento: desarchiva la fila del cliente y su proyecto de Sanity, vuelve a asignar el dominio personalizado y recrea el webhook de revalidación. Úsalo en lugar de eliminar un cliente que se desaprovisionó por error.",
     "triggerButton": "Reactivar cliente",
     "dialogTitle": "Reactivar {name}",
-    "dialogDescription": "Esto vuelve a ejecutar el aprovisionamiento, que restaura todos los recursos aprovisionados para este cliente. Escriba el nombre del cliente para confirmar.",
+    "dialogDescription": "Esto vuelve a ejecutar el aprovisionamiento, que restaura todos los recursos aprovisionados para este cliente. Escribe el nombre del cliente para confirmar.",
     "confirmButton": "Reactivar",
     "confirmingButton": "Lanzando…"
   },
@@ -1881,7 +1881,7 @@
     }
   },
   "tenantLifecycleErrors": {
-    "confirmRequired": "Escriba el nombre del cliente para confirmar.",
+    "confirmRequired": "Escribe el nombre del cliente para confirmar.",
     "notFound": "No se encontró el cliente.",
     "archived": "Este cliente está archivado.",
     "nameMismatch": "No coincide con el nombre del cliente.",
@@ -1892,30 +1892,30 @@
     "notArchived": "Este cliente debe archivarse antes de poder eliminarlo.",
     "notSuspended": "Este cliente no está suspendido, así que no hay nada que levantar.",
     "platformTenant": "Este es el sitio propio de la plataforma, así que no se puede suspender ni eliminar.",
-    "deprovisionFailed": "No se pudo iniciar el desaprovisionamiento. Vuelva a intentarlo.",
-    "reactivateFailed": "No se pudo iniciar la reactivación. Vuelva a intentarlo.",
-    "deleteFailed": "No se pudo eliminar el cliente. Vuelva a intentarlo.",
+    "deprovisionFailed": "No se pudo iniciar el desaprovisionamiento. Vuelve a intentarlo.",
+    "reactivateFailed": "No se pudo iniciar la reactivación. Vuelve a intentarlo.",
+    "deleteFailed": "No se pudo eliminar el cliente. Vuelve a intentarlo.",
     "suspendFailed": "No se pudo suspender el cliente — inténtalo de nuevo.",
     "liftSuspensionFailed": "No se pudo reactivar el cliente — inténtalo de nuevo.",
     "ownerEmailUnknown": "El propietario de este cliente aún no tiene un correo electrónico registrado, así que no se puede bloquear.",
     "subscriptionCancelFailed": "No se pudo cancelar la suscripción de Stripe del sitio, así que no se ha archivado. Inténtalo de nuevo o cancélala primero en Stripe.",
     "subscriptionLive": "Stripe todavía cobra este sitio. Cancela su suscripción antes de eliminarlo.",
-    "invalidInput": "Revise los datos e inténtelo de nuevo."
+    "invalidInput": "Revisa los datos e inténtalo de nuevo."
   },
   "featuresSettings": {
     "heading": "Funciones",
-    "description": "Active o desactive las funciones de su sitio. Una opción bloqueada indica el plan que la incluye.",
+    "description": "Activa o desactiva las funciones de tu sitio. Una opción bloqueada indica el plan que la incluye.",
     "alertSuccess": "Funciones guardadas.",
-    "alertError": "No se pudo guardar. Vuelva a intentarlo.",
+    "alertError": "No se pudo guardar. Vuelve a intentarlo.",
     "planLockedBadge": "{plan, select, FREE {Plan Free} STARTER {Plan Starter} other {Plan Growth}}",
     "consentBannerRequiredNote": "Necesario para Google Analytics, que pide el consentimiento de los visitantes.",
-    "consentBannerRequiredError": "Google Analytics está configurado, así que el banner de consentimiento debe seguir activo. Borre primero el ID de medición o cambie a Plausible.",
+    "consentBannerRequiredError": "Google Analytics está configurado, así que el banner de consentimiento debe seguir activo. Borra primero el ID de medición o cambia a Plausible.",
     "parentOffReason": "Activa primero {parent}.",
     "comingSoonBadge": "Próximamente",
     "switchOn": "Activado",
     "switchOff": "Desactivado",
     "capabilitiesHeading": "Funciones disponibles",
-    "readerAccountNote": "Las cuentas de lector están desactivadas, así que nadie nuevo puede iniciar sesión en su sitio. Los lectores que ya han iniciado sesión aún pueden abrir la página de su cuenta para descargar o eliminar sus datos hasta que termine su sesión.",
+    "readerAccountNote": "Las cuentas de lector están desactivadas, así que nadie nuevo puede iniciar sesión en tu sitio. Los lectores que ya han iniciado sesión aún pueden abrir la página de su cuenta para descargar o eliminar sus datos hasta que termine su sesión.",
     "toggleLabel": {
       "READER_ACCOUNTS": "Cuentas de lector",
       "COMMENTS": "Comentarios",
@@ -1927,7 +1927,7 @@
       "CONTACT_FORM": "Formulario de contacto"
     },
     "toggleDescription": {
-      "READER_ACCOUNTS": "Permite a los lectores iniciar sesión en su sitio. Los guardados lo necesitan.",
+      "READER_ACCOUNTS": "Permite a los lectores iniciar sesión en tu sitio. Los guardados lo necesitan.",
       "COMMENTS": "Permite a los lectores comentar los artículos.",
       "RATINGS": "Permite a los lectores valorar los artículos.",
       "BOOKMARKS": "Permite a los lectores guardar artículos para leerlos más tarde.",
@@ -1987,23 +1987,23 @@
   },
   "languagesSettings": {
     "heading": "Idiomas",
-    "description": "Elija en qué idiomas se publica el sitio, además de su idioma predeterminado.",
+    "description": "Elige en qué idiomas se publica el sitio, además de su idioma predeterminado.",
     "alertSuccess": "Idiomas guardados.",
-    "alertError": "No se pudo guardar. Vuelva a intentarlo.",
+    "alertError": "No se pudo guardar. Vuelve a intentarlo.",
     "switchOn": "Activado",
     "switchOff": "Desactivado",
     "defaultHeading": "Idioma predeterminado",
     "defaultDescription": "Todas las páginas se escriben primero en este idioma.",
     "additionalHeading": "Idiomas adicionales",
-    "allowance": "{used} de {allowed} idiomas adicionales en uso en su plan.",
+    "allowance": "{used} de {allowed} idiomas adicionales en uso en tu plan.",
     "noticeTitle": "Límite del plan",
-    "upgradeNotice": "Su plan solo publica el idioma predeterminado. Mejore su plan para añadir más idiomas.",
-    "atLimitNotice": "Su plan publica {allowed, plural, one {# idioma adicional} other {# idiomas adicionales}} y todos están en uso.",
-    "downgradeNotice": "Su plan publica {allowed, plural, one {# idioma adicional} other {# idiomas adicionales}}, pero hay {stored} guardados. Los primeros {allowed} siguen publicados; los demás se conservan y no se elimina nada.",
-    "keptBadge": "Conservado, no publicado en su plan",
-    "planLockedBadge": "No incluido en su plan",
-    "atLimitLockedReason": "Desactive uno para activar este",
-    "overLimitLockedReason": "Mejore su plan para cambiar esto",
+    "upgradeNotice": "Tu plan solo publica el idioma predeterminado. Mejora tu plan para añadir más idiomas.",
+    "atLimitNotice": "Tu plan publica {allowed, plural, one {# idioma adicional} other {# idiomas adicionales}} y todos están en uso.",
+    "downgradeNotice": "Tu plan publica {allowed, plural, one {# idioma adicional} other {# idiomas adicionales}}, pero hay {stored} guardados. Los primeros {allowed} siguen publicados; los demás se conservan y no se elimina nada.",
+    "keptBadge": "Conservado, no publicado en tu plan",
+    "planLockedBadge": "No incluido en tu plan",
+    "atLimitLockedReason": "Desactiva uno para activar este",
+    "overLimitLockedReason": "Mejora tu plan para cambiar esto",
     "allowanceGranted": "{used} de {allowed} idiomas adicionales en uso."
   },
   "saveBar": {
@@ -2015,8 +2015,8 @@
     "fieldsNeedAttention": "{count, plural, one {# campo requiere atención} other {# campos requieren atención}}",
     "goToFirstField": "Ir al primero",
     "notSaved": "No guardado",
-    "notInPlan": "Su sitio está en el plan {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {actual}}, que no incluye {items}, así que no se ha guardado nada.",
-    "languagesNotInPlan": "Su sitio está en el plan {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {actual}}, que permite {limit, plural, one {# idioma} other {# idiomas}}, así que {count, plural, one {no se ha añadido {items}} other {no se han añadido {items}}}.",
+    "notInPlan": "Tu sitio está en el plan {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {actual}}, que no incluye {items}, así que no se ha guardado nada.",
+    "languagesNotInPlan": "Tu sitio está en el plan {plan, select, FREE {Free} STARTER {Starter} GROWTH {Growth} other {actual}}, que permite {limit, plural, one {# idioma} other {# idiomas}}, así que {count, plural, one {no se ha añadido {items}} other {no se han añadido {items}}}.",
     "shortcut": "⌘S / Ctrl+S",
     "discard": "Descartar",
     "save": "Guardar",
@@ -2058,12 +2058,12 @@
   },
   "leadsView": {
     "title": "Contactos",
-    "description": "Mensajes enviados a través del formulario de contacto de su sitio, los más recientes primero. Cada mensaje también se le envió por correo al recibirse.",
-    "downgradedTitle": "El formulario de contacto no está incluido en su plan",
-    "downgradedDescription": "El formulario de contacto viene con los planes Starter y Growth, por lo que ya no llegan mensajes nuevos. Los mensajes ya recibidos se conservan aquí y puede seguir eliminando cualquiera de ellos."
+    "description": "Mensajes enviados a través del formulario de contacto de tu sitio, los más recientes primero. Cada mensaje también se te envió por correo al recibirse.",
+    "downgradedTitle": "El formulario de contacto no está incluido en tu plan",
+    "downgradedDescription": "El formulario de contacto viene con los planes Starter y Growth, por lo que ya no llegan mensajes nuevos. Los mensajes ya recibidos se conservan aquí y puedes seguir eliminando cualquiera de ellos."
   },
   "leadsInbox": {
-    "empty": "Todavía no hay mensajes. Cuando alguien use su formulario de contacto, su mensaje aparecerá aquí.",
+    "empty": "Todavía no hay mensajes. Cuando alguien use tu formulario de contacto, su mensaje aparecerá aquí.",
     "unread": "No leído",
     "unreadGroup": "No leídos · {count}",
     "earlierGroup": "Anteriores",
@@ -2096,7 +2096,7 @@
     "confirmingButton": "Eliminando…",
     "errors": {
       "notFound": "Este mensaje ya se había eliminado.",
-      "failed": "No se pudo eliminar el mensaje. Inténtelo de nuevo."
+      "failed": "No se pudo eliminar el mensaje. Inténtalo de nuevo."
     }
   },
   "releasesView": {
@@ -2286,7 +2286,7 @@
     "confirmingButton": "Quitando…",
     "openDialogButton": "Quitar",
     "alreadyRemoved": "Este bloqueo ya se había quitado.",
-    "removalFailed": "No se pudo quitar el bloqueo. Inténtelo de nuevo."
+    "removalFailed": "No se pudo quitar el bloqueo. Inténtalo de nuevo."
   },
   "newsletterPauseCard": {
     "title": "Boletín en pausa",
@@ -2307,11 +2307,11 @@
     "domainPlaceholder": "example.com",
     "reasonLabel": "Motivo",
     "submitting": "Bloqueando…",
-    "reasonRequired": "Introduzca un motivo.",
-    "domainFormatInvalid": "Introduzca un dominio válido, como example.com.",
+    "reasonRequired": "Introduce un motivo.",
+    "domainFormatInvalid": "Introduce un dominio válido, como example.com.",
     "domainAlreadyBlocked": "Este dominio ya está bloqueado.",
     "domainBlocked": "Dominio bloqueado.",
-    "domainBlockFailed": "No se pudo bloquear el dominio. Inténtelo de nuevo.",
+    "domainBlockFailed": "No se pudo bloquear el dominio. Inténtalo de nuevo.",
     "blockSubmit": "Bloquear dominio"
   },
   "dataRequestView": {
@@ -2570,7 +2570,7 @@
     "PAYMENT_PENDING": "Estamos confirmando tu pago. Tu plan cambiará en cuanto se confirme, así que no hace falta volver a pagar.",
     "planLabel": "Plan",
     "subscribedTitle": "Tu sitio está en {plan}",
-    "subscribedDescription": "Su suscripción está activa, así que aquí no hay nada que comprar.",
+    "subscribedDescription": "Tu suscripción está activa, así que aquí no hay nada que comprar.",
     "confirmedTitle": "Tu pago está confirmado",
     "confirmedDescription": "Tu nuevo plan ya está activo en tu sitio.",
     "SUBSCRIBED": "Tu sitio ya tiene un plan de pago, así que aquí no hay nada que comprar.",
@@ -2626,7 +2626,7 @@
     "leadEmpty": "Aún no hay suscriptores confirmados.",
     "export": "Exportar CSV",
     "exporting": "Exportando…",
-    "exportFailed": "No se ha podido crear la exportación. Inténtelo de nuevo.",
+    "exportFailed": "No se ha podido crear la exportación. Inténtalo de nuevo.",
     "limitsHeading": "Límites",
     "limitValue": "<count>{used, number}</count> de {limit, number}",
     "band": {
@@ -2647,18 +2647,18 @@
       "detail": "Se reinicia el {date}",
       "narrowDetail": "Se reinicia el {date}",
       "notes": {
-        "UNDER": "Suficiente para {posts, plural, one {# entrada más} other {# entradas más}} a su lista actual.",
+        "UNDER": "Suficiente para {posts, plural, one {# entrada más} other {# entradas más}} a tu lista actual.",
         "NEAR": "{percent} % usado — quedan {left, number}",
         "PAUSED": "Envío en pausa — la próxima entrada necesita {count, number}"
       }
     },
     "sending": {
       "label": "Enviar las nuevas entradas por correo a los suscriptores",
-      "description": "Desactívelo si envía su boletín con otra herramienta. Los lectores pueden seguir suscribiéndose.",
+      "description": "Desactívalo si envías tu boletín con otra herramienta. Los lectores pueden seguir suscribiéndose.",
       "on": "Activado",
       "off": "Desactivado",
-      "offNote": "Mientras esté desactivado, las entradas no se envían por correo. Cuando vuelva a activarlo, podrá enviar una entrada publicada entretanto con Enviar correos en el Studio. Exporte la lista para usarla en su propia herramienta.",
-      "saveFailed": "No se ha podido guardar el ajuste. Inténtelo de nuevo."
+      "offNote": "Mientras esté desactivado, las entradas no se envían por correo. Cuando vuelvas a activarlo, podrás enviar una entrada publicada entretanto con Enviar correos en el Studio. Exporta la lista para usarla en tu propia herramienta.",
+      "saveFailed": "No se ha podido guardar el ajuste. Inténtalo de nuevo."
     },
     "list": {
       "title": "Suscriptores confirmados",
@@ -2674,47 +2674,47 @@
       "trigger": "Eliminar {email}",
       "triggerUnknown": "Eliminar este suscriptor",
       "title": "¿Eliminar este suscriptor?",
-      "description": "Dejará de recibir sus entradas de inmediato. Puede volver a suscribirse desde su sitio.",
+      "description": "Dejará de recibir tus entradas de inmediato. Puede volver a suscribirse desde tu sitio.",
       "confirm": "Eliminar",
       "confirming": "Eliminando…",
-      "failed": "No se ha podido eliminar el suscriptor. Inténtelo de nuevo.",
+      "failed": "No se ha podido eliminar el suscriptor. Inténtalo de nuevo.",
       "alreadyRemoved": "Este suscriptor ya se había eliminado."
     },
     "empty": {
-      "title": "Aquí aparecerán sus primeros suscriptores",
-      "description": "Los lectores se suscriben desde el formulario de su sitio y aparecen aquí cuando confirman por correo. Después, cada nueva entrada se les envía por correo.",
+      "title": "Aquí aparecerán tus primeros suscriptores",
+      "description": "Los lectores se suscriben desde el formulario de tu sitio y aparecen aquí cuando confirman por correo. Después, cada nueva entrada se les envía por correo.",
       "action": "Añadir un formulario de suscripción a una página"
     },
     "notices": {
-      "largestBand": "Está en el tramo más grande.",
+      "largestBand": "Estás en el tramo más grande.",
       "operatorPause": {
         "title": "Los correos de entradas están en pausa en este sitio",
-        "description": "Shinefold pausó el envío de entradas por correo el {date} porque demasiados correos rebotaron o se marcaron como spam. Contacte con soporte para reanudarlo.",
-        "descriptionUndated": "Shinefold pausó el envío de entradas por correo en este sitio porque demasiados correos rebotaron o se marcaron como spam. Contacte con soporte para reanudarlo."
+        "description": "Shinefold pausó el envío de entradas por correo el {date} porque demasiados correos rebotaron o se marcaron como spam. Contacta con soporte para reanudarlo.",
+        "descriptionUndated": "Shinefold pausó el envío de entradas por correo en este sitio porque demasiados correos rebotaron o se marcaron como spam. Contacta con soporte para reanudarlo."
       },
       "bandPaused": {
         "title": "Las nuevas entradas no se están enviando por correo",
-        "description": "Tiene {count, number} suscriptores y su tramo es de {ceiling, number}. «{title}» ({date}) se publicó pero no se envió por correo. Cuando vuelva a estar dentro de su tramo, envíela con Enviar correos en la entrada en el Studio. Las entradas se siguen publicando y los lectores pueden seguir suscribiéndose.",
-        "descriptionNoPost": "Tiene {count, number} suscriptores y su tramo es de {ceiling, number}. Las entradas se siguen publicando y los lectores pueden seguir suscribiéndose.",
-        "note": "O elimine suscriptores hasta llegar a {ceiling, number}."
+        "description": "Tienes {count, number} suscriptores y tu tramo es de {ceiling, number}. «{title}» ({date}) se publicó pero no se envió por correo. Cuando vuelvas a estar dentro de tu tramo, envíala con Enviar correos en la entrada en el Studio. Las entradas se siguen publicando y los lectores pueden seguir suscribiéndose.",
+        "descriptionNoPost": "Tienes {count, number} suscriptores y tu tramo es de {ceiling, number}. Las entradas se siguen publicando y los lectores pueden seguir suscribiéndose.",
+        "note": "O elimina suscriptores hasta llegar a {ceiling, number}."
       },
       "emailsPaused": {
         "title": "Las nuevas entradas no se enviarán por correo hasta el {date}",
-        "description": "«{title}» necesitaba {needed, number} correos y quedaban {left, number} este mes, así que no se envió — las entradas se envían completas o no se envían. El envío se reanuda el {resetsOn}; cuando el cupo lo cubra, envíela con Enviar correos en la entrada en el Studio.",
-        "descriptionNoPost": "Su próxima entrada necesita {count, number} correos, y las entradas se envían completas o no se envían. El envío se reanuda el {resetsOn}.",
-        "note": "{allowance, number} correos al mes, desde ahora. O espere al {date}."
+        "description": "«{title}» necesitaba {needed, number} correos y quedaban {left, number} este mes, así que no se envió — las entradas se envían completas o no se envían. El envío se reanuda el {resetsOn}; cuando el cupo lo cubra, envíala con Enviar correos en la entrada en el Studio.",
+        "descriptionNoPost": "Tu próxima entrada necesita {count, number} correos, y las entradas se envían completas o no se envían. El envío se reanuda el {resetsOn}.",
+        "note": "{allowance, number} correos al mes, desde ahora. O espera al {date}."
       },
       "bandNear": {
-        "title": "Está cerca de su tramo de suscriptores",
-        "description": "{count, number} de {ceiling, number} suscriptores. Al llegar a {ceiling, number}, las nuevas entradas dejan de enviarse por correo hasta que suba de tramo o la lista se reduzca. Las entradas se siguen publicando y los lectores pueden seguir suscribiéndose.",
-        "note": "O no haga nada — nunca se le cobra sin este clic."
+        "title": "Estás cerca de tu tramo de suscriptores",
+        "description": "{count, number} de {ceiling, number} suscriptores. Al llegar a {ceiling, number}, las nuevas entradas dejan de enviarse por correo hasta que subas de tramo o la lista se reduzca. Las entradas se siguen publicando y los lectores pueden seguir suscribiéndose.",
+        "note": "O no hagas nada — nunca se te cobra sin este clic."
       },
       "emailsNear": {
-        "title": "Ha usado la mayoría de los correos de este mes",
+        "title": "Has usado la mayoría de los correos de este mes",
         "description": "{sent, number} de {allowance, number} enviados. Una entrada solo sale si cabe completa — la próxima necesita {count, number} y quedan {left, number}, así que {fit, plural, =0 {no cabe ninguna más} =1 {cabe una más} =2 {caben dos más} =3 {caben tres más} =4 {caben cuatro más} =5 {caben cinco más} =6 {caben seis más} =7 {caben siete más} =8 {caben ocho más} =9 {caben nueve más} other {caben # más}}. El cupo se reinicia el {date}.",
-        "note": "{allowance, number} correos al mes. O no haga nada."
+        "note": "{allowance, number} correos al mes. O no hagas nada."
       },
-      "movedUp": "<lead>Ya está en el tramo de {ceiling, number}.</lead> Hasta {ceiling, number} suscriptores y {allowance, number} correos al mes, desde ahora. Su próxima entrada se enviará por correo."
+      "movedUp": "<lead>Ya estás en el tramo de {ceiling, number}.</lead> Hasta {ceiling, number} suscriptores y {allowance, number} correos al mes, desde ahora. Tu próxima entrada se enviará por correo."
     }
   },
   "helpView": {
@@ -2876,7 +2876,7 @@
   },
   "usageCard": {
     "title": "Uso",
-    "description": "Lo que incluye su plan y cuánto se ha usado.",
+    "description": "Lo que incluye tu plan y cuánto se ha usado.",
     "labels": {
       "TAKEAWAYS": "Resúmenes con IA este mes",
       "EMAILS": "Correos enviados este mes",
@@ -2892,10 +2892,10 @@
     },
     "value": "<count>{used, number}</count> de {allowance, number}",
     "byteValue": "<count>{used}</count> de {allowance}",
-    "failed": "No se pudo cargar este recuento. Recargue la página para intentarlo de nuevo.",
+    "failed": "No se pudo cargar este recuento. Recarga la página para intentarlo de nuevo.",
     "footer": {
-      "limits": "Su plan fija estos límites.",
-      "plansLink": "Consulte lo que incluye cada plan"
+      "limits": "Tu plan fija estos límites.",
+      "plansLink": "Consulta lo que incluye cada plan"
     },
     "notes": {
       "TAKEAWAYS": {
@@ -2911,12 +2911,12 @@
       "SEATS": {
         "UNDER": "Cuenta al propietario, los miembros y las invitaciones pendientes.",
         "NEAR": "{left, plural, one {Queda # plaza.} other {Quedan # plazas.}}",
-        "FULL": "Todas las plazas ocupadas. Quite a alguien para invitar a otra persona."
+        "FULL": "Todas las plazas ocupadas. Quita a alguien para invitar a otra persona."
       },
       "LANGUAGES": {
-        "UNDER": "Su idioma predeterminado no cuenta.",
+        "UNDER": "Tu idioma predeterminado no cuenta.",
         "NEAR": "{left, plural, one {Queda # idioma.} other {Quedan # idiomas.}}",
-        "FULL": "Todos en uso. Quite uno para añadir otro."
+        "FULL": "Todos en uso. Quita uno para añadir otro."
       },
       "STORAGE": {
         "UNDER": "Las imágenes de la papelera cuentan hasta que se eliminan para siempre.",
@@ -3314,6 +3314,12 @@
         "NAME": "Nombre",
         "LARGEST": "Más grandes primero"
       },
+      "usageLabel": "Mostrar",
+      "usages": {
+        "ALL": "Todas las imágenes",
+        "USED": "En uso",
+        "UNUSED": "Sin usar"
+      },
       "dropTitle": "Suelta las imágenes aquí",
       "dropLimit": "Hasta {size} cada una",
       "dropToUpload": "Suelta para subir",
@@ -3326,6 +3332,9 @@
       "emptyTitle": "Aún no hay imágenes.",
       "emptyDescription": "Sube una para usarla en cualquier parte de tu sitio.",
       "noMatches": "Ninguna imagen coincide con «{search}».",
+      "allInUse": "Todas las imágenes están en uso.",
+      "noneInUse": "Aún no se usa ninguna imagen.",
+      "notUsed": "Sin usar",
       "updating": "Actualizando imágenes…",
       "detailsLabel": "Detalles de la imagen",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3350,7 +3359,7 @@
       "replaceFailed": "No se pudo reemplazar la imagen. Inténtalo de nuevo.",
       "replaceInProgress": "Se está subiendo un archivo nuevo.",
       "uploadingStatus": "Subiendo…",
-      "inUse": "Se usa en {count, plural, one {# página} other {# páginas}}, así que no se puede eliminar.",
+      "inUse": "Se usa en {count, plural, one {# página, indicada} other {# páginas, indicadas}} en «Se usa en», así que no se puede eliminar.",
       "usesUnavailable": "No se pudo comprobar dónde se usa esta imagen. Vuelve a cargar la página para intentarlo de nuevo."
     },
     "focalPoint": {
@@ -3389,9 +3398,8 @@
     "richText": {
       "link": {
         "link": "Enlace",
+        "close": "Cerrar",
         "selectText": "Selecciona el texto que quieres enlazar",
-        "addTitle": "Añadir un enlace",
-        "editTitle": "Editar enlace",
         "linkTo": "Enlazar a",
         "targets": {
           "PAGE": "Página o entrada",
@@ -3764,8 +3772,10 @@
     "sections": "Secciones de esta página",
     "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
     "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
-    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
     "searchAndSharing": "SEO y redes sociales"
+  },
+  "moduleSectionsCard": {
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}"
   },
   "contentPreview": {
     "paneHeading": "Vista previa · borrador",
@@ -4405,6 +4415,9 @@
         },
         "seo": {
           "label": "SEO y redes sociales"
+        },
+        "aiSuggestedFields": {
+          "label": "Campos sugeridos"
         }
       }
     },
@@ -6839,6 +6852,9 @@
         "alt": {
           "label": "Texto alternativo",
           "help": "Describe la imagen para lectores de pantalla y buscadores."
+        },
+        "isAltSuggested": {
+          "label": "Texto alternativo sugerido"
         }
       }
     }
@@ -6977,6 +6993,8 @@
     "organise": "Organizar",
     "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
+    "templatePlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en todas las entradas.",
+    "noTemplate": "Esta entrada aún no tiene plantilla.",
     "summary": {
       "title": "Resumen",
       "notPublished": "Sin publicar",
@@ -7019,8 +7037,8 @@
   "contentLanguage": {
     "switcherLabel": "Idioma: {language}",
     "defaultLanguage": "Idioma predeterminado",
-    "keptTitle": "{language} no está publicado en su plan",
-    "keptDescription": "Los lectores no ven lo que escribe en {language}. Se conserva y vuelve a publicarse cuando su plan lo incluya.",
+    "keptTitle": "{language} no está publicado en tu plan",
+    "keptDescription": "Los lectores no ven lo que escribes en {language}. Se conserva y vuelve a publicarse cuando tu plan lo incluya.",
     "notTranslated": "Aún sin traducir",
     "inTrash": "En la papelera",
     "missingTitle": "Aún no hay una versión en {language}.",
@@ -7028,7 +7046,7 @@
     "createVersion": "Crear la versión en {language}",
     "createHint": "Empieza como una copia de la versión en {source} y se guarda como borrador.",
     "trashTitle": "La versión en {language} está en la papelera.",
-    "trashDescription": "Restáurela desde la papelera para seguir trabajando en ella.",
+    "trashDescription": "Restáurala desde la papelera para seguir trabajando en ella.",
     "openTrash": "Abrir la papelera",
     "beingAddedTitle": "Se está añadiendo la declaración de cookies en {language}.",
     "beingAddedDescription": "Aparece aquí unos minutos después de añadir el idioma.",

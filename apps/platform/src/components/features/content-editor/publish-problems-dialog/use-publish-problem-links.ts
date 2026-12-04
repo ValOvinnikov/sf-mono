@@ -93,7 +93,9 @@ export const usePublishProblemLinks = (
       key: `${toContentPathKey(path)}:${code}`,
       label: at
         ? tPublish('problemLink', {
-            card: cardTitle,
+            card: at.blockType
+              ? t(contentModelCopy.typeTitle(at.blockType))
+              : cardTitle,
             field: t(contentModelCopy.label(copyKey)),
           })
         : cardTitle,

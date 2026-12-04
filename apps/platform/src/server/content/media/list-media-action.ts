@@ -8,15 +8,16 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { countPages } from '@platform/utils/pagination/pagination';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import { MEDIA_SORT } from '@shinefold/config/constants';
+import { MEDIA_SORT, MEDIA_USAGE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { z } from 'zod';
 
+import { isMediaLibraryEmpty } from './is-media-library-empty';
 import {
   loadMediaStorageState,
   type TMediaStorageState,
 } from './load-media-storage-state';
-import { toMediaTile, type TMediaTile } from './media-library-shapes';
+import { type TMediaGridTile, toMediaGridTile } from './media-library-shapes';
 import { onWebOrigin } from './media-web-origin';
 
 const listMediaInputSchema = z.object({
@@ -29,9 +30,10 @@ const listMediaInputSchema = z.object({
 type TListMediaInput = z.input<typeof listMediaInputSchema>;
 
 type TMediaPickerPage = TMediaStorageState & {
-  tiles: TMediaTile[];
+  tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
+  isLibraryEmpty: boolean;
   canUpgrade: boolean;
 };
 
@@ -57,12 +59,19 @@ export const listMediaAction = async (
       }),
       loadMediaStorageState(tenant),
     ]);
+    const isLibraryEmpty = await isMediaLibraryEmpty({
+      tenantId: tenant.id,
+      search,
+      usage: MEDIA_USAGE.ALL,
+      total,
+    });
 
     return {
       isLoaded: true,
-      tiles: rows.map((row) => toMediaTile(onWebOrigin(row))),
+      tiles: rows.map((row) => toMediaGridTile(onWebOrigin(row))),
       total,
       totalPages: countPages(total, MEDIA_PAGE_SIZE),
+      isLibraryEmpty,
       canUpgrade: canOfferUpgrade(tenant, viewer),
       ...storageState,
     };

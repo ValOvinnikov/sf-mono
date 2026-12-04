@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 import {
   LOCALE_BCP47_TAGS,
   LOCALE_ISO_CODES,
@@ -16,7 +16,7 @@ import {
   landingTitleField,
   removePageForGood,
 } from './helpers/pages';
-import { expectSiteToShow } from './helpers/public-site';
+import { expectHeadingText, expectSiteToShow } from './helpers/public-site';
 import { qaPostgresOwner, qaSitePageUrl } from './helpers/qa-env';
 import { runEveryStep } from './helpers/run-every-step';
 import { test } from './helpers/test';
@@ -31,9 +31,6 @@ const buildQaPage = () => {
     dutch: { title: `QA pagina ${runId}`, heading: `QA kop ${runId}` },
   };
 };
-
-const expectHeading = (site: Page, heading: string) =>
-  expect(site.getByText(heading, { exact: true })).toBeVisible();
 
 test('an owner translates a page into Dutch and the site shows each language its own heading', async ({
   page,
@@ -63,12 +60,12 @@ test('an owner translates a page into Dutch and the site shows each language its
     await expectSiteToShow(
       context,
       qaSitePageUrl(owner.domain, `/${LOCALE_BCP47_TAGS.NL}${pagePath}`),
-      (site) => expectHeading(site, dutch.heading),
+      (site) => expectHeadingText(site, dutch.heading),
     );
     await expectSiteToShow(
       context,
       qaSitePageUrl(owner.domain, pagePath),
-      (site) => expectHeading(site, english.heading),
+      (site) => expectHeadingText(site, english.heading),
     );
   } finally {
     await runEveryStep([

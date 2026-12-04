@@ -10,7 +10,7 @@ import {
   MOCK_MEDIA_SEARCH,
   mockMediaLibrary,
   mockMediaListQuery,
-  mockMediaTile,
+  mockMediaGridTile,
 } from '@platform/testing/media/fixtures';
 import {
   MOCK_MEDIA_STORAGE_ALLOWANCE_BYTES,
@@ -31,7 +31,7 @@ vi.mock(
 );
 
 const t = makeEnTranslator('contentEditor.media');
-const MOCK_TILE = mockMediaTile();
+const MOCK_TILE = mockMediaGridTile();
 const MOCK_LIST_QUERY = mockMediaListQuery({
   search: MOCK_MEDIA_SEARCH,
   sort: MEDIA_SORT.NAME,

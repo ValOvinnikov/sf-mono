@@ -24,6 +24,19 @@ import {
 const QA_EMBED_URL = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
 const FEATURED_POSTS_LIMIT = 3;
 
+export function buildQaNewsletterModule(
+  locale: TLocaleIsoCode,
+): TStarterModule<Module_newsletter> {
+  return {
+    _id: QA_DOCUMENT_IDS.NEWSLETTER,
+    _type: 'module_newsletter',
+    title: 'QA Newsletter',
+    brandVariant: BRAND_VARIANT.SECONDARY,
+    variant: NEWSLETTER_VARIANT.FULL,
+    headingBlock: moduleHeadingBlock(locale, 'Subscribe to the newsletter'),
+  };
+}
+
 export function buildQaAuthoredModules(
   locale: TLocaleIsoCode,
   featuredPostIds: readonly string[],
@@ -56,14 +69,7 @@ export function buildQaAuthoredModules(
         title: localizedString(locale, 'A sample video'),
       },
     } satisfies TStarterModule<Module_embed>,
-    {
-      _id: QA_DOCUMENT_IDS.NEWSLETTER,
-      _type: 'module_newsletter',
-      title: 'QA Newsletter',
-      brandVariant: BRAND_VARIANT.SECONDARY,
-      variant: NEWSLETTER_VARIANT.FULL,
-      headingBlock: moduleHeadingBlock(locale, 'Subscribe to the newsletter'),
-    } satisfies TStarterModule<Module_newsletter>,
+    buildQaNewsletterModule(locale),
     {
       _id: QA_DOCUMENT_IDS.POST_FEATURED,
       _type: 'module_postFeatured',

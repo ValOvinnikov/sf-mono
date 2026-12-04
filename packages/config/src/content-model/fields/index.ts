@@ -1,3 +1,4 @@
+export * from './ai-suggestion-fields';
 export * from './alignment-fields';
 export * from './appearance-fields';
 export * from './article-content-field';

@@ -14,11 +14,13 @@ import { templateSectionsCardVariants } from './template-sections-card-variants'
 type TTemplateSectionsCardProps = {
   sections: TMaybeUndefined<TTemplateSections>;
   placement: string;
+  emptyNote?: string;
 };
 
 export const TemplateSectionsCard = async ({
   sections,
   placement,
+  emptyNote,
 }: TTemplateSectionsCardProps) => {
   const [t, tModel] = await Promise.all([
     getTranslations('templateSectionsCard'),
@@ -58,7 +60,7 @@ export const TemplateSectionsCard = async ({
             <Text variant="meta">{placement}</Text>
           </>
         ) : (
-          <Text variant="meta">{t('empty')}</Text>
+          <Text variant="meta">{emptyNote ?? t('empty')}</Text>
         )}
       </Card.Body>
     </Card>

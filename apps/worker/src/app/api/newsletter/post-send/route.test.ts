@@ -19,6 +19,7 @@ import { MOCK_RUN_ID } from '@worker/testing/run/fixtures';
 import {
   MOCK_ENCRYPTED_TOKEN,
   MOCK_TENANT_ID,
+  MOCK_READABLE_TENANT_CASES,
   mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
 import { env as mockEnv } from '@worker/utils/env/__mocks__/env';
@@ -59,17 +60,22 @@ describe('POST /api/newsletter/post-send', () => {
     vi.mocked(start).mockResolvedValue({ runId: MOCK_RUN_ID } as never);
   });
 
-  it('starts the send run for the claimed post and answers with its id', async () => {
-    const response = await POST(postSendRequest());
+  it.each(MOCK_READABLE_TENANT_CASES)(
+    'starts the send run for the claimed post of %s and answers with its id',
+    async (_label, tenant) => {
+      vi.mocked(getTenantById).mockResolvedValue(tenant);
 
-    expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
-    await expect(response.json()).resolves.toEqual({ runId: MOCK_RUN_ID });
-    expect(start).toHaveBeenCalledWith(sendNewsletterPost, [
-      MOCK_TENANT_ID,
-      MOCK_POST_ID,
-      MOCK_CLAIMED_AT,
-    ]);
-  });
+      const response = await POST(postSendRequest());
+
+      expect(response.status).toBe(HTTP_STATUS.ACCEPTED);
+      await expect(response.json()).resolves.toEqual({ runId: MOCK_RUN_ID });
+      expect(start).toHaveBeenCalledWith(sendNewsletterPost, [
+        MOCK_TENANT_ID,
+        MOCK_POST_ID,
+        MOCK_CLAIMED_AT,
+      ]);
+    },
+  );
 
   it('refuses an unsigned request', async () => {
     const response = await POST(

@@ -3314,6 +3314,12 @@
         "NAME": "Nom",
         "LARGEST": "Plus lourdes d’abord"
       },
+      "usageLabel": "Afficher",
+      "usages": {
+        "ALL": "Toutes les images",
+        "USED": "Utilisées",
+        "UNUSED": "Non utilisées"
+      },
       "dropTitle": "Déposez les images ici",
       "dropLimit": "Jusqu’à {size} chacune",
       "dropToUpload": "Déposez pour importer",
@@ -3326,6 +3332,9 @@
       "emptyTitle": "Aucune image pour l’instant.",
       "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
       "noMatches": "Aucune image ne correspond à « {search} ».",
+      "allInUse": "Toutes les images sont utilisées.",
+      "noneInUse": "Aucune image n’est encore utilisée.",
+      "notUsed": "Non utilisée",
       "updating": "Mise à jour des images…",
       "detailsLabel": "Détails de l’image",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3350,7 +3359,7 @@
       "replaceFailed": "Impossible de remplacer l’image. Réessayez.",
       "replaceInProgress": "Un nouveau fichier est en cours d’importation.",
       "uploadingStatus": "Importation…",
-      "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
+      "inUse": "Utilisée sur {count, plural, one {# page, listée} other {# pages, listées}} sous « Utilisée sur », elle ne peut donc pas être supprimée.",
       "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },
     "focalPoint": {
@@ -3389,9 +3398,8 @@
     "richText": {
       "link": {
         "link": "Lien",
+        "close": "Fermer",
         "selectText": "Sélectionnez le texte à lier",
-        "addTitle": "Ajouter un lien",
-        "editTitle": "Modifier le lien",
         "linkTo": "Lier à",
         "targets": {
           "PAGE": "Page ou article",
@@ -3764,8 +3772,10 @@
     "sections": "Sections de cette page",
     "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",
     "noSections": "Cette page n’a pas de sections propres. Elle affiche celles de son modèle.",
-    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux"
+  },
+  "moduleSectionsCard": {
+    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}"
   },
   "contentPreview": {
     "paneHeading": "Aperçu · brouillon",
@@ -4405,6 +4415,9 @@
         },
         "seo": {
           "label": "SEO et partage sur les réseaux sociaux"
+        },
+        "aiSuggestedFields": {
+          "label": "Champs suggérés"
         }
       }
     },
@@ -6839,6 +6852,9 @@
         "alt": {
           "label": "Texte alternatif",
           "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        },
+        "isAltSuggested": {
+          "label": "Texte alternatif suggéré"
         }
       }
     }
@@ -6977,6 +6993,8 @@
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
+    "templatePlacement": "Le titre et le corps de chaque article viennent toujours en premier. Ces sections les suivent sur chaque article.",
+    "noTemplate": "Cet article n’a pas encore de modèle.",
     "summary": {
       "title": "Résumé",
       "notPublished": "Non publié",

@@ -1,6 +1,4 @@
 import {
-  LOCALE_ISO_CODES,
-  QA_FIXTURE,
   SITE_TYPE,
   type TLocaleIsoCode,
   type TQaFixture,
@@ -10,55 +8,14 @@ import type { TStarterPlaceholderImageIds } from './growth-layer-shape';
 import { withQaDeepGuides } from './qa-docs-pages';
 import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
+import { QA_FIXTURE_SETTINGS } from './qa-fixture-settings';
+import { withHomeNewsletter } from './qa-home-newsletter';
 import { buildQaEveryModule, buildQaGrowthModulePage } from './qa-module-pages';
 import { buildQaPosts } from './qa-posts';
-import {
-  buildStarterDocuments,
-  type TStarterSiteType,
-} from './starter-content';
+import { buildStarterDocuments } from './starter-content';
 import { internalLink, navigationLink } from './starter-links';
 
 export const QA_SITE_NAME = 'Shinefold QA';
-
-type TQaFixtureSettings = {
-  locale: TLocaleIsoCode;
-  siteType: TStarterSiteType;
-  hasEveryModule: boolean;
-  hasGrowthModulePage: boolean;
-};
-
-const QA_FIXTURE_SETTINGS: Record<TQaFixture, TQaFixtureSettings> = {
-  [QA_FIXTURE.GROWTH_EN]: {
-    locale: LOCALE_ISO_CODES.EN,
-    siteType: SITE_TYPE.BLOG,
-    hasEveryModule: true,
-    hasGrowthModulePage: false,
-  },
-  [QA_FIXTURE.GROWTH_NL]: {
-    locale: LOCALE_ISO_CODES.NL,
-    siteType: SITE_TYPE.BLOG,
-    hasEveryModule: true,
-    hasGrowthModulePage: false,
-  },
-  [QA_FIXTURE.FREE]: {
-    locale: LOCALE_ISO_CODES.EN,
-    siteType: SITE_TYPE.BLOG,
-    hasEveryModule: false,
-    hasGrowthModulePage: true,
-  },
-  [QA_FIXTURE.DOCS]: {
-    locale: LOCALE_ISO_CODES.EN,
-    siteType: SITE_TYPE.DOCS,
-    hasEveryModule: false,
-    hasGrowthModulePage: false,
-  },
-  [QA_FIXTURE.SCRATCH]: {
-    locale: LOCALE_ISO_CODES.EN,
-    siteType: SITE_TYPE.BLOG,
-    hasEveryModule: false,
-    hasGrowthModulePage: false,
-  },
-};
 
 function withModulesNavigation(
   documents: TQaDocumentUnion[],
@@ -94,8 +51,13 @@ export function buildQaFixtureDocuments({
   publishedAt: string;
   placeholderImages: TStarterPlaceholderImageIds;
 }): TQaDocumentUnion[] {
-  const { locale, siteType, hasEveryModule, hasGrowthModulePage } =
-    QA_FIXTURE_SETTINGS[fixture];
+  const {
+    locale,
+    siteType,
+    hasEveryModule,
+    hasGrowthModulePage,
+    hasHomeNewsletter,
+  } = QA_FIXTURE_SETTINGS[fixture];
   const starter = { siteName: QA_SITE_NAME, locale, publishedAt };
   const starterDocuments = buildStarterDocuments({ ...starter, siteType });
 
@@ -121,6 +83,10 @@ export function buildQaFixtureDocuments({
   }
   if (hasGrowthModulePage) {
     return [...blogDocuments, ...buildQaGrowthModulePage(moduleInput)];
+  }
+
+  if (hasHomeNewsletter) {
+    return withHomeNewsletter(blogDocuments, locale);
   }
 
   return blogDocuments;

@@ -22,19 +22,28 @@ type TPagePublishRun = TPagePublishSet & {
 };
 
 export const runPagePublishSet = async (
-  { tenantId, documentId }: { tenantId: string; documentId: string },
+  {
+    tenantId,
+    section,
+    documentId,
+  }: { tenantId: string; section: string; documentId: string },
   input: TPublishSetInput,
   run: (loaded: TPagePublishRun) => Promise<TPublishSetResult>,
 ): Promise<TPublishSetResult> => {
   const refuse = publishRefusal({ tenantId, documentId });
-  const access = await admitPagePublish(tenantId, input);
+  const access = await admitPagePublish(tenantId, section, input);
   if (!access.isAdmitted) return refuse(access.reason);
 
-  const { context: membershipContext, input: admitted } = access;
+  const {
+    context: membershipContext,
+    section: admittedSection,
+    input: admitted,
+  } = access;
   const { tenant, membership, viewer } = membershipContext;
   return catchPublishFailure({ tenantId: tenant.id, documentId }, async () => {
     const loaded = await loadPagePublishSet(
       membershipContext,
+      admittedSection,
       documentId,
       admitted,
     );
