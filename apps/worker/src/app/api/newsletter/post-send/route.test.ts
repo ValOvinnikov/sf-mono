@@ -19,7 +19,7 @@ import { MOCK_RUN_ID } from '@worker/testing/run/fixtures';
 import {
   MOCK_ENCRYPTED_TOKEN,
   MOCK_TENANT_ID,
-  mockPostgresTenant,
+  MOCK_READABLE_TENANT_CASES,
   mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
 import { env as mockEnv } from '@worker/utils/env/__mocks__/env';
@@ -60,13 +60,7 @@ describe('POST /api/newsletter/post-send', () => {
     vi.mocked(start).mockResolvedValue({ runId: MOCK_RUN_ID } as never);
   });
 
-  it.each([
-    [
-      'a Sanity tenant with a read token',
-      mockProvisionedTenant({ sanityReadTokenEncrypted: MOCK_ENCRYPTED_TOKEN }),
-    ],
-    ['a Postgres tenant', mockPostgresTenant()],
-  ])(
+  it.each(MOCK_READABLE_TENANT_CASES)(
     'starts the send run for the claimed post of %s and answers with its id',
     async (_label, tenant) => {
       vi.mocked(getTenantById).mockResolvedValue(tenant);

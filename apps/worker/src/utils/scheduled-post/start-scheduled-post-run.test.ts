@@ -22,7 +22,7 @@ import { MOCK_PUBLISHED_AT } from '@worker/testing/scheduled-post/fixtures';
 import {
   MOCK_ENCRYPTED_TOKEN,
   MOCK_TENANT_ID,
-  mockPostgresTenant,
+  MOCK_READABLE_TENANT_CASES,
   mockProvisionedTenant,
 } from '@worker/testing/tenant/fixtures';
 import { env as mockEnv } from '@worker/utils/env/__mocks__/env';
@@ -73,13 +73,7 @@ describe(startScheduledPostRun, () => {
     vi.useRealTimers();
   });
 
-  it.each([
-    [
-      'a Sanity tenant with a read token',
-      mockProvisionedTenant({ sanityReadTokenEncrypted: MOCK_ENCRYPTED_TOKEN }),
-    ],
-    ['a Postgres tenant', mockPostgresTenant()],
-  ])(
+  it.each(MOCK_READABLE_TENANT_CASES)(
     'starts the run for the scheduled post of %s and answers with its id',
     async (_label, tenant) => {
       vi.mocked(getTenantById).mockResolvedValue(tenant);
