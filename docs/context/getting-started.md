@@ -200,6 +200,7 @@ dev; no CI job runs them.
 | `look-save.spec.ts`             | the Scratch owner             | a saved brand name reaches the site header                                                          |
 | `free-locked-setting.spec.ts`   | the Free owner                | the heading font is locked to Growth on Look                                                        |
 | `content-editor.spec.ts`        | the Postgres owner and editor | a topic saves, publishes, trashes, restores and deletes for good; the editor cannot delete for good |
+| `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                |
 | `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site |
 
 `sign-up-and-edit-home.spec.ts` needs dev's platform on
