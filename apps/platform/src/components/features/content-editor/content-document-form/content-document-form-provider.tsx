@@ -103,6 +103,7 @@ export const ContentDocumentFormProvider = ({
     draftSave,
     document,
     status: documentStatus.status,
+    markPublished: () => documentStatus.markPublished(),
   });
   const problems = useMemo(
     () => validateContentDocument(document, context),

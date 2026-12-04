@@ -2,7 +2,9 @@ import {
   Icon,
   type TRegisteredIconName,
 } from '@platform/components/shared/icon';
+import { NewTabHint } from '@platform/components/shared/new-tab-hint';
 import { ICON_SIZE } from '@platform/constants/icon';
+import { NEW_TAB_LINK_REL } from '@platform/constants/new-tab-link';
 import { Link } from '@platform/i18n/navigation';
 import type { IWithChildren } from '@shinefold/config/react';
 
@@ -12,6 +14,8 @@ export type TTextLinkProps = IWithChildren & {
   href: string;
   icon?: TRegisteredIconName;
   hasPhoneTapArea?: boolean;
+  isNewTab?: boolean;
+  ariaDescribedBy?: string;
   onNavigate?: () => void;
 };
 
@@ -19,6 +23,8 @@ export const TextLink = ({
   href,
   icon,
   hasPhoneTapArea = false,
+  isNewTab = false,
+  ariaDescribedBy,
   children,
   onNavigate,
 }: TTextLinkProps) => (
@@ -26,6 +32,11 @@ export const TextLink = ({
     href={href}
     className={textLinkVariants({ hasPhoneTapArea })}
     onNavigate={onNavigate}
+    aria-describedby={ariaDescribedBy}
+    {...(isNewTab && {
+      target: '_blank',
+      rel: NEW_TAB_LINK_REL.NOOPENER_NOREFERRER,
+    })}
   >
     {icon && (
       <Icon
@@ -35,5 +46,11 @@ export const TextLink = ({
       />
     )}
     {children}
+    {isNewTab && (
+      <>
+        {' '}
+        <NewTabHint />
+      </>
+    )}
   </Link>
 );

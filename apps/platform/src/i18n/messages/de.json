@@ -3243,7 +3243,16 @@
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
       "scheduledToast": "Geplant für {date}.",
-      "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen."
+      "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen.",
+      "sharedTitle": "Das ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
+      "sharedUsedOn": "„{title}“ wird nicht nur auf dieser Seite verwendet.",
+      "updatesEverywhere": "Beim Veröffentlichen ändert es sich überall.",
+      "view": "Ansehen",
+      "publishEverywhere": "Überall veröffentlichen",
+      "copyForThisPage": "Kopie für diese Seite erstellen",
+      "copyTitle": "{title} (Kopie)",
+      "copiedToast": "Kopie für diese Seite erstellt und veröffentlicht.",
+      "cancel": "Abbrechen"
     },
     "changedElsewhere": {
       "savedBy": "{name} hat {thing} {time} gespeichert",

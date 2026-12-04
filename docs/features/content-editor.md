@@ -811,6 +811,53 @@ publishes a document together with others can pass its own.
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
 
+### Publishing a page with its sections
+
+A page's sections are their own module documents, so the page editor hands
+`PublishAction` a publish set (`publishSet` on `ContentEditorView`, read
+through `PublishSetContext`): `publishWithSectionsAction` and
+`copySectionsForPageAction` (`server/content/`).
+
+- Publish is pressable while the page or any of its sections has a draft — an
+  open section's own status, else its stored one.
+- Pressing it flushes every open section's save as well as the page's and
+  sends each section's revision. Both actions re-check the editor and refuse
+  an archived site, then gather the set (`server/content/publish-set/`): the
+  page when it has a draft, and each module its own `modules` and `hero`
+  refer to that has a draft (`utils/section-members/`), never its template or
+  the template's modules. Gathering, validation and the publish are one
+  server function, `publishDocumentSet`, which takes the checks to run before
+  the write; templates, Navigation, Footer and posts reuse it.
+- Each document is validated with `validateContentDocument`; a section's
+  problem path is prefixed with the section's place on the page, so
+  `PublishProblemsDialog` names it "{section title} · {field}", and choosing
+  it opens that section in place at the field (`RevealInPlace`).
+- Unless told "publish everywhere", the publish asks first: for each changed
+  module, its other pages from `listContentDocumentUses` over published
+  copies (pages and posts, directly or through a template), leaving out this
+  page and its translations and counting a translated page once by its
+  default-language title. Any there returns `REFUSED` `SHARED_CHANGES` with
+  them, and `SharedChangeDialog` (`content-editor/shared-change-dialog/`, on
+  `AlertDialogShell`) shows "This also changes {count} other pages", per
+  module "“{title}” is used on more than this page." and "Publishing updates
+  it everywhere.", its pages with a new-tab "View" each, and "Publish
+  everywhere" (primary, focused), "Make a copy for this page" and "Cancel".
+  On a phone it is a bottom sheet with the buttons stacked, Publish
+  everywhere on top. Its title line and each module's line are props, so a
+  module, a template, Navigation and Footer can show their own.
+- The set is published in one statement (`publishContentDocuments`) at the
+  revisions the editor read, and the site is told once per published
+  document. A revision that moved returns `CHANGED_ELSEWHERE` with the
+  document's id; an open section shows it as its own "changed elsewhere".
+  Success is "Published.": the badge turns Published and each published
+  section's row and open form turn Published at the new revision.
+- "Make a copy for this page" writes, in one statement at the page's revision
+  (`copyModulesForPage`), a new module from each shared module's draft titled
+  "{title} (copy)" and the page's draft pointing those sections at the
+  copies, keeping their keys; then publishes as above with the copies in
+  place. The originals and their drafts are untouched. The editor reloads
+  the page and shows "Made a copy for this page and published."
+
 ### Scheduling a post
 
 A type with a publish date (`PUBLISH_DATE_FIELD_BY_TYPE`, a post's

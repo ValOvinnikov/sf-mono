@@ -16,6 +16,11 @@ import {
 } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
 
+import {
+  sectionProblemField,
+  type TSectionProblemField,
+} from './section-problem-link';
+
 export type TPublishProblemLink = {
   key: string;
   label: string;
@@ -28,15 +33,39 @@ export const usePublishProblemLinks = (
 ): readonly TPublishProblemLink[] => {
   const t = useTranslations('contentModel');
   const tPublish = useTranslations('contentEditor.publish');
-  const { document } = useContentDocumentForm();
+  const {
+    document,
+    references: { documents },
+  } = useContentDocumentForm();
   const type = findContentType(document._type);
 
   if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) {
     return [];
   }
 
+  const sectionLink = (
+    problem: TContentProblem,
+    section: TSectionProblemField,
+  ): TPublishProblemLink => {
+    const { path, code } = problem;
+    const { sectionTitle, sectionType, copyKey = sectionType } = section;
+
+    return {
+      key: `${toContentPathKey(path)}:${code}`,
+      label: tPublish('problemLink', {
+        card: sectionTitle ?? t(contentModelCopy.typeTitle(sectionType)),
+        field: t(contentModelCopy.label(copyKey)),
+      }),
+      message: contentProblemMessage(t, copyKey, problem),
+      path,
+    };
+  };
+
   return problems.map((problem) => {
     const { path, code } = problem;
+    const section = sectionProblemField(document, documents, path);
+    if (section) return sectionLink(problem, section);
+
     const at = contentFieldAt(
       type,
       revealedFieldPath(type, document, path),

@@ -13,7 +13,10 @@ import type {
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-export type TRevealTarget = { fieldPath: TContentPath };
+export type TRevealTarget = {
+  fieldPath: TContentPath;
+  innerPath: TContentPath;
+};
 
 const revealTargetOf = (
   document: TContentDocument,
@@ -22,7 +25,9 @@ const revealTargetOf = (
   const type = findContentType(document._type);
   if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) return undefined;
 
-  return { fieldPath: revealedFieldPath(type, document, path) };
+  const fieldPath = revealedFieldPath(type, document, path);
+
+  return { fieldPath, innerPath: path.slice(fieldPath.length) };
 };
 
 export const useRevealTarget = (document: TContentDocument) => {

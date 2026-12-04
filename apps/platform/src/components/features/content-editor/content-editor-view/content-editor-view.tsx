@@ -15,12 +15,14 @@ import {
 import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
 import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
 import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
+import { PublishSetContext } from '@platform/components/features/content-editor/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { Alert } from '@platform/components/shared/alert';
 import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
+import type { TPublishSetActions } from '@platform/server/content/publish-set/publish-set-types';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { ALERT_TYPE } from '@shinefold/config/constants';
 import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
@@ -47,6 +49,7 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
+  publishSet?: TPublishSetActions;
 };
 
 export const ContentEditorView = ({
@@ -59,6 +62,7 @@ export const ContentEditorView = ({
     preview,
   },
   hasPreviewPane = false,
+  publishSet,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
@@ -80,41 +84,46 @@ export const ContentEditorView = ({
       readOnlyNoticeId={readOnlyNoticeId}
       listHref={listHref}
     >
-      <PageStack className={root()}>
-        <BackLink href={listHref}>{backLabel}</BackLink>
-        <PageHeader
-          title={<DocumentTitle listHref={listHref} />}
-          badges={<DocumentStatusBadge />}
-          actions={
-            <EditorHeaderActions
-              actions={
-                archivedAt ? { ...actions, moveToTrash: undefined } : actions
-              }
-              listHref={listHref}
-              preview={
-                hasPreviewPane && (
-                  <OpenPreviewButton href={preview}>
-                    {t('openPreview')}
-                  </OpenPreviewButton>
-                )
-              }
-            />
-          }
-        />
-        <KeptLanguageNotice />
-        {archivedAt && (
-          <ArchivedTenantNotice id={archivedNoticeId} archivedAt={archivedAt} />
-        )}
-        {isAutomatic && (
-          <Alert
-            id={automaticNoticeId}
-            type={ALERT_TYPE.INFO}
-            description={t('automaticRedirectNotice')}
+      <PublishSetContext value={publishSet}>
+        <PageStack className={root()}>
+          <BackLink href={listHref}>{backLabel}</BackLink>
+          <PageHeader
+            title={<DocumentTitle listHref={listHref} />}
+            badges={<DocumentStatusBadge />}
+            actions={
+              <EditorHeaderActions
+                actions={
+                  archivedAt ? { ...actions, moveToTrash: undefined } : actions
+                }
+                listHref={listHref}
+                preview={
+                  hasPreviewPane && (
+                    <OpenPreviewButton href={preview}>
+                      {t('openPreview')}
+                    </OpenPreviewButton>
+                  )
+                }
+              />
+            }
           />
-        )}
-        {children}
-        <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
-      </PageStack>
+          <KeptLanguageNotice />
+          {archivedAt && (
+            <ArchivedTenantNotice
+              id={archivedNoticeId}
+              archivedAt={archivedAt}
+            />
+          )}
+          {isAutomatic && (
+            <Alert
+              id={automaticNoticeId}
+              type={ALERT_TYPE.INFO}
+              description={t('automaticRedirectNotice')}
+            />
+          )}
+          {children}
+          <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
+        </PageStack>
+      </PublishSetContext>
     </EditorDocumentProvider>
   );
 };

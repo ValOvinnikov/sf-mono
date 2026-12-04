@@ -3243,7 +3243,16 @@
       "backToEditing": "Volver a editar",
       "publishedToast": "Publicado.",
       "scheduledToast": "Programada para el {date}.",
-      "failed": "No se pudo publicar. Inténtalo de nuevo."
+      "failed": "No se pudo publicar. Inténtalo de nuevo.",
+      "sharedTitle": "Esto también cambia {count, plural, one {# página más} other {# páginas más}}",
+      "sharedUsedOn": "“{title}” se usa en más páginas además de esta.",
+      "updatesEverywhere": "Al publicarla, se actualiza en todas partes.",
+      "view": "Ver",
+      "publishEverywhere": "Publicar en todas partes",
+      "copyForThisPage": "Hacer una copia para esta página",
+      "copyTitle": "{title} (copia)",
+      "copiedToast": "Se hizo una copia para esta página y se publicó.",
+      "cancel": "Cancelar"
     },
     "changedElsewhere": {
       "savedBy": "{name} guardó {thing} {time}",

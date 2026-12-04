@@ -1,0 +1,290 @@
+import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_REVISION,
+  MOCK_STORED_AT,
+  mockStoredContentDocument,
+} from '@platform/testing/content-editor/fixtures';
+import { mockContentDocumentTranslation } from '@platform/testing/content-editor/guide-fixtures';
+import {
+  MOCK_LANDING_TEMPLATE_TYPE,
+  mockReference,
+} from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  mockPageId,
+  mockPageListRow,
+} from '@platform/testing/content-editor/page-tree-fixtures';
+import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import {
+  arrangePublishSetQueries,
+  MOCK_SECTION_DOCUMENT,
+  MOCK_SECTION_ID,
+  MOCK_SECTION_MEMBER,
+  MOCK_SECTION_PAGE,
+  MOCK_SECTION_REVISION,
+  MOCK_SECTION_TITLE,
+  mockPublishSetInput,
+} from '@platform/testing/content-editor/publish-set-fixtures';
+import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
+  MOCK_TENANT_ID,
+  mockReadyTenant,
+} from '@platform/testing/tenants/fixtures';
+import { ACTION_OUTCOME } from '@shinefold/config';
+import {
+  MODULES_FIELD,
+  TEMPLATE_FIELD,
+  TITLE_FIELD,
+  validateContentDocument,
+} from '@shinefold/config/content-model';
+import { queries } from '@shinefold/db';
+import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
+import { errorResult } from '@shinefold/utils';
+
+import { publishWithSectionsAction } from './publish-with-sections-action';
+import { revalidateContent } from './revalidate-content';
+
+vi.mock('@platform/server/auth/require-content-editor');
+vi.mock('@platform/server/content-editor/build-content-model-context');
+vi.mock('@platform/utils/env/env');
+vi.mock('./revalidate-content');
+vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
+  ...(await importOriginal()),
+  validateContentDocument: vi.fn(),
+}));
+vi.mock('@shinefold/db', () => ({
+  queries: {
+    contentDocuments: {
+      getContentDocument: vi.fn(),
+      getContentDocuments: vi.fn(),
+      listContentDocumentRows: vi.fn(),
+      listContentDocumentUses: vi.fn(),
+      listContentDocumentTranslations: vi.fn(),
+      publishContentDocuments: vi.fn(),
+    },
+  },
+}));
+
+const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
+const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
+const MOCK_OTHER_PAGE = mockPageListRow();
+const MOCK_TRANSLATION_ID = mockContentDocumentTranslation().id;
+const MOCK_TEMPLATE_ID = mockPageId();
+
+const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
+
+const publish = (isEverywhere = false) =>
+  publishWithSectionsAction(
+    MOCK_TENANT_ID,
+    MOCK_CONTENT_DOCUMENT_ID,
+    mockPublishSetInput({ isEverywhere }),
+  );
+
+const usedOn = (...referrers: ReturnType<typeof mockPageListRow>[]) => ({
+  [MOCK_SECTION_ID]: { referrers, templatePages: [] },
+});
+
+describe(publishWithSectionsAction, () => {
+  beforeEach(() => {
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(validateContentDocument).mockReturnValue([]);
+    arrangePublishSetQueries();
+  });
+
+  it('publishes the page and its changed section at the revisions the editor read', async () => {
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: MOCK_CONTENT_REVISION + 1,
+      published: [
+        { id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION + 1 },
+        { id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION + 1 },
+      ],
+    });
+    expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      [
+        { id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION },
+        { id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION },
+      ],
+      MOCK_CONTEXT.membership.userId,
+    );
+  });
+
+  it('tells the site once for each published document', async () => {
+    await publish();
+
+    expect(revalidateContent).toHaveBeenCalledTimes(2);
+  });
+
+  it('publishes only the section when the page itself has no draft', async () => {
+    arrangePublishSetQueries({ hasPageDraft: false });
+
+    await expect(publish()).resolves.toMatchObject({
+      revision: MOCK_CONTENT_REVISION,
+      published: [{ id: MOCK_SECTION_ID }],
+    });
+  });
+
+  it('leaves out a section without a draft', async () => {
+    arrangePublishSetQueries({ hasSectionDraft: false });
+
+    await publish();
+
+    expect(publishContentDocuments).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
+      MOCK_CONTEXT.membership.userId,
+    );
+  });
+
+  it('names the section in the path of each of its problems', async () => {
+    const missingTitle = mockContentProblem([TITLE_FIELD]);
+    vi.mocked(validateContentDocument).mockImplementation((document) =>
+      document === MOCK_SECTION_DOCUMENT ? [missingTitle] : [],
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.INVALID,
+      problems: [
+        {
+          ...missingTitle,
+          path: [
+            MODULES_FIELD,
+            { _key: MOCK_SECTION_MEMBER._key },
+            TITLE_FIELD,
+          ],
+        },
+      ],
+    });
+    expect(publishContentDocuments).not.toHaveBeenCalled();
+  });
+
+  describe('when a changed section is live on another page', () => {
+    beforeEach(() => {
+      arrangePublishSetQueries({ uses: usedOn(MOCK_OTHER_PAGE) });
+    });
+
+    it('returns the other pages it is live on, and publishes nothing', async () => {
+      await expect(publish()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
+        sharedChanges: [
+          {
+            id: MOCK_SECTION_ID,
+            type: MOCK_SECTION_DOCUMENT._type,
+            title: MOCK_SECTION_TITLE,
+            pages: [
+              {
+                id: MOCK_OTHER_PAGE.id,
+                type: MOCK_OTHER_PAGE.type,
+                title: MOCK_OTHER_PAGE.title,
+              },
+            ],
+          },
+        ],
+      });
+      expect(publishContentDocuments).not.toHaveBeenCalled();
+    });
+
+    it('publishes everywhere when told to', async () => {
+      await expect(publish(true)).resolves.toMatchObject({
+        outcome: ACTION_OUTCOME.SUCCESS,
+      });
+    });
+  });
+
+  it('does not count this page, its translations or a template as other pages', async () => {
+    arrangePublishSetQueries({
+      uses: usedOn(
+        mockPageListRow({ id: MOCK_CONTENT_DOCUMENT_ID }),
+        mockPageListRow({ id: MOCK_TRANSLATION_ID }),
+        mockPageListRow({ type: MOCK_LANDING_TEMPLATE_TYPE }),
+      ),
+    });
+    vi.mocked(
+      queries.contentDocuments.listContentDocumentTranslations,
+    ).mockResolvedValue([
+      mockContentDocumentTranslation({ id: MOCK_TRANSLATION_ID }),
+    ]);
+
+    await expect(publish()).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.SUCCESS,
+    });
+  });
+
+  it('never gathers the page template’s sections', async () => {
+    vi.mocked(
+      queries.contentDocuments.getContentDocument,
+    ).mockResolvedValueOnce(
+      mockStoredContentDocument({
+        document: {
+          ...MOCK_SECTION_PAGE,
+          [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
+        },
+      }),
+    );
+
+    await publish();
+
+    expect(queries.contentDocuments.getContentDocuments).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [MOCK_SECTION_ID],
+      expect.anything(),
+    );
+  });
+
+  it('names the document that changed elsewhere', async () => {
+    publishContentDocuments.mockResolvedValueOnce(
+      errorResult([
+        {
+          id: MOCK_SECTION_ID,
+          reason: CONTENT_WRITE_REFUSAL.REVISION_MOVED,
+          lastSave: {
+            revision: MOCK_SECTION_REVISION + 1,
+            updatedAt: MOCK_STORED_AT,
+            updatedByName: undefined,
+          },
+        },
+      ]),
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
+      values: {
+        revision: MOCK_SECTION_REVISION + 1,
+        savedAt: MOCK_STORED_AT.getTime(),
+        documentId: MOCK_SECTION_ID,
+      },
+    });
+  });
+
+  it('refuses on an archived site', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(
+        mockReadyTenant({
+          id: MOCK_TENANT_ID,
+          deprovisionedAt: MOCK_ARCHIVED_AT,
+        }),
+      ),
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.ARCHIVED,
+    });
+  });
+
+  it('refuses when the page is gone', async () => {
+    vi.mocked(
+      queries.contentDocuments.getContentDocument,
+    ).mockResolvedValueOnce(undefined);
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
+    });
+  });
+});

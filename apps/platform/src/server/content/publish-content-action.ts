@@ -12,7 +12,6 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -25,7 +24,7 @@ import {
 } from './admit-content-revision-action';
 import { changedElsewhereValues } from './changed-elsewhere-values';
 import type { TPublishContentResult } from './publish-content-result';
-import { revalidateContent } from './revalidate-content';
+import { revalidatePublished } from './revalidate-published';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 export const publishContentAction = async (
@@ -89,15 +88,7 @@ export const publishContentAction = async (
         : refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
     }
 
-    const { before, after } = published.data;
-    await revalidateContent({
-      tenantId: tenant.id,
-      operation: before
-        ? SANITY_WEBHOOK_OPERATION.UPDATE
-        : SANITY_WEBHOOK_OPERATION.CREATE,
-      before: before ?? null,
-      after,
-    });
+    await revalidatePublished(tenant.id, published.data);
 
     return {
       outcome: ACTION_OUTCOME.SUCCESS,

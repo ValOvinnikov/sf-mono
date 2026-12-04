@@ -1,0 +1,48 @@
+'use client';
+
+import { TextLink } from '@platform/components/shared/text-link';
+import { usePathname } from '@platform/i18n/navigation';
+import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
+import {
+  contentEditorHref,
+  contentSectionPathOf,
+} from '@platform/utils/content-editor-routes/content-editor-routes';
+import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
+import { useTranslations } from 'next-intl';
+import { useId } from 'react';
+
+import { sharedChangePageRowVariants } from './shared-change-page-row-variants';
+
+type TSharedChangePageRowProps = {
+  page: TSharedChangePage;
+};
+
+export const SharedChangePageRow = ({
+  page: { id, type, title },
+}: TSharedChangePageRowProps) => {
+  const t = useTranslations('contentEditor.publish');
+  const tEditor = useTranslations('contentEditor');
+  const tModel = useTranslations('contentModel');
+  const sectionPath = contentSectionPathOf(usePathname());
+  const titleId = useId();
+  const section = contentSectionOfType(type);
+  const { row, title: titleSlot } = sharedChangePageRowVariants();
+
+  return (
+    <li className={row()}>
+      <span id={titleId} className={titleSlot()}>
+        {title ?? untitledContentTitle(tEditor, tModel, type)}
+      </span>
+      {section && (
+        <TextLink
+          href={contentEditorHref(sectionPath, section, id)}
+          isNewTab={true}
+          ariaDescribedBy={titleId}
+        >
+          {t('view')}
+        </TextLink>
+      )}
+    </li>
+  );
+};

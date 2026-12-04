@@ -665,7 +665,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
-- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
+- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`, `SHARED_CHANGES`
+- **PUBLISH_SET_CHOICE**: `ASK`, `EVERYWHERE`, `COPY`
 
 ### `@platform/constants/content-revert` — `apps/platform/src/constants/content-revert.ts`
 
@@ -913,6 +914,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
 
 - **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
+
+### `@platform/constants/new-tab-link` — `apps/platform/src/constants/new-tab-link.ts`
+
+- **NEW_TAB_LINK_REL**: `NOOPENER_NOREFERRER`=`"noopener noreferrer"`
 
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 

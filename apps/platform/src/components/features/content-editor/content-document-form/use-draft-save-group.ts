@@ -1,38 +1,22 @@
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
 import type { TContentDocumentStatus } from '@platform/constants/content-editor';
-import { countChangedFields } from '@platform/utils/count-changed-fields/count-changed-fields';
-import type { TContentDocument } from '@shinefold/config/types';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { omit, values } from 'remeda';
 
 import {
   combineDraftSaves,
-  type TDraftSaveGroup,
-  type TGroupedDraftSave,
   DraftSaveGroupContext,
+  type TDraftSaveGroup,
+  type TGroupedDocument,
+  type TGroupedDraftSave,
 } from './draft-save-group';
-import type { useDraftAutosave } from './use-draft-autosave';
+import {
+  ownDocument,
+  ownDraftSave,
+  type TDraftSaveGroupMember,
+} from './draft-save-group-member';
 
-type TDraftSaveGroupMember = {
-  draftSave: ReturnType<typeof useDraftAutosave>;
-  document: TContentDocument;
-  status: TContentDocumentStatus;
-};
-
-const ownDraftSave = ({
-  draftSave: { state, savedAt, savedDocument, changedElsewhere, saveNow },
-  document,
-}: TDraftSaveGroupMember): TGroupedDraftSave => ({
-  state,
-  savedAt,
-  changeCount:
-    state === CONTENT_DRAFT_SAVE_STATE.SAVED
-      ? 0
-      : Math.max(1, countChangedFields(savedDocument, document)),
-  isStuck:
-    state === CONTENT_DRAFT_SAVE_STATE.FAILED || Boolean(changedElsewhere),
-  saveNow,
-});
+const withoutMember = <T>(current: Record<string, T>, memberId: string) =>
+  omit(current, [memberId]);
 
 export const useDraftSaveGroup = (member: TDraftSaveGroupMember) => {
   const own = ownDraftSave(member);
@@ -42,16 +26,19 @@ export const useDraftSaveGroup = (member: TDraftSaveGroupMember) => {
   } = member;
   const parent = useContext(DraftSaveGroupContext);
   const [members, setMembers] = useState<Record<string, TGroupedDraftSave>>({});
+  const [documents, setDocuments] = useState<Record<string, TGroupedDocument>>(
+    {},
+  );
   const [statuses, setStatuses] = useState<
     Record<string, TContentDocumentStatus>
   >({});
-  const saveNowRef = useRef(own.saveNow);
+  const latestRef = useRef({ save: own, document: ownDocument(member) });
   const { state, savedAt, changeCount, isStuck } = own;
   const report = parent?.report;
   const leave = parent?.leave;
 
   useEffect(() => {
-    saveNowRef.current = own.saveNow;
+    latestRef.current = { save: own, document: ownDocument(member) };
   });
 
   useEffect(() => {
@@ -62,9 +49,16 @@ export const useDraftSaveGroup = (member: TDraftSaveGroupMember) => {
         savedAt,
         changeCount,
         isStuck,
-        saveNow: () => saveNowRef.current(),
+        saveNow: () => latestRef.current.save.saveNow(),
       },
       status,
+      {
+        flush: () => latestRef.current.document.flush(),
+        settlePublished: (revision) =>
+          latestRef.current.document.settlePublished(revision),
+        noteChangedElsewhere: (changed) =>
+          latestRef.current.document.noteChangedElsewhere(changed),
+      },
     );
   }, [report, id, state, savedAt, changeCount, isStuck, status]);
 
@@ -76,16 +70,24 @@ export const useDraftSaveGroup = (member: TDraftSaveGroupMember) => {
         memberId: string,
         save: TGroupedDraftSave,
         memberStatus: TContentDocumentStatus,
+        memberDocument: TGroupedDocument,
       ) => {
         setMembers((current) => ({ ...current, [memberId]: save }));
+        setDocuments((current) =>
+          current[memberId]
+            ? current
+            : { ...current, [memberId]: memberDocument },
+        );
         setStatuses((current) =>
           current[memberId] === memberStatus
             ? current
             : { ...current, [memberId]: memberStatus },
         );
       },
-      leave: (memberId: string) =>
-        setMembers((current) => omit(current, [memberId])),
+      leave: (memberId: string) => {
+        setMembers((current) => withoutMember(current, memberId));
+        setDocuments((current) => withoutMember(current, memberId));
+      },
     }),
     [],
   );
@@ -93,6 +95,7 @@ export const useDraftSaveGroup = (member: TDraftSaveGroupMember) => {
   const group: TDraftSaveGroup = parent ?? {
     combined: combineDraftSaves([own, ...values(members)]),
     statuses,
+    documents,
     ...membership,
   };
 
