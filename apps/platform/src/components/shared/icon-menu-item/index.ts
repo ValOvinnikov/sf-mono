@@ -1,1 +1,1 @@
-export { IconMenuItem, type TIconMenuItemProps } from './icon-menu-item';
+export { IconMenuItem } from './icon-menu-item';

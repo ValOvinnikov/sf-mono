@@ -6,7 +6,7 @@ import {
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import type { IWithChildren } from '@shinefold/config/react';
 
-export type TIconMenuItemProps = IWithChildren & {
+type TIconMenuItemProps = IWithChildren & {
   icon: TRegisteredIconName;
   isDanger?: boolean;
   isDisabled?: boolean;
