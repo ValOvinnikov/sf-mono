@@ -103,7 +103,7 @@ rest of epic #8390.
 - On a site with an additional language, every content list, the Pages tree,
   the guide screen and every editor show a language switcher in their header: a secondary
   button with the current language's name, before New on a list and after the
-  save status, before More actions and Publish, in an editor. Below `md` it
+  save status, before Preview, More actions and Publish, in an editor. Below `md` it
   stays in the header. A site storing no additional language shows none and
   ignores the parameter below.
 - The menu lists the offered languages — the default, then the stored
@@ -133,11 +133,12 @@ rest of epic #8390.
 
 - Posts, Topics, Tags, People, Reusable blocks and Links each list their
   documents in `ContentListView`: the section's title and description over a
-  "New {type}" action, then a table of Title (a link to the editor), Status,
+  "New {type}" action, then a table of Title (plain medium-weight text,
+  underlined on hover, that opens the editor), Status,
   Kind (Reusable blocks only), Topic (Posts only), Languages, Updated and a row
   menu. Newest update first.
 - A starter document (its id starts with `STARTER_DOCUMENT_ID_PREFIX`) carries
-  a `brand` "Sample" badge after its title in every list and in the Pages
+  a dotless `brand` "Sample" badge after its title in every list and in the Pages
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
   reads "Untitled {type}" in sentence case, keeping an all-capitals word
@@ -171,12 +172,14 @@ rest of epic #8390.
 - An empty section says "No {type} yet."; a search with no match names the
   search text, and a status filter with no match says "No {type} match this
   filter." Search also matches an untitled row's "Untitled {type}" wording.
-- Languages are names in the locale's list format: for a shared document the
+- Languages are names in the locale's plain list format ("English, Dutch",
+  never "English and Dutch"), the same in every list: for a shared document the
   site's live languages its translatable fields are not missing (the
   `missingLanguages` of `listContentDocumentRows`); for a per-language document
   its own language and its translations'.
-- Updated reads "Today, {time}" for today, else the short date, in the
-  viewer's time zone once the page has hydrated.
+- Updated reads "Today, {time}" for today, else the day and short month
+  ("28 Nov"), with the year only for an earlier year, in the viewer's time
+  zone once the page has hydrated.
 - Redirects lists its own columns instead of Title, Status and Languages:
   From (a link to the editor) and To in the mono face, each ending "/…" when
   the redirect includes sub-pages; Kind (Permanent or Temporary); and Added.
@@ -186,16 +189,20 @@ rest of epic #8390.
   row reads "Read-only" where the row menu would be. A section opts into
   reading its type's field values for its rows with `hasListValues` in
   `CONTENT_SECTION_EDITORS`.
-- More than 20 rows page, with "Showing {from}–{to} of {count}". When the
+- More than 20 rows page. When the
   list's card is narrower than 768px each row is two lines, each value named
   by its column for screen readers: the title (or a redirect's From) with the
   row menu at its right, then status, languages and updated date side by side
   (a reusable block's kind joins them; a post's topic is left out), or a
   redirect's To, kind and added line. A long address wraps.
 - The search box is the shared `ListSearch` block, which the tenants list uses
-  too. It and the status filter sit above the list's card, search first, the
+  too, with the placeholder "Search by title" (Redirects has none). It and the
+  status filter sit above the list's card, search first, the
   filter beside it when there is room and under it when there is not.
-- Every list's footer links "Trash ({count})" with the `TRASH` icon, counting deleted documents and images.
+- Every list's footer reads "Showing {from}–{to} of {count}" on the left
+  when it has rows, and on the right "Trash ({count})", counting deleted
+  documents and images, then Previous and Next when there is more than one
+  page.
 - Below 768px a row's title link and the "Trash ({count})" link take a 44px
   tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
 
@@ -342,9 +349,12 @@ announced; a refused save puts it back and shows a toast.
   under it, ranks it last and opens its editor.
 - A guide (a landing page with `sectionNavigation` on, `utils/guide/`) is one
   row that never expands: a neutral Guide badge, "{count} pages" (its
-  chapters and their pages), Changed while any page in it has a draft, and
-  "Open guide"; its title opens the guide too, and its menu offers no "Add a
-  sub-page". New page offers Guide after Page: `createGuideAction` saves a
+  chapters and their pages), Changed while any page in it has a draft. Its
+  title and its menu's "Open guide" open the guide, and its menu offers no
+  "Add a sub-page".
+- Under the tree, its card's footer reads "{count} pages" (every page in the
+  three groups, nested ones included) on the left and "Trash ({count})" on
+  the right. New page offers Guide after Page: `createGuideAction` saves a
   landing page draft with `sectionNavigation` on through the same save as
   New page, then opens the guide.
 - New page, sub-page and post drafts get the template most of their kind's
@@ -427,7 +437,13 @@ page's own language).
   to another chapter (Left takes it out to the chapters, Right puts a row
   under the one above) is saved by `movePageAction` and changes its address
   on Publish. A page is never placed under a page, and a chapter never leaves
-  the guide. An archived site shows no grip, moves or add rows. Both actions
+  the guide. A page row (not a chapter or the top page) also has an "Actions
+  for {title}" menu, on phones too, whose "Move to chapter…" lists the
+  guide's other chapters; choosing one moves the page there, last, in one
+  step through the same `movePageAction`, and keeps focus on that page's
+  menu. With no other chapter the item is disabled with "Add another chapter
+  to move pages between them." An archived site shows no grip, moves, menu
+  or add rows. Both actions
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
@@ -475,16 +491,20 @@ A post opens writing-first (`post-editor-view/`): the same form state, autosave
 and Publish as the standard view, laid out in two columns.
 
 - The header reads "Edit post" with the status badge and the Sample badge of a
-  starter post, then the save status, "Preview" (a secondary link opening the
-  platform's draft preview page for the post in a new tab), More actions and
-  Publish. The topbar crumb still reads the post's title.
+  starter post, then the save status, the language switcher, "Preview" (a
+  secondary link opening the platform's draft preview page for the post in a
+  new tab), More actions and Publish. The topbar crumb still reads the post's
+  title.
 - The writing column is one card: a borderless "Title" input at the
   page-title size bound to `headingBlock.heading`, which also keeps the
   internal `title` equal to it on every change; a borderless auto-growing
   "Introduction" (`headingBlock.supportingText`, placeholder "Add an
   introduction"); a meta line with the post's full web address in mono and
   "{n} min read" from `toReadingTimeMinutes(countBlockWords(content))`; and
-  the body through `ContentField`. An empty `sections-card/` sits under it.
+  the body, labelled "Text", through `ContentField`. An empty `sections-card/`
+  sits under it. From `lg` the card stretches to the column's full height —
+  at least to the bottom of the viewport, since the shell's content column is
+  a flex column the page fills — and the body editor grows with it.
 - From `lg` a side panel of cards sits beside it, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
   scheduling hints are under [Scheduling a post](#scheduling-a-post)),
@@ -1045,7 +1065,9 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `content-document-form/field-kinds/field-kind-registry.ts`: string, text,
   number, URL, switch, dropdown, radio, segmented and tile choices, date, the
   sortable list for an array of objects, the address field for a slug, the
-  reference pickers, rich text and the image field. Code shows locked with
+  reference pickers, rich text, the image field and the table grid (an
+  array of `row` objects, `CONTENT_FIELD_KIND.TABLE`,
+  `field-kinds/table-kind/`). Code shows locked with
   "You can edit this here soon." until its own ticket.
 - A rich-text field (`content-editor/fields/rich-text-field/`) builds its
   editor schema from the field's rich-text description, named
@@ -1058,8 +1080,11 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `expandableSectionText`) puts a style menu first, labelled with the current
   block's style ("Paragraph ▾") and offering the paragraph, H2, H3, H4 and
   Quote styles it allows; the email editor keeps its single Heading toggle.
-  Below `md` that toolbar keeps the style menu, Bold, Italic, Link and Insert
-  and moves Underline, Code and the lists into More formatting. The editor's
+  That long-form toolbar reads style menu · the marks · Link · More
+  formatting · "List" (the bulleted list) · Quote · Insert in one row, with
+  the numbered list in More formatting. Below `md` it keeps the style menu,
+  Bold, Italic, Link, Quote and Insert and moves Underline, Code and both
+  lists into More formatting. The editor's
   own shortcuts (Bold, Italic, Underline, Code), the shared editor's
   `format-shortcut-behaviors.ts` (`⌘⌥0`, `⌘⌥2`–`⌘⌥4` for the styles,
   `⌘⇧X` for strike-through; `Ctrl` off a Mac, matched on the typed digit so
@@ -1082,7 +1107,7 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   preview (shown on the card under its head, open or closed); an insert is
   offered where the type's description allows it and the registry holds it.
   Today the registry holds the image, the code block, the aside, the cookie
-  list and the expandable section. The image (`inserts/image/`, `ICONS.IMAGE`, "From Media, or upload") opens the
+  list, the expandable section and the table (below). The image (`inserts/image/`, `ICONS.IMAGE`, "From Media, or upload") opens the
   media picker first and adds nothing if it is cancelled; the chosen image
   becomes a `BodyImage` with its asset and the image's alt text from Media.
   Its preview is the image field (`fields/image-field/`) on the member:
@@ -1137,8 +1162,8 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   text), Enter inserts, Escape closes and leaves the `/`, Backspace past the
   `/` closes it. Inserting puts the member after the
   current paragraph (replacing it when empty, `/` alone, or the `/` command)
-  with a new `_key`, selects it, opens its form and announces "{kind}
-  inserted." in the form's polite live region.
+  with a new `_key`, selects it, opens its form (which takes focus) and
+  announces "{kind} inserted." in the form's polite live region.
 - A member with a registry entry is a block card: `platform-surface-2`,
   `platform-line`, `rounded-platform-control`, a head with its kind and
   summary, a group named by both, selected (a `platform-selected-edge` ring)
@@ -1156,11 +1181,39 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
   field, showing every problem under its fields. On a read-only text a card
-  shows its summary and no actions. A member with no registry entry (table
-  today) stays a locked card naming its kind with "You can
+  shows its summary and no actions. A member with no registry entry stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
+- The table (`inserts/table/`, `ICONS.TABLE`, "Up to 6 columns") stores the
+  generated `Table`: a new one is three columns by three rows with
+  `headerRows: 1`, and new rows and cells carry `_key` and the `row` and
+  `cell` types. Its card reads "{columns} columns, {rows} rows". Its form is
+  `renderField` of `rows`, whose `TABLE` field kind holds the whole editor
+  (toolbar, grid, header toggle and notes) and writes `headerRows` through
+  `ContentFieldWriteContext`. The grid is a `table` with `platform-line` borders whose header rows
+  (`headerRows`) are `th scope="col"` on `platform-surface-2`. Only the
+  selected cell (`platform-selected-tint`, a `platform-selected-edge`
+  outline) runs an editor: a one-line `RichTextField` of the cell's
+  description (bold, italic, links through the link dialog) named "Row
+  {row}, column {column}"; the others show their formatted text and select
+  on click. The first cell is selected and focused when the form opens. Tab
+  and Shift+Tab move between cells row by row; Tab in the last cell leaves
+  the table. Above it a Base UI `Toolbar` (`XS` buttons, 44px below `md`,
+  wrapping) holds Row above, Row below, Column left, Column right, Delete
+  row and Delete column (`BUTTON_VARIANT.DANGER`); without a selection Row
+  below adds a row at the end and the rest are disabled with "Select a cell
+  first", each disabled reason its button's `aria-describedby`; the column pair is disabled at six
+  columns (`RICH_TEXT_TABLE_MAX_COLUMNS`) with the limit as its description,
+  and the last row or column cannot be deleted. Below it, "First row is a
+  header" writes `headerRows` 1 or 0 (a stored value above 1 shows checked
+  and is kept until unchecked); at the limit "{count} of {max} columns. A
+  table can't be wider." in `platform-warn`; from five columns the
+  `TABLE_COLUMN_COUNT` warning ("Readers on phones will scroll this table
+  sideways…"); and "A cell takes bold, italic and links, nothing else." The
+  grid scrolls sideways inside the card. A Studio table wider than six
+  columns opens whole, with adding columns disabled; a ragged one has its
+  short rows filled with empty cells to the widest row.
 - Text links (`rich-text-field/components/link-*`, `links-provider/`) show
   only where the type allows a `linkRef` mark. The Link toggle (`⌘K`, `Ctrl+K`
   off a Mac) is disabled, its tooltip and description reading "Select the text
@@ -1277,10 +1330,12 @@ for an array whose every member type is an object.
 - A reference field is a combobox (`fields/reference-field/`) whose closed
   face shows the chosen document's title, with its kind on the right; an
   optional filled field has Clear. An array of references
-  (`fields/reference-list-field/`) shows the chosen documents as chips, each
-  with a "Remove {title}" button (a deleted one's reads "Remove the deleted
-  item"), above an "Add {type}" combobox that never
-  offers a document already chosen. Both share `fields/reference-combobox/`,
+  (`fields/reference-list-field/`) is one chip field: the chosen documents as
+  chips, each with a "Remove {title}" button (a deleted one's reads "Remove
+  the deleted item"), then the combobox's input on the same wrapping line,
+  which never offers a document already chosen. Its placeholder is the
+  type's `contentDocumentForm.reference.addOne.<type>` copy where one exists
+  ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
   status.
 - Candidates load once, when the list first opens, through

@@ -223,6 +223,19 @@ describe(subscribeToNewsletterAction, () => {
     expect(setCookieMock).not.toHaveBeenCalled();
   });
 
+  it('warns naming the tenant when the newsletter is switched off', async () => {
+    getSettingsFeaturesMock.mockResolvedValue(
+      mockSettingsFeaturesRow({ newsletterEnabled: false }),
+    );
+
+    await subscribeToNewsletterAction(MOCK_SUBSCRIBER.email);
+
+    expect(vi.mocked(logger.warn)).toHaveBeenCalledWith(
+      NEWSLETTER_LOG.SUBSCRIBE_CAPABILITY_DISABLED,
+      { tenantId: MOCK_TENANT_ID },
+    );
+  });
+
   it('answers server-error and logs the code when storing fails', async () => {
     createPendingSubscriberMock.mockResolvedValue(
       errorResult(ERROR_CODE.DB_NOT_FOUND),
@@ -233,7 +246,7 @@ describe(subscribeToNewsletterAction, () => {
     expect(result).toEqual(SERVER_ERROR);
     expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
       NEWSLETTER_LOG.SUBSCRIBE_FAILED,
-      { error: ERROR_CODE.DB_NOT_FOUND },
+      { error: ERROR_CODE.DB_NOT_FOUND, tenantId: MOCK_TENANT_ID },
     );
     expect(sendEmailMock).not.toHaveBeenCalled();
   });
@@ -249,7 +262,7 @@ describe(subscribeToNewsletterAction, () => {
     expect(result).toEqual(SERVER_ERROR);
     expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
       NEWSLETTER_LOG.SUBSCRIBE_FAILED,
-      { error: MOCK_ERROR },
+      { error: MOCK_ERROR, tenantId: MOCK_TENANT_ID },
     );
     expect(setCookieMock).not.toHaveBeenCalled();
   });
@@ -272,7 +285,7 @@ describe(subscribeToNewsletterAction, () => {
       expect(result).toEqual(expected);
       expect(vi.mocked(logger.error)).toHaveBeenCalledWith(
         NEWSLETTER_LOG.SUBSCRIBED_COOKIE_SET_FAILED,
-        { error: MOCK_ERROR },
+        { error: MOCK_ERROR, tenantId: MOCK_TENANT_ID },
       );
     },
   );

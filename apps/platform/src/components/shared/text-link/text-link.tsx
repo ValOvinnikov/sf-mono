@@ -16,6 +16,7 @@ export type TTextLinkProps = IWithChildren & {
   hasPhoneTapArea?: boolean;
   isNewTab?: boolean;
   ariaDescribedBy?: string;
+  isPlain?: boolean;
   onNavigate?: () => void;
 };
 
@@ -25,12 +26,13 @@ export const TextLink = ({
   hasPhoneTapArea = false,
   isNewTab = false,
   ariaDescribedBy,
+  isPlain = false,
   children,
   onNavigate,
 }: TTextLinkProps) => (
   <Link
     href={href}
-    className={textLinkVariants({ hasPhoneTapArea })}
+    className={textLinkVariants({ hasPhoneTapArea, isPlain })}
     onNavigate={onNavigate}
     aria-describedby={ariaDescribedBy}
     {...(isNewTab && {

@@ -1420,7 +1420,7 @@
   "portableTextEditorToolbar": {
     "bold": "Vet",
     "italic": "Cursief",
-    "heading": "Kop",
+    "headingToggle": "Kop",
     "paragraph": "Alinea",
     "heading2": "Kop 2",
     "heading3": "Kop 3",
@@ -1428,6 +1428,7 @@
     "quote": "Citaat",
     "textStyle": "Tekststijl",
     "bulletList": "Opsommingslijst",
+    "listToggle": "Lijst",
     "numberedList": "Genummerde lijst",
     "link": "Link",
     "removeLink": "Link verwijderen",
@@ -3438,8 +3439,26 @@
             "name": "Uitklapbare sectie",
             "hint": "Verborgen tot een lezer hem opent",
             "summary": "Naamloze sectie"
+          },
+          "table": {
+            "name": "Tabel",
+            "hint": "Tot {max} kolommen",
+            "summary": "{columns, plural, one {# kolom} other {# kolommen}}, {rows, plural, one {# rij} other {# rijen}}"
           }
         }
+      },
+      "table": {
+        "rowAbove": "Rij erboven",
+        "rowBelow": "Rij eronder",
+        "columnLeft": "Kolom links",
+        "columnRight": "Kolom rechts",
+        "deleteRow": "Rij verwijderen",
+        "deleteColumn": "Kolom verwijderen",
+        "selectCellFirst": "Selecteer eerst een cel",
+        "firstRowHeader": "Eerste rij is een kop",
+        "columnLimit": "{count} van {max} kolommen. Breder kan een tabel niet.",
+        "cellHelp": "Een cel kan vet, cursief en links bevatten, verder niets.",
+        "cellName": "Rij {row}, kolom {column}"
       }
     },
     "trash": {
@@ -3515,6 +3534,7 @@
   },
   "contentList": {
     "searchLabel": "Zoeken",
+    "searchPlaceholder": "Zoeken op titel",
     "status": {
       "ALL": "Alle {count}",
       "PUBLISHED": "Gepubliceerd {count}",
@@ -3642,6 +3662,9 @@
     "reference": {
       "choose": "{type} kiezen",
       "add": "{type} toevoegen",
+      "addOne": {
+        "blog_tag": "Een tag toevoegen"
+      },
       "remove": "{title} verwijderen",
       "removeDeleted": "Verwijderd item weghalen",
       "clear": "Wissen",
@@ -4176,7 +4199,15 @@
       }
     },
     "table": {
-      "title": "Tabel"
+      "title": "Tabel",
+      "fields": {
+        "headerRows": {
+          "label": "Kopregels"
+        },
+        "rows": {
+          "label": "Rijen"
+        }
+      }
     },
     "page_home": {
       "title": "Startpagina",
@@ -4297,7 +4328,7 @@
           "help": "Staat boven aan het bericht en wordt getoond als het wordt gedeeld."
         },
         "content": {
-          "label": "Inhoud",
+          "label": "Tekst",
           "help": "De tekst van het bericht."
         },
         "featured": {
@@ -4762,7 +4793,7 @@
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Laat maximaal één abonnement opvallen.",
       "PRICING_TIER_PLAN_INTERVAL_REQUIRED": "Kies hoe vaak dit abonnement wordt gefactureerd.",
       "PRICING_TIER_PRICE_LABEL_REQUIRED": "Vul in hoe de prijs luidt.",
-      "TABLE_COLUMN_COUNT": "Geef elke rij hetzelfde aantal kolommen.",
+      "TABLE_COLUMN_COUNT": "Op een telefoon moet je deze tabel opzij scrollen. Gebruik minder kolommen, of splits hem in twee tabellen.",
       "TIMELINE_HORIZONTAL_ITEM_CAP": "Een tijdlijn naast elkaar heeft ruimte voor minder stappen. Verwijder er een paar of zet ze onder elkaar.",
       "TIMELINE_MARKER_REQUIRED": "Geef elke stap een markering.",
       "CTA_ACTION_VARIANT_UNIQUE": "Geef elke knop een andere stijl.",
@@ -6857,7 +6888,6 @@
   "guide": {
     "sidebar": "Zijbalk",
     "openGuide": "Gids openen",
-    "openGuideAriaLabel": "Gids openen: {title}",
     "editPage": "Pagina bewerken",
     "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
     "description": "Een gids: een reeks pagina’s met een zijbalk, zoals documentatie of een handboek.",
@@ -6881,7 +6911,10 @@
     "addHint": "Enter voegt haar toe als concept. Plak een lijst om er meerdere toe te voegen.",
     "newPageIn": "Nieuwe pagina in {title}",
     "newChapter": "Nieuw hoofdstuk",
-    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen."
+    "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen.",
+    "moveToChapter": "Naar hoofdstuk verplaatsen…",
+    "moveToChapterLabel": "Hoofdstukken waarnaar je {title} kunt verplaatsen",
+    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen."
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

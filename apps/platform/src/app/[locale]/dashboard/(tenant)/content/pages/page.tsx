@@ -26,5 +26,6 @@ export default async function DashboardContentPagesPage({
     context,
     language,
     listPath: adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
+    trashPath: adminRoutes.dashboardContent(CONTENT_SECTION.TRASH),
   });
 }

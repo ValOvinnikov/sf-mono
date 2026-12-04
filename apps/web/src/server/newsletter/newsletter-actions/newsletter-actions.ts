@@ -10,6 +10,7 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { isValidEmailAddress } from '@shinefold/email/validation';
+import type { ILogger } from '@shinefold/insight';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import {
   FIELD_ERROR,
@@ -21,7 +22,7 @@ import { markNewsletterSubscribed } from '@web/server/newsletter/newsletter-subs
 import { isSubscribeAttemptRefused } from '@web/server/newsletter/subscribe-guard/subscribe-guard';
 import { isCapabilityEnabledForTenant } from '@web/server/settings-features/is-capability-enabled/is-capability-enabled';
 import { resolveWritableTenant } from '@web/server/tenant/write-gate/write-gate';
-import { logger } from '@web/utils/logger/logger';
+import { logger, tenantLogger } from '@web/utils/logger/logger';
 
 type TSubscribeRefusal =
   | typeof ACTION_OUTCOME.RATE_LIMITED
@@ -54,9 +55,10 @@ export const subscribeToNewsletterAction = async (
     return SERVER_ERROR;
   }
   const { data: tenantId } = tenant;
+  const tenantLog = tenantLogger(tenantId);
 
   if (!(await isCapabilityEnabledForTenant(tenantId, CAPABILITY.NEWSLETTER))) {
-    logger.warn(NEWSLETTER_LOG.SUBSCRIBE_CAPABILITY_DISABLED);
+    tenantLog.warn(NEWSLETTER_LOG.SUBSCRIBE_CAPABILITY_DISABLED);
     return UNAVAILABLE;
   }
 
@@ -71,31 +73,35 @@ export const subscribeToNewsletterAction = async (
     );
 
     if (!result.ok) {
-      logger.error(NEWSLETTER_LOG.SUBSCRIBE_FAILED, { error: result.error });
+      tenantLog.error(NEWSLETTER_LOG.SUBSCRIBE_FAILED, {
+        error: result.error,
+      });
       return SERVER_ERROR;
     }
 
     const { outcome, subscriber } = result.data;
 
     if (outcome === SUBSCRIBER_OUTCOME.ALREADY_ACTIVE) {
-      await markNewsletterSubscribedSafely();
+      await markNewsletterSubscribedSafely(tenantLog);
       return toOutcome(NEWSLETTER_OUTCOME.ALREADY_SUBSCRIBED);
     }
 
     await sendNewsletterConfirmation(tenantId, subscriber);
 
-    await markNewsletterSubscribedSafely();
+    await markNewsletterSubscribedSafely(tenantLog);
     return toOutcome(ACTION_OUTCOME.SUCCESS);
   } catch (error) {
-    logger.error(NEWSLETTER_LOG.SUBSCRIBE_FAILED, { error });
+    tenantLog.error(NEWSLETTER_LOG.SUBSCRIBE_FAILED, { error });
     return SERVER_ERROR;
   }
 };
 
-const markNewsletterSubscribedSafely = async (): Promise<void> => {
+const markNewsletterSubscribedSafely = async (
+  tenantLog: ILogger,
+): Promise<void> => {
   try {
     await markNewsletterSubscribed();
   } catch (error) {
-    logger.error(NEWSLETTER_LOG.SUBSCRIBED_COOKIE_SET_FAILED, { error });
+    tenantLog.error(NEWSLETTER_LOG.SUBSCRIBED_COOKIE_SET_FAILED, { error });
   }
 };

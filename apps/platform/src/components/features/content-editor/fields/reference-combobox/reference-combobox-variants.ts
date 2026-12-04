@@ -37,6 +37,13 @@ export const referenceComboboxVariants = tv({
       },
       false: {},
     },
+    hasChips: {
+      true: {
+        group: ['flex-wrap gap-1.5 py-[5px] pl-1.5'],
+        input: ['min-w-20 basis-[100px] p-1'],
+      },
+      false: {},
+    },
   },
-  defaultVariants: { isInert: false },
+  defaultVariants: { isInert: false, hasChips: false },
 });
