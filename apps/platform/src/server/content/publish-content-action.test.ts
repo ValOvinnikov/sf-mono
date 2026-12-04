@@ -20,11 +20,11 @@ import {
   mockRedirectDocument,
 } from '@platform/testing/content-editor/redirect-fixtures';
 import {
+  mockArchivedMembershipContext,
   mockEditorMembershipContext,
   mockMembershipContext,
 } from '@platform/testing/memberships/fixtures';
 import {
-  MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
@@ -52,19 +52,8 @@ vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('./stored-automatic-redirect');
-vi.mock('@shinefold/config/content-model', async (importOriginal) => ({
-  ...(await importOriginal()),
-  validateContentDocument: vi.fn(),
-}));
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: {
-      getContentDocument: vi.fn(),
-      getContentDocumentDraft: vi.fn(),
-      publishContentDocument: vi.fn(),
-    },
-  },
-}));
+vi.mock('@shinefold/config/content-model');
+vi.mock('@shinefold/db');
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
 const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
@@ -207,12 +196,7 @@ describe(publishContentAction, () => {
 
   it('refuses, and logs, a publish on an archived site', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
-      mockMembershipContext(
-        mockReadyTenant({
-          id: MOCK_TENANT_ID,
-          deprovisionedAt: MOCK_ARCHIVED_AT,
-        }),
-      ),
+      mockArchivedMembershipContext(),
     );
 
     await expect(publish()).resolves.toEqual({

@@ -1,5 +1,8 @@
 import {
   MOCK_CONTENT_LANGUAGES,
+  MOCK_TITLE_CAPITAL_SECOND,
+  MOCK_TITLE_LOWERCASE_FIRST,
+  MOCK_TITLE_THIRD,
   mockPageHref,
   mockPageListRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -10,12 +13,30 @@ import { sortBy } from 'remeda';
 const { NL } = LOCALE_ISO_CODES;
 
 const MOCK_TOPIC_INDEX = mockPageListRow({ type: 'page_topicIndex' });
-const MOCK_TOPIC_B = mockPageListRow({ type: 'page_topic', title: 'Beta' });
-const MOCK_TOPIC_A = mockPageListRow({ type: 'page_topic', title: 'Alpha' });
+const MOCK_TITLE_A = MOCK_TITLE_LOWERCASE_FIRST;
+const MOCK_TITLE_B = MOCK_TITLE_CAPITAL_SECOND;
+const MOCK_RANK_FIRST = '0|a';
+const MOCK_RANK_SECOND = '0|b';
+
+const MOCK_TOPIC_B = mockPageListRow({
+  type: 'page_topic',
+  title: MOCK_TITLE_B,
+});
+const MOCK_TOPIC_A = mockPageListRow({
+  type: 'page_topic',
+  title: MOCK_TITLE_A,
+});
 const MOCK_COOKIES = mockPageListRow({ type: 'page_cookieStatement' });
-const MOCK_PARENT = mockPageListRow({ slug: 'about', orderRank: '0|b' });
-const MOCK_RANKED = mockPageListRow({ orderRank: '0|a' });
-const MOCK_UNRANKED = mockPageListRow();
+const MOCK_PARENT = mockPageListRow({
+  slug: 'about',
+  title: MOCK_TITLE_THIRD,
+  orderRank: MOCK_RANK_FIRST,
+});
+const MOCK_RANKED = mockPageListRow({
+  title: MOCK_TITLE_B,
+  orderRank: MOCK_RANK_SECOND,
+});
+const MOCK_UNRANKED = mockPageListRow({ title: MOCK_TITLE_A });
 const MOCK_CHILD = mockPageListRow({ slug: 'team', parentId: MOCK_PARENT.id });
 const MOCK_TRANSLATION = mockPageListRow({ language: LOCALE_ISO_CODES.DE });
 
@@ -51,11 +72,40 @@ describe(buildPageTree, () => {
     expect(buildTree().legal.map(({ id }) => id)).toEqual([MOCK_COOKIES.id]);
   });
 
-  it('orders added pages by rank, unranked last', () => {
+  it('lists top-level added pages by title in the list language, whatever their rank', () => {
     expect(buildTree().added.map(({ id }) => id)).toEqual([
+      MOCK_UNRANKED.id,
       MOCK_RANKED.id,
       MOCK_PARENT.id,
-      MOCK_UNRANKED.id,
+    ]);
+  });
+
+  it('orders sub-pages by rank, unranked last', () => {
+    const unranked = mockPageListRow({
+      title: MOCK_TITLE_A,
+      parentId: MOCK_PARENT.id,
+    });
+    const second = mockPageListRow({
+      title: MOCK_TITLE_A,
+      parentId: MOCK_PARENT.id,
+      orderRank: MOCK_RANK_SECOND,
+    });
+    const first = mockPageListRow({
+      title: MOCK_TITLE_B,
+      parentId: MOCK_PARENT.id,
+      orderRank: MOCK_RANK_FIRST,
+    });
+
+    const [parent] = buildPageTree(
+      [MOCK_PARENT, unranked, second, first],
+      MOCK_CONTENT_LANGUAGES,
+      mockPageHref,
+    ).added;
+
+    expect(parent?.children.map(({ id }) => id)).toEqual([
+      first.id,
+      second.id,
+      unranked.id,
     ]);
   });
 

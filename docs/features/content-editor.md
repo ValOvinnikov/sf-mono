@@ -171,6 +171,10 @@ rest of epic #8390.
   else its published copy, under a new id with the chosen `language`, giving
   each field marked `isCopiedToTranslation: false` its default and keeping the
   address, and saves it as a draft linked into the page's translation group.
+  Templates have no language versions, so the new version takes the template
+  of the page's default-language version, or the open version's when there is
+  none, which keeps it publishable and clear of
+  `TEMPLATE_MATCHES_DEFAULT_LANGUAGE`.
   It then opens the new version's editor in that language. When someone
   already created that language it opens theirs and writes nothing; when that
   version is in the trash the screen shows the trash state. A failure toasts
@@ -399,8 +403,10 @@ as a row across the card (an `h2` that names the group for screen readers):
 - **Your site** — Home, Blog, Topics (its topic pages beneath) and Tags (its tag
   pages beneath).
 - **Pages you added** — every `page_landing`, nested by its `parent` up to
-  `LANDING_PAGE_MAX_DEPTH` levels and ordered by `orderRank` (unranked last,
-  then by title). A page whose parent chain
+  `LANDING_PAGE_MAX_DEPTH` levels. Top-level pages are listed by title, A to
+  Z, in the list's language, and any `orderRank` on them is ignored: the site
+  reads page order only among pages that share a parent. Sub-pages are ordered
+  by `orderRank` (unranked last, then by title). A page whose parent chain
   loops back to it shows at the top level.
 - **Legal** — Privacy and Legal (their documents beneath) and the cookie
   statement, which reads Locked and "kept up to date for you".
@@ -424,21 +430,28 @@ edge. When a deep title leaves too little room, the actions drop to their own
 line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
-Added pages reorder within their sibling group with the shared
+Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
-and Move down buttons (no grip below `md`). A page moves under the sibling
+and Move down buttons (no grip below `md`). A top-level row, a guide included,
+has no grip and no Move up or Move down; it becomes a sub-page from its
+"Parent page" field in the page editor. A sub-page moves under the sibling
 above it with the right arrow while held, or by dragging it 32px to the right
 over that sibling ("Moving here"), and out to its grandparent with the left
-arrow or a drag to the left. The tree updates at once and the change is
-announced; a refused save puts it back and shows a toast.
+arrow or a drag to the left; moved out to the top level, it lands at its place
+by title. Dragging never moves a page under a different top-level page, and a
+top-level row is not a drop target: any other placement is set with the page's
+"Parent page" field. The tree updates at once and the change is announced; a refused
+save puts it back and shows a toast.
 
-- `reorderSectionPagesAction` ranks a sibling group through `@shinefold/db`'s
-  `reorderSectionPages`, which refuses a list that is not exactly the group's
-  pages, and revalidates each changed published page.
+- `reorderSectionPagesAction` ranks the sub-pages of one parent through
+  `@shinefold/db`'s `reorderSectionPages`, which refuses a list that is not
+  exactly the group's pages, and revalidates each changed published page. It
+  refuses the top level.
 - `movePageAction` checks the move with `canPlaceUnder` (same language, not
   under itself or a descendant, within the depth limit), saves the draft's new
   `parent` at the row's revision, then ranks the page last among its new
-  siblings. A stale revision answers "changed elsewhere".
+  siblings; a page moved to the top level keeps no `orderRank`. A stale
+  revision answers "changed elsewhere".
 - `createSubPageAction` saves a new `page_landing` in the parent's language
   under it, ranks it last and opens its editor.
 - A guide (a landing page with `sectionNavigation` on, `utils/guide/`) is one
@@ -728,9 +741,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
   module's title and, on the right, its type name, or "Used on {count}
-  pages" in `brand` when other pages use it, draft-or-published, through
-  templates too, leaving out this page and its translations
-  (`load-module-section-uses.ts`). A section with a problem — one outside
+  pages" in `brand` when other pages or posts use it, draft-or-published,
+  through templates too, leaving out this page and its translations and
+  counting a page in several languages once (`load-module-section-uses.ts`,
+  whose holder filter and own-ids step the publish's shared changes reuse). A section with a problem — one outside
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
   rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
   Move up and Move down below `md`. A row with a draft shows Draft or
@@ -953,6 +967,62 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+
+### Publishing a page with its sections
+
+A page's sections are their own module documents, so the page editor hands
+`PublishAction` a publish set (`actions.publishSet` on `ContentEditorView`, read
+through `PublishSetContext`): `publishWithSectionsAction` and
+`copySectionsForPageAction` (`server/content/`).
+
+- Publish is pressable while the page or any of its sections has a draft — an
+  open section's own status, else its stored one.
+- Pressing it flushes every open section's save as well as the page's and
+  sends each section's revision; a section that can't save holds the
+  publish. Both actions re-check the editor and refuse an archived site,
+  refuse `OWNER_ONLY` unless the viewer may publish the page and every
+  gathered section (`canTakeContentAction`), then gather the set (`server/content/publish-set/`): the
+  page when it has a draft, and each module its own `modules` and `hero`
+  refer to that has a draft (`utils/section-members/`), never its template or
+  the template's modules. `gatherPublishSet` gathers the set, and
+  `publishDocumentSet` validates it and writes it, taking the checks to run
+  before the write; both actions call them through `runPagePublishSet`, which
+  logs each refusal it makes before the write as `PUBLISH_REFUSED`.
+- Each document still at the revision the editor sent is validated with
+  `validateContentDocument` (a stale one is left to the write to refuse); a
+  section's
+  problem path is prefixed with the section's place on the page, so
+  `PublishProblemsDialog` names it "{section title} · {field}", and choosing
+  it opens that section in place at the field (`RevealInPlace`).
+- Unless told "publish everywhere", the publish asks first: for each changed
+  module, its other pages from `listContentDocumentUses` over published
+  copies (pages and posts, directly or through a template), leaving out this
+  page and its translations and counting a translated page once by its
+  default-language title. Any there returns `REFUSED` `SHARED_CHANGES` with
+  them, and `SharedChangeDialog` (`content-editor/shared-change-dialog/`, on
+  `AlertDialogShell`) shows "This also changes {count} other pages", per
+  module "“{title}” is used on more than this page." and "Publishing updates
+  it everywhere.", its pages with a new-tab "View" each, and "Publish
+  everywhere" (primary, focused), "Make a copy for this page" and "Cancel".
+  On a phone it is a bottom sheet with the buttons stacked, Publish
+  everywhere on top. Its title line and each module's line are props, so
+  every caller words its own. An untitled module or page is named by
+  `untitledContentTitle` ("Untitled {type}") here, in a problem's label and
+  in a copy's title.
+- The set is published in one statement (`publishContentDocuments`) at the
+  revisions the editor read, and the site is told once per published
+  document. A revision that moved returns `CHANGED_ELSEWHERE` with the
+  document's id; an open section shows it as its own "changed elsewhere".
+  Success is "Published.": the badge turns Published and each published
+  section's row and open form turn Published at the new revision.
+- "Make a copy for this page" first refuses `CHANGED_ELSEWHERE`, writing
+  nothing, when the page or any gathered section moved past the revision the
+  editor sent; otherwise it writes, in one statement at the page's revision
+  (`copyModulesForPage`), a new module from each shared module's draft titled
+  "{title} (copy)" and the page's draft pointing those sections at the
+  copies, keeping their keys; then publishes as above with the copies in
+  place. The originals and their drafts are untouched. The editor reloads
+  the page and shows "Made a copy for this page and published."
 
 ### Per-language fields
 
@@ -1967,6 +2037,18 @@ its address answers 404 and the blog index does not list it. Each test deletes
 its post for good when it ends, so runs repeat. Its steps are in
 `e2e/helpers/posts.ts`, and the reload-until-shown loop it shares with the Look
 and sign-up specs is `e2e/helpers/public-site.ts`.
+
+The flow spec `apps/platform/e2e/content-languages.spec.ts`, run the same way
+on the Postgres QA site, which stores English as its default and Dutch as a
+live additional language, translates a page as the owner: in Pages, New →
+Page with a title, an address and an English heading unique to the run until
+"Draft saved", then Publish. Choosing Dutch shows "There's no Dutch version
+yet."; "Create Dutch version" opens the copy still carrying the English
+heading, which takes a Dutch title and heading that a reload still shows, and
+is published. The site, reloaded for up to a minute, shows the Dutch heading at
+`/nl/{address}` and the English one at `/{address}`. It moves both versions to
+the trash and deletes them for good when it ends, so runs repeat. Its steps are
+in `e2e/helpers/pages.ts` and `e2e/helpers/content-language.ts`.
 
 ## Related
 

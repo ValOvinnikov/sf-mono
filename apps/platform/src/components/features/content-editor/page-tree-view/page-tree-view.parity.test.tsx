@@ -13,6 +13,7 @@ import {
   MOCK_GUIDE_PAGE_TITLE,
   MOCK_INDEX_PAGE_ADDRESS,
   MOCK_SUB_PAGE_TITLE,
+  mockPageId,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -28,6 +29,8 @@ const tList = makeEnTranslator('contentList');
 const MOCK_TOPICS_TITLE = t('fixedTitles.page_topicIndex');
 const MOCK_HOME_TITLE = t('fixedTitles.page_home');
 const MOCK_COOKIES_TITLE = t('fixedTitles.page_cookieStatement');
+const MOCK_ADDED_PAGE_ID = mockPageId();
+const MOCK_SUB_PAGE_ID = mockPageId();
 const MOCK_TREE = {
   site: [
     mockPageTreeRow({ type: 'page_home', address: MOCK_FIXED_PAGE_ADDRESS }),
@@ -41,11 +44,19 @@ const MOCK_TREE = {
   ],
   added: [
     mockPageTreeRow({
+      id: MOCK_ADDED_PAGE_ID,
       title: MOCK_ADDED_PAGE_TITLE,
       children: [
         mockPageTreeRow({
+          id: MOCK_SUB_PAGE_ID,
           title: MOCK_SUB_PAGE_TITLE,
-          children: [mockPageTreeRow({ title: MOCK_DEEP_PAGE_TITLE })],
+          parentId: MOCK_ADDED_PAGE_ID,
+          children: [
+            mockPageTreeRow({
+              title: MOCK_DEEP_PAGE_TITLE,
+              parentId: MOCK_SUB_PAGE_ID,
+            }),
+          ],
         }),
       ],
     }),
@@ -222,22 +233,25 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
       expect(homeAddress.left).toBe(homeTitle.left);
     });
 
-    it('keeps a page you added’s moves and menu on its title line', () => {
+    it('keeps a top-level page’s menu on its title line, with no moves', () => {
       const title = linkBox(MOCK_ADDED_PAGE_TITLE);
       const titleMiddle = (title.top + title.bottom) / 2;
-      const controls = [
-        tRows('moveUp', { title: MOCK_ADDED_PAGE_TITLE }),
-        tRows('moveDown', { title: MOCK_ADDED_PAGE_TITLE }),
-        tList('rowActionsLabel', { title: MOCK_ADDED_PAGE_TITLE }),
-      ].map((name) =>
-        page.getByRole('button', { name }).element().getBoundingClientRect(),
-      );
+      const menu = page
+        .getByRole('button', {
+          name: tList('rowActionsLabel', { title: MOCK_ADDED_PAGE_TITLE }),
+        })
+        .element()
+        .getBoundingClientRect();
+      const moveUp = page
+        .getByRole('button', {
+          name: tRows('moveUp', { title: MOCK_ADDED_PAGE_TITLE }),
+        })
+        .query();
 
-      for (const control of controls) {
-        expect(control.top).toBeLessThanOrEqual(titleMiddle);
-        expect(control.bottom).toBeGreaterThanOrEqual(titleMiddle);
-        expect(control.left).toBeGreaterThan(title.right);
-      }
+      expect(menu.top).toBeLessThanOrEqual(titleMiddle);
+      expect(menu.bottom).toBeGreaterThanOrEqual(titleMiddle);
+      expect(menu.left).toBeGreaterThan(title.right);
+      expect(moveUp).toBeNull();
     });
 
     it('puts the lock note on line two and Locked as the status', () => {

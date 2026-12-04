@@ -9,6 +9,7 @@ import {
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { toContentPathKey } from '@platform/utils/content-path/content-path';
 import { contentProblemLanguage } from '@platform/utils/content-problem-language/content-problem-language';
+import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import {
   CONTENT_TYPE_KIND,
   type TLocaleIsoCode,
@@ -20,6 +21,11 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
+
+import {
+  sectionProblemField,
+  type TSectionProblemField,
+} from './section-problem-link';
 
 export type TPublishProblemLink = {
   key: string;
@@ -33,16 +39,43 @@ export const usePublishProblemLinks = (
   problems: readonly TContentProblem[],
 ): readonly TPublishProblemLink[] => {
   const t = useTranslations('contentModel');
+  const tEditor = useTranslations('contentEditor');
   const tPublish = useTranslations('contentEditor.publish');
-  const { document, context } = useContentDocumentForm();
+  const {
+    document,
+    context,
+    references: { documents },
+  } = useContentDocumentForm();
   const type = findContentType(document._type);
 
   if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) {
     return [];
   }
 
+  const sectionLink = (
+    problem: TContentProblem,
+    section: TSectionProblemField,
+  ): TPublishProblemLink => {
+    const { path, code } = problem;
+    const { sectionTitle, sectionType, copyKey = sectionType } = section;
+
+    return {
+      key: `${toContentPathKey(path)}:${code}`,
+      label: tPublish('problemLink', {
+        card: sectionTitle ?? untitledContentTitle(tEditor, t, sectionType),
+        field: t(contentModelCopy.label(copyKey)),
+      }),
+      message: contentProblemMessage(t, copyKey, problem),
+      path,
+      language: contentProblemLanguage({}, problem, context.defaultLanguage),
+    };
+  };
+
   return problems.map((problem) => {
     const { path, code } = problem;
+    const section = sectionProblemField(document, documents, path);
+    if (section) return sectionLink(problem, section);
+
     const at = contentFieldAt(
       type,
       revealedFieldPath(type, document, path),

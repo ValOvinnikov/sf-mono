@@ -8,6 +8,7 @@ import type { TTenantByIdContext } from '@platform/server/auth/require-tenant-by
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { mockAdmin } from '@platform/testing/admins/fixtures';
 import {
+  MOCK_ARCHIVED_AT,
   MOCK_POSTGRES_CONTENT_SOURCE,
   MOCK_TENANT_ID,
   mockReadyTenant,
@@ -62,6 +63,11 @@ export const mockMembershipContext = (
   membership,
   viewer: mockViewer({ membership }),
 });
+
+export const mockArchivedMembershipContext = (): TTenantMembershipContext =>
+  mockMembershipContext(
+    mockReadyTenant({ id: MOCK_TENANT_ID, deprovisionedAt: MOCK_ARCHIVED_AT }),
+  );
 
 export const mockEditorMembershipContext = (
   tenant: TPlatformTenant,

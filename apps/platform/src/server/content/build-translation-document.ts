@@ -10,11 +10,28 @@ import {
   buildNewDocument,
   findContentType,
   LANGUAGE_FIELD,
+  TEMPLATE_FIELD,
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
+import { queries } from '@shinefold/db';
 import type { TTranslationDocument } from '@shinefold/db/queries/content-documents/create-content-document-translation';
-import { hasLength } from '@shinefold/utils/primitives';
+import { hasLength, isUndefined } from '@shinefold/utils/primitives';
 import { omit, pick } from 'remeda';
+
+const translationTemplate = async (
+  tenant: TPlatformTenant,
+  source: TContentDocument,
+): Promise<Partial<TContentDocument>> => {
+  const defaultLanguagePage = await queries.contentRules.getDefaultLanguagePage(
+    tenant.id,
+    source,
+    tenant.locale,
+  );
+  const template =
+    defaultLanguagePage?.[TEMPLATE_FIELD] ?? source[TEMPLATE_FIELD];
+
+  return isUndefined(template) ? {} : { [TEMPLATE_FIELD]: template };
+};
 
 export const buildTranslationDocument = async (
   tenant: TPlatformTenant,
@@ -43,6 +60,7 @@ export const buildTranslationDocument = async (
   return {
     ...omit(source, notCopied),
     ...pick(defaults, notCopied),
+    ...(await translationTemplate(tenant, source)),
     _id: id,
     [LANGUAGE_FIELD]: language,
   };

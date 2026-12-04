@@ -677,7 +677,8 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-publish` — `apps/platform/src/constants/content-publish.ts`
 
-- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`
+- **CONTENT_PUBLISH_REFUSAL**: `NOTHING_TO_PUBLISH`, `SHARED_CHANGES`
+- **PUBLISH_SET_CHOICE**: `ASK`, `EVERYWHERE`, `COPY`
 
 ### `@platform/constants/content-revert` — `apps/platform/src/constants/content-revert.ts`
 

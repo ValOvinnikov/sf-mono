@@ -119,7 +119,7 @@ export const usePageForestEdit = (
     },
     settleSiblings: (parentId, orderedIds) => {
       const [first] = siblingRows(forest, parentId);
-      if (!first) return;
+      if (!parentId || !first) return;
 
       change(() =>
         reorderSectionPagesAction(tenantId, {

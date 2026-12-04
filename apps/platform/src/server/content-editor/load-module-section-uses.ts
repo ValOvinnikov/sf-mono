@@ -1,34 +1,59 @@
 import 'server-only';
 
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
 import {
   readReferenceId,
   readReferenceMembers,
 } from '@platform/utils/reference-value/reference-value';
-import { TEMPLATE_TYPE_PREFIX } from '@shinefold/config/constants';
 import { MODULES_FIELD } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import type { TContentDocumentUses } from '@shinefold/db/queries/content-documents';
-import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { isDefined, mapValues, unique } from 'remeda';
+import type {
+  TContentDocumentListRow,
+  TContentDocumentUses,
+} from '@shinefold/db/queries/content-documents';
+import { hasArrayGotItems, isOneOf } from '@shinefold/utils/primitives';
+import { groupBy, isDefined, mapValues, unique, values } from 'remeda';
+
+export const SECTION_HOLDER_TYPES = [
+  ...CONTENT_SECTION_EDITORS[CONTENT_SECTION.PAGES].types,
+  ...CONTENT_SECTION_EDITORS[CONTENT_SECTION.POSTS].types,
+];
+
+export const loadOwnIds = async (
+  tenantId: string,
+  documentId: string,
+): Promise<ReadonlySet<string>> => {
+  const translations =
+    await queries.contentDocuments.listContentDocumentTranslations(
+      tenantId,
+      documentId,
+    );
+
+  return new Set([documentId, ...translations.map(({ id }) => id)]);
+};
+
+export const otherPageGroups = (
+  { referrers, templatePages }: TContentDocumentUses,
+  ownIds: ReadonlySet<string>,
+): TContentDocumentListRow[][] =>
+  values(
+    groupBy(
+      [...referrers, ...templatePages].filter(
+        ({ id, type }) =>
+          isOneOf(SECTION_HOLDER_TYPES, type) && !ownIds.has(id),
+      ),
+      ({ id, translationGroupId }) => translationGroupId ?? id,
+    ),
+  );
 
 export const countPageUses = (
   uses: Record<string, TContentDocumentUses>,
   ownIds: ReadonlySet<string>,
 ): Record<string, number> =>
-  mapValues(
-    uses,
-    ({ referrers, templatePages }) =>
-      unique(
-        [
-          ...referrers.filter(
-            ({ type }) => !type.startsWith(TEMPLATE_TYPE_PREFIX),
-          ),
-          ...templatePages,
-        ].map(({ id }) => id),
-      ).filter((id) => !ownIds.has(id)).length,
-  );
+  mapValues(uses, (use) => otherPageGroups(use, ownIds).length);
 
 export const listModuleUses = (tenantId: string, moduleIds: string[]) =>
   queries.contentDocuments.listContentDocumentUses(
@@ -52,16 +77,10 @@ export const loadModuleSectionUses = async (
     return {};
   }
 
-  const [uses, translations] = await Promise.all([
+  const [uses, ownIds] = await Promise.all([
     listModuleUses(tenantId, moduleIds),
-    queries.contentDocuments.listContentDocumentTranslations(
-      tenantId,
-      document._id,
-    ),
+    loadOwnIds(tenantId, document._id),
   ]);
 
-  return countPageUses(
-    uses,
-    new Set([document._id, ...translations.map(({ id }) => id)]),
-  );
+  return countPageUses(uses, ownIds);
 };

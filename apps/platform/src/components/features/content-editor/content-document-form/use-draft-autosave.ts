@@ -65,6 +65,11 @@ export const useDraftAutosave = ({
     return (await attempt).revision;
   };
 
+  const flush = () => {
+    outcome.clearFailures(true);
+    return hold.awaitHold() ?? save(document);
+  };
+
   const timer = useDebouncedCallback(
     () => void save(document),
     CONTENT_DRAFT_SAVE_DELAY_MS,
@@ -97,11 +102,8 @@ export const useDraftAutosave = ({
       outcome.clearFailures(false);
       timer.schedule();
     },
-    saveNow: async () => {
-      outcome.clearFailures(true);
-      const held = hold.awaitHold();
-      return !isUndefined(await (held ?? save(document)));
-    },
+    saveNow: async () => !isUndefined(await flush()),
+    flush,
     publishHeld: <T>(request: THeldPublish<T>, toPublish = document) =>
       hold.publishHeld(request, {
         document: toPublish,

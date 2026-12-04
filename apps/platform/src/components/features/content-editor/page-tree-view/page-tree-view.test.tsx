@@ -17,7 +17,9 @@ import {
   MOCK_GUIDE_PAGE_TITLE,
   MOCK_PAGE_TREE_PATH,
   MOCK_SECOND_ADDED_PAGE_TITLE,
+  MOCK_SUB_PAGE_TITLE,
   mockPageHref,
+  mockPageId,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -81,15 +83,32 @@ const setup = customRender(PageTreeView, {
   trash: mockContentTrashLink(),
 });
 
-const MOCK_ADDED_TITLES = [MOCK_ADDED_PAGE_TITLE, MOCK_SECOND_ADDED_PAGE_TITLE];
+const MOCK_SECTION_ID = mockPageId();
+const MOCK_SUB_PAGE = mockPageTreeRow({
+  title: MOCK_SUB_PAGE_TITLE,
+  parentId: MOCK_SECTION_ID,
+});
+const MOCK_SECOND_SUB_PAGE = mockPageTreeRow({
+  title: MOCK_SECOND_ADDED_PAGE_TITLE,
+  parentId: MOCK_SECTION_ID,
+});
+const MOCK_SECTION = mockPageTreeRow({
+  id: MOCK_SECTION_ID,
+  title: MOCK_ADDED_PAGE_TITLE,
+  children: [MOCK_SUB_PAGE, MOCK_SECOND_SUB_PAGE],
+});
+const MOCK_SUB_PAGE_TITLES = [
+  MOCK_SUB_PAGE_TITLE,
+  MOCK_SECOND_ADDED_PAGE_TITLE,
+];
 
 const button = (name: string) => screen.getByRole('button', { name });
 
-const addedPageTitles = () =>
+const subPageTitles = () =>
   screen
     .getAllByRole('link')
     .map(({ textContent }) => textContent)
-    .filter((text) => MOCK_ADDED_TITLES.includes(text ?? ''));
+    .filter((text) => MOCK_SUB_PAGE_TITLES.includes(text ?? ''));
 
 describe(`<${PageTreeView.name}/>`, () => {
   let user: UserEvent;
@@ -127,72 +146,16 @@ describe(`<${PageTreeView.name}/>`, () => {
       expect(topicLink).toHaveAttribute('href', mockPageHref(MOCK_TOPIC.id));
     });
 
-    it('saves the new order after a keyboard reorder', async () => {
-      await pickUpRow(user, MOCK_ADDED_PAGE_TITLE);
-      await user.keyboard(USER_EVENT_KEY.ARROW_DOWN);
-      await user.keyboard(USER_EVENT_KEY.ENTER);
-
-      expect(reorderSectionPagesAction).toHaveBeenCalledExactlyOnceWith(
-        MOCK_TENANT_ID,
-        {
-          parentId: null,
-          language: LOCALE_ISO_CODES.EN,
-          pageIds: [MOCK_CONTACT.id, MOCK_ABOUT.id],
-        },
-      );
-    });
-
-    it('moves a page under the one above with the right arrow', async () => {
-      await pickUpRow(user, MOCK_SECOND_ADDED_PAGE_TITLE);
-      await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
-
-      const subPageCount = screen.getByText(
-        t('childCounts.page_landing', { count: 1 }),
-      );
-      expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
-        pageId: MOCK_CONTACT.id,
-        parentId: MOCK_ABOUT.id,
-        revision: MOCK_CONTACT.revision,
+    it('offers no grip and no Move up or Move down on a top-level page', () => {
+      const grip = screen.queryByRole('button', {
+        name: tRows('reorder', { title: MOCK_ADDED_PAGE_TITLE }),
       });
-      expect(subPageCount).toBeVisible();
-    });
-
-    it('disables the move buttons at the ends of a group', () => {
-      const firstUp = button(tRows('moveUp', { title: MOCK_ADDED_PAGE_TITLE }));
-      const lastDown = button(
-        tRows('moveDown', { title: MOCK_SECOND_ADDED_PAGE_TITLE }),
-      );
-
-      expect(firstUp).toBeDisabled();
-      expect(lastDown).toBeDisabled();
-    });
-
-    it('saves the order when a page is moved down with its button', async () => {
-      const moveDown = button(
-        tRows('moveDown', { title: MOCK_ADDED_PAGE_TITLE }),
-      );
-
-      await user.click(moveDown);
-
-      expect(reorderSectionPagesAction).toHaveBeenCalledWith(
-        MOCK_TENANT_ID,
-        expect.objectContaining({ pageIds: [MOCK_CONTACT.id, MOCK_ABOUT.id] }),
-      );
-    });
-
-    it('puts the order back and says so when the save fails', async () => {
-      vi.mocked(reorderSectionPagesAction).mockResolvedValueOnce({
-        outcome: ACTION_OUTCOME.SERVER_ERROR,
+      const moveDown = screen.queryByRole('button', {
+        name: tRows('moveDown', { title: MOCK_ADDED_PAGE_TITLE }),
       });
-      const moveDown = button(
-        tRows('moveDown', { title: MOCK_ADDED_PAGE_TITLE }),
-      );
 
-      await user.click(moveDown);
-
-      const toast = await screen.findByText(t('moveFailed'));
-      expect(toast).toBeVisible();
-      expect(addedPageTitles()).toEqual(MOCK_ADDED_TITLES);
+      expect(grip).not.toBeInTheDocument();
+      expect(moveDown).not.toBeInTheDocument();
     });
 
     it('opens a new sub-page from the row menu', async () => {
@@ -216,15 +179,118 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
   });
 
-  it('offers no reordering or new page on an archived site', () => {
-    setup({ target: mockPageTreeViewTarget({ isArchived: true }) });
+  describe('with sub-pages', () => {
+    beforeEach(async () => {
+      setup({
+        tree: { site: [], added: [MOCK_SECTION], legal: [] },
+      });
+      await user.click(
+        button(t('showChildren', { title: MOCK_ADDED_PAGE_TITLE })),
+      );
+    });
+
+    describe('holding the first sub-page', () => {
+      beforeEach(async () => {
+        await pickUpRow(user, MOCK_SUB_PAGE_TITLE);
+      });
+
+      it('saves the new order after a keyboard reorder', async () => {
+        await user.keyboard(USER_EVENT_KEY.ARROW_DOWN);
+        await user.keyboard(USER_EVENT_KEY.ENTER);
+
+        expect(reorderSectionPagesAction).toHaveBeenCalledExactlyOnceWith(
+          MOCK_TENANT_ID,
+          {
+            parentId: MOCK_SECTION.id,
+            language: LOCALE_ISO_CODES.EN,
+            pageIds: [MOCK_SECOND_SUB_PAGE.id, MOCK_SUB_PAGE.id],
+          },
+        );
+      });
+
+      it('moves a sub-page out to the top level, where it has no grip', async () => {
+        await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
+
+        const grip = screen.queryByRole('button', {
+          name: tRows('reorder', { title: MOCK_SUB_PAGE_TITLE }),
+        });
+        expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
+          pageId: MOCK_SUB_PAGE.id,
+          parentId: null,
+          revision: MOCK_SUB_PAGE.revision,
+        });
+        expect(grip).not.toBeInTheDocument();
+      });
+    });
+
+    it('moves a sub-page under the one above with the right arrow', async () => {
+      await pickUpRow(user, MOCK_SECOND_ADDED_PAGE_TITLE);
+      await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
+
+      expect(movePageAction).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, {
+        pageId: MOCK_SECOND_SUB_PAGE.id,
+        parentId: MOCK_SUB_PAGE.id,
+        revision: MOCK_SECOND_SUB_PAGE.revision,
+      });
+    });
+
+    it('disables the move buttons at the ends of a group', () => {
+      const firstUp = button(tRows('moveUp', { title: MOCK_SUB_PAGE_TITLE }));
+      const lastDown = button(
+        tRows('moveDown', { title: MOCK_SECOND_ADDED_PAGE_TITLE }),
+      );
+
+      expect(firstUp).toBeDisabled();
+      expect(lastDown).toBeDisabled();
+    });
+
+    it('saves the order when a sub-page is moved down with its button', async () => {
+      await user.click(
+        button(tRows('moveDown', { title: MOCK_SUB_PAGE_TITLE })),
+      );
+
+      expect(reorderSectionPagesAction).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        expect.objectContaining({
+          pageIds: [MOCK_SECOND_SUB_PAGE.id, MOCK_SUB_PAGE.id],
+        }),
+      );
+    });
+
+    it('puts the order back and says so when the save fails', async () => {
+      vi.mocked(reorderSectionPagesAction).mockResolvedValueOnce({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+      });
+
+      await user.click(
+        button(tRows('moveDown', { title: MOCK_SUB_PAGE_TITLE })),
+      );
+
+      const toast = await screen.findByText(t('moveFailed'));
+      expect(toast).toBeVisible();
+      expect(subPageTitles()).toEqual(MOCK_SUB_PAGE_TITLES);
+    });
+  });
+
+  it('offers no reordering or new page on an archived site', async () => {
+    setup({
+      target: mockPageTreeViewTarget({ isArchived: true }),
+      tree: { site: [], added: [MOCK_SECTION], legal: [] },
+    });
+    await user.click(
+      button(t('showChildren', { title: MOCK_ADDED_PAGE_TITLE })),
+    );
 
     const grip = screen.queryByRole('button', {
-      name: tRows('reorder', { title: MOCK_ADDED_PAGE_TITLE }),
+      name: tRows('reorder', { title: MOCK_SUB_PAGE_TITLE }),
+    });
+    const moveDown = screen.queryByRole('button', {
+      name: tRows('moveDown', { title: MOCK_SUB_PAGE_TITLE }),
     });
     const newPage = screen.queryByRole('button', { name: MOCK_NEW_PAGE });
 
     expect(grip).not.toBeInTheDocument();
+    expect(moveDown).not.toBeInTheDocument();
     expect(newPage).not.toBeInTheDocument();
   });
 

@@ -10,13 +10,14 @@ import {
 import { pageRowsInLanguage } from '@platform/utils/page-rows-in-language/page-rows-in-language';
 import {
   buildAddedForest,
+  sortPagesByTitle,
   type TPageTreeInput,
 } from '@platform/utils/page-tree-forest/page-tree-forest';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { pageHref } from '@shinefold/config/routes';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
-import { groupBy, indexBy, mapToObj, sortBy } from 'remeda';
+import { groupBy, indexBy, mapToObj } from 'remeda';
 
 export type TPageTreeRow = {
   id: string;
@@ -53,9 +54,6 @@ const LEGAL_ROWS: readonly TFixedRow[] = [
   { type: 'page_legalIndex', childType: 'page_legalDocument' },
   { type: LOCKED_PAGE_TYPE },
 ];
-
-const byTitle = (rows: readonly TPageTreeRow[]): TPageTreeRow[] =>
-  sortBy(rows, ({ title }) => title ?? '');
 
 export const buildPageTree = (
   pageRows: readonly TPageListRow[],
@@ -101,7 +99,7 @@ export const buildPageTree = (
       (byType[type] ?? []).slice(0, 1).map((row) => ({
         ...toRow(row),
         children: childType
-          ? byTitle((byType[childType] ?? []).map(toRow))
+          ? sortPagesByTitle((byType[childType] ?? []).map(toRow))
           : [],
       })),
     );
