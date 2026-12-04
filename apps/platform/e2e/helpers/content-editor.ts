@@ -18,6 +18,9 @@ const SHOW_PAGE_DETAILS_LABEL = makeEnTranslator('contentDocumentForm')(
   { title: makeEnTranslator('pageEditor')('details') },
 );
 const PAGES_LABEL = makeEnTranslator('navSections')('contentSections.pages');
+const MODULES_LABEL = makeEnTranslator('navSections')(
+  'contentSections.modules',
+);
 export const DELETE_LABEL = tEditor('trash.deleteButton');
 const DRAFT_SAVED = tEditor('saveStatus.SAVED', { time: '' }).trim();
 export const PUBLISHED_STATUS = tEditor('status.PUBLISHED');
@@ -82,6 +85,16 @@ export const openPages = async (page: Page) => {
     page.getByRole('heading', {
       level: 1,
       name: tEditor('sections.pages.name'),
+    }),
+  ).toBeVisible();
+};
+
+export const openModules = async (page: Page) => {
+  await openSidebarPage(page, MODULES_LABEL);
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: tEditor('sections.modules.name'),
     }),
   ).toBeVisible();
 };
