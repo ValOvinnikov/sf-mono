@@ -16,6 +16,7 @@ export const mediaGridVariants = tv({
   variants: {
     isChoosing: {
       true: { tiles: ['flex flex-col gap-3'] },
+      false: { dropArea: ['-mx-1.5'] },
     },
     isDragging: {
       true: { dropArea: ['bg-platform-selected-tint'] },
