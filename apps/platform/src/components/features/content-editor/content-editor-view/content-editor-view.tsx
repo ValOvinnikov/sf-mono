@@ -85,6 +85,7 @@ export const ContentEditorView = ({
         <PageHeader
           title={<DocumentTitle listHref={listHref} />}
           badges={<DocumentStatusBadge />}
+          isActionsFullWidthBelowMd={true}
           actions={
             <EditorHeaderActions
               actions={

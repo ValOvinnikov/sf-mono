@@ -6935,7 +6935,6 @@
     "introductionPlaceholder": "Voeg een inleiding toe",
     "readingTime": "{count, plural, one {# min leestijd} other {# min leestijd}}",
     "addressLine": "<mono>{address}</mono> · {readingTime}",
-    "preview": "Voorbeeld",
     "publishing": "Publiceren",
     "publishDate": {
       "empty": "Laat leeg om het moment van publiceren te gebruiken.",

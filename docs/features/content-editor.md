@@ -513,10 +513,13 @@ page's own language).
   leaving.
 - The header shows the document's preview title ("Untitled {type}" when it has
   none) and its status: Draft (only a draft copy), Published (only a published
-  copy) or Changed (both). Its actions row holds the save status, then the
-  language switcher, then More actions (Unpublishing and discarding, Trash),
-  then Publish. Below `md` Publish moves into a sticky bar at the foot of the
-  screen.
+  copy) or Changed (both). Its actions row holds, left to right, the save
+  status or "Nothing to publish", the language switcher, Open preview (an
+  editor with a preview pane, and the post editor), More actions
+  (Unpublishing and discarding, Trash), then Publish, on one row whose labels
+  never wrap. Below `md` the language switcher spans the content width with
+  More actions under it, and Open preview, Publish and the reason move into a
+  sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
@@ -531,10 +534,10 @@ A post opens writing-first (`post-editor-view/`): the same form state, autosave
 and Publish as the standard view, laid out in two columns.
 
 - The header reads "Edit post" with the status badge and the Sample badge of a
-  starter post, then the save status, the language switcher, "Preview" (a
+  starter post, then the save status, the language switcher, "Open preview" (a
   secondary link opening the platform's draft preview page for the post in a
-  new tab), More actions and Publish. The topbar crumb still reads the post's
-  title.
+  new tab; in the phone publish bar below `md`), More actions and Publish.
+  The topbar crumb still reads the post's title.
 - The page header's muted description line holds the post's full web
   address in mono and "{n} min read" from
   `toReadingTimeMinutes(countBlockWords(content))`.
@@ -750,11 +753,11 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
-- "Open preview" opens the preview page in a new tab: in the header at every
-  width, between the save status and More actions, and in the phone publish
-  bar beside Publish
-  (`ContentEditorView`'s `hasPreviewPane`). Its button,
-  `content-editor/open-preview-button/`, is the post editor's Preview too.
+- "Open preview" opens the preview page in a new tab: in the header from
+  `md`, after the language switcher, and below `md` in the phone publish bar,
+  where it and Publish are equal halves (`ContentEditorView`'s
+  `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
+  its label are the post editor's too.
 - The page editor and guide routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
@@ -830,7 +833,8 @@ publishes a document together with others can pass its own.
 
 - With nothing to publish (a Published document with nothing unsaved) it
   keeps its "Publish" label, is `isAriaDisabled` and is described by a muted
-  "Nothing to publish" beside it, in the header and the phone publish bar; on
+  "Nothing to publish" (`content-editor/publish-reason/`), first in the
+  header's actions row and above the buttons in the phone publish bar; on
   an archived site or an automatic redirect it is `isAriaDisabled` and described by that
   read-only notice.
 - Pressing it runs `useDraftAutosave`'s `publishHeld` (`usePublishHold`): it

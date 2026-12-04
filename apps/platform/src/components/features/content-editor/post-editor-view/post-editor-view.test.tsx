@@ -49,6 +49,7 @@ vi.mock('@platform/i18n/base-navigation');
 const COPY = messages.postEditor;
 const POST_FIELDS = messages.contentModel.page_post.fields;
 const PUBLISH_ACTION = messages.contentEditor.publish.publishAction;
+const OPEN_PREVIEW_NAME = `${messages.contentEditor.openPreview} ${messages.externalLink.newTabHint}`;
 const postEditorFaker = createMockFaker(8498);
 const MOCK_HEADING = postEditorFaker.lorem.words(3);
 const MOCK_BODY_WORD_COUNT = 250;
@@ -114,13 +115,14 @@ describe(`<${PostEditorView.name}/>`, () => {
       expect(status).toBeInTheDocument();
     });
 
-    it('opens the draft preview in a new tab', () => {
-      const preview = screen.getByRole('link', {
-        name: `${COPY.preview} ${messages.externalLink.newTabHint}`,
-      });
+    it('opens the draft preview in a new tab from the header and the phone publish bar', () => {
+      const previews = screen.getAllByRole('link', { name: OPEN_PREVIEW_NAME });
 
-      expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
-      expect(preview).toHaveAttribute('target', '_blank');
+      expect(previews).toHaveLength(2);
+      for (const preview of previews) {
+        expect(preview).toHaveAttribute('href', MOCK_POST_PREVIEW_HREF);
+        expect(preview).toHaveAttribute('target', '_blank');
+      }
     });
 
     it('offers Publish in the header', () => {
@@ -210,14 +212,12 @@ describe(`<${PostEditorView.name}/>`, () => {
     });
   });
 
-  it('orders the header as language, Preview, then Publish', () => {
+  it('orders the header as language, Open preview, then Publish', () => {
     renderInContentLanguage(<PostEditorView {...mockPostEditorViewProps()} />);
     const language = screen.getByRole('button', { name: ENGLISH_SWITCHER });
-    const preview = screen.getByRole('link', {
-      name: `${COPY.preview} ${messages.externalLink.newTabHint}`,
-    });
+    const [preview] = screen.getAllByRole('link', { name: OPEN_PREVIEW_NAME });
     const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
-    const header = [language, preview, publish!];
+    const header = [language, preview!, publish!];
 
     expect(inDocumentOrder([...header].reverse())).toEqual(header);
   });

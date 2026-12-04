@@ -24,6 +24,7 @@ export const PostEditorHeader = ({
   actions,
 }: TPostEditorHeaderProps) => {
   const t = useTranslations('postEditor');
+  const tContentEditor = useTranslations('contentEditor');
   const { document } = useContentDocumentForm();
   useDocumentCrumb(back.href);
 
@@ -37,12 +38,15 @@ export const PostEditorHeader = ({
           <SampleBadge documentId={document._id} />
         </>
       }
+      isActionsFullWidthBelowMd={true}
       actions={
         <EditorHeaderActions
           actions={actions}
           listHref={back.href}
           preview={
-            <OpenPreviewButton href={preview}>{t('preview')}</OpenPreviewButton>
+            <OpenPreviewButton href={preview}>
+              {tContentEditor('openPreview')}
+            </OpenPreviewButton>
           }
         />
       }
