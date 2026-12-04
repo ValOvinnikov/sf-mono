@@ -34,7 +34,7 @@ When a post is first published, on a Sanity site or a Postgres site alike, the p
 
 - **`POST /api/generate-skim?secret=<SANITY_GENERATE_SECRET>`** on `apps/web`, body `{ "_id": "<post id>" }` (a Sanity webhook payload carries `_id`). Node.js runtime. Returns `{ ok: true, count }` on success, `count` being the number of summary blocks saved.
 - **Studio:** the post's "Summary" object (`postTakeaways`, expanded by default), between Published At and SEO. Its "Content" field (`summary`) is editable; `generatedAt` and `model` are hidden from editors. Its preview reads "N words" or "No summary yet". While the draft holds a summary whose `generatedAt` differs from the published one, the post carries a "Summary to review" badge whose tooltip says publishing approves it (`SummaryReviewBadge`), so the post flipping back to an unpublished draft after a generation is explained.
-- **Platform:** none. No Studio action or platform button triggers generation.
+- **Platform (Postgres site):** the post editor's Summary card shows whether a summary is coming, being written, to review or approved, with the month's allowance, and its dialog reads and saves the draft's summary through `setPostSummaryDraft`, keeping `generatedAt` and `model` (./content-editor.md, "The post editor"). No platform button triggers generation yet.
 
 ## Data
 
@@ -51,7 +51,7 @@ When a post is first published, on a Sanity site or a Postgres site alike, the p
 - No owner or editor setting turns it on or off. The publish trigger is enabled by `ANTHROPIC_API_KEY` on the web deployment; the manual route also needs `SANITY_GENERATE_SECRET`, and without either answers 503. Readers are unaffected either way.
 - **Monthly allowance per plan** (`PLAN_ENTITLEMENTS[plan].takeawaysPerMonth`): Free 5, Starter 20, Growth 100 generations per calendar month. Not a capability, and no owner setting. The check never reads a cached plan, so a plan change applies to the next request.
 - The reader path is not gated: a saved summary keeps rendering on every plan and after a downgrade.
-- Editors can write or edit the summary by hand in the Studio; the reader path does not care where it came from.
+- Editors can write or edit the summary by hand in the Studio, or in the platform's post editor on a Postgres site; the reader path does not care where it came from.
 - Look and Voice do not apply: the summary is content, written in the post's own voice.
 
 ## Constraints and invariants

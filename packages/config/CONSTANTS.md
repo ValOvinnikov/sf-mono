@@ -628,7 +628,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-draft-save` — `apps/platform/src/constants/content-draft-save.ts`
 
-- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`
+- **CONTENT_DRAFT_SAVE_REFUSAL**: `ARCHIVED`, `NOT_ALLOWED`, `NOT_FOUND`, `CHANGED_ELSEWHERE`, `READ_ONLY`
 - **CONTENT_DRAFT_SAVE_STATE**: `SAVED`, `UNSAVED`, `SAVING`, `FAILED`
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
@@ -644,6 +644,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_EXPORT_LOG**: `ARGUMENTS_INVALID`=`"content_export.arguments_invalid"`, `TENANT_NOT_FOUND`=`"content_export.tenant_not_found"`, `TENANT_NOT_ON_POSTGRES`=`"content_export.tenant_not_on_postgres"`, `OPERATOR_NOT_FOUND`=`"content_export.operator_not_found"`, `FILE_UNREADABLE`=`"content_export.file_unreadable"`, `UPLOADS_NOT_CONFIGURED`=`"content_export.uploads_not_configured"`, `DOCUMENT_INVALID`=`"content_export.document_invalid"`, `ASSET_REFUSED`=`"content_export.asset_refused"`, `ASSET_DELETE_FAILED`=`"content_export.asset_delete_failed"`, `PLANNED`=`"content_export.planned"`, `IMPORTED`=`"content_export.imported"`, `IMPORT_FAILED`=`"content_export.import_failed"`
 - **SANITY_EXPORT_ASSET_KIND**: `IMAGE`=`"image"`, `FILE`=`"file"`
 - **SANITY_EXPORT_FILE**: `DATA`=`"data.ndjson"`, `ASSET_MAP`=`"assets.json"`
+
+### `@platform/constants/content-language` — `apps/platform/src/constants/content-language.ts`
+
+- **CONTENT_LANGUAGE_SEARCH_PARAM**: `LANGUAGE`=`"language"`
 
 ### `@platform/constants/content-list` — `apps/platform/src/constants/content-list.ts`
 
@@ -935,6 +939,13 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
 
 - **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
+
+### `@platform/constants/post-summary` — `apps/platform/src/constants/post-summary.ts`
+
+- **POST_PUBLICATION**: `UNPUBLISHED`, `SCHEDULED`, `LIVE`
+- **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
+- **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
+- **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 

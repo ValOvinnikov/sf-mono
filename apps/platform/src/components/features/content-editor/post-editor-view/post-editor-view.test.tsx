@@ -20,6 +20,7 @@ import {
   mockSaveContentDraft,
 } from '@platform/testing/content-editor/fixtures';
 import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
+import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   act,
@@ -66,6 +67,7 @@ const renderView = customRender(PostEditorView, {
     },
     preview: MOCK_PREVIEW_HREF,
   },
+  summary: mockPostSummarySetup(),
   newsletter: mockUnsettledPostNewsletterActions(),
 });
 
