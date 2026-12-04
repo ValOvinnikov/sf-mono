@@ -1,5 +1,6 @@
 import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
+import { CONTENT_PERMISSION_REFUSAL } from '@platform/constants/content-permissions';
 import { CONTENT_TRASH_REFUSAL } from '@platform/constants/content-trash';
 import type { TValueOf } from '@shinefold/config/utils';
 
@@ -9,6 +10,7 @@ export const CONTENT_REVERT_REFUSAL = {
   CHANGED_ELSEWHERE: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
   ALWAYS_PUBLISHED: 'ALWAYS_PUBLISHED',
   IN_USE: CONTENT_TRASH_REFUSAL.IN_USE,
+  OWNER_ONLY: CONTENT_PERMISSION_REFUSAL.OWNER_ONLY,
 } as const;
 
 export type TContentRevertRefusal = TValueOf<typeof CONTENT_REVERT_REFUSAL>;

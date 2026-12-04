@@ -16,6 +16,7 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CONTENT_NOT_FOUND_RESULT,
+  MOCK_CONTENT_OWNER_ONLY_RESULT,
   MOCK_CONTENT_PERMANENT_RESULT,
   MOCK_NEW_DOCUMENT_ID,
 } from '@platform/testing/content-editor/list-fixtures';
@@ -27,6 +28,7 @@ import {
 } from '@platform/testing/content-editor/redirect-fixtures';
 import {
   mockEditorMembershipContext,
+  mockMembershipContext,
   mockOperatorMembershipContext,
 } from '@platform/testing/memberships/fixtures';
 import {
@@ -171,6 +173,10 @@ describe(createContentDocumentAction, () => {
   });
 
   it('never creates a redirect the site made from the given edits', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(CONTEXT.tenant),
+    );
+
     await create(
       CONTENT_SECTION.REDIRECTS,
       MOCK_REDIRECT_TYPE_NAME,
@@ -183,6 +189,24 @@ describe(createContentDocumentAction, () => {
       undefined,
       CONTEXT.membership.userId,
     );
+  });
+
+  it('refuses an editor a new redirect', async () => {
+    await expect(
+      create(CONTENT_SECTION.REDIRECTS, MOCK_REDIRECT_TYPE_NAME),
+    ).resolves.toEqual(MOCK_CONTENT_OWNER_ONLY_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
+  });
+
+  it('refuses an editor a copy of a redirect kept from a changed draft', async () => {
+    await expect(
+      create(
+        CONTENT_SECTION.REDIRECTS,
+        MOCK_REDIRECT_TYPE_NAME,
+        mockRedirectDocument(),
+      ),
+    ).resolves.toEqual(MOCK_CONTENT_OWNER_ONLY_RESULT);
+    expect(saveDraft).not.toHaveBeenCalled();
   });
 
   it('404s whoever the content gate turns away, before writing', async () => {

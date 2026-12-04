@@ -5,6 +5,7 @@ import {
   CONTENT_DOCUMENT_LOG,
   CONTENT_DOCUMENT_REFUSAL,
 } from '@platform/constants/content-list';
+import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import {
   canAddSubPage,
@@ -23,6 +24,7 @@ import { loadAddedPageForest } from './added-page-forest';
 import { buildNewKindDocument } from './build-new-kind-document';
 import {
   admitContentDocumentAction,
+  documentTypeRefusal,
   refusedNewDocument,
   type TNewContentDocumentResult,
 } from './content-document-action-input';
@@ -39,7 +41,13 @@ export const createSubPageAction = async (
   );
   if (!access.isAdmitted) return access.refusal;
 
-  const { tenant, membership } = access.context;
+  const { tenant, membership, viewer } = access.context;
+  const typeRefusal = documentTypeRefusal(access.types, ADDED_PAGE_TYPE, {
+    viewer,
+    action: CONTENT_ACTION.CREATE,
+  });
+  if (typeRefusal) return refusedNewDocument(typeRefusal);
+
   const type = findContentType(ADDED_PAGE_TYPE);
   const forest = await loadAddedPageForest(tenant);
   const parent = findPageRow(forest, parentId);

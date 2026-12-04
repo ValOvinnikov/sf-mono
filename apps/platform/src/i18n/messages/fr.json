@@ -3527,7 +3527,8 @@
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
       "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté.",
-      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté."
+      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté.",
+      "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     },
     "kinds": {
       "block_faq": "Question fréquente",

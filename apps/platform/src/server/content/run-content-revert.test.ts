@@ -2,6 +2,10 @@ import {
   CONTENT_EDITOR_LOG,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import {
+  CONTENT_ACTION,
+  type TContentAction,
+} from '@platform/constants/content-permissions';
 import { CONTENT_REVERT_REFUSAL } from '@platform/constants/content-revert';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
@@ -11,9 +15,14 @@ import {
   MOCK_PERSON_NAME,
   MOCK_STORED_AT,
   mockLinkDocument,
+  mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
+import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  mockEditorMembershipContext,
+  mockMembershipContext,
+} from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
   MOCK_TENANT_ID,
@@ -44,12 +53,14 @@ const revert = vi.fn();
 type TRunOptions = {
   section?: string;
   revision?: number;
+  action?: TContentAction;
   canRevert?: (type: string) => boolean;
 };
 
 const run = ({
   section = CONTENT_SECTION.LINKS,
   revision = MOCK_CONTENT_REVISION,
+  action = CONTENT_ACTION.UNPUBLISH,
   canRevert = (type) => type === MOCK_LINK._type,
 }: TRunOptions = {}) =>
   runContentRevert({
@@ -58,6 +69,7 @@ const run = ({
     documentId: MOCK_CONTENT_DOCUMENT_ID,
     input: { revision },
     failureEvent: CONTENT_EDITOR_LOG.UNPUBLISH_FAILED,
+    action,
     canRevert,
     revert,
   });
@@ -135,6 +147,54 @@ describe(runContentRevert, () => {
       reason: CONTENT_REVERT_REFUSAL.ALWAYS_PUBLISHED,
     });
     expect(revert).not.toHaveBeenCalled();
+  });
+
+  describe('for a page', () => {
+    beforeEach(() => {
+      getContentDocument.mockResolvedValue(
+        mockStoredContentDocument({ document: mockLandingPageDocument() }),
+      );
+    });
+
+    it('refuses an editor’s unpublish', async () => {
+      await expect(
+        run({ section: CONTENT_SECTION.PAGES, canRevert: () => true }),
+      ).resolves.toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_REVERT_REFUSAL.OWNER_ONLY,
+      });
+      expect(revert).not.toHaveBeenCalled();
+    });
+
+    it('lets an editor discard its changes', async () => {
+      await run({
+        section: CONTENT_SECTION.PAGES,
+        action: CONTENT_ACTION.DISCARD,
+        canRevert: () => true,
+      });
+
+      expect(revert).toHaveBeenCalledOnce();
+    });
+
+    it('lets the owner unpublish it', async () => {
+      vi.mocked(requireContentEditor).mockResolvedValueOnce(
+        mockMembershipContext(MOCK_EDITOR_CONTEXT.tenant),
+      );
+
+      await run({ section: CONTENT_SECTION.PAGES, canRevert: () => true });
+
+      expect(revert).toHaveBeenCalledOnce();
+    });
+  });
+
+  it('lets an editor unpublish a post', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockPostDocument() }),
+    );
+
+    await run({ section: CONTENT_SECTION.POSTS, canRevert: () => true });
+
+    expect(revert).toHaveBeenCalledOnce();
   });
 
   it('says who saved last when the revision has moved', async () => {

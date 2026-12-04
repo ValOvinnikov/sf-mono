@@ -14,8 +14,11 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
   mockPersonDocument,
+  mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SERVER_ERROR,
@@ -25,6 +28,7 @@ import {
 import {
   mockContentEditorContext,
   mockEditorMembershipContext,
+  mockMembershipContext,
 } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_ARCHIVED_AT,
@@ -149,6 +153,55 @@ describe(moveContentDocumentToTrashAction, () => {
     );
     expect(findDocumentInUse).not.toHaveBeenCalled();
     expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    {
+      case: 'a page',
+      document: mockLandingPageDocument(),
+      section: CONTENT_SECTION.PAGES,
+    },
+    {
+      case: 'a redirect',
+      document: mockRedirectDocument(),
+      section: CONTENT_SECTION.REDIRECTS,
+    },
+  ])(
+    'refuses an editor’s delete of $case without looking for its uses',
+    async ({ document, section }) => {
+      getContentDocument.mockResolvedValueOnce(
+        mockStoredContentDocument({ document }),
+      );
+
+      await expect(moveToTrash(section)).resolves.toEqual(
+        mockTrashRefusal(CONTENT_TRASH_REFUSAL.OWNER_ONLY),
+      );
+      expect(findDocumentInUse).not.toHaveBeenCalled();
+      expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
+    },
+  );
+
+  it('lets an editor delete a post', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockPostDocument() }),
+    );
+
+    await expect(moveToTrash(CONTENT_SECTION.POSTS)).resolves.toEqual(
+      MOCK_TRASH_SUCCESS,
+    );
+  });
+
+  it('lets the owner delete a page', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockMembershipContext(MOCK_EDITOR_CONTEXT.tenant),
+    );
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: mockLandingPageDocument() }),
+    );
+
+    await expect(moveToTrash(CONTENT_SECTION.PAGES)).resolves.toEqual(
+      MOCK_TRASH_SUCCESS,
+    );
   });
 
   it('refuses, listing where, while another document links to it', async () => {

@@ -3527,7 +3527,8 @@
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
-      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
+      "OWNER_ONLY": "Only the site owner can do this."
     },
     "kinds": {
       "block_faq": "FAQ entry",

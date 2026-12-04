@@ -1,12 +1,25 @@
 import { POST_FIELD } from '@platform/constants/post-editor';
-import { FIELD_KIND, POST_PAGE_TYPE } from '@shinefold/config/constants';
-import { REDIRECT_IS_AUTOMATIC_FIELD } from '@shinefold/config/content-model';
+import {
+  FIELD_KIND,
+  POST_PAGE_TYPE,
+  TEMPLATE_TYPE_PREFIX,
+} from '@shinefold/config/constants';
+import {
+  contentTypes,
+  REDIRECT_IS_AUTOMATIC_FIELD,
+} from '@shinefold/config/content-model';
 import { STARTER_DOCUMENT_IDS } from '@shinefold/config/starter-content/starter-document-ids';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_SEGMENT = 'content';
 
 export const REDIRECT_TYPE = 'redirect';
+
+export const NAVIGATION_TYPE = 'settings_navigation';
+
+export const FOOTER_TYPE = 'settings_footer';
+
+export const SITE_DETAILS_TYPE = 'settings_site';
 
 export const CONTENT_SECTION = {
   PAGES: 'pages',
@@ -18,12 +31,25 @@ export const CONTENT_SECTION = {
   PEOPLE: 'people',
   REUSABLE_BLOCKS: 'reusable-blocks',
   LINKS: 'links',
+  TEMPLATES: 'templates',
+  NAVIGATION: 'navigation',
+  FOOTER: 'footer',
   REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',
   TRASH: 'trash',
 } as const;
 
 export type TContentSection = TValueOf<typeof CONTENT_SECTION>;
+
+export const OWNER_ONLY_SECTION_TYPES = {
+  [CONTENT_SECTION.TEMPLATES]: contentTypes
+    .map(({ name }) => name)
+    .filter((name) => name.startsWith(TEMPLATE_TYPE_PREFIX)),
+  [CONTENT_SECTION.NAVIGATION]: [NAVIGATION_TYPE],
+  [CONTENT_SECTION.FOOTER]: [FOOTER_TYPE],
+  [CONTENT_SECTION.REDIRECTS]: [REDIRECT_TYPE],
+  [CONTENT_SECTION.SITE_DETAILS]: [SITE_DETAILS_TYPE],
+} as const satisfies Partial<Record<TContentSection, readonly string[]>>;
 
 export const CONTENT_DOCUMENT_STATUS = {
   DRAFT: 'DRAFT',

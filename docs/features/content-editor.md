@@ -1405,6 +1405,20 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   `notFound()`.
 - Both content layouts call the guard, and so does every content page, since
   client-side navigation keeps a layout without re-running it.
+- The guard admits an Editor; what the Editor may then do is
+  `canTakeContentAction(viewer, type, action)`, for create, duplicate, edit,
+  publish, unpublish, discard and move to trash. A viewer who can manage the
+  site (the owner or an operator) may do all of them. An Editor may do none of
+  them on a type of an owner-only section (`OWNER_ONLY_SECTION_TYPES`:
+  templates, navigation, footer, redirects, site details), and may not
+  unpublish or move to trash a type of the Pages section; posts are not in it.
+  It never reads `membership.role` or `viewer.isOwner`.
+- Create (keep mine as a copy included), New sub-page, New guide, duplicate,
+  save draft, move page, reorder pages, publish, unpublish, discard, move to
+  trash, save summary and write again ask it after the guard, for the document
+  they write, and refuse with `REFUSED` `OWNER_ONLY` before any other read or
+  write; create and duplicate show "Only the site owner can do this." Restore,
+  the reference candidates and every read ask nothing more.
 - The sidebar shows More only to a viewer the guard admits
   (`canEditContent`), so a reader never sees a link that 404s.
 - `requireDashboardContentEditor()` checks the dashboard's already resolved
