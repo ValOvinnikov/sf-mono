@@ -1,6 +1,10 @@
 import { faker } from '@faker-js/faker';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import messages from '@platform/i18n/messages/en.json';
+import {
+  MOCK_FIELD_KIND_ACCESS,
+  mockFieldKindCopy,
+} from '@platform/testing/content-editor/field-kind-fixtures';
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
 import { field, rule } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -35,13 +39,7 @@ const TIME_ZONE_HINT = messages.contentDocumentForm.timeZoneHint.replace(
   TIME_ZONE,
 );
 
-const MOCK_COPY: TFieldKindProps['copy'] = {
-  label: MOCK_LABEL,
-  hint: MOCK_HINT,
-  error: undefined,
-  warning: undefined,
-  optionName: String,
-};
+const MOCK_COPY = mockFieldKindCopy({ label: MOCK_LABEL, hint: MOCK_HINT });
 
 const handleChange = vi.fn();
 
@@ -67,7 +65,7 @@ const Harness = ({
         setValue(next);
       }}
       copy={copy}
-      access={{ isReadOnly, lockReason, describedBy: undefined }}
+      access={{ ...MOCK_FIELD_KIND_ACCESS, isReadOnly, lockReason }}
     />
   );
 };

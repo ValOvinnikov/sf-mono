@@ -11054,6 +11054,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "CODE_LANGUAGE": [
+      {
+        "ref": "CONTENT_FIELD_KIND.CODE_LANGUAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "HIGHLIGHTED_LINES": [
+      {
+        "ref": "CONTENT_FIELD_KIND.HIGHLIGHTED_LINES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "GROUP": [
       {
         "ref": "CONTENT_FIELD_KIND.GROUP",
