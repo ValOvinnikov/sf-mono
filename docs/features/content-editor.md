@@ -101,7 +101,7 @@ rest of epic #8390.
   dashboard and operator routes alike; Pages, Posts, Modules and Media do not.
 - The topbar breadcrumb carries the path, starting at Overview (the sidebar's name for the dashboard home): Overview / More on the More page,
   Overview / More / Topics on a section, with More linked, and Overview /
-  Pages, Overview / Posts or Overview / Media on a section with its own sidebar row. In a document's editor the
+  Pages, Overview / Posts, Overview / Modules or Overview / Media on a section with its own sidebar row. In a document's editor the
   section is linked and the document's title follows it (Overview / More /
   Links / "Instagram", Overview / Pages / "About"), the title tracking the
   title field as it is typed; the editor hands it to the topbar through
@@ -563,34 +563,40 @@ page's own language).
 
 ## Modules
 
-`ModuleListView` (`components/features/content-editor/module-list-view/`)
-lists every module document of the 24 module types (`CONTENT_SECTION.MODULES`,
+`ContentListView` renders the Modules list through `ModuleListTable`
+(`content-list-view/components/module-list-table/`), on the shared toolbar,
+row and trash footer, and lists every module document of the 24 module types (`CONTENT_SECTION.MODULES`,
 whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
 "Write a section once, translate it once, and add it to any page."
 
 - "New module" opens the module picker on its new-module tiles alone, titled
-  "New module" with no Library tab (`ModulePicker` without `library`, its
+  "New module" with no Library tab (`ModulePicker` without `excludedIds`, its
   `scope` holding no page title). The module is created by
   `createModuleAction`, titled by its type name alone, and its editor opens.
   A viewer who may create no module type sees no button.
 - The toolbar holds the list search and a usage filter, "All", "On several
   pages", "On one page" and "Not used", each with its count over the searched
   rows; the filter is the URL's `usage` (`parseModuleListQuery`,
-  `moduleListHref`). The list is not paged.
+  `moduleListHref`). `ContentListToolbar` takes either list's filter — its
+  query parameter, options and value — and `listHref` writes both addresses.
+  The list is not paged.
 - Rows sit under a heading row per kind — Heroes, Explainers, Proof,
   Conversion, Posts — in that order (`groupModuleTypesByKind`,
   `DataTableShell.GroupRow`), stacked on every width. Columns: Name (the
-  type's glyph and the title, linked to the editor), Type (the type's name,
-  with the Starter or Growth badge when the plan leaves it out,
-  `ModulePlanBadge`), Used on, Languages (a multilingual site only), Status
-  and the row menu (Duplicate, Delete).
+  type's glyph and the title, linked to the editor), Status, Type (the type's
+  name, with the Starter or Growth badge when the plan leaves it out,
+  `ModulePlanBadge`), Used on, Languages (a multilingual site only) and the
+  row menu (Duplicate, Delete). The row is `ContentListRow`, given the glyph
+  and the Type and Used on cells (`ModuleRowCells`); a module row has no
+  Updated cell.
 - Used on reads each module's places from `listContentDocumentUses` over the
   draft-else-published copies (`loadModuleList`, `module-uses.ts`): a page and
   its translations count once, by the shown language's title, and a page
   built on a template counts as a page. A module on a template shows
   "Template: {title}"; otherwise "{count} pages" over up to three page titles,
-  or "Not used". "On one page" counts a module on one page or only on a
-  template.
+  or "Not used". The usage filter counts pages and templates alike: "On one
+  page" is a module on one page or one template, and two templates make
+  "On several pages".
 - The module editor (`ModuleEditorPage`, `CONTENT_EDITOR_VIEW.MODULE`) shows
   the form, then a "Used on" card linking each page to its editor (a template
   is named, unlinked, until templates have an editor) or "Not used on any
@@ -1064,9 +1070,12 @@ through `PublishSetContext`): `publishWithSectionsAction` and
 
 ### Publishing a module
 
-A module is published through `publishModuleAction`. Before it writes, the
-module's pages are read over the published copies; when any is live, it
-returns `REFUSED` `SHARED_CHANGES` and the same `SharedChangeDialog` asks
+A module is published through `publishModuleAction`, on the page publish
+path (`runPagePublishSet` with `CONTENT_SECTION.MODULES`) as a set of the
+module alone, so the same admission, problem and changed-elsewhere refusals
+apply. Its check, `moduleUsesCheck` beside `sharedChangesCheck`, reads the
+module's pages over the published copies; when any is live, it returns
+`REFUSED` `SHARED_CHANGES` and the same `SharedChangeDialog` asks
 "This changes {count} pages" with "Publish everywhere" and "Cancel" — no copy,
 since the module is the thing being published (`copyForThisPage` is absent
 from its publish set). Publish everywhere publishes the module alone.

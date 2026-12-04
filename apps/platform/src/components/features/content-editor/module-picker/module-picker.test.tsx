@@ -92,7 +92,7 @@ const renderPicker = (placedOnceTypes: ReadonlySet<string> = new Set()) =>
         isOpen={true}
         onClose={handleClose}
         acceptedTypes={MOCK_ACCEPTED_TYPES}
-        library={{ excludedIds: new Set([MOCK_PLACED_MODULE.id]) }}
+        excludedIds={new Set([MOCK_PLACED_MODULE.id])}
         scope={{
           context: MOCK_PICKER_CONTEXT,
           pageTitle: MOCK_PAGE_TITLE,

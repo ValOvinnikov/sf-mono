@@ -1,4 +1,5 @@
-import { ModuleListView } from '@platform/components/features/content-editor/module-list-view';
+import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
+import { NewModuleAction } from '@platform/components/features/content-editor/content-list-view/components/new-module-action/new-module-action';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
@@ -45,7 +46,7 @@ export const ModuleListPage = async ({
   return (
     <ContentLanguageProvider value={languageState}>
       <ContentViewerProvider value={{ canManage }}>
-        <ModuleListView
+        <ContentListView
           target={{
             tenantId: tenant.id,
             section: CONTENT_SECTION.MODULES,
@@ -54,7 +55,13 @@ export const ModuleListPage = async ({
           query={{ ...query, language: contentLanguageTag(languageState) }}
           list={list}
           trash={{ count: trashCount, href: trashPath }}
-          modelContext={modelContext}
+          actions={
+            <NewModuleAction
+              tenantId={tenant.id}
+              listPath={listPath}
+              modelContext={modelContext}
+            />
+          }
         />
       </ContentViewerProvider>
     </ContentLanguageProvider>

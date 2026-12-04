@@ -16,6 +16,7 @@ import type { TContentListRow } from '@platform/utils/content-list-row/content-l
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { contentListRowVariants } from './content-list-row-variants';
 
@@ -24,6 +25,8 @@ export type TContentListRowProps = {
   target: TContentListTarget;
   hasLanguages: boolean;
   personLink?: TPersonLink;
+  titleStart?: ReactNode;
+  cells?: ReactNode;
 };
 
 export const ContentListRow = ({
@@ -31,6 +34,8 @@ export const ContentListRow = ({
   target,
   hasLanguages,
   personLink,
+  titleStart,
+  cells,
 }: TContentListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
@@ -49,6 +54,7 @@ export const ContentListRow = ({
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = target.section === CONTENT_SECTION.POSTS;
+  const hasUpdated = target.section !== CONTENT_SECTION.MODULES;
   const isLinked = personLink?.linkedPersonId === id;
   const { title: titleClass, muted } = contentListRowVariants();
 
@@ -56,6 +62,7 @@ export const ContentListRow = ({
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
         <span className={titleClass()}>
+          {titleStart}
           <ContentLanguageLink
             href={href}
             hasPhoneTapArea={true}
@@ -74,6 +81,7 @@ export const ContentListRow = ({
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>
         <ContentStatusBadge status={status} publishedAt={publishedAt} />
       </DataTableShell.Cell>
+      {cells}
       {hasKind && (
         <DataTableShell.Cell column={CONTENT_LIST_COLUMN.KIND}>
           {t(`kinds.${type}`)}
@@ -94,9 +102,11 @@ export const ContentListRow = ({
           )}
         </DataTableShell.Cell>
       )}
-      <DataTableShell.Cell column={CONTENT_LIST_COLUMN.UPDATED}>
-        <ContentUpdatedAt updatedAt={updatedAt} />
-      </DataTableShell.Cell>
+      {hasUpdated && (
+        <DataTableShell.Cell column={CONTENT_LIST_COLUMN.UPDATED}>
+          <ContentUpdatedAt updatedAt={updatedAt} />
+        </DataTableShell.Cell>
+      )}
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
         <ContentRowMenu
           target={target}

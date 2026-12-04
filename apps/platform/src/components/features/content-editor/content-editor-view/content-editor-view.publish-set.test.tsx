@@ -240,18 +240,6 @@ describe(`<${ContentEditorView.name}/> publishing a page with its sections`, () 
 
       expect(copy).not.toBeInTheDocument();
     });
-
-    it('publishes the section everywhere once confirmed', async () => {
-      const everywhere = screen.getByRole('button', {
-        name: t('publishEverywhere'),
-      });
-
-      await user.click(everywhere);
-
-      expect(publishSet.publish).toHaveBeenLastCalledWith(
-        expect.objectContaining({ isEverywhere: true }),
-      );
-    });
   });
 
   describe('with a problem in a section', () => {

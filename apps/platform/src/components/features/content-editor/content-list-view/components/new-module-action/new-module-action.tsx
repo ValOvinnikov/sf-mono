@@ -9,7 +9,7 @@ import { Icon } from '@platform/components/shared/icon';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import { MODULE_SECTION_TYPES } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguageTag } from '@platform/context/content-language-provider';
@@ -24,8 +24,6 @@ import type { TContentModelContext } from '@shinefold/config/content-model';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-
-const MODULE_TYPES = CONTENT_SECTION_EDITORS[CONTENT_SECTION.MODULES].types;
 
 type TNewModuleActionProps = {
   tenantId: string;
@@ -43,7 +41,7 @@ export const NewModuleAction = ({
   const languageTag = useContentLanguageTag();
   const can = useCanTakeContentAction();
   const [isOpen, setIsOpen] = useState(false);
-  const newTypes = MODULE_TYPES.filter((type) =>
+  const newTypes = MODULE_SECTION_TYPES.filter((type) =>
     can(type, CONTENT_ACTION.CREATE),
   );
 

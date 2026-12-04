@@ -49,7 +49,7 @@ export const ModuleSectionAdd = ({
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         acceptedTypes={types}
-        library={{ excludedIds }}
+        excludedIds={excludedIds}
         scope={{ context, pageTitle, placedOnceTypes, rememberReferences }}
         onAdd={onAdd}
       />

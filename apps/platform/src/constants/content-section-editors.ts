@@ -77,3 +77,6 @@ export const CONTENT_EDITOR_TYPES = flatMap(
   values(CONTENT_SECTION_EDITORS),
   ({ types }) => types,
 );
+
+export const MODULE_SECTION_TYPES =
+  CONTENT_SECTION_EDITORS[CONTENT_SECTION.MODULES].types;

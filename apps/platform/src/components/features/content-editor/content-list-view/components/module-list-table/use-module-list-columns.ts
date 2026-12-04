@@ -15,6 +15,11 @@ export const useModuleListColumns = (hasLanguages: boolean) => {
       phoneRole: TITLE,
     },
     {
+      key: CONTENT_LIST_COLUMN.STATUS,
+      label: tList('columnStatus'),
+      phoneRole: DETAIL,
+    },
+    {
       key: CONTENT_LIST_COLUMN.KIND,
       label: t('columnType'),
       phoneRole: DETAIL,
@@ -33,11 +38,6 @@ export const useModuleListColumns = (hasLanguages: boolean) => {
           },
         ]
       : []),
-    {
-      key: CONTENT_LIST_COLUMN.STATUS,
-      label: tList('columnStatus'),
-      phoneRole: DETAIL,
-    },
     {
       key: CONTENT_LIST_COLUMN.ACTIONS,
       label: tList('columnActions'),

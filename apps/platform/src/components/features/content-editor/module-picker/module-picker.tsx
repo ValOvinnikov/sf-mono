@@ -9,6 +9,7 @@ import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import { ViewTabs } from '@platform/components/shared/view-tabs';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
+import { NO_IDS } from '@platform/constants/content-editor';
 import { MODULE_PICKER_VIEWS } from '@platform/constants/view-tabs';
 import { ALERT_TYPE, ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
@@ -24,13 +25,11 @@ import {
 
 const [, LIBRARY_VIEW] = MODULE_PICKER_VIEWS;
 
-const NO_IDS: ReadonlySet<string> = new Set();
-
 export type TModulePickerProps = {
   isOpen: boolean;
   onClose: () => void;
   acceptedTypes: readonly string[];
-  library?: { excludedIds: ReadonlySet<string> };
+  excludedIds?: ReadonlySet<string>;
   scope: TModulePickerScope;
   onAdd: (choice: TModulePickerChoice) => void;
 };
@@ -39,7 +38,7 @@ export const ModulePicker = ({
   isOpen,
   onClose,
   acceptedTypes,
-  library: librarySource,
+  excludedIds,
   scope,
   onAdd,
 }: TModulePickerProps) => {
@@ -47,9 +46,10 @@ export const ModulePicker = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const { tabs, isLibrary, picked, failure, isPending, ...picker } =
     useModulePicker({ onAdd, onClose, scope });
-  const library = useLibraryModules(isOpen && Boolean(librarySource), {
+  const hasLibrary = Boolean(excludedIds);
+  const library = useLibraryModules(isOpen && hasLibrary, {
     types: acceptedTypes,
-    excludedIds: librarySource?.excludedIds ?? NO_IDS,
+    excludedIds: excludedIds ?? NO_IDS,
   });
   const placedOnceTypes = scope.placedOnceTypes ?? NO_IDS;
   const { closeButton, panel } = modulePickerVariants();
@@ -100,13 +100,13 @@ export const ModulePicker = ({
         isDisabled={isPending}
         className={closeButton()}
       />
-      {librarySource && (
+      {hasLibrary && (
         <ViewTabs {...tabs.tabsProps} tabs={tabList} ariaLabel={t('source')} />
       )}
       {failure && <Alert type={ALERT_TYPE.ERROR} description={failure} />}
       <div
         ref={panelRef}
-        {...(librarySource && tabs.panelProps(tabs.view))}
+        {...(hasLibrary && tabs.panelProps(tabs.view))}
         className={panel()}
       >
         {isLibrary ? (

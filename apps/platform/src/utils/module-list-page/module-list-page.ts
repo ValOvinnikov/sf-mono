@@ -45,11 +45,10 @@ type TModuleListScope = {
 };
 
 export const moduleUsage = ({ pages, templates }: TModuleUses) => {
-  if (hasArrayGotMultipleItems(pages)) return MODULE_USAGE.SEVERAL;
+  const places = [...pages, ...templates];
+  if (hasArrayGotMultipleItems(places)) return MODULE_USAGE.SEVERAL;
 
-  return hasArrayGotItems(pages) || hasArrayGotItems(templates)
-    ? MODULE_USAGE.ONE
-    : MODULE_USAGE.NONE;
+  return hasArrayGotItems(places) ? MODULE_USAGE.ONE : MODULE_USAGE.NONE;
 };
 
 const hasUsage = (usage: TModuleUsage) => (row: TModuleListRow) =>

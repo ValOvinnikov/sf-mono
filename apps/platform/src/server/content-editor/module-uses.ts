@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { NO_IDS } from '@platform/constants/content-editor';
 import {
   OWNER_ONLY_SECTION,
   OWNER_ONLY_SECTION_TYPES,
@@ -23,8 +24,6 @@ import { isOneOf } from '@shinefold/utils/primitives';
 import { sortBy, uniqueBy } from 'remeda';
 
 const TEMPLATE_TYPES = OWNER_ONLY_SECTION_TYPES[OWNER_ONLY_SECTION.TEMPLATES];
-
-const NO_OWN_IDS: ReadonlySet<string> = new Set();
 
 export type TModuleUses = {
   pages: TSharedChangePage[];
@@ -56,7 +55,7 @@ export const toModuleUses = (
   language: TLocaleIsoCode,
 ): TModuleUses => ({
   pages: use
-    ? otherPageGroups(use, NO_OWN_IDS).flatMap((group) =>
+    ? otherPageGroups(use, NO_IDS).flatMap((group) =>
         toUsePage(group, language),
       )
     : [],

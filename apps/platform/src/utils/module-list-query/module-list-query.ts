@@ -1,10 +1,12 @@
-import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
-import { CONTENT_LIST_SEARCH_PARAM } from '@platform/constants/content-list';
 import {
   MODULE_LIST_SEARCH_PARAM,
   MODULE_USAGE,
   type TModuleUsage,
 } from '@platform/constants/module-list';
+import {
+  listHref,
+  type TListFilterParam,
+} from '@platform/utils/content-list-query/content-list-query';
 import {
   firstSearchParam,
   parseListSearch,
@@ -34,17 +36,13 @@ export const parseModuleListQuery = ({
   search: parseListSearch(search),
 });
 
+export const moduleUsageFilter: TListFilterParam = {
+  param: MODULE_LIST_SEARCH_PARAM.USAGE,
+  all: MODULE_USAGE.ALL,
+};
+
 export const moduleListHref = (
   listPath: string,
-  { usage, search, language }: TModuleListQuery,
-): string => {
-  const params = new URLSearchParams();
-  if (usage !== MODULE_USAGE.ALL) {
-    params.set(MODULE_LIST_SEARCH_PARAM.USAGE, usage);
-  }
-  if (search) params.set(CONTENT_LIST_SEARCH_PARAM.SEARCH, search);
-  if (language) params.set(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE, language);
-  const query = params.toString();
-
-  return query ? `${listPath}?${query}` : listPath;
-};
+  { usage, ...location }: TModuleListQuery,
+): string =>
+  listHref(listPath, moduleUsageFilter, { filter: usage, ...location });

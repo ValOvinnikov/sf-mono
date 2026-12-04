@@ -37,7 +37,8 @@ import { MODULE_KIND, MODULE_PACK } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
-import { ModuleListView } from './module-list-view';
+import { NewModuleAction } from './components/new-module-action/new-module-action';
+import { ContentListView } from './content-list-view';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/create-module-action');
@@ -71,7 +72,7 @@ const MOCK_TARGET = mockContentListTarget({
   listPath: MOCK_MODULE_LIST_PATH,
 });
 
-const setup = customRender(ModuleListView, {
+const setup = customRender(ContentListView, {
   target: MOCK_TARGET,
   query: mockModuleListQuery(),
   list: {
@@ -88,16 +89,22 @@ const setup = customRender(ModuleListView, {
     isMultilingual: false,
   },
   trash: mockContentTrashLink(),
-  modelContext: {
-    ...MOCK_CONTENT_MODEL_CONTEXT,
-    entitledModulePacks: [MODULE_PACK.CORE],
-  },
+  actions: (
+    <NewModuleAction
+      tenantId={MOCK_TARGET.tenantId}
+      listPath={MOCK_MODULE_LIST_PATH}
+      modelContext={{
+        ...MOCK_CONTENT_MODEL_CONTEXT,
+        entitledModulePacks: [MODULE_PACK.CORE],
+      }}
+    />
+  ),
 });
 
 const rowOf = (title: string) =>
   screen.getByRole('row', { name: new RegExp(title) });
 
-describe(`<${ModuleListView.name}/>`, () => {
+describe(`<${ContentListView.name}/> for modules`, () => {
   let user: UserEvent;
   let push: Mock;
 

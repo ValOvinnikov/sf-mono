@@ -1,10 +1,7 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import {
-  OWNER_ONLY_SECTION,
-  OWNER_ONLY_SECTION_TYPES,
-} from '@platform/constants/content-permissions';
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { MOCK_LANDING_TEMPLATE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { mockContentAssetUse } from '@platform/testing/media/use-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
@@ -23,11 +20,9 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const CONTEXT = mockContentEditorContext();
-const [MOCK_TEMPLATE_TYPE = ''] =
-  OWNER_ONLY_SECTION_TYPES[OWNER_ONLY_SECTION.TEMPLATES];
 const MOCK_POST_USE = mockContentAssetUse();
 const MOCK_TEMPLATE_USE = mockContentAssetUse({
-  type: MOCK_TEMPLATE_TYPE,
+  type: MOCK_LANDING_TEMPLATE_TYPE,
   title: null,
   isUsedByPublishedCopy: false,
 });
@@ -52,7 +47,7 @@ describe(listAssetUsersAction, () => {
       },
       {
         id: MOCK_TEMPLATE_USE.id,
-        title: mockUntitledTitle(MOCK_TEMPLATE_TYPE),
+        title: mockUntitledTitle(MOCK_LANDING_TEMPLATE_TYPE),
         section: undefined,
       },
     ]);

@@ -124,3 +124,5 @@ export const CONTENT_EDITOR_LOG = {
   POST_SUMMARY_WRITE_SKIPPED: 'content_editor.post_summary_write_skipped',
   CREATE_TRANSLATION_FAILED: 'content_editor.create_translation_failed',
 } as const;
+
+export const NO_IDS: ReadonlySet<string> = new Set();

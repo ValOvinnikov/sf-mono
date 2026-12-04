@@ -1,7 +1,6 @@
 import 'server-only';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import { MODULE_SECTION_TYPES } from '@platform/constants/content-section-editors';
 import { listModuleUses } from '@platform/server/content-editor/load-module-section-uses';
 import {
   MODULE_PLACE_TITLE_PATHS,
@@ -29,8 +28,6 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { getLocale, getTranslations } from 'next-intl/server';
 
-const MODULE_TYPES = CONTENT_SECTION_EDITORS[CONTENT_SECTION.MODULES].types;
-
 type TModuleListScope = {
   listPath: string;
   query: TModuleListQuery;
@@ -46,7 +43,7 @@ export const loadModuleList = async (
   const [documentRows, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
-      contentTitlePathsByType(MODULE_TYPES),
+      contentTitlePathsByType(MODULE_SECTION_TYPES),
       undefined,
       contentLanguages,
     ),

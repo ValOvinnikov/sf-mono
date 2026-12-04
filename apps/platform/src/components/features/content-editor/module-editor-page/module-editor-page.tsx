@@ -3,12 +3,13 @@ import {
   type TContentEditorViewProps,
 } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
 import { ModuleEditorView } from '@platform/components/features/content-editor/module-editor-view';
-import { ModuleUsedOnCard } from '@platform/components/features/content-editor/module-editor-view/components/module-used-on-card/module-used-on-card';
 import { publishModuleAction } from '@platform/server/content/publish-module-action';
 import { loadModuleEditor } from '@platform/server/content-editor/load-module-editor';
 import { contentSectionPathOf } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
+
+import { ModuleUsedOnCard } from './components/module-used-on-card/module-used-on-card';
 
 type TModuleEditorPageProps = {
   tenant: TPlatformTenant;

@@ -1,9 +1,6 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import {
-  OWNER_ONLY_SECTION,
-  OWNER_ONLY_SECTION_TYPES,
-} from '@platform/constants/content-permissions';
 import { mockModuleUses } from '@platform/testing/content-editor/module-row-fixtures';
+import { MOCK_LANDING_TEMPLATE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-fixtures';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -14,10 +11,10 @@ import { ModuleUsedOnCard } from './module-used-on-card';
 
 const t = makeEnTranslator('moduleEditor');
 const tList = makeEnTranslator('moduleList');
-const [MOCK_TEMPLATE_TYPE = ''] =
-  OWNER_ONLY_SECTION_TYPES[OWNER_ONLY_SECTION.TEMPLATES];
 const MOCK_PAGE = mockSharedChangePage();
-const MOCK_TEMPLATE = mockSharedChangePage({ type: MOCK_TEMPLATE_TYPE });
+const MOCK_TEMPLATE = mockSharedChangePage({
+  type: MOCK_LANDING_TEMPLATE_TYPE,
+});
 
 const setup = customRenderAsync(ModuleUsedOnCard, {
   uses: mockModuleUses(),

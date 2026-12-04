@@ -44,14 +44,26 @@ export const parseContentListQuery = ({
   page: parsePage(firstSearchParam(page)),
 });
 
-export const contentListHref = (
+export type TListFilterParam = { param: string; all: string };
+
+export type TListLocation = {
+  search: string;
+  page?: number;
+  language?: TLocaleBcp47Tag;
+};
+
+export const contentStatusFilter: TListFilterParam = {
+  param: CONTENT_LIST_SEARCH_PARAM.STATUS,
+  all: CONTENT_LIST_STATUS.ALL,
+};
+
+export const listHref = (
   listPath: string,
-  { status, search, page, language }: TContentListQuery,
+  { param, all }: TListFilterParam,
+  { filter, search, page = 1, language }: TListLocation & { filter: string },
 ): string => {
   const params = new URLSearchParams();
-  if (status !== CONTENT_LIST_STATUS.ALL) {
-    params.set(CONTENT_LIST_SEARCH_PARAM.STATUS, status);
-  }
+  if (filter !== all) params.set(param, filter);
   if (search) params.set(CONTENT_LIST_SEARCH_PARAM.SEARCH, search);
   if (page > 1) params.set(CONTENT_LIST_SEARCH_PARAM.PAGE, String(page));
   if (language) params.set(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE, language);
@@ -59,3 +71,9 @@ export const contentListHref = (
 
   return query ? `${listPath}?${query}` : listPath;
 };
+
+export const contentListHref = (
+  listPath: string,
+  { status, ...location }: TContentListQuery,
+): string =>
+  listHref(listPath, contentStatusFilter, { filter: status, ...location });

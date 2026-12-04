@@ -1,5 +1,8 @@
 import { MODULE_USAGE } from '@platform/constants/module-list';
-import { mockModuleListQuery } from '@platform/testing/content-editor/module-list-fixtures';
+import {
+  MOCK_MODULE_TITLE,
+  mockModuleListQuery,
+} from '@platform/testing/content-editor/module-list-fixtures';
 import {
   mockModuleListRow,
   mockModuleUses,
@@ -15,15 +18,14 @@ import { LOCALE_ISO_CODES, MODULE_KIND } from '@shinefold/config/constants';
 
 import { moduleUsage, toModuleListPage } from './module-list-page';
 
-vi.mock('@shinefold/db', () => ({ queries: {} }));
+vi.mock('@shinefold/db');
 
-const MOCK_SEARCHED_TITLE = 'Spring offer';
 const MOCK_SEVERAL_ROW = mockModuleListRow({
   type: MOCK_HERO_MODULE_TYPE,
   uses: mockModuleUses({ pages: mockUsePages(2) }),
 });
 const MOCK_ONE_ROW = mockModuleListRow({
-  title: MOCK_SEARCHED_TITLE,
+  title: MOCK_MODULE_TITLE,
   uses: mockModuleUses({ pages: mockUsePages(1) }),
 });
 const MOCK_UNUSED_ROW = mockModuleListRow({ type: MOCK_CTA_MODULE_TYPE });
@@ -38,20 +40,21 @@ const listPage = (query = mockModuleListQuery()) =>
   toModuleListPage(MOCK_ROWS, query, MOCK_SCOPE);
 
 describe(moduleUsage, () => {
-  it('reads a module placed on two pages as several', () => {
-    expect(moduleUsage(mockModuleUses({ pages: mockUsePages(2) }))).toBe(
+  it.each([
+    ['two pages', { pages: mockUsePages(2) }, MODULE_USAGE.SEVERAL],
+    [
+      'two templates',
+      { templates: [mockSharedChangePage(), mockSharedChangePage()] },
       MODULE_USAGE.SEVERAL,
-    );
-  });
-
-  it('reads a module only on a template as one', () => {
-    expect(
-      moduleUsage(mockModuleUses({ templates: [mockSharedChangePage()] })),
-    ).toBe(MODULE_USAGE.ONE);
-  });
-
-  it('reads a module on no page as not used', () => {
-    expect(moduleUsage(mockModuleUses())).toBe(MODULE_USAGE.NONE);
+    ],
+    [
+      'only a template',
+      { templates: [mockSharedChangePage()] },
+      MODULE_USAGE.ONE,
+    ],
+    ['no page', {}, MODULE_USAGE.NONE],
+  ])('reads a module on %s', (_place, uses, usage) => {
+    expect(moduleUsage(mockModuleUses(uses))).toBe(usage);
   });
 });
 
@@ -85,7 +88,7 @@ describe(toModuleListPage, () => {
   });
 
   it('counts only the searched modules while keeping the section total', () => {
-    const page = listPage(mockModuleListQuery({ search: MOCK_SEARCHED_TITLE }));
+    const page = listPage(mockModuleListQuery({ search: MOCK_MODULE_TITLE }));
 
     expect(page.counts[MODULE_USAGE.ALL]).toBe(1);
     expect(page.counts[MODULE_USAGE.ONE]).toBe(1);
