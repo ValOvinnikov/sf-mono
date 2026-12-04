@@ -3567,7 +3567,8 @@
       "NOT_FOUND": "It’s no longer here. Reload the page.",
       "ARCHIVED": "This site is archived, so nothing can be added.",
       "PERMANENT": "It’s always on your site, so it can’t be copied or added.",
-      "OWNER_ONLY": "Only the site owner can do this."
+      "OWNER_ONLY": "Only the site owner can do this.",
+      "AT_CEILING": "This site holds as many pages and posts as it can. Delete some to make room, or contact support."
     },
     "kinds": {
       "block_faq": "FAQ entry",

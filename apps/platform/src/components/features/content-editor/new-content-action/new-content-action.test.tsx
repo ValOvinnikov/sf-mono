@@ -7,6 +7,7 @@ import {
   mockAuthorPrompt,
 } from '@platform/testing/content-editor/author-fixtures';
 import {
+  MOCK_CONTENT_AT_CEILING_RESULT,
   MOCK_CONTENT_NOT_FOUND_RESULT,
   MOCK_NEW_DOCUMENT_ID,
   MOCK_POSTS_LIST_TARGET,
@@ -81,6 +82,20 @@ describe(`<${NewContentAction.name}/>`, () => {
       POST_PAGE_TYPE,
       { language: undefined },
     );
+  });
+
+  it('says the site holds as many pages and posts as it can, and opens nothing', async () => {
+    vi.mocked(createContentDocumentAction).mockResolvedValueOnce(
+      MOCK_CONTENT_AT_CEILING_RESULT,
+    );
+    setup({ authorPrompt: undefined });
+    const newPost = screen.getByRole('button', { name: NEW_POST });
+
+    await user.click(newPost);
+    const toast = await screen.findByText(t('refusal.AT_CEILING'));
+
+    expect(toast).toBeVisible();
+    expect(push).not.toHaveBeenCalled();
   });
 
   it('offers Guide after Page and opens the new guide', async () => {

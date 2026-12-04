@@ -324,6 +324,24 @@ rest of epic #8390.
 - The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
   with the worker's sweep below.
 
+### The content ceiling
+
+- A site holds at most `CONTENT_CEILING` (`@shinefold/config`) pages and
+  posts, live or draft, outside the trash, on every plan; the number is never
+  shown. New page, New post, Duplicate, "Keep mine as a copy" and "Create
+  {language} version" count them (`isAtContentCeiling`,
+  `server/content/is-at-content-ceiling.ts`, over the db
+  `countPagesAndPosts`) and, at or past the ceiling, refuse with `REFUSED`
+  `AT_CEILING` for every role, writing nothing. The toast is
+  `contentList.refusal.AT_CEILING`: "This site holds as many pages and posts
+  as it can. Delete some to make room, or contact support." Moving a page or
+  post to the trash makes room again.
+- Only a page or post type is counted; a topic, module, link or any other type
+  is never refused. Adding sub-pages and creating a guide are not checked.
+- The count and the write are separate statements, so two creates at once can
+  pass the ceiling by one: it is a soft ceiling. One count query runs per
+  create of a page or post.
+
 ### A document in use
 
 Delete and Unpublish are refused, before anything is written, while another

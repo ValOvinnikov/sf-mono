@@ -1,4 +1,5 @@
 import { TRANSLATION_STATE } from '@platform/constants/content-language';
+import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { useContentLanguage } from '@platform/context/content-language-provider';
 import { useToast } from '@platform/context/toast-provider';
 import { usePathname, useRouter } from '@platform/i18n/navigation';
@@ -9,6 +10,7 @@ import {
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
 import { navigateTo } from '@platform/utils/navigate-to/navigate-to';
+import { REFUSAL_KEYS } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
@@ -22,6 +24,7 @@ export const useCreateTranslation = (
 ) => {
   const t = useTranslations('contentLanguage');
   const tLanguage = useTranslations('languageNames');
+  const tList = useTranslations('contentList');
   const toast = useToast();
   const router = useRouter();
   const pathname = usePathname();
@@ -60,6 +63,16 @@ export const useCreateTranslation = (
         result.reason === TRANSLATION_STATE.IN_TRASH
       ) {
         router.refresh();
+        return;
+      }
+
+      if (
+        isOutcomeRefused(result) &&
+        result.reason === CONTENT_DOCUMENT_REFUSAL.AT_CEILING
+      ) {
+        toast.error({
+          message: tList(REFUSAL_KEYS[CONTENT_DOCUMENT_REFUSAL.AT_CEILING]),
+        });
         return;
       }
 
