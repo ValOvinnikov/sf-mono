@@ -9,12 +9,18 @@ import {
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import { loadPageTranslations } from '@platform/server/content/load-page-translations';
-import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
+import {
+  offeredContentLanguages,
+  resolveContentLanguageState,
+} from '@platform/server/content/resolve-content-language-state';
 import { loadContentTitle } from '@platform/server/content-editor/load-content-title';
 import { loadGuide } from '@platform/server/content-editor/load-guide';
 import { loadGuidePage } from '@platform/server/content-editor/load-guide-page';
 import { loadSiteColorMode } from '@platform/server/content-editor/load-site-color-mode';
-import type { TContentLanguageSearchParams } from '@platform/utils/content-language-param/content-language-param';
+import {
+  requestedContentLanguage,
+  type TContentLanguageSearchParams,
+} from '@platform/utils/content-language-param/content-language-param';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
 import { firstSearchParam } from '@platform/utils/list-search-param/list-search-param';
 import { isLocaleIsoCode } from '@shinefold/config/constants';
@@ -36,12 +42,16 @@ export const GuideBuilderPage = async ({
 }: TGuideBuilderPageProps) => {
   const { tenant } = context;
   const { id: tenantId, locale, additionalLocales, isArchived } = tenant;
-  const { current, ...languages } = resolveContentLanguageState(
-    context,
-    search.language,
-  );
   const [guide, siteColorMode] = await Promise.all([
-    loadGuide(tenant, guideId, pagesPath, current),
+    loadGuide(
+      tenant,
+      guideId,
+      pagesPath,
+      requestedContentLanguage(
+        search.language,
+        offeredContentLanguages(tenant).offered,
+      ),
+    ),
     loadSiteColorMode(tenantId),
   ]);
 
@@ -57,12 +67,12 @@ export const GuideBuilderPage = async ({
     language,
   });
   const languageState = {
-    ...languages,
-    current,
+    ...resolveContentLanguageState(context, search.language, guideLanguage),
     versionStates: translations?.states,
   };
+  const { current, offered } = languageState;
 
-  if (guideLanguage !== current && languages.offered.includes(guideLanguage)) {
+  if (guideLanguage !== current && offered.includes(guideLanguage)) {
     return (
       <ContentLanguageProvider value={languageState}>
         <TranslationMissing

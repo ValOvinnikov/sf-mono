@@ -16,6 +16,7 @@ import {
 } from '@platform/constants/content-language';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguage } from '@platform/context/content-language-provider';
+import { chosenContentLanguageTag } from '@platform/utils/content-language-param/content-language-param';
 import { ICONS, SIZE } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import {
@@ -90,7 +91,7 @@ export const LanguageSwitcher = ({ descriptions }: TLanguageSwitcherProps) => {
               <Menu.RadioGroup
                 value={current}
                 onValueChange={(language: TLocaleIsoCode) =>
-                  choose(language, defaultLanguage)
+                  choose(chosenContentLanguageTag(state, language))
                 }
               >
                 {offered.map((language) => (

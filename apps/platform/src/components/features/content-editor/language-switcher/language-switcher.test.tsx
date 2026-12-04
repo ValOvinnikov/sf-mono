@@ -1,5 +1,8 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { TRANSLATION_STATE } from '@platform/constants/content-language';
+import {
+  CONTENT_LANGUAGE_SEARCH_PARAM,
+  TRANSLATION_STATE,
+} from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { usePathname } from '@platform/i18n/navigation';
 import {
@@ -19,7 +22,10 @@ import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { mockSearchParams } from '@platform/testing/search-params';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import {
+  LOCALE_BCP47_TAGS,
+  LOCALE_ISO_CODES,
+} from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { LanguageSwitcher } from './language-switcher';
@@ -121,18 +127,38 @@ describe(`<${LanguageSwitcher.name}/>`, () => {
     expect(french).toHaveAccessibleDescription(contentLanguage.inTrash);
   });
 
-  it('removes the parameter when the default language is chosen', async () => {
-    mockSearchParams(DUTCH_QUERY);
-    renderInContentLanguage(
-      <LanguageSwitcher />,
-      mockContentLanguageState({ current: NL }),
-    );
-    await openMenu(DUTCH_SWITCHER);
+  describe('on a Dutch address', () => {
+    beforeEach(() => {
+      mockSearchParams(DUTCH_QUERY);
+    });
 
-    const english = getItem(languageNames.EN);
-    await user.click(english);
+    it('removes the parameter when the default language is chosen', async () => {
+      renderInContentLanguage(
+        <LanguageSwitcher />,
+        mockContentLanguageState({ current: NL }),
+      );
+      await openMenu(DUTCH_SWITCHER);
 
-    expect(router.replace).toHaveBeenCalledExactlyOnceWith(LIST_PATH);
+      const english = getItem(languageNames.EN);
+      await user.click(english);
+
+      expect(router.replace).toHaveBeenCalledExactlyOnceWith(LIST_PATH);
+    });
+
+    it('names the default language when chosen on a page in another language', async () => {
+      renderInContentLanguage(
+        <LanguageSwitcher />,
+        mockContentLanguageState({ current: NL, pageLanguage: NL }),
+      );
+      await openMenu(DUTCH_SWITCHER);
+
+      const english = getItem(languageNames.EN);
+      await user.click(english);
+
+      expect(router.replace).toHaveBeenCalledExactlyOnceWith(
+        `${LIST_PATH}?${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.EN}`,
+      );
+    });
   });
 
   describe('in the default language', () => {

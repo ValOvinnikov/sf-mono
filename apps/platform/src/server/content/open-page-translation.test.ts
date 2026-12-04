@@ -5,6 +5,8 @@ import {
 } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { MOCK_COPY_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
+import { MOCK_PAGE_TREE_PATH } from '@platform/testing/content-editor/page-tree-fixtures';
+import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { redirect } from 'next/navigation';
@@ -13,10 +15,9 @@ import type { TPageTranslations } from './load-page-translations';
 import { openPageTranslation } from './open-page-translation';
 
 const { EN, NL, FR } = LOCALE_ISO_CODES;
-const MOCK_EDITOR_PATH = '/dashboard/content/pages';
-const editorHref = (id: string) => `${MOCK_EDITOR_PATH}/${id}`;
+const editorHref = (id: string) => contentDocumentHref(MOCK_PAGE_TREE_PATH, id);
 
-const ENGLISH_PAGE: TPageTranslations = {
+const MOCK_ENGLISH_PAGE: TPageTranslations = {
   language: EN,
   versionIds: { [EN]: MOCK_CONTENT_DOCUMENT_ID, [NL]: MOCK_COPY_DOCUMENT_ID },
   states: { [FR]: TRANSLATION_STATE.IN_TRASH },
@@ -25,7 +26,7 @@ const ENGLISH_PAGE: TPageTranslations = {
 describe(openPageTranslation, () => {
   it('opens the page itself in its own language', () => {
     const state = openPageTranslation(
-      ENGLISH_PAGE,
+      MOCK_ENGLISH_PAGE,
       mockContentLanguageState(),
       editorHref,
     );
@@ -37,7 +38,7 @@ describe(openPageTranslation, () => {
   it("goes to the chosen language's version, keeping the language", () => {
     const open = () =>
       openPageTranslation(
-        ENGLISH_PAGE,
+        MOCK_ENGLISH_PAGE,
         mockContentLanguageState({ current: NL }),
         editorHref,
       );
@@ -48,10 +49,10 @@ describe(openPageTranslation, () => {
     );
   });
 
-  it('returns to the default version without a language', () => {
+  it('returns to the default version when the default is named', () => {
     const open = () =>
       openPageTranslation(
-        { ...ENGLISH_PAGE, language: NL },
+        { ...MOCK_ENGLISH_PAGE, language: NL },
         mockContentLanguageState(),
         editorHref,
       );
@@ -64,7 +65,7 @@ describe(openPageTranslation, () => {
 
   it('says why a language has no version to open', () => {
     const state = openPageTranslation(
-      ENGLISH_PAGE,
+      MOCK_ENGLISH_PAGE,
       mockContentLanguageState({ offered: [EN, NL, FR], current: FR }),
       editorHref,
     );

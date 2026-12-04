@@ -127,11 +127,14 @@ rest of epic #8390.
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
 - An editor of a page that exists once per language (`TRANSLATED_PAGES`)
-  shows the page in its own language. When the address names another language
-  — `?language=`, or none, meaning the default — it redirects to that
-  language's version (found by type and language for Home, the indexes and the
-  cookie statement, and through the translation group otherwise), carrying the
-  parameter, or shows the no-version state in place of the form. The switcher
+  shows the page in its own language when the address carries no
+  `?language=`, so a link that names none (Duplicate, "Used on", the in-use
+  dialog) opens the page it points at. Only a `?language=` naming another
+  language redirects to that language's version (found by type and language
+  for Home, the indexes and the cookie statement, and through the translation
+  group otherwise), carrying the parameter, or shows the no-version state in
+  place of the form. There the switcher always writes `?language=`, the
+  default included, and its Back link keeps the page's language. It
   describes each language with no version "Not translated yet" and each whose
   version is in the trash "In the trash".
 - The no-version state (`translation-missing/`) keeps the page header with the
@@ -399,8 +402,9 @@ page's own language).
   preview pane on that page's draft, with "Edit page" opening its editor.
   Below `md` the Sidebar card sits above it.
 - The header carries the language switcher, and a kept language shows the
-  not-live warning under it. The screen shows the guide's version in the
-  chosen language, found through its translation group, and its sidebar lists
+  not-live warning under it. With no `?language=` the screen shows the
+  opened guide in its own language; one naming another language shows the
+  guide's version in it, found through its translation group, and its sidebar lists
   that language's pages; a guide with no version in that language shows the
   no-version state, whose "Create {language} version" creates the guide's
   version. "Edit page" and the editor's "Open guide" keep `?language=`.

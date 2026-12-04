@@ -1,9 +1,7 @@
 import { usePathname, useRouter } from '@platform/i18n/navigation';
-import {
-  contentLanguageTag,
-  withContentLanguageParam,
-} from '@platform/utils/content-language-param/content-language-param';
-import type { TLocaleIsoCode } from '@shinefold/config/constants';
+import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
+import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
 
@@ -13,20 +11,12 @@ export const useLanguageSwitch = () => {
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
-  const choose = (
-    language: TLocaleIsoCode,
-    defaultLanguage: TLocaleIsoCode,
-  ) => {
+  const choose = (tag: TMaybeUndefined<TLocaleBcp47Tag>) => {
     const query = searchParams.toString();
     const href = query ? `${pathname}?${query}` : pathname;
 
     startTransition(() => {
-      router.replace(
-        withContentLanguageParam(
-          href,
-          contentLanguageTag({ current: language, defaultLanguage }),
-        ),
-      );
+      router.replace(withContentLanguageParam(href, tag));
     });
   };
 

@@ -4,26 +4,42 @@ import type { TContentLanguageState } from '@platform/context/content-language-p
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import {
   contentLanguageTag,
-  readContentLanguageParam,
+  requestedContentLanguage,
 } from '@platform/utils/content-language-param/content-language-param';
-import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
+import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type {
+  TLocaleBcp47Tag,
+  TLocaleIsoCode,
+} from '@shinefold/config/constants';
 import type { TMaybeUndefined, TSearchParam } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+
+export const offeredContentLanguages = ({
+  locale,
+  additionalLocales,
+}: TPlatformTenant) => ({
+  defaultLanguage: locale,
+  offered: [locale, ...additionalLocales],
+});
 
 export const resolveContentLanguageState = (
   { tenant, viewer }: Pick<TTenantMembershipContext, 'tenant' | 'viewer'>,
   language: TSearchParam,
+  pageLanguage?: TLocaleIsoCode,
 ): TContentLanguageState => {
   const languages = {
-    defaultLanguage: tenant.locale,
-    offered: [tenant.locale, ...tenant.additionalLocales],
+    ...offeredContentLanguages(tenant),
     live: queries.tenants.selectLiveLocalesWithin(tenant, tenant.entitlements),
   };
 
   return {
     ...languages,
-    current: readContentLanguageParam(language, languages),
+    current:
+      requestedContentLanguage(language, languages.offered) ??
+      pageLanguage ??
+      languages.defaultLanguage,
     canUpgrade: viewer.isOwner,
+    pageLanguage,
   };
 };
 

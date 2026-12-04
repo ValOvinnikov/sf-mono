@@ -14,6 +14,7 @@ import { createContext, useContext } from 'react';
 export type TContentLanguageState = TContentLanguages & {
   current: TLocaleIsoCode;
   canUpgrade: boolean;
+  pageLanguage?: TLocaleIsoCode;
   versionStates?: Partial<Record<TLocaleIsoCode, TTranslationState>>;
 };
 

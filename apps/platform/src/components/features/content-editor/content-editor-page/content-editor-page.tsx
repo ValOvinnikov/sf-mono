@@ -76,7 +76,11 @@ export const ContentEditorPage = async ({
     isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const languageState = {
-    ...resolveContentLanguageState(membership, language),
+    ...resolveContentLanguageState(
+      membership,
+      language,
+      translations?.language,
+    ),
     versionStates: translations?.states,
   };
   const languageTag = contentLanguageTag(languageState);

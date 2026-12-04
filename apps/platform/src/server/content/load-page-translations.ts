@@ -17,6 +17,8 @@ import type {
 } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 
+import { offeredContentLanguages } from './resolve-content-language-state';
+
 export type TPageTranslations = {
   language: TLocaleIsoCode;
   versionIds: Partial<Record<TLocaleIsoCode, string>>;
@@ -32,7 +34,7 @@ export const loadPageTranslations = async (
 ): Promise<TMaybeUndefined<TPageTranslations>> => {
   if (!isTranslatedPageType(type)) return undefined;
 
-  const { locale, additionalLocales } = tenant;
+  const { locale } = tenant;
   const ownLanguage = contentRowLanguage(language, locale);
   const translations =
     await queries.contentDocuments.listContentDocumentTranslations(
@@ -59,7 +61,7 @@ export const loadPageTranslations = async (
       ? TRANSLATION_STATE.BEING_ADDED
       : TRANSLATION_STATE.MISSING;
   const states: TPageTranslations['states'] = {};
-  for (const offered of [locale, ...additionalLocales]) {
+  for (const offered of offeredContentLanguages(tenant).offered) {
     if (versionIds[offered]) continue;
     states[offered] = trashed.has(offered)
       ? TRANSLATION_STATE.IN_TRASH

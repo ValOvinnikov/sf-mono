@@ -12,6 +12,7 @@ import {
 } from '@shinefold/config/constants';
 
 import {
+  chosenContentLanguageTag,
   contentLanguageTag,
   knownContentLanguageTag,
   readContentLanguageParam,
@@ -61,6 +62,17 @@ describe(contentLanguageTag, () => {
     ['another language’s tag', NL, LOCALE_BCP47_TAGS.NL],
   ])('writes %s', (_case, current, expected) => {
     expect(contentLanguageTag({ current, defaultLanguage: EN })).toBe(expected);
+  });
+});
+
+describe(chosenContentLanguageTag, () => {
+  it.each([
+    ['no tag for the default language on a list', undefined, undefined],
+    ['the default language’s tag on a page', NL, LOCALE_BCP47_TAGS.EN],
+  ])('writes %s', (_case, pageLanguage, expected) => {
+    expect(
+      chosenContentLanguageTag({ defaultLanguage: EN, pageLanguage }, EN),
+    ).toBe(expected);
   });
 });
 

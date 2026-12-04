@@ -1,5 +1,6 @@
 import { TRANSLATION_STATE } from '@platform/constants/content-language';
 import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
+import { mockPageTranslation } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
@@ -9,7 +10,6 @@ import { mockLandingPageDocument } from '@platform/testing/content-editor/page-e
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
-import type { TContentDocumentTranslation } from '@shinefold/db/queries/content-documents/list-content-document-translations';
 
 import { loadPageTranslations } from './load-page-translations';
 
@@ -20,25 +20,17 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const { EN, NL, FR } = LOCALE_ISO_CODES;
-const TENANT = mockReadyTenant({ additionalLocales: [NL, FR] });
+const MOCK_TENANT = mockReadyTenant({ additionalLocales: [NL, FR] });
 const listTranslations = vi.mocked(
   queries.contentDocuments.listContentDocumentTranslations,
 );
 
-const mockTranslation = (
-  overrides: Partial<TContentDocumentTranslation>,
-): TContentDocumentTranslation => ({
-  id: MOCK_CONTENT_DOCUMENT_ID,
-  language: EN,
-  hasDraft: true,
-  hasPublished: true,
-  isInTrash: false,
-  ...overrides,
-});
-
 describe(loadPageTranslations, () => {
   it('reads nothing for a document that is not a page per language', async () => {
-    const translations = await loadPageTranslations(TENANT, mockLinkDocument());
+    const translations = await loadPageTranslations(
+      MOCK_TENANT,
+      mockLinkDocument(),
+    );
 
     expect(translations).toBeUndefined();
     expect(listTranslations).not.toHaveBeenCalled();
@@ -46,12 +38,12 @@ describe(loadPageTranslations, () => {
 
   it('maps each language to its version, and marks the missing and trashed ones', async () => {
     listTranslations.mockResolvedValueOnce([
-      mockTranslation({}),
-      mockTranslation({ id: MOCK_COPY_DOCUMENT_ID, language: NL }),
+      mockPageTranslation({ id: MOCK_CONTENT_DOCUMENT_ID }),
+      mockPageTranslation({ id: MOCK_COPY_DOCUMENT_ID, language: NL }),
     ]);
 
     const translations = await loadPageTranslations(
-      TENANT,
+      MOCK_TENANT,
       mockLandingPageDocument(),
     );
 
@@ -67,7 +59,7 @@ describe(loadPageTranslations, () => {
 
   it('marks a version in the trash as in the trash, not as missing', async () => {
     listTranslations.mockResolvedValueOnce([
-      mockTranslation({
+      mockPageTranslation({
         id: MOCK_COPY_DOCUMENT_ID,
         language: NL,
         isInTrash: true,
@@ -75,7 +67,7 @@ describe(loadPageTranslations, () => {
     ]);
 
     const translations = await loadPageTranslations(
-      TENANT,
+      MOCK_TENANT,
       mockLandingPageDocument(),
     );
 
@@ -84,10 +76,10 @@ describe(loadPageTranslations, () => {
   });
 
   it('says a missing cookie statement is being added', async () => {
-    listTranslations.mockResolvedValueOnce([mockTranslation({})]);
+    listTranslations.mockResolvedValueOnce([mockPageTranslation()]);
 
     const translations = await loadPageTranslations(
-      TENANT,
+      MOCK_TENANT,
       mockLandingPageDocument({ _type: LOCKED_PAGE_TYPE }),
     );
 

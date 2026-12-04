@@ -4,7 +4,9 @@ import {
 } from '@platform/constants/content-editor';
 import { TRANSLATION_STATE } from '@platform/constants/content-language';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
+import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { mockPageTranslation } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   mockLinkDocument,
@@ -49,16 +51,16 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const { NL, FR } = LOCALE_ISO_CODES;
-const TENANT = mockReadyTenant({ additionalLocales: [NL] });
-const CONTEXT = mockEditorMembershipContext(TENANT);
+const MOCK_TENANT = mockReadyTenant({ additionalLocales: [NL] });
+const MOCK_CONTEXT = mockEditorMembershipContext(MOCK_TENANT);
 const {
   getContentDocument,
   createContentDocumentTranslation: createTranslation,
 } = vi.mocked(queries.contentDocuments);
-const SOURCE = mockLandingPageDocument({
+const MOCK_SOURCE = mockLandingPageDocument({
   [TEMPLATE_FIELD]: mockReference(MOCK_CONTENT_DOCUMENT_ID),
 });
-const ERROR = new Error(CONTENT_EDITOR_LOG.CREATE_TRANSLATION_FAILED);
+const MOCK_ERROR = new Error(CONTENT_EDITOR_LOG.CREATE_TRANSLATION_FAILED);
 
 const arrangeSource = (document: TContentDocument) => {
   getContentDocument.mockResolvedValueOnce(
@@ -79,32 +81,32 @@ describe(createTranslationAction, () => {
     vi.spyOn(crypto, 'randomUUID').mockReturnValue(
       MOCK_COPY_DOCUMENT_ID as ReturnType<typeof crypto.randomUUID>,
     );
-    vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     createTranslation.mockResolvedValue(okResult({ revision: 1 }));
   });
 
   describe('with a page to copy', () => {
     beforeEach(() => {
-      arrangeSource(SOURCE);
+      arrangeSource(MOCK_SOURCE);
     });
 
     it('copies the content into the chosen language, minus uncopied fields', async () => {
       const result = await translate();
 
       expect(getContentDocument).toHaveBeenCalledExactlyOnceWith(
-        TENANT.id,
+        MOCK_TENANT.id,
         MOCK_CONTENT_DOCUMENT_ID,
         CONTENT_COPY.DRAFT,
       );
       expect(createTranslation).toHaveBeenCalledExactlyOnceWith(
-        TENANT.id,
+        MOCK_TENANT.id,
         MOCK_CONTENT_DOCUMENT_ID,
         {
-          ...omit(SOURCE, [TEMPLATE_FIELD]),
+          ...omit(MOCK_SOURCE, [TEMPLATE_FIELD]),
           _id: MOCK_COPY_DOCUMENT_ID,
           language: NL,
         },
-        CONTEXT.membership.userId,
+        MOCK_CONTEXT.membership.userId,
       );
       expect(result).toEqual({
         outcome: ACTION_OUTCOME.SUCCESS,
@@ -112,53 +114,42 @@ describe(createTranslationAction, () => {
       });
     });
 
-    it('opens the version someone else created first', async () => {
+    it.each([
+      [
+        'opens the version someone else created first',
+        false,
+        { outcome: ACTION_OUTCOME.SUCCESS, id: MOCK_CONTENT_DOCUMENT_ID },
+      ],
+      [
+        'refuses when that language has a version in the trash',
+        true,
+        { outcome: ACTION_OUTCOME.REFUSED, reason: TRANSLATION_STATE.IN_TRASH },
+      ],
+    ])('%s', async (_case, isInTrash, expected) => {
       createTranslation.mockResolvedValueOnce(
-        errorResult({
-          id: MOCK_CONTENT_DOCUMENT_ID,
-          language: NL,
-          hasDraft: true,
-          hasPublished: false,
-          isInTrash: false,
-        }),
+        errorResult(
+          mockPageTranslation({
+            id: MOCK_CONTENT_DOCUMENT_ID,
+            language: NL,
+            isInTrash,
+          }),
+        ),
       );
 
       const result = await translate();
 
-      expect(result).toEqual({
-        outcome: ACTION_OUTCOME.SUCCESS,
-        id: MOCK_CONTENT_DOCUMENT_ID,
-      });
-    });
-
-    it('refuses when that language has a version in the trash', async () => {
-      createTranslation.mockResolvedValueOnce(
-        errorResult({
-          id: MOCK_CONTENT_DOCUMENT_ID,
-          language: NL,
-          hasDraft: true,
-          hasPublished: false,
-          isInTrash: true,
-        }),
-      );
-
-      const result = await translate();
-
-      expect(result).toEqual({
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: TRANSLATION_STATE.IN_TRASH,
-      });
+      expect(result).toEqual(expected);
     });
 
     it('logs a failed write and reports it', async () => {
-      createTranslation.mockRejectedValueOnce(ERROR);
+      createTranslation.mockRejectedValueOnce(MOCK_ERROR);
 
       const result = await translate();
 
       expect(result).toEqual({ outcome: ACTION_OUTCOME.SERVER_ERROR });
       expect(logger.error).toHaveBeenCalledExactlyOnceWith(
         CONTENT_EDITOR_LOG.CREATE_TRANSLATION_FAILED,
-        expect.objectContaining({ tenantId: TENANT.id, language: NL }),
+        expect.objectContaining({ tenantId: MOCK_TENANT.id, language: NL }),
       );
     });
   });
@@ -180,8 +171,13 @@ describe(createTranslationAction, () => {
   });
 
   it.each([
-    ['a language the site does not offer', SOURCE, FR],
+    ['a language the site does not offer', MOCK_SOURCE, FR],
     ['a document that is not a page per language', mockLinkDocument(), NL],
+    [
+      'the cookie statement, which the site writes itself',
+      mockLandingPageDocument({ _type: LOCKED_PAGE_TYPE }),
+      NL,
+    ],
   ])('refuses %s', async (_case, document, language) => {
     arrangeSource(document);
 
