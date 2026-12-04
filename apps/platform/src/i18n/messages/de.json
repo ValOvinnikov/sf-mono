@@ -3459,6 +3459,15 @@
       }
     },
     "openPreview": "Vorschau öffnen",
+    "inUse": {
+      "title": "„{title}“ ist noch verlinkt",
+      "description": {
+        "DELETE": "Entferne zuerst diese Links und lösche es dann.",
+        "UNPUBLISH": "Entferne zuerst diese Links und hebe dann die Veröffentlichung auf."
+      },
+      "place": "{where} · {field}",
+      "close": "Schließen"
+    },
     "imageField": {
       "choose": "Auswählen",
       "replace": "Ersetzen",
@@ -3517,7 +3526,8 @@
     "startPostFailed": "Der Beitrag konnte nicht angelegt werden. Versuche es erneut.",
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
-      "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden."
+      "ARCHIVED": "Diese Website ist archiviert, daher kann nichts hinzugefügt werden.",
+      "PERMANENT": "Das gehört immer zu deiner Website, daher kann es nicht kopiert oder hinzugefügt werden."
     },
     "kinds": {
       "block_faq": "FAQ-Eintrag",

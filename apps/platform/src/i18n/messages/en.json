@@ -3459,6 +3459,15 @@
       }
     },
     "openPreview": "Open preview",
+    "inUse": {
+      "title": "“{title}” is still linked",
+      "description": {
+        "DELETE": "Remove these links first, then delete it.",
+        "UNPUBLISH": "Remove these links first, then unpublish it."
+      },
+      "place": "{where} · {field}",
+      "close": "Close"
+    },
     "imageField": {
       "choose": "Choose",
       "replace": "Replace",
@@ -3517,7 +3526,8 @@
     "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
-      "ARCHIVED": "This site is archived, so nothing can be added."
+      "ARCHIVED": "This site is archived, so nothing can be added.",
+      "PERMANENT": "It’s always on your site, so it can’t be copied or added."
     },
     "kinds": {
       "block_faq": "FAQ entry",

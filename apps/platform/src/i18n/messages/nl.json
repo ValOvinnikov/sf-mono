@@ -3459,6 +3459,15 @@
       }
     },
     "openPreview": "Voorbeeld openen",
+    "inUse": {
+      "title": "‘{title}’ is nog gelinkt",
+      "description": {
+        "DELETE": "Verwijder eerst deze links en verwijder het daarna.",
+        "UNPUBLISH": "Verwijder eerst deze links en trek daarna de publicatie in."
+      },
+      "place": "{where} · {field}",
+      "close": "Sluiten"
+    },
     "imageField": {
       "choose": "Kiezen",
       "replace": "Vervangen",
@@ -3517,7 +3526,8 @@
     "startPostFailed": "Er kon geen bericht worden gestart. Probeer het opnieuw.",
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
-      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd."
+      "ARCHIVED": "Deze site is gearchiveerd, dus er kan niets worden toegevoegd.",
+      "PERMANENT": "Dit hoort altijd bij je site, dus je kunt het niet kopiëren of toevoegen."
     },
     "kinds": {
       "block_faq": "Veelgestelde vraag",

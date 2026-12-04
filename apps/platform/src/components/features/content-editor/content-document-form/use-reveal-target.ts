@@ -1,24 +1,59 @@
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor';
 import { revealedFieldPath } from '@platform/utils/content-field-reveal/content-field-reveal';
+import { fromContentPathKey } from '@platform/utils/content-path/content-path';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
   findContentType,
   type TContentPath,
 } from '@shinefold/config/content-model';
-import type { TContentDocument } from '@shinefold/config/types';
-import { useState } from 'react';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export type TRevealTarget = { fieldPath: TContentPath };
 
+const revealTargetOf = (
+  document: TContentDocument,
+  path: TContentPath,
+): TMaybeUndefined<TRevealTarget> => {
+  const type = findContentType(document._type);
+  if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) return undefined;
+
+  return { fieldPath: revealedFieldPath(type, document, path) };
+};
+
 export const useRevealTarget = (document: TContentDocument) => {
-  const [revealTarget, setRevealTarget] = useState<TRevealTarget>();
+  const linkedField =
+    useSearchParams()?.get(CONTENT_EDITOR_SEARCH_PARAM.FIELD) ?? undefined;
+  const [handledField, setHandledField] =
+    useState<TMaybeUndefined<string>>(undefined);
+  const [revealTarget, setRevealTarget] =
+    useState<TMaybeUndefined<TRevealTarget>>(undefined);
+
+  if (linkedField !== handledField) {
+    setHandledField(linkedField);
+    if (linkedField) {
+      setRevealTarget(
+        revealTargetOf(document, fromContentPathKey(linkedField)),
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (!linkedField) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete(CONTENT_EDITOR_SEARCH_PARAM.FIELD);
+    window.history.replaceState(null, '', url);
+  }, [linkedField]);
 
   return {
     revealTarget,
     revealField: (path: TContentPath) => {
-      const type = findContentType(document._type);
-      if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) return;
-
-      setRevealTarget({ fieldPath: revealedFieldPath(type, document, path) });
+      const target = revealTargetOf(document, path);
+      if (target) setRevealTarget(target);
     },
     endReveal: () => setRevealTarget(undefined),
   };

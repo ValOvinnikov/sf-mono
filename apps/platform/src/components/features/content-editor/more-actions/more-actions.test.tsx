@@ -4,6 +4,7 @@ import {
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
 import messages from '@platform/i18n/messages/en.json';
+import { mockDocumentInUseRefusal } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   LINK_TITLE_FIELD_NAME,
   mockChangedElsewhere,
@@ -36,6 +37,7 @@ vi.mock('@platform/i18n/base-navigation');
 const { UNPUBLISH, DISCARD, CANCEL_SCHEDULE } = messages.contentEditor.revert;
 const tRevert = makeEnTranslator('contentEditor.revert');
 const STATUS = messages.contentEditor.status;
+const tInUse = makeEnTranslator('contentEditor.inUse');
 const MORE_ACTIONS_NAME = { name: messages.contentTrash.moreActions };
 const UNPUBLISH_NAME = { name: UNPUBLISH.action };
 const DISCARD_NAME = { name: DISCARD.action };
@@ -89,6 +91,14 @@ describe(`<${MoreActions.name}/>`, () => {
     const dialog = await choose(itemName);
     const confirmButton = within(dialog).getByRole('button', itemName);
     await user.click(confirmButton);
+  };
+
+  const unpublishWith = async (
+    result: Awaited<ReturnType<typeof unpublish>>,
+  ) => {
+    unpublish.mockResolvedValueOnce(result);
+    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+    await confirm(UNPUBLISH_NAME);
   };
 
   beforeEach(() => {
@@ -199,10 +209,7 @@ describe(`<${MoreActions.name}/>`, () => {
   });
 
   it('opens the changed elsewhere dialog when someone saved first', async () => {
-    unpublish.mockResolvedValueOnce(mockChangedElsewhere());
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
-
-    await confirm(UNPUBLISH_NAME);
+    await unpublishWith(mockChangedElsewhere());
     const notice = await screen.findByText(
       messages.contentEditor.changedElsewhere.description,
     );
@@ -210,11 +217,22 @@ describe(`<${MoreActions.name}/>`, () => {
     expect(notice).toBeVisible();
   });
 
-  it('says it couldn’t unpublish when the request fails', async () => {
-    unpublish.mockResolvedValueOnce({ outcome: ACTION_OUTCOME.SERVER_ERROR });
-    setup(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+  it('lists where a published document still links to it and keeps it published', async () => {
+    await unpublishWith(mockDocumentInUseRefusal());
+    const stillLinked = await screen.findByRole('alertdialog', {
+      name: tInUse('title', { title: MOCK_LINK_TITLE }),
+    });
 
-    await confirm(UNPUBLISH_NAME);
+    expect(stillLinked).toHaveAccessibleDescription(
+      tInUse('description.UNPUBLISH'),
+    );
+    const failure = screen.queryByText(UNPUBLISH.failed);
+
+    expect(failure).not.toBeInTheDocument();
+  });
+
+  it('says it couldn’t unpublish when the request fails', async () => {
+    await unpublishWith({ outcome: ACTION_OUTCOME.SERVER_ERROR });
     const toast = await screen.findByText(UNPUBLISH.failed);
 
     expect(toast).toBeVisible();

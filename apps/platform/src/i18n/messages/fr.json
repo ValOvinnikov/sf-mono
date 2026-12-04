@@ -3459,6 +3459,15 @@
       }
     },
     "openPreview": "Ouvrir l’aperçu",
+    "inUse": {
+      "title": "« {title} » est encore lié",
+      "description": {
+        "DELETE": "Retirez d’abord ces liens, puis supprimez-le.",
+        "UNPUBLISH": "Retirez d’abord ces liens, puis dépubliez-le."
+      },
+      "place": "{where} · {field}",
+      "close": "Fermer"
+    },
     "imageField": {
       "choose": "Choisir",
       "replace": "Remplacer",
@@ -3517,7 +3526,8 @@
     "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
-      "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté."
+      "ARCHIVED": "Ce site est archivé : rien ne peut être ajouté.",
+      "PERMANENT": "Cet élément fait toujours partie de votre site : il ne peut pas être copié ni ajouté."
     },
     "kinds": {
       "block_faq": "Question fréquente",

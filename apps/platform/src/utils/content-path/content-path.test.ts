@@ -5,6 +5,7 @@ import {
 
 import {
   countMemberSegments,
+  fromContentPathKey,
   startsWithContentPath,
   toContentPathKey,
 } from './content-path';
@@ -38,5 +39,14 @@ describe(toContentPathKey, () => {
 describe(countMemberSegments, () => {
   it('counts only the member steps', () => {
     expect(countMemberSegments(MOCK_PATH)).toBe(1);
+  });
+});
+
+describe(fromContentPathKey, () => {
+  it.each([
+    { case: 'a keyed member', path: MOCK_PATH },
+    { case: 'an unkeyed member', path: ['labels', 0, 'link'] },
+  ])('reads back a path through $case', ({ path }) => {
+    expect(fromContentPathKey(toContentPathKey(path))).toEqual(path);
   });
 });

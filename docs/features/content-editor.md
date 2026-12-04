@@ -197,7 +197,11 @@ rest of epic #8390.
   trash ("Moved to Trash."); from the editor it returns to the list, keeping
   its filters. A permanent type (`isPermanentContentType`: Site details, the
   Home page and other one-per-language pages) offers no Delete, and a
-  read-only editor shows no menu.
+  read-only editor shows no menu. `moveContentDocumentToTrashAction`,
+  `duplicateContentDocumentAction` and `createContentDocumentAction` refuse a
+  permanent type with `REFUSED` `PERMANENT` (`documentTypeRefusal`,
+  `content-document-action-input.ts`), for every role.
+- A document still in use is not deleted: see "A document in use" below.
 - Moving a published document to the trash revalidates the site as a
   `delete`; restoring one revalidates it as a `create`. A draft touches no
   reader.
@@ -230,6 +234,48 @@ rest of epic #8390.
   actions, and the four actions in `server/content/` refuse it.
 - The retention is `CONTENT_TRASH_KEPT_DAYS` in `@shinefold/config`, shared
   with the worker's sweep below.
+
+### A document in use
+
+Delete and Unpublish are refused, before anything is written, while another
+document still links to the one being removed.
+
+- `findDocumentInUse` (`server/content/document-in-use/`) takes the referrers
+  from `listContentDocumentUses` — both copies for a delete, the published copy
+  only for an unpublish; it already leaves out the trash, the document itself
+  and `translation.metadata`. A section (a module, one of the Pages editor's
+  `inPlaceTypes`) is never a place itself: it counts only while its own
+  reference is strong and a live document that holds sections uses it — a page
+  or a post, published for an unpublish — directly or through a page's
+  template; the place is that document, at its sections field or its template.
+  A section on a trashed document, or on none, does not hold the document. The
+  copies are read with `getContentDocuments`, one query per copy for the
+  referrers and one for the documents holding their sections, and
+  `strongReferencePaths` walks their JSON for the reference; a weak reference
+  (`_weak: true`) never counts. Each place carries the
+  referrer's id, type, section, preview title, the field's catalogue key and
+  its path (`revealedFieldPath`, so a link inside rich text names the
+  rich-text field).
+- `moveContentDocumentToTrashAction` and `unpublishContentAction` (through
+  `runContentRevert`'s `inUseAction`) refuse with `REFUSED` `IN_USE` and the
+  places (`documentInUseRefusal`). The check and the write are separate
+  statements; a reference added between them leaves a dangling reference,
+  which the site treats as a missing document.
+- `DocumentInUseDialog` (`content-editor/document-in-use-dialog/`,
+  `AlertDialogShell`) opens on `IN_USE` from the row menu's Delete, More
+  actions' Delete and Unpublish, instead of a toast: "“{title}” is still
+  linked", "Remove these links first, then delete it." (or "…then unpublish
+  it."), a bordered list of places, and "Close". A bottom sheet below `md`.
+  Each place is a `TextLink` "{where} · {field}": `{where}` is the preview
+  title, the type's name for a singleton, or "Untitled {type}"; `{field}` the
+  field's catalogue label. The link opens that document's editor with
+  `?field=<path>` (`contentFieldHref`); `useRevealTarget` reveals the field
+  whenever the parameter appears, the same document included, then drops it
+  from the address so a reload does not reveal it again. Following a link
+  closes the dialog and leaves focus to the reveal; Close or Escape returns
+  focus to the More actions button that opened it. A place whose document has
+  no editor yet (the menu, until Navigation exists) is plain text. Copy is
+  `contentEditor.inUse`.
 
 ## Pages
 
@@ -743,7 +789,8 @@ editor (an archived site, an automatic redirect) shows none.
   it admits through `admitContentRevisionAction` and `findSectionDocument`
   (`admit-content-revision-action.ts`): they re-check the editor, refuse an
   archived site and a document outside the section (`NOT_FOUND`); it also refuses,
-  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`), then call
+  for Unpublish, a permanent type (`ALWAYS_PUBLISHED`) and a document a
+  published copy still links to (`IN_USE`, "A document in use" above), then call
   `unpublishContentDocument` or `discardContentDocumentDraft` at that revision.
   Refusals are `CONTENT_REVERT_REFUSAL` (`constants/content-revert.ts`);
   `CHANGED_ELSEWHERE` carries the last save and opens the "changed elsewhere"
