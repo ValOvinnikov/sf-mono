@@ -12,6 +12,7 @@ export type TContentSectionLinkProps = {
   icon: TRegisteredIconName;
   name: string;
   description: string;
+  countLabel?: string;
 };
 
 export const ContentSectionLink = ({
@@ -19,6 +20,7 @@ export const ContentSectionLink = ({
   icon,
   name,
   description,
+  countLabel,
 }: TContentSectionLinkProps) => {
   const {
     row,
@@ -26,6 +28,7 @@ export const ContentSectionLink = ({
     text,
     name: nameSlot,
     description: descriptionSlot,
+    count,
     chevron,
   } = contentSectionLinkVariants();
 
@@ -38,6 +41,7 @@ export const ContentSectionLink = ({
         <span className={nameSlot()}>{name}</span>
         <span className={descriptionSlot()}>{description}</span>
       </span>
+      {countLabel && <span className={count()}>{countLabel}</span>}
       <Icon name={ICONS.CHEVRON_RIGHT} className={chevron()} />
     </Link>
   );

@@ -3162,6 +3162,7 @@
       "topics": {
         "name": "Topics",
         "description": "Group posts by subject.",
+        "count": "{count, plural, one {# topic} other {# topics}}",
         "newAction": "New topic",
         "empty": "No topics yet.",
         "noMatches": "No topics match “{search}”.",
@@ -3170,6 +3171,7 @@
       "tags": {
         "name": "Tags",
         "description": "Label posts with keywords.",
+        "count": "{count, plural, one {# tag} other {# tags}}",
         "newAction": "New tag",
         "empty": "No tags yet.",
         "noMatches": "No tags match “{search}”.",
@@ -3178,6 +3180,7 @@
       "people": {
         "name": "People",
         "description": "Authors and team members.",
+        "count": "{count, plural, one {# person} other {# people}}",
         "newAction": "New person",
         "empty": "No people yet.",
         "noMatches": "No people match “{search}”.",
@@ -3186,6 +3189,7 @@
       "reusable-blocks": {
         "name": "Reusable blocks",
         "description": "FAQ entries, testimonials and features used by modules.",
+        "count": "{count, plural, one {# block} other {# blocks}}",
         "newAction": "New block",
         "empty": "No reusable blocks yet.",
         "noMatches": "No reusable blocks match “{search}”.",
@@ -3194,6 +3198,7 @@
       "links": {
         "name": "Links",
         "description": "Saved links used in menus and buttons.",
+        "count": "{count, plural, one {# link} other {# links}}",
         "newAction": "New link",
         "empty": "No links yet.",
         "noMatches": "No links match “{search}”.",
@@ -3202,6 +3207,7 @@
       "redirects": {
         "name": "Redirects",
         "description": "Old addresses and where they send readers.",
+        "count": "{count, plural, one {# redirect} other {# redirects}}",
         "newAction": "New redirect",
         "empty": "No redirects yet.",
         "noMatches": "No redirects match “{search}”.",
@@ -3213,7 +3219,8 @@
       },
       "trash": {
         "name": "Trash",
-        "description": "Deleted items, kept for 30 days."
+        "description": "Deleted items, kept for 30 days.",
+        "count": "{count, plural, one {# item} other {# items}}"
       }
     },
     "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {typeInSentence}}}",

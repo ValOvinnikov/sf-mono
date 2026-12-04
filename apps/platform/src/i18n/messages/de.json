@@ -3162,6 +3162,7 @@
       "topics": {
         "name": "Themen",
         "description": "Beiträge nach Thema gruppieren.",
+        "count": "{count, plural, one {# Thema} other {# Themen}}",
         "newAction": "Neues Thema",
         "empty": "Noch keine Themen.",
         "noMatches": "Keine Themen passen zu „{search}“.",
@@ -3170,6 +3171,7 @@
       "tags": {
         "name": "Schlagwörter",
         "description": "Beiträge mit Schlagwörtern versehen.",
+        "count": "{count, plural, one {# Schlagwort} other {# Schlagwörter}}",
         "newAction": "Neues Schlagwort",
         "empty": "Noch keine Schlagwörter.",
         "noMatches": "Keine Schlagwörter passen zu „{search}“.",
@@ -3178,6 +3180,7 @@
       "people": {
         "name": "Personen",
         "description": "Autorinnen, Autoren und Teammitglieder.",
+        "count": "{count, plural, one {# Person} other {# Personen}}",
         "newAction": "Neue Person",
         "empty": "Noch keine Personen.",
         "noMatches": "Keine Personen passen zu „{search}“.",
@@ -3186,6 +3189,7 @@
       "reusable-blocks": {
         "name": "Wiederverwendbare Blöcke",
         "description": "FAQ-Einträge, Kundenstimmen und Funktionen, die Module verwenden.",
+        "count": "{count, plural, one {# Block} other {# Blöcke}}",
         "newAction": "Neuer Baustein",
         "empty": "Noch keine wiederverwendbaren Bausteine.",
         "noMatches": "Keine Bausteine passen zu „{search}“.",
@@ -3194,6 +3198,7 @@
       "links": {
         "name": "Links",
         "description": "Gespeicherte Links für Menüs und Schaltflächen.",
+        "count": "{count, plural, one {# Link} other {# Links}}",
         "newAction": "Neuer Link",
         "empty": "Noch keine Links.",
         "noMatches": "Keine Links passen zu „{search}“.",
@@ -3202,6 +3207,7 @@
       "redirects": {
         "name": "Weiterleitungen",
         "description": "Alte Adressen und wohin sie Leser schicken.",
+        "count": "{count, plural, one {# Weiterleitung} other {# Weiterleitungen}}",
         "newAction": "Neue Weiterleitung",
         "empty": "Noch keine Weiterleitungen.",
         "noMatches": "Keine Weiterleitungen passen zu „{search}“.",
@@ -3213,7 +3219,8 @@
       },
       "trash": {
         "name": "Papierkorb",
-        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt."
+        "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt.",
+        "count": "{count, plural, one {# Eintrag} other {# Einträge}}"
       }
     },
     "untitled": "{typeName, select, page_post {Beitrag ohne Titel} other {{type} ohne Titel}}",
