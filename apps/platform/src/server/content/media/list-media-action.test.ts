@@ -8,7 +8,7 @@ import { mockMediaStorage } from '@platform/testing/media/storage';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
-import { MEDIA_SORT } from '@shinefold/config/constants';
+import { MEDIA_SORT, MEDIA_USAGE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { mockMediaContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
 
@@ -44,6 +44,7 @@ const listMedia = (
     tenantId: MOCK_TENANT_ID,
     search: MOCK_MEDIA_SEARCH,
     sort: MEDIA_SORT.NAME,
+    usage: MEDIA_USAGE.UNUSED,
     page: MOCK_PAGE,
     ...overrides,
   });
@@ -68,6 +69,7 @@ describe(listMediaAction, () => {
           id: MOCK_ROW.id,
           filename: MOCK_MEDIA_FILENAME,
           sizeBytes: MOCK_ROW.sizeBytes,
+          isUsed: MOCK_ROW.isUsed,
         }),
       ],
       total: MOCK_TOTAL,
@@ -79,6 +81,7 @@ describe(listMediaAction, () => {
     expect(listContentAssetsPage).toHaveBeenCalledWith(MOCK_TENANT_ID, {
       search: MOCK_MEDIA_SEARCH,
       sort: MEDIA_SORT.NAME,
+      usage: MEDIA_USAGE.UNUSED,
       page: MOCK_PAGE,
       pageSize: MEDIA_PAGE_SIZE,
     });

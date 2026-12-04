@@ -5,7 +5,12 @@ import { ListSearch } from '@platform/components/shared/list-search';
 import { OptionSelect } from '@platform/components/shared/option-select';
 import { Spinner } from '@platform/components/shared/spinner';
 import { MEDIA_SEARCH_INPUT_ID } from '@platform/constants/media';
-import { MEDIA_SORT, type TMediaSort } from '@shinefold/config/constants';
+import {
+  MEDIA_SORT,
+  MEDIA_USAGE,
+  type TMediaSort,
+  type TMediaUsage,
+} from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
 
 import { mediaGridToolbarVariants } from './media-grid-toolbar-variants';
@@ -13,23 +18,27 @@ import { mediaGridToolbarVariants } from './media-grid-toolbar-variants';
 export type TMediaGridToolbarProps = {
   search: string;
   sort: TMediaSort;
+  usage: TMediaUsage;
   isPending: boolean;
   onSearch: (search: string) => void;
   onSort: (sort: TMediaSort) => void;
+  onUsage: (usage: TMediaUsage) => void;
 };
 
 export const MediaGridToolbar = ({
   search,
   sort,
+  usage,
   isPending,
   onSearch,
   onSort,
+  onUsage,
 }: TMediaGridToolbarProps) => {
   const t = useTranslations('contentEditor.media');
   const {
     root,
     search: searchClass,
-    sort: sortClass,
+    select,
     spinner,
   } = mediaGridToolbarVariants();
 
@@ -43,7 +52,7 @@ export const MediaGridToolbar = ({
           onSearch={onSearch}
         />
       </div>
-      <div className={sortClass()}>
+      <div className={select()}>
         <FormField label={t('sortLabel')}>
           <OptionSelect
             options={Object.values(MEDIA_SORT).map((option) => ({
@@ -52,6 +61,18 @@ export const MediaGridToolbar = ({
             }))}
             value={sort}
             onChange={onSort}
+          />
+        </FormField>
+      </div>
+      <div className={select()}>
+        <FormField label={t('usageLabel')}>
+          <OptionSelect
+            options={Object.values(MEDIA_USAGE).map((option) => ({
+              value: option,
+              label: t(`usages.${option}`),
+            }))}
+            value={usage}
+            onChange={onUsage}
           />
         </FormField>
       </div>

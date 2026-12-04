@@ -3303,6 +3303,12 @@
         "NAME": "Name",
         "LARGEST": "Größte zuerst"
       },
+      "usageLabel": "Anzeigen",
+      "usages": {
+        "ALL": "Alle Bilder",
+        "USED": "Verwendet",
+        "UNUSED": "Nicht verwendet"
+      },
       "dropTitle": "Bilder hier ablegen",
       "dropLimit": "Bis zu {size} pro Bild",
       "dropToUpload": "Zum Hochladen ablegen",
@@ -3315,6 +3321,8 @@
       "emptyTitle": "Noch keine Bilder.",
       "emptyDescription": "Lade eines hoch, um es überall auf deiner Website zu verwenden.",
       "noMatches": "Keine Bilder passen zu „{search}“.",
+      "allInUse": "Jedes Bild wird verwendet.",
+      "notUsed": "Nicht verwendet",
       "updating": "Bilder werden aktualisiert…",
       "detailsLabel": "Bilddetails",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3339,7 +3347,7 @@
       "replaceFailed": "Das Bild konnte nicht ersetzt werden. Versuche es erneut.",
       "replaceInProgress": "Eine neue Datei wird hochgeladen.",
       "uploadingStatus": "Wird hochgeladen…",
-      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet und kann deshalb nicht gelöscht werden.",
+      "inUse": "Wird auf {count, plural, one {# Seite} other {# Seiten}} verwendet, aufgeführt unter „Verwendet auf“, und kann deshalb nicht gelöscht werden.",
       "usesUnavailable": "Wo dieses Bild verwendet wird, konnte nicht geprüft werden. Lade die Seite neu, um es noch einmal zu versuchen."
     },
     "focalPoint": {

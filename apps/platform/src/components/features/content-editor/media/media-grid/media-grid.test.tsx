@@ -6,19 +6,24 @@ import {
   customRender,
   fireEvent,
   screen,
+  within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   MOCK_MEDIA_BASE_PATH,
   MOCK_MEDIA_FILENAME,
   MOCK_MEDIA_SEARCH,
+  mockMediaGridTile,
   mockMediaListQuery,
-  mockMediaTile,
 } from '@platform/testing/media/fixtures';
 import { MOCK_STORAGE_NOTE_ID } from '@platform/testing/media/storage';
 import { mockLocaleRouterPush } from '@platform/testing/mock-locale-router';
 import { mediaListHref } from '@platform/utils/media-list-query/media-list-query';
-import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
+import {
+  BYTES_PER_MB,
+  MEDIA_SORT,
+  MEDIA_USAGE,
+} from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { MediaGrid } from './media-grid';
@@ -32,7 +37,8 @@ const MOCK_FILES_DRAG = { files: [], types: ['Files'] };
 const MOCK_REFUSAL = makeEnTranslator('uploadErrors')('storageFull');
 const DROP_TILE_NAME = new RegExp(t('dropTitle'));
 const MOCK_LIST_QUERY = mockMediaListQuery();
-const MOCK_TILES = [mockMediaTile(), mockMediaTile()];
+const MOCK_TILES = [mockMediaGridTile(), mockMediaGridTile()];
+const MOCK_UNUSED_TILE = mockMediaGridTile({ isUsed: false });
 const SEE_PLANS = t('storage.seePlans');
 const [MOCK_OPEN_TILE, MOCK_CLOSED_TILE] = MOCK_TILES;
 
@@ -170,6 +176,39 @@ describe(`<${MediaGrid.name}/>`, () => {
         }),
       );
     });
+  });
+
+  it('shows the chosen usage from the first page', async () => {
+    const push = mockLocaleRouterPush();
+    setup({ listQuery: { ...MOCK_LIST_QUERY, page: 2 } });
+    const showSelect = screen.getByRole('combobox', {
+      name: t('usageLabel'),
+    });
+
+    await user.click(showSelect);
+    const notUsedOption = await screen.findByRole('option', {
+      name: t(`usages.${MEDIA_USAGE.UNUSED}`),
+    });
+    await user.click(notUsedOption);
+
+    expect(push).toHaveBeenCalledWith(
+      mediaListHref(MOCK_MEDIA_BASE_PATH, {
+        ...MOCK_LIST_QUERY,
+        usage: MEDIA_USAGE.UNUSED,
+        page: 1,
+      }),
+    );
+  });
+
+  it('marks only the images nothing uses as not used', () => {
+    setup({ tiles: [MOCK_OPEN_TILE!, MOCK_UNUSED_TILE] });
+
+    const [usedLink, unusedLink] = screen.getAllByRole('link');
+    const unusedBadge = within(unusedLink!).getByText(t('notUsed'));
+    const usedBadge = within(usedLink!).queryByText(t('notUsed'));
+
+    expect(unusedBadge).toBeVisible();
+    expect(usedBadge).not.toBeInTheDocument();
   });
 
   it('marks only the open image as current', () => {
@@ -327,6 +366,20 @@ describe(`<${MediaGrid.name}/>`, () => {
     );
 
     expect(noMatches).toBeVisible();
+  });
+
+  it('says every image is in use when Not used finds none', () => {
+    setup({
+      tiles: [],
+      total: 0,
+      listQuery: { ...MOCK_LIST_QUERY, usage: MEDIA_USAGE.UNUSED },
+    });
+
+    const allInUse = screen.getByText(t('allInUse'));
+    const emptyTitle = screen.queryByText(t('emptyTitle'));
+
+    expect(allInUse).toBeVisible();
+    expect(emptyTitle).not.toBeInTheDocument();
   });
 
   it('offers no upload when none is allowed', () => {

@@ -8,7 +8,7 @@ import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { countPages } from '@platform/utils/pagination/pagination';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import { MEDIA_SORT } from '@shinefold/config/constants';
+import { MEDIA_SORT, MEDIA_USAGE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { z } from 'zod';
 
@@ -16,20 +16,21 @@ import {
   loadMediaStorageState,
   type TMediaStorageState,
 } from './load-media-storage-state';
-import { toMediaTile, type TMediaTile } from './media-library-shapes';
+import { type TMediaGridTile, toMediaGridTile } from './media-library-shapes';
 import { onWebOrigin } from './media-web-origin';
 
 const listMediaInputSchema = z.object({
   tenantId: tenantIdSchema,
   search: z.string().transform(parseListSearch),
   sort: z.enum(MEDIA_SORT),
+  usage: z.enum(MEDIA_USAGE),
   page: z.number().int().min(1),
 });
 
 type TListMediaInput = z.input<typeof listMediaInputSchema>;
 
 type TMediaPickerPage = TMediaStorageState & {
-  tiles: TMediaTile[];
+  tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
   canUpgrade: boolean;
@@ -44,7 +45,7 @@ export const listMediaAction = async (
   const parsed = listMediaInputSchema.safeParse(input);
   if (!parsed.success) return { isLoaded: false };
 
-  const { search, sort, page } = parsed.data;
+  const { search, sort, usage, page } = parsed.data;
   const { tenant, viewer } = await requireContentEditor(parsed.data.tenantId);
 
   try {
@@ -52,6 +53,7 @@ export const listMediaAction = async (
       queries.contentAssets.listContentAssetsPage(tenant.id, {
         search,
         sort,
+        usage,
         page,
         pageSize: MEDIA_PAGE_SIZE,
       }),
@@ -60,7 +62,7 @@ export const listMediaAction = async (
 
     return {
       isLoaded: true,
-      tiles: rows.map((row) => toMediaTile(onWebOrigin(row))),
+      tiles: rows.map((row) => toMediaGridTile(onWebOrigin(row))),
       total,
       totalPages: countPages(total, MEDIA_PAGE_SIZE),
       canUpgrade: canOfferUpgrade(tenant, viewer),

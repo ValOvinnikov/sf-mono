@@ -1,10 +1,9 @@
 'use client';
 
 import { Pagination } from '@platform/components/shared/pagination';
-import { Text } from '@platform/components/shared/text';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { MEDIA_PAGE_SIZE, MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
-import type { TMediaTile } from '@platform/server/content/media/media-library-shapes';
+import type { TMediaGridTile } from '@platform/server/content/media/media-library-shapes';
 import {
   mediaListHref,
   type TMediaListQuery,
@@ -14,6 +13,7 @@ import { useTranslations } from 'next-intl';
 
 import { MediaChoiceTiles } from './components/media-choice-tiles';
 import { MediaDropTile } from './components/media-drop-tile';
+import { MediaGridEmpty } from './components/media-grid-empty';
 import { MediaGridSkeleton } from './components/media-grid-skeleton';
 import { MediaGridToolbar } from './components/media-grid-toolbar';
 import { MediaImageTile } from './components/media-image-tile';
@@ -26,7 +26,7 @@ import { useMediaGridDrop } from './use-media-grid-drop';
 import { useMediaGridNavigation } from './use-media-grid-navigation';
 
 export type TMediaGridProps = {
-  tiles: TMediaTile[];
+  tiles: TMediaGridTile[];
   total: number;
   totalPages: number;
   listQuery: TMediaListQuery;
@@ -42,7 +42,7 @@ export const MediaGrid = ({
   ...mode
 }: TMediaGridProps) => {
   const t = useTranslations('contentEditor.media');
-  const { isPending, sort, onSearch, onSort, pageTarget } =
+  const { isPending, sort, usage, onSearch, onSort, onUsage, pageTarget } =
     useMediaGridNavigation(listQuery, mode);
   const { isDragging, dropHandlers } = useMediaGridDrop(upload?.onFiles);
   const { search, page, image } = listQuery;
@@ -52,8 +52,6 @@ export const MediaGrid = ({
     dropArea,
     tiles: tilesClass,
     grid,
-    empty,
-    emptyTitle,
     footer,
   } = mediaGridVariants({ isDragging, isChoosing: Boolean(choice) });
   const inFlight =
@@ -72,21 +70,14 @@ export const MediaGrid = ({
         key={search}
         search={search}
         sort={sort}
+        usage={usage}
         isPending={isPending}
         onSearch={onSearch}
         onSort={onSort}
+        onUsage={onUsage}
       />
       {total === 0 && !isPending && (
-        <div className={empty()}>
-          {search ? (
-            <Text variant="supporting">{t('noMatches', { search })}</Text>
-          ) : (
-            <>
-              <Text className={emptyTitle()}>{t('emptyTitle')}</Text>
-              <Text variant="supporting">{t('emptyDescription')}</Text>
-            </>
-          )}
-        </div>
+        <MediaGridEmpty search={search} usage={listQuery.usage} />
       )}
       <div className={dropArea()} {...dropHandlers}>
         <div className={tilesClass()}>

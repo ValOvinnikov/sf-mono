@@ -2,6 +2,7 @@ import { MEDIA_ALT_TEXT_MAX_LENGTH } from '@platform/constants/media';
 import { DETECTED_IMAGE_TYPE } from '@platform/constants/upload';
 import type { TMediaLibrary } from '@platform/server/content/media/load-media-library';
 import type {
+  TMediaGridTile,
   TMediaImageDetails,
   TMediaTile,
 } from '@platform/server/content/media/media-library-shapes';
@@ -14,7 +15,11 @@ import {
 import { mediaBlobPathname } from '@platform/utils/media-blob-path/media-blob-path';
 import type { TMediaListQuery } from '@platform/utils/media-list-query/media-list-query';
 import { adminRoutes } from '@platform/utils/routes/routes';
-import { BYTES_PER_MB, MEDIA_SORT } from '@shinefold/config/constants';
+import {
+  BYTES_PER_MB,
+  MEDIA_SORT,
+  MEDIA_USAGE,
+} from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { omit } from 'remeda';
@@ -81,6 +86,14 @@ export const mockMediaTile = (
   ...overrides,
 });
 
+export const mockMediaGridTile = (
+  overrides: Partial<TMediaGridTile> = {},
+): TMediaGridTile => ({
+  ...mockMediaTile(),
+  isUsed: true,
+  ...overrides,
+});
+
 export const mockMediaImageDetails = (
   overrides: Partial<TMediaImageDetails> = {},
 ): TMediaImageDetails => ({
@@ -98,6 +111,7 @@ export const mockMediaListQuery = (
 ): TMediaListQuery => ({
   search: '',
   sort: MEDIA_SORT.NEWEST,
+  usage: MEDIA_USAGE.ALL,
   page: 1,
   ...overrides,
 });
@@ -105,7 +119,7 @@ export const mockMediaListQuery = (
 export const mockMediaLibrary = (
   overrides: Partial<TMediaLibrary> = {},
 ): TMediaLibrary => ({
-  tiles: [mockMediaTile()],
+  tiles: [mockMediaGridTile()],
   total: 1,
   totalPages: 1,
   openImage: undefined,

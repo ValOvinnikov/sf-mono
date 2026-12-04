@@ -3303,6 +3303,12 @@
         "NAME": "Nom",
         "LARGEST": "Plus lourdes d’abord"
       },
+      "usageLabel": "Afficher",
+      "usages": {
+        "ALL": "Toutes les images",
+        "USED": "Utilisées",
+        "UNUSED": "Non utilisées"
+      },
       "dropTitle": "Déposez les images ici",
       "dropLimit": "Jusqu’à {size} chacune",
       "dropToUpload": "Déposez pour importer",
@@ -3315,6 +3321,8 @@
       "emptyTitle": "Aucune image pour l’instant.",
       "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
       "noMatches": "Aucune image ne correspond à « {search} ».",
+      "allInUse": "Toutes les images sont utilisées.",
+      "notUsed": "Non utilisée",
       "updating": "Mise à jour des images…",
       "detailsLabel": "Détails de l’image",
       "dimensions": "{width, number} × {height, number} · {size}",
@@ -3339,7 +3347,7 @@
       "replaceFailed": "Impossible de remplacer l’image. Réessayez.",
       "replaceInProgress": "Un nouveau fichier est en cours d’importation.",
       "uploadingStatus": "Importation…",
-      "inUse": "Utilisée sur {count, plural, one {# page} other {# pages}}, elle ne peut donc pas être supprimée.",
+      "inUse": "Utilisée sur {count, plural, one {# page, listée} other {# pages, listées}} sous « Utilisée sur », elle ne peut donc pas être supprimée.",
       "usesUnavailable": "Impossible de vérifier où cette image est utilisée. Rechargez la page pour réessayer."
     },
     "focalPoint": {
