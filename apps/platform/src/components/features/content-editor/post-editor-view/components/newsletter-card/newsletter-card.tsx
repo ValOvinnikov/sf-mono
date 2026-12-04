@@ -8,6 +8,7 @@ import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import type { TReadPostSendStatus } from '@platform/server/content/read-post-send-status-action';
 import type { TSendPostNow } from '@platform/server/content/send-post-now-action';
+import type { TSendPostTest } from '@platform/server/content/send-post-test-action';
 import {
   NEWSLETTER_SEND_STATUS,
   NEWSLETTER_SKIP_REASON,
@@ -16,20 +17,23 @@ import { useTranslations } from 'next-intl';
 
 import { PostSendStatusLine } from './components/post-send-status-line/post-send-status-line';
 import { SendEmailsControl } from './components/send-emails-control/send-emails-control';
+import { SendTestControl } from './components/send-test-control/send-test-control';
 import { newsletterCardVariants } from './newsletter-card-variants';
 import { usePostSendStatus } from './use-post-send-status';
 
 const SEND_FIELD_PATH = [POST_FIELD.SEND_TO_SUBSCRIBERS];
 
-export type TPostNewsletterActions = {
+export type TPostNewsletterSetup = {
   readStatus: TReadPostSendStatus;
   sendNow: TSendPostNow;
+  sendTest: TSendPostTest;
+  isNewsletterInPlan: boolean;
 };
 
-type TNewsletterCardProps = { actions: TPostNewsletterActions };
+type TNewsletterCardProps = { setup: TPostNewsletterSetup };
 
 export const NewsletterCard = ({
-  actions: { readStatus, sendNow },
+  setup: { readStatus, sendNow, sendTest, isNewsletterInPlan },
 }: TNewsletterCardProps) => {
   const t = useTranslations('postNewsletter');
   const { publishCount, readOnlyNoticeId } = useContentDocumentForm();
@@ -67,21 +71,27 @@ export const NewsletterCard = ({
             lockReason={offCause && t(`lock.${offCause}`)}
           />
         )}
-        {(isNotInPlan || sendOffer) && (
-          <div className={actions()}>
-            {isNotInPlan && (
-              <UpgradeLinkButton>{t('seePlans')}</UpgradeLinkButton>
-            )}
-            {status && sendOffer && (
-              <SendEmailsControl
-                eligibility={sendOffer}
-                confirmedCount={status.confirmedCount}
-                sendNow={sendNow}
-                onSettled={refresh}
-              />
-            )}
-          </div>
-        )}
+        <div className={actions()}>
+          {isNotInPlan && (
+            <UpgradeLinkButton>{t('seePlans')}</UpgradeLinkButton>
+          )}
+          {status && sendOffer && (
+            <SendEmailsControl
+              eligibility={sendOffer}
+              confirmedCount={status.confirmedCount}
+              sendNow={sendNow}
+              onSettled={refresh}
+            />
+          )}
+          {!readOnlyNoticeId && (
+            <SendTestControl
+              sendTest={sendTest}
+              planLockReason={
+                isNewsletterInPlan ? undefined : t('lock.NOT_IN_PLAN')
+              }
+            />
+          )}
+        </div>
       </Card.Body>
     </Card>
   );
