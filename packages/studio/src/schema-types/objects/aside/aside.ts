@@ -1,5 +1,7 @@
 import {
+  ASIDE_BODY_FIELD,
   ASIDE_KIND,
+  ASIDE_KIND_FIELD,
   ASIDE_SUMMARY_WORD_COUNT,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
@@ -20,7 +22,7 @@ export const asideSchema = defineType({
   icon: MessageSquareText,
   fields: [
     defineField({
-      name: 'kind',
+      name: ASIDE_KIND_FIELD,
       title: 'Kind',
       type: 'string',
       description:
@@ -35,7 +37,7 @@ export const asideSchema = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'body',
+      name: ASIDE_BODY_FIELD,
       title: 'Body',
       type: paragraphTextSchema.name,
       description: 'The side note content.',
@@ -43,7 +45,7 @@ export const asideSchema = defineType({
     }),
   ],
   preview: {
-    select: { kind: 'kind', body: 'body' },
+    select: { kind: ASIDE_KIND_FIELD, body: ASIDE_BODY_FIELD },
     prepare({ kind, body }: { kind?: string; body?: TTextBlock[] }) {
       return {
         title: isOneOf(Object.values(ASIDE_KIND), kind)

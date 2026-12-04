@@ -68,10 +68,7 @@ export const RichTextBlockCard = ({
             className={slots.form()}
           >
             <Form
-              member={node}
-              path={memberPath}
               firstFieldId={firstFieldId}
-              onChange={card.update}
               renderField={(fieldName) => (
                 <ContentField
                   path={[...memberPath, fieldName]}

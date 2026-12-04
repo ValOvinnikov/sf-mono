@@ -5,17 +5,24 @@ import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
-import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  mockPostDocument,
+} from '@platform/testing/content-editor/fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubMatchingMediaQuery } from '@platform/testing/match-media';
-import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
+import {
+  mockBlockObject,
+  mockTextBlock,
+} from '@platform/testing/portable-text-editor/fixtures';
 import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
 import {
   ASIDE_BODY_FIELD,
   ASIDE_KIND,
   ASIDE_KIND_FIELD,
+  LOCALE_ISO_CODES,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
 import userEvent from '@testing-library/user-event';
@@ -33,11 +40,15 @@ const SUMMARY_KEY = richTextInsertCopyKey.summary(
   PORTABLE_TEXT_BLOCK_TYPE.ASIDE,
 );
 
-const mockAside = (fields: Record<string, unknown>) => ({
-  _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE,
-  _key: faker.string.alphanumeric(8),
-  ...fields,
-});
+const MODULE_BODY_FIELD = 'body';
+
+const mockAside = (fields: Record<string, unknown>) =>
+  mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.ASIDE, fields);
+const mockFilledAside = () =>
+  mockAside({
+    [ASIDE_KIND_FIELD]: ASIDE_KIND.TIP,
+    [ASIDE_BODY_FIELD]: [mockTextBlock({ text: MOCK_ASIDE_TEXT })],
+  });
 
 await vi.hoisted(async () => {
   const { stubEditorGeometry } =
@@ -69,13 +80,7 @@ describe('the aside insert', () => {
     });
 
     beforeEach(() => {
-      setup([
-        mockTextBlock({ text: MOCK_PARAGRAPH }),
-        mockAside({
-          [ASIDE_KIND_FIELD]: ASIDE_KIND.TIP,
-          [ASIDE_BODY_FIELD]: [mockTextBlock({ text: MOCK_ASIDE_TEXT })],
-        }),
-      ]);
+      setup([mockTextBlock({ text: MOCK_PARAGRAPH }), mockFilledAside()]);
     });
 
     it('shows its kind and the first words of its text when closed', async () => {
@@ -138,30 +143,83 @@ describe('the aside insert', () => {
     });
   });
 
-  describe('with an aside missing its kind', () => {
-    beforeEach(() => {
-      setup([
+  it.each([
+    {
+      missing: fieldsCopy.kind.label,
+      aside: () =>
         mockAside({
           [ASIDE_BODY_FIELD]: [mockTextBlock({ text: MOCK_ASIDE_TEXT })],
         }),
-      ]);
-    });
-
-    it('opens on Fix with the message under Kind', async () => {
+    },
+    {
+      missing: fieldsCopy.body.label,
+      aside: () => mockAside({ [ASIDE_KIND_FIELD]: ASIDE_KIND.TIP }),
+    },
+  ])(
+    'opens on Fix with the message under its $missing field',
+    async ({ aside }) => {
+      setup([aside()]);
       const fix = await screen.findByRole('button', { name: insertCopy.fix });
       await userEvent.click(fix);
       const form = await screen.findByRole('group', { name: asideCopy.name });
-      const message = within(form).getByText(
+      const message = await within(form).findByText(
         messages.contentModel.rules.REQUIRED,
       );
-      const kind = within(form).getByRole('combobox', {
-        name: fieldsCopy.kind.label,
-      });
 
       expect(message).toBeVisible();
-      await waitFor(() => {
-        expect(kind).toHaveFocus();
+    },
+  );
+
+  it('moves focus to Kind when Fix opens an aside without one', async () => {
+    setup([mockAside({})]);
+    const fix = await screen.findByRole('button', { name: insertCopy.fix });
+    await userEvent.click(fix);
+    const kind = await screen.findByRole('combobox', {
+      name: fieldsCopy.kind.label,
+    });
+
+    await waitFor(() => {
+      expect(kind).toHaveFocus();
+    });
+  });
+
+  describe('in a content module’s localized body', () => {
+    beforeEach(async () => {
+      renderInContentDocumentForm(<ContentField path={[MODULE_BODY_FIELD]} />, {
+        document: {
+          _id: MOCK_CONTENT_DOCUMENT_ID,
+          _type: 'module_content',
+          [MODULE_BODY_FIELD]: [
+            {
+              _key: LOCALE_ISO_CODES.EN,
+              _type: 'internationalizedArrayArticleTextValue',
+              language: LOCALE_ISO_CODES.EN,
+              value: [
+                mockTextBlock({ text: MOCK_PARAGRAPH }),
+                mockFilledAside(),
+              ],
+            },
+          ],
+        },
       });
+      const paragraph = await screen.findByText(MOCK_PARAGRAPH);
+      await userEvent.click(paragraph);
+    });
+
+    it('keeps an existing aside as a locked card', () => {
+      const note = screen.getByText(messages.contentDocumentForm.comingSoon);
+
+      expect(note).toBeVisible();
+    });
+
+    it('does not offer the aside', async () => {
+      const insert = screen.getByRole('button', { name: insertCopy.insert });
+      await userEvent.click(insert);
+      const items = await screen.findAllByRole('menuitem');
+
+      expect(items.map(({ textContent }) => textContent)).not.toContainEqual(
+        expect.stringContaining(asideCopy.name),
+      );
     });
   });
 

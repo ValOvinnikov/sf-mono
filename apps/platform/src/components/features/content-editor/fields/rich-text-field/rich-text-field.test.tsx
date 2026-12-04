@@ -20,6 +20,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
+  mockBlockObject,
   mockLinkedTextBlock,
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
@@ -97,10 +98,7 @@ const SECTION_SHAPE = fieldShape(
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
 const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
 
-const mockCookieList = () => ({
-  _type: COOKIE_LIST,
-  _key: faker.string.alphanumeric(8),
-});
+const mockCookieList = () => mockBlockObject(COOKIE_LIST);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
   value.map(({ _key }) => _key);
 const announced = (copy: string) => copy.replace('{kind}', cookieListCopy.name);
