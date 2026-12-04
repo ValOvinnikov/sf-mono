@@ -2348,6 +2348,12 @@
         "file": "packages/config/src/constants/currency.ts"
       },
       {
+        "ref": "MEDIA_USAGE.ALL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-usage.ts"
+      },
+      {
         "ref": "DATA_REQUEST_KIND_FILTER.ALL",
         "scope": "app:platform",
         "from": "@platform/constants/data-request",
@@ -6098,6 +6104,22 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/media-sort.ts"
+      }
+    ],
+    "USED": [
+      {
+        "ref": "MEDIA_USAGE.USED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-usage.ts"
+      }
+    ],
+    "UNUSED": [
+      {
+        "ref": "MEDIA_USAGE.UNUSED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-usage.ts"
       }
     ],
     "CORE": [

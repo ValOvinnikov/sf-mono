@@ -1,7 +1,10 @@
 import { LOCALE_ISO_CODES, MEDIA_SORT } from '@shinefold/config/constants';
 import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset';
-import type { TContentAssetsPageRequest } from '@shinefold/db/queries/content-assets/list-content-assets-page';
+import type {
+  TContentAssetsPageRequest,
+  TMediaContentAssetWithUsage,
+} from '@shinefold/db/queries/content-assets/list-content-assets-page';
 import type { TContentAssetUpload } from '@shinefold/db/queries/content-assets/record-content-asset';
 import type { TContentAssetFile } from '@shinefold/db/queries/content-assets/replace-content-asset-file';
 import type { TFocalPoint } from '@shinefold/db/queries/content-assets/update-content-asset-focal-point';
@@ -109,6 +112,16 @@ export function mockContentAssetRow(
     deletedBy: null,
     ...overrides,
   };
+}
+
+type TTestMediaContentAssetRow = TContentAssetDetails &
+  Pick<TMediaContentAssetWithUsage, 'isUsed'>;
+
+export function mockMediaContentAssetRow(
+  tenantId: string,
+  { isUsed = false, ...overrides }: Partial<TTestMediaContentAssetRow> = {},
+): TTestMediaContentAssetRow {
+  return { ...mockContentAssetRow(tenantId, overrides), isUsed };
 }
 
 export async function readTestContentAssets(db: TTestDb, tenantId: string) {

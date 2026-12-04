@@ -261,6 +261,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MEDIA_SORT**: `NEWEST`, `OLDEST`, `NAME`, `LARGEST`
 
+### `@shinefold/config/constants` — `packages/config/src/constants/media-usage.ts`
+
+- **MEDIA_USAGE**: `ALL`, `USED`, `UNUSED`
+
 ### `@shinefold/config/constants` — `packages/config/src/constants/module-pack.ts`
 
 - **MODULE_PACK**: `CORE`, `STARTER`, `GROWTH`
