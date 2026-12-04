@@ -1,7 +1,7 @@
 import 'server-only';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import type { TTenantMembershipContext } from '@platform/server/auth/require-tenant-membership';
 import {
   admitContentRevisionAction,
@@ -29,6 +29,11 @@ type TPagePublishAccess =
     }
   | { isAdmitted: false; reason: TPublishContentRefusal };
 
+export type TPublishSetTarget = {
+  section: TEditableContentSection;
+  documentId: string;
+};
+
 export type TPagePublishSet = {
   context: TContentModelContext;
   set: TPublishDocumentSet;
@@ -36,14 +41,11 @@ export type TPagePublishSet = {
 
 export const admitPagePublish = async (
   tenantId: string,
+  section: TEditableContentSection,
   input: TPublishSetInput,
 ): Promise<TPagePublishAccess> => {
   const parsed = publishSetInputSchema.safeParse(input);
-  const access = await admitContentRevisionAction(
-    tenantId,
-    CONTENT_SECTION.PAGES,
-    input,
-  );
+  const access = await admitContentRevisionAction(tenantId, section, input);
   if (!access.isAdmitted) {
     return { isAdmitted: false, reason: access.reason };
   }
@@ -56,11 +58,11 @@ export const admitPagePublish = async (
 
 export const loadPagePublishSet = async (
   { tenant }: TTenantMembershipContext,
-  documentId: string,
+  { section, documentId }: TPublishSetTarget,
   { revision, memberRevisions }: TPublishSetInput,
 ): Promise<TMaybeUndefined<TPagePublishSet>> => {
   const [entry, context] = await Promise.all([
-    findSectionDocument(tenant.id, CONTENT_SECTION.PAGES, documentId),
+    findSectionDocument(tenant.id, section, documentId),
     buildContentModelContext(tenant),
   ]);
   if (!entry) return undefined;
@@ -74,7 +76,7 @@ export const loadPagePublishSet = async (
       stored: { revision: entry.revision, updatedAt: entry.updatedAt },
     },
     members: sectionMembers(entry.document),
-    memberTypes: inPlaceTypesOf(CONTENT_SECTION.PAGES),
+    memberTypes: inPlaceTypesOf(section),
     memberRevisions,
   });
 

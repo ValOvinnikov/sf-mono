@@ -1,5 +1,7 @@
 'use server';
 
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+
 import { sharedChangesCheck } from './publish-set/find-shared-changes';
 import { publishDocumentSet } from './publish-set/publish-document-set';
 import type {
@@ -14,7 +16,7 @@ export const publishWithSectionsAction = async (
   input: TPublishSetInput,
 ): Promise<TPublishSetResult> =>
   runPagePublishSet(
-    { tenantId, documentId },
+    { tenantId, section: CONTENT_SECTION.PAGES, documentId },
     input,
     async ({ tenant, userId, input: admitted, context, set }) =>
       publishDocumentSet({

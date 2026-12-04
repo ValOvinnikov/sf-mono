@@ -2,8 +2,9 @@ import 'server-only';
 
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import { listModuleUses } from '@platform/server/content-editor/load-module-section-uses';
 import {
-  listModulePlaces,
+  MODULE_PLACE_TITLE_PATHS,
   toModuleUses,
 } from '@platform/server/content-editor/module-uses';
 import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
@@ -53,10 +54,11 @@ export const loadModuleList = async (
     getTranslations('contentEditor'),
     getTranslations('contentModel'),
   ]);
-  const uses = await listModulePlaces(
+  const uses = await listModuleUses(
     tenant.id,
     documentRows.map(({ id }) => id),
     CONTENT_COPY.DRAFT,
+    MODULE_PLACE_TITLE_PATHS,
   );
   const rows = toContentListRows(
     documentRows,

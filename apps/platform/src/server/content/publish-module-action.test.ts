@@ -1,21 +1,13 @@
-import {
-  CONTENT_EDITOR_LOG,
-  CONTENT_SECTION,
-} from '@platform/constants/content-editor';
-import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
-import { loadModuleUses } from '@platform/server/content-editor/module-uses';
+import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { mockStoredContentDocument } from '@platform/testing/content-editor/fixtures';
+import { MOCK_LANDING_TEMPLATE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockPageListRow } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
-  MOCK_CONTENT_REVISION,
-  mockStoredContentDocument,
-} from '@platform/testing/content-editor/fixtures';
-import {
-  mockModuleUses,
-  mockUsePages,
-} from '@platform/testing/content-editor/module-row-fixtures';
-import {
+  arrangePublishSetQueries,
   MOCK_SECTION_DOCUMENT,
   MOCK_SECTION_ID,
+  MOCK_SECTION_REVISION,
   MOCK_SECTION_TITLE,
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
@@ -24,125 +16,116 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
-import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { CONTENT_COPY } from '@shinefold/db/constants';
+import { validateContentDocument } from '@shinefold/config/content-model';
+import { queries } from '@shinefold/db';
 
-import {
-  admitContentRevisionAction,
-  findSectionDocument,
-} from './admit-content-revision-action';
-import { publishContentAction } from './publish-content-action';
 import { publishModuleAction } from './publish-module-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
-vi.mock('@platform/server/content-editor/module-uses');
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
-vi.mock('@platform/utils/logger/logger');
-vi.mock('./admit-content-revision-action');
-vi.mock('./publish-content-action');
+vi.mock('./revalidate-content');
+vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
 
-const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
-const MOCK_PAGES = mockUsePages(2);
-const MOCK_PUBLISHED = {
-  outcome: ACTION_OUTCOME.SUCCESS,
-  revision: MOCK_CONTENT_REVISION + 1,
-};
+const MOCK_CONTEXT = mockMembershipContext(
+  mockReadyTenant({ id: MOCK_TENANT_ID }),
+);
+const MOCK_OTHER_PAGE = mockPageListRow();
 
-const publish = (isEverywhere = false) =>
-  publishModuleAction(
-    MOCK_TENANT_ID,
-    MOCK_SECTION_ID,
-    mockPublishSetInput({ isEverywhere }),
+const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
+
+const publish = (input = mockPublishSetInput()) =>
+  publishModuleAction(MOCK_TENANT_ID, MOCK_SECTION_ID, {
+    ...input,
+    revision: MOCK_SECTION_REVISION,
+  });
+
+const arrangeModuleUsedOn = (
+  ...referrers: ReturnType<typeof mockPageListRow>[]
+) => {
+  arrangePublishSetQueries({
+    uses: { [MOCK_SECTION_ID]: { referrers, templatePages: [] } },
+  });
+  vi.mocked(queries.contentDocuments.getContentDocument).mockResolvedValue(
+    mockStoredContentDocument({
+      document: MOCK_SECTION_DOCUMENT,
+      revision: MOCK_SECTION_REVISION,
+    }),
   );
+};
 
 describe(publishModuleAction, () => {
   beforeEach(() => {
-    vi.mocked(admitContentRevisionAction).mockResolvedValue({
-      isAdmitted: true,
-      context: mockMembershipContext(MOCK_TENANT),
-      section: CONTENT_SECTION.MODULES,
-      revision: MOCK_CONTENT_REVISION,
-    });
-    vi.mocked(findSectionDocument).mockResolvedValue(
-      mockStoredContentDocument({ document: MOCK_SECTION_DOCUMENT }),
-    );
-    vi.mocked(loadModuleUses).mockResolvedValue(
-      mockModuleUses({ pages: MOCK_PAGES }),
-    );
-    vi.mocked(publishContentAction).mockResolvedValue(MOCK_PUBLISHED);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(validateContentDocument).mockReturnValue([]);
+    arrangeModuleUsedOn();
   });
 
-  it('asks first when the module is live on other pages', async () => {
-    await expect(publish()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.REFUSED,
-      reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
-      sharedChanges: [
-        {
-          id: MOCK_SECTION_ID,
-          type: MOCK_SECTION_DOCUMENT._type,
-          title: MOCK_SECTION_TITLE,
-          pages: MOCK_PAGES,
-        },
-      ],
+  it('publishes the module alone at the revision the editor read', async () => {
+    await expect(publish()).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.SUCCESS,
     });
-    expect(loadModuleUses).toHaveBeenCalledWith(
+    expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      MOCK_SECTION_ID,
-      CONTENT_COPY.PUBLISHED,
-      MOCK_TENANT.locale,
-    );
-    expect(publishContentAction).not.toHaveBeenCalled();
-  });
-
-  it('publishes everywhere once confirmed', async () => {
-    await expect(publish(true)).resolves.toEqual({
-      ...MOCK_PUBLISHED,
-      published: [],
-    });
-    expect(loadModuleUses).not.toHaveBeenCalled();
-    expect(publishContentAction).toHaveBeenCalledWith(
-      MOCK_TENANT_ID,
-      CONTENT_SECTION.MODULES,
-      MOCK_SECTION_ID,
-      { revision: MOCK_CONTENT_REVISION },
+      [{ id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION }],
+      MOCK_CONTEXT.membership.userId,
     );
   });
 
-  it('publishes straight away when no live page uses the module', async () => {
-    vi.mocked(loadModuleUses).mockResolvedValueOnce(mockModuleUses());
+  it('publishes when the module is placed only on a template', async () => {
+    arrangeModuleUsedOn(mockPageListRow({ type: MOCK_LANDING_TEMPLATE_TYPE }));
 
-    await expect(publish()).resolves.toEqual({
-      ...MOCK_PUBLISHED,
-      published: [],
+    await expect(publish()).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.SUCCESS,
     });
   });
 
-  it('passes a refusal on without asking', async () => {
-    vi.mocked(admitContentRevisionAction).mockResolvedValueOnce({
-      isAdmitted: false,
-      reason: CONTENT_DOCUMENT_REFUSAL.ARCHIVED,
+  describe('when the module is live on a page', () => {
+    beforeEach(() => {
+      arrangeModuleUsedOn(MOCK_OTHER_PAGE);
     });
-    const refusal = {
+
+    it('returns the pages it is live on, and publishes nothing', async () => {
+      await expect(publish()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
+        sharedChanges: [
+          {
+            id: MOCK_SECTION_ID,
+            type: MOCK_SECTION_DOCUMENT._type,
+            title: MOCK_SECTION_TITLE,
+            pages: [
+              {
+                id: MOCK_OTHER_PAGE.id,
+                type: MOCK_OTHER_PAGE.type,
+                title: MOCK_OTHER_PAGE.title,
+              },
+            ],
+          },
+        ],
+      });
+      expect(publishContentDocuments).not.toHaveBeenCalled();
+    });
+
+    it('publishes everywhere when told to', async () => {
+      await expect(
+        publish(mockPublishSetInput({ isEverywhere: true })),
+      ).resolves.toMatchObject({ outcome: ACTION_OUTCOME.SUCCESS });
+    });
+  });
+
+  it('refuses input it cannot read, publishing nothing', async () => {
+    await expect(
+      publishModuleAction(MOCK_TENANT_ID, MOCK_SECTION_ID, {
+        ...mockPublishSetInput(),
+        revision: Number.NaN,
+      }),
+    ).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
-      reason: CONTENT_DOCUMENT_REFUSAL.ARCHIVED,
-    };
-    vi.mocked(publishContentAction).mockResolvedValueOnce(refusal);
-
-    await expect(publish()).resolves.toEqual(refusal);
-  });
-
-  it('logs and fails when the pages using it cannot be read', async () => {
-    vi.mocked(loadModuleUses).mockRejectedValueOnce(new Error());
-
-    await expect(publish()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SERVER_ERROR,
+      reason: CONTENT_PUBLISH_REFUSAL.NOT_FOUND,
     });
-    expect(logger.error).toHaveBeenCalledWith(
-      CONTENT_EDITOR_LOG.PUBLISH_FAILED,
-      expect.objectContaining({ documentId: MOCK_SECTION_ID }),
-    );
-    expect(publishContentAction).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 });

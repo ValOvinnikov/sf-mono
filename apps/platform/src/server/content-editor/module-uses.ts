@@ -7,13 +7,13 @@ import {
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import { documentTitlePathsByType } from '@platform/server/content-editor/list-content-rows';
 import {
+  listModuleUses,
   otherPageGroups,
   SECTION_HOLDER_TYPES,
 } from '@platform/server/content-editor/load-module-section-uses';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { queries } from '@shinefold/db';
 import type { TContentCopy } from '@shinefold/db/constants';
 import type {
   TContentDocumentListRow,
@@ -66,17 +66,10 @@ export const toModuleUses = (
   ).map((row) => toUsePlace(row, language)),
 });
 
-export const listModulePlaces = (
-  tenantId: string,
-  moduleIds: string[],
-  copy: TContentCopy,
-) =>
-  queries.contentDocuments.listContentDocumentUses(
-    tenantId,
-    moduleIds,
-    copy,
-    documentTitlePathsByType([...SECTION_HOLDER_TYPES, ...TEMPLATE_TYPES]),
-  );
+export const MODULE_PLACE_TITLE_PATHS = documentTitlePathsByType([
+  ...SECTION_HOLDER_TYPES,
+  ...TEMPLATE_TYPES,
+]);
 
 export const loadModuleUses = async (
   tenantId: string,
@@ -84,7 +77,12 @@ export const loadModuleUses = async (
   copy: TContentCopy,
   language: TLocaleIsoCode,
 ): Promise<TModuleUses> => {
-  const uses = await listModulePlaces(tenantId, [moduleId], copy);
+  const uses = await listModuleUses(
+    tenantId,
+    [moduleId],
+    copy,
+    MODULE_PLACE_TITLE_PATHS,
+  );
 
   return toModuleUses(uses[moduleId], language);
 };

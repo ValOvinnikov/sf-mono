@@ -13,9 +13,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 
 import { loadModuleUses } from './module-uses';
 
-vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { listContentDocumentUses: vi.fn() } },
-}));
+vi.mock('@shinefold/db');
 
 const { EN, NL } = LOCALE_ISO_CODES;
 const MOCK_MODULE_ID = mockPageId();

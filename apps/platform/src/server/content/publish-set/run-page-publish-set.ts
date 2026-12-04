@@ -16,6 +16,7 @@ import {
   admitPagePublish,
   loadPagePublishSet,
   type TPagePublishSet,
+  type TPublishSetTarget,
 } from './load-page-publish-set';
 import type { TPublishSetInput, TPublishSetResult } from './publish-set-types';
 
@@ -26,7 +27,7 @@ type TPagePublishRun = TPagePublishSet & {
 };
 
 export const runPagePublishSet = async (
-  { tenantId, documentId }: { tenantId: string; documentId: string },
+  { tenantId, section, documentId }: TPublishSetTarget & { tenantId: string },
   input: TPublishSetInput,
   run: (loaded: TPagePublishRun) => Promise<TPublishSetResult>,
 ): Promise<TPublishSetResult> => {
@@ -38,7 +39,7 @@ export const runPagePublishSet = async (
     });
     return refusedOutcome(reason);
   };
-  const access = await admitPagePublish(tenantId, input);
+  const access = await admitPagePublish(tenantId, section, input);
   if (!access.isAdmitted) return refuse(access.reason);
 
   const { context: membershipContext, input: admitted } = access;
@@ -46,7 +47,7 @@ export const runPagePublishSet = async (
   try {
     const loaded = await loadPagePublishSet(
       membershipContext,
-      documentId,
+      { section, documentId },
       admitted,
     );
     if (!loaded) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);

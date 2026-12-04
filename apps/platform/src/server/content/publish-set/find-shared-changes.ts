@@ -7,15 +7,24 @@ import {
   otherPageGroups,
   SECTION_HOLDER_TYPES,
 } from '@platform/server/content-editor/load-module-section-uses';
-import { toUsePage } from '@platform/server/content-editor/module-uses';
+import {
+  loadModuleUses,
+  toUsePage,
+} from '@platform/server/content-editor/module-uses';
+import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 
 import type { TPublishSetCheck } from './publish-document-set';
-import type { TPublishDocumentSet, TSharedChange } from './publish-set-types';
+import type {
+  TPublishDocumentSet,
+  TPublishSetResult,
+  TSharedChange,
+} from './publish-set-types';
 
 type TSharedChangeLookup = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
@@ -50,10 +59,35 @@ export const findSharedChanges = async ({
   });
 };
 
-export const sharedChangesCheck =
+const findModuleChanges = async ({
+  tenant,
+  set: { root },
+}: TSharedChangeLookup): Promise<TSharedChange[]> => {
+  const { pages } = await loadModuleUses(
+    tenant.id,
+    root.id,
+    CONTENT_COPY.PUBLISHED,
+    tenant.locale,
+  );
+  const { document } = root;
+
+  return hasArrayGotItems(pages)
+    ? [
+        {
+          id: root.id,
+          type: document._type,
+          title: contentDocumentTitle(document, tenant.locale),
+          pages,
+        },
+      ]
+    : [];
+};
+
+const toSharedChangesCheck =
+  (find: (lookup: TSharedChangeLookup) => Promise<TSharedChange[]>) =>
   (tenant: TSharedChangeLookup['tenant']): TPublishSetCheck =>
-  async (set) => {
-    const sharedChanges = await findSharedChanges({ tenant, set });
+  async (set): Promise<TMaybeUndefined<TPublishSetResult>> => {
+    const sharedChanges = await find({ tenant, set });
 
     return hasArrayGotItems(sharedChanges)
       ? {
@@ -63,3 +97,7 @@ export const sharedChangesCheck =
         }
       : undefined;
   };
+
+export const sharedChangesCheck = toSharedChangesCheck(findSharedChanges);
+
+export const moduleUsesCheck = toSharedChangesCheck(findModuleChanges);
