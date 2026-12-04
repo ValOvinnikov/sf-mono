@@ -1,8 +1,9 @@
 'use client';
 
 import { type Path, useEditor } from '@portabletext/editor';
-import { hasLength } from '@shinefold/utils/primitives';
-import { keys, omit } from 'remeda';
+import { keys, mapToObj, omit } from 'remeda';
+
+import { sendBlockUpdate } from './send-block-update';
 
 const MEMBER_IDENTITY = ['_key', '_type'] as const;
 
@@ -14,17 +15,17 @@ export const useMemberUpdate = (
 
   return {
     update: (props: Record<string, unknown>) =>
-      editor.send({ type: 'block.set', at: path, props }),
+      sendBlockUpdate(editor, path, props),
     replace: (next: Record<string, unknown>) => {
-      const props = omit(next, MEMBER_IDENTITY);
-      const dropped = keys(omit(member, MEMBER_IDENTITY)).filter(
-        (name) => !(name in props),
-      );
+      const cleared = mapToObj(keys(omit(member, MEMBER_IDENTITY)), (name) => [
+        name,
+        undefined,
+      ]);
 
-      if (hasLength(dropped)) {
-        editor.send({ type: 'block.unset', at: path, props: dropped });
-      }
-      editor.send({ type: 'block.set', at: path, props });
+      sendBlockUpdate(editor, path, {
+        ...cleared,
+        ...omit(next, MEMBER_IDENTITY),
+      });
     },
   };
 };

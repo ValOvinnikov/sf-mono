@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publier",
+      "scheduleAction": "Planifier",
       "publishing": "Publication…",
+      "scheduling": "Planification…",
       "nothingToPublish": "Rien à publier",
       "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
       "problemLink": "{card} · {field}",
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
+      "scheduledToast": "Planifié pour le {date}.",
       "failed": "Impossible de publier. Réessayez."
     },
     "changedElsewhere": {
@@ -3403,6 +3406,12 @@
             "altText": "Texte alternatif : {alt}",
             "noAltText": "Aucun texte alternatif"
           },
+          "code": {
+            "name": "Bloc de code",
+            "hint": "Avec un langage et un nom de fichier",
+            "summary": "{filename} · {language}",
+            "unreadableLines": "Saisissez des numéros de ligne, comme 3, 5–7."
+          },
           "aside": {
             "name": "Encadré",
             "hint": "Une note mise à part du texte",
@@ -3436,6 +3445,14 @@
         "description": "Les lecteurs ne le voient plus dès maintenant. Il reste ici en brouillon.",
         "done": "Dépublié.",
         "failed": "Impossible de dépublier. Réessayez."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Annuler la planification",
+        "pending": "Annulation…",
+        "title": "Annuler la planification de « {title} » ?",
+        "description": "Il ne sera pas publié le {date}. Il reste ici en brouillon.",
+        "done": "Planification annulée.",
+        "failed": "Impossible d’annuler la planification. Réessayez."
       },
       "DISCARD": {
         "action": "Annuler les modifications",
@@ -3564,6 +3581,9 @@
     "columnActions": "Actions",
     "deletedBy": "Par {name}, {time}",
     "keptFor": "{days, plural, one {encore # jour} other {encore # jours}}",
+    "phoneDeleted": "Supprimé le {time}",
+    "phoneDeletedBy": "Supprimé par {name}, {time}",
+    "phoneKeptFor": "Conservé {days, plural, one {encore # jour} other {encore # jours}}",
     "restore": "Restaurer",
     "restoreItem": "Restaurer {title}",
     "restoring": "Restauration…",
@@ -4013,7 +4033,48 @@
       }
     },
     "code": {
-      "title": "Bloc de code"
+      "title": "Bloc de code",
+      "fields": {
+        "language": {
+          "label": "Langage",
+          "options": {
+            "batchfile": "Fichier batch",
+            "csharp": "C#",
+            "css": "CSS",
+            "golang": "Go",
+            "groq": "GROQ",
+            "html": "HTML",
+            "java": "Java",
+            "javascript": "JavaScript",
+            "json": "JSON",
+            "jsx": "JSX",
+            "markdown": "Markdown",
+            "mysql": "MySQL",
+            "php": "PHP",
+            "text": "Texte brut",
+            "python": "Python",
+            "ruby": "Ruby",
+            "sass": "Sass",
+            "scss": "SCSS",
+            "sh": "Shell",
+            "sql": "SQL",
+            "tsx": "TSX",
+            "typescript": "TypeScript",
+            "xml": "XML",
+            "yaml": "YAML"
+          }
+        },
+        "filename": {
+          "label": "Nom de fichier"
+        },
+        "code": {
+          "label": "Code"
+        },
+        "highlightedLines": {
+          "label": "Lignes à surligner",
+          "help": "Par exemple 3, 5–7"
+        }
+      }
     },
     "aside": {
       "title": "Encadré",
@@ -6751,6 +6812,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Aperçu",
     "publishing": "Publication",
+    "publishDate": {
+      "empty": "Laissez vide pour utiliser le moment de la publication.",
+      "ahead": "Dans le futur : il sera publié à cette date.",
+      "publishNow": "Publier maintenant",
+      "goesLive": "Sera mis en ligne le {date}."
+    },
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
@@ -6844,7 +6911,15 @@
     "confirmTitle": "Envoyer cet article à {count, plural, one {# abonné} other {# abonnés}} ?",
     "confirmBody": "Cela utilise {count, number} des {left, number} e-mails restants ce mois-ci. Il est envoyé une seule fois et ne peut pas être renvoyé.",
     "startedToast": "Envoi à {count, plural, one {# abonné} other {# abonnés}}.",
-    "refusedToast": "Cet article ne peut pas être envoyé pour le moment."
+    "refusedToast": "Cet article ne peut pas être envoyé pour le moment.",
+    "test": {
+      "send": "M’envoyer un test",
+      "sending": "Envoi…",
+      "needsTitleAndAddress": "Donnez d’abord un titre et une adresse à l’article.",
+      "sentToast": "Test envoyé à {email} — vous seul l’avez reçu.",
+      "rateLimitedToast": "Vous avez envoyé le maximum de tests pour l’instant. Réessayez à {time}.",
+      "failedToast": "Le test n’a pas pu être envoyé. Réessayez dans une minute."
+    }
   },
   "inPlaceDocument": {
     "loading": "Ouverture…",

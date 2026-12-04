@@ -25,3 +25,7 @@ export const contentDocumentStatus = (
     ? CONTENT_DOCUMENT_STATUS.SCHEDULED
     : CONTENT_DOCUMENT_STATUS.PUBLISHED;
 };
+
+export const isLiveContentStatus = (status: TContentDocumentStatus) =>
+  status === CONTENT_DOCUMENT_STATUS.PUBLISHED ||
+  status === CONTENT_DOCUMENT_STATUS.SCHEDULED;

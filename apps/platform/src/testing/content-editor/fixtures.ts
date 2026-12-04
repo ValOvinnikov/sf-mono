@@ -10,6 +10,7 @@ import {
   POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import type { TContentModelContext } from '@shinefold/config/content-model';
+import { SLUG_FIELD } from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
@@ -95,11 +96,16 @@ export const MOCK_POST_TITLE = 'Pricing, Explained!';
 export const MOCK_POST_SLUG = 'pricing-explained';
 export const MOCK_POST_PREFIX = `${MOCK_TENANT_DOMAIN}/blog/`;
 
-export const mockPostDocument = (): TContentDocument => ({
+export const MOCK_POST_ADDRESS = { _type: SLUG_FIELD, current: MOCK_POST_SLUG };
+
+export const mockPostDocument = (
+  overrides: Partial<TContentDocument> = {},
+): TContentDocument => ({
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: POST_PAGE_TYPE,
   language: LOCALE_ISO_CODES.EN,
   title: MOCK_POST_TITLE,
+  ...overrides,
 });
 
 export const mockPersonDocument = (

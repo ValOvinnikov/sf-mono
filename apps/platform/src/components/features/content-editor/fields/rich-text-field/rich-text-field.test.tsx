@@ -97,7 +97,7 @@ const SECTION_SHAPE = fieldShape(
 );
 
 const MOCK_FIELD_PATH = [POST_FIELD.CONTENT];
-const { COOKIE_LIST } = PORTABLE_TEXT_BLOCK_TYPE;
+const { COOKIE_LIST, CODE } = PORTABLE_TEXT_BLOCK_TYPE;
 
 const mockCookieList = () => mockBlockObject(COOKIE_LIST);
 const keysOf = (value: readonly { _key?: unknown }[]) =>
@@ -523,14 +523,18 @@ describe(`<${RichTextField.name}/>`, () => {
         );
       });
 
-      it('inserts the highlighted option in place of the / on Enter', async () => {
-        await userEvent.keyboard(USER_EVENT_KEY.ARROW_DOWN);
-        await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+      describe('on Enter', () => {
+        beforeEach(async () => {
+          await userEvent.keyboard(USER_EVENT_KEY.ARROW_DOWN);
+          await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+        });
 
-        await waitFor(() => {
-          expect(onChange).toHaveBeenLastCalledWith([
-            expect.objectContaining({ _type: PORTABLE_TEXT_BLOCK_TYPE.ASIDE }),
-          ]);
+        it('inserts the highlighted option in place of the /', async () => {
+          await waitFor(() => {
+            expect(onChange).toHaveBeenLastCalledWith([
+              expect.objectContaining({ _type: CODE }),
+            ]);
+          });
         });
       });
 
@@ -869,19 +873,15 @@ describe(`<${RichTextField.name}/>`, () => {
   });
 
   it('shows an embedded block as a locked card naming its kind', async () => {
-    const codeShape: TRichTextShape = {
+    const tableShape: TRichTextShape = {
       ...BIO_SHAPE,
-      embeds: [PORTABLE_TEXT_BLOCK_TYPE.CODE],
+      embeds: [PORTABLE_TEXT_BLOCK_TYPE.TABLE],
     };
     setup({
-      shape: codeShape,
-      value: [
-        mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.CODE, {
-          code: faker.lorem.word(),
-        }),
-      ],
+      shape: tableShape,
+      value: [mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.TABLE)],
     });
-    const kind = await screen.findByText(messages.contentModel.code.title);
+    const kind = await screen.findByText(messages.contentModel.table.title);
     const note = screen.getByText(messages.contentDocumentForm.comingSoon);
 
     expect(kind).toBeVisible();

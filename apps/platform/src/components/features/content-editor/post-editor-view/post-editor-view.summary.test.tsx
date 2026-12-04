@@ -18,7 +18,7 @@ import {
   mockPostDocument,
   mockPublishContent,
 } from '@platform/testing/content-editor/fixtures';
-import { mockUnsettledPostNewsletterActions } from '@platform/testing/content-editor/post-newsletter-fixtures';
+import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
@@ -102,11 +102,7 @@ const ALLOWANCE_USED_REASON = tWrite('locked.allowanceUsed', {
   ),
 });
 
-const renderView = customRender(PostEditorView, {
-  ...mockContentEditorViewProps(),
-  summary: mockPostSummarySetup(),
-  newsletter: mockUnsettledPostNewsletterActions(),
-});
+const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 
 const setup = (
   summary = mockPostSummarySetup(),
