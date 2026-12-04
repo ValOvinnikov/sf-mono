@@ -1,5 +1,7 @@
 'use client';
 
+import { ContentField } from '@platform/components/features/content-editor/content-document-form';
+import { ContentFieldWriteContext } from '@platform/components/features/content-editor/content-document-form/content-field/content-field-write-context';
 import { RichTextBlockCardActions } from '@platform/components/features/content-editor/fields/rich-text-field/components/block-card-actions/rich-text-block-card-actions';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
@@ -66,12 +68,18 @@ export const RichTextBlockCard = ({
             aria-labelledby={kindId}
             className={slots.form()}
           >
-            <Form
-              member={node}
-              path={memberPath}
-              firstFieldId={firstFieldId}
-              onChange={card.update}
-            />
+            <ContentFieldWriteContext
+              value={(fieldPath, value) =>
+                card.update({ [String(fieldPath.at(-1))]: value })
+              }
+            >
+              <Form
+                firstFieldId={firstFieldId}
+                renderField={(fieldName) => (
+                  <ContentField path={[...memberPath, fieldName]} />
+                )}
+              />
+            </ContentFieldWriteContext>
           </div>
         )}
       </div>

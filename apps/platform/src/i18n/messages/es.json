@@ -3397,10 +3397,20 @@
         "movedDown": "{kind} bajado.",
         "removed": "{kind} quitado.",
         "kinds": {
+          "aside": {
+            "name": "Nota destacada",
+            "hint": "Una nota aparte del texto",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Lista de cookies",
             "hint": "Las cookies que usa tu sitio",
             "summary": "Las cookies que usa tu sitio, rellenadas automáticamente."
+          },
+          "expandableSection": {
+            "name": "Sección desplegable",
+            "hint": "Oculta hasta que un lector la abre",
+            "summary": "Sección sin título"
           }
         }
       }
@@ -3984,13 +3994,41 @@
       "title": "Bloque de código"
     },
     "aside": {
-      "title": "Nota destacada"
+      "title": "Nota destacada",
+      "fields": {
+        "kind": {
+          "label": "Tipo",
+          "help": "Elige el tipo que encaje con la nota: un consejo para un atajo útil, una nota para algo que conviene saber, una advertencia para algo que puede salir mal, por qué no X para una opción que descartaste, una digresión para un tema relacionado y contexto para la información de fondo que el lector puede necesitar.",
+          "options": {
+            "WHY_NOT": "Por qué no X",
+            "DIGRESSION": "Digresión",
+            "CONTEXT": "Contexto",
+            "TIP": "Consejo",
+            "NOTE": "Nota",
+            "WARNING": "Advertencia"
+          }
+        },
+        "body": {
+          "label": "Texto",
+          "help": "El contenido de la nota destacada."
+        }
+      }
     },
     "cookieList": {
       "title": "Lista de cookies"
     },
     "expandableSection": {
-      "title": "Sección desplegable"
+      "title": "Sección desplegable",
+      "fields": {
+        "title": {
+          "label": "Título",
+          "help": "Un encabezado breve que dice qué contiene la sección: los lectores lo ven antes de abrirla."
+        },
+        "body": {
+          "label": "Contenido",
+          "help": "El detalle que los lectores ven al abrir la sección."
+        }
+      }
     },
     "table": {
       "title": "Tabla"
@@ -6721,6 +6759,20 @@
       "edit": "Editar",
       "writeYourself": "Escribirlo tú",
       "allowance": "Quedan {left} de {total} este mes",
+      "write": {
+        "again": "Volver a escribir",
+        "one": "Escribir uno",
+        "writing": "Escribiendo…",
+        "hint": "Se escribe a partir de la entrada publicada.",
+        "confirmTitle": "¿Volver a escribir el resumen?",
+        "confirmBody": "{left, plural, one {Esto sustituye el resumen actual, incluidos tus cambios, y usa el último que queda este mes.} other {Esto sustituye el resumen actual, incluidos tus cambios, y usa 1 de los # que quedan este mes.}}",
+        "written": "Nuevo resumen escrito.",
+        "failed": "No se ha podido escribir un resumen. Inténtalo de nuevo.",
+        "locked": {
+          "notLive": "Disponible cuando la entrada esté publicada.",
+          "allowanceUsed": "Has usado los {total} resúmenes de este mes. Habrá más el {date}."
+        }
+      },
       "dialog": {
         "loading": "Cargando el resumen…",
         "wordCount": "{count} de {max} palabras",

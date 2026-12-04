@@ -5462,6 +5462,14 @@
         "file": "apps/platform/src/constants/avatar.ts"
       }
     ],
+    "DASHBOARD": [
+      {
+        "ref": "ICONS.DASHBOARD",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/icon.ts"
+      }
+    ],
     "FULL_BLEED": [
       {
         "ref": "IMAGE_LAYOUT.FULL_BLEED",
@@ -10958,6 +10966,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.post_summary_write_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.post_summary_write_skipped": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -14045,6 +14069,22 @@
     "post_summary.save_refused": [
       {
         "ref": "POST_SUMMARY_LOG.SAVE_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "NOT_LIVE": [
+      {
+        "ref": "POST_SUMMARY_REFUSAL.NOT_LIVE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "ALLOWANCE_USED": [
+      {
+        "ref": "POST_SUMMARY_REFUSAL.ALLOWANCE_USED",
         "scope": "app:platform",
         "from": "@platform/constants/post-summary",
         "file": "apps/platform/src/constants/post-summary.ts"

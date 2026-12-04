@@ -43,3 +43,12 @@ export const mockLinkedTextBlock = (
     ],
   };
 };
+
+export const mockBlockObject = (
+  type: string,
+  fields: Record<string, unknown> = {},
+) => ({
+  _type: type,
+  _key: faker.string.alphanumeric(8),
+  ...fields,
+});

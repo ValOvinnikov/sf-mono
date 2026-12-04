@@ -3397,10 +3397,20 @@
         "movedDown": "{kind} omlaag verplaatst.",
         "removed": "{kind} verwijderd.",
         "kinds": {
+          "aside": {
+            "name": "Kader",
+            "hint": "Een notitie los van de tekst",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookielijst",
             "hint": "De cookies die je site plaatst",
             "summary": "De cookies die je site plaatst, automatisch ingevuld."
+          },
+          "expandableSection": {
+            "name": "Uitklapbare sectie",
+            "hint": "Verborgen tot een lezer hem opent",
+            "summary": "Naamloze sectie"
           }
         }
       }
@@ -3984,13 +3994,41 @@
       "title": "Codeblok"
     },
     "aside": {
-      "title": "Kader"
+      "title": "Kader",
+      "fields": {
+        "kind": {
+          "label": "Soort",
+          "help": "Kies de soort die bij de notitie past: een tip voor een handige snelkoppeling, een opmerking voor iets wat de moeite waard is om te weten, een waarschuwing voor iets wat mis kan gaan, waarom niet voor een optie waar je bewust niet voor koos, een uitweiding voor een zijpad, en context voor achtergrond die de lezer misschien nodig heeft.",
+          "options": {
+            "WHY_NOT": "Waarom niet X",
+            "DIGRESSION": "Uitweiding",
+            "CONTEXT": "Context",
+            "TIP": "Tip",
+            "NOTE": "Opmerking",
+            "WARNING": "Waarschuwing"
+          }
+        },
+        "body": {
+          "label": "Tekst",
+          "help": "De inhoud van het kader."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookielijst"
     },
     "expandableSection": {
-      "title": "Uitklapbare sectie"
+      "title": "Uitklapbare sectie",
+      "fields": {
+        "title": {
+          "label": "Titel",
+          "help": "Een korte kop die zegt wat de sectie bevat — lezers zien hem voordat ze de sectie openen."
+        },
+        "body": {
+          "label": "Inhoud",
+          "help": "De details die lezers zien zodra ze de sectie openen."
+        }
+      }
     },
     "table": {
       "title": "Tabel"
@@ -6721,6 +6759,20 @@
       "edit": "Bewerken",
       "writeYourself": "Zelf schrijven",
       "allowance": "Nog {left} van {total} deze maand",
+      "write": {
+        "again": "Opnieuw schrijven",
+        "one": "Nu schrijven",
+        "writing": "Wordt geschreven…",
+        "hint": "Geschreven op basis van het gepubliceerde bericht.",
+        "confirmTitle": "Samenvatting opnieuw schrijven?",
+        "confirmBody": "{left, plural, one {Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt de laatste die deze maand nog over is.} other {Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt 1 van de # die deze maand nog over zijn.}}",
+        "written": "Nieuwe samenvatting geschreven.",
+        "failed": "Er kon geen samenvatting worden geschreven. Probeer het opnieuw.",
+        "locked": {
+          "notLive": "Beschikbaar zodra het bericht live is.",
+          "allowanceUsed": "Je hebt de {total} samenvattingen van deze maand gebruikt. Nieuwe vanaf {date}."
+        }
+      },
       "dialog": {
         "loading": "Samenvatting laden…",
         "wordCount": "{count} van {max} woorden",

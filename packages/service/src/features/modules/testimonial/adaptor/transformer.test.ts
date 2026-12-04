@@ -8,6 +8,7 @@ import {
   GRID_COLUMNS,
   PORTABLE_TEXT_BLOCK_TYPE,
   RADIUS_SCALE,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   mockCtaButtonView,
@@ -49,7 +50,7 @@ function mockQuoteBlock(
   return {
     _type: 'block' as const,
     _key: MOCK_BLOCK_KEY,
-    style: 'normal' as const,
+    style: RICH_TEXT_STYLE.NORMAL,
     children: spans.map((span) => ({
       _type: 'span' as const,
       _key: MOCK_SPAN_KEY,

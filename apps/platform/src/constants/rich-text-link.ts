@@ -15,3 +15,5 @@ export const RICH_TEXT_LINK_HEALTH = {
 } as const;
 
 export type TRichTextLinkHealth = TValueOf<typeof RICH_TEXT_LINK_HEALTH>;
+
+export const RICH_TEXT_LINK_TEST_ID = 'rich-text-link';

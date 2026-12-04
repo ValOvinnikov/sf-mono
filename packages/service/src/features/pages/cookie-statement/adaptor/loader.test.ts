@@ -14,7 +14,7 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getCookieStatementPage } from './loader';
 import { cookieStatementPageQuery } from './query';
@@ -30,13 +30,27 @@ const MOCK_TITLE = faker.lorem.words(2);
 const MOCK_META_TITLE = faker.lorem.words(4);
 const MOCK_HEADING = faker.lorem.words(3);
 
-const tenant = mockTenant();
-
 describe(getCookieStatementPage, () => {
-  it('resolves undefined when the locale has no cookie statement', async () => {
-    mockRun.mockResolvedValueOnce(null);
+  describe('when the locale has no cookie statement', () => {
+    beforeEach(() => {
+      mockRun.mockResolvedValueOnce(null);
+    });
 
-    expect(await getCookieStatementPage(tenant)).toBeUndefined();
+    it('resolves undefined', async () => {
+      expect(await getCookieStatementPage(MOCK_TENANT)).toBeUndefined();
+    });
+
+    it('queries the tenant under every tag its links read', async () => {
+      await getCookieStatementPage(MOCK_TENANT);
+
+      expect(mockRun).toHaveBeenCalledWith(cookieStatementPageQuery, {
+        tenant: MOCK_TENANT,
+        next: {
+          revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
+          tags: [MOCK_TOPIC_CACHE_TAG, ...MOCK_LINK_TARGET_CACHE_TAGS],
+        },
+      });
+    });
   });
 
   it('maps the raw page into a cookie statement', async () => {
@@ -49,7 +63,7 @@ describe(getCookieStatementPage, () => {
       }),
     );
 
-    expect(await getCookieStatementPage(tenant)).toMatchObject({
+    expect(await getCookieStatementPage(MOCK_TENANT)).toMatchObject({
       id: MOCK_ID,
       title: MOCK_TITLE,
       body: [],
@@ -66,7 +80,7 @@ describe(getCookieStatementPage, () => {
       }),
     );
 
-    expect(await getCookieStatementPage(tenant)).toMatchObject({
+    expect(await getCookieStatementPage(MOCK_TENANT)).toMatchObject({
       headingBlock: { heading: MOCK_HEADING },
       headingAlignment: CONTENT_ALIGNMENT.CENTER,
     });
@@ -75,23 +89,9 @@ describe(getCookieStatementPage, () => {
   it('maps a cookie statement with no heading block to a left-aligned page without one', async () => {
     mockRun.mockResolvedValueOnce(mockRawCookieStatementPage());
 
-    const result = await getCookieStatementPage(tenant);
+    const result = await getCookieStatementPage(MOCK_TENANT);
 
     expect(result?.headingBlock).toBeUndefined();
     expect(result?.headingAlignment).toBe(CONTENT_ALIGNMENT.LEFT);
-  });
-
-  it('queries the tenant under every tag its links read', async () => {
-    mockRun.mockResolvedValueOnce(null);
-
-    await getCookieStatementPage(tenant);
-
-    expect(mockRun).toHaveBeenCalledWith(cookieStatementPageQuery, {
-      tenant,
-      next: {
-        revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
-        tags: [MOCK_TOPIC_CACHE_TAG, ...MOCK_LINK_TARGET_CACHE_TAGS],
-      },
-    });
   });
 });

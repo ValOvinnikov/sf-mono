@@ -6,9 +6,7 @@ import {
 import { publishedPostBodyQuery } from './query';
 import type { TPostBody } from './types';
 
-// No `isr()`/tags here — this reads a single published post on demand right
-// after its publish webhook fires, not as part of page rendering, so it must
-// never serve a stale cached response.
+// Bypasses the cache on purpose: it runs right after a publish webhook and must never read stale.
 export async function getPublishedPostBody(
   postId: string,
   tenant: TTenantContentContext,

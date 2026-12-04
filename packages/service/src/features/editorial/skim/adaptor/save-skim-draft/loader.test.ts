@@ -6,7 +6,7 @@ import {
   mockSkimDraftInput,
 } from '@shinefold/service/testing/editorial/fixtures';
 import { MOCK_POST_ID } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { saveSkimDraft } from './loader';
 
@@ -24,7 +24,6 @@ const MOCK_PUBLISHED_POST = {
   _type: 'page_post',
   title: faker.lorem.sentence(),
 };
-const MOCK_TENANT = mockTenant();
 
 const mockGetWriteClient = vi.mocked(getWriteClient);
 

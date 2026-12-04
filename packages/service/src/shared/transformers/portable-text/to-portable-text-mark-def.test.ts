@@ -1,5 +1,8 @@
 import { faker } from '@faker-js/faker';
-import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import {
+  PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_STYLE,
+} from '@shinefold/config/constants';
 import {
   MOCK_EXTERNAL_URL,
   mockRawPortableTextMarkDef,
@@ -90,7 +93,7 @@ describe(toPortableText, () => {
     const block = {
       _type: 'block' as const,
       _key: MOCK_BLOCK_KEY,
-      style: 'normal' as const,
+      style: RICH_TEXT_STYLE.NORMAL,
       children: [
         { _type: 'span' as const, _key: MOCK_SPAN_KEY, text: MOCK_SPAN_TEXT },
       ],

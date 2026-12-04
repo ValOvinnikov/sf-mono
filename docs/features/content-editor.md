@@ -434,6 +434,32 @@ and Publish as the standard view, laid out in two columns.
   so an edited generated summary stays To review until the post is published.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
+- The card also asks for a new summary (`write-summary-control/`): "Write
+  again" where there is one, "Write one" on a live post with none, with the
+  hint "Written from the published post."; nothing on a post without one
+  that is not live, while a summary is being written, or on an archived site.
+  Write again first asks in `ConfirmDialog` "Write the summary again?" ("This
+  replaces the current summary, including your edits, and uses 1 of the
+  {left} left this month."); Write one does not ask. Either reads "Writing…"
+  while it waits, then says "New summary written.", turns the post Changed
+  and re-reads the card, which shows To review with one fewer left; a failure
+  says "Couldn't write a summary. Try again." and leaves the summary as it
+  was. The button is locked (`isAriaDisabled`) with "Available once the post
+  is live." on an unpublished or scheduled post, and with "You've used this
+  month's {total} summaries. More on {date}." (`utcNextMonthStart`) once the
+  allowance is used. `write-post-summary-again-action.ts` refuses an archived
+  site (`ARCHIVED`), a post that is not live (`NOT_LIVE`) or a used allowance
+  (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
+postId }` to the web app's `/api/generate-skim/regenerate`
+  (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
+  is `SUCCESS`; a 403 is `ALLOWANCE_USED` only when a fresh count shows the
+  allowance used, otherwise (an inactive site) it is logged like anything
+  else, a lost request or an unconfigured web app, as
+  `content_editor.post_summary_write_failed` (or `_skipped`), and is a
+  `SERVER_ERROR`. A refusal says its reason in the toast (the allowance line
+  or "Available once the post is live."); only a failure says "Couldn't write
+  a summary. Try again." The confirm text says "the last one" when one is
+  left.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -832,9 +858,25 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   name and hint (`contentEditor.richText.insert.kinds.<type>`), a builder of
   its new value, its summary, and its form; an insert is offered where the
   type's description allows it and the registry holds it. Today the registry
-  holds the cookie list (`inserts/cookie-list/`, `ICONS.COOKIE`), which
-  stores `{ _type: 'cookieList' }`, has no form and reads "The cookies your
-  site sets, filled in automatically."; the site renders it as before. Where
+  holds the aside, the cookie list and the expandable section. The aside (`inserts/aside/`,
+  `ICONS.COMMENT`, "A note set apart from the text") stores an `Aside` with
+  no kind chosen; its form is Kind (the six aside kinds, named by the
+  catalogue's `contentModel.aside.fields.kind.options`, which repeat the
+  site's names) and Text (a nested paragraph-text field: bold, italic,
+  subscript, superscript and links), each drawn by the form's `renderField`, which the block card answers with a `ContentField` at the member's path; the `ContentFieldWriteContext` around the form sends its writes to the editor as well as to the form at once, so a typed field keeps every keystroke while the editor's change arrives later, Undo covers it, and an insert's form imports nothing from the form engine. A localized rich text (a content module's body) offers no insert with a form and keeps such a member as a locked card, because its members sit under a language entry the form engine does not walk. Its summary is "{kind}: {first words of the text}" (twelve words,
+  `ASIDE_SUMMARY_WORD_COUNT`, the Studio preview's count). The cookie list
+  (`inserts/cookie-list/`, `ICONS.COOKIE`) stores
+  `{ _type: 'cookieList' }`, has no form and reads "The cookies your site
+  sets, filled in automatically.". The expandable section
+  (`inserts/expandable-section/`, `ICONS.UNFOLD`, "Hidden until a reader
+  opens it") stores an `ExpandableSection` with no title or content; its
+  form is Title (a text input) and Content (a nested expandable-section-text
+  field with its own toolbar and insert menu: paragraphs, Heading 4, quotes,
+  both lists, the seven marks and links, and the inserts the registry holds
+  among image, code block, aside and cookie list — never another expandable
+  section or a table). Its blocks are cards inside the section's form, moved,
+  opened and removed as in the article. Its summary is its title, or
+  "Untitled section". The site renders all three as before. Where
   a text has inserts, the toolbar ends with "Insert ▾" (`ICONS.PLUS`), a
   `MenuSurface` listing each as an icon tile on `platform-pill-neutral` with
   its name and hint, and the text's placeholder reads "Write, or press / to
@@ -861,13 +903,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   restores them, and are announced ("{kind} moved up.", "… moved down.",
   "… removed."); Remove moves focus to the end of the block before, or to
   the text. Enter on a selected card opens its form in place under the
-  head, focus moving to its first field; Close returns focus to Edit; one
-  form is open at a time. A member with a validator error, or one its insert
+  head once the form holds the member, focus moving to its first field;
+  Close returns focus to Edit; one form is open at a time. A member with a validator error, or one its insert
   reports it cannot show, carries `platform-bad-weak` and
   `platform-bad-line` with its message, and "Fix" opens its form at the
-  field. On a read-only text a card shows its summary and no actions. A
-  member with no registry entry (image, code block, aside, expandable
-  section and table today) stays a locked card naming its kind with "You can
+  field, showing every problem under its fields. On a read-only text a card
+  shows its summary and no actions. A member with no registry entry (image,
+  code block and table today) stays a locked card naming its kind with "You can
   edit this here soon." and is kept as it is through editing and saving. A
   `LOCALIZED` rich-text field writes its default-language entry as
   `internationalizedArray<Type>Value`.
@@ -1365,8 +1407,22 @@ still shows them, Publish ("Published." and Published in the list), Delete to
 the trash, Restore, Delete again and Delete forever. Signed in as the editor, a
 topic moved to the trash shows Restore but neither Delete forever nor Empty
 trash. Each test deletes its topic for good as the owner when it ends, so runs
-repeat. Its shared steps are `e2e/helpers/content-editor.ts` and
-`e2e/helpers/content-trash.ts`.
+repeat. Its shared steps are `e2e/helpers/content-editor.ts`,
+`e2e/helpers/topics.ts` and `e2e/helpers/content-trash.ts`.
+
+The flow spec `apps/platform/e2e/content-rich-text.spec.ts`, run the same way,
+takes rich text through save, publish and reload as the owner. In a new
+person's Bio it makes one word bold from the toolbar and another italic with
+the shortcut, and links a phrase to the first page the link dialog offers; in a
+new FAQ entry's Answer it makes a bulleted list of two items and links a phrase
+to a web address that opens in a new tab. After Publish and a reload it finds
+the bold, italic and linked words and the list, reopens the web-address link to
+find its address and "Open in a new tab" kept, and finds each link's document
+Published in Links. It deletes the person, the FAQ entry and the link documents
+it created for good when it ends; a page link that reused a saved link already
+on the site is left in place. Its steps are in `e2e/helpers/rich-text.ts`,
+`people.ts`, `faq.ts` and `links.ts`, and the linked text in the field carries
+the `RICH_TEXT_LINK_TEST_ID` test id.
 
 ## Related
 
