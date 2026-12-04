@@ -4377,6 +4377,9 @@
         },
         "seo": {
           "label": "SEO y redes sociales"
+        },
+        "aiSuggestedFields": {
+          "label": "Campos sugeridos"
         }
       }
     },
@@ -6811,6 +6814,9 @@
         "alt": {
           "label": "Texto alternativo",
           "help": "Describe la imagen para lectores de pantalla y buscadores."
+        },
+        "isAltSuggested": {
+          "label": "Texto alternativo sugerido"
         }
       }
     }

@@ -4377,6 +4377,9 @@
         },
         "seo": {
           "label": "SEO and social sharing"
+        },
+        "aiSuggestedFields": {
+          "label": "Suggested fields"
         }
       }
     },
@@ -6811,6 +6814,9 @@
         "alt": {
           "label": "Alternative text",
           "help": "Describe the image for screen readers and search engines."
+        },
+        "isAltSuggested": {
+          "label": "Alternative text suggested"
         }
       }
     }

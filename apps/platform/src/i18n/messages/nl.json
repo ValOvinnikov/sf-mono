@@ -4377,6 +4377,9 @@
         },
         "seo": {
           "label": "SEO en delen op sociale media"
+        },
+        "aiSuggestedFields": {
+          "label": "Voorgestelde velden"
         }
       }
     },
@@ -6811,6 +6814,9 @@
         "alt": {
           "label": "Alternatieve tekst",
           "help": "Beschrijf de afbeelding voor schermlezers en zoekmachines."
+        },
+        "isAltSuggested": {
+          "label": "Alternatieve tekst voorgesteld"
         }
       }
     }
